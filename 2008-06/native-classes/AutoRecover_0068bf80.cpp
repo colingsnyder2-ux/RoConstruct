@@ -14,9 +14,14 @@ struct fn_0068bf80_Arg {
 };
 
 // INFERRED: the class is unknown, so its fields are accessed by raw byte offset.
-struct fn_0068bf80_Self;
-
-typedef bool (__thiscall *fn_0068bf80_VFn)(void*);
+// INFERRED: vtable slot 0xbc (offset 0x2f0) is a bool virtual; earlier slots are unknown padding.
+#define P4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
+#define P16(n) P4(n##0) P4(n##1) P4(n##2) P4(n##3)
+struct fn_0068bf80_Self {
+    P16(a) P16(b) P16(c) P16(d) P16(e) P16(f) P16(g) P16(h) P16(i) P16(j) P16(k)
+    P4(l0) P4(l1) P4(l2)
+    virtual bool probe();
+};
 
 extern "C" bool __fastcall fn_0068bf80(fn_0068bf80_Self* self, int unusedEdx, const fn_0068bf80_Arg* arg)
 {
@@ -25,11 +30,9 @@ extern "C" bool __fastcall fn_0068bf80(fn_0068bf80_Self* self, int unusedEdx, co
     if (*(base + 0x8b82) == 0) {
         Ogre::Viewport* vp = *reinterpret_cast<Ogre::Viewport**>(base + 0xbc);
         if (vp->getShadowsEnabled()) {
-            void** vtbl = *reinterpret_cast<void***>(base);
-            fn_0068bf80_VFn fn = reinterpret_cast<fn_0068bf80_VFn>(vtbl[0x2f0 / 4]);
             int mode;
             bool hit = false;
-            if (fn(self)) {
+            if (self->probe()) {
                 mode = *reinterpret_cast<int*>(base + 0x8a54);
                 if (mode == 2)
                     hit = true;

@@ -10,6 +10,7 @@
 #include "v8world/Joints2008.h"
 #include "v8kernel/Constants.h"
 #include "v8world/Controller.h"
+#include "v8world/World2008.h"
 
 namespace RBX {
 void newTouch(Primitive* touch, Primitive* touchOther);
@@ -45,28 +46,13 @@ Primitive::~Primitive()
         delete surfaceData[i];
 }
 
-Contact* Primitive::getFirstContact()
-{
-    return contacts.edges.size() > 0 ? rbx_static_cast<Contact*>(contacts.edges[0]) : NULL;
-}
-
-Joint* Primitive::getFirstJoint() const
-{
-    return joints.edges.size() > 0 ? rbx_static_cast<Joint*>(joints.edges[0]) : NULL;
-}
-
+// dedup: Primitive::getFirstJoint defined in Fn_005e7b90.obj
 Edge* Primitive::getFirstEdge() const
 {
     return joints.edges.size() > 0 ? joints.edges[0] : (contacts.edges.size() > 0 ? contacts.edges[0] : NULL);
 }
 
-// 005e82c0: body +0xa0, Body::updatePV 00599360 through the getPV inline, lea eax,[body+pv] with the 2008 pv +0x94
-// (Body2008.h: updatePV 00599360 / setCoordinateFrame 00614400), reached through NATIVE_PRIMITIVE_NATIVE_BODY.
-const G3D::CoordinateFrame& Primitive::getCoordinateFrame() const
-{
-    return body->getPV().position;
-}
-
+// dedup: Primitive::getCoordinateFrame defined in Fn_005e82c0.obj
 // 005e7980 (registry func_005e7980; openrbx Primitive::computeFuzzyExtents, only caller getFastFuzzyExtents 005e7a50):
 // two getCoordinateFrame inlines (updatePV 00599360 twice), geometry (+0x9c) slot 5 getCenterToCorner, expand(0.01f
 // 0082748c). NEAR MISS (197 B, same size): only the x87 operand order of the three c + r adds differs (target x: r + c,
@@ -114,20 +100,51 @@ void Primitive::onNewTouch(Primitive* p0, Primitive* p1)
     newTouch(p1, p0);
 }
 
-void Primitive::setController(Controller* _controller)
-{
-    if (!_controller)
-        _controller = NullController::getStaticNullController();
+// dedup: Primitive::setController defined in Fn_005e85e0.obj
+// dedup: Primitive::computeJointK defined in Fn_005e7580.obj
+// STOPGAP: 2008-layout Primitive setters beating 2007-layout client_app_v8world_V8worldMiscI.cpp.obj
+// (whose setClump wrote to +0x2c, smashing contacts.otherPrimitives.num and leaving +0x5c clump NULL).
+// dedup: RBX::Primitive::setClump defined in client_app_v8world_V8worldMiscI.cpp.obj
 
-    if (controller != _controller)
-        controller = _controller;
+
+
+
+
+// dedup: RBX::Primitive::setCanCollide defined in client_app_v8world_V8worldMiscI.cpp.obj
+
+
+
+
+
+void Primitive::setFriction(float _friction)
+{
+    if (_friction != friction) {
+        friction = _friction;
+        if (world)
+            world->onPrimitiveContactParametersChanged(this);
+    }
 }
 
-float Primitive::computeJointK() const
+void Primitive::setElasticity(float _elasticity)
 {
-    Geometry::GeometryType type = geometry->getGeometryType();
-    return Constants::getJointK(geometry->getGridSize(), type == Geometry::GEOMETRY_BALL);
+    if (_elasticity != elasticity) {
+        elasticity = _elasticity;
+        if (world)
+            world->onPrimitiveContactParametersChanged(this);
+    }
 }
+
+void Primitive::setGuid(const Guid& g)
+{
+    guid.copyDataFrom(g);
+    guidSetExternally = true;
+}
+
+// dedup: RBX::Primitive::setVelocity defined in client_app_v8world_V8worldMiscI.cpp.obj
+
+
+
+
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).

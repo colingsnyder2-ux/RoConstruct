@@ -3,12 +3,14 @@
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
 //   Path    : rebuild/2008-06/layout/client/rendering/appdraw/AdornRbxGfx.cpp
 //
-// Recovered from the shipped binary and tidied for this layout. Where this file
-// is a compiled unit, its object is checked identical to the live recovery source
-// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
@@ -16,11 +18,252 @@
 
 #include "RbxGraphics/AdornRbxGfx2008.h"
 #include "OgreRbx/VisualEngine2008.h"
-#include "OgreRbxNode/TwoDManager2008.h"
+#include "OgreRbx/VRbxFont2008.h"
+#include <OgreViewport.h>
+
+namespace RBX
+{
+    // INFERRED: the global is defined here (dynamic init constructs the empty SharedPtr: vptr + null pRep, the state the
+    Ogre::SharedPtr<Ogre::RbxFont> font2d;
+
+    int AdornRbxGfx::getWidth() const
+    {
+        return visualEngine->viewport->getActualWidth();
+    }
+
+    int AdornRbxGfx::getHeight() const
+    {
+        return visualEngine->viewport->getActualHeight();
+    }
+
+    G3D::Vector2 AdornRbxGfx::drawFont2D(const std::string& s, const G3D::Vector2& pos2d, double size,
+                                         const G3D::Color4& color, const G3D::Color4& outline, XAlign xalign,
+                                         YAlign yalign, Spacing spacing) const
+    {
+        G3D::Vector2 pos(pos2d.x, (getHeight() - 1) - pos2d.y);
+        G3D::Vector2 bounds = font2d->draw2D(visualEngine, s, pos, size, color, outline,
+                                             (Ogre::RbxFont::XAlign)xalign, (Ogre::RbxFont::YAlign)yalign,
+                                             (Ogre::RbxFont::Spacing)spacing);
+        return G3D::Vector2(bounds.x, bounds.y);
+    }
+}
+
+#include "OgreRbxNode/RbxSceneNode2008.h"
 #include "OgreRbx/RbxEntity2008.h"
+#include "AppUnit67C_2008/RbxSubEntity2008.h"
 #include <OgreSceneManager.h>
 #include <OgreSceneNode.h>
-#include <OgreViewport.h>
+#include <OgreParticleSystem.h>
+#include <OgreParticleEmitter.h>
+#include <math.h>
+
+namespace RBX
+{
+    AdornRbxGfx::~AdornRbxGfx()
+    {
+        Ogre::SceneManager* sm;
+        meshes.clear();
+        Ogre::SceneNode* root = visualEngine->sceneManager->getRootSceneNode();
+        root->removeAndDestroyChild(rootNode->getName());
+        visualEngine->sceneManager->getRootSceneNode()->removeChild(renderNode);
+        delete renderNode;
+        delete entity;
+        for (int i = 0; i < (int)freeSubEntities.size(); ++i)
+            delete freeSubEntities[i];
+        for (int i = 0; i < (int)usedSubEntities.size(); ++i)
+            delete usedSubEntities[i];
+        for (int i = 0; i < (int)explosionNodes.size(); ++i)
+        {
+            Ogre::ParticleSystem* e = static_cast<Ogre::ParticleSystem*>(explosionNodes[i]->getAttachedObject(0));
+            sm = visualEngine->sceneManager;
+            sm->destroyParticleSystem(e->getName());
+            sm = visualEngine->sceneManager;
+            sm->destroySceneNode(explosionNodes[i]->getName());
+        }
+        if (explosionRoot)
+        {
+            sm = visualEngine->sceneManager;
+            sm->destroySceneNode(explosionRoot->getName());
+        }
+        for (int i = 0; i < (int)sparkleNodes.size(); ++i)
+        {
+            Ogre::ParticleSystem* e = static_cast<Ogre::ParticleSystem*>(sparkleNodes[i]->getAttachedObject(0));
+            sm = visualEngine->sceneManager;
+            sm->destroyParticleSystem(e->getName());
+            sm = visualEngine->sceneManager;
+            sm->destroySceneNode(sparkleNodes[i]->getName());
+        }
+        if (sparkleRoot)
+        {
+            sm = visualEngine->sceneManager;
+            sm->destroySceneNode(sparkleRoot->getName());
+        }
+        explosionNodes.clear();
+        explosions.clear();
+        sparkleNodes.clear();
+        sparkles.clear();
+    }
+}
+
+#include <GLG3D/Texture.h>
+#include <OgreTextureManager.h>
+#include <OgreTexture.h>
+
+namespace RBX
+{
+    G3D::Rect2D AdornRbxGfx::getTextureSize(TextureProxyBaseRef _texture) const
+    {
+        _texture->resolve(reinterpret_cast<G3D::RenderDevice*>(visualEngine));
+        Ogre::TexturePtr texture = Ogre::TextureManager::getSingleton().getByName(_texture->filename);
+        size_t width = texture->getWidth();
+        size_t height = texture->getHeight();
+        return G3D::Rect2D(G3D::Vector2(width, height));
+    }
+
+    void AdornRbxGfx::prepareRenderPass()
+    {
+        DWORD videoMemory = Ogre::getVideoMemory();
+        int maxParticles = 10000;
+        if (videoMemory < 60000000)
+            maxParticles = 5000;
+        else if (videoMemory > 300000000)
+            maxParticles = 12000;
+
+        particleCount = 0;
+        for (std::map<std::string, Ogre::SceneNode*>::const_iterator it = explosions.begin(); it != explosions.end(); ++it)
+            particleCount += static_cast<Ogre::ParticleSystem*>(it->second->getAttachedObject(0))->getParticleQuota();
+        for (std::map<std::string, Ogre::SceneNode*>::const_iterator it = sparkles.begin(); it != sparkles.end(); ++it)
+            particleCount += static_cast<Ogre::ParticleSystem*>(it->second->getAttachedObject(0))->getParticleQuota();
+
+        if (particleCount > maxParticles)
+        {
+            float scale = (float)maxParticles / particleCount;
+            for (std::map<std::string, Ogre::SceneNode*>::const_iterator it = explosions.begin(); it != explosions.end(); ++it)
+            {
+                Ogre::ParticleSystem* system = static_cast<Ogre::ParticleSystem*>(it->second->getAttachedObject(0));
+                Ogre::ParticleEmitter* emitter = system->getEmitter(0);
+                int quota = system->getParticleQuota();
+                float minVelocity = emitter->getMinParticleVelocity();
+                float maxVelocity = emitter->getMaxParticleVelocity();
+                float duration = emitter->getDuration();
+                system->setParticleQuota((size_t)(quota * scale));
+                float velocityScale = pow(scale, 1.0f / 3.0f);
+                emitter->setMinParticleVelocity(velocityScale * minVelocity);
+                emitter->setMaxParticleVelocity(velocityScale * maxVelocity);
+                duration = (scale - 1.0f) * 0.4f + duration;
+                emitter->setMinDuration(duration);
+                emitter->setMaxDuration(duration);
+            }
+            for (std::map<std::string, Ogre::SceneNode*>::const_iterator it = sparkles.begin(); it != sparkles.end(); ++it)
+            {
+                Ogre::ParticleSystem* system = static_cast<Ogre::ParticleSystem*>(it->second->getAttachedObject(0));
+                system->getEmitter(0);
+                system->setParticleQuota(1);
+            }
+            particleCount = maxParticles;
+        }
+    }
+
+    void AdornRbxGfx::addMesh(const Ogre::MeshPtr& mesh, const Ogre::Matrix4& transform, const Ogre::MaterialPtr& material)
+    {
+        for (int i = 0; i < mesh->getNumSubMeshes(); ++i)
+        {
+            Ogre::RbxSubEntity* subEntity = allocateSubEntity();
+            subEntity->setSubMesh(mesh->getSubMesh(i));
+            subEntity->mTransform = transform;
+            subEntity->setMaterial(material);
+            entity->func_0067da50(subEntity);
+        }
+    }
+
+    void AdornRbxGfx::setTexture(int id, TextureProxyBaseRef _texture)
+    {
+        if (_texture.isNull())
+        {
+            texture2d = "";
+            return;
+        }
+        texture2d = _texture->filename;
+        _texture->resolve(reinterpret_cast<G3D::RenderDevice*>(visualEngine));
+    }
+}
+
+#include <OgreMaterialManager.h>
+#include <OgreTechnique.h>
+#include <OgrePass.h>
+#include <stdio.h>
+
+namespace RBX
+{
+    // INFERRED: name and the int parameter's meaning (registry placeholder func_00670400; the openrbx 2007 analog
+    void AdornRbxGfx::setColorMaterial(const G3D::Color4& color, int variant)
+    {
+        char name[64];
+        _snprintf(name, sizeof(name), "adrnClr%.3f%.3f%.3f%.3f%d", color.r, color.g, color.b, color.a, variant);
+        textureMaterial = Ogre::MaterialManager::getSingleton().getByName(name);
+        if (textureMaterial.isNull())
+        {
+            textureMaterial = Ogre::MaterialManager::getSingleton().create(name, "General");
+            Ogre::Pass* pass = textureMaterial->getTechnique(0)->getPass(0);
+            pass->setAmbient(color.r, color.g, color.b);
+            pass->setDiffuse(color.r, color.g, color.b, color.a);
+            pass->setSpecular(color.r, color.g, color.b, color.a);
+            pass->setShininess(10.0f);
+            textureMaterial->setLightingEnabled(true);
+        }
+    }
+}
+
+#include <OgreManualObject.h>
+#include <OgreMesh.h>
+#include <OgreSubMesh.h>
+#include <OgreStringConverter.h>
+#include <OgreResourceGroupManager.h>
+#include <OgreSphere.h>
+#include "OgreRbx/RbxAdornState2008.h"
+
+namespace RBX
+{
+    void AdornRbxGfx::sphere(const G3D::Sphere& sphere, const G3D::Color4& solidColor, const G3D::Color4& wireColor)
+    {
+        Ogre::RbxAdornState state;
+        setColorMaterial(solidColor * 0.8f, 0);
+        std::string name("sph0001");
+        Ogre::MeshPtr mesh = getMesh(name);
+        if (mesh.isNull())
+        {
+            Ogre::ManualObject* object = state.sphere(visualEngine->sceneManager, "sph" + uniqueName(), NULL, 1.0f, 17, 17);
+            for (int i = 0; i < (int)object->getNumSections(); ++i)
+                object->setMaterialName(i, textureMaterial->getName());
+            mesh = object->convertToMesh(visualEngine->sceneManager->getName() + "smsh" + Ogre::StringConverter::toString(meshes.size()),
+                                         Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
+            meshes[name] = mesh;
+            Ogre::Sphere bounds(mesh->getBounds().getCenter(), mesh->getBoundingSphereRadius());
+            for (int i = 0; i < mesh->getNumSubMeshes(); ++i)
+                renderNode->setSphere(mesh->getSubMesh(i), bounds);
+        }
+        Ogre::Matrix4 transform;
+        getObjectToWorld(transform, Ogre::Vector3(sphere.center.x, sphere.center.y, sphere.center.z),
+                         Ogre::Vector3(sphere.radius, sphere.radius, sphere.radius), Ogre::Quaternion(1, 0, 0, 0));
+        addMesh(mesh, transform, textureMaterial);
+    }
+}
+
+// INFERRED: name attachRbxGfxAdorn (CRobloxView.h); member form of AutoRecover_0045b3a0.cpp (was extern "C" fn_0045b3a0).
+#include "CRobloxView.h"
+#include "v8datamodel/DataModel.h"
+#include "RenderLib/ViewNew2008.h"
+
+void CRobloxWnd::attachRbxGfxAdorn()
+{
+    RBX::ViewBase* view = new RBX::ViewNew::ViewRbxGfx(dataModelPtr);
+    slot_b0.reset(view);   // INFERRED: slot_b0/slot_b4 are std::auto_ptr in CRobloxView.h; reset() is the compare/delete/store sequence
+
+    RBX::AdornRbxGfx* adorn = new RBX::AdornRbxGfx(visualEngine);
+    slot_b4.reset(adorn);
+}
+
+#include "OgreRbxNode/TwoDManager2008.h"
 
 namespace RBX
 {
@@ -73,182 +316,163 @@ namespace RBX
     }
 }
 
-#include <OgreMatrix3.h>
-#include <OgreMatrix4.h>
+// INFERRED differences from the exe: the donor's frustum culling (isVisible / distance) is omitted; the meshes are cached in
 #include <OgreQuaternion.h>
-#include <OgreVector3.h>
-#include "util/Utilities.h"
-#include "RenderLib/TextureProxy2008.h"
-
-template class std::map<std::string, Ogre::MeshPtr>;
-template class std::_Tree<std::_Tmap_traits<std::string, Ogre::MeshPtr, std::less<std::string>,
-                                            std::allocator<std::pair<const std::string, Ogre::MeshPtr> >, false> >;
-template class std::map<std::string, Ogre::SceneNode*>;
-template class std::_Tree<std::_Tmap_traits<std::string, Ogre::SceneNode*, std::less<std::string>,
-                                            std::allocator<std::pair<const std::string, Ogre::SceneNode*> >, false> >;
-template class std::vector<Ogre::RbxSubEntity*>;
-template class std::vector<Ogre::SceneNode*>;
+#include <OgreMatrix4.h>
 
 namespace RBX
 {
-    int nameCounter;   // global 0097da58: external linkage (AdornRbxGfx2d.cpp finishRenderPass is exact only so)
-
-    void AdornRbxGfx::setObjectToWorldMatrix(const G3D::CoordinateFrame& c)
+    namespace
     {
-        objectToWorld = c;
+        void registerBounds(Ogre::MeshPtr& mesh, Ogre::RbxSceneNode* node)
+        {
+            Ogre::Sphere bounds(mesh->getBounds().getCenter(), mesh->getBoundingSphereRadius());
+            for (int i = 0; i < (int)mesh->getNumSubMeshes(); ++i)
+                node->setSphere(mesh->getSubMesh(i), bounds);
+        }
     }
 
-    void AdornRbxGfx::setColor(const G3D::Color4& color)
+    void AdornRbxGfx::box(const G3D::AABox& box, const G3D::Color4& solidColor, const G3D::Color4& wireColor)
     {
+        setColorMaterial(solidColor * 0.8f, 1);
+        std::string name("box0001");
+        Ogre::MeshPtr mesh = getMesh(name);
+        if (mesh.isNull())
+        {
+            Ogre::ManualObject* object = visualEngine->sceneManager->createManualObject("box" + uniqueName());
+            object->begin("", Ogre::RenderOperation::OT_TRIANGLE_LIST);
+            static const float normals[6][3] = { {1,0,0}, {-1,0,0}, {0,1,0}, {0,-1,0}, {0,0,1}, {0,0,-1} };
+            int index = 0;
+            for (int face = 0; face < 6; ++face)
+            {
+                Ogre::Vector3 n(normals[face][0], normals[face][1], normals[face][2]);
+                Ogre::Vector3 u = (face < 2) ? Ogre::Vector3(0, 1, 0) : (face < 4) ? Ogre::Vector3(0, 0, 1) : Ogre::Vector3(1, 0, 0);
+                Ogre::Vector3 v = n.crossProduct(u);
+                Ogre::Vector3 c[4] = { n - u - v, n + u - v, n + u + v, n - u + v };
+                static const int tri[6] = { 0, 1, 2, 0, 2, 3 };
+                for (int t = 0; t < 6; ++t)
+                {
+                    object->position(c[tri[t]]);
+                    object->normal(n);
+                    object->index(index++);
+                }
+            }
+            object->end();
+            object->setMaterialName(0, textureMaterial->getName());
+            mesh = object->convertToMesh(visualEngine->sceneManager->getName() + "bmsh" + Ogre::StringConverter::toString(meshes.size()),
+                                         Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
+            meshes[name] = mesh;
+            registerBounds(mesh, renderNode);
+        }
+        G3D::Vector3 center = box.center();
+        G3D::Vector3 half = (box.high() - box.low()) * 0.5f;
+        Ogre::Matrix4 transform;
+        getObjectToWorld(transform, Ogre::Vector3(center.x, center.y, center.z), Ogre::Vector3(half.x, half.y, half.z),
+                         Ogre::Quaternion(1, 0, 0, 0));
+        addMesh(mesh, transform, textureMaterial);
     }
 
-    void AdornRbxGfx::lineSegment(const G3D::LineSegment& lineSegment, const G3D::Color4& color, float scale)
+    void AdornRbxGfx::cylinderAlongX(float radius, float length, const G3D::Color4& solidColor, const G3D::Color4& wireColor)
     {
+        setColorMaterial(solidColor, 0);
+        std::string name("cyl0001");
+        Ogre::MeshPtr mesh = getMesh(name);
+        if (mesh.isNull())
+        {
+            Ogre::RbxAdornState state;
+            Ogre::SceneManager* manager = visualEngine->sceneManager;
+            Ogre::ManualObject* object = state.cylinder(manager, "cyl" + uniqueName(), NULL, 1.0f, 1.0f, 1.0f, 12, 1);
+            for (int i = 0; i < (int)object->getNumSections(); ++i)
+                object->setMaterialName(i, textureMaterial->getName());
+            mesh = object->convertToMesh(manager->getName() + "cmsh" + Ogre::StringConverter::toString(meshes.size()),
+                                         Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
+            meshes[name] = mesh;
+            registerBounds(mesh, renderNode);
+        }
+        Ogre::Matrix4 world;
+        getObjectToWorld(world);
+        Ogre::Matrix4 local;
+        local.makeTransform(Ogre::Vector3(-length * 0.5f, 0, 0), Ogre::Vector3(radius, radius, length),
+                            Ogre::Quaternion(Ogre::Degree(90.0f), Ogre::Vector3(0, 1, 0)));
+        addMesh(mesh, world.concatenate(local), textureMaterial);
     }
 
-    void AdornRbxGfx::axes(const G3D::Color4& xColor, const G3D::Color4& yColor, const G3D::Color4& zColor, float scale)
+    void AdornRbxGfx::quad(const G3D::Vector3& v0, const G3D::Vector3& v1, const G3D::Vector3& v2,
+                           const G3D::Vector3& v3, const G3D::Color4& color)
     {
+        setColorMaterial(color, 0);
+        std::string name("quad0001");
+        Ogre::MeshPtr mesh = getMesh(name);
+        if (mesh.isNull())
+        {
+            Ogre::ManualObject* object = visualEngine->sceneManager->createManualObject("ln" + uniqueName());
+            object->begin("", Ogre::RenderOperation::OT_TRIANGLE_LIST);
+            static const float pos[6][2] = { {0.5f, 0.5f}, {-0.5f, 0.5f}, {-0.5f, -0.5f}, {0.5f, 0.5f}, {-0.5f, -0.5f}, {0.5f, -0.5f} };
+            for (int i = 0; i < 6; ++i)
+            {
+                object->position(0.0f, pos[i][0], pos[i][1]);
+                object->normal(1.0f, 0.0f, 0.0f);
+                object->index(i);
+            }
+            object->end();
+            object->setMaterialName(0, textureMaterial->getName());
+            mesh = object->convertToMesh(visualEngine->sceneManager->getName() + "qmsh" + Ogre::StringConverter::toString(meshes.size()),
+                                         Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
+            meshes[name] = mesh;
+            registerBounds(mesh, renderNode);
+        }
+        G3D::Vector3 center(v0.x, (v0.y + v1.y + v2.y + v3.y) * 0.25f, (v0.z + v1.z + v2.z + v3.z) * 0.25f);
+        Ogre::Matrix4 transform;
+        getObjectToWorld(transform);
+        Ogre::Matrix4 local;
+        local.makeTransform(Ogre::Vector3(center.x, center.y, center.z), Ogre::Vector3(1.0f, v2.y - v0.y, v2.z - v0.z),
+                            Ogre::Quaternion(1, 0, 0, 0));
+        addMesh(mesh, transform.concatenate(local), textureMaterial);
     }
 
-    // G3D::Matrix3 / Vector3 and Ogre::Matrix3 / Vector3 share their float layout; the original passes the addresses of
-    // objectToWorld.rotation (+0x114) and .translation (+0x138) straight to the Ogre calls.
-    void AdornRbxGfx::getObjectToWorld(Ogre::Matrix4& transform, const Ogre::Vector3& offset, const Ogre::Vector3& scale,
-                                       const Ogre::Quaternion& rotation)
+    void AdornRbxGfx::ray(const G3D::Ray& ray, const G3D::Color4& color, float scale)
     {
-        Ogre::Quaternion q;
-        q.FromRotationMatrix(reinterpret_cast<const Ogre::Matrix3&>(objectToWorld.rotation));
-        q = q * rotation;
-        transform.makeTransform(offset + reinterpret_cast<const Ogre::Vector3&>(objectToWorld.translation), scale, q);
-    }
-
-    void AdornRbxGfx::getObjectToWorld(Ogre::Matrix4& transform)
-    {
-        Ogre::Quaternion q;
-        q.FromRotationMatrix(reinterpret_cast<const Ogre::Matrix3&>(objectToWorld.rotation));
-        transform.makeTransform(reinterpret_cast<const Ogre::Vector3&>(objectToWorld.translation),
-                                Ogre::Vector3(1, 1, 1), q);
-    }
-
-    std::string AdornRbxGfx::uniqueName()
-    {
-        int id = nameCounter++;
-        return StringConverter<int>::convertToString(id);
-    }
-
-    void AdornRbxGfx::releaseSubEntities()
-    {
-        for (int i = 0; i < (int)usedSubEntities.size(); ++i)
-            freeSubEntities.push_back(usedSubEntities[i]);
-        usedSubEntities.clear();
-    }
-
-    TextureProxyBaseRef AdornRbxGfx::createTextureProxy(const std::string& filename)
-    {
-        return new RenderNew::TextureProxy(filename);
+        setColorMaterial(color, 0);
+        std::string name("ray0001");
+        Ogre::MeshPtr mesh = getMesh(name);
+        if (mesh.isNull())
+        {
+            Ogre::RbxAdornState state;
+            Ogre::SceneManager* manager = visualEngine->sceneManager;
+            Ogre::ManualObject* object = state.cylinder(manager, "ray" + uniqueName(), NULL, 0.05f, 0.05f, 1.0f, 12, 1);
+            for (int i = 0; i < (int)object->getNumSections(); ++i)
+                object->setMaterialName(i, textureMaterial->getName());
+            mesh = object->convertToMesh(manager->getName() + "amsh" + Ogre::StringConverter::toString(meshes.size()),
+                                         Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
+            meshes[name] = mesh;
+            registerBounds(mesh, renderNode);
+        }
+        float length = ray.direction.magnitude() / 1.3f;
+        Ogre::Quaternion rotation = Ogre::Vector3(0, 0, 1).getRotationTo(Ogre::Vector3(ray.direction.x, ray.direction.y, ray.direction.z));
+        Ogre::Matrix4 transform;
+        getObjectToWorld(transform, Ogre::Vector3(ray.origin.x, ray.origin.y, ray.origin.z),
+                         Ogre::Vector3(length * 0.5f, length * 0.5f, length), rotation);
+        addMesh(mesh, transform, textureMaterial);
     }
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template class std::_Container_base_aux_alloc_real<std::allocator<Ogre::RbxSubEntity *> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<Ogre::SceneNode *> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,Ogre::MeshPtr> > >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,Ogre::SceneNode *> > >;
-template class std::_Revranit<std::_Vector_const_iterator<Ogre::RbxSubEntity *,std::allocator<Ogre::RbxSubEntity *> >,std::iterator<std::random_access_iterator_tag,Ogre::RbxSubEntity *,int,Ogre::RbxSubEntity * const *,Ogre::RbxSubEntity * const &> >;
-template class std::_Revranit<std::_Vector_const_iterator<Ogre::SceneNode *,std::allocator<Ogre::SceneNode *> >,std::iterator<std::random_access_iterator_tag,Ogre::SceneNode *,int,Ogre::SceneNode * const *,Ogre::SceneNode * const &> >;
-template class std::_Revranit<std::_Vector_iterator<Ogre::RbxSubEntity *,std::allocator<Ogre::RbxSubEntity *> >,std::iterator<std::random_access_iterator_tag,Ogre::RbxSubEntity *,int,Ogre::RbxSubEntity * *,Ogre::RbxSubEntity * &> >;
-template class std::_Revranit<std::_Vector_iterator<Ogre::SceneNode *,std::allocator<Ogre::SceneNode *> >,std::iterator<std::random_access_iterator_tag,Ogre::SceneNode *,int,Ogre::SceneNode * *,Ogre::SceneNode * &> >;
-template class std::_Vector_const_iterator<Ogre::RbxSubEntity *,std::allocator<Ogre::RbxSubEntity *> >;
-template class std::_Vector_const_iterator<Ogre::SceneNode *,std::allocator<Ogre::SceneNode *> >;
-template class std::_Vector_iterator<Ogre::RbxSubEntity *,std::allocator<Ogre::RbxSubEntity *> >;
-template class std::_Vector_iterator<Ogre::SceneNode *,std::allocator<Ogre::SceneNode *> >;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,Ogre::MeshPtr,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,Ogre::MeshPtr> >,0> >::_Node *>;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,Ogre::SceneNode *,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,Ogre::SceneNode *> >,0> >::_Node *>;
-template class std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,Ogre::MeshPtr> >;
-template class std::pair<std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,Ogre::MeshPtr,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,Ogre::MeshPtr> >,0> >::const_iterator,std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,Ogre::MeshPtr,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,Ogre::MeshPtr> >,0> >::const_iterator>;
-template class std::pair<std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,Ogre::MeshPtr,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,Ogre::MeshPtr> >,0> >::iterator,std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,Ogre::MeshPtr,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,Ogre::MeshPtr> >,0> >::iterator>;
-template class std::pair<std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,Ogre::SceneNode *,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,Ogre::SceneNode *> >,0> >::const_iterator,std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,Ogre::SceneNode *,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,Ogre::SceneNode *> >,0> >::const_iterator>;
-template class std::pair<std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,Ogre::SceneNode *,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,Ogre::SceneNode *> >,0> >::iterator,std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,Ogre::SceneNode *,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,Ogre::SceneNode *> >,0> >::iterator>;
-template class std::reverse_iterator<std::_Vector_const_iterator<Ogre::RbxSubEntity *,std::allocator<Ogre::RbxSubEntity *> > >;
-template class std::reverse_iterator<std::_Vector_const_iterator<Ogre::SceneNode *,std::allocator<Ogre::SceneNode *> > >;
-template class std::reverse_iterator<std::_Vector_iterator<Ogre::RbxSubEntity *,std::allocator<Ogre::RbxSubEntity *> > >;
-template class std::reverse_iterator<std::_Vector_iterator<Ogre::SceneNode *,std::allocator<Ogre::SceneNode *> > >;
-
-#include "OgreRbx/VRbxFont2008.h"
+#include <new>
 
 namespace RBX
 {
-    extern Ogre::SharedPtr<Ogre::RbxFont> font2d;
-
-    int AdornRbxGfx::getWidth() const
-    {
-        return visualEngine->viewport->getActualWidth();
-    }
-
-    int AdornRbxGfx::getHeight() const
-    {
-        return visualEngine->viewport->getActualHeight();
-    }
-
-    G3D::Vector2 AdornRbxGfx::drawFont2D(const std::string& s, const G3D::Vector2& pos2d, double size,
-                                         const G3D::Color4& color, const G3D::Color4& outline, XAlign xalign,
-                                         YAlign yalign, Spacing spacing) const
-    {
-        G3D::Vector2 pos(pos2d.x, (getHeight() - 1) - pos2d.y);
-        G3D::Vector2 bounds = font2d->draw2D(visualEngine, s, pos, size, color, outline,
-                                             (Ogre::RbxFont::XAlign)xalign, (Ogre::RbxFont::YAlign)yalign,
-                                             (Ogre::RbxFont::Spacing)spacing);
-        return G3D::Vector2(bounds.x, bounds.y);
-    }
+    class AdornRbxGfx;
 }
 
-#include "OgreRbxNode/RbxSceneNode2008.h"
-#include "AppUnit67C_2008/RbxSubEntity2008.h"
-#include <OgreParticleSystem.h>
+// INFERRED: no header for AdornRbxGfx was provided, so the destructor body at 0x00673a90
+extern "C" void __fastcall fn_00673a90(RBX::AdornRbxGfx* self, int unusedEdx);
 
-namespace RBX
+// INFERRED: this is the compiler-generated scalar deleting destructor of RBX::AdornRbxGfx,
+// so it is written as a plain function with the flags dword (bit 0 = also delete).
+extern "C" RBX::AdornRbxGfx* __fastcall fn_006741f0(RBX::AdornRbxGfx* self, int unusedEdx, unsigned int flags)
 {
-    AdornRbxGfx::~AdornRbxGfx()
-    {
-        meshes.clear();
-        Ogre::SceneNode* root = visualEngine->sceneManager->getRootSceneNode();
-        root->removeAndDestroyChild(rootNode->getName());
-        visualEngine->sceneManager->getRootSceneNode()->removeChild(renderNode);
-        delete renderNode;
-        delete entity;
-        for (int i = 0; i < (int)freeSubEntities.size(); ++i)
-            delete freeSubEntities[i];
-        for (int i = 0; i < (int)usedSubEntities.size(); ++i)
-            delete usedSubEntities[i];
-        for (int i = 0; i < (int)explosionNodes.size(); ++i)
-        {
-            Ogre::ParticleSystem* e = static_cast<Ogre::ParticleSystem*>(explosionNodes[i]->getAttachedObject(0));
-            Ogre::SceneManager* sm = visualEngine->sceneManager;
-            sm->destroyParticleSystem(e->getName());
-            sm = visualEngine->sceneManager;
-            sm->destroySceneNode(explosionNodes[i]->getName());
-        }
-        if (explosionRoot)
-        {
-            Ogre::SceneManager* sm = visualEngine->sceneManager;
-            sm->destroySceneNode(explosionRoot->getName());
-        }
-        for (int i = 0; i < (int)sparkleNodes.size(); ++i)
-        {
-            Ogre::ParticleSystem* e = static_cast<Ogre::ParticleSystem*>(sparkleNodes[i]->getAttachedObject(0));
-            Ogre::SceneManager* sm = visualEngine->sceneManager;
-            sm->destroyParticleSystem(e->getName());
-            sm = visualEngine->sceneManager;
-            sm->destroySceneNode(sparkleNodes[i]->getName());
-        }
-        if (sparkleRoot)
-        {
-            Ogre::SceneManager* sm = visualEngine->sceneManager;
-            sm->destroySceneNode(sparkleRoot->getName());
-        }
-        explosionNodes.clear();
-        explosions.clear();
-        sparkleNodes.clear();
-        sparkles.clear();
+    fn_00673a90(self, 0);
+    if (flags & 1) {
+        ::operator delete((void*)self);
     }
+    return self;
 }

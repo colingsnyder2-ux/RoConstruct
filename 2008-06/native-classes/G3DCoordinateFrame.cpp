@@ -26,7 +26,8 @@
 
 namespace G3D {
 
-const float CoordinateFrame::zLookDirection = -1;
+// zLookDirection definition moved to V2_pan_005df0c0.cpp (lookVector 005187f0 exactness needs the
+// definition visible in the TU whose COMDAT copy wins; that copy now lives in V2_pan)
 
 Ray CoordinateFrame::lookRay() const {
     return Ray::fromOriginAndDirection(translation, lookVector());

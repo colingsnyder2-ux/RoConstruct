@@ -1,9 +1,28 @@
+// =============================================================================
+// ICharacterSubject.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/ICharacterSubject.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
 #include "v8datamodel/ICharacterSubject.h"
 #include "v8datamodel/Camera.h"
 #include "v8datamodel/UserController.h"
 #include "v8datamodel/Workspace.h"
 #include "v8world/ContactManager.h"
 #include "v8world/Primitive.h"
+#include "v8datamodel/Filters2008.h"   // FilterCharacterOcclusion 00660210 (testOcclusion)
 
 namespace RBX
 {
@@ -59,11 +78,10 @@ namespace RBX
 		return true;
 	}
 
-	//98.58% match
-	bool ICharacterSubject::testOcclusion(const G3D::CoordinateFrame& cameraFocus, const G3D::CoordinateFrame& cameraGoal, float& distance)
+bool ICharacterSubject::testOcclusion(const G3D::CoordinateFrame& cameraFocus, const G3D::CoordinateFrame& cameraGoal, float& distance)
 	{
 		ContactManager* contactManager = getContactManager();
-		if (contactManager)
+		if (!contactManager) return false;
 		{
 			std::vector<const Primitive*> ignorePrims;
 			getIgnorePrims(ignorePrims);
@@ -75,13 +93,14 @@ namespace RBX
 			float originalDistance = (cameraGoal.translation - cameraFocus.translation).magnitude();
 			distance = originalDistance;
 
+			FilterCharacterOcclusion filter(0);
 			for (int x = -2; x <= 2; x += 2)
 			{
-				G3D::Vector3 r = manLookCamera.translation + pointOnMan * (float)x;
+				G3D::Vector3 r = manLookCamera.translation + (float)x * pointOnMan;
 				G3D::Ray manToCamera = G3D::Ray::fromOriginAndDirection(r, cameraGoal.translation - r);
 
 				G3D::Vector3 hitPoint;
-				if (contactManager->getHit(manToCamera, &ignorePrims, NULL, hitPoint))
+				if (contactManager->getHit(manToCamera, &ignorePrims, &filter, hitPoint))
 				{
 					hits++;
 					float thisDistance = (hitPoint - r).magnitude();
@@ -102,8 +121,6 @@ namespace RBX
 				return false;
 			}
 		}
-
-		return false;
 	}
 
 	void ICharacterSubject::onHeartBeat(G3D::CoordinateFrame& cameraGoal, G3D::CoordinateFrame& cameraFocus)

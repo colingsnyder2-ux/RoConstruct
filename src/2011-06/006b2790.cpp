@@ -1,10 +1,11 @@
-// from server: 84% by atomic.potato
+// from server: 100% by lenkuti
+
 struct GuiButton
 {
-    void SetFlag(unsigned char value);
+    void SetFlag(int, unsigned char value);
 };
 
-void GuiButton::SetFlag(unsigned char value)
+void GuiButton::SetFlag(int, unsigned char value)
 {
     *(unsigned char*)((char*)this + 0x180) = value;
 }

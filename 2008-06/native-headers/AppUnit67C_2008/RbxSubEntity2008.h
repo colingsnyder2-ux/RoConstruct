@@ -58,6 +58,7 @@ namespace RBX
 	{
 		class RenderScene;   // RenderLib/RenderSceneNew2008.h
 	}
+	class AdornRbxGfx;       // RbxGraphics/AdornRbxGfx2008.h
 }
 
 namespace Ogre
@@ -70,6 +71,8 @@ namespace Ogre
 		// RenderScene::render 007ab0a0 writes mCastShadows (+0x13c, 007ac5b1 / 007ac61c / 007ac630), mShadowSubMesh
 		// (+0x140 = Mesh +0x80, 007ac600) and mTransform (+0xf0, rep movsd of a Matrix4 at 007aca5f).
 		friend class RBX::RenderNew::RenderScene;
+		// INFERRED: AdornRbxGfx::addMesh 00671f00 copies a Matrix4 into mTransform (+0xf0, rep movsd at 00671f54).
+		friend class RBX::AdornRbxGfx;
 
 	public:
 		class RbxSubEntityShadowRenderable : public ShadowRenderable
@@ -127,6 +130,9 @@ namespace Ogre
 
 		void setMaterial(const MaterialPtr& material);                       // 006850a0
 		void setSubMesh(int lod, SubMesh* subMesh);                          // 006850b0
+		// INFERRED: AdornRbxGfx::addMesh 00671f00 calls a 10-byte out-of-line setter 004208f0 (identical-code-folded,
+		// `mov [ecx+0x54], arg; ret 4`) with Mesh::getSubMesh(i): SubEntity::mSubMesh (+0x54, lod 0) on this class.
+		void setSubMesh(SubMesh* subMesh);                                   // 004208f0
 		SubMesh* getSubMesh(int lod);                                        // 006850d0
 		void setLod(int lod);                                                // 006850f0
 		SubMesh* getCoarsestSubMesh(void);                                   // 00685140

@@ -3,7 +3,7 @@
 #include <string>
 
 // INFERRED: no Ogre headers are guaranteed on the include path, so this is a minimal local
-// layout. The map sits at +0x4268 and MovableObjectCollection is 0x20 bytes (the new(0x20) in
+// layout. The map sits at +0x4268 and MovableObjectCollection is exactly its map, 0x20 bytes (the new(0x20) in
 // the disassembly). Vendor body is Ogre 1.4.9 SceneManager::getMovableObjectCollection.
 namespace Ogre {
 
@@ -15,8 +15,7 @@ public:
 	struct MovableObjectCollection
 	{
 		std::map<std::string, MovableObject*> map;
-		// INFERRED: remaining bytes are the auto-mutex, not touched here.
-		char mutexPad[0x18];
+		// INFERRED: no mutex member; the 2008 build has OGRE_THREAD_SUPPORT off (new(0x20) == sizeof(map)).
 	};
 
 	typedef std::map<std::string, MovableObjectCollection*> MovableObjectCollectionMap;

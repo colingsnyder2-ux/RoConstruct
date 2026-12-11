@@ -1,15 +1,15 @@
-// from server: 75% by atomic.potato
-struct S
+// from server: 100% by Xemicl
+// roc-cl: 21022
+// roc-flags: /O1 /Ob2 /Oy /GS- /EHsc /MD
+struct Cmp { bool eq(const void *); };
+struct Slot { char pad[0xc]; Cmp *c; };
+const void *tid();
+char *f(Slot *p)
 {
-    int value;
-};
-
-extern "C" S* __cdecl GetValue();
-extern "C" int __cdecl CheckValue(S*, S*);
-
-S* __cdecl FlagStandService(void* self, S* value)
-{
-    if (value && CheckValue(*(S**)((char*)value + 12), GetValue()))
-        return (S*)((char*)value - 28);
+    if (p) {
+        Cmp *c = p->c;
+        if (c->eq(tid()))
+            return (char *)p - 0x1c;
+    }
     return 0;
 }

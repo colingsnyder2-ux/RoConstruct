@@ -1,20 +1,10 @@
-// from server: 66% by atomic.potato
-extern "C" void* __cdecl sub_0098211a(unsigned int size);
-
-struct S_func_004f4e50 {
-    void f(int a, int b, int c, float d);
-};
-
-struct S_func_004f6480 {
-    void* __cdecl f(int a, int b, int c, float d);
-};
-
-void* S_func_004f6480::f(int a, int b, int c, float d)
-{
-    S_func_004f4e50* p = (S_func_004f4e50*)sub_0098211a(0x20);
-    if (p == 0) {
-        return 0;
-    }
-    p->f(a, b, c, d);
-    return p;
+// from server: 100% by Xemicl
+// roc-cl: 21022
+// roc-flags: /O2 /GS- /EHsc /MD
+void* operator new(unsigned int size);
+struct C { C* init(int a, int b, int c, int d, float e); char pad[0x20]; };
+void* f(int a, int b, int c, int d, float e) {
+    C* p = (C*)operator new(0x20);
+    if (p) return p->init(a, b, c, d, e);
+    return 0;
 }

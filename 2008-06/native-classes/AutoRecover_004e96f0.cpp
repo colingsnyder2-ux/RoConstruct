@@ -3,7 +3,7 @@
 // Unverified: not compiled or diffed against the target.
 extern "C" int __fastcall fn_004e7880(void* self, int unusedEdx, int a1);
 extern "C" int __fastcall fn_004e8ac0(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
+extern "C" int __fastcall fn_004d7e30(void* self);
 extern "C" void* __cdecl fn_00508530(unsigned size); // G3D::System::malloc
 extern "C" void __fastcall fn_004e5e10(void* self, int unusedEdx, int n); // Table::resize
 
@@ -55,7 +55,7 @@ void MeshTable::set(const unsigned* key, const ArrInt* value)
             found = false;
         if (h == n->hash && n->key == h) {
             if (&n->value != value) {
-                fn_004d7e30(&n->value, 0);
+                fn_004d7e30(&n->value);
                 fn_004e7880(&n->value, 0, (int)value);
             }
             return;

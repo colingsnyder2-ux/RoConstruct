@@ -41,35 +41,6 @@ namespace RBX
 		return false;
 	}
 
-	// 0060d770
-	Contact* ContactManager::createContact(Primitive* p0, Primitive* p1)
-	{
-		Geometry::GeometryType type0 = p0->getGeometry()->getGeometryType();
-		Geometry::GeometryType type1 = p1->getGeometry()->getGeometryType();
-
-		if (type0 > type1)
-			std::swap(p0, p1);
-
-		type0 = p0->getGeometry()->getGeometryType();
-		type1 = p1->getGeometry()->getGeometryType();
-
-		switch (type0)
-		{
-		case Geometry::GEOMETRY_BALL:
-			switch (type1)
-			{
-			case Geometry::GEOMETRY_BALL:
-				return new BallBallContact(p0, p1);
-			case Geometry::GEOMETRY_BLOCK:
-				return new BallBlockContact(p0, p1);
-			}
-		case Geometry::GEOMETRY_BLOCK:
-			return new BlockBlockContact(p0, p1);
-		default:
-			return NULL;
-		}
-	}
-
 	// 0060d6e0. PARKED near miss (141 bytes against 139): the target keeps `stopped` in the dead stack slot of the
 	// `inside` argument ([esp+0x20], after `inside` is loaded into ebx), this build adds a push ecx slot ([esp+0xf]);
 	// every call, constant and branch agrees. Rejected: declaring `stopped` before world->update() (same 141 bytes);
@@ -80,16 +51,19 @@ namespace RBX
 	{
 		world->update();
 
-		bool stopped;
-		Primitive* fastHit = getFastHit(worldRay, ignorePrim, filter, hitPoint, inside, stopped);
-
-		if (stopped)
-			fastHit = NULL;
-
-		if (!fastHit)
+		Primitive* fastHit;
 		{
-			hitPoint = G3D::Vector3::zero();
-			inside = false;
+			bool stopped;
+			fastHit = getFastHit(worldRay, ignorePrim, filter, hitPoint, inside, stopped);
+
+			if (stopped)
+				fastHit = NULL;
+
+			if (!fastHit)
+			{
+				hitPoint = G3D::Vector3::zero();
+				inside = false;
+			}
 		}
 		return fastHit;
 	}

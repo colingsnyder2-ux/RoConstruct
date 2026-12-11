@@ -1,7 +1,7 @@
 // 2008-06 native RBX::LocalBackpack / RBX::LocalBackpackItem (inactive): the original LocalBackpack unit
 // 005fb710..005fd330. Evidence in native-headers/LocalBackpack2008/LocalBackpack2008.h; verified by
 // tests/record_native_local_backpack.py.
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /DNATIVE_LOCAL_BACKPACK_PENDING
 #include "LocalBackpack2008/LocalBackpack2008.h"
 #include "v8datamodel/Backpack.h"
 #include "Network/Players.h"

@@ -16,7 +16,7 @@ extern "C" int* __fastcall fn_0054cec0(void* self, int unusedEdx);   // _Rmost
 extern "C" int* __fastcall fn_005508e0(void* self, int unusedEdx);   // _Lmost
 extern "C" int __fastcall fn_00550900(void* self, int unusedEdx, int node); // _Lrotate
 extern "C" int __fastcall fn_00544070(void* self, int unusedEdx, int node); // _Rrotate
-extern "C" int __fastcall fn_00543650(Unknown543650* self, int unusedEdx);
+extern "C" int __fastcall fn_00543650(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6);
 extern "C" void* __fastcall fn_0054e320(void* self, int unusedEdx, int node, void* tree); // iterator ctor
 
 struct TreeHdr {

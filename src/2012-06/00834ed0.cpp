@@ -1,39 +1,30 @@
-// from server: 65% by atomic.potato
-extern "C" int __cdecl sub_6c1210();
-extern "C" int __cdecl sub_4492f0(int, int);
-extern "C" int __cdecl sub_791490(void*, int, int);
-extern "C" int __cdecl sub_972290(int, int);
-
-extern unsigned char byte_E580B3;
-extern int dword_E5809C;
-
-struct LuaArguments {
-    void* field0;
-    int field4;
-    void* method(int);
-};
-
-void* LuaArguments::method(int arg) {
-    int local = 0;
-    if (byte_E580B3 != 0) {
-        int v = sub_6c1210();
-        void* p = *(void**)this;
-        int r = sub_4492f0(*(int*)((char*)p + 0x20), v);
-        if ((unsigned char)r == 0) {
-            int fn = dword_E5809C;
-            if (fn != 0) {
-                int r2 = ((int (__cdecl*)(int, int, int))fn)(0xb753e0, 0xb43f40, 0xff);
-                if ((unsigned char)r2 != 0) {
-                    goto done;
-                }
-            }
-            unsigned char c = byte_E580B3;
-            sub_972290(c, 0xb75368);
-        }
-    }
-done:
-    int edx = this->field4;
-    void* ecx = this->field0;
-    sub_791490(ecx, arg, edx);
-    return (void*)arg;
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+namespace RBX {
+    extern bool assertsEnabled;
+    extern bool assertsFatal;
+    extern bool (*assertHook)(const char* expr, const char* file, int line);
+    void assertionFailed(bool fatal, const char* message);
 }
+#define RBXASSERT_F(expr, F, L, LS) \
+    if (RBX::assertsEnabled && !(expr)) { \
+        if (!RBX::assertHook || !RBX::assertHook(#expr, F, L)) \
+            RBX::assertionFailed(RBX::assertsFatal, #expr " file: " F " line: " LS); \
+    }
+struct Reg { bool isValue(int); };
+struct P { char pad[0x20]; Reg* reg; void add(int, int); };
+int typeId();
+struct LuaArguments {
+    P* p; int q;
+    template<class V> bool isValueType() { return p->reg->isValue(typeId()); }
+    template<class V> int push(int arg);
+};
+template<class V> int LuaArguments::push(int arg)
+{ volatile int z = 0;
+    RBXASSERT_F(isValueType<V>(), "C:\\TeamCity\\buildAgent\\work\\8348b47e373515f7\\Client\\App\\include\\reflection/property.h", 255, "255");
+    p->add(arg, q);
+    return arg;
+}
+struct W {};
+template int LuaArguments::push<W>(int);

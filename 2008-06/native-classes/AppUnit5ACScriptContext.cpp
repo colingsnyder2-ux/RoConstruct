@@ -83,13 +83,13 @@ template struct boost::detail::function::functor_manager<ScriptContextSharedBind
 #include "security/SecurityContext.h"
 namespace RBX
 {
-	void ScriptContext::onHook(lua_State* L, lua_Debug* ar)
-	{
-		if (*static_cast<volatile int*>(&exeState))
-		{
-			if (Security::Context::current().identity == Security::GameScript)
-				throw std::runtime_error("Game script timout");
-		}
-	}
+	// dedup: RBX::ScriptContext::onHook defined in client_app_util_UtilMiscG.cpp.obj
+
+
+
+
+
+
+
 }
 #endif

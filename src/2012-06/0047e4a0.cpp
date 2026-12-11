@@ -1,25 +1,9 @@
-// from server: 61% by atomic.potato
-struct S
-{
-    void f();
-    void *v0;
-    char pad[80];
-    void *v58;
-};
-
-void S::f()
-{
-    *(int *)this = 0x00b5c658;
-    *(int *)((char *)this + 0x54) = 0x00b5c650;
-    *(int *)((char *)this + 0x54) = 0x00b43e60;
-
-    void *p = *(void **)((char *)this + 0x58);
-    if (p)
-    {
-        void **vtable = *(void ***)p;
-        typedef void (__thiscall *Fn)(void *);
-        ((Fn)vtable[4])(p);
-    }
-
-    ((void (__thiscall *)(S *))0x0047dbb0)(this);
-}
+// from server: 69% by Xemicl
+// roc-cl: 21022
+// roc-flags: /O2 /GS- /EHsc /MD
+extern char v0[]; extern char v1[]; extern char v2[];
+struct I { virtual void a(); virtual void b(); virtual void c(); virtual void d(); virtual void rel(); };
+struct Base { void dtor(); };
+struct W { I* p; ~W() { if (p) p->rel(); } };
+struct S : Base { const void* vp; char pad[0x50]; volatile const void* vp2; I* p; void f(); };
+void S::f() { vp = v0; vp2 = v1; vp2 = v2; I* q = p; if (q) q->rel(); dtor(); }

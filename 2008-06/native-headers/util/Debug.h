@@ -21,7 +21,8 @@ namespace RBX
 
 	public:
 		static void forceBadTypeId();
-		static void doCrash();
+		// INFERRED: RBXCRASH is inlined at every use in the 2008 exe (004282ea, 0042881f, 005aa635); no standalone function exists.
+		static __forceinline void doCrash() { int* badPtr1 = (int*)0; int* badPtr2 = (int*)4; *badPtr1 = *badPtr2; }
 		static void dump(void*, std::ostream& stream);
 	};
 }

@@ -1,35 +1,17 @@
-// =============================================================================
-// MainFrm.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (organized layout, one file per original source path)
-//   Path    : rebuild/2008-06/layout/client/win/MainFrm.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. Where this file
-// is a compiled unit, its object is checked identical to the live recovery source
-// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
 #include "CMainFrame.h"
 
 extern bool nativeLockA, nativeLockB, nativeLockC;
 
+// 0042e500
 BOOL CMainFrame::PreCreateWindow(CREATESTRUCT& create)
 {
     if (!CMDIFrameWnd::PreCreateWindow(create)) return FALSE;
     AfxGetModuleState();
-    create.lpszClass = AfxRegisterWndClass(
-        0,
-        0,
-        0,
-        ::LoadIcon(AfxFindResourceHandle(MAKEINTRESOURCE(0x80), RT_GROUP_ICON), MAKEINTRESOURCE(0x80)));
+    create.lpszClass = AfxRegisterWndClass(0, 0, 0, ::LoadIcon(AfxFindResourceHandle(MAKEINTRESOURCE(0x80), RT_GROUP_ICON), MAKEINTRESOURCE(0x80)));
     return TRUE;
 }
 
+// 00430ae0
 void CMainFrame::OnSetPreviewMode(BOOL preview, CPrintPreviewState* state)
 {
     GetCommandBars()->OnSetPreviewMode(preview);
@@ -39,6 +21,7 @@ void CMainFrame::OnSetPreviewMode(BOOL preview, CPrintPreviewState* state)
     CMDIFrameWnd::OnSetPreviewMode(preview, state);
 }
 
+// 00430bd0
 void CMainFrame::handle_430bd0()
 {
     if (!nativeLockC) {
@@ -108,6 +91,7 @@ BOOL CWrapperView::OnWndMsg(UINT message, WPARAM wParam, LPARAM lParam, LRESULT*
     return handled;
 }
 
+// XTPWM_DOCKINGPANE_NOTIFY (0x2aad, 004314e0): create pane contents the first time they are shown.
 LRESULT CMainFrame::handle_4314e0(WPARAM wParam, LPARAM lParam)
 {
     if (wParam == XTP_DPN_SHOWWINDOW) {
@@ -160,6 +144,7 @@ LRESULT CMainFrame::handle_4314e0(WPARAM wParam, LPARAM lParam)
     return FALSE;
 }
 
+// WM_XTP_CREATECOMMANDBAR (0x2861, 0042fcf0): the "Camera Positioning" popup becomes a tear-off bar.
 int CMainFrame::handle_42fcf0(void* p)
 {
     LPCREATEBARSTRUCT lpCreatePopup = (LPCREATEBARSTRUCT)p;
@@ -172,6 +157,7 @@ int CMainFrame::handle_42fcf0(void* p)
     return FALSE;
 }
 
+// WM_XTP_CREATECONTROL (0x285e, 0042fe00): Roblox's custom toolbar controls.
 int CMainFrame::handle_42fe00(void* p)
 {
     LPCREATECONTROLSTRUCT lpCreateControl = (LPCREATECONTROLSTRUCT)p;
@@ -223,6 +209,7 @@ int CMainFrame::handle_42fe00(void* p)
     return FALSE;
 }
 
+// XTP customization command (ON_COMMAND 0x88b9, 0042fbf0): the toolkit's stock customize sheet.
 void CMainFrame::handle_42fbf0()
 {
     CXTPCommandBars* commandBars = GetCommandBars();
@@ -239,6 +226,7 @@ void CMainFrame::handle_42fbf0()
     }
 }
 
+// (OnClose 00431f10 needs CString::operator PCXSTR out of line; hideEditorChrome 004309f0, showEditorChrome 00430f50)
 #include "util/standardout.h"
 #include "util/boost.hpp"
 #include <G3D/Vector2int16.h>
@@ -314,10 +302,7 @@ void CMainFrame::restoreFullscreen()
     if (::GetMonitorInfoA(monitor, &info)) {
         ShowWindow(0);
         LONG result = ::ChangeDisplaySettingsExA(info.szDevice, NULL, NULL, 0, NULL);
-        if (result) RBX::StandardOut::singleton()->print(
-            RBX::MESSAGE_ERROR,
-            "CMainFrame::RestoreResolution ChangeDisplaySettings == %d",
-            result);
+        if (result) RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, "CMainFrame::RestoreResolution ChangeDisplaySettings == %d", result);
     }
     ModifyStyle(0, WS_CAPTION | WS_THICKFRAME, 0);
 }
@@ -381,6 +366,8 @@ void CMainFrame::hideEditorChrome()
     }
 }
 
+
+
 void CMainFrame::exchangeLayout(CXTPPropExchange* px, int mode)
 {
     CXTPCommandBars* bars = GetCommandBars();
@@ -428,9 +415,7 @@ void CMainFrame::OnClose()
 void CMainFrame::updateMonitor()
 {
     monitor = ::MonitorFromWindow(m_hWnd, MONITOR_DEFAULTTONEAREST);
-    if (!monitor) RBX::StandardOut::singleton()->print(
-        RBX::MESSAGE_WARNING,
-        "CMainFrameFrameWnd::getMonitorInfo MonitorFromWindow returned NULL");
+    if (!monitor) RBX::StandardOut::singleton()->print(RBX::MESSAGE_WARNING, "CMainFrameFrameWnd::getMonitorInfo MonitorFromWindow returned NULL");
 }
 
 #include "v8datamodel/BrickColor.h"
@@ -464,6 +449,7 @@ void CMainFrame::handle_4300d0(CCmdUI* ui)
     ui->Enable(TRUE);
 }
 
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class CArray<CXTPControl *,CXTPControl *>;
 
 #include "LoginRenewer.h"
@@ -503,4 +489,117 @@ int CMainFrame::OnCreate(LPCREATESTRUCT create)
     ::PostMessageA(m_hWnd, WM_COMMAND, 0x8101, 0);
     keepAlive.reset(new LoginRenewer());
     return 0;
+}
+
+#include "v8datamodel/DataModel.h"
+#include "v8datamodel/Selection.h"
+
+void CDataModelPropGrid::update(boost::shared_ptr<RBX::DataModel> model,
+                              boost::shared_ptr<RBX::DataModel>)
+{
+    if (dataModel) {
+        RBX::DataModel::Lock lock(dataModel);
+        setSelection(NULL);
+    }
+    dataModel = model.get();
+    if (dataModel) {
+        RBX::DataModel::Lock lock(dataModel);
+        setSelection(RBX::ServiceProvider::create<RBX::Selection>(dataModel));
+    }
+}
+
+CMainFrame::~CMainFrame()
+{
+    if (resource) {
+        reinterpret_cast<CCmdTarget*>(resource)->InternalRelease();
+        resource = NULL;
+    }
+    RBX::FillTool::color.removeListener(this);
+}
+
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
+template class CXTPCommandBarsSiteBase<CMDIFrameWnd>;
+template class CXTPFrameWndBase<CMDIFrameWnd>;
+template class RBX::Listener<RBX::FillToolColor,RBX::BrickColor>;
+template class RBX::Notifier<RBX::FillToolColor,RBX::BrickColor>;
+template class boost::scoped_ptr<CDataModelPropGrid>;
+template class boost::scoped_ptr<CSelectionCaption>;
+template class boost::scoped_ptr<CXTSplitterWnd>;
+template class std::_Vector_const_iterator<RBX::Listener<RBX::FillToolColor,RBX::BrickColor> *,std::allocator<RBX::Listener<RBX::FillToolColor,RBX::BrickColor> *> >;
+template class std::_Vector_iterator<RBX::Listener<RBX::FillToolColor,RBX::BrickColor> *,std::allocator<RBX::Listener<RBX::FillToolColor,RBX::BrickColor> *> >;
+template class std::vector<RBX::Listener<RBX::FillToolColor,RBX::BrickColor> *,std::allocator<RBX::Listener<RBX::FillToolColor,RBX::BrickColor> *> >;
+
+// Hidden-command table recovered from original data.
+UINT nativeHiddenCommands[26] = {
+    0xe100, 0xe102, 0x8025, 0x80b7, 0xe123, 0xe120, 0x8005, 0x8010,
+    0x8011, 0x805d, 0x805e, 0xe800, 0x88b9, 0xe801, 0x8042, 0x8018,
+    0x800f, 0x809f, 0x80bf, 0x803d, 0x8061, 0x80a5, 0x8013, 0x8014,
+    0x8047, 0xe130
+};
+
+bool CMainFrame::initializeToolbars(bool loadIcons)
+{
+    CXTPCommandBars* bars = GetCommandBars();
+    CXTPMenuBar* menu = bars->SetMenu("Menu Bar", 0x80);
+    if (!menu) return false;
+    menu->SetFlags(0x1700, 0);
+    CXTPToolBar* standard = bars->Add("Standard", (XTPBarPosition)0, NULL);
+    if (!standard || !standard->LoadToolBar(0x80, loadIcons)) return false;
+    CXTPToolBar* mouse = bars->Add("Mouse", (XTPBarPosition)0, NULL);
+    if (!mouse || !mouse->LoadToolBar(0x87, loadIcons)) return false;
+    CXTPToolBar* test = bars->Add("Test", (XTPBarPosition)0, NULL);
+    if (!test || !test->LoadToolBar(0x89, loadIcons)) return false;
+    CXTPToolBar* camera = bars->Add("Camera", (XTPBarPosition)0, NULL);
+    if (!camera || !camera->LoadToolBar(0x91, loadIcons)) return false;
+    CXTPToolBar* command = bars->Add("Command", (XTPBarPosition)1, NULL);
+    if (!command || !command->LoadToolBar(0x96, loadIcons)) return false;
+    command->EnableDocking(0x73);
+    command->SetVisible(FALSE);
+    DockRightOf(test, standard);
+    DockRightOf(mouse, test);
+    bars->HideCommands(nativeHiddenCommands, 26);
+    bars->GetCommandBarsOptions()->bAlwaysShowFullMenus = TRUE;
+    CXTPCommandBar::s_nExpandDelay = 0x1194;
+    bars->GetCommandBarsOptions()->bToolBarAccelTips = TRUE;
+    return true;
+}
+
+// 004325a0 ?create@Creator@?$FactoryProduct@VAccoutrement@RBX@@VInstance@2@$1?sAccoutrement@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject: explicit template instantiation (template_instances.py, byte-proved standalone)
+#include "v8datamodel/Accoutrement.h"
+#include "util/Object.h"
+
+namespace RBX
+{
+	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
+	{
+		return Creatable<Instance>::create<Class>();
+	}
+}
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Accoutrement, RBX::Instance, RBX::sAccoutrement>::Creator::create() const;
+
+#include "CRobloxApp.h"
+
+void CMainFrame::handle_42ecf0()
+{
+    static_cast<CRobloxApp*>(AfxGetApp())->initializeEmptyDocument();
+}
+
+BOOL CMainFrame::showFrame(int command)
+{
+    windowPosition.LoadWindowPos(this, "CMainFrameV2", NULL);
+    if (command) command = windowPosition.showCmd;
+    return ShowWindow(command) != FALSE;
+}
+
+
+
+// 00432520: real name from the identity registry; body byte-proved against the native headers (named lane)
+#include "util/Name.h"
+
+namespace RBX {
+
+template boost::shared_ptr<Accoutrement> Creatable<Instance>::create<Accoutrement>();
+
 }

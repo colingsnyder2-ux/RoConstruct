@@ -1,17 +1,8 @@
-// from server: 62% by atomic.potato
-extern "C" void __stdcall G1_func_00414da0(const char *);
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD /arch:SSE
+struct Sig { void notify(const void*); };
+static char g1[4];
+struct S : Sig { char pad[0x247]; double v; void set(double x); };
+ void S::set(double x) { if (!(x == v)) { v = x; notify(g1); } }
 
-struct S {
-    char padding[584];
-    double value;
-    void f(double);
-};
-
-void S::f(double x)
-{
-    if (x > value)
-        return;
-
-    value = x;
-    G1_func_00414da0("\\$ ;");
-}

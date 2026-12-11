@@ -129,7 +129,8 @@ Jumping::~Jumping()
 // Batch 16 (e) the gain as a function-local `static float yawLimitGain = 120000.0f` -> still 515 bytes, no new exact.
 // Jumping::onComputeForce 00667a40 stays in RunningBaseForce.cpp: it calls Flying::onComputeForce 0070bdf0 directly,
 // and with Flying's empty body visible in this unit the compiler drops that call (batch 15 trial: 322 bytes, no call).
-extern float freefallYawLimitGain;                       // 00962aa8 (analog name)
+extern float freefallYawLimitGain;
+__forceinline G3D::Vector3 clampAcceleration(const G3D::Vector3& low, const G3D::Vector3& high, const G3D::Vector3& value) { return value.clamp(low, high); }                       // 00962aa8 (analog name)
 
 // Batch 36: `const G3D::Vector3& high = maxMoveForce(); const G3D::Vector3& low = minMoveForce(); accel.clamp(low, high)`
 // reproduces the target's deferred `add esp, 8` before both pushes but pushes `lea` slot addresses instead of the kept
@@ -137,26 +138,28 @@ extern float freefallYawLimitGain;                       // 00962aa8 (analog nam
 // 006675d0
 void Freefall::onComputeForce(float dt)
 {
-    Balancing::onComputeForce(dt);
-    Body* body = getHumanoid()->getRootBody();
-    if (!body)
-        return;
-    float torqueY;
-    {
-        G3D::Vector3 iBody = Math::toDiagonal(body->getBranchIBody());
-        torqueY = (desiredYRotationalVelocity - body->getVelocity().rotational.y) * iBody.y * 7500.0f;
-    }
-    torqueY -= body->getBranchTorque().y;
-    float maxTorqueY;
-    {
-        G3D::Vector3 iBody = Math::toDiagonal(body->getBranchIBody());
-        maxTorqueY = iBody.y * freefallYawLimitGain;
-    }
-    body->accumulateTorque(G3D::Vector3(0.0f, G3D::clamp(torqueY, -maxTorqueY, maxTorqueY), 0.0f));
-    G3D::Vector3 accel = (desiredVelocity - body->getBranchVelocity().linear) * 1250.0f;
-    G3D::Vector3 clamped = accel.clamp(minMoveForce(), maxMoveForce());
-    float mass = body->getBranchMass();
-    body->accumulateForceAtBranchCofm(G3D::Vector3(clamped.x * mass, 0.0f, clamped.z * mass));
+	Balancing::onComputeForce(dt);
+	Body* body = getHumanoid()->getTorsoBody();
+	if (body) {
+	float torqueY;
+	{
+		G3D::Vector3 iBody = Math::toDiagonal(body->getBranchIBody());
+		torqueY = (desiredYRotationalVelocity - body->getVelocity().rotational.y) * iBody.y * 7500.0f;
+	}
+	torqueY -= body->getBranchTorque().y;
+	float maxTorqueY;
+	{
+		G3D::Vector3 iBody = Math::toDiagonal(body->getBranchIBody());
+		maxTorqueY = iBody.y * 120000.0f;
+	}
+	torqueY = G3D::clamp(torqueY, -maxTorqueY, maxTorqueY);
+	body->accumulateTorque(G3D::Vector3(0.0f, torqueY, 0.0f));
+	G3D::Vector3 accel = (desiredVelocity - body->getBranchVelocity().linear) * 1250.0f;
+	G3D::Vector3 clamped = clampAcceleration(minMoveForce(), maxMoveForce(), accel);
+	G3D::Vector3 force = clamped * body->getBranchMass();
+	force.y = 0.0f;
+	body->accumulateForceAtBranchCofm(force);
+	}
 }
 
 GettingUp::GettingUp(Humanoid* humanoid)

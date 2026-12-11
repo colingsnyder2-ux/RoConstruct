@@ -11,7 +11,7 @@ public:
 // INFERRED: 16-byte value with a vptr, copy-constructed by fn_004e7880 and destroyed by fn_004d7e30.
 struct TblValue;
 extern "C" int __fastcall fn_004e7880(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
+extern "C" int __fastcall fn_004d7e30(void* self);
 
 struct TblValue {
     int d[3];
@@ -63,7 +63,7 @@ extern "C" void __fastcall fn_004e9210(TblTable* self, int unusedEdx, const unsi
         allSame = allSame && (code == node->hashCode);
         if (code == node->hashCode && node->key == code) {
             if (&node->value != value) {
-                fn_004d7e30(&node->value, 0);
+                fn_004d7e30(&node->value);
                 fn_004e7880(&node->value, 0, (int)value);
             }
             return;

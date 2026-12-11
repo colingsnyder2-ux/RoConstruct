@@ -1,6 +1,8 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
 #include "CRobloxView.h"
 #include "OgreRbx/VisualEngine2008.h"
+#include "v8datamodel/DataModel.h"
+#include <OgreTimer.h>
 #include <string>
 
 // INFERRED: the callee helpers below have no recovered headers here, so they use the fn_ naming convention.
@@ -31,8 +33,9 @@ void CRobloxWnd::doRender(int)
     if (*(int*)(rs + 0x13c) == 2)
         g_0096de64 = false;
 
+    float ms = 0.0f;
     Ogre::Timer timer;
-    void* sw = ((VFn0)vt(slot_b0)[0x1c / 4])(slot_b0, 0);
+    void* sw = ((VFn0)vt(slot_b0.get())[0x1c / 4])(slot_b0.get(), 0);
     char* stopwatch = (char*)sw + 0x108;
     fn_00511cf0(stopwatch, 0);
     timer.reset();
@@ -47,19 +50,19 @@ void CRobloxWnd::doRender(int)
             fn_0045c470(character, 0, (void (*)(void*))fn_0045c600);
         }
 
-        fn_0057a1b0(dataModelPtr.get(), 0, slot_b4, (RBX::IMetric*)this);
-        fn_0057a6c0(dataModelPtr.get(), 0, (int)slot_b4);
-        ((void (__fastcall *)(void*, int))vt(slot_b4)[2])(slot_b4, 0);
-        ((void (__fastcall *)(void*, int, void*))vt(slot_b0)[1])(slot_b0, 0, visualEngine);
-        ((void (__fastcall *)(void*, int))vt(slot_b4)[3])(slot_b4, 0);
+        fn_0057a1b0(dataModelPtr.get(), 0, slot_b4.get(), (RBX::IMetric*)this);
+        fn_0057a6c0(dataModelPtr.get(), 0, (int)slot_b4.get());
+        ((void (__fastcall *)(void*, int))vt(slot_b4.get())[2])(slot_b4.get(), 0);
+        ((void (__fastcall *)(void*, int, void*))vt(slot_b0.get())[1])(slot_b0.get(), 0, visualEngine);
+        ((void (__fastcall *)(void*, int))vt(slot_b4.get())[3])(slot_b4.get(), 0);
 
-        float ms = (float)timer.getMilliseconds();
+        ms = (float)timer.getMilliseconds();
     }
     fn_00511df0(stopwatch, 0);
 
     if (g_00962f64 && fn_0071f210((char*)visualEngine + 0x18, 0) != 0) {
         // INFERRED: FrameHistory lives at VisualEngine+0x18; first float of the frame is the render time.
-        FrameHistory* fh = (FrameHistory*)((char*)visualEngine + 0x18);
-        *(float*)fh->get(0) = ms;
+        Ogre::FrameHistory* fh = (Ogre::FrameHistory*)((char*)visualEngine + 0x18);
+        fh->get(0)->time = ms;
     }
 }

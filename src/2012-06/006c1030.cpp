@@ -1,19 +1,20 @@
-// from server: 64% by atomic.potato
-extern "C" void sub_006f1960(void *);
-
-struct S
-{
-    int pad[10];
-    int f(void *);
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+struct G { virtual void a(); virtual void b(); virtual int get(void *); };
+struct Var { int pad; int type; int val; void clear(); };
+struct Out { char pad[0x10]; Var v; };
+struct S {
+    char pad[0x28];
+    G *g;
+    void f(void *a, Out *o);
 };
-
-int S::f(void *arg)
+void S::f(void *a, Out *o)
 {
-    void *p = *(void **)((char *)this + 0x28);
-    int value = (*(int (**)(void *, void *))(*(char **)p + 8))(p, arg);
-    char *q = (char *)this + 0x10;
-    sub_006f1960(q);
-    *(int *)(q + 8) = value;
-    *(int *)(q + 4) = 5;
-    return 0;
+    int r = g->get(a);
+    Var *p = &o->v;
+    p->clear();
+    p->val = r;
+    p->type = 5;
 }
+

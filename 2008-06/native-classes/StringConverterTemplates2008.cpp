@@ -9,6 +9,7 @@
 #include "G3D/Color3.h"
 #include "G3D/Vector3.h"
 #include <stdlib.h>
+#include <stdio.h>
 
 namespace RBX
 {
@@ -187,5 +188,21 @@ namespace RBX
 			return false;
 		value.z = (float)atof(text.substr(next, text.size() - next).c_str());
 		return true;
+	}
+
+	// 005becc0: copies BrickColor::name() (005b61b0) into the result string.
+	template<>
+	std::string StringConverter<BrickColor>::convertToString(const BrickColor& value)
+	{
+		return value.name();
+	}
+
+	// 005becf0: _snprintf into a 64-byte buffer with "%g, %g, %g" (00838464).
+	template<>
+	std::string StringConverter<G3D::Color3>::convertToString(const G3D::Color3& value)
+	{
+		char szText[64];
+		_snprintf(szText, 64, "%g, %g, %g", value.r, value.g, value.b);
+		return szText;
 	}
 }

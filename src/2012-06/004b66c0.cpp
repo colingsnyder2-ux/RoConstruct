@@ -1,23 +1,14 @@
-// from server: 66% by Intel
-struct CEnumMediaTypes
-{
-    int f(int, int *, int);
-};
-
-extern "C" int __stdcall StrCmpIW(const wchar_t *, const wchar_t *);
-extern "C" int __stdcall CreateEnumMediaTypes(int, int *);
-
-int CEnumMediaTypes::f(int a1, int *a2, int a3)
-{
-    if (!a2)
-        return 0x80004003;
-
-    if (!StrCmpIW((const wchar_t *)0xB64320, (const wchar_t *)a3))
-        return 0;
-
-    if (!StrCmpIW((const wchar_t *)0xC0CD08, (const wchar_t *)a3))
-        return 0;
-
-    *a2 = 0;
+// from server: 100% by Xemicl
+// roc-cl: 21022
+// roc-flags: /O2 /GS- /EHsc /MD
+struct GUID { unsigned long a; unsigned short b, c; unsigned char d[8]; };
+extern const GUID I1, I2;
+int __cdecl eq(const GUID& a, const GUID& b);
+long __stdcall getif(void* self, void** ppv);
+struct E { long __stdcall QI(const GUID& riid, void** ppv); };
+long __stdcall E::QI(const GUID& riid, void** ppv) {
+    if (!ppv) return 0x80004003;
+    if (eq(riid, I1) || eq(riid, I2)) return getif(this, ppv);
+    *ppv = 0;
     return 0x80004002;
 }

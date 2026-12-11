@@ -29,14 +29,7 @@ inline GuiItem* GuiItem::getFocus()
 	return focus.get();
 }
 
-// INFERRED: same pattern; getMyRect 00573310 (UnifiedWidgetLayout.cpp) is inlined by the handlers (getPosition slot
-// +0x48, getSize slot +0x5c, the x87 adds at 00574e03..00574e32).
-inline Rect GuiItem::getMyRect() const
-{
-	G3D::Vector2 position = getPosition();
-	return Rect(position, position + getSize());
-}
-
+// dedup: GuiItem::getMyRect defined in GUI_UnifiedWidgetLayout_exact.obj
 inline void UnifiedWidget::setMenuState(MenuState state)
 {
 	if (menuState != state)
@@ -47,6 +40,8 @@ inline void UnifiedWidget::setMenuState(MenuState state)
 }
 
 // 005746e0 (registry placeholder func_005746e0)
+// Each branch returns used() itself: the target stores GuiResponse +4 before +0 (as UnifiedWidget::process 00574e70);
+// rejected: one trailing `return GuiResponse::used()` after the if/else (openrbx shape), which stores +0 first.
 GuiResponse UnifiedWidget::processShown_InTitle(const GuiEvent& event)
 {
 	loseFocus();
@@ -55,13 +50,14 @@ GuiResponse UnifiedWidget::processShown_InTitle(const GuiEvent& event)
 	{
 		if (event.eventType == UIEvent::MOUSE_LEFT_BUTTON_UP)
 			setMenuState(HOVER);
+		return GuiResponse::used();
 	}
-	else if (event.eventType == UIEvent::MOUSE_LEFT_BUTTON_UP)
+	else
 	{
-		setMenuState(SHOWN);
+		if (event.eventType == UIEvent::MOUSE_LEFT_BUTTON_UP)
+			setMenuState(SHOWN);
+		return GuiResponse::used();
 	}
-
-	return GuiResponse::used();
 }
 
 // 00574760 (registry placeholder func_00574760)
@@ -174,27 +170,27 @@ const GuiItem* GuiItem::getGuiParent() const
 }
 
 namespace RBX {
-const G3D::Color4& GuiItem::menuSelect()
-{
-    static G3D::Color4 c(0.7f, 0.7f, 0.7f, 1.0f);
-    return c;
-}
+// dedup: RBX::GuiItem::menuSelect defined in GUI_UnifiedWidgetLayout_exact.obj
+
+
+
+
 }
 
 namespace RBX {
-const G3D::Color4& GuiItem::menuEnabledFill()
-{
-    static G3D::Color4 c(0.3f, 0.3f, 0.3f, 1.0f);
-    return c;
-}
+// dedup: RBX::GuiItem::menuEnabledFill defined in 00618a40.obj
+
+
+
+
 }
 
 namespace RBX {
-const G3D::Color4& GuiItem::menuDisabledFill()
-{
-    static G3D::Color4 c(0.6f, 0.6f, 0.6f, 1.0f);
-    return c;
-}
+// dedup: RBX::GuiItem::menuDisabledFill defined in 00618a40.obj
+
+
+
+
 }
 
 

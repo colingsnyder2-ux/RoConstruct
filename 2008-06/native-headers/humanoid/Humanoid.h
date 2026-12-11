@@ -183,8 +183,8 @@ namespace RBX
 		void buildJoints();
 		Primitive* getHeadPrimitive();
 		Primitive* getTorsoPrimitive() const;
-		Primitive* getLeftLegPrimitive();
-		Primitive* getRightLegPrimitive();
+		Primitive* getLeftLegPrimitive() const; // INFERRED: exe ?getLeftLegPrimitive@Humanoid@RBX@@QBEPAVPrimitive@2@XZ (Humanoid2008.h)
+		Primitive* getRightLegPrimitive() const;
 		Primitive* getLeftArmPrimitive();
 		Primitive* getRightArmPrimitive();
 		PartInstance* getHead() const;

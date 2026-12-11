@@ -10,7 +10,7 @@ const Name& NonFactoryProduct<Instance, static_cast<const char*>(0)>::className(
 }
 template<>
 const Name& NonFactoryProduct<Instance, static_cast<const char*>(0)>::getClassName() const {
-    return className();
+    return Name::getNullName();   // INFERRED: original 00409df0 is jmp 00554270 (Name::getNullName)
 }
 
 template<class Class> size_t ServiceProvider::doGetClassIndex() {

@@ -1,0 +1,463 @@
+// native-flags: /O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/ReportControl
+#include "stdafx.h"
+#include "Common/XTPVc50Helpers.h"
+#include "XTPReportRow.h"
+#include "XTPReportGroupRow.h"
+#include "XTPReportRecord.h"
+#include "XTPReportRecords.h"
+#include "XTPReportRecordItem.h"
+#include "XTPReportRecordItemText.h"
+#include "XTPReportControl.h"
+#include "XTPReportColumns.h"
+#include "XTPReportColumn.h"
+#include "XTPReportInplaceControls.h"
+#include "XTPReportRows.h"
+
+CXTPReportRows::CXTPReportRows()
+{
+	m_pVirtualRow = 0;
+	m_nVirtualRowsCount = 0;
+}
+
+CXTPReportRows::~CXTPReportRows()
+{
+	Clear();
+}
+
+void CXTPReportRows::Clear(BOOL bResetRow)
+{
+	// array cleanup
+	for (int nRow = (int)m_arrRows.GetSize() - 1; nRow >= 0; nRow--)
+	{
+		CXTPReportRow* pRow = m_arrRows.GetAt(nRow);
+		if (bResetRow)
+		{
+			pRow->m_bVisible = FALSE;
+			pRow->m_nIndex = -1;
+		}
+		pRow->InternalRelease();
+	}
+
+	m_arrRows.RemoveAll();
+
+	if (m_pVirtualRow)
+	{
+		m_pVirtualRow->InternalRelease();
+		m_pVirtualRow = 0;
+	}
+
+}
+
+CXTPReportRow* CXTPReportRows::GetNext(CXTPReportRow* pRow, BOOL bSkipGroupFocus)
+{
+	if (pRow)
+	{
+		int index = pRow->GetIndex();
+
+		while (index < GetCount() - 1)
+		{
+			index++;
+			pRow = GetAt(index);
+
+			if (!bSkipGroupFocus || !pRow->IsGroupRow() || !pRow->IsExpanded())
+				return pRow;
+		}
+	}
+	else if (GetCount() > 0)
+	{
+		return GetAt(0);
+	}
+	return pRow;
+}
+
+CXTPReportRow* CXTPReportRows::GetPrev(CXTPReportRow* pRow, BOOL bSkipGroupFocus)
+{
+	if (pRow)
+	{
+		int index = pRow->GetIndex();
+
+		while (index > 0)
+		{
+			index--;
+			pRow = GetAt(index);
+
+			if (!bSkipGroupFocus || !pRow->IsGroupRow() || !pRow->IsExpanded())
+				return pRow;
+
+		}
+	}
+	else if (GetCount() > 0)
+	{
+		return GetAt(0);
+	}
+	return pRow;
+}
+
+void CXTPReportRows::InsertAt(int nIndex, CXTPReportRow* pRow)
+{
+	m_arrRows.InsertAt(nIndex, pRow);
+}
+
+int CXTPReportRows::Add(CXTPReportRow* pRow)
+{
+	int nIndex = (int)m_arrRows.Add(pRow);
+
+	pRow->m_nChildIndex = nIndex;
+	pRow->m_pParentRows = this;
+
+	return nIndex;
+}
+
+void CXTPReportRows::RemoveAt(int nIndex)
+{
+	m_arrRows.GetAt(nIndex)->InternalRelease();
+	m_arrRows.RemoveAt(nIndex);
+}
+
+int CXTPReportRows::RemoveRow(CXTPReportRow* pRow)
+{
+	for (int i = 0; i < (int)m_arrRows.GetSize(); i++)
+	{
+		if (m_arrRows.GetAt(i) == pRow)
+		{
+			RemoveAt(i);
+			return i;
+		}
+	}
+	return -1;
+}
+
+void CXTPReportRows::SetVirtualMode(CXTPReportRow* pRow, int nCount)
+{
+	ASSERT(m_pVirtualRow == NULL);
+
+	m_pVirtualRow = pRow;
+	m_nVirtualRowsCount = nCount;
+}
+
+int _cdecl CXTPReportRows::CompareRows(const CXTPReportRow** ppRow1, const CXTPReportRow** ppRow2)
+{
+	CXTPReportColumns* pColumns = (**ppRow1).GetControl()->GetColumns();
+
+	CXTPReportRecord* pRecord1 = (**ppRow1).GetRecord();
+	CXTPReportRecord* pRecord2 = (**ppRow2).GetRecord();
+
+	ASSERT(pColumns);
+	ASSERT(pRecord1 && pRecord2 || !pRecord1 && !pRecord2);
+
+	if (pRecord1 == pRecord2 && pRecord1)
+		return 0;
+
+	if (!pRecord1 && !pRecord2)
+	{
+		// compare groupRows by its first not group child rows
+		if ((*ppRow1)->HasChildren() && (*ppRow2)->HasChildren())
+		{
+			CXTPReportRow* pRow1a = (CXTPReportRow*)(*ppRow1);
+			CXTPReportRow* pRow2a = (CXTPReportRow*)(*ppRow2);
+
+			if (pRow1a->GetChilds() && pRow1a->GetChilds()->GetCount() &&
+				pRow2a->GetChilds() && pRow2a->GetChilds()->GetCount())
+			{
+				pRow1a = pRow1a->GetChilds()->GetAt(0);
+				pRow2a = pRow2a->GetChilds()->GetAt(0);
+
+				return CompareRows((const CXTPReportRow**)&pRow1a, (const CXTPReportRow**)&pRow2a);
+			}
+		}
+	}
+
+	if (!pRecord1 || !pRecord2)
+	{
+		ASSERT(FALSE);
+		return 0;
+	}
+
+	for (int nGroupOrder = 0; nGroupOrder < pColumns->GetGroupsOrder()->GetCount(); nGroupOrder++)
+	{
+		CXTPReportColumn* pColumn = pColumns->GetGroupsOrder()->GetAt(nGroupOrder);
+		if (!pColumn->m_bAutoSortWhenGrouped)
+			continue;
+
+		BOOL bIncreasing = pColumn->m_bSortIncreasing;
+
+		CXTPReportRecordItem* pItem1 = pRecord1->GetItem(pColumn);
+		CXTPReportRecordItem* pItem2 = pRecord2->GetItem(pColumn);
+
+		if (!pItem1 || !pItem2)
+			continue;
+
+		int nCompareResult = pItem1->CompareGroupCaption(pColumn, pItem2);
+
+		if (nCompareResult != 0)
+			return nCompareResult * (bIncreasing ? 1 : -1);
+	}
+
+
+	for (int nSortOrder = 0; nSortOrder < pColumns->GetSortOrder()->GetCount(); nSortOrder++)
+	{
+		CXTPReportColumn* pColumn = pColumns->GetSortOrder()->GetAt(nSortOrder);
+		BOOL bIncreasing = pColumn->IsSortedIncreasing();
+
+		CXTPReportRecordItem* pItem1 = pRecord1->GetItem(pColumn);
+		CXTPReportRecordItem* pItem2 = pRecord2->GetItem(pColumn);
+
+		if (!pItem1 || !pItem2)
+			continue;
+
+		int nCompareResult = pItem1->Compare(pColumn, pItem2);
+
+		if (nCompareResult != 0)
+			return nCompareResult * (bIncreasing ? 1 : -1);
+	}
+
+	return pRecord1->GetIndex() > pRecord2->GetIndex() ? 1 : -1;
+}
+
+int _cdecl CXTPReportRows::CompareRows2(const CXTPReportRow** ppRow1, const CXTPReportRow** ppRow2)
+{
+	CXTPReportColumns* pColumns = (**ppRow1).GetControl()->GetColumns();
+
+	CXTPReportRecord* pRecord1 = (**ppRow1).GetRecord();
+	CXTPReportRecord* pRecord2 = (**ppRow2).GetRecord();
+
+	ASSERT(pColumns);
+	ASSERT(pRecord1 && pRecord2 || !pRecord1 && !pRecord2);
+
+	if (pRecord1 == pRecord2 && pRecord1)
+		return 0;
+
+	if (!pRecord1 && !pRecord2)
+	{
+		// compare groupRows by its first not group child rows
+		if ((*ppRow1)->HasChildren() && (*ppRow2)->HasChildren())
+		{
+			CXTPReportRow* pRow1a = (CXTPReportRow*)(*ppRow1);
+			CXTPReportRow* pRow2a = (CXTPReportRow*)(*ppRow2);
+
+			if (pRow1a->GetChilds() && pRow1a->GetChilds()->GetCount() &&
+				pRow2a->GetChilds() && pRow2a->GetChilds()->GetCount())
+			{
+				pRow1a = pRow1a->GetChilds()->GetAt(0);
+				pRow2a = pRow2a->GetChilds()->GetAt(0);
+
+				return CompareRows((const CXTPReportRow**)&pRow1a, (const CXTPReportRow**)&pRow2a);
+			}
+		}
+	}
+
+	if (!pRecord1 || !pRecord2)
+	{
+		ASSERT(FALSE);
+		return 0;
+	}
+
+	for (int nGroupOrder = 0; nGroupOrder < pColumns->GetGroupsOrder()->GetCount(); nGroupOrder++)
+	{
+		CXTPReportColumn* pColumn = pColumns->GetGroupsOrder()->GetAt(nGroupOrder);
+		if (!pColumn->m_bAutoSortWhenGrouped)
+			continue;
+
+		BOOL bIncreasing = pColumn->m_bSortIncreasing;
+
+		CXTPReportRecordItem* pItem1 = pRecord1->GetItem(pColumn);
+		CXTPReportRecordItem* pItem2 = pRecord2->GetItem(pColumn);
+
+		if (!pItem1 || !pItem2)
+			continue;
+
+		int nCompareResult = pItem1->CompareGroupCaption(pColumn, pItem2);
+
+		if (nCompareResult != 0)
+		{
+			if(nGroupOrder > 0)
+				nCompareResult = bIncreasing ? -1 : 1;
+			return nCompareResult * (bIncreasing ? 1 : -1);
+		}
+	}
+
+
+	for (int nSortOrder = 0; nSortOrder < pColumns->GetSortOrder()->GetCount(); nSortOrder++)
+	{
+		CXTPReportColumn* pColumn = pColumns->GetSortOrder()->GetAt(nSortOrder);
+		BOOL bIncreasing = pColumn->IsSortedIncreasing();
+
+		CXTPReportRecordItem* pItem1 = pRecord1->GetItem(pColumn);
+		CXTPReportRecordItem* pItem2 = pRecord2->GetItem(pColumn);
+
+		if (!pItem1 || !pItem2)
+			continue;
+
+		int nCompareResult = pItem1->Compare(pColumn, pItem2);
+
+		if (nCompareResult != 0)
+			return nCompareResult * (bIncreasing ? 1 : -1);
+	}
+
+	return 0;
+}
+
+void CXTPReportRows::SortEx(T_CompareFunc pCompareFunc)
+{
+	typedef int (_cdecl *GENERICCOMPAREFUNC)(const void *, const void*);
+
+	qsort(m_arrRows.GetData(), (size_t)m_arrRows.GetSize(), sizeof(CXTPReportRow*), (GENERICCOMPAREFUNC)pCompareFunc);
+}
+
+void CXTPReportRows::Sort()
+{
+	SortEx(CompareRows);
+}
+
+int CXTPReportRows::GetCount() const
+{
+	if (m_pVirtualRow)
+		return m_nVirtualRowsCount;
+
+	return (int)m_arrRows.GetSize();
+}
+
+CXTPReportRow* CXTPReportRows::GetAt(int nIndex) const
+{
+	if (m_pVirtualRow)
+	{
+		m_pVirtualRow->m_nIndex = nIndex;
+		return m_pVirtualRow;
+	}
+
+	return (nIndex >= 0) && (nIndex < GetCount()) ? m_arrRows.GetAt(nIndex) : NULL;
+}
+
+CXTPReportRow* CXTPReportRows::Find(CXTPReportRecord* pRecord)
+{
+	for (int i = 0; i < (int)m_arrRows.GetSize(); i++)
+	{
+		if (m_arrRows.GetAt(i)->GetRecord() == pRecord)
+			return m_arrRows.GetAt(i);
+	}
+	return 0;
+}
+
+CXTPReportRow* CXTPReportRows::FindInTree(CXTPReportRecord* pRecord)
+{
+	for (int i = 0; i < (int)m_arrRows.GetSize(); i++)
+	{
+		if (m_arrRows.GetAt(i)->GetRecord() == pRecord)
+			return m_arrRows.GetAt(i);
+
+		if (m_arrRows.GetAt(i)->HasChildren())
+		{
+			CXTPReportRow* pRow = m_arrRows.GetAt(i)->GetChilds()->FindInTree(pRecord);
+			if (pRow)
+				return pRow;
+		}
+	}
+	return 0;
+}
+
+CXTPReportRow* CXTPReportRows::FindInsertionPos(CXTPReportRow* pRow, BOOL& bInsertAfter)
+{
+	CXTPReportRow* pInsertionRowPos = NULL;
+	bInsertAfter = FALSE;
+
+	for(int i = 0; i < (int)m_arrRows.GetSize(); i++)
+	{
+		CXTPReportRow* pCurRow = m_arrRows.GetAt(i);
+		if(pCurRow->IsGroupRow())
+		{
+			// compare group caption
+			CXTPReportRecord* pRecord = pRow->GetRecord();
+			CXTPReportColumns* pColumns = pRow->GetControl()->GetColumns();
+			if(!(pRecord && pColumns))
+				continue;
+			CXTPReportColumn* pColumn = pColumns->GetGroupsOrder()->GetAt(pCurRow->GetGroupLevel());
+			CXTPReportRecordItem* pItem = pRecord->GetItem(pColumn);
+			COleVariant varGroup(pItem ? (LPCTSTR)pItem->GetGroupCaption(pColumn) : _T(""));
+			COleVariant varGroupRowCaption((LPCTSTR)((CXTPReportGroupRow*)pCurRow)->GetCaption());
+			ULONG dwFlags = pRecord->GetRecords()->IsCaseSensitive() ? 0 : NORM_IGNORECASE;
+			LCID lcidnSortLocale = CXTPReportRecordItemVariant::m_nSortLocale;
+			if (lcidnSortLocale == LOCALE_USER_DEFAULT)
+			{
+				lcidnSortLocale = CXTPReportControlLocale::GetActiveLCID();
+			}
+			int nCompareResult = VARCMP_S(varGroup, varGroupRowCaption, lcidnSortLocale, dwFlags) - VARCMP_EQ;
+			if(pColumn->m_bSortIncreasing && nCompareResult > 0 || !pColumn->m_bSortIncreasing && nCompareResult < 0)
+				continue;
+			// find in children
+			if(!pCurRow->GetChilds())
+				continue;
+			if(nCompareResult == 0)
+				pInsertionRowPos = pCurRow->GetChilds()->FindInsertionPos(pRow, bInsertAfter);
+			if(!pInsertionRowPos)
+			{
+				if(nCompareResult != 0)
+					pInsertionRowPos = pCurRow;
+				else
+				{
+					pInsertionRowPos = pCurRow->GetChilds()->GetAt(pCurRow->GetChilds()->GetCount() - 1);
+					bInsertAfter = TRUE;
+				}
+			}
+			break;
+		}
+		if(CompareRows2((const CXTPReportRow**)&pRow, (const CXTPReportRow**)&pCurRow) <= 0)
+		{
+			pInsertionRowPos = pCurRow;
+			break;
+		}
+	}
+
+	return pInsertionRowPos;
+}
+
+void CXTPReportRows::RefreshChildIndices(BOOL bRunInChildren)
+{
+	for(int nIndex = 0; nIndex < GetCount(); nIndex++)
+	{
+		CXTPReportRow* pRow = GetAt(nIndex);
+		pRow->m_nChildIndex = nIndex;
+		ASSERT(pRow->m_pParentRows == this);
+		if(bRunInChildren && pRow->HasChildren() && pRow->GetChilds())
+			pRow->GetChilds()->RefreshChildIndices(bRunInChildren);
+	}
+}
+
+void CXTPReportRows::SetSize(INT_PTR nNewSize, INT_PTR nGrowBy)
+{
+	int nSize = GetCount();
+	if (nNewSize < nSize)
+	{
+		for (int i = (int)nNewSize; i < nSize; i++)
+		{
+			CXTPReportRow* pRow = GetAt(i);
+			if (pRow)
+				pRow->InternalRelease();
+		}
+	}
+
+	m_arrRows.SetSize(nNewSize, nGrowBy);
+}
+
+void CXTPReportRows::ReserveSize(INT_PTR nNewSize, INT_PTR nGrowBy)
+{
+	m_arrRows.ReserveSize(nNewSize, nGrowBy);
+}
+
+void CXTPReportRows::SetAt(INT_PTR nIndex, CXTPReportRow* pRow)
+{
+	ASSERT(pRow);
+	ASSERT(nIndex >= 0 && nIndex < GetCount());
+
+	if (!pRow || nIndex < 0 || nIndex >= GetCount())
+		return;
+
+	CXTPReportRow* pRow_prev = GetAt((int)nIndex);
+	if (pRow_prev)
+		pRow_prev->InternalRelease();
+
+	pRow->m_nChildIndex = (int)nIndex;
+	pRow->m_pParentRows = this;
+
+	m_arrRows.SetAt(nIndex, pRow);
+}
+

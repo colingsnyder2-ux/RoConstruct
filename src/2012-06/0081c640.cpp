@@ -1,28 +1,12 @@
-// from server: 66% by atomic.potato
-struct S
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+struct Node { virtual int v0(); virtual int kind(); int next_pad; Node* next; char payload[1]; };
+struct S { char pad[0xac]; Node* head; char* f(); };
+char* S::f()
 {
-    struct VTable
-    {
-        int (*f)(void *);
-        int (*g)(void *);
-    };
-
-    struct Node
-    {
-        VTable *vtable;
-        int unknown;
-        Node *next;
-        int value;
-    };
-
-    Node *member[44];
-    int f();
-};
-
-int S::f()
-{
-    Node *node = member[43];
-    while (node->vtable->g(node) != 7)
-        node = node->next;
-    return node->value;
+    Node* n = head;
+    while (n->kind() != 7) n = n->next;
+    return n->payload + 4;
 }
+

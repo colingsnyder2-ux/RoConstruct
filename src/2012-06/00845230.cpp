@@ -1,23 +1,13 @@
-// from server: 66% by atomic.potato
-extern "C" long __cdecl _InterlockedExchangeAdd(volatile long*, long);
-#pragma intrinsic(_InterlockedExchangeAdd)
-
-extern "C" void* __cdecl sub_833810(void*, int, void*);
-
-struct SlotWrapper {
-    void* get();
-};
-
-void* SlotWrapper::get()
-{
-    void* p = sub_833810(*(void**)0xde1404, 1, *(void**)((char*)this + 4));
-    void* q = *(void**)((char*)p + 8);
-    if (q) {
-        if (_InterlockedExchangeAdd((volatile long*)((char*)q + 8), -1) == 1) {
-            void* vt = *(void**)q;
-            void (*fn)(void*) = *(void (**)(void*))((char*)vt + 8);
-            fn(q);
-        }
-    }
+// from server: 100% by Xemicl
+// roc-cl: 21022
+// roc-flags: /O2 /GS- /EHsc /MD
+#include <intrin.h>
+struct Obj { virtual void a(); virtual void b(); virtual void c(); int pad; long use; };
+void* g_ctx;
+char* look(void* x, int one, void* ctx);
+int f(void* x) {
+    Obj** pp = (Obj**)(look(x, 1, g_ctx) + 8);
+    Obj* o = *pp;
+    if (o) { if (_InterlockedDecrement(&o->use) == 0) o->c(); }
     return 0;
 }

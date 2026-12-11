@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
+// native-flags: /I{headers}/part-embedded /I{headers}/engine-world /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 #undef _RELEASEASSERT
 // 2008-06 native RBX::RunDragger unit 0066c330..0066e650 (inactive), against the donor tool/RunDragger.h (read-only; no
 // native header declares RunDragger, and its donor layout is the 2008 one: PartDragTool() 00665fc1 news 0x70 before
@@ -312,13 +312,14 @@ namespace RBX
 	}
 
 	// 0066dc80
-	void RunDragger::smartPtrHackPost()
-	{
-		if (snapInfo.snap)
-			snapPart = shared_from(PartInstance::fromPrimitive(snapInfo.snap));
-		else
-			snapPart.reset();
-	}
+void RunDragger::smartPtrHackPost()
+{
+	boost::shared_ptr<PartInstance> value = snapPart.lock();
+	if (PartInstance::nonNullInWorkspace(value))
+		snapInfo.snap = value->getPrimitive();
+	else
+		snapInfo.snap = NULL;
+}
 
 	// 0066d4f0
 	void RunDragger::init(Workspace* workspace, boost::weak_ptr<PartInstance> part, const G3D::Vector3& hitPoint)

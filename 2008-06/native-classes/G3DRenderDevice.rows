@@ -1,0 +1,11 @@
+00478690=?setDrawBuffer@RenderDevice@G3D@@QAEXW4Buffer@12@@Z
+004771b0=?toGLStencilOp@RenderDevice@G3D@@ABEHW4StencilOp@12@@Z
+00476b50=?setRenderMode@RenderDevice@G3D@@QAEXW4RenderMode@12@@Z
+00478a00=?setLight@RenderDevice@G3D@@QAEXHABVGLight@2@@Z
+004778f0=?setTextureLODBias@RenderDevice@G3D@@QAEXIM@Z
+00476ec0=?toGLEnum@G3D@@YAIW4StencilTest@RenderDevice@1@@Z
+004767a0=?toGLBlendFunc@G3D@@YAHW4BlendFunc@RenderDevice@1@@Z
+00478900=??0Lights@RenderState@RenderDevice@G3D@@QAE@ABV0123@@Z
+00479a70=??1RenderState@RenderDevice@G3D@@QAE@XZ
+00479cf0=??0RenderState@RenderDevice@G3D@@QAE@HHH@Z
+004784b0=??4Lights@RenderState@RenderDevice@G3D@@QAEAAV0123@ABV0123@@Z

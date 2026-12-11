@@ -22,6 +22,8 @@
 
 #include "stdafx.h"
 #include "Resource.h"
+#undef WM_KEYLAST
+#define WM_KEYLAST 0x0108   // INFERRED: target compares message <= 0x108 (pre-WM_UNICHAR SDK value; same as R1_XTPToolTipHelper)
 
 #include "Common/XTPResourceManager.h"
 #include "Common/XTPColorManager.h"

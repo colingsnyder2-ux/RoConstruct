@@ -3,6 +3,7 @@
 #include "util/Utilities.h"
 #include "G3D/Vector3.h"
 #include "reflection/type.h"
+#include "reflection/member.h"
 #include "util/Name.h"
 #include "G3D/Color3.h"
 #include "G3D/Vector2int16.h"
@@ -56,5 +57,6 @@ template G3D::Vector3 Value::get<G3D::Vector3>() const;
 template double Value::get<double>() const;
 template G3D::Vector2int16 Value::get<G3D::Vector2int16>() const;
 template BrickColor Value::get<BrickColor>() const;
+template boost::shared_ptr<DescribedBase> Value::get<boost::shared_ptr<DescribedBase> >() const;   // 004917f0 (typeid 00937010, any_cast 00491690), byte-proved
 
 } }

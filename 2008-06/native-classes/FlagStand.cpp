@@ -71,25 +71,23 @@ namespace RBX
 	// the vbptr +0x134, translation.y + 0.5f (00819bac), PVInstance::moveToPoint 00608960, PartInstance::join
 	// 00598c90. Donor tools/rbxgs v8datamodel/FlagStand.cpp FlagStand::AffixFlag. The x87 sequence keeps the translation
 	// in registers and adds a dword 0.5f constant, which only /fp:fast reproduces (unit flag; no exact lost).
-	void FlagStand::AffixFlag(Flag* flag)
-	{
-		if (!GetFlag())
-		{
-			flag->setParent(getParent());
+void FlagStand::AffixFlag(Flag* flag)
+{
+	if (GetFlag())
+		return;
 
-			PartInstance* handle = flag->getHandle();
-			if (handle)
-			{
-				handle->setCoordinateFrame(G3D::CoordinateFrame());
+	flag->setParent(getParent());
+	PartInstance* handle = flag->getHandle();
+	if (!handle)
+		return;
 
-				G3D::Vector3 location = getLocation().translation;
-				location.y += 0.5f;
+	handle->setCoordinateFrame(G3D::CoordinateFrame());
 
-				handle->moveToPoint(location);
-				handle->join();
-			}
-		}
-	}
+	G3D::Vector3 position = getLocation().translation;
+	position.y += 0.5f;
+	handle->moveToPoint(position);
+	handle->join();
+}
 
 	void FlagStand::setTeamColor(BrickColor color)
 	{

@@ -7,6 +7,9 @@ namespace Reflection {
 template<class C, class Sig>
 class SignalDesc {
 public:
+    // INFERRED: sizeof(SignalDesc<>) is 0x34 (52 bytes, 4-aligned: the real reflection/signal.h class). The exe ctor constructs the real
+    // descriptor into this object, so the stand-in must not be smaller (an empty class overflowed the neighbouring data).
+    int storage[13];
     SignalDesc(const char* name, const char* arg);
     ~SignalDesc();
 };

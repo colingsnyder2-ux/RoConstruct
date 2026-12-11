@@ -1,0 +1,521 @@
+// 2008-06 native RBX::DataModel::closeDataModel 0057b800 (static, 496 B), a row of the DataModel unit (inactive).
+// Identity: registry ?closeDataModel@DataModel@RBX@@SAXV?$shared_ptr@VDataModel@RBX@@@boost@@_N@Z; caller
+// CWorkspace (closeDataModel(dataModel, true)). Shape after the donor tools/openrbx v8datamodel/DataModel.cpp
+// closeDataModel(dataModel, joinRunThread) with the 2008 differences read from the target.
+#include "v8datamodel/DataModel.h"
+#include "v8datamodel/ChangeHistoryService.h"
+#include "util/RunStateOwner.h"
+#include "reflection/signal.h"
+
+namespace RBX
+{
+	// INFERRED: Service.h only forward-declares the ServiceProvider Closing event; the target passes it as one
+	// zeroed byte (mov byte [esp+0x38], 0; push) to Notifier<ServiceProvider, Closing>::raise 005768b0, so it is
+	// an empty class (RTTI .?AV?$Notifier@VServiceProvider@RBX@@VClosing@2@@RBX@@ names it a class).
+	class Closing
+	{
+	};
+
+	// INFERRED: the DataModel unit's "Close" signal descriptor (dword 00974fc8, vtable 008300a4
+	// SignalDesc<DataModel, void()>, initializer ??__Eevent_Closing@RBX@@YAXXZ 007f36a0); defined with the rest of
+	// the DataModel reflection rows, referenced here.
+	Reflection::SignalDesc<DataModel, void()> event_Closing("Close"); // INFERRED: defined here (no other DataModel source defines it): dword 00974fc8, dynamic initializer 007f36a0
+
+	// 0057b800: under the first Lock (00411b40 / ~Lock 005773c0): ChangeHistoryService (find 00452a00, null-checked
+	// provider) setEnabled(false) 0058c8b0, renderEnabled (+0x259) = false, runService (+0x20c/+0x210, shared_count
+	// operator= 004025b0) requestStop 00554330 unconditionally. Then stop 00554460 when joinRunThread and runService.
+	// Under the second Lock: raise Closing 005768b0 (ServiceProvider Notifier base +0x130), event_Closing fire
+	// (findSignalInstance 0056b620 on SignalSource +0x14, signal0 operator() 004b5950), clearContents 00578ef0,
+	// removeAllChildren 0055afd0, clearServices 00572db0.
+	void DataModel::closeDataModel(boost::shared_ptr<DataModel> dataModel, bool joinRunThread)
+	{
+		boost::shared_ptr<RunService> runService;
+		{
+			DataModel::Lock lock(dataModel);
+
+			if (ChangeHistoryService* changeHistory = ServiceProvider::find<ChangeHistoryService>(dataModel.get()))
+				changeHistory->setEnabled(false);
+
+			dataModel->renderEnabled = false;
+			runService = dataModel->runService;
+			runService->requestStop();
+		}
+
+		if (joinRunThread && runService)
+			runService->stop();
+
+		{
+			DataModel::Lock lock(dataModel);
+
+			// INFERRED: the donor calls the DataModel inline raiseClose() here (raise Closing, then fire event_Closing
+			// on this); the target keeps that single this in esi for both, which the core DataModel.h (no raiseClose
+			// declaration) is reproduced with through one local pointer.
+			DataModel* model = dataModel.get();
+			model->Notifier<ServiceProvider, Closing>::raise(Closing());
+			event_Closing.fire(model);
+
+			dataModel->clearContents();
+			dataModel->removeAllChildren();
+			dataModel->clearServices();
+		}
+	}
+}
+
+// 2008-06 RBX::DataModel::getMutex() const (00464710). The static DataModel::getMutex(Instance*) 00464750
+// (Inferred_00464750.cpp) calls it out of line after the DataModel dynamic_cast (call at 0046479b), so it is a separate
+// out-of-line member and not inlined there.
+
+namespace RBX
+{
+	// 00464710 (registry placeholder func_00464710): copies the shared_ptr<recursive_mutex> member (+0x25c / count
+	// +0x260, lock xadd) into the return slot; ret 4.
+	boost::shared_ptr<boost::recursive_mutex> DataModel::getMutex() const
+	{
+		return mutex;
+	}
+}
+
+// 00464750: real name from the identity registry; body byte-proved against the native headers (named lane)
+#include "util/Name.h"
+
+namespace RBX {
+
+boost::shared_ptr<boost::recursive_mutex> __cdecl DataModel::getMutex(Instance* context)
+{
+	if (!context)
+		return boost::shared_ptr<boost::recursive_mutex>();
+
+	Instance* root = context;
+	if (context->getParent())
+		root = context->getRootAncestor();
+
+	DataModel* dataModel = dynamic_cast<DataModel*>(root);
+	if (!dataModel)
+		return boost::shared_ptr<boost::recursive_mutex>();
+
+	return dataModel->getMutex();
+}
+
+}
+
+// 2008-06 native DataModel::httpGet 0057bc00 and httpPost 0057be10. Bodies from donor tools/rbxgs
+// Client/App/v8datamodel/DataModel.cpp:140 / :160 (doHttpGet 00575060 / doHttpPost 00575120 are the sync workers).
+#include "util/standardout.h"
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/thread/thread.hpp>
+
+namespace RBX
+{
+	// 00597110 (cdecl, __declspec-free): wraps a function0 into a named background task; default priority -1 (pushed by 0057bd0b).
+	boost::function0<void> background_function(const boost::function0<void>& f, const char* name, int priority = -1);
+
+// removed: dead (OPT:REF), no original identity: DataModel::httpPost
+}
+
+// ServiceProvider::askAddChild 00575240 (vtable slot 2): only Service instances may be children.
+#include "v8tree/Service.h"
+
+namespace RBX {
+// removed: dead (OPT:REF), no original identity: ServiceProvider::askAddChild
+}
+
+// 005756e0: real name from the identity registry; body byte-proved against the native headers (named lane)
+#include "GuiHud2008/GuiBuilder2008.h"
+#include "RbxGraphics/Adorn.h"
+#include "v8datamodel/Workspace.h"
+
+namespace RBX {
+
+void DataModel::buildGui(Adorn* adorn)
+{
+	GuiBuilder builder;
+	builder.buildGui(adorn, this, workspace.get());
+}
+
+}
+
+// 2008-06 native StringConverter<T>::convertToValue instances (inactive). util/Utilities.h declares the member without a body.
+//   int 005be5a0, float 005be790, double 005be680, BrickColor 005bf0a0, Vector2int16 005be950, Color3 005bed50, Vector3 005bea10 (toString) / 005bebb0
+#include <limits>
+#include <boost/lexical_cast.hpp>
+#include "util/Utilities.h"
+#include "v8datamodel/BrickColor.h"
+#include "G3D/Vector2int16.h"
+#include "G3D/Color3.h"
+#include "G3D/Vector3.h"
+#include <stdlib.h>
+#include <stdio.h>
+
+namespace RBX
+{
+	// Numbers: empty text fails, lexical_cast failure (bad_lexical_cast) fails.
+	// dedup: RBX::StringConverter<int>::convertToValue defined in Fn_005be5a0.obj
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	// Floating point text also accepts the INF / -INF / NAN spellings.
+	// dedup: RBX::StringConverter<float>::convertToValue defined in Fn_005be790.obj
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	// dedup: RBX::StringConverter<double>::convertToValue defined in Fn_005be680.obj
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	// dedup: RBX::StringConverter<class RBX::BrickColor>::convertToValue defined in Fn_005bf0a0.obj
+
+
+
+
+
+
+	// "x,y" or "x;y": split at the first separator (data 00838460 is ",;").
+	// dedup: RBX::StringConverter<class G3D::Vector2int16>::convertToValue defined in Fn_005be950.obj
+
+
+
+
+
+
+
+
+
+
+
+
+
+	// Color3: "#rrggbb", "0xrrggbb" (hex bytes scaled by 1/255), or "r,g,b" / "r;g;b" floats.
+	// dedup: RBX::StringConverter<class G3D::Color3>::convertToValue defined in Fn_005bed50.obj
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	// 005bea10: "x, y, z" from the float converter (005be040) joined by ", " (00812e50).
+	template<>
+	std::string StringConverter<G3D::Vector3>::convertToString(const G3D::Vector3& value)
+	{
+		std::string result = StringConverter<float>::convertToString(value.x);
+		result += ", ";
+		result += StringConverter<float>::convertToString(value.y);
+		result += ", ";
+		result += StringConverter<float>::convertToString(value.z);
+		return result;
+	}
+
+	// 005bebb0: "x,y,z" / "x;y;z" floats (separator set 00838460 ",;"), same split as the Color3 float branch.
+	template<>
+	bool StringConverter<G3D::Vector3>::convertToValue(const std::string& text, G3D::Vector3& value)
+	{
+		int first = text.find_first_of(",;", 0, 2);
+		if (first < 0)
+			return false;
+		value.x = (float)atof(text.substr(0, first).c_str());
+		int start = first + 1;
+		int second = text.find_first_of(",;", start, 2);
+		if (second < start)
+			return false;
+		value.y = (float)atof(text.substr(start, second - start).c_str());
+		int next = second + 1;
+		if ((int)text.size() < next)
+			return false;
+		value.z = (float)atof(text.substr(next, text.size() - next).c_str());
+		return true;
+	}
+
+	// 005becc0: copies BrickColor::name() (005b61b0) into the result string.
+	template<>
+	std::string StringConverter<BrickColor>::convertToString(const BrickColor& value)
+	{
+		return value.name();
+	}
+
+	// 005becf0: _snprintf into a 64-byte buffer with "%g, %g, %g" (00838464).
+	template<>
+	std::string StringConverter<G3D::Color3>::convertToString(const G3D::Color3& value)
+	{
+		char szText[64];
+		_snprintf(szText, 64, "%g, %g, %g", value.r, value.g, value.b);
+		return szText;
+	}
+}
+
+#include <string>
+#include <windows.h>
+
+namespace RBX {
+namespace Render {
+
+static __declspec(noinline) std::string getMaxRes()
+{
+	int width = GetSystemMetrics(SM_CXSCREEN);
+	int height = GetSystemMetrics(SM_CYSCREEN);
+	std::string w = boost::lexical_cast<std::string>(width);
+	std::string h = boost::lexical_cast<std::string>(height);
+	// INFERRED: the separator literal at 0x80f0cc is "x"
+	return w + "x" + h;
+}
+
+}
+}
+
+// INFERRED: thin caller so MSVC compiles static getMaxRes with internal-linkage IPA matching RenderSpecData.cpp.
+std::string Local_005019f0_keep()
+{
+	return RBX::Render::getMaxRes();
+}
+
+#include <sstream>
+
+// INFERRED: this is boost::lexical_cast<unsigned short>(const std::string&) instantiated out of line.
+// The disassembly shows the usual steps: stringstream, unsetf(skipws), precision(5),
+// operator<<(string), operator>>(unsigned short), get()==EOF check, and a bad_lexical_cast throw otherwise.
+extern "C" unsigned short fn_005e01b0(const std::string& s)
+{
+    return boost::lexical_cast<unsigned short>(s);
+}
+
+namespace RBX {
+extern template boost::shared_ptr<DataModel> Creatable<Instance>::create<DataModel>();
+
+// removed: dead (OPT:REF), no original identity: DataModel::createDataModel
+}
+
+double RBX::DataModel::getDutyCycle() const { return runService->dutyCycle(); }
+
+namespace RBX {
+// dedup: RBX::DataModel::Lock::Lock defined in Fn_0043f1c0.obj
+// dedup: RBX::DataModel::Lock::Lock defined in Fn_0043f1c0.obj
+// removed: dead (OPT:REF), no original identity: Lock::doLock
+// dedup: RBX::DataModel::Lock::~Lock defined in Fn_0043f1c0.obj
+}
+
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
+template class boost::shared_ptr<boost::recursive_mutex>;
+
+double RBX::DataModel::getGameTime() const { return runService->gameTime(); }
+double RBX::DataModel::getFrameRate() const { return runService->frameRate(); }
+
+// 2008-06 native DataModel::onChildAdded 00575750 and DataModel::onEvent(RunService, RunTransition) 00575840 (inactive).
+// Same logic as the 2007 donor DataModel.cpp:82/96 (read for evidence): a NetworkClient child locks play mode and nulls the
+// workspace mouse command; run-state transitions drive the workspace (RS_RUNNING -> start, RS_PAUSED -> stop, back to
+// RS_NORMAL from running -> reset). The 2008 onEvent first tests the flag at +0x259 (renderEnabled) and has no TimeState.
+
+namespace RBX
+{
+// removed: dead (OPT:REF), no original identity: DataModel::onEvent
+}
+
+// GuiBuilder is the native 2008-06 one (GuiHud2008/GuiBuilder2008.h: 8-byte dataModel/workspace, buildGui 00605c20),
+// not the donor v8datamodel/GuiBuilder.h. 005756e0 reads DataModel::workspace at +0x204 and passes it with `this`.
+// BLOCKED (core header): native-headers/v8datamodel/DataModel.h does not declare `void buildGui(Adorn*)`
+// (?buildGui@DataModel@RBX@@QAEXPAVAdorn@2@@Z, identity registry 005756e0), so this unit fails with C2039 until
+// the owner adds it. With that one declaration (plus `class Adorn;`) in a test overlay this body compiled
+// byte-exact (prove.py, inactive_exact, 31 bytes).
+
+
+#include "v8tree/PropertyChanged.h"
+
+namespace RBX {
+// removed: dead (OPT:REF), no original identity: DataModel::onChildChanged
+}
+
+// DataModel vtable 008303cc slots 5 / 6 (vtable-slot-base over ??_7ServiceProvider slots 5 / 6, onDescendentAdded
+// 005726a0 / onDescendentRemoving 005726c0): each calls the ServiceProvider override, then setDirty(true) through the
+// IDataState subobject at +0x1f0 (virtual slot 0, tail call). Both overrides are now declared in the core headers
+// v8tree/Service.h (ServiceProvider) and v8datamodel/DataModel.h (DataModel), so the former
+// DATAMODEL_HEADER_DECLARES_DESCENDENT_HOOKS guard is dropped.
+namespace RBX {
+// removed: dead (OPT:REF), no original identity: DataModel::onDescendentRemoving
+}
+
+// 2008-06 native rows of the Creatable / ServiceProvider template instances that the DataModel translation unit
+// (v8datamodel/DataModel.cpp, 00574f10..0057c1af) emits inside the application range 00574000..00578000, inactive.
+// Verified by tests/record_native_app_unit574.py. Every header is a committed native header, read-only here.
+//
+// The rows lie in the COMDAT run of the DataModel unit (link order, evidence names):
+//   * boost::shared_ptr<C>(C*, Creatable<Instance>::Deleter) for Workspace 00576b20, GuiRoot 00576bd0 and
+//     LocalBackpack 00576d10 (171 B each, the enable_shared_from_this hook-up; each calls the shared_count instance
+//     005766c0 / 00576750 / 00576810 that creatable-shared-count counts). shared_ptr<DataModel> 00576a70 is not built:
+//     it needs create<DataModel>, i.e. a declared DataModel() (DataModel.h proposal);
+//   * Creatable<Instance>::create<Workspace, DataModel*>(DataModel*) 00576ff0 (malloc 0x45c, Workspace(IDataState*)
+//     005a4d90 with the DataModel -> IDataState conversion), create<GuiRoot>() 00577090 (malloc 0x144, GuiRoot()
+//     00573b10) and create<LocalBackpack>() 005771b0 (malloc 0x1ac, LocalBackpack() 005fceb0);
+//   * ServiceProvider::doGetClassIndex<LocalBackpack>() 00575630 and callDoGetClassIndex<LocalBackpack>() 00576800.
+#include <boost/thread/once.hpp>
+#include "LocalBackpack2008/LocalBackpack2008.h"
+#include "gui/Gui.h"
+#include "util/Object.h"
+
+namespace RBX
+{
+	template<class Class> size_t ServiceProvider::doGetClassIndex() { static size_t index = newIndex(); return index; }
+	template<class Class> void ServiceProvider::callDoGetClassIndex() { doGetClassIndex<Class>(); }
+
+	template size_t ServiceProvider::doGetClassIndex<LocalBackpack>();
+	template void ServiceProvider::callDoGetClassIndex<LocalBackpack>();
+}
+
+template boost::shared_ptr<RBX::Workspace> RBX::Creatable<RBX::Instance>::create<RBX::Workspace, RBX::DataModel*>(RBX::DataModel*);
+template boost::shared_ptr<RBX::GuiRoot> RBX::Creatable<RBX::Instance>::create<RBX::GuiRoot>();
+template boost::shared_ptr<RBX::LocalBackpack> RBX::Creatable<RBX::Instance>::create<RBX::LocalBackpack>();
+
+// Batch 51: 00574f80 (18 B, registry placeholder func_00574f80) is DataModel::setUiMessageBrickCount, the inline
+// v8datamodel/DataModel.h body `uiMessage = "[[[progress]]]"` (std::string::operator=(const char*) import on
+// this +0x234 with the literal 0082fd64). The DataModel.cpp object emits it out of line because its address is the
+// member pointer of the "SetMessageBrickCount" function descriptor: the dynamic initializer 007f3670 pushes
+// security 1 / "SetMessageBrickCount" 008304b4 / the 8-byte member pointer {00574f80, 0} and calls the
+// BoundFuncDesc<DataModel, void(), 0> constructor 00579920 on the static object 00974eb8 (donor openrbx
+// v8datamodel/DataModel.cpp func_SetUIMessageBrickCount; the target binary passes security 1).
+// BLOCKED: the core v8datamodel/DataModel.h does not declare it. Proposal, public section next to getGuiRoot:
+//     void setUiMessageBrickCount() { uiMessage = "[[[progress]]]"; }   // 00574f80
+// Define DATAMODEL_HEADER_DECLARES_SETUIMESSAGEBRICKCOUNT (or drop the guard) once the core header declares it.
+#ifdef DATAMODEL_HEADER_DECLARES_SETUIMESSAGEBRICKCOUNT
+#include "reflection/reflection.h"
+
+namespace RBX
+{
+	static Reflection::BoundFuncDesc<DataModel, void(), 0> func_SetUIMessageBrickCount(&DataModel::setUiMessageBrickCount, "SetMessageBrickCount", static_cast<Reflection::FunctionDescriptor::Security>(1));
+}
+#endif
+
+// 00577630 / 00577670: boost::function invokers for bound string(*)(string) and string(*)(string,string),
+// instantiated by DataModel.cpp (library rbxgs v8datamodel/DataModel.cpp).
+
+typedef boost::_bi::bind_t<
+    std::string,
+    std::string (__cdecl*)(std::string),
+    boost::_bi::list1<boost::_bi::value<std::string> > > RbxBindStr1;
+typedef boost::_bi::bind_t<
+    std::string,
+    std::string (__cdecl*)(std::string, std::string),
+    boost::_bi::list2<boost::_bi::value<std::string>, boost::_bi::value<std::string> > > RbxBindStr2;
+
+template struct boost::detail::function::void_function_obj_invoker0<RbxBindStr1, void>;
+template struct boost::detail::function::void_function_obj_invoker0<RbxBindStr2, void>;
+
+// 2008-06 native Creatable<Instance>::create<ControllerService>() instance (inactive): malloc 0x144, constructor
+// ControllerService::ControllerService 005cb9e0. The registry names this address create<ForceField> (0045c580), but
+// create<ForceField> is 005c1520 (malloc 0x148, constructor 0062d6b0, v8datamodel/ForceField.h sizeof 0x148), so the
+// original ForceField size was right and the address is the ControllerService factory.
+#include "v8datamodel/UserController.h"
+
+using namespace RBX;
+template boost::shared_ptr<ControllerService> Creatable<Instance>::create<ControllerService>();
+
+// 00577670 ?invoke@?$void_function_obj_invoker0@V?$bind_t@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@P: explicit template instantiation (generic_templates.py, class form, byte-proved standalone)
+#include <map>
+#include <set>
+#include <list>
+#include <vector>
+#include <algorithm>
+#include <functional>
+#include <memory>
+#include <boost/shared_ptr.hpp>
+#include <boost/weak_ptr.hpp>
+#include <boost/any.hpp>
+
+template class boost::detail::function::void_function_obj_invoker0<boost::_bi::bind_t<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,std::char_traits<char>,std::allocator<char> > (__cdecl*)(std::basic_string<char,std::char_traits<char>,std::allocator<char> >),boost::_bi::list1<boost::_bi::value<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >,void>;

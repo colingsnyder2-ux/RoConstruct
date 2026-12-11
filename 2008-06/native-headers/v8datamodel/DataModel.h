@@ -23,6 +23,7 @@ class ContentId;
 class Adorn;
 class GuiEvent;
 class GuiResponse;
+class UIEvent;
 extern char sDataModel[];
 
 // Inactive candidate: RTTI, constructor and recovered 0057a1b0 source define
@@ -40,6 +41,14 @@ public:
         explicit Lock(boost::shared_ptr<const DataModel>);
         ~Lock();
     };
+
+    // INFERRED: 0057be10 (bound as "HttpPost"(url, data, synchronous) by the initializer 007f3570); signature from the descriptor type
+    // BoundFuncDesc<DataModel, std::string(std::string, std::string, bool), 3>.
+    std::string httpPost(std::string url, std::string data, bool synchronous);
+    // INFERRED: 0057bc00 (bound as "HttpGet"(url, synchronous) by the initializer 007f3530).
+    std::string httpGet(std::string url, bool synchronous);
+    static std::string doHttpGet(std::string url);   // 00575060 (INFERRED access: CA = private static)
+    static std::string doHttpPost(std::string url, std::string data);   // 00575120
 
     boost::shared_ptr<LocalBackpack> localBackpack;
     boost::shared_ptr<Workspace> workspace;
@@ -71,11 +80,21 @@ public:
     double getFrameRate() const;
     double getDutyCycle() const;
     void clearContents();
+    // INFERRED: 00579db0 (bound as "Load"(url) by the initializer 007f34d0); name from the rbxgs donor unit.
+    void loadContent(ContentId contentId);
+    // INFERRED: names of the inline setters bound as "SetMessage" 00574f10 / "ClearMessage" 00574f60 / "SetMessageBrickCount" 00574f80.
+    void setUiMessage(std::string message) { uiMessage = message; }
+    void clearUiMessage() { uiMessage = ""; }
+    void setUiMessageBrickCount() { uiMessage = "[[[progress]]]"; }
     // INFERRED: 00579c10 authentic save(ContentId) declaration and call shape.
     void save(ContentId contentId);
     // INFERRED: 00579f70 (DataModelGetObjectsFunctions) returns the loaded instances by ContentId.
     boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > get(ContentId contentId);
     void buildGui(Adorn* adorn);   // INFERRED: 005756e0 (DataModelGui)
+    void renderPass2d(Adorn* adorn, IMetric* metric);   // 0057a1b0 (AutoRecover_0057a1b0.cpp; called by CRobloxWnd::doRender 0045e3f0)
+    void renderPass3dAdorn(Adorn* adorn);   // INFERRED name: 0057a6c0, called after renderPass2d by CRobloxWnd::doRender 0045e3f0 / run 0045bc80
+    // INFERRED: 00575ba0 authentic processEvent(const UIEvent&) from the openrbx donor DataModel.cpp (ret 4, this = DataModel*).
+    void processEvent(const UIEvent& event);
     // INFERRED: 00579c10 passes this ? getContentProvider() : 0 as the first argument of the
     // 2008-06 TextXmlWriterWithEmbeddedContent(RBX::ContentProvider*, std::ostream&) constructor;
     // the selected image resolves the direct call to 0x41eea0.

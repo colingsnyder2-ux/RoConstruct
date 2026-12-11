@@ -1,6 +1,6 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS
-#include "CRobloxView.h"
 #include "CMainFrame.h"
+#include "CRobloxView.h"
 #include "util/DxUserInput.h"
 #include "v8datamodel/DataModel.h"
 

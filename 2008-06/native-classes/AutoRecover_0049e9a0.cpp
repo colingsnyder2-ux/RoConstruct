@@ -8,7 +8,7 @@ class DescribedBase;
 class ClassDescriptor {
 public:
     ClassDescriptor(ClassDescriptor& base, const char* name);
-    ~ClassDescriptor(); // INFERRED: atexit dtor stub at 0x7fba80
+    virtual ~ClassDescriptor(); // exe ??1ClassDescriptor@Reflection@RBX@@UAE@XZ is virtual; INFERRED: atexit dtor stub at 0x7fba80
     char data[1];       // INFERRED: real size unknown
 };
 template <class T, const char* const* Name, class B>

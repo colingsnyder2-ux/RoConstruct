@@ -1,6 +1,6 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS
-extern "C" void __fastcall fn_005f1dd0(SemaphoreGuard* self, int unusedEdx);
-extern "C" void __fastcall fn_00594d40(ScopedLockHolder* self, int unusedEdx);
+extern "C" void __fastcall fn_005f1dd0(void* self, int unusedEdx, int a1);
+extern "C" void __fastcall fn_00594d40(void* self, int unusedEdx, int a1, int a2);
 extern "C" int __fastcall fn_005f1df0(void* self, int unusedEdx);
 extern "C" void __fastcall fn_00594ce0(void* self, int unusedEdx);
 extern "C" void __fastcall fn_00594d00(void* self, int unusedEdx);

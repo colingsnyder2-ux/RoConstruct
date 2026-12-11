@@ -6,17 +6,17 @@ namespace RBX {
 inline const Name& Verb::getName() const { return name; }
 void recordCameraHistory(const char*, const Instance*);
 
-void PrimaryControllerCommand::doIt(IDataState* state)
-{
-    applyController(1);
-    recordCameraHistory(getName().c_str(), workspace.get());
-    state->setDirty(true);
-}
+// dedup: RBX::PrimaryControllerCommand::doIt defined in Fn_00581920.obj
 
-void SecondaryControllerCommand::doIt(IDataState* state)
-{
-    applyController(2);
-    recordCameraHistory(getName().c_str(), workspace.get());
-    state->setDirty(true);
-}
+
+
+
+
+
+// dedup: RBX::SecondaryControllerCommand::doIt defined in Fn_00581960.obj
+
+
+
+
+
 }

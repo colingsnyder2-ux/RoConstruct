@@ -12,6 +12,7 @@
 // 005e6c70 and addChild 005e6f70; removePrimitiveImp 005e5ff0 is a parked draft (see its comment).
 // Clump(Primitive*) 005e6cf0 and removePrimitiveImp 005e5ff0 call Primitive::setClump 005e7550 (Primitive2008.h) and
 // Body::setParent 006148b0 (native-headers/v8kernel/Body2008.h).
+#undef _RELEASEASSERT // INFERRED: 005e5200 fastRemoveShort has no assert code in the 2008 binary
 #include <G3D/Array.h>
 #include <G3D/CoordinateFrame.h>
 #include "v8world/Primitive2008.h"

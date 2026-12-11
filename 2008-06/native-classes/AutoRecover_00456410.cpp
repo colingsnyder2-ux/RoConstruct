@@ -17,7 +17,7 @@ struct sp_counted_base {
 // INFERRED: vtable comes from this real class instead of a hardcoded address.
 struct sp_counted_impl : sp_counted_base {
     Instance* ptr;
-    sp_counted_impl(Instance* p) : ptr(p) { use_count = 1; weak_count = 1; }
+    sp_counted_impl(Instance* p) { use_count = 1; weak_count = 1; ptr = p; }
     virtual void dispose() { Deleter()(ptr); }
 };
 
@@ -32,10 +32,7 @@ extern "C" shared_count* __fastcall fn_00456410(shared_count* self, int unusedEd
     self->pi = 0;
     try {
         void* mem = fn_006a0920(0x14);
-        sp_counted_base* b = 0;
-        if (mem)
-            b = new (mem) sp_counted_impl(p);
-        self->pi = b;
+        self->pi = mem ? new (mem) sp_counted_impl(p) : 0;
     } catch (...) {
         d(p);
         throw;

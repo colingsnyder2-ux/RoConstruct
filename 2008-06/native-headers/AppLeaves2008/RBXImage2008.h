@@ -26,7 +26,7 @@ public:
             ::DeleteObject(hBitmap);
         }
     }
-    HBITMAP Detach() throw()
+    __forceinline HBITMAP Detach() throw()   // forced: inlined into 00442db0, no standalone copy in the original
     {
         HBITMAP hBitmap;
         hBitmap = m_hBitmap;
@@ -42,7 +42,7 @@ public:
         return hBitmap;
     }
     enum DIBOrientation { DIBOR_DEFAULT, DIBOR_TOPDOWN, DIBOR_BOTTOMUP };
-    static const DWORD createAlphaChannel = 0x01;
+    enum { createAlphaChannel = 0x01 };   // INFERRED: the original has no ?createAlphaChannel data definition, so an enumerator
 
     // 00442f70: CreateEx(nWidth, nHeight, nBPP, BI_RGB, NULL, dwFlags).
     BOOL Create(int nWidth, int nHeight, int nBPP, DWORD dwFlags = 0) throw();
@@ -56,12 +56,13 @@ public:
         UpdateBitmapInfo(eOrientation);
     }
     void UpdateBitmapInfo(DIBOrientation eOrientation);   // 00442ce0 (GetObjectA with sizeof(DIBSECTION) 0x54)
-    static int ComputePitch(int nWidth, int nBPP)
+    static __forceinline int ComputePitch(int nWidth, int nBPP)
     {
         return ((((nWidth * nBPP) + 31) / 32) * 4);
     }
     void* GetPixelAddress(int x, int y) throw();   // 00442c50
     int GetWidth() const throw();                   // 00442c80
+    operator HBITMAP() const throw();               // 00442cd0, called out of line by 0042f0a0
 
 private:
     HBITMAP m_hBitmap;           // +0x04

@@ -31,13 +31,13 @@ namespace RBX
 			return out;
 		}
 
-		std::string stringify(double x)
-		{
-			std::ostringstream o;
-			if (!(o << x))
-				throw BadConversion("stringify(double)");
-			return o.str();
-		}
+		// dedup: RBX::RenderNew::stringify defined in Fn_007adbe0.obj
+
+
+
+
+
+
 
 		TextureProxy::TextureProxy(const std::string& name)
 			: loaded(false)

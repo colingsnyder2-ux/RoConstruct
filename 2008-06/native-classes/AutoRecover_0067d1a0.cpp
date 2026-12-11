@@ -9,7 +9,7 @@ struct Elem8 {
     unsigned int hi;
 };
 
-extern "C" void fn_0067c780(HeapElem* first, int hole, int len, int v0, int v1);
+extern "C" void __fastcall fn_0067c780(unsigned int ecxHi, int unusedEdx, Elem8* first, int hole, int len, unsigned int v0, unsigned int v1);
 
 // INFERRED: argument order is (first, last), cdecl.
 extern "C" void fn_0067d1a0(Elem8* first, Elem8* last)

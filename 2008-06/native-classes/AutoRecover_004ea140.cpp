@@ -1,4 +1,8 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: opaque type, only used by pointer in this unit
+struct TreeNode;
+struct TreeOwner;
+struct TreeKey;
 #include <stdlib.h>
 #include <windows.h>
 
@@ -49,7 +53,7 @@ struct FnTree {
     char* head;       // +0x18 (end node)
 };
 
-extern "C" TreeNode* __fastcall fn_004e61e0(TreeOwner* self, int unusedEdx, TreeKey* arg);
+extern "C" TreeNode* __fastcall fn_004e61e0(int key); // INFERRED: single register arg, from the call site
 extern "C" int __fastcall fn_004e9c50(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
 
 extern "C" void* __fastcall fn_004ea140(FnTree* self, int unusedEdx, FnKey* key)

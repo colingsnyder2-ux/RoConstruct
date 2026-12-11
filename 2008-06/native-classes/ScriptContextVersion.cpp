@@ -11,9 +11,9 @@
 namespace RBX
 {
 	// 005a8720
-	int getVersion(lua_State* L)
-	{
-		lua_pushstring(L, Network::API::version.c_str());
-		return 1;
-	}
+	// dedup: RBX::getVersion defined in Fn_005a8720.obj
+
+
+
+
 }

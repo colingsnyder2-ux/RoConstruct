@@ -6,6 +6,8 @@
 #include "Network/Replicator2008.h"
 #include "Network/NetworkSettings.h"
 #include "Network/Player.h"
+#include "Network/Players.h"
+#include "Network/ClientProxy2008.h" // Server::ClientProxy: the server-side Replicator (ownership filter below is client-only)
 #include "AppUnit49C_2008/Streaming2008.h"
 #include "v8datamodel/ModelInstance.h"
 #include "v8datamodel/PartInstance.h"
@@ -29,6 +31,20 @@ namespace
 		item.accumulated = physicsResetValue;
 		item.lastSendStep = 0;
 	}
+
+	// BROWSER DEVIATION: a client owns only its own character. The 2008 client never
+	// sent physics at all (sendPhysicsEnabled is set only by the server's ClientProxy);
+	// this build runs the client's sender so the server mirror follows the character.
+	// Without this filter the client also sends every replicated loose part and map
+	// assembly back to the server, which applies those stale samples on top of its own
+	// simulation -- a dropped bomb gets yanked between two positions.
+	bool isCharacterPart(const boost::shared_ptr<RBX::PartInstance>& part, RBX::ModelInstance* character)
+	{
+		for (RBX::Instance* node = part->getParent(); node; node = node->getParent())
+			if (node == character)
+				return true;
+		return false;
+	}
 }
 
 namespace RBX
@@ -45,8 +61,33 @@ namespace RBX
 			int packets = 0;
 			bool open = false;
 
+			// BROWSER DEVIATION: only a client filters; the server keeps sending every
+			// assembly, as in 2008. Resolve the owned character the same way step() does,
+			// and fail open when it is not available yet.
+			bool clientPeer = dynamic_cast<Server::ClientProxy*>(this->replicator) == NULL;
+			ModelInstance* ownedCharacter = NULL;
+			if (clientPeer)
+			{
+				Player* player = this->replicator->findTargetPlayer();
+				if (!player)
+				{
+					Players* players = ServiceProvider::find<Players>(this->replicator);
+					if (players)
+						player = players->getLocalPlayer();
+				}
+				if (player)
+					ownedCharacter = player->getCharacter();
+			}
+
 			while (cursor != index.end())
 			{
+				PartItem snapshot(*cursor);
+				if (clientPeer && ownedCharacter && !isCharacterPart(snapshot.part, ownedCharacter))
+				{
+					++cursor;
+					continue;
+				}
+
 				if (!open)
 				{
 					if (packets >= maxPackets)
@@ -59,7 +100,6 @@ namespace RBX
 					packet << (unsigned char)80;
 				}
 
-				PartItem snapshot(*cursor);
 				if (!writePhysicsSnapshot(packet, snapshot))
 				{
 					++cursor;
@@ -112,6 +152,16 @@ namespace RBX
 			ModelInstance* character = 0;
 			G3D::CoordinateFrame playerFrame;
 			Player* player = this->replicator->findTargetPlayer();
+			// BROWSER DEVIATION: on a client the target player comes from Replicator::players
+			// (+0x2c70), which can still be null early in the join; the character then lost its
+			// DBL_MAX priority and competed with every loose part in the map, so its samples
+			// starved and the server's mirror froze or drifted. Fall back to the Players service.
+			if (!player)
+			{
+				Players* players = ServiceProvider::find<Players>(this->replicator);
+				if (players)
+					player = players->getLocalPlayer();
+			}
 			if (player)
 			{
 				character = player->getCharacter();

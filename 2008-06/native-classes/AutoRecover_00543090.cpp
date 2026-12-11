@@ -9,7 +9,7 @@ struct TreeSetInt {
 
 // INFERRED: call site pushes no args, so Buynode helper is declared with 0 stack args.
 extern "C" void* __fastcall fn_00545260(void* self, int unusedEdx);
-extern "C" int fn_00542e00(int value);
+extern "C" char* __fastcall fn_00542e00(void* ecxArg, int unusedEdx, int value); // INFERRED: ecx+edx+one stack arg per the call sites
 extern "C" void** __fastcall fn_005423f0(void* self, int unusedEdx);
 extern "C" void** __fastcall fn_005508e0(void* self, int unusedEdx);
 extern "C" void** __fastcall fn_0054cec0(void* self, int unusedEdx);
@@ -17,7 +17,7 @@ extern "C" void** __fastcall fn_0054cec0(void* self, int unusedEdx);
 extern "C" void __fastcall fn_00543090(TreeSetInt* self, int unusedEdx)
 {
     self->head = fn_00545260(self, 0);
-    *fn_00542e00(self, 0, self->head) = 1;
+    *fn_00542e00(self, 0, (int)self->head) = 1;
     *fn_005423f0(self, 0) = self->head;
     *fn_005508e0(self, 0) = self->head;
     *fn_0054cec0(self, 0) = self->head;

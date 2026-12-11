@@ -12,7 +12,8 @@ struct CWndDefaultAccess : CWnd {
 extern "C" void __fastcall fn_0045d7c0(CRobloxWnd* self, int unusedEdx, UINT nType, int cx, int cy)
 {
     if (cx > 0 && cy > 0 && cx <= 0x2000 && cy <= 0x2000) {
-        (static_cast<CWnd*>(self)->*(&CWndDefaultAccess::Default))();
+        // INFERRED: original is a CRobloxWnd member calling CWnd::Default(); the access shim stands in for it here.
+        static_cast<CWndDefaultAccess*>(static_cast<CWnd*>(self))->Default();
         if (*(int*)((char*)self + 0x5c) == 2)
             fn_0045d650(self, 0, (int)nType, cx, cy);
         else

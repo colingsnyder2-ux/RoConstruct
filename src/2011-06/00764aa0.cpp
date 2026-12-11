@@ -1,11 +1,26 @@
-// from server: 97% by colin
+// from server: 100% by lenkuti
 // roc-lang: cpp
 // roc-cl: 21022
 // roc-flags: /O2 /GS- /EHsc /MD
-// roc-lib: templates-boost-1_34_1 map_int_wp.cpp
+#include <intrin.h>
+#pragma intrinsic(_InterlockedIncrement)
 
-// Candidate translation unit (score above; library headers required).
-#include <boost/weak_ptr.hpp>
-struct T; typedef boost::weak_ptr<T> E;
-#include <map>
-template class std::map<int, E>;
+struct ControlBlock {
+    long header[2];
+    volatile long weakCount;
+};
+
+struct WeakReference {
+    void* pointer;
+    ControlBlock* control;
+
+    WeakReference(const WeakReference& source, int);
+};
+
+WeakReference::WeakReference(const WeakReference& source, int) {
+    pointer = source.pointer;
+    control = source.control;
+    if (control)
+        _InterlockedIncrement(&control->weakCount);
+}
+

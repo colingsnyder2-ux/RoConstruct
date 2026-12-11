@@ -17,7 +17,7 @@ struct GImage {
 using namespace G3D;
 
 extern "C" int __fastcall fn_0050e280(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
-extern "C" void fn_0050d3c0(unsigned char* out, unsigned int a, unsigned int b, float t);
+extern "C" int __fastcall fn_0050d3c0(void* self, int unusedEdx, int a, int b, int tBits, int zero); // INFERRED: convention/arity from the two call sites (t passed as float bits)
 
 // INFERRED: vtable of the scratch image class (address 0x0081975c in the original exe)
 extern "C" char g_0081975c[];

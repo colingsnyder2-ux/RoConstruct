@@ -10,8 +10,9 @@ namespace RBX {
 
 // INFERRED: unknown callees and once_flag global mapped from 006448f0 disassembly
 extern "C" RBX::GeometryService* __fastcall fn_006447b0(const RBX::ServiceProvider* self);
-extern "C" void __cdecl fn_00643d00(void);
 extern "C" size_t __cdecl fn_006434f0(void);
+// 00643d00 = jmp 0x6434f0: the call_once body, tail-calls the service-index initializer
+extern "C" void __cdecl fn_00643d00(void) { fn_006434f0(); }
 extern "C" boost::once_flag g_0097d5e8;
 
 extern "C" RBX::GeometryService* __fastcall fn_006448f0(const RBX::ServiceProvider* self, int unusedEdx)

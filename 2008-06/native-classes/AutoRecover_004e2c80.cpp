@@ -5,6 +5,8 @@
 struct Vec3 { float x, y, z; };
 struct BrickColorArg { int number; };
 
+// INFERRED: opaque mesh/vector types, only used through pointers in the callee prototypes
+typedef Vec3 Vector3; typedef Vec3 V3; struct MeshData; struct MeshHolder; struct Mesh; struct MeshTarget;
 extern "C" void* fn_006a0920(int size);                                   // operator new
 extern "C" void* __fastcall fn_004dd2e0(void* self, int unusedEdx, int primitive); // Level::Level(Primitive)
 extern "C" void __fastcall fn_004dcbb0(void* arr, int unusedEdx, void* ptrRef);    // Array<RCP<Level>>::append
@@ -46,12 +48,12 @@ extern "C" void __fastcall fn_004e2c80(char* self, int unusedEdx, const Vec3* si
     float paletteF = (float)palette;
 
     int faces[24];
-    fn_004de360(scaled, 0, 0, 0, 0, 0, 0, 0);
-    fn_004def80(scaled, 0, 0, 0, 0, 0, 0, 0);
-    fn_004dfbb0(scaled, 0, 0, 0, 0, 0, 0, 0);
-    fn_004e07e0(scaled, 0, 0, 0, 0, 0, 0, 0);
-    fn_004e1410(scaled, 0, 0, 0, 0, 0, 0, 0);
-    fn_004e2040(scaled, 0, 0, 0, 0, 0, 0, 0);
+    fn_004de360((const Vec3*)scaled, 0, 0, 0, 0, 0); // INFERRED: draft args unrecovered, arity fixed to the prototype
+    fn_004def80((const Vec3*)scaled, 0, 0, 0, 0, 0); // INFERRED: draft args unrecovered, arity fixed to the prototype
+    fn_004dfbb0((const Vec3*)scaled, 0, 0, 0, 0, 0); // INFERRED: draft args unrecovered, arity fixed to the prototype
+    fn_004e07e0((const Vec3*)scaled, 0, 0, 0, 0, 0); // INFERRED: draft args unrecovered, arity fixed to the prototype
+    fn_004e1410((const Vec3*)scaled, 0, 0, 0, 0, 0); // INFERRED: draft args unrecovered, arity fixed to the prototype
+    fn_004e2040((const Vec3*)scaled, 0, 0, 0, 0, 0); // INFERRED: draft args unrecovered, arity fixed to the prototype
 
     if (paletteF != g_one) {
         float uv[2];

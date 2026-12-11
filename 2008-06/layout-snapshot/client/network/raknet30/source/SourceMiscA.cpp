@@ -1,0 +1,347 @@
+/// \file
+///
+/// This file is part of RakNet Copyright 2003 Kevin Jenkins.
+///
+/// Usage of RakNet is subject to the appropriate license agreement.
+/// Creative Commons Licensees are subject to the
+/// license found at
+/// http://creativecommons.org/licenses/by-nc/2.5/
+/// Single application licensees are subject to the license found at
+/// http://www.rakkarsoft.com/SingleApplicationLicense.html
+/// Custom license users are subject to the terms therein.
+/// GPL license users are subject to the GNU General Public
+/// License as published by the Free
+/// Software Foundation; either version 2 of the License, or (at your
+/// option) any later version.
+
+#include "RakPeer.h"
+#include "GetTime.h"
+#include "NetworkIDManager.h"
+#include "RakAssert.h"
+#include <string.h>
+
+void RakPeer::AddToBanList( const char *IP, RakNetTime milliseconds )
+{
+	unsigned index;
+	RakNetTime time = RakNet::GetTime();
+
+	if ( IP == 0 || IP[ 0 ] == 0 || strlen( IP ) > 15 )
+		return ;
+
+	// If this guy is already in the ban list, do nothing
+	index = 0;
+
+	banListMutex.Lock();
+
+	for ( ; index < banList.Size(); index++ )
+	{
+		if ( strcmp( IP, banList[ index ]->IP ) == 0 )
+		{
+			// Already in the ban list.  Just update the time
+			if (milliseconds==0)
+				banList[ index ]->timeout=0; // Infinite
+			else
+				banList[ index ]->timeout=time+milliseconds;
+			banListMutex.Unlock();
+			return;
+		}
+	}
+
+	banListMutex.Unlock();
+
+	BanStruct *banStruct = new BanStruct;
+	banStruct->IP = new char [ 16 ];
+	if (milliseconds==0)
+		banStruct->timeout=0; // Infinite
+	else
+		banStruct->timeout=time+milliseconds;
+	strcpy( banStruct->IP, IP );
+	banListMutex.Lock();
+	banList.Insert( banStruct );
+	banListMutex.Unlock();
+}
+
+void RakPeer::RemoveFromBanList( const char *IP )
+{
+	unsigned index;
+	BanStruct *temp;
+
+	if ( IP == 0 || IP[ 0 ] == 0 || strlen( IP ) > 15 )
+		return ;
+
+	index = 0;
+	temp=0;
+
+	banListMutex.Lock();
+
+	for ( ; index < banList.Size(); index++ )
+	{
+		if ( strcmp( IP, banList[ index ]->IP ) == 0 )
+		{
+			temp = banList[ index ];
+			banList[ index ] = banList[ banList.Size() - 1 ];
+			banList.RemoveAtIndex( banList.Size() - 1 );
+			break;
+		}
+	}
+
+	banListMutex.Unlock();
+
+	if (temp)
+	{
+		delete [] temp->IP;
+		delete temp;
+	}
+
+}
+
+bool RakPeer::IsBanned( const char *IP )
+{
+	unsigned banListIndex, characterIndex;
+	RakNetTime time;
+	BanStruct *temp;
+
+	if ( IP == 0 || IP[ 0 ] == 0 || strlen( IP ) > 15 )
+		return false;
+
+	banListIndex = 0;
+
+	if ( banList.Size() == 0 )
+		return false; // Skip the mutex if possible
+
+	time = RakNet::GetTime();
+
+	banListMutex.Lock();
+
+	while ( banListIndex < banList.Size() )
+	{
+		if (banList[ banListIndex ]->timeout>0 && banList[ banListIndex ]->timeout<time)
+		{
+			// Delete expired ban
+			temp = banList[ banListIndex ];
+			banList[ banListIndex ] = banList[ banList.Size() - 1 ];
+			banList.RemoveAtIndex( banList.Size() - 1 );
+			delete [] temp->IP;
+			delete temp;
+		}
+		else
+		{
+			characterIndex = 0;
+
+#ifdef _MSC_VER
+#pragma warning( disable : 4127 ) // warning C4127: conditional expression is constant
+#endif
+			while ( true )
+			{
+				if ( banList[ banListIndex ]->IP[ characterIndex ] == IP[ characterIndex ] )
+				{
+					// Equal characters
+
+					if ( IP[ characterIndex ] == 0 )
+					{
+						banListMutex.Unlock();
+						// End of the string and the strings match
+
+						return true;
+					}
+
+					characterIndex++;
+				}
+
+				else
+				{
+					if ( banList[ banListIndex ]->IP[ characterIndex ] == 0 || IP[ characterIndex ] == 0 )
+					{
+						// End of one of the strings
+						break;
+					}
+
+					// Characters do not match
+					if ( banList[ banListIndex ]->IP[ characterIndex ] == '*' )
+					{
+						banListMutex.Unlock();
+
+						// Domain is banned.
+						return true;
+					}
+
+					// Characters do not match and it is not a *
+					break;
+				}
+			}
+
+			banListIndex++;
+		}
+	}
+
+	banListMutex.Unlock();
+
+	// No match found.
+	return false;
+}
+
+bool RakPeer::IsActive( void ) const
+{
+	return endThreads == false;
+}
+
+// 2008-06 native RBX::Network::InterpolatingPhysicsReceiver recovery unit.
+// The class and its declared members come from the authentic native header
+// Network/PhysicsSenders2008.h (RTTI / vftable 00824ee4 / link order recovered by the owner).
+//
+// 004b6290 (33 bytes) is the implicitly generated scalar deleting destructor: ~PartItems at +8
+// (004b58f0) followed by operator delete (006a067a) when the flags byte has bit 0.
+// It is emitted here by deleting an instance of the real class; no stand-in type is defined.
+//
+// 004c8150 (602 bytes, PartItem::receive) is written below (batch 24 proved it byte-identical with these declarations).
+//
+// 004c9120 (1641 bytes, receivePacket) is NOT yet recovered. Blocker recorded in the lane receipt:
+// the analog's statement order calls Replicator::deserializeInstanceRef, Player::character (+0x170),
+// Settings (+0x130), StandardOut::print, Guid::Data::readableString, PartInstance::primitive/getAssembly
+// and PartItem::receive (004c8150). PartItem::receive is undeclared in the leased header; the remaining
+// APIs live in headers owned by other leases (Replicator.h, Network/Player.h, util/Settings*, util/StandardOut),
+// so they cannot be declared here without cross-lease header edits. Parked pending owner header proposals.
+// Batch 29 note: deserializeInstanceRef 004a8b60 is now declared in Network/IdSerializer.h. Remaining shape read from
+// the binary: character = findTargetPlayer() (slot 17) ? player+0x170 : NULL; loop deserializeInstanceRef; the part
+// shared_ptr from instance+0xe4 (004c7530); "Physics-in" error prints through StandardOut 005693a0 with strings
+// 008266e8 / 008266c0 / 00826694 / 00826708 (NetworkSettings 0049e890 printPhysicsErrors gates, Guid readable
+// strings 004a98b0); PartInstance 005995f0, Primitive::getAssembly 005e7570, Clump::getAnchored 005e60e0, then the
+// items multi_index hashed find 004c72b0 / insert 004c8da0 of PartItem(part) 004c7a10, PartItem::receive 004c8150 and
+// the ordered-index modify 004c8ef0. Not attempted in batch 29 (1641 B; no analog).
+//
+#include "Network/PhysicsSenders2008.h"
+
+namespace RBX
+{
+	namespace Network
+	{
+		// Defining the real constructor emits the class vftable (00824ee4); its slot 0 is the
+		// implicit scalar deleting destructor at 004b6290.
+		// dedup: RBX::Network::InterpolatingPhysicsReceiver::InterpolatingPhysicsReceiver defined in NetworkPhysicsSenders2008.obj
+
+
+
+	}
+}
+
+// PartItem::receive 004c8150 uses the declarations in Network/PhysicsSenders2008.h (PartItem::receive) and
+// Network/PhysicsReplication.h (IPhysicsSender::readPosition 004ca5c0, error string 008268e8).
+#include "Network/NetworkSettings.h"
+#include "AppUnit49C_2008/Streaming2008.h"
+#include "v8datamodel/PartInstance.h"
+#include "v8datamodel/ModelInstance.h"
+#include "util/standardout.h"
+#include "util/Math.h"
+#include "util/Quaternion.h"
+#include <BitStream.h>
+#include <stdexcept>
+
+namespace RBX
+{
+	namespace Network
+	{
+// removed: dead (OPT:REF), no original identity: PartItem::receive
+	}
+}
+
+// receivePacket 004c9120 additionally reaches the Replicator (findTargetPlayer slot 17, deserializeInstanceRef
+// 004a8b60), Player::getCharacter (+0x170) and the multi_index modify through boost::bind.
+#include "Network/Replicator2008.h"
+#include "Network/Player.h"
+#include "util/Object.h"
+#include "v8world/Assembly.h" // Assembly::getAnchored (the 2008 Clump::getAnchored 005e60e0)
+#include <boost/bind.hpp>
+
+namespace RBX
+{
+	namespace Network
+	{
+		// 004c9120 (1641 bytes, vtable slot of IPhysicsReceiver::receivePacket, thiscall ret 8). Identity: the only
+		// caller of PartItem(part) 004c7a10 and PartItem::receive 004c8150; strings "Physics-in of unidentified %s"
+		// 008266e8 (MESSAGE_WARNING, `push 2`), "Physics-in of part not in workspace %s" 008266c0, "Physics-in of primitive with
+		// no assembly %s" 00826694, "Physics-in of anchored assembly %s" 00826708 (MESSAGE_INFO, `push 1`), all gated by
+		// NetworkSettings printPhysicsErrors (+0x130). Flow from the binary: character = findTargetPlayer() (slot 17)
+		// ? +0x170 : NULL; then until a NULL instance: deserializeInstanceRef 004a8b60,
+		// shared_from_polymorphic_downcast<PartInstance> 004c7530 (Instance enable_shared_from_this base +0xe4; a static cast through 005a1680, no __RTDynamicCast, unlike the dynamic-cast twin 005d42f0), the three
+		// validity checks (PartInstance::nonNullInWorkspace 005995f0, Primitive::getAssembly 005e7570 on the part
+		// +0x228, Clump::getAnchored 005e60e0) each clearing the part, then the hashed find 004c72b0: a known part is
+		// updated through final_modify_ 004c8da0 with bind(&PartItem::receive, _1, ref(bitStream), timeStamp,
+		// character) (16-byte bind_t), otherwise a fresh PartItem reads the sample and is inserted (final_insert_
+		// 004c8ef0) only when the part is valid; ~PartItem 004af950.
+		// dedup: RBX::Network::InterpolatingPhysicsReceiver::receivePacket defined in InterpolatingPhysicsReceiverRecovery_004b6290.obj
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	}
+}
+
+// InterpolatingPhysicsReceiver::step 004c8fa0 and the PartItem helpers it reaches (004c6dc0 / 004c6ed0 / 004c6f70, all
+// registry placeholders between the Association rows 004c6d30.. and PartItem::PartItem 004c7a10 of this unit).
+// The three PartItem members are declared in Network/PhysicsSenders2008.h since batch 46 (measured against a scratch
+// copy in batch 43 nr03).
+#include "v8world/MotorJoint.h" // MotorJoint::setCurrentAngle 005e5da0
+#include <G3D/g3dmath.h>
+
+namespace RBX
+{
+	namespace Network
+	{
+// removed: dead (OPT:REF), no original identity: InterpolatingPhysicsReceiver::step
+	}
+}

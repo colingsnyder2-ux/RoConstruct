@@ -1,4 +1,5 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/g3d-image-2008
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/_scratch_bmp /I{headers}/g3d-image-2008
+// encodeBMP 0050aef0 EXACT (683 B) with scratch BinaryOutput.h (setLength throws std::exception, as in the server-exact unit roc_g3d_bmp_exception); same behaviour as upstream.
 // 2008-06 native G3DGImage_bmp (inactive): upstream tools/libs/g3d-6.09/source/G3Dcpp/GImage_bmp.cpp, verbatim.
 #line 1 ".\\G3Dcpp\\GImage_bmp.cpp"
 /**

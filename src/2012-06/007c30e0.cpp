@@ -1,17 +1,20 @@
-// from server: 54% by atomic.potato
-struct MegaClusterInstance {
-    char gap_31C;
-    void f1();
-    void f2(int);
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+struct S
+{
+    void g(int);
+    void h();
+    unsigned char pad[0x31c];
+    bool flag;
+    void f(int);
 };
-
-extern "C" void __cdecl sub_759320(int);
-extern "C" void sub_7C2220(MegaClusterInstance*);
-
-void MegaClusterInstance::f2(int arg) {
-    if (!this->gap_31C) {
-        sub_759320(arg);
-        this->gap_31C = 1;
-        sub_7C2220(this);
+void S::f(int x)
+{
+    if (!flag)
+    {
+        flag = true;
+        g(x);
+        h();
     }
 }

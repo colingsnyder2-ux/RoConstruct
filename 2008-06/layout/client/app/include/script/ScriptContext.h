@@ -3,18 +3,22 @@
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
 //   Path    : rebuild/2008-06/layout/client/app/include/script/ScriptContext.h
 //
-// Recovered from the shipped binary and tidied for this layout. Where this file
-// is a compiled unit, its object is checked identical to the live recovery source
-// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
 #pragma once
+// onHook is declared below: enables the guarded onHook/scriptHook bodies of the ScriptContext units.
+#define SCRIPTCONTEXT_HEADER_DECLARES_ONHOOK
 #include "script/Script.h"
 #include "script/ScriptEvent.h"
 #include "script/LuaMemory.h"
@@ -87,7 +91,8 @@ namespace RBX
         boost::shared_ptr<Stats::Item> statsItem;
         double exeTime0;
         double exeTime1;
-        int exeState;
+        // INFERRED: volatile — the watchdog thread (005ab4b0) updates it through InterlockedExchange (005ab66b) and
+        volatile int exeState;
         boost::scoped_ptr<boost::thread> exeThread;
         boost::mutex exeMutex;
         boost::condition exeCondition;
@@ -134,6 +139,14 @@ namespace RBX
 
     private:
         void onChangedScriptEnabled(const Reflection::PropertyDescriptor&);
+        // INFERRED name: 005adbf0 (112 B, ret 8), called by the static lua_Hook scriptHook 005ae230 on getContext(L)
+        void onHook(lua_State* L, lua_Debug* ar);
+        // INFERRED name: 005ab4b0 (528 B), the "ScriptContext Timeout" watchdog thread body bound by setTimeout
+        void watchdog();
+
+    public:
+        // INFERRED name: 005ae8f0 (506 B), the reflected function "SetTimeout"("seconds") (BoundFuncDesc<ScriptContext,
+        void setTimeout(double seconds);
 
     public:
         void closeState();

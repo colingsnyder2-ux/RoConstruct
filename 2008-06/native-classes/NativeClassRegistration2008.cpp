@@ -42,7 +42,6 @@
 
 namespace RBX
 {
-	extern const char sContentProvider[];
 	void registerBodyMovers();     // 00630860
 	void registerValueClasses();   // 00637ae0
 }
@@ -91,7 +90,7 @@ NativeClassRegistration::NativeClassRegistration()
 	DebrisService::classDescriptor();
 	TimerService::classDescriptor();
 	SpawnerService::classDescriptor();
-	Reflection::Described<ContentProvider, sContentProvider, NonFactoryProduct<Instance, sContentProvider> >::classDescriptor();
+	ContentProvider::classDescriptor();
 	ChangeHistoryService::classDescriptor();
 	Glue::classDescriptor();
 	Motor::classDescriptor();

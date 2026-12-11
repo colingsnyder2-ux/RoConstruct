@@ -18,7 +18,7 @@
             "mode": "recipe",
             "recipe": "jpeg-6b",
             "files": "recipe",
-            "flags": "/O2 /GS- /MD"
+            "flags": "/O2 /GS- /MD /fp:fast"
         }
     ],
     "test": "jpeg_roundtrip",

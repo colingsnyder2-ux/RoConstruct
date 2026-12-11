@@ -122,6 +122,8 @@ namespace RBX
 			virtual void clear();                                                           // 0053f6a0
 			virtual void setSleeping(const G3D::ReferenceCountedPointer<Chunk>& chunk, bool sleeping); // 0053fa50
 			virtual void prerender(double time);                                            // 0053fc00
+		public:
+			AggregatingSceneManager* sub_00540300(unsigned int flags);   // INFERRED: 00540300, placeholder name (identity tier), body byte-proved (Inferred_00540300.cpp)
 		};
 	}
 }

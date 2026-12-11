@@ -1,17 +1,14 @@
-// from server: 62% by atomic.potato
-extern "C" void __stdcall sub_008d32e0(void*, float, int);
-
-struct S_func_008d33e0 {
-    char pad0[8];
-    void* m_value;
-    void* m_context;
-    void f(int, float);
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+struct Target { void call(void* p, int id, float f); };
+struct S {
+    char pad[8];
+    char* sp;
+    Target* t;
+    void f(int id, float v);
 };
-
-void S_func_008d33e0::f(int a, float b)
+void S::f(int id, float v)
 {
-    void* value = m_value;
-    if (value)
-        value = (char*)value + 0x1c;
-    sub_008d32e0(m_context, b, (int)value);
+    t->call(sp ? sp + 0x1c : 0, id, v);
 }

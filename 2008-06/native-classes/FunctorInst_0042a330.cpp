@@ -9,4 +9,5 @@
 #include <boost/thread/tss.hpp>
 #include "LogManager.h"
 typedef boost::detail::tss_adapter<ThreadLogManager> F;
-template boost::function1<void, void *, std::allocator<boost::function_base> >::function1(F, boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);
+// INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF), see fix_c2770.py
+void c2770_FunctorInst_0042a330_1(F g) { boost::function1<void, void *, std::allocator<boost::function_base> > f(g); }

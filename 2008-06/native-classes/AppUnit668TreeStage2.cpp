@@ -55,6 +55,8 @@ namespace RBX
 	// 006691e0
 	void TreeStage::dirtyAssemblyAndRemove(Assembly* a)
 	{
+		if (!a)
+			return;
 		if (a->inPipeline() && a->downstreamOfStage(this))
 		{
 			static_cast<AssemblyStage*>(getDownstream())->onAssemblyRemoving(a);
@@ -65,6 +67,8 @@ namespace RBX
 	// 00669290
 	void TreeStage::eraseDirtyAssembly(Assembly* a)
 	{
+		if (!a)
+			return;
 		assemblies.erase(a);
 		if (a->inPipeline())
 		{
@@ -77,6 +81,8 @@ namespace RBX
 	// 006692e0
 	void TreeStage::eraseDirtyAssemblyAndDelete(Assembly* a)
 	{
+		if (!a)
+			return;
 		eraseDirtyAssembly(a);
 		delete a;
 	}

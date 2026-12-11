@@ -34,9 +34,9 @@ namespace RBX
 //     SpatialNode* findNode(Primitive* p, const Vector3int32& grid);   // 00659890
 // (the owner can then move the bodies into SpatialHash2008.cpp). A scratch build of SpatialHash2008.cpp with those lines
 // and these bodies is byte-identical at all three addresses (relocs masked).
-#ifdef SPATIALHASH_HEADER_DECLARES_NODE_HELPERS
 #include "v8world/SpatialHash2008.h"
 #include "v8world/Primitive2008.h"
+#ifdef SPATIALHASH_HEADER_DECLARES_NODE_HELPERS
 
 namespace RBX
 {

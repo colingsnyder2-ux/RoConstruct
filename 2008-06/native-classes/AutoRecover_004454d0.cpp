@@ -18,19 +18,20 @@ public:
     };
 };
 
-// INFERRED: interface bases occupying the secondary vtable slots
+// INFERRED: interface bases occupying the secondary vtable slots (tenth vtable store at +0xc4 requires a ninth interface)
 struct IfaceA { virtual void a() {} };
-struct IfaceB { virtual void b() {} };
-struct IfaceC { virtual void c() {} char pad[0x20 - 0x18]; };
+struct IfaceB { virtual void b() {} char pad[8]; };
+struct IfaceC { virtual void c() {} };
 struct IfaceD { virtual void d() {} char pad[0x20 - sizeof(void*)]; };
 struct IfaceE { virtual void e() {} char pad[0x20 - sizeof(void*)]; };
 struct IfaceF { virtual void f() {} char pad[0x20 - sizeof(void*)]; };
 struct IfaceG { virtual void g() {} char pad[0x20 - sizeof(void*)]; };
 struct IfaceH { virtual void h() {} char pad[0x20 - sizeof(void*)]; };
+struct IfaceI { virtual void i() {} };
 
 class Instance : public GlobalSettings::Item,
                  public IfaceA, public IfaceB, public IfaceC, public IfaceD,
-                 public IfaceE, public IfaceF, public IfaceG, public IfaceH {
+                 public IfaceE, public IfaceF, public IfaceG, public IfaceH, public IfaceI {
 };
 
 class Script : public Instance {

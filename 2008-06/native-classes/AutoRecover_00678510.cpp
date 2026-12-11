@@ -16,9 +16,11 @@ struct IUnknownLike {
 extern "C" void* fn_00678510()
 {
     if (!g_cachedInit) {
-        IUnknownLike* obj = 0;
-        void* out = 0;
+        IUnknownLike* obj;
+        void* out;
         CoInitialize(0);
+        obj = 0;
+        out = 0;
         if (CoCreateInstance(g_clsid, 0, CLSCTX_INPROC_SERVER, g_iid, (void**)&obj) >= 0) {
             ((HRESULT (__stdcall*)(IUnknownLike*, int))obj->vtbl[0x48 / 4])(obj, 0);
             DWORD flags = 0x10004000;

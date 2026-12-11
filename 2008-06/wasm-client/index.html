@@ -1,0 +1,2127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<script>
+// Clean URLs (serve.py serves this page for them): /solo/<game> (Play Solo), /play/<game> (its game server), /play (the default
+// server), /studio/<game> (edit it in Studio), /studio (new baseplate), /team/<key> (Team Create). Old ?game= ?mp= ?studio= links still work.
+window.__route = (() => {
+  const m = decodeURIComponent(location.pathname).replace(/\/+$/, '').match(/^\/(solo|play|studio|team)(?:\/([^/]+))?$/);
+  return m ? { kind: m[1], arg: (m[2] || '').toLowerCase() } : null;
+})();
+// Game slugs: title in lowercase words joined by '_' (Chaos Canyon -> chaos_canyon). A taken slug gets the owner added, then the
+// year, then a number; games.json order decides who keeps the bare one, uploads come last, so a new upload never takes a link.
+window.__slugs = (games) => {
+  const sl = (t) => String(t || '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+  const taken = new Set(), out = new Map();
+  for (const g of games) {
+    if (g.tcKey) continue;
+    const base = sl(g.title) || 'place', own = sl(g.owner);
+    let x = [base, own && base + '_' + own, base + (own ? '_' + own : '') + '_' + sl(g.year)].find((c) => c && !taken.has(c));
+    for (let n = 2; !x; n++) if (!taken.has(base + '_' + n)) x = base + '_' + n;
+    taken.add(x); out.set(g, x);
+  }
+  return out;
+};
+window.__qp = (k) => {
+  const r = window.__route;
+  if (r) {
+    if (k === 'game' && r.kind !== 'team' && r.arg) return r.arg;
+    if (k === 'mp' && r.kind === 'play') return r.arg ? 'game' : '1';
+    if (k === 'studio' && r.kind === 'team') return r.arg;
+  }
+  return new URLSearchParams(location.search).get(k);
+};
+// kind: solo | play | studio; key: the games/<key>.rbxl path part
+// Tab title: 'Banland', or 'Banland - <game>' once a game is open (studio.js uses it too).
+window.__gameTitle = ''; window.__pageTitle = () => 'Banland' + (window.__gameTitle ? ' - ' + window.__gameTitle : '');
+window.__setGameTitle = (t) => { window.__gameTitle = String(t || '').replace(/\.(rbxlx?|rbxl)$/i, ''); document.title = window.__pageTitle(); };
+window.__gameUrl = (kind, key) => '/' + kind + '/' + ((window.__slugOf && window.__slugOf[key]) || encodeURIComponent(key));
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<script>
+// Build stamp (build.txt, written by live.py on deploy): the engine .js/.wasm/.data and the page scripts/CSS (studio.js/.css, script_compat.js, avatar3d.js) load as ?v=<stamp>, so a page never mixes
+// files from two builds (Import #0 "a" crash) and browsers/Cloudflare may cache them until the next deploy.
+window.__buildV = (() => { try { const x = new XMLHttpRequest(); x.open('GET', 'build.txt?t=' + Date.now(), false); x.send(); if (x.status === 200 && /^\w{4,64}$/.test(x.responseText.trim())) return x.responseText.trim(); } catch (e) {} return String(Date.now()); })();
+// A page that got engine files from two builds (deploy in progress, stale edge copy: WebAssembly LinkError 'Import #0') or
+// could not load the engine .js reloads ONCE with a fresh stamp (__reloadFresh), so every file comes from the origin again.
+try { const b = sessionStorage['rc2008.bust']; if (b && Date.now() - b < 60000) window.__buildV += '-' + b; } catch (e) {}
+window.__reloadFresh = (why) => { try { const b = +sessionStorage['rc2008.bust'] || 0; if (Date.now() - b < 60000) return false;
+  sessionStorage['rc2008.bust'] = Date.now(); } catch (e) { return false; } console.log('[rc] reloading with fresh files: ' + why); location.reload(); return true; };
+// Engine files carry only the engine part of the stamp (cached for good per build); page scripts the whole stamp.
+window.__vurl = (f) => f + '?v=' + (/^roconstruct2008\./.test(f) ? window.__buildV.replace(/_\d+/, '') : window.__buildV);
+document.write('<link rel="stylesheet" href="' + __vurl('studio/studio.css') + '">');
+</script>
+<title>Banland</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }   /* .row etc. set display, which would override the hidden attribute */
+  #canvas { cursor: none; } body.studio #canvas { cursor: default; }   /* Studio: the engine draws no cursor in edit mode */   /* the engine draws the 2008 cursor; a rule, because studio.js resets the canvas inline style */
+  html, body, #canvas { touch-action: none; overscroll-behavior: none; width: 100%; height: 100%; overflow: hidden; display: block; background: #000; outline: none; }
+  /* phones: pin the page so a drag can never scroll it or collapse the browser toolbar */
+  html, body { position: fixed; inset: 0; height: 100dvh; }
+
+  /* games browser + settings menu: centered glass modals, same pattern as #avModal (scrim click / Esc / X close; modalOpen() gates engine input) */
+  #games, #menu { position: fixed; inset: 0; z-index: 70; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.45); touch-action: none; font: 12px monospace; color: #fff; }
+  #games.open, #menu.open { display: flex; }
+  #games .box, #menu .box { display: flex; flex-direction: column; width: 900px; max-width: calc(100vw - 16px); height: 640px; max-height: calc(100vh - 16px); box-sizing: border-box; padding: 10px; gap: 8px; touch-action: pan-y;
+    background: rgba(20,24,34,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,.18); box-shadow: 0 8px 32px rgba(0,0,0,.5); }
+  #menu .box { width: 520px; height: 560px; }
+  #games .hd, #menu .hd { display: flex; align-items: center; gap: 10px; font-size: 14px; border-bottom: 2px solid #3a7bd5; padding-bottom: 6px; }
+  #games .hd b, #menu .hd b { flex: 1; }
+  /* Credits badge (the site currency; serve.py still calls the ledger field tix) */
+  .tix { display: inline-flex; align-items: center; gap: 5px; background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.18); color: #fff; padding: 2px 8px 2px 5px; font: bold 12px monospace; white-space: nowrap; }
+  .tix::before, .cr::before { content: ''; display: inline-block; width: 13px; height: 13px; vertical-align: -2px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2391c4ff'/%3E%3Cstop offset='1' stop-color='%231f5fbf'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23g)' stroke='%23103d80' stroke-width='.8' fill-rule='evenodd' d='M8 .8 14.4 4.4v7.2L8 15.2 1.6 11.6V4.4zM8 5.6a2.4 2.4 0 1 0 0 4.8a2.4 2.4 0 1 0 0-4.8z'/%3E%3Cpath fill='none' stroke='%23d6e9ff' stroke-opacity='.55' stroke-width='.7' d='M8 2.6 12.8 5.3v5.4L8 13.4 3.2 10.7V5.3z'/%3E%3C/svg%3E") center / contain no-repeat; }   /* Credits coin: blue hexagon with a hole */
+  .cr::before { margin-right: 3px; }
+  #games button, #games input, #games select, #menu button, #menu select, #menu input[type=text] { font: 12px monospace; color: #fff; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.18); padding: 5px 9px; }
+  #games button, #menu button { cursor: pointer; } #games button:hover:not(:disabled), #menu button:hover:not(:disabled) { background: rgba(255,255,255,.3); } #games button:disabled, #menu button:disabled { opacity: .4; cursor: default; }
+  #games button.pri, #menu button.pri { background: #2f6fc4; border-color: #5b9aea; } #menu button.on { background: rgba(255,255,255,.45); }
+  #games .x, #menu .x { font-size: 18px; line-height: 1; padding: 2px 9px; }
+  #games select option, #menu select option { color: #000; }
+  #games .yrs, #menu .tabs { display: flex; flex: none; flex-wrap: wrap; gap: 2px; overflow: hidden; border-bottom: 1px solid rgba(255,255,255,.18); }
+  #games .yrs span, #menu .tabs span { flex: 0 0 auto; padding: 7px 12px; white-space: nowrap; cursor: pointer; opacity: .6; border-bottom: 3px solid transparent; }
+  #games .yrs span.on, #menu .tabs span.on { opacity: 1; border-bottom-color: #3a7bd5; background: rgba(58,123,213,.25); }
+  #games .srch { display: flex; flex: none; align-items: center; gap: 8px; } #games .srch input { flex: 1; min-width: 0; } #games .srch select { max-width: 150px; min-width: 0; }
+  #games .cnt { opacity: .7; white-space: nowrap; }
+  #games .grid { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 2px; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; align-content: start; }
+  #games .card { display: flex; flex-direction: column; gap: 2px; padding: 6px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); }
+  #games .card, #avGrid > div { position: relative; }
+  .fav { position: absolute; top: 3px; right: 3px; z-index: 2; width: 18px; height: 18px; line-height: 18px; text-align: center; font-size: 13px; color: #fff; background: rgba(0,0,0,.45); cursor: pointer; opacity: .35; user-select: none; }
+  .fav:hover { opacity: .8; }
+  .fav.on { opacity: 1; color: #ffd23f; }
+  #games .card:hover { border-color: rgba(255,255,255,.35); }
+  #games .card.off { opacity: .4; filter: grayscale(1); }
+  #games .th { aspect-ratio: 16/9; flex: none; background: #111 center/cover; display: flex; align-items: center; justify-content: center; color: #fff9; font: bold 14px monospace; position: relative; overflow: hidden; }
+  #games .th img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .2s; }
+  #games .th img.ok { opacity: 1; }
+  #games .th .spin { width: 22px; height: 22px; border: 3px solid #fff3; border-top-color: #fffc; border-radius: 50%; animation: thspin .8s linear infinite; }
+  @keyframes thspin { to { transform: rotate(360deg); } }
+  #games .th i { position: absolute; right: 3px; bottom: 2px; font: 10px monospace; font-style: normal; background: rgba(0,0,0,.6); padding: 0 3px; }
+  #games .ti { margin-top: 4px; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #games .au { opacity: .7; font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #games .pl { font-size: 11px; color: #8f8; }
+  #games .sh { font-size: 10px; color: #fff; opacity: .5; }   /* "Self hosted": under the N playing count */
+  #games .bs { display: flex; gap: 6px; margin-top: 4px; }
+  #games .bs button { flex: 1; padding: 4px 0; font-size: 11px; }
+  #games .bs button:first-child { background: #2f6fc4; border-color: #5b9aea; }
+  #games .bs button.nosrv { opacity: .45; }
+  #games .ft { display: flex; flex: none; align-items: center; gap: 8px; } #games .ft .note { flex: 1; opacity: .6; font-size: 11px; }
+  #menu .pane { display: none; flex: 1; min-height: 0; overflow-y: auto; padding: 2px 4px; } #menu .pane.on { display: block; }
+  #menu #pane-output.on { display: flex; flex-direction: column; gap: 6px; } #menu #outLog { flex: 1; height: auto; min-height: 0; }
+  #menu .row { display: flex; align-items: center; justify-content: space-between; margin: 6px 0; gap: 8px; }
+  #menu select { max-width: 200px; } #menu select.col { width: 150px; }
+  #menu .note { opacity: .7; font-size: 11px; margin-top: 6px; }
+  #menu h4 { margin: 14px 0 4px; padding-bottom: 3px; border-bottom: 1px solid rgba(255,255,255,.18); font-size: 11px; font-weight: normal; letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
+  #menu h4:first-child { margin-top: 4px; }
+  #menu .sw { display: inline-block; width: 14px; height: 14px; vertical-align: middle; margin-right: 4px; }
+  @media (max-width: 420px) { #games .box, #menu .box { width: 100vw; height: 100dvh; max-width: none; max-height: none; padding: 8px; border: 0; } #games .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } #games .srch { flex-wrap: wrap; } #games .srch input { flex: 1 1 100%; } #games .srch select { max-width: none; flex: 1; } }
+  #gBtn { position: fixed; top: 6px; right: 42px; z-index: 20; height: 30px; padding: 0 10px; line-height: 30px; cursor: pointer; background: rgba(0,0,0,.6); color: #fff; user-select: none; }
+
+  /* Loading screen: plain black, thin bar. The fill is a transform (compositor-animated), so it keeps moving while the
+     engine builds the place synchronously on the main thread. */
+  #loading { position: fixed; inset: 0; z-index: 50; overflow: hidden; background: rgba(0,0,0,.78); -webkit-backdrop-filter: blur(30px); backdrop-filter: blur(30px); display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font: 12px monospace; color: #fff; transition: opacity .25s; }
+  #loading.first::before { content: ''; position: absolute; inset: -80px; z-index: -1; pointer-events: none; background: url(loadbg.webp) center / cover; filter: blur(30px) brightness(.35); }   /* first visit: nothing behind the overlay to blur yet */
+  #pane-credits .cr-row > span:last-child { text-align: right; max-width: 62%; }
+  #pane-credits a { color: #9cf; }
+  #loading.done { opacity: 0; pointer-events: none; transition: opacity .4s; }
+  #loadGame { min-height: 15px; color: #ccc; max-width: 80vw; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #loading .bar { position: relative; margin-top: 14px; width: 320px; max-width: 80vw; height: 4px; background: #fff3; overflow: hidden; }
+  #loading .fill { position: absolute; inset: 0; background: #fff; transform-origin: 0 50%; transform: scaleX(0); transition: transform .2s linear; }
+  #loadRow { display: flex; justify-content: space-between; width: 320px; max-width: 80vw; margin-top: 8px; }
+  #loadStatus { min-height: 16px; } #loadPct { color: #888; }
+  #loadTip { position: absolute; bottom: 8vh; width: 520px; max-width: 86vw; text-align: center; color: #888; line-height: 1.5; transition: opacity .4s; }
+  #loadTip b { color: #fff; font-weight: normal; }
+  .ui { font: 12px monospace; color: #fff; }
+  #gear { position: fixed; top: 6px; right: 6px; z-index: 20; width: 30px; height: 30px; cursor: pointer;
+    background: rgba(0,0,0,.6); color: #fff; font-size: 18px; line-height: 30px; text-align: center; user-select: none; }
+  #avFigWrap { display: flex; gap: 10px; align-items: center; }
+  #avFig .part { cursor: pointer; stroke: #000; stroke-width: 1.5; }
+  #avFig .part.sel { stroke: #fff; stroke-width: 3; }
+  #avFig text { fill: #fff; font: 8px monospace; opacity: .5; pointer-events: none; }
+  #avSwatches { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 6px; }
+  #avSwatches i { width: 22px; height: 22px; cursor: pointer; border: 2px solid transparent; box-sizing: border-box; }
+  #avSwatches i.on { border-color: #fff; }
+  #avKinds { display: flex; flex-wrap: wrap; margin: 6px 0; }
+  #avKinds span { flex: 1; text-align: center; padding: 4px 2px; cursor: pointer; opacity: .6; font-size: 11px; }
+  #avKinds span.on { opacity: 1; background: rgba(255,255,255,.18); }
+  #avGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  #avGrid div, #avWorn span { position: relative; cursor: pointer; background: rgba(255,255,255,.08); padding: 2px; text-align: center; font-size: 10px; overflow: hidden; border: 2px solid transparent; }
+  #avGrid div.on { border-color: #6f6; background: rgba(110,255,110,.18); }
+  #avGrid img { width: 100%; aspect-ratio: 1; object-fit: contain; display: block; background: rgba(255,255,255,.04); }
+  #avGrid .ph { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; opacity: .5; font-size: 18px; }
+  #avGrid b { display: block; font-weight: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #avWorn { display: flex; flex-wrap: wrap; gap: 3px; min-height: 18px; }
+  #avWorn span { padding: 2px 6px; }
+  #outLog { height: 260px; overflow-y: auto; font: 11px/1.35 Consolas, monospace; background: rgba(0,0,0,.35); padding: 4px; white-space: pre-wrap; word-break: break-word; user-select: text; }
+  #outLog .error { color: #ff6b6b; } #outLog .warning { color: #ffb347; } #outLog .info { color: #8ec5ff; } #outLog .out { color: #e8e8e8; }
+  #outLog .ts { opacity: .5; margin-right: 6px; }
+  /* touch controls: flat translucent black, shown only on touch devices */
+  #touch { display: none; }
+  body.touch #touch { display: block; }
+  #stick { position: fixed; left: 24px; bottom: 24px; z-index: 10; width: 120px; height: 120px; border-radius: 50%; background: rgba(0,0,0,.45); touch-action: none; }
+  #knob { position: absolute; left: 40px; top: 40px; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.5); pointer-events: none; }
+  #jump { position: fixed; right: 24px; bottom: 40px; z-index: 10; width: 72px; height: 72px; border-radius: 50%; background: rgba(0,0,0,.45); color: #fff;
+    font: 12px monospace; line-height: 72px; text-align: center; user-select: none; touch-action: none; }
+  #jump.on { background: rgba(255,255,255,.4); }
+  #explorer { position: fixed; top: 42px; left: 6px; z-index: 20; width: 240px; max-height: calc(100vh - 50px); overflow: auto; background: rgba(0,0,0,.6); display: none; padding: 4px 0; }
+  #explorer.open { display: block; }
+  #explorer .title { padding: 2px 8px 4px; opacity: .7; }
+  #explorer .node { padding: 1px 4px; white-space: nowrap; cursor: pointer; user-select: none; }
+  #explorer .node:hover { background: rgba(255,255,255,.1); }
+  #explorer .node.sel { background: rgba(255,255,255,.3); }
+  #explorer .tw { display: inline-block; width: 12px; opacity: .7; }
+  #explorer .cls { opacity: .5; margin-left: 6px; }
+  /* CChatPrompt (AppUnit410ChatPrompt): the 2008 chat edit; prompt text 00822ad4-era "To chat click here or press the "/" key". */
+  #chat { position: fixed; right: 72px; bottom: 6px; z-index: 15; width: min(340px, calc(100vw - 700px)); min-width: 180px; height: 22px; padding: 0 6px;
+    font: 12px monospace; color: #fff; background: rgba(0,0,0,.5); border: 1px solid transparent; outline: none;
+    opacity: .3; transition: opacity .25s; }
+  #chat:focus { opacity: 1; background: rgba(0,0,0,.75); border-color: rgba(255,255,255,.35); }
+  /* Touch chat: a talk button below the gear/Games buttons (top-anchored, so the bottom on-screen keyboard never
+     covers it) and a proper touch-sized input (44px tall, 16px text stops iOS focus-zoom, phone-width). Scoped to
+     coarse pointers / body.touch so desktop pixels are unchanged. --chat-kb (JS, while chat is focused) lifts the
+     input above the on-screen keyboard. */
+  #chatBtn { display: none; align-items: center; justify-content: center; gap: 6px; position: fixed; top: 42px; right: 6px; z-index: 15; min-width: 64px; height: 44px; padding: 0 12px; border: 1px solid rgba(255,255,255,.18); border-radius: 22px; background: rgba(0,0,0,.45); color: #fff; font: 14px monospace; cursor: pointer; user-select: none; touch-action: manipulation; }
+  body.touch #chatBtn:active { background: rgba(255,255,255,.35); }
+  @media (pointer:coarse) {
+    /* Mobile: no chat bar on screen until the Chat button opens it (the bar is revealed, focused and lifted
+       above the keyboard; it hides again on blur/Enter). */
+    #chat { display: none; right: 12px; bottom: calc(12px + var(--chat-kb, 0px)); width: min(340px, calc(100vw - 96px)); min-width: 0; height: 44px; padding: 0 10px; font-size: 16px; opacity: .45; }
+    #chat.show, #chat:focus { display: block; }
+    #chatBtn { display: flex; }
+  }
+  body.touch #chat { display: none; right: 12px; bottom: calc(12px + var(--chat-kb, 0px)); width: min(340px, calc(100vw - 96px)); min-width: 0; height: 44px; padding: 0 10px; font-size: 16px; opacity: .45; }
+  body.touch #chat.show, body.touch #chat:focus { display: block; }
+  body.touch #chatBtn { display: flex; }
+  /* Mobile: Games, Settings and Chat are one matching square row of centered emoji buttons at the top left. */
+  body.touch #gear, body.touch #gBtn, body.touch #chatBtn { position: fixed; top: 8px; right: auto; width: 56px; height: 56px; min-width: 0; padding: 0; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; background: rgba(0,0,0,.55); color: #fff; display: grid; place-items: center; font: 26px/1 monospace; text-align: center; -webkit-tap-highlight-color: transparent; }
+  /* One emoji per button, same family and size, so all three read as one set (the gear is forced to its
+     emoji presentation; without the variation selector it is a thin monochrome text glyph). */
+  body.touch #gear { left: 8px; font-size: 0; }
+  body.touch #gear::before { content: '\2699\FE0F'; }
+  body.touch #gBtn { left: 72px; font-size: 0; }
+  body.touch #gBtn::before { content: '\1F3AE'; }
+  body.touch #chatBtn { left: 136px; font-size: 0; }
+  body.touch #chatBtn::before { content: '\1F4AC'; }
+  body.touch #gear::before, body.touch #gBtn::before, body.touch #chatBtn::before {
+    display: block; line-height: 1; font: 26px/1 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', monospace;
+    /* emoji glyphs sit above the line box center (large ascent); nudge the whole set down by the same amount */
+    transform: translateY(8px); }
+  /* per-icon fine tuning: settings + controller 2px up, chat 2px down */
+  body.touch #gear::before { transform: translateY(7px); }
+  body.touch #gBtn::before { transform: translateY(6px); }
+  body.touch #chatBtn::before { transform: translateY(10px); }
+  body.studio #chatBtn, body:has(#menu.open) #chatBtn, body:has(#games.open) #chatBtn, body:has(#avModal.open) #chatBtn { display: none !important; }
+  #fps { position: fixed; top: 6px; left: 6px; z-index: 20; display: none; background: #000a; color: #0f0; padding: 2px 6px; font: 12px monospace; pointer-events: none; }
+  /* Glass panels (same look as the Studio dark theme): one translucent blurred layer, the 3D view shows through. */
+  #explorer { background: rgba(20,24,34,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,.18); }
+  /* Studio has its own menu bar: the page menu, gear and Games button stay out of the edit view. */
+  body.studio #gear, body.studio #gBtn { display: none; }
+  /* Avatar modal + Tix badge: centered glass dialog; body below the scrim is inert (modalOpen() gates engine input). */
+  #avModal { position: fixed; inset: 0; z-index: 70; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.45); touch-action: none; }
+  #avModal.open { display: flex; }
+  #avModal .box { display: flex; flex-direction: column; width: 640px; max-width: calc(100vw - 16px); height: 560px; max-height: calc(100vh - 16px); box-sizing: border-box; padding: 10px; gap: 8px; color: #fff; touch-action: pan-y;
+    background: rgba(20,24,34,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,.18); box-shadow: 0 8px 32px rgba(0,0,0,.5); }
+  #avModal .hd { display: flex; align-items: center; gap: 10px; font-size: 14px; border-bottom: 2px solid #3a7bd5; padding-bottom: 6px; }
+  #avModal .hd b { flex: 1; }
+  #avModal #avGrid .pr { position: absolute; top: 3px; left: 3px; padding: 0 5px; font: 10px monospace; color: #fff; background: rgba(0,0,0,.6); }
+  #avModal #avGrid .pr.free { color: #8f8; } #avModal #avGrid .pr.own { color: #9cf; }
+  #avBuy { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(5,8,16,.55); z-index: 5; }
+  #avBuy.open { display: flex; }
+  #avBuy > div { background: rgba(28,32,42,.97); border: 1px solid rgba(255,255,255,.18); padding: 14px 16px; min-width: 220px; max-width: 300px; text-align: center; box-shadow: 0 8px 30px rgba(0,0,0,.5); }
+  #avBuy img, #avBuy canvas { width: 96px; height: 96px; object-fit: contain; display: block; margin: 0 auto 8px; }
+  #avBuy b { display: block; font-size: 15px; margin-bottom: 6px; } #avBuy p { margin: 0 0 12px; opacity: .85; font-size: 13px; } #avBuy p.err { color: #ff8a8a; opacity: 1; }
+  #avBuy button { margin: 0 3px; padding: 4px 14px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.12); color: #fff; font: 12px monospace; cursor: pointer; }
+  #avBuy .buy { background: #2f6fc4; border-color: #5b9aea; }
+  #avBuy .no { }
+  #avModal button, #avModal input[type=text], #avModal input[type=search] { font: 12px monospace; color: #fff; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.18); padding: 5px 9px; }
+  #avModal button { cursor: pointer; } #avModal button:hover:not(:disabled) { background: rgba(255,255,255,.3); } #avModal button:disabled { opacity: .4; cursor: default; }
+  #avModal button.pri { background: #2f6fc4; border-color: #5b9aea; } #avModal button.on { background: rgba(255,255,255,.45); }
+  #avModal #avClose { font-size: 18px; line-height: 1; padding: 2px 9px; }
+  #avModal .nm { display: flex; align-items: center; gap: 8px; } #avModal .nm input { flex: 1; min-width: 0; }
+  #avModal #avWorn { min-height: 0; max-height: 52px; overflow-y: auto; }
+  #avModal #avKinds { margin: 0; flex-wrap: nowrap; overflow-x: auto; gap: 2px; border-bottom: 1px solid rgba(255,255,255,.18); }
+  #avModal #avKinds span { flex: 0 0 auto; padding: 7px 11px; white-space: nowrap; font-size: 12px; border-bottom: 3px solid transparent; }
+  #avModal #avKinds span.on { border-bottom-color: #3a7bd5; background: rgba(58,123,213,.25); }
+  #avModal .body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  #avModal #avColors { display: none; } #avModal.col #avColors { display: block; } #avModal.col #avItems { display: none; }
+  #avModal #avGrid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; }
+  #avModal #avGrid div.on { border-color: #3a7bd5; background: rgba(58,123,213,.3); }
+  #avModal #avGrid div.on::after { content: '\2713'; position: absolute; top: 1px; right: 4px; color: #fff; text-shadow: 0 0 3px #000; }
+  #avModal #avSwatches i { width: 30px; height: 30px; } #avModal #avSwatches i.on { border-color: #fff; box-shadow: 0 0 0 1px #000 inset; }
+  #avModal .srch, #avModal .pg { display: flex; align-items: center; gap: 8px; margin: 4px 0; } #avModal .srch input { flex: 1; min-width: 0; } #avModal .pg { justify-content: center; }
+  #avModal .upl { display: flex; align-items: center; gap: 8px; margin: 4px 0; } #avModal #avUploadMsg { font-size: 11px; opacity: .85; } #avModal #avUploadMsg.err { color: #ff8a8a; opacity: 1; }
+  #avModal .ft { display: flex; align-items: center; gap: 8px; } #avModal .ft .note { flex: 1; opacity: .6; font-size: 11px; }
+  #avModal #avFigWrap { margin-bottom: 8px; } #avModal #avFigSide { display: flex; flex-direction: column; gap: 6px; }
+  #tixToast { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 90; background: rgba(20,24,34,.85); border: 1px solid rgba(255,255,255,.2); color: #fff; padding: 4px 10px; font: bold 12px monospace; opacity: 0; transition: opacity .3s; pointer-events: none; }
+  /* dark, square scrollbars (Settings, Games, catalog, Studio panels) */
+  * { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.32) rgba(0,0,0,.15); }
+  ::-webkit-scrollbar { width: 8px; height: 8px; } ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,.22); border-radius: 0; } ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.4); }
+  ::-webkit-scrollbar-button { display: none; }
+  #tixToast.on { opacity: 1; }
+  #netWarn { position: fixed; top: 44px; left: 50%; transform: translateX(-50%); z-index: 90; background: rgba(20,24,34,.85); border: 1px solid #c9a227; color: #ffd86b; padding: 4px 10px; font: bold 12px monospace; opacity: 0; transition: opacity .3s; pointer-events: none; }
+  #netWarn.on { opacity: 1; }
+  #kicked { position: fixed; inset: 0; z-index: 95; display: none; align-items: center; justify-content: center; background: rgba(5,8,16,.6); }
+  #kicked.open { display: flex; } #kicked > div { background: rgba(28,32,42,.97); border: 1px solid rgba(255,255,255,.18); padding: 16px 18px; text-align: center; font: 13px monospace; color: #fff; box-shadow: 0 8px 30px rgba(0,0,0,.5); }
+  #kicked b { display: block; font-size: 14px; margin-bottom: 8px; } #kicked button { margin-top: 12px; padding: 4px 14px; font: 12px monospace; color: #fff; background: #2f6fc4; border: 1px solid #5b9aea; cursor: pointer; }
+  /* 3D character (avatar3d.js): one canvas beside the item grid; on the Character tab it is the main view, with colors + worn items beside it */
+  #avModal .body { display: flex; gap: 8px; overflow: hidden; }
+  #avModal #avColors, #avModal #avItems { flex: 1; min-width: 0; overflow-y: auto; overscroll-behavior: contain; }
+  #avModal #av3dWrap { flex: 0 0 170px; display: none; flex-direction: column; gap: 4px; min-height: 0; }
+  #avModal.gl #av3dWrap { display: flex; } #avModal.gl #avFig { display: none; }
+  #avModal.col #av3dWrap { flex-basis: 300px; order: -1; }
+  #avModal #av3dWrap { position: relative; }
+  #avModal .spin { width: 22px; height: 22px; border: 3px solid #fff3; border-top-color: #fffc; border-radius: 50%; animation: thspin .8s linear infinite; box-sizing: border-box; }   /* = #games .th .spin */
+  #avModal #av3dSpin { position: absolute; left: 50%; top: 45%; margin: -11px 0 0 -11px; display: none; } #avModal.av3busy #av3dSpin { display: block; }
+  #avModal #avGrid .ph.bad { font-size: 11px; opacity: .45; }
+  #avModal #avGrid canvas.live { width: 100%; aspect-ratio: 1; display: block; cursor: grab; touch-action: none; }
+  #avModal #av3d { flex: 1; min-height: 0; width: 100%; cursor: grab; background: radial-gradient(ellipse at 50% 40%, rgba(255,255,255,.14), rgba(0,0,0,.25)); border: 1px solid rgba(255,255,255,.12); box-sizing: border-box; }
+  #avModal #av3d:active { cursor: grabbing; }
+  #avModal #av3dWrap .note { opacity: .6; font-size: 10px; text-align: center; }
+  #avModal.col #avWorn { display: none; }
+  #avModal #avEq { display: flex; flex-direction: column; gap: 3px; }
+  #avModal #avEq div { display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,.08); padding: 3px 3px 3px 7px; font-size: 11px; }
+  #avModal #avEq div span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #avModal #avEq div i { opacity: .55; font-style: normal; }
+  #avModal #avEq button { padding: 1px 7px; font-size: 13px; line-height: 1; }
+  #avModal .eqh { margin-top: 6px; border-top: 1px solid rgba(255,255,255,.18); padding-top: 6px; }
+  @media (max-width: 420px) { #avModal .box { height: calc(100vh - 16px); padding: 8px; } #avModal #avGrid { grid-template-columns: repeat(3, 1fr); }
+    #avModal .body { flex-direction: column; overflow-y: auto; } #avModal:not(.col) #av3dWrap { display: none; } #avModal.col #av3dWrap { flex: 0 0 240px; } #avModal #avColors { overflow: visible; } }
+</style>
+</head>
+<body>
+<div id="loading" class="first"><div id="loadGame"></div><div class="bar"><div class="fill" id="loadFill"></div></div><div id="loadRow"><span id="loadStatus">Loading...</span><span id="loadPct">0%</span></div><div id="loadTip"></div></div>
+<div id="games" class="ui" role="dialog" aria-modal="true" aria-label="Games"><div class="box">
+  <div class="hd"><b>Games</b><span class="tix" id="gTix" title="Credits">-</span><button type="button" class="x" id="gClose" aria-label="Close">&times;</button></div>
+  <div class="yrs" id="gYears"></div>
+  <div class="srch"><input id="gSearch" type="search" placeholder="Search games..."><select id="gAuthor"><option value="">All creators</option></select><select id="gSort" title="Sort"><option value="play">Most played</option><option value="visits">Most visited</option><option value="title">A-Z</option></select><span class="cnt" id="gCnt"></span></div>
+  <div class="grid" id="gGrid"></div>
+  <div class="ft"><span class="note">These places were made for newer Roblox versions. This client runs the 2008 engine, so some games may be broken or behave differently (missing GUIs, newer APIs, newer part types shown as plain blocks).</span><button type="button" class="pri" id="gUpload">Upload game</button><input type="file" id="gFile" accept=".rbxl,.rbxlx,.xml" hidden></div>
+</div></div>
+<div id="fps" class="ui"></div>
+<div id="tixToast" class="ui"></div><div id="netWarn" class="ui"></div>
+<div id="kicked" class="ui" role="alertdialog"><div><b id="kickedT">Disconnected</b><span id="kickedM">This game was opened in another tab.</span><br><button type="button" id="kickedBack">Play here instead</button> <button type="button" id="kickedSolo">Play Solo</button></div></div>
+<div id="gear" class="ui" title="Menu (F9)">&#9881;</div>
+<div id="menu" class="ui" role="dialog" aria-modal="true" aria-label="Settings"><div class="box">
+  <div class="hd"><b>Settings</b><span class="tix" id="mTix" title="Credits">-</span><button type="button" class="x" id="mClose" aria-label="Close">&times;</button></div>
+  <div class="tabs"><span data-t="settings" class="on">General</span><span data-t="character">Character</span><span data-t="shaders">Shaders</span><span data-t="place">Place</span><span data-t="output">Output</span><span data-t="credits">Credits</span><span data-t="edit" hidden>Edit</span></div>
+  <div class="pane on" id="pane-settings">
+    <h4>Graphics</h4>
+    <div class="row"><span>Graphics mode</span><span id="optGfx">OpenGL (experimental)</span></div>
+    <div class="row"><span>Bevels</span><select id="optBevels"><option value="1">On</option><option value="2">Off</option></select></div>
+    <div class="row"><span>Shadows</span><select id="optShadows"><option value="1">On</option><option value="2">Off</option></select></div>
+    <div class="row"><span>Quality</span><span><input type="range" id="optQuality" min="1" max="100" style="width:130px"> <span id="optQualityV"></span></span></div>
+    <div class="row"><span>Cap at 30 fps (2008 default)</span><input type="checkbox" id="optCap30"></div>
+    <div class="row"><span>FPS counter</span><input type="checkbox" id="optFps"></div>
+    <div class="note">Bevels and Shadows are read when bricks are built; changing them restarts the page. Only OpenGL renders in this build.</div>
+    <h4>Controls</h4>
+    <div class="note" style="margin-top:0">Hold right mouse and drag to look, W A S D / arrows to move, Space to jump, mouse wheel to zoom, F9 for this menu.</div>
+    <div class="row"><span>Enable chat (press / to type)</span><input type="checkbox" id="optChat"></div>
+    <h4>Account</h4>
+    <div class="row"><span>Character</span><button type="button" id="mAvatar">Customize character...</button></div>
+    <div class="row"><span>Reset character (respawn)</span><button type="button" id="mReset">Reset</button></div>
+    <div id="hostOpt"><h4>Multiplayer</h4>
+    <div class="row"><span>Help host games</span><input type="checkbox" id="optHost"></div>
+    <div class="note">Your tab runs the game server for players who join a game no one is playing. Traffic goes through the Banland relay,
+      which keeps players' IP addresses hidden from each other, unlike direct peer-to-peer. Uses extra CPU and bandwidth while you play;
+      closing the tab hands the game back to the Banland server.</div></div>
+  </div>
+  <div class="pane" id="pane-shaders">
+    <h4>Shaders</h4>
+    <div class="row"><span>Resolution scale</span><span><input type="range" id="optFxScale" min="25" max="200" step="5" style="width:130px"> <span id="optFxScaleV"></span></span></div>
+    <div class="row"><span>FSR 1 upscaling (below 100%)</span><input type="checkbox" id="optFxFsr"></div>
+    <div class="row"><span>Filter</span><select id="optFxFilter"><option value="off">Off</option><option value="crt">CRT</option><option value="scanlines">Scanlines</option><option value="lcd">LCD grid</option><option value="mono">Monochrome</option><option value="sepia">Sepia</option><option value="pixelate">Pixelate</option><option value="vhs">Chromatic aberration</option><option value="invert">Invert</option><option value="vignette">Vignette</option></select></div>
+    <div class="row"><span>Dithering</span><select id="optFxDither"><option value="off">Off</option><option value="64">64 colours</option><option value="16">16 colours</option><option value="gb">Game Boy</option></select></div>
+    <div class="row"><span>Sharpen</span><span><input type="range" id="optFxSharpen" min="0" max="100" style="width:130px"> <span id="optFxSharpenV"></span></span></div>
+    <div class="row"><span>Bloom</span><span><input type="range" id="optFxBloom" min="0" max="100" style="width:130px"> <span id="optFxBloomV"></span></span></div>
+    <div class="row"><span>JPEG</span><span><input type="range" id="optFxJpeg" min="0" max="100" style="width:130px"> <span id="optFxJpegV"></span></span></div>
+    <div class="row"><span>Audio compression</span><span><input type="range" id="optAudioComp" min="0" max="100" style="width:130px"> <span id="optAudioCompV"></span></span></div>
+<div class="row" id="rowDreamscape" style="display:none"><span>Dreamscape</span><button id="optDreamscape" type="button">Play Dreamscape</button></div>
+    <div class="row"><span>Edge outlines</span><input type="checkbox" id="optFxEdges"></div>
+    <div class="row"><span>Nearest-neighbour textures</span><input type="checkbox" id="optFxNearest"></div>
+  </div>
+  <div class="pane" id="pane-place">
+    <h4>Place</h4>
+    <div class="row" hidden><span>Place</span><select id="placeSelect"></select></div>
+    <div class="row"><span>Games</span><button type="button" id="gOpen">Browse games...</button></div>
+    <div class="row"><span>Open file</span><label><button type="button" onclick="this.nextElementSibling.click()">Open .rbxl...</button><input id="placeFile" type="file" accept=".rbxl,.rbxlx,.xml" hidden></label></div>
+    <h4>Studio and multiplayer</h4>
+    <div class="row"><span>Studio</span><button type="button" id="plStudio">Edit this place...</button></div>
+    <div class="row"><span></span><button type="button" id="plNew">New baseplate</button></div>
+    <div class="row"><span>Multiplayer</span><button type="button" id="plJoin">Join server</button></div>
+    <div class="note">Studio opens the current place for building (File &gt; Exit comes back here). Join server connects to the
+      multiplayer server on this host (node mp_server.cjs); with one running, the site joins it automatically.</div>
+  </div>
+  <div class="pane" id="pane-credits">
+    <h4>Credits</h4>
+    <div class="row cr-row"><span>Made by</span><span>Giles (drslicendice)</span></div>
+    <div class="row cr-row"><span>Engine</span><span><a href="https://github.com/colingsnyder2-ux/RoConstruct" target="_blank" rel="noopener">RoConstruct</a> - a decompilation of the 2008 ROBLOX client</span></div>
+    <div class="row cr-row"><span>Maps and assets</span><span><a href="https://bitl.itch.io/novetus" target="_blank" rel="noopener">Novetus</a> by Bitl</span></div>
+    <div class="row cr-row"><span>Uncopylocked games</span><span><a href="https://github.com/KH0DIN/Biggest_Uncopylocked_Roblox_Games_Library" target="_blank" rel="noopener">Biggest Uncopylocked Roblox Games Library</a> by KH0DIN</span></div>
+    <div class="row cr-row"><span>Original client</span><span>ROBLOX Corporation (2008). Banland is a fan project, not affiliated with Roblox.</span></div>
+    <div class="row cr-row"><span>Libraries</span><span>Ogre3D, G3D, Lua 5.1, Boost, zlib, libpng, libjpeg</span></div>
+    <div class="row cr-row"><span>Web build</span><span><a href="https://emscripten.org" target="_blank" rel="noopener">Emscripten</a>, <a href="https://github.com/ptitSeb/gl4es" target="_blank" rel="noopener">gl4es</a>, <a href="https://github.com/lune-org/lune" target="_blank" rel="noopener">Lune</a> (place conversion), AMD FSR 1 (MIT)</span></div>
+  </div>
+  <div class="pane" id="pane-output">
+    <div class="row"><span><select id="outFilter"><option value="">All</option><option value="error">Errors</option><option value="warning">Warnings</option><option value="info">Info</option><option value="out">Script output</option></select></span><button type="button" id="outClear">Clear</button></div>
+    <div id="outLog"></div>
+  </div>
+  <div class="pane" id="pane-edit">
+    <div class="row"><span id="edMode">Mode: play</span><span><button type="button" id="edEdit">Edit</button> <button type="button" id="edSolo">Play Solo</button></span></div>
+    <div class="row"><span>Simulation</span><span><button type="button" data-verb="Run">Run</button> <button type="button" data-verb="Stop">Stop</button></span></div>
+    <h4>Tools</h4>
+    <div class="row"><span><button type="button" data-verb="ArrowTool">Select</button> <button type="button" data-verb="AxisMoveTool">Move</button> <button type="button" data-verb="ResizeTool">Resize</button></span><button type="button" data-verb="Delete">Delete</button></div>
+    <div class="row"><span><button type="button" data-verb="FillTool">Paint</button> <span class="sw" id="edSw"></span></span><select id="edColor" class="col"></select></div>
+    <h4>Insert</h4>
+    <div class="row"><select id="edClass"><option>Part</option><option>Model</option><option>SpawnLocation</option><option>Script</option><option>Decal</option></select><button type="button" id="edInsert">Insert object</button></div>
+    <div class="row"><span>Model file</span><label><button type="button" onclick="this.nextElementSibling.click()">Insert .rbxm...</button><input id="edModelFile" type="file" accept=".rbxm,.rbxmx,.xml" hidden></label></div>
+    <h4>Build (Hopper)</h4>
+    <div class="row"><button type="button" id="edHopper">Add hopper bins</button><span><button type="button" data-verb="GameToolTool">Game</button> <button type="button" data-verb="CloneTool">Clone</button> <button type="button" data-verb="HammerTool">Delete</button></span></div>
+    <h4>File</h4>
+    <div class="row"><button type="button" id="edSave">Save .rbxl</button><span>Explorer <input type="checkbox" id="edExplorer"></span></div>
+    <div class="note" id="edNote">Edit loads the place with RunService stopped and the Studio arrow tool. Play Solo runs the edited place.</div>
+  </div>
+</div></div>
+<div id="avModal" class="ui" role="dialog" aria-modal="true" aria-label="Customize character"><div class="box">
+  <div class="hd"><b>Customize Character</b><span class="tix" id="avTix" title="Credits">-</span><button type="button" id="avClose" aria-label="Close">&times;</button></div>
+  <div class="nm"><label for="avName">Name</label><input type="text" id="avName" maxlength="20"></div>
+  <div id="avWorn"></div>
+  <div id="avKinds"></div>
+  <div class="body">
+    <div id="av3dWrap"><canvas id="av3d" aria-label="3D character preview"></canvas><div class="spin" id="av3dSpin"></div><div class="note">Drag to spin, scroll to zoom<span id="av3dPick">, click a body part to color it</span></div></div>
+    <div id="avColors">
+      <div id="avFigWrap"><svg id="avFig" viewBox="0 0 130 150" width="130" height="150"></svg>
+        <div id="avFigSide"><div>Body color <span id="avPartName"></span></div><button type="button" id="avAll">All parts</button><div class="note" id="avColName"></div></div></div>
+      <div id="avSwatches"></div>
+      <button type="button" id="avMoreCol">More colors</button>
+      <div class="eqh">Wearing</div>
+      <div id="avEq"></div>
+    </div>
+    <div id="avItems">
+      <div class="srch"><input type="search" id="avSearch" placeholder="Search"><span id="avCount"></span></div>
+      <div class="upl"><button type="button" id="avUploadBtn" style="display:none">Upload (20 credits)</button><input type="file" id="avUploadFile" accept="image/*" hidden><span id="avUploadMsg"></span></div>
+      <div id="avGrid"></div>
+      <div class="pg"><button type="button" id="avPrev">&lt;</button><span id="avPage"></span><button type="button" id="avNext">&gt;</button></div>
+    </div>
+  </div>
+  <div id="avBuy" role="dialog" aria-label="Buy item"><div><div id="avBuyPic"></div><b id="avBuyName"></b><p id="avBuyMsg"></p><button type="button" class="buy" id="avBuyOk">Buy</button><button type="button" class="no" id="avBuyNo">Cancel</button></div></div>
+  <div class="ft"><span class="note">Changes apply live and are saved on this device.</span><button type="button" id="avApply" class="pri">Save</button></div>
+</div></div>
+<div id="explorer" class="ui"><div class="title">Explorer</div><div id="exTree"></div></div>
+<div id="studio" class="ui"></div>
+<script>document.write('<script src="' + __vurl('studio/studio.js') + '"><\/script>');</script>
+<div id="touch"><div id="stick"><div id="knob"></div></div><div id="jump">JUMP</div></div>
+<button id="chatBtn" type="button" aria-label="Chat" title="Chat">&#128172; Chat</button>
+<input id="chat" type="text" maxlength="200" autocomplete="off" placeholder="To chat click here or press the &quot;/&quot; key">
+<canvas id="canvas" tabindex="0" oncontextmenu="event.preventDefault()"></canvas>
+<script>
+// GPU driver setting, not client code. The 2008 client and rggl.dll leave Ogre's per-unit anisotropy at its default
+// of 1, and the reference machine renders that application-controlled: on the pinned references (2026-12-07, GPU)
+// aniso 16 vs 1 moved happy-home closeup2's face from MAE 0.07 to 0.69 and crossroads sphere/sphere2's affected
+// pixels from 0.83/1.33 to 9.5/10.2 (the face smile read sharper than the original). Default off; ?aniso=N still
+// emulates a driver override on every mipmapped texture for comparison.
+(function () {
+  const level = +(new URLSearchParams(location.search).get('aniso') || 1);
+  if (!(level > 1)) return;
+  const P = WebGLRenderingContext.prototype, texParameteri = P.texParameteri;
+  P.texParameteri = function (target, pname, value) {
+    texParameteri.call(this, target, pname, value);
+    if (pname !== this.TEXTURE_MIN_FILTER) return;
+    const ext = this.__anisoExt === undefined ? (this.__anisoExt = this.getExtension('EXT_texture_filter_anisotropic')) : this.__anisoExt;
+    const mip = value !== this.NEAREST && value !== this.LINEAR;
+    if (ext) this.texParameterf(target, ext.TEXTURE_MAX_ANISOTROPY_EXT,
+      mip ? Math.min(level, this.getParameter(ext.MAX_TEXTURE_MAX_ANISOTROPY_EXT)) : 1);
+  };
+})();
+</script>
+<script>
+// Crash reporter: keeps the last 300 console lines; on a JS/Wasm error, abort or unhandled rejection it POSTs them with
+// the stack to /crash (serve.py writes work/wasm-client/crash-logs/) and shows a banner. Plain http.server just 501s.
+(function () {
+  const ring = [], push = (k, a) => { ring.push(new Date().toISOString().slice(11, 23) + ' ' + k + ' ' + [...a].map(String).join(' ')); if (ring.length > 300) ring.shift(); };
+  for (const k of ['log', 'warn', 'error']) { const o = console[k].bind(console); console[k] = (...a) => { push(k, a); o(...a); }; }
+  const sent = new Set();
+  window.__reportCrash = (kind, err) => {
+    const msg = String((err && (err.stack || err.message)) || err);
+    if (sent.has(msg)) return; sent.add(msg);
+    const body = JSON.stringify({ kind, msg, url: location.href, ua: navigator.userAgent, time: new Date().toISOString(), log: ring });
+    fetch('/crash', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body }).catch(() => {});
+    let b = document.getElementById('crashBanner');
+    if (!b) { b = document.createElement('div'); b.id = 'crashBanner'; b.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;background:#a00;color:#fff;font:12px monospace;padding:4px 8px;white-space:pre-wrap;max-height:30vh;overflow:auto;cursor:pointer'; b.onclick = () => b.remove(); document.body.appendChild(b); }
+    b.textContent = 'Crash logged (' + kind + '), click to hide: ' + msg.split('\n').slice(0, 4).join(' | ');
+  };
+  window.addEventListener('error', (e) => window.__reportCrash('error', (e.error && e.error.stack) ? e.error : (e.message || e.error)));
+  window.addEventListener('unhandledrejection', (e) => window.__reportCrash('rejection', e.reason));
+  const oe = console.error; console.error = (...a) => { oe(...a); if (/\b(Aborted|RuntimeError)\b/.test(a.join(' '))) window.__reportCrash('abort', a.join(' ')); };
+})();
+</script>
+<script>
+// Avatar prefetch: the catalog and the stored avatar's item files start downloading now, before the synchronous engine scripts below
+// block the page for a second or more (the boot code used to fetch the catalog only after roconstruct2008.js had run, then the items).
+(function () {
+  try {
+    const a = JSON.parse(localStorage.getItem('rc2008.avatar') || '{}'), pre = (window.__avPre = new Map()), p = fetch('avatar_catalog.json');
+    window.__avCat0 = p;
+    p.then((r) => r.ok ? r.clone().json() : null).then((cat) => {
+      if (!cat) return;
+      const F = { shirts: 'shirt', pants: 'pants', tshirts: 'tshirt' };
+      for (const k of ['hats', 'shirts', 'pants', 'tshirts']) for (const u of k === 'hats' ? (a.hats || []) : [a[F[k]]]) {
+        const it = u && (cat[k] || []).find((i) => i.url === u);
+        if (it) { for (const rel of it.files || []) pre.set('avatar/charcustom/' + rel, fetch('avatar/charcustom/' + rel)); for (const x of it.assets || []) pre.set(x, fetch(x)); }
+      }
+    }).catch(() => {});
+  } catch (e) {}
+})();
+</script>
+<script>document.write('<script src="' + __vurl('script_compat.js') + '"><\/script>');</script>
+<script>document.write('<script src="' + __vurl('avatar3d.js') + '"><\/script>');</script>
+<script>document.write('<script src="' + __vurl('postfx.js') + '"><\/script>');</script>
+<script>document.write('<script src="' + __vurl('audio_fx.js') + '"><\/script>');</script>
+<script>
+document.write('<script src="' + __vurl('roconstruct2008.js') + '"><\/script>');
+</script>
+<script>
+// Anonymous identity for tix/uploads: 16 random hex chars kept in localStorage (no accounts).
+// Hard slurs only (owner, 2026-12-08) -> '#' in player names, place titles and chat; same list as serve.py SLUR.
+window.__clean = (t) => { t = String(t); const low = t.toLowerCase().replace(/[013457@$!|]/g, (c) => 'oieastasil'['013457@$!|'.indexOf(c)]), out = t.split('');
+  const rx = /(?<!s)n+[i!1y]+g+[e3a@4u]+[r]+s?|(?<!s)n+[i1!]+g+[g]+[a@4]+[hz]*s?|(?<!s)n+[i1!]+g+[g]+[u]+[h]+s?|f+[a@4]+g+[g]+[o0e3]+t+s?|\bf+[a@4]+g+s?\b|\bk+[i1y]+k+[e3]+s?\b|\bc+h+[i1]+n+k+s?\b|\bs+p+[i1]+c+k?s?\b|\bw+e+t+b+a+c+k+s?\b|\bc+o+o+n+s?\b|\bt+r+[a@4]+n+n+(y|i+e+)s?\b|\bb+e+a+n+e+r+s?\b|\bg+o+o+k+s?\b|\br+a+g+h+e+a+d+s?\b/g;
+  for (const m of low.matchAll(rx)) for (let i = m.index; i < m.index + m[0].length; i++) out[i] = '#';
+  return out.join(''); };
+window.__uid = () => { let u = null; try { u = localStorage['rc2008.uid']; } catch (e) {}
+  if (!/^[a-f0-9]{16}$/.test(u || '')) { u = Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(16).padStart(2, '0')).join(''); try { localStorage['rc2008.uid'] = u; } catch (e) {} }
+  return u; };
+(async function () {
+  const canvas = document.getElementById('canvas');
+  const fill = document.getElementById('loadFill'), status = document.getElementById('loadStatus'), loading = document.getElementById('loading');
+  const menu = document.getElementById('menu');
+  let deps = 0, maxDeps = 0, dataFrac = 0;
+  // Bar: 0-70% file downloads (Emscripten setStatus / monitorRunDependencies), 70-80% engine init, 80-100% place.
+  // Callers pass their own fraction 0..1 of the current stage; barRange maps it onto the whole bar (first visit: engine boot is
+  // 0-45%, the first place 45-100%; a later place load uses the whole bar). The percentage never goes backwards within one load.
+  let barRange = [0, 0.45], barShown = 0;
+  const pctEl = document.getElementById('loadPct');
+  const setBar = (frac, text, ms) => {
+    const f = barRange[0] + (barRange[1] - barRange[0]) * Math.max(0, Math.min(1, frac));
+    barShown = Math.max(barShown, f);
+    fill.style.transition = ms ? `transform ${ms}ms cubic-bezier(.2,.6,.4,1)` : '';
+    fill.style.transform = `scaleX(${barShown})`; pctEl.textContent = Math.round(barShown * 100) + '%';
+    if (text) status.textContent = text;
+  };
+  const barStage = (lo, hi) => { barRange = [lo, hi]; if (lo === 0) { barShown = 0; fill.style.transition = 'none'; fill.style.transform = 'scaleX(0)'; } };
+  {
+    const tips = ['Press <b>/</b> to chat with everyone in the server.', 'Hold the <b>right mouse button</b> to turn the camera; scroll to zoom.',
+      'You get <b>10 Credits</b> every hour you play. Spend them in <b>Customize Character</b>.', 'Open <b>Games</b> to browse hundreds of classic places by year.', 'Playing alone? <b>Play Solo</b> runs the game on your own device and is much smoother than an online server.', 'Expect some bugs: this client is close to the real 2008 one, but not fully 1:1 yet.', 'Banland runs on <b>RoConstruct</b>, a decompilation of the 2008 ROBLOX client. See <b>Settings &gt; Credits</b>.',
+      'Share a place from Studio with <b>Team Create</b> to build with friends.',
+      'Turn <b>Shadows</b> off in Settings if a big place runs slowly.', 'Upload your own places; you earn Credits when other people join them.',
+      'Press <b>Edit</b> in the menu to open the game you are in with Studio, or <b>New baseplate</b> to start from an empty place.',
+      'Your character is saved on this device. Change it anytime in <b>Customize Character</b>.', 'The <b>Popular</b> tab shows the games people are playing right now.'];
+    const tipEl = document.getElementById('loadTip');
+    let ti = Math.floor(Math.random() * tips.length);
+    const nextTip = () => { if (loading.classList.contains('done')) return; tipEl.style.opacity = 0; setTimeout(() => { ti = (ti + 1) % tips.length; tipEl.innerHTML = 'Tip: ' + tips[ti]; tipEl.style.opacity = 1; }, 400); };
+    tipEl.innerHTML = 'Tip: ' + tips[ti];
+    setInterval(nextTip, 6000);
+  }
+  // Output tab: the engine's StandardOut (ConsoleOutput in BrowserClientEntry.cpp prints "[Output] <KIND >text"),
+  // the same messages Studio 2008's Output window listed. Kept to the last 2000 lines.
+  const outBuf = window.__outBuf = [];   // read by the Studio Output pane (studio/studio.js)
+  let outRender = null;
+  function outputLine(s) {
+    const m = /\[Output\] (?:(INFO|WARNING|ERROR) )?(.*)$/.exec(s);
+    if (!m) return;
+    // Team Create: the raw RakNet connect lines mean nothing to editors (studio.js prints '<name> connected/disconnected' instead)
+    if (window.__tcJoin && /^(Connecting to|Connection accepted from|Connection (lost|closed)|Lost connection to) /.test(m[2])) return;
+    outBuf.push({ t: new Date().toTimeString().slice(0, 8), k: (m[1] || 'OUT').toLowerCase(), m: m[2] });
+    if (outBuf.length > 2000) outBuf.shift();
+    if (outRender) outRender();
+  }
+  // Engine files are fetched here with retries (a phone on a flaky link lost the 10 MB .data or the .wasm: 'Network Error:
+  // roconstruct2008.data', 'both async and sync fetching of the wasm failed'), then handed to the Emscripten loader.
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function fetchRetry(file, onFrac) {
+    for (let i = 0; ; i++) {
+      try {
+        const r = await fetch(__vurl(file));
+        if (!r.ok) throw new Error(file + ': HTTP ' + r.status);
+        const total = +r.headers.get('content-length') || 0, rd = r.body.getReader(), parts = [];
+        let got = 0;
+        for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; if (total && onFrac) onFrac(Math.min(1, got / total)); }
+        const u8 = new Uint8Array(got);
+        for (let o = 0, k = 0; k < parts.length; o += parts[k].length, k++) u8.set(parts[k], o);
+        return u8.buffer;
+      } catch (e) {
+        if (i >= 4) throw new Error('Network Error: ' + file + ' (' + (e && e.message) + ')');
+        console.log('[rc] retrying ' + file + ' after: ' + (e && e.message)); setBar(0.85 * dataFrac, 'Retrying download...'); await sleep(1000 * 2 ** i);
+      }
+    }
+  }
+  if (typeof createRoConstruct2008 === 'undefined') {   // the engine .js did not load (network/deploy): fresh reload once, else one more try
+    if (window.__reloadFresh('engine script missing')) return;
+    await new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = __vurl('roconstruct2008.js') + '&r=' + Date.now(); sc.onload = res; sc.onerror = () => rej(new Error('Network Error: roconstruct2008.js')); document.head.appendChild(sc); });
+  }
+  let wasmFrac = 0, pkgFrac = 0;
+  const dlBar = () => { dataFrac = (wasmFrac + pkgFrac) / 2; setBar(0.85 * dataFrac, 'Downloading engine...'); };
+  let [wasmBuf, dataBuf] = await Promise.all([fetchRetry('roconstruct2008.wasm', (f) => { wasmFrac = f; dlBar(); }),
+                                               fetchRetry('roconstruct2008.data', (f) => { pkgFrac = f; dlBar(); })]);
+  // Experimental graphics (postfx.js): the engine sizes itself from Module.rbxCanvasCss, so Resolution scale hands it a scaled [w,h].
+  let fxStored = {}; try { fxStored = JSON.parse(localStorage.getItem('rc2008.settings') || '{}'); } catch (e) {}
+  const fxOpts = (c) => ({ dither: c.fxDither || 'off', sharpen: +c.fxSharpen || 0, bloom: +c.fxBloom || 0, jpeg: +c.fxJpeg || 0, edges: !!c.fxEdges, filter: c.fxFilter || 'off', scale: +c.fxScale || 100, fsr: c.fxFsr !== false, nearest: !!c.fxNearest });
+  const rbxCanvasCss = window.RCPostFx ? (RCPostFx.configure(fxOpts(fxStored)), RCPostFx.init(canvas)) : undefined;
+  if (window.RCPostFx) RCPostFx.configure(fxOpts(fxStored));
+  const mod = await createRoConstruct2008({
+    canvas, rbxCanvasCss,
+    locateFile: (p, prefix) => (prefix || '') + p + '?v=' + window.__buildV.replace(/_\d+/, ''),
+    getPreloadedPackage: () => { const b = dataBuf; dataBuf = null; return b; },
+    instantiateWasm: (info, receive) => {
+      const b = wasmBuf; wasmBuf = null;
+      WebAssembly.instantiate(b, info).then((r) => receive(r.instance, r.module), (e) => {
+        if ((e instanceof WebAssembly.LinkError || /Import #\d+/.test(e && e.message)) && window.__reloadFresh('engine .js and .wasm from different builds')) return;
+        window.__reportCrash('abort', e); status.textContent = 'Engine failed to start: ' + (e && e.message);
+      });
+      return {};
+    },
+    setStatus: (t) => {
+      const m = /^(.*) \((\d+(?:\.\d+)?)\/(\d+)\)/.exec(t || '');
+      if (m) { dataFrac = +m[2] / +m[3]; setBar(0.85 * dataFrac, m[1]); }
+      else if (t) setBar(0.85 * dataFrac, t);
+    },
+    monitorRunDependencies: (n) => { deps = n; maxDeps = Math.max(maxDeps, n); if (maxDeps) setBar(0.85 * (1 - n / maxDeps), 'Preparing files...'); },
+    print: (text) => { const s = String(text || ''); const av = /\[rcav\] (\S+)/.exec(s); if (av) return window.__avatarRemote(av[1]); outputLine(s); console.log(s); },
+    printErr: (text) => {
+      const s = String(text || '');
+      outputLine(s);
+      if (/\b(Aborted|RuntimeError|OGRE EXCEPTION|Assertion failed|fatal error)\b/i.test(s)) console.error(s);
+      else console.log('[rbx]', s);
+    },
+  });
+  window.__mod = mod;
+  setBar(0.88, 'Starting engine...');
+  await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+  if (!mod._rbx_init()) {
+    // No WebGL (blocklisted GPU, hardware acceleration off, some phones): an environment limit, not an engine crash. Say so, don't file a crash.
+    if (!(() => { try { return !!document.createElement('canvas').getContext('webgl'); } catch (e) { return false; } })()) {
+      status.textContent = 'This browser cannot create a WebGL context. Enable hardware acceleration or try a desktop Chrome, Edge or Firefox.'; return;
+    }
+    throw new Error(mod.UTF8ToString(mod._rbx_get_last_error()));
+  }
+
+  // ---- persisted UI settings
+  const store = (k, d) => { try { return Object.assign(d, JSON.parse(localStorage.getItem(k) || '{}')); } catch (e) { return d; } };
+  // Phones/tablets (coarse pointer) default to the cheap settings: no shadows, 30 fps cap, lower shading/mesh quality.
+  const lowEnd = matchMedia('(pointer: coarse)').matches;
+  const cfg = store('rc2008.settings', { fps: false, cap30: lowEnd, bevels: 1, shadows: lowEnd ? 2 : 1, quality: lowEnd ? 30 : 100, chat: true, helpHost: false, fxDither: 'off', fxSharpen: 0, fxBloom: 0, fxJpeg: 0, fxEdges: false, fxFilter: 'off', fxScale: 100, fxFsr: true, fxNearest: false, audioComp: 0 });
+  // save() writes every field, so a phone that saved anything (avatar, a setting) before the defaults above existed kept
+  // shadows On for good. Stencil shadow volumes are ~55% of render CPU (desktop profile, Crossroads): apply the phone default
+  // once; an explicit later choice is saved with the marker and kept.
+  if (lowEnd && !cfg.mobileShadowDefault) { cfg.shadows = 2; cfg.mobileShadowDefault = 1; }
+  // First visit: the classic guest look (black ROBLOX shirt, black pants, white body) named "Guest NNNN"; saved, so it sticks.
+  window.__shop = { tix: null, owned: null };   // Credits balance + owned 'kind/id' set (ledger block below)
+  const avatar = store('rc2008.avatar', { name: 'Guest ' + (1000 + Math.floor(Math.random() * 9000)), colors: [1, 1, 1, 1, 1, 1],
+    shirt: 'rbxasset://../../../shareddata/charcustom/shirts/GuestShirt.rbxm', pants: 'rbxasset://../../../shareddata/charcustom/pants/ClassicBlackPants.rbxm', hats: ['', ''] });
+  avatar.name = window.__clean(avatar.name || '') || 'Player';
+  // the saved name is the creator name of this player's uploads / Team Create places (serve.py POST /name)
+  window.__postName = () => fetch('/name', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ uid: window.__uid(), name: avatar.name }) }).catch(() => {});
+  setTimeout(window.__postName, 4000);
+  if (!localStorage.getItem('rc2008.avatar')) localStorage.setItem('rc2008.avatar', JSON.stringify(avatar));
+  const save = () => { localStorage.setItem('rc2008.settings', JSON.stringify(cfg)); localStorage.setItem('rc2008.avatar', JSON.stringify(avatar)); };
+  // Game servers through serve.py's same-origin /mp/<port>/ proxy (works behind https/Cloudflare; no extra open ports).
+  window.mpHttp = (port) => location.origin + '/mp/' + port;
+  window.mpWs = (port) => (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/mp/' + port;
+  const mpHttp = window.mpHttp, mpWs = window.mpWs;
+  const withStr = (str, f) => { const n = mod.lengthBytesUTF8(str) + 1, p = mod._malloc(n); mod.stringToUTF8(str, p, n); try { return f(p); } finally { mod._free(p); } };
+  const pushAvatar = (apply) => withStr(avatar.name, (p) => mod._rbx_set_avatar(p, ...avatar.colors, apply ? 1 : 0));
+  // settings().Rendering through the real CRenderSettings setters; Bevels/Shadow take effect for bricks built afterwards.
+  mod._rbx_set_render_option(0, cfg.shadows); mod._rbx_set_render_option(1, cfg.bevels);
+  const bootBevels = cfg.bevels, bootShadows = cfg.shadows;
+  // Body colors ride in CharacterAppearance like the 2008 Join.ashx BodyColors.ashx url (mp_server.cjs bodyColorsFile writes the server's copy).
+  window.__bodyColorsUrl = () => {
+    const spec = avatar.colors.map((c) => Math.max(0, Math.min(9999, +c | 0))).join('-'), n = ['HeadColor', 'LeftArmColor', 'RightArmColor', 'TorsoColor', 'LeftLegColor', 'RightLegColor'];
+    try { mod.FS.mkdirTree('/shareddata/charcustom/bodycolors'); mod.FS.writeFile('/shareddata/charcustom/bodycolors/' + spec + '.rbxm', '<roblox version="4"><Item class="BodyColors" referent="RBX0"><Properties>' +
+      n.map((k, i) => `<int name="${k}">${spec.split('-')[i]}</int>`).join('') + '<string name="Name">Body Colors</string></Properties></Item></roblox>'); } catch (e) {}
+    return 'rbxasset://../../../shareddata/charcustom/bodycolors/' + spec + '.rbxm';
+  };
+  const pushAppearance = (apply) => withStr([avatar.tshirt, avatar.shirt, avatar.pants, ...avatar.hats].filter(Boolean).join(';'), (p) => mod._rbx_set_avatar_appearance(p, apply ? 1 : 0));
+  pushAppearance(false);
+  pushAvatar(false);
+
+  // Place assets (asset/?id=N, shareddata/assets/N) are fetched from assets/N next to this page (stage_place_assets.py) into
+  // /shareddata/assets/N, where ContentProvider's file lookup finds them. Ids the host does not hold stay missing.
+  let assetIndex;
+  // Item files are fetched on demand (no preload): the rbxm + meshes/textures go to /shareddata/charcustom/<rel>, place assets to /shareddata/assets/<id>.
+  const avHave = new Set();
+  window.__avatarEnsure = async (it) => {
+    if (!it || !it.files) return;
+    const put = async (key, from, to) => {
+      if (avHave.has(key)) return;
+      const r = await (window.__avPre && window.__avPre.get(from) || fetch(from)).catch(() => ({ ok: false }));
+      if (!r.ok) return;
+      mod.FS.mkdirTree(to.slice(0, to.lastIndexOf('/'))); mod.FS.writeFile(to, new Uint8Array(await r.arrayBuffer())); avHave.add(key);
+    };
+    await Promise.all([...it.files.map((rel) => put('c/' + rel, 'avatar/charcustom/' + rel, '/shareddata/charcustom/' + rel)),
+      ...(it.assets || []).map((a) => put('a/' + a, a, '/shareddata/assets/' + a.split('/').pop()))]);
+  };
+  // Multiplayer: other players' hats/clothes replicate as instances, but their meshes and textures are files this page
+  // only holds for its own avatar. The join script prints each remote Player.CharacterAppearance ([rcav]); fetch those items.
+  window.__avatarRemote = (urls) => window.__avatarCatP.then((cat) => { if (cat) for (const u of urls.split(';'))
+    for (const k of ['hats', 'shirts', 'pants', 'tshirts']) { const it = (cat[k] || []).find((i) => i.url === u); if (it) window.__avatarEnsure(it); } });
+  // Boot: the catalog is fetched and the stored avatar's item files are written to /shareddata BEFORE the first character spawns
+  // (fetchPlaceAssets awaits this; the avatar panel below runs only after the boot load, so it cannot start this itself).
+  window.__avatarCatP = (window.__avCat0 || fetch('avatar_catalog.json')).then((r) => r.ok ? r.json() : null).catch(() => null);
+  window.__avatarReady = window.__avatarCatP.then(async (cat) => {
+    if (!cat) return;
+    const F = { shirts: 'shirt', pants: 'pants', tshirts: 'tshirt', faces: 'face', heads: 'head' };
+    const want = [];
+    for (const k of ['hats', 'shirts', 'pants', 'tshirts', 'faces', 'heads']) {
+      const urls = k === 'hats' ? (avatar.hats || []).filter(Boolean) : avatar[F[k]] ? [avatar[F[k]]] : [];
+      for (const u of urls) want.push(window.__avatarEnsure((cat[k] || []).find((i) => i.url === u)));
+    }
+    await Promise.all(want).catch(() => {});
+  });
+  async function fetchPlaceAssets(u8) {
+    await window.__avatarReady;   // the stored avatar's item files must be in /shareddata before the character spawns (set below; the boot load starts it first)
+    assetIndex = assetIndex || new Set((await fetch('assets/index.json').then(r => r.ok ? r.json() : { resolved: [] }).catch(() => ({ resolved: [] }))).resolved);
+    const text = new TextDecoder('latin1').decode(u8), ids = new Set();
+    for (const m of text.matchAll(/(?:asset\/?\?(?:version=\d+&(?:amp;)?)?id=|shareddata\/assets\/|rbxassetid:\/\/)(\d+)/gi)) ids.add(m[1]);
+    mod.FS.mkdirTree('/shareddata/assets');
+    let got = 0, done = 0;
+    setBar(0.55, 'Loading assets...');
+    // Fall back to the server's local cache or Novetus asset folders.
+    await Promise.all([...ids].map(async (i) => {
+      let r = assetIndex.has(i) ? await fetch('assets/' + i).catch(() => ({ ok: false })) : { ok: false };
+      if (!r.ok) r = await fetch('rbxasset/' + i).catch(() => ({ ok: false }));
+      if (r.ok) { mod.FS.writeFile('/shareddata/assets/' + i, new Uint8Array(await r.arrayBuffer())); got++; }
+      done++; setBar(0.55 + 0.15 * done / ids.size, 'Loading assets... ' + done + ' / ' + ids.size);
+    }));
+    console.log(`ROCONSTRUCT_ASSETS ${got}/${ids.size} ids fetched`);
+  }
+
+  let loaded = false;
+  const { SCRIPT_PRELUDE, compatLua, compatScripts, cdataToText, JOINT_RE, MODERN_JOINT_RE } = window.RCCompat;   // script_compat.js
+  // Linked tool scripts (Script.LinkedSource rbxasset://../../../shareddata/scripts/N.lua) never pass through the place XML: the engine fetches
+  // them by URL with a sync XHR (rbx_fetch_asset in BrowserPlatformCompat.cpp). Patch their text on the way in.
+  (function () {
+    const X = window.XMLHttpRequest;
+    window.XMLHttpRequest = class extends X {
+      open(m, u, ...r) { this.__lk = /^(?:scripts\/\d+|novetus-shared\/.*)\.lua$/i.test(String(u)); return super.open(m, u, ...r); }
+      get responseText() { const t = super.responseText; return this.__lk && t && !t.startsWith(SCRIPT_PRELUDE) ? compatLua(t) : t; }
+    };
+  })();
+  window.__scriptPrelude = SCRIPT_PRELUDE;   // the Studio script view hides it and puts it back on save
+  async function loadMapUrl(url, label, fromStudio) {
+    const t0 = performance.now();
+    // Games tab / place picker / file open while Studio is in edit mode: back to a normal game (player spawns, HUD on);
+    // the next Edit opens this place, not the old document. (window.__studio: defined after the first boot load runs.)
+    const sd = window.__studio && window.__studio.studio;
+    // Any normal game load (games tab, place picker, file, Studio exit) is a Play Solo: the default multiplayer boot turned
+    // the Play Solo script off and set the relay URL; without this the next place loads with nothing running (player at 0,0,0).
+    if (!fromStudio) { mod._rbx_set_play_solo(1); mod.rbxMpUrl = ''; }
+    if (!fromStudio && sd) {
+      sd.doc = null;
+      if (sd.mode === 'edit') { mod._rbx_set_play_solo(1); sd.mode = 'play'; $('edMode').textContent = 'Mode: play'; window.__studioUI && window.__studioUI.setMode('play'); }
+    }
+    if (window.__booted) barStage(0, 1); else { barStage(0.45, 1); window.__booted = true; }
+    document.getElementById('loadGame').textContent = /^(multiplayer|edit|play solo|place)$/.test(label || '') ? (window.__gameTitle || '') : (label || '');
+    loading.classList.remove('done'); setBar(0, 'Downloading place...');
+    // A brief tunnel or upstream restart can return a transient gateway error
+    // while opening a place. Retry the download before reporting a failure.
+    let resp, fetchError;
+    for (let attempt = 0; attempt < 3; ++attempt) {
+      try { resp = await fetch(url); fetchError = null; } catch (e) { resp = null; fetchError = e; }
+      if (resp && ![502, 503, 504].includes(resp.status)) break;
+      if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 400 * (attempt + 1)));
+    }
+    if (!resp) throw fetchError || new Error('Place download failed');
+    const total = +resp.headers.get('content-length') || 0, parts = [];
+    let got = 0;
+    const rd = resp.body.getReader();
+    for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; if (total) setBar(0.4 * Math.min(1, got / total), 'Downloading place... ' + (got / 1048576).toFixed(1) + ' MB'); }   // content-length is the compressed size when gzip'd
+    let u8 = new Uint8Array(got);
+    for (let o = 0, i = 0; i < parts.length; o += parts[i].length, i++) u8.set(parts[i], o);
+    // 'Error: tag expected' from the 2008 XML parser meant these bytes were not a place: name the cause instead.
+    if (!resp.ok) throw new Error(`Place download failed (HTTP ${resp.status}): ${label || url}`);
+    if (!u8.length) throw new Error(`Place file is empty: ${label || url}`);
+    if (u8[0] === 0x1f && u8[1] === 0x8b) u8 = new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+    if (u8[0] === 0xFF && u8[1] === 0xFE) u8 = new TextEncoder().encode(new TextDecoder('utf-16le').decode(u8.subarray(2)));
+    if (/^\s*<(!doctype|html)/i.test(new TextDecoder('latin1').decode(u8.subarray(0, 64)))) throw new Error(`The server sent a web page instead of the place (${label || url}); try again.`);
+    // Binary place ('<roblox!', 2009+ format): the 2008 engine reads XML only, so serve.py converts it (same converter as uploads).
+    if (u8.length > 8 && String.fromCharCode(...u8.subarray(0, 8)) === '<roblox!') {
+      setBar(0.42, 'Converting binary place...');
+      const r = await fetch('/convert', { method: 'POST', body: u8 });
+      if (!r.ok) { setBar(1, 'Could not convert this binary place (' + r.status + ')'); throw new Error('binary place conversion failed: ' + (await r.text()).slice(0, 200)); }
+      u8 = new Uint8Array(await r.arrayBuffer());
+    }
+    setBar(0.48, 'Preparing scripts...');
+    await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));   // paint the bar before the multi-second regex passes on a big place
+    u8 = compatScripts(cdataToText(u8));
+    if (u8[0] === 0xEF && u8[1] === 0xBB && u8[2] === 0xBF) u8 = u8.subarray(3);   // 2008 parser: 'tag expected after Byte-Order-Mark'
+    window.__lastPlaceBytes = u8;   // Edit tab: the document the Studio edit mode opens
+    await fetchPlaceAssets(u8);
+    setBar(0.7, 'Building place...');
+    await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));   // paint the bar before the synchronous load
+    // _rbx_load_rbxl blocks the main thread; the compositor keeps animating the fill towards 98% over the expected time
+    // (measured ~8 s for a 100 MB place, a few hundred ms for small ones).
+    setBar(0.98, null, Math.round(400 + u8.length / 12000));
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const ptr = mod._malloc(u8.length + 1);
+    mod.HEAPU8.set(u8, ptr);
+    mod.HEAPU8[ptr + u8.length] = 0;
+    const ok = mod._rbx_load_rbxl(ptr, u8.length);
+    mod._free(ptr);
+    if (!ok) throw new Error(mod.UTF8ToString(mod._rbx_get_last_error()));
+    // Compat: places re-saved by later tools can arrive with no joint items at all; 2008 saves kept the Snaps/Welds the
+    // Bricks/Connectors count shows, and Workspace:MakeJoints finds no 2008-snappable surfaces in them, so their loose parts are anchored instead (tools and characters skipped).
+    if (MODERN_JOINT_RE.test(new TextDecoder().decode(u8)) && !JOINT_RE.test(new TextDecoder().decode(u8))) withStr("pcall(function() local function a(o) for _, c in ipairs(o:GetChildren()) do local k = c.className if k == 'Part' or k == 'Seat' or k == 'SpawnLocation' then c.Anchored = true end if k ~= 'Tool' and k ~= 'HopperBin' and not c:FindFirstChild('Humanoid') then a(c) end end end a(game.Workspace) end)", (p) => mod._rbx_exec_script(p));
+    loaded = true;
+    setBar(1, 'Done'); loading.classList.add('done'); setTimeout(() => loading.classList.remove('first'), 450);
+    const ms = Math.round(performance.now() - t0);
+    if (!/^(multiplayer|edit|play solo|place)$/.test(label)) window.__setGameTitle(label);
+    window.__ROCONSTRUCT_STATE = { ready: true, map: label, loadMs: ms };
+    console.log(`ROCONSTRUCT_MAP_LOADED ${label} ms=${ms}`);
+  }
+  window.__loadMapUrl = loadMapUrl;
+
+  let lastX = 0, lastY = 0;
+  // A modal (avatar panel, games browser) is open: no input reaches the engine. Releases (mouse ups, key ups) still pass so nothing sticks.
+  const modalOpen = () => !!document.querySelector('#avModal.open, #games.open, #menu.open');
+  window.__modalOpen = modalOpen;
+  // Studio camera: Workspace::onEvent(Heartbeat) runs Camera::moveWithKeys (005ce6e0) while WASD/arrows are held. It rebuilds
+  // cameraGoal from the *rendered* camera frame (gCamera), so the pan/tilt Camera::onWrapMouse just wrote into cameraGoal is
+  // discarded every step: right-drag look stopped working the moment a move key went down. While flying, the drag is applied
+  // to the camera directly (same maths as Camera::onWrapMouse / setHeadingElevationDistance, orbiting the focus) before the step.
+  let lookDx = 0, lookDy = 0;
+  const pressed = new Set();
+  const FLY_KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
+  const flying = () => !!(window.__studio && window.__studio.studio.mode === 'edit') && FLY_KEYS.some((c) => pressed.has(c));
+  function flushLook() {
+    if (!lookDx && !lookDy) return;
+    const dx = lookDx, dy = lookDy; lookDx = lookDy = 0;
+    withStr(`local cam = workspace.CurrentCamera local cf, F = cam.CoordinateFrame, cam.Focus.p local p, l = cf.p, cf.lookVector local r = (p - F).magnitude
+local h = math.atan2(-l.x, -l.z) + ${dx} * -0.0069813174 local e = math.max(-1.4137167, math.min(1.4137167, math.asin(l.y) + ${dy} * -0.0052359882))
+local d = Vector3.new(-math.sin(h) * math.cos(e), math.sin(e), -math.cos(h) * math.cos(e)) local q = F - d * r
+cam.CoordinateFrame = CFrame.new(q, q + d) cam.Focus = CFrame.new(F)`, (p) => mod._rbx_exec_script(p));
+  }
+  function sendMouse(type, e, dx, dy) {
+    if (type !== 2 && type !== 4 && modalOpen()) return;
+    if (type === 6 && flying()) { lookDx += dx; lookDy += dy; }
+    // canvas-relative: the Studio docked panes shrink the canvas (play mode: the canvas fills the window, rect = window)
+    const r = canvas.getBoundingClientRect();
+    const k = window.RCPostFx ? RCPostFx.scale : 1;   // Resolution scale: the engine's window is k x the CSS size
+    mod._rbx_input_mouse(type, ((e.clientX - r.left) * k) | 0, ((e.clientY - r.top) * k) | 0, dx | 0, dy | 0, (r.width * k) | 0, (r.height * k) | 0);
+  }
+  // Right button = mouselook (Workspace::process sets WRAP_CENTER). DxUserInput kept the cursor centred and read raw
+  // DirectInput deltas; Pointer Lock is the browser counterpart (raw movementX/Y, cursor held in place).
+  let downOnCanvas = false;
+  canvas.addEventListener('mousedown', (e) => {
+    downOnCanvas = true;
+    canvas.focus();
+    lastX = e.clientX; lastY = e.clientY;
+    // Chrome returns a promise that rejects when the page cannot take the lock (not focused, inside a frame, just released):
+    // right-drag still turns the camera without it, so the refusal is not an error.
+    if (e.button === 2 && canvas.requestPointerLock) { try { const r = canvas.requestPointerLock(); if (r && r.catch) r.catch(() => {}); } catch (x) {} }
+    sendMouse(e.button === 2 ? 1 : 3, e, 0, 0);
+  });
+  window.addEventListener('mouseup', (e) => {
+    if (!downOnCanvas) return;
+    downOnCanvas = false;
+    const ev = document.pointerLockElement === canvas ? { clientX: lastX, clientY: lastY } : e;
+    if (e.button === 2 && document.pointerLockElement === canvas) document.exitPointerLock();
+    sendMouse(e.button === 2 ? 2 : 4, ev, 0, 0);
+  });
+  window.addEventListener('mousemove', (e) => {
+    if (document.pointerLockElement === canvas) {
+      const ev = { clientX: lastX, clientY: lastY };
+      if (e.movementX || e.movementY) {
+        sendMouse(6, ev, e.movementX, e.movementY);
+        sendMouse(5, ev, 0, 0);
+      }
+      return;
+    }
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+    lastX = e.clientX; lastY = e.clientY;
+    if ((e.buttons & 2) && (dx || dy)) sendMouse(6, e, dx, dy);   // no Pointer Lock granted
+    sendMouse(5, e, dx, dy);
+  });
+  document.documentElement.addEventListener('mouseleave', () => mod._rbx_input_pointer_left());
+  canvas.addEventListener('wheel', (e) => {
+    sendMouse(e.deltaY < 0 ? 8 : 9, e, 0, 0);
+  }, { passive: true });
+
+  // SDL 1.2 SDLKey values (DxUserInput translates every DirectInput scancode, not just movement keys).
+  const sdlMap = {
+    Space: 32, Quote: 39, Comma: 44, Minus: 45, Period: 46, Slash: 47, Semicolon: 59, Equal: 61,
+    BracketLeft: 91, Backslash: 92, BracketRight: 93, Backquote: 96,
+    Backspace: 8, Tab: 9, Enter: 13, Escape: 27, Delete: 127,
+    ArrowUp: 273, ArrowDown: 274, ArrowRight: 275, ArrowLeft: 276,
+    Insert: 277, Home: 278, End: 279, PageUp: 280, PageDown: 281,
+    ShiftRight: 303, ShiftLeft: 304, ControlRight: 305, ControlLeft: 306, AltRight: 307, AltLeft: 308,
+  };
+  for (let i = 0; i < 26; i++) sdlMap['Key' + String.fromCharCode(65 + i)] = 97 + i;
+  for (let i = 0; i < 10; i++) { sdlMap['Digit' + i] = 48 + i; sdlMap['Numpad' + i] = 256 + i; }
+  for (let i = 1; i <= 15; i++) sdlMap['F' + i] = 281 + i;
+  const sdlMod = (e) => (e.shiftKey ? 1 : 0) | (e.ctrlKey ? 0x40 : 0) | (e.altKey ? 0x100 : 0);
+  // Keys typed into the page UI (text fields, selects) must not reach the game.
+  const typing = (e) => /^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test((e.target && e.target.tagName) || '');
+  function onKey(e, down) {
+    // A release always passes for a key we pressed (focus may have moved to a button meanwhile); presses obey typing()/modalOpen().
+    if (down || !pressed.has(e.code)) { if (typing(e) || (down && modalOpen())) return; }
+    const k = sdlMap[e.code] || 0;
+    if (!k) return;
+    // Alt: the keyup alone would otherwise focus the browser menu bar (Alt+click / Alt+drag then lose the page's input).
+    if (e.code === 'Tab' || e.code === 'Backspace' || e.code.startsWith('F') || e.altKey || e.key === 'Alt') e.preventDefault();
+    if (down) pressed.add(e.code); else pressed.delete(e.code);
+    mod._rbx_input_key(k, sdlMod(e), down);
+  }
+  // Focus lost (Alt+Tab, devtools...) swallows the keyups: release everything so no key or modifier stays stuck in the engine.
+  const releaseAll = () => { for (const c of [...pressed]) { pressed.delete(c); mod._rbx_input_key(sdlMap[c], 0, 0); } lookDx = lookDy = 0; };
+  window.addEventListener('blur', releaseAll);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) releaseAll(); });
+  // Opening a menu/modal takes the keys away from the game: release held ones so the character doesn't keep walking.
+  new MutationObserver(() => { if (modalOpen()) releaseAll(); }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  // Chat bar: Enter sends through Players:Chat when a game server is joined (the 2008 path: Players::chat 0049cb30 sends
+  // via the RakPeer), else rbx_chat_local raises the same ChatMessage for the HUD's ChatOutput. "/" focuses it.
+  const chat = document.getElementById('chat');
+  const optChat = document.getElementById('optChat');
+  const chatBtn = document.getElementById('chatBtn');
+  const applyChat = () => { chat.style.display = cfg.chat ? '' : 'none'; if (chatBtn) chatBtn.style.display = cfg.chat ? '' : 'none'; if (!cfg.chat && document.activeElement === chat) { chat.blur(); canvas.focus(); } };
+  optChat.checked = cfg.chat; applyChat();
+  optChat.addEventListener('change', () => { cfg.chat = optChat.checked; save(); applyChat(); });
+  // Touch chat: tapping the button (shown only on touch/coarse devices) focuses the input inside the tap handler
+  // so mobile keyboards open; the "/" hint is meaningless without a keyboard, so swap it on touch. Touches on the
+  // input/button never reach the canvas look/tap handlers (separate elements, z-index above it); stopPropagation
+  // keeps them from bubbling to window game handlers either (the touch class is added explicitly here).
+  if (chatBtn) {
+    const focusChat = (e) => { e.stopPropagation(); if (cfg.chat) { chat.classList.add('show'); chat.focus(); } };
+    chatBtn.addEventListener('pointerdown', focusChat);
+    chatBtn.addEventListener('click', focusChat);
+    chatBtn.addEventListener('touchstart', (e) => { document.body.classList.add('touch'); e.stopPropagation(); }, { passive: true });
+    chatBtn.addEventListener('touchend', (e) => e.stopPropagation(), { passive: true });
+  }
+  chat.addEventListener('touchstart', (e) => { document.body.classList.add('touch'); e.stopPropagation(); }, { passive: true });
+  chat.addEventListener('touchend', (e) => e.stopPropagation(), { passive: true });
+  if (matchMedia('(pointer:coarse)').matches) chat.placeholder = 'To chat tap here';
+  window.addEventListener('touchstart', () => { chat.placeholder = 'To chat tap here'; }, { once: true, passive: true });
+  // On-screen keyboard lift: while the chat input is focused, raise it by the visual-viewport inset (keyboard
+  // height: innerHeight - visualViewport.height) via --chat-kb; blur (Enter/Esc send/leave) restores it to 0.
+  const liftChat = () => {
+    const vv = window.visualViewport;
+    const inset = document.activeElement === chat && vv ? Math.max(0, Math.round(window.innerHeight - vv.height)) : 0;
+    document.documentElement.style.setProperty('--chat-kb', inset + 'px');
+  };
+  chat.addEventListener('focus', () => { liftChat(); if (window.requestAnimationFrame) requestAnimationFrame(liftChat); });
+  chat.addEventListener('blur', () => { chat.classList.remove('show'); document.documentElement.style.setProperty('--chat-kb', '0px'); });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', liftChat, { passive: true });
+    window.visualViewport.addEventListener('scroll', liftChat, { passive: true });
+  }
+  window.addEventListener('resize', liftChat, { passive: true });
+  // Help host games (desktop only): Play online on a game with no server hosts it in this tab (host_worker.js, serve.py /selfhost).
+  const optHost = document.getElementById('optHost');
+  optHost.checked = cfg.helpHost;
+  optHost.addEventListener('change', () => { cfg.helpHost = optHost.checked; save(); window.__gamesRender && window.__gamesRender(); });
+  window.__canHost = () => !!cfg.helpHost && !document.body.classList.contains('touch') && typeof Worker !== 'undefined';
+  const hideHost = () => { document.getElementById('hostOpt').hidden = document.body.classList.contains('touch'); };
+  hideHost(); window.addEventListener('touchstart', hideHost, { once: true, passive: true });
+  chat.addEventListener('keydown', (e) => {
+    if (e.code === 'Enter') {
+      const text = chat.value.trim();
+      chat.value = '';
+      if (text) {
+        if (mod.rbxMpUrl) withStr("game:GetService('Players'):Chat(" + JSON.stringify(window.__clean(text).replace(/\s+/g, ' ')) + ")", (p) => mod._rbx_exec_script(p));  // JSON string = valid Lua literal
+        else withStr(text, (p) => mod._rbx_chat_local(p));
+      }
+      chat.blur(); canvas.focus();
+    } else if (e.code === 'Escape') { chat.value = ''; chat.blur(); canvas.focus(); }
+    e.stopPropagation();
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'Slash' && cfg.chat && !typing(e)) { e.preventDefault(); chat.classList.add('show'); chat.focus(); }
+  }, true);
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'F9') { e.preventDefault(); menu.classList.toggle('open'); return; }
+    if (!e.repeat) onKey(e, 1);
+  });
+  // Capture phase: Studio panels stop keyup bubbling (studio.js), which left keys held down in the engine.
+  window.addEventListener('keyup', (e) => onKey(e, 0), true);
+
+
+  // ---- Touch + gamepad input (same SDL key codes / mouse types as the keyboard and mouse paths above) ----
+  const held = {};
+  function setKey(code, down) {
+    const k = sdlMap[code];
+    if (!k || !!held[code] === !!down || (down && modalOpen())) return;
+    held[code] = down ? 1 : 0;
+    mod._rbx_input_key(k, 0, down ? 1 : 0);
+  }
+  const mid = () => { const r = canvas.getBoundingClientRect(); return { clientX: r.left + (r.width / 2), clientY: r.top + (r.height / 2) }; };
+  const wheelZoom = (dir) => sendMouse(dir > 0 ? 8 : 9, mid(), 0, 0);
+  function setMove(x, y, dz) {   // x right+, y down+
+    setKey('KeyA', x < -dz); setKey('KeyD', x > dz); setKey('KeyW', y < -dz); setKey('KeyS', y > dz);
+  }
+  // Touch: shown only on coarse-pointer devices (or after the first touch).
+  const tbody = document.body;
+  if (matchMedia('(pointer:coarse)').matches) tbody.classList.add('touch');
+  window.addEventListener('touchstart', () => tbody.classList.add('touch'), { once: true, passive: true });
+  const stick = document.getElementById('stick'), knob = document.getElementById('knob'), jumpBtn = document.getElementById('jump');
+  let stickId = null;
+  function stickMove(e) {
+    const r = stick.getBoundingClientRect(), R = r.width / 2;
+    let x = e.clientX - (r.left + R), y = e.clientY - (r.top + R);
+    const d = Math.hypot(x, y); if (d > R) { x *= R / d; y *= R / d; }
+    knob.style.transform = `translate(${x}px,${y}px)`;
+    setMove(x / R, y / R, 0.3);
+  }
+  function stickEnd() { stickId = null; knob.style.transform = ''; setMove(0, 0, 0); }
+  stick.addEventListener('pointerdown', (e) => { stickId = e.pointerId; stick.setPointerCapture(e.pointerId); stickMove(e); e.preventDefault(); });
+  stick.addEventListener('pointermove', (e) => { if (e.pointerId === stickId) stickMove(e); });
+  stick.addEventListener('pointerup', (e) => { if (e.pointerId === stickId) stickEnd(); });
+  stick.addEventListener('pointercancel', (e) => { if (e.pointerId === stickId) stickEnd(); });
+  jumpBtn.addEventListener('pointerdown', (e) => { jumpBtn.classList.add('on'); setKey('Space', 1); e.preventDefault(); });
+  const jumpUp = () => { jumpBtn.classList.remove('on'); setKey('Space', 0); };
+  jumpBtn.addEventListener('pointerup', jumpUp); jumpBtn.addEventListener('pointercancel', jumpUp);
+  // View: one finger drag = camera look (right-button drag), tap = left click, two fingers = pinch zoom.
+  let tLook = null, tMoved = false, tPinch = 0, tAcc = 0;
+  const tp = (t) => ({ clientX: t.clientX, clientY: t.clientY });
+  // targetTouches: only fingers that started on the canvas, so the stick/jump finger never counts as a pinch.
+  canvas.addEventListener('touchstart', (e) => {
+    e.preventDefault(); canvas.focus();
+    if (e.targetTouches.length === 1) {
+      const t = e.targetTouches[0]; tLook = { x: t.clientX, y: t.clientY, sx: t.clientX, sy: t.clientY }; tMoved = false;
+    } else if (e.targetTouches.length === 2) {
+      if (tMoved) { sendMouse(2, tp(e.targetTouches[0]), 0, 0); }
+      tLook = null; tMoved = false;
+      tPinch = Math.hypot(e.targetTouches[0].clientX - e.targetTouches[1].clientX, e.targetTouches[0].clientY - e.targetTouches[1].clientY); tAcc = 0;
+    }
+  }, { passive: false });
+  canvas.addEventListener('touchmove', (e) => {
+    e.preventDefault();
+    if (e.targetTouches.length === 2) {
+      const d = Math.hypot(e.targetTouches[0].clientX - e.targetTouches[1].clientX, e.targetTouches[0].clientY - e.targetTouches[1].clientY);
+      tAcc += d - tPinch; tPinch = d;
+      while (Math.abs(tAcc) > 30) { wheelZoom(tAcc); tAcc -= Math.sign(tAcc) * 30; }
+      return;
+    }
+    if (!tLook || e.targetTouches.length !== 1) return;
+    const t = e.targetTouches[0], dx = t.clientX - tLook.x, dy = t.clientY - tLook.y;
+    if (!tMoved) {
+      if (Math.hypot(t.clientX - tLook.sx, t.clientY - tLook.sy) < 8) return;
+      tMoved = true; sendMouse(1, tp(t), 0, 0);   // right button down = mouselook
+    }
+    tLook.x = t.clientX; tLook.y = t.clientY;
+    sendMouse(6, tp(t), dx, dy); sendMouse(5, tp(t), 0, 0);
+  }, { passive: false });
+  const touchEnd = (e) => {
+    e.preventDefault();
+    if (tLook && e.targetTouches.length === 0) {
+      const c = { clientX: tLook.x, clientY: tLook.y };
+      if (tMoved) sendMouse(2, c, 0, 0);
+      else { sendMouse(5, c, 0, 0); sendMouse(3, c, 0, 0); sendMouse(4, c, 0, 0); }   // tap = click
+    }
+    if (e.targetTouches.length === 0) tLook = null;
+  };
+  canvas.addEventListener('touchend', touchEnd, { passive: false });
+  canvas.addEventListener('touchcancel', (e) => { if (tMoved && tLook) sendMouse(2, { clientX: tLook.x, clientY: tLook.y }, 0, 0); tLook = null; tMoved = false; }, { passive: false });
+
+  // Gamepad (standard mapping): polled once per rAF frame; silent when absent.
+  const padPrev = {};
+  function pollPad() {
+    const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+    const g = pads && Array.prototype.find.call(pads, (p) => p && p.connected);
+    window.__padPolls = (window.__padPolls | 0) + 1;
+    if (modalOpen()) { if (padPrev.on) { setMove(0, 0, 0); setKey('Space', 0); padPrev.on = 0; } if (padPrev.look) { sendMouse(2, mid(), 0, 0); padPrev.look = 0; } if (padPrev.click) { sendMouse(4, mid(), 0, 0); padPrev.click = 0; } return; }
+    if (!g) { if (padPrev.on) { setMove(0, 0, 0); setKey('Space', 0); padPrev.on = 0; } return; }
+    padPrev.on = 1;
+    const dz = (v) => (Math.abs(v) < 0.2 ? 0 : v);
+    const b = (i) => !!(g.buttons[i] && g.buttons[i].pressed);
+    setMove(dz(g.axes[0] || 0), dz(g.axes[1] || 0), 0.3);
+    setKey('Space', b(0));
+    const rx = dz(g.axes[2] || 0), ry = dz(g.axes[3] || 0);
+    if (rx || ry) {   // right stick = look, held right button like mouselook
+      const c = mid(); if (!padPrev.look) { sendMouse(1, c, 0, 0); padPrev.look = 1; }
+      sendMouse(6, c, Math.round(rx * 14), Math.round(ry * 14)); sendMouse(5, c, 0, 0);
+    } else if (padPrev.look) { sendMouse(2, mid(), 0, 0); padPrev.look = 0; }
+    // bumpers/L2 zoom out (9), L1/R1... : LB(4)=in, L2(6)=out, RB(5)=in, R2(7)=click; X(2) also click
+    if (b(4) || b(5)) wheelZoom(1);
+    if (b(6)) wheelZoom(-1);
+    const click = b(7) || b(2);
+    if (click && !padPrev.click) { sendMouse(3, mid(), 0, 0); }
+    if (!click && padPrev.click) { sendMouse(4, mid(), 0, 0); }
+    padPrev.click = click;
+    // Tools: D-pad right/left = next/previous hotbar slot (the number keys 1-9), B = press the current slot again,
+    // which the 2008 hotbar treats as unequip. ponytail: cycles 1-9 without knowing the backpack size (empty slots do nothing).
+    const tap = (n) => { setKey('Digit' + n, 1); setKey('Digit' + n, 0); };
+    for (const [i, d] of [[15, 1], [14, -1]]) {
+      if (b(i) && !padPrev['d' + i]) { padPrev.slot = (((padPrev.slot || 0) + d - 1 + 9) % 9) + 1; tap(padPrev.slot); }
+      padPrev['d' + i] = b(i);
+    }
+    if (b(1) && !padPrev.bb && padPrev.slot) tap(padPrev.slot);
+    padPrev.bb = b(1);
+  }
+
+  const maps = await fetch('maps.json').then(r => r.json()).catch(() => []);
+
+  // Place selector (browser stand-in for File > Open): reloads the DataModel with the chosen place.
+  const sel = document.getElementById('placeSelect');
+  for (const m of maps) sel.add(new Option(m.label, m.file));
+  const wanted = window.__qp('map');
+  const initial = maps.find(m => wanted && m.file.includes(wanted)) || maps.find(m => m.file.includes('crossroads')) || maps[0];
+
+  // Favourites (games and catalog items) and recently played games: this device only (localStorage), sorted first / own tab.
+  const favStore = (k) => { const set = new Set((() => { try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch (x) { return []; } })());
+    return { has: (v) => set.has(v), toggle: (v) => { set.has(v) ? set.delete(v) : set.add(v); try { localStorage.setItem(k, JSON.stringify([...set])); } catch (x) {} return set.has(v); } }; };
+  window.__favGames = favStore('rc2008.favGames'); window.__favItems = favStore('rc2008.favItems');
+  window.__recentGames = () => { try { return JSON.parse(localStorage.getItem('rc2008.recentGames') || '[]'); } catch (x) { return []; } };
+  window.__recentAdd = (file) => { try { localStorage.setItem('rc2008.recentGames', JSON.stringify([file, ...window.__recentGames().filter((f) => f !== file)].slice(0, 30))); } catch (x) {} };
+  const favBtn = (store, key, onChange) => { const b = document.createElement('div'); b.className = 'fav' + (store.has(key) ? ' on' : ''); b.textContent = '★'; b.title = 'Favorite';
+    b.addEventListener('click', (e) => { e.stopPropagation(); e.preventDefault(); b.classList.toggle('on', store.toggle(key)); onChange && onChange(); }); return b; };
+  window.__favBtn = favBtn;
+  // Games library (games.json from stage_games.py): year tabs + creator filter + search; click loads via loadMapUrl, URL -> ?game=<file>.
+  const games = await fetch('games.json').then(r => r.json()).catch(() => []);
+  games.push(...await fetch('/uploads').then(r => r.ok ? r.json() : []).catch(() => []));   // serve.py uploads ('User made' tab)
+  // Public Team Create places (host ticked Public in Studio's Team Create window): their own tab; joining opens ?studio=<key>.
+  games.push(...(await fetch('/teamcreate/list').then(r => r.ok ? r.json() : []).catch(() => [])).map(t => ({ year: 'tc', category: '', owner: t.host,
+    title: t.title, file: t.file, bytes: t.bytes, supported: true, thumb: t.thumb || null, tcKey: t.key, editors: t.editors })));
+  {
+    const sl = window.__slugs(games);
+    window.__slugOf = {}; const bySlug = {};
+    for (const [g, s] of sl) { const k = g.file.replace(/^games\//, '').replace(/\.rbxl$/, ''); window.__slugOf[k] = s; bySlug[s] = k; }
+    window.__keyOfSlug = (x) => x && (bySlug[x.toLowerCase()] || x);
+  }
+  const gameParam = window.__keyOfSlug(window.__qp('game'));
+  {
+    const G = document.getElementById('games'), grid = document.getElementById('gGrid'), yrs = document.getElementById('gYears');
+    const q = document.getElementById('gSearch'), au = document.getElementById('gAuthor');
+    let year = 'Popular';   // first tab: everything by live player count (top 60); other tabs = years
+    let years = [];
+    // "N playing": real counts from mp_server.cjs GET /players?place=<file> (port 8796); 0 when no server answers.
+    let mpPlace = '', mpName = '', mpPlayers = 0, mpGame = null;   // the one place the 8796 relay serves (exact games.json path, or the built-in map name)
+    const mpIs = (g) => g === mpGame;   // exactly one game gets the public server's count
+    let srv = null;   // serve.py GET /servers {file: {port, players}}; null when serve.py has no server manager
+    const hasServer = (g) => !!(srv && srv[g.file]) || mpIs(g);
+    let visits = {};   // serve.py GET /visits {file: count}; a plain server -> {}
+    const visited = (g) => visits[g.file] || 0;
+    const playing = (g) => (srv && srv[g.file] ? srv[g.file].players : 0) + (mpIs(g) ? mpPlayers : 0);
+    async function refreshCounts() {
+      const r = await fetch(mpHttp(8796) + '/players').then(x => x.json()).catch(() => null);
+      mpPlace = r && r.file ? String(r.file) : ''; mpName = r && r.place ? String(r.place) : ''; mpPlayers = r ? r.players : 0;
+      // Attribute the public server to exactly one game: its file when it runs one, else the
+      // built-in map by exact title ('crossroads' -> the 'Crossroads' entry). Otherwise a
+      // built-in map has file '' and its players never show on Popular.
+      mpGame = mpPlace ? (games.find(g => g.file === mpPlace) || null)
+        : mpName ? (games.find(g => g.title.toLowerCase() === mpName.replace(/[-_]+/g, ' ').toLowerCase()) || null) : null;
+      visits = await fetch('/visits').then(x => x.ok ? x.json() : {}).catch(() => ({}));
+      const l = await fetch('/servers').then(x => x.ok ? x.json() : null).catch(() => null);
+      srv = l && Object.fromEntries(l.map(s => [s.game, s]));
+    }
+    const thumbs = new Map();
+    function render() {
+      yrs.innerHTML = '';
+      years = ['Popular', 'Recent', 'upload', 'tc', ...new Set(games.map(g => g.year).filter(y => y !== 'upload' && y !== 'tc'))];   // 'upload' = User made: always shown, next to Popular
+      for (const y of years) {
+        const sp = document.createElement('span'); sp.textContent = y === 'Popular' ? y : y === 'Recent' ? 'Recent (' + window.__recentGames().length + ')' : y === 'upload' ? 'User made (' + games.filter(g => g.year === y).length + ')' : y === 'tc' ? 'Team Create (' + games.filter(g => g.year === y).length + ')' : y + ' (' + games.filter(g => g.year === y).length + ')';
+        if (y === year) sp.className = 'on';
+        sp.onclick = () => { year = y; au.value = ''; render(); };
+        yrs.appendChild(sp);
+      }
+      const inYear = year === 'Popular' ? games.filter(g => !g.tcKey) : year === 'Recent' ? window.__recentGames().map(f => games.find(g => g.file === f)).filter(Boolean) : games.filter(g => g.year === year);
+      const cur = au.value;
+      au.innerHTML = '<option value="">All creators</option>';
+      for (const a of [...new Set(inYear.map(g => g.owner))].sort((x, y) => x.toLowerCase() < y.toLowerCase() ? -1 : 1)) au.add(new Option(a || '(no owner)', a));
+      au.value = cur;
+      const needle = q.value.trim().toLowerCase();
+      let list = inYear.filter(g => (!au.value || g.owner === au.value) &&
+        (!needle || (g.title + ' ' + g.owner).toLowerCase().includes(needle)));
+      const by = document.getElementById('gSort').value;   // Most played (default): live players desc, visits desc, title; Most visited; A-Z
+      list.sort(by === 'title' ? (a, b) => a.title.localeCompare(b.title) : by === 'visits' ? (a, b) => visited(b) - visited(a) || playing(b) - playing(a) || a.title.localeCompare(b.title) : (a, b) => playing(b) - playing(a) || visited(b) - visited(a) || a.title.localeCompare(b.title));
+      if (year === 'Recent') list = window.__recentGames().map(f => list.find(g => g.file === f)).filter(Boolean);   // most recent first
+      else list = [...list.filter(g => window.__favGames.has(g.file)), ...list.filter(g => !window.__favGames.has(g.file))];   // favourites first
+      if (year === 'Popular' && !needle && !au.value) list = list.slice(0, 60);
+      document.getElementById('gCnt').textContent = list.length + ' games';
+      grid.innerHTML = '';
+      for (const g of list) {
+        const c = document.createElement('div'); c.className = 'card' + (g.supported ? '' : ' off');
+        // Thumbnails are built once per game and reused, so re-renders (counts refresh, tab switch, search) never restart a load.
+        let th = thumbs.get(g.file);
+        if (!th) {
+          th = document.createElement('div'); th.className = 'th';
+          if (g.thumb) {   // spinner until the thumbnail arrives; 'no preview' if it fails
+            const sp = document.createElement('div'); sp.className = 'spin'; th.appendChild(sp);
+            const im = document.createElement('img'); im.decoding = 'async';
+            im.onload = () => { im.classList.add('ok'); sp.remove(); };
+            let tries = 0;   // a burst of thumbnail requests can drop a few (tunnel/server busy): retry before 'no preview'
+            im.onerror = () => { if (++tries <= 3) setTimeout(() => { im.src = g.thumb + (g.thumb.includes('?') ? '&' : '?') + 'r=' + tries; }, 800 * tries); else { im.remove(); sp.replaceWith('no preview'); } };
+            im.src = g.thumb; th.appendChild(im);
+          }
+          else th.append(g.supported ? 'no preview' : '');
+          const i = document.createElement('i'); i.textContent = g.supported ? (g.bytes / 1048576).toFixed(1) + ' MB' : 'binary - unsupported'; th.appendChild(i);
+          thumbs.set(g.file, th);
+        }
+        const t = document.createElement('div'); t.className = 'ti'; t.textContent = g.title; t.title = g.title;
+        const a = document.createElement('div'); a.className = 'au'; a.textContent = (g.owner ? 'by ' + g.owner : '') + ' ';
+        const pl = document.createElement('div'); pl.className = 'pl'; if (!playing(g)) pl.style.color = '#d33'; pl.textContent = playing(g) + ' playing' + (g.supported && !hasServer(g) && !srv ? ' - no server' : '');
+        const vi = document.createElement('div'); vi.className = 'au'; vi.textContent = visited(g).toLocaleString('en-US') + ' visits';
+        c.append(th, t, a, pl, favBtn(window.__favGames, g.file, render));
+        if (srv && srv[g.file] && srv[g.file].self) { const sh = document.createElement('div'); sh.className = 'sh'; sh.textContent = 'Self hosted'; c.append(sh); }
+        c.append(vi);
+        if (g.tcKey) {   // Team Create: N editing, one button that joins the shared place in Studio
+          pl.textContent = g.editors + ' editing'; pl.style.color = g.editors ? '' : '#d33'; vi.remove();
+          const bs = document.createElement('div'); bs.className = 'bs';
+          const ed = document.createElement('button'); ed.textContent = 'Edit in Team Create'; ed.onclick = () => { location.href = '/team/' + g.tcKey; };
+          bs.append(ed); c.append(bs);
+        }
+        else if (g.supported) {
+          const bs = document.createElement('div'); bs.className = 'bs';
+          const solo = document.createElement('button'); solo.textContent = 'Play Solo'; solo.onclick = () => openGame(g);
+          const mp = document.createElement('button'); mp.textContent = srv && srv[g.file] ? 'Join' : srv ? (window.__canHost() && !mpIs(g) ? 'Host server' : 'Play online') : 'Play';
+          if (srv && !srv[g.file] && !mpIs(g) && window.__canHost()) mp.onclick = () => { location.href = __gameUrl('play', gameKey(g)); };   // the page claims the game (/selfhost/claim) and hosts it
+          else if (srv && !mpIs(g)) mp.onclick = async () => {   // serve.py starts (or reuses) a game server on demand
+            mp.disabled = true; pl.textContent = 'starting server...';
+            const r = await fetch('/servers/start', { method: 'POST', body: JSON.stringify({ game: g.file }) }).then(x => x.json()).catch(() => ({}));
+            if (!r.port) { mp.disabled = false; pl.textContent = r.error || 'could not start server'; return; }
+            location.href = __gameUrl('play', gameKey(g));   // the page finds the running server again (/servers/start reuses it)
+          };
+          else if (hasServer(g)) mp.onclick = () => { location.href = __gameUrl('play', gameKey(g)); };   // ?mp=1: join the Node game server (mp_server.cjs --map <file>)
+          else { mp.className = 'nosrv'; mp.title = 'no server running for this place (node mp_server.cjs --map ' + g.file + ')'; mp.onclick = () => { pl.textContent = 'no server running for this place'; }; }
+          bs.append(solo, mp); c.append(bs);
+        }
+        grid.appendChild(c);
+      }
+    }
+    const gameKey = (g) => g.file.replace(/^games\//, '').replace(/\.rbxl$/, '');
+    async function openGame(g) {
+      G.classList.remove('open');
+      history.replaceState(null, '', __gameUrl('solo', gameKey(g)));
+      sel.blur(); canvas.focus();
+      window.__recentAdd(g.file);
+      await loadMapUrl(encodeURI(g.file), g.title);
+      if (!navigator.webdriver) fetch('/visit?game=' + encodeURIComponent(g.file), { method: 'POST' }).then(x => x.json()).then(v => Object.assign(visits, v)).catch(() => {});   // real visits only: not headless thumbnail/sweep runs
+    }
+    window.__openGame = openGame; window.__games = games;
+    window.__gamesRender = () => { if (G.classList.contains('open')) render(); };
+    q.oninput = au.onchange = document.getElementById('gSort').onchange = render;
+    document.getElementById('gOpen').onclick = async () => { menu.classList.remove('open'); G.classList.add('open'); render(); await refreshCounts(); if (G.classList.contains('open')) render(); };
+    document.getElementById('gUpload').onclick = () => document.getElementById('gFile').click();
+    document.getElementById('gFile').onchange = async (e) => {
+      const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+      const title = f.name.replace(/\.[^.]*$/, '').slice(0, 60);
+      const r = await fetch('/upload?uid=' + window.__uid() + '&title=' + encodeURIComponent(title), { method: 'POST', body: f });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) return alert(j.error || 'Upload failed');
+      games.push(j); year = 'upload'; au.value = ''; render();
+    };
+    const gClose = document.getElementById('gClose').onclick = () => { G.classList.remove('open'); canvas.focus(); };
+    G.addEventListener('mousedown', (e) => { if (e.target === G) gClose(); });
+    window.addEventListener('keydown', (e) => { if (e.code === 'Escape' && G.classList.contains('open')) { e.stopPropagation(); gClose(); } }, true);
+    const wantedGame = gameParam && games.find(g => g.supported && g.file.replace(/^games\//, '').replace(/\.rbxl$/, '') === gameParam);
+    if (wantedGame) { year = wantedGame.year; window.__pendingGame = wantedGame; }
+    if (games.length) { const b = document.createElement('div'); b.id = 'gBtn'; b.className = 'ui'; b.textContent = 'Games'; b.title = 'Browse games';
+      b.onclick = document.getElementById('gOpen').onclick; document.body.appendChild(b); }
+  }
+  // ?mp=1 (relay on this host, port 8796) or ?mp=ws://host:port/mp: join the game server (mp_server.cjs) instead of
+  // Play Solo. The DataModel starts empty; the real 2008 NetworkClient + Replicator receive the server's place.
+  let mpParam = window.__qp('mp');
+  const debugPos = !!window.__qp('debugpos');   // ?debugpos=1: print the local character position (compare with the server's --debug-pos)
+  // ?studio=<key>: Team Create. serve.py resolves the invite key to its edit server (mp_server.cjs --mode edit); the page joins it
+  // through the same NetworkClient path below, then opens Studio edit mode (no character, no RunService:Run).
+  const tcKey = window.__qp('studio');
+  const tcInfo = tcKey && /^[a-f0-9]{32}$/.test(tcKey) ? await fetch('/teamcreate/resolve?key=' + tcKey).then((r) => r.ok ? r.json() : null).catch(() => null) : null;
+  if (tcKey && !tcInfo) alert('Team Create: this invite key is not valid, or the session has ended.');
+  if (tcInfo) { window.__setGameTitle('Team Create'); window.__tcJoin = { ...tcInfo, key: tcKey }; mpParam = mpWs(tcInfo.port) + `/mp?key=${tcKey}`; }
+  if (mpParam === 'game') {   // /join/<year>/<Name>: the relay on 8796 when it serves this game, else serve.py starts (or reuses) its server
+    const g = gameParam && games.find(x => x.file.replace(/^games\//, '').replace(/\.rbxl$/, '') === gameParam);
+    const r8796 = g && await fetch(mpHttp(8796) + '/players').then(x => x.json()).catch(() => null);
+    if (g) { window.__setGameTitle(g.title); window.__recentAdd(g.file); }
+    if (!g) mpParam = null;
+    else if (r8796 && r8796.file === g.file) mpParam = '1';
+    else {
+      // Help host games: claim a game nobody is playing and run its server in a Worker (host_worker.js); serve.py answers with the
+      // running server instead when there is one (or a tab host just left: the Node fallback).
+      const cl = window.__canHost() ? await fetch('/selfhost/claim', { method: 'POST', body: JSON.stringify({ game: g.file }) }).then(x => x.json()).catch(() => ({})) : {};
+      if (cl.token && !await startHosting(g.file, cl.port, cl.token)) { fetch('/selfhost/release', { method: 'POST', body: JSON.stringify({ game: g.file, token: cl.token }) }).catch(() => {}); cl.port = 0; }
+      const st = cl.port ? cl : await fetch('/servers/start', { method: 'POST', body: JSON.stringify({ game: g.file }) }).then(x => x.json()).catch(() => ({}));
+      if (st.self) window.__selfHosted = true;   // a tab hosts it: when the host goes, reload onto the Banland server
+      mpParam = st.port ? mpWs(st.port) + '/mp' : null;
+      if (!st.port) alert('Could not start a server for ' + g.title + (st.error ? ': ' + st.error : '') + '. Playing solo.');
+    }
+  }
+  // The host tab's game server: host_worker.js on the claimed relay (?host=<token> binds the game port). Resolves true once the
+  // server runs; the page then joins it like any player. Heartbeat every 2 s with the server's steps/s (serve.py falls back
+  // to the Node server when it stops or stays under 25/s); closing the tab ends the Worker, and the relay with it.
+  async function startHosting(game, port, token) {
+    const w = new Worker(__vurl('host_worker.js'));
+    let sps = null;   // null while the place loads: beats keep the claim, only a running server's steps/s can be "slow"
+    const beat = setInterval(() => fetch('/selfhost/beat', { method: 'POST', body: JSON.stringify({ game, token, sps }) }).catch(() => {}), 2000);
+    const ok = await new Promise((res) => {
+      w.onmessage = (e) => { const d = e.data;
+        if (d.log) console.log('[host] ' + d.log);
+        if (d.started) { console.log('ROCONSTRUCT_SELFHOST started ' + game); res(true); }
+        if (d.sps != null) sps = d.sps;
+        if (d.fail) { console.log('ROCONSTRUCT_SELFHOST failed ' + d.fail); res(false); } };
+      w.onerror = (e) => { console.log('ROCONSTRUCT_SELFHOST failed ' + e.message); res(false); };
+      w.postMessage({ mpUrl: mpWs(port) + '/mp?host=' + token, game, port: 53640, compatUrl: '/' + __vurl('script_compat.js'), engineUrl: '/' + __vurl('roconstruct2008.js') });
+    });
+    if (!ok) { clearInterval(beat); w.terminate(); return false; }
+    addEventListener('pagehide', () => navigator.sendBeacon('/selfhost/release', JSON.stringify({ game, token })));
+    window.__selfHost = { game, port, worker: w };
+    window.__selfHosted = true;
+    return true;
+  }
+  // Default visit (no ?mp/?game/?map): join the Crossroads game server when one is running on this host (node mp_server.cjs
+  // --map crossroads, relay port 8796); otherwise fall through to solo. Headless test runs (webdriver) stay solo.
+  if (!mpParam && !/[?&](mp|game|map)=/.test(location.search) && !window.__route && !navigator.webdriver) {
+    // Default visit: always land in the public multiplayer Crossroads (relay + game server on this host,
+    // port 8796) instead of Play Solo. If that server is down, the client shows its "Server shut down"
+    // dialog with Rejoin / Play Solo rather than silently starting a local game. (Was: join only when a
+    // 1.5 s /players probe answered crossroads, so banland.dev opened in Play Solo whenever the probe
+    // was slow or the server was restarting.)
+    mpParam = '1';
+  }
+  // One server session per browser: a tab that joins a game server or Team Create tells the others; an older tab that is still
+  // connected closes its sockets (the server drops that player at once) and says why.
+  const sessionBC = 'BroadcastChannel' in window ? new BroadcastChannel('rc2008-session') : null, sessionMe = Math.random().toString(36).slice(2);
+  if (sessionBC) sessionBC.onmessage = (e) => {
+    if (!e.data || e.data.t !== 'join' || e.data.me === sessionMe || !mod.rbxMpUrl) return;
+    mod.rbxMpUrl = '';   // no new sockets (rbx_mp_js_open returns -1 without a url)
+    for (const sk of (mod.rbxMp && mod.rbxMp.sockets) || []) if (sk && sk.ws) try { sk.ws.close(); } catch (x) {}
+    document.getElementById('kicked').classList.add('open');
+  };
+  document.getElementById('kickedBack').addEventListener('click', () => location.reload());
+  document.getElementById('kickedSolo').addEventListener('click', () => { const p = location.pathname; location.href = /^\/play\//.test(p) ? p.replace(/^\/play\//, '/solo/') : '/solo/crossroads_2011_update'; });
+  // Desync / shutdown detector (multiplayer only). Every relay socket the engine opens (mod.rbxMp.sockets) is watched:
+  // no datagram from the server for 3 s -> "Desync" banner at the top (hidden again when data flows); the socket closing
+  // while the page still means to be online -> "Server shut down" dialog with Rejoin. Session takeover and Play Solo clear
+  // mod.rbxMpUrl before they close their sockets, so they never trigger it.
+  (function () {
+    const warn = document.getElementById('netWarn'), kicked = document.getElementById('kicked');
+    let lastRx = 0, closedAt = 0;
+    setInterval(() => {
+      const m = window.__mod, socks = (m && m.rbxMp && m.rbxMp.sockets || []).filter(Boolean);
+      for (const sk of socks) if (sk.ws && !sk.ws.__rcWatch) {
+        sk.ws.__rcWatch = true;
+        sk.ws.addEventListener('message', () => { lastRx = performance.now(); });
+        sk.ws.addEventListener('close', () => { if (m.rbxMpUrl && lastRx) closedAt = performance.now(); });
+      }
+      const online = !!(m && m.rbxMpUrl) && !kicked.classList.contains('open');
+      if (online && closedAt && performance.now() - closedAt > 1500) {   // a page reload (self-host fallback) wins the race
+        closedAt = 0; warn.classList.remove('on');
+        document.getElementById('kickedT').textContent = 'Server shut down';
+        document.getElementById('kickedM').textContent = 'The connection to the game server was lost.';
+        document.getElementById('kickedBack').textContent = 'Rejoin';
+        kicked.classList.add('open'); return;
+      }
+      const gap = performance.now() - lastRx;
+      // Team Create: the edit server runs no physics and is silent while nobody edits, so only the shutdown check applies there
+      const show = online && !window.__tcJoin && lastRx && !document.hidden && gap > 3000;
+      if (show) warn.textContent = 'Desync - no data from server for ' + Math.floor(gap / 1000) + 's';
+      warn.classList.toggle('on', !!show);
+    }, 500);
+  })();
+  if (mpParam) {
+    // Shadowban / permanent block: quietly fall back to Play Solo instead of entering multiplayer.
+    const rcUid = window.__uid ? window.__uid() : '';
+    const rcName = (avatar && avatar.name) || '';
+    let rcBlocked = false, rcBanStatus = null;
+    try {
+      const rcCheck = await fetch('/ban/status?uid=' + encodeURIComponent(rcUid) + '&name=' + encodeURIComponent(rcName));
+      if (rcCheck.status === 403) rcBlocked = true;
+      else if (rcCheck.ok) rcBanStatus = await rcCheck.json();
+    } catch (e) {}
+    if (rcBlocked || (rcBanStatus && (rcBanStatus.playSolo || rcBanStatus.blocked || rcBanStatus.shadowed))) mpParam = null;
+  }
+  if (mpParam) {
+    if (sessionBC) sessionBC.postMessage({ t: 'join', me: sessionMe });
+    if (!window.__gameTitle) window.__setGameTitle('Crossroads');   // the default server (mp_server.cjs --map crossroads)
+    const mpUrl = /^wss?:/.test(mpParam) ? mpParam : mpWs(8796) + '/mp';
+    const rcUid = window.__uid ? window.__uid() : '';
+    const rcUidQuery = /[?&]uid=/.test(mpUrl) ? '' : (mpUrl.indexOf('?') >= 0 ? '&' : '?') + 'uid=' + encodeURIComponent(rcUid);
+    mod.rbxMpUrl = mpUrl + rcUidQuery;
+    mod._rbx_set_play_solo(0);
+    await loadMapUrl(URL.createObjectURL(new Blob(['<roblox version="4"></roblox>'])), 'multiplayer', true);   // true: keep the multiplayer flags set above
+    const userId = 1 + Math.floor(Math.random() * 1e6);
+    { const mg = gameParam && games.find(g => g.file.replace(/^games\//, '').replace(/\.rbxl$/, '') === gameParam); if (mg && !navigator.webdriver) fetch('/visit?game=' + encodeURIComponent(mg.file), { method: 'POST' }).catch(() => {});
+      if (mg && mg.year === 'upload') fetch('/tix/join', { method: 'POST', body: JSON.stringify({ uid: window.__uid(), game: mg.file }) }).catch(() => {}); }   // Play (multiplayer) visit; owner of an uploaded game earns tix
+    // The 2008 join script shape (Join.ashx): local Player first, then NetworkClient:Connect(server, port, clientPort, threadSleepTime).
+    // Join.ashx set player.CharacterAppearance before Connect; the property replicates with the Player and the server's
+    // LoadCharacter (loadCharacterAppearance 00495380) loads those items, so every peer sees the same hats and clothes.
+    const joinApp = [window.__bodyColorsUrl(), avatar.tshirt, avatar.shirt, avatar.pants, ...avatar.hats].filter(Boolean).map((u) => u.replace(/[^A-Za-z0-9_.:\/-]/g, '')).join(';');
+    if (!tcInfo) {
+      mod.rbxInitialReplicationReady = false;
+      mod.rbxOnInitialReplicationReady = () => {
+        if (!mod.rbxMpUrl) return;
+        // The server queues the marker behind the initial world and joints.
+        // Start physics only after those ordered updates have been received.
+        withStr("game:ClearMessage() game:GetService('RunService'):Run()", (p) => mod._rbx_exec_script(p));
+      };
+    }
+    withStr(`local p = game:GetService('Players'):CreateLocalPlayer(${userId})\np.Name = '${avatar.name}'\np:SetSuperSafeChat(false)\np.CharacterAppearance = '${joinApp}'\n` +
+            `delay(0, function() local seen = {} while true do for _, q in ipairs(game:GetService('Players'):GetChildren()) do local a = q.CharacterAppearance if q ~= p and a ~= '' and seen[q] ~= a then seen[q] = a print('[rcav] ' .. a) end end wait(1) end end)\n` +
+            // HealthHud::render2d 00656690 needs the Visit service (Novetus script2008M.lua CSConnect creates it this way).
+            `pcall(function() game:GetService('Visit'):SetUploadUrl('') end)\n` +
+            // Bricks/Connectors overlay while the place streams in; the marker callback clears it.
+            // Class descriptors register on first use in this build; the server's dictionary only resolves for those present here.
+            `for _, n in ipairs({'Backpack','Timer','Hat','Tool','HopperBin','Humanoid','Part','Model','Camera','Sound','Script','LocalScript','StringValue','IntValue','BoolValue','NumberValue','ObjectValue','Decal','Texture','SpecialMesh','BlockMesh','CylinderMesh','Fire','Smoke','Sparkles','Seat','SpawnLocation','Weld','Motor','Hint','Message','Team','BodyGyro','BodyPosition','BodyVelocity','BodyForce','Shirt','Pants','Explosion','ForceField','Flag','FlagStand','Platform','Skateboard','Handle','Snap','Glue','VehicleSeat','Folder','Rotate','RotateP','RotateV','VelocityMotor','SkateboardPlatform','SkateboardController','Dialog','DialogChoice','Status','IntConstrainedValue','DoubleConstrainedValue','CustomEvent','CustomEventReceiver','CFrameValue','Vector3Value','BrickColorValue','RayValue','Color3Value','Hopper','Backpack','CharacterMesh','FileMesh','SelectionBox','SelectionSphere','Selector','SurfaceSelection','ArcHandles','Handles','Pose','Light','PointLight','SpotLight','Camera','Compass','LocalScript','Accoutrement','ClickDetector','RocketPropulsion','BodyAngularVelocity','BodyThrust','Fire','PartPairLasso','Sky','Cheat','ModuleScript'}) do pcall(function() local o = Instance.new(n) local c = o.Name end) end\n` +
+            `for _, n in ipairs({'SpawnerService','Lighting','Teams','Debris','Visit','Selection','StarterPackService','TimerService','SoundService','Chat','ScriptContext','ContentProvider'}) do pcall(function() game:GetService(n) end) end\n` +
+            (tcInfo ? '' : `game:SetMessageBrickCount()\n`) +
+            // Novetus CSConnect onConnectionAccepted: request a marker. Server::ClientProxy::onSentMarker sets
+            // sendPhysicsEnabled when that marker is returned; without it the physics replication path stays disabled.
+            `game:GetService('NetworkClient').ConnectionAccepted:connect(function(url, replicator) replicator:SendMarker() end)\n` +
+            `game:GetService('NetworkClient'):Connect('127.0.0.1', 53640, 0, 20)\n` +
+            (tcInfo || !debugPos ? '' : `delay(0, function() while true do wait(0.5) local ps = game:GetService('Players') local me = ps.LocalPlayer local out = {} for _, p in ipairs(ps:GetChildren()) do local c = p.Character local t = c and c:FindFirstChild('Torso') if t then table.insert(out, p.Name .. (p == me and '(me)' or '') .. '=' .. string.format('%.2f,%.2f,%.2f', t.Position.x, t.Position.y, t.Position.z)) end end print('[pos] client', (time and time() or 0), table.concat(out, ' ')) end end)\n`) +
+            // The marker callback above starts play after the initial world is complete.
+            ``, (p) => mod._rbx_exec_script(p));
+    // A tab-hosted game whose host left (or was too slow): serve.py stopped its relay and started the Banland server; every
+    // socket here closes, so reload: the page joins the game again, now on the Banland server.
+    if (window.__selfHosted) setInterval(() => {
+      const ss = ((mod.rbxMp && mod.rbxMp.sockets) || []).filter(Boolean);
+      if (mod.rbxMpUrl && ss.length && ss.every((k) => k.ws.readyState === 3)) { console.log('ROCONSTRUCT_SELFHOST host left, reconnecting'); mod.rbxMpUrl = ''; location.reload(); }
+    }, 1000);
+  } else
+  if (window.__pendingGame) { await window.__openGame(window.__pendingGame); }
+  else if (initial) { sel.value = initial.file; await loadMapUrl(initial.file, initial.label); }
+  else await loadMapUrl('maps/crossroads-2011.rbxl', 'Crossroads');   // default place: the 2011 Crossroads without its teleporters, with the 2008 paintball gun (default_crossroads.py), the same file mp_server.cjs --map crossroads serves
+  sel.addEventListener('change', async () => {
+    const m = maps.find(x => x.file === sel.value);
+    sel.blur(); canvas.focus();
+    if (m) { history.replaceState(null, '', '/'); await loadMapUrl(m.file, m.label); }
+  });
+  document.getElementById('placeFile').addEventListener('change', async (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    const url = URL.createObjectURL(f);
+    try { await loadMapUrl(url, f.name); } finally { URL.revokeObjectURL(url); e.target.value = ''; canvas.focus(); }
+  });
+
+
+  // ---- menu UI
+  const $ = (id) => document.getElementById(id);
+  $('gear').addEventListener('click', () => menu.classList.toggle('open'));
+  // Settings modal: X / scrim / Esc close it; the avatar editor opens from the Account section.
+  const menuClose = () => { menu.classList.remove('open'); canvas.focus(); };
+  $('mClose').addEventListener('click', menuClose);
+  menu.addEventListener('mousedown', (e) => { if (e.target === menu) menuClose(); });
+  window.addEventListener('keydown', (e) => { if (e.code === 'Escape' && menu.classList.contains('open')) { e.stopPropagation(); menuClose(); } }, true);
+  $('mAvatar').addEventListener('click', () => window.__avOpen());
+  // Reset = the 2008 menu's reset: kill the local character (Health 0 + BreakJoints replicate in multiplayer); the engine respawns it.
+  $('mReset').addEventListener('click', () => { menuClose(); withStr("pcall(function() local c = game:GetService('Players').LocalPlayer.Character if c then local h = c:FindFirstChild('Humanoid') if h then h.Health = 0 end c:BreakJoints() end end)", (p) => mod._rbx_exec_script(p)); });
+  // Any modal opening releases held keys, the stick and pointer lock (modalOpen() then gates new input).
+  for (const m of [menu, document.getElementById('games')]) new MutationObserver(() => {
+    if (!m.classList.contains('open')) return;
+    if (document.pointerLockElement) document.exitPointerLock();
+    for (const c in held) setKey(c, 0);
+    stickEnd();
+  }).observe(m, { attributes: true, attributeFilter: ['class'] });
+  menu.querySelectorAll('.tabs span').forEach((t) => t.addEventListener('click', () => {
+    if (t.dataset.t === 'character') { window.__avOpen(); return; }
+    menu.querySelectorAll('.tabs span, .pane').forEach((x) => x.classList.remove('on'));
+    t.classList.add('on'); $('pane-' + t.dataset.t).classList.add('on');
+  }));
+  {
+    const log = $('outLog'), filt = $('outFilter');
+    let pending = false;
+    outRender = () => {
+      if (pending || !$('pane-output').classList.contains('on') || !menu.classList.contains('open')) return;
+      pending = true;
+      requestAnimationFrame(() => {
+        pending = false;
+        const atEnd = log.scrollTop + log.clientHeight >= log.scrollHeight - 4;
+        log.replaceChildren(...outBuf.filter(e => !filt.value || e.k === filt.value).slice(-500).map(e => {
+          const d = document.createElement('div'); d.className = e.k;
+          const ts = document.createElement('span'); ts.className = 'ts'; ts.textContent = e.t;
+          d.append(ts, e.m); return d;
+        }));
+        if (atEnd) log.scrollTop = log.scrollHeight;
+      });
+    };
+    filt.addEventListener('change', outRender);
+    $('gear').addEventListener('click', () => outRender());
+    $('outClear').addEventListener('click', () => { outBuf.length = 0; outRender(); });
+    menu.querySelector('.tabs span[data-t="output"]').addEventListener('click', () => { log.scrollTop = 1e9; outRender(); });
+  }
+  // Keep clicks/wheel on the menu away from the game and give the canvas focus back after a choice.
+  menu.addEventListener('change', (e) => { if (e.target.tagName === 'SELECT') { e.target.blur(); canvas.focus(); } });
+  const fpsEl = $('fps');
+  $('optFps').checked = cfg.fps; fpsEl.style.display = cfg.fps ? 'block' : 'none';
+  $('optFps').addEventListener('change', (e) => { cfg.fps = e.target.checked; fpsEl.style.display = cfg.fps ? 'block' : 'none'; save(); });
+  $('optCap30').checked = cfg.cap30;
+  $('optCap30').addEventListener('change', (e) => { cfg.cap30 = e.target.checked; save(); });
+  for (const [id, key] of [['optBevels', 'bevels'], ['optShadows', 'shadows']]) {
+    $(id).value = cfg[key];
+    $(id).addEventListener('change', (e) => {
+      cfg[key] = +e.target.value; save();
+      if (cfg.bevels !== bootBevels || cfg.shadows !== bootShadows) location.reload();
+    });
+  }
+  // Experimental graphics: effects are applied by postfx.js (page level).
+  const fxApply = () => RCPostFx.configure(fxOpts({ fxDither: cfg.fxDither, fxSharpen: cfg.fxSharpen, fxBloom: cfg.fxBloom, fxJpeg: cfg.fxJpeg, fxEdges: cfg.fxEdges, fxFilter: cfg.fxFilter, fxScale: cfg.fxScale, fxFsr: cfg.fxFsr, fxNearest: cfg.fxNearest }));
+  { const sv = () => { $('optFxScaleV').textContent = $('optFxScale').value + '%'; };   // slider 25-200%: label follows the drag, the 3D view resizes on release
+    $('optFxScale').addEventListener('input', sv); setTimeout(sv); }
+  for (const [id, key] of [['optFxScale', 'fxScale'], ['optFxDither', 'fxDither']]) { $(id).value = cfg[key]; $(id).addEventListener('change', (e) => { cfg[key] = e.target.value; fxApply(); save(); }); }
+  for (const [id, key] of [['optFxSharpen', 'fxSharpen'], ['optFxBloom', 'fxBloom'], ['optFxJpeg', 'fxJpeg']]) { $(id).value = cfg[key]; $(id + 'V').textContent = cfg[key] || 'off'; $(id).addEventListener('input', (e) => { cfg[key] = +e.target.value; $(id + 'V').textContent = cfg[key] || 'off'; fxApply(); save(); }); }
+// Dreamscape player (audio_fx.js): appears while JPEG is above 0; the song goes through the audio compressor.
+{ const b = $('optDreamscape'), row = $('rowDreamscape'), j = $('optFxJpeg');
+const syncDream = () => { const on = +cfg.fxJpeg > 0; row.style.display = on ? '' : 'none';
+if (!on && b.dataset.on === '1') { RCAudioFx.toggleDreamscape(); b.dataset.on = ''; b.textContent = 'Play Dreamscape'; } };
+j.addEventListener('input', syncDream);
+b.addEventListener('click', () => { const on = RCAudioFx.toggleDreamscape(); b.dataset.on = on ? '1' : ''; b.textContent = on ? 'Stop Dreamscape' : 'Play Dreamscape'; });
+syncDream(); }
+  { const f = $('optFxFilter'); f.value = cfg.fxFilter || 'off'; f.addEventListener('change', () => { cfg.fxFilter = f.value; fxApply(); save(); }); }
+  for (const [id, key] of [['optFxEdges', 'fxEdges'], ['optFxFsr', 'fxFsr'], ['optFxNearest', 'fxNearest']]) { $(id).checked = cfg[key]; $(id).addEventListener('change', (e) => { cfg[key] = e.target.checked; fxApply(); save(); }); }
+  fxApply();
+  // Audio compression (audio_fx.js): a DynamicsCompressorNode in front of the game's WebAudio destination.
+  { const a = $('optAudioComp'); a.value = cfg.audioComp; $('optAudioCompV').textContent = cfg.audioComp || 'off'; RCAudioFx.configure(cfg.audioComp);
+    a.addEventListener('input', () => { cfg.audioComp = +a.value; $('optAudioCompV').textContent = cfg.audioComp || 'off'; RCAudioFx.configure(cfg.audioComp); save(); }); }
+  const q = $('optQuality');
+  q.value = cfg.quality; $('optQualityV').textContent = cfg.quality; mod._rbx_set_render_option(2, cfg.quality);
+  q.addEventListener('input', () => { cfg.quality = +q.value; $('optQualityV').textContent = cfg.quality; mod._rbx_set_render_option(2, cfg.quality); save(); });
+  // 2008 BrickColor numbers (name, number, sRGB) offered for each limb.
+  // ---- Avatar editor: body colors on a character-shaped figure, item grids (thumbnails rendered by the engine), live camera.
+  // Fallback list when avatar_catalog.json (staged by stage_avatar_assets.py) is absent; the catalog carries the engine's own BrickColor list.
+  const palette = [['White', 1, '#f2f3f3'], ['Medium stone grey', 194, '#a3a2a5'], ['Dark stone grey', 199, '#635f62'], ['Black', 26, '#1b2a34'],
+    ['Bright red', 21, '#c4281c'], ['Bright orange', 106, '#da8541'], ['Bright yellow', 24, '#f5cd30'], ['Cool yellow', 226, '#fdea8d'],
+    ['Nougat', 18, '#cc8e69'], ['Brick yellow', 5, '#d7c59a'], ['Brown', 217, '#7c5c46'], ['Bright green', 37, '#4b974b'],
+    ['Dark green', 28, '#287f47'], ['Bright blue', 23, '#0d69ac'], ['Medium blue', 102, '#6e99ca'], ['Light blue', 45, '#b4d2e4'],
+    ['Light reddish violet', 9, '#e8bac8'], ['Bright violet', 104, '#6b327c']];   // also the Edit tab fill-color list
+  let bcList = palette.map(([name, n, rgb]) => ({ n, name, rgb, palette: true })), avCat = null, avKind = 'colors', avPage = 0, avSelPart = 3, avAllCols = false, avMore = false;
+  const AV_KINDS = [['hats', 'Hats'], ['shirts', 'Shirts'], ['pants', 'Pants'], ['tshirts', 'T-Shirts'], ['faces', 'Faces']];   // no Heads tab (owner 12-08): a stored head is neither shown nor applied
+  const AV_FIELD = { shirts: 'shirt', pants: 'pants', tshirts: 'tshirt', faces: 'face', heads: 'head' };
+  const AV_PAGE = 60;
+  avatar.hats = [...(avatar.hats || []), '', '', ''].slice(0, 3);
+  for (const f of ['shirt', 'pants', 'tshirt', 'face', 'head']) avatar[f] = avatar[f] || '';
+  const bcHex = (n) => (bcList.find((c) => c.n === n) || { rgb: '#888' }).rgb;
+  const bcName = (n) => (bcList.find((c) => c.n === n) || { name: 'Custom (' + n + ')' }).name;
+  const FIG = [['Head', 50, 2, 30, 24, 10], ['Torso', 40, 28, 50, 50, 0], ['Right Arm', 90, 28, 22, 50, 0], ['Left Arm', 18, 28, 22, 50, 0], ['Right Leg', 65, 80, 25, 52, 0], ['Left Leg', 40, 80, 25, 52, 0]];
+  // avatar.colors order (rbx_set_avatar): head, left arm, right arm, torso, left leg, right leg. Figure faces the viewer: the character's left arm is on the viewer's right.
+  const FIG_IDX = { 'Head': 0, 'Torso': 3, 'Left Arm': 1, 'Right Arm': 2, 'Left Leg': 4, 'Right Leg': 5 };
+  const FIG_X = { 'Right Arm': 18, 'Left Arm': 90, 'Right Leg': 40, 'Left Leg': 65 };
+  const itemsOf = (kind) => (avCat && avCat[kind]) || [];
+  const byUrl = (kind, url) => itemsOf(kind).find((i) => i.url === url);
+  const wornUrls = (kind) => kind === 'hats' ? avatar.hats.filter(Boolean) : avatar[AV_FIELD[kind]] ? [avatar[AV_FIELD[kind]]] : [];
+  const avEnsureWorn = () => Promise.all(AV_KINDS.flatMap(([k]) => wornUrls(k).map((u) => window.__avatarEnsure(byUrl(k, u)))));
+  const avatarReady = window.__avatarCatP.then((cat) => {
+    avCat = cat; if (cat && cat.brickcolors && cat.brickcolors.length) bcList = cat.brickcolors;
+    return window.__avatarReady;
+  });
+  let avTimer = 0;
+  // Appearance change without a respawn: setting Player.CharacterAppearance on the live player makes the engine itself swap the
+  // character's appearance items in place (old Hat/Shirt/Pants removed, new ones loaded; position, Humanoid and health kept),
+  // and the property replicates, so multiplayer peers and the server see the same items (checked: no duplicates, unlike a
+  // client-side GetObjects copy, which the server's own reload doubled). The engine-side copy is updated for later spawns.
+  const applyAppearanceLive = () => {
+    pushAppearance(false);
+    const urls = [avatar.tshirt, avatar.shirt, avatar.pants, ...avatar.hats].filter(Boolean).map((u) => u.replace(/[^A-Za-z0-9_.:\/-]/g, ''));
+    withStr(`local p = game:GetService('Players').LocalPlayer
+if p then
+local c = p.Character   -- the reload replaces clothing but leaves Accoutrements (as on respawn): drop the old hats first
+if c then for _, d in ipairs(c:GetChildren()) do if d.className == 'Hat' then d.Parent = nil end end end
+pcall(function() p.CharacterAppearance = '${urls.join(';')}' end) end`, (p) => mod._rbx_exec_script(p));
+    // the reload drops every CharacterAppearance child, the Body Colors item too: put the page's colors back once it has run
+    setTimeout(() => pushAvatar(true), 1200);
+  };
+  const avChanged = () => { save(); avRenderAll(); clearTimeout(avTimer); avTimer = setTimeout(async () => { await avEnsureWorn(); applyAppearanceLive(); avFH(); }, 350); };
+  const avColorsChanged = () => { save(); avRenderFig(); clearTimeout(avColorTimer); avColorTimer = setTimeout(() => pushAvatar(true), 80); };
+  let avColorTimer = 0;
+  // 3D character (avatar3d.js, own WebGL; no engine involvement): created on the first modal open, kept in sync with `avatar`.
+  // Clicking a body part on the Character tab selects it for coloring (same avSelPart the figure/swatches use).
+  let av3 = null, av3Key = '';
+  const av3Items = () => ({ shirt: byUrl('shirts', avatar.shirt), pants: byUrl('pants', avatar.pants), tshirt: byUrl('tshirts', avatar.tshirt),
+    face: byUrl('faces', avatar.face), head: null, hats: avatar.hats.map((u) => u && byUrl('hats', u)).filter(Boolean) });
+  function av3Sync() {
+    if (!av3) return;
+    av3.setColors(avatar.colors.map(bcHex));
+    av3.select(avKind === 'colors' && !avAllCols ? avSelPart : -1);
+    const key = JSON.stringify([avatar.shirt, avatar.pants, avatar.tshirt, avatar.face, avatar.head, avatar.hats, !!avCat]);
+    if (key !== av3Key) {
+      av3Key = key; const m = $('avModal'); m.classList.add('av3busy');
+      av3.setItems(av3Items()).finally(() => { if (av3Key === key) m.classList.remove('av3busy'); });
+    }
+  }
+  // 2008 content textures for the viewers (default face, stud/inlet Surfaces.png), read from the client's /content as blob URLs
+  const av3Tex = {};
+  const av3Content = (n) => { if (!(n in av3Tex)) { try { av3Tex[n] = URL.createObjectURL(new Blob([mod.FS.readFile('/content/textures/' + n)], { type: 'image/png' })); } catch (e) { av3Tex[n] = ''; } } return av3Tex[n]; };
+  const av3Opts = (o) => Object.assign({ defaultFace: av3Content('face.png'), surfaces: av3Content('Surfaces.png') }, o);
+  // Grid tiles: drawn by ONE shared offscreen viewer (one WebGL context for every tile; browsers cap contexts), lazily as tiles
+  // scroll into view, one at a time, cached for the session; hovering a tile spins its item. The staged PNG stays the fallback.
+  let avTileV = null, avTileQ = Promise.resolve();
+  const avTileCache = new Map();
+  function avTileViewer() {
+    if (avTileV === null) {
+      avTileV = false;
+      try { const c = document.createElement('canvas'); c.width = c.height = 192; avTileV = (window.AV3D && window.AV3D.create(c, av3Opts({ noInput: true, preserve: true, fixedSize: true, dpr: 1, bevel: cfg.bevels !== 2 }))) || false; } catch (e) {}
+      if (avTileV) { avTileV.setBrickHex(bcHex); avTileV.setColors(['#f5cd30', '#a3a2a5', '#a3a2a5', '#a3a2a5', '#a3a2a5', '#a3a2a5']); }   // mannequin
+    }
+    return avTileV;
+  }
+  const avTileRender = (kind, it, spin, alive) => (avTileQ = avTileQ.catch(() => {}).then(async () => {
+    const v = avTileViewer();
+    if (!v || (alive && !alive())) return null;
+    return (await v.renderItem(kind, it, spin)) ? v.canvas.toDataURL('image/png') : null;
+  }));
+  // Hovered tile: the shared viewer's own canvas is moved into the tile and draws the item live (same renderer as the main view):
+  // slow auto-spin, drag to turn it. The viewer is held for the hover (queued stills wait), then the still image comes back.
+  function avTileLive(d, kind, it, curImg) {
+    if (d.__live) return;
+    d.__live = true;
+    avTileQ = avTileQ.catch(() => {}).then(() => new Promise((done) => {
+      const v = avTileViewer(), img = curImg();
+      if (!v || !img || !d.isConnected || !d.matches(':hover')) { d.__live = false; return done(); }
+      const cv = v.canvas; cv.className = 'live';
+      let yaw = 0, drag = null, alive = true;
+      img.replaceWith(cv);
+      const frame = async () => { if (!alive) return; if (!d.isConnected || (!drag && !d.matches(':hover'))) return leave();   // re-rendered grid: no mouseleave comes
+        if (!drag) yaw += 0.012; await v.renderItem(kind, it, yaw); requestAnimationFrame(frame); };
+      const down = (e) => { drag = { x: e.clientX, m: 0 }; cv.setPointerCapture(e.pointerId); };
+      const move = (e) => { if (!drag) return; const dx = e.clientX - drag.x; drag.x = e.clientX; drag.m += Math.abs(dx); yaw -= dx * 0.015; };
+      const up = () => { if (drag && drag.m > 4) d.__dragged = true; drag = null; };
+      const leave = () => {
+        alive = false; d.__live = false;
+        cv.removeEventListener('pointerdown', down); cv.removeEventListener('pointermove', move); cv.removeEventListener('pointerup', up); d.removeEventListener('mouseleave', leave);
+        if (cv.parentNode) cv.replaceWith(img);
+        requestAnimationFrame(done);
+      };
+      cv.addEventListener('pointerdown', down); cv.addEventListener('pointermove', move); cv.addEventListener('pointerup', up); d.addEventListener('mouseleave', leave);
+      frame();
+    }));
+  }
+  const avTileIO = window.IntersectionObserver ? new IntersectionObserver((ents) => {
+    for (const e of ents) if (e.isIntersecting) { avTileIO.unobserve(e.target); if (e.target.__load) e.target.__load(); }
+  }, { rootMargin: '120px' }) : null;
+  function av3Init() {
+    if (av3 || !window.AV3D) return;
+    try { av3 = window.AV3D.create($('av3d'), av3Opts({ bevel: cfg.bevels !== 2 })); } catch (e) { console.warn('avatar3d:', e.message); }
+    if (!av3) return;
+    av3.setBrickHex(bcHex);
+    av3.onPick = (i) => {
+      if (i < 0) return;
+      avSelPart = i; avAllCols = false;
+      if (avKind !== 'colors') { avKind = 'colors'; avRenderKinds(); }
+      avRenderFig(); avRenderSwatches();
+    };
+    $('avModal').classList.add('gl');
+    av3Sync();
+  }
+  function avRenderFig() {
+    const svg = $('avFig'); svg.textContent = '';
+    for (const [nm, x0, y, w, h, r] of FIG) {
+      const x = FIG_X[nm] !== undefined ? FIG_X[nm] : x0, i = FIG_IDX[nm];
+      const rc = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      rc.setAttribute('x', x); rc.setAttribute('y', y); rc.setAttribute('width', w); rc.setAttribute('height', h); rc.setAttribute('rx', r);
+      rc.setAttribute('fill', bcHex(avatar.colors[i])); rc.setAttribute('class', 'part' + (avAllCols || avSelPart === i ? ' sel' : ''));
+      const t = document.createElementNS('http://www.w3.org/2000/svg', 'title'); t.textContent = nm + ': ' + bcName(avatar.colors[i]); rc.append(t);
+      rc.addEventListener('click', () => { avSelPart = i; avAllCols = false; avRenderFig(); avRenderSwatches(); });
+      svg.append(rc);
+    }
+    $('avPartName').textContent = '- ' + (avAllCols ? 'all parts' : FIG.find(([nm]) => FIG_IDX[nm] === avSelPart)[0]);
+    $('avColName').textContent = bcName(avatar.colors[avAllCols ? 3 : avSelPart]);
+    $('avAll').classList.toggle('on', avAllCols);
+    av3Sync();
+  }
+  function avRenderSwatches() {
+    const box = $('avSwatches'); box.textContent = '';
+    const cur = avatar.colors[avAllCols ? 3 : avSelPart];
+    for (const c of bcList.filter((c) => avMore || c.palette || c.n === cur)) {
+      const i = document.createElement('i'); i.style.background = c.rgb; i.title = c.name + ' (' + c.n + ')'; if (c.n === cur) i.className = 'on';
+      i.addEventListener('click', () => { if (avAllCols) avatar.colors = avatar.colors.map(() => c.n); else avatar.colors[avSelPart] = c.n; avColorsChanged(); avRenderSwatches(); });
+      box.append(i);
+    }
+    $('avMoreCol').textContent = avMore ? 'Fewer colors' : 'More colors (' + bcList.length + ')';
+  }
+  // Credits shop: items with a price must be bought once (serve.py /shop/buy) before they can be worn; taking one off is always free.
+  function avToggle(kind, it) {
+    const url = it ? it.url : '';
+    const key = it && kind + '/' + it.id, shop = window.__shop;
+    if (it && it.price > 0 && shop.owned && !shop.owned.has(key) && !wornUrls(kind).includes(url)) return avBuy(kind, it);
+    if (kind === 'hats') {
+      if (!url) avatar.hats = ['', '', ''];
+      else if (avatar.hats.includes(url)) avatar.hats = avatar.hats.map((h) => h === url ? '' : h);
+      else { const i = avatar.hats.indexOf(''); if (i >= 0) avatar.hats[i] = url; else { avatar.hats.shift(); avatar.hats.push(url); } }
+    } else { const f = AV_FIELD[kind]; avatar[f] = avatar[f] === url ? '' : url; }
+    avChanged();
+  }
+  function avBuy(kind, it) {
+    const box = $('avBuy'), ok = $('avBuyOk'), msg = $('avBuyMsg'), shop = window.__shop;
+    $('avBuyName').textContent = it.name; msg.className = '';
+    const pic = $('avBuyPic'); pic.textContent = ''; const src = avTileCache.get(kind + '|' + it.id) || it.thumb; if (src) { const im = new Image(); im.src = src; pic.append(im); }
+    const can = typeof shop.tix === 'number' && shop.tix >= it.price;
+    msg.textContent = 'Buy for ' + it.price + ' Credits?' + (typeof shop.tix === 'number' ? ' You have ' + shop.tix + '.' : '');
+    if (!can && typeof shop.tix === 'number') { msg.textContent = 'Costs ' + it.price + ' Credits. You have ' + shop.tix + '. You get +10 every hour.'; msg.className = 'err'; }
+    ok.style.display = can ? '' : 'none'; box.classList.add('open');
+    ok.onclick = async () => {
+      ok.disabled = true;
+      try {
+        const r = await fetch('/shop/buy', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ uid: window.__uid(), item: kind + '/' + it.id }) });
+        const j = await r.json().catch(() => null);
+        if (j) shop.apply(j);
+        if (r.ok) { box.classList.remove('open'); avToggle(kind, it); } else { msg.textContent = (j && j.error) || 'Purchase failed'; msg.className = 'err'; }
+      } catch (e) { msg.textContent = 'Purchase failed'; msg.className = 'err'; }
+      ok.disabled = false;
+    };
+  }
+  $('avBuyNo').addEventListener('click', () => $('avBuy').classList.remove('open'));
+  // ---- Custom uploads: your own shirt/pants texture for 20 Credits (serve.py POST /avatar/upload).
+  // Required size is exactly the catalog template size, verified on disk: GuestShirt.png and the pants templates
+  // (Jeans/ClassicBlackPants.png; there is no GuestPants file) are all 585x559, not 512x512. The picked file is
+  // only measured here (never drawn/resized); the server re-checks the size and is the authority.
+  const AV_TEX_W = 585, AV_TEX_H = 559, AV_UPLOAD_PRICE = 20;
+  let avUpP = null;
+  const avUploadMsg = (t, err) => { const m = $('avUploadMsg'); if (m) { m.textContent = t || ''; m.className = err ? 'err' : ''; } };
+  const avMergeUploads = (items) => {
+    if (!avCat || !Array.isArray(items)) return;
+    for (const it of items) {
+      if (!it || !it.id || !it.url) continue;
+      const k = String(it.kind || '').replace(/s$/, '') + 's';
+      if (!['shirts', 'pants'].includes(k) || !Array.isArray(avCat[k])) continue;
+      if (avCat[k].some((x) => x.id === it.id || x.url === it.url)) continue;
+      avCat[k].push({ ...it, price: 0 });
+    }
+  };
+  async function avLoadUploads() {
+    if (!window.__uid || !window.__uid()) return;
+    if (!avUpP) avUpP = (async () => {
+      try { await avatarReady; } catch (e) {}
+      try {
+        const r = await fetch('/avatar/uploads?uid=' + encodeURIComponent(window.__uid()));
+        const j = r.ok ? await r.json().catch(() => null) : null;
+        avMergeUploads(Array.isArray(j) ? j : j && j.items);
+        await avEnsureWorn().catch(() => {});
+        avRenderAll();
+      } catch (e) { /* endpoint down: the staged catalog still works */ }
+      avUpP = null;
+    })();
+    return avUpP;
+  }
+  $('avUploadBtn').addEventListener('click', () => {
+    if (avKind !== 'shirts' && avKind !== 'pants') return;
+    avUploadMsg('');
+    $('avUploadFile').click();
+  });
+  $('avUploadFile').addEventListener('change', async () => {
+    const inp = $('avUploadFile'), f = inp.files && inp.files[0];
+    inp.value = '';
+    if (!f || (avKind !== 'shirts' && avKind !== 'pants')) return;
+    const kind = avKind, sing = kind === 'shirts' ? 'shirt' : 'pants';
+    const def = ('Custom ' + sing.charAt(0).toUpperCase() + sing.slice(1));
+    const fromFile = f.name.replace(/\.[^.]*$/, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40);
+    let entered = fromFile || def;
+    if (typeof prompt === 'function') {
+      try { entered = prompt('Name your custom ' + sing + ' (20 credits):', fromFile || def); } catch (e) { entered = fromFile || def; }
+      if (entered === null) return;   // cancelled: nothing uploaded, nothing charged
+    }
+    const name = String(entered).replace(/[^A-Za-z0-9 _-]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40) || def;
+    const btn = $('avUploadBtn');
+    btn.disabled = true; avUploadMsg('Uploading...');
+    try {
+      const url = URL.createObjectURL(f), img = new Image();
+      try { await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = url; }); }
+      finally { URL.revokeObjectURL(url); }
+      if (!img.naturalWidth) throw new Error('bad image');
+      if (img.naturalWidth !== AV_TEX_W || img.naturalHeight !== AV_TEX_H) {   // exact size only: no resize anywhere
+        avUploadMsg('Image must be 585x559', true);
+        btn.disabled = false;
+        return;
+      }
+      const r = await fetch('/avatar/upload?uid=' + encodeURIComponent(window.__uid()) + '&kind=' + sing + '&name=' + encodeURIComponent(name), { method: 'POST', body: f });   // original bytes; the server converts to PNG
+      const j = await r.json().catch(() => null);
+      if (j && j.tix != null && window.__shop.apply) window.__shop.apply({ tix: j.tix });
+      if (r.ok && j && j.ok && j.item) {
+        avMergeUploads([j.item]);
+        const idx = itemsOf(kind).findIndex((i) => i.id === j.item.id);
+        if (idx >= 0) avPage = Math.floor(idx / AV_PAGE);
+        avKind = kind; avRenderKinds(); avRenderGrid();
+        avUploadMsg('Uploaded "' + j.item.name + '" (-' + AV_UPLOAD_PRICE + ' credits)');
+      } else avUploadMsg((j && j.error) || ('Upload failed (' + r.status + ')'), true);
+    } catch (e) { avUploadMsg('Upload failed - could not read or send that image', true); }
+    btn.disabled = false;
+  });
+  function avRenderGrid() {
+    if (avKind === 'colors') return;
+    const q = $('avSearch').value.trim().toLowerCase();
+    const fk = (i) => avKind + '|' + i.id, f0 = itemsOf(avKind).filter((i) => !q || i.name.toLowerCase().includes(q));
+    const all = [...f0.filter((i) => window.__favItems.has(fk(i))), ...f0.filter((i) => !window.__favItems.has(fk(i)))];   // favourites first
+    const pages = Math.max(1, Math.ceil(all.length / AV_PAGE)); avPage = Math.min(avPage, pages - 1);
+    const grid = $('avGrid'); grid.textContent = '';
+    const card = (it, label) => {
+      const d = document.createElement('div'); d.title = label + (it && it.desc ? ' - ' + it.desc : '');
+      // tile states: spinner (same as the games list) -> 3D still from the shared viewer | t-shirt graphic | staged PNG | 'failed'
+      const key = it && avKind + '|' + it.id, kind = avKind, live = key && kind !== 'tshirts' && window.AV3D && avTileIO;
+      const im = document.createElement('img'); im.alt = '';
+      const ph = document.createElement('div'); ph.className = 'ph';
+      const spin = () => { const sp = document.createElement('div'); sp.className = 'spin'; ph.append(sp); };
+      const show = (u) => { im.src = u; if (ph.isConnected) ph.replaceWith(im); };
+      const fail = () => { if (it.thumb) show(it.thumb); else { ph.textContent = 'failed'; ph.classList.add('bad'); } };
+      d.append(ph);
+      if (!it) ph.textContent = '∅';
+      else if (kind === 'tshirts' && window.AV3D) {   // a t-shirt is its graphic: the PNG itself, centred
+        spin();
+        window.AV3D.graphicUrl(it).then((u) => { if (!u) return fail(); im.onload = () => { if (ph.isConnected) ph.replaceWith(im); }; im.onerror = fail; im.src = u; }, fail);
+      } else if (avTileCache.has(key)) show(avTileCache.get(key));
+      else if (live) {
+        if (it.thumb) { im.src = it.thumb; ph.replaceWith(im); } else spin();   // the staged PNG at once; the 3D still replaces it when its turn comes
+        d.__load = () => avTileRender(kind, it, 0, () => d.isConnected).then((u) => { if (u) { avTileCache.set(key, u); show(u); } else fail(); });
+        avTileIO.observe(d);
+      } else if (it.thumb) show(it.thumb);
+      else ph.textContent = '?';
+      if (live) d.addEventListener('mouseenter', () => avTileLive(d, kind, it, () => im.isConnected ? im : null));
+      const b = document.createElement('b'); b.textContent = label; d.append(b);
+      if (it) d.append(window.__favBtn(window.__favItems, avKind + '|' + it.id, avRenderGrid));
+      if (it && window.__shop.owned) { const pr = document.createElement('span'), own = window.__shop.owned.has(avKind + '/' + it.id);
+        pr.className = 'pr' + (own && it.price ? ' own' : !it.price ? ' free' : ' cr'); pr.textContent = own && it.price ? 'Owned' : it.price ? it.price : 'Free'; d.append(pr); }
+      if (wornUrls(avKind).includes(it ? it.url : null) || (!it && !wornUrls(avKind).length)) d.className = 'on';
+      d.addEventListener('click', () => { if (!d.__dragged) avToggle(avKind, it); d.__dragged = false; });
+      return d;
+    };
+    if (avPage === 0 && !q) grid.append(card(null, avKind === 'heads' ? 'Default head' : avKind === 'faces' ? 'Default face' : 'None'));
+    for (const it of all.slice(avPage * AV_PAGE, (avPage + 1) * AV_PAGE)) grid.append(card(it, it.name));
+    $('avCount').textContent = all.length + ' items';
+    $('avPage').textContent = (avPage + 1) + ' / ' + pages;
+    $('avPrev').disabled = avPage === 0; $('avNext').disabled = avPage >= pages - 1;
+  }
+  function avRenderWorn() {
+    const box = $('avWorn'), eq = $('avEq'); box.textContent = ''; eq.textContent = '';
+    for (const [k, lab] of AV_KINDS) for (const u of wornUrls(k)) {
+      const it = byUrl(k, u), s = document.createElement('span'), name = it ? it.name : u.replace(/^.*\//, '').replace(/\.rbxm$/, '');
+      const off = () => { if (k === 'hats') avatar.hats = avatar.hats.map((h) => h === u ? '' : h); else avatar[AV_FIELD[k]] = ''; avChanged(); };
+      s.textContent = lab.replace(/s$/, '') + ': ' + name + ' ×';
+      s.addEventListener('click', off);
+      box.append(s);
+      // Character tab list: one row per worn item with a remove button
+      const row = document.createElement('div'), t = document.createElement('span'), kl = document.createElement('i'), x = document.createElement('button');
+      kl.textContent = { hats: 'Hat', shirts: 'Shirt', pants: 'Pants', tshirts: 'T-Shirt', faces: 'Face', heads: 'Head' }[k]; t.textContent = name; t.title = name; x.type = 'button'; x.textContent = '×'; x.title = 'Remove ' + name; x.setAttribute('aria-label', 'Remove ' + name);
+      x.addEventListener('click', off);
+      row.append(kl, t, x); eq.append(row);
+    }
+    if (!box.firstChild) box.textContent = 'Nothing (default character)';
+    if (!eq.firstChild) eq.textContent = 'Nothing (default character)';
+    av3Sync();
+  }
+  function avRenderKinds() {
+    const box = $('avKinds'); box.textContent = '';
+    $('avModal').classList.toggle('col', avKind === 'colors');
+    $('avUploadBtn').style.display = (avKind === 'shirts' || avKind === 'pants') ? '' : 'none';
+    for (const [k, lab] of [['colors', 'Character'], ...AV_KINDS]) {
+      const s = document.createElement('span'); s.textContent = lab + (avCat ? ' ' + itemsOf(k).length : ''); if (k === avKind) s.className = 'on';
+      if (k === 'colors') s.textContent = lab;
+      s.addEventListener('click', () => { avKind = k; avPage = 0; avRenderKinds(); avRenderGrid(); if (k === 'shirts' || k === 'pants') avLoadUploads(); }); box.append(s);
+    }
+    av3Sync();
+  }
+  window.__avRegrid = () => { if ($('avModal').classList.contains('open')) avRenderGrid(); };
+  const avRenderAll = () => { avRenderFig(); avRenderSwatches(); avRenderWorn(); avRenderKinds(); avRenderGrid(); };
+  $('avName').value = avatar.name;
+  avRenderAll();
+  avatarReady.then(avRenderAll);
+  avatarReady.then(() => avLoadUploads());   // merge the user's custom shirts/pants (also refreshes a worn custom item's files)
+  $('avAll').addEventListener('click', () => { avAllCols = !avAllCols; avRenderFig(); avRenderSwatches(); });
+  $('avMoreCol').addEventListener('click', () => { avMore = !avMore; avRenderSwatches(); });
+  $('avSearch').addEventListener('input', () => { avPage = 0; avRenderGrid(); });
+  $('avPrev').addEventListener('click', () => { avPage--; avRenderGrid(); });
+  $('avNext').addEventListener('click', () => { avPage++; avRenderGrid(); });
+  $('avName').addEventListener('change', () => { avatar.name = window.__clean($('avName').value.replace(/[^A-Za-z0-9 _]/g, '').trim()) || 'Player'; $('avName').value = avatar.name; save(); pushAvatar(true); window.__postName(); });
+  $('avApply').addEventListener('click', async () => {
+    avatar.name = window.__clean($('avName').value.replace(/[^A-Za-z0-9 _]/g, '').trim()) || 'Player'; $('avName').value = avatar.name;
+    save(); window.__avClose(); pushAvatar(true); await avEnsureWorn(); applyAppearanceLive(); avFH();
+  });
+  // Faces and heads cannot ride in Player.CharacterAppearance (setAppearanceParent 0048a690 only takes CharacterAppearance/Accoutrement):
+  // a Lua loop sets Head.face.Texture / replaces Head.Mesh on every new local character. Local only (not part of the MP appearance string).
+  // CylinderMesh heads (later class, Y-axis cylinder) -> MeshType 0 (Head: the upright cylinder 2008 has); 4 is CylinderAlongX = a sideways barrel.
+  window.__avatarFH = (faceIt, headIt) => {
+    const q = (s) => "'" + String(s || '').replace(/[^A-Za-z0-9_.:\/-]/g, '') + "'", n3 = (v, d) => (v || d).map((x) => +x || 0).join(',');
+    const m = (headIt && headIt.mesh) || { cls: 'SpecialMesh', mt: 0, scale: [1.25, 1.25, 1.25] };   // Default head: put the stock mesh back
+    const head = m ? `{rbxm=${q(m.rbxm)},cls=${q(m.cls)},mt=${+m.mt || 0},mid=${q(m.mid)},tid=${q(m.tid)},sc=Vector3.new(${n3(m.scale, [1, 1, 1])}),off=Vector3.new(${n3(m.off, [0, 0, 0])})}` : 'nil';
+    const key = (faceIt ? faceIt.id : '') + '|' + (headIt ? headIt.id : '');
+    withStr(`_G.rcFH = {face=${q(faceIt && faceIt.tex)},key=${q(key)},h=${head}}
+if not _G.rcFHLoop then _G.rcFHLoop = true delay(0, function() local lastC, lastK
+while true do
+local pl = game:GetService('Players').LocalPlayer local c = pl and pl.Character local h = c and c:FindFirstChild('Head') local st = _G.rcFH
+if h and (c ~= lastC or st.key ~= lastK) then
+if pcall(function()
+if st.face ~= '' then for _, d in ipairs(h:GetChildren()) do if d.className == 'Decal' and d.Name == 'face' then d.Texture = st.face end end end
+if st.h then local H = st.h for _, d in ipairs(h:GetChildren()) do if d.Name == 'Mesh' then d.Parent = nil end end
+local x if H.rbxm ~= '' then x = game:GetObjects(H.rbxm)[1] else x = Instance.new('SpecialMesh') x.MeshType = H.mt x.Scale = H.sc end
+x.Name = 'Mesh' x.Parent = h end end) then lastC, lastK = c, st.key end end
+wait(0.1) end end) end\n`, (p) => mod._rbx_exec_script(p));
+  };
+  const avFH = () => window.__avatarFH(byUrl('faces', avatar.face), null);
+  setInterval(() => { if (avCat && (avatar.face || avatar.head)) avFH(); }, 3000);   // a new DataModel (map load) has a fresh _G: reinstall
+  // Avatar modal: centered; no camera pin and no live preview (the game camera and character must not move while it is open).
+  // Engine input is cut by modalOpen() (sendMouse / onKey / setKey / pollPad); opening also releases anything held.
+  {
+    const avM = $('avModal');
+    window.__avOpen = () => {
+      menu.classList.remove('open');
+      if (document.pointerLockElement) document.exitPointerLock();
+      for (const c in held) setKey(c, 0);
+      stickEnd();
+      avM.classList.add('open'); av3Init(); avRenderAll(); avLoadUploads();
+    };
+    const avClose = () => { avM.classList.remove('open'); canvas.focus(); };
+    $('avClose').addEventListener('click', avClose);
+    avM.addEventListener('mousedown', (e) => { if (e.target === avM) avClose(); });
+    window.addEventListener('keydown', (e) => { if (e.code === 'Escape' && avM.classList.contains('open')) { e.stopPropagation(); avClose(); } }, true);
+    window.__avClose = avClose;
+  }
+  // ---- Tix (2008 currency): serve.py GET /tix?uid -> {tix,nextClaimMs}, POST /tix/claim {uid} -> 200 {tix,nextClaimMs} | 429 {nextClaimMs}.
+  // Claimed on load and each time the hour elapses; "-" while the endpoint fails.
+  {
+    const els = [$('avTix'), $('gTix'), $('mTix')], toast = $('tixToast'), shop = window.__shop;
+    let val = '-', next = 0, timer = 0;
+    const uid = () => (window.__uid && window.__uid()) || localStorage.getItem('rc2008.uid') || '';
+    const fmt = (ms) => { const s = Math.ceil(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+    const show = () => {
+      const left = next - Date.now();
+      for (const e of els) { e.textContent = val; e.title = next ? (left > 0 ? 'Next +10 Credits in ' + fmt(left) : 'Claiming...') : 'Credits'; }
+    };
+    const apply = (j) => {
+      if (j && j.tix != null) val = shop.tix = j.tix;
+      if (j && j.nextClaimMs != null) next = Date.now() + j.nextClaimMs;
+      if (j && Array.isArray(j.owned)) { const had = !!shop.owned; shop.owned = new Set(j.owned); if (had !== !!shop.owned || j.owned.length) window.__avRegrid && window.__avRegrid(); }
+      else if (j && 'owned' in j && j.owned == null && !shop.keeping) {   // first visit since the shop opened: what is worn now stays owned
+        shop.keeping = true;
+        window.__avatarCatP.then((cat) => {
+          const a = JSON.parse(localStorage.getItem('rc2008.avatar') || '{}'), F = { shirts: 'shirt', pants: 'pants', tshirts: 'tshirt', faces: 'face', heads: 'head' }, items = [];
+          for (const k of ['hats', 'shirts', 'pants', 'tshirts', 'faces', 'heads']) for (const u of k === 'hats' ? (a.hats || []) : [a[F[k]]]) { const it = u && cat && (cat[k] || []).find((i) => i.url === u); if (it) items.push(k + '/' + it.id); }
+          return fetch('/shop/keep', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ uid: uid(), items }) }).then((r) => r.ok ? json(r) : null);
+        }).then(apply).catch(() => {});
+      }
+      show();
+    };
+    shop.apply = apply;
+    const json = (r) => r.json().catch(() => null);
+    async function claim() {
+      clearTimeout(timer);
+      const u = uid(); let delay = 30000;
+      if (u) try {
+        if (val === '-') apply(await fetch('/tix?uid=' + encodeURIComponent(u)).then((r) => r.ok ? json(r) : null));
+        const r = await fetch('/tix/claim', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ uid: u }) });
+        const j = await json(r);
+        if (r.ok && j) { apply(j); toast.textContent = '+10 Credits'; toast.classList.add('on'); setTimeout(() => toast.classList.remove('on'), 2500); }
+        else if (r.status === 429 && j) { apply(j); if (val === '-') apply(await fetch('/tix?uid=' + encodeURIComponent(u)).then((x) => x.ok ? json(x) : null)); }
+        if (next) delay = Math.max(next - Date.now(), 0) + 500;
+      } catch (e) { /* endpoint down: keep "-" and retry */ }
+      timer = setTimeout(claim, delay);
+    }
+    setInterval(show, 1000);
+    claim();
+  }
+
+  // ---- Edit tab: 2008 Studio edit mode. Every action is a 2008 verb / serializer call in BrowserClientEntry.cpp.
+  const studio = { mode: 'play', doc: null };
+  const verb = (name, run) => withStr(name, (p) => mod._rbx_verb(p, run ? 1 : 0));
+  const lastErr = () => mod.UTF8ToString(mod._rbx_get_last_error());
+  const edNote = (t) => { $('edNote').textContent = t; };
+  async function loadBytes(u8, label, playSolo) {
+    mod._rbx_set_play_solo(playSolo ? 1 : 0);
+    const url = URL.createObjectURL(new Blob([u8]));
+    try { await loadMapUrl(url, label, true); } finally { URL.revokeObjectURL(url); }
+    studio.mode = playSolo ? 'play' : 'edit';
+    $('edMode').textContent = 'Mode: ' + studio.mode;
+    window.__studioUI && window.__studioUI.setMode(studio.mode);   // Studio chrome (studio/studio.js) in edit mode only
+    canvas.focus();
+  }
+  const savePlace = () => mod.UTF8ToString(mod._rbx_save_place());   // DataModel::save 00579c10 writer
+  $('plStudio').addEventListener('click', () => { menu.classList.remove('open'); $('edEdit').click(); });
+  $('plJoin').addEventListener('click', () => { location.href = '/play'; });
+  // New empty place for Studio (File > New): one locked, anchored 512x1.2x512 dark green baseplate, Part defaults give the studded top.
+  const BASEPLATE = '<roblox version="4"><Item class="Workspace"><Properties><string name="Name">Workspace</string></Properties>'
+    + '<Item class="Part"><Properties><bool name="Anchored">true</bool><int name="BrickColor">28</int><CoordinateFrame name="CFrame"><X>0</X><Y>-0.6</Y><Z>0</Z>'
+    + '<R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame>'
+    + '<token name="FormFactor">1</token><bool name="Locked">true</bool><string name="Name">Baseplate</string>'
+    + '<Vector3 name="size"><X>512</X><Y>1.2</Y><Z>512</Z></Vector3></Properties></Item></Item></roblox>';
+  async function newPlace() {
+    menu.classList.remove('open');
+    const u8 = new TextEncoder().encode(BASEPLATE);
+    studio.doc = u8;
+    await loadBytes(u8, 'Baseplate', false);
+    history.replaceState(null, '', '/studio');
+  }
+  $('plNew').addEventListener('click', newPlace);
+  $('edEdit').addEventListener('click', async () => {
+    if (studio.mode === 'edit') return;
+    // In a multiplayer game the loaded "place" is the empty join document (the server sends the world): open the game's own
+    // place file instead (?game=<key>, else the file the 8796 relay serves, else the default Crossroads) and leave the server.
+    if (mod.rbxMpUrl && !studio.doc && !window.__tcJoin) {
+      const gp = window.__keyOfSlug(window.__qp('game'));
+      const g = gp && (window.__games || []).find((x) => x.file.replace(/^games\//, '').replace(/\.rbxl$/, '') === gp);
+      const r = !g && await fetch(mpHttp(8796) + '/players').then((x) => x.json()).catch(() => null);
+      const file = g ? g.file : r && r.file ? String(r.file) : 'maps/crossroads-2011.rbxl';
+      const resp = await fetch(encodeURI(file));
+      if (!resp.ok) { edNote('Edit: could not download ' + file); return; }
+      mod.rbxMpUrl = '';
+      studio.doc = new Uint8Array(await resp.arrayBuffer());
+      history.replaceState(null, '', g ? __gameUrl('studio', gp) : '/studio');
+    }
+    if (location.pathname.startsWith('/solo/')) history.replaceState(null, '', location.pathname.replace(/^\/solo\//, '/studio/'));
+    // Back from Play Solo: reopen the edited document; otherwise open the current place for editing.
+    await loadBytes(studio.doc || window.__lastPlaceBytes, 'edit', false);
+    studio.doc = studio.doc || window.__lastPlaceBytes;
+  });
+  $('edSolo').addEventListener('click', async () => {
+    if (studio.mode === 'edit') studio.doc = new TextEncoder().encode(savePlace());
+    if (studio.doc) await loadBytes(studio.doc, 'play solo', true);
+  });
+  menu.querySelectorAll('button[data-verb]').forEach((b) => b.addEventListener('click', () => {
+    if (!verb(b.dataset.verb, true)) edNote(b.dataset.verb + ': ' + (lastErr() || 'not available'));
+    canvas.focus();
+  }));
+  for (const c of palette) $('edColor').add(new Option(c.name, c.n));
+  const fillColor = () => { mod._rbx_set_fill_color(+$('edColor').value); $('edSw').style.background = (palette.find(c => c.n === +$('edColor').value) || { rgb: '#888' }).rgb; };
+  $('edColor').value = 21; fillColor();
+  $('edColor').addEventListener('change', fillColor);
+  $('edInsert').addEventListener('click', () => {
+    if (!withStr($('edClass').value, (p) => mod._rbx_insert_object(p))) edNote('Insert: ' + lastErr());
+    canvas.focus();
+  });
+  const insertModel = (text) => withStr(text, (p) => mod._rbx_insert_model(p, mod.lengthBytesUTF8(text)));
+  $('edModelFile').addEventListener('change', async (e) => {
+    const f = e.target.files[0]; e.target.value = '';
+    if (f && !insertModel(await f.text())) edNote('Insert model: ' + lastErr());
+    canvas.focus();
+  });
+  // The three StarterPack HopperBins of the 2008 build place Happy Home (BinType 4 Hammer, 3 Clone, 1 GameTool),
+  // inserted like a toolbox model: RootInstance::insertInstances parents HopperBins to the local player's backpack.
+  const hopperXml = '<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="4">' +
+    [[4, 'HopperBin', 'Hammer'], [3, 'HopperBin', 'Clone'], [1, 'GameTool', 'GameTool']].map(([t, n, tex]) =>
+      `<Item class="HopperBin"><Properties><token name="BinType">${t}</token><string name="Name">${n}</string>` +
+      `<Content name="TextureId"><url>rbxasset://Textures\\${tex}.png</url></Content><bool name="archivable">true</bool></Properties></Item>`).join('') +
+    '</roblox>';
+  $('edHopper').addEventListener('click', () => { if (!insertModel(hopperXml)) edNote('Hopper: ' + lastErr()); canvas.focus(); });
+  $('edSave').addEventListener('click', () => {
+    // Team Create: the shared document as the edit server holds it (serve.py GET /teamcreate/save -> mp_server.cjs GET /save)
+    const tc = window.__tc;
+    if (tc && tc.key && !tc.ended) {
+      fetch('/teamcreate/save?key=' + tc.key).then((r) => r.ok ? r.blob() : Promise.reject(new Error('HTTP ' + r.status))).then((b) => {
+        const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = String(tc.game || 'place').replace(/^.*\//, '');
+        a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      }).catch((e) => edNote('Save: ' + e.message));
+      return;
+    }
+    const xml = savePlace();
+    if (!xml) { edNote('Save: ' + lastErr()); return; }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([xml], { type: 'application/xml' }));
+    a.download = (studio.mode === 'edit' ? 'place' : (window.__ROCONSTRUCT_STATE || {}).map || 'place').replace(/[^\w.-]+/g, '_').replace(/\.rbxl$/, '') + '.rbxl';
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  // Explorer: lazy tree over rbx_tree_children; click = Selection::setSelection, ctrl-click = addToSelection.
+  const explorer = $('explorer'), exTree = $('exTree'), expanded = new Set();
+  function exRender() {
+    const rows = [];
+    const walk = (id, depth) => {
+      for (const c of JSON.parse(mod.UTF8ToString(mod._rbx_tree_children(id)))) {
+        rows.push(`<div class="node${c.sel ? ' sel' : ''}" data-id="${c.id}" style="padding-left:${4 + depth * 12}px"><span class="tw">${c.n ? (expanded.has(c.id) ? '&#9662;' : '&#9656;') : ''}</span>` +
+          `${c.name.replace(/[&<>]/g, (s) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[s])}<span class="cls">${c.cls}</span></div>`);
+        if (c.n && expanded.has(c.id)) walk(c.id, depth + 1);
+      }
+    };
+    if (loaded) walk(0, 0);
+    exTree.innerHTML = rows.join('');
+  }
+  exTree.addEventListener('click', (e) => {
+    const node = e.target.closest('.node'); if (!node) return;
+    const id = +node.dataset.id;
+    if (e.target.classList.contains('tw')) { expanded.has(id) ? expanded.delete(id) : expanded.add(id); }
+    else mod._rbx_select(id, e.ctrlKey ? 1 : 0);
+    exRender();
+  });
+  $('edExplorer').addEventListener('change', (e) => { explorer.classList.toggle('open', e.target.checked); exRender(); });
+  window.__studio = { verb, savePlace, insertModel, exRender, studio, loadBytes };
+  window.__studioUI.init(mod, {
+    verb, withStr, lastErr, canvasFocus: () => canvas.focus(),
+    getMenu: () => fetch(__vurl('studio/menu.json')).then((r) => r.json()),
+    openFile: () => $('placeFile').click(), newPlace, save: () => $('edSave').click(), insertModelFile: () => $('edModelFile').click(),
+    insertObject: (c) => { if (!withStr(c, (p) => mod._rbx_insert_object(p))) edNote('Insert: ' + lastErr()); canvas.focus(); },
+    playSolo: () => $('edSolo').click(), insertModel: (t) => insertModel(t),
+    // File > Close / Exit: leave Studio, back to the place as a normal game (unsaved edits are dropped, as closing the document)
+    exitStudio: () => { const u8 = window.__lastPlaceBytes; if (u8) { history.replaceState(null, '', location.pathname.startsWith('/studio/') ? location.pathname.replace(/^\/studio\//, '/solo/') : '/'); loadMapUrl(URL.createObjectURL(new Blob([u8])), 'place'); } },
+    openSettings: () => { menu.classList.add('open'); menu.querySelector('.tabs span[data-t="settings"]').click(); },
+    openOutput: () => { menu.classList.add('open'); menu.querySelector('.tabs span[data-t="output"]').click(); },
+  });
+  if (window.__route && window.__route.kind === 'studio' && !window.__tcJoin) {   // /studio/<game>: open it for editing; /studio: new baseplate
+    if (window.__route.arg) $('edEdit').click(); else newPlace();
+  }
+  if (window.__tcJoin) {   // ?studio=<key>: joined above; Studio edit mode on the shared place (studio.js shows the session panel)
+    studio.mode = 'edit'; $('edMode').textContent = 'Mode: edit';
+    window.__studioUI.setMode('edit'); window.__studioUI.teamCreate(window.__tcJoin);
+  }
+  setInterval(() => {
+    if (!loaded) return;
+    menu.querySelectorAll('button[data-verb]').forEach((b) => b.classList.toggle('on', (verb(b.dataset.verb, false) & 4) !== 0));
+    if (explorer.classList.contains('open')) exRender();
+  }, 500);
+  // FPS counter over 1 s: rendered frames/s, frame-to-frame time (p99 and worst, so drops show instead of being
+  // averaged away), render CPU ms (wasm _rbx_render incl. GL command submission), and sim steps/s (30 = real time).
+  let nFrames = 0, nSteps = 0, tFps = performance.now(), lastFrameT = 0, gaps = [], renderMs = 0;
+  // Ping (multiplayer / Team Create, counter on): HTTP round trip to the game server this page is connected to, through the
+  // same path the game traffic takes (/mp/<port>/ on this site, i.e. the tunnel for remote players). Median of the last 5.
+  let ping = null; const pings = [];
+  setInterval(async () => {
+    const m = cfg.fps && mod.rbxMpUrl && /\/mp\/(\d+)\//.exec(mod.rbxMpUrl);
+    if (!m) { ping = null; pings.length = 0; return; }
+    const t0 = performance.now();
+    try { await fetch(mpHttp(+m[1]) + '/players', { cache: 'no-store' }).then((r) => r.text()); } catch (e) { return; }
+    pings.push(performance.now() - t0); if (pings.length > 5) pings.shift();
+    ping = Math.round(pings.slice().sort((a, b) => a - b)[pings.length >> 1]);
+  }, 2000);
+  setInterval(() => {
+    const now = performance.now(), dt = (now - tFps) / 1000; tFps = now;
+    if (cfg.fps) {
+      const g = gaps.slice().sort((a, b) => a - b), worst = g.length ? g[g.length - 1] : 0;
+      const p99 = g.length ? g[Math.min(g.length - 1, Math.floor(g.length * 0.99))] : 0;
+      fpsEl.textContent = (nFrames / dt).toFixed(0) + ' fps | p99 ' + p99.toFixed(1) + ' ms | worst ' + worst.toFixed(1) +
+        ' ms | render ' + (nFrames ? renderMs / nFrames : 0).toFixed(1) + ' ms | sim ' + (nSteps / dt).toFixed(0) + '/s' + (ping != null ? ' | ping ' + ping + ' ms' : '');
+    }
+    nFrames = nSteps = 0; gaps = []; renderMs = 0;
+  }, 1000);
+
+  // RunService::runProc 00555190: DataModel::step(framePeriod) with framePeriod = 1/30 (RunService() 00556b00),
+  // paced by the 30FpsThrottle setting (initial 1): desiredTime = max(desiredTime, now - framePeriod) + framePeriod,
+  // one step per iteration, sleeping until desiredTime. The view renders every frame, or once per step with the 30 fps cap.
+  const framePeriod = Math.fround(1 / 30);
+  const perf = window.__perf = { stepMs: 0, renderMs: 0, nSteps: 0, nFrames: 0 };   // cumulative, read by perf tests
+  let desiredTime = performance.now() / 1000, stepped = false;
+  const maxLag = mpParam ? 3 : 1;   // steps per frame / frames of lag tolerated
+  function frame(now) {
+    pollPad();
+    if (loaded) {
+      flushLook();
+      const t = now / 1000;
+      // Multiplayer: the server steps at a true 30 Hz, so a client rendering below 30 fps (one step per frame) would run its own
+      // character in slow motion and disagree with the server. The 2008 client stepped on its own thread regardless of the render
+      // rate; catch up here with up to 3 steps per frame (single player keeps one step per frame).
+      for (let k = 0; k < maxLag && t >= desiredTime; k++) {
+        const s0 = performance.now(); mod._rbx_step(framePeriod); nSteps++; stepped = true; perf.stepMs += performance.now() - s0; perf.nSteps++;
+        desiredTime = Math.max(desiredTime, t - maxLag * framePeriod) + framePeriod;
+      }
+      // Unlocked by default; "Cap at 30 fps" renders once per step like the 2008 30FpsThrottle.
+      if (stepped || !cfg.cap30) {
+        const r0 = performance.now();
+        mod._rbx_render(); nFrames++; stepped = false;
+        if (window.RCPostFx && RCPostFx.active) RCPostFx.frame();
+        renderMs += performance.now() - r0;
+        perf.renderMs += performance.now() - r0; perf.nFrames++;
+        if (lastFrameT) gaps.push(r0 - lastFrameT);
+        lastFrameT = r0;
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  // A hidden tab gets no requestAnimationFrame, so rbx_step (which pumps RakNet) stops and the server drops the peer after the
+  // RakNet timeout. The 2008 client ran its network on its own thread; keep that part alive with a timer (browsers allow >= 1 Hz).
+  setInterval(() => { if (loaded && document.hidden) mod._rbx_mp_pump(); }, 250);
+})();
+</script>
+<script>
+// Phones: the first tap goes fullscreen and locks landscape (Android Chrome); iOS cannot lock.
+if (matchMedia('(pointer: coarse)').matches) {
+  const lockLandscape = () => {
+    const el = document.documentElement, fs = el.requestFullscreen || el.webkitRequestFullscreen;
+    Promise.resolve(fs && !document.fullscreenElement ? fs.call(el) : 0)
+      .then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape')).catch(() => {});
+  };
+  addEventListener('touchend', lockLandscape, { once: true });
+  addEventListener('click', lockLandscape, { once: true });
+}
+</script>
+</body>
+</html>

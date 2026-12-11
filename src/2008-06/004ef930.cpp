@@ -221,22 +221,24 @@ void Part::updateMesh()
                     }
                 }
             }
+            // INFERRED: getter calls bound from the original bytes (4efcfa calls 5d8e10 "Left Arm", 4efd12 5d8f10 "Right Arm", 4efd2a 5d8c10 "Left Leg", 4efd42 5d8d10 "Right Leg");
+            // the locals named shirt/pants are swapped against the bytes (arms test [esp+0x48], legs [esp+0x68]) - names kept, bytes match.
             if ((partInstance.get() == humanoid->getTorso() && (!shirt.isNull() || !pants.isNull()))
-                || (partInstance.get() == humanoid->getLeftLeg() && !pants.isNull())
-                || (partInstance.get() == humanoid->getRightLeg() && !pants.isNull())
-                || (partInstance.get() == humanoid->getLeftArm() && !shirt.isNull())
-                || (partInstance.get() == humanoid->getRightArm() && !shirt.isNull()))
+                || (partInstance.get() == humanoid->getLeftArm() && !pants.isNull())
+                || (partInstance.get() == humanoid->getRightArm() && !pants.isNull())
+                || (partInstance.get() == humanoid->getLeftLeg() && !shirt.isNull())
+                || (partInstance.get() == humanoid->getRightLeg() && !shirt.isNull()))
             {
                 RenderSurfaceTypes noSurfaces;
                 if (partInstance.get() == humanoid->getTorso())
                     mesh = createClothed(size, noSurfaces, partInstance->getColor(), torsoIndices, atlasRects, torsoFlags, 0.0063725486397743225f);
-                else if (partInstance.get() == humanoid->getLeftLeg())
-                    mesh = createClothed(size, noSurfaces, partInstance->getColor(), leftLegIndices, atlasRects, leftLegFlags, 0.0063725486397743225f);
-                else if (partInstance.get() == humanoid->getRightLeg())
-                    mesh.assign(createClothed(size, noSurfaces, partInstance->getColor(), rightLegIndices, atlasRects, rightLegFlags, 0.0063725486397743225f));
                 else if (partInstance.get() == humanoid->getLeftArm())
-                    mesh.assign(createClothed(size, noSurfaces, partInstance->getColor(), leftArmIndices, atlasRects, leftArmFlags, 0.0063725486397743225f));
+                    mesh = createClothed(size, noSurfaces, partInstance->getColor(), leftLegIndices, atlasRects, leftLegFlags, 0.0063725486397743225f);
                 else if (partInstance.get() == humanoid->getRightArm())
+                    mesh.assign(createClothed(size, noSurfaces, partInstance->getColor(), rightLegIndices, atlasRects, rightLegFlags, 0.0063725486397743225f));
+                else if (partInstance.get() == humanoid->getLeftLeg())
+                    mesh.assign(createClothed(size, noSurfaces, partInstance->getColor(), leftArmIndices, atlasRects, leftArmFlags, 0.0063725486397743225f));
+                else if (partInstance.get() == humanoid->getRightLeg())
                     mesh.assign(createClothed(size, noSurfaces, partInstance->getColor(), rightArmIndices, atlasRects, rightArmFlags, 0.0063725486397743225f));
             }
             else

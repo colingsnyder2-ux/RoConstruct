@@ -31,10 +31,10 @@ namespace RBX
 	{
 		// Defining the real constructor emits the class vftable (00824ee4); its slot 0 is the
 		// implicit scalar deleting destructor at 004b6290.
-		InterpolatingPhysicsReceiver::InterpolatingPhysicsReceiver(Replicator* replicator)
-			: replicator(replicator)
-		{
-		}
+		// dedup: RBX::Network::InterpolatingPhysicsReceiver::InterpolatingPhysicsReceiver defined in NetworkPhysicsSenders2008.obj
+
+
+
 	}
 }
 
@@ -99,11 +99,17 @@ namespace RBX
 			else if (count >= 2)
 			{
 				const History& previous = history[(head + 7) % 8];
-				double delta = (unsigned int)(item.timestamp - previous.timestamp);
+				// Signed delta: clock normalization can shift timestamps backward by the offset
+				// improvement between packets; as unsigned that is a ~4e9 ms "interval" that poisons
+				// playback (frozen on the oldest sample) for dozens of subsequent samples.
+				int deltaSigned = (int)(item.timestamp - previous.timestamp);
+				double delta = deltaSigned < 0 ? 0.0 : (double)deltaSigned;
 				if (delta > interval)
 					interval = interval * 0.2 + delta * 0.8;
 				else
 					interval = interval * 0.8 + delta * 0.2;
+				// The browser cap (interval > 120 -> 80) is gone: the 2008 code has no cap, and the
+				// loose-part regression measures the owner view against the server without it.
 			}
 		}
 	}
@@ -113,8 +119,11 @@ namespace RBX
 // 004a8b60), Player::getCharacter (+0x170) and the multi_index modify through boost::bind.
 #include "Network/Replicator2008.h"
 #include "Network/Player.h"
+#include "Network/Players.h"
+#include "Network/ClientProxy2008.h" // Server::ClientProxy: the server-side Replicator (receiver exclusion is client-only)
 #include "util/Object.h"
 #include "v8world/Assembly.h" // Assembly::getAnchored (the 2008 Clump::getAnchored 005e60e0)
+#include <GetTime.h>          // RakNet::GetTime for sender-clock normalization below
 #include <boost/bind.hpp>
 
 namespace RBX
@@ -135,10 +144,36 @@ namespace RBX
 		// 004c8ef0) only when the part is valid; ~PartItem 004af950.
 		void InterpolatingPhysicsReceiver::receivePacket(RakNet::BitStream& bitStream, unsigned int timeStamp)
 		{
+			// Sender RakNet clocks are per-process under Wasm (performance.now origins differ per tab/Node
+			// process), so raw sample timestamps skew against step()'s local RakNet time and playback falls
+			// permanently behind (oldest-ring-sample lag: remote parts trail by a fixed distance, bombs
+			// appear to explode studs from where they were seen to land). Normalize by the sender clock
+			// offset: transit delay is >= 0, so senderTs - localRx <= trueOffset for every packet and the
+			// running maximum over the first packets converges to the true offset (a single first-packet
+			// estimate is biased by that packet's transit delay, future-shifting every sample by the same
+			// amount). The estimate freezes after 30 packets: later transit jitter (tab throttling bursts)
+			// must not shift timestamps, or the history ring goes non-monotonic and interpolation jumps.
+			// All samples through one receiver instance come from the single remote peer.
+			if (clockSamples < 30)
+			{
+				long long candidate = (long long)timeStamp - (long long)RakNet::GetTime();
+				if (!clockSynced || candidate > clockOffsetMs)
+					clockOffsetMs = candidate;
+				clockSynced = true;
+				clockSamples++;
+			}
+			unsigned int normalizedTimeStamp = (unsigned int)((long long)timeStamp - clockOffsetMs);
+
 			PartItems::nth_index<0>::type& index = items.get<0>();
 
 			Player* player = replicator->findTargetPlayer();
 			ModelInstance* character = player ? player->getCharacter() : NULL;
+			// The exclusion below is for the CLIENT only (it owns its character's simulation).
+			// A server's replicator is a Server::ClientProxy: there the target player is the
+			// connecting client, and its character samples are exactly what the server must
+			// apply -- otherwise the server copy simulates on its own (it walked on the ground
+			// while the client climbed) or freezes when the samples are discarded.
+			bool ownCharacter = dynamic_cast<Server::ClientProxy*>(replicator) == NULL;
 
 			while (true)
 			{
@@ -179,15 +214,59 @@ namespace RBX
 					}
 				}
 
-				PartItems::nth_index<0>::type::iterator it = index.find(part);
-				if (it != index.end())
+				// Server-side character resolution: ClientProxy::remotePlayer is only set by the
+				// 2008 character request, which this compat client never sends, so findTargetPlayer()
+				// is null there. Without a character the samples get interpolated playback (a ~0.5 s
+				// delay: the mirror advanced at half speed and sat studs behind at rest) instead of
+				// the zero-delay pinning PartItem::receive does for a character's parts. Walk up from
+				// the part: the model under Players is its character.
+				ModelInstance* partCharacter = character;
+				if (part && !partCharacter && !ownCharacter)
 				{
-					index.modify(it, boost::bind(&PartItem::receive, _1, boost::ref(bitStream), timeStamp, character));
+					Instance* node = part->getParent();
+					while (node)
+					{
+						Instance* above = node->getParent();
+						if (above && dynamic_cast<Players*>(above) && dynamic_cast<ModelInstance*>(node))
+						{
+							partCharacter = static_cast<ModelInstance*>(node);
+							break;
+						}
+						node = above;
+					}
+				}
+
+				// On the CLIENT, own/target character parts are read (stream stays in sync) but never
+				// inserted or updated: applying the server's copy over the locally simulated character
+				// pins it at spawn whenever the server-side copy lags. On the SERVER (ownCharacter
+				// false) the same samples drive the mirror of the client's character, so they are applied.
+				bool isTargetCharacter = false;
+				if (part && character && ownCharacter)
+				{
+					Instance* parent = part->getParent();
+					isTargetCharacter = (character == parent || (parent && parent->isDescendentOf(character)));
+				}
+
+				PartItems::nth_index<0>::type::iterator it = index.find(part);
+				if (isTargetCharacter)
+				{
+					// Read the sample into a throwaway item (stream MUST stay in sync or every later
+					// part in the packet desyncs -- the packet-24 "Bad string length" join errors).
+					// Erase any item inserted before the character existed so step() stops pinning
+					// the character part to that stale history.
+					PartItem discard(part);
+					discard.receive(bitStream, normalizedTimeStamp, partCharacter);
+					if (it != index.end())
+						index.erase(it);
+				}
+				else if (it != index.end())
+				{
+					index.modify(it, boost::bind(&PartItem::receive, _1, boost::ref(bitStream), normalizedTimeStamp, partCharacter));
 				}
 				else
 				{
 					PartItem item(part);
-					item.receive(bitStream, timeStamp, character);
+					item.receive(bitStream, normalizedTimeStamp, partCharacter);
 					if (part)
 						index.insert(item);
 				}
@@ -262,13 +341,68 @@ namespace RBX
 				{
 					if (newer)
 					{
-						interpolate(item, *newer, (float)(t - item.timestamp) / (unsigned int)(newer->timestamp - item.timestamp));
+						int denom = (int)(newer->timestamp - item.timestamp);
+						if (denom <= 0)
+						{
+							setPosition(*newer);
+							return true;
+						}
+						interpolate(item, *newer, (float)(t - item.timestamp) / (float)denom);
 						return true;
 					}
 					newer = &item;
 					break;
 				}
 				newer = &item;
+			}
+			// Playback time is past the newest sample (sender starved this part): the original code
+			// pins the part to that sample, so a fast falling part is drawn up to (sample age x speed)
+			// behind where it really is when it lands/explodes. Dead-reckon from the last segment,
+			// bounded: at most 300 ms past the newest sample, at most 3 segment lengths, and at most
+			// 25 studs of taxi-cab displacement. Resting parts have ~zero segment velocity, so this
+			// is a no-op for them; rotation is not extrapolated. Consistency guard (3+ samples):
+			// extrapolate only when the last segment still agrees with the previous one (direction
+			// dot > 0 and speed not collapsed) -- across a bounce or a landing the velocity reverses
+			// or drops sharply, and dead-reckoning there overshoots through the floor ("parts fly up"
+			// / bombs exploding away from the visible part).
+			if (count >= 2 && !(newer->timestamp > t))
+			{
+				const History& prev = history[(head + 7) % 8];
+				int segMs = (int)(newer->timestamp - prev.timestamp);
+				bool consistent = true;
+				if (count >= 3 && segMs > 0)
+				{
+					const History& prev2 = history[(head + 6) % 8];
+					int segMs2 = (int)(prev.timestamp - prev2.timestamp);
+					if (segMs2 > 0)
+					{
+						G3D::Vector3 velNew = (newer->frame.translation - prev.frame.translation) * (1000.0f / (float)segMs);
+						G3D::Vector3 velPrev = (prev.frame.translation - prev2.frame.translation) * (1000.0f / (float)segMs2);
+						float dot = velNew.x * velPrev.x + velNew.y * velPrev.y + velNew.z * velPrev.z;
+						float spNew = velNew.magnitude();
+						float spPrev = velPrev.magnitude();
+						if (dot <= 0.0f || (spPrev > 1.0f && spNew < 0.5f * spPrev))
+							consistent = false;
+					}
+				}
+				double extraMs = t - (double)newer->timestamp;
+				double capMs = 300.0;
+				if (segMs > 0 && 3.0 * segMs < capMs)
+					capMs = 3.0 * segMs;
+				if (consistent && segMs > 0 && extraMs > 0)
+				{
+					if (extraMs > capMs)
+						extraMs = capMs;
+					G3D::Vector3 vel = (newer->frame.translation - prev.frame.translation) * (1000.0f / (float)segMs);
+					G3D::Vector3 disp = vel * (float)(extraMs / 1000.0);
+					float taxi = fabsf(disp.x) + fabsf(disp.y) + fabsf(disp.z);
+					if (taxi > 25.0f)
+						disp = disp * (25.0f / taxi);
+					History extrapolated = *newer;
+					extrapolated.frame.translation = newer->frame.translation + disp;
+					setPosition(extrapolated);
+					return true;
+				}
 			}
 			setPosition(*newer);
 			return true;

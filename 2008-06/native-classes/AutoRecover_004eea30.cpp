@@ -6,7 +6,7 @@ namespace boost { void call_once(void (*f)(), long& flag); }
 
 extern "C" {
 int __fastcall fn_004e9550(void* self, int unusedEdx, int a1, int a2);
-int __fastcall fn_004d7e30(void* self, int unusedEdx);
+int __fastcall fn_004d7e30(void* self);
 int __fastcall fn_004e5cd0(void* self, int unusedEdx, int a1);
 int __fastcall fn_004e7630(void* self, int unusedEdx, int a1, int a2);
 int __fastcall fn_004e5d30(void* self, int unusedEdx, int a1);
@@ -68,7 +68,7 @@ extern "C" int fn_004eea30(unsigned guid)
         tmp.data = (int)fn_00508580(0x28, 0x10);
         fn_00508a30((void*)tmp.data, 0, 0x28);
         fn_004e9550(r, 0, (int)&guid, (int)&tmp);
-        fn_004d7e30(&tmp, 0);
+        fn_004d7e30(&tmp);
     }
     Local_004eea30_Node* n = Local_004eea30_find(r, guid);
     if (!fn_004e5cd0(&n->value, 0, guid)) {

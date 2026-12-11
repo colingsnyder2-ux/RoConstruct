@@ -1,17 +1,25 @@
-// from server: 82% by atomic.potato
+// from server: 100% by Xemicl
+// roc-lang: cpp
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+struct Entry { int value; int b; int c; };
+extern Entry* g_table;
 struct S
 {
+    char pad[0x180];
+    int index;
+    bool dirty;
+    int value;
+    void update();
     void f();
 };
 
-extern "C" int* g_table[];
-
 void S::f()
 {
-    int index = *(int*)((char*)this + 0x180);
     if (index != -1)
     {
-        *(int*)((char*)this + 0x188) = g_table[index * 3][0];
-        *(unsigned char*)((char*)this + 0x184) = 1;
+        value = g_table[index].value;
+        dirty = true;
     }
+    update();
 }

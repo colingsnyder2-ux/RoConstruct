@@ -15,10 +15,10 @@ void FlatTool::applyToSurface(Surface* surface) {
     surface->flat();
     surface->getPartInstance()->join();
 }
-template<> MouseCommand* TToolVerb<FlatTool, RunStateVerb>::newMouseCommand() {
-    return new FlatTool(dataModel->getWorkspace());
-}
-template<> const Name& Named<SurfaceTool, sFlatTool>::getName() const {
-    return NativeToolName<FlatTool>::get();
-}
+// dedup: RBX::TToolVerb<class RBX::FlatTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
+
+
+// dedup: RBX::Named<class RBX::SurfaceTool,&char * RBX::sFlatTool>::getName defined in client_app_v8datamodel_ToolVerbFactories.cpp.obj
+
+
 }

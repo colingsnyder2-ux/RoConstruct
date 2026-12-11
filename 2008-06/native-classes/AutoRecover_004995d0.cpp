@@ -6,7 +6,7 @@ struct Arr16 {
 };
 
 extern "C" unsigned char g_00970298; // INFERRED: unknown global byte
-extern "C" void __stdcall fn_004974f0(SrcBase* obj, CountedRef ref, void* target);   // INFERRED: callback passed by address
+extern "C" void __stdcall fn_004974f0(void* obj, int ref, void* target);   // INFERRED: callback passed by address
 extern "C" void __fastcall fn_00496ef0(Arr16* dst, int unusedEdx, const Arr16* src);
 extern "C" int fn_00499430(Arr16* a1, void* a2, int a3, void* a4, int a5);
 extern "C" int __fastcall fn_004984d0(void* self, int unusedEdx, Arr16 a, Arr16 b);

@@ -1,14 +1,15 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world
+// native-flags: /I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world
 #undef _RELEASEASSERT
 #include "v8world/World.h"
 #include "v8world/JointStage.h"
+#include "v8world/CleanStage2008.h"
 #include "v8world/Contact.h"
 #include "util/Debug.h"
 #include "v8world/ContactManager.h"
 #include "v8world/SpatialHash.h"
 #include "v8world/IWorldStage.h"
 #include "v8world/Assembly.h"
-#include "v8world/CollisionStage.h"
+// (CollisionStage.h omitted: donor header needs COLLISION_STAGE, which the 2008 kernel-stages enum lacks)
 #include "v8world/SleepStage.h"
 #include "v8world/ClumpStage.h"
 #include "v8world/SimJobStage.h"
@@ -18,7 +19,7 @@ namespace RBX {
 World::World() : 
 		throttlePercentage(100.0f),
         contactManager(new ContactManager(this)),
-		jointStage(new JointStage(NULL, this)),
+		jointStage(new CleanStage(NULL, this)), // 005ea920: first 2008 stage is a CleanStage 0064a310 (new 0x10); it news the JointStage
 		inStepCode(false),
 		inJointNotification(false),
 		worldStepId(0),

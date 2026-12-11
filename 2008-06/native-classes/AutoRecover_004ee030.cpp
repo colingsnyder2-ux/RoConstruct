@@ -1,7 +1,7 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS
 // INFERRED: simplified recovery; registry layout and helper types guessed from the disassembly.
 extern "C" int __fastcall fn_004e9210(void* self, int unusedEdx, int a1, int a2);
-extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
+extern "C" int __fastcall fn_004d7e30(void* self);
 extern "C" int __fastcall fn_004e5cd0(void* self, int unusedEdx, int a1);
 extern "C" int __fastcall fn_004e7630(void* self, int unusedEdx, int a1, int a2);
 extern "C" int __fastcall fn_004e5d30(void* self, int unusedEdx, int a1);
@@ -42,7 +42,7 @@ extern "C" void* fn_004ee030(int a1, unsigned key)
         void* mem = fn_00508580(0x28, 0x10);
         fn_00508a30(mem, 0, 0x28);
         fn_004e9210(r, 0, (int)&key, (int)mem);
-        fn_004d7e30(mem, 0);
+        fn_004d7e30(mem);
     }
 
     n = r->buckets[key % r->count];

@@ -1,4 +1,5 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <windows.h>
 #include <string>
 #include <stdlib.h>
 
@@ -32,7 +33,6 @@ typedef bool (*AssertHook)(const char* expr, const std::string& msg,
 extern AssertHook g_assertionHook;
 extern bool g_ignoreAssert;
 
-extern "C" __declspec(dllimport) int __stdcall SetDeviceGammaRamp(void* hdc, void* ramp);
 
 extern "C" void __fastcall fn_0047fbe0(Win32Window* self, int unusedEdx, const GammaArray* gammaRamp)
 {
@@ -63,7 +63,7 @@ extern "C" void __fastcall fn_0047fbe0(Win32Window* self, int unusedEdx, const G
         wGammaRamp[0][i] = v;
     }
 
-    if (!SetDeviceGammaRamp(self->hdc, wGammaRamp) && debugLog) {
+    if (!SetDeviceGammaRamp((HDC)self->hdc, wGammaRamp) && debugLog) {
         debugLog->println(std::string("Error setting gamma ramp! (Possibly LCD monitor)"));
     }
 }

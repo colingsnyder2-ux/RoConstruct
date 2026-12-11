@@ -24,4 +24,12 @@ bool operator!=(const ContentId& a, const ContentId& b)
 {
 	return a.toString() != b.toString();
 }
+
+// INFERRED: no exe function exists for ContentId operator== (the neighbours < 0055bd50 and != 0055bd60 are the only out-of-line
+// comparisons), yet util/ContentId.h declares it and TypedPropertyDescriptor<ContentId>::equalValues (Script.cpp vtable) calls it:
+// one-build link left it unresolved. Same shape as the two operators above.
+bool operator==(const ContentId& a, const ContentId& b)
+{
+	return a.toString() == b.toString();
+}
 }

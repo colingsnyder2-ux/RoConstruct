@@ -1,622 +1,119 @@
-// from server: 45% by TrollStein
-// roc-lang: cpp
+// from server: 100% by Yeetserama
 // roc-cl: 50727
-// roc-flags: /O2 /GS- /MD
-// roc-lib: mfc-8.0 atlmfc/src/mfc/oleasmon.cpp
+// roc-flags: /O2 /GS /EHsc /MD
+// from server: 100% by colin
+// roc-lang: cpp
+// roc-lib: boost-1.34.1-dll roc_bind_factories_17fe4b0ff94f7e66.cpp
 
 // Candidate translation unit (score above; library headers required).
-// This is a part of the Microsoft Foundation Classes C++ library.
-// Copyright (C) Microsoft Corporation
-// All rights reserved.
-//
-// This source code is only intended as a supplement to the
-// Microsoft Foundation Classes Reference and related
-// electronic documentation provided with the library.
-// See these sources for detailed information regarding the
-// Microsoft Foundation Classes product.
+// Declaration excerpt from RBLXDecomp/RBXGSdecomp at
+// 3c9c0c32ac5e7ba320767bfcd2bd3c54f86ef461, ThreadRef.h.
+// Out-of-line copy/destructor are the already-exact 005944e0/00594470.
+#define NDEBUG
+#include <boost/shared_ptr.hpp>
+#include <boost/mem_fn.hpp>
 
-#include "stdafx.h"
-
-
-
-#define new DEBUG_NEW
-
-#pragma inline_depth(0)
-
-/////////////////////////////////////////////////////////////////////////////
-// _AfxBindStatusCallback for CAsyncMonikerFile implementation
-
-class _AfxBindStatusCallback: public IBindStatusCallback
-{
-private:
-	class CInnerUnknown : public IUnknown
-	{
-	protected:
-		_AfxBindStatusCallback* m_pThis;
-		friend class _AfxBindStatusCallback;
-
-	public:
-		inline CInnerUnknown() { }
-		inline void SetpThis(_AfxBindStatusCallback* pThis) { ASSERT(pThis != NULL); m_pThis = pThis; }
-
-		STDMETHOD_(ULONG, AddRef)()
-		{
-			return InterlockedIncrement((long*)&m_pThis->m_dwRef);
-		}
-
-		STDMETHOD_(ULONG, Release)()
-		{
-			unsigned long lResult = InterlockedDecrement((long*)&m_pThis->m_dwRef);
-			if (lResult == 0)
-				delete m_pThis;
-			return lResult;
-		}
-
-		STDMETHOD(QueryInterface)(REFIID iid, void** ppvObject)
-		{
-			if (!ppvObject)
-				return E_POINTER;
-
-			// check for the interfaces this object knows about
-			if (iid == IID_IUnknown)
-			{
-				*ppvObject = (IUnknown*)this;
-				AddRef();
-				return S_OK;
-			}
-			if (iid == IID_IBindStatusCallback)
-			{
-				*ppvObject = (IBindStatusCallback*)m_pThis;
-				m_pThis->AddRef();
-				return S_OK;
-			}
-
-			// otherwise, incorrect IID, and thus error
-			return E_NOINTERFACE;
-		}
-	};
-
+struct lua_State;
+namespace boost { class mutex; }
+namespace RBX { namespace Lua {
+class ThreadRef {
 public:
-	inline _AfxBindStatusCallback(CAsyncMonikerFile* pOwner, IUnknown* pUnkControlling)
-		: m_pOwner(pOwner), m_dwRef(0)
-	{
-		m_UnkInner.SetpThis(this);
-		ASSERT(pOwner);
-		m_pModuleState = AfxGetModuleState();
-		ASSERT(m_pModuleState != NULL);
-		m_pUnkControlling = pUnkControlling ? pUnkControlling : (IUnknown*)&m_UnkInner;
-
-		AfxOleLockApp();
-	}
-
-	inline ~_AfxBindStatusCallback()
-	{
-		AFX_MANAGE_STATE(m_pModuleState);
-		AfxOleUnlockApp();
-	}
-
-	inline void Orphan() { m_pOwner = NULL; }
-
-	STDMETHOD_(ULONG, AddRef)()
-		{ return m_pUnkControlling->AddRef(); }
-	STDMETHOD_(ULONG, Release)()
-		{ return m_pUnkControlling->Release(); }
-	STDMETHOD(QueryInterface)(REFIID iid, void** ppvObject)
-		{ return m_pUnkControlling->QueryInterface(iid, ppvObject); }
-
-
-	const CAsyncMonikerFile* GetOwner() const{ return m_pOwner; }
-	DWORD GetRefcount() const { return m_dwRef; }
-	const IUnknown* GetControllingUnknown() const { return m_pUnkControlling; }
-	IUnknown* GetControllingUnknown() { return m_pUnkControlling; }
-	const IUnknown* GetInnerUnknown() const { return &m_UnkInner; }
-	IUnknown* GetInnerUnknown() { return &m_UnkInner; }
-	const _AfxBindStatusCallback* GetpThisOfInnerUnknown() const { return m_UnkInner.m_pThis; }
-	const AFX_MODULE_STATE* GetModuleState() const { return m_pModuleState; }
-protected:
-	friend class CInnerUnknown;
-	DWORD m_dwRef;
+    class Node;
 private:
-	IUnknown* m_pUnkControlling;
-	CInnerUnknown m_UnkInner;
-	CAsyncMonikerFile* m_pOwner;
-	AFX_MODULE_STATE* m_pModuleState;
-
-	STDMETHOD(GetBindInfo)(
-		DWORD __RPC_FAR *pgrfBINDF, BINDINFO __RPC_FAR *pbindinfo)
-	{
-		ASSERT(m_pOwner);
-		if (!pgrfBINDF || !pbindinfo)
-			return E_POINTER;
-		if (pbindinfo->cbSize<sizeof(BINDINFO))
-			return E_INVALIDARG;
-		if (!m_pOwner)
-			return E_FAIL;
-
-		AFX_MANAGE_STATE(m_pModuleState);
-		pbindinfo->szExtraInfo = NULL;
-		TRY
-		{
-			*pgrfBINDF = m_pOwner->GetBindInfo();
-		}
-		CATCH_ALL(e)
-		{
-			HRESULT hr = ResultFromScode(COleException::Process(e));
-			DELETE_EXCEPTION(e);
-			return hr;
-		}
-		END_CATCH_ALL
-		return S_OK;
-	}
-
-	STDMETHOD(OnStartBinding)(
-		DWORD dwReserved, IBinding __RPC_FAR *pBinding)
-	{
-		ASSERT(m_pOwner);
-		UNUSED_ALWAYS(dwReserved);
-		if (!pBinding)
-			return E_POINTER;
-		if (!m_pOwner)
-			return E_FAIL;
-
-		AFX_MANAGE_STATE(m_pModuleState);
-		TRY
-		{
-			m_pOwner->SetBinding(pBinding);
-			m_pOwner->OnStartBinding();
-		}
-		CATCH_ALL(e)
-		{
-			HRESULT hr = ResultFromScode(COleException::Process(e));
-			DELETE_EXCEPTION(e);
-			return hr;
-		}
-		END_CATCH_ALL
-		return S_OK;
-	}
-
-	STDMETHOD(GetPriority)(LONG __RPC_FAR *pnPriority)
-	{
-		ASSERT(m_pOwner);
-		if (!pnPriority)
-			return E_POINTER;
-		if (!m_pOwner)
-			return E_FAIL;
-		AFX_MANAGE_STATE(m_pModuleState);
-		TRY
-		{
-			*pnPriority = m_pOwner->GetPriority();
-		}
-		CATCH_ALL(e)
-		{
-			HRESULT hr = ResultFromScode(COleException::Process(e));
-			DELETE_EXCEPTION(e);
-			return hr;
-		}
-		END_CATCH_ALL
-		return S_OK;
-	}
-
-	STDMETHOD(OnProgress)(
-		ULONG ulProgress, ULONG ulProgressMax, ULONG ulStatusCode,
-		LPCOLESTR szStatusText)
-	{
-		ASSERT(m_pOwner);
-		if (!m_pOwner)
-			return E_FAIL;
-		AFX_MANAGE_STATE(m_pModuleState);
-		TRY
-		{
-			const CString strStatusText(szStatusText);			
-			m_pOwner->OnProgress(ulProgress, ulProgressMax, ulStatusCode, szStatusText ? strStatusText.GetString() : NULL);
-		}
-		CATCH_ALL(e)
-		{
-			HRESULT hr = ResultFromScode(COleException::Process(e));
-			DELETE_EXCEPTION(e);
-			return hr;
-		}
-		END_CATCH_ALL
-		return S_OK;
-	}
-
-	STDMETHOD(OnDataAvailable)(
-		DWORD grfBSCF, DWORD dwSize, FORMATETC __RPC_FAR *pformatetc,
-		STGMEDIUM __RPC_FAR *pstgmed)
-	{
-		ASSERT(m_pOwner);
-		if (!m_pOwner)
-			return E_FAIL;
-		AFX_MANAGE_STATE(m_pModuleState);
-		TRY
-		{
-			m_pOwner->SetFormatEtc(pformatetc);
-			if (grfBSCF&BSCF_FIRSTDATANOTIFICATION)
-			{
-				if (!pstgmed || !pformatetc)
-					return E_POINTER;
-				if ((pstgmed->tymed != TYMED_ISTREAM) ||
-					!pstgmed->pstm)
-					return E_UNEXPECTED;
-				ASSERT(!m_pOwner->GetStream());
-				m_pOwner->COleStreamFile::Attach(pstgmed->pstm);
-				pstgmed->pstm->AddRef();
-			}
-
-			m_pOwner->OnDataAvailable(dwSize, grfBSCF);
-		}
-		CATCH_ALL(e)
-		{
-			m_pOwner->SetFormatEtc(NULL);
-			HRESULT hr = ResultFromScode(COleException::Process(e));
-			DELETE_EXCEPTION(e);
-			return hr;
-		}
-		END_CATCH_ALL
-		m_pOwner->SetFormatEtc(NULL);
-		return S_OK;
-	}
-
-	STDMETHOD(OnLowResource)(DWORD dwReserved)
-	{
-		ASSERT(m_pOwner);
-		if (!m_pOwner)
-			return E_FAIL;
-		AFX_MANAGE_STATE(m_pModuleState);
-		UNUSED_ALWAYS(dwReserved);
-		TRY
-		{
-			m_pOwner->OnLowResource();
-		}
-		CATCH_ALL(e)
-		{
-			HRESULT hr = ResultFromScode(COleException::Process(e));
-			DELETE_EXCEPTION(e);
-			return hr;
-		}
-		END_CATCH_ALL
-		return S_OK;
-	}
-
-	STDMETHOD(OnStopBinding)(HRESULT hresult, LPCOLESTR szError)
-	{
-		//Does not ASSERT(m_pOwner) because this can be called
-		//after it has been Orphan()ed.
-		if (!m_pOwner)
-			return E_FAIL;
-		AFX_MANAGE_STATE(m_pModuleState);
-		ASSERT(m_pOwner->GetBinding());
-		TRY
-		{	
-			m_pOwner->m_bStopBindingReceived = TRUE;					
-			const CString strError(szError);
-			m_pOwner->OnStopBinding(hresult, szError ? strError.GetString() : NULL );
-			if (m_pOwner)
-			{
-				// Calling EndCallbacks will result in a inner Release. Our
-				// caller has an inner refcount on us, possibly through the
-				// controlling unknown, and we have an inner refcount from
-				// m_pOwner, so m_dwRef > 1 and it's safe to call EndCallbacks.
-				ASSERT(m_dwRef > 1);
-				m_pOwner->EndCallbacks();
-			}
-		}
-		CATCH_ALL(e)
-		{
-			HRESULT hr = ResultFromScode(COleException::Process(e));
-			DELETE_EXCEPTION(e);
-			return hr;
-		}
-		END_CATCH_ALL
-		return S_OK;
-	}
-
-	STDMETHOD(OnObjectAvailable)(REFIID riid, IUnknown __RPC_FAR *punk)
-	{
-#ifdef _DEBUG
-		AFX_MANAGE_STATE(m_pModuleState);
-		ASSERT(FALSE);  // This function should never be called.
-#endif //_DEBUG
-		UNUSED_ALWAYS(riid);
-		UNUSED_ALWAYS(punk);
-		return E_UNEXPECTED;
-	}
+    const boost::shared_ptr<boost::mutex> sync;
+    Node* node;
+    ThreadRef* previous;
+    ThreadRef* next;
+    lua_State* L;
+    int threadId;
+protected:
+    virtual void removeRef();
+public:
+    ThreadRef(const ThreadRef&);
+    ~ThreadRef();
 };
+class FunctionRef : public ThreadRef {
+public:
+    int functionId;
+    FunctionRef(const FunctionRef&);
+    ~FunctionRef();
+    FunctionRef& operator=(const FunctionRef&);
+    bool operator==(const FunctionRef&) const;
+    bool operator!=(const FunctionRef&) const;
+protected:
+    virtual void removeRef();
+};
+}}
 
-/////////////////////////////////////////////////////////////////////////////
-// Helper functions for CAsyncMonikerFile implementation
+// Target stores an eight-byte member-function pointer (entry + this adjustment).
+class __multiple_inheritance DHTMLWindow;
+typedef RBX::Lua::FunctionRef FunctionRef;
+typedef boost::_mfi::mf1<void, DHTMLWindow, FunctionRef> Callback;
+template void Callback::operator()<boost::shared_ptr<DHTMLWindow> >(
+    boost::shared_ptr<DHTMLWindow> const&, FunctionRef) const;
 
-AFX_STATIC inline IBindHost* AFXAPI _AfxTrySPForBindHost(IServiceProvider* pServiceProvider)
-{
-	ASSERT(pServiceProvider);
-	IBindHost* pBindHost;
-	HRESULT hr=pServiceProvider->QueryService(SID_IBindHost, IID_IBindHost,
-		(void**)&pBindHost);
-	if (SUCCEEDED(hr))
-		return pBindHost;
-	else
-		return NULL;
-}
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+typedef boost::_bi::value<boost::shared_ptr<DHTMLWindow> > WindowValue;
+typedef boost::_bi::value<FunctionRef> FunctionValue;
+typedef boost::_bi::list2<WindowValue, FunctionValue> Arguments;
+typedef boost::_bi::bind_t<void, Callback, Arguments> Bound;
+// Full observed RTTI bind_t type: genuine list/storage constructors and manager.
+template class boost::_bi::value<FunctionRef>;
+template class boost::_bi::storage2<WindowValue, FunctionValue>;
+template class boost::_bi::list2<WindowValue, FunctionValue>;
+template class boost::_bi::bind_t<void, Callback, Arguments>;
+void invoke_bound(Bound& bound) { bound(); }
+void assign_bound(boost::function<void()>& function, Bound const& bound) { function = bound; }
 
-AFX_STATIC inline IBindHost* AFXAPI _AfxTryQIForBindHost(IUnknown* pUnk)
-{
-	ASSERT(pUnk);
-	IPTR(IBindHost) pBindHost;
-	HRESULT hr = pBindHost.QueryInterface(pUnk);
-	if (SUCCEEDED(hr))
-		return pBindHost;
-	else
-		return NULL;
-}
+#include <string>
+namespace RBX { class Instance; namespace Reflection { class PropertyDescriptor; } }
+typedef boost::_mfi::mf0<void, DHTMLWindow> CloseCallback;
+typedef boost::_bi::list1<WindowValue> CloseArguments;
+typedef boost::_bi::bind_t<void, CloseCallback, CloseArguments> CloseBound;
+template class boost::_mfi::mf0<void, DHTMLWindow>;
+template class boost::_bi::list1<WindowValue>;
+template class boost::_bi::bind_t<void, CloseCallback, CloseArguments>;
+void assign_close(boost::function<void()>& f, CloseBound const& b) { f = b; }
 
-/////////////////////////////////////////////////////////////////////////////
-// CAsyncMonikerFile implementation
+typedef boost::_mfi::mf1<void, DHTMLWindow, std::string> StringCallback;
+typedef boost::_bi::value<std::string> StringValue;
+typedef boost::_bi::list2<WindowValue, StringValue> StringArguments;
+typedef boost::_bi::bind_t<void, StringCallback, StringArguments> StringBound;
+template void StringCallback::operator()<boost::shared_ptr<DHTMLWindow> >(boost::shared_ptr<DHTMLWindow> const&, std::string) const;
+template class boost::_bi::storage2<WindowValue, StringValue>;
+template class boost::_bi::list2<WindowValue, StringValue>;
+template class boost::_bi::bind_t<void, StringCallback, StringArguments>;
+void assign_string(boost::function<void()>& f, StringBound const& b) { f = b; }
 
-CAsyncMonikerFile::CAsyncMonikerFile() : m_pFormatEtc(NULL),
-	m_pAfxBSCCurrent(NULL)
-{
-}
+typedef boost::_mfi::mf2<void, DHTMLWindow, int, int> ResizeCallback;
+typedef boost::_bi::value<int> IntValue;
+typedef boost::_bi::list3<WindowValue, IntValue, IntValue> ResizeArguments;
+typedef boost::_bi::bind_t<void, ResizeCallback, ResizeArguments> ResizeBound;
+template class boost::_mfi::mf2<void, DHTMLWindow, int, int>;
+template class boost::_bi::list3<WindowValue, IntValue, IntValue>;
+template class boost::_bi::bind_t<void, ResizeCallback, ResizeArguments>;
+void assign_resize(boost::function<void()>& f, ResizeBound const& b) { f = b; }
 
-CAsyncMonikerFile::~CAsyncMonikerFile()
-{
-	AFX_BEGIN_DESTRUCTOR
+typedef boost::shared_ptr<RBX::Instance> InstancePtr;
+typedef RBX::Reflection::PropertyDescriptor const& PropertyRef;
+typedef boost::_mfi::mf3<void, DHTMLWindow, InstancePtr, PropertyRef, std::string> PropertyCallback;
+typedef boost::_bi::list4<WindowValue, boost::_bi::value<InstancePtr>, boost::reference_wrapper<RBX::Reflection::PropertyDescriptor const>, StringValue> PropertyArguments;
+typedef boost::_bi::bind_t<void, PropertyCallback, PropertyArguments> PropertyBound;
+template class boost::_mfi::mf3<void, DHTMLWindow, InstancePtr, PropertyRef, std::string>;
+template class boost::_bi::list4<WindowValue, boost::_bi::value<InstancePtr>, boost::reference_wrapper<RBX::Reflection::PropertyDescriptor const>, StringValue>;
+template class boost::_bi::bind_t<void, PropertyCallback, PropertyArguments>;
+void assign_property(boost::function<void()>& f, PropertyBound const& b) { f = b; }
 
-	CAsyncMonikerFile::Close();
-
-	AFX_END_DESTRUCTOR
-}
-
-void CAsyncMonikerFile::EndCallbacks()
-{
-	if (m_pAfxBSCCurrent)
-	{
-		m_pAfxBSCCurrent->Orphan();
-		IUnknown* pUnkInner = m_pAfxBSCCurrent->GetInnerUnknown();
-		ASSERT(pUnkInner != NULL);
-		pUnkInner->Release();
-		m_pAfxBSCCurrent = NULL;
-	}
-}
-
-UINT CAsyncMonikerFile::Read(void* lpBuf, UINT nCount)
-{
-	ASSERT_VALID(this);
-	ASSERT(m_lpStream != NULL);
-
-	DWORD dwBytesRead;
-	HRESULT hr = _AfxReadFromStream(m_lpStream, lpBuf, nCount, dwBytesRead);
-
-	if ((hr != S_OK) && (hr != S_ASYNCHRONOUS) && (hr != E_PENDING))
-		_AfxThrowOleFileException(hr);
-
-	// always return number of bytes read
-	return (UINT)dwBytesRead;
-}
-
-void CAsyncMonikerFile::Close()
-{
-	ASSERT_VALID(this);
-	if (m_Binding.GetInterfacePtr())
-	{
-		if (!m_bStopBindingReceived)
-			m_Binding->Abort();
-		m_Binding.Release();
-	}
-	EndCallbacks();
-	CMonikerFile::Close();
-}
-
-BOOL CAsyncMonikerFile::Open(IMoniker* pMoniker, IBindHost* pBindHost, CFileException* pError)
-{
-	if (!pBindHost)
-		return CAsyncMonikerFile::Open(pMoniker, pError);
-	Close();
-	IPTR(IBindCtx) pBindCtx(CreateBindContext(pError), FALSE);
-	if (pError && (pError->m_cause != CFileException::none))
-		return FALSE;
-	IPTR(IUnknown) pBSCUnk(CreateBindStatusCallback(NULL), FALSE);
-	IPTR(IBindStatusCallback) pBSC;
-	pBSC.QueryInterface(pBSCUnk);
-
-	m_bStopBindingReceived = FALSE;
-	return Attach(pMoniker, pBindHost, pBSC, pBindCtx, pError);
-}
-
-BOOL CAsyncMonikerFile::Open(LPCTSTR lpszURL, IBindHost* pBindHost, CFileException* pError)
-{
-	if (!pBindHost)
-		return CAsyncMonikerFile::Open(lpszURL, pError);
-	Close();
-	IPTR(IBindCtx) pBindCtx(CreateBindContext(pError), FALSE);
-	if (pError && (pError->m_cause != CFileException::none))
-		return FALSE;
-	IPTR(IUnknown) pBSCUnk(CreateBindStatusCallback(NULL), FALSE);
-	IPTR(IBindStatusCallback) pBSC;
-	pBSC.QueryInterface(pBSCUnk);
-
-	m_bStopBindingReceived = FALSE;
-	return Attach(lpszURL, pBindHost, pBSC, pBindCtx, pError);
-}
-
-BOOL CAsyncMonikerFile::Open(LPCTSTR lpszURL, CFileException* pError)
-{
-	IPTR(IBindHost) pBindHost(CreateBindHost(), FALSE);
-
-	return Open(lpszURL, static_cast<IBindHost*>(pBindHost), pError);
-}
-
-BOOL CAsyncMonikerFile::Open(IMoniker* pMoniker, CFileException* pError)
-{
-	IPTR(IBindHost) pBindHost(CreateBindHost(), FALSE);
-
-	return Open(pMoniker, (IBindHost*)pBindHost, pError);
-}
-
-BOOL CAsyncMonikerFile::Open(LPCTSTR lpszURL,
-	IServiceProvider* pServiceProvider, CFileException* pError)
-{
-	if (!pServiceProvider)
-		return CAsyncMonikerFile::Open(lpszURL, pError);
-	IPTR(IBindHost) pBindHost;
-	pBindHost = _AfxTrySPForBindHost(pServiceProvider);
-	if (!pBindHost.GetInterfacePtr())
-		pBindHost = _AfxTryQIForBindHost(pServiceProvider);
-	if (pBindHost.GetInterfacePtr())
-		return Open(lpszURL, (IBindHost*)pBindHost, pError);
-	return CAsyncMonikerFile::Open(lpszURL, pError);
-}
-
-BOOL CAsyncMonikerFile::Open(LPCTSTR lpszURL,
-	IUnknown* pUnknown, CFileException* pError)
-{
-	if (!pUnknown)
-		return CAsyncMonikerFile::Open(lpszURL, pError);
-	IPTR(IBindHost) pBindHost;
-	IPTR(IServiceProvider) pServiceProvider;
-	HRESULT hr=pServiceProvider.QueryInterface(pUnknown);
-	if (SUCCEEDED(hr) && pServiceProvider.GetInterfacePtr())
-		pBindHost = _AfxTrySPForBindHost(pServiceProvider);
-	if (!pBindHost.GetInterfacePtr())
-		pBindHost = _AfxTryQIForBindHost(pUnknown);
-	if (pBindHost.GetInterfacePtr())
-		return Open(lpszURL, (IBindHost*)pBindHost, pError);
-
-	return CAsyncMonikerFile::Open(lpszURL, pError);
-}
-
-BOOL CAsyncMonikerFile::Open(IMoniker* pMoniker,
-	IServiceProvider* pServiceProvider, CFileException* pError)
-{
-	if (!pServiceProvider)
-		return Open(pMoniker, pError);
-	IPTR(IBindHost) pBindHost;
-	pBindHost = _AfxTrySPForBindHost(pServiceProvider);
-	if (!pBindHost.GetInterfacePtr())
-		pBindHost = _AfxTryQIForBindHost(pServiceProvider);
-	if (pBindHost.GetInterfacePtr())
-		return Open(pMoniker, (IBindHost*)pBindHost, pError);
-	return Open(pMoniker, pError);
-}
-
-BOOL CAsyncMonikerFile::Open(IMoniker* pMoniker,
-	IUnknown* pUnknown, CFileException* pError)
-{
-	if (!pUnknown)
-		return Open(pMoniker, pError);
-	IPTR(IBindHost) pBindHost;
-	IPTR(IServiceProvider) pServiceProvider;
-	HRESULT hr=pServiceProvider.QueryInterface(pUnknown);
-	if (SUCCEEDED(hr) && pServiceProvider.GetInterfacePtr())
-		pBindHost = _AfxTrySPForBindHost(pServiceProvider);
-	if (!pBindHost.GetInterfacePtr())
-		pBindHost = _AfxTryQIForBindHost(pServiceProvider);
-	if (pBindHost.GetInterfacePtr())
-		return Open(pMoniker, (IBindHost*)pBindHost, pError);
-	return Open(pMoniker, pError);
-}
-
-BOOL CAsyncMonikerFile::PostBindToStream(CFileException* pError)
-{
-	if (S_OK == IsAsyncMoniker(GetMoniker()))
-		return TRUE;
-	return CMonikerFile::PostBindToStream(pError);
-}
-
-IUnknown* CAsyncMonikerFile::CreateBindStatusCallback(IUnknown* pUnkControlling)
-{
-	ASSERT(NULL == m_pAfxBSCCurrent); // Set by Close()
-	m_pAfxBSCCurrent = new _AfxBindStatusCallback(this, pUnkControlling);
-	IUnknown* pUnkInner = m_pAfxBSCCurrent->GetInnerUnknown();
-	ASSERT(pUnkInner != NULL);
-	//Reference inner unknown for m_pAfxBSCCurrent
-	pUnkInner->AddRef();
-	//Reference inner unknown for return value.
-	pUnkInner->AddRef();
-	return pUnkInner;
-}
-
-DWORD CAsyncMonikerFile::GetBindInfo() const
-{
-	return BINDF_ASYNCHRONOUS|BINDF_ASYNCSTORAGE;
-}
-
-LONG CAsyncMonikerFile::GetPriority() const
-{
-	return THREAD_PRIORITY_NORMAL;
-}
-
-void CAsyncMonikerFile::OnDataAvailable(DWORD dwSize, DWORD bscfFlag)
-{
-	UNUSED_ALWAYS(dwSize);
-	UNUSED_ALWAYS(bscfFlag);
-}
-
-void CAsyncMonikerFile::OnLowResource()
-{
-}
-
-void CAsyncMonikerFile::OnStartBinding()
-{
-}
-
-void CAsyncMonikerFile::OnStopBinding(HRESULT hresult, LPCTSTR szError)
-{
-	UNUSED_ALWAYS(hresult);
-	UNUSED_ALWAYS(szError);
-}
-
-void CAsyncMonikerFile::OnProgress(ULONG ulProgress, ULONG ulProgressMax,
-		ULONG ulStatusCode, LPCTSTR szStatusText)
-{
-	UNUSED_ALWAYS(ulProgress);
-	UNUSED_ALWAYS(ulProgressMax);
-	UNUSED_ALWAYS(ulStatusCode);
-	UNUSED_ALWAYS(szStatusText);
-}
-
-/////////////////////////////////////////////////////////////////////////////
-// CAsyncMonikerFile diagnostics
-
-#ifdef _DEBUG
-void CAsyncMonikerFile::AssertValid() const
-{
-	if (m_pAfxBSCCurrent)
-	{
-		ASSERT(m_pAfxBSCCurrent->GetOwner() == this);
-		ASSERT(m_pAfxBSCCurrent->GetRefcount() > 0);
-#ifdef _AFXDLL
-		ASSERT(m_pAfxBSCCurrent->GetModuleState() == AfxGetModuleState());
-#endif
-		ASSERT(m_pAfxBSCCurrent->GetpThisOfInnerUnknown() == m_pAfxBSCCurrent);
-	}
-	CMonikerFile::AssertValid();
-}
-
-void CAsyncMonikerFile::Dump(CDumpContext& dc) const
-{
-	CMonikerFile::Dump(dc);
-
-	dc << "\nm_Binding = " << m_Binding.GetInterfacePtr();
-	dc << "\nm_pFormatEtc = " << m_pFormatEtc;
-	dc << "\nm_pAfxBSCCurrent = " << m_pAfxBSCCurrent;
-	if (m_pAfxBSCCurrent)
-	{
-		dc << "\nm_pAfxBSCCurrent->GetOwner() = " << m_pAfxBSCCurrent->GetOwner();
-		dc << "\nm_pAfxBSCCurrent->GetRefcount() = " << m_pAfxBSCCurrent->GetRefcount();
-		dc << "\nm_pAfxBSCCurrent->GetControllingUnknown() = " << m_pAfxBSCCurrent->GetControllingUnknown();
-		dc << "\nm_pAfxBSCCurrent->GetInnerUnknown() = " << m_pAfxBSCCurrent->GetInnerUnknown();
-		dc << "\nm_pAfxBSCCurrent->GetpThisOfInnerUnknown() = " << m_pAfxBSCCurrent->GetpThisOfInnerUnknown();
-#ifdef _AFXDLL
-		dc << "\nm_pAfxBSCCurrent->GetModuleState() = " << m_pAfxBSCCurrent->GetModuleState();
-#endif
-	}
-	dc << "\n";
-}
-#endif
-
-////////////////////////////////////////////////////////////////////////////
-
-
-IMPLEMENT_DYNAMIC(CAsyncMonikerFile, CMonikerFile)
-
-////////////////////////////////////////////////////////////////////////////
+typedef boost::shared_ptr<DHTMLWindow> WindowPtr;
+typedef void (DHTMLWindow::*CloseMethod)();
+typedef void (DHTMLWindow::*FunctionMethod)(FunctionRef);
+typedef void (DHTMLWindow::*StringMethod)(std::string);
+typedef void (DHTMLWindow::*ResizeMethod)(int, int);
+typedef void (DHTMLWindow::*PropertyMethod)(InstancePtr, PropertyRef, std::string);
+typedef boost::reference_wrapper<RBX::Reflection::PropertyDescriptor const> PropertyWrapper;
+template CloseBound boost::bind<void, DHTMLWindow, WindowPtr>(CloseMethod, WindowPtr);
+template Bound boost::bind<void, DHTMLWindow, FunctionRef, WindowPtr, FunctionRef>(FunctionMethod, WindowPtr, FunctionRef);
+template StringBound boost::bind<void, DHTMLWindow, std::string, WindowPtr, std::string>(StringMethod, WindowPtr, std::string);
+template ResizeBound boost::bind<void, DHTMLWindow, int, int, WindowPtr, int, int>(ResizeMethod, WindowPtr, int, int);
+template PropertyBound boost::bind<void, DHTMLWindow, InstancePtr, PropertyRef, std::string, WindowPtr, InstancePtr, PropertyWrapper, std::string>(PropertyMethod, WindowPtr, InstancePtr, PropertyWrapper, std::string);

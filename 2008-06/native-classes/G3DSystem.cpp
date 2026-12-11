@@ -1516,7 +1516,9 @@ void System::free(void* p) {
 
 
 void* System::alignedMalloc(size_t bytes, size_t alignment) {
+#line 1514
     alwaysAssertM(isPow2(alignment), "alignment must be a power of 2");
+#line 1517
 
     // We must align to at least a word boundary.
     alignment = iMax(alignment, sizeof(void *));

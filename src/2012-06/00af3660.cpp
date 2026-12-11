@@ -1,10 +1,10 @@
-// from server: 89% by Xemicl
+// from server: 100% by Xemicl
 // roc-cl: 30729
 // roc-flags: /O2 /GS- /EHsc /MD
-struct Functionality { bool a; bool b; Functionality() { b = false; a = true; } };
-struct Holder { Functionality f; int x; Holder() : x(0) {} };
-struct Other { int x; };
-extern Other other;
-struct Ref { Other* p; Ref(Other* x) : p(x) {} };
-struct Desc { Desc(int offset, const char* name, const char* cat, Functionality f, Ref o); ~Desc(); char pad[0x40]; };
-static Desc desc(0x68, "childAdded", "child", Holder().f, &other);
+struct MemberDescriptor { char pad[0x40]; ~MemberDescriptor(); };
+extern MemberDescriptor preferredDesc;
+struct Attributes { bool isDeprecated; bool isX; const MemberDescriptor* preferred;
+ Attributes():isDeprecated(false),isX(false),preferred(0){}
+ static Attributes deprecated(const MemberDescriptor& p){ Attributes a; a.isDeprecated=true; a.preferred=&p; return a; } };
+struct EventDescriptor { EventDescriptor(int offset, const char* name, const char* arg, Attributes a); ~EventDescriptor(); char pad[0x30]; };
+static EventDescriptor desc(0x68, "childAdded", "child", Attributes::deprecated(preferredDesc));

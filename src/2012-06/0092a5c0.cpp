@@ -1,21 +1,18 @@
-// from server: 80% by atomic.potato
-struct S
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+struct Base
 {
-    S(int, int);
-    int value;
+    Base(void*, void*);
+    virtual void v0();
+    char pad[0xcc];
 };
-
-S::S(int a, int b)
+struct S : Base
 {
-    value = 0;
-}
-
-extern "C" S * __stdcall create_S(S *, int, int);
-
-S * __stdcall create_S(S *p, int a, int b)
+    int value;
+    S(void* a, void* b);
+    virtual void v0();
+};
+S::S(void* a, void* b) : Base(a, b), value(0)
 {
-    create_S(p, a, b);
-    *(int *)p = 0x00bfdc10;
-    *(int *)((char *)p + 0xd0) = 0;
-    return p;
 }

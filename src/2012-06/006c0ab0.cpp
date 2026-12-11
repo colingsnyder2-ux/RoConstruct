@@ -1,23 +1,9 @@
-// from server: 62% by atomic.potato
-struct Inner {
-    virtual void f();
-};
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+struct Obj { virtual void v0(); virtual void v1(); virtual int get(int a); };
+struct Out;
+void setv(Out*, int*);
+struct S { char pad[0x28]; Obj* o; Out* f(Out* out, int a); };
+ Out* S::f(Out* out, int a) { volatile int z = 0; a = o->get(a); setv(out, &a); return out; }
 
-struct Outer {
-    char pad[0x28];
-    Inner* inner;
-    void method(int a, int b);
-};
-
-extern "C" void __stdcall sub_743E60(void* out, void* in);
-
-void Outer::method(int a, int b)
-{
-    Inner* p = inner;
-    void* v = *(void**)p;
-    void (*fn)(Inner*, int) = *(void (**)(Inner*, int))((char*)v + 8);
-    void* tmp = 0;
-    fn(p, a);
-    void* result = (void*)0;
-    sub_743E60(&result, &tmp);
-}

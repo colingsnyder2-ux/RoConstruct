@@ -2,7 +2,7 @@
 #include "PropertyGridItems2008.h"
 #include "script/Script.h"
 #include "v8datamodel/DataModel.h"
-#include "DataModelLock.cpp"
+// n23 dedup: included-cpp removed (defs provided by winner TU, see lane-nodef)
 #include <algorithm>
 #include <functional>
 

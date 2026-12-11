@@ -67,7 +67,8 @@ namespace RBX
 		}
 	};
 
-	class IRunView
+	// INFERRED: __declspec(novtable), same evidence as IMetric (CRobloxWnd 0045c730 stores 0x54 once); only CRobloxWnd derives.
+	class __declspec(novtable) IRunView
 	{
 	public:
 		virtual void InvalidateRunView() = 0;
@@ -163,7 +164,12 @@ namespace RBX
 		void requestStop();                       // 00554330
 	private:
 		void runProc(boost::shared_ptr<DataModel> dataModel);
+		void sub_00554880(boost::shared_ptr<DataModel> dataModel); // INFERRED: 00554880 placeholder; runProc body measured byte-exact (437 B) with these three callee decls
+		bool sub_00554ed0();                                       // INFERRED: 00554ed0 placeholder (same note); returns bool in the exe (native RunServiceSubs.cpp: ?..AAE_NXZ), runProc ignores it
+		void sub_00554e10(double throttle);                        // INFERRED: 00554e10 placeholder (same note)
 	public:
 		void sub_005550a0(double throttle);   // INFERRED: 005550a0, placeholder name (identity tier), body byte-proved (Inferred_005550a0.cpp)
+	public:
+		void sub_00554460();   // INFERRED: 00554460, placeholder name (identity tier), body byte-proved (Inferred_00554460.cpp)
 	};
 }

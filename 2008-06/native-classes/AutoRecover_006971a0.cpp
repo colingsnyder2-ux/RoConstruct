@@ -1,4 +1,6 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: opaque type, only used by pointer in this unit
+struct TreeNode;
 #include <string>
 #include <stdexcept>
 #include <new>
@@ -37,8 +39,9 @@ struct RbTree {
 };
 
 extern "C" int __fastcall fn_0068d210(void* self, int unusedEdx);          // iterator ++
-extern "C" TreeNode *fn_0068d120(TreeNode* node);  // _Min
-extern "C" TreeNode *fn_0068d100(TreeNode* node);  // _Max
+// INFERRED: ecx/edx unused, node in 3rd slot, from call sites
+extern "C" int __fastcall fn_0068d120(int ecxUnused, int unusedEdx, int node);  // _Min
+extern "C" int __fastcall fn_0068d100(int ecxUnused, int unusedEdx, int node);  // _Max
 extern "C" int __fastcall fn_0068df50(void* self, int unusedEdx, int a1);  // _Lrotate
 extern "C" int __fastcall fn_0068d140(void* self, int unusedEdx, int a1);  // _Rrotate
 

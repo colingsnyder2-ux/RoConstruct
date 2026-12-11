@@ -1,0 +1,20 @@
+{
+ "atlsimpstr.h": [
+  [
+   "operator PCXSTR() const throw()\n\t{\n\t\treturn( m_pszData );",
+   "__declspec(noinline) operator PCXSTR() const throw()\n\t{\n\t\treturn( m_pszData );"
+  ],
+  [
+   "bool IsEmpty() const throw()\n\t{\n\t\treturn( GetLength() == 0 );",
+   "__declspec(noinline) bool IsEmpty() const throw()\n\t{\n\t\treturn( GetLength() == 0 );"
+  ],
+  [
+   "int GetLength() const throw()\n\t{\n\t\treturn( GetData()->nDataLength );",
+   "__declspec(noinline) int GetLength() const throw()\n\t{\n\t\treturn( GetData()->nDataLength );"
+  ],
+  [
+   "_Ret_count_x_(m_nLength) PCXSTR GetString() const throw()",
+   "_Ret_count_x_(m_nLength) __declspec(noinline) PCXSTR GetString() const throw()"
+  ]
+ ]
+}

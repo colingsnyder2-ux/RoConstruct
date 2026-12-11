@@ -1,125 +1,18 @@
-// from server: 49% by colin
-// roc-lang: cpp
-// roc-cl: 50727
-// roc-flags: /O2 /GF /GS- /EHsc /MD /Ob1 /Oy-
-// roc-lib: openrbx-client App/v8world/Mechanism.cpp
-
-// Candidate translation unit (score above; library headers required).
-#include "v8world/Mechanism.h"
-
-#include "decomp.h"
-#include "util/StlExtra.h"
-#include "v8world/Assembly2.h"
-#include "v8world/Primitive.h"
-
-#include <cstddef>
-
+// from server: 100% by Xemicl
+// roc-cl: 21022
+// roc-flags: /O2 /GS- /EHsc /MD /Ob0
 namespace RBX {
-
-// FUNCTION: WEBSERVICE 0x1005ecd0
-// FUNCTION: ROBLOX 0x00671ea0
-Mechanism* MechanismTracker::getMechanism()
-{
-	return mechanism;
+    extern bool assertsEnabled;
+    extern bool assertsFatal;
+    extern bool (*assertHook)(const char* expr, const char* file, int line);
+    void assertionFailed(bool fatal, const char* message);
 }
-
-// FUNCTION: WEBSERVICE 0x10127280
-// FUNCTION: ROBLOX 0x005f1540
-Mechanism* Mechanism::getMechanismFromPrimitive(const Primitive* primitive)
-{
-	if (primitive != NULL) {
-		Assembly* assembly = primitive->getAssembly();
-
-		if (assembly != NULL) {
-			return assembly->getMechanism();
-		}
-	}
-
-	return NULL;
-}
-
-// FUNCTION: WEBSERVICE 0x101272a0
-// FUNCTION: ROBLOX 0x005f1560
-bool MechanismTracker::tracking()
-{
-	return mechanism ? true : false;
-}
-
-// FUNCTION: WEBSERVICE 0x101272b0
-// FUNCTION: ROBLOX 0x005f1570
-void Mechanism::notifyMovingPrimitives()
-{
-	AssemblySet::iterator it;
-
-	for (it = assemblies.begin(); it != assemblies.end(); ++it) {
-		(*it)->notifyMoved();
-	}
-}
-
-// FUNCTION: WEBSERVICE 0x10127320
-// FUNCTION: ROBLOX 0x005f15e0
-void Mechanism::insertAssembly(Assembly* a)
-{
-	assemblies.insert(a);
-
-	a->setMechanism(this);
-}
-
-// FUNCTION: WEBSERVICE 0x10127350
-// FUNCTION: ROBLOX 0x005f16d0
-void Mechanism::removeAssembly(Assembly* a)
-{
-	assemblies.erase(a);
-
-	a->setMechanism(NULL);
-}
-
-// FUNCTION: WEBSERVICE 0x10127370
-// FUNCTION: ROBLOX 0x005f16f0
-void Mechanism::absorb(Mechanism* smaller)
-{
-	while (smaller->assemblies.size() != 0) {
-		Assembly* assembly = *smaller->assemblies.begin();
-
-		smaller->removeAssembly(assembly);
-
-		insertAssembly(assembly);
-	}
-}
-
-// FUNCTION: WEBSERVICE 0x101274c0
-// FUNCTION: ROBLOX 0x005f17d0
-void MechanismTracker::stopTracking()
-{
-	if (mechanism != NULL) {
-		fastRemoveShort(mechanism->trackers, this);
-
-		mechanism = NULL;
-	}
-}
-
-// FUNCTION: WEBSERVICE 0x101274f0
-// FUNCTION: ROBLOX 0x005f1800
-void MechanismTracker::setMechanism(Mechanism* m)
-{
-	stopTracking();
-
-	if (m != NULL) {
-		m->trackers.push_back(this);
-
-		mechanism = m;
-	}
-}
-
-// FUNCTION: WEBSERVICE 0x10127540
-// FUNCTION: ROBLOX 0x005f1850
-void MechanismTracker::transferTrackers(Mechanism* from, Mechanism* to)
-{
-	while (from->trackers.size() != 0) {
-		MechanismTracker* tracker = from->trackers.back();
-
-		tracker->setMechanism(to);
-	}
-}
-
-} // namespace RBX
+#define F "C:\\TeamCity\\buildAgent\\work\\8348b47e373515f7\\Client\\App\\V8World\\Mechanism.cpp"
+#define RBXASSERT(expr) \
+    if (RBX::assertsEnabled && !(expr)) { \
+        if (!RBX::assertHook || !RBX::assertHook(#expr, F, 37)) \
+            RBX::assertionFailed(RBX::assertsFatal, #expr " file: " F " line: 37"); \
+    }
+struct P { char pad[0x18]; int n; };
+bool isMovingAssemblyRoot(P* a);
+bool f(P* a) { RBXASSERT(isMovingAssemblyRoot(a)); return a->n > 0; }

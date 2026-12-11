@@ -19,6 +19,18 @@ namespace RBX {
 		{
 			return EnumDesc<Controller::InputType>::singleton();
 		}
+
+		template<>
+		SurfaceType& Value::convert<SurfaceType>()
+		{
+			return genericConvert<SurfaceType>();
+		}
+
+		template<>
+		Controller::InputType& Value::convert<Controller::InputType>()
+		{
+			return genericConvert<Controller::InputType>();
+		}
 	}
 
 	// 005ecc00. The templates below sit in the same translation unit and inline it (getValue 005ecd90 adds the face
@@ -221,16 +233,11 @@ namespace RBX {
 							getset->setValue(instance, val);
 							return;
 						}
-						if (text.size() == 0)
-						{
-							if (setIndexValue(instance, 0))
-								return;
-						}
 					}
 				}
 				int value;
 				if (element->getValue(value))
-					setValue(instance, (Enum) value);
+					getset->setValue(instance, (Enum) value);
 			}
 		}
 		virtual unsigned getIndexValue(const Reflection::DescribedBase* instance) const
@@ -241,6 +248,21 @@ namespace RBX {
 		{
 			Enum val;
 			if (Reflection::EnumDesc<Enum>::singleton().convertToValue(index, val))
+			{
+				getset->setValue(instance, val);
+				return true;
+			}
+			return false;
+		}
+		// INFERRED: slots 16/17 (original 18-slot vtable; same pair as EnumPropDescriptor): 005edb80/005ee550 getEnumItem, 005ee970/005ee860 setStringValue(Name)
+		virtual const Reflection::EnumDescriptor::Item* getEnumItem(const Reflection::DescribedBase* instance) const
+		{
+			return Reflection::EnumDesc<Enum>::singleton().convertToItem(getValue(instance));
+		}
+		virtual bool setStringValue(Reflection::DescribedBase* instance, const Name& name) const
+		{
+			Enum val;
+			if (Reflection::EnumDesc<Enum>::singleton().convertToValue(name, val))
 			{
 				getset->setValue(instance, val);
 				return true;
@@ -261,6 +283,34 @@ namespace RBX {
 			return false;
 		}
 	};
+
+	// 005ef240 / 005ef2f0: Value::get<SurfaceType> / get<Controller::InputType> (same shape as the generic get<T> of
+	// Inferred_0056f0b0.cpp: the stored value when the type matches, else convert<T>() on a copy), emitted here because
+	// setVariant below calls them out of line. INFERRED which address is which (unit labels).
+	namespace Reflection
+	{
+		template<> SurfaceType Value::get<SurfaceType>() const
+		{
+			if (isType<SurfaceType>())
+				return boost::any_cast<const SurfaceType&>(value);
+			Value copy(*this);
+			return copy.convert<SurfaceType>();
+		}
+		template<> Controller::InputType Value::get<Controller::InputType>() const
+		{
+			if (isType<Controller::InputType>())
+				return boost::any_cast<const Controller::InputType&>(value);
+			Value copy(*this);
+			return copy.convert<Controller::InputType>();
+		}
+	}
+
+	// 005ef3a0 (SurfaceType) / 005ef3d0 (InputType): Value::get<Enum> 005ef240 / 005ef2f0, then the getset's setValue (slot 3).
+	template<NormalId id, typename Enum>
+	void SurfaceEnumPropDescriptor<id, Enum>::setVariant(Reflection::DescribedBase* instance, const Reflection::Value& value) const
+	{
+		getset->setValue(instance, value.get<Enum>());
+	}
 
 	// Dynamic initializers 007f7000..007f7140 (in this order). INFERRED: object names from the donor Surfaces.cpp
 	// (desc_Legacy<face>); the name strings ("Top", "Bottom", "Back", "Front", "Right", "Left") are the target's.

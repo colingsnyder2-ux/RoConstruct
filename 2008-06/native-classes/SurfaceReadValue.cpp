@@ -76,7 +76,7 @@ namespace RBX
 					if (child->getValue(sValue))
 					{
 						SurfaceType e;
-						if (Reflection::EnumDesc<SurfaceType>::singleton().convertToValue(Name::lookup(sValue.c_str()), e) && e != NO_SURFACE)
+						if (Reflection::EnumDesc<SurfaceType>::singleton().convertToValue(sValue.c_str(), e) && e != NO_SURFACE)
 							setSurfaceType(e);
 					}
 				}

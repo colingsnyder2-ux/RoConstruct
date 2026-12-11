@@ -1,4 +1,8 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: opaque type, only used by pointer in this unit
+struct TreeNode;
+struct TreeOwner;
+struct TreeKey;
 // INFERRED: layout from disassembly only; pair<iterator,iterator> of two node pointers, returned via out pointer.
 struct Node4e8690 {
     int pad[3];
@@ -18,7 +22,8 @@ struct Pair4e8690 {
     Node4e8690* b;
 };
 
-extern "C" TreeNode* __fastcall fn_004e61e0(TreeOwner* self, int unusedEdx, TreeKey* arg);
+// INFERRED: single register arg, from the call site
+extern "C" TreeNode* __fastcall fn_004e61e0(int key);
 
 extern "C" Pair4e8690* __fastcall fn_004e8690(Self4e8690* self, int unusedEdx, Pair4e8690* out, Node4e8690* key)
 {

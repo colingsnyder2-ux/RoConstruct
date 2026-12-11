@@ -21,14 +21,8 @@ class IReferenceBinder;
 class XmlState;
 class Name;
 class RaiseDescendentAdded2;
-struct ChildAdded {   // INFERRED: payload of Notifier<Instance, ChildAdded>::raise (setParent 0055a8f0 builds it from the child pointer)
-    boost::shared_ptr<Instance> child;   // 00594e00: the out-of-line ctor stores shared_from(instance)
-    ChildAdded(Instance* child);
-};
-struct ChildRemoved {   // INFERRED: as ChildAdded
-    boost::shared_ptr<Instance> child;
-    ChildRemoved(Instance* child);
-};
+struct ChildAdded;
+struct ChildRemoved;
 struct DescendantAdded;
 struct DescendantRemoving;
 struct AncestorChanged {
@@ -66,6 +60,7 @@ public:
     static Reflection::SignalDesc<Instance, void(boost::shared_ptr<Instance>, const Reflection::PropertyDescriptor*)> event_itemChanged;
     static Reflection::SignalDesc<Instance, void(boost::shared_ptr<Instance>)> event_childAdded;     // 00973e90 (registry symbol)
     static Reflection::SignalDesc<Instance, void(boost::shared_ptr<Instance>)> event_childRemoved;   // 00973c6c (registry symbol)
+    static Reflection::SignalDesc<Instance, void(const Reflection::PropertyDescriptor*)> event_propertyChanged;   // 00973f48 (registry symbol; initializer 007f2bb0 "Changed", "property")
     Instance();
     explicit Instance(const char*);
     virtual ~Instance();
@@ -85,6 +80,7 @@ public:
     virtual void onServiceProvider(const ServiceProvider*, const ServiceProvider*);
     virtual boost::shared_ptr<Instance> createChild(const Name&);
     const std::string& getName() const { return name; }
+    bool isACompat(std::string className); // additive Lua IsA compatibility; non-virtual
     std::string getFullName() const;   // INFERRED: ?getFullName@Instance@RBX@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ (header gap, header_gap_fill.py proposal)
     Instance* getParent() const { return parent; }
     // INFERRED: 2007 donor v8tree/Instance.h defines both inline; the recursion keeps an out-of-line copy:
@@ -94,6 +90,7 @@ public:
     bool isDescendentOf(const Instance*) const; // 00422ae0
 private:
     void predelete();   // 0055b060 ?predelete@Instance@RBX@@AAEXXZ (private, registry symbol)
+    static void predelete(Instance*);   // INFERRED: 0055b770 (Deleter::operator() calls it; 2008 mangling CAXPAV12@@Z = private static)
 public:
     // 00423700; name provisional
     bool canAcceptChildren(std::vector<boost::shared_ptr<Instance> >::const_iterator,
@@ -158,6 +155,8 @@ public:
     template<class T> T* queryTypedParent() { return dynamic_cast<T*>(parent); }
     bool canAddChild(const Instance*) const;
     void setParent(Instance*);
+    int findChildIndex(const Instance* child) const;   // INFERRED name (00558ac0): index of child in the children vector
+    void setParent2(boost::shared_ptr<Instance> instance) { setParent(instance.get()); } // INFERRED: donor inline, out of line copy 004ab530
     bool isAncestorOf(const Instance*) const;   // 004c9c50
     static void signalDescendentRemoving(const boost::shared_ptr<Instance>&, Instance*, Instance*);   // 00558370
     static void signalDescendentAdded(Instance*, Instance*, Instance*);   // 00558220
@@ -171,11 +170,20 @@ public:
     void raisePropertyChanged(const Reflection::PropertyDescriptor& descriptor); // 0040db00
     std::string getClassNameStr() const;
     Instance* findFirstChildByName(const std::string&) const;
+    Instance* findFirstChildByNameRecursive(const std::string&) const;   // INFERRED: 005581b0 (header gap; no registry name; called by findFirstChildByName2 00558970)
     Instance* findFirstChildByClassName(std::string) const; // 0046ae30; name provisional.
+    // Lua-bound wrappers of the reflection function descriptors (initializers 007f2910..007f2a30). INFERRED names:
+    // donor tools/rbxgs include/v8tree/Instance.h (inline there; the 2008-06 binary has out-of-line bodies).
+    boost::shared_ptr<Instance> findFirstChildByName2(std::string findName, bool recursive);   // registry symbol
+    boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > getChildren2();   // 005580e0
+    bool isDescendentOf2(boost::shared_ptr<Instance> ancestor);   // 00557890
+    bool isAncestorOf2(boost::shared_ptr<Instance> descendent);   // 00557640
 private:
     void readChild(const ::XmlElement*, IReferenceBinder&);
     void writeProperties(::XmlElement*) const;
 public:
+    void readProperties(const ::XmlElement*, IReferenceBinder&);   // INFERRED: 00557920 (header gap; registry ?readProperties@Instance@RBX@@QAEX...)
+    void read(const ::XmlElement*, IReferenceBinder&);             // INFERRED: 0055b6f0 (header gap; registry ?read@Instance@RBX@@QAEX..., non-virtual)
     void readChildren(const ::XmlElement*, IReferenceBinder&);
     void writeChildren(::XmlElement*);
     virtual XmlElement* write();

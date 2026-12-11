@@ -1,24 +1,13 @@
-// from server: 61% by atomic.potato
-struct S
-{
-    int pad0[6];
-    int field18;
-    int pad1;
-    int field20;
-    int field24;
-    int field28;
-    int field2c;
-
-    int field();
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+struct A { void* p; void clear(); };
+struct B { void go(); char c[20]; };
+void __cdecl del(void*);
+struct S {
+    char pad[0x18];
+    B b;
+    A a;
+    void f();
 };
-
-extern "C" void f574720(void *);
-extern "C" int f982114(int);
-extern "C" int f590f30(void *);
-
-int S::field()
-{
-    f574720((char *)this + 0x2c);
-    f982114(*(int *)((char *)this + 0x2c));
-    return f590f30((void *)((char *)this + 0x18));
-}
+void S::f() { a.clear(); del(a.p); b.go(); }

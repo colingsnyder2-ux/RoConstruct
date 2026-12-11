@@ -1,0 +1,443 @@
+// 2008-06 native RBX::DebugSettings (inactive): the "Throttle" / "Profiling" accessors and setShowWorldCoordinateFrames
+// of the original DebugSettings unit (getters 00563170..005631a0, setters 005639f0 / 00563a20 / 00565cb0..00565d10).
+// The rest of the class is native-classes/DebugSettings.cpp and DebugSettingsCoordinateGetters.cpp (read-only); flags
+// follow AppUnit560DebugProfile.cpp without /fp:fast. Evidence for the class in native-headers/v8datamodel/DebugSettings.h.
+//   The setters for the bool properties are `if (value != global) { global = value; raisePropertyChanged(prop); }`
+//   (the tail-jump to Instance::raisePropertyChanged 0040db00 pushes the descriptor), exactly like the sibling
+//   setShowModelCoordinateFrames 00565c80. The double setters clamp at 0.001 (.rdata 00827988) and fire no event.
+#include "v8datamodel/DebugSettings.h"
+#include "v8datamodel/Workspace.h"
+#include <algorithm>
+
+namespace RBX
+{
+	// Defined in native-classes/DebugSettings.cpp (dynamic initializers 007f2c30..007f3200).
+	// Proposal: drop `static` there so this unit can link to them.
+	extern Reflection::PropDescriptor<DebugSettings, bool> prop_ShowWorldCoords;      // 009746a8
+	extern Reflection::PropDescriptor<DebugSettings, bool> prop_30FpsThrottle;        // 009746fc
+	extern Reflection::PropDescriptor<DebugSettings, bool> prop_DistributedPhysics;   // 009745f8
+
+	// INFERRED: process-wide settings read by these accessors; no header declares them and their owners are unnamed.
+	//   distributedPhysics: bool at 00974e61, also read by func_00578ca0 / func_0057a6c0 (world stepping).
+	//   throttleAt30Fps:    bool at 00946790 (.data, initial 1), read by the RunService step 00555190.
+	//   profilerWindow:     double at 0094f640 (.data, initial 3.0), read by func_005a02e0 / func_005c9fe0.
+	//   profilerBucketTimeSpan: double at 0094f638 (.data, initial 0.01), read by Profiling::Profiler::Profiler 005c4340.
+	extern bool distributedPhysics;
+	extern bool throttleAt30Fps;
+	extern double profilerWindow;
+	extern double profilerBucketTimeSpan;
+
+	// 00563170
+	double DebugSettings::getProfilerWindow() const
+	{
+		return profilerWindow;
+	}
+
+	// 00563180
+	double DebugSettings::getProfilerBucketTimeSpan() const
+	{
+		return profilerBucketTimeSpan;
+	}
+
+	// 00563190
+	bool DebugSettings::getDistributedPhysics() const
+	{
+		return distributedPhysics;
+	}
+
+	// 005631a0
+	bool DebugSettings::get30FpsThrottle() const
+	{
+		return throttleAt30Fps;
+	}
+
+	// 005639f0
+	void DebugSettings::setProfilerWindow(double value)
+	{
+		profilerWindow = std::max(value, 0.001);
+	}
+
+	// 00563a20
+	void DebugSettings::setProfilerBucketTimeSpan(double value)
+	{
+		profilerBucketTimeSpan = std::max(value, 0.001);
+	}
+
+	// 00565cb0
+	void DebugSettings::setShowWorldCoordinateFrames(bool value)
+	{
+		if (value != Workspace::showWorldCoord)
+		{
+			Workspace::showWorldCoord = value;
+			raisePropertyChanged(prop_ShowWorldCoords);
+		}
+	}
+
+	// 00565ce0
+	void DebugSettings::setDistributedPhysics(bool value)
+	{
+		if (value != distributedPhysics)
+		{
+			distributedPhysics = value;
+			raisePropertyChanged(prop_DistributedPhysics);
+		}
+	}
+
+	// 00565d10
+	void DebugSettings::set30FpsThrottle(bool value)
+	{
+		if (value != throttleAt30Fps)
+		{
+			throttleAt30Fps = value;
+			raisePropertyChanged(prop_30FpsThrottle);
+		}
+	}
+}
+
+// 2008-06 native RBX::DebugSettings (inactive); evidence in native-headers/v8datamodel/DebugSettings.h.
+// Verified by tests/record_native_settings_items.py (unit profile: document-swap flags). Bodies that need World::EThrottle
+// stay guarded by NATIVE_DEBUGSETTINGS_PENDING and are checked only against a generated header copy (pending-build-only,
+// not counted). Remaining blocker: native v8world/World2008.h now declares EThrottle / environmentalThrottle, but this
+// unit needs PartInstance::showAnchoredParts etc. and v8datamodel/PartInstance.h includes the donor v8world/World.h
+// (class RBX::World redefinition, C2011, when World2008.h is also included); PartInstance.h only needs `class World;`.
+#include "v8datamodel/PartInstance.h"
+#include "v8datamodel/ModelInstance.h" // showModelCoord for setShowModelCoordinateFrames (same include as DebugSettingsCoordinateGetters.cpp)
+#include "reflection/enumconverter.h"
+#include <G3D/format.h>
+#include <stdexcept>
+
+#include "AppUnit500/RenderSpecData.h"
+
+namespace RBX
+{
+	const char sDebugSettings[] = "DebugSettings"; // 0082dfb8
+
+	// Template members the shared headers only declare (same definitions as native-classes/NetworkSettings.cpp).
+	template<class C, class D, const char* N>
+	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
+
+	template<class C, class D, const char* N>
+	const Name& FactoryProduct<C, D, N>::className() { return Name::declare<N>(); }
+
+	template<class C, class D, const char* N>
+	const Name& FactoryProduct<C, D, N>::getClassName() const { return className(); }
+
+	template<class C, class D, const char* N>
+	DescribedCreatable<C, D, N>::DescribedCreatable()
+		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
+
+	template<typename Class, const char* ClassName>
+	GlobalSettingsItem<Class, ClassName>* GlobalSettingsItem<Class, ClassName>::sing = NULL; // 0096c318
+
+	// 005655b0: the 2008 item names itself after its class and refuses a second instance.
+	template<typename Class, const char* ClassName>
+	GlobalSettingsItem<Class, ClassName>::GlobalSettingsItem()
+	{
+		setName(ClassName);
+		if (sing)
+			throw std::runtime_error(G3D::format("singleton %s already exists", ClassName));
+		sing = this;
+	}
+
+	// 005640a0 (deleting 00565bd0).
+	template<typename Class, const char* ClassName>
+	GlobalSettingsItem<Class, ClassName>::~GlobalSettingsItem()
+	{
+		sing = NULL;
+	}
+
+	// dedup: RBX::Reflection::EnumDesc<enum RBX::DebugSettings::ErrorReporting>::EnumDesc<enum RBX::DebugSettings::ErrorReporting> defined in DebugSettings.obj
+
+
+
+
+
+
+
+#ifdef NATIVE_DEBUGSETTINGS_PENDING
+	// dedup: RBX::Reflection::EnumDesc<enum RBX::World::EThrottle>::EnumDesc<enum RBX::World::EThrottle> defined in DebugSettings.obj
+
+
+
+
+
+
+
+#endif
+
+	// dedup: RBX::Reflection::EnumDesc<enum RBX::Debugable::AssertAction>::EnumDesc<enum RBX::Debugable::AssertAction> defined in DebugSettings.obj
+
+
+
+
+
+
+	// Dynamic initializers 007f2c30..007f3200, in this order (Functionality 5 = STANDARD, 4 = STREAMING).
+	static Reflection::PropDescriptor<DebugSettings, float> prop_ShaderModel("ShaderModel", "Profile", &DebugSettings::shaderModel, NULL, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<DebugSettings, int> prop_VideoMemory("VideoMemory", "Profile", &DebugSettings::videoMemory, NULL, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<DebugSettings, int> prop_CpuSpeed("CpuSpeed", "Profile", &DebugSettings::cpuSpeed, NULL, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<DebugSettings, int> prop_CpuCount("CpuCount", "Profile", &DebugSettings::cpuCount, NULL, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<DebugSettings, int> prop_OsPlatformId("OsPlatformId", "Profile", &DebugSettings::osPlatformId, NULL, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<DebugSettings, std::string> prop_OsVer("OsVer", "Profile", &DebugSettings::osVer, NULL, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<DebugSettings, std::string> prop_SystemProductName("SystemProductName", "Profile", &DebugSettings::systemProductName, NULL, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<DebugSettings, std::string> prop_GlVendor("GlVendor", "Profile", &DebugSettings::glVendor, NULL, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<DebugSettings, std::string> prop_GfxCard("GfxCard", "Profile", &DebugSettings::gfxcard, NULL, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<DebugSettings, std::string> prop_CPU("CPU", "Profile", &DebugSettings::cpu, NULL, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<DebugSettings, int> prop_RAM("RAM", "Profile", &DebugSettings::ram, NULL, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<DebugSettings, std::string> prop_Resolution("Resolution", "Profile", &DebugSettings::resolution, NULL, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::BoundProp<bool, 1> prop_SoundWarnings("SoundWarnings", "Errors", &DebugSettings::soundWarnings, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::BoundProp<bool, 1> prop_StackTracingEnabled("stackTracingEnabled", "Scripts", &DebugSettings::stackTracingEnabled, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::BoundProp<bool, 1> prop_IoEnabled("ioEnabled", "Scripts", &DebugSettings::ioEnabled, Reflection::PropertyDescriptor::STREAMING);
+	static Reflection::PropDescriptor<DebugSettings, bool> prop_ShowAnchors("ShowAnchors", "Display", &DebugSettings::getShowAnchoredParts, &DebugSettings::setShowAnchoredParts, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<DebugSettings, bool> prop_ShowPartCoords("ShowPartCoords", "Display", &DebugSettings::getShowPartCoordinateFrames, &DebugSettings::setShowPartCoordinateFrames, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<DebugSettings, bool> prop_ShowUnalignedParts("ShowUnalignedParts", "Display", &DebugSettings::getShowUnalignedParts, &DebugSettings::setShowUnalignedParts, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<DebugSettings, bool> prop_ShowModelCoords("ShowModelCoords", "Display", &DebugSettings::getShowModelCoordinateFrames, &DebugSettings::setShowModelCoordinateFrames, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::PropDescriptor<DebugSettings, bool> prop_ShowWorldCoords("ShowWorldCoords", "Display", &DebugSettings::getShowWorldCoordinateFrames, &DebugSettings::setShowWorldCoordinateFrames, Reflection::PropertyDescriptor::STANDARD);
+#ifdef NATIVE_DEBUGSETTINGS_PENDING
+	static Reflection::EnumPropDescriptor<DebugSettings, World::EThrottle> prop_PhysicsEnviromentalThrottle("PhysicsEnviromentalThrottle", "Throttle", &DebugSettings::getEnvironmentalThrottle, &DebugSettings::setEnvironmentalThrottle, Reflection::PropertyDescriptor::STANDARD);
+#endif
+	Reflection::PropDescriptor<DebugSettings, bool> prop_30FpsThrottle("30FpsThrottle", "Throttle", &DebugSettings::get30FpsThrottle, &DebugSettings::set30FpsThrottle, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::PropDescriptor<DebugSettings, bool> prop_DistributedPhysics("DistributedPhysics", "Throttle", &DebugSettings::getDistributedPhysics, &DebugSettings::setDistributedPhysics, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<DebugSettings, double> prop_ProfilerWindow("ProfilerWindow", "Profiling", &DebugSettings::getProfilerWindow, &DebugSettings::setProfilerWindow, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<DebugSettings, double> prop_ProfilerBucketTimeSpan("ProfilerBucketTimeSpan", "Profiling", &DebugSettings::getProfilerBucketTimeSpan, &DebugSettings::setProfilerBucketTimeSpan, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<DebugSettings, bool> prop_ValidatingDebug("ValidatingDebug", "Errors", &DebugSettings::getValidatingDebug, &DebugSettings::setValidatingDebug, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::EnumPropDescriptor<DebugSettings, Debugable::AssertAction> prop_AssertAction("AssertAction", "Errors", &DebugSettings::getAssertAction, &DebugSettings::setAssertAction, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::EnumPropDescriptor<DebugSettings, DebugSettings::ErrorReporting> prop_ErrorReporting("errorReporting", "Errors", &DebugSettings::getErrorReporting, &DebugSettings::setErrorReporting, Reflection::PropertyDescriptor::STANDARD);
+
+	// dedup: RBX::DebugSettings::DebugSettings defined in DebugSettings.obj
+
+
+
+
+
+
+
+
+// removed: dead (OPT:REF), no original identity: DebugSettings::getShowPartCoordinateFrames
+#ifdef NATIVE_DEBUGSETTINGS_PENDING
+	bool DebugSettings::getShowModelCoordinateFrames() const
+	{
+		return ModelInstance::showModelCoord;
+	}
+#endif
+
+// removed: dead (OPT:REF), no original identity: DebugSettings::setAssertAction
+#ifdef NATIVE_DEBUGSETTINGS_PENDING
+// removed: dead (OPT:REF), no original identity: DebugSettings::setEnvironmentalThrottle
+#endif
+
+// removed: dead (OPT:REF), no original identity: DebugSettings::setErrorReporting
+}
+
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
+template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::DebugSettings::ErrorReporting>;
+template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::Debugable::AssertAction>;
+template class std::_Container_base_aux_alloc_real<std::allocator<enum RBX::DebugSettings::ErrorReporting> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<enum RBX::Debugable::AssertAction> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Name const * const,enum RBX::DebugSettings::ErrorReporting> > >;
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Name const * const,enum RBX::Debugable::AssertAction> > >;
+template class std::_Tmap_traits<RBX::Name const *,enum RBX::DebugSettings::ErrorReporting,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::DebugSettings::ErrorReporting> >,0>;
+template class std::_Tmap_traits<RBX::Name const *,enum RBX::Debugable::AssertAction,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Debugable::AssertAction> >,0>;
+template class std::_Tree<std::_Tmap_traits<RBX::Name const *,enum RBX::DebugSettings::ErrorReporting,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::DebugSettings::ErrorReporting> >,0> >;
+template class std::_Tree<std::_Tmap_traits<RBX::Name const *,enum RBX::Debugable::AssertAction,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Debugable::AssertAction> >,0> >;
+template class std::_Vector_const_iterator<enum RBX::DebugSettings::ErrorReporting,std::allocator<enum RBX::DebugSettings::ErrorReporting> >;
+template class std::_Vector_const_iterator<enum RBX::Debugable::AssertAction,std::allocator<enum RBX::Debugable::AssertAction> >;
+template class std::_Vector_iterator<enum RBX::DebugSettings::ErrorReporting,std::allocator<enum RBX::DebugSettings::ErrorReporting> >;
+template class std::_Vector_iterator<enum RBX::Debugable::AssertAction,std::allocator<enum RBX::Debugable::AssertAction> >;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Name const *,enum RBX::DebugSettings::ErrorReporting,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::DebugSettings::ErrorReporting> >,0> >::_Node *>;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Name const *,enum RBX::Debugable::AssertAction,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Debugable::AssertAction> >,0> >::_Node *>;
+template class std::allocator<std::pair<RBX::Name const * const,enum RBX::DebugSettings::ErrorReporting> >;
+template class std::allocator<std::pair<RBX::Name const * const,enum RBX::Debugable::AssertAction> >;
+template class std::vector<enum RBX::DebugSettings::ErrorReporting,std::allocator<enum RBX::DebugSettings::ErrorReporting> >;
+template class std::vector<enum RBX::Debugable::AssertAction,std::allocator<enum RBX::Debugable::AssertAction> >;
+
+// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
+template void RBX::Name::callDoDeclare<RBX::sDebugSettings>();
+
+namespace RBX {
+// removed: dead (OPT:REF), no original identity: DebugSettings::shaderModel
+}
+
+namespace RBX {
+// removed: dead (OPT:REF), no original identity: DebugSettings::ram
+}
+
+namespace RBX {
+// removed: dead (OPT:REF), no original identity: DebugSettings::cpuSpeed
+}
+
+namespace RBX {
+// removed: dead (OPT:REF), no original identity: DebugSettings::cpuCount
+}
+
+namespace RBX {
+// removed: dead (OPT:REF), no original identity: DebugSettings::videoMemory
+}
+
+// 00565ac0: 2008 RBX::DebugSettings ctor. Base GlobalSettingsItem ctor (005655b0) runs first,
+// then vtables are set, then the members, then setName("Diagnostics") (0055af90).
+#include <string>
+
+
+#include <G3D/RegistryUtil.h>
+#include <windows.h>
+#include <setupapi.h>
+#include <cstring>
+
+namespace RBX {
+std::string DebugSettings::gfxcard() const     // 005634b0
+	{
+		DISPLAY_DEVICEA display;
+		memset(&display, 0, sizeof(display));
+		display.cb = sizeof(display);
+		EnumDisplayDevicesA(NULL, 0, &display, 0);
+		SP_CLASSIMAGELIST_DATA images;
+		memset(&images, 0, sizeof(images));
+		SetupDiDestroyClassImageList(&images);
+		images = SP_CLASSIMAGELIST_DATA();
+		images.cbSize = sizeof(images);
+		SetupDiGetClassImageList(&images);
+		SP_DEVINFO_DATA device = {0};
+		char name[64] = {0};
+		HDEVINFO devices = SetupDiGetClassDevsA(NULL, NULL, NULL, DIGCF_PROFILE | DIGCF_ALLCLASSES | DIGCF_PRESENT);
+		if (devices == INVALID_HANDLE_VALUE)
+			return "";
+		short index = 0;
+		device.cbSize = sizeof(device);
+		while (SetupDiEnumDeviceInfo(devices, index, &device))
+		{
+			char className[MAX_PATH] = "";
+			int imageIndex = 0;
+			DWORD required;
+			if (SetupDiGetDeviceRegistryPropertyA(devices, &device, SPDRP_CLASS, NULL, reinterpret_cast<PBYTE>(className), MAX_PATH - 1, NULL)
+				&& SetupDiGetClassImageIndex(&images, &device.ClassGuid, &imageIndex)
+				&& SetupDiGetClassDescriptionA(&device.ClassGuid, className, MAX_PATH, &required))
+			{
+				if (SetupDiGetDeviceRegistryPropertyA(devices, &device, SPDRP_FRIENDLYNAME, NULL, reinterpret_cast<PBYTE>(name), 63, NULL))
+				{
+					if (strcmp(name, display.DeviceString) == 0)
+						break;
+				}
+				else if (SetupDiGetDeviceRegistryPropertyA(devices, &device, SPDRP_DEVICEDESC, NULL, reinterpret_cast<PBYTE>(name), 63, NULL))
+				{
+					if (strcmp(name, display.DeviceString) == 0)
+						break;
+				}
+			}
+			++index;
+		}
+		std::string driverKey("unknown");
+		char driver[64] = {0};
+		device.cbSize = sizeof(device);
+		if (SetupDiGetDeviceRegistryPropertyA(devices, &device, SPDRP_DRIVER, NULL, reinterpret_cast<PBYTE>(driver), 63, NULL))
+			driverKey = driver;
+		std::string version("?");
+		G3D::RegistryUtil::readString("HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Class\\" + driverKey + "\\DriverVersion", version);
+		return std::string(display.DeviceString) + " drv=" + version;
+	}
+}
+
+namespace RBX {
+std::string DebugSettings::systemProductName() const // 00563370
+	{
+		std::string name;
+		if (G3D::RegistryUtil::readString("HKEY_LOCAL_MACHINE\\HARDWARE\\DESCRIPTION\\System\\BIOS\\SystemProductName", name))
+			return name;
+		else
+			return "?";
+	}
+}
+
+namespace RBX {
+int DebugSettings::osPlatformId() const        // 00563330
+	{
+		OSVERSIONINFOA osvi;
+		ZeroMemory((char*)&osvi + sizeof(DWORD), sizeof(OSVERSIONINFOA) - sizeof(DWORD));
+		osvi.dwOSVersionInfoSize = sizeof(OSVERSIONINFOA);
+
+		GetVersionExA(&osvi);
+
+		return osvi.dwPlatformId;
+	}
+}
+
+namespace RBX {
+std::string DebugSettings::osVer() const       // 005632c0
+	{
+		OSVERSIONINFOA osvi;
+		ZeroMemory((char*)&osvi + sizeof(DWORD), sizeof(OSVERSIONINFOA) - sizeof(DWORD));
+		osvi.dwOSVersionInfoSize = sizeof(OSVERSIONINFOA);
+
+		GetVersionExA(&osvi);
+
+		return G3D::format("%d.%d.%d.%d", osvi.dwOSVersionInfoSize, osvi.dwMajorVersion, osvi.dwMinorVersion, osvi.dwBuildNumber);
+	}
+}
+
+#include "v8datamodel/ModelInstance.h"
+
+namespace RBX {
+#ifndef NATIVE_DEBUGSETTINGS_PENDING
+bool DebugSettings::getShowModelCoordinateFrames() const
+{
+    return ModelInstance::showModelCoord;
+}
+#endif
+
+bool DebugSettings::getShowWorldCoordinateFrames() const
+{
+    return Workspace::showWorldCoord;
+}
+}
+
+// 00565430: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
+#include "tool/ToolsArrow.h"
+#include "util/Name.h"
+
+template void RBX::Name::callDoDeclare<RBX::sBoxSelectCommand>();
+
+// INFERRED: RBX::Reflection::TypedPropertyDescriptor::sub_00564290 (placeholder name for 00564290 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "reflection/property.h"
+
+template<>
+void RBX::Reflection::TypedPropertyDescriptor<double>::sub_00564290(DescribedBase* instance, const Value& value) const
+{
+	double converted = value.get<double>();
+	getset->setValue(instance, converted);
+}
+
+// 0056e200: real name from the identity registry; body byte-proved against the native headers (named lane)
+#include "reflection/reflection.h"
+
+namespace RBX {
+namespace Reflection {
+
+template<>
+std::string TypedPropertyDescriptor<double>::getStringValue(const DescribedBase* instance) const
+{
+	return StringConverter<double>::convertToString(getValue(instance));
+}
+
+}
+}
+
+// 0056e240: real name from the identity registry; body byte-proved against the native headers (named lane)
+#include "reflection/Property.h"
+
+namespace RBX {
+namespace Reflection {
+
+template<>
+bool TypedPropertyDescriptor<double>::setStringValue(DescribedBase* instance, const std::string& text) const
+{
+	double value;
+	if (StringConverter<double>::convertToValue(text, value))
+	{
+		setValue(instance, value);
+		return true;
+	}
+	return false;
+}
+
+}
+}

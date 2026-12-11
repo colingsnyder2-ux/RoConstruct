@@ -1,37 +1,13 @@
-// from server: 67% by colin
-// roc-lang: cpp
+// from server: 100% by Xemicl
 // roc-cl: 50727
-// roc-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD
-// roc-lib: rbxgs reflection/type.cpp
-
-// Candidate translation unit (score above; library headers required).
-#include "reflection/type.h"
-
-namespace RBX
+// roc-flags: /O2 /GS- /EHsc /MD
+struct L { L(); ~L(); char d[0x2c]; };
+struct S {
+    void g(int a, int b, L* l, bool f);
+    void f(int a, int b);
+};
+void S::f(int a, int b)
 {
-	namespace Reflection
-	{
-		template<>
-		const Type& Type::singleton<void>()
-		{
-			static Type type("void", typeid(void));
-			return type;
-		}
-
-		Value::Value()
-			: _type(&Type::singleton<void>())
-		{
-		}
-
-		SignatureDescriptor::SignatureDescriptor()
-			: resultType(&Type::singleton<void>())
-		{
-		}
-
-		void SignatureDescriptor::addArgument(const Name& name, const Type& type, const Value& defaultValue)
-		{
-			Item i = {&name, &type, defaultValue};
-			arguments.push_back(i);
-		}
-	}
+    L l;
+    g(a, b, &l, true);
 }

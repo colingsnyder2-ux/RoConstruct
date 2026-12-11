@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source /I{headers}-parent
 // 2008-06 native RBX::Network::Players (inactive); evidence in native-headers/Network/Players.h.
 // Verified by tests/record_native_network_players.py. Network::Client / Network::Server come from the native 2008
 // headers Network/Client2008.h / Network/Server2008.h (clientIsPresent 0049fe20, serverIsPresent 004a40d0); they
@@ -149,7 +149,12 @@ namespace RBX
 
 		void Players::onEvent(const Player* source, CharacterAdded event)
 		{
-			const_cast<Player*>(source)->rebuildBackpack();
+			// BROWSER DEVIATION: rebuildBackpack throws unless this is the backend server
+			// ("rebuildBackpack can only be called by the backend server"), and the client
+			// receives CharacterAdded too, which printed that error on every join. The client's
+			// backpack is replicated from the server; only the server rebuilds it.
+			if (backendProcessing(source, true))
+				const_cast<Player*>(source)->rebuildBackpack();
 		}
 
 		void Players::onChildAdded(Instance* child)

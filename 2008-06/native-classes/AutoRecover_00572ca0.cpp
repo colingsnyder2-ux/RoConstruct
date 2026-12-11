@@ -8,6 +8,9 @@
 
 namespace RBX
 {
+	// INFERRED: ServiceAdded (v8tree/Service.h) has no shared_ptr ctor; its only member is const shared_ptr<Instance>.
+	struct ServiceAddedPayload { boost::shared_ptr<Instance> service; };
+
 	// 0x00572ca0 ServiceProvider::onChildAdded(Instance*), slot 7
 	extern "C" void __fastcall fn_00572ca0(ServiceProvider* self, int unusedEdx, Instance* child)
 	{
@@ -18,7 +21,9 @@ namespace RBX
 				self->serviceMap[&child->getClassName()] = shared_from(child);
 
 			// INFERRED: ServiceAdded carries a shared_ptr<Instance> built in place from child.
-			self->Notifier<ServiceProvider, ServiceAdded>::raise(ServiceAdded(shared_from(child)));
+			ServiceAddedPayload payload;
+			payload.service = shared_from(child);
+			self->Notifier<ServiceProvider, ServiceAdded>::raise(reinterpret_cast<const ServiceAdded&>(payload));
 		}
 	}
 }

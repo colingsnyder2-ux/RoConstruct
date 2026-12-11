@@ -1,16 +1,24 @@
-// from server: 40% by atomic.potato
-struct S_func_00946ce0
-{
-    struct VTable
-    {
-        void (*reserved[6])();
-    };
-
-    VTable *field_80;
-    void get();
+// from server: 100% by lenkuti
+// roc-lang: cpp
+// roc-cl: 21022
+// roc-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD
+struct Delegate {
+    virtual void slot0(void*);
+    virtual void slot1(void*);
+    virtual void slot2(void*);
+    virtual void slot3(void*);
+    virtual void slot4(void*);
+    virtual void slot5(void*);
+    virtual void dispatch(void*);
 };
 
-void S_func_00946ce0::get()
-{
-    field_80->reserved[3]();
+struct Forwarder {
+    unsigned char prefix[0x80];
+    Delegate* delegate;
+    void forward(void*);
+};
+
+void Forwarder::forward(void* argument) {
+    delegate->dispatch(argument);
 }
+

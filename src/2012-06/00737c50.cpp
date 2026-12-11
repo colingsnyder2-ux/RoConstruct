@@ -1,18 +1,9 @@
-// from server: 63% by atomic.potato
-struct S
-{
-    int pad[10];
-
-    int __thiscall f(int, int*);
-};
-
-extern "C" int __cdecl func_00737b60(int, int*);
-
-int __thiscall S::f(int x, int* y)
-{
-    int* p = *(int**)((char*)this + 0x28);
-    int* q = *(int**)p + 3;
-    int a;
-    int b = func_00737b60(x, &a);
-    return ((int (__thiscall *)(int*, int, int))(*(int**)q))(p, b, (int)y);
-}
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+struct V2 { float x, y; };
+struct A { V2 *get(V2 *); };
+struct T { };
+typedef void (__thiscall *Fn)(T *, void *, V2 *);
+struct S { char pad[0x28]; T *p; void f(void *o, A *a); };
+void S::f(void *o, A *a){ T *q = p; Fn *tbl = (Fn *)(*(char **)q + 0xc); V2 t; V2 *r = a->get(&t); (*tbl)(q, o, r); }

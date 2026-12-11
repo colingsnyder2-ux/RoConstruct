@@ -12,10 +12,7 @@ struct TreeNode {
 // INFERRED: walks left until the left child is the sentinel; returns the leftmost node (tree minimum).
 extern "C" TreeNode* fn_0068d120(TreeNode* node)
 {
-    TreeNode* next = node->left;
-    while (!next->isNil) {
-        node = next;
-        next = node->left;
-    }
+    while (!node->left->isNil)
+        node = node->left;
     return node;
 }

@@ -327,6 +327,11 @@ namespace RBX
 			{
 				return getset->isReadOnly();
 			}
+			// INFERRED: slot 2 override; original 00565960 tail-jumps to getset->isWriteOnly() (getset vtable +4), same fold as RefPropDescriptor.
+			virtual bool isWriteOnly() const
+			{
+				return getset->isWriteOnly();
+			}
 			Enum getValue(const DescribedBase* object) const
 			{
 				return getset->getValue(object);
@@ -343,9 +348,11 @@ namespace RBX
 			{
 				return getValue(instance);
 			}
+			// Original members (setEnumValue 00448c20, getIndexValue 004aaa80, getStringValue 004483e0, setStringValue 00448610 /
+			// 004487a0, readValue 00448800) all read the descriptor through enumDescPtr [this+0x20], never EnumDesc<Enum>::singleton().
 			virtual bool setEnumValue(DescribedBase* instance, int intValue) const
 			{
-				if (EnumDesc<Enum>::singleton().isValue(intValue))
+				if (static_cast<const EnumDesc<Enum>*>(enumDescPtr)->isValue(intValue))
 				{
 					setValue(instance, (Enum) intValue);
 					return true;
@@ -355,12 +362,12 @@ namespace RBX
 			}
 			virtual size_t getIndexValue(const DescribedBase* instance) const
 			{
-				return EnumDesc<Enum>::singleton().convertToIndex(getValue(instance));
+				return static_cast<const EnumDesc<Enum>*>(enumDescPtr)->convertToIndex(getValue(instance));
 			}
 			virtual bool setIndexValue(DescribedBase* instance, unsigned index) const
 			{
 				Enum val;
-				if (EnumDesc<Enum>::singleton().convertToValue(index, val))
+				if (static_cast<const EnumDesc<Enum>*>(enumDescPtr)->convertToValue(index, val))
 				{
 					setValue(instance, val);
 					return true;
@@ -371,12 +378,18 @@ namespace RBX
 			virtual bool hasStringValue() const { return true; }   // 00565950 (folded `mov al,1; ret`, vtable slot 6)
 			virtual std::string getStringValue(const DescribedBase* instance) const
 			{
-				return EnumDesc<Enum>::singleton().convertToString(getValue(instance));
+				return static_cast<const EnumDesc<Enum>*>(enumDescPtr)->convertToString(getValue(instance));
+			}
+			// INFERRED: 18th vtable slot (slot 16, before setStringValue(Name) = slot 17). Evidence: every original EnumPropDescriptor vtable
+			// (e.g. 00832f74) has 18 slots; 00448740 (1 arg, ret 4) = convertToItem(getValue(instance)) via [this+0x20] (null when out of range).
+			virtual const EnumDescriptor::Item* getEnumItem(const DescribedBase* instance) const
+			{
+				return static_cast<const EnumDesc<Enum>*>(enumDescPtr)->convertToItem(getValue(instance));
 			}
 			virtual bool setStringValue(DescribedBase* instance, const Name& name) const
 			{
 				Enum val;
-				if (EnumDesc<Enum>::singleton().convertToValue(name, val))
+				if (static_cast<const EnumDesc<Enum>*>(enumDescPtr)->convertToValue(name, val))
 				{
 					setValue(instance, val);
 					return true;
@@ -384,10 +397,10 @@ namespace RBX
 
 				return false;
 			}
-			virtual bool setStringValue(DescribedBase* instance, const std::string& text) const
+			virtual bool setStringValue(DescribedBase* instance, const std::string& text) const   // 004487a0: lookup(text.c_str())
 			{
 				Enum val;
-				if (EnumDesc<Enum>::singleton().convertToValue(text, val))
+				if (static_cast<const EnumDesc<Enum>*>(enumDescPtr)->convertToValue(text.c_str(), val))
 				{
 					setValue(instance, val);
 					return true;
@@ -405,7 +418,8 @@ namespace RBX
 						if (element->getValue(text))
 						{
 							Enum val;
-							if (EnumDesc<Enum>::singleton().convertToValue(text, val))
+							// 00448800: Name::lookup(const char*) on text.c_str(), then convertToValue(const Name&).
+							if (static_cast<const EnumDesc<Enum>*>(enumDescPtr)->convertToValue(text.c_str(), val))
 							{
 								setValue(instance, val);
 								return;
@@ -440,6 +454,30 @@ namespace RBX
 			const EnumDescriptor* enumDescPtr;   // INFERRED (header-add): evidence: asm +0x20 loaded into ecx before call to EnumDescriptor::isValue(int) 0x448450 - byte-proved by 00448c20
 		public:
 			bool sub_00448c20(DescribedBase* instance, int intValue) const;   // INFERRED: 00448c20, placeholder name (identity tier), body byte-proved (Inferred_00448c20.cpp)
+		public:
+			std::string sub_005eebd0(const DescribedBase* instance) const;   // INFERRED: 005eebd0, placeholder name (identity tier), body byte-proved (Inferred_005eebd0.cpp)
+		public:
+			bool sub_005ed830(DescribedBase* instance, int intValue) const;   // INFERRED: 005ed830, placeholder name (identity tier), body byte-proved (Inferred_005ed830.cpp)
+		public:
+			std::string sub_005ee210(const DescribedBase* instance) const;   // INFERRED: 005ee210, placeholder name (identity tier), body byte-proved (Inferred_005ee210.cpp)
+		public:
+			bool sub_005ee860(RBX::Reflection::DescribedBase* instance, const RBX::Name& name) const;   // INFERRED: 005ee860, placeholder name (identity tier), body byte-proved (Inferred_005ee860.cpp)
+		public:
+			std::string sub_004483e0(const DescribedBase* instance) const;   // INFERRED: 004483e0, placeholder name (ODR variant of the virtual that reads enumDescPtr +0x20; vt-batch1)
+		public:
+			bool sub_00448610(DescribedBase* instance, const Name& name) const;   // INFERRED: 00448610, placeholder name (ODR variant of the virtual that reads enumDescPtr +0x20; vt-batch1)
+		public:
+			bool sub_004487a0(DescribedBase* instance, const std::string& text) const;   // INFERRED: 004487a0, placeholder name (ODR variant of the virtual that reads enumDescPtr +0x20; vt-batch1)
+		public:
+			void sub_00448800(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const;   // INFERRED: 00448800, placeholder name (ODR variant of the virtual that reads enumDescPtr +0x20; vt-batch1)
+		public:
+			void sub_00565970(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const;   // INFERRED: 00565970, placeholder name (ODR variant reading enumDescPtr; vt-batch1)
+		public:
+			size_t sub_004aaa80(const DescribedBase* instance) const;   // INFERRED: 004aaa80, placeholder name (ODR variant of the virtual that reads enumDescPtr +0x20; vt-batch1)
+		public:
+			bool sub_005d0e60(DescribedBase* instance, unsigned index) const;   // INFERRED: 005d0e60, placeholder name (ODR variant of setIndexValue reading enumDescPtr +0x20; vt-batch2)
+		public:
+			bool sub_0060c120(DescribedBase* instance, const std::string& text) const;   // INFERRED: 0060c120, placeholder name (ODR variant of setStringValue(string) reading enumDescPtr +0x20; vt-batch2)
 		};
 
 		// BoundFuncDesc

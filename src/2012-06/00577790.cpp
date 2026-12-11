@@ -1,21 +1,16 @@
-// from server: 67% by atomic.potato
-extern "C" long __cdecl _InterlockedExchangeAdd(volatile long*, long);
-#pragma intrinsic(_InterlockedExchangeAdd)
-
-struct RefCounted {
-    virtual void destroy();
-    virtual void release();
-    volatile long ref1;
-    volatile long ref2;
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+extern "C" long _InterlockedDecrement(volatile long*);
+#pragma intrinsic(_InterlockedDecrement)
+struct C {
+    virtual void d0(); virtual void dispose(); virtual void destroy();
+    volatile long use; volatile long weak;
+    void weak_release() { if (_InterlockedDecrement(&weak) == 0) destroy(); }
+    void release() { if (_InterlockedDecrement(&use) == 0) { dispose(); weak_release(); } }
 };
-
-void __stdcall sub_577790(RefCounted* p, int) {
-    if (p) {
-        if (_InterlockedExchangeAdd(&p->ref1, -1) == 1) {
-            p->destroy();
-            if (_InterlockedExchangeAdd(&p->ref2, -1) == 1) {
-                p->release();
-            }
-        }
-    }
+void __stdcall f(int a, C* p)
+{
+    if (p) p->release();
 }
+

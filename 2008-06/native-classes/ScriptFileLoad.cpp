@@ -90,7 +90,7 @@ ScriptContext::Result ScriptContext::resume(lua_State* thread, int narg)
     int n;
     {
         ScriptImpersonator impersonate(thread);
-        if (*static_cast<volatile int*>(&exeState))
+        if (exeState)
         {
             if (Security::Context::current().identity == Security::GameScript)
                 throw std::runtime_error("Game script timout");

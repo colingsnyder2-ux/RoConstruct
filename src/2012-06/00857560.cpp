@@ -1,8 +1,8 @@
-// from server: 82% by colin
+// from server: 100% by Xemicl
 // roc-lang: c
-// roc-cl: 21022
-// roc-flags: /O2 /GS- /MD
-// roc-lib: lua-5.1.4 lstrlib.c
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /MD /arch:SSE2
+// roc-lib: lua-5.1.4-dll lstrlib.c
 
 // Candidate translation unit (score above; library headers required).
 /*

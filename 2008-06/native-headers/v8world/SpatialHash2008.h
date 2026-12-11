@@ -1,4 +1,7 @@
 #pragma once
+#define SPATIALHASH_HEADER_DECLARES_RELEASE_UNSHARED
+#define SPATIALHASH_HEADER_DECLARES_DESTROY_NODE
+#define SPATIALHASH_HEADER_DECLARES_NODE_HELPERS
 // 2008-06 native RBX::SpatialHash (inactive). Non-colliding path: the donor v8world/SpatialHash.h describes a different
 // (2009-era) layout and is included by the donor World.h / ContactManager.h. A unit must not include both.
 // Layout read from the 2008-06 binary (ctor 0065b4e0, dtor 0065b1b0, level resize helper 0065b430):
@@ -38,6 +41,8 @@ namespace RBX
 		int hashId;                                     // +0x10
 		Vector3int32 gridId;                            // +0x14
 		unsigned short level;                           // +0x20
+		// INFERRED: 00659f90 initialises only gridId and level of a fresh node (new 0x24 / 0x28 stores +0x14..+0x20).
+		SpatialNode(unsigned short level = 0) : gridId(), level(level) {}
 	};
 
 	// Level > 0 node (0x28): +0x24 the tree node of its cell (00659f90 stores the result of 00659670 / 006596d0 there and
@@ -45,6 +50,7 @@ namespace RBX
 	struct SpatialLevelNode : public SpatialNode
 	{
 		SpatialTreeNode* treeNode;                      // +0x24
+		SpatialLevelNode(unsigned short level) : SpatialNode(level) {}
 	};
 
 	// Tree node, 0x2c bytes (006596d0 `push 0x2c`, free list +0x74, chain +0x28 per bucket second head; dtor 0065b1b0
@@ -82,7 +88,7 @@ namespace RBX
 		SpatialTreeNode* freeTreeNodes;                 // +0x74
 		int nodesOut;                                   // +0x78
 		int maxBucket;                                  // +0x7c
-		G3D::Array<SpatialNode*> extraNodes;            // +0x80 INFERRED: G3D::Array shape (data +0x80, num +0x84, numAllocated +0x88; its destructor is alignedFree 00507d20 then zeroing, ctor stores num, numAllocated, data)
+		G3D::Array<Primitive*> extraNodes;            // +0x80 INFERRED: G3D::Array shape (data +0x80, num +0x84, numAllocated +0x88; its destructor is alignedFree 00507d20 then zeroing, ctor stores num, numAllocated, data)
 
 	public:
 		SpatialHash(World* world, ContactManager* contactManager);   // 0065b4e0
@@ -90,6 +96,8 @@ namespace RBX
 		// INFERRED: 0065abd0 passes Primitive::getFastFuzzyExtents (005e7a50) to 0065a950 (spatial node update, reads prim +0x64..+0x7c)
 		void onPrimitiveExtentsChanged(Primitive* p, const Extents& e);   // 0065a950
 		void onPrimitiveExtentsChanged(Primitive* p);                     // 0065abd0
+		// INFERRED: 0065abf0 calls 0065a950 for each primitive of the array with its raw fuzzyExtents (+0x80); name not in the image.
+		void onPrimitivesExtentsChanged(const G3D::Array<Primitive*>& primitives);
 		// Donor SpatialHash.h names (openrbx): ContactManager::onPrimitiveAdded 0060cc30 / onPrimitiveRemoved 0060cc40 load
 		// spatialHash and tail-jump here (`ret 4` thiscall bodies; 0065a4e0 calls getFastFuzzyExtents 005e7a50 and the
 		// node insert 0065a220).
@@ -122,6 +130,18 @@ namespace RBX
 		// the old spatial boxes (+0x68 / +0x74) for overlap (00659330), the lower-level box first shifted to the other
 		// level (00659370). Body in native-classes/SpatialHash2008.cpp.
 		bool shareCommonGrid(Primitive* me, Primitive* other);
+		// INFERRED names (donor SpatialHash lookup shapes; not in the image): 0065a6f0 appends the primitive of every hash node of
+		// `level` whose gridId equals `grid` (`ret 0xc`); 0065a7d0 repeats it for every level, halving the grid each time (`ret 8`).
+		void getPrimitivesAtGrid(int level, const Vector3int32& grid, G3D::Array<Primitive*>& found);   // 0065a6f0
+		void getPrimitivesAtAllLevels(const Vector3int32& grid, G3D::Array<Primitive*>& found);          // 0065a7d0
+		// INFERRED name: 0065a870 (`ret 4`) releases the contact of every partner of p that no longer shares a grid cell with p.
+		void releaseUnsharedContacts(Primitive* p);   // 0065a870
+		// INFERRED names/signatures (not in the image): 0065a080 destroyNode (`ret 4`) with the helpers it calls.
+		void destroyNode(SpatialNode* destroy);                            // 0065a080
+		void removeNodeFromHash(SpatialNode* node);                        // 00659830
+		void releaseTreeNode(SpatialTreeNode* node);                       // 006597d0
+		SpatialNode* findNode(Primitive* p, const Vector3int32& grid);     // 00659890
+		void removeTreeChild(int level, const Vector3int32& grid);         // 00659920
 
 	public:
 		static int gridSize;   // INFERRED (header-add): evidence: asm dword ptr [0x9625ac] loaded and shifted left by cl - byte-proved by 00659460

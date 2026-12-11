@@ -1,4 +1,7 @@
-// from server: 81% by atomic.potato
+// from server: 100% by Xemicl
+// roc-lang: cpp
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD /arch:SSE
 struct S
 {
     char padding[216];
@@ -7,5 +10,5 @@ struct S
 
 int f(S *a, S *b)
 {
-    return b->value < a->value ? 1 : 0;
+    return a->value < b->value ? 1 : 0;
 }

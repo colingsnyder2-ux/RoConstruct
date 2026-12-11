@@ -15,8 +15,9 @@ extern "C" int __fastcall fn_00540630(void* self, int unusedEdx, int a1);
 extern "C" int __fastcall fn_00540660(void* self, int unusedEdx, int a1);
 extern "C" int __fastcall fn_00552e60(void* self, int unusedEdx, int a1);
 extern "C" unsigned __fastcall fn_00552a60(void* self, int unusedEdx);
-extern "C" void *fn_00553340(void* self, int arg, unsigned char flag);
-extern "C" EdgeFunc fn_00553380(EdgeIter first, EdgeIter last, EdgeFunc func);
+// INFERRED: arities follow the call sites below
+extern "C" void *fn_00553340(void* self, int a1, int a2, int a3, int a4);
+extern "C" void *fn_00553380(void* self, int a1, int a2, int a3, int a4);
 extern "C" void __fastcall fn_00541160(void* self, int unusedEdx);
 extern "C" bool __fastcall fn_00540f20(void* self, int unusedEdx, void* other);
 extern "C" char* __fastcall fn_005462c0(void* self, int unusedEdx);
@@ -57,7 +58,7 @@ extern "C" int __fastcall fn_00552bb0(HullSet* self, int unusedEdx, int limit)
             ++iter;
             if (fn_00552a60(self, 0) <= lim) break;
             if (iter == (unsigned)limit) break;
-            int* a = fn_00553340(tmp, 0, (int)fn_00552d50, g_flag_009739cc, 0);
+            int* a = (int*)fn_00553340(tmp, 0, (int)fn_00552d50, g_flag_009739cc, 0);
             int* b = (int*)fn_00540660(self->sub, 0, (int)t0);
             int* c = (int*)fn_00540630(self->sub, 0, (int)t1);
             fn_00553380(t2, 0, c[0], c[1], 0);

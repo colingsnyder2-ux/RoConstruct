@@ -1,0 +1,304 @@
+{
+  "base_manifest": "rebuild/2008-06/wasm-client/native-class-roster.json",
+  "added_source_root": "rebuild/2008-06/native-classes",
+  "link_errors": "C:/Users/colin/AppData/Local/Temp/codex-wake-run-_g6x0b7v/9a26d2f89630.log",
+  "unique_unresolved_scanned": 340,
+  "symbols_with_candidate_definer": 82,
+  "added_sources": [
+    "AnalogConv_005b06c0.cpp",
+    "ArrowToolFactory.cpp",
+    "AutoRecover_0040db00.cpp",
+    "AutoRecover_0045f720.cpp",
+    "AutoRecover_00564140.cpp",
+    "AutoRecover_00565ac0.cpp",
+    "AutoRecover_005682e0.cpp",
+    "AutoRecover_00583840.cpp",
+    "AutoRecover_005ca170.cpp",
+    "AutoRecover_005ec170.cpp",
+    "AutoRecover_00609020.cpp",
+    "AutoRecover_0060a2f0.cpp",
+    "AutoRecover_0060cbd0.cpp",
+    "AutoRecover_00630570.cpp",
+    "BallBallContactStep.cpp",
+    "BallBlockContactStep.cpp",
+    "BodyGyro.cpp",
+    "BoostThreadStartup2008.cpp",
+    "ContactManagerHit2008.cpp",
+    "ContactUnit2008ConnectorBody.cpp",
+    "Exact_KernelMatrixSize.cpp",
+    "G3DSphere.cpp",
+    "Inferred_00659370.cpp",
+    "Kernel2008.cpp",
+    "Leaves2008BlockBlockContact.cpp",
+    "MeshIdValueConvert.cpp",
+    "PlayersServiceName.cpp",
+    "PrimitiveGetJoint.cpp",
+    "RakPeer.cpp",
+    "RotateJointChannel.cpp",
+    "ScriptContextAddScript.cpp",
+    "SoundChannel.cpp",
+    "SoundClassNames.cpp",
+    "SoundServiceEvent.cpp",
+    "SoundServiceOpen.cpp",
+    "SpatialHashChangeMinMax_WIP.cpp",
+    "SpatialHashTouchingExtents.cpp",
+    "StringValueGet.cpp",
+    "SubchatRecovery2008H.cpp",
+    "ViewRenderLeftovers.cpp"
+  ],
+  "symbol_providers": {
+    "RBX::BlockBlockContact::BlockBlockContact(RBX::Primitive*, RBX::Primitive*)": [
+      "Leaves2008BlockBlockContact"
+    ],
+    "RBX::BodyForce::computeForce(float, bool)": [
+      "AutoRecover_00630570"
+    ],
+    "RBX::BodyGyro::computeBalance(RBX::Body*)": [
+      "BodyGyro"
+    ],
+    "RBX::BodyGyro::computeOrientation(RBX::Body*)": [
+      "BodyGyro"
+    ],
+    "RBX::ContactConnector::percentConnectorsActive()": [
+      "ContactUnit2008ConnectorBody"
+    ],
+    "RBX::ContactManager::getFastHit(G3D::Ray const&, G3D::Array<RBX::Primitive const*> const*, RBX::HitTestFilter const*, G3D::Vector3&, bool&, bool&) const": [
+      "ContactManagerHit2008",
+      "SubchatRecovery2008H"
+    ],
+    "RBX::DebugSettings::DebugSettings()": [
+      "AutoRecover_00564140",
+      "AutoRecover_00565ac0"
+    ],
+    "RBX::Instance::raisePropertyChanged(RBX::Reflection::PropertyDescriptor const&)": [
+      "AutoRecover_0040db00"
+    ],
+    "RBX::Kernel::matrixSize() const": [
+      "Exact_KernelMatrixSize"
+    ],
+    "RBX::Kernel::numBodies() const": [
+      "Kernel2008"
+    ],
+    "RBX::Kernel::numConnectors() const": [
+      "Kernel2008"
+    ],
+    "RBX::Kernel::numKernels": [
+      "Kernel2008"
+    ],
+    "RBX::Kernel::numPoints() const": [
+      "Kernel2008"
+    ],
+    "RBX::MeshId& RBX::Reflection::Value::convert<RBX::MeshId>()": [
+      "MeshIdValueConvert"
+    ],
+    "RBX::Named<RBX::ArrowToolBase, &RBX::sArrowTool.<char const at offset 0>>::getName() const": [
+      "ArrowToolFactory"
+    ],
+    "RBX::Network::sPlayers": [
+      "PlayersServiceName"
+    ],
+    "RBX::PVInstance::~PVInstance()": [
+      "AutoRecover_00609020"
+    ],
+    "RBX::Primitive::getJoint(int) const": [
+      "PrimitiveGetJoint"
+    ],
+    "RBX::RotateJoint::canBuildJoint(RBX::Primitive*, RBX::Primitive*, RBX::NormalId, RBX::NormalId)": [
+      "RotateJointChannel"
+    ],
+    "RBX::RotateJoint::getChannelValue(int)": [
+      "RotateJointChannel"
+    ],
+    "RBX::RotateJoint::putInKernel(RBX::Kernel*)": [
+      "RotateJointChannel"
+    ],
+    "RBX::ScriptContext::addScript(RBX::Script*)": [
+      "AnalogConv_005b06c0",
+      "ScriptContextAddScript"
+    ],
+    "RBX::Selection::onEvent(RBX::Instance const*, RBX::AncestorChanged)": [
+      "AutoRecover_005682e0"
+    ],
+    "RBX::Soundscape::SoundChannel::onAncestorChanged(RBX::AncestorChanged const&)": [
+      "SoundChannel"
+    ],
+    "RBX::Soundscape::SoundChannel::onEvent(RBX::RunService const*, RBX::Heartbeat)": [
+      "SoundChannel"
+    ],
+    "RBX::Soundscape::SoundChannel::onServiceProvider(RBX::ServiceProvider const*, RBX::ServiceProvider const*)": [
+      "SoundChannel"
+    ],
+    "RBX::Soundscape::SoundChannel::setLooped(bool)": [
+      "SoundChannel"
+    ],
+    "RBX::Soundscape::SoundChannel::setPlayCount(int)": [
+      "SoundChannel"
+    ],
+    "RBX::Soundscape::SoundChannel::setSoundId(RBX::Soundscape::SoundId)": [
+      "SoundChannel"
+    ],
+    "RBX::Soundscape::SoundService::onEvent(RBX::RunService const*, RBX::Heartbeat)": [
+      "SoundServiceEvent"
+    ],
+    "RBX::Soundscape::SoundService::openFmod()": [
+      "SoundServiceOpen"
+    ],
+    "RBX::Soundscape::sSoundChannel": [
+      "SoundClassNames"
+    ],
+    "RBX::Soundscape::sSoundService": [
+      "SoundClassNames"
+    ],
+    "RBX::SpatialHash::changeMinMax(int, RBX::Primitive*, RBX::SpatialBox const&, RBX::SpatialBox const&, RBX::SpatialBox const&)": [
+      "SpatialHashChangeMinMax_WIP"
+    ],
+    "RBX::SpatialHash::getPrimitivesTouchingExtents(RBX::Extents const&, RBX::Primitive const*, G3D::Array<RBX::Primitive*>&)": [
+      "SpatialHashTouchingExtents"
+    ],
+    "RBX::StringConverter<G3D::CoordinateFrame>::convertToValue(std::__2::basic_string<char, std::__2::char_traits<char>, std::__2::allocator<char>> const&, G3D::CoordinateFrame&)": [
+      "AutoRecover_0060a2f0"
+    ],
+    "RBX::intToNormalId(int)": [
+      "AutoRecover_005ec170"
+    ],
+    "RBX::sub_00659370(int, int, std::__2::pair<RBX::Vector3int32, RBX::Vector3int32> const&)": [
+      "Inferred_00659370"
+    ],
+    "RakPeer::AttachPlugin(PluginInterface*)": [
+      "RakPeer"
+    ],
+    "RakPeer::ClearBanList()": [
+      "RakPeer"
+    ],
+    "RakPeer::CloseConnection(SystemAddress, bool, unsigned char)": [
+      "RakPeer"
+    ],
+    "RakPeer::DeallocatePacket(Packet*)": [
+      "RakPeer"
+    ],
+    "RakPeer::DeleteCompressionLayer(bool)": [
+      "RakPeer"
+    ],
+    "RakPeer::DetachPlugin(PluginInterface*)": [
+      "RakPeer"
+    ],
+    "RakPeer::DisableSecurity()": [
+      "RakPeer"
+    ],
+    "RakPeer::GetAveragePing(SystemAddress)": [
+      "RakPeer"
+    ],
+    "RakPeer::GetConnectionList(SystemAddress*, unsigned short*) const": [
+      "RakPeer"
+    ],
+    "RakPeer::GetLastPing(SystemAddress) const": [
+      "RakPeer"
+    ],
+    "RakPeer::GetLocalIP(unsigned int)": [
+      "RakPeer"
+    ],
+    "RakPeer::GetLowestPing(SystemAddress) const": [
+      "RakPeer"
+    ],
+    "RakPeer::GetMTUSize(SystemAddress) const": [
+      "RakPeer"
+    ],
+    "RakPeer::GetNumberOfAddresses()": [
+      "RakPeer"
+    ],
+    "RakPeer::GetOutgoingFrequencyTable(unsigned int*)": [
+      "RakPeer"
+    ],
+    "RakPeer::GetStatistics(SystemAddress)": [
+      "RakPeer"
+    ],
+    "RakPeer::IsConnected(SystemAddress)": [
+      "RakPeer"
+    ],
+    "RakPeer::NumberOfConnections() const": [
+      "RakPeer"
+    ],
+    "RakPeer::Ping(SystemAddress)": [
+      "RakPeer"
+    ],
+    "RakPeer::PushBackPacket(Packet*, bool)": [
+      "RakPeer"
+    ],
+    "RakPeer::RegisterAsRemoteProcedureCall(char const*, void (*)(RPCParameters*))": [
+      "RakPeer"
+    ],
+    "RakPeer::RegisterClassMemberRPC(char const*, void*)": [
+      "RakPeer"
+    ],
+    "RakPeer::SendTTL1(char const*, unsigned short, unsigned int)": [
+      "RakPeer"
+    ],
+    "RakPeer::SetOfflinePingResponse(char const*, unsigned int)": [
+      "RakPeer"
+    ],
+    "RakPeer::SetTimeoutTime(unsigned int, SystemAddress)": [
+      "RakPeer"
+    ],
+    "RakPeer::SetUnreliableTimeout(unsigned int)": [
+      "RakPeer"
+    ],
+    "RakPeer::UnregisterAsRemoteProcedureCall(char const*)": [
+      "RakPeer"
+    ],
+    "boost::thread::thread(boost::function0<void, std::__2::allocator<boost::function_base>> const&)": [
+      "BoostThreadStartup2008"
+    ],
+    "boost::thread::~thread()": [
+      "BoostThreadStartup2008"
+    ],
+    "non-virtual thunk to RBX::BodyForce::computeForce(float, bool)": [
+      "AutoRecover_00630570"
+    ],
+    "non-virtual thunk to RBX::Selection::onEvent(RBX::Instance const*, RBX::AncestorChanged)": [
+      "AutoRecover_005682e0"
+    ],
+    "non-virtual thunk to RBX::Soundscape::SoundChannel::onEvent(RBX::RunService const*, RBX::Heartbeat)": [
+      "SoundChannel"
+    ],
+    "non-virtual thunk to RBX::Soundscape::SoundService::onEvent(RBX::RunService const*, RBX::Heartbeat)": [
+      "SoundServiceEvent"
+    ],
+    "std::__2::basic_string<char, std::__2::char_traits<char>, std::__2::allocator<char>> RBX::Reflection::Value::get<std::__2::basic_string<char, std::__2::char_traits<char>, std::__2::allocator<char>>>() const": [
+      "StringValueGet"
+    ],
+    "typeinfo for RBX::PVInstance": [
+      "AutoRecover_00583840",
+      "AutoRecover_00609020"
+    ],
+    "typeinfo for RBX::RotateJoint": [
+      "RotateJointChannel"
+    ],
+    "vtable for G3D::Sphere": [
+      "G3DSphere"
+    ],
+    "vtable for RBX::BallBallContact": [
+      "BallBallContactStep"
+    ],
+    "vtable for RBX::BallBlockContact": [
+      "AutoRecover_0060cbd0",
+      "BallBlockContactStep"
+    ],
+    "vtable for RBX::Kernel": [
+      "Kernel2008"
+    ],
+    "vtable for RBX::NormalBreakConnector": [
+      "ContactUnit2008ConnectorBody"
+    ],
+    "vtable for RBX::PVInstance": [
+      "AutoRecover_00609020"
+    ],
+    "vtable for RBX::RotateJoint": [
+      "RotateJointChannel"
+    ],
+    "vtable for SoundServiceStatsItem": [
+      "AutoRecover_0045f720",
+      "AutoRecover_005ca170",
+      "ViewRenderLeftovers"
+    ]
+  }
+}

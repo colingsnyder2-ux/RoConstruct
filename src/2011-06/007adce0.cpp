@@ -1,4 +1,5 @@
-// from server: 75% by atomic.potato
+// from server: 100% by lenkuti
+
 struct S {
     int a;
     int b;
@@ -9,10 +10,12 @@ struct S {
     int g;
     int h;
     void set();
+    void finish();
 };
 
 void S::set()
 {
     a = 0xabcf1c;
-    e = 0xabcefc;
+    h = 0xabcefc;
+    finish();
 }

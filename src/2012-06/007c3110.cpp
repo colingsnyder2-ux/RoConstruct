@@ -1,19 +1,20 @@
-// from server: 80% by atomic.potato
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
 struct S
 {
-    void f(int);
     void g(int);
     void h();
     unsigned char pad[0x31c];
-    unsigned char flag;
+    bool flag;
+    void f(int);
 };
-
 void S::f(int x)
 {
     if (!flag)
     {
+        flag = true;
         g(x);
-        flag = 1;
         h();
     }
 }

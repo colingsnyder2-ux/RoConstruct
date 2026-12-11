@@ -6,7 +6,7 @@ extern "C" int* fn_00541da0(int a1);
 
 // INFERRED: ecx holds the same value that is pushed as the stack argument, and the
 // return value is a char* that is dereferenced.
-extern "C" int fn_00541d90(int value);
+extern "C" char* __fastcall fn_00541d90(void* ecxArg, int unusedEdx, int value); // INFERRED: ecx + edx + one stack arg per call sites; returns node _Isnil char*
 
 // INFERRED: argument and return types are plain ints (node handles/pointers).
 extern "C" int fn_005454d0(int p)

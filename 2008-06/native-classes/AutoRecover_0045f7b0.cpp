@@ -73,26 +73,16 @@ void CRobloxWnd::setDataModel(void* dm)
 
             fn_00555830(slot78.get(), 0, static_cast<RBX::IRunView*>(this));
 
-            RBX::DxUserInput* ui = userInput;
-            userInput = 0;
-            delete ui;   // virtual ~DxUserInput (deleting form 004690d0)
+            userInput.reset();   // virtual ~DxUserInput (deleting form 004690d0)
             slot78.reset();
         }
     }
 
     if (dataModel != dm)
     {
-        if (dm)
-        {
-            void** vt = *reinterpret_cast<void***>(dm);
-            reinterpret_cast<VFn1>(vt[1])(dm, (int)dm);
-        }
-        if (dataModel)
-        {
-            void** vt = *reinterpret_cast<void***>(dataModel);
-            reinterpret_cast<VFn1>(vt[2])(dataModel, (int)dataModel);
-        }
-        dataModel = dm;
+        // INFERRED: vtable slot 1 (AddRef) on dm and slot 2 (Release) on the old pointer in the
+        // disassembly is the inlined ATL::CComPtr<IUnknown>::operator=.
+        dataModel = static_cast<IUnknown*>(dm);
     }
 
     if (dm)
@@ -115,9 +105,7 @@ void CRobloxWnd::setDataModel(void* dm)
         if (!flag_9c)
         {
             // operator new(0x194) 006a0920 + DxUserInput(CWnd*, DataModel*) 004690f0
-            RBX::DxUserInput* old = userInput;
-            userInput = new RBX::DxUserInput(this, gptr.get());
-            delete old;
+            userInput.reset(new RBX::DxUserInput(this, gptr.get()));
         }
 
         void* rs = gptr.get() ? fn_004530f0(gptr.get(), 0) : 0;
@@ -132,7 +120,7 @@ void CRobloxWnd::setDataModel(void* dm)
         else
             fn_0045b3a0(this, 0);
 
-        fn_005cea00(userInput, 0, RAW(void*, 0xb4));
+        fn_005cea00(userInput.get(), 0, RAW(void*, 0xb4));
 
         {
             // IRunView subobject at +0x54, virtual slot 1 with a double argument 0.0
@@ -145,7 +133,7 @@ void CRobloxWnd::setDataModel(void* dm)
         sub_0045c890();
 
         int inst = gptr.get() ? fn_0045de20(gptr.get(), 0) : 0;
-        *reinterpret_cast<void**>(inst + 0x130) = userInput;
+        *reinterpret_cast<void**>(inst + 0x130) = userInput.get();
 
         int svc = gptr.get() ? fn_00458610(gptr.get(), 0) : 0;
         (void)svc;

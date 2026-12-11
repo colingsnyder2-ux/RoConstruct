@@ -1,40 +1,50 @@
-// from server: 73% by atomic.potato
-extern "C" void __stdcall func_00972290(unsigned char, const char*);
-extern "C" void* __cdecl func_006c2a90(void*);
-extern "C" void* __cdecl func_00746b00(void*);
-extern "C" void __cdecl func_008d85f0(void*, void*, float, float);
-
-extern unsigned char g_e580b3;
-extern void* g_e5809c;
-
-struct VArcHandles_EventDesc
-{
-    void invoke(void* a, void* b);
-};
-
-void VArcHandles_EventDesc::invoke(void* a, void* b)
-{
-    if (g_e580b3)
-    {
-        int count = (*(int*)((char*)a + 8) - *(int*)((char*)a + 4));
-        int n = count / 24;
-        if (n != 3)
-        {
-            if (g_e5809c)
-            {
-                if (((unsigned char (__cdecl*)(const char*, const char*, int))g_e5809c)((const char*)0xb710ec, (const char*)0xb70328, 0x130))
-                    goto skip;
-            }
-            func_00972290(g_e580b3, (const char*)0xb71078);
-        }
+// from server: 100% by Xemicl
+// roc-lang: cpp
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD /D_SECURE_SCL=0
+#include <vector>
+namespace FLog { extern unsigned char Asserts; }
+namespace RBX {
+void FastLog(unsigned char level, const char* message);
+extern bool (*assertionHook)(const char* expr, const char* file, int line);
+#define RBXASSERT(expr, text) \
+    if (FLog::Asserts != 0 && !(expr)) { \
+        if (assertionHook == 0 || !assertionHook(#expr, "C:\\TeamCity\\buildAgent\\work\\8348b47e373515f7\\Client\\App\\include\\Reflection/Event.h", __LINE__)) \
+            FastLog(FLog::Asserts, text); \
     }
-skip:
-    char* p = (char*)b;
-    char* edi = p ? p - 0x1c : 0;
-    char* base = *(char**)((char*)a + 4);
-    float f1 = *(float*)func_006c2a90(base + 0x8c);
-    float f2 = *(float*)func_006c2a90(base + 0x48);
-    void* r = func_00746b00(base + 4);
-    int v = *(int*)r;
-    func_008d85f0((char*)this + 0x2c + (int)edi, (void*)v, f2, f1);
+enum NormalId { NORM_X };
+namespace Reflection {
+struct Storage { char data[0x40]; };
+template<class T> const T& any_cast(const Storage& s);
+class Value {
+public:
+    const void* type;
+    Storage value;
+    template<class T> T get() const { return any_cast<T>(value); }
+};
+struct DescribedBase { int d; };
+template<class Sig> struct Signal;
+template<class A1, class A2, class A3> struct Signal<void(A1, A2, A3)> {
+    void operator()(A1 a1, A2 a2, A3 a3);
+};
+struct Pad { virtual ~Pad(); char pad[0x18]; };
+template<class Class, class Sig> class EventDesc;
+template<class Class, class A1, class A2, class A3> class EventDesc<Class, void(A1, A2, A3)> {
+public:
+    char pad[0x28];
+    Signal<void(A1, A2, A3)> Class::*sig;
+    virtual void fire(DescribedBase* instance, const std::vector<Value>& args) const
+    {
+#line 304
+        RBXASSERT(args.size() == 3, "args.size() == 3 file: C:\\TeamCity\\buildAgent\\work\\8348b47e373515f7\\Client\\App\\include\\Reflection/Event.h line: 304");
+        Class* c = static_cast<Class*>(instance);
+        (c->*sig)(args[0].get<A1>(), args[1].get<A2>(), args[2].get<A3>());
+    }
+};
+}
+class ArcHandles : public Reflection::Pad, public Reflection::DescribedBase {
+public:
+    int more;
+};
+template class Reflection::EventDesc<ArcHandles, void(NormalId, float, float)>;
 }

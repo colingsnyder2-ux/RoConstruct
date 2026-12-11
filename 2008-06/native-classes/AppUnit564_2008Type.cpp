@@ -72,6 +72,9 @@ namespace RBX
 		}
 
 		// 0056cd80: "Content" 0082f6b0, 0092bf44 (RBX::ContentId)
+		// Identity: Type::singleton<ContentId>() 0056cd80 is the only function here; RBX::TextureId has no Type function of
+		// its own (AppUnit594_2008/TextureIdType2008.h forwards singleton<TextureId> inline to this one, and the TextureId
+		// rows 005978a0 / 00597a90 call 0056cd80 directly), so 0056cd80 never carries the singleton<TextureId> name.
 		template<>
 		const Type& Type::singleton<ContentId>()
 		{

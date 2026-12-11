@@ -155,9 +155,12 @@ namespace RBX
 		HeadMesh::HeadMesh(const G3D::Vector3& size, NormalId textureFace, const G3D::Vector2& studsPerTile)
 		{
 			float bevel = std::min(size.x, size.z) * 0.25f;
-			levels.push_back(new RenderBase::Mesh::Level(G3D::RenderDevice::QUADS));
-
-			HeadBuilder builder(levels.last(), size, RenderSurfaceTypes(), 9, bevel);
+			RenderBase::Mesh::Level* created = new RenderBase::Mesh::Level(G3D::RenderDevice::QUADS);
+			{
+				G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> reference(created);
+				levels.push_back(reference);
+			}
+			HeadBuilder builder(created, size, RenderSurfaceTypes(), 9, bevel);
 			builder.textureScale = mapToUvw_Legacy(size, textureFace).xy() * 2.0f / studsPerTile;
 			builder.buildFace(textureFace, LevelBuilder::Decal);
 		}

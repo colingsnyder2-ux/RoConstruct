@@ -5,9 +5,9 @@
 
 namespace RBX {
 
-G3D::Color3 Lighting::getAmbient() const
-{
-	return ambient;
-}
+// dedup: RBX::Lighting::getAmbient defined in lighting_desc.obj
+
+
+
 
 }

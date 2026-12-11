@@ -1,3 +1,4 @@
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 // 2008-06 native G3DTypedProperties2008 (inactive): TypedPropertyDescriptor<T> members for the G3D value types
 // (Vector2int16, Vector3, Color3, CoordinateFrame), same shape as SoundTypedProperties.cpp.
 #include "util/Sound.h"

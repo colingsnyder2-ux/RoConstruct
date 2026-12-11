@@ -20,7 +20,7 @@ extern "C" void* __fastcall fn_004e6c00(void* self, int unusedEdx, void* out);
 extern "C" int __fastcall fn_00402410(void* self, int unusedEdx);
 extern "C" int __fastcall fn_004dc3d0(void* self, int unusedEdx);
 // INFERRED: takes 0 stack args per the disassembly
-extern "C" void* __fastcall fn_00548f80(void* self, int unusedEdx, void* ret, float f);
+extern "C" void* __fastcall fn_00548f80(void* self, int unusedEdx);
 extern "C" int fn_0053f920(int a1);
 extern "C" Obj8* __fastcall fn_00540660(void* self, int unusedEdx, void* a1);
 extern "C" Obj8* __fastcall fn_00540630(void* self, int unusedEdx, void* a1);
@@ -64,7 +64,7 @@ extern "C" void __fastcall fn_0053f720(Owner* self, int unusedEdx, void* arg)
         char* o = fn_0071f210(arg, 0);
         void* p = ((VFn18_3)(*(void***)o)[6])(o, 0, &t24, &t28, 1.0f);
         char* q = fn_0071f210(p, 0);
-        char* z = fn_00548f80(q, 0);
+        char* z = (char*)fn_00548f80(q, 0);
         char* w = fn_0071f210(z, 0);
         r3 = (*(int*)(w + 0x18) != 5);
     }

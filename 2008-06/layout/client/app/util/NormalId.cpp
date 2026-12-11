@@ -1,19 +1,5 @@
-// =============================================================================
-// NormalId.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (organized layout, one file per original source path)
-//   Path    : rebuild/2008-06/layout/client/app/util/NormalId.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. Where this file
-// is a compiled unit, its object is checked identical to the live recovery source
-// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// 2008-06 util/NormalId.cpp (application range 005ec000..005f0000, rows 005ec180..005ec9ef). Inactive native unit.
+// Declarations: the donor util/NormalId.h (read-only) plus native-headers/AppUnit5EC/NormalIdVector.h.
 #include "AppUnit5EC/NormalIdVector.h"
 
 using G3D::Vector3;
@@ -21,11 +7,14 @@ using G3D::Matrix3;
 
 namespace RBX
 {
+	// 005ec180: (id + 3) % 6
 	NormalId normalIdOpposite(NormalId normalId)
 	{
 		return (NormalId)((normalId + NORM_X_NEG) % NORM_UNDEFINED);
 	}
 
+	// per-face uvw -> object transforms; NORM_X 005ec1a0, NORM_Y 005ec1c0, NORM_X_NEG 005ec1e0, NORM_Y_NEG 005ec200,
+	// NORM_Z_NEG 005ec220 (the NORM_Z copy is folded with another Vector3 copy outside this range)
 	template<> Vector3 uvwToObject<NORM_X>(const Vector3& v)     { return Vector3(v.z, v.y, -v.x); }
 	template<> Vector3 uvwToObject<NORM_Y>(const Vector3& v)     { return Vector3(-v.x, v.z, v.y); }
 	template<> Vector3 uvwToObject<NORM_Z>(const Vector3& v)     { return Vector3(v.x, v.y, v.z); }
@@ -33,6 +22,7 @@ namespace RBX
 	template<> Vector3 uvwToObject<NORM_Y_NEG>(const Vector3& v) { return Vector3(v.x, -v.z, v.y); }
 	template<> Vector3 uvwToObject<NORM_Z_NEG>(const Vector3& v) { return Vector3(-v.x, v.y, -v.z); }
 
+	// 005ec240
 	Vector3 normalIdToVector3Internal(NormalId normalId)
 	{
 		Vector3 answer;
@@ -47,6 +37,7 @@ namespace RBX
 		return answer;
 	}
 
+	// 005ec290
 	NormalId Vector3ToNormalId(const Vector3& v)
 	{
 		if (v.x == 1.0f)
@@ -62,11 +53,13 @@ namespace RBX
 		return v.z == -1.0f ? NORM_Z_NEG : NORM_UNDEFINED;
 	}
 
+	// 005ec310 (Matrix3::getColumn 00513240)
 	NormalId Matrix3ToNormalId(const Matrix3& m)
 	{
 		return Vector3ToNormalId(m.getColumn(2));
 	}
 
+	// 005ec330
 	Vector3 uvwToObject(const Vector3& uvwPt, NormalId faceId)
 	{
 		switch (faceId)
@@ -81,6 +74,7 @@ namespace RBX
 		return Vector3::unitX();
 	}
 
+	// 005ec450
 	Vector3 objectToUvw(const Vector3& objectPt, NormalId faceId)
 	{
 		switch (faceId)
@@ -95,6 +89,7 @@ namespace RBX
 		return Vector3::unitX();
 	}
 
+	// 005ec570 (statics 0097ae3c.., guard 0097ae48)
 	const Vector3& normalIdToVector3(NormalId normalId)
 	{
 		switch (normalId)
@@ -109,6 +104,7 @@ namespace RBX
 		return Vector3::zero();
 	}
 
+	// 005ec6e0 (G3D Vector3::unitX/unitY/unitZ function statics)
 	Matrix3 normalIdToMatrix3Internal(NormalId normalId)
 	{
 		const Vector3 uInObject = uvwToObject(Vector3::unitX(), normalId);
@@ -120,6 +116,7 @@ namespace RBX
 			uInObject.z, vInObject.z, wInObject.z);
 	}
 
+	// 005ec800 (statics 0097af00.., guard 0097af24)
 	const Matrix3& normalIdToMatrix3(NormalId normalId)
 	{
 		switch (normalId)
@@ -134,8 +131,28 @@ namespace RBX
 		return Matrix3::identity();
 	}
 
+	// 005ec9d0
 	Vector3 mapToUvw_Legacy(const Vector3& ptInObject, NormalId faceId)
 	{
 		return uvwToObject(ptInObject, faceId);
 	}
+}
+
+namespace RBX
+{
+    // INFERRED: no NormalId header was shown, so the enum is declared locally. Values follow the 2007 donor usage (NORM_X_NEG, NORM_UNDEFINED).
+
+    NormalId intToNormalId(int value)
+    {
+        return static_cast<NormalId>(value);
+    }
+}
+
+#undef OGRE_NONCLIENT_BUILD
+#include <OgreColourValue.h>
+#include <G3D/Color4.h>
+
+namespace Ogre {
+// INFERRED name: 2007 donor converts G3D colour for Ogre callers.
+ColourValue toColourValue(const G3D::Color4& colour) { return ColourValue(colour.r, colour.g, colour.b, colour.a); }
 }

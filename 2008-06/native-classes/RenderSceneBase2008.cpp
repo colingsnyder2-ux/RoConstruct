@@ -188,7 +188,9 @@ namespace RBX
 			shadowVertex.resize(0, false);
 			indexArray.resize(0, false);
 
-			shadowVertex.append(-light.position.xyz().direction() * shadowVertexDistance);
+			// PARKED (97.07%->99.x%): 308 B = target size; only the x87 operand order of the first component differs (target fld st(0) / fmul [eax],
+			// candidate fld [eax] / fmul st(1)). Rejected: -dir * dist (306 B), -(dir * dist) (306 B), named local.
+			shadowVertex.append(shadowVertexDistance * -light.position.xyz().direction());
 
 			G3D::Vector3 worldLight = light.position.xyz().direction();
 

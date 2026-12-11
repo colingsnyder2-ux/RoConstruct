@@ -1,76 +1,34 @@
-// from server: 87% by colin
-// roc-lang: cpp
-// roc-cl: 50727
-// roc-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD
-// roc-lib: rbxgs reflection/signal.cpp
+// from server: 91% by GuyWithAComputer_
+extern "C" long __cdecl _InterlockedExchangeAdd(volatile long*, long);
+#pragma intrinsic(_InterlockedExchangeAdd)
 
-// Candidate translation unit (score above; library headers required).
-#include "reflection/signal.h"
-#include "reflection/object.h"
+extern "C" void* __stdcall sub_61e108(unsigned int size);
 
-namespace RBX
-{
-	namespace Reflection
-	{
-		SignalDescriptor::SignalDescriptor(ClassDescriptor& classDescriptor, const char* name)
-			: MemberDescriptor(classDescriptor, name, "Signals"),
-			  signalCreatedHook(NULL),
-			  signature()
-		{
-			classDescriptor.SignalContainer::declare(this);
-		}
+struct Struct_0049D700 {
+    void* f_0;
+    void* f_1;
+    void* f_2;
+    void* f_3;
+    void* f_4;
+    char f_5;
+    char f_6;
+    char pad[2];
+};
 
-		SignalInstance* SignalDescriptor::findSignalInstance(const SignalSource* source) const
-		{
-			if (!source)
-				return NULL;
-
-			if (!source->signals)
-				return NULL;
-
-			std::map<const SignalDescriptor*, boost::shared_ptr<SignalInstance>>::const_iterator iter = source->signals->find(this);
-			if (iter == source->signals->end())
-				return NULL;
-
-			return iter->second.get();
-		}
-
-		boost::shared_ptr<SignalInstance> SignalDescriptor::getSignalInstance(SignalSource& source) const
-		{
-			if (!source.signals)
-			{
-				source.signals.reset(new std::map<const SignalDescriptor*, boost::shared_ptr<SignalInstance>>);
-			}
-			else
-			{
-				std::map<const SignalDescriptor*, boost::shared_ptr<SignalInstance>>::iterator iter = source.signals->find(this);
-				if (iter != source.signals->end())
-					return iter->second;
-			}
-
-			boost::shared_ptr<SignalInstance> signalInstance(newSignalInstance(source));
-			(*source.signals)[this] = signalInstance;
-
-			if (signalCreatedHook)
-				signalCreatedHook(&source);
-
-			return signalInstance;
-		}
-
-		GenericSlotWrapper::~GenericSlotWrapper() {}
-
-		SignalInstance::~SignalInstance() {}
-
-		SignalSource::~SignalSource() {}
-
-		void SignalSource::disconnect_all_slots()
-		{
-			signals.reset();
-		}
-
-		boost::shared_ptr<SignalInstance> Signal::getSignalInstance() const
-		{
-			return descriptor->getSignalInstance(*instance);
-		}
-	}
+extern "C" Struct_0049D700* __stdcall sub_49d700(void* arg0, void* arg1, void* arg2, void** arg3, char arg4) {
+    Struct_0049D700* p = (Struct_0049D700*)sub_61e108(0x18);
+    if (p) {
+        p->f_0 = arg0;
+        p->f_2 = arg1;
+        p->f_1 = arg2;
+        p->f_3 = *arg3;
+        void* ref_ptr = arg3[1];
+        p->f_4 = ref_ptr;
+        if (ref_ptr) {
+            _InterlockedExchangeAdd((volatile long*)((char*)ref_ptr + 8), 1);
+        }
+        p->f_5 = arg4;
+        p->f_6 = 0;
+    }
+    return p;
 }

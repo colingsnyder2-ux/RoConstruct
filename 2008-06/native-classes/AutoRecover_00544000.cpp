@@ -12,7 +12,7 @@ struct TreeOwner {
 
 // The disassembly pushes no stack args for fn_00545550, so it is declared with none.
 extern "C" void* __fastcall fn_00545550(void* self, int unusedEdx);
-extern "C" int fn_00541d90(int value);
+extern "C" char* __fastcall fn_00541d90(void* ecxArg, int unusedEdx, int value); // INFERRED: ecx + edx + one stack arg per call sites; returns node _Isnil char*
 extern "C" void** __fastcall fn_005423f0(void* self, int unusedEdx);
 extern "C" void** __fastcall fn_005508e0(void* self, int unusedEdx);
 extern "C" void** __fastcall fn_0054cec0(void* self, int unusedEdx);
@@ -20,7 +20,7 @@ extern "C" void** __fastcall fn_0054cec0(void* self, int unusedEdx);
 extern "C" void __fastcall fn_00544000(TreeOwner* self, int unusedEdx)
 {
     self->myhead = fn_00545550(self, 0);
-    *fn_00541d90(self, 0, self->myhead) = 1;
+    *fn_00541d90(self, 0, (int)self->myhead) = 1;
     *fn_005423f0(self, 0) = self->myhead;
     *fn_005508e0(self, 0) = self->myhead;
     *fn_0054cec0(self, 0) = self->myhead;

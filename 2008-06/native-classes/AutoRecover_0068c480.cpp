@@ -20,7 +20,7 @@ struct ViewSink {
 
 struct CameraV {
     P4(a) P4(b) P4(c) P4(d) P4(e) P4(f) P4(g) P4(h) P4(i) P4(j)
-    P4(k) P4(l) P4(m) P4(n) P4(o) P4(p) P4(q) P4(r) P4(s)
+    P4(k) P4(l) P4(m) P4(n) P4(o) P4(p) P4(q) P4(r) P4(s) P4(t)
     virtual void padt(); virtual void padu();
     virtual const void* getSecond();
 };

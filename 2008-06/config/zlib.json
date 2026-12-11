@@ -1,13 +1,13 @@
 {
  "name": "zlib",
- "description": "zlib 1.2.3 as linked into the 2008-06 exe (recipe zlib-1.2.3). The rebuild makes deflate_copyright static (overlay) so both copies can link into one program; mining recipes are unchanged.",
+ "description": "zlib 1.2.3 as linked into the 2008-06 exe (recipe zlib-1.2.3). The rebuild makes deflate_copyright static (overlay) so both copies can link into one program; mining recipes are unchanged. Flags /O2 /Ob1 /GS /MD: masked-byte exact 32/32 copy-1 functions (lib_z.py; /Ob1 keeps fill_window out of deflate_*, /GS cookie in inflate_table).",
  "layers": [
   {
    "name": "upstream",
    "mode": "recipe",
    "recipe": "zlib-1.2.3",
    "files": "recipe",
-   "flags": "/O2 /GS- /MD",
+   "flags": "/O2 /Ob1 /GS /MD",
    "direct": true
   }
  ],

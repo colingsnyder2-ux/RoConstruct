@@ -10,4 +10,10 @@
 #include <boost/thread/tss.hpp>
 #include "reflection/signal.h"
 typedef RBX::Reflection::SignalDescImpl<2,void (std::basic_string<char,std::char_traits<char>,std::allocator<char> >,bool)>::GenericSlotAdapter F;
-template boost::function2<void, std::basic_string<char,std::char_traits<char>,std::allocator<char> >, bool, std::allocator<void> >::function2(F, boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);
+// STOPGAP: explicit instantiation of boost::function2<void, std::basic_string<char,std::char_trai ctor removed (VC9 C2770/C3190); see helper at end of unit.
+
+// STOPGAP (not in the 2008 binary): implicit instantiation of the function ctor(s) above (VC9 C2770/C3190).
+void Func_004b5220_instantiateCtors(const void* p0)
+{
+    boost::function2<void, std::basic_string<char,std::char_traits<char>,std::allocator<char> >, bool, std::allocator<void> > a0(*static_cast<const F*>(p0));
+}

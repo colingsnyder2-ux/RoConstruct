@@ -124,6 +124,16 @@ void Decal::onDecalAncestorChanged(boost::shared_ptr<Instance> ancestor)
     }
 }
 
+// 004e73b0: onChildRemoved. Was undefined in the link and resolved by a toy alias to scoped_connection code.
+// dedup: RBX::ViewNew::PartChunk::onChildRemoved defined in client_boost_1_34_1_libs_signals_src_connection.cpp.obj
+
+
+
+
+
+
+
+
 // 004ea5e0: 2007 openrbx PartChunk::onChildAdded plus the 2008 Decal child test (dynamic_cast to RBX::Decal 00940dbc,
 // then invalidateMesh 004e6740 / invalidateMaterial 004e68b0).
 void PartChunk::onChildAdded(boost::shared_ptr<Instance> child)

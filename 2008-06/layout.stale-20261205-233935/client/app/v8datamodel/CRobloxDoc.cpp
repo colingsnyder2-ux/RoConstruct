@@ -1,0 +1,567 @@
+// =============================================================================
+// CRobloxDoc.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/CRobloxDoc.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
+#include <afxwin.h>
+#include <afxdlgs.h>
+#include <afxpriv.h>
+#include "v8xml/XmlElement.h"
+#include "v8xml/SerializerV2.h"
+#include "v8tree/Verb.h"
+#include "v8datamodel/DataModel.h"
+#include "v8datamodel/Selection.h"
+#include "v8datamodel/Workspace.h"
+#include "v8datamodel/ChangeHistoryService.h"
+#include "v8datamodel/Visit.h"
+#include "script/ScriptContext.h"
+#include "CRobloxDoc.h"
+#include "CSaveToRobloxDialog.h"
+#include "StandardVerbs.h"
+#include "CWorkspace.h"
+#include "util/RunStateOwner.h"
+#include "util/FileSystem.h"
+#include "util/Log.h"
+#include "util/StandardOut.h"
+#include "Network/Players.h"
+#include <exception>
+#include <fstream>
+#include <shlobj.h>
+#include <shlwapi.h>
+
+IMPLEMENT_DYNCREATE(CRobloxDoc, CDocument)
+
+BEGIN_MESSAGE_MAP(CRobloxDoc, CDocument)
+    ON_COMMAND(0x8025, handle_44f7c0)
+    ON_UPDATE_COMMAND_UI(0x8025, handle_453af0)
+    ON_COMMAND(0xe12b, handle_453670)
+    ON_UPDATE_COMMAND_UI(0xe12b, handle_453750)
+    ON_COMMAND(0xe12c, handle_4538b0)
+    ON_UPDATE_COMMAND_UI(0xe12c, handle_453990)
+    ON_COMMAND(0x80b6, handle_44fc50)
+    ON_UPDATE_COMMAND_UI(0x80b6, OnUpdateAlwaysEnable)
+    ON_UPDATE_COMMAND_UI(0x80b7, handle_453af0)
+    ON_COMMAND(0x80b7, handle_44fcc0)
+    ON_NOTIFY(0x64, 0x80c3, handle_453c30)
+    ON_UPDATE_COMMAND_UI(0x80c3, OnUpdateAlwaysEnable)
+    ON_COMMAND(0x80c7, handle_455460)
+    ON_UPDATE_COMMAND_UI(0x80c7, handle_454040)
+    ON_COMMAND(0x80c8, handle_455580)
+    ON_UPDATE_COMMAND_UI(0x80c8, handle_454170)
+    ON_COMMAND(0x80c6, handle_455820)
+    ON_UPDATE_COMMAND_UI(0x80c6, handle_454300)
+    ON_UPDATE_COMMAND_UI(0xbb, handle_450a70)
+    ON_UPDATE_COMMAND_UI(0xbe, handle_450c00)
+    ON_UPDATE_COMMAND_UI(0xd1, handle_450d90)
+    ON_UPDATE_COMMAND_UI(0x80da, handle_454490)
+    ON_COMMAND(0x80da, handle_4545d0)
+    ON_UPDATE_COMMAND_UI(0x80f6, handle_4547b0)
+    ON_UPDATE_COMMAND_UI(0x80db, handle_454920)
+    ON_COMMAND(0x80f1, handle_455c30)
+    ON_UPDATE_COMMAND_UI(0x80f1, OnUpdateAlwaysEnable)
+    ON_COMMAND(0x80f8, handle_454c90)
+    ON_UPDATE_COMMAND_UI(0x80f8, OnUpdateAlwaysEnable)
+    ON_UPDATE_COMMAND_UI(0x8021, OnUpdateAlwaysEnable)
+    ON_COMMAND(0x8021, handle_450f30)
+    ON_COMMAND(0x8100, handle_44fd30)
+    ON_UPDATE_COMMAND_UI(0x8100, handle_454f30)
+    ON_COMMAND(0x8104, handle_4500d0)
+    ON_UPDATE_COMMAND_UI(0x8104, OnUpdateAlwaysEnable)
+    ON_UPDATE_COMMAND_UI(0x8108, OnUpdateAlwaysEnable)
+    ON_COMMAND(0x8108, handle_4501c0)
+    ON_COMMAND(0x8109, handle_4502b0)
+    ON_UPDATE_COMMAND_UI(0x8109, OnUpdateAlwaysEnable)
+END_MESSAGE_MAP()
+
+void reportDocumentException(const std::exception&);
+CString applicationBaseUrl();
+static CString copyDocument(CRobloxDoc* doc, const char* suffix)
+{
+    CString result;
+    GetShortPathNameA(RBX::FileSystem::getUserAppDataDirectory(true, "Test").c_str(), result.GetBuffer(MAX_PATH), MAX_PATH);
+    result.ReleaseBuffer();
+    result += suffix;
+    result += ".rbxl";
+    if (doc->workspace->SaveToFile(ATL::CComBSTR(result)) != S_OK)
+        throw std::runtime_error("Failed to copy document");
+    return result;
+}
+void AFXAPI AfxGetModuleShortFileName(HINSTANCE, CString&);
+
+static __declspec(noinline) void launch(const char* first, const char* second)
+{
+    CString folder;
+    if (SHGetFolderPathA(NULL, CSIDL_COMMON_DOCUMENTS, NULL, 0, folder.GetBuffer(MAX_PATH)) != S_OK)
+        throw std::runtime_error("Unable to get common document folder");
+    folder.ReleaseBuffer();
+    CString executable;
+    CWinApp* app = afxCurrentWinApp;
+    AfxGetModuleShortFileName(app->m_hInstance, executable);
+    CString args;
+    if (first) args += first;
+    if (second) args += second;
+    CWinThread* thread = AfxGetThread();
+    CWnd* main = thread ? thread->GetMainWnd() : NULL;
+    if ((UINT_PTR)ShellExecuteA(main->m_hWnd, "open", executable, args, folder, SW_SHOW) <= 32)
+        throw std::runtime_error("ShellExecute failed");
+}
+extern CRobloxDoc* currentDocument;
+void setCurrentDocument(bool, CRobloxDoc*);
+namespace RBX { namespace Network {
+class Client { public: static bool clientIsPresent(const Instance*, bool); };
+class Server { public: static bool serverIsPresent(const Instance*, bool); };
+} }
+inline bool canSaveDocument(RBX::DataModel* model) {
+    if (RBX::Network::Client::clientIsPresent(model, true) && !RBX::Network::Server::serverIsPresent(model, true)) return false;
+    return true;
+}
+
+CRobloxDoc::CRobloxDoc() : standardVerbs(0), workspace(0) {}
+
+CRobloxDoc::~CRobloxDoc() { delete standardVerbs; }
+
+boost::shared_ptr<RBX::DataModel> CRobloxDoc::getDataModel() {
+    if (workspace) return workspace->getDataModel();
+    return boost::shared_ptr<RBX::DataModel>();
+}
+
+inline RBX::VerbContainer* workspaceVerbs(RBX::Workspace* root) {
+    return root ? reinterpret_cast<RBX::VerbContainer*>(reinterpret_cast<char*>(root) + 0x2ec) : 0;
+}
+RBX::VerbContainer* CRobloxDoc::getVerbContainer() {
+    return workspaceVerbs(getDataModel()->getWorkspace());
+}
+
+void CRobloxDoc::OnUpdateAlwaysEnable(CCmdUI* ui) { ui->Enable(TRUE); }
+
+inline RBX::RunService* documentRunService(const boost::shared_ptr<RBX::DataModel>& model) {
+    return model ? model->create<RBX::RunService>() : 0;
+}
+void CRobloxDoc::handle_453670() {
+    boost::shared_ptr<RBX::DataModel> model = workspace->getDataModel();
+    RBX::DataModel::Lock lock(model);
+    model->create<RBX::ChangeHistoryService>()->unplay();
+}
+
+void CRobloxDoc::handle_4538b0() {
+    boost::shared_ptr<RBX::DataModel> model = workspace->getDataModel();
+    RBX::DataModel::Lock lock(model);
+    model->create<RBX::ChangeHistoryService>()->play();
+}
+
+// Original undo/redo command captions and availability.
+void CRobloxDoc::handle_453750(CCmdUI* ui) {
+    boost::shared_ptr<RBX::DataModel> model = workspace->getDataModel();
+    RBX::DataModel::Lock lock(model);
+    RBX::ChangeHistoryService* history = model->create<RBX::ChangeHistoryService>();
+    std::string name;
+    ui->Enable(history->queryUnplay(name, 0));
+    CString caption;
+    caption.Format(0x82, name.c_str());
+    ui->SetText(caption);
+}
+void CRobloxDoc::handle_453990(CCmdUI* ui) {
+    boost::shared_ptr<RBX::DataModel> model = workspace->getDataModel();
+    RBX::DataModel::Lock lock(model);
+    RBX::ChangeHistoryService* history = model->create<RBX::ChangeHistoryService>();
+    std::string name;
+    ui->Enable(history->queryPlay(name, 0));
+    CString caption;
+    caption.Format(0x83, name.c_str());
+    ui->SetText(caption);
+}
+
+void CRobloxDoc::handle_453af0(CCmdUI* ui) {
+    RBX::DataModel::Lock lock(workspace->getDataModel());
+    RBX::Selection* selected = RBX::ServiceProvider::create<RBX::Selection>(workspace->getDataModel().get());
+    ui->Enable(selected->selection->size() > 0);
+}
+
+void CRobloxDoc::handle_454040(CCmdUI* ui) {
+    RBX::DataModel::Lock lock(workspace->getDataModel());
+    ui->Enable(getDataModel()->create<RBX::RunService>()->getRunState() == RBX::RS_RUNNING);
+}
+
+void CRobloxDoc::handle_454170(CCmdUI* ui) {
+    RBX::DataModel::Lock lock(workspace->getDataModel());
+    RBX::RunState state = getDataModel()->create<RBX::RunService>()->getRunState();
+    bool player = RBX::Network::Players::findLocalPlayer(getDataModel().get()) != 0;
+    ui->Enable(state && !player);
+}
+
+void CRobloxDoc::handle_454300(CCmdUI* ui) {
+    RBX::DataModel::Lock lock(workspace->getDataModel());
+    RBX::RunService* state = getDataModel()->create<RBX::RunService>();
+    bool client = RBX::Network::Client::clientIsPresent(getDataModel().get(), true);
+    ui->Enable(!client && state->getRunState() != RBX::RS_RUNNING);
+}
+
+// Original status bar game-time and frame-rate updates.
+void CRobloxDoc::handle_450a70(CCmdUI* ui) {
+    if (getDataModel()) {
+        char text[32];
+        {
+            RBX::DataModel::Lock lock(workspace->getDataModel());
+            sprintf(text, "t %.4g", getDataModel()->getGameTime());
+        }
+        ui->SetText(text);
+    }
+}
+void CRobloxDoc::handle_450c00(CCmdUI* ui) {
+    if (getDataModel()) {
+        char text[32];
+        {
+            RBX::DataModel::Lock lock(workspace->getDataModel());
+            sprintf(text, "%.3gfps", getDataModel()->getFrameRate());
+            ui->SetText(text);
+        }
+    }
+}
+
+inline bool RBX::ScriptContext::hasState() const { return globalState != 0; }
+void CRobloxDoc::handle_454490(CCmdUI* ui) {
+    RBX::DataModel::Lock lock(workspace->getDataModel());
+    RBX::ScriptContext* context = RBX::ServiceProvider::create<RBX::ScriptContext>(getDataModel().get());
+    ui->Enable(context && context->hasState());
+}
+
+void CRobloxDoc::handle_4547b0(CCmdUI* ui) {
+    RBX::DataModel::Lock lock(workspace->getDataModel());
+    RBX::ScriptContext* context = RBX::ServiceProvider::create<RBX::ScriptContext>(getDataModel().get());
+    if (context && context->allocator) {
+        char text[32];
+        sprintf(text, "%d threads", context->getThreadCount());
+        ui->SetText(text);
+        ui->Enable(TRUE);
+    } else {
+        ui->SetText("");
+        ui->Enable(FALSE);
+    }
+}
+
+void CRobloxDoc::handle_450d90(CCmdUI* ui) {
+    if (getDataModel()) {
+        RBX::DataModel::Lock lock(workspace->getDataModel());
+        double value = getDataModel()->getDutyCycle() * 100.0;
+        char text[32];
+        sprintf(text, "%.3g%%", value);
+        ui->SetText(text);
+    }
+}
+
+void CRobloxDoc::handle_454920(CCmdUI* ui) {
+    RBX::DataModel::Lock lock(workspace->getDataModel());
+    RBX::ScriptContext* context = RBX::ServiceProvider::create<RBX::ScriptContext>(getDataModel().get());
+    if (context && context->allocator) {
+        size_t bytes, blocks;
+        context->allocator->getHeapStats(bytes, blocks);
+        std::string text = RBX::Log::formatMem(bytes);
+        ui->SetText(text.c_str());
+        ui->Enable(TRUE);
+    } else {
+        ui->SetText("");
+        ui->Enable(FALSE);
+    }
+}
+
+void CRobloxDoc::handle_4545d0() {
+    RBX::DataModel::Lock lock(workspace->getDataModel());
+    RBX::ScriptContext* context = RBX::ServiceProvider::create<RBX::ScriptContext>(getDataModel().get());
+    if (context && context->allocator) {
+        context->gc();
+        size_t bytes, blocks;
+        context->allocator->getHeapStats(bytes, blocks);
+        std::string heap = RBX::Log::formatMem(bytes);
+        unsigned int threads = context->getThreadCount();
+        RBX::StandardOut::singleton()->print(RBX::MESSAGE_INFO,
+            "Script heap %s (%d blocks), %d threads", heap.c_str(), blocks, threads);
+    }
+}
+
+void CRobloxDoc::handle_454f30(CCmdUI* ui) {
+    RBX::DataModel::Lock lock(workspace->getDataModel());
+    ui->Enable(getDataModel()->create<RBX::Network::Players>()->canReportAbuse() != 0);
+}
+
+void CRobloxDoc::handle_44f7c0() {
+    CString filter;
+    filter.LoadString(184);
+    CFileDialog dialog(FALSE, "rbxm", NULL, 6, filter, NULL, 0, TRUE);
+    if (dialog.DoModal() == IDOK) {
+        ATL::CComBSTR filename((LPCSTR)dialog.GetPathName());
+        workspace->SaveSelectionToFile(filename);
+    }
+}
+
+void CRobloxDoc::handle_44fc50() {
+    CPublishAsPlaceDialog dialog(workspace, 0);
+    dialog.DoModal();
+}
+void CRobloxDoc::handle_44fcc0() {
+    CSaveModelToRobloxDialog dialog(workspace, 0);
+    dialog.DoModal();
+}
+
+void CRobloxDoc::handle_44fd30() {
+    CRobloxDHtmlDialog dialog(0x7b, applicationBaseUrl() + "/AbuseReport/InGameChat.aspx", 0);
+    dialog.SetExternalDispatch(workspace);
+    dialog.DoModal();
+}
+
+void CRobloxDoc::handle_4500d0()
+{
+    try { launch(copyDocument(this, "Visit"), (" -script \"loadfile('" + applicationBaseUrl() + "/game/visit.ashx')()\"")); }
+    catch (std::exception& e) { AfxMessageBox(e.what(), 0, 0); }
+}
+
+void CRobloxDoc::handle_4501c0()
+{
+    try { launch(copyDocument(this, "Server"), (" -script \"loadfile('" + applicationBaseUrl() + "/game/gameserver.ashx')(0, 53640)\"")); }
+    catch (std::exception& e) { AfxMessageBox(e.what(), 0, 0); }
+}
+
+void CRobloxDoc::handle_4502b0()
+{
+    try { launch(NULL, (" -script \"loadfile('" + applicationBaseUrl() + "/game/join.ashx?UserID=0&serverPort=53640')()\"")); }
+    catch (std::exception& e) { AfxMessageBox(e.what(), 0, 0); }
+}
+
+void CRobloxDoc::handle_455580() {
+    RBX::DataModel::Lock lock(workspace->getDataModel());
+    if (getDataModel()->create<RBX::RunService>()->getRunState() != RBX::RS_NORMAL) {
+        documentRunService(getDataModel())->setRunState(RBX::RS_NORMAL);
+        getDataModel()->clearContents();
+        SerializerV2::load(savedState.get(), getDataModel().get());
+        getDataModel()->getWorkspace()->joinAllHack();
+        savedState.reset();
+    }
+}
+
+void CRobloxDoc::handle_450f30() {
+    CString filter;
+    filter.LoadString(184);
+    CFileDialog dialog(TRUE, "rbxm", NULL, 6, filter, NULL, 0, TRUE);
+    if (dialog.DoModal() == IDOK) {
+        std::ifstream input(dialog.GetPathName(), std::ios::in | std::ios::binary);
+        RBX::DataModel::Lock lock(workspace->getDataModel());
+        workspace->insert(input, true);
+    }
+}
+
+void CRobloxDoc::handle_455460() {
+    RBX::DataModel::Lock lock(workspace->getDataModel());
+    documentRunService(getDataModel())->setRunState(RBX::RS_PAUSED);
+}
+
+void CRobloxDoc::handle_455820() {
+    RBX::DataModel::Lock lock(workspace->getDataModel());
+    if (getDataModel()->create<RBX::RunService>()->getRunState() == RBX::RS_NORMAL) {
+        savedState.reset(SerializerV2::newRootElement());
+        getDataModel()->writeChildren(savedState.get());
+    }
+    documentRunService(getDataModel())->setRunState(RBX::RS_RUNNING);
+}
+
+BOOL CRobloxDoc::DoSave(LPCTSTR path, BOOL replace) {
+    if (!canSaveDocument(workspace->getDataModel().get())) return FALSE;
+    return CDocument::DoSave(path, replace);
+}
+
+BOOL CRobloxDoc::OnSaveDocument(LPCTSTR path) {
+    if (!canSaveDocument(workspace->getDataModel().get())) return FALSE;
+    if (workspace->SaveToFile(ATL::CComBSTR(path)) != 0) return FALSE;
+    SetModifiedFlag(FALSE);
+    return TRUE;
+}
+
+BOOL CRobloxDoc::SaveModified()
+{
+    if (!workspace || !workspace->getDataModel()) return TRUE;
+    if (!IsModified()) return TRUE;
+    RBX::DataModel::Lock request(getDataModel());
+    bool wasRunning = RBX::ServiceProvider::find<RBX::RunService>(getDataModel().get())->getRunState() == RBX::RS_RUNNING;
+    RBX::ServiceProvider::find<RBX::RunService>(getDataModel().get())->setRunState(RBX::RS_PAUSED);
+    RBX::Visit* visit = RBX::ServiceProvider::find<RBX::Visit>(getDataModel().get());
+    if (!visit || visit->getUploadUrl() == "NoVisit") {
+        SetForegroundWindow(AfxGetMainWnd()->m_hWnd);
+        return CDocument::SaveModified();
+    }
+    if (visit->getUploadUrl().size() == 0) return TRUE;
+    FlashWindow(AfxGetMainWnd()->m_hWnd, FALSE);
+    CPublishAsPlaceDialog dlg(workspace, 0);
+    int result = dlg.DoModal() == IDOK;
+    if (!result && wasRunning)
+        RBX::ServiceProvider::find<RBX::RunService>(workspace->getDataModel().get())->setRunState(RBX::RS_RUNNING);
+    return result;
+}
+
+BOOL CRobloxDoc::OnOpenDocument(LPCTSTR path) {
+    {
+        char folder[MAX_PATH];
+        if (SHGetFolderPathA(0, CSIDL_INTERNET_CACHE, 0, 0, folder) == S_OK) {
+            CString relative;
+            char* buffer = relative.GetBuffer(MAX_PATH);
+            BOOL result = PathRelativePathToA(buffer, folder, FILE_ATTRIBUTE_DIRECTORY, path, 0);
+            relative.ReleaseBuffer();
+            if (result) {
+                bool inCache = relative.Left(2).Compare(".\\") == 0;
+                if (inCache) return FALSE;
+            }
+        }
+    }
+    DeleteContents();
+    initializeCommands();
+    SetModifiedFlag(TRUE);
+    try {
+        std::ifstream input(path, std::ios::in | std::ios::binary);
+        workspace->load(input);
+        SetModifiedFlag(FALSE);
+        RBX::DataModel::Lock lock(workspace->getDataModel());
+        RBX::ChangeHistoryService* history = workspace->getDataModel()->create<RBX::ChangeHistoryService>();
+        history->setEnabled(true);
+        return TRUE;
+    } catch (const std::exception& error) {
+        reportDocumentException(error);
+        ReportSaveLoadException(path, 0, FALSE, 0xf101);
+        return FALSE;
+    }
+}
+
+void CRobloxDoc::SetTitle(LPCTSTR title) {
+    CDocument::SetTitle(title);
+    if (workspace) {
+        std::string name(title);
+        workspace->getDataModel()->setName(name);
+    }
+}
+
+BOOL CRobloxDoc::IsModified() {
+    if (getDataModel()) {
+        RBX::DataModel::Lock lock(getDataModel());
+        return getDataModel()->isDirty();
+    }
+    return FALSE;
+}
+
+void CRobloxDoc::SetModifiedFlag(BOOL modified) {
+    m_bModified = modified;
+    if (workspace) workspace->getDataModel()->setDirty(modified == TRUE);
+}
+
+void CRobloxDoc::OnCloseDocument() { CDocument::OnCloseDocument(); }
+
+void CRobloxDoc::DeleteContents() {
+    {
+        RBX::DataModel::Lock lock(getDataModel());
+        std::vector<RBX::Verb*>::iterator it = ownedVerbs.begin();
+        std::vector<RBX::Verb*>::iterator last = ownedVerbs.end();
+        for (; it != last; ++it)
+            delete *it;
+        ownedVerbs.erase(ownedVerbs.begin(), ownedVerbs.end());
+        RBX::StandardVerbs* old = standardVerbs;
+        standardVerbs = 0;
+        delete old;
+    }
+    if (workspace) {
+        workspace->cleanup();
+        static_cast<IWorkspace*>(workspace)->Release();
+        workspace = 0;
+    }
+    if (currentDocument == this) setCurrentDocument(1, this);
+    CDocument::DeleteContents();
+}
+
+BOOL CRobloxDoc::OnNewDocument() {
+    if (!CDocument::OnNewDocument()) return FALSE;
+    try {
+        initializeCommands();
+    } catch (std::exception& error) {
+        reportDocumentException(error);
+        AfxMessageBox("An error occured while creating the document", MB_ICONEXCLAMATION, 0);
+        return FALSE;
+    }
+    SetModifiedFlag(FALSE);
+    return TRUE;
+}
+
+inline const RBX::Name& RBX::Verb::getName() const { return name; }
+
+void CRobloxDoc::bindExisting(UINT id, RBX::Verb* verb) {
+    if (verb) {
+        const RBX::Name* name = &verb->getName();
+        commandNames[static_cast<DWORD>(id)] = name;
+    } else {
+        const RBX::Name* name = &RBX::Name::getNullName();
+        commandNames[static_cast<DWORD>(id)] = name;
+    }
+}
+
+void CRobloxDoc::bindOwned(UINT id, RBX::Verb* verb) {
+    if (verb) {
+        ownedVerbs.push_back(verb);
+        commandNames[static_cast<DWORD>(id)] = &verb->getName();
+    } else {
+        const RBX::Name* name = &RBX::Name::getNullName();
+        commandNames[static_cast<DWORD>(id)] = name;
+    }
+}
+
+template<>
+BOOL VerbBinder<CRobloxDoc, CDocument>::OnCmdMsg(UINT id, int code, void* extra, AFX_CMDHANDLERINFO* info) {
+    if (code == 0 || code == -1) {
+        std::map<UINT, const RBX::Name*>::iterator it = commandNames.find(id);
+        if (it != commandNames.end() && it->second) {
+            CRobloxDoc* doc = static_cast<CRobloxDoc*>(this);
+            boost::shared_ptr<RBX::DataModel> model = doc->getDataModel();
+            RBX::DataModel::Lock lock(model);
+            const RBX::Name* name = it->second;
+            RBX::VerbContainer* verbs = doc->getVerbContainer();
+            RBX::Verb* verb = verbs ? verbs->getVerb(*name) : 0;
+            if (verb) {
+                if (code == 0) {
+                    try { verb->doIt(model ? static_cast<RBX::IDataState*>(model.get()) : 0); }
+                    catch (std::exception& error) { AfxMessageBox(error.what(), 0, 0); }
+                } else {
+                    CCmdUI* ui = static_cast<CCmdUI*>(extra);
+                    ui->Enable(verb->isEnabled() ? TRUE : FALSE);
+                    ui->SetCheck(verb->isChecked() ? 1 : 0);
+                }
+            }
+            return TRUE;
+        }
+    }
+    return CDocument::OnCmdMsg(id, code, extra, info);
+}
+
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
+template class ATL::_ATL_SAFE_ALLOCA_IMPL::CAtlSafeAllocBufferManager<ATL::CCRTAllocator>;
+template class RBX::Parent<XmlAttribute>;
+template class RBX::Parent<XmlElement>;
+template class RBX::Sibling<XmlAttribute>;
+template class RBX::Sibling<XmlElement>;
+template class boost::scoped_ptr<LuaAllocator>;
+template class boost::shared_ptr<RBX::DataModel const >;
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Verb *> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<unsigned int const ,RBX::Name const *> > >;
+template class std::_Tmap_traits<unsigned int,RBX::Name const *,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,RBX::Name const *> >,0>;
+template class std::_Tree<std::_Tmap_traits<unsigned int,RBX::Name const *,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,RBX::Name const *> >,0> >;
+template class std::_Vector_const_iterator<RBX::Verb *,std::allocator<RBX::Verb *> >;
+template class std::_Vector_iterator<RBX::Verb *,std::allocator<RBX::Verb *> >;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<unsigned int,RBX::Name const *,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,RBX::Name const *> >,0> >::_Node *>;
+template class std::allocator<std::pair<unsigned int const ,RBX::Name const *> >;
+template class std::auto_ptr<XmlElement>;
+template class std::vector<RBX::Verb *,std::allocator<RBX::Verb *> >;

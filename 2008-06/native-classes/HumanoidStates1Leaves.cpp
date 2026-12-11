@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS
 // Inactive native Balancing constructor and Running/Landed/Climbing (Named<RunningBase>) methods (2008-06).
 // Not in any build list.
 // Separate unit: the leaves' deleting destructor 00643580 calls ~RunningBase 006663f0 out of line,

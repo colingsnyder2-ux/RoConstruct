@@ -1,0 +1,14 @@
+{
+ "base": "69b4c8c33348ad54d64e1dccfbb0323cdc00ccc0",
+ "updated": [
+  "rebuild/2008-06/layout/client/app/v8tree/Running.cpp",
+  "rebuild/2008-06/layout/client/app/v8tree/Server.cpp",
+  "rebuild/2008-06/layout/client/app/v8world/CleanStage.cpp"
+ ],
+ "results": {
+  "rebuild/2008-06/layout/client/app/v8tree/Running.cpp": "clean-identical + tidy:written",
+  "rebuild/2008-06/layout/client/app/v8tree/Server.cpp": "clean-identical + tidy:written",
+  "rebuild/2008-06/layout/client/app/v8world/CleanStage.cpp": "clean-identical + tidy:written"
+ },
+ "needs_chain": {}
+}

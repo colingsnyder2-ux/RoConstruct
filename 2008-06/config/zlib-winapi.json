@@ -1,16 +1,26 @@
 {
  "name": "zlib-winapi",
- "description": "The 2008-06 exe's second zlib 1.2.3 copy (0x7a3e90-0x7a99b0): ZLIB_WINAPI (__stdcall), built with VS2005 50727 (recipe zlib-1.2.3-winapi). G3D links against this copy. The rebuild makes deflate_copyright static (overlay) so both copies can link into one program; mining recipes are unchanged.",
+ "description": "The 2008-06 exe's second zlib 1.2.3 copy (0x7a3e90-0x7a99b0): ZLIB_WINAPI (__stdcall), built with VS2005 50727 (lib agent 12-06 recheck: copy B exact on 50727; 21022 rows were a bodydiff mispairing with copy A) (recipe zlib-1.2.3-winapi). G3D links against this copy. The rebuild makes deflate_copyright static (overlay) so both copies can link into one program; mining recipes are unchanged.",
  "layers": [
+  {
+   "name": "upstream-21022",
+   "mode": "recipe",
+   "recipe": "zlib-1.2.3-winapi",
+   "files": "trees.c inffast.c inftrees.c",
+   "cl": 21022,
+   "flags": "/O2 /Ob1 /GS /MD",
+   "direct": true,
+   "note": "12-06 bodydiff with duplicate-static pairing fixed: these 3 files of copy B differ under 50727 (16+1+1 rows) and match under cl 21022 /O2 /Ob1 /GS; deflate/inflate/adler32 are the reverse"
+  },
   {
    "name": "upstream",
    "mode": "recipe",
    "recipe": "zlib-1.2.3-winapi",
    "files": "recipe",
    "cl": 50727,
-   "cl_variant": "rtm",
    "flags": "/O2 /GS- /MD",
-   "direct": true
+   "direct": true,
+   "cl_variant": "rtm"
   }
  ],
  "test": "zlib_roundtrip",

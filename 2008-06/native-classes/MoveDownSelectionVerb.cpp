@@ -22,18 +22,18 @@ static __declspec(noinline) void checkRunPermissions(Instance* instance) {
     }
 }
 
-void MoveDownSelectionVerb::doIt(IDataState* state) {
-    checkRunPermissions(dataModel);
-    FilteredSelection<PVInstance>* selected = ServiceProvider::create<FilteredSelection<PVInstance> >(static_cast<const ServiceProvider*>(dataModel));
-    if (selected->size() > 0) {
-        MegaDragger dragger(NULL, selected->items(), workspace.get());
-        dragger.startDragging();
-        G3D::Vector3 moved = dragger.safeMoveNoDrop(G3D::Vector3(0.0f, -1.2f, 0.0f));
-        dragger.finishDragging();
-        ServiceProvider::create<Soundscape::SoundService>(static_cast<const ServiceProvider*>(dataModel))->playSound(moved.y != 0 ? CLICK_SOUND : BOING_SOUND);
-        workspace->raiseDrawChanged();
-        recordCameraHistory(getName().c_str(), workspace.get());
-        state->setDirty(true);
-    }
-}
+// dedup: RBX::MoveDownSelectionVerb::doIt defined in Fn_00581750.obj
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

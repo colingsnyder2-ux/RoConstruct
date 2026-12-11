@@ -42,3 +42,6 @@ void InsertObject::doIt(IDataState*) {
         recordCameraHistory(getName().c_str(), dataModel);
     }
 }
+
+// INFERRED: vtable slot 2 0041f9a0 = call target(); neg; sbb; neg (bool(target()))
+bool InsertObject::isEnabled() const { return target() != NULL; }

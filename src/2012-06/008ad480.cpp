@@ -1,13 +1,5 @@
-// from server: 65% by atomic.potato
-struct RBXFlag
-{
-    int GetFlag(void *);
-};
-
-int RBXFlag::GetFlag(void *value)
-{
-    unsigned char *p = (unsigned char *)value;
-    if (p[0x8c] == 0)
-        return 0;
-    return *(int *)(p + 0x88) != *(int *)((char *)this + 0x280);
-}
+// from server: 78% by Xemicl
+// roc-cl: 21022
+// roc-flags: /O2 /GS- /EHsc /MD
+struct X { char p[0x88]; int v; bool b; }; struct C { char p[0x280]; int v; bool f(const X& x) const; };
+bool C::f(const X& x) const { if (x.b) return false; return v != x.v; }

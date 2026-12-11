@@ -1,14 +1,19 @@
-// from server: 83% by atomic.potato
-struct ClientReplicator
+// from server: 100% by Xemicl
+// roc-lang: cpp
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+struct Replicator
 {
+    void g(int, int, int);
+};
+struct ClientReplicator : Replicator
+{
+    void h(int, int, int);
     void f(int, int, int);
 };
 
-extern "C" void __stdcall sub_005a1e30(ClientReplicator *, int, int, int);
-extern "C" void __stdcall sub_00577950(ClientReplicator *, int, int, int);
-
 void ClientReplicator::f(int a, int b, int c)
 {
-    sub_005a1e30(this, c, a, b);
-    sub_00577950(this, c, a, b);
+    h(a, b, c);
+    Replicator::g(a, b, c);
 }

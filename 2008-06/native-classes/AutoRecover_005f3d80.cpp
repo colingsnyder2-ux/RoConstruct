@@ -24,9 +24,9 @@ struct NullStreamBuf
     virtual void close_impl(int which); // vtable + 0x3c
 
     char pad[0x44 - sizeof(void*)];
-    volatile char flag;     // +0x44
+    char flag;              // +0x44
     char pad2[0x58 - 0x45];
-    int field58;            // +0x58
+    int volatile field58;   // +0x58 INFERRED: volatile keeps the store after the flag test (codegen analog, as in 005f24c0)
 };
 
 extern "C" void __fastcall fn_005f3d80(NullStreamBuf* self, int unusedEdx)

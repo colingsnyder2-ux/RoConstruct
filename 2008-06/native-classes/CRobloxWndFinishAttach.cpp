@@ -32,6 +32,6 @@ void CRobloxWnd::finishAttach()
 		provider = NULL;
 	RBX::guiContentProvider = provider;
 	// INFERRED: +0xb4 (CRobloxView.h slot_b4) is the Adorn* that 005756e0 DataModel::buildGui takes.
-	dataModelPtr->buildGui(static_cast<RBX::Adorn*>(slot_b4));
+	dataModelPtr->buildGui(slot_b4.get());
 	RBX::guiContentProvider = NULL;
 }

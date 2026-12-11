@@ -31,6 +31,12 @@ void* RBXImage::GetPixelAddress(int x, int y) throw()
     return (void*)(((m_nBPP * x) / 8) + (m_nPitch * y) + (int)m_pBits);
 }
 
+// 00442cd0: identical-code-folded in the original with an unrelated one-instruction getter (registry label List::Size is that fold)
+RBXImage::operator HBITMAP() const throw()
+{
+    return m_hBitmap;
+}
+
 int RBXImage::GetWidth() const throw()
 {
     return m_nWidth;

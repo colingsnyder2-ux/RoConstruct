@@ -1,14 +1,17 @@
-// from server: 81% by atomic.potato
-struct S {
-    int (__thiscall *callable)(S*, float, float);
-    int value10;
-    int value14;
-    int value18;
-
-    int run(float a, float b);
+// from server: 100% by Xemicl
+// roc-lang: cpp
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+struct A { int a; };
+struct B { int b; };
+struct T : A, B { void m(float, float); };
+struct slot {
+    virtual void call(float a, float b);
+    int pad[2];
+    void (T::*f)(float, float);
+    T* obj;
 };
-
-int S::run(float a, float b)
+void slot::call(float a, float b)
 {
-    return callable(this, a, b);
+    (obj->*f)(a, b);
 }

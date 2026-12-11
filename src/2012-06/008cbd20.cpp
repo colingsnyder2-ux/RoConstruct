@@ -1,24 +1,5 @@
-// from server: 65% by atomic.potato
-struct S
-{
-    void f(int);
-};
-
-void __thiscall S::f(int)
-{
-    struct Node
-    {
-        Node* next;
-        int value;
-        void (__thiscall *action)(Node*);
-    };
-
-    Node* head = *(Node**)((char*)this + 0x10);
-    Node* node = head->next;
-
-    while (node != head)
-    {
-        node->action(node);
-        node = node->next;
-    }
-}
+// from server: 100% by Xemicl
+// roc-cl: 21022
+// roc-flags: /O2 /GS- /EHsc /MD
+struct E { void upd(); }; struct N { N* next; N* prev; E* e; }; struct C { char p[0x10]; N* head; void f(int a); };
+void C::f(int a) { for (N* n = head->next; n != head; n = n->next) n->e->upd(); }

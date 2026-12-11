@@ -1,224 +1,401 @@
-// =============================================================================
-// DHTMLWindow.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (organized layout, one file per original source path)
-//   Path    : rebuild/2008-06/layout/client/win/DHTMLWindow.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. Where this file
-// is a compiled unit, its object is checked identical to the live recovery source
-// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+#include <stddef.h>
 #include "AppLeaves2008/DHTMLWindow2008.h"
-#include "LuaHtmlBinder2008/LuaHtmlBinder2008.h"   // CLuaHtmlView (CHtmlView base, CLuaFunction pointer +0xfc)
-#include <boost/bind.hpp>
-#include <stdexcept>
-#include <G3D/format.h>
 
-char sDHTMLWindow[] = "HtmlWindow";   // 0092c204
+// Layout probes (mov eax, imm32; ret) read by tests/record_native_app_leaves2008_dhtml.py.
 
-bool DHTMLWindow::showAllowed;        // 0096cc49
-Marshaller* htmlMarshaller;           // 0096cc4c (stored by initializeHtmlMarshaller 0041bc40)
-
-bool DHTMLWindowService::askAddChild(const RBX::Instance* instance) const
+// DHTMLWindow: members right after Instance (sizeof 0x130). Every worker (00417a10..004185c0) locks the
+// recursive_mutex at this + 0x130 and reads the CLuaHtmlView* at this + 0x13c.
+struct DHTMLWindowLayout
 {
-	return dynamic_cast<const DHTMLWindow*>(instance) != 0;
+    static int instanceSize() { return sizeof(RBX::Instance); }
+    static int viewLock() { return offsetof(DHTMLWindow, viewLock); }
+    static int view() { return offsetof(DHTMLWindow, view); }
+    static int lockSize() { return sizeof(boost::recursive_mutex); }
+};
+int nativeDHTMLWindowInstanceSize() { return DHTMLWindowLayout::instanceSize(); }
+int nativeDHTMLWindowViewLockOffset() { return DHTMLWindowLayout::viewLock(); }
+int nativeDHTMLWindowViewOffset() { return DHTMLWindowLayout::view(); }
+int nativeDHTMLWindowLockSize() { return DHTMLWindowLayout::lockSize(); }
+// Member pointers to DHTMLWindow are 8 bytes (function + this adjustment): every BoundFuncDesc initializer pushes
+// the function address and a 0 adjustment, and execute 0041c450 calls [desc + 0x38] with this + [desc + 0x3c].
+int nativeDHTMLWindowMemberPointerSize() { return sizeof(&DHTMLWindow::show); }
+
+// Inactive native 2008-06 DHTMLWindowService and the Marshaller registry
+// (native-headers/AppLeaves2008/DHTMLWindowService2008.h). The DHTMLWindow descriptors and methods of the same
+// original unit (Navigate / SetBody / SetCallback / Resize / Show / Close / Bind / Unbind, DocumentComplete) are not
+// recovered: they need the DHTMLWindow class of the unit around 00416e60.
+#include "AppLeaves2008/DHTMLWindowService2008.h"
+
+char sDHTMLWindowService[] = "HtmlService";   // 0092c1f8
+
+namespace RBX
+{
+	// Template members the shared headers only declare (same definitions as Hopper.cpp).
+	template<class C, class D, const char* N>
+	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
+
+	template<class C, class D, const char* N>
+	const Name& FactoryProduct<C, D, N>::className() { return Name::declare<N>(); }
+
+	template<class C, class D, const char* N>
+	const Name& FactoryProduct<C, D, N>::getClassName() const { return className(); }
+
+	template<class C, class D, const char* N>
+	DescribedCreatable<C, D, N>::DescribedCreatable()
+		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
 }
 
-void DHTMLWindow::close()
+static std::map<DWORD, Marshaller*> marshallers;   // 0096cec4 (initializer 007eef40, atexit 007fa640)
+static boost::recursive_mutex marshallersLock;     // 0096cee4 (initializer 007eef70, atexit 007fa610)
+
+// 0041b6f0 (locks 0096cee4, GetCurrentThreadId, marshallers.find 00451600 on 0096cec4)
+Marshaller* acquireMarshaller()
 {
-	setParent(NULL);
+	boost::recursive_mutex::scoped_lock lock(marshallersLock);
+	DWORD threadId = ::GetCurrentThreadId();
+	std::map<DWORD, Marshaller*>::iterator iter = marshallers.find(threadId);
+	if (iter != marshallers.end())
+	{
+		iter->second->useCount++;
+		return iter->second;
+	}
+	Marshaller* marshaller = new Marshaller(threadId);
+	marshallers[threadId] = marshaller;
+	marshaller->useCount++;
+	return marshaller;
 }
 
-void DHTMLWindow::show()
+void initializeHtmlMarshaller()
 {
-	if (showAllowed)
-		htmlMarshaller->post(boost::bind(&DHTMLWindow::doShow, RBX::shared_from(this)));
+	htmlMarshaller = acquireMarshaller();
 }
 
-void DHTMLWindow::resize(int x, int y)
+DHTMLWindowService::DHTMLWindowService()
 {
-	htmlMarshaller->post(boost::bind(&DHTMLWindow::doResize, RBX::shared_from(this), x, y));
+	setName("WindowService");
 }
 
-void DHTMLWindow::setCallback(RBX::Lua::FunctionRef function)
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<unsigned long const ,Marshaller *> > >;
+template class std::_Tmap_traits<unsigned long,Marshaller *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const ,Marshaller *> >,0>;
+template class std::_Tree<std::_Tmap_traits<unsigned long,Marshaller *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const ,Marshaller *> >,0> >;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<unsigned long,Marshaller *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const ,Marshaller *> >,0> >::_Node *>;
+template class std::allocator<std::pair<unsigned long const ,Marshaller *> >;
+template class std::deque<boost::function0<void,std::allocator<boost::function_base> >,std::allocator<boost::function0<void,std::allocator<boost::function_base> > > >;
+
+// Inactive native 2008-06 Marshaller (native-headers/AppLeaves2008/Marshaller2008.h).
+#include "AppLeaves2008/Marshaller2008.h"
+#include "util/standardout.h"
+
+Marshaller::Marshaller(DWORD threadId) : useCount(0)
 {
-	htmlMarshaller->post(boost::bind(&DHTMLWindow::doSetCallback, RBX::shared_from(this), function));
+    this->threadId = threadId;
+    Create(NULL, NULL, NULL, WS_POPUP);
 }
 
-void DHTMLWindow::navigate(std::string url)
+Marshaller::~Marshaller()
 {
-	htmlMarshaller->post(boost::bind(&DHTMLWindow::doNavigate, RBX::shared_from(this), url));
 }
 
-void DHTMLWindow::setBody(std::string html)
+LRESULT Marshaller::onExecute(UINT, WPARAM, LPARAM, BOOL&)
 {
-	htmlMarshaller->post(boost::bind(&DHTMLWindow::doSetBody, RBX::shared_from(this), html));
+    try
+    {
+        boost::function0<void> function;
+        {
+            boost::mutex::scoped_lock lock(mutex);
+            function = queue.front();
+            queue.pop_front();
+        }
+        function();
+    }
+    catch (std::exception& e)
+    {
+        RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, e);
+    }
+    return 0;
 }
 
-void DHTMLWindow::bind(boost::shared_ptr<RBX::Instance> object, std::string property, std::string htmlElementId)
+void Marshaller::post(boost::function0<void> function)
 {
-	if (!object)
-		throw std::runtime_error("The object to bind to must not be nil");
-	RBX::Reflection::PropertyIterator iter = object->findProperty(RBX::Name::lookup(property));
-	if (iter == object->properties_end())
-		throw std::runtime_error(G3D::format("Instance does not have property %s", property));
-	const RBX::Reflection::PropertyDescriptor& descriptor = (*iter).getDescriptor();
-	htmlMarshaller->post(boost::bind(&DHTMLWindow::doBind, RBX::shared_from(this), object, boost::cref(descriptor),
-                                     htmlElementId));
+    {
+        boost::mutex::scoped_lock lock(mutex);
+        queue.push_back(function);
+    }
+    ::PostMessage(m_hWnd, 0x465, 0, 0);
 }
+
+void Marshaller::OnFinalMessage(HWND)
+{
+    delete this;
+}
+
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
+template class std::_Container_base_aux_alloc_real<std::allocator<boost::function0<void,std::allocator<boost::function_base> > > >;
+template class std::_Deque_const_iterator<boost::function0<void,std::allocator<boost::function_base> >,std::allocator<boost::function0<void,std::allocator<boost::function_base> > >,1>;
+template class std::_Deque_iterator<boost::function0<void,std::allocator<boost::function_base> >,std::allocator<boost::function0<void,std::allocator<boost::function_base> > >,1>;
+
+// Inactive native 2008-06 recovery: the ATL template instances of the CContent COM unit inside the application range
+// 00414000..00418000 (tests/record_native_app_unit414.py, receipt app-unit414-working.json).
+//
+// Only ATL templates whose arguments name CContent (or its IID_IContent / LIBID_RobloxLib interface map) are
+// instantiated here, so no other translation unit can emit them. The class comes from the committed
+// native-headers/CContent.h (included read-only): CComObject<CContent> is 0x94 bytes (CreateInstance pushes 0x94 to
+// operator new at 00416b05), the stringstream is at +0xc, and the vtables are 0080eabc / 0080ea98
+// (CComObject<CContent>), 0080eb4c (CComAggObject<CContent>) and 0080eb38 / 0080eb14 (CComContainedObject<CContent>),
+// each named by its RTTI complete-object locator. CContent::Upload 004166a0 is recovered by CContentUpload.cpp.
+// Profile: document-swap flags, VS2008 RTM 21022 (as tests/record_native_content_factory.py).
+#include <afxwin.h>
+#include "CContent.h"
+
+// Vtables and members: QueryInterface 00416900 (+ adjustor 00416920), Release 004168d0 (+ adjustor 00416930), the
+// AddRef adjustor 00416940, the scalar deleting destructor 00416950, and the IDispatchImpl<IContent> members
+// GetTypeInfo 004169d0, GetIDsOfNames 00416a30, Invoke 00416a60 with ISupportErrorInfoImpl::InterfaceSupportsErrorInfo
+// 00416880 (all through vtable 0080ea98 / 0080eabc).
+template class ATL::CComObject<CContent>;
+// Constructor 00416bb0, QueryInterface 00416c30, destructor 00416ca0, scalar deleting destructor 00416d00.
+template class ATL::CComAggObject<CContent>;
+// The IDispatch adjustor thunks 004169a0 / 004169b0 / 004169c0 of vtable 0080eb14.
+template class ATL::CComContainedObject<CContent>;
+// CComCreator<CComObject<CContent>>::CreateInstance 00416ac0 (+ catch funclet 00416b89),
+// CComCreator<CComAggObject<CContent>>::CreateInstance 00416d20 (+ catch funclet 00416dbe) and the
+// CComCreator2 dispatcher 00416df0 (DECLARE_AGGREGATABLE of CComCoClass<CContent, &CLSID_Content>).
+template HRESULT WINAPI ATL::CComCreator<ATL::CComObject<CContent> >::CreateInstance(void*, REFIID, LPVOID*);
+template HRESULT WINAPI ATL::CComCreator<ATL::CComAggObject<CContent> >::CreateInstance(void*, REFIID, LPVOID*);
+template HRESULT WINAPI ATL::CComCreator2<ATL::CComCreator<ATL::CComObject<CContent> >,
+                                          ATL::CComCreator<ATL::CComAggObject<CContent> > >::CreateInstance(void*, REFIID,
+                                                                                                          LPVOID*);
+
+// 2008-06 native template instances of the Network/Replicator.cpp unit inside the application range 004b4000..004b8000
+// (inactive). Explicit instantiations only, against the read-only native headers stats/Stats.h and
+// Network/IdSerializer.h; the Replicator members that use them in the original (the ReplicatorStatsItem constructor
+// 004b62c0 and the signal-instance lookup 004b6730) read Replicator members past +0x2b90 that Network/Replicator2008.h
+// leaves pending, so the instances are requested here instead of being implied by those bodies.
+//   * Stats::TypedStatsItem<bool> (vtable 00824e9c .?AV?$TypedStatsItem@_N@Stats@RBX@@): update 004b51d0; its
+//     Creatable<Instance>::create<TypedStatsItem<bool>, const bool*> 004b5ca0 (malloc 0x178, constructor 004b5100) and
+//     Item::createBoundChildItem<bool> 004b60c0 (called from the ReplicatorStatsItem constructor 004b63a9 and from
+//     005afe8f). The constructor 004b5100 keeps the known Stats.h gap (the original inlines function0::assign_to down
+//     to has_empty_target, 194 bytes; this build 120), as TypedStatsItem<unsigned int> / <int> / <G3D::Stopwatch>.
+//   * boost::shared_ptr<SharedStringDictionary>(SharedStringDictionary*): shared_count constructor 004b5d20 (new 0x10,
+//     sp_counted_impl_p vtable 00824708 .?AV?$sp_counted_impl_p@VSharedStringDictionary@Network@RBX@@@detail@boost@@),
+//     its catch(...) funclet 004b5d8e, boost::checked_delete<SharedStringDictionary> 004b5200 and
+//     sp_counted_impl_p<SharedStringDictionary>::dispose 004b5e60 (both call ~SharedStringDictionary 004b3d70);
+//     the only caller is the signal-instance lookup 004b6730 (new 0x2a24, SharedStringDictionary() 004b3d10).
+//   * std::_Tree<map<Guid::Data, std::vector<IdSerializer::WaitItem> > traits>::_Erase 004b7e10 (IdSerializer::waitItems
+//     +0x2b54; ~vector<WaitItem> 004a7fa0), the tree whose erase(first, last) 004b8a80 app-unit4b8 counts.
+// Verified by tests/record_native_app_unit4b4.py.
+#include "Network/IdSerializer.h"
+#include "stats/Stats.h"
+#include <boost/shared_ptr.hpp>
+
+namespace RBX
+{
+	namespace Stats
+	{
+		template class TypedStatsItem<bool>;                                          // vtable 00824e9c, update 004b51d0
+		template Item* Item::createBoundChildItem<bool>(const char*, const bool&);    // 004b60c0
+	}
+	template boost::shared_ptr<Stats::TypedStatsItem<bool> >
+		Creatable<Instance>::create<Stats::TypedStatsItem<bool>, const bool*>(const bool*); // 004b5ca0
+}
+
+template boost::detail::shared_count::shared_count(RBX::Network::SharedStringDictionary*); // 004b5d20
+
+// Explicit class instantiation (an explicit member instantiation trips C2248 on the protected WaitItem, see
+// AppUnit4B8IdSerializerTemplates.cpp).
+template class std::_Tree<std::_Tmap_traits<RBX::Guid::Data, std::vector<RBX::Network::IdSerializer::WaitItem>,
+	std::less<RBX::Guid::Data>, std::allocator<std::pair<const RBX::Guid::Data,
+	std::vector<RBX::Network::IdSerializer::WaitItem> > >, false> >;                // _Erase 004b7e10
+
+// 004495a0: register the application window class and create its MFC frame.
+void nativeInitializeCom()
+{
+    WNDCLASS windowClass;
+    windowClass.style = CS_HREDRAW | CS_VREDRAW;
+    windowClass.lpfnWndProc = DefWindowProc;
+    windowClass.cbClsExtra = 0;
+    windowClass.cbWndExtra = 0;
+    windowClass.hInstance = AfxGetModuleState()->m_hCurrentInstanceHandle;
+    windowClass.hIcon = LoadIcon(NULL, IDI_APPLICATION);
+    windowClass.hCursor = LoadCursor(NULL, IDC_ARROW);
+    windowClass.hbrBackground = NULL;
+    windowClass.lpszMenuName = "Menu";
+    windowClass.lpszClassName = "ROBLOX-ATOM";
+    RegisterClass(&windowClass);
+    CFrameWnd* frame = static_cast<CFrameWnd*>(RUNTIME_CLASS(CFrameWnd)->CreateObject());
+    frame->Create(windowClass.lpszClassName, "ROBLOX", WS_OVERLAPPEDWINDOW,
+                  CFrameWnd::rectDefault, NULL, NULL, 0, NULL);
+}
+
+#include <string>
+
+extern std::string g_00970b88; // INFERRED: global version string at 0x970b88 (std::string, assigned via MSVCP90 operator=(const char*))
+
+extern "C" void fn_0049eb30();
+extern "C" void fn_0049eba0();
+extern "C" void fn_00491360();
+extern "C" void fn_0049a8a0();
+extern "C" void fn_0049ec10();
+extern "C" void fn_0049ec80();
+extern "C" void fn_0049e890();
+
+void __cdecl nativeSetVersion(const char* version)
+{
+    g_00970b88 = version;
+    fn_0049eb30();
+    fn_0049eba0();
+    fn_00491360();
+    fn_0049a8a0();
+    fn_0049ec10();
+    fn_0049ec80();
+    fn_0049e890();
+}
+
+// 2008-06 Reflection::BoundFuncDesc<Class, void(int), 1> ctor #2 bodies at 004a06b0
+// (RBX::Network::Client) and 004a4760 (DHTMLWindow). Byte-identical disassembly; same body,
+// different class/reloc targets. Ctor body is the // INFERRED: definition in reflection/BoundFuncDesc.h.
+// Explicit class instantiation emits the constructor; no hand-written bodies here.
+// MFC/ATL must be included before anything that pulls in windows.h.
+#include "util/RunStateOwner.h"
+#include "Network/Client2008.h"
+#include "reflection/reflection.h"
+#include "reflection/BoundFuncDesc.h"
 
 namespace RBX
 {
 	namespace Reflection
 	{
-		template<typename Class, typename Function>
-		BoundFuncDesc<Class, Function, 1>::BoundFuncDesc(
-			typename BoundFuncDesc<Class, Function, 1>::FunctionSig function,
-			const char* name,
-			const char* arg1Name,
-			typename BoundFuncDesc<Class, Function, 1>::Arg1 default1,
-			Security security)
-			: FuncDesc<Class>(name, security),
-			  function(function),
-			  default1(default1)
-		{
-			declareSignature(arg1Name);
-		}
 
-		template<typename Class, typename Function>
-		BoundFuncDesc<Class, Function, 2>::BoundFuncDesc(
-			typename BoundFuncDesc<Class, Function, 2>::FunctionSig function,
-			const char* name,
-			const char* arg1Name,
-			const char* arg2Name,
-			Security security)
-			: FuncDesc<Class>(name, security),
-			  function(function),
-			  default1(),
-			  default2()
-		{
-			declareSignature(arg1Name, arg2Name);
-		}
+template class BoundFuncDesc<RBX::Network::Client, void(int), 1>;
+template class BoundFuncDesc<::DHTMLWindow, void(int), 1>;
 
-		template<typename Class, typename Function>
-		BoundFuncDesc<Class, Function, 3>::BoundFuncDesc(
-			typename BoundFuncDesc<Class, Function, 3>::FunctionSig function,
-			const char* name,
-			const char* arg1Name,
-			const char* arg2Name,
-			const char* arg3Name,
-			Security security)
-			: FuncDesc<Class>(name, security),
-			  function(function),
-			  default1(),
-			  default2(),
-			  default3()
-		{
-			declareSignature(arg1Name, arg2Name, arg3Name);
-		}
-
-		template<typename Class, typename Function>
-		void BoundFuncDesc<Class, Function, 3>::declareSignature(const char* arg1Name, const char* arg2Name, const char* arg3Name)
-		{
-			signature.resultType = &Type::singleton<typename result_type>();
-			signature.addArgument(Name::declare(arg1Name, -1), Type::singleton<typename Arg1>(), default1);
-			signature.addArgument(Name::declare(arg2Name, -1), Type::singleton<typename Arg2>(), default2);
-			signature.addArgument(Name::declare(arg3Name, -1), Type::singleton<typename Arg3>(), default3);
-		}
-
-#ifdef NATIVE_DHTMLWINDOW_PENDING
-		template<typename Class, typename Function>
-		void BoundFuncDesc<Class, Function, 3>::execute(DescribedBase* instance, Arguments& arguments) const
-		{
-			Value arg1 = default1;
-			arguments.get(1, arg1);
-			Value arg2 = default2;
-			arguments.get(2, arg2);
-			Value arg3 = default3;
-			arguments.get(3, arg3);
-
-			Class* o = dynamic_cast<Class*>(instance);
-			if (!o)
-				throw std::bad_cast();
-
-			call<typename result_type>(o, arguments.returnValue, arg1, arg2, arg3);
-		}
-#endif
 	}
 }
 
-void DHTMLWindow::unbind()
+// 00499050 ??$_Construct@U?$pair@QAVInstance@RBX@@UHistoryItem@2@@std@@U12@@std@@YAXPAU?$pair@QAVInstance@RBX@@UHistoryIt: explicit template instantiation (generic_templates.py, function form, byte-proved standalone)
+#include <map>
+#include <set>
+#include <list>
+#include <vector>
+#include <algorithm>
+#include <functional>
+#include <memory>
+#include <boost/weak_ptr.hpp>
+#include <boost/function.hpp>
+#include <boost/bind.hpp>
+#include <boost/any.hpp>
+#include "v8tree/Instance.h"
+#include "v8datamodel/HistoryRecord.h"
+#include "util/Object.h"
+
+template void std::_Construct<std::pair<RBX::Instance * const,RBX::HistoryItem>,std::pair<RBX::Instance * const,RBX::HistoryItem> >(std::pair<RBX::Instance * const,RBX::HistoryItem> *,std::pair<RBX::Instance * const,RBX::HistoryItem> const &);
+
+// 0041a1d0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
+// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('manager', '', 'void')]
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+
+typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,DHTMLWindow,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,boost::_bi::list2<boost::_bi::value<boost::shared_ptr<DHTMLWindow> >,boost::_bi::value<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > F;
+template struct boost::detail::function::functor_manager<F, std::allocator<boost::function_base> >;
+
+#include <new>
+
+// INFERRED: the allocator is called with the size only (cdecl, one pushed arg).
+extern "C" void* fn_006a0920(int size);
+// INFERRED: fn_0042b010 is the holder copy-constructor (this = new object, a1 = &source.held).
+// It returns "this" in eax, like any MSVC constructor.
+extern "C" int __fastcall fn_0042b010(void* self, int unusedEdx, int a1);
+
+// INFERRED: layout is vptr (4 bytes), padding to 8, then the boost::function 'held' member; 0x28 bytes total.
+struct HolderClone
 {
-	htmlMarshaller->post(boost::bind(&DHTMLWindow::doWithView, RBX::shared_from(this), &CLuaHtmlView::unbindAll));
+    char data[0x28];
+
+    static void* operator new(size_t n)
+    {
+        return fn_006a0920((int)n);
+    }
+    static void operator delete(void* p)
+    {
+        ::operator delete(p);
+    }
+
+    // INFERRED: the constructor is not defined here. Its symbol is aliased to
+    // fn_0042b010, so the compiler sees a real, non-inlined constructor call
+    // whose return value (this) is used as the result of the new-expression.
+    explicit HolderClone(const void* heldSrc);
+};
+
+// INFERRED: linker alias from the constructor's mangled name to the extern "C" fastcall helper.
+#pragma comment(linker, "/alternatename:??0HolderClone@@QAE@PBX@Z=@fn_0042b010@12")
+
+// boost::any::holder<boost::function<void(shared_ptr<Instance>)>>::clone() const
+extern "C" void* __fastcall fn_0042b080(void* self, int unusedEdx)
+{
+    // return new holder(held);
+    return new HolderClone((char*)self + 8);
 }
 
-void DHTMLWindow::doShow()
+// INFERRED: the callee at 0x5875e0 takes one stack argument (the instance) and
+// returns the signal object. The other four pushed dwords are consumed by
+// fn_0042b400, which has ret 0x10.
+extern "C" char* __stdcall fn_005875e0(int instance);
+extern "C" int __fastcall fn_0042b400(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
+
+// INFERRED: ecx is unused by the target; arg1 is an output/result block that is also returned.
+extern "C" int* __fastcall fn_0042b680(void* self, int unusedEdx, int* out, int instance, int a3, int a4)
 {
-	boost::recursive_mutex::scoped_lock lock(viewLock);
-	if (view)
-	{
-		view->GetParentFrame()->CenterWindow();
-		view->GetParentFrame()->ShowWindow(SW_SHOW);
-	}
+    if (instance != 0)
+    {
+        char* sig = fn_005875e0(instance);
+        fn_0042b400(sig + 0x10, 0, (int)out, (int)&a4, a3, 0);
+        return out;
+    }
+    out[1] = 0;
+    out[2] = 0;
+    *((char*)out + 0xc) = 0;
+    return out;
 }
 
-void DHTMLWindow::doResize(int x, int y)
+extern "C" char g_00810618[];
+
+// INFERRED: the mangled target name (?attach@EventHandler@@QAEPAU1@UTriple@@I@Z) names a struct EventHandler
+// and a struct Triple, and the real EventHandler header has no attach() member. So both types are declared
+// locally, mirroring the verified analog, to produce the exact __thiscall member symbol.
+struct Triple {
+    unsigned int a, b, c;
+};
+
+// 0060a2f0: RBX::StringConverter<G3D::CoordinateFrame>::convertToValue
+// INFERRED: takes one stack pointer argument and returns bool.
+extern "C" bool __cdecl fn_0060a2f0(Triple* value);
+
+struct EventHandler {
+    void* state;
+    unsigned int reserved;
+    Triple payload;
+
+    EventHandler* attach(Triple value, unsigned int unused);
+};
+
+EventHandler* EventHandler::attach(Triple value, unsigned int unused)
 {
-	boost::recursive_mutex::scoped_lock lock(viewLock);
-	if (view)
-		view->GetParentFrame()->SetWindowPos(NULL, 0, 0, x, y, SWP_NOMOVE | SWP_NOZORDER);
+    Triple local = value;
+    state = 0;
+
+    if (!fn_0060a2f0(&local)) {
+        Triple* destination = &payload;
+        if (destination)
+            *destination = local;
+        state = reinterpret_cast<void*>(g_00810618);
+        return this;
+    }
+
+    state = 0;
+    return this;
 }
 
-void DHTMLWindow::doSetCallback(RBX::Lua::FunctionRef function)
-{
-	boost::recursive_mutex::scoped_lock lock(viewLock);
-	if (view)
-		view->callback->function = function;
-}
+// Content COM object map entry, inactive pending provider and ABI proof.
+#include <afx.h>
 
-void DHTMLWindow::doNavigate(std::string url)
-{
-	boost::recursive_mutex::scoped_lock lock(viewLock);
-	if (view)
-		view->Navigate(url.c_str());
-}
-
-void DHTMLWindow::doSetBody(std::string html)
-{
-	boost::recursive_mutex::scoped_lock lock(viewLock);
-	if (view)
-		view->setBody(html.c_str());
-}
-
-void DHTMLWindow::doBind(boost::shared_ptr<RBX::Instance> object, const RBX::Reflection::PropertyDescriptor& property,
-                         std::string htmlElementId)
-{
-	boost::recursive_mutex::scoped_lock lock(viewLock);
-	if (view)
-		view->bindElement(object, property, htmlElementId.c_str());
-}
-
-void DHTMLWindow::doWithView(boost::function1<void, CLuaHtmlView*> function)
-{
-	boost::recursive_mutex::scoped_lock lock(viewLock);
-	if (view)
-		function(view);
-}
-
-using namespace RBX;
-
-static Reflection::BoundFuncDesc<DHTMLWindow, void(std::string), 1> func_Navigate(&DHTMLWindow::navigate, "Navigate", "url", "about:blank", Reflection::FunctionDescriptor::NeedTrustedCaller);   // 0096cc50
-static Reflection::BoundFuncDesc<DHTMLWindow, void(std::string), 1> func_SetBody(&DHTMLWindow::setBody, "SetBody", "html", Reflection::FunctionDescriptor::NeedTrustedCaller);   // 0096cc98
-static Reflection::BoundFuncDesc<DHTMLWindow, void(Lua::FunctionRef), 1> func_SetCallback(&DHTMLWindow::setCallback, "SetCallback", "function", Reflection::FunctionDescriptor::NeedTrustedCaller);   // 0096cce0
-static Reflection::BoundFuncDesc<DHTMLWindow, void(int, int), 2> func_Resize(&DHTMLWindow::resize, "Resize", "x", "y", Reflection::FunctionDescriptor::NeedTrustedCaller);   // 0096cd28
-static Reflection::BoundFuncDesc<DHTMLWindow, void(), 0> func_Show(&DHTMLWindow::show, "Show", Reflection::FunctionDescriptor::NeedTrustedCaller);   // 0096cd78
-static Reflection::BoundFuncDesc<DHTMLWindow, void(), 0> func_Close(&DHTMLWindow::close, "Close", Reflection::FunctionDescriptor::NeedTrustedCaller);   // 0096cdb8
-static Reflection::BoundFuncDesc<DHTMLWindow, void(boost::shared_ptr<Instance>, std::string, std::string), 3> func_Bind(&DHTMLWindow::bind, "Bind", "object", "property", "htmlElementId", Reflection::FunctionDescriptor::NeedTrustedCaller);   // 0096cdf8
-static Reflection::BoundFuncDesc<DHTMLWindow, void(), 0> func_Unbind(&DHTMLWindow::unbind, "Unbind", Reflection::FunctionDescriptor::NeedTrustedCaller);   // 0096ce50
-static Reflection::SignalDesc<DHTMLWindow, void(std::string)> event_DocumentComplete("DocumentComplete", "url");   // 0096ce90
+OBJECT_ENTRY_AUTO(CLSID_Content, CContent)

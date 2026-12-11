@@ -1,23 +1,6 @@
-// =============================================================================
-// BrickColor.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (organized layout, one file per original source path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/BrickColor.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. Where this file
-// is a compiled unit, its object is checked identical to the live recovery source
-// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
 #include "v8datamodel/BrickColor.h"
 
-namespace RBX
-{
+namespace RBX {
 	G3D::Color3 BrickColor::color3() const
 	{
 		G3D::Color4 color = color4();
@@ -25,37 +8,49 @@ namespace RBX
 	}
 }
 
-#include <cstdlib>
-
-namespace RBX
+G3D::Color3uint8 RBX::BrickColor::color3uint8() const
 {
+    G3D::Color4uint8 color = color4uint8();
+    return G3D::Color3uint8(color.r, color.g, color.b);
+}
+
+RBX::BrickColor RBX::BrickColor::closest(G3D::Color3uint8 color)
+{
+    return closest(G3D::Color4uint8(color, 0));
+}
+
+namespace RBX {
 G3D::Color4uint8 BrickColor::color4uint8() const
 {
 	return BrickMap::singleton().map1.find(number)->second;
 }
+}
+
+#include <cstdlib>
+
+namespace RBX {
 
 BrickColor BrickColor::closest(G3D::Color4uint8 color)
 {
-	Number number = lego_194;
-	int closestDistance = 10000;
-	std::map<Number, G3D::Color4uint8>::iterator it = BrickMap::singleton().map1.begin();
-	std::map<Number, G3D::Color4uint8>::iterator end = BrickMap::singleton().map1.end();
-	for (; it != end; ++it) {
-		int distance = abs(it->second.r - color.r);
-		distance += abs(it->second.g - color.g);
-		distance += abs(it->second.b - color.b);
-		if (distance < closestDistance) {
-			number = it->first;
-			if (distance == 0) break;
-			closestDistance = distance;
-		}
-	}
-	return BrickColor(number);
+    Number number = lego_194;
+    int closestDistance = 10000;
+    std::map<Number, G3D::Color4uint8>::iterator it = BrickMap::singleton().map1.begin();
+    std::map<Number, G3D::Color4uint8>::iterator end = BrickMap::singleton().map1.end();
+    for (; it != end; ++it) {
+        int distance = abs(it->second.r - color.r);
+        distance += abs(it->second.g - color.g);
+        distance += abs(it->second.b - color.b);
+        if (distance < closestDistance) {
+            number = it->first;
+            if (distance == 0) break;
+            closestDistance = distance;
+        }
+    }
+    return BrickColor(number);
 }
 }
 
-namespace RBX
-{
+namespace RBX {
 void BrickColor::BrickMap::insert(Number number, unsigned char r, unsigned char g, unsigned char b, std::string name)
 	{
 		G3D::Color4uint8 c;
@@ -67,8 +62,7 @@ void BrickColor::BrickMap::insert(Number number, unsigned char r, unsigned char 
 
 		map1.insert(std::pair<Number, G3D::Color4uint8>(number, c));
 
-		G3D::Color4 color4 = G3D::Color4(c);
-		map2.insert(std::pair<Number, G3D::Color4>(number, color4));
+		map2.insert(std::pair<Number, G3D::Color4>(number, G3D::Color4(c)));
 
 		map3.insert(std::pair<Number, std::string>(number, name));
 	}
@@ -123,6 +117,8 @@ void BrickColor::BrickMap::insert(Number number, unsigned char r, unsigned char 
 			generatePaletteMap(iter->number);
 		}
 	}
+
+	
 
 BrickColor::BrickMap::BrickMap()
 	{
@@ -276,23 +272,22 @@ BrickColor::BrickMap::BrickMap()
 	}
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class std::_Vector_const_iterator<RBX::BrickColor,std::allocator<RBX::BrickColor> >;
 template class std::_Vector_iterator<RBX::BrickColor,std::allocator<RBX::BrickColor> >;
 template class std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4> >;
 template class std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4uint8> >;
 template class std::allocator<std::pair<enum RBX::BrickColor::Number const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >;
 
-namespace RBX
-{
+namespace RBX {
 BrickColor::BrickMap& BrickColor::BrickMap::singleton()
 {
-	static BrickMap map;
-	return map;
+    static BrickMap map;
+    return map;
 }
 }
 
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::BrickColor> >;
 template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4> > >;
 template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4uint8> > >;
@@ -306,8 +301,7 @@ template class std::allocator<std::_Tree_nod<std::_Tmap_traits<enum RBX::BrickCo
 template class std::map<enum RBX::BrickColor::Number,G3D::Color4,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4> > >;
 template class std::map<enum RBX::BrickColor::Number,int,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,int> > >;
 
-namespace RBX
-{
+namespace RBX {
 	const std::vector<BrickColor>& BrickColor::colorPalette()
 	{
 		return BrickMap::singleton().colorPalette;
@@ -395,9 +389,167 @@ namespace RBX
 
 }
 
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class std::_Tree<std::_Tmap_traits<enum RBX::BrickColor::Number,G3D::Color4,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4> >,0> >;
 template class std::_Tree<std::_Tmap_traits<enum RBX::BrickColor::Number,G3D::Color4uint8,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4uint8> >,0> >;
 template class std::_Tree<std::_Tmap_traits<enum RBX::BrickColor::Number,int,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,int> >,0> >;
 template class std::_Tree<std::_Tmap_traits<enum RBX::BrickColor::Number,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,0> >;
 template class std::allocator<std::pair<enum RBX::BrickColor::Number const ,int> >;
 template class std::vector<RBX::BrickColor,std::allocator<RBX::BrickColor> >;
+
+// 2008-06 native boost::function / boost::slot instances of RBX::Instance child-signal binds (inactive):
+// function1<void, shared_ptr<Instance>, allocator<void>>::assign_to<bind_t<mf1<void, X, shared_ptr<Instance>>, list2<value<X*>, arg<1>>>>
+// and boost::slot<function<void(shared_ptr<Instance>)>>::slot(const bind_t&) for Accoutrement, Tool, Flag and Seat.
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/shared_ptr.hpp>
+#include "util/Name.h"
+#include "v8datamodel/Accoutrement.h"
+#include "v8datamodel/Tool.h"
+#include "v8datamodel/Flag.h"
+#include "v8datamodel/Seat.h"
+
+typedef boost::shared_ptr<RBX::Instance> InstancePtr;
+typedef boost::function1<void, InstancePtr, std::allocator<void> > InstanceFn1;
+typedef boost::slot<boost::function<void(InstancePtr)> > InstanceSlot;
+
+#define INST(C) 	typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::C, InstancePtr>, 		boost::_bi::list2<boost::_bi::value<RBX::C*>, boost::arg<1> > > C##Bind; 	template void InstanceFn1::assign_to<C##Bind>(const C##Bind&); 	template InstanceSlot::slot(const C##Bind&);
+INST(Accoutrement)
+INST(Tool)
+INST(Flag)
+INST(Seat)
+
+// retry
+
+// INFERRED: sub_00432810 (placeholder name for 00432810 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_00432810()
+{
+	return Creatable<Instance>::create<Hat>();
+}
+
+}
+
+// INFERRED: sub_005b1720 (placeholder name for 005b1720 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "v8datamodel/FlagStand.h"
+
+namespace RBX {
+
+typedef boost::_bi::bind_t<
+    void,
+    boost::_mfi::mf1<void, FlagStand, boost::shared_ptr<Instance> >,
+    boost::_bi::list2<boost::_bi::value<FlagStand*>, boost::arg<1> >
+> FlagStandInstanceBinder;
+
+void sub_005b1720(boost::detail::function::function_buffer& function_obj_ptr, boost::shared_ptr<Instance> a0)
+{
+    FlagStandInstanceBinder* f = reinterpret_cast<FlagStandInstanceBinder*>(&function_obj_ptr.data);
+    (*f)(a0);
+}
+
+}
+
+// INFERRED: sub_0048fff0 (placeholder name for 0048fff0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "v8datamodel/DebrisService.h"
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_0048fff0()
+{
+	return Creatable<Instance>::create<DebrisService>();
+}
+
+}
+
+// INFERRED: sub_00490260 (placeholder name for 00490260 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "v8datamodel/Teams.h"
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_00490260()
+{
+	return Creatable<Instance>::create<Teams>();
+}
+
+}
+
+// INFERRED: sub_0049fa40 (placeholder name for 0049fa40 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include <boost/any.hpp>
+#include "AppLeaves2008/DHTMLWindowService2008.h"
+
+namespace RBX
+{
+	struct SignalArgsReceiver
+	{
+		virtual ~SignalArgsReceiver();
+		virtual void raise(const std::vector<boost::any>& arguments);
+	};
+
+	struct SignalArgsOwner
+	{
+		SignalArgsReceiver* receiver;
+	};
+
+	void __fastcall sub_0049fa40(SignalArgsOwner* self, int /*edx*/, std::string a, int b, std::string c)
+	{
+		std::vector<boost::any> arguments(3);
+		arguments[0] = a;
+		arguments[1] = b;
+		arguments[2] = c;
+		self->receiver->raise(arguments);
+	}
+}
+
+// INFERRED: sub_00578160 (placeholder name for 00578160 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+#include "v8tree/Instance.h"
+#include "v8datamodel/BodyMovers.h"
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_00578160()
+{
+    return Creatable<Instance>::create<BodyGyro>();
+}
+
+}
+
+// 005772b0 ??R?$bind_t@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@P6A?AV12@V12@@ZV?$list1@V?$value@V?$: explicit template instantiation (generic_templates.py, class form, byte-proved standalone)
+#include <map>
+#include <set>
+#include <list>
+#include <vector>
+#include <string>
+#include <algorithm>
+#include <functional>
+#include <memory>
+#include <boost/weak_ptr.hpp>
+#include "util/Object.h"
+
+template class boost::_bi::bind_t<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,std::char_traits<char>,std::allocator<char> > (__cdecl*)(std::basic_string<char,std::char_traits<char>,std::allocator<char> >),boost::_bi::list1<boost::_bi::value<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >;
+
+// 005772e0 ??R?$bind_t@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@P6A?AV12@V12@@ZV?$list1@V?$value@V?$: explicit template instantiation (generic_templates.py, class form, byte-proved standalone)
+
+template class boost::_bi::bind_t<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,std::char_traits<char>,std::allocator<char> > (__cdecl*)(std::basic_string<char,std::char_traits<char>,std::allocator<char> >),boost::_bi::list1<boost::_bi::value<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >;
+
+// 00577630 ?invoke@?$void_function_obj_invoker0@V?$bind_t@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@P: explicit template instantiation (generic_templates.py, class form, byte-proved standalone)
+
+template class boost::detail::function::void_function_obj_invoker0<boost::_bi::bind_t<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,std::char_traits<char>,std::allocator<char> > (__cdecl*)(std::basic_string<char,std::char_traits<char>,std::allocator<char> >),boost::_bi::list1<boost::_bi::value<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >,void>;
+
+// 00579920 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunService@2@AEXXZPBDW4Security@Functio: explicit template instantiation (generic_templates.py, class form, byte-proved standalone)
+#include "reflection/reflection.h"
+#include "util/RunStateOwner.h"
+#include "reflection/function.h"
+
+template class RBX::Reflection::BoundFuncDesc<RBX::RunService,void __cdecl(void),0>;
+
+// 0041cda0: real name from the identity registry; body byte-proved against the native headers (named lane)
+#include "reflection/Metadata.h"
+
+namespace RBX {
+
+template boost::shared_ptr<Reflection::Metadata::Functions> Creatable<Instance>::create<Reflection::Metadata::Functions>();
+
+}

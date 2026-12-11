@@ -56,7 +56,7 @@ namespace RBX
 	}
 
 	// 0062dc10
-	// 0062dccc compares the getHit result with the cached zero register (cmp eax, ebx): a named Primitive* local
+	// The instruction at 0062dccc (inside this body) compares the getHit result with the cached zero register (cmp eax, ebx): a named Primitive* local
 	// matches. Rejected: `if (!getHit(...))` and `if (getHit(...) == NULL)` (both emit test eax, eax).
 	G3D::Vector3 GeometryService::getHitLocationFilterStairs(Instance* filterModel, G3D::Ray ray)
 	{

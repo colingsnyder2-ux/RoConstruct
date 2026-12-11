@@ -1,28 +1,15 @@
-// from server: 64% by atomic.potato
-struct S
+// from server: 100% by Xemicl
+// roc-cl: 21022
+// roc-flags: /O1 /Ob2 /Oy /GS- /EHsc /MD
+struct Cmp { bool eq(const void *); };
+struct Slot { char pad[0xc]; Cmp *c; };
+const void *tid();
+char *f(Slot *p)
 {
-    void* f();
-};
-
-extern "C" void* __cdecl fn_52aa40();
-struct T
-{
-    int f(void*);
-};
-extern "C" int __cdecl fn_6c8100(void*, void*);
-
-void* S::f()
-{
-    void* p;
-    void* q;
-
-    p = *((void**)((char*)this + 8));
-    if (p == 0)
-        return 0;
-
-    q = *((void**)((char*)p + 12));
-    if (fn_6c8100(q, fn_52aa40()) == 0)
-        return 0;
-
-    return (char*)p - 28;
+    if (p) {
+        Cmp *c = p->c;
+        if (c->eq(tid()))
+            return (char *)p - 0x1c;
+    }
+    return 0;
 }

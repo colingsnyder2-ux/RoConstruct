@@ -1,21 +1,41 @@
-// from server: 80% by atomic.potato
-extern "C" double __fastcall func_008f7dd0(double);
-
-struct VAnimationTrack_EventDesc
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+struct Track
 {
     char pad[0xa8];
-    double field_a8;
-    double field_b0;
-    double field_b8;
-    double field_c0;
+    double t0;
+    double v0;
+    double t1;
+    double v1;
 
-    void func_008f7ee0(float a, float b, float c);
+    double eval(double t) const;
+    void fadeOut(float now, float dur);
+    void adjust(float now, float target, float dur);
 };
 
-void VAnimationTrack_EventDesc::func_008f7ee0(float a, float b, float c)
+double Track::eval(double t) const
 {
-    field_a8 = a;
-    field_b0 = func_008f7dd0(a);
-    field_b8 = a + c;
-    field_c0 = b;
+    if (t >= t1)
+        return v1;
+    if (t <= t0)
+        return v0;
+    double inv = 1.0 / (t1 - t0);
+    return (t - t0) * inv * v1 + (t1 - t) * inv * v0;
+}
+
+void Track::fadeOut(float now, float dur)
+{
+    t0 = now;
+    v0 = eval(now);
+    t1 = now + dur;
+    v1 = 0.0;
+}
+
+void Track::adjust(float now, float target, float dur)
+{
+    t0 = now;
+    v0 = eval(now);
+    t1 = now + dur;
+    v1 = target;
 }

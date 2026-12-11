@@ -1,30 +1,24 @@
-// from server: 63% by atomic.potato
-typedef unsigned long DWORD;
-
-struct CRITICAL_SECTION
-{
-    DWORD data[6];
+// from server: 94% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+struct CS { int d[6]; };
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CS *);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CS *);
+struct S {
+    int pad;
+    int idx;
+    CS cs;
+    int pad2[1];
+    int *b, *e;
+    void f();
 };
-
-extern "C" void __stdcall EnterCriticalSection(CRITICAL_SECTION *);
-extern "C" void __stdcall LeaveCriticalSection(CRITICAL_SECTION *);
-
-struct S
+void S::f()
 {
-    int f();
-    CRITICAL_SECTION lock;
-    int count;
-    char padding[28];
-    int begin;
-    int end;
-};
-
-int S::f()
-{
-    EnterCriticalSection(&lock);
-    ++count;
-    if (count == (end - begin) / 4)
-        count = 0;
-    LeaveCriticalSection(&lock);
-    return 0;
+    CS *l = &cs;
+    EnterCriticalSection(l);
+    ++idx;
+    int n = (int)(e - b); if (idx == n) idx = 0;
+    LeaveCriticalSection(l);
 }
+
+

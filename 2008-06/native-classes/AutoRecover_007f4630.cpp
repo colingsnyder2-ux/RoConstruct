@@ -14,7 +14,7 @@ namespace RBX
     public:
         // INFERRED: getter at 0x00598bf0, setter at 0x0059e3d0
         const G3D::Color3& getColor() const;
-        void setColor(const G3D::Color3& c);
+        void setColor3(const G3D::Color3& c); // exe name ?setColor3@PartInstance@RBX@@QAEXABVColor3@G3D@@@Z (0059e3d0)
     };
 }
 
@@ -38,7 +38,7 @@ extern "C" void fn_007f4630(void)
 {
     fn_0059ca00(g_0097610c, 0,
                 "Color", "Appearance",
-                &RBX::PartInstance::getColor, &RBX::PartInstance::setColor,
+                &RBX::PartInstance::getColor, &RBX::PartInstance::setColor3,
                 0);
     atexit(fn_007fde10);
 }

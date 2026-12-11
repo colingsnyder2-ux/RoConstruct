@@ -34,20 +34,20 @@ namespace RBX
     }
 
     // 00671d60: the sub-entity pool of the 3D primitives (+0x48 free, +0x60 in use; constructor 00685660 with entity +0x98).
-    Ogre::RbxSubEntity* AdornRbxGfx::allocateSubEntity()
-    {
-        Ogre::RbxSubEntity* subEntity;
-        if (freeSubEntities.size() != 0)
-        {
-            subEntity = freeSubEntities[freeSubEntities.size() - 1];
-            freeSubEntities.pop_back();
-            usedSubEntities.push_back(subEntity);
-            return subEntity;
-        }
-        subEntity = new Ogre::RbxSubEntity(entity);
-        usedSubEntities.push_back(subEntity);
-        return subEntity;
-    }
+    // dedup: RBX::AdornRbxGfx::allocateSubEntity defined in client_rendering_rbxogre_RbxogreMiscA.cpp.obj
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #ifdef NATIVE_ADORN_ADDMESH_PENDING
     // 00671f00: BLOCKED on AppUnit67C_2008/RbxSubEntity2008.h (owner: AppUnit67C / RbxSubEntity family):

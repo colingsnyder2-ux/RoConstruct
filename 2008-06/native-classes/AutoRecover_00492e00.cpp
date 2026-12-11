@@ -11,7 +11,15 @@ struct Src {
 struct Dst : Src {
 };
 
-extern "C" void* __fastcall fn_004530f0(Dst* self, int unusedEdx);
+namespace RBX {
+class RunService;
+class ServiceProvider {
+public:
+    template<class T> T* create() const;
+};
+template<> RunService* ServiceProvider::create<RunService>() const;
+}
+// ServiceProvider::create<RunService>() const @0x4530f0 (identity registry, body-exact)
 
 // INFERRED: cdecl; walks the parent chain to the first Dst ancestor-or-self, then tail-calls fn_004530f0.
 extern "C" void* fn_00492e00(Src* node)
@@ -19,7 +27,7 @@ extern "C" void* fn_00492e00(Src* node)
     for (; node; node = node->parent) {
         Dst* d = dynamic_cast<Dst*>(node);
         if (d)
-            return fn_004530f0(d, 0);
+            return reinterpret_cast<RBX::ServiceProvider*>(d)->create<RBX::RunService>();
     }
     return 0;
 }

@@ -3,12 +3,14 @@
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
 //   Path    : rebuild/2008-06/layout/client/app/v8xml/XmlElement.cpp
 //
-// Recovered from the shipped binary and tidied for this layout. Where this file
-// is a compiled unit, its object is checked identical to the live recovery source
-// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
@@ -46,6 +48,19 @@ int XmlWriter::getHandleIndex(RBX::InstanceHandle h)
 }
 
 #include "v8xml/XmlElement.h"
+
+const RBX::Name& value_IDREF_null = RBX::Name::declare("null", 1);     // 007f37c0
+const RBX::Name& value_IDREF_nil = RBX::Name::declare("nil", 2);       // 007f37e0
+const RBX::Name& name_referent = RBX::Name::declare("referent", 7);    // 007f3880
+const RBX::Name& name_name = RBX::Name::declare("name", 14);           // 007f3940
+const RBX::Name& tag_xmlnsxsi = RBX::Name::declare("xmlns:xsi", 5);    // 007f3840
+const RBX::Name& tag_roblox = RBX::Name::declare("roblox", 9);         // 007f38a0
+const RBX::Name& tag_version = RBX::Name::declare("version", 10);      // 007f38c0
+const RBX::Name& tag_External = RBX::Name::declare("External", 11);    // 007f38e0
+const RBX::Name& tag_class = RBX::Name::declare("class", 38);          // 007f3b60
+const RBX::Name& tag_Item = RBX::Name::declare("Item", 39);            // 007f3b80
+const RBX::Name& tag_Properties = RBX::Name::declare("Properties", 40);// 007f3ba0
+const RBX::Name& tag_xsinoNamespaceSchemaLocation = RBX::Name::declare("xsi:noNamespaceSchemaLocation", 49); // 007f3c40
 
 bool XmlNameValuePair::isValueEqual(const RBX::Name* value) const
 {

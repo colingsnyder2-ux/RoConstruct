@@ -108,6 +108,8 @@ namespace RBX
 
 	class BallBallContact : public Contact
 	{
+	public:
+		~BallBallContact() {}  // n23 bdiff 0060cb70: explicit dtor stores vptr before delete test
 		friend struct ::NativeWorldShapesLayout;
 
 	private:
@@ -145,15 +147,20 @@ namespace RBX
 
 	class BallBlockContact : public Contact
 	{
+	public:
+		~BallBlockContact() {}  // n23 bdiff 0060cbd0: explicit dtor stores vptr before delete test
 		friend struct ::NativeWorldShapesLayout;
 
 	private:
 		ContactConnector* ballBlockConnector;           // +0x34
 		// onBorder is int&: 00607020 passes the reference straight to Block::projectToFace 00647b90 (`int& onBorder`)
 		// and stepContact 00607150 reads it back as a dword (`mov edx, [esp + 0x18]; test edx, edx`).
+	public:
+		// INFERRED: original call at 00607bd0 targets the public QAE form of this overload (orig.map 00607020).
 		bool computeIsColliding(int& onBorder, G3D::Vector3int16& clip,
 			G3D::Vector3& projectionInBlock, float overlapIgnored); // 00607020
 
+	private:
 		// Donor v8world/Contact.h inline accessors (no code of their own). prim0 is the ball, prim1 the block: 00607150
 		// reads the radius through +0xc -> +0x9c and the block geometry through +0x10 -> +0x9c. ball() / block() need
 		// the complete Ball / Block (v8world/Ball2008.h, Block2008.h, which this header does not include), so they are

@@ -10,11 +10,11 @@ namespace RBX
 	{
 		DWORD Mark::markTlsIndex = NULL;
 
-		void init(bool enabled)
-		{
-			if (enabled)
-				Mark::markTlsIndex = TlsAlloc();
-		}
+		// dedup: RBX::Profiling::init defined in client_app_util_Profiling.cpp.obj
+
+
+
+
 
 		Bucket::Bucket()
 			: sampleTimeSpan(0),
@@ -54,25 +54,7 @@ namespace RBX
 		{
 		}
 
-		void CountProfiler::sample(unsigned int count)
-		{
-			double time = G3D::System::getTick();
-			double elapsed = time - lastSampleTime;
-			if (elapsed >= bucketTimeSpan)
-			{
-				currentBucket = (currentBucket + 1) & 2047;
-				buckets[currentBucket].wallTimeSpan = count - lastCount;
-				buckets[currentBucket].sampleTimeSpan = elapsed;
-			}
-			else
-			{
-				buckets[currentBucket].wallTimeSpan += count - lastCount;
-				buckets[currentBucket].sampleTimeSpan += elapsed;
-			}
-			lastCount = count;
-			lastSampleTime = time;
-		}
-
+// dedup: CountProfiler::sample defined in Fn_005c3fd0.obj
 		void CodeProfiler::log(bool frameTick, double wallTimeElapsed)
 		{
 			double time = G3D::System::getTick();
@@ -130,3 +112,8 @@ namespace RBX
 
 	}
 }
+namespace RBX { namespace Profiling {
+// n40: restored provider (direct Profiling obj was dropped in n24). Body from analog member obj (19B):
+// if (enabled) Mark::markTlsIndex = TlsAlloc();
+void init(bool enabled) { if (enabled) Mark::markTlsIndex = TlsAlloc(); }
+} }

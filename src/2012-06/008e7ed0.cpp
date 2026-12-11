@@ -1,17 +1,11 @@
-// from server: 63% by atomic.potato
-struct S
-{
-    int f(void *, float *);
-    int pad0;
-    int pad1;
-    int b;
-    int a;
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD
+struct V2 { float x, y; V2() {} V2(const V2 &o) : x(o.x), y(o.y) {} };
+struct S {
+    char pad[0x10];
+    void (__thiscall *fn)(void *, V2);
+    int off;
+    void f(void *inst, const V2 *v);
 };
-
-int S::f(void *p, float *v)
-{
-    char *q = p ? (char *)p - 28 : 0;
-    float x = v[0];
-    float y = v[1];
-    return ((int (__thiscall *)(int, float, float))a)(b + (int)q, x, y);
-}
+void S::f(void *inst, const V2 *v){ char *o = inst ? (char *)inst - 0x1c : 0; fn(o + off, *v); }

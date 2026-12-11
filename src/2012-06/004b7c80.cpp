@@ -1,30 +1,21 @@
-// from server: 82% by atomic.potato
-typedef int HRESULT;
-
-struct VTable
-{
-    int pad0;
-    int pad1;
-    HRESULT (__stdcall *Release)(void *);
+// from server: 100% by Xemicl
+// roc-lang: cpp
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+struct IUnk {
+    virtual long __stdcall QueryInterface(void*, void**) = 0;
+    virtual unsigned long __stdcall AddRef() = 0;
+    virtual unsigned long __stdcall Release() = 0;
 };
-
+struct A { virtual void a(); int x; int y; };
+struct D : A, IUnk {};
 struct S
 {
-    void *vftable;
+    virtual ~S();
     int unknown4;
-    void *mediaType;
-    int f();
+    D* owner;
 };
-
-extern "C" void __stdcall operator_delete(void *);
-
-int S::f()
+S::~S()
 {
-    void *p = (char *)mediaType + 12;
-    vftable = (void *)0x00b64118;
-    VTable *v = *(VTable **)p;
-    v->Release(p);
-    if (*((unsigned char *)(&p) + 8) & 1)
-        operator_delete(this);
-    return (int)this;
+    owner->Release();
 }

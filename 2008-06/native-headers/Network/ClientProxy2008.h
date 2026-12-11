@@ -33,6 +33,9 @@ namespace RBX
 			Server* server;                                                         // +0x2d70 (slot 16 004a3290 reads its +0x164 name set)
 
 		public:
+			// Browser compatibility: bind exactly one newly created remote Player
+			// to the connection that introduced it; no class layout change.
+			bool browserBindRemotePlayer(const boost::shared_ptr<Player>& player);
 			ClientProxy(SystemAddress address, Server* server);                    // 004a1ed0 (body in NetworkClientServer2008Server.cpp)
 			virtual ~ClientProxy();                                                 // 004a18c0 (body in NetworkClientServer2008Server.cpp)
 			// 004a2ac0 (donor Server::ClientProxy::sendTop; open). Body: BitStream; << (unsigned char)0x4b 004a6350;
@@ -51,6 +54,8 @@ namespace RBX
 			virtual Player* findTargetPlayer() override;
 			// slot 19 004a1570: sets the inherited Replicator::sendPhysicsEnabled (+0x2cd0).
 			virtual void onSentMarker(long id) override;
+			// slot 21 00565950: server always sends items without waiting for receivedGlobals.
+			virtual bool canSendItems() override { return true; }
 			// PluginInterface slot 5 override (ClientProxy vtable 008233c4 slot 5 = 004a2c20; donor
 			// Server::ClientProxy::OnReceive). Body in ClientProxyOnReceive.cpp.
 			virtual PluginReceiveResult OnReceive(RakPeerInterface* peer, Packet* packet) override; // 004a2c20

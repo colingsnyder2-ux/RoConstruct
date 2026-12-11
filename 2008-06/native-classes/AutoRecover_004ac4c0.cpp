@@ -4,12 +4,16 @@
 // INFERRED: this is boost::shared_count(Instance* p, Deleter d) for
 // Creatable<Instance>::Deleter; the control block is 0x14 bytes:
 // vtable, use_count, weak_count, ptr, empty deleter.
-namespace RBX { class Instance; }
-
-struct DeleterT { };
+namespace RBX {
+class Instance;
+template<class T> class Creatable {
+public:
+    class Deleter { public: void operator()(T* p); }; // @0x405e30 (identity registry)
+};
+}
+typedef RBX::Creatable<RBX::Instance>::Deleter DeleterT;
 
 extern "C" void* fn_006a0920(int size);
-extern "C" void __fastcall fn_00405e30(DeleterT* self, int unusedEdx, RBX::Instance* p);
 
 struct CountedImpl {
     int use;
@@ -32,7 +36,7 @@ extern "C" SharedCount* __fastcall fn_004ac4c0(SharedCount* self, int unusedEdx,
     try {
         self->pi = new (fn_006a0920(0x14)) CountedImpl(p);
     } catch (...) {
-        fn_00405e30(&d, 0, p);
+        d(p);
         throw;
     }
     return self;

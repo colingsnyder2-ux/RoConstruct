@@ -1,4 +1,5 @@
-// from server: 84% by atomic.potato
+// from server: 100% by lenkuti
+
 struct S
 {
     void f();
@@ -8,6 +9,7 @@ void S::f()
 {
     struct V
     {
+        char prefix[0x38];
         void (__thiscall *g)(V *, int);
     };
 

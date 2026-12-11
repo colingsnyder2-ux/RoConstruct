@@ -3,7 +3,7 @@
 extern "C" int __fastcall fn_004eaae0(void* self, int unusedEdx, int a1, int a2, int a3);
 extern "C" int __fastcall fn_004ea9a0(void* self, int unusedEdx, int a1);
 extern "C" int __fastcall fn_004eaa40(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_0042b680(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
+extern "C" int __fastcall fn_0042b680(void* self, int unusedEdx, int a1, int a2, int a3); // INFERRED: arity from the single call site
 
 // INFERRED: unknown globals (vtable and float constant)
 extern "C" char g_00826f2c[];

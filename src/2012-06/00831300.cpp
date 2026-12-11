@@ -1,16 +1,10 @@
-// from server: 61% by atomic.potato
-struct S
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+void** __cdecl f(void** first, void** last, void** dest)
 {
-};
-
-void __cdecl f(void *a, void *b, void *c)
-{
-    char *d = (char *)b;
-    char *e = (char *)c;
-    while (d != a)
-    {
-        d -= 4;
-        e -= 4;
-        *(void **)e = *(void **)d;
-    }
+    void** l = last;
+    while (first != l)
+        *--dest = *--l;
+    return dest;
 }

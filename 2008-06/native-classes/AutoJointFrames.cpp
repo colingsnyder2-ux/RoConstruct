@@ -29,4 +29,15 @@ namespace RBX
 		joint->setJointCoord(1, value);
 		raisePropertyChanged(prop_C1);
 	}
+
+	// 005e27b0 / 005e27c0 (`mov eax, [ecx+0x150]; add eax, 0x28 / 0x58; ret`): the joint's jointCoord0 / jointCoord1
+	const G3D::CoordinateFrame& AutoJoint::getC0() const
+	{
+		return joint->getJointCoord(0);
+	}
+
+	const G3D::CoordinateFrame& AutoJoint::getC1() const
+	{
+		return joint->getJointCoord(1);
+	}
 }

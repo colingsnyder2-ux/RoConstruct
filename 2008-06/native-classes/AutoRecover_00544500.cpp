@@ -4,7 +4,8 @@
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
 namespace std {
-struct _Iterator_base_aux {
+class _Iterator_base_aux { // INFERRED: exe name ?_Same_container@_Iterator_base_aux@std@@QBE_NABV12@@Z (class)
+public:
     bool _Same_container(const _Iterator_base_aux&) const;
 };
 }

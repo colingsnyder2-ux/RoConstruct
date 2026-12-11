@@ -1,21 +1,12 @@
-// from server: 65% by atomic.potato
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+extern "C" long __cdecl _InterlockedIncrement(volatile long*);
 extern "C" long __cdecl _InterlockedExchangeAdd(volatile long*, long);
+#pragma intrinsic(_InterlockedIncrement)
 #pragma intrinsic(_InterlockedExchangeAdd)
+struct Rc { void* vt; volatile long rc; };
+struct Ptr { Rc* p; };
+Rc* getp(void* x);
+Ptr* f(Ptr* out, void* a) { volatile int z=0; Rc* r = getp(&a); out->p = r; if (r) _InterlockedIncrement(&r->rc); return out; }
 
-struct CSelectionPropGrid
-{
-    void* m_vtable;
-    volatile long m_refCount;
-};
-
-extern "C" void* __cdecl create_00437f40(void*, void**);
-
-void* __cdecl create_0043a580(CSelectionPropGrid* unused, CSelectionPropGrid** out)
-{
-    void* value = 0;
-    void* result = create_00437f40(&value, (void**)out);
-    *out = (CSelectionPropGrid*)result;
-    if (result != 0)
-        _InterlockedExchangeAdd(&((CSelectionPropGrid*)result)->m_refCount, 1);
-    return result;
-}

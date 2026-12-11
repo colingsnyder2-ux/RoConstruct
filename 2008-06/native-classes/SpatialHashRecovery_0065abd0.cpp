@@ -101,7 +101,7 @@ namespace RBX
 	// childless (+0x12), destroys it (006597d0) and clears it from its parents (00659920); an unshared level-0 cell is
 	// cleared from its parents too. The node goes back on the level-0 (+0x6c) or level > 0 (+0x70) free list and
 	// nodesOut (+0x78) drops. GUARDED: needs the header declarations of destroyNode and the three helpers
-	// (removeNodeFromHash 00659830, destroyTreeNode 006597d0, removeTreeChild 00659920). INFERRED: helper names.
+	// (removeNodeFromHash 00659830, releaseTreeNode 006597d0, removeTreeChild 00659920). INFERRED: helper names.
 	void SpatialHash::destroyNode(SpatialNode* destroy)
 	{
 		SpatialNode* nextPrimitiveLink = destroy->nextPrimitiveLink;
@@ -148,7 +148,7 @@ namespace RBX
 			SpatialTreeNode* tree = static_cast<SpatialLevelNode*>(destroy)->treeNode;
 			if (--tree->refCount == 0 && tree->childMask == 0)
 			{
-				destroyTreeNode(tree);
+				releaseTreeNode(tree);
 				removeTreeChild(tree->level, tree->gridId);
 			}
 		}

@@ -1,4 +1,6 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: opaque type, only used by pointer in this unit
+struct Elem8;
 // INFERRED: this is std::vector<boost::shared_ptr<RBX::Instance>>::_Insert_n
 // (VC9, _SECURE_SCL iterator passed as container+ptr = 2 dwords).
 #include <new>
@@ -14,7 +16,8 @@ struct InstVec {
     SPEntry* end;       // +0x14
 };
 
-extern "C" Elem8 *fn_00659f60(Elem8* first, Elem8* last, Elem8* dest);
+// INFERRED: 8-arg cdecl helper (uninitialized_copy-like), signature from the call sites
+extern "C" int fn_00659f60(void* first, int a1, int a2, int a3, int a4, int a5, int a6, int a7);
 extern "C" int __fastcall fn_0065ac20(void* self, int unusedEdx, int a1, int a2, int a3);
 extern "C" int __fastcall fn_0067d5b0(void* self, int unusedEdx, int a1, int a2, int a3);
 extern "C" int fn_00670820(int a1, int a2, int a3);

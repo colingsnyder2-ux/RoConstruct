@@ -14,7 +14,7 @@ struct RCObject {
 };
 
 extern "C" int fn_006a0920(int a1);
-extern "C" void fn_004e3570(const float* size, void* vertexBuf, void* indexBuf);
+extern "C" void __fastcall fn_004e3570(void* self, int unusedEdx, int a1, int a2, int a3); // INFERRED: arity/convention from the single call site
 extern "C" void __fastcall fn_00548570(void* self, int unusedEdx);                   // RenderBase::Mesh::Mesh()
 extern "C" RCObject* __fastcall fn_004dd2e0(void* self, int unusedEdx, int prim);   // Mesh::Level::Level(Primitive)
 extern "C" void __fastcall fn_004dcbb0(void* arr, int unusedEdx, void* rcp);        // Array<RCP<Level>>::append

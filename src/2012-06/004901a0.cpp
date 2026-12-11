@@ -1,35 +1,43 @@
-// from server: 80% by atomic.potato
-extern "C" long __cdecl _InterlockedExchangeAdd(volatile long*, long);
-#pragma intrinsic(_InterlockedExchangeAdd)
-
-struct VInstance {
-    char pad0[0x10];
-    void** array;
-    int capacity;
-    int index;
-    int count;
-    void release();
-};
-
-void VInstance::release() {
-    if (count != 0) {
-        void* p = array[index];
-        void* obj = *(void**)((char*)p + 4);
-        if (obj != 0) {
-            if (_InterlockedExchangeAdd((volatile long*)((char*)obj + 4), -1) == 1) {
-                ((void(__thiscall*)(void*))(*(void***)obj)[1])(obj);
-                if (_InterlockedExchangeAdd((volatile long*)((char*)obj + 8), -1) == 1) {
-                    ((void(__thiscall*)(void*))(*(void***)obj)[2])(obj);
-                }
-            }
-        }
-        index++;
-        if (capacity <= index) {
-            index = 0;
-        }
-        count--;
-        if (count == 0) {
-            index = 0;
-        }
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD /D_SECURE_SCL=0
+extern "C" long __cdecl _InterlockedIncrement(long volatile*);
+extern "C" long __cdecl _InterlockedDecrement(long volatile*);
+#pragma intrinsic(_InterlockedIncrement, _InterlockedDecrement)
+namespace boost {
+namespace detail {
+class sp_counted_base {
+public:
+    long use_count_;
+    long weak_count_;
+    virtual ~sp_counted_base() {}
+    virtual void dispose() = 0;
+    virtual void destroy() { delete this; }
+    void add_ref_copy() { _InterlockedIncrement(&use_count_); }
+    void release() {
+        if (_InterlockedDecrement(&use_count_) == 0) { dispose(); weak_release(); }
     }
+    void weak_release() { if (_InterlockedDecrement(&weak_count_) == 0) destroy(); }
+};
+class shared_count {
+public:
+    sp_counted_base* pi_;
+    shared_count() : pi_(0) {}
+    shared_count(shared_count const& r) : pi_(r.pi_) { if (pi_ != 0) pi_->add_ref_copy(); }
+    ~shared_count() { if (pi_ != 0) pi_->release(); }
+};
 }
+template<class T> class shared_ptr {
+public:
+    T* px;
+    detail::shared_count pn;
+};
+}
+#include <deque>
+struct E { boost::shared_ptr<int> p; int x; };
+struct Q {
+    char pad[0xc];
+    std::deque<E> d;
+    void pop();
+};
+void Q::pop() { d.pop_front(); }

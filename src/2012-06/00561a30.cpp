@@ -1,16 +1,14 @@
-// from server: 63% by atomic.potato
-struct Creator
-{
-    void initialize();
+// from server: 100% by Xemicl
+// roc-cl: 21022
+// roc-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD
+struct S {
+    int a, b, c, d;
+    unsigned short lo; unsigned short hi;
+    S();
 };
-
-void Creator::initialize()
+S::S() : a(0), b(0), c(0), d(0)
 {
-    *(int*)((char*)this + 0) = 0;
-    *(int*)((char*)this + 4) = 0;
-    *(int*)((char*)this + 8) = 0;
-    *(int*)((char*)this + 12) = 0;
-    *(unsigned short*)((char*)this + 0) = 2;
-    *(unsigned short*)((char*)this + 18) = 0xffff;
-    *(unsigned short*)((char*)this + 16) = 0;
+    *(unsigned short *)this = 2;
+    hi = 0xffff;
+    lo = 0;
 }

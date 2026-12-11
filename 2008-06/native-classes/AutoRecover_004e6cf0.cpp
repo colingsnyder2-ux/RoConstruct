@@ -20,23 +20,19 @@ struct HashIter {
 
 extern "C" HashIter* __fastcall fn_004e6cf0(HashIter* self, int unusedEdx, HashIter* out, int unusedPostfix)
 {
-    out->bucket = self->bucket;
-    out->node = self->node;
-    out->f8 = self->f8;
-    out->bucketCount = self->bucketCount;
-    out->buckets = self->buckets;
-    out->f14 = self->f14;
+    HashIter old = *self;
+    *out = old;
 
-    self->node = self->node->next;
-    if (!self->node) {
-        do {
-            ++self->bucket;
-            if (self->bucket >= self->bucketCount) {
-                self->done = 1;
-                return out;
-            }
-            self->node = self->buckets[self->bucket];
-        } while (!self->node);
+    HashNode* n = self->node->next;
+    self->node = n;
+    while (!n) {
+        ++self->bucket;
+        if (self->bucket >= self->bucketCount) {
+            self->done = 1;
+            break;
+        }
+        n = self->buckets[self->bucket];
+        self->node = n;
     }
     return out;
 }

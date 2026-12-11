@@ -1,7 +1,7 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS
 // INFERRED: MSVC 2008 std::_Tree<set<int>>::_Insert-style multi-insert path (unique check constant-folded away).
-extern "C" int __fastcall fn_005423f0(void* self, int unusedEdx);
-extern "C" int fn_00541d90(int value);
+extern "C" int __fastcall fn_005423f0(void* self, int unusedEdx, int a1); // INFERRED: arity from the call site
+extern "C" char* __fastcall fn_00541d90(void* ecxArg, int unusedEdx, int value); // INFERRED: ecx + edx + one stack arg per call sites; returns node _Isnil char*
 extern "C" int* fn_00541d90_cdecl(int a1);
 extern "C" int fn_0054c610(int a1);
 extern "C" int* fn_0054c630(int a1);

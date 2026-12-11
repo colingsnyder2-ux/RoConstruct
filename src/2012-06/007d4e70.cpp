@@ -1,15 +1,14 @@
-// from server: 62% by atomic.potato
-struct S
-{
-    int* data;
-    void f(int* out, int* value);
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+struct V3 { int a, b, c; };
+struct S {
+    char pad[8];
+    char* data;
+    V3 f(void* v);
 };
-
-void S::f(int* out, int* value)
+V3 S::f(void* v)
 {
-    int offset = value ? (int)value - 0x1c : 0;
-    int* entry = (int*)((char*)data + offset);
-    out[0] = entry[0];
-    out[1] = entry[1];
-    out[2] = entry[2];
+    int off = v ? (int)v - 0x1c : 0;
+    return *(V3*)(data + off);
 }

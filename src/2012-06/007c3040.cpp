@@ -1,19 +1,12 @@
-// from server: 64% by atomic.potato
-extern "C" int sub_759160(void *);
-
-extern "C" unsigned char g_flag;
-
-struct S
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+extern bool g_flag;
+struct V { void m(int); };
+struct S { char pad[0x84]; int* vb; void f(int a); };
+void S::f(int a)
 {
-    void *value;
-    void *f();
-};
-
-void *S::f()
-{
-    if (g_flag)
-        return 0;
-
-    int *p = (int *)value;
-    return (void *)sub_759160((char *)this + 0x84 + p[0]);
+    if (!g_flag)
+        ((V*)((char*)this + 0x84 + *vb))->m(a);
 }
+

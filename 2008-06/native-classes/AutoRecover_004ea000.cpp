@@ -1,4 +1,8 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: opaque type, only used by pointer in this unit
+struct Fn4e6220Node;
+struct Fn4e6220Self;
+struct Fn4e6220Key;
 #include <windows.h>
 
 // INFERRED: this is an inlined std::map<Key, RCP<Texture>>::operator[] on a key of 0x18 bytes.
@@ -36,7 +40,7 @@ struct IterResult {
     TexNode* node;
 };
 
-extern "C" Fn4e6220Node* __fastcall fn_004e6220(Fn4e6220Self* self, int unusedEdx, Fn4e6220Key* k);
+extern "C" Fn4e6220Node* __fastcall fn_004e6220(int key); // INFERRED: single register arg, from the call site
 extern "C" int __fastcall fn_004e9a30(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
 extern "C" void __fastcall fn_00598fa0(RcObject** self, int unusedEdx, void* p);
 extern "C" void __fastcall fn_0045ad90(RcObject* self, int unusedEdx);

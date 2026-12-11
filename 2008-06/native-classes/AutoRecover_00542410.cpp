@@ -13,8 +13,8 @@ extern "C" FnIter* __fastcall fn_005409b0(void* self, int unusedEdx, FnIter* out
 extern "C" FnIter* __fastcall fn_0054f140(void* self, int unusedEdx, FnIter* out);
 extern "C" int __fastcall fn_00541e20(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5);
 extern "C" int fn_0054c630(int a1);
-extern "C" char *fn_0054c640(char* self);
-extern "C" char *fn_00541da0(char* self);
+extern "C" int __fastcall fn_0054c640(void* self, int unusedEdx, int a1); // INFERRED: ecx+edx+one stack arg per the call sites
+extern "C" int __fastcall fn_00541da0(void* self, int unusedEdx, int a1); // INFERRED: ecx+edx+one stack arg per the call sites
 extern "C" void __fastcall fn_0054f900(void* self, int unusedEdx, int ptr);
 extern "C" void __fastcall fn_00543610(void* self, int unusedEdx, int ptr, int count);
 

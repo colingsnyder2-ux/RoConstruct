@@ -36,14 +36,14 @@ MouseCommand* GrabTool::onMouseDown(const UIEvent& input)
 
 MouseCommand* GrabTool::isSticky() const { return new GrabTool(workspace); }
 
-template<> const Name& Named<MouseCommand, sGrabTool>::getName() const
-{
-    return NativeToolName<GrabTool>::get();
-}
-template<> MouseCommand* TToolVerb<GrabTool, RunStateVerb>::newMouseCommand()
-{
-    return new GrabTool(dataModel->getWorkspace());
-}
+// dedup: RBX::Named<class RBX::MouseCommand,&char * RBX::sGrabTool>::getName defined in client_app_v8datamodel_ToolVerbFactories.cpp.obj
+
+
+
+// dedup: RBX::TToolVerb<class RBX::GrabTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
+
+
+
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).

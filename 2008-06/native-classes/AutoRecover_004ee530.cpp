@@ -7,7 +7,7 @@ int __fastcall fn_005630e0(void* self, int unusedEdx);            // GuidRegistr
 void* fn_00508580(unsigned size, unsigned align);                 // G3D::System::alignedMalloc
 void fn_00508a30(void* p, unsigned char v, unsigned n);           // G3D::System::memset
 int __fastcall fn_004e93b0(void* self, int unusedEdx, int a1, int a2);
-int __fastcall fn_004d7e30(void* self, int unusedEdx);
+int __fastcall fn_004d7e30(void* self);
 int __fastcall fn_004e5cd0(void* self, int unusedEdx, int a1);
 int __fastcall fn_004e7630(void* self, int unusedEdx, int a1, int a2);
 int __fastcall fn_004e5d30(void* self, int unusedEdx, int a1);
@@ -42,7 +42,7 @@ extern "C" void* fn_004ee530(int pos, unsigned key)
         void* tmp = fn_00508580(0x28, 0x10);
         fn_00508a30(tmp, 0, 0x28);
         fn_004e93b0(reg, 0, (int)&key, (int)&tmp);
-        fn_004d7e30(&tmp, 0);
+        fn_004d7e30(&tmp);
         buckets = *(unsigned char***)(reg + 8);
         nb = *(unsigned*)(reg + 0xc);
         n = buckets[key % nb];

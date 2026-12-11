@@ -59,21 +59,7 @@ namespace RBX
 		return parent ? parent->sub_005e7370() + 1 : 1;
 	}
 
-	// 005e7530: newTouch(p0, p1) then newTouch(p1, p0) (005e74c0).
-	void Primitive::onNewTouch(Primitive* p0, Primitive* p1)
-	{
-		newTouch(p0, p1);
-		newTouch(p1, p0);
-	}
-
-	// 005e7580: geometry (+0x9c) slot 2 (getGeometryType) == GEOMETRY_BALL, Constants::getJointK 00649730 with the
-	// grid size at geometry +0x4.
-	float Primitive::computeJointK() const
-	{
-		Geometry::GeometryType type = geometry->getGeometryType();
-		return Constants::getJointK(geometry->getGridSize(), type == Geometry::GEOMETRY_BALL);
-	}
-
+// dedup: Primitive::computeJointK defined in Fn_005e7580.obj
 	// 005e7850: surfaceType[id] at +0xb8 + 4 * id.
 	void Primitive::setSurfaceType(NormalId id, SurfaceType newSurfaceType)
 	{
@@ -83,14 +69,26 @@ namespace RBX
 
 	// 005e7910: out-of-line ~EdgeList: the two G3D::Array destructors (otherPrimitives +0x10, then edges +0x4;
 	// G3D::System::alignedFree 00507d20), with an EH frame.
-	EdgeList::~EdgeList()
-	{
-	}
+	// dedup: RBX::EdgeList::~EdgeList defined in Fn_005e7df0.obj
 
-	// 005e7bd0: contacts.edges (+0x18 + 0x4: data +0x1c, size +0x20), first element or NULL.
-	Contact* Primitive::getFirstContact()
+
+
+// dedup: Primitive::getFirstContact defined in Fn_005e7bd0.obj
+	// 005e7c10 (`ret 4`; callers getFirstRigid 005e7c80 and getNextRigid 005e7ca0): the first rigid joint (weld / snap) from
+	// `start` on, walking the joint edges with getNextJoint (inline: edge index + 1 against joints.edges.size()).
+	RigidJoint* Primitive::getFirstRigidAt(Edge* start)
 	{
-		return contacts.edges.size() > 0 ? static_cast<Contact*>(contacts.edges[0]) : NULL;
+		for (Joint* joint = static_cast<Joint*>(start); joint != NULL; )
+		{
+			if (RigidJoint::isRigidJoint(joint))
+				return static_cast<RigidJoint*>(joint);
+
+			// getNextJoint 005e7ba0 expanded inline (same shape as PrimitiveState.cpp's body)
+			int i = joint->getIndex(this) + 1;
+			Edge* next = i < joints.edges.size() ? joints.edges[i] : NULL;
+			joint = static_cast<Joint*>(next);
+		}
+		return NULL;
 	}
 
 #ifdef PRIMITIVE_HEADER_DECLARES_GETFIRSTRIGID
@@ -134,9 +132,5 @@ namespace RBX
 		return NULL;
 	}
 
-	// 005e7f10: vtable slot 3, geometry->getRadius() (Geometry slot 4) as a tail jump.
-	float Primitive::getRadius() const
-	{
-		return geometry->getRadius();
-	}
+// dedup: Primitive::getRadius defined in Fn_005e7f10.obj
 }

@@ -1,16 +1,8 @@
-// from server: 67% by atomic.potato
-extern "C" void __stdcall G1_func_00b22648(void*, const char*);
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+struct String {
+    __declspec(dllimport) String(const char*);
+    char d[28];
+};String f(int code){ volatile int z = 0; if (code != 8) return String(""); return String("Backspace"); }
 
-struct S {
-    void* __cdecl f(int a, const char* b);
-};
-
-void* S::f(int a, const char* b)
-{
-    void* p = 0;
-    if (a == 8)
-        G1_func_00b22648(&p, "RBXAuthenticationNegotiation:");
-    else
-        G1_func_00b22648(&p, "Backspace");
-    return p;
-}

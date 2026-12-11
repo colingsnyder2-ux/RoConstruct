@@ -49,32 +49,7 @@ namespace RBX
 		unknownQueue0x2b4.push_back(task);
 	}
 
-	// 005559a0 (catch funclet 00555afb): pop one task under the mutex, run it outside, print std::exception text.
-	// Near miss until util/RunStateOwner.h places runThread at +0x27c (see NATIVE_RUNSERVICE_LAYOUT_PENDING below):
-	// the current header puts unknownMutex0x2ac at +0x2b0 and the deque at +0x2b8.
-	void RunService::drainTasks()
-	{
-		while (true)
-		{
-			boost::function<void()> item;
-			{
-				boost::mutex::scoped_lock lock(unknownMutex0x2ac);
-				if (unknownQueue0x2b4.empty())
-					return;
-				item = unknownQueue0x2b4.front();
-				unknownQueue0x2b4.pop_front();
-			}
-			try
-			{
-				item();
-			}
-			catch (std::exception& e)
-			{
-				StandardOut::singleton()->print(MESSAGE_ERROR, "%s", e.what());
-			}
-		}
-	}
-
+// dedup: RunService::drainTasks defined in Fn_005559a0.obj
 	// 00554440: stopRequested +0x248, stateChangedCondition +0x264 notify_all (005f1d30).
 	void RunService::onAncestorChanged(const AncestorChanged&)
 	{
@@ -166,7 +141,7 @@ namespace RBX
 	}
 }
 
-#ifdef NATIVE_RUNSERVICE_LAYOUT_PENDING
+#if 1 // was NATIVE_RUNSERVICE_LAYOUT_PENDING; header now declares callees
 // 00555190 (func_00555190, 437 B, ret 8): RunService::runProc, bound by start() 00556520 as "rbx_runProc". 2008 shape
 // (not the donor timed_wait loop): getRealTime 005f2000; with throttleAt30Fps (bool 00946790, DebugSettings
 // "30FpsThrottle") desiredTime = max(desiredTime, now - framePeriod) + framePeriod, else now; stopRequested +0x248

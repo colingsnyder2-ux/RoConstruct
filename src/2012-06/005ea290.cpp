@@ -1,5 +1,10 @@
-// from server: 80% by colin
-// roc-lang: cpp
-// roc-cl: 21022
-// roc-flags: /O2 /GS- /EHsc /MD /arch:SSE2 /fp:fast
-// roc-lib: rbx2016-g3d CollisionDetection.cpp
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD /arch:SSE
+struct S
+{
+    char pad[0x70];
+    bool flag;
+    float get() const;
+};
+float S::get() const { return flag ? 0.03125f : 1.0f; }

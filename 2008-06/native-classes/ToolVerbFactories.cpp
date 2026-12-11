@@ -24,95 +24,95 @@ template<> MouseCommand* TToolVerb<ArrowTool,RunStateVerb>::newMouseCommand() {
     return new ArrowTool(this->dataModel->getWorkspace());
 }
 // from tests/NativeAxisMoveToolMethodsTrial.cpp
-template<> MouseCommand* TToolVerb<AxisMoveTool, RunStateVerb>::newMouseCommand() {
-    return new AxisMoveTool(dataModel->getWorkspace());
-}
+// dedup: RBX::TToolVerb<class RBX::AxisMoveTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
+
+
 // from tests/NativeCloneToolTrial.cpp
-template<> MouseCommand* TToolVerb<CloneTool, RunStateVerb>::newMouseCommand() { return new CloneTool(dataModel->getWorkspace()); }
+// dedup: RBX::TToolVerb<class RBX::CloneTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
 // from tests/NativeFlatToolTrial.cpp
-template<> MouseCommand* TToolVerb<FlatTool, RunStateVerb>::newMouseCommand() { return new FlatTool(dataModel->getWorkspace()); }
+// dedup: RBX::TToolVerb<class RBX::FlatTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
 // from tests/NativeGameToolFactoryTrial.cpp
-template<> MouseCommand* TToolVerb<GameTool,RunStateVerb>::newMouseCommand() {
-    return new GameTool(this->dataModel->getWorkspace());
-}
+// dedup: RBX::TToolVerb<class RBX::GameTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
+
+
 // from tests/NativeGlueToolFactoryTrial.cpp
-template<> MouseCommand* TToolVerb<GlueTool, RunStateVerb>::newMouseCommand() { return new GlueTool(dataModel->getWorkspace()); }
+// dedup: RBX::TToolVerb<class RBX::GlueTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
 // from tests/NativeGrabToolTrial.cpp
-template<> MouseCommand* TToolVerb<GrabTool, RunStateVerb>::newMouseCommand() { return new GrabTool(dataModel->getWorkspace()); }
+// dedup: RBX::TToolVerb<class RBX::GrabTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
 // from tests/NativeHammerWorkerTrial.cpp
-template<> MouseCommand* TToolVerb<HammerTool, RunStateVerb>::newMouseCommand() { return new HammerTool(dataModel->getWorkspace()); }
+// dedup: RBX::TToolVerb<class RBX::HammerTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
 // from tests/NativeHingeToolFactoryTrial.cpp
-template<> MouseCommand* TToolVerb<HingeTool, RunStateVerb>::newMouseCommand() { return new HingeTool(dataModel->getWorkspace()); }
+// dedup: RBX::TToolVerb<class RBX::HingeTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
 // from tests/NativeInletToolFactoryTrial.cpp
-template<> MouseCommand* TToolVerb<InletTool, RunStateVerb>::newMouseCommand() { return new InletTool(dataModel->getWorkspace()); }
+// dedup: RBX::TToolVerb<class RBX::InletTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
 // from tests/NativeLaserTrial.cpp
-template<> MouseCommand* TToolVerb<LaserTool, RunStateVerb>::newMouseCommand() { return new LaserTool(dataModel->getWorkspace()); }
+// dedup: RBX::TToolVerb<class RBX::LaserTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
 // from tests/NativeLeftMotorToolFactoryTrial.cpp
-template<> MouseCommand* TToolVerb<LeftMotorTool, RunStateVerb>::newMouseCommand() { return new LeftMotorTool(dataModel->getWorkspace()); }
+// dedup: RBX::TToolVerb<class RBX::LeftMotorTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
 // from tests/NativeModelSetFrontToolFactoryTrial.cpp
 template<> MouseCommand* TToolVerb<ModelSetFrontTool, RunStateVerb>::newMouseCommand() { return new ModelSetFrontTool(dataModel->getWorkspace()); }
 // from tests/NativeModelToolsTrial.cpp
-template<> MouseCommand* TToolVerb<AnchorTool, RunStateVerb>::newMouseCommand() { return new AnchorTool(dataModel->getWorkspace()); }
-template<> MouseCommand* TToolVerb<LockTool, RunStateVerb>::newMouseCommand() { return new LockTool(dataModel->getWorkspace()); }
+// dedup: RBX::TToolVerb<class RBX::AnchorTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
+// dedup: RBX::TToolVerb<class RBX::LockTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
 // from tests/NativeNullToolFactoryTrial.cpp
 template<> MouseCommand* TToolVerb<NullTool,RunStateVerb>::newMouseCommand() {
     return new NullTool(this->dataModel->getWorkspace());
 }
 // from tests/NativeOscillateMotorToolFactoryTrial.cpp
-template<> MouseCommand* TToolVerb<OscillateMotorTool, RunStateVerb>::newMouseCommand() { return new OscillateMotorTool(dataModel->getWorkspace()); }
+// dedup: RBX::TToolVerb<class RBX::OscillateMotorTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
 // from tests/NativePartToolsFactoriesTrial.cpp
-template<> MouseCommand* TToolVerb<FillTool, RunStateVerb>::newMouseCommand() { return new FillTool(dataModel->getWorkspace()); }
-template<> MouseCommand* TToolVerb<DropperTool, RunStateVerb>::newMouseCommand() { return new DropperTool(dataModel->getWorkspace()); }
-template<> MouseCommand* TToolVerb<ModelSetPrimaryPartTool, RunStateVerb>::newMouseCommand() { return new ModelSetPrimaryPartTool(dataModel->getWorkspace()); }
+// dedup: RBX::TToolVerb<class RBX::FillTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
+// dedup: RBX::TToolVerb<class RBX::DropperTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
+// dedup: RBX::TToolVerb<class RBX::ModelSetPrimaryPartTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
 // from tests/NativeResizeToolFactoryTrial.cpp
 template<> MouseCommand* TToolVerb<ResizeTool, RunStateVerb>::newMouseCommand() {
     return new ResizeTool(dataModel->getWorkspace());
 }
 // from tests/NativeRightMotorToolFactoryTrial.cpp
-template<> MouseCommand* TToolVerb<RightMotorTool, RunStateVerb>::newMouseCommand() { return new RightMotorTool(dataModel->getWorkspace()); }
+// dedup: RBX::TToolVerb<class RBX::RightMotorTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
 // from tests/NativeRocketWorkerTrial.cpp
 template<> MouseCommand* TToolVerb<RocketTool,RunStateVerb>::newMouseCommand() { return new RocketTool(dataModel->getWorkspace()); }
 // from tests/NativeSlingshotWorkerTrial.cpp
 template<> MouseCommand* TToolVerb<SlingshotTool,RunStateVerb>::newMouseCommand() { return new SlingshotTool(dataModel->getWorkspace()); }
 // from tests/NativeStudsToolFactoryTrial.cpp
-template<> MouseCommand* TToolVerb<StudsTool, RunStateVerb>::newMouseCommand() { return new StudsTool(dataModel->getWorkspace()); }
+// dedup: RBX::TToolVerb<class RBX::StudsTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
 // from tests/NativeToolCheckedTrial.cpp
 // from tests/NativeWeldToolFactoryTrial.cpp
-template<> MouseCommand* TToolVerb<WeldTool, RunStateVerb>::newMouseCommand() { return new WeldTool(dataModel->getWorkspace()); }
+// dedup: RBX::TToolVerb<class RBX::WeldTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
 // Named<...>::getName for the tool classes (from the same trials).
-template<> const Name& Named<ArrowToolBase, sAxisMoveTool>::getName() const {
-    return NativeToolName<AxisMoveTool>::get();
-}
+// dedup: RBX::Named<class RBX::ArrowToolBase,&char * RBX::sAxisMoveTool>::getName defined in client_app_v8datamodel_workspace.cpp.obj
+
+
 template<> const Name& Named<MouseCommand, sCloneTool>::getName() const { return NativeToolName<CloneTool>::get(); }
 template<> const Name& Named<SurfaceTool, sFlatTool>::getName() const { return NativeToolName<FlatTool>::get(); }
 template<> const Name& Named<MouseCommand, sGameTool>::getName() const {
     return NativeToolName<GameTool>::get();
 }
-template<> const Name& Named<SurfaceTool, sGlueTool>::getName() const { return NativeToolName<GlueTool>::get(); }
+// dedup: RBX::Named<class RBX::SurfaceTool,&char * RBX::sGlueTool>::getName defined in client_app_v8datamodel_workspace.cpp.obj
 template<> const Name& Named<MouseCommand, sGrabTool>::getName() const { return NativeToolName<GrabTool>::get(); }
 
 template<> const Name& Named<MouseCommand, sHammerTool>::getName() const { return NativeToolName<HammerTool>::get(); }
-template<> const Name& Named<SurfaceTool, sHingeTool>::getName() const { return NativeToolName<HingeTool>::get(); }
-template<> const Name& Named<SurfaceTool, sInletTool>::getName() const { return NativeToolName<InletTool>::get(); }
+// dedup: RBX::Named<class RBX::SurfaceTool,&char * RBX::sHingeTool>::getName defined in client_app_v8datamodel_workspace.cpp.obj
+// dedup: RBX::Named<class RBX::SurfaceTool,&char * RBX::sInletTool>::getName defined in client_app_v8datamodel_workspace.cpp.obj
 template<> const Name& Named<MouseCommand, sLaserTool>::getName() const { return NativeToolName<LaserTool>::get(); }
-template<> const Name& Named<SurfaceTool, sLeftMotorTool>::getName() const { return NativeToolName<LeftMotorTool>::get(); }
+// dedup: RBX::Named<class RBX::SurfaceTool,&char * RBX::sLeftMotorTool>::getName defined in client_app_v8datamodel_workspace.cpp.obj
 template<> const Name& Named<SurfaceTool, sModelSetFrontTool>::getName() const { return NativeToolName<ModelSetFrontTool>::get(); }
 template<> const Name& Named<ModelTool, sAnchorTool>::getName() const { return NativeToolName<AnchorTool>::get(); }
 template<> const Name& Named<ModelTool, sLockTool>::getName() const { return NativeToolName<LockTool>::get(); }
-template<> const Name& Named<SurfaceTool, sOscillateMotorTool>::getName() const { return NativeToolName<OscillateMotorTool>::get(); }
+// dedup: RBX::Named<class RBX::SurfaceTool,&char * RBX::sOscillateMotorTool>::getName defined in client_app_v8datamodel_workspace.cpp.obj
 
-template<> const Name& Named<PartTool, sFillTool>::getName() const { return NativeToolName<FillTool>::get(); }
-template<> const Name& Named<PartTool, sDropperTool>::getName() const { return NativeToolName<DropperTool>::get(); }
-template<> const Name& Named<PartTool, sModelSetPrimaryPartTool>::getName() const { return NativeToolName<ModelSetPrimaryPartTool>::get(); }
+// dedup: RBX::Named<class RBX::PartTool,&char * RBX::sFillTool>::getName defined in revtp.obj
+// dedup: RBX::Named<class RBX::PartTool,&char * RBX::sDropperTool>::getName defined in revtp.obj
+// dedup: RBX::Named<class RBX::PartTool,&char * RBX::sModelSetPrimaryPartTool>::getName defined in revtp.obj
 template<> const Name& Named<ArrowToolBase, sArrowTool>::getName() const { return NativeToolName<ArrowTool>::get(); }  // 005a1830
 template<> const Name& Named<ArrowToolBase, sResizeTool>::getName() const {
     return NativeToolName<ResizeTool>::get();
 }
-template<> const Name& Named<SurfaceTool, sRightMotorTool>::getName() const { return NativeToolName<RightMotorTool>::get(); }
+// dedup: RBX::Named<class RBX::SurfaceTool,&char * RBX::sRightMotorTool>::getName defined in client_app_v8datamodel_workspace.cpp.obj
 template<> const Name& Named<ShootTool,sRocketTool>::getName() const { return NativeToolName<RocketTool>::get(); }
 template<> const Name& Named<ShootTool,sSlingshotTool>::getName() const { return NativeToolName<SlingshotTool>::get(); }
-template<> const Name& Named<SurfaceTool, sStudsTool>::getName() const { return NativeToolName<StudsTool>::get(); }
-template<> const Name& Named<SurfaceTool, sWeldTool>::getName() const { return NativeToolName<WeldTool>::get(); }
+// dedup: RBX::Named<class RBX::SurfaceTool,&char * RBX::sStudsTool>::getName defined in client_app_v8datamodel_workspace.cpp.obj
+// dedup: RBX::Named<class RBX::SurfaceTool,&char * RBX::sWeldTool>::getName defined in client_app_v8datamodel_workspace.cpp.obj
 // isChecked: one template body, instantiated per tool (tests/NativeToolCheckedMultiTrial.cpp).
 template<class Tool, class Base> bool TToolVerb<Tool, Base>::isChecked() const {
     MouseCommand* command = this->dataModel->getWorkspace()->getCurrentMouseCommand();

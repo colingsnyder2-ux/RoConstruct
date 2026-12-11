@@ -1,11 +1,16 @@
-// from server: 91% by Xemicl
-// roc-cl: 30729
+// from server: 100% by Xemicl
+// roc-cl: 21022
 // roc-flags: /O2 /GS- /EHsc /MD
-struct B1 { int a; }; struct B2 { int b; };
-struct Owner : B1, B2 { void call(int); };
-struct Functionality { bool a; bool b; Functionality() { b = false; a = true; } };
-struct Holder { Functionality f; int x; Holder() : x(0) {} };
-struct Desc { typedef void (Owner::*Fn)(int);
-  Desc(Fn fn, const char* a, const char* b, int z, Functionality fu, Desc* o); ~Desc(); char pad[0x40]; };
-extern Desc other;
-static Desc desc(&Owner::call, "loadString", "key", 0, Holder().f, &other);
+struct Base1 { int a; }; struct Base2 { int b; };
+struct Owner : Base1, Base2 { void call(int); };
+struct MemberDescriptor { char pad[0x40]; ~MemberDescriptor(); };
+extern MemberDescriptor preferredDesc;
+struct Attributes { bool isDeprecated; bool isX; const MemberDescriptor* preferred;
+ Attributes():isDeprecated(false),isX(false),preferred(0){}
+ static Attributes deprecated(const MemberDescriptor& p){ Attributes a; a.isDeprecated=true; a.preferred=&p; return a; } };
+template<class C> struct FuncDescriptor {
+    typedef void (C::*Fn)(int);
+    FuncDescriptor(Fn fn, const char* name, const char* arg, int security, Attributes attr);
+    ~FuncDescriptor(); char pad[0x40];
+};
+static FuncDescriptor<Owner> desc(&Owner::call, "loadString", "key", 0, Attributes::deprecated(preferredDesc));

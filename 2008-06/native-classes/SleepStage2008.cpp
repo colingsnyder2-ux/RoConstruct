@@ -429,7 +429,6 @@ namespace RBX
 			for (int i = 0; i < edges.size(); i++)
 			{
 				Edge* edge = edges[i];
-
 				if (edgeIsAwake(edge))
 				{
 					wakeEdge(edge);
@@ -515,12 +514,14 @@ namespace RBX
 		for (int i = 0; i < edges.size(); i++)
 		{
 			Edge* edge = edges[i];
+			if (!edge || !edge->inPipeline()) continue;
 
 			if (edgeIsAwake(edge))
 			{
 				if (isAffecting(edge))
 				{
 					Assembly* other = a->otherAssembly(edge);
+					if (!other) continue;
 
 					if (getState(other) == Sim::AWAKE)
 					{
@@ -616,12 +617,14 @@ namespace RBX
 		for (int i = 0; i < edges.size(); i++)
 		{
 			Edge* edge = edges[i];
+			if (!edge || !edge->inPipeline()) continue;
 
 			if (edgeIsAwake(edge))
 			{
 				if (isAffecting(edge))
 				{
 					Assembly* other = a->otherAssembly(edge);
+					if (!other) continue;
 
 					if (preventNeighborSleep(other))
 					{

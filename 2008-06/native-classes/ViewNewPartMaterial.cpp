@@ -1,4 +1,4 @@
-// native-flags: /O2 /GS- /EHsc /MD /fp:fast /I{headers}/partmaterial-profile /I{headers}/file-mesh-provider /I{headers}/part-embedded /I{headers}/partchunk-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
+// native-flags: /O2 /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers}/partmaterial-profile /I{headers}/file-mesh-provider /I{headers}/part-embedded /I{headers}/partchunk-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
 // 2008-06 native RBX::ViewNew::Part::getMaterial 004eb190 (inactive; Part vtable 00826f94 slot 5, 2849 bytes, ret 4,
 // EH frame 007caa1c with a catch (const std::exception&) handler 004ebc46). Flags and include profile follow the
 // sibling Decal / Texture::getMaterial unit native-classes/ViewNewSurfaceMaterial2008.cpp (004ebe70 / 004ec070 exact);
@@ -17,13 +17,15 @@
 //              getRightLeg 005d8d10 / getTorso 005d8b10, the second getLeftArm 005d8e10 / getRightArm 005d8f10 /
 //              getTorso; ContentProvider (ServiceProvider 00465210) requestContentFile 00562670; the clothing image
 //              helper 005ef840 (std::string by value, the mime Name, false, 1.0f); texture factory 00551920
-//              (ViewBase +0xc textureManager, name, false); the texture's float property (slot 3) = 00826fd4.
+//              (ViewBase +0xc textureManager, name, false); the texture's float property (slot 3) = [009326f8].
 //   fallback   usesMegaTexture 004e5f80 -> getMegaMaterial 004f1a60; FILE_MESH (+0x130 == 5) special shape ->
 //              getTextureId 004e5f50 / getVertColor (+0x180) / getAlpha 0059eca0; otherwise getMaterial 004f1c60.
 #undef OGRE_NONCLIENT_BUILD
 #define NOMINMAX
 #define NATIVE_HUMANOID2008_DONOR_CONNECTOR
 #include <winsock2.h>
+// The file-mesh-provider NativeContentProvider.h copy wraps ContentRequest in the RBX_CONTENT_REQUEST_DEFINED guard that
+// util/ContentProvider.h also uses, so whichever header comes first defines it once (no per-source workaround).
 #include "util/NativeContentProvider.h"
 #include "ViewNew/PartChunk.h"
 #include "v8tree/Service.h"
@@ -37,12 +39,21 @@
 #include "RbxGraphics/TextureProxyBase2008.h"
 #include "util/StandardOut.h"
 // INFERRED: descriptive helper/global names (same externs as ViewNewSurfaceMaterial2008.cpp), target calls
-// 00551730 / 00551920 / 005ef840, the float 00826fd4 and the global RCP 00972878.
-extern RBX::RenderBase::MaterialBase* createPartMaterial();
+// 00551920 / 005ef840 and the global RCP 00972878. 00551730 is RBX::RenderBase::createMaterial,
+// defined in AppUnit550AggregateChunk.cpp and declared in RenderLib/AggregateChunk2008.h (redeclared here; the
+// earlier extern createPartMaterial() named no definition and linked to a stub).
+namespace RBX { namespace RenderBase { MaterialBase* createMaterial(); } }
 extern RBX::TextureProxyBase* createPartTexture(G3D::TextureManager*, const std::string&, bool);
 extern std::string composeClothingTexture(std::string, const RBX::Name&, bool, float);
-extern const float decalTextureScale;
-extern G3D::ReferenceCountedPointer<RBX::RenderBase::MaterialBase> emptyPartMaterial;
+// 009326f8 (not 00826fd4): the writable .data float the three clothing setFloatProperty calls load (offsets 1273 /
+// 1614 / 1908 of this body); data-initialized to 1.0f and halved by CRobloxWnd::createRenderer 0045d4c0 on low video
+// memory. Declared exactly as CRobloxWndWindow.cpp declares it (INFERRED placeholder name, no unit defines it yet);
+// the earlier extern const decalTextureScale had no definition, and 2.0f literals / a defined const fail the
+// referenced-data check.
+extern "C" float g_009326f8;
+// INFERRED: name. 00972878 is the empty-material RCP, a .bss global without a guard flag just below the
+// MaterialFactory cache pointer 00972880 / once flag 00972884 of the next unit; it was extern-only (no definition).
+G3D::ReferenceCountedPointer<RBX::RenderBase::MaterialBase> emptyPartMaterial;       // 00972878
 
 namespace RBX { namespace ViewNew {
 
@@ -50,7 +61,7 @@ namespace RBX { namespace ViewNew {
 G3D::ReferenceCountedPointer<RenderBase::MaterialBase> Part::getMaterial()
 {
 	if (emptyPartMaterial.isNull()) {
-		emptyPartMaterial = createPartMaterial();
+		emptyPartMaterial = RenderBase::createMaterial();
 		emptyPartMaterial->appendLevel(TextureProxyBaseRef(), G3D::Color3::WHITE, 0, 0, 0, 0);
 	}
 	try {
@@ -88,11 +99,11 @@ G3D::ReferenceCountedPointer<RenderBase::MaterialBase> Part::getMaterial()
 						ServiceProvider::create<ContentProvider>(partInstance.get())->requestContentFile(pants, &pantsStatus, filename);
 						if (pantsStatus == ContentProvider::Succeeded) {
 							std::string composed = composeClothingTexture(filename, pants.mimeType(), false, 1.0f);
-							material = createPartMaterial();
+							material = RenderBase::createMaterial();
 							material->appendLevel(TextureProxyBaseRef(NULL), color, 0.9f, 50.0f, partInstance->getReflectance(), partInstance->alpha());
 							TextureProxyBase* texture = createPartTexture(view->textureManager.get(), composed, false);
 							material->appendLevel(TextureProxyBaseRef(texture), G3D::Color3::WHITE, 0.9f, 50.0f, partInstance->getReflectance(), partInstance->alpha() + 0.001f);
-							texture->setFloatProperty(decalTextureScale);
+							texture->setFloatProperty(g_009326f8);
 							if (shirt.isNull() || partInstance.get() != humanoid->getTorso())
 								materialInvalid = false;
 						}
@@ -105,14 +116,14 @@ G3D::ReferenceCountedPointer<RenderBase::MaterialBase> Part::getMaterial()
 							if (humanoid->getTorso() == partInstance.get() && material.notNull() && material.notNull()) {
 								TextureProxyBase* texture = createPartTexture(view->textureManager.get(), composed, false);
 								material->appendLevel(TextureProxyBaseRef(texture), G3D::Color3::WHITE, 0.9f, 50.0f, partInstance->getReflectance(), partInstance->alpha() + 0.002f);
-								texture->setFloatProperty(decalTextureScale);
+								texture->setFloatProperty(g_009326f8);
 do {} while (false);
 							} else {
-								material = createPartMaterial();
+								material = RenderBase::createMaterial();
 								material->appendLevel(TextureProxyBaseRef(), color, 0.9f, 50.0f, partInstance->getReflectance(), partInstance->alpha());
 								TextureProxyBase* texture = createPartTexture(view->textureManager.get(), composed, false);
 								material->appendLevel(TextureProxyBaseRef(texture), G3D::Color3::WHITE, 0.9f, 50.0f, partInstance->getReflectance(), partInstance->alpha() + 0.001f);
-								texture->setFloatProperty(decalTextureScale);
+								texture->setFloatProperty(g_009326f8);
 							}
 							materialInvalid = false;
 							} while (false);
@@ -145,7 +156,7 @@ do {} while (false);
 				}
 				G3D::Vector3 vertexColor = specialShape->getVertColor();
 				float transparency = specialShape->getAlpha();
-				material = createPartMaterial();
+				material = RenderBase::createMaterial();
 				material->appendLevel(TextureProxyBaseRef(createPartTexture(view->textureManager.get(), textureFile, false)), G3D::Color3(vertexColor), 0, 0.1f, 0, transparency);
 				materialInvalid = false;
 				goto done;

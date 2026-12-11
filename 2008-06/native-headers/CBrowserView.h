@@ -1,5 +1,8 @@
 #pragma once
 #include "CSecureHtmlView.h"
+#ifndef _XTP_EXCLUDE_CALENDAR
+#define _XTP_EXCLUDE_CALENDAR
+#endif
 #include <XTToolkitPro.h>
 #include <atlbase.h>
 #include <algorithm>

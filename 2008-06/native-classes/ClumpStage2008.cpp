@@ -4,6 +4,9 @@
 #include "v8world/ClumpStage2008.h"
 #include "v8world/Joints2008.h"
 #include "v8world/Primitive2008.h"
+#define NATIVE_CLUMP_DECL // the native 2008 RBX::Clump / RBX::Assembly (getCanSleep inline, onPrimitiveCanSleepChanged 005e6530)
+#include "v8world/AssemblyLayout.h"
+#include "v8world/SleepStage2008.h"
 
 namespace RBX
 {
@@ -85,5 +88,26 @@ namespace RBX
 	// 0064cf50
 	ClumpStage::~ClumpStage()
 	{
+	}
+
+	// 0064cad0: tail call of the downstream TreeStage::process (00669410).
+	void ClumpStage::process()
+	{
+		static_cast<TreeStage*>(getDownstream())->process();
+	}
+
+	// 0064cda0: process the tree, then re-read the assembly's canSleep (the cached bool behind the dirty flag) around
+	// Assembly::onPrimitiveCanSleepChanged 005e6530; when it flipped, wake the assembly through the SleepStage
+	// (IStage::findStage inline: the stage walk starts at this stage).
+	void ClumpStage::onPrimitiveCanSleepChanged(Primitive* p)
+	{
+		static_cast<TreeStage*>(getDownstream())->process();
+
+		Assembly* assembly = p->getAssemblyNoCheck();
+		bool before = assembly->getCanSleep();
+		assembly->onPrimitiveCanSleepChanged(p);
+
+		if (before != assembly->getCanSleep())
+			static_cast<SleepStage*>(findStage(IStage::SLEEP_STAGE))->onWakeUpRequest(assembly, false);
 	}
 }

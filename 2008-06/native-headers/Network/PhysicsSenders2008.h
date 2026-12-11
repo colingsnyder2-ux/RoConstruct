@@ -185,6 +185,9 @@ namespace RBX
 		private:
 			Replicator* replicator;                                                // +0x4
 			PartItems items;                                                       // +0x8
+			bool clockSynced;                                                      // browser-clock normalization (see InterpolationReceiverRecovery receivePacket): sender RakNet clocks are per-process in Wasm, so raw timestamps skew against step()'s local time
+			long long clockOffsetMs;
+			int clockSamples;                                                    // packets used for the offset estimate; frozen after the first 30 so later transit jitter cannot shift stored history timestamps
 
 		public:
 			InterpolatingPhysicsReceiver(Replicator* replicator);                  // 004b5e80

@@ -39,10 +39,20 @@ extern "C" double __cdecl fabs(double);
 // objects built by Motor ctor 005e36e0 initializers 007f6e00 / 007f6dc0. Their getters/setters are
 // getCurrentAngle/setCurrentAngle and getDesiredAngle/setDesiredAngle (assembly calls 005e5da0 and
 // stores +0x94 respectively), matching the sibling VelocityMotor descriptors in Feature.cpp.
-extern const float toleranceBase;   // INFERRED: binary constant at 00827494 (root_ref_bind)
+const float toleranceBase = 1.0f;   // INFERRED: binary constant at 00827494
 extern const float toleranceScale;  // INFERRED: binary constant at 0083f6d4 (root_ref_bind)
 
 namespace RBX {
+
+float Motor::getCurrentAngle() const
+{
+	return static_cast<MotorJoint*>(joint)->getCurrentAngle();
+}
+
+float Motor::getDesiredAngle() const
+{
+	return static_cast<MotorJoint*>(joint)->desiredAngle;
+}
 
 static Reflection::PropDescriptor<Motor, float> prop_CurrentAngle("CurrentAngle", "Data", &Motor::getCurrentAngle, &Motor::setCurrentAngle, Reflection::PropertyDescriptor::STANDARD);
 static Reflection::PropDescriptor<Motor, float> prop_DesiredAngle("DesiredAngle", "Data", &Motor::getDesiredAngle, &Motor::setDesiredAngle, Reflection::PropertyDescriptor::STANDARD);

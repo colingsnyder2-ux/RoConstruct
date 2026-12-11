@@ -1,4 +1,8 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: opaque type, only used by pointer in this unit
+struct Fn4e6220Node;
+struct Fn4e6220Self;
+struct Fn4e6220Key;
 
 // INFERRED: this looks like a std::map::find over a red-black tree with a
 // checked iterator that is a (proxy, node) pair, returned through an out pointer.
@@ -26,7 +30,7 @@ struct FindTree {
     FindNode* head;    // +0x18
 };
 
-extern "C" Fn4e6220Node* __fastcall fn_004e6220(Fn4e6220Self* self, int unusedEdx, Fn4e6220Key* k);
+extern "C" Fn4e6220Node* __fastcall fn_004e6220(int key); // INFERRED: single register arg, from the call site
 
 extern "C" void __fastcall fn_004e8720(FindTree* self, int unusedEdx, FindIter* out, FindKey* key)
 {

@@ -80,6 +80,7 @@ public:
     virtual void onServiceProvider(const ServiceProvider*, const ServiceProvider*);
     virtual boost::shared_ptr<Instance> createChild(const Name&);
     const std::string& getName() const { return name; }
+    bool isACompat(std::string className); // additive Lua IsA compatibility; non-virtual
     std::string getFullName() const;   // INFERRED: ?getFullName@Instance@RBX@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ (header gap, header_gap_fill.py proposal)
     Instance* getParent() const { return parent; }
     // INFERRED: 2007 donor v8tree/Instance.h defines both inline; the recursion keeps an out-of-line copy:
@@ -89,6 +90,7 @@ public:
     bool isDescendentOf(const Instance*) const; // 00422ae0
 private:
     void predelete();   // 0055b060 ?predelete@Instance@RBX@@AAEXXZ (private, registry symbol)
+    static void predelete(Instance*);   // INFERRED: 0055b770 (Deleter::operator() calls it; 2008 mangling CAXPAV12@@Z = private static)
 public:
     // 00423700; name provisional
     bool canAcceptChildren(std::vector<boost::shared_ptr<Instance> >::const_iterator,
@@ -144,15 +146,22 @@ public:
     }
     template<class T> const T* getTypedParent() const { return rbx_static_cast<const T*>(parent); }
     template<class T> T* getTypedParent() { return rbx_static_cast<T*>(parent); }
-    template<class T> const T* getTypedRoot() const {
+    // INFERRED: noinline + iterative body (as pv-parent/v8tree/Instance.h). The original keeps getTypedRoot<PVInstance> out of
+    // line at 005836d0 (registry: decorated-signature + unique-body) as a dynamic_cast loop (mov esi,eax; jne back); the donor's
+    // recursive form compiles to a self tail-jmp (0.68 vs original without asserts), this form to 1.00 (heap5 objcmp).
+    template<class T> __declspec(noinline) const T* getTypedRoot() const {
         RBXASSERT(dynamic_cast<const T*>(this));
-        const T* typedParent = dynamic_cast<const T*>(parent);
-        return typedParent ? typedParent->getTypedRoot<T>() : static_cast<const T*>(this);
+        const Instance* current = this;
+        const T* typedParent = dynamic_cast<const T*>(current->parent);
+        while (typedParent) { current = typedParent; typedParent = dynamic_cast<const T*>(current->parent); }
+        return static_cast<const T*>(current);
     }
     template<class T> const T* queryTypedParent() const { return dynamic_cast<T*>(parent); }
     template<class T> T* queryTypedParent() { return dynamic_cast<T*>(parent); }
     bool canAddChild(const Instance*) const;
     void setParent(Instance*);
+    int findChildIndex(const Instance* child) const;   // INFERRED name (00558ac0): index of child in the children vector
+    void setParent2(boost::shared_ptr<Instance> instance) { setParent(instance.get()); } // INFERRED: donor inline, out of line copy 004ab530
     bool isAncestorOf(const Instance*) const;   // 004c9c50
     static void signalDescendentRemoving(const boost::shared_ptr<Instance>&, Instance*, Instance*);   // 00558370
     static void signalDescendentAdded(Instance*, Instance*, Instance*);   // 00558220
@@ -166,6 +175,7 @@ public:
     void raisePropertyChanged(const Reflection::PropertyDescriptor& descriptor); // 0040db00
     std::string getClassNameStr() const;
     Instance* findFirstChildByName(const std::string&) const;
+    Instance* findFirstChildByNameRecursive(const std::string&) const;   // INFERRED: 005581b0 (header gap; no registry name; called by findFirstChildByName2 00558970)
     Instance* findFirstChildByClassName(std::string) const; // 0046ae30; name provisional.
     // Lua-bound wrappers of the reflection function descriptors (initializers 007f2910..007f2a30). INFERRED names:
     // donor tools/rbxgs include/v8tree/Instance.h (inline there; the 2008-06 binary has out-of-line bodies).
@@ -177,6 +187,8 @@ private:
     void readChild(const ::XmlElement*, IReferenceBinder&);
     void writeProperties(::XmlElement*) const;
 public:
+    void readProperties(const ::XmlElement*, IReferenceBinder&);   // INFERRED: 00557920 (header gap; registry ?readProperties@Instance@RBX@@QAEX...)
+    void read(const ::XmlElement*, IReferenceBinder&);             // INFERRED: 0055b6f0 (header gap; registry ?read@Instance@RBX@@QAEX..., non-virtual)
     void readChildren(const ::XmlElement*, IReferenceBinder&);
     void writeChildren(::XmlElement*);
     virtual XmlElement* write();

@@ -2,8 +2,8 @@
 // Authentic Mesh declarations and donor access/lifetime methods, checked against 2008 originals.
 #include "ViewNew/RenderBaseMesh.h"
 namespace RBX { namespace RenderBase {
-Mesh::ShadowSurface::ShadowSurface() {}
-Mesh::ShadowSurface::~ShadowSurface() {}
+// dedup: RBX::RenderBase::Mesh::ShadowSurface::ShadowSurface defined in client_rbxview_ShadowSurface.cpp.obj
+// dedup: RBX::RenderBase::Mesh::ShadowSurface::~ShadowSurface defined in client_rbxview_ShadowSurface.cpp.obj
 const G3D::ReferenceCountedPointer<Mesh::Level> Mesh::detailLevel(float detail) const
 {
 	int index = detailIndex(detail);

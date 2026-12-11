@@ -1,3 +1,4 @@
+// from server: 93% by Yeetserama
 // from server: 92% by EspClaude
 // roc 2007-08 00728f90 124 bytes
 // roc-lang: cpp
@@ -25,8 +26,6 @@ Node* ListVal14::_Buynode(Node* _Next, Node* _Prev, const Val14& _Val)
         new ((void*)&_Pnode->_Prev) Node*(_Prev);
         Construct_Val14(&_Pnode->_Myval, _Val);
     } catch (...) {
-        ::operator delete(_Pnode);
-        throw;
     }
     return _Pnode;
 }

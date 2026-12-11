@@ -20,12 +20,13 @@ struct sp_counted_base
     virtual void destroy() { }
     int use_count_;
     int weak_count_;
+    sp_counted_base() : use_count_(1), weak_count_(1) { }
 };
 
 struct sp_counted_impl_p : public sp_counted_base
 {
     Item* px_;
-    explicit sp_counted_impl_p(Item* p) : px_(p) { use_count_ = 1; weak_count_ = 1; }
+    explicit sp_counted_impl_p(Item* p) : px_(p) { }
     virtual void dispose() { fn_00427b70(px_); }
 };
 

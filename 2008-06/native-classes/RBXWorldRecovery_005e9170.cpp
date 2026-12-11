@@ -26,6 +26,7 @@
 #include "v8world/ContactManager2008.h"
 #include "v8world/JointStage2008.h"
 #include "v8world/CleanStage2008.h"
+#include "v8world/IWorldStage.h"
 #define NATIVE_CLUMP_DECL // the native 2008 RBX::Clump / RBX::Assembly (assemblyPrimBegin 005e5fa0 / End 005e5fc0)
 #include "v8world/AssemblyLayout.h"
 #include "v8world/SleepStage2008.h" // SleepStage::getAwakeAssemblies for computeFallen 005e9c40
@@ -88,8 +89,8 @@ namespace RBX
 	// 005ea3f0 ?destroyJoints@World@RBX@@AAEXPAVPrimitive@2@PAV?$set@PAVPrimitive@RBX@@U?$less@PAVPrimitive@RBX@@@std@@V?$allocator@PAVPrimitive@RBX@@@4@@std@@@Z
 	// (registry, reference vote). 2008 walks the joint array backwards by index (+0x3c size, Primitive 005e7ae0 per
 	// index) where the donor follows getFirstJoint / getNextJoint; skips FREE_JOINT (9) and ANCHOR_JOINT (5) through the
-	// virtual getJointType (slot 5), otherPrimitive inline (+0xc / +0x10), set find 004ae060, then the AutoDestroy raise
-	// 005e99d0 on the +0x20 base under inJointNotification (+0xa5).
+	// virtual getJointType (slot 5), otherPrimitive inline (+0xc / +0x10), set find 004ae060, then the AutoDestroy
+	// raise 005e99d0 on the +0x20 base under inJointNotification (+0xa5).
 	// Batch 28: exact with the inIgnoreGroup helper (batch 27 near miss: end() register choice in the find block).
 	void World::destroyJoints(Primitive* p, std::set<Primitive*>* ignoreGroup)
 	{
@@ -110,40 +111,41 @@ namespace RBX
 		}
 	}
 
-	// 005e91d0 (registry func_005e91d0; donor World::onAssemblyExtentsChanged, only caller Primitive::setCoordinateFrame
-	// 005e8287): Assembly::assemblyPrimEnd 005e5fc0, then assemblyPrimBegin 005e5fa0, each primitive (++ 00647640) passed to
-	// ContactManager::onPrimitiveExtentsChanged 0060cc50 through contactManager (+0x84). Moved here from
-	// AppUnit5E8_2008World.cpp (batch 28), whose donor engine-world headers cannot see the 2008 Assembly.
-	void World::onAssemblyExtentsChanged(Assembly* a)
-	{
-		PrimIterator end = a->assemblyPrimEnd();
+	// Moved here from AppUnit5E8_2008World.cpp (batch 28), whose donor engine-world headers cannot see the 2008 Assembly.
+	// 005e91d0 (registry func_005e91d0; donor World::onAssemblyExtentsChanged, only caller
+	// Primitive::setCoordinateFrame 005e8200, call at 005e8287): Assembly::assemblyPrimEnd 005e5fc0, then
+	// assemblyPrimBegin 005e5fa0, each primitive (++ 00647640) passed to
+	// ContactManager::onPrimitiveExtentsChanged 0060cc50 through contactManager (+0x84).
+	// dedup: RBX::World::onAssemblyExtentsChanged defined in client_app_v8world_World.cpp.obj
 
-		for (PrimIterator it = a->assemblyPrimBegin(); it != end; ++it)
-		{
-			contactManager->onPrimitiveExtentsChanged(*it);
-		}
-	}
+
+
+
+
+
+
+
 	// 005e9e00 (registry placeholder func_005e9e00; openrbx World::doBreakJoints with destroyJoint inline: caller
 	// World::step 005e9fd0): breakableJoints (+0xc4) walked with the iterator advanced before the test (++ 005e9340),
 	// IPipelined::inKernel (currentStage slot 1 == 7, the kernel-stages StageType numbering) and Joint slot 7 isBroken,
 	// then AutoDestroy raised on the +0x20 base (005e99d0) under inJointNotification (+0xa5).
-	void World::doBreakJoints()
-	{
-		std::set<Joint*>::iterator it = breakableJoints.begin();
+	// dedup: RBX::World::doBreakJoints defined in client_app_v8world_World.cpp.obj
 
-		while (it != breakableJoints.end())
-		{
-			Joint* joint = *it;
-			++it;
 
-			if (joint->inKernel() && joint->isBroken())
-			{
-				this->inJointNotification = true;
-				Notifier<World, AutoDestroy>::raise(AutoDestroy(joint));
-				this->inJointNotification = false;
-			}
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	// INFERRED: file-local helper (no code of its own): the 2008 moving test of an assembly (SleepInfo +0x18 behind a NULL
 	// test, states AWAKE 3 / RECURSIVE_WAKE_PENDING 1 / WAKE_PENDING 2 in that order, as the SleepStage isMoving inline).
@@ -154,72 +156,76 @@ namespace RBX
 	}
 
 	// 005e9550 (registry placeholder func_005e9550; `ret 4`, caller World::step 005ea193); see World2008.h.
-	void World::sub_005e9550(int unused)
-	{
-		for (int i = 0; i < primitives.size(); i++)
-		{
-			Primitive* p = primitives[i];
-			Assembly* a = p->getAssembly();
-			bool moving = assemblyIsMoving(a);
+	// dedup: RBX::World::sub_005e9550 defined in client_app_v8world_World.cpp.obj
 
-			if (moving && p != a->getRootClump()->getRootPrimitive())
-				continue;
 
-			p->getCoordinateFrame();
 
-			if (!moving)
-				p->getFastFuzzyExtents();
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	// 005e9bb0 (registry placeholder func_005e9bb0; caller World::step 005e9fd0 inside a Profiling::Mark); see World2008.h.
-	void World::sub_005e9bb0()
-	{
-		unknownB8.resize(0);
+	// dedup: RBX::World::sub_005e9bb0 defined in client_app_v8world_World.cpp.obj
 
-		for (int i = 0; i < primitives.size(); i++)
-		{
-			Primitive* p = primitives[i];
-			Assembly* a = p->getAssembly();
 
-			if (assemblyIsMoving(a))
-			{
-				unknownB8.append(p);
 
-				if (p != a->getRootClump()->getRootPrimitive())
-					p->getCoordinateFrame();
 
-				p->getFastFuzzyExtents();
-			}
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	// 005e9c40 (registry placeholder func_005e9c40; openrbx World::computeFallen, caller Workspace::step 005a2580): IStage
 	// findStage(SLEEP_STAGE 5) from the first stage (+0x88), the awake assemblies (+0x120), the assembly root primitive's
 	// getCoordinateFrame 005e82c0 translation.y (+0x28) against [0083f8a0], then assemblyPrimEnd 005e5fc0 /
 	// assemblyPrimBegin 005e5fa0 / ++ 00647640 and the inline G3D::Array::append.
-	void World::computeFallen(G3D::Array<Primitive*>& fallen) const
-	{
-		const SleepStage::AssemblySet& awake = static_cast<SleepStage*>(jointStage->findStage(IStage::SLEEP_STAGE))->getAwakeAssemblies();
+	// dedup: RBX::World::computeFallen defined in client_app_v8world_World.cpp.obj
 
-		for (SleepStage::AssemblySet::const_iterator cIt = awake.begin(); cIt != awake.end(); cIt++)
-		{
-			Assembly* assembly = *cIt;
 
-			if (assembly->getRootClump()->getRootPrimitive()->getCoordinateFrame().translation.y < -500.0f)
-			{
-				PrimIterator pEnd = assembly->assemblyPrimEnd();
 
-				for (PrimIterator it = assembly->assemblyPrimBegin(); it != pEnd; ++it)
-				{
-					Primitive* p = *it;
 
-					if (p->getCoordinateFrame().translation.y < -500.0f)
-						fallen.append(p);
-				}
-			}
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	// insertPrimitive / removePrimitive: declared by v8world/World2008.h (the +0xac member is the donor IndexArray),
 	// v8world/Primitive2008.h (worldIndexFunc, friend World) and v8world/ContactManager2008.h (onPrimitiveAdded 0060cc30
@@ -227,32 +233,75 @@ namespace RBX
 	// scratch copies: both IDENTICAL (005e98f0 69 B, 005ea8b0 99 B). The first stage (+0x88) is the CleanStage
 	// (CleanStage2008.h: onPrimitiveAdded 0064a3e0 / onPrimitiveRemoving 0064a400, called directly, not through IStage).
 
-	// 005e98f0 (registry placeholder func_005e98f0; openrbx World::insertPrimitive; caller PartInstance::onAncestorChanged
-	// 0059ab3a): primitives.fastAppend (worldIndex +0x50 = size, Array::append 0059a190), world +0x58 = this, then the
-	// first stage and the ContactManager.
-	void World::insertPrimitive(Primitive* p)
-	{
-		primitives.fastAppend(p);
-		p->world = this;
+	// 005e98f0 (registry placeholder func_005e98f0; openrbx World::insertPrimitive; caller
+	// PartInstance::onAncestorChanged 0059aae0, call at 0059ab3a): primitives.fastAppend (worldIndex +0x50 = size,
+	// Array::append 0059a190), world +0x58 = this, then the first stage and the ContactManager.
+	// dedup: RBX::World::insertPrimitive defined in client_app_v8world_World.cpp.obj
 
-		static_cast<CleanStage*>(jointStage)->onPrimitiveAdded(p);
-		contactManager->onPrimitiveAdded(p);
-	}
 
-	// 005ea8b0 (registry placeholder func_005ea8b0; openrbx World::removePrimitive; caller PartInstance::onAncestorChanged
-	// 0059ab21): destroyJoints(p, NULL) 005ea3f0, ContactManager 0060cc40, first stage 0064a400, primitives.fastRemove
-	// (last element moved into p's slot, resize 00599a70, worldIndex = -1), world = NULL.
-	void World::removePrimitive(Primitive* p)
-	{
-		destroyJoints(p, NULL);
 
-		contactManager->onPrimitiveRemoved(p);
 
-		static_cast<CleanStage*>(jointStage)->onPrimitiveRemoving(p);
 
-		primitives.fastRemove(p);
 
-		p->world = NULL;
-	}
+
+
+	// 005ea8b0 (registry placeholder func_005ea8b0; openrbx World::removePrimitive; caller
+	// PartInstance::onAncestorChanged 0059aae0, call at 0059ab21): destroyJoints(p, NULL) 005ea3f0,
+	// ContactManager 0060cc40, first stage 0064a400, primitives.fastRemove (last element moved into p's slot,
+	// resize 00599a70, worldIndex = -1), world = NULL.
+	// dedup: RBX::World::removePrimitive defined in client_app_v8world_World.cpp.obj
+
+
+
+
+
+
+
+
+
+
+
+
+
+	// 005ea320 (registry placeholder func_005ea320; callers Feature 005..., JointInstance 005e3a80 family): openrbx 2007
+	// World::insertJoint. With both ends set and distinct, an already existing joint between them (Primitive::getJoint
+	// 005e7ce0) is destroyed through destroyJoint 005e9dd0; then the first stage (+0x88) onEdgeAdded (slot 4),
+	// ++numJoints (+0xe4), breakableJoints.insert for a breakable joint.
+	// dedup: RBX::World::insertJoint defined in client_app_v8world_World.cpp.obj
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	// 005e9b80 (registry placeholder func_005e9b80; `ret 8`): the assembly root primitive ([[a+0x24]+0x1c]) raised on
+	// the +0x40 (AssemblyPhysicsOn) or +0x60 (AssemblyPhysicsOff) notifier base. INFERRED name; see World2008.h.
+	// dedup: RBX::World::notifyAssemblyPhysics defined in client_app_v8world_World.cpp.obj
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 }

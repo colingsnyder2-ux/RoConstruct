@@ -54,13 +54,13 @@ namespace RBX
 
 	// 006602b0: PartByLocalCharacter::filterResult and Unlocked::unlocked are inlined.
 	// Parked with 00660260: the base call is inlined only once 006601c0 stays out of line (46 bytes against 97).
-	HitTestFilter::Result UnlockedPartByLocalCharacter::filterResult(const Primitive* testMe) const
-	{
-		HitTestFilter::Result result = PartByLocalCharacter::filterResult(testMe);
-		if (result == HitTestFilter::INCLUDE_PRIM)
-			return Unlocked::unlocked(testMe) ? HitTestFilter::INCLUDE_PRIM : HitTestFilter::STOP_TEST;
-		return result;
-	}
+	// dedup: RBX::UnlockedPartByLocalCharacter::filterResult defined in 006602b0.rounds-pair2.s.obj
+
+
+
+
+
+
 
 	// 00660320: the parent test is expanded one level before the out-of-line Instance::isDescendentOf 00422ae0.
 	HitTestFilter::Result FilterStairs::filterResult(const Primitive* testMe) const

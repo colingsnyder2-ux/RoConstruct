@@ -1,25 +1,15 @@
-// from server: 67% by Intel
-
-
-
-
-extern "C" void* __cdecl sub_521FE0();
-extern "C" int __cdecl sub_7CCD90(void*, int);
-extern "C" void __cdecl sub_B229DC(void*);
-extern "C" void __cdecl sub_983144(int, void*);
-extern "C" void __cdecl G1_func_00974680();
-
-struct VInstance {
-    void func_006A7AC0();
-};
-
-void VInstance::func_006A7AC0() {
-    void* v1 = sub_521FE0();
-    void* v2 = *(void**)v1;
-    if (!sub_7CCD90(v2, 3)) {
-        void* local_8[2];
-        sub_B229DC(local_8);
-        sub_983144(0xCE064C, local_8);
-    }
-    G1_func_00974680();
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+struct Ex { __declspec(dllimport) Ex(); char d[12]; };
+extern char exType;
+bool __cdecl check(void* p, int k);
+void** __cdecl getp();
+void __cdecl crash(const char* s);
+extern "C" __declspec(noreturn) void __stdcall throwException(void*, void*);
+int __cdecl f()
+{
+    if (!check(*getp(), 3)) { Ex e; throwException(&e, &exType); }
+    crash("User-generated crash");
+    return 0;
 }

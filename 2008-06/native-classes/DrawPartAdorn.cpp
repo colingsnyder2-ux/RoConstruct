@@ -47,22 +47,22 @@ namespace RBX
 	// 00677380 ?hitTest@HitTest@RBX@@SA_NABVPart@2@AAVRay@G3D@@AAVVector3@5@M@Z. Switch on Part::type
 	// (+0x00): 0 -> hitTestBall 00677190, 1 -> hitTestBox 00677300, 2 -> hitTestCylinder 00677260
 	// (those three bodies live in HitTestShapes.cpp). Caller: PartInstance::hitTest 0059abe0.
-	bool HitTest::hitTest(const Part& part, G3D::Ray& rayInPartCoords, G3D::Vector3& hitPointInPartCoords, float gridToReal)
-	{
-		switch (part.type)
-		{
-			case Part::BALL_PART:
-				return hitTestBall(part, rayInPartCoords, hitPointInPartCoords, gridToReal);
+	// dedup: RBX::HitTest::hitTest defined in client_rendering_appdraw_HitTest.cpp.obj
 
-			case Part::BLOCK_PART:
-				return hitTestBox(part, rayInPartCoords, hitPointInPartCoords, gridToReal);
 
-			case Part::CYLINDER_PART:
-				return hitTestCylinder(part, rayInPartCoords, hitPointInPartCoords, gridToReal);
-		}
 
-		return false;
-	}
+
+
+
+
+
+
+
+
+
+
+
+
 
 	// 006773f0 ?cylinder@DrawAdorn@RBX@@SAXPAVAdorn@2@ABVCoordinateFrame@G3D@@HMMABVColor3@5@@Z.
 	// Callees: Math::getAxisRotationMatrix 005dead0, Matrix3::operator* 00513350, Matrix3::operator= 00513220,

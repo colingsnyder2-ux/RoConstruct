@@ -31,7 +31,15 @@ namespace RBX {
 			{
 				return Quaternion(x * fNum, y * fNum, z * fNum, w * fNum);
 			}
-			Quaternion operator*(const Quaternion& other) const;
+			// INFERRED: the exe has no out-of-line Quaternion::operator*(const Quaternion&); SimBody::step folds the product (00658a30,
+			// same shape as G3D::Quat::operator*), so the original header defined it inline. Hamilton product.
+			Quaternion operator*(const Quaternion& other) const
+			{
+				return Quaternion(w * other.x + x * other.w + y * other.z - z * other.y,
+				                  w * other.y + y * other.w + z * other.x - x * other.z,
+				                  w * other.z + z * other.w + x * other.y - y * other.x,
+				                  w * other.w - x * other.x - y * other.y - z * other.z);
+			}
 			Quaternion operator+(const Quaternion& other) const
 			{
 				return Quaternion(x + other.x, y + other.y, z + other.z, w + other.w);

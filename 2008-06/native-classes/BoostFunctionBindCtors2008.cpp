@@ -12,6 +12,7 @@
 #include <boost/function.hpp>
 #include <boost/shared_ptr.hpp>
 #include "util/Name.h"
+#include "util/boost.hpp"
 #include "v8datamodel/Visit.h"
 #include "Network/Replicator2008.h"
 #include "reflection/reflection.h"

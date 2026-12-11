@@ -94,7 +94,7 @@ Primitive* ContactManager::getFastHit(const Ray& ray, const Array<const Primitiv
     Vector3int32 grid = SpatialHash::realToHashGrid(0, ray.origin);
 
     float length = ray.direction.magnitude();
-    float maxDistance = std::min(5000.0f, length);
+    float maxDistance = (std::min)(5000.0f, length);
 
     Ray unitRay = ray.unit();
 

@@ -1,18 +1,7 @@
-// from server: 83% by atomic.potato
-struct S
-{
-    int pad[102];
-    int value198;
-    int value19c;
-    int value1a0;
-    int value1a4;
-    void f(int *out);
-};
-
-void S::f(int *out)
-{
-    out[0] = value198;
-    out[1] = value19c;
-    out[2] = value1a0;
-    out[3] = value1a4;
-}
+// from server: 100% by Xemicl
+// roc-lang: cpp
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+struct R { int a, b, c, d; };
+struct S { char pad[0x198]; R v; R get() const; };
+R S::get() const { return v; }

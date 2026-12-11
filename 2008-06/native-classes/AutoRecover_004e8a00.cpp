@@ -9,7 +9,7 @@ public:
 };
 }
 
-extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
+extern "C" int __fastcall fn_004d7e30(void* self);
 extern "C" int __fastcall fn_004e7880(void* self, int unusedEdx, int a1);
 
 // INFERRED: the unknown global at 0x826bfc is the vtable of the array-like sub-object.
@@ -27,7 +27,7 @@ struct SubArr {
     ~SubArr()
     {
         vtbl = (void*)g_00826bfc;
-        fn_004d7e30(this, 0);
+        fn_004d7e30(this);
     }
 };
 
@@ -51,7 +51,7 @@ extern "C" Owner* __fastcall fn_004e8a00(Owner* self, int unusedEdx,
     G3D::System::memset(self->arr.data, 0, self->arr.capacity * 4);
     self->v4 = arg1;
     if (&self->arr != &src) {
-        fn_004d7e30(&self->arr, 0);
+        fn_004d7e30(&self->arr);
         fn_004e7880(&self->arr, 0, (int)&src);
     }
     self->v0 = arg6;

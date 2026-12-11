@@ -8,7 +8,15 @@ struct Node {
 };
 struct FoundNode : Node {};
 
-extern "C" void* __fastcall fn_0045de20(void* self, int unusedEdx);
+namespace RBX {
+class ControllerService;
+class ServiceProvider {
+public:
+    template<class T> T* create() const;
+};
+template<> ControllerService* ServiceProvider::create<ControllerService>() const;
+}
+// ServiceProvider::create<ControllerService>() const @0x45de20 (canonical.rsp alias)
 
 // INFERRED: walks parent chain to first ancestor castable to FoundNode, returns fn_0045de20(it)
 extern "C" void* fn_005a3330(Node* node)
@@ -16,7 +24,7 @@ extern "C" void* fn_005a3330(Node* node)
     for (; node; node = node->parent) {
         FoundNode* hit = dynamic_cast<FoundNode*>(node);
         if (hit)
-            return fn_0045de20(hit, 0);
+            return reinterpret_cast<RBX::ServiceProvider*>(hit)->create<RBX::ControllerService>();
     }
     return 0;
 }

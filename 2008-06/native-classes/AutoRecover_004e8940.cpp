@@ -19,7 +19,7 @@ struct Obj {
 
 extern "C" void* __cdecl fn_00508580(unsigned size, unsigned align);          // G3D::System::alignedMalloc
 extern "C" void  __cdecl fn_00508a30(void* p, int value, unsigned count);     // G3D::System::memset
-extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
+extern "C" int __fastcall fn_004d7e30(void* self);
 extern "C" int __fastcall fn_004e7880(void* self, int unusedEdx, int a1);
 
 // INFERRED: vtable of the table type (unknown global at the original address 0x826c0c).
@@ -36,13 +36,13 @@ extern "C" Obj* __fastcall fn_004e8940(Obj* self, int unusedEdx, int arg1, Table
 
     self->field4 = arg1;
     if (&self->table != &src) {
-        fn_004d7e30(&self->table, 0);
+        fn_004d7e30(&self->table);
         fn_004e7880(&self->table, 0, (int)&src);
     }
     self->field0 = arg6;
     self->field18 = arg7;
 
     src.vptr = (void*)g_00826c0c;
-    fn_004d7e30(&src, 0);
+    fn_004d7e30(&src);
     return self;
 }

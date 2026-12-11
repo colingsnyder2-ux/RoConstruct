@@ -13,6 +13,13 @@ std::string format(const char* fmt, ...);
 
 namespace RBX {
 
+// INFERRED: ChildRemoved is only forward-declared in v8tree/Instance.h; unit-local definition
+// (SDK shape: one const shared_ptr<Instance>, built from shared_from(this) before raise).
+struct ChildRemoved {
+    const boost::shared_ptr<Instance> child;
+    ChildRemoved(const boost::shared_ptr<Instance>& c) : child(c) {}
+};
+
 // 0055a8f0
 void Instance::setParent(Instance* newParent)
 {

@@ -1,15 +1,16 @@
-// from server: 73% by atomic.potato
-extern "C" void __cdecl MechanismFunction();
-extern "C" void CopyMemoryWords(void *, const void *);
-
-struct RotateSelectionVerb
-{
-    int f(int *);
+// from server: 100% by lenkuti
+// roc-lang: cpp
+// roc-cl: 21022
+// roc-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD
+struct Result {
+    Result(const Result& source);
 };
 
-int RotateSelectionVerb::f(int *value)
-{
-    MechanismFunction();
-    CopyMemoryWords(this, value);
-    return (int)this;
+struct Rotation {
+    const Result& calculate();
+    Result value();
+};
+
+Result Rotation::value() {
+    return calculate();
 }

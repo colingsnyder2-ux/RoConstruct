@@ -10,7 +10,7 @@ namespace RBX
         extern char sStatsItem[];
         class Item : public DescribedNonCreatable<Item, Instance, sStatsItem>
         {
-        protected:
+        public:
             double val;
             std::string sValue;
     

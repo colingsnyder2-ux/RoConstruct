@@ -1,14 +1,12 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <windows.h> // Win32 imports come from the SDK header, not hand declarations
 extern "C" {
     // INFERRED: boost::call_once(void (*)(), once_flag&) ; mangled ?call_once@boost@@YAXP6AXXZAAJ@Z
     void __cdecl fn_00557330(void (__cdecl *fn)(), long *flag);
-    __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
-    __declspec(dllimport) void __stdcall LeaveCriticalSection(void *);
-    __declspec(dllimport) int __stdcall TlsFree(unsigned long);
 }
 
 extern long g_0097bf54;               // once flag
-extern char g_0097bf3c;               // CRITICAL_SECTION
+extern CRITICAL_SECTION g_0097bf3c;   // CRITICAL_SECTION
 extern unsigned long g_0095af6c;      // TLS index
 
 extern "C" void fn_0061a0c0()

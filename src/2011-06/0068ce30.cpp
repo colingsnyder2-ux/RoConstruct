@@ -1,15 +1,22 @@
-// from server: 87% by atomic.potato
-struct S_func_0068ce30 {
-    char pad0[36];
-    float m_x;
-    float m_y;
-    float m_z;
-    void f(float *out);
+// from server: 100% by lenkuti
+
+namespace ns_ROCX000012 {
+struct Color3
+{
+    float x, y, z;
 };
 
-void S_func_0068ce30::f(float *out)
+struct S
 {
-    out[0] = m_x;
-    out[1] = m_y;
-    out[2] = m_z;
+    Color3 get();
+};
+
+Color3 S::get()
+{
+    Color3 c;
+    c.x = *(float *)((char *)this + 0x24);
+    c.y = *(float *)((char *)this + 0x28);
+    c.z = *(float *)((char *)this + 0x2c);
+    return c;
+}
 }

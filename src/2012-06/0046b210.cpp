@@ -1,21 +1,7 @@
-// from server: 65% by atomic.potato
-struct CRenderSettingsItem
-{
-    char padding[0xbc];
-    int value;
-    void update(int value);
-    void SetValue(int value);
-};
-
-void CRenderSettingsItem::update(int value)
-{
-}
-
-void CRenderSettingsItem::SetValue(int value)
-{
-    if (value != this->value)
-    {
-        this->value = value;
-        update(0xe19920);
-    }
-}
+// from server: 100% by Xemicl
+// roc-cl: 21022
+// roc-flags: /O2 /GS- /EHsc /MD
+struct Sig { void notify(const void* g); };
+extern char g1[];
+struct C { char p[0xbc]; int v; char q[0x144-0xc0]; Sig sig; void set(int x); };
+void C::set(int x) { if (x != v) { v = x; sig.notify(g1); } }

@@ -1,19 +1,10 @@
-// =============================================================================
-// Material.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (organized layout, one file per original source path)
-//   Path    : rebuild/2008-06/layout/client/rendering/renderlib/Material.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. Where this file
-// is a compiled unit, its object is checked identical to the live recovery source
-// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// roc-cl: 21022
+// roc-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
+// RBX::Render::Material / Material::Level, optimized RenderLib unit (2008-06, inactive native recovery). Image block
+// 007b7540..007b80ef. Several bodies compile to the same bytes as the RenderNew ones and are folded with them in the
+// image (levelCount 007acda0, veryTransparent 007acd70, isEmptyLevel 007acef0, baseTexture(rd) 007ad0a0,
+// setBaseTexture 007ad0e0, matte 007ad160); the accessor bodies of this unit (007b76a0..007b76d0, 007b7810, and the
+// shared 00503cb0) are the ones RenderNew::Material::Level folds onto.
 #include "RenderLib/Material2008.h"
 #include "RenderLib/TextureProxy2008.h"
 
@@ -198,4 +189,33 @@ namespace RBX
 	}
 }
 
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class G3D::ReferenceCountedPointer<RBX::Render::TextureProxy>;
+
+// INFERRED: sub_007ad9b0 (placeholder name for 007ad9b0 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+#include "util/Name.h"
+
+int __fastcall sub_007ad9b0(int n)
+{
+    if (n < 2)
+        return 2;
+    int result = 1;
+    while (result < n)
+        result += result;
+    return result;
+}
+
+// 2008-06 007ad9b0 (27 B): round a size up to a power of two, minimum 2 (RenderNew::Material unit; argument in ecx, so
+// a __fastcall free function). Name INFERRED from the body (no donor counterpart).
+int __fastcall roundUpToPowerOfTwo(int value)
+{
+    if (value < 2)
+        return 2;
+    int result = 1;
+    if (value > result) {
+        do
+            result += result;
+        while (result < value);
+    }
+    return result;
+}

@@ -5,9 +5,9 @@ extern "C" char* __cdecl fn_00542e00(int node);
 extern "C" int __cdecl fn_0054c610(int node);
 extern "C" int __cdecl fn_0054c630(int key);
 extern "C" int __cdecl fn_00541da0(int node);
-extern "C" void* __fastcall fn_00543100(TreeImpl* self, int unusedEdx, void* ret, bool addLeft, TreeNode* where, int val);
+extern "C" void* __fastcall fn_00543100(void* self, int unusedEdx, void* ret, int addLeft, int where, int val, char* yes);
 extern "C" int __fastcall fn_00540ed0(void* self, int unusedEdx, int a1);
-extern "C" void __fastcall fn_00550b20(void* self, int unusedEdx, int a1, void* a2);
+extern "C" void __fastcall fn_00550b20(void* self, int unusedEdx, void* a1, void* a2);
 extern "C" void __fastcall fn_0054e320(void* self, int unusedEdx, int where, void* tree);
 extern "C" int __fastcall fn_0054f140(void* self, int unusedEdx, void* out);
 extern "C" void __fastcall fn_00545710(void* self, int unusedEdx);
@@ -44,6 +44,6 @@ extern "C" int* __fastcall fn_00542e10(char* self, int unusedEdx, int* ret, int 
         return ret;
     }
     char no = 0;
-    fn_00550b20(ret, 0, (int)it, &no);
+    fn_00550b20(ret, 0, it, &no);
     return ret;
 }

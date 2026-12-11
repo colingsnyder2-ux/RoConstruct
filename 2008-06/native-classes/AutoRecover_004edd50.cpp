@@ -1,6 +1,8 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS
 #include <crtdefs.h>
 #include <stdlib.h>
+// INFERRED: CRT import declared by hand; the call goes through the IAT (same as 00544350)
+extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 // INFERRED: no native header for the mesh cache, so locals use Local_ types and fn_ externs.
 extern "C" {
 void __cdecl fn_00557330(void (*init)(), long* flag);                 // boost::call_once

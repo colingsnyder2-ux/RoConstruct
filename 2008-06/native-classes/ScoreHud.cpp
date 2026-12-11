@@ -8,15 +8,19 @@
 
 namespace RBX
 {
+	// INFERRED: payload layout matches LocalBackpack2008.h / Instance::ChildAdded (single shared_ptr<Instance>).
+	struct ChildRemoved
+	{
+		boost::shared_ptr<Instance> child;
+	};
+
 	ScoreHud::~ScoreHud()
 	{
 	}
 
-#ifdef NATIVE_SCOREHUD_PENDING
 	void ScoreHud::onEvent(const Instance*, ChildRemoved)
 	{
 	}
-#endif
 
 	void ScoreHud::onEvent(const Instance*, ChildAdded)
 	{

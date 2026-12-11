@@ -16,7 +16,7 @@ extern "C" void __fastcall fn_0045ad90(Local_475d60_Img* self);
 extern unsigned long g_0096efd0;
 extern int g_0096efcc;
 extern bool g_0096efe1;
-extern bool (__cdecl *g_0094278c)(const char*, const std::string&, const char*, int, bool*, bool);
+namespace G3D { namespace _internal { extern bool (__cdecl *_failureHook)(const char*, const std::string&, const char*, int, bool&, bool); } } // 0x94278c (real data pointer, not a toy g_ name)
 extern void (__stdcall *g_0096f8e8)(int, unsigned long*);
 
 struct Local_475d60_Ref {
@@ -59,9 +59,9 @@ struct Local_475d60 : Local_475d60_Base {
             default:
                 if (!g_0096efe1) {
                     fn_0050a940();
-                    if (g_0094278c &&
-                        g_0094278c("false", "Fell through switch.",
-                                   ".\\glg3dcpp\\VARArea.cpp", 136, &g_0096efe1, true))
+                    if (G3D::_internal::_failureHook &&
+                        G3D::_internal::_failureHook("false", "Fell through switch.",
+                                   ".\\glg3dcpp\\VARArea.cpp", 136, g_0096efe1, true))
                         exit(-1);
                     fn_0050a9b0();
                 }

@@ -29,11 +29,11 @@ LDraw2RobloxColorMap* LDraw2RobloxMapRoot::findColor(int color)
     return it != colors.end() ? it->second : NULL;
 }
 
-int LDraw2RobloxMapRoot::mapColor(int color)
-{
-    LDraw2RobloxColorMap* mapping = findColor(color);
-    return mapping ? mapping->robloxCode : 1;
-}
+// dedup: RBX::LDraw2Lua::LDraw2RobloxMapRoot::mapColor defined in client_win_LDraw2RobloxMapRoot.cpp.obj
+
+
+
+
 
 std::string LDraw2RobloxPartMap::getFilename() const
 {

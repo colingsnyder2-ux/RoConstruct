@@ -2,7 +2,8 @@
 
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
-extern "C" void fn_0067ca20(Elem8* dest, unsigned int count, const Elem8* value);
+// INFERRED: 8-arg cdecl helper, signature taken from the call site below
+extern "C" void fn_0067ca20(int, int, int, int, int, int, int, int);
 extern "C" int __fastcall fn_00671c90(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
 
 // INFERRED: std::vector<8-byte T>-like layout (MSVC 2008, no iterator debugging)

@@ -1,0 +1,4 @@
+00575630=??$doGetClassIndex@VLocalBackpack@RBX@@@ServiceProvider@RBX@@SAIXZ
+00577090=??$create@VGuiRoot@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VGuiRoot@RBX@@@boost@@XZ
+00576b20=??$?0VWorkspace@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@1@@?$shared_ptr@VWorkspace@RBX@@@boost@@QAE@PAVWorkspace@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@3@@Z
+00576bd0=??$?0VGuiRoot@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@1@@?$shared_ptr@VGuiRoot@RBX@@@boost@@QAE@PAVGuiRoot@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@3@@Z

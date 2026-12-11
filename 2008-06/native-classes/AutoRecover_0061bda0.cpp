@@ -43,7 +43,7 @@ void Bridge<boost::shared_ptr<Reflection::DescribedBase>, 0>::on_newindex(
 
     // INFERRED: DescribedBase::findProperty / properties_end inline into
     // findDescriptor + Iterator(this, it) and a vector end() comparison
-    Reflection::DescribedBase::PropertyIterator iter = object->findProperty(Name::lookup(name));
+    Reflection::PropertyIterator iter = object->findProperty(Name::lookup(name));
 
     if (iter == object->properties_end())
     {

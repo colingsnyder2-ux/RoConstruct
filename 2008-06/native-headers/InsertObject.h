@@ -5,5 +5,6 @@ class InsertObject : public RBX::RunStateVerb {
     RBX::Instance* target() const;
 public:
     __declspec(noinline) InsertObject(RBX::DataModel*);
+    virtual bool isEnabled() const;  // INFERRED: vtable slot 2 0041f9a0 = target() != NULL (neg/sbb/neg)
     virtual void doIt(RBX::IDataState*);
 };

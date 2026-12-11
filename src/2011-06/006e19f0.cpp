@@ -1,12 +1,14 @@
-// from server: 88% by atomic.potato
-struct S
-{
-    void f(unsigned int value);
-    char pad[88];
-    int field58;
+// from server: 100% by lenkuti
+// roc-lang: cpp
+// roc-cl: 21022
+// roc-flags: /O2 /GS- /EHsc /MD
+struct StreamState {
+    char storage[0x58];
+    unsigned flags;
+    void setFlag(bool enabled);
 };
 
-void S::f(unsigned int value)
-{
-    field58 = (field58 & ~4) | (value ? 0 : 4);
+void StreamState::setFlag(bool enabled) {
+    flags = (flags & ~4u) | (enabled ? 4u : 0u);
 }
+

@@ -1,19 +1,9 @@
-// from server: 56% by atomic.potato
-extern "C" int __cdecl sub_7555C0(int*, int, int);
-
-struct S {
-    int padding[10];
-    int* field28;
-    int f(int, int);
-};
-
-int S::f(int a, int b)
-{
-    int local;
-    int* p = field28;
-    int* q = (int*)((char*)*p + 12);
-    int result = sub_7555C0(&local, a, b);
-    int (__thiscall *fn)(int*, int, int) =
-        (int (__thiscall *)(int*, int, int))*(int*)q;
-    return fn(p, b, result);
-}
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+struct V2 { float x, y; };
+struct A { V2 *get(V2 *); };
+struct T { };
+typedef void (__thiscall *Fn)(T *, void *, V2 *);
+struct S { char pad[0x28]; T *p; void f(void *o, A *a); };
+void S::f(void *o, A *a){ T *q = p; Fn *tbl = (Fn *)(*(char **)q + 0xc); V2 t; V2 *r = a->get(&t); (*tbl)(q, o, r); }

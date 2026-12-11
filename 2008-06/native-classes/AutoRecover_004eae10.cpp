@@ -30,7 +30,7 @@ struct PartJoint {
     char pad0[0xd8];
     SharedPtrRaw part;           // 0xd8
     ScopedConnRaw conn1;         // 0xe0
-    char pad1[0xf4 - 0xe0 - sizeof(ScopedConnRaw)];
+    // conn1 (sizeof 0x14) ends exactly at 0xf4, no padding needed
     ScopedConnRaw conn2;         // 0xf4
 };
 

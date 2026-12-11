@@ -1,19 +1,13 @@
-// from server: 85% by atomic.potato
-struct VertexStreamer {
-};
-
-extern "C" void __stdcall TexturePtr_assign(void* dst, const void* src);
-
-void __cdecl assign_range(void* first, void* last, const void* src)
+// from server: 90% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+namespace Ogre {
+class __declspec(dllimport) TexturePtr
 {
-    char* dst = (char*)first;
-    const char* s = (const char*)src;
-    if (dst == last)
-        return;
-    do {
-        *(float*)dst = *(const float*)s;
-        *(float*)(dst + 4) = *(const float*)(s + 4);
-        TexturePtr_assign(dst + 8, s + 8);
-        dst += 0x18;
-    } while (dst != last);
+public:
+    TexturePtr &operator=(const TexturePtr &);
+    void *vt; void *rep; unsigned *use; int method;
+};
 }
+struct Elem { float a, b; Ogre::TexturePtr tex; };
+void __cdecl fill(Elem *first, Elem *last, const Elem &val){ Elem *p = first; while (p != last) { *p = val; p++; } }

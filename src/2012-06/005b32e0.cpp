@@ -1,16 +1,10 @@
-// from server: 80% by atomic.potato
-extern "C" void G1_func_005b2a40(void *destination, void *source);
-
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+struct V { int a,b,c; V& operator=(const V&); };
 struct S
 {
-    S *f(S *other);
+    int a; V v; int b; int c;
+    S& operator=(const S&);
 };
-
-S *S::f(S *other)
-{
-    *(int *)this = *(int *)other;
-    G1_func_005b2a40((char *)this + 4, (char *)other + 4);
-    *(int *)((char *)this + 0x10) = *(int *)((char *)other + 0x10);
-    *(int *)((char *)this + 0x14) = *(int *)((char *)other + 0x14);
-    return this;
-}
+S& S::operator=(const S& o) { a=o.a; v=o.v; b=o.b; c=o.c; return *this; }

@@ -1,7 +1,7 @@
 // 2008-06 native RBX::Humanoid (inactive): one original unit (005d74a0..005dccxx; initializers 007f62d0..007f6950,
 // atexit 007ff300..007ff660). Evidence in native-headers/humanoid/Humanoid2008.h; verified by
 // tests/record_native_humanoid2008.py. Bodies after the donor tools/rbxgs Humanoid.cpp where the 2008 bytes agree.
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT
 #include "humanoid/Humanoid2008.h"
 #include "v8tree/Service.h"
 #include "util/Object.h"
@@ -114,24 +114,11 @@ namespace RBX
 		return dynamic_cast<PartInstance*>(getParent()->findFirstChildByName("Torso"));
 	}
 
-	// 005d9a20 (45 bytes): dynamic_cast<const ModelInstance*> then a tail jump to ModelInstance::findModifierOfType<Humanoid>
-	// 005d8690 (member template in the native v8datamodel/ModelInstance.h since batch 16).
-	Humanoid* Humanoid::modelIsCharacter(const Instance* testModel)
-	{
-		if (testModel)
-		{
-			if (const ModelInstance* model = dynamic_cast<const ModelInstance*>(testModel))
-				return model->findModifierOfType<Humanoid>();
-		}
-
-		return NULL;
-	}
-
 	// 005d9bb0 (54 bytes): Network::Players::findLocalCharacter 0049aca0, then modelIsCharacter inlined.
-	Humanoid* Humanoid::getLocalHumanoidFromContext(const Instance* context)
-	{
-		return modelIsCharacter(Network::Players::findLocalCharacter(context));
-	}
+	// dedup: RBX::Humanoid::getLocalHumanoidFromContext defined in HumanoidStatics2008.obj
+
+
+
 
 	// 005db560 (145 bytes, Instance slot 4). Order read from the target: Instance::onAncestorChanged 0055acc0 first,
 	// Workspace::getWorldIfInWorkspace 005a3390, then the world swap. World::getKernel 005e9150 (defined in
@@ -257,11 +244,13 @@ namespace RBX
 				// placed as the target, but sum order Y^2 last via fld st(2)). PARKED after three hypotheses.
 				// Batch 36 rejected: `(Vector3(0, 3, 0) + worldPosition).magnitude()` and a named `raised` temporary with
 				// y = 0 before the test (both identical, insn 63); y = 0 moved into the else branch (341 bytes).
-				worldPosition = worldPosition - torso->getCoordinateFrame().translation;
-				float distance = (worldPosition + G3D::Vector3(0.0f, 3.0f, 0.0f)).magnitude();
-				worldPosition.y = 0.0f;
-
-				if (distance < 2.0f)
+				G3D::Vector3 delta = worldPosition - torso->getCoordinateFrame().translation;
+				worldPosition.x = delta.x;
+				worldPosition.y = delta.y + 3.0f;
+				worldPosition.z = delta.z;
+				float distance = (worldPosition.z * worldPosition.z + worldPosition.x * worldPosition.x) + worldPosition.y * worldPosition.y;
+				worldPosition.y = 0.0f;  // 005d9a50 exact: target stores y=0 before the single sqrtf compare
+				if (sqrtf(distance) < 2.0f)
 				{
 					if (setWalkMode)
 						walkMode = DIRECTION_MOVE;
@@ -270,7 +259,7 @@ namespace RBX
 				}
 				else
 				{
-					result = worldPosition.direction();
+					result = worldPosition.unit();
 				}
 			}
 		}

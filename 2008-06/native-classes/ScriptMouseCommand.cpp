@@ -16,4 +16,44 @@ namespace RBX
 
 		mouse->disconnect_all_slots();
 	}
+
+	// 00643070 (registry func_00643070; ScriptMouseCommand vtable 0084a894 slot at 0084a8cc, the MouseCommand
+	// getCursorId slot beside getCursorName 005a0f80): returns mouse (+0x1c)->getIcon() (Mouse::getIcon 00642f80,
+	// called out of line). Statement shape from the 2007 openrbx ScriptMouseCommand.cpp.
+	TextureId ScriptMouseCommand::getCursorId() const
+	{
+		return mouse->getIcon();
+	}
+
+	// 00643090 (registry func_00643090; ScriptMouseCommand vtable 0084a894 slots 2/3, onMouseHover and onMouseIdle fold to
+	// it): mov ecx, [ecx+0x1c] (mouse); jmp Mouse::update 0064e660. Statement shape from the 2007 openrbx ScriptMouseCommand.cpp.
+	void ScriptMouseCommand::onMouseHover(const UIEvent& uiEvent)
+	{
+		mouse->update(uiEvent);
+	}
+
+	void ScriptMouseCommand::onMouseIdle(const UIEvent& uiEvent)
+	{
+		mouse->update(uiEvent);
+	}
+
+	// 006430a0 (registry func_006430a0; slots 1/5 here and ToolMouseCommand 0084183c slot 5; onMouseDown, onMouseUp and
+	// onPeekKeyDown fold to it): mouse->update(uiEvent) (call 0064e660), return this.
+	MouseCommand* ScriptMouseCommand::onMouseDown(const UIEvent& uiEvent)
+	{
+		mouse->update(uiEvent);
+		return this;
+	}
+
+	MouseCommand* ScriptMouseCommand::onMouseUp(const UIEvent& uiEvent)
+	{
+		mouse->update(uiEvent);
+		return this;
+	}
+
+	MouseCommand* ScriptMouseCommand::onPeekKeyDown(const UIEvent& uiEvent)
+	{
+		mouse->update(uiEvent);
+		return this;
+	}
 }

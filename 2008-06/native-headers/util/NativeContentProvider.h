@@ -27,7 +27,8 @@ public:
 	~ContentRequest(void);   // INFERRED: ??1ContentRequest@RBX@@QAE@XZ (header gap, header_gap_fill.py)
 };
 #endif
-class ContentProvider : public DescribedNonCreatable<ContentProvider, Instance, sContentProvider> {
+class ContentProvider : public DescribedNonCreatable<ContentProvider, Instance, sContentProvider>,
+                        public Service {   // orig RTTI R3 22 bases, Service at +304 (util/ContentProvider.h:35)
 public:
     struct FailedUrl {
         std::string url;
@@ -48,6 +49,7 @@ public:
     virtual ~ContentProvider();
     worker_thread::work_result processRequests();
     std::auto_ptr<std::istream> getContent(ContentId);
+    ContentId readContent(const char* id, std::istream& stream, unsigned long dataLength); // 00562a30 (donor name; INFERRED signature, called by SerializerV2::load 00593730)
     CachedContent* loadContent(ContentId, int, const RequestCallback*);
     std::string getFile(ContentId);
     bool isUrlBad(const char*);

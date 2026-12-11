@@ -148,16 +148,16 @@ namespace RBX
 	// difference is one x87 schedule: the target finishes both multiplies (`fmulp st(1); fxch st(1)`) before the first
 	// add, this build adds x first (`fxch st(2)`, then `fmulp`). Rejected: `Vector2(w, h) * 0.5f + lastPosition` and
 	// `lastPosition + Vector2(w, h) * 0.5f` (118 B, `fld x; faddp st(2)`); the earlier per-component form (114 B, fimul).
-	G3D::Vector2 DxUserInput::getCenteredPosition()
-	{
-		mutex.Lock();
-		CRect rect;
-		window->GetClientRect(&rect);
-		G3D::Vector2 result = G3D::Vector2((float)rect.Width(), (float)rect.Height()) * 0.5f;
-		result += lastPosition;
-		mutex.Unlock();
-		return result;
-	}
+	// dedup: RBX::DxUserInput::getCenteredPosition defined in client_app_util_dxuserinput.cpp.obj
+
+
+
+
+
+
+
+
+
 
 	// 00467b50 (open). Header proposal (util/DxUserInput.h): 004672e0 returns the Vector2 by value through the hidden
 	// pointer (`G3D::Vector2 sub_004672e0(const G3D::Vector2&, int)`; the target adds from the returned eax and never
@@ -343,10 +343,11 @@ namespace RBX
 	// sub_00467440 window-size call: the shape of the openrbx util/UIEvent.h constructor
 	// UIEvent(userInput, eventType, Vector2int16 position, Vector2int16 size) : ..., mouseDelta(0, 0), windowSize(size).
 	// The core util/UIEvent2008.h does not declare that constructor (proposal to its owner). Measured in batch 39 with
-	// a scratch copy of util/UIEvent2008.h holding it (not kept): 004684a0 postMouseEvent and its two inlined copies in
-	// 004685b0 processMouse are then byte-identical (both exact, with CWnd::PostMessage 004112a0 and the processMouse
+	// a scratch copy of util/UIEvent2008.h holding it (not kept): postMouseEvent 004684a0 and its two inlined copies in
+	// processMouse 004685b0 are then byte-identical (both exact, with CWnd::PostMessage 004112a0 and the processMouse
 	// EH handler 007c36e1). Until the header has it, the five-argument constructor with a Vector2int16(0, 0)
 	// temporary is used (121 B against 113: the temporary is materialized before the window-size call).
+	// 004684a0 is this body (registry placeholder func_004684a0); processMouse 004685b0 is defined further below.
 	void DxUserInput::postMouseEvent(int eventType, const G3D::Vector2& position)
 	{
 		if (eventType == 3)
@@ -451,6 +452,7 @@ namespace RBX
 	// position / size constructor); with that constructor in a scratch header copy this body is byte-identical.
 	// Rejected earlier: the source case order X/Y, Z, BUTTON0, BUTTON1 (1022 B, button tails merged, qword constants
 	// before /fp:fast).
+	// 004685b0 is this body (processMouse; postMouseEvent is 004684a0 above).
 	void DxUserInput::processMouse()
 	{
 		DWORD count = 0x800;

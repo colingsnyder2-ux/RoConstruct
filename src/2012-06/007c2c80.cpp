@@ -1,21 +1,12 @@
-// from server: 59% by atomic.potato
-extern "C" void target758110(void *);
-
-struct S
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+extern bool g_flag;
+struct V { void m(int); };
+struct S { char pad[0x84]; int* vb; void f(int a); };
+void S::f(int a)
 {
-    int f();
-    void *field84;
-};
-
-unsigned char global_flag;
-
-int S::f()
-{
-    if (global_flag)
-        return 0;
-
-    void *p = field84;
-    unsigned int v = *(unsigned int *)p;
-    target758110((char *)this + 132 + v);
-    return 0;
+    if (!g_flag)
+        ((V*)((char*)this + 0x84 + *vb))->m(a);
 }
+

@@ -256,6 +256,61 @@ template bool XItem<bool, CXTPPropertyGridItemBool, RBX::Reflection::TypedProper
 template float XItem<float, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<float> >::getValue(RBX::Instance*);
 template int XItem<int, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<int> >::getValue(RBX::Instance*);
 template G3D::Vector3 XItem<G3D::Vector3, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<G3D::Vector3> >::getValue(RBX::Instance*);
+template RBX::Soundscape::SoundId XItem<RBX::Soundscape::SoundId, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<RBX::Soundscape::SoundId> >::getValue(RBX::Instance*);   // 0043cb00, byte-proved
+
+// STOPGAP: recovered SoundId update body; native check proves the original 884 bytes.
+template<>
+void XItem<RBX::Soundscape::SoundId, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<RBX::Soundscape::SoundId> >::update(RBX::SelectionGroup* group)
+{
+    RBX::Soundscape::SoundId value;
+    bool found = false;
+    const RBX::SelectionGroup::iterator groupEnd = group->end();
+    for (std::vector<const RBX::Reflection::ClassDescriptor*>::iterator it = classes.begin(), end = classes.end(); it != end; ++it) {
+        const RBX::Reflection::ClassDescriptor* descriptor = *it;
+        RBX::SelectionGroup::iterator instances = group->find(descriptor);
+        if (instances == groupEnd)
+            continue;
+        for (std::vector<boost::shared_ptr<RBX::Instance> >::iterator i = instances->second.begin(), iend = instances->second.end(); i != iend; ++i) {
+            if (!found) {
+                value = getValue(i->get());
+                displayValue(value);
+            } else if (!equalValues(value, getValue(i->get()))) {
+                CXTPPropertyGridItem::SetValue("");
+                SetHidden(FALSE);
+                return;
+            }
+            found = true;
+        }
+    }
+    SetHidden(!found);
+}
+
+// XItem<TextureId>::update: same source as SoundId; the original folds both into 0043cc20 (vtable slot of XItem<TextureId> = 0043cc20).
+template<>
+void XItem<RBX::TextureId, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<RBX::TextureId> >::update(RBX::SelectionGroup* group)
+{
+    RBX::TextureId value;
+    bool found = false;
+    const RBX::SelectionGroup::iterator groupEnd = group->end();
+    for (std::vector<const RBX::Reflection::ClassDescriptor*>::iterator it = classes.begin(), end = classes.end(); it != end; ++it) {
+        const RBX::Reflection::ClassDescriptor* descriptor = *it;
+        RBX::SelectionGroup::iterator instances = group->find(descriptor);
+        if (instances == groupEnd)
+            continue;
+        for (std::vector<boost::shared_ptr<RBX::Instance> >::iterator i = instances->second.begin(), iend = instances->second.end(); i != iend; ++i) {
+            if (!found) {
+                value = getValue(i->get());
+                displayValue(value);
+            } else if (!equalValues(value, getValue(i->get()))) {
+                CXTPPropertyGridItem::SetValue("");
+                SetHidden(FALSE);
+                return;
+            }
+            found = true;
+        }
+    }
+    SetHidden(!found);
+}
 
 template void XItem<bool, CXTPPropertyGridItemBool, RBX::Reflection::TypedPropertyDescriptor<bool> >::update(RBX::SelectionGroup*);
 template void XItem<float, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<float> >::update(RBX::SelectionGroup*);

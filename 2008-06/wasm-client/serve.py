@@ -1,0 +1,1413 @@
+"""Static server for the browser client plus POST /crash -> work/wasm-client/crash-logs/<time>.json,
+GET /rbxasset/<id> (asset cache), POST /visit?game=<path> (+1, once per page load of a game) and GET /visits (counts).
+Also: game uploads (POST /upload, GET /uploads, POST /upload/delete), the tix ledger (GET /tix, POST /tix/claim,
+POST /tix/join; work/wasm-client/economy.json), custom shirt/pants uploads (POST /avatar/upload, GET /avatar/uploads;
+work/wasm-client/avatar-uploads.json, 20 Credits per upload) and on-demand multiplayer servers (GET /servers, POST /servers/start).
+Team Create: POST /teamcreate/start {uid,game,name} -> {key,port}, GET /teamcreate/resolve?key, GET /teamcreate/save?key,
+POST /teamcreate/stop {uid,key} (host only); an edit-mode mp_server.cjs per session, autosaved into the host's uploads.
+Browser self-hosting (opt-in "Help host games"): POST /selfhost/claim {game} -> {port, token} starts a relay-only mp_server.cjs
+for a game with no server; the claiming tab's Worker binds the game port with the token and runs the server (host_worker.js).
+POST /selfhost/beat {game, token, sps} every 2 s, POST /selfhost/release {game, token}. A host that leaves, stops beating or
+steps < 25/s for 10 s is replaced by the normal Node server (joiners reload onto it).
+Identity = a client-chosen 16-hex uid; there are no accounts or passwords.
+
+    python serve.py [port] [dir]     (defaults: 8795 work/wasm-client/stable-build)
+"""
+import atexit
+import http.server
+import ipaddress
+import json
+import mimetypes
+import os
+import re
+import secrets
+import shutil
+import socket
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+import urllib.parse
+import urllib.request
+from functools import partial
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[3]
+LOGS = ROOT / 'work/wasm-client/crash-logs'
+DIST = ROOT / 'work/wasm-client/stable-build'   # set from argv in main
+
+
+VISITS = ROOT / 'work/wasm-client/visits.json'
+VISITS_LOCK = threading.Lock()
+
+
+def read_visits():
+    try:
+        return json.loads(VISITS.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return {}
+
+
+# ---- bans: persistent owner-managed name and real client-IP blocks (no accounts/passwords required)
+BANS = Path(os.environ.get('BANS_FILE') or ROOT / 'work/wasm-client/bans.json')
+BANS_LOCK = threading.Lock()
+
+
+def norm_name(value):
+    return str(value or '').strip().casefold()
+
+
+def norm_ip(value):
+    s = str(value or '').strip()
+    if not s:
+        return ''
+    # X-Forwarded-For may contain a list; callers normally pass only its first entry.
+    s = s.split(',')[0].strip()
+    if s.startswith('::ffff:'):
+        s = s[7:]
+    try:
+        return ipaddress.ip_address(s).compressed
+    except ValueError:
+        return s
+
+
+def ban_load():
+    try:
+        d = json.loads(BANS.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        d = {}
+    if not isinstance(d, dict):
+        d = {}
+    d.setdefault('names', [])
+    d.setdefault('ips', [])
+    d.setdefault('uids', [])
+    d.setdefault('shadow_names', [])
+    d.setdefault('shadow_uids', [])
+    if not isinstance(d['names'], list):
+        d['names'] = []
+    if not isinstance(d['ips'], list):
+        d['ips'] = []
+    if not isinstance(d['uids'], list):
+        d['uids'] = []
+    if not isinstance(d['shadow_names'], list):
+        d['shadow_names'] = []
+    if not isinstance(d['shadow_uids'], list):
+        d['shadow_uids'] = []
+    return d
+
+
+def ban_save(d):
+    BANS.parent.mkdir(parents=True, exist_ok=True)
+    tmp = BANS.with_suffix(BANS.suffix + '.tmp')
+    tmp.write_text(json.dumps(d, indent=1), encoding='utf-8')
+    os.replace(tmp, BANS)
+
+
+def name_banned(name):
+    wanted = norm_name(name)
+    if not wanted:
+        return False
+    with BANS_LOCK:
+        names = ban_load()['names']
+    return wanted in {norm_name(x) for x in names}
+
+
+def norm_uid(value):
+    return str(value or '').strip().casefold()
+
+
+def shadow_name_banned(name):
+    wanted = norm_name(name)
+    if not wanted:
+        return False
+    with BANS_LOCK:
+        names = ban_load()['shadow_names']
+    return wanted in {norm_name(x) for x in names}
+
+
+def shadow_uid_banned(uid):
+    wanted = norm_uid(uid)
+    if not wanted:
+        return False
+    with BANS_LOCK:
+        uids = ban_load()['shadow_uids']
+    return wanted in {norm_uid(x) for x in uids}
+
+
+def uid_banned(uid):
+    wanted = norm_uid(uid)
+    if not wanted:
+        return False
+    with BANS_LOCK:
+        uids = ban_load()['uids']
+    return wanted in {norm_uid(x) for x in uids}
+
+
+def ip_banned(ip):
+    wanted = norm_ip(ip)
+    if not wanted:
+        return False
+    with BANS_LOCK:
+        ips = ban_load()['ips']
+    return wanted in {norm_ip(x) for x in ips}
+
+
+def request_ip(handler):
+    """Real client IP. Trust forwarded headers only from a local reverse proxy (Cloudflared/serve.py)."""
+    peer = norm_ip(handler.client_address[0] if handler.client_address else '')
+    trusted_proxy = False
+    try:
+        trusted_proxy = ipaddress.ip_address(peer).is_loopback
+    except ValueError:
+        pass
+    if trusted_proxy:
+        forwarded = (handler.headers.get('CF-Connecting-IP') or handler.headers.get('X-Real-IP') or
+                     handler.headers.get('X-Forwarded-For') or '')
+        if forwarded:
+            candidate = norm_ip(forwarded)
+            if candidate:
+                return candidate
+    return peer
+
+
+def send_banned(handler):
+    print('[ban] rejected ip=%s path=%s' % (request_ip(handler), handler.path.split('?', 1)[0]), flush=True)
+    return handler.send_json({'error': 'forbidden'}, 403)
+
+
+CACHE = ROOT / 'work/wasm-client/asset-cache'
+ASSET = re.compile(r'^/rbxasset/(\d+)$')
+NOVETUS_INDEX = {}
+NOVETUS_INDEX_AT = 0.0
+NOVETUS_INDEX_LOCK = threading.Lock()
+NOVETUS_SHARED = Path(os.environ.get('PLACE_ASSET_ROOT', 'C:/Users/colin/OneDrive/Documents/roblox junk')) / 'novetus-windows-beta/data/shareddata'
+SHARED_EXTENSIONS = {'.png', '.jpg', '.jpeg', '.bmp', '.gif', '.dds', '.tga', '.mesh',
+                     '.wav', '.mp3', '.ogg', '.rbxm', '.rbxmx', '.lua', '.xml'}
+
+
+def novetus_shared_path(relative):
+    """Resolve only content files inside the owner's Novetus shareddata folder."""
+    if not relative or '\\' in relative or ':' in relative or '\x00' in relative:
+        return None
+    pieces = relative.split('/')
+    if any(not p or p in ('.', '..') for p in pieces):
+        return None
+    if Path(pieces[-1]).suffix.lower() not in SHARED_EXTENSIONS and not pieces[-1].isdecimal():
+        return None
+    try:
+        root = NOVETUS_SHARED.resolve()
+        path = root.joinpath(*pieces).resolve()
+        if not path.is_relative_to(root) or not path.is_file():
+            return None
+        return path
+    except (OSError, ValueError):
+        return None
+
+
+def roblox_asset(asset_id):
+    """Read an asset by numeric ID from the cache or the local Novetus installs.
+
+    The endpoint never contacts Roblox or uses the host's credentials. Refreshing
+    the local index also makes assets added after the last build available.
+    """
+    path = CACHE / asset_id
+    if path.is_file():
+        return path.read_bytes()
+    global NOVETUS_INDEX, NOVETUS_INDEX_AT
+    with NOVETUS_INDEX_LOCK:
+        if not NOVETUS_INDEX_AT or time.monotonic() - NOVETUS_INDEX_AT >= 60:
+            from stage_place_assets import index_sources
+            NOVETUS_INDEX = index_sources()
+            NOVETUS_INDEX_AT = time.monotonic()
+        source = NOVETUS_INDEX.get(asset_id)
+    if source:
+        try:
+            return Path(source).read_bytes()
+        except OSError:
+            return None
+    return None
+
+
+# ---- economy: tix ledger + upload records (one JSON file, one lock, atomic writes)
+ECON = ROOT / 'work/wasm-client/economy.json'
+ECON_LOCK = threading.Lock()
+UID = re.compile(r'^[a-f0-9]{16}$')
+START_TIX, CLAIM_TIX, CLAIM_MS, JOIN_TIX, JOIN_MS = 100, 10, 3600_000, 5, 3600_000
+MAX_UPLOAD, MAX_UPLOADS_PER_UID, UPLOAD_GAP_MS = 25 << 20, 20, 10_000
+XML_PLACE = re.compile(rb'^\s*(<\?xml[^>]*\?>\s*)?<roblox[ \t\r\n>]')
+
+
+def now_ms():
+    return int(time.time() * 1000)
+
+
+def econ_load():
+    try:
+        d = json.loads(ECON.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        d = {}
+    for k in ('users', 'uploads', 'joins'):
+        d.setdefault(k, [] if k == 'uploads' else {})
+    return d
+
+
+def econ_save(d):
+    ECON.parent.mkdir(parents=True, exist_ok=True)
+    tmp = ECON.with_suffix('.tmp')
+    tmp.write_text(json.dumps(d), encoding='utf-8')
+    os.replace(tmp, ECON)   # atomic
+
+
+def user(d, uid):
+    return d['users'].setdefault(uid, {'tix': START_TIX, 'lastClaim': 0, 'lastUpload': 0})
+
+
+# ---- custom avatar uploads: a player's own shirt/pants texture for 20 Credits per upload.
+# Template texture size verified on disk in stable-build: shirts/textures/GuestShirt.png is 585x559 and every staged
+# shirt texture is 585x559 (52/52); there is no GuestPants file, but pants/textures/Jeans.png and ClassicBlackPants.png
+# are also 585x559 (36/37; the one outlier is 225x225). Owner decision: uploads must be EXACTLY 585x559 — the server
+# decodes and re-encodes to PNG but never resizes/crops; any other dimensions are rejected (no charge).
+AVATAR_UPLOAD_PRICE = 20
+AVATAR_TEX_SIZE = {'shirt': (585, 559), 'pants': (585, 559)}
+AVATAR_TEX_TEMPLATE = {'shirt': 'avatar/charcustom/shirts/GuestShirt.rbxm', 'pants': 'avatar/charcustom/pants/Jeans.rbxm'}
+AVATAR_INDEX = Path(os.environ.get('AVATAR_UPLOADS_FILE') or ROOT / 'work/wasm-client/avatar-uploads.json')
+AVATAR_LOCK = threading.Lock()
+MAX_AVATAR_UPLOAD = 10 << 20
+AVATAR_MAX_PIXELS = 25_000_000
+
+
+def avatar_uploads_load():
+    try:
+        d = json.loads(AVATAR_INDEX.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        d = {}
+    return d if isinstance(d, dict) else {}
+
+
+def avatar_uploads_save(d):
+    AVATAR_INDEX.parent.mkdir(parents=True, exist_ok=True)
+    tmp = AVATAR_INDEX.with_name(AVATAR_INDEX.name + '.tmp')
+    tmp.write_text(json.dumps(d), encoding='utf-8')
+    os.replace(tmp, AVATAR_INDEX)   # atomic
+
+
+def avatar_uploads_for(uid):
+    with AVATAR_LOCK:
+        return [dict(x) for x in avatar_uploads_load().get(uid, []) if isinstance(x, dict)]
+
+
+def avatar_png(body, size):
+    """Image bytes -> PNG bytes, dimensions unchanged. ValueError('Image must be 585x559') when the size is not
+    exactly the template size; ValueError on a non/corrupt image. Format is checked by magic bytes first, then by
+    a real Pillow decode; the upload body is never trusted. No resize/crop is ever applied."""
+    if not (body[:8] == b'\x89PNG\r\n\x1a\n' or body[:3] == b'\xff\xd8\xff' or body[:4] == b'GIF8' or
+            body[:2] == b'BM' or (len(body) >= 12 and body[:4] == b'RIFF' and body[8:12] == b'WEBP')):
+        raise ValueError('not an image')
+    import io
+    from PIL import Image
+    try:
+        with Image.open(io.BytesIO(body)) as im:
+            if im.format not in ('PNG', 'JPEG', 'GIF', 'BMP', 'WEBP'):
+                raise ValueError('unsupported image')
+            if im.width <= 0 or im.height <= 0 or im.width * im.height > AVATAR_MAX_PIXELS:
+                raise ValueError('image too large')
+            if (im.width, im.height) != tuple(size):
+                raise ValueError('Image must be %dx%d' % size)
+            im.seek(0)   # first frame of an animated GIF/WebP
+            im.load()
+            im = im.convert('RGBA')
+            out = io.BytesIO()
+            im.save(out, 'PNG')
+            return out.getvalue()
+    except ValueError:
+        raise
+    except Exception as e:
+        raise ValueError('bad image') from e
+
+
+def avatar_rbxm_text(kind, name, tex_url):
+    """Item .rbxm cloned from the kind's template in DIST (GuestShirt for shirts, Jeans for pants — there is no
+    GuestPants), with its texture Content url and Name replaced; a minimal Shirt/Pants item if the template is absent."""
+    from xml.sax.saxutils import escape as xml_escape
+    cls, prop = ('Shirt', 'ShirtTemplate') if kind == 'shirt' else ('Pants', 'PantsTemplate')
+    fallback = ('<roblox version="4">\n\t<Item class="%s" referent="RBX0">\n\t\t<Properties>\n'
+                '\t\t\t<string name="Name">%s</string>\n\t\t\t<Content name="%s"><url>%s</url></Content>\n'
+                '\t\t\t<bool name="archivable">true</bool>\n\t\t</Properties>\n\t</Item>\n</roblox>\n'
+                % (cls, xml_escape(name), prop, xml_escape(tex_url)))
+    try:
+        text = (DIST / AVATAR_TEX_TEMPLATE[kind]).read_text(encoding='utf-8')
+    except OSError:
+        return fallback
+    text, n1 = re.subn(r'(<Content name="%s">\s*<url>)[^<]*(</url>)' % prop,
+                       lambda m: m.group(1) + xml_escape(tex_url) + m.group(2), text, count=1)
+    text, n2 = re.subn(r'<string name="Name">[^<]*</string>',
+                       lambda m: '<string name="Name">' + xml_escape(name) + '</string>', text, count=1)
+    return text if n1 and n2 and tex_url in text else fallback
+
+
+def avatar_upload(uid, kind_raw, name_raw, body):
+    """POST /avatar/upload core (unit-testable without HTTP): -> (code, obj).
+    20 Credits are deducted exactly once, only after the image validated, converted and saved."""
+    kind = {'shirt': 'shirt', 'shirts': 'shirt', 'pants': 'pants'}.get(str(kind_raw or '').strip().lower())
+    if kind not in AVATAR_TEX_SIZE:
+        return 400, {'error': 'kind must be shirt or pants'}
+    if not isinstance(uid, str) or not UID.match(uid):
+        return 400, {'error': 'bad uid'}
+    if not body:
+        return 400, {'error': 'empty body'}
+    if len(body) > MAX_AVATAR_UPLOAD:
+        return 413, {'error': 'file too large (max 10 MB)'}
+    name = clean(re.sub(r'\s+', ' ', re.sub(r'[\x00-\x1f\x7f<>"\'&\\/]', ' ', str(name_raw or ''))).strip()[:40])
+    name = name or ('Custom Shirt' if kind == 'shirt' else 'Custom Pants')
+    try:
+        png = avatar_png(body, AVATAR_TEX_SIZE[kind])
+    except ValueError as e:
+        msg = str(e)
+        return 415, {'error': msg if msg.startswith('Image must be') else 'not a valid image (PNG/JPEG/WebP/GIF/BMP)'}
+    plural = {'shirt': 'shirts', 'pants': 'pants'}[kind]
+    stem = 'custom_%s_%s' % (uid[:8], secrets.token_hex(4))
+    tex_rel = f'avatar/charcustom/{plural}/textures/{stem}.png'
+    item_rel = f'avatar/charcustom/{plural}/{stem}.rbxm'
+    tex_url = f'rbxasset://../../../shareddata/charcustom/{plural}/textures/{stem}.png'
+    item = {'id': stem, 'name': name, 'kind': kind, 'url': f'rbxasset://../../../shareddata/charcustom/{plural}/{stem}.rbxm',
+            'desc': '', 'files': [f'{plural}/{stem}.rbxm', f'{plural}/textures/{stem}.png'], 'assets': [], 'src': 'upload',
+            'thumb': tex_rel, 'price': 0}
+    with ECON_LOCK:
+        d = econ_load()
+        u = user(d, uid)
+        if u['tix'] < AVATAR_UPLOAD_PRICE:
+            return 402, {'error': 'not enough Credits (upload costs 20)', 'tix': u['tix'], 'price': AVATAR_UPLOAD_PRICE}
+        try:   # files first: no charge for an upload that never lands on disk
+            tex_path, item_path = DIST / tex_rel, DIST / item_rel
+            tex_path.parent.mkdir(parents=True, exist_ok=True)
+            while tex_path.exists() or item_path.exists():
+                stem = 'custom_%s_%s' % (uid[:8], secrets.token_hex(4))
+                tex_rel = f'avatar/charcustom/{plural}/textures/{stem}.png'
+                item_rel = f'avatar/charcustom/{plural}/{stem}.rbxm'
+                tex_url = f'rbxasset://../../../shareddata/charcustom/{plural}/textures/{stem}.png'
+                item = {**item, 'id': stem, 'url': f'rbxasset://../../../shareddata/charcustom/{plural}/{stem}.rbxm',
+                        'files': [f'{plural}/{stem}.rbxm', f'{plural}/textures/{stem}.png'], 'thumb': tex_rel}
+                tex_path, item_path = DIST / tex_rel, DIST / item_rel
+            tex_path.write_bytes(png)
+            item_path.write_text(avatar_rbxm_text(kind, name, tex_url), encoding='utf-8')
+        except OSError:
+            return 500, {'error': 'could not save upload'}
+        u['tix'] -= AVATAR_UPLOAD_PRICE
+        deducted = False
+        try:
+            econ_save(d)
+            deducted = True   # the ledger on disk moved; only from here may a failure refund it
+            with AVATAR_LOCK:
+                idx = avatar_uploads_load()
+                idx.setdefault(uid, []).append(item)
+                avatar_uploads_save(idx)
+        except OSError:   # roll back: refund (if charged), drop the index entry, remove the files
+            try:
+                with AVATAR_LOCK:
+                    idx = avatar_uploads_load()
+                    idx[uid] = [x for x in idx.get(uid, []) if x.get('id') != item['id']]
+                    avatar_uploads_save(idx)
+                if deducted:
+                    d2 = econ_load()
+                    user(d2, uid)['tix'] += AVATAR_UPLOAD_PRICE
+                    econ_save(d2)
+            except OSError:
+                pass
+            tex_path.unlink(missing_ok=True)
+            item_path.unlink(missing_ok=True)
+            return 500, {'error': 'could not save upload'}
+        print('AVATAR-UPLOAD', item_rel, len(png), 'tix', u['tix'], flush=True)
+        return 200, {'ok': True, 'item': item, 'tix': u['tix']}
+
+
+_CAT = {'mtime': None, 'price': {}}
+
+
+def item_price(key):
+    """Credits price of 'kind/id' from the served avatar_catalog.json (stage_avatar_assets.py shop_rules), None if not sold."""
+    f = DIST / 'avatar_catalog.json'
+    try:
+        m = f.stat().st_mtime
+        if m != _CAT['mtime']:
+            cat = json.loads(f.read_text(encoding='utf-8'))
+            _CAT['price'] = {f'{k}/{x["id"]}': int(x.get('price', 0)) for k, v in cat.items() if k != 'brickcolors' and isinstance(v, list) for x in v}
+            _CAT['mtime'] = m
+    except (OSError, ValueError):
+        return None
+    return _CAT['price'].get(key)
+
+
+def next_claim_ms(u):
+    return max(0, u['lastClaim'] + CLAIM_MS - now_ms())
+
+
+def is_tc(u):
+    """A Team Create working copy (saved by the session, not published by its owner): not listed under User made."""
+    return bool(u.get('tc')) or '-tc-' in u['file'] or u['title'] == 'Team Create' or u['title'].endswith('(Team Create)')
+
+
+def upload_entry(u, d=None):
+    return {'year': 'upload', 'category': '', 'owner': owner_name(u['uid'], d), 'ownerUid': u['uid'], 'uid': u['uid'],
+            'title': u['title'], 'file': u['file'], 'bytes': u['bytes'], 'format': u['format'], 'supported': True,
+            'thumb': upload_thumb(u['file']), 'time': u['time']}
+
+
+# Thumbnails for uploads and Team Create places: render_game_thumbs.cjs (THUMB_FILE) renders one place in the background
+# after it is uploaded or autosaved; the WebP lands at games/thumbs/<...>.webp. One render at a time; a Team Create
+# place re-renders at most every 2.5 hours, only after edits.
+THUMB_CACHE = ROOT / 'work/wasm-client/games-thumbs'
+THUMB_CV = threading.Condition()
+THUMB_Q, THUMB_LAST = [], {}
+SERVE_PORT = 8795
+
+
+def thumb_rel(file):
+    return 'games/thumbs/' + file[len('games/'):] + '.webp'
+
+
+def upload_thumb(file):
+    t = DIST / thumb_rel(file)
+    return thumb_rel(file) + '?v=' + str(int(t.stat().st_mtime)) if t.is_file() else None
+
+
+def queue_thumb(file, every=0):
+    with THUMB_CV:
+        if file in THUMB_Q or time.time() - THUMB_LAST.get(file, 0) < every:
+            return
+        THUMB_LAST[file] = time.time()
+        THUMB_Q.append(file)
+        THUMB_CV.notify()
+
+
+def thumb_worker():
+    import stage_games
+    node = shutil.which('node')
+    while True:
+        with THUMB_CV:
+            while not THUMB_Q:
+                THUMB_CV.wait()
+            f = THUMB_Q.pop(0)
+        png = THUMB_CACHE / (f + '.png')
+        try:
+            png.unlink(missing_ok=True)
+            subprocess.run([node, str(HERE / 'render_game_thumbs.cjs'), f'http://127.0.0.1:{SERVE_PORT}', str(DIST)],
+                           env={**os.environ, 'THUMB_FILE': f}, timeout=300, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            if png.is_file():
+                stage_games.webp(png, DIST / thumb_rel(f))
+            print('THUMB', f, 'ok' if png.is_file() else 'failed', flush=True)
+        except Exception as e:   # a failed render only leaves the place without a thumbnail
+            print('THUMB', f, 'error', e, flush=True)
+
+
+CONVERT_SEM = threading.BoundedSemaphore(2)   # conversions are CPU-heavy: at most 2 at once
+
+
+def convert_binary(body):
+    """Binary '<roblox!' place -> 2008 XML via convert_binary_place.py in a subprocess (untrusted input, never executed). None on failure."""
+    with tempfile.TemporaryDirectory() as td:
+        src, dst = Path(td, 'in.rbxl'), Path(td, 'out.rbxl')
+        src.write_bytes(body)
+        try:
+            subprocess.run([sys.executable, '-I', str(HERE / 'convert_binary_place.py'), str(src), str(dst)],
+                           cwd=td, timeout=120, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            out = dst.read_bytes()
+        except (OSError, subprocess.SubprocessError):
+            return None
+    return out if XML_PLACE.match(out[:200]) else None
+
+
+# ---- server manager: one `node mp_server.cjs` child per running game (ports from a pool), idle ones reaped
+POOL = range(8900, 8916)
+MAX_SERVERS, IDLE_S = 6, 300
+SERVERS = {}   # game file (or 'tc:<key>' for a Team Create edit server) -> {'proc', 'port', 'idle', ['tc']}  (idle = time.time() since 0 players, or None)
+TC_IDLE_S, TC_SAVE_S = 600, 300   # Team Create: stop 10 min after the last editor leaves; autosave every 5 min
+KEY = re.compile(r'^[a-f0-9]{32}$')
+NAME = re.compile(r'^[A-Za-z0-9_ ]{1,20}$')
+# Hard slurs only (owner, 2026-12-08): replaced by '#' in player names, place titles and chat. Matched on a lower-cased copy
+# with digit/symbol look-alikes mapped 1:1 to letters, so spans line up with the original text. Same list as index.html.
+_LEET = str.maketrans('013457@$!|', 'oieastasil')
+SLUR = re.compile(r'(?<!s)n+[i!1y]+g+[e3a@4u]+[r]+s?|(?<!s)n+[i1!]+g+[g]+[a@4]+[hz]*s?|(?<!s)n+[i1!]+g+[g]+[u]+[h]+s?|f+[a@4]+g+[g]+[o0e3]+t+s?|'
+                  r'\bf+[a@4]+g+s?\b|\bk+[i1y]+k+[e3]+s?\b|\bc+h+[i1]+n+k+s?\b|\bs+p+[i1]+c+k?s?\b|\bw+e+t+b+a+c+k+s?\b|'
+                  r'\bc+o+o+n+s?\b|\bt+r+[a@4]+n+n+(y|i+e+)s?\b|\bb+e+a+n+e+r+s?\b|\bg+o+o+k+s?\b|\br+a+g+h+e+a+d+s?\b')
+
+
+def clean(text):
+    low = text.lower().translate(_LEET)
+    out = list(text)
+    for m in SLUR.finditer(low):
+        out[m.start():m.end()] = '#' * (m.end() - m.start())
+    return ''.join(out)
+
+
+def owner_name(uid, d=None):
+    u = (d or econ_load())['users'].get(uid) or {}
+    return u.get('name') or 'user-' + uid[:6]
+SERVERS_LOCK = threading.Lock()
+START_LOCK = threading.Lock()   # ponytail: one start at a time (<= 60 s each); per-game locks if starts get contended
+
+
+def relay_players(port, timeout=0.7):
+    try:
+        with urllib.request.urlopen(f'http://127.0.0.1:{port}/players', timeout=timeout) as r:
+            return json.loads(r.read()).get('players', 0)
+    except (OSError, ValueError):
+        return None
+
+
+def known_games():
+    files = set()
+    try:
+        files |= {g['file'] for g in json.loads((DIST / 'games.json').read_text(encoding='utf-8')) if g.get('supported')}
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    with ECON_LOCK:
+        files |= {u['file'] for u in econ_load()['uploads']}
+    return files
+
+
+def port_free(p):
+    with socket.socket() as s:
+        try:
+            s.bind(('0.0.0.0', p))
+            return True
+        except OSError:
+            return False
+
+
+def tc_save_bytes(s):
+    """The edit server's place (mp_server.cjs GET /save, DataModel::save) or None."""
+    try:
+        with urllib.request.urlopen(f"http://127.0.0.1:{s['port']}/save?key={s['tc']['key']}", timeout=60) as r:
+            data = r.read()
+    except OSError:
+        return None
+    return data if XML_PLACE.match(data[:200]) else None
+
+
+def tc_autosave(s):
+    """Write the shared place over the host's upload (the session's file), so the work survives the session."""
+    data = tc_save_bytes(s)
+    if data is None:
+        return False
+    path = DIST / s['tc']['file']
+    changed = not path.is_file() or path.read_bytes() != data   # thumbnail only re-renders after real edits
+    tmp = path.with_suffix('.tmp')
+    tmp.write_bytes(data)
+    os.replace(tmp, path)
+    with ECON_LOCK:
+        d = econ_load()
+        for u in d['uploads']:
+            if u['file'] == s['tc']['file']:
+                u['bytes'] = len(data)
+        econ_save(d)
+    s['tc']['saved'] = time.time()
+    print('TEAMCREATE autosave', s['tc']['file'], len(data), flush=True)
+    if changed:
+        queue_thumb(s['tc']['file'], every=9000)   # owner: at most every 2.5 h, and only when the place changed
+    return True
+
+
+def stop_server(game):
+    s = SERVERS.pop(game, None)
+    if s:
+        if 'tc' in s and s['proc'].poll() is None:
+            tc_autosave(s)   # last save before the session's process (and its key) goes away
+        s['proc'].terminate()
+        print('SERVER stop', game, s['port'], flush=True)
+
+
+def reaper():
+    while True:
+        time.sleep(15)
+        with SERVERS_LOCK:
+            for game, s in list(SERVERS.items()):
+                if 'self' in s:   # browser-hosted: selfhost_watch
+                    continue
+                if s['proc'].poll() is not None:
+                    SERVERS.pop(game, None)
+                    continue
+                n = relay_players(s['port'])
+                if n:
+                    s['idle'] = None
+                elif n == 0:
+                    s['idle'] = s['idle'] or time.time()
+                    if time.time() - s['idle'] > (TC_IDLE_S if 'tc' in s else IDLE_S):
+                        stop_server(game)
+                        continue
+                if 'tc' in s and time.time() - s['tc']['saved'] > TC_SAVE_S:
+                    tc_autosave(s)
+
+
+def start_server(game, slot=None, extra=(), tc=None, ready_mark=b'Started network server', selfhost=None):
+    """-> (status, body). Reuses a running server for the game; 503 when the pool/cap is full.
+    Team Create: slot 'tc:<key>', extra = mp_server.cjs --mode edit --key, tc = session record."""
+    slot = slot or game
+    with START_LOCK:
+        with SERVERS_LOCK:
+            s = SERVERS.get(slot)
+            if s and s['proc'].poll() is None:
+                return 200, {'port': s['port'], 'game': game, 'self': 'self' in s}
+            SERVERS.pop(slot, None)
+            if len(SERVERS) >= MAX_SERVERS:
+                return 503, {'error': 'server limit reached, try again later'}
+            used = {x['port'] for x in SERVERS.values()}
+            port = next((p for p in POOL if p not in used and port_free(p)), None)
+            node = shutil.which('node')
+            if port is None or not node:
+                return 503, {'error': 'no free server port' if node else 'node not found'}
+            LOGS.mkdir(parents=True, exist_ok=True)
+            logp = LOGS / f'mp-{port}.log'
+            logp.write_bytes(b'')
+            log = open(logp, 'ab')
+            proc = subprocess.Popen([node, str(HERE / 'mp_server.cjs'), '--map', game, '--port', str(port), *extra],
+                                    env={**os.environ, 'MP_BUILD': str(DIST)}, stdout=log, stderr=log, stdin=subprocess.DEVNULL)
+            SERVERS[slot] = {'proc': proc, 'port': port, 'idle': time.time()}
+            if tc:
+                SERVERS[slot]['tc'] = tc
+            if selfhost:
+                SERVERS[slot]['self'] = selfhost
+            print('SERVER start', game, port, 'self-hosted' if selfhost else '', flush=True)
+        ready = lambda: ready_mark in logp.read_bytes()   # the relay answers before the headless game has loaded
+        for _ in range(240):   # wasm load + place parse: up to 60 s
+            if proc.poll() is not None or ready():
+                break
+            time.sleep(0.25)
+        if proc.poll() is not None or not ready():
+            with SERVERS_LOCK:
+                if SERVERS.get(slot, {}).get('proc') is proc:
+                    SERVERS.pop(slot)['proc'].terminate()
+            return 503, {'error': 'server failed to start'}
+        return 200, {'port': port, 'game': game, 'self': bool(selfhost)}
+
+
+# ---- browser self-hosting: a relay-only mp_server.cjs per hosted game; the host tab's Worker is the game server
+SELF_SLOW_SPS, SELF_GRACE_S, SELF_BEAT_S = 25, 10, 20   # slow for 10 s, or no heartbeat for 20 s (a loading page can stall its timers)
+FELL_BACK = {}   # game -> time a browser host was replaced: claims within 60 s join the Node server instead of hosting again
+
+
+def selfhost_claim(game):
+    with SERVERS_LOCK:
+        busy = game in SERVERS or time.time() - FELL_BACK.get(game, 0) < 60
+    if busy:   # someone hosts it (Node or a tab), or a tab host just left: join that / the Node fallback
+        return start_server(game)
+    token = secrets.token_hex(16)
+    code, out = start_server(game, extra=['--relay-only', '--host-token', token], ready_mark=b'relay-only',
+                             selfhost={'token': token, 'beat': time.time(), 'slow': None, 'players': 0})
+    if code == 200 and out.get('self'):
+        with SERVERS_LOCK:
+            mine = SERVERS.get(game, {}).get('self', {}).get('token') == token
+        if mine:   # a racing claim that reused this relay gets no token: it joins
+            out['token'] = token
+    return code, out
+
+
+def selfhost_get(game, token):
+    """The live self-hosted record of game when token is its host token (call under SERVERS_LOCK), else None."""
+    s = SERVERS.get(game) if isinstance(game, str) else None
+    ok = s and 'self' in s and isinstance(token, str) and secrets.compare_digest(token, s['self']['token'])
+    return s if ok else None
+
+
+def selfhost_fallback(game, s, why):
+    """Stop the tab-hosted relay (its players' sockets close and their pages reload) and start the Node server instead."""
+    with SERVERS_LOCK:
+        if SERVERS.get(game) is not s:
+            return
+        SERVERS.pop(game)
+        FELL_BACK[game] = time.time()
+    s['proc'].terminate()
+    print('SELFHOST fallback', game, why, 'players', s['self']['players'], flush=True)
+    if s['self']['players'] > 1 or why == 'slow':   # someone besides the host's own client is (or may be) playing
+        threading.Thread(target=start_server, args=(game,), daemon=True).start()
+
+
+def selfhost_watch():
+    while True:
+        time.sleep(2)
+        with SERVERS_LOCK:
+            items = [(g, s) for g, s in SERVERS.items() if 'self' in s]
+        for g, s in items:
+            h, now, gone = s['self'], time.time(), s['proc'].poll() is not None   # the relay exits when the host's socket closes
+            n = None if gone else relay_players(s['port'])
+            if n is not None:
+                h['players'] = n
+            why = 'host left' if gone else 'no heartbeat' if now - h['beat'] > SELF_BEAT_S else \
+                'slow' if h['slow'] and now - h['slow'] > SELF_GRACE_S else None
+            if why:
+                selfhost_fallback(g, s, why)
+
+
+TC_KEYS = ROOT / 'work/wasm-client/tc-keys.json'   # {key: {uid, name, file}}: invite links outlive serve.py restarts and idle stops
+TC_KEYS_LOCK = threading.Lock()
+
+
+def tc_keys(update=None):
+    """Read the saved invite keys; update(d) edits them in place and saves."""
+    with TC_KEYS_LOCK:
+        d = json.loads(TC_KEYS.read_text('utf-8')) if TC_KEYS.is_file() else {}
+        if update:
+            update(d)
+            TC_KEYS.write_text(json.dumps(d, indent=1), encoding='utf-8')
+        return d
+
+
+def tc_revive(key):
+    """A saved invite key whose server is gone (restart, idle stop): start its edit server again on the autosaved place."""
+    rec = tc_keys().get(key) if isinstance(key, str) and KEY.match(key) else None
+    if not rec or not (DIST / rec['file']).is_file():
+        return None
+    tc = {'key': key, 'uid': rec['uid'], 'name': rec['name'], 'file': rec['file'], 'saved': time.time()}
+    code, _ = start_server(rec['file'], 'tc:' + key, ['--mode', 'edit', '--key', key], tc)
+    print('TEAMCREATE revive', rec['file'], code, flush=True)
+    with SERVERS_LOCK:
+        return tc_session(key)
+
+
+def tc_session(key):
+    """Live Team Create server record for an invite key (call under SERVERS_LOCK), or None."""
+    s = SERVERS.get('tc:' + key) if isinstance(key, str) and KEY.match(key) else None
+    return s if s and s['proc'].poll() is None else None
+
+
+def tc_start(uid, game, name):
+    """POST /teamcreate/start: an edit server (mp_server.cjs --mode edit) on the host's own upload of the game, with a new
+    random invite key. A game that is not already the host's upload is copied into their uploads first (the autosave target)."""
+    with SERVERS_LOCK:
+        mine = [(k, s) for k, s in SERVERS.items() if 'tc' in s and s['tc']['uid'] == uid and s['proc'].poll() is None]
+    for k, s in mine:
+        if s['tc']['file'] == game:
+            return 200, {'key': s['tc']['key'], 'port': s['port'], 'game': game}
+    for k, s in mine:   # one shared place per host: sharing another ends the old session (saved first) and its link
+        with SERVERS_LOCK:
+            stop_server(k)
+        tc_keys(lambda d: d.pop(s['tc']['key'], None))
+        print('TEAMCREATE replaced', s['tc']['file'], flush=True)
+    with ECON_LOCK:
+        d = econ_load()
+        if not any(u['file'] == game and u['uid'] == uid for u in d['uploads']):
+            if sum(1 for x in d['uploads'] if x['uid'] == uid) >= MAX_UPLOADS_PER_UID:
+                return 429, {'error': 'upload limit reached (20 per user); Team Create saves into your uploads'}
+            src = DIST / game
+            title = re.sub(r'[^A-Za-z0-9 _-]+', ' ', Path(game).stem)[:40].strip() or 'Place'
+            rel = f'games/uploads/{uid}/{re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:40] or "place"}-tc-{secrets.token_hex(3)}.rbxl'
+            (DIST / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, DIST / rel)
+            d['uploads'].append({'uid': uid, 'title': title + ' (Team Create)', 'file': rel, 'bytes': src.stat().st_size,
+                                 'format': 'xml', 'time': now_ms(), 'tc': True})
+            econ_save(d)
+            game = rel
+    for k, rec in tc_keys().items():   # this host already has a link for this place: the same link comes back
+        if rec['uid'] == uid and rec['file'] == game:
+            r = tc_revive(k)
+            if r:
+                return 200, {'key': k, 'port': r['port'], 'game': game}
+    key = secrets.token_hex(16)
+    tc = {'key': key, 'uid': uid, 'name': name, 'file': game, 'saved': time.time()}
+    code, out = start_server(game, 'tc:' + key, ['--mode', 'edit', '--key', key], tc)
+    if code == 200:
+        out['key'] = key
+        tc_keys(lambda d: d.update({key: {'uid': uid, 'name': name, 'file': game}}))
+        print('TEAMCREATE start', game, out['port'], flush=True)
+    return code, out
+
+
+def stop_all():
+    for s in list(SERVERS.values()):
+        s['proc'].terminate()
+
+
+atexit.register(stop_all)   # ponytail: children outlive a hard kill of serve.py on Windows; job object if that bites
+
+
+# ---- gzip: places are XML (60 MB -> 1.4 MB) and the engine compresses ~3x; browsers decompress Content-Encoding themselves.
+GZ_CACHE = ROOT / 'work/wasm-client/gz-cache'
+GZ_EXT = {'.wasm', '.data', '.js', '.json', '.html', '.rbxl', '.rbxlx', '.rbxm', '.rbxmx', '.xml', '.lua', '.mesh', '.css'}
+
+
+def gz_file(src, st):
+    """-> path of a gzip copy of src, made once per (path, size, mtime); kept in GZ_CACHE (the served dir stays untouched)."""
+    import hashlib
+    key = hashlib.sha1(f'{src}|{st.st_size}|{st.st_mtime_ns}'.encode()).hexdigest()
+    out = GZ_CACHE / (key + '.gz')
+    if not out.is_file():
+        import gzip
+        GZ_CACHE.mkdir(parents=True, exist_ok=True)
+        tmp = out.with_suffix(f'.{threading.get_ident()}.tmp')
+        with open(src, 'rb') as fi, gzip.open(tmp, 'wb', compresslevel=6) as fo:
+            shutil.copyfileobj(fi, fo, 1 << 20)
+        os.replace(tmp, out)
+    return out
+
+
+# ---- /mp/<port>/...: game servers (mp_server.cjs relay 8796 and the POOL ports) through this one origin, so an https site
+# (Cloudflare tunnel) reaches them as wss://host/mp/<port>/mp and https://host/mp/<port>/players. Only those ports.
+mimetypes.add_type('image/webp', '.webp')
+mimetypes.add_type('application/wasm', '.wasm')
+MP_PATH = re.compile(r'^/mp/(\d+)(/.*)?$')
+# Page URLs (the page reads its own route): /solo/<game>, /play/<game>, /play, /studio/<game>, /studio, /team/<key>
+ROUTE = re.compile(r'^/(?:(?:solo|play|studio)(?:/[A-Za-z0-9_%.-]+)?/?|team/[a-f0-9]{32})(?:\?.*)?$')
+
+
+UI_FILES = ('studio/studio.js', 'studio/studio.css', 'studio/menu.json', 'studio/meta.json', 'script_compat.js', 'avatar3d.js', 'postfx.js', 'host_worker.js')
+
+
+def read_stamp():
+    try:
+        return (DIST / 'build.txt').read_text(encoding='ascii').strip()
+    except OSError:
+        return None
+
+
+def ui_stamp():
+    # Newest page-script mtime: the suffix of the served build stamp, so page scripts reload when they change.
+    return max((int((DIST / f).stat().st_mtime) for f in UI_FILES if (DIST / f).is_file()), default=0)
+
+
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def send_json(self, obj, code=200):
+        data = json.dumps(obj).encode()
+        self.send_response(code)
+        self.send_header('Content-Type', 'application/json')
+        self.send_header('Content-Length', str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def read_body(self, limit):
+        """Request body (Content-Length or chunked: cloudflared forwards browser HTTP/2 bodies chunked); None when over limit.
+        Unread body bytes would make Windows reset the connection (the tunnel then answers 502)."""
+        if 'chunked' in (self.headers.get('Transfer-Encoding') or '').lower():
+            out = bytearray()
+            while True:
+                size = int(self.rfile.readline().split(b';')[0].strip() or b'0', 16)
+                if size == 0:
+                    while self.rfile.readline().strip():   # trailers, then the blank line
+                        pass
+                    return bytes(out) if len(out) <= limit else None
+                out += self.rfile.read(size)
+                self.rfile.readline()
+                if len(out) > limit:
+                    self.close_connection = True
+                    return None
+        n = int(self.headers.get('Content-Length') or 0)
+        if n > limit:
+            self.close_connection = True
+            return None
+        return self.rfile.read(n) if n > 0 else b''
+
+    def body_json(self):
+        try:
+            d = json.loads(self.read_body(65536) or b'{}')
+        except ValueError:
+            return {}
+        return d if isinstance(d, dict) else {}
+
+    def proxy_mp(self):
+        if ip_banned(request_ip(self)):
+            return send_banned(self)
+        m = MP_PATH.match(self.path)
+        port = int(m.group(1))
+        if port != 8796 and port not in POOL:
+            return self.send_error(404)
+        try:
+            up = socket.create_connection(('127.0.0.1', port), timeout=5)
+        except OSError:
+            return self.send_error(502, 'game server not running')
+        up.settimeout(None)
+        head = f'{self.command} {m.group(2) or "/"} HTTP/1.1\r\n'
+        ws = 'upgrade' in (self.headers.get('Connection') or '').lower()
+        for k, v in self.headers.items():
+            if k.lower() not in ('host', 'x-forwarded-for', 'cf-connecting-ip', 'x-real-ip') and (ws or k.lower() not in ('connection', 'keep-alive')):
+                head += f'{k}: {v}\r\n'
+        # Preserve the real client IP for relay-level checks; never trust an incoming spoofed X-Forwarded-For.
+        head += 'X-Forwarded-For: ' + request_ip(self) + '\r\n'
+        # Plain HTTP: the game server must answer 'Connection: close', which the tunnel sees too. A keep-alive answer let
+        # cloudflared reuse this socket after we closed it: its next request (e.g. POST /servers/start) got a reset -> 502.
+        head += ('' if ws else 'Connection: close\r\n') + f'Host: 127.0.0.1:{port}\r\n\r\n'
+        up.sendall(head.encode('latin1'))
+        n = int(self.headers.get('Content-Length') or 0)
+        if n:
+            up.sendall(self.rfile.read(n))
+        self.close_connection = True
+
+        def back():   # server -> browser
+            try:
+                while (b := up.recv(65536)):
+                    self.wfile.write(b)
+                    self.wfile.flush()
+            except OSError:
+                pass
+            finally:
+                try:
+                    self.connection.shutdown(socket.SHUT_RDWR)
+                except OSError:
+                    pass
+        t = threading.Thread(target=back, daemon=True)
+        t.start()
+        if 'upgrade' in (self.headers.get('Connection') or '').lower():   # WebSocket: browser -> server until either closes
+            try:
+                while (b := self.connection.recv(65536)):
+                    up.sendall(b)
+            except OSError:
+                pass
+        t.join()
+        up.close()
+
+    def send_gzip(self):
+        """Serve a static file gzip-encoded when the browser accepts it. -> False to fall back to the plain handler."""
+        if 'gzip' not in (self.headers.get('Accept-Encoding') or '') or self.headers.get('Range'):
+            return False
+        path = self.translate_path(urllib.parse.urlparse(self.path).path)
+        if os.path.splitext(path)[1].lower() not in GZ_EXT or not os.path.isfile(path):
+            return False
+        st = os.stat(path)
+        if st.st_size < 2048:
+            return False
+        lm = self.date_time_string(int(st.st_mtime))
+        if self.headers.get('If-Modified-Since') == lm:
+            self.send_response(304)
+            self.end_headers()
+            return True
+        gz = gz_file(path, st)
+        self.send_response(200)
+        self.send_header('Content-Type', self.guess_type(path))
+        self.send_header('Content-Encoding', 'gzip')
+        self.send_header('Vary', 'Accept-Encoding')
+        self.send_header('Content-Length', str(gz.stat().st_size))
+        self.send_header('Last-Modified', lm)
+        self.end_headers()
+        if self.command != 'HEAD':
+            with open(gz, 'rb') as f:
+                shutil.copyfileobj(f, self.wfile, 1 << 20)
+        return True
+
+    def do_GET(self):
+        if ip_banned(request_ip(self)):
+            return send_banned(self)
+        if MP_PATH.match(self.path):
+            return self.proxy_mp()
+        url = urllib.parse.urlparse(self.path)
+        q = urllib.parse.parse_qs(url.query)
+        if url.path.startswith('/novetus-shared/'):
+            relative = urllib.parse.unquote(url.path[len('/novetus-shared/'):])
+            asset = novetus_shared_path(relative)
+            if asset is None:
+                return self.send_error(404)
+            try:
+                with asset.open('rb') as src:
+                    self.send_response(200)
+                    self.send_header('Content-Type', mimetypes.guess_type(asset.name)[0] or 'application/octet-stream')
+                    self.send_header('Content-Length', str(asset.stat().st_size))
+                    self.end_headers()
+                    shutil.copyfileobj(src, self.wfile)
+            except OSError:
+                self.close_connection = True
+            return
+        if url.path == '/build.txt':   # '<engine stamp>_<newest page-script mtime>': page scripts reload when they change, the engine only on rebuilds
+            body = f'{read_stamp() or "dev"}_{ui_stamp()}'.encode()
+            self.send_response(200)
+            self.send_header('Content-Type', 'text/plain')
+            self.send_header('Content-Length', str(len(body)))
+            self.end_headers()
+            return self.wfile.write(body)
+        if url.path == '/visits':
+            with VISITS_LOCK:
+                return self.send_json(read_visits())
+        if url.path == '/uploads':
+            with ECON_LOCK:
+                d = econ_load()
+                return self.send_json([upload_entry(u, d) for u in d['uploads'] if not is_tc(u)])
+        if url.path == '/teamcreate/list':   # public Team Create places (host chose Public): the Games > Team Create tab
+            with ECON_LOCK:
+                ups = {u['file']: u for u in econ_load()['uploads']}
+            out = []
+            for key, rec in tc_keys().items():
+                if not rec.get('public') or rec['file'] not in ups:
+                    continue
+                with SERVERS_LOCK:
+                    live = tc_session(key)
+                n = live and relay_players(live['port'])
+                up = ups[rec['file']]
+                title = up['title'].replace(' (Team Create)', '')
+                host = clean(rec['name']) if rec.get('name') and rec['name'] != 'Player' else owner_name(rec['uid'])
+                out.append({'key': key, 'title': f"{host}'s place" if title == 'Team Create' else clean(title), 'host': host, 'file': rec['file'], 'thumb': upload_thumb(rec['file']),
+                            'bytes': up['bytes'], 'editors': n or 0})
+            return self.send_json(out)
+        if url.path == '/tix':
+            uid = q.get('uid', [''])[0]
+            if not UID.match(uid):
+                return self.send_json({'error': 'bad uid'}, 400)
+            if uid_banned(uid):
+                return self.send_json({'error': 'forbidden'}, 403)
+            with ECON_LOCK:
+                u = econ_load()['users'].get(uid) or {'tix': START_TIX, 'lastClaim': 0}
+                return self.send_json({'tix': u['tix'], 'nextClaimMs': next_claim_ms(u), 'owned': u.get('owned')})
+        if url.path == '/avatar/uploads':
+            uid = q.get('uid', [''])[0]
+            if not UID.match(uid):
+                return self.send_json({'error': 'bad uid'}, 400)
+            if uid_banned(uid):
+                return self.send_json({'error': 'forbidden'}, 403)
+            return self.send_json(avatar_uploads_for(uid))
+        if url.path == '/ban/status':
+            uid = q.get('uid', [''])[0]
+            name = q.get('name', [''])[0]
+            hard = name_banned(name.strip()) or uid_banned(uid)
+            shadowed = shadow_name_banned(name.strip()) or shadow_uid_banned(uid)
+            return self.send_json({'shadowed': shadowed, 'blocked': hard, 'playSolo': shadowed or hard})
+        if url.path == '/servers':
+            with SERVERS_LOCK:
+                items = [(g, s['port'], 'self' in s) for g, s in SERVERS.items() if s['proc'].poll() is None and 'tc' not in s]
+            out = []
+            for g, p, me in items:
+                n = relay_players(p)
+                if n is not None:
+                    out.append({'game': g, 'port': p, 'players': n, 'self': me})
+            return self.send_json(out)
+        if url.path == '/teamcreate/resolve':
+            key = q.get('key', [''])[0]
+            with SERVERS_LOCK:
+                s = tc_session(key)
+            s = s or tc_revive(key)
+            out = s and {'port': s['port'], 'game': s['tc']['file'], 'host': s['tc']['name'], 'uid': s['tc']['uid'],
+                         'public': bool(tc_keys().get(key, {}).get('public'))}
+            return self.send_json(out) if out else self.send_json({'error': 'no such session'}, 404)
+        if url.path == '/teamcreate/save':
+            with SERVERS_LOCK:
+                s = tc_session(q.get('key', [''])[0])
+            data = s and tc_save_bytes(s)
+            if not data:
+                return self.send_json({'error': 'no such session'}, 404)
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/xml')
+            self.send_header('Content-Disposition', 'attachment; filename="%s"' % Path(s['tc']['file']).name)
+            self.send_header('Content-Length', str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            return
+        m = ASSET.match(self.path)
+        if not m and ROUTE.match(self.path) and not (DIST / urllib.parse.urlparse(self.path).path.lstrip('/')).is_file():
+            self.path = '/index.html'   # after every API path above: /visits, /servers, ... are never pages
+        if not m:
+            return None if self.send_gzip() else super().do_GET()
+        data = roblox_asset(m.group(1))
+        if data is None:
+            return self.send_error(404)
+        self.send_response(200)
+        self.send_header('Content-Type', 'application/octet-stream')
+        self.send_header('Content-Length', str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_HEAD(self):
+        if ip_banned(request_ip(self)):
+            return send_banned(self)
+        return super().do_HEAD()
+
+    def end_headers(self):
+        # .js/.wasm/.data/html/json must change together after a rebuild: always revalidate. Images, places, meshes and asset ids
+        # rarely change (avatar thumbs carry ?v=mtime): browsers and the Cloudflare edge may keep them, so repeat loads skip this PC.
+        path = urllib.parse.urlparse(self.path).path
+        cacheable = re.search(r'\.(png|webp|jpe?g|gif|rbxl|rbxlx|rbxm|rbxmx|mesh|ogg|mp3|wav)$', path) or path.startswith('/assets/')
+        v = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query).get('v', [''])[0]
+        stamp, ui = read_stamp(), ui_stamp()
+        last = path.rsplit('/', 1)[-1]
+        is_page = path in ('/', '/index.html') or ('.' not in last and not path.startswith('/assets/') and not path.startswith('/mp/'))
+        if is_page:
+            # The HTML shell and clean-URL pages: never reused from cache, so a deploy shows up on the next load
+            # without a hard refresh (the stamped scripts below do the caching).
+            self.send_header('Cache-Control', 'no-store')
+        elif re.search(r'roconstruct2008\.(js|wasm|data)$', path) and v and v == stamp:   # build-stamped (index.html)
+            # Immutable only under the stamp of the files on disk now: during a deploy (files copied before build.txt is
+            # rewritten) an old stamp would otherwise pin new files under it in browsers/the edge (Import #0 "a" crashes).
+            self.send_header('Cache-Control', 'public, max-age=31536000, immutable')
+        elif v and stamp and ui and v == f'{stamp}_{ui}' and path.lstrip('/') in UI_FILES:
+            # Page scripts under the exact current stamp (engine stamp + newest UI mtime): the mtime suffix changes
+            # whenever one of UI_FILES changes, so a cached copy can never be stale after a deploy.
+            self.send_header('Cache-Control', 'public, max-age=31536000, immutable')
+        else:
+            self.send_header('Cache-Control', 'public, max-age=86400' if cacheable and not path.startswith('/mp/') else 'no-cache')
+        super().end_headers()
+
+    def upload(self, q):
+        uid = q.get('uid', [''])[0]
+        if not UID.match(uid):
+            return self.send_json({'error': 'bad uid'}, 400)
+        if uid_banned(uid):
+            return self.send_json({'error': 'forbidden'}, 403)
+        n = int(self.headers.get('Content-Length') or 0)
+        chunked = 'chunked' in (self.headers.get('Transfer-Encoding') or '').lower()
+        if n <= 0 and not chunked:
+            return self.send_json({'error': 'empty body'}, 400)
+        if n > MAX_UPLOAD:
+            self.close_connection = True
+            return self.send_json({'error': 'file too large (max 25 MB)'}, 413)
+        title = re.sub(r'[\x00-\x1f\x7f<>"\'&\\/]', ' ', q.get('title', [''])[0])
+        title = clean(re.sub(r'\s+', ' ', title).strip()[:60]) or 'Untitled'
+        with ECON_LOCK:   # cheap checks first, before reading the body
+            d = econ_load()
+            u = user(d, uid)
+            if sum(1 for x in d['uploads'] if x['uid'] == uid) >= MAX_UPLOADS_PER_UID:
+                return self.send_json({'error': 'upload limit reached (20 per user)'}, 429)
+            wait = u.get('lastUpload', 0) + UPLOAD_GAP_MS - now_ms()
+            if wait > 0:
+                return self.send_json({'error': 'slow down', 'retryMs': wait}, 429)
+            u['lastUpload'] = now_ms()
+            econ_save(d)
+        body = self.read_body(MAX_UPLOAD)
+        if not body:
+            return self.send_json({'error': 'file too large (max 25 MB)' if body is None else 'empty body'}, 413 if body is None else 400)
+        if body[:8] == b'<roblox!':
+            fmt = 'binary-converted'
+            body = convert_binary(body)
+            if body is None:
+                return self.send_json({'error': 'binary place could not be converted; save it as an XML place (.rbxlx)'}, 422)
+        elif XML_PLACE.match(body[:200]):
+            fmt = 'xml'
+        else:
+            return self.send_json({'error': 'not a Roblox place file'}, 415)
+        slug = (re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')[:40] or 'place') + '-' + secrets.token_hex(3)
+        rel = f'games/uploads/{uid}/{slug}.rbxl'
+        path = DIST / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(body)
+        rec = {'uid': uid, 'title': title, 'file': rel, 'bytes': len(body), 'format': 'xml', 'time': now_ms()}
+        if q.get('tc', [''])[0] == '1':   # Studio's Share This Place: a Team Create working copy, not a published game
+            rec['tc'] = True
+        with ECON_LOCK:
+            d = econ_load()
+            d['uploads'].append(rec)
+            econ_save(d)
+        print('UPLOAD', rel, len(body), fmt, flush=True)
+        queue_thumb(rel)
+        return self.send_json(upload_entry(rec))
+
+    def do_POST(self):
+        if ip_banned(request_ip(self)):
+            return send_banned(self)
+        if MP_PATH.match(self.path):
+            return self.proxy_mp()
+        url = urllib.parse.urlparse(self.path)
+        if url.path == '/upload':
+            return self.upload(urllib.parse.parse_qs(url.query))
+        if url.path == '/avatar/upload':
+            q = urllib.parse.parse_qs(url.query)
+            uid = q.get('uid', [''])[0]
+            if uid_banned(uid):
+                return self.send_json({'error': 'forbidden'}, 403)
+            body = self.read_body(MAX_AVATAR_UPLOAD)
+            if body is None:
+                return self.send_json({'error': 'file too large (max 10 MB)'}, 413)
+            code, out = avatar_upload(uid, q.get('kind', [''])[0], q.get('name', [''])[0], body)
+            return self.send_json(out, code)
+        if url.path == '/convert':   # file opened in the page: binary place -> 2008 XML (nothing stored)
+            body = self.read_body(MAX_UPLOAD)
+            if not body:
+                return self.send_json({'error': f'place must be 1..{MAX_UPLOAD >> 20} MB'}, 413)
+            if not body.startswith(b'<roblox!'):
+                return self.send_json({'error': 'not a binary place'}, 400)
+            with CONVERT_SEM:
+                out = convert_binary(body)
+            if not out:
+                return self.send_json({'error': 'conversion failed'}, 422)
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/xml')
+            self.send_header('Content-Length', str(len(out)))
+            self.end_headers()
+            self.wfile.write(out)
+            return
+        if url.path == '/teamcreate/public':   # host only: list (or unlist) the place in Games > Team Create; default private
+            b = self.body_json()
+            key, uid = b.get('key'), b.get('uid')
+            rec = tc_keys().get(key) if isinstance(key, str) else None
+            if not rec or not isinstance(uid, str) or rec['uid'] != uid:
+                return self.send_json({'error': 'not your session'}, 403)
+            tc_keys(lambda d: d[key].update({'public': bool(b.get('public'))}))
+            return self.send_json({'public': bool(b.get('public'))})
+        if url.path in ('/teamcreate/start', '/teamcreate/stop'):
+            b = self.body_json()
+            uid, game, name, key = b.get('uid'), b.get('game'), b.get('name'), b.get('key')
+            if not isinstance(uid, str) or not UID.match(uid):
+                return self.send_json({'error': 'bad uid'}, 400)
+            if uid_banned(uid):
+                return self.send_json({'error': 'forbidden'}, 403)
+            if url.path == '/teamcreate/stop':
+                rec = tc_keys().get(key) if isinstance(key, str) else None   # saved link: stoppable while its server is down too
+                with SERVERS_LOCK:
+                    s = tc_session(key)
+                    if (s and s['tc']['uid'] != uid) or (not s and (not rec or rec['uid'] != uid)):
+                        return self.send_json({'error': 'not your session'}, 403)
+                    if s:
+                        stop_server('tc:' + key)
+                tc_keys(lambda d: d.pop(key, None))   # host stopped sharing: the link stops working
+                print('TEAMCREATE stop', (s['tc'] if s else rec)['file'], flush=True)
+                return self.send_json({'stopped': True})
+            if not isinstance(game, str) or game not in known_games():
+                return self.send_json({'error': 'unknown game'}, 404)
+            name = clean(name.strip()) if isinstance(name, str) and NAME.match(name.strip() or '-') else 'Player'
+            code, out = tc_start(uid, game, name)
+            return self.send_json(out, code)
+        if url.path in ('/selfhost/claim', '/selfhost/beat', '/selfhost/release'):
+            b = self.body_json()
+            game, token = b.get('game'), b.get('token')
+            if url.path == '/selfhost/claim':
+                if not isinstance(game, str) or game not in known_games():
+                    return self.send_json({'error': 'unknown game'}, 404)
+                code, out = selfhost_claim(game)
+                return self.send_json(out, code)
+            with SERVERS_LOCK:
+                s = selfhost_get(game, token)
+                if s and url.path == '/selfhost/beat':
+                    sps = b.get('sps')
+                    s['self']['beat'] = time.time()
+                    if isinstance(sps, (int, float)) and sps < SELF_SLOW_SPS:
+                        s['self']['slow'] = s['self']['slow'] or time.time()
+                    else:
+                        s['self']['slow'] = None
+            if not s:
+                return self.send_json({'error': 'not hosting'}, 404)
+            if url.path == '/selfhost/release':
+                selfhost_fallback(game, s, 'released')
+            return self.send_json({'ok': True})
+        if url.path in ('/shop/buy', '/shop/keep'):
+            # Credits shop. /shop/buy {uid, item: 'kind/id'}: pay the catalog price once, then the item is owned.
+            # /shop/keep {uid, items}: the items worn when the shop opened stay owned (only before the first purchase record exists).
+            b = self.body_json()
+            uid = b.get('uid')
+            if not isinstance(uid, str) or not UID.match(uid):
+                return self.send_json({'error': 'bad uid'}, 400)
+            if uid_banned(uid):
+                return self.send_json({'error': 'forbidden'}, 403)
+            with ECON_LOCK:
+                d = econ_load()
+                u = user(d, uid)
+                if url.path == '/shop/keep':
+                    if 'owned' not in u:
+                        items = b.get('items') if isinstance(b.get('items'), list) else []
+                        u['owned'] = sorted({i for i in items[:12] if isinstance(i, str) and item_price(i) is not None})
+                        econ_save(d)
+                    return self.send_json({'tix': u['tix'], 'owned': u['owned']})
+                item = b.get('item') if isinstance(b.get('item'), str) else ''
+                price = item_price(item)
+                if price is None:
+                    return self.send_json({'error': 'not in the catalog'}, 404)
+                owned = u.setdefault('owned', [])
+                if item not in owned and price > 0:
+                    if u['tix'] < price:
+                        return self.send_json({'error': 'not enough Credits', 'tix': u['tix'], 'price': price}, 402)
+                    u['tix'] -= price
+                if item not in owned:
+                    owned.append(item)
+                econ_save(d)
+                return self.send_json({'tix': u['tix'], 'owned': owned})
+        if url.path == '/name':
+            b = self.body_json()
+            uid, name = b.get('uid'), b.get('name')
+            if not isinstance(uid, str) or not UID.match(uid) or not isinstance(name, str) or not NAME.match(name.strip() or '-'):
+                return self.send_json({'error': 'bad name'}, 400)
+            if uid_banned(uid) or name_banned(name.strip()):
+                return self.send_json({'error': 'forbidden'}, 403)
+            with ECON_LOCK:
+                d = econ_load()
+                u = d['users'].get(uid)
+                if u is None:   # only players the ledger already knows (they claimed or checked Credits)
+                    return self.send_json({'error': 'unknown uid'}, 404)
+                u['name'] = clean(name.strip())
+                econ_save(d)
+            return self.send_json({'name': u['name']})
+        if url.path in ('/upload/delete', '/tix/claim', '/tix/join', '/servers/start'):
+            b = self.body_json()
+            uid = b.get('uid')
+            game = b.get('game') if isinstance(b.get('game'), str) else ''
+            if url.path == '/servers/start':
+                if isinstance(uid, str) and UID.match(uid) and uid_banned(uid):
+                    return self.send_json({'error': 'forbidden'}, 403)
+                if game not in known_games():
+                    return self.send_json({'error': 'unknown game'}, 404)
+                code, out = start_server(game)
+                return self.send_json(out, code)
+            if not isinstance(uid, str) or not UID.match(uid):
+                return self.send_json({'error': 'bad uid'}, 400)
+            if uid_banned(uid):
+                return self.send_json({'error': 'forbidden'}, 403)
+            with ECON_LOCK:
+                d = econ_load()
+                if url.path == '/tix/claim':
+                    u = user(d, uid)
+                    wait = next_claim_ms(u)
+                    if wait:
+                        return self.send_json({'tix': u['tix'], 'nextClaimMs': wait}, 429)
+                    u['tix'] += CLAIM_TIX
+                    u['lastClaim'] = now_ms()
+                    econ_save(d)
+                    return self.send_json({'tix': u['tix'], 'nextClaimMs': CLAIM_MS})
+                if url.path == '/tix/join':
+                    up = next((x for x in d['uploads'] if x['file'] == game), None)
+                    with SERVERS_LOCK:
+                        running = game in SERVERS
+                    if not up or not running:
+                        return self.send_json({'error': 'not an uploaded game with a running server'}, 404)
+                    key = uid + '|' + game
+                    if up['uid'] == uid or now_ms() - d['joins'].get(key, 0) < JOIN_MS:
+                        return self.send_json({'credited': False})
+                    d['joins'] = {k: t for k, t in d['joins'].items() if now_ms() - t < JOIN_MS}
+                    d['joins'][key] = now_ms()
+                    user(d, up['uid'])['tix'] += JOIN_TIX
+                    econ_save(d)
+                    return self.send_json({'credited': True})
+                # /upload/delete: only the owner's own recorded upload
+                up = next((x for x in d['uploads'] if x['uid'] == uid and x['file'] == game), None)
+                if not up:
+                    return self.send_json({'error': 'not found'}, 404)
+                d['uploads'].remove(up)
+                econ_save(d)
+            with SERVERS_LOCK:
+                stop_server(game)
+                for k in [k for k, s in SERVERS.items() if s.get('tc', {}).get('file') == game]:
+                    SERVERS.pop(k)['proc'].terminate()   # Team Create on the deleted upload: no final save
+            (DIST / up['file']).unlink(missing_ok=True)
+            return self.send_json({'deleted': True})
+        if url.path == '/visit':
+            game = urllib.parse.parse_qs(url.query).get('game', [''])[0][:300]
+            if not game:
+                return self.send_error(400)
+            with VISITS_LOCK:
+                visits = read_visits()
+                visits[game] = visits.get(game, 0) + 1
+                VISITS.write_text(json.dumps(visits), encoding='utf-8')
+            return self.send_json({game: visits[game]})
+        if self.path != '/crash':
+            return self.send_error(404)
+        body = self.read_body(4 << 20) or b
+        try:
+            data = json.loads(body)
+        except ValueError:
+            return self.send_error(400)
+        LOGS.mkdir(parents=True, exist_ok=True)
+        path = LOGS / time.strftime('%Y%m%d-%H%M%S.json')
+        path.write_text(json.dumps(data, indent=1), encoding='utf-8')
+        print('CRASH', path.name, str(data.get('msg', ''))[:200], flush=True)
+        self.send_response(204)
+        self.end_headers()
+
+
+if __name__ == '__main__':
+    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8795
+    root = sys.argv[2] if len(sys.argv) > 2 else str(ROOT / 'work/wasm-client/stable-build')
+    DIST = Path(root).resolve()
+    SERVE_PORT = port
+    threading.Thread(target=thumb_worker, daemon=True).start()
+    for _u in econ_load()['uploads']:   # backfill: uploads saved before thumbnails were rendered automatically
+        if not (DIST / thumb_rel(_u['file'])).is_file() and (DIST / _u['file']).is_file():
+            queue_thumb(_u['file'])
+    threading.Thread(target=reaper, daemon=True).start()
+    threading.Thread(target=selfhost_watch, daemon=True).start()
+    class Server(http.server.ThreadingHTTPServer):
+        request_queue_size = 128   # default 5 refuses connections when a page opens many parallel requests
+        daemon_threads = True
+        allow_reuse_address = os.name != 'nt'   # Windows SO_REUSEADDR lets a 2nd copy bind the same port (requests then hit either)
+    try:
+        Server(('', port), partial(Handler, directory=root)).serve_forever()
+    finally:
+        stop_all()

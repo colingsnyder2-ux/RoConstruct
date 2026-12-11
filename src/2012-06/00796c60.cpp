@@ -1,27 +1,20 @@
-// from server: 68% by atomic.potato
+// from server: 100% by Xemicl
+// roc-lang: cpp
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+struct C { char pad[0x30]; int v; };
+struct B { char pad[0x108]; C* c; };
+struct A { char pad[0x198]; B* b; C* getC() { return b->c; } };
 struct S
 {
-    int pad0[137];
+    char pad0[0x224];
     int field224;
-    int pad1[93];
-    int field198;
-
+    A* find(int, int*);
     int f();
 };
-
-extern "C" int __stdcall func_00796ae0(int, int*);
-
+static inline C* getC(A* a) { return a ? a->getC() : 0; }
 int S::f()
 {
-    int* p = reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x224);
-    int* q = reinterpret_cast<int*>(func_00796ae0(0, p));
-    if (!q)
-        return 0;
-    int* r = reinterpret_cast<int*>(q[0x198 / 4]);
-    if (!r)
-        return 0;
-    r = reinterpret_cast<int*>(r[0x108 / 4]);
-    if (!r)
-        return 0;
-    return r[0x30 / 4];
+    C* c = getC(find(0, &field224));
+    return c ? c->v : 0;
 }

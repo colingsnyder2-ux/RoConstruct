@@ -101,16 +101,15 @@ void CRobloxReportView::setDataModel(boost::shared_ptr<RBX::DataModel> dataModel
 // (relocs masked) once util/MarshaledListener.h compiles (measured against a scratch copy without its stray '}').
 // The record's item (+0xa8) is read through the inline const accessor CStatsItemRecord::getItem().
 // (The ChildAdded handler 004582f0 is in CRobloxReportViewChildAdded.cpp.)
-void CRobloxReportView::onMarshaledEvent(const RBX::Instance* source, RBX::ChildRemoved event)
+void CRobloxReportView::onMarshaledEvent(const RBX::Instance* source, RBX::ChildAdded event)
 {
-    CXTPReportRecords* records = GetReportCtrl().GetRecords();
-    for (int i = records->GetCount() - 1; i >= 0; --i) {
-        RBX::Instance* recordValue = static_cast<CStatsItemRecord*>(records->GetAt(i))->getItem();
-        if (recordValue == event.child.get()) {
-            records->RemoveAt(i);
-            break;
-        }
-    }
+    CXTPReportControl& control = GetReportCtrl();
+    boost::shared_ptr<RBX::Stats::Item> item = boost::dynamic_pointer_cast<RBX::Stats::Item>(event.child);
+    if (!item)
+        return;
+    CStatsItemRecord* record = new CStatsItemRecord(item, dataModel);
+    record->SetExpanded(TRUE);
+    control.AddRecord(record);
 }
 
 // updateStats 00456c30 and logRecords 00456820 (declared in CRobloxReportView.h since batch 30). Measured in

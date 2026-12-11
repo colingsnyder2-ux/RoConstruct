@@ -28,6 +28,7 @@ struct sp_counted_base_local {
     virtual void* get_deleter() = 0;
     int use_count_;
     int weak_count_;
+    sp_counted_base_local() : use_count_(1), weak_count_(1) {}
 };
 
 struct sp_counted_impl_pd_local : public sp_counted_base_local {
@@ -37,8 +38,6 @@ struct sp_counted_impl_pd_local : public sp_counted_base_local {
     sp_counted_impl_pd_local(RBX::Instance* p, InstDeleter d)
         : ptr_(p), del_(d)
     {
-        use_count_ = 1;
-        weak_count_ = 1;
     }
     virtual void dispose() { del_(ptr_); }
     virtual void destroy() { delete this; }
@@ -55,10 +54,7 @@ extern "C" shared_count_local* __fastcall fn_00406ed0(shared_count_local* self, 
     self->pi_ = 0;
     try {
         void* mem = fn_006a0920(0x14);
-        sp_counted_impl_pd_local* obj = 0;
-        if (mem)
-            obj = new (mem) sp_counted_impl_pd_local(p, d);
-        self->pi_ = obj;
+        self->pi_ = mem ? new (mem) sp_counted_impl_pd_local(p, d) : 0;
     } catch (...) {
         d(p);
         throw;

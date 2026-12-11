@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /DNATIVE_BACKPACK_ITEM_PENDING
 // 2008-06 native RBX::BackpackItem::render2d 005d05d0 (inactive), a row of the Hopper unit (class in the read-only
 // native v8datamodel/Hopper.h: guiImageDraw +0x148, textureId +0x180; Widget::widgetState +0x144).
 // Evidence (original 005d05d0, 830 bytes):

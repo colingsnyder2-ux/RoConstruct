@@ -1,8 +1,17 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
 #include <new>
 #include <malloc.h>
 #include <string.h>
+#include "RakPeer.h"
+#include "MessageIdentifiers.h"
+#include "StringCompressor.h"
+#include "RPCMap.h"
+#include "NetworkIDManager.h"
+// INFERRED: native-headers/ProfiledRakPeer.h lacks the HandleRPCPacket redeclaration (shared header gap). The macro adds it to the class
+// body for this unit only; the header owner should declare it (non-virtual hide of RakPeer::HandleRPCPacket).
+#define RunUpdateCycle RunUpdateCycle(); bool HandleRPCPacket(const char *data, int length, SystemAddress systemAddress); bool RunUpdateCycle_unused
 #include "ProfiledRakPeer.h"
+#undef RunUpdateCycle
 
 // INFERRED: unknown allocator at 0x006a0920 (operator new[] style) used for large RPC payloads
 extern "C" int fn_006a0920(int a1);

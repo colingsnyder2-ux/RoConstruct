@@ -46,11 +46,11 @@ extern "C" void __fastcall fn_00578ca0(RenderHost* self, int unusedEdx, float dt
     if (flag) {
         {
             RBX::Profiling::Mark m(**(RBX::Profiling::CodeProfiler**)((char*)ws + 0x42c), true);
-            ws->step(dt);
+            ws->step(dt, 1); // INFERRED: step(float,int) per Workspace.h; int value unknown, 1 = single step
         }
         {
             RBX::Profiling::Mark m(**(RBX::Profiling::CodeProfiler**)((char*)*(void**)(s + 0x204) + 0x434), true);
-            fn_005571b0(*(void**)(s + 0x20c), dt);
+            fn_005571b0(*(char**)(s + 0x20c), 0, dt);
         }
     } else {
         {
@@ -60,6 +60,6 @@ extern "C" void __fastcall fn_00578ca0(RenderHost* self, int unusedEdx, float dt
     }
     {
         RBX::Profiling::Mark m(**(RBX::Profiling::CodeProfiler**)((char*)*(void**)(s + 0x204) + 0x438), true);
-        fn_00557150(*(void**)(s + 0x20c), dt);
+        fn_00557150(*(char**)(s + 0x20c), 0, dt);
     }
 }

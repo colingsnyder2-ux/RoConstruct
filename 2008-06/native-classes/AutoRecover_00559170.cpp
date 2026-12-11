@@ -22,7 +22,11 @@ void Instance::readProperty(const XmlElement* propertyElement, IReferenceBinder&
         if (iter != properties_end())
         {
             Reflection::Property property = *iter;
-            property.getDescriptor().readValue(property.getInstance(), propertyElement, binder);
+            // INFERRED: PropertyDescriptor::readValue is private in the header; the binary calls
+            // virtual slot +0x24 directly, so go through the vtable here.
+            typedef void (__thiscall *ReadValueFn)(const Reflection::PropertyDescriptor*, Reflection::DescribedBase*, const XmlElement*, IReferenceBinder&);
+            const Reflection::PropertyDescriptor* desc = &property.getDescriptor();
+            (*reinterpret_cast<ReadValueFn**>(const_cast<Reflection::PropertyDescriptor*>(desc)))[0x24 / 4](desc, property.getInstance(), propertyElement, binder);
         }
     }
 }

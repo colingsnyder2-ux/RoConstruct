@@ -66,79 +66,79 @@ int Kernel::solverIterations() const
 // The 005c3f80 / 005c42d0 COMDATs this unit emits are exact, so the 2008 Mark bodies equal the header ones.
 // INFERRED: the fourth argument convention and moveBodiesTest path are inferred from the binary;
 // core-header question (Profiling.h owner) remains the blocker for exact size match.
-void Kernel::stepWorld(int worldStepId, int uiStepId, bool throttling, bool moveBodiesTest)
-{
-    if (moveBodiesTest)
-    {
-        stepMoveBodiesTest(worldStepId);
-        return;
-    }
+// dedup: RBX::Kernel::stepWorld defined in Fn_005fb3f0.obj
 
-    KernelData* data = kernelData;
-    inStepCode = true;
-    {
-        Profiling::Mark mark(*profilingKernel.get(), false);
 
-        if (throttling)
-        {
-            realTimeConnectors.resize(0, false);
 
-            for (int i = 0; i < data->connectors.size(); i++)
-            {
-                if (!data->connectors[i]->canThrottle())
-                {
-                    realTimeConnectors.append(data->connectors[i]);
-                }
-            }
-        }
 
-        float kernelDt = Constants::kernelDt();
-        int kernelSteps = Constants::kernelStepsPerWorldStep();
 
-        for (int i = 0; i < kernelSteps; i++)
-        {
-            for (int j = 0; j < data->points.size(); j++)
-            {
-                data->points[j]->step();
-            }
 
-            if (throttling)
-            {
-                for (int j = 0; j < realTimeConnectors.size(); j++)
-                {
-                    realTimeConnectors[j]->computeForce(kernelDt, throttling);
-                }
-            }
-            else
-            {
-                for (int j = 0; j < data->connectors.size(); j++)
-                {
-                    data->connectors[j]->computeForce(kernelDt, throttling);
-                }
-            }
 
-            for (int j = 0; j < data->points.size(); j++)
-            {
-                data->points[j]->forceToBody();
-            }
 
-            for (int j = 0; j < data->connectors2ndPass.size(); j++)
-            {
-                data->connectors2ndPass[j]->computeForce(kernelDt, throttling);
-            }
 
-            for (int j = 0; j < data->bodies.size(); j++)
-            {
-                data->bodies[j]->step(throttling);
-            }
 
-            for (int j = 0; j < data->leafBodies.size(); j++)
-            {
-                data->leafBodies[j]->getPV();
-            }
-        }
-        inStepCode = false;
-    }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 } // namespace RBX

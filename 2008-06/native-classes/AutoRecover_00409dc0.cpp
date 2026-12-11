@@ -1,20 +1,16 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS
-#include <exception>
+#include <stdexcept>
 #include <string>
 
 namespace RBX {
 namespace RenderNew {
 
-// INFERRED: the layout comes from the disassembly. std::exception occupies
-// offsets 0..0xb and a std::string sits at +0xc. The vector deleting
-// destructor is compiler-generated from this class's virtual destructor.
-class BadConversion : public std::exception
+// INFERRED: original `what` slot is std::runtime_error's (add ecx,0xc; jmp) and the
+// destructor is inlined, so the class only forwards the string to std::runtime_error.
+class BadConversion : public std::runtime_error
 {
 public:
-    std::string message;
-
-    explicit BadConversion(const std::string& m) : std::exception(), message(m) {}
-    virtual ~BadConversion() {}
+    explicit BadConversion(const std::string& s) : std::runtime_error(s) {}
 };
 
 // INFERRED: a helper that instantiates the class so the vtable and the

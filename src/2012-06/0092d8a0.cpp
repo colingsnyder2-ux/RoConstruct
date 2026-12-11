@@ -1,26 +1,10 @@
-// from server: 62% by colin
-struct Contact;
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+struct T12 { int a[3]; };
+struct Out;
+struct Z { int h(); };
+struct K { Z* k(int a, T12* t); };
+struct S { char pad[0x2c]; K k; void g(Out*, int); Out* f(Out* out, int a); };
+Out* S::f(Out* out, int a) { T12 t; g(out, k.k(a, &t)->h()); return out; }
 
-struct BuoyancyContact {
-    char pad[0x2c];
-    int field2c;
-    int method(int, int);
-};
-
-extern "C" int __stdcall sub_895270(int, int*);
-extern "C" int __stdcall sub_966440(int);
-
-struct Other {
-    int method(BuoyancyContact*, int, int);
-};
-
-extern "C" int __stdcall sub_92c7f0(BuoyancyContact*, int, int);
-
-int BuoyancyContact::method(int a, int b)
-{
-    int local;
-    int r = sub_895270(field2c, &local);
-    r = sub_966440(r);
-    sub_92c7f0(this, a, r);
-    return a;
-}

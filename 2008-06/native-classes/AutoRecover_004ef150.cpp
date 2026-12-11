@@ -6,10 +6,11 @@
 namespace G3D { class Vector3 { public: float x, y, z; }; }
 namespace RBX {
 class GuidRegistryMutex { public: void lock(); void unlock(); };
+enum NormalId { NORMAL_X_POS }; // INFERRED: exe ctor ??0CylinderAlongXMesh@ViewNew@RBX@@QAE@ABVVector3@G3D@@W4NormalId@2@@Z
 namespace ViewNew {
 class CylinderAlongXMesh {
 public:
-    CylinderAlongXMesh(const G3D::Vector3& v, int normalId);
+    CylinderAlongXMesh(const G3D::Vector3& v, RBX::NormalId normalId);
 };
 }
 }
@@ -50,7 +51,7 @@ extern "C" RBX::ViewNew::CylinderAlongXMesh* fn_004ef150(const G3D::Vector3* v, 
 
     if (iter[1] == 0) {
         void* mem = fn_006a0920(0, 0, 0x8c);
-        RBX::ViewNew::CylinderAlongXMesh* m = mem ? new (mem) RBX::ViewNew::CylinderAlongXMesh(*v, normalId) : 0;
+        RBX::ViewNew::CylinderAlongXMesh* m = mem ? new (mem) RBX::ViewNew::CylinderAlongXMesh(*v, (RBX::NormalId)normalId) : 0;
         int slot = fn_004ea140(r->map, 0, (int)&key);
         setPointer((int*)slot, 0, m);
         return m;

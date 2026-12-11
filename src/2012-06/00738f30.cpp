@@ -1,17 +1,18 @@
-// from server: 68% by atomic.potato
-struct S_func_00738f30 {
-    char pad0[0x334];
-    int m_field334;
-    void f(int);
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+extern char d1[], d2[], d3[];
+struct S {
+    char pad[0x334];
+    int v;
+    void notify(void *);
+    void f(int n);
 };
-
-extern "C" void __stdcall sub_00414da0(int);
-
-void S_func_00738f30::f(int a)
+void S::f(int n)
 {
-    if (m_field334 != a) {
-        m_field334 = a;
-        sub_00414da0(0xe3470c);
-        sub_00414da0(0xe346b4);
+    if (v != n) {
+        v = n;
+        notify(d3);
+        notify(d2);
     }
 }

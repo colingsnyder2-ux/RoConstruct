@@ -11,7 +11,7 @@ struct CheckedIter {
 // INFERRED: the target pushes no stack args to these helpers, so none are declared.
 extern "C" int __fastcall fn_00402410(void* self, int unusedEdx);
 extern "C" char* __fastcall fn_00402400(void* self, int unusedEdx);
-extern "C" char *fn_00543640(char* self);
+extern "C" int __fastcall fn_00543640(void* self, int unusedEdx, int a1); // INFERRED: ecx+edx+one stack arg per the call sites
 
 extern "C" int __fastcall fn_00544350(CheckedIter* self, int unusedEdx)
 {

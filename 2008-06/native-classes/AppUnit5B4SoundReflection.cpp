@@ -35,16 +35,6 @@ namespace RBX
 			return playCount;
 		}
 
-		bool SoundChannel::isPaused() const                        // 005b6960
-		{
-			if (!fmod_channel)
-				return true;
-			bool paused;
-			if (fmod_channel->getPaused(&paused) == FMOD_ERR_INVALID_HANDLE)
-				return true;
-			return paused;
-		}
-
 		bool SoundChannel::isPlaying() const                       // 005b6990
 		{
 			if (!fmod_channel)

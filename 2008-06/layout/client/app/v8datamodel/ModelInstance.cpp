@@ -1,75 +1,50 @@
 // =============================================================================
-// ModelInstance.cpp
+// AutoRecover_00544500.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (organized layout, one file per original source path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/ModelInstance.cpp
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/AddrRange_00544000-00545fff.cpp
 //
-// Recovered from the shipped binary and tidied for this layout. Where this file
-// is a compiled unit, its object is checked identical to the live recovery source
-// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "v8datamodel/ModelInstance.h"
-#include "v8datamodel/PartInstance.h"
+#include <stdlib.h>
 
-namespace RBX
+extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
+
+namespace std
 {
-	float ModelInstance::computeFlagHeight() const
-	{
-		float answer = 6.0f;
-
-		if (primaryPart)
-		{
-			float primaryPartY = primaryPart->getExtentsWorld().max().y;
-			answer = (getExtentsWorld().max().y - primaryPartY) + 6.0f;
-		}
-
-		return answer;
-	}
-
-	void ModelInstance::setFrontAndTop(const G3D::Vector3& lookVector)
-	{
-		if (primaryPart)
-		{
-			G3D::CoordinateFrame lookFrame;
-			lookFrame.lookAt(lookVector);
-			modelInPrimary = G3D::CoordinateFrame(
-				primaryPart->getCoordinateFrame().rotation.transpose() * lookFrame.rotation,
-				G3D::Vector3::zero());
-			LocalGridExtents.setDirty();
-			WorldGridExtents.setDirty();
-			FlagHeight.setDirty();
-		}
-	}
+class _Iterator_base_aux { // INFERRED: exe name ?_Same_container@_Iterator_base_aux@std@@QBE_NABV12@@Z (class)
+public:
+    bool _Same_container(const _Iterator_base_aux&) const;
+};
 }
 
-namespace RBX
+// INFERRED: callee takes no stack args (none pushed); returns bool in al (iterator has-container check)
+extern "C" char __fastcall fn_00402410(void* self, int unusedEdx);
+
+// INFERRED: checked vector iterator operator-: layout { proxy, ptr }
+struct VecIter {
+    int proxy;
+    int* ptr;
+};
+
+extern "C" int __fastcall fn_00544500(VecIter* self, int unusedEdx, VecIter* other)
 {
-void ModelInstance::onDescendentAdded(Instance* instance) {
-	PVInstance::onDescendentAdded(instance);
-	LocalGridExtents.setDirty();
-	WorldGridExtents.setDirty();
-	FlagHeight.setDirty();
-	if (instance == (Instance*)candidatePrimaryPart.get()) {
-		candidatePrimaryPart.reset();
-		updatePrimaryPart((PartInstance*)instance);
-	}
-	shouldRenderSetDirty();
+    if (!fn_00402410(self, 0) ||
+        !reinterpret_cast<std::_Iterator_base_aux*>(self)->_Same_container(
+            *reinterpret_cast<std::_Iterator_base_aux*>(other))) {
+        _invalid_parameter_noinfo();
+    }
+    do {
+    } while (0);
+    return (int)(self->ptr - other->ptr);
 }
-void ModelInstance::onDescendentRemoving(const boost::shared_ptr<Instance>& instance) {
-	if (primaryPart == (PartInstance*)instance.get()) primaryPart = 0;
-	if (candidatePrimaryPart.get() == (PartInstance*)instance.get()) candidatePrimaryPart.reset();
-	LocalGridExtents.setDirty();
-	WorldGridExtents.setDirty();
-	FlagHeight.setDirty();
-	shouldRenderSetDirty();
-	PVInstance::onDescendentRemoving(instance);
-}
-}
-
-template class RBX::ComputeProp<RBX::Extents,RBX::ModelInstance>;

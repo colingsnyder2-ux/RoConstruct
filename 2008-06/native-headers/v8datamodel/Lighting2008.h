@@ -121,6 +121,8 @@ namespace RBX
 
 		G3D::Vector3 getMoonPosition();                 // 005df4d0
 		G3D::Vector3 getSunPosition();                  // 005df500
+		float getMoonPhase();                           // 005df480
+		double getMinutesAfterMidnight();               // 005e0610
 		std::string getTimeStr() const;                 // 005e0be0
 
 	protected:

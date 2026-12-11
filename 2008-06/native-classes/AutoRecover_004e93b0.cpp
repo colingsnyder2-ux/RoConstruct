@@ -4,7 +4,7 @@
 
 extern "C" int __fastcall fn_004e7880(void* self, int unusedEdx, int a1);
 extern "C" int __fastcall fn_004e8940(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
+extern "C" int __fastcall fn_004d7e30(void* self);
 extern "C" void* __cdecl fn_00508530(unsigned int size);
 extern "C" void __fastcall fn_004e5e10(void* self, int unusedEdx, int newSize);
 
@@ -56,7 +56,7 @@ extern "C" void __fastcall fn_004e93b0(EdgeTable* self, int unusedEdx, const uns
         found = (p->hashCode == hash);
         if (hash == p->hashCode && p->key == hash) {
             if (&p->value != value) {
-                fn_004d7e30(&p->value, 0);
+                fn_004d7e30(&p->value);
                 fn_004e7880(&p->value, 0, (int)value);
             }
             return;

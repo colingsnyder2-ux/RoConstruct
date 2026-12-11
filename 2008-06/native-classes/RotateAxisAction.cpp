@@ -34,15 +34,15 @@ void RotateAxisCommand::rotateAboutAxis(const G3D::Matrix3& axis, const std::vec
     }
 }
 
-void RotateAxisCommand::doIt(IDataState* state)
-{
-    checkRunPermissions(dataModel);
-    FilteredSelection<PVInstance>* selected = ServiceProvider::create<FilteredSelection<PVInstance> >(
-        static_cast<const ServiceProvider*>(dataModel));
-    rotateAboutAxis(getRotationAxis(), selected->items());
-    ServiceProvider::create<Soundscape::SoundService>(static_cast<const ServiceProvider*>(dataModel))->playSound(CLICK_SOUND);
-    workspace->raiseDrawChanged();
-    recordCameraHistory(getName().c_str(), dataModel);
-    state->setDirty(true);
-}
+// dedup: RBX::RotateAxisCommand::doIt defined in Fn_005812b0.obj
+
+
+
+
+
+
+
+
+
+
 }

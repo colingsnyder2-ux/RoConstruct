@@ -15,9 +15,14 @@ struct sp_counted_base_impl
     virtual void destroy() {}
     int use_count_;
     int weak_count_;
+    sp_counted_base_impl() : use_count_(1), weak_count_(1) {}
+};
+
+struct sp_counted_impl_local : sp_counted_base_impl
+{
     void* ptr_;
 
-    explicit sp_counted_base_impl(void* p) : use_count_(1), weak_count_(1), ptr_(p) {}
+    explicit sp_counted_impl_local(void* p) : ptr_(p) {}
 
     // class-local placement new (avoids needing <new>)
     static void* operator new(unsigned int, void* where) { return where; }
@@ -34,10 +39,7 @@ extern "C" SharedCountHolder* __fastcall fn_0056b590(SharedCountHolder* self, in
     try
     {
         void* mem = fn_006a0920(0x10);
-        sp_counted_base_impl* impl = 0;
-        if (mem)
-            impl = new (mem) sp_counted_base_impl(p);
-        self->pi_ = impl;
+        self->pi_ = mem ? new (mem) sp_counted_impl_local(p) : 0;
     }
     catch (...)
     {

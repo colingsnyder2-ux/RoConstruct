@@ -70,4 +70,4 @@ extern "C" Local_005eeb20* __fastcall fn_005eeb20(Local_005eeb20* self, int unus
     return new (self) Local_005eeb20(a1, a2, a3, a4, a5);
 }
 
-inline void* operator new(size_t, void* p) { return p; }
+// placement new provided by the forced-included MFC/CRT headers

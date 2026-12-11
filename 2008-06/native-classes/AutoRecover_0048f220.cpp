@@ -34,7 +34,8 @@ public:
     // INFERRED: Deleter is a 4-byte by-value object whose constructor zeroes
     // the full dword and then the first byte (the original emits both stores
     // before the malloc call).
-    struct Deleter {
+    class Deleter { // INFERRED: exe/defining units mangle Deleter as class (V)
+    public:
         union { int i; char c; } u;
         Deleter() { u.i = 0; u.c = 0; }
     };

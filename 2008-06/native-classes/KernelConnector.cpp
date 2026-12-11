@@ -40,8 +40,8 @@ namespace RBX
 	}
 
 	// 00606250: Body::getCanThrottle (+0x30) of both bodies.
-	bool ContactConnector::canThrottle() const
-	{
-		return geoPair.getBody(0)->getCanThrottle() && geoPair.getBody(1)->getCanThrottle();
-	}
+	// dedup: RBX::ContactConnector::canThrottle defined in client_app_v8kernel_Connector.cpp.obj
+
+
+
 }

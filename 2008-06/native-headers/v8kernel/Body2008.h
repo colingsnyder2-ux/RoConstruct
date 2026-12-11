@@ -1,4 +1,6 @@
 #pragma once
+// INFERRED: lets KernelStep.cpp enable the KernelData leaf-body helpers (Body grants Kernel/KernelData access, getLeafBodyIndex below).
+#define BODY_HEADER_GRANTS_KERNEL_ACCESS
 // 2008-06 native RBX::Body and RBX::Cofm (inactive). Declared under a non-colliding name: the original path
 // v8kernel/Body.h is reached through the donor v8kernel/KernelData.h <- Kernel.h <- IPipelined.h <- Edge.h by every
 // engine unit, and through v8kernel/Connector2008.h / Point.h / Pair.h, so a header at that path would shadow the donor
@@ -156,11 +158,19 @@ namespace RBX
 	class Body : public KernelIndex
 	{
 		friend struct ::NativeBodyPrimitive2008Layout;
+		// INFERRED: the 2007 openrbx v8kernel/Body.h declares both friends; the KernelData leaf-body helpers and Kernel::insert/removeBody
+		// (005faed0..005fb110, measured IDENTICAL in batch 46) read the private leafBodyIndex +0x4 / numConnectors +0x8 / simBody +0x2c.
+		friend class Kernel;
+		friend class KernelData;
 
 	private:
 		int& getIndex()                                   // IndexArray accessor of index +0x18
 		{
 			return index;
+		}
+		int& getLeafBodyIndex()                           // INFERRED: IndexArray accessor of leafBodyIndex +0x4 (KernelData leafBodies)
+		{
+			return leafBodyIndex;
 		}
 
 		int leafBodyIndex;                                // +0x4  (analog name; KernelData body array at +0xc)

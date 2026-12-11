@@ -41,22 +41,22 @@ void UngroupOperation::operator()(const boost::shared_ptr<Instance>& item) const
     }
 }
 
-void UngroupSelectionVerb::doIt(IDataState* state) {
-    checkRunPermissions(dataModel);
-    FilteredSelection<ModelInstance>* models = ServiceProvider::create<FilteredSelection<ModelInstance> >(static_cast<const ServiceProvider*>(dataModel));
-    std::vector<boost::shared_ptr<Instance> > stable;
-    for (std::vector<ModelInstance*>::const_iterator iter = models->items().begin(); iter != models->items().end(); ++iter) {
-        Instance* current = *iter;
-        stable.push_back(current->shared_from_this());
-    }
-    std::vector<Instance*> children;
-    bool changed = false;
-    std::for_each(stable.begin(), stable.end(), UngroupOperation(children, changed));
-    if (changed) {
-        models->rootSelection->setSelection(children.begin(), children.end());
-        ServiceProvider::create<Soundscape::SoundService>(static_cast<const ServiceProvider*>(dataModel))->playSound(PING_SOUND);
-    }
-    recordCameraHistory(getName().c_str(), workspace.get());
-    state->setDirty(true);
-}
+// dedup: RBX::UngroupSelectionVerb::doIt defined in Fn_00580d10.obj
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

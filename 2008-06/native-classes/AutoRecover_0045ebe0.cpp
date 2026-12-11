@@ -17,7 +17,7 @@ namespace {
 template <class T>
 T* constructInPlace(void* mem)
 {
-    return new (mem) T();
+    return ::new (mem) T(); // global placement new: Creatable<T> hides it
 }
 
 // INFERRED: explicit instantiation forces the template body to be emitted. With inlining

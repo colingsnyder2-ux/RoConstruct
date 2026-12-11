@@ -5,6 +5,7 @@
 #include "reflection/enumconverter.h"
 #include <G3D/format.h>
 #include <stdexcept>
+#include <deque>   // INFERRED: explicit std::deque<char> instantiation below no longer reaches <deque> through the shared headers
 
 namespace RBX
 {
@@ -86,6 +87,8 @@ namespace RBX
 		  physicsSendMethod(ErrorComputation),
 		  physicsReceiveMethod(Interpolation),
 		  physicsReplicationUpdateRate(3000),
+		  // Reverted from 9000: the browser pump runs at 30 Hz instead of the 2008 network thread's 90 Hz, but the
+		  // client now sends only its own character, so the original per-step budget is enough; measured before keeping.
 		  test1(false),
 		  test2(false),
 		  test3(false),
@@ -93,6 +96,7 @@ namespace RBX
 		  physicsMtuAdjust(-80),
 		  replicationMtuAdjust(-200),
 		  maxSendBuffer(1),
+		  // Reverted from 4: same experiment as the update rate above.
 		  sendRate(90.0f),
 		  maxSendBPS(0),
 		  minExtraPing(0),

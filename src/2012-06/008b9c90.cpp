@@ -1,12 +1,18 @@
-// from server: 52% by colin
-// roc-lang: cpp
+// from server: 100% by Xemicl
 // roc-cl: 21022
 // roc-flags: /O2 /GS- /EHsc /MD
-// roc-lib: templates-boost-1_34_1 signal_b.cpp
-
-// Candidate translation unit (score above; library headers required).
-#include <string>
-#include <boost/shared_ptr.hpp>
-struct T;
-#include <boost/signal.hpp>
-template class boost::signal<void (bool)>;
+struct Fn { Fn(const Fn&); ~Fn(); char d[0x30]; };
+struct W { Fn f; W(const Fn& f_) : f(f_) {} };
+struct T {
+    void* a;
+    int x;
+    W w;
+    T(void* a_, const Fn& f_) : a(a_), w(f_) {}
+};
+struct X {
+    void f(void* a, int u0, Fn fn, T** out, int u1);
+};
+void X::f(void* a, int u0, Fn fn, T** out, int u1)
+{
+    *out = new T(a, fn);
+}

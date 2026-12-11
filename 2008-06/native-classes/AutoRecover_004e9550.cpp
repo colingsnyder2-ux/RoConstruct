@@ -2,7 +2,7 @@
 // INFERRED: G3D Table<MeshDirectedEdgeKey, Array<int>>::set; layouts taken from the disassembly.
 
 extern "C" int __fastcall fn_004e7880(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
+extern "C" int __fastcall fn_004d7e30(void* self);
 extern "C" char g_00826bfc[]; // Array<int> vtable
 
 // INFERRED: Array<int> as a 16-byte value (vtable + 3 dwords) copied via fn_004e7880
@@ -21,7 +21,8 @@ struct Node {
 
 extern "C" int __fastcall fn_004e8a00(void* self, int unusedEdx, unsigned key, Val v, unsigned hash, Node* next);
 
-namespace G3D { namespace System { void* malloc(unsigned n); } }
+// INFERRED: exe ?malloc@System@G3D@@SAPAXI@Z: System is a class with static members
+namespace G3D { class System { public: static void* malloc(unsigned n); }; }
 
 struct EdgeTable {
     int unk0;
@@ -55,7 +56,7 @@ void EdgeTable::set(const unsigned& key, const Val& value)
         if (hash == n->hash && n->key == hash) {
             Val* v = &n->value;
             if ((const Val*)v != &value) {
-                fn_004d7e30(v, 0);
+                fn_004d7e30(v);
                 fn_004e7880(v, 0, (int)&value);
             }
             return;

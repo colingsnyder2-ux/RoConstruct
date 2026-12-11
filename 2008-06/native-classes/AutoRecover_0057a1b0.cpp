@@ -4,6 +4,8 @@
 #include "network/Players.h"
 #include "network/Player.h"
 #include "gui/Gui.h"
+#include "LocalBackpack2008/LocalBackpack2008.h" // INFERRED: complete types needed for the GuiItem upcast (v8datamodel/LocalBackpack.h misnames Descendent*)
+#include "v8datamodel/Hopper.h"
 #include "RbxGraphics/Adorn.h"
 
 extern "C" int __fastcall fn_0045de20(void* self, int unusedEdx);
@@ -29,7 +31,7 @@ void DataModel::renderPass2d(Adorn* adorn, IMetric* metric)
     guiRoot->render2d(adorn);
 
     Network::Players* players = create<Network::Players>();
-    Network::Player* player = players->localPlayer.get();
+    Network::Player* player = players->getLocalPlayer();
     if (player) {
         for (unsigned i = 0; i < player->numChildren(); i++) {
             IRenderable* renderable = dynamic_cast<IRenderable*>(player->getChild(i));

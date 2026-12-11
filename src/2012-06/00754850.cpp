@@ -1,17 +1,19 @@
-// from server: 58% by atomic.potato
-struct Inner {
-    virtual int f(int** out, int arg);
-};
-
-struct Outer {
+// from server: 100% by Xemicl
+// roc-cl: 21022
+// roc-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD
+struct A { int v; };
+struct Getter { virtual void d0(); virtual void d1(); virtual int get(A* pa, A a); };
+struct Sub { void set(int r); };
+struct Out { int type; Sub s; };
+int typeId();
+struct D {
     char pad[0x28];
-    Inner* inner;
-    int method(int arg);
+    Getter* g;
+    void f(A a, Out* out);
 };
-
-int Outer::method(int arg) {
-    int* out;
-    int r = inner->f(&out, arg);
-    out[0] = 0;
-    return r;
+void D::f(A a, Out* out)
+{
+    int r = g->get(&a, a);
+    out->type = typeId();
+    out->s.set(r);
 }

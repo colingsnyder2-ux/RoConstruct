@@ -1,15 +1,19 @@
-// from server: 59% by atomic.potato
-struct LogManager
-{
-    void *get_0042cdf0();
+// from server: 100% by lenkuti
+// roc-lang: cpp
+// roc-cl: 21022
+// roc-flags: /O2 /GS- /EHsc /MD
+struct LogSink {
+    void finish();
 };
 
-extern "C" void *G1_func_004de800();
+struct LogManager {
+    char storage[0x2c];
+    LogSink* sink;
+    void finish();
+};
 
-void *LogManager::get_0042cdf0()
-{
-    void *value = *(void **)((char *)this + 0x2c);
-    if (value)
-        return G1_func_004de800();
-    return 0;
+void LogManager::finish() {
+    if (sink)
+        sink->finish();
 }
+

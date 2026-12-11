@@ -1,7 +1,7 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS
 // INFERRED: class unknown; self has base-ctor call, field +4 holds pointer whose +8 is a CSize*.
 struct CSize;
-extern "C" void __fastcall fn_00542820(ListObj* self, int unusedEdx);
+extern "C" void __fastcall fn_00542820(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5);
 extern "C" void* __cdecl fn_006a0920(int size);
 extern "C" CSize* __fastcall fn_005f1270(void* self, int unusedEdx, int a, int b);
 

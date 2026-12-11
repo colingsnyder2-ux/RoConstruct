@@ -31,4 +31,9 @@ namespace RBX
 		path.AddBackslash();
 		nativeAssetFolderPath = path;
 	}
+
+	std::string ContentProvider::assetFolder() const
+	{
+		return nativeAssetFolderPath;
+	}
 }

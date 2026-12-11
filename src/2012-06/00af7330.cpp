@@ -1,20 +1,20 @@
-// from server: 83% by Xemicl
+// from server: 100% by Xemicl
 // roc-cl: 30729
 // roc-flags: /O2 /GS- /EHsc /MD
-struct Functionality { bool a; bool b; Functionality() : a(false), b(false) {} };
-struct Sig { int v; Sig() : v(0) {} };
-struct Holder { Functionality f; int x; int y; Holder() : x(0), y(0) {} };
-struct ClassDesc;
-ClassDesc& classDescriptor();
+struct MemberDescriptor;
+struct Attributes { bool isDeprecated; bool isX; const MemberDescriptor* preferred;
+ Attributes():isDeprecated(false),isX(false),preferred(0){} };
+struct AH { Attributes a; int y; AH():y(0){} };
+struct ClassDescriptor;
+ClassDescriptor& classDescriptor();
 struct Base {
-    Base(ClassDesc& cls, const char* name, int security, Functionality f, float s);
+    Base(ClassDescriptor& c, const char* name, int z, Attributes a);
     virtual ~Base();
-    char pad[0x28];
-    int field; int pad2; int f1; int f2;
+    char pad[0x24];
+    int off; int pad2; int f1; int f2;
 };
 struct Derived : Base {
-    Derived() : Base(classDescriptor(), "Activated", 0, Holder().f, 0.0f) { field = 0x264; f1 = 0; f2 = 1; }
+    Derived() : Base(classDescriptor(), "Activated", 0, AH().a) { off = 0x270; f1 = 0; f2 = 1; }
     virtual ~Derived() {}
 };
 static Derived desc;
-

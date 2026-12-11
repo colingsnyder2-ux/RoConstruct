@@ -73,7 +73,8 @@ bool GLight::operator==(const GLight& other) const {
         (attenuation[0] == other.attenuation[0]) &&
         (attenuation[1] == other.attenuation[1]) &&
         (attenuation[2] == other.attenuation[2]) &&
-        (color == other.color) &&
+        // STOPGAP: original 2008 call site uses Vector3::operator== at Color3's packed 3-float layout.
+        (reinterpret_cast<const Vector3&>(color) == reinterpret_cast<const Vector3&>(other.color)) &&
         (enabled == other.enabled) &&
         (specular == other.specular) &&
         (diffuse == other.diffuse);

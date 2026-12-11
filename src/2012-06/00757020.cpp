@@ -1,20 +1,14 @@
-// from server: 75% by colin
-extern "C" int __cdecl func_004015a0(int, int);
-extern "C" int __cdecl func_00756fb0();
-
-struct S {
-};
-
-bool __cdecl f(void* a)
-{
-    func_004015a0(0xe364f8, 0x757010);
-    int r = func_00756fb0();
-    int* p = (int*)a;
-    int v = *p;
-    int out;
-    bool ok = ((bool (__thiscall*)(void*, int, int, int*))*(int*)(v + 0x2c))(p, 1, r, &out);
-    if (!ok)
-        return false;
-    *p = out;
+// from server: 100% by Xemicl
+// roc-cl: 21022
+// roc-flags: /O2 /GS- /EHsc /MD
+extern char gc[]; void thunk(); void reg(void* c, void (*fn)()); void* tid();
+struct I { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual bool get(bool b, void* id, void* out); };
+bool f(I* o, void** dst) {
+    reg(gc, thunk);
+    void* v;
+    void* id = tid();
+    bool r = o->get(true, id, &v);
+    if (!r) return r;
+    *dst = v;
     return true;
 }

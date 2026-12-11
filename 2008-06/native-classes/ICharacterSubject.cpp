@@ -76,49 +76,48 @@ namespace RBX
 	// the x87 operand order of the x component of `translation + pointOnMan * x` (target `fxch st(1); fadd [t.x]`,
 	// here `fld [t.x]; faddp st(2); fxch st(1)`), y/z identical. Rejected: `pointOnMan * x + translation` (no change),
 	// `r = translation; r += pointOnMan * x` (702 B, frame 0xa4).
-	bool ICharacterSubject::testOcclusion(const G3D::CoordinateFrame& cameraFocus, const G3D::CoordinateFrame& cameraGoal, float& distance)
+bool ICharacterSubject::testOcclusion(const G3D::CoordinateFrame& cameraFocus, const G3D::CoordinateFrame& cameraGoal, float& distance)
 	{
 		ContactManager* contactManager = getContactManager();
-		if (!contactManager)
-			return false;
-
-		std::vector<const Primitive*> ignorePrims;
-		getIgnorePrims(ignorePrims);
-
-		G3D::CoordinateFrame manLookCamera = getFocusLookingAtGoal(cameraFocus, cameraGoal);
-		G3D::Vector3 pointOnMan = manLookCamera.leftVector();
-
-		int hits = 0;
-		float originalDistance = (cameraGoal.translation - cameraFocus.translation).magnitude();
-		distance = originalDistance;
-
-		FilterCharacterOcclusion filter(0);
-
-		for (int x = -2; x <= 2; x += 2)
+		if (!contactManager) return false;
 		{
-			G3D::Vector3 r = manLookCamera.translation + pointOnMan * (float)x;
-			G3D::Ray manToCamera = G3D::Ray::fromOriginAndDirection(r, cameraGoal.translation - r);
+			std::vector<const Primitive*> ignorePrims;
+			getIgnorePrims(ignorePrims);
 
-			G3D::Vector3 hitPoint;
-			if (contactManager->getHit(manToCamera, &ignorePrims, &filter, hitPoint))
-			{
-				hits++;
-				float thisDistance = (hitPoint - r).magnitude();
-				distance = G3D::min(distance, thisDistance);
-			}
-		}
+			G3D::CoordinateFrame manLookCamera = getFocusLookingAtGoal(cameraFocus, cameraGoal);
+			G3D::Vector3 pointOnMan = manLookCamera.leftVector();
 
-		if (hits > 1)
-		{
-			distance -= 1.0f;
-			distance = G3D::max(distance, 0.5f);
-			distance = G3D::min(distance, 1000.0f);
-			return true;
-		}
-		else
-		{
+			int hits = 0;
+			float originalDistance = (cameraGoal.translation - cameraFocus.translation).magnitude();
 			distance = originalDistance;
-			return false;
+
+			FilterCharacterOcclusion filter(0);
+			for (int x = -2; x <= 2; x += 2)
+			{
+				G3D::Vector3 r = manLookCamera.translation + (float)x * pointOnMan;
+				G3D::Ray manToCamera = G3D::Ray::fromOriginAndDirection(r, cameraGoal.translation - r);
+
+				G3D::Vector3 hitPoint;
+				if (contactManager->getHit(manToCamera, &ignorePrims, &filter, hitPoint))
+				{
+					hits++;
+					float thisDistance = (hitPoint - r).magnitude();
+					distance = G3D::min(distance, thisDistance);
+				}
+			}
+
+			if (hits > 1)
+			{
+				distance -= 1.0f;
+				distance = G3D::max(distance, 0.5f);
+				distance = G3D::min(distance, 1000.0f);
+				return true;
+			}
+			else
+			{
+				distance = originalDistance;
+				return false;
+			}
 		}
 	}
 

@@ -1,11 +1,19 @@
-// from server: 77% by colin
+// from server: 100% by lenkuti
 // roc-lang: cpp
 // roc-cl: 21022
-// roc-flags: /O2 /GS- /EHsc /MD
-// roc-lib: templates-boost-1_34_1 deque_wp.cpp
+// roc-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD
+struct FrameBase {
+    char storage[0x20c];
+    ~FrameBase();
+};
 
-// Candidate translation unit (score above; library headers required).
-#include <boost/weak_ptr.hpp>
-struct T; typedef boost::weak_ptr<T> E;
-#include <deque>
-template class std::deque<E>;
+struct FrameMember {
+    ~FrameMember();
+};
+
+struct Frame : FrameBase {
+    FrameMember member;
+    ~Frame();
+};
+
+Frame::~Frame() {}

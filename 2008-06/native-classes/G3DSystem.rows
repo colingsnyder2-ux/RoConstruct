@@ -1,0 +1,4 @@
+00507a50=?malloc@BufferPool@G3D@@AAEPAXPAVMemBlock@12@AAHI@Z
+00508410=?getLocalTime@System@G3D@@SANXZ
+00507840=?getStandardProcessorExtensions@G3D@@YAXXZ
+00507d20=?alignedFree@System@G3D@@SAXPAX@Z

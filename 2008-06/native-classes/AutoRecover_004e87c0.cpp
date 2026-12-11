@@ -7,8 +7,7 @@ void memset(void* p, unsigned char v, unsigned n);
 } }
 
 // placement new declared locally (no <new> include)
-inline void* operator new(unsigned, void* p) { return p; }
-inline void operator delete(void*, void*) {}
+// placement new provided by the forced-included MFC/CRT headers
 
 // INFERRED: 16-byte array-like helper (vptr, size, data, capacity) passed by value
 struct Arr {

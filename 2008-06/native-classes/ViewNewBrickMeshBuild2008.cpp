@@ -136,3 +136,6 @@ template class std::allocator<std::_Tree_nod<std::_Tmap_traits<Lookup,Variations
 template class std::allocator<std::pair<Lookup const ,Variations> >;
 template class std::vector<G3D::Vector3,std::allocator<G3D::Vector3> >;
 template class std::vector<unsigned short,std::allocator<unsigned short> >;
+
+// 004de250: std::vector<G3D::Vector3>::push_back (instantiated here; exact via rc.py check).
+template void std::vector<G3D::Vector3, std::allocator<G3D::Vector3> >::push_back(const G3D::Vector3&);

@@ -45,6 +45,16 @@ namespace
 	}
 }
 
+// INFERRED: in this unit the Http temporary's destructor is inline (0044cda2: additionalHeaders then url destroyed in place,
+// EH states 0xa / 7) while util/Http.h marks ~Http noinline for other units; this layout twin has the same members and an
+// inline destructor, and post() is the exe's Http::post called on it.
+struct HttpInlineTwin
+{
+	const std::string url;
+	std::string additionalHeaders;
+	explicit HttpInlineTwin(const std::string& u) : url(u) {}
+};
+
 void nativeInitializeCallbacks()
 {
 	// 0044cbd3: the CString temporaries (base url at +0x3c, the sum at +0x38) die right after urlText is built.
@@ -58,7 +68,8 @@ void nativeInitializeCallbacks()
 		CRenderSettings& renderSettings = CRenderSettings::singleton();
 		std::for_each(renderSettings.properties_begin(), renderSettings.properties_end(), boost::bind(writeCategory, "General", &stream, _1));
 		stream.flush();
-		RBX::Http(urlText).post(stream, false, response);
+		HttpInlineTwin http(urlText);
+		reinterpret_cast<RBX::Http*>(&http)->post(stream, false, response);
 	}
 	catch (std::exception&)
 	{

@@ -5,9 +5,18 @@
 #include <stdio.h>
 #include "util/Utilities.h"
 #include "v8tree/Instance.h"
-#include "DataModelLock.cpp"
+#include "v8datamodel/DataModel.h"
 #include <algorithm>
 #include <boost/bind.hpp>
+
+namespace RBX { namespace Reflection {
+// STOPGAP: preserve original right-to-left BrickColor getter evaluation in equality.
+template<>
+bool TypedPropertyDescriptor<BrickColor>::equalValues(const DescribedBase* a, const DescribedBase* b) const
+{
+	return getValue(a) == getValue(b);
+}
+}}
 
 namespace RBX {
 // 0058c5c0 (CameraHistory.cpp): commits a ChangeHistoryService waypoint; not declared in a shared header (same local
@@ -30,27 +39,14 @@ XBrickColorItem::XBrickColorItem(const RBX::Reflection::TypedPropertyDescriptor<
 {
 }
 
-BOOL XBrickColorItem::OnDrawItemValue(CDC& dc, CRect rcValue)
-{
-    if (GetValue() == "")
-        return FALSE;
-    return CXTPPropertyGridItemColor::OnDrawItemValue(dc, rcValue);
-}
-
+// dedup: XBrickColorItem::OnDrawItemValue defined in Fn_0043d5b0.obj
 Vector3Item::Vector3Item(const RBX::Reflection::TypedPropertyDescriptor<G3D::Vector3>* property, CPropGrid* grid)
     : Vector3ItemBase(property, grid)
 {
     components[0] = components[1] = components[2] = NULL;
 }
 
-void Vector3Item::update(RBX::SelectionGroup* group)
-{
-    Vector3ItemBase::update(group);
-    for (int i = 0; i < 3; ++i)
-        if (components[i])
-            components[i]->update(group);
-}
-
+// dedup: Vector3Item::update defined in Fn_0043d790.obj
 BOOL Vector3Item::OnAfterEdit(CString& strValue)
 {
     G3D::Vector3 value(0.0f, 0.0f, 0.0f);
@@ -58,15 +54,7 @@ BOOL Vector3Item::OnAfterEdit(CString& strValue)
     return RBX::StringConverter<G3D::Vector3>::convertToValue(text, value);
 }
 
-void Vector3Item::OnAddChildItem()
-{
-    CXTPPropertyGridItem::OnAddChildItem();
-    for (int i = 0; i < 3; ++i) {
-        components[i] = new Vector3ComponentItem(descriptor, grid, i);
-        AddChildItem(components[i]);
-    }
-}
-
+// dedup: Vector3Item::OnAddChildItem defined in Fn_0043dae0.obj
 Vector3ComponentItem::Vector3ComponentItem(const RBX::Reflection::TypedPropertyDescriptor<G3D::Vector3>* property, CPropGrid* grid, int component)
     : Vector3ItemBase(property, grid), component(component), value(0.0f, 0.0f, 0.0f)
 {
@@ -107,18 +95,14 @@ void Vector3ComponentItem::writeValue(RBX::Instance* instance, const G3D::Vector
     descriptor->setValue(instance, current);
 }
 
-// 0043e3a0. Parked near-miss (305 B vs 281 B): with the imported c_str (std-noinline-string flag) and the end
-// iterator read once, every load, check and call matches in order; the remaining difference is register
-// assignment only: the original spills this ([esp + 0x10], reloaded for m_pConstraints +0xc4 every pass and for
-// the return value) and holds _invalid_parameter_noinfo in ebp; this unit keeps this in ebp.
-// Batch 39 rejected (all 305 B, same register assignment): postfix it++; the loop in a file-local helper
-// (static inline: not inlined, 107 B; __forceinline: 305 B); separate iter/end locals with a while loop.
+// 0043e3a0. Separate iterator declarations reproduce the original 281-byte constructor.
 EnumItem::EnumItem(const RBX::Reflection::EnumPropertyDescriptor* property, CPropGrid* grid)
     : EnumItemBase(property, grid)
 {
-    // 0043e3a0: the end iterator is read once before the loop ([esp + 0x30] / [esp + 0x14]).
-    for (std::vector<const RBX::Reflection::EnumDescriptor::Item*>::const_iterator it = property->enumDescriptor.begin(),
-         end = property->enumDescriptor.end(); it != end; ++it)
+    std::vector<const RBX::Reflection::EnumDescriptor::Item*>::const_iterator end, it;
+    it = property->enumDescriptor.begin();
+    end = property->enumDescriptor.end();
+    for (; it != end; ++it)
         GetConstraints()->AddConstraint((*it)->name.c_str(), (*it)->value);
 }
 
@@ -231,54 +215,26 @@ void XItem<RBX::Soundscape::SoundId, CXTPPropertyGridItem, RBX::Reflection::Type
     SetValue(CString(value.c_str()));
 }
 
-// 0043dff0. Parked near-miss (313 of 329 bytes): with the separate end local (accepted; frame 0x24 and every
-// stack slot now match) the only difference is the original's leading group != NULL check (cmp [esp + 0x28], 0
-// -> _invalid_parameter_noinfo at 0043dff3, the _Tree iterator _Plist validation hoisted out of the loop); this
-// unit's group->end() elides it. Rejected: group->end() != found (operand order; no change).
-void ScriptItem::update(RBX::SelectionGroup* group)
+// 0043dff0. Byte-exact source form checked against the pinned 2008 client.
+void ScriptItem::update(RBX::SelectionGroup* selection)
 {
-    for (std::vector<const RBX::Reflection::ClassDescriptor*>::const_iterator it = classes.begin(), end = classes.end(); it != end; ++it) {
-        const RBX::Reflection::ClassDescriptor* descriptor = *it;
-        RBX::SelectionGroup::iterator found = group->find(descriptor);
-        if (found != group->end() && found->second.size() > 0) {
-            SetHidden(FALSE);
+	if (selection == 0)
+        _invalid_parameter_noinfo();
+	for (std::vector<const RBX::Reflection::ClassDescriptor*>::const_iterator c = classes.begin(), ce = classes.end(); c != ce; ++c)
+	{
+		const RBX::Reflection::ClassDescriptor* key = *c;
+		RBX::SelectionGroup::iterator selected = selection->find(key);
+		size_t n = selected != selection->end() ? selected->second.size() : 0;
+		if (n > 0)
+		{
+			SetHidden(0);
             return;
         }
     }
-    SetHidden(TRUE);
+	SetHidden(1);
 }
 
-// 0043dc00. Parked near-miss (810 of 835 bytes, same frame 0x58 and prologue stores; diverges in register
-// assignment: the original keeps this in ebp and the outer begin container in edi). Accepted steps: hoisted
-// group end, uninitialized first, separate outer end local. Rejected: a separate inner end local
-// (iend = instances->second.end(): frame 0x5c, bl/found moves to a stack byte).
-void RefItem::update(RBX::SelectionGroup* group)
-{
-    bool found = false;
-    RBX::Instance* first;   // the original never zeroes it (only the EH flag at 0043dc20); assigned while !found
-    // The original reads group's end iterator (+0x18 head, +0 container) once, before the loop (0043dc28).
-    const RBX::SelectionGroup::iterator groupEnd = group->end();
-    // Separate begin/end iterator locals: the original keeps both on the stack (0043dc4e..0043dc6b).
-    for (std::vector<const RBX::Reflection::ClassDescriptor*>::const_iterator it = classes.begin(), end = classes.end(); it != end; ++it) {
-        const RBX::Reflection::ClassDescriptor* descriptor = *it;
-        RBX::SelectionGroup::iterator instances = group->find(descriptor);
-        if (instances == groupEnd)
-            continue;
-        for (std::vector<boost::shared_ptr<RBX::Instance> >::const_iterator i = instances->second.begin(); i != instances->second.end(); ++i) {
-            if (!found) {
-                first = static_cast<RBX::Instance*>(refDescriptor->getRefValue(i->get()));
-                displayValue(first ? first->getName() : std::string(""));
-            } else if (first != refDescriptor->getRefValue(i->get())) {
-                SetValue("");
-                SetHidden(FALSE);
-                return;
-            }
-            found = true;
-        }
-    }
-    SetHidden(!found);
-}
-
+// dedup: RefItem::update defined in Fn_0043dc00.obj
 // 0043e140: ScriptItem::OnInplaceButtonDown (primary slot 52). Guarded draft, never compiled yet.
 // Remaining blocker: the call target 0044ae00 is a CRobloxApp member (thiscall on AfxGetApp(), ret 8: one
 // boost::shared_ptr<RBX::Script> by value; it opens a document through the template at app+0x58 and hands it
@@ -337,25 +293,33 @@ void XItem<std::string, CXTPPropertyGridItem, RBX::Reflection::PropertyDescripto
 // XItem<BrickColor>::applyValue 0043f890 is the generic template below (explicit instantiation at the end of the unit).
 
 // XItem<Soundscape::SoundId, CXTPPropertyGridItem, TypedPropertyDescriptor<SoundId>> specializations
-template<>
-void XItem<RBX::Soundscape::SoundId, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<RBX::Soundscape::SoundId> >::update(RBX::SelectionGroup*) {}
+// XItem<SoundId>::update 0043cc20 is recovered in AppUnit438PropGrid.cpp.
 // XItem<SoundId>::applyValue 0043e4c0 is the generic template below (explicit instantiation at the end of the unit).
 template<>
-void XItem<RBX::Soundscape::SoundId, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<RBX::Soundscape::SoundId> >::writeValue(RBX::Instance*, RBX::Soundscape::SoundId const&) {}
+void XItem<RBX::Soundscape::SoundId, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<RBX::Soundscape::SoundId> >::writeValue(RBX::Instance* instance, RBX::Soundscape::SoundId const& v)
+{
+    RBX::DataModel::Lock lock(grid->dataModel);
+    descriptor->setValue(instance, v);
+}
 
 // XItem<TextureId, CXTPPropertyGridItem, TypedPropertyDescriptor<TextureId>> specializations
+// XItem<TextureId>::update 0043cc20 (folded with SoundId) is defined in AppUnit438PropGrid.cpp.
 template<>
-void XItem<RBX::TextureId, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<RBX::TextureId> >::update(RBX::SelectionGroup*) {}
-template<>
-void XItem<RBX::TextureId, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<RBX::TextureId> >::applyValue(RBX::TextureId const&) {}
-template<>
-void XItem<RBX::TextureId, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<RBX::TextureId> >::writeValue(RBX::Instance*, RBX::TextureId const&) {}
+void XItem<RBX::TextureId, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<RBX::TextureId> >::writeValue(RBX::Instance* instance, RBX::TextureId const& v)
+{
+    RBX::DataModel::Lock lock(grid->dataModel);
+    descriptor->setValue(instance, v);
+}
 
 // XItem<Vector3, CXTPPropertyGridItem, TypedPropertyDescriptor<Vector3>> specializations
 // XItem<Vector3>::update 0043c170 is defined in AppUnit438PropGrid.cpp.
 // XItem<Vector3>::applyValue 0043ff70 is the generic template below (explicit instantiation at the end of the unit).
 template<>
-void XItem<G3D::Vector3, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<G3D::Vector3> >::writeValue(RBX::Instance*, G3D::Vector3 const&) {}
+void XItem<G3D::Vector3, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<G3D::Vector3> >::writeValue(RBX::Instance* instance, G3D::Vector3 const& v)
+{
+    RBX::DataModel::Lock lock(grid->dataModel);
+    descriptor->setValue(instance, v);
+}
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class RBX::Reflection::TypedPropertyDescriptor<RBX::BrickColor>;
@@ -374,10 +338,9 @@ template class std::_Vector_val<RBX::Reflection::ClassDescriptor const *,std::al
 // Batch 29 (xi01): rejected find(static_cast<const ClassDescriptor*>(*it)) (the cast temporary is elided: same
 // 859 B / frame 0x70 as the no-copy form). Three hypotheses rejected: parked.
 // Batch 36: the openrbx Client/win/PropGrid.cpp XItem::FUN_00443670 shape (a `SelectionGroup& groups = grid->groups`
-// reference taken after the key copy, then `if (found != groupEnd) { ... }`) makes bool 0043ead0 exact (grid loaded
-// before find's arguments). float 0043ee40 / int 0043f1c0 stay near misses (881 / 875 B, same size): only the inner
-// loop latch orders `mov eax, [ebp - 0x24]` before the `mov ebx, [_invalid_parameter_noinfo]` reload (target after,
-// 0043f00f / 0043f38f); the source is the same template, so that is not a statement-order difference.
+// reference taken after the key copy, then `if (found != groupEnd) { ... }`) makes bool 0043ead0 exact. A manual
+// increment at the end of the outer loop preserves behavior and makes all six remaining applyValue instantiations
+// byte-exact, including the prior inner-loop latch ordering difference at 0043ee40 / 0043f1c0.
 template<class T, class GridItem, class Descriptor>
 void XItem<T, GridItem, Descriptor>::applyValue(const T& value)
 {
@@ -387,7 +350,7 @@ void XItem<T, GridItem, Descriptor>::applyValue(const T& value)
         const RBX::SelectionGroup::iterator groupEnd = grid->groups.end();
         // The classes end iterator is read before begin (0043eb2a: [this + 0x134] first).
         const std::vector<const RBX::Reflection::ClassDescriptor*>::const_iterator end = classes.end();
-        for (std::vector<const RBX::Reflection::ClassDescriptor*>::const_iterator it = classes.begin(); it != end; ++it) {
+        for (std::vector<const RBX::Reflection::ClassDescriptor*>::const_iterator it = classes.begin(); it != end;) {
             const RBX::Reflection::ClassDescriptor* descriptor = *it;
             RBX::SelectionGroup& groups = grid->groups;
             RBX::SelectionGroup::iterator found = groups.find(descriptor);
@@ -395,6 +358,7 @@ void XItem<T, GridItem, Descriptor>::applyValue(const T& value)
                 for (std::vector<boost::shared_ptr<RBX::Instance> >::iterator i = found->second.begin(), iend = found->second.end(); i != iend; ++i)
                     instances.push_back(*i);
             }
+            ++it;
         }
         std::for_each(instances.begin(), instances.end(),
                       boost::bind(&XItem::writeValue, this, boost::bind(&boost::shared_ptr<RBX::Instance>::get, _1), value));
@@ -415,6 +379,7 @@ template void XItem<int, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDes
 // (AppLeftovers.cpp) and the SoundId OnValueChanged; its bind 0043e730 / for_each 0043e771 helpers lie in the
 // AppUnit438PropGrid.cpp range.
 template void XItem<RBX::Soundscape::SoundId, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<RBX::Soundscape::SoundId> >::applyValue(const RBX::Soundscape::SoundId&);
+template void XItem<RBX::TextureId, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<RBX::TextureId> >::applyValue(const RBX::TextureId&);
 // 0043ff70 (registry placeholder func_0043ff70, 862 B): the Vector3 instantiation (for_each 0043b390, the same
 // 12-byte value shape as Color3 0043f530); called from XItem<Vector3>::OnValueChanged 00441660.
 template void XItem<G3D::Vector3, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<G3D::Vector3> >::applyValue(const G3D::Vector3&);

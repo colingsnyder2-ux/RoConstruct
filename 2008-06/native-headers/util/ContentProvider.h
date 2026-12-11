@@ -1,7 +1,9 @@
 #pragma once
+#define MD5HASHER_HEADER_DECLARES_CONVERTTOLEGACYHASH
 #include "util/ContentId.h"
 #include "util/ContentRequest.h" // INFERRED: 2008 ContentProvider stores std::list<ContentRequest> (NativeContentProvider.h, sizeof 0x19c)
 #include "util/boost.hpp"
+#include "v8tree/Service.h"
 #include "v8tree/Instance.h"     // INFERRED: 2008 ContentProvider inherits DescribedNonCreatable<ContentProvider, Instance, sContentProvider>
 #include <string>
 #include <list>
@@ -29,7 +31,8 @@ namespace RBX
 #endif
 
 	// INFERRED: 2008 ContentProvider is an Instance service (sizeof 0x19c; NativeContentProvider.h offset asserts)
-	class ContentProvider : public DescribedNonCreatable<ContentProvider, Instance, sContentProvider>
+	class ContentProvider : public DescribedNonCreatable<ContentProvider, Instance, sContentProvider>,
+							public Service   // INFERRED: RTTI base array (original ContentProvider lists Service at +304)
 	{
 	private:
 		enum HttpRequestType
@@ -64,7 +67,7 @@ namespace RBX
 		std::map<ContentId, CachedContent> contentCache;   // +0x178
 		boost::scoped_ptr<worker_thread> requestProcessor; // +0x198 (INFERRED: no assetFolderPath member in 2008)
 	  
-	private:
+	public:   // INFERRED: registry names ??0ContentProvider@RBX@@QAE@XZ 00562c30 / ??1ContentProvider@RBX@@UAE@XZ 00562e60 are public (was private: E/A spellings never bound to the exe symbols)
 		ContentProvider();
 		virtual ~ContentProvider();
 
@@ -117,5 +120,7 @@ namespace RBX
 
 	public:
 		static MD5Hasher* create();
+		// INFERRED: 0055bf20 (called only by TextXmlParser::parse 0058f6c0); donor/2007 MD5Hasher::convertToLegacyHash.
+		static std::string convertToLegacyHash(std::string hash);
 	};
 }

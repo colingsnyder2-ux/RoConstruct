@@ -27,7 +27,10 @@ template struct boost::detail::function::functor_manager<PrintExceptionBind, std
 
 // 0057b760 function0<void>::function0<PrintExceptionBind>(PrintExceptionBind, int): new 0x38, _Construct 00577b20,
 // stores vtable 008302ec (ret 0x3c = the by-value bind_t plus the enable_if int).
-template boost::function0<void>::function0(PrintExceptionBind, int);
+// INFERRED: explicit instantiation of the SFINAE-constrained constructor is rejected by cl 15.00 (C2770), so it is
+// emitted by use; inline_depth(0) keeps it out of line like the original.
+#pragma inline_depth(0)
+void rbxMakePrintExceptionFn(boost::function0<void>* out, PrintExceptionBind b) { new (out) boost::function0<void>(b); }
 // 00577970 boost::bind(&StandardOut::print_exception, function0<void>, MessageType, bool), called with 005696f0.
 template PrintExceptionBind boost::bind<void, const boost::function0<void>&, RBX::MessageType, bool, boost::function0<void>, RBX::MessageType, bool>(
 	void (__cdecl*)(const boost::function0<void>&, RBX::MessageType, bool), boost::function0<void>, RBX::MessageType, bool);
@@ -47,4 +50,5 @@ typedef boost::_bi::bind_t<
 template struct boost::detail::function::functor_manager<StringPairBind, std::allocator<boost::function_base> >;
 // 00578ad0 (registry func_00578ad0) function0<std::string>::function0<StringPairBind>(StringPairBind, int): called
 // from 0057be10 (0057befa); new 0x3c, stores the stored vtable 00830040 (ret 0x40 = the by-value bind_t plus the int).
-template boost::function0<std::string>::function0(StringPairBind, int);
+void rbxMakeStringPairFn(boost::function0<std::string>* out, StringPairBind b) { new (out) boost::function0<std::string>(b); }
+#pragma inline_depth()

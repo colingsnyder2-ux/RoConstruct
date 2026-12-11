@@ -1,18 +1,18 @@
-// from server: 37% by atomic.potato
-extern "C" void Decal_Update(void* object, float value);
-
-struct Decal
-{
-    char padding[196];
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD /arch:SSE /fp:fast
+struct Sig { int x; };
+static Sig g;
+struct EventDesc {
+    char pad[0xc4];
     float value;
-    void update(float value);
+    void notify(Sig*);
+    void setValue(float v);
 };
-
-void Decal::update(float value)
+void EventDesc::setValue(float v)
 {
-    if (value == value || value < this->value || value > this->value)
-    {
-        this->value = value;
-        Decal_Update(this, value);
+    if (v != value) {
+        value = v;
+        notify(&g);
     }
 }

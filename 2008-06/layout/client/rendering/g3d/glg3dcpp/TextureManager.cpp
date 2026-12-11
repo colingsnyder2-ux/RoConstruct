@@ -1,4 +1,3 @@
-// native-flags: /O2 /GS- /EHsc /MD
 // 2008-06 native G3DTextureManager (inactive): upstream tools/libs/g3d-6.09/source/GLG3Dcpp/TextureManager.cpp, verbatim.
 #line 1 ".\\glg3dcpp\\TextureManager.cpp"
 /**

@@ -1,83 +1,63 @@
-// from server: 67% by colin
+// from server: 100% by Xemicl
+
 // roc-lang: cpp
 // roc-cl: 21022
 // roc-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD
-// roc-lib: rbxgs v8datamodel/DebrisService.cpp
+#define _DLL
 
-// Candidate translation unit (score above; library headers required).
-#include "v8datamodel/DebrisService.h"
-#include "v8datamodel/TimerService.h"
-#include "util/standardout.h"
-
-static RBX::Reflection::BoundFuncDesc<RBX::DebrisService, void(boost::shared_ptr<RBX::Instance>, double), 2> func_AddItem(&RBX::DebrisService::addItem, "AddItem", "item", "lifetime", RBX::Reflection::FunctionDescriptor::AnyCaller);
-static RBX::Reflection::PropDescriptor<RBX::DebrisService, int> prop_MaxItems("MaxItems", "Data", &RBX::DebrisService::getMaxItems, &RBX::DebrisService::setMaxItems, RBX::Reflection::PropertyDescriptor::STANDARD);
-
-static void cleanup(boost::weak_ptr<RBX::Instance> item)
-{
-	try
-	{
-		boost::shared_ptr<RBX::Instance> i = item.lock();
-		if (i)
-			i->setParent(NULL);
-	}
-	catch (std::exception& e)
-	{
-		RBX::StandardOut::singleton()->print(RBX::MESSAGE_WARNING, e);
-	}
+namespace boost {
+class bad_lexical_cast {
+public:
+    virtual ~bad_lexical_cast() throw();
+    char pad[0x50];
+};
+namespace exception_detail {
+struct error_info_container {
+    virtual char const* diagnostic_information(char const*) const = 0;
+    virtual void* get(int const&) const = 0;
+    virtual void set(void*, int const&) = 0;
+    virtual void add_ref() const = 0;
+    virtual void release() const = 0;
+protected:
+    virtual ~error_info_container() throw() {}
+};
+template <class T> class refcount_ptr {
+public:
+    refcount_ptr() : px_(0) {}
+    ~refcount_ptr() { release(); }
+private:
+    void release() { if (px_) px_->release(); }
+    T* px_;
+};
 }
-
-namespace RBX
-{
-	char* sDebrisService = "Debris";
-
-	DebrisService::DebrisService()
-		: Base("Debris"),
-		  maxItems(300),
-		  timer(NULL)
-	{
-	}
-
-	void DebrisService::setMaxItems(int value)
-	{
-		if (value != maxItems)
-		{
-			if (value < 0)
-				throw std::runtime_error("DebrisService MaxItems must be greater than 0");
-
-			maxItems = value;
-			raisePropertyChanged(prop_MaxItems);
-			DebrisService::cleanup();
-		}
-	}
-
-	void DebrisService::addItem(boost::shared_ptr<Instance> item, double lifetime)
-	{
-		if (timer)
-			timer->delay(boost::bind(&::cleanup, item), lifetime);
-
-		queue.push(item);
-		DebrisService::cleanup();
-	}
-
-	void DebrisService::cleanup()
-	{
-		while ((int)queue.size() > maxItems)
-		{
-			::cleanup(queue.front());
-			queue.pop();
-		}
-	}
-
-	void DebrisService::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
-	{
-		while ((int)queue.size() > 0)
-		{
-			::cleanup(queue.front());
-			queue.pop();
-		}
-
-		Instance::onServiceProvider(oldProvider, newProvider);
-
-		timer = ServiceProvider::create<TimerService>(newProvider);
-	}
+class exception {
+protected:
+    exception() : throw_function_(0), throw_file_(0), throw_line_(-1) {}
+    virtual ~exception() throw() = 0;
+private:
+    exception_detail::refcount_ptr<exception_detail::error_info_container> data_;
+    char const* throw_function_;
+    char const* throw_file_;
+    int throw_line_;
+};
+inline exception::~exception() throw() {}
+namespace exception_detail {
+template <class T> struct error_info_injector : public T, public exception {
+    ~error_info_injector() throw() {}
+};
+class clone_base {
+public:
+    virtual clone_base const* clone() const = 0;
+    virtual void rethrow() const = 0;
+    virtual ~clone_base() throw() {}
+};
+template <class T> class clone_impl : public T, public clone_base {
+public:
+    ~clone_impl() throw() {}
+private:
+    clone_base const* clone() const { return new clone_impl(*this); }
+    void rethrow() const { throw *this; }
+};
 }
+}
+template class boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::bad_lexical_cast> >;

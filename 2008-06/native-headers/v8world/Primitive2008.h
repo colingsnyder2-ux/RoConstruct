@@ -1,4 +1,7 @@
 #pragma once
+// INFERRED: header declares getFirstRigid/getFirstRigidAt/getNextRigid, so AppUnit5E4Primitive.cpp enables the 005e7c80 body (27 B, measured byte-identical).
+#define PRIMITIVE_HEADER_DECLARES_GETFIRSTRIGID
+#define PRIMITIVE_HEADER_DECLARES_GETFIRSTRIGID
 // 2008-06 native RBX::Primitive and RBX::EdgeList (inactive). Declared under a non-colliding name: the original path
 // v8world/Primitive.h is reached by every unit that includes PartInstance.h / World.h, and a unit must not include
 // both this header and the donor v8world/Primitive.h. The base IPipelined comes from native-headers/v8kernel/
@@ -255,6 +258,7 @@ namespace RBX
 		// Donor Primitive.h names (openrbx Primitive.cpp); bodies in native-classes/PrimitiveState.cpp.
 		G3D::CoordinateFrame getGridCorner() const;      // 005e82e0
 		void setGridCorner(const G3D::CoordinateFrame& gridCorner);   // 005e8500 (caller PartInstance 00599730)
+		RigidJoint* getFirstRigid();                     // 005e7c80 (donor name; getFirstRigidAt(first joint edge))
 		RigidJoint* getFirstRigidAt(Edge* start);        // 005e7c10
 		RigidJoint* getNextRigid(RigidJoint* prev);      // 005e7ca0 (getFirstRigidAt(getNextJoint(prev)), tail jump)
 		static void insertEdge(Edge* e);                 // 005e89f0 (TreeStage onEdgeAdded caller)
@@ -298,7 +302,9 @@ namespace RBX
 		// Donor names (tools/rbxgs v8world/Primitive.h); bodies in native-classes/PrimitiveState.cpp. setPrimitiveType
 		// calls newGeometry 005e7d80 and World::onPrimitiveGeometryTypeChanged 005e9230 (call at 005e874b).
 		void setPrimitiveType(Geometry::GeometryType geometryType);   // 005e86f0
+	protected:   // donor Primitive.h: protected static (?newGeometry@Primitive@RBX@@K, as PrimitiveLifetime.cpp references)
 		static Geometry* newGeometry(Geometry::GeometryType geometryType);   // 005e7d80
+	public:
 // Declarations proven by closure symbols of byte-exact recovered methods.
 public:
     void setCanSleep(bool);

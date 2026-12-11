@@ -1,15 +1,4 @@
-// from server: 56% by atomic.potato
-typedef int Value;
-
-struct RotatePJoint
-{
-    Value *field;
-    Value f();
-};
-
-extern "C" Value Ball(Value *, int);
-
-Value RotatePJoint::f()
-{
-    return Ball(field + 0x33, 2);
-}
+// from server: 100% by lenkuti
+// roc-flags: /O2 /GS- /EHsc /MD
+struct T{void m(int);}; struct S{char pad[0xb4]; void* p; void f();};
+void S::f(){((T*)((char*)p+0xcc))->m(2);}

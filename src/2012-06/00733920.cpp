@@ -1,23 +1,24 @@
-// from server: 82% by atomic.potato
-struct S_func_00733920 {
+// from server: 100% by Xemicl
+// roc-lang: cpp
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+struct Sig { void fire(); };
+struct Base { void setParent(void*); };
+struct S : Base {
     char pad0[0x84];
-    char m_field84;
+    Sig changed;
     char pad1[0xdd - 0x85];
-    char m_fieldDD;
-    void f(char);
-    char sub_007338E0();
+    bool flag;
+    void f(void*);
+    bool compute();
 };
 
-extern "C" void __stdcall sub_00684660(char);
-
-extern "C" void __stdcall sub_00675C40();
-
-void S_func_00733920::f(char arg)
+void S::f(void* arg)
 {
-    sub_00684660(arg);
-    char r = sub_007338E0();
-    if (r != m_fieldDD) {
-        m_fieldDD = r;
-        sub_00675C40();
+    Base::setParent(arg);
+    bool r = compute();
+    if (r != flag) {
+        flag = r;
+        changed.fire();
     }
 }

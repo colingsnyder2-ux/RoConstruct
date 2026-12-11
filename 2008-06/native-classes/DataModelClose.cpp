@@ -20,7 +20,7 @@ namespace RBX
 	// INFERRED: the DataModel unit's "Close" signal descriptor (dword 00974fc8, vtable 008300a4
 	// SignalDesc<DataModel, void()>, initializer ??__Eevent_Closing@RBX@@YAXXZ 007f36a0); defined with the rest of
 	// the DataModel reflection rows, referenced here.
-	extern Reflection::SignalDesc<DataModel, void()> event_Closing;
+	Reflection::SignalDesc<DataModel, void()> event_Closing("Close"); // INFERRED: defined here (no other DataModel source defines it): dword 00974fc8, dynamic initializer 007f36a0
 
 	// 0057b800: under the first Lock (00411b40 / ~Lock 005773c0): ChangeHistoryService (find 00452a00, null-checked
 	// provider) setEnabled(false) 0058c8b0, renderEnabled (+0x259) = false, runService (+0x20c/+0x210, shared_count

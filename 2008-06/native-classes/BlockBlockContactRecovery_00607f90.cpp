@@ -51,23 +51,23 @@ namespace RBX
 	// 00607ea0 PARKED (three variants): 238 B, same size; first divergence at insn 60. The candidate loads
 	// edge1 before geometry(b1), spills offset1 to +0x18 instead of +0x20, and schedules the two geometry loads
 	// in the opposite order. Named locals (offset1 only, edgeBlock0, edgeBlock1) did not change the register plan.
-	void BlockBlockContact::loadGeoPairEdgeEdge(int b0, int b1, int edge0, int edge1)
-	{
-		NormalId edgeNormal0 = block(b0)->getEdgeNormal(edge0);
-		NormalId edgeNormal1 = block(b1)->getEdgeNormal(edge1);
+	// dedup: RBX::BlockBlockContact::loadGeoPairEdgeEdge defined in Fn_00607ea0.obj
 
-		ContactConnector* matched = matchContactConnector(
-			getPrimitive(b0)->getBody(),
-			getPrimitive(b1)->getBody(),
-			EDGE_EDGE_PAIR,
-			edgeNormal0,
-			edgeNormal1);
 
-		Block* edgeBlock1 = block(b1);
-		const G3D::Vector3* offset1 = edgeBlock1->getEdgeVertex(edge1);
-		Block* edgeBlock0 = block(b0);
-		matched->setEdgeEdge(edgeBlock0->getEdgeVertex(edge0), offset1, edgeNormal0, edgeNormal1);
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	// 00608030: same scheduling idea; plane/edgeLength locals placed so the target's +0x14/+0x10 spill slots
 	// (edgeLength / planeID) and the offset0-before-offset1 store order can be reproduced.

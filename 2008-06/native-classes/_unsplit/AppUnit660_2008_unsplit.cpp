@@ -218,12 +218,6 @@ namespace RBX
 	{
 	}
 
-	MouseCommand* PartDragTool::onMouseDown(const UIEvent& uiEvent)
-	{
-		downPoint = uiEvent.mousePosition;
-		capture();
-		return this;
-	}
 
 	void PartDragTool::onMouseIdle(const UIEvent& uiEvent)
 	{
@@ -234,13 +228,6 @@ namespace RBX
 		}
 	}
 
-	void PartDragTool::onMouseMove(const UIEvent& uiEvent)
-	{
-		if ((G3D::Vector2(uiEvent.mousePosition) - downPoint).length() > 4.0f)
-			onMouseDelta(uiEvent);
-		else
-			onMouseIdle(uiEvent);
-	}
 
 #ifdef NATIVE_APPUNIT660_PENDING
 	// These three bodies call MegaDragger::getMousePart, which the original emits out of line at 00665aa0 (an inline

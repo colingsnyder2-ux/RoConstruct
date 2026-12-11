@@ -430,7 +430,8 @@ namespace RBX
 	// @005a0660 ?render2d@Workspace
 	void Workspace::render2d(Adorn* adorn)
 	{
-		getCurrentMouseCommand()->render2d(adorn);
+		// STOPGAP: target body reads currentCommand directly; accessor adds an assert absent from original code.
+		currentCommand.get()->render2d(adorn);
 		render2dItems(adorn);
 	}
 }

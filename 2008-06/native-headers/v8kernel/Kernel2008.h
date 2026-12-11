@@ -1,4 +1,5 @@
 #pragma once
+#define KERNEL_HEADER_DECLARES_SOLVERITERATIONS
 // 2008-06 native RBX::Kernel (inactive). Declared under a non-colliding name: the original path v8kernel/Kernel.h is
 // included by the donor v8world/IPipelined.h, i.e. by every engine unit (Edge, Joint, Contact, Primitive, World ...),
 // so a header at that path would shadow the donor for nearly all recorders. A unit must not include both this header
@@ -91,6 +92,7 @@ namespace RBX
 		// 005fa630 (const thiscall, 57 B; registry placeholder func_005fa630): openrbx Kernel.cpp connectorSpringEnergy,
 		// Connector::potentialEnergy (slot 5) summed over the KernelData connectors; DataModel 'energyConnector' stat.
 		float connectorSpringEnergy() const;                          // 005fa630
+		int solverIterations() const;                                 // 005fadd0 (INFERRED name from the 'solverIterations' stat key 0082feb4)
 		int numBodies() const;                                        // 005faa20
 		int numPoints() const;                                        // 005faa30
 		int numConnectors() const;                                    // 005faa40

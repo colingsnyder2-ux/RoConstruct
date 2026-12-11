@@ -7,7 +7,7 @@ struct Vector3 {
     float x, y, z;
     Vector3() {}
     static const Vector3 UNIT_X, UNIT_Y, UNIT_Z;
-    Vector3 operator-() const { Vector3 r = { -x, -y, -z }; return r; }
+    Vector3 operator-() const { Vector3 r; r.x = -x; r.y = -y; r.z = -z; return r; }
 };
 struct Plane {
     Vector3 normal;

@@ -3,12 +3,14 @@
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
 //   Path    : rebuild/2008-06/layout/client/app/include/util/RunStateOwner.h
 //
-// Recovered from the shipped binary and tidied for this layout. Where this file
-// is a compiled unit, its object is checked identical to the live recovery source
-// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
@@ -82,7 +84,8 @@ namespace RBX
 		}
 	};
 
-	class IRunView
+	// INFERRED: __declspec(novtable), same evidence as IMetric (CRobloxWnd 0045c730 stores 0x54 once); only CRobloxWnd derives.
+	class __declspec(novtable) IRunView
 	{
 	public:
 		virtual void InvalidateRunView() = 0;
@@ -107,13 +110,11 @@ namespace RBX
 		bool stopRequested;                                      // +0x248
 		boost::condition runViewsDoneCondition;                  // +0x24c
 		boost::condition stateChangedCondition;                  // +0x264
-		// INFERRED: workspace pointer at +0x27c accessed by RunService::stop (00554460)
-		class Workspace* workspace;                              // +0x27c
+		boost::scoped_ptr<boost::thread> runThread;              // +0x27c
 		boost::mutex viewMutex;                                  // +0x280
 		std::map<IRunView*, bool> views;                         // +0x288
-		boost::scoped_ptr<boost::thread> runThread;
-		int invalidRunViewCount;
-		boost::mutex unknownMutex0x2ac;
+		int invalidRunViewCount;                                 // +0x2a8
+		boost::mutex unknownMutex0x2ac;                          // +0x2ac
 		// Original enqueue and drain paths store zero-argument callables; return type remains inferred.
 		std::deque<boost::function<void()> > unknownQueue0x2b4;
 	public:
@@ -172,7 +173,12 @@ namespace RBX
 		void requestStop();                       // 00554330
 	private:
 		void runProc(boost::shared_ptr<DataModel> dataModel);
+		void sub_00554880(boost::shared_ptr<DataModel> dataModel); // INFERRED: 00554880 placeholder; runProc body measured byte-exact (437 B) with these three callee decls
+		void sub_00554ed0();                                       // INFERRED: 00554ed0 placeholder (same note)
+		void sub_00554e10(double throttle);                        // INFERRED: 00554e10 placeholder (same note)
 	public:
 		void sub_005550a0(double throttle);   // INFERRED: 005550a0, placeholder name (identity tier), body byte-proved (Inferred_005550a0.cpp)
+	public:
+		void sub_00554460();   // INFERRED: 00554460, placeholder name (identity tier), body byte-proved (Inferred_00554460.cpp)
 	};
 }

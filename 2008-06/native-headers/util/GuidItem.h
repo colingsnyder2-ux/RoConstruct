@@ -11,13 +11,15 @@ public:
     GuidItem() : registeredGuid(false) {}
     ~GuidItem();
     void registerGuid();
-    // INFERRED: Replicator item writers 004b47b0/004b8620/004b6d10 read the guid inline (`lea ecx,[instance+8]`)
-    const Guid& getGuid() const { return guid; }
+    // INFERRED: Replicator item writers 004b47b0/004b8620/004b6d10 call registerGuid (0049bba0) then read the guid inline (`lea ecx,[instance+8]`)
+    const Guid& getGuid() const { const_cast<GuidItem*>(this)->registerGuid(); return guid; }
 protected:
     virtual void onGuidChanged() {}
     bool registeredGuid;
     Guid guid;
 	public:
+		// INFERRED: 0049ba80 (cdecl): true with NULL for the null scope Name, else locks the registry mutex (singleton 009705e8 +0x20) and finds the Guid::Data.
+		static bool sub_0049ba80(const RBX::Guid::Data& id, T*& item);
 		void sub_004b3dd0(const RBX::Guid::Data& data);   // INFERRED: 004b3dd0, placeholder name (identity tier), body byte-proved (Inferred_004b3dd0.cpp)
 };
 }

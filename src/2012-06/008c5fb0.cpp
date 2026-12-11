@@ -1,16 +1,14 @@
-// from server: 62% by atomic.potato
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD /arch:SSE /fp:fast
 struct VirtualHardwareDevice {
     char pad0[572];
-    float m_23c;
-    float m_240;
+    float a;
+    float b;
     void f();
 };
-
-extern float g_00b8f750;
-extern float g_00b685d4;
-
 void VirtualHardwareDevice::f()
 {
-    m_23c = g_00b8f750;
-    m_240 = g_00b685d4;
+    a = 400.0f;
+    b = 300.0f;
 }

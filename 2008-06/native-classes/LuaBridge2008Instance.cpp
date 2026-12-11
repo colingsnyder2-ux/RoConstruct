@@ -88,7 +88,7 @@ int ObjectBridge::newInstance(lua_State* thread)
         boost::shared_ptr<Instance> parent = ObjectBridge::getInstance(thread, 2);
 
         if (parent)
-            instance->setParent(parent.get());
+            instance->setParent(parent.get()); // 0061bb70: original calls setParent(Instance*) here
     }
 
     ObjectBridge::push(thread, instance);
@@ -495,9 +495,8 @@ void ObjectBridge::on_newindex(boost::shared_ptr<DescribedBase>& object, const c
                 if (!instance->canSetParent(parent.get()))
                     StandardOut::singleton()->print(MESSAGE_WARNING, "%s should not be a child of %s", instance->getName().c_str(), parent->getName().c_str());
 
-#ifdef NATIVE_LUABRIDGE_PENDING
+                // 0061bda0: original calls Instance::setParent2(shared_ptr) (header inline forwards to setParent); 59.55 vs 56.54 with raw setParent
                 instance->setParent2(parent);
-#endif
             }
         }
         else
@@ -645,12 +644,11 @@ template class RBX::Lua::SharedPtrBridge<RBX::Reflection::SignalInstance>;
 template class RBX::Reflection::TypedPropertyDescriptor<G3D::Color3>;
 template class RBX::Reflection::TypedPropertyDescriptor<G3D::CoordinateFrame>;
 template class RBX::Reflection::TypedPropertyDescriptor<RBX::ContentId>;
-template class RBX::Reflection::TypedPropertyDescriptor<RBX::Lua::FunctionRef>;
+// no vtable for TypedPropertyDescriptor<FunctionRef|shared_ptr<Instance>|shared_ptr<const vector>> in the 2008-06 exe (type descriptors only, from dynamic_cast in Property::getValue); no explicit class instantiation
 template class RBX::Reflection::TypedPropertyDescriptor<RBX::Soundscape::SoundId>;
 template class RBX::Reflection::TypedPropertyDescriptor<RBX::TextureId>;
-template class RBX::Reflection::TypedPropertyDescriptor<boost::shared_ptr<RBX::Instance> >;
-template class RBX::Reflection::TypedPropertyDescriptor<boost::shared_ptr<RBX::Reflection::DescribedBase> >;
-template class RBX::Reflection::TypedPropertyDescriptor<boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > > const > >;
+// no vtable for TypedPropertyDescriptor<FunctionRef|shared_ptr<Instance>|shared_ptr<const vector>> in the 2008-06 exe (type descriptors only, from dynamic_cast in Property::getValue); no explicit class instantiation
+// no vtable for TypedPropertyDescriptor<FunctionRef|shared_ptr<Instance>|shared_ptr<const vector>> in the 2008-06 exe (type descriptors only, from dynamic_cast in Property::getValue); no explicit class instantiation
 template class RBX::Reflection::TypedPropertyDescriptor<int>;
 template class boost::shared_ptr<RBX::Reflection::DescribedBase>;
 template class boost::shared_ptr<RBX::Reflection::SignalInstance>;

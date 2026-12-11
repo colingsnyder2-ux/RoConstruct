@@ -1,0 +1,262 @@
+/* Studio edit-mode chrome: an HTML recreation of the 2008 Roblox Studio (MFC + Codejock CXTP) frame.
+   Menu text, toolbar bitmaps, accelerators and strings come from Roblox.exe resources (see extract_resources.py).
+   Classic theme (default): XP-era silver chrome, Tahoma 8pt (11px) - INFERRED, the CXTP theme is not in the resources.
+   "Dark" theme: #studio.dark overrides below (colours/font only), same look as the page's #menu overlay. */
+#studio { position: fixed; inset: 0; z-index: 30; display: none; pointer-events: none; font: 11px Tahoma, "MS Shell Dlg", "Segoe UI", Arial, sans-serif; color: #000; user-select: none; }
+body.studio #studio { display: block; }
+body.studio #gear, body.studio #gBtn { display: none; }
+#studio > div { pointer-events: auto; }
+#stTop { position: absolute; top: 0; left: 0; right: 0; background: #ece9d8; border-bottom: 1px solid #aca899; }
+#stMenu { display: flex; height: 22px; align-items: center; padding: 0 2px; }
+#stMenu > span { padding: 3px 7px; border: 1px solid transparent; cursor: default; position: relative; }
+#stMenu > span:hover, #stMenu > span.open { background: #c1d2ee; border-color: #316ac5; }
+#stMenu > span.open { background: #f6f4ec; border-color: #aca899; border-bottom-color: #f6f4ec; }
+#stTools { display: flex; align-items: center; height: 26px; padding: 1px 2px; border-top: 1px solid #fff; flex-wrap: wrap; }
+.stBar { display: flex; align-items: center; padding: 0 3px; margin-right: 4px; border-left: 3px double #aca899; }
+.stBtn { width: 23px; height: 22px; border: 1px solid transparent; display: flex; align-items: center; justify-content: center; cursor: default; }
+.stBtn:hover { border-color: #316ac5; background: #c1d2ee; }
+.stBtn.on, .stBtn:active { border-color: #316ac5; background: #98b3e3; }
+.stBtn.dis { opacity: .35; pointer-events: none; }
+.stBtn i { display: block; background-repeat: no-repeat; }
+.stSep { width: 2px; height: 18px; margin: 0 3px; border-left: 1px solid #aca899; border-right: 1px solid #fff; }
+.stPopup { position: absolute; top: 100%; left: -1px; min-width: 190px; background: #f6f4ec; border: 1px solid #aca899; box-shadow: 2px 2px 3px rgba(0,0,0,.3); padding: 2px; z-index: 5; display: none; }
+.stPopup .it { display: flex; justify-content: space-between; gap: 24px; padding: 3px 6px 3px 24px; position: relative; white-space: nowrap; }
+.stPopup .it:hover { background: #316ac5; color: #fff; }
+.stPopup .it.dis { color: #aca899; pointer-events: none; }
+.stPopup .it.chk::before { content: "\2713"; position: absolute; left: 7px; }
+.stPopup .it.sub::after { content: "\25B8"; }
+.stPopup .hr { height: 1px; background: #aca899; margin: 2px 2px 2px 22px; }
+.stPopup .sp { display: none; position: absolute; left: 100%; top: -3px; }
+.stPopup .it:hover > .sp { display: block; }
+#stMenu > span.open > .stPopup { display: block; }
+/* docked panes (the canvas is repositioned by studio.js layout(), so panes shrink the viewport) */
+.stDock { position: absolute; display: none; flex-direction: column; background: #ece9d8; }
+#stRight { right: 0; border-left: 1px solid #aca899; }
+#stLeft { left: 0; border-right: 1px solid #aca899; }
+#stBottom { border-top: 1px solid #aca899; }
+.stPane { flex: 1; min-height: 0; display: flex; flex-direction: column; background: #ece9d8; border-bottom: 1px solid #aca899; }
+.stPane.hide { display: none; }
+.stPane .cap { display: flex; justify-content: space-between; background: #d4d0c8; border-bottom: 1px solid #aca899; font-weight: bold; padding: 2px 6px; }
+.stPane .cap b { cursor: default; padding: 0 3px; }
+.stPane .cap b:hover { background: #c1d2ee; }
+.stPane .tb { display: flex; gap: 2px; padding: 1px 2px; border-bottom: 1px solid #aca899; }
+.stPane .tb b { font-weight: normal; border: 1px solid transparent; padding: 0 4px; line-height: 15px; }
+.stPane .tb b:hover, .stPane .tb b.on { border-color: #316ac5; background: #c1d2ee; }
+.stPane .body { flex: 1; overflow: auto; background: #fff; border: 1px solid #7f9db9; margin: 2px; user-select: text; }
+#stExTree .node { white-space: nowrap; height: 18px; line-height: 18px; padding-right: 4px; cursor: default; }
+#stExTree .node.sel { background: #316ac5; color: #fff; }
+#stExTree .tw, #stPropGrid .tw { display: inline-block; width: 11px; height: 11px; line-height: 9px; margin-right: 2px; border: 1px solid #919b9c; background: #fff; color: #000; text-align: center; font-size: 10px; vertical-align: middle; }
+#stExTree .node:not(.root) .tw:empty { visibility: hidden; }
+#stExTree .ic { display: inline-block; width: 16px; height: 16px; margin-right: 3px; vertical-align: middle; background: url(explorer.png) no-repeat; }
+#stPropGrid { width: 100%; border-collapse: collapse; table-layout: fixed; }
+#stPropGrid td { padding: 0 3px; height: 18px; border-bottom: 1px solid #ece9d8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#stPropGrid td.k { width: 45%; background: #f6f4ec; border-right: 1px solid #ece9d8; }
+#stPropGrid tr.cat td { background: #d4d0c8; font-weight: bold; border: 0; }
+#stPropGrid td.v input[type=text], #stPropGrid td.v select { width: 100%; font: 11px Tahoma, Arial, sans-serif; border: 0; background: transparent; padding: 0; height: 16px; }
+#stPropGrid td.v input[type=text]:focus, #stPropGrid td.v select:focus { outline: 1px solid #316ac5; background: #fff; }
+#stPropGrid td.v label { display: flex; align-items: center; gap: 4px; }
+#stPropGrid td.v input[type=checkbox] { margin: 0; width: 13px; height: 13px; }
+#stPropGrid td.ro, #stPropGrid td.ro + td { color: #808080; }
+#stPropGrid tr:has(td.ro) td.k { color: #808080; }
+#stPropGrid td.bc { cursor: default; }
+#stPropGrid td.bc i { display: inline-block; width: 12px; height: 12px; border: 1px solid #000; margin-right: 4px; vertical-align: middle; }
+#stPropGrid td.bc b { float: right; font-weight: normal; }
+#stBcPop { display: none; position: fixed; z-index: 70; width: 224px; grid-template-columns: repeat(8, 1fr); gap: 2px; padding: 4px; background: #f6f4ec; border: 1px solid #aca899; box-shadow: 2px 2px 3px rgba(0,0,0,.3); }
+#stBcPop i { height: 22px; border: 1px solid #808080; cursor: default; }
+#stBcPop i:hover { outline: 2px solid #316ac5; }
+#stOutLog { font: 11px/1.3 Consolas, "Courier New", monospace; white-space: pre-wrap; padding: 2px 4px; }
+#stOutLog .error { color: #c00000; } #stOutLog .warning { color: #a06000; } #stOutLog .info { color: #0000c0; }
+#stInsert .lst div { height: 18px; line-height: 18px; white-space: nowrap; padding: 0 4px; cursor: default; }
+#stInsert .ic { display: inline-block; width: 16px; height: 16px; margin-right: 3px; vertical-align: middle; background: url(explorer.png) no-repeat; }
+#stInsert .lst div:hover { background: #c1d2ee; }
+/* Dialogs (.stDlg, studio.js dlgShow/dlgWire): fixed, placed by script, dragged by the caption. */
+.stDlg { display: none; position: fixed; z-index: 40; left: 0; top: 0; flex-direction: column; pointer-events: auto; background: #ece9d8; border: 1px solid #0a246a; box-shadow: 4px 4px 8px rgba(0,0,0,.4); }
+.stDlg > .cap { display: flex; justify-content: space-between; background: linear-gradient(#3a6ea5, #0a246a); color: #fff; font-weight: bold; padding: 3px 6px; cursor: move; }
+.stDlg > .cap b { cursor: default; padding: 0 4px; } .stDlg > .cap b:hover { background: rgba(255,255,255,.25); }
+#stInsert { width: 560px; height: 380px; }
+/* LV_VIEW_LIST: items run down a column, then into the next; the list scrolls sideways */
+#stInsert .lst { flex: 1; overflow: auto hidden; background: #fff; border: 1px solid #7f9db9; margin: 6px; display: grid; grid-auto-flow: column; grid-template-rows: repeat(auto-fill, 18px); grid-auto-columns: max-content; column-gap: 8px; align-content: start; }
+#stInsert .lst div.pre { font-style: italic; }
+#stInsert .lst div.sel { background: #316ac5; color: #fff; }
+#stInsert .bt { display: flex; justify-content: flex-end; gap: 6px; padding: 0 6px 6px; }
+#stInsert button { font: 11px Tahoma, Arial, sans-serif; min-width: 70px; padding: 2px 8px; }
+#stStatus { position: absolute; left: 0; right: 0; bottom: 0; height: 20px; line-height: 19px; display: flex; background: #ece9d8; border-top: 1px solid #aca899; }
+#stStatus span { padding: 0 8px; }
+#stMsg { flex: 1; }
+#stFps, #stTheme { border-left: 1px solid #aca899; text-align: right; }
+#stFps { width: 64px; }
+#stTheme { cursor: default; }
+#stTheme:hover { background: #c1d2ee; }
+/* ---- Dark theme: same rules, dark semi-transparent colours (page #menu: rgba(0,0,0,.6), 12px monospace) ---- */
+#studio.dark #stTop { position: absolute; top: 0; left: 0; right: 0; background: rgba(0,0,0,.6); border-bottom: 1px solid rgba(255,255,255,.25); }
+#studio.dark #stMenu { display: flex; height: 22px; align-items: center; padding: 0 2px; }
+#studio.dark #stMenu > span { padding: 3px 7px; border: 1px solid transparent; cursor: default; position: relative; }
+#studio.dark #stMenu > span:hover, #studio.dark #stMenu > span.open { background: rgba(255,255,255,.22); border-color: rgba(255,255,255,.5); }
+#studio.dark #stMenu > span.open { background: rgba(0,0,0,.85); border-color: rgba(255,255,255,.25); border-bottom-color: rgba(0,0,0,.85); }
+#studio.dark #stTools { display: flex; align-items: center; height: 26px; padding: 1px 2px; border-top: 1px solid rgba(255,255,255,.25); flex-wrap: wrap; }
+#studio.dark .stBar { display: flex; align-items: center; padding: 0 3px; margin-right: 4px; border-left: 3px double rgba(255,255,255,.25); }
+#studio.dark .stBtn { width: 23px; height: 22px; border: 1px solid transparent; display: flex; align-items: center; justify-content: center; cursor: default; }
+#studio.dark .stBtn:hover { border-color: rgba(255,255,255,.5); background: rgba(255,255,255,.22); }
+#studio.dark .stBtn.on, #studio.dark .stBtn:active { border-color: rgba(255,255,255,.5); background: rgba(255,255,255,.35); }
+#studio.dark .stBtn.dis { opacity: .35; pointer-events: none; }
+#studio.dark .stBtn i { display: block; background-repeat: no-repeat; }
+#studio.dark .stSep { width: 2px; height: 18px; margin: 0 3px; border-left: 1px solid rgba(255,255,255,.25); border-right: 1px solid rgba(255,255,255,.1); }
+#studio.dark .stPopup { position: absolute; top: 100%; left: -1px; min-width: 190px; background: rgba(0,0,0,.85); border: 1px solid rgba(255,255,255,.25); box-shadow: 2px 2px 3px rgba(0,0,0,.3); padding: 2px; z-index: 5; display: none; }
+#studio.dark .stPopup .it { display: flex; justify-content: space-between; gap: 24px; padding: 3px 6px 3px 24px; position: relative; white-space: nowrap; }
+#studio.dark .stPopup .it:hover { background: rgba(255,255,255,.2); }
+#studio.dark .stPopup .it.dis { color: rgba(255,255,255,.25); pointer-events: none; }
+#studio.dark .stPopup .it.chk::before { content: "\2713"; position: absolute; left: 7px; }
+#studio.dark .stPopup .it.sub::after { content: "\25B8"; }
+#studio.dark .stPopup .hr { height: 1px; background: rgba(255,255,255,.25); margin: 2px 2px 2px 22px; }
+#studio.dark .stPopup .sp { display: none; position: absolute; left: 100%; top: -3px; }
+#studio.dark .stPopup .it:hover > .sp { display: block; }
+#studio.dark #stMenu > span.open > .stPopup { display: block; }
+#studio.dark .stDock { position: absolute; display: none; flex-direction: column; background: rgba(0,0,0,.6); }
+#studio.dark #stRight { right: 0; border-left: 1px solid rgba(255,255,255,.25); }
+#studio.dark #stLeft { left: 0; border-right: 1px solid rgba(255,255,255,.25); }
+#studio.dark #stBottom { border-top: 1px solid rgba(255,255,255,.25); }
+#studio.dark .stPane { flex: 1; min-height: 0; display: flex; flex-direction: column; background: rgba(0,0,0,.6); border-bottom: 1px solid rgba(255,255,255,.25); }
+#studio.dark .stPane.hide { display: none; }
+#studio.dark .stPane .cap { display: flex; justify-content: space-between; background: rgba(255,255,255,.12); border-bottom: 1px solid rgba(255,255,255,.25); font-weight: bold; padding: 2px 6px; }
+#studio.dark .stPane .cap b { cursor: default; padding: 0 3px; }
+#studio.dark .stPane .cap b:hover { background: rgba(255,255,255,.22); }
+#studio.dark .stPane .tb { display: flex; gap: 2px; padding: 1px 2px; border-bottom: 1px solid rgba(255,255,255,.25); }
+#studio.dark .stPane .tb b { font-weight: normal; border: 1px solid transparent; padding: 0 4px; line-height: 15px; }
+#studio.dark .stPane .tb b:hover, #studio.dark .stPane .tb b.on { border-color: rgba(255,255,255,.5); background: rgba(255,255,255,.22); }
+#studio.dark .stPane .body { flex: 1; overflow: auto; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.25); margin: 2px; user-select: text; }
+#studio.dark #stExTree .node { white-space: nowrap; height: 18px; line-height: 18px; padding-right: 4px; cursor: default; }
+#studio.dark #stExTree .node.sel { background: rgba(80,140,255,.55); }
+#studio.dark #stExTree .tw, #studio.dark #stPropGrid .tw { display: inline-block; width: 11px; height: 11px; line-height: 9px; margin-right: 2px; border: 1px solid rgba(255,255,255,.4); background: rgba(0,0,0,.35); color: #fff; text-align: center; font-size: 10px; vertical-align: middle; }
+#studio.dark #stExTree .node:not(.root) .tw:empty { visibility: hidden; }
+#studio.dark #stExTree .ic { display: inline-block; width: 16px; height: 16px; margin-right: 3px; vertical-align: middle; background: url(explorer.png) no-repeat; }
+#studio.dark #stPropGrid { width: 100%; border-collapse: collapse; table-layout: fixed; }
+#studio.dark #stPropGrid td { padding: 0 3px; height: 18px; border-bottom: 1px solid rgba(0,0,0,.6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#studio.dark #stPropGrid td.k { width: 45%; background: rgba(0,0,0,.85); border-right: 1px solid rgba(0,0,0,.6); }
+#studio.dark #stPropGrid tr.cat td { background: rgba(255,255,255,.12); font-weight: bold; border: 0; }
+#studio.dark #stPropGrid td.v input[type=text], #studio.dark #stPropGrid td.v select option { color: #000; }
+#studio.dark #stPropGrid td.v select { width: 100%; font: 12px monospace; border: 0; background: transparent; padding: 0; height: 16px; }
+#studio.dark #stPropGrid td.v input[type=text]:focus, #studio.dark #stPropGrid td.v select:focus { outline: 1px solid rgba(255,255,255,.5); background: rgba(0,0,0,.35); }
+#studio.dark #stPropGrid td.v label { display: flex; align-items: center; gap: 4px; }
+#studio.dark #stPropGrid td.v input[type=checkbox] { margin: 0; width: 13px; height: 13px; }
+#studio.dark #stPropGrid td.ro, #studio.dark #stPropGrid td.ro + td { color: #9a9a9a; }
+#studio.dark #stPropGrid tr:has(td.ro) td.k { color: #9a9a9a; }
+#studio.dark #stPropGrid td.bc { cursor: default; }
+#studio.dark #stPropGrid td.bc i { display: inline-block; width: 12px; height: 12px; border: 1px solid #000; margin-right: 4px; vertical-align: middle; }
+#studio.dark #stPropGrid td.bc b { float: right; font-weight: normal; }
+#studio.dark #stBcPop { display: none; position: fixed; z-index: 70; width: 224px; grid-template-columns: repeat(8, 1fr); gap: 2px; padding: 4px; background: rgba(0,0,0,.85); border: 1px solid rgba(255,255,255,.25); box-shadow: 2px 2px 3px rgba(0,0,0,.3); }
+#studio.dark #stBcPop i { height: 22px; border: 1px solid #9a9a9a; cursor: default; }
+#studio.dark #stBcPop i:hover { outline: 2px solid rgba(255,255,255,.5); }
+#studio.dark #stOutLog { font: 11px/1.3 Consolas, "Courier New", monospace; white-space: pre-wrap; padding: 2px 4px; }
+#studio.dark #stOutLog .error { color: #c00000; } #stOutLog .warning { color: #a06000; } #stOutLog .info { color: #0000c0; }
+#studio.dark #stTbList div, #studio.dark #stInsert .lst div { height: 18px; line-height: 18px; white-space: nowrap; padding: 0 4px; cursor: default; }
+#studio.dark #stTbList .ic, #studio.dark #stInsert .ic { display: inline-block; width: 16px; height: 16px; margin-right: 3px; vertical-align: middle; background: url(explorer.png) no-repeat; }
+#studio.dark #stTbList div:hover, #studio.dark #stInsert .lst div:hover { background: rgba(255,255,255,.22); }
+#studio.dark .stDlg { background: rgba(0,0,0,.85); border: 1px solid rgba(255,255,255,.4); }
+#studio.dark .stDlg > .cap { background: rgba(255,255,255,.15); }
+#studio.dark #stInsert .lst { background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.25); }
+#studio.dark #stInsert .lst div.sel { background: rgba(80,140,255,.55); }
+#studio.dark #stInsert .bt { display: flex; justify-content: flex-end; gap: 6px; padding: 0 6px 6px; }
+#studio.dark #stInsert button { color: #fff; background: rgba(255,255,255,.15); border: 0; font: 12px monospace; min-width: 70px; padding: 2px 8px; }
+#studio.dark #stStatus { position: absolute; left: 0; right: 0; bottom: 0; height: 20px; line-height: 19px; display: flex; background: rgba(0,0,0,.6); border-top: 1px solid rgba(255,255,255,.25); }
+#studio.dark #stStatus span { padding: 0 8px; }
+#studio.dark #stMsg { flex: 1; }
+#studio.dark #stFps { border-left: 1px solid rgba(255,255,255,.25); width: 64px; text-align: right; }
+#studio.dark { font: 12px monospace; color: #fff; }
+#studio.dark #stOutLog .error { color: #ff6b6b; } #studio.dark #stOutLog .warning { color: #ffb347; } #studio.dark #stOutLog .info { color: #8ec5ff; }
+#studio.dark #stBcPop i { border-color: rgba(255,255,255,.4); }
+#studio.dark #stTheme:hover { background: rgba(255,255,255,.2); }
+
+/* ---- Dark = glass: one translucent blurred layer per panel (page #menu look), inner layers transparent so the
+   3D view shows through; the canvas stays full-window under the panes (studio.js layout). ---- */
+#studio.dark #stTop, #studio.dark .stDock, #studio.dark #stStatus, #studio.dark .stPopup, #studio.dark #stBcPop, #studio.dark .stDlg {
+  background: rgba(20,24,34,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border-color: rgba(255,255,255,.18); }
+#studio.dark .stDock { margin: 4px; border: 1px solid rgba(255,255,255,.18); }
+#studio.dark #stMenu > span.open { background: rgba(255,255,255,.15); border-color: transparent; }
+#studio.dark .stPane, #studio.dark .stPane .body, #studio.dark #stInsert .lst, #studio.dark #stPropGrid td.k { background: transparent; }
+#studio.dark .stPane .body, #studio.dark #stInsert .lst { border-color: rgba(255,255,255,.12); }
+#studio.dark .stPane .cap, #studio.dark #stPropGrid tr.cat td { background: rgba(255,255,255,.15); font-weight: bold; }
+#studio.dark #stPropGrid td { border-bottom-color: rgba(255,255,255,.08); }
+#studio.dark #stPropGrid td.k { border-right-color: rgba(255,255,255,.08); }
+#studio.dark #stPropGrid td.v input[type=text] { color: #fff; background: rgba(255,255,255,.15); border: 0; font: 12px monospace; }
+#studio.dark #stPropGrid td.v select { color: #fff; background: rgba(255,255,255,.15); }
+#studio.dark #stExTree .node.sel, #studio.dark #stInsert .lst div.sel { background: rgba(255,255,255,.3); }
+#studio.dark .stPopup .it:hover, #studio.dark .stBtn:hover { background: rgba(255,255,255,.18); border-color: transparent; }
+#studio.dark, #studio.dark * { font-family: monospace; }
+
+/* Script view (Scintilla stand-in): SciTE Lua lexer colours in Classic, dark equivalents in Dark. */
+#stScript { position: absolute; display: none; flex-direction: column; z-index: 4; background: #fff; border: 1px solid #808080; }
+#stScript .tab { display: flex; justify-content: space-between; padding: 2px 6px; background: #d4d0c8; border-bottom: 1px solid #808080; font-weight: bold; }
+#stScript .tab b { cursor: default; padding: 0 4px; } #stScript .tab b:hover { background: rgba(0,0,0,.12); }
+#stScript .ed { flex: 1; display: flex; min-height: 0; overflow: hidden; font: 13px/16px "Courier New", Consolas, monospace; }
+#stScript .gut { width: 40px; flex: none; text-align: right; padding: 2px 6px 0 0; background: #e8e8e8; color: #808080; overflow: visible; user-select: none; }
+#stScript .wrap { position: relative; flex: 1; overflow: hidden; }
+#stScript .hl, #stScript textarea { position: absolute; inset: 0; margin: 0; padding: 2px 4px; font: inherit; tab-size: 4; white-space: pre; border: 0; }
+#stScript .hl { pointer-events: none; color: #000; overflow: visible; }
+#stScript textarea { color: transparent; background: transparent; caret-color: #000; resize: none; outline: none; overflow: auto; }
+#stScript textarea::selection { background: rgba(0,90,255,.3); }
+#stScript .c { color: #007f00; } #stScript .s { color: #7f007f; } #stScript .n { color: #007f7f; } #stScript .k { color: #00007f; font-weight: bold; }
+#studio.dark #stScript { background: rgba(20,24,34,.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border-color: rgba(255,255,255,.18); }
+#studio.dark #stScript .tab { background: rgba(255,255,255,.15); border-color: rgba(255,255,255,.18); }
+#studio.dark #stScript .gut { background: rgba(0,0,0,.25); color: rgba(255,255,255,.4); }
+#studio.dark #stScript .hl { color: #e8e8e8; } #studio.dark #stScript textarea { caret-color: #fff; }
+#studio.dark #stScript .c { color: #6fbf6f; } #studio.dark #stScript .s { color: #e0a0e0; } #studio.dark #stScript .n { color: #6fd0d0; } #studio.dark #stScript .k { color: #8ab4ff; }
+/* Dark scrollbars */
+#studio.dark { color-scheme: dark; }
+#studio.dark * { scrollbar-color: rgba(255,255,255,.3) rgba(0,0,0,.2); }
+#studio.dark ::-webkit-scrollbar { width: 10px; height: 10px; background: rgba(0,0,0,.2); }
+#studio.dark ::-webkit-scrollbar-thumb { background: rgba(255,255,255,.28); border-radius: 5px; }
+#studio.dark ::-webkit-scrollbar-corner { background: transparent; }
+#studio #stCtx, #studio.dark #stCtx { position: fixed; top: 0; left: 0; z-index: 90; }
+/* Team Create (top bar button + session panel, status-bar editor list) */
+#stTCDlg { width: 380px; max-width: calc(100vw - 16px); }
+#stTCPop { padding: 10px 12px 12px; line-height: 1.35; }
+#stTCPop .row { display: flex; gap: 8px; align-items: center; margin: 4px 0; }
+#stTCPop .tcLead { margin: 0 0 10px; }
+#stTCPop .tcHead { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+#stTCPop .tcHead b { font-size: 1.1em; text-transform: capitalize; }
+#stTCPop .tcHost { opacity: .7; }
+#stTCPop .tcDot { width: 9px; height: 9px; border-radius: 50%; background: #3c3; box-shadow: 0 0 6px #3c3; flex: none; }
+#stTCPop .tcDot.off { background: #c33; box-shadow: none; }
+#stTCPop .tcLbl { font-size: .85em; opacity: .7; margin: 8px 0 3px; text-transform: uppercase; letter-spacing: .04em; }
+#stTCPop .tcField { display: flex; gap: 6px; }
+#stTCPop .tcField input { flex: 1; min-width: 0; font: inherit; padding: 3px 6px; }
+#stTCPop button { font: inherit; cursor: pointer; padding: 3px 12px; }
+#stTCPop .tcCheck { display: flex; gap: 8px; align-items: flex-start; margin: 12px 0 0; cursor: pointer; }
+#stTCPop .tcCheck input { margin-top: 3px; flex: none; }
+#stTCPop .tcAct { display: flex; justify-content: flex-end; margin-top: 12px; }
+#stTCPop .tcMain { background: #2f6fd0 !important; color: #fff !important; border-color: #2f6fd0 !important; }
+#stTCPop .tcDanger { background: #b33 !important; color: #fff !important; border-color: #b33 !important; }
+.tcSpin { width: 14px; height: 14px; border: 2px solid #8884; border-top-color: #888; border-radius: 50%; animation: tcspin .8s linear infinite; flex: none; }
+@keyframes tcspin { to { transform: rotate(360deg); } }
+#stEditors { border-left: 1px solid #aca899; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#stEditors:empty { display: none; }
+#studio.dark #stTCPop input, #studio.dark #stTCPop button { color: #fff; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25); }
+#studio.dark #stEditors { border-left-color: rgba(255,255,255,.25); }
+/* Toolbar bitmaps (Roblox.exe RT_BITMAP strips) are dark-on-transparent line art made for a light toolbar: on the glass bar the
+   strip is drawn inverted with the hue turned back (black lines -> light, the green Run / red arrows keep their colour). */
+#studio.dark #stTools { border-top-color: rgba(255,255,255,.18); }
+#studio.dark .stBtn i { filter: invert(1) hue-rotate(180deg) brightness(1.15); }
+#studio.dark .stBtn.on, #studio.dark .stBtn:active { background: rgba(120,170,255,.35); border-color: rgba(160,200,255,.6); }
+/* Docking (studio.js layout/dockWire): stacked panes per side (bottom side stacks left to right), floating panes, edge grips,
+   drop-target highlight. */
+#stBottom, #studio.dark #stBottom { flex-direction: row; }
+#stBottom .stPane { min-width: 0; border-right: 1px solid #aca899; }
+.stPane > .cap { cursor: move; }
+.stPane.float, #studio.dark .stPane.float { position: fixed; z-index: 20; flex: none; resize: both; overflow: hidden; min-width: 180px; min-height: 120px; border: 1px solid #0a246a; box-shadow: 4px 4px 8px rgba(0,0,0,.4); }
+#studio.dark .stPane.float { background: rgba(20,24,34,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border-color: rgba(255,255,255,.25); }
+.stGrip { position: absolute; z-index: 2; }
+#stLeft > .stGrip { right: -3px; top: 0; bottom: 0; width: 6px; cursor: ew-resize; }
+#stRight > .stGrip { left: -3px; top: 0; bottom: 0; width: 6px; cursor: ew-resize; }
+#stBottom > .stGrip { top: -3px; left: 0; right: 0; height: 6px; cursor: ns-resize; }
+#stDockHint { display: none; position: fixed; z-index: 50; pointer-events: none !important; background: rgba(49,106,197,.25); border: 2px solid #316ac5; }
+/* Team Create chat pane and session popups */
+#stChatLog div { padding: 1px 4px; white-space: pre-wrap; word-break: break-word; user-select: text; }
+#stChatIn { margin: 0 2px 2px; font: inherit; padding: 2px 4px; border: 1px solid #7f9db9; }
+#studio.dark #stChatIn { color: #fff; background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.25); }
+.stNote { width: 280px; z-index: 45; }
+.stNote .bd { padding: 6px 8px; white-space: normal; }
+/* z-index scale inside #studio (one stacking context): dock grips 2 < script view 4 < floating panes 20 < dialogs 40 <
+   popups/notifications 45 < dock hint 50 < BrickColor picker 70 < menu bar + its dropdowns 80 < Explorer context menu 90. */
+#stTop { z-index: 80; }
+#studio.dark .stPopup { background: rgba(20,24,34,.92); }   /* dropdowns stay readable over floating panes */
+

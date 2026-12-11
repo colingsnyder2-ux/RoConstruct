@@ -1,5 +1,7 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS
 #include "CRobloxView.h"
+#include <GLG3D/RenderDevice.h>
+#include <G3D/Stopwatch.h>
 #include "v8datamodel/DataModel.h"
 
 extern "C" int __fastcall fn_0057a6c0(void* self, int unusedEdx, int a1);
@@ -23,20 +25,21 @@ struct RunRenderer_b0 {
     virtual G3D::Stopwatch* getStopwatch();
 };
 
-void CRobloxWnd::run(bool render2d)
+// header declares this member as render(int) (0045bc80)
+void CRobloxWnd::render(int render2d)
 {
     renderDevice->pushState();
     try {
         boost::shared_ptr<RBX::DataModel> dm = dataModelPtr;
         RBX::DataModel::Lock lock(dm);
-        RunRenderer_b0* r = static_cast<RunRenderer_b0*>(slot_b0);
-        r->v1(renderDevice);
+        RunRenderer_b0* r = reinterpret_cast<RunRenderer_b0*>(slot_b0.get()) /* INFERRED: header types slot_b0 as ViewBase */;
+        r->v1(renderDevice.get());
         G3D::Stopwatch* sw = r->getStopwatch();
         sw->tick();
-        fn_0057a6c0(dataModelPtr.get(), 0, (int)slot_b4);
+        fn_0057a6c0(dataModelPtr.get(), 0, (int)slot_b4.get());
         if (render2d) {
             renderDevice->push2D();
-            dataModelPtr->renderPass2d((RBX::Adorn*)slot_b4, static_cast<RBX::IMetric*>(this));
+            dataModelPtr->renderPass2d(slot_b4.get(), static_cast<RBX::IMetric*>(this));
             renderDevice->popState();
         }
         sw->tock();
@@ -46,6 +49,6 @@ void CRobloxWnd::run(bool render2d)
         fn_00416e10(so.get(), 0, 3, e);
     }
     if (slot_78)
-        fn_005555e0(slot_78, 0, static_cast<RBX::IRunView*>(this));
+        fn_005555e0(slot_78.get(), 0, static_cast<RBX::IRunView*>(this));
     renderDevice->popState();
 }

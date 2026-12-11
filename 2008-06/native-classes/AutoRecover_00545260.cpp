@@ -7,8 +7,8 @@
 // construct (the return path and any catch cleanup) is guessed.
 
 extern "C" int fn_0054c630(int a1);
-extern "C" char *fn_0054c640(char* self);
-extern "C" char *fn_00541da0(char* self);
+extern "C" int __fastcall fn_0054c640(void* self, int unusedEdx, int a1); // INFERRED: ecx+edx+one stack arg per the call sites
+extern "C" int __fastcall fn_00541da0(void* self, int unusedEdx, int a1); // INFERRED: ecx+edx+one stack arg per the call sites
 
 // allocator<_Node>::allocate(count), this = node allocator at this+0xC
 extern "C" int __fastcall fn_00545b50(void* alloc, int unusedEdx, int count);

@@ -1,23 +1,10 @@
-// from server: 62% by atomic.potato
-struct P8Humanoid_GetSetImpl {
-    char pad[0x18];
-    int (__stdcall *field18)(int, int);
-    int field1c;
-    int field20;
-    int GetSetImpl(int a, int b);
-};
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+struct PadA { char p[0x1c]; };
+struct Base { char q[0x11c]; };
+struct V { int v; };
+struct Der : PadA, Base, virtual V { void m(int); };
+struct S { char pad[0x18]; void (Der::*pm)(int); void f(Base* p, int* v); };
+void S::f(Base* p, int* v) { Der* d = static_cast<Der*>(p); (d->*pm)(*v); }
 
-int P8Humanoid_GetSetImpl::GetSetImpl(int a, int b)
-{
-    char *p = (char *)a;
-    if (p != 0)
-        p -= 0x1c;
-    else
-        p = 0;
-
-    int idx = *(int *)b;
-    int off = *(int *)(this->field20 + (int)p + 0x138);
-    int base = off + this->field1c;
-    int arg = *(int *)(base + (int)p + 0x138);
-    return this->field18(arg, idx);
-}

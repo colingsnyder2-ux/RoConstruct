@@ -284,6 +284,7 @@ namespace RBX
 		bool hasEdge();
 		Edge* getFirstEdge() const;
 		Edge* getNextEdge(Edge* e) const;
+		Joint* getJoint(int i) const;   // 005e7ae0 (INFERRED name, see Primitive2008.h)
 		Joint* getFirstJoint() const;
 		Joint* getNextJoint(Joint* prev) const;
 		Contact* getFirstContact();

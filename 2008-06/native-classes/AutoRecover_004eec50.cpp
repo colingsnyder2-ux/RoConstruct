@@ -21,8 +21,9 @@ extern "C" {
     void* fn_006a0920(unsigned int size);
 }
 
-// INFERRED: SphereMesh and NormalId live in namespace RBX
+// INFERRED: SphereMesh lives in RBX::ViewNew (header), NormalId in RBX
 using namespace RBX;
+using namespace RBX::ViewNew;
 
 namespace {
 struct MutexLock {

@@ -1,39 +1,13 @@
-// from server: 65% by colin
-// roc-lang: cpp
+// from server: 90% by Xemicl
 // roc-cl: 50727
-// roc-flags: /O2 /GS- /EHsc /MD
-// roc-lib: boost-1.34.1 libs/regex/src/instances.cpp
+// roc-flags: /O2 /GS- /EHsc /MD /arch:SSE /fp:fast
+struct D { int x; ~D(); };
+struct T : D {
+    int a4, a8, ac; D d1; int a14, a18, a1c; D d2; int a24, a28, a2c; float f30, f34, f38;
+    T(int p); void init(int);
+};
+T::T(int p) : a4(0), a8(0), ac(0), a14(0), a18(0), a1c(0), a24(0), a28(0), a2c(0), f30(0), f34(0), f38(0)
+{
+    init(p);
+}
 
-// Candidate translation unit (score above; library headers required).
-/*
- *
- * Copyright (c) 1998-2002
- * John Maddock
- *
- * Use, modification and distribution are subject to the 
- * Boost Software License, Version 1.0. (See accompanying file 
- * LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
- *
- */
-
- /*
-  *   LOCATION:    see http://www.boost.org for most recent version.
-  *   FILE:        instances.cpp
-  *   VERSION:     see <boost/version.hpp>
-  *   DESCRIPTION: regex narrow character template instances.
-  */
-
-#define BOOST_REGEX_SOURCE
-
-#include <boost/regex/config.hpp>
-
-#if !defined(BOOST_REGEX_NO_EXTERNAL_TEMPLATES)
-#define BOOST_REGEX_NARROW_INSTANTIATE
-
-#ifdef __BORLANDC__
-#pragma hrdstop
-#endif
-
-#include <boost/regex.hpp>
-
-#endif

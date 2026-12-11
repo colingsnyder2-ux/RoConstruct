@@ -4,6 +4,8 @@
 #include <string.h>
 
 struct Vector3 { float x, y, z; };
+struct Vec3 { float x, y, z; };
+struct BrickColorArg { int number; }; // INFERRED: BrickColor by value, one int
 
 struct BrickMesh;
 

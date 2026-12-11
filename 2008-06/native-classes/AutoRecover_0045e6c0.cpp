@@ -13,9 +13,9 @@ extern void* g_contentProvider_00974d74;
 namespace {
 // INFERRED: scope guard that restores the re-entrancy flag at 0x89 (saved at [esp+0xc], restored on exit)
 struct FlagGuard {
-    bool* p;
-    bool saved;
-    explicit FlagGuard(bool* f) : p(f), saved(*f) { *f = true; }
+    unsigned char* p;
+    unsigned char saved;
+    explicit FlagGuard(unsigned char* f) : p(f), saved(*f) { *f = true; }
     ~FlagGuard() { *p = saved; }
 };
 }
@@ -24,16 +24,16 @@ struct FlagGuard {
 // under the fn_ convention (public members only) until the header gains `void draw(void*);`.
 extern "C" void __fastcall fn_0045e6c0(CRobloxWnd* self, int unusedEdx, void* arg)
 {
-    if (self->flags_88_8b[1])
+    if (self->f89)
         return;
-    FlagGuard guard(&self->flags_88_8b[1]);
+    FlagGuard guard(&self->f89);
 
     if (!self->dataModelPtr.get()) {
         glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
         glClear(0x4100);
-    } else if (!self->slot_b0) {
+    } else if (!self->slot_b0.get()) {
         if (self->slot_78)
-            fn_005555e0(self->slot_78, 0, static_cast<RBX::IRunView*>(self));
+            fn_005555e0(self->slot_78.get(), 0, static_cast<RBX::IRunView*>(self));
     } else {
         g_contentProvider_00974d74 = fn_0041eea0(self->dataModelPtr.get(), 0);
         if (self->mode_5c == 2)

@@ -1,270 +1,235 @@
-#include <afxwin.h>
-#include <boost/scoped_ptr.hpp>
-#include <stdexcept>
-#include "CRobloxDoc.h"
-#include "CInsertObjectDialog.h"
-#include "CWorkspace.h"
-#include "v8datamodel/DataModel.h"
+// ??1StandardVerbs@RBX@@QAE@XZ (StandardVerbs::~StandardVerbs) converted from the exact server analog src/2008-06/00450450.cpp; byte-exact vs 2008.
 #include "StandardVerbs.h"
-#include "Network/Players.h"
-#include "v8datamodel/Decal.h"
-#include "v8datamodel/custommesh.h"
+
+RBX::StandardVerbs::~StandardVerbs()
+{
+}
+
+// 2008-06 native camera verb bodies and the VerbContainer-taking EditSelectionVerb / DeleteBase constructors of the
+// StandardVerbs / command verbs translation unit (0057d250..005831ff) inside the application range 00580000..00584000,
+// inactive. Verified by tests/record_native_app_unit580.py. Every header is a committed native header, read-only here
+// (StandardVerbs.h, NativeCameraCommands.h, v8datamodel/Workspace.h, Selection.h, util/Sound.h).
+//
+// The bodies are the ones the committed native-classes/DocumentInitialize.cpp carries next to CRobloxDoc code
+// (maintainer exclusion: that file is not compiled here); this unit holds only the verb rows:
+//   * EditSelectionVerb(VerbContainer*, std::string, DataModel*) 00580b50, DeleteBase(VerbContainer*, DataModel*,
+//     std::string) 00581010;
+//   * CameraVerb::doIt 005819a0 (SoundService STEP_SOUND, setDirty), CameraPanLeft / PanRight / TiltUp / TiltDown /
+//     ZoomIn / ZoomOut / ModelView doIt 005819d0..00581bc0 (vtable slot 4 of each camera verb vtable);
+//   * CameraCenterCommand::isEnabled 00582300 (slot 2).
+#include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/Selection.h"
 #include "util/Sound.h"
 
-using namespace RBX;
-extern HRESULT __stdcall createNativeWorkspace(CWorkspace**) throw();
-class ReportAbuseVerb : public Verb {
-    CRobloxDoc* doc;
-public:
-    __forceinline ReportAbuseVerb(CRobloxDoc* doc,VerbContainer* container)
-        : Verb(container,"ReportAbuse"),doc(doc) {}
-    virtual bool isEnabled() const;
-    virtual void doIt(IDataState*);
-};
-void ReportAbuseVerb::doIt(IDataState*) {
-    ::PostMessage(AfxGetApp()->m_pMainWnd->m_hWnd, WM_COMMAND, 0x8100, 0);
-}
-bool ReportAbuseVerb::isEnabled() const {
-    DataModel::Lock lock(doc->getDataModel());
-    return doc->getDataModel()->create<Network::Players>()->canReportAbuse();
-}
-#include "NativeExitCommand.h"
-
-namespace RBX {
-inline const Name& Verb::getName() const { return name; }
-inline VerbContainer* Verb::getContainer() const { return container; }
-inline const G3D::Rect2D& RootInstance::getViewPort() { return viewPort; }
-void recordCameraHistory(const char*, const Instance*);
+namespace RBX
+{
+	inline const G3D::Rect2D& RootInstance::getViewPort() { return viewPort; }
 }
 #include "NativeCameraCommands.h"
 
+namespace RBX
+{
+	void CameraVerb::doIt(IDataState* state)
+	{
+		ServiceProvider::create<Soundscape::SoundService>(static_cast<Instance*>(workspace))->playSound(STEP_SOUND);
+		state->setDirty(true);
+	}
+
+	void CameraPanLeftCommand::doIt(IDataState* state)
+	{
+		workspace->getCamera()->panUnits(-1);
+		CameraVerb::doIt(state);
+	}
+
+	void CameraPanRightCommand::doIt(IDataState* state)
+	{
+		workspace->getCamera()->panUnits(1);
+		CameraVerb::doIt(state);
+	}
+
+	void CameraTiltUpCommand::doIt(IDataState* state)
+	{
+		Camera* camera = workspace->getCamera();
+		if (camera->tiltUnits(-1))
+			CameraVerb::doIt(state);
+	}
+
+	void CameraTiltDownCommand::doIt(IDataState* state)
+	{
+		Camera* camera = workspace->getCamera();
+		if (camera->tiltUnits(1))
+			CameraVerb::doIt(state);
+	}
+
+	void CameraZoomInCommand::doIt(IDataState* state)
+	{
+		Camera* camera = workspace->getCamera();
+		if (camera->zoom(1.0f))
+			CameraVerb::doIt(state);
+	}
+
+	void CameraZoomOutCommand::doIt(IDataState* state)
+	{
+		Camera* camera = workspace->getCamera();
+		if (camera->zoom(-1.0f))
+			CameraVerb::doIt(state);
+	}
+
+	void CameraModelViewCommand::doIt(IDataState* state)
+	{
+		workspace->setImageServerView(workspace->getViewPort());
+		CameraVerb::doIt(state);
+	}
+
+	bool CameraCenterCommand::isEnabled() const
+	{
+		bool hasSelection = ServiceClient<FilteredSelection<PVInstance> >(workspace)->size() >= 1;
+		if (hasSelection)
+		{
+			Camera* camera = workspace->getCamera();
+			if (camera && camera->getCameraType() == Camera::FIXED_CAMERA)
+				return true;
+		}
+		return false;
+	}
+
+	template<> boost::shared_ptr<Workspace> shared_from<Workspace>(Workspace*);
+
+	EditSelectionVerb::EditSelectionVerb(VerbContainer* container, std::string name, DataModel* dm)
+		: Verb(container, name), workspace(shared_from(dm ? dm->create<Workspace>() : NULL)), selection(dm), dataModel(dm)
+	{
+	}
+
+	DeleteBase::DeleteBase(VerbContainer* container, DataModel* dm, std::string name)
+		: EditSelectionVerb(container, name, dm), rewardHopper(false)
+	{
+	}
+}
+
+// Native StatsCommand methods: 0057d9f0, 0057db00, 0057db90.
+#include "gui/Gui.h"
+
 namespace RBX {
-CameraVerb::CameraVerb(std::string name, Workspace* ws)
-    : Verb(ws, name), workspace(ws), selection(ws) {}
-void CameraVerb::doIt(IDataState* state) {
-    ServiceProvider::create<Soundscape::SoundService>(static_cast<Instance*>(workspace))->playSound(STEP_SOUND);
+void StatsCommand::doIt(IDataState*) {
+    GuiRoot* root = dataModel->getGuiRoot();
+    TopMenuBar* first = dynamic_cast<TopMenuBar*>(root->findFirstChildByName("StatsHud1"));
+    if (first) first->setVisible(!first->isVisible());
+    TopMenuBar* second = dynamic_cast<TopMenuBar*>(root->findFirstChildByName("StatsHud2"));
+    if (second) second->setVisible(!second->isVisible());
+}
+
+bool StatsCommand::isEnabled() const {
+    GuiRoot* root = dataModel->getGuiRoot();
+    return dynamic_cast<TopMenuBar*>(root->findFirstChildByName("StatsHud1")) != 0;
+}
+
+bool StatsCommand::isChecked() const {
+    GuiRoot* root = dataModel->getGuiRoot();
+    const TopMenuBar* menu = dynamic_cast<TopMenuBar*>(root->findFirstChildByName("StatsHud1"));
+    return menu && menu->isVisible();
+}
+}
+
+// 2008-06 native RunStateVerb / EditSelectionVerb destructors (0057dfd0, 0057e050), split out of Verb.cpp.
+// They sit beside RunStateVerb's constructor (0057e330) and the stats verbs (0057d9f0..0057db90, Commands.cpp), far
+// from Verb::~Verb (005832c0, v8tree/Verb.cpp). Each calls ~Verb out of line; in a unit that also defines ~Verb MSVC
+// inlines it in every definition order, so they were compiled in a separate original file.
+#include "v8tree/Verb.h"
+
+RBX::RunStateVerb::~RunStateVerb() {}
+RBX::EditSelectionVerb::~EditSelectionVerb() {}
+
+#include "util/Math.h"
+
+namespace RBX {
+RotateAxisCommand::RotateAxisCommand(std::string name, DataModel* model) : EditSelectionVerb(name, model) {}
+ControllerCommand::ControllerCommand(std::string name, DataModel* model) : EditSelectionVerb(name, model) {}
+RotateSelectionVerb::RotateSelectionVerb(DataModel* model) : RotateAxisCommand("SelectionRotate", model) {}
+TiltSelectionVerb::TiltSelectionVerb(DataModel* model) : RotateAxisCommand("SelectionTilt", model) {}
+PrimaryControllerCommand::PrimaryControllerCommand(DataModel* model) : ControllerCommand("Controller1", model) {}
+SecondaryControllerCommand::SecondaryControllerCommand(DataModel* model) : ControllerCommand("Controller2", model) {}
+G3D::Matrix3 RotateSelectionVerb::getRotationAxis() { return Math::matrixRotateY(); }
+}
+
+namespace RBX {
+
+FirstPersonCommand::FirstPersonCommand(DataModel* model) : Verb(model, "FirstPersonIndicator"), dataModel(model) {}
+StatsCommand::StatsCommand(DataModel* model) : Verb(model, "Stats"), dataModel(model) {}
+EngineStatsCommand::EngineStatsCommand(DataModel* model) : Verb(model, "EngineStats"), dataModel(model) {}
+JoinCommand::JoinCommand(DataModel* model) : Verb(model, "JoinCommand"), dataModel(model) {}
+ClearStarterpack::ClearStarterpack(DataModel* model) : Verb(model, "ClearStarterpack"), dataModel(model) {}
+ClearBackpack::ClearBackpack(DataModel* model) : Verb(model, "ClearBackpack"), dataModel(model) {}
+ForceAssertionCommand::ForceAssertionCommand(DataModel* model) : Verb(model, "ForceAssertion") {}
+DeleteBase::DeleteBase(DataModel* model, std::string name, bool reward) : EditSelectionVerb(name, model), rewardHopper(reward) {}
+inline MoveUpSelectionVerb::MoveUpSelectionVerb(DataModel* dm, const std::string& name, float height)
+    : EditSelectionVerb(name, dm), moveUpHeight(height) {}
+MoveUpPlateVerb::MoveUpPlateVerb(DataModel* dm)
+    : MoveUpSelectionVerb(dm, "SelectionUpPlate", 0.4f)
+{
+}
+MoveUpBrickVerb::MoveUpBrickVerb(DataModel* dm) : MoveUpSelectionVerb(dm, "SelectionUpBrick", 1.2f) {}
+
+}
+
+#include "v8datamodel/PVInstance.h"
+
+namespace RBX {
+static __declspec(noinline) bool controllable(PVInstance* item)
+{
+    return item->isControllable();
+}
+
+bool ControllerCommand::isEnabled() const
+{
+    if (!(selection->size() > 0)) return false;
+    FilteredSelection<PVInstance>* items = ServiceProvider::create<FilteredSelection<PVInstance> >(
+        static_cast<const ServiceProvider*>(dataModel));
+    return items->findFirst(controllable) != NULL;
+}
+}
+
+#include "util/RunStateOwner.h"
+#include "v8datamodel/ModelInstance.h"
+#include "Network/Players.h"
+#include "v8xml/SerializerV2.h"
+#include <stdexcept>
+#include <boost/bind.hpp>
+
+void __cdecl collectSelection(XmlElement*, boost::shared_ptr<RBX::Instance>);
+
+namespace RBX {
+
+inline const Name& Verb::getName() const { return name; }
+void recordCameraHistory(const char*, const Instance*);
+
+namespace Network {
+class Client { public: static bool clientIsPresent(const Instance*, bool); };
+class Server { public: static bool serverIsPresent(const Instance*, bool); };
+}
+
+static __declspec(noinline) void checkRunPermissions(Instance* instance) {
+    if (Network::Client::clientIsPresent(instance, true) && !Network::Server::serverIsPresent(instance, true)) {
+        std::string message("Insufficinet permissions");
+        throw std::runtime_error(message);
+    }
+}
+
+void DuplicateSelectionVerb::doIt(IDataState* state) {
+    checkRunPermissions(dataModel);
+    std::auto_ptr<XmlElement> root(SerializerV2::newRootElement());
+    ServiceProvider::create<Selection>(static_cast<const ServiceProvider*>(dataModel));
+    std::for_each(selection->selection->begin(), selection->selection->end(), boost::bind(collectSelection, root.get(), _1));
+    SerializerV2::isolateHandles(root.get());
+    std::vector<boost::shared_ptr<Instance> > instances;
+    workspace->insertItems(root.get(), instances, INSERT_TO_3D_VIEW, ALLOW_PROMPTS);
+    selection->setSelection(instances.begin(), instances.end());
+    ServiceProvider::create<Soundscape::SoundService>(static_cast<const ServiceProvider*>(dataModel))->playSound(PING_SOUND);
+    recordCameraHistory(getName().c_str(), dataModel);
     state->setDirty(true);
 }
-void CameraPanLeftCommand::doIt(IDataState* state) {
-    workspace->getCamera()->panUnits(-1);
-    CameraVerb::doIt(state);
-}
-void CameraPanRightCommand::doIt(IDataState* state) {
-    workspace->getCamera()->panUnits(1);
-    CameraVerb::doIt(state);
-}
-void CameraTiltUpCommand::doIt(IDataState* state) {
-    Camera* camera = workspace->getCamera();
-    if (camera->tiltUnits(-1)) CameraVerb::doIt(state);
-}
-void CameraTiltDownCommand::doIt(IDataState* state) {
-    Camera* camera = workspace->getCamera();
-    if (camera->tiltUnits(1)) CameraVerb::doIt(state);
-}
-void CameraZoomInCommand::doIt(IDataState* state) {
-    Camera* camera = workspace->getCamera();
-    if (camera->zoom(1.0f)) CameraVerb::doIt(state);
-}
-void CameraZoomOutCommand::doIt(IDataState* state) {
-    Camera* camera = workspace->getCamera();
-    if (camera->zoom(-1.0f)) CameraVerb::doIt(state);
-}
-void CameraModelViewCommand::doIt(IDataState* state) {
-    workspace->setImageServerView(workspace->getViewPort());
-    CameraVerb::doIt(state);
-}
-bool FixedCameraCommand::isChecked() const {
-    Camera* camera = workspace->getCamera();
-    return camera->getCameraType() == Camera::FIXED_CAMERA;
-}
-void FixedCameraCommand::doIt(IDataState* state) {
-    workspace->getCamera()->setCameraType(Camera::FIXED_CAMERA);
-    recordCameraHistory(getName().c_str(), workspace);
-    state->setDirty(true);
-}
-bool CameraPanLeftCommand::isEnabled() const { return true; }
-bool CameraPanRightCommand::isEnabled() const { return true; }
-bool CameraZoomExtentsCommand::isEnabled() const { return true; }
-bool CameraCenterCommand::isEnabled() const {
-    bool hasSelection = ServiceClient<FilteredSelection<PVInstance> >(workspace)->size() >= 1;
-    if (hasSelection) {
-        Camera* camera = workspace->getCamera();
-        if (camera && camera->getCameraType() == Camera::FIXED_CAMERA) return true;
-    }
-    return false;
-}
-bool CameraTiltUpCommand::isEnabled() const {
-    Camera* camera = workspace->getCamera();
-    return camera->canTilt(-1);
-}
-bool CameraTiltDownCommand::isEnabled() const {
-    Camera* camera = workspace->getCamera();
-    return camera->canTilt(1);
-}
-bool CameraZoomInCommand::isEnabled() const {
-    Camera* camera = workspace->getCamera();
-    return camera->canZoom(1);
-}
-bool CameraZoomOutCommand::isEnabled() const {
-    Camera* camera = workspace->getCamera();
-    return camera->canZoom(-1);
-}
-}
-#include "ClipboardVerbs.h"
 
-namespace RBX { template<> boost::shared_ptr<Workspace> shared_from<Workspace>(Workspace*);
-EditSelectionVerb::EditSelectionVerb(VerbContainer* container,std::string name,DataModel* dm)
-    : Verb(container,name), workspace(shared_from(dm ? dm->create<Workspace>() : NULL)), selection(dm), dataModel(dm) {}
-DeleteBase::DeleteBase(VerbContainer* container,DataModel* dm,std::string name) : EditSelectionVerb(container,name,dm), rewardHopper(false) {}
-DeleteSelectionVerb::DeleteSelectionVerb(VerbContainer* container,DataModel* dm,std::string name) : DeleteBase(container,dm,name) {} }
-CutVerb::CutVerb(DataModel* dm) : DeleteSelectionVerb(dm,dm,"Cut") {}
-void CutVerb::doIt(IDataState* state) { getContainer()->getVerb("Copy")->doIt(state); DeleteBase::doIt(state); }
-CopyVerb::CopyVerb(DataModel* dm) : EditSelectionVerb("Copy", dm) {}
-bool PasteVerb::isEnabled() const {
-    if (::IsClipboardFormatAvailable(getClipboardFormat()) != 1) return false;
-    if (!pasteInto) return true;
-    Selection* selected = ServiceProvider::create<Selection>(static_cast<const ServiceProvider*>(dataModel));
-    return selected->size() == 1;
 }
-PasteVerb::PasteVerb(DataModel* dm, bool into) : Verb(dm, into ? "PasteInto" : "Paste"), dataModel(dm), pasteInto(into) {}
-#include "InsertDecal.h"
-
-class InsertTexture : public InsertDecal {
-public:
-    InsertTexture(DataModel* dm) : InsertDecal(dm,"InsertTexture") {}
-protected:
-    virtual boost::shared_ptr<Decal> createInstance();
-};
-#include "InsertObject.h"
-
-InsertObject::InsertObject(DataModel* dm) : RunStateVerb("Insert Object", dm) {}
-class InsertService : public RunStateVerb {
-public:
-    __declspec(noinline) InsertService(DataModel*);
-    virtual void doIt(IDataState*);
-};
-InsertService::InsertService(DataModel* dm) : RunStateVerb("Insert Service", dm) {}
-void InsertService::doIt(IDataState*) {
-    boost::shared_ptr<Instance> empty;
-    CInsertObjectDialog dialog(empty, NULL);
-    dialog.className = AfxGetApp()->GetProfileString("InsertService", "ClassName", NULL).GetBuffer();
-    if (dialog.DoModal() == IDOK) {
-        const char* (CString::*convert)() const = &CString::operator const char*;
-        AfxGetApp()->WriteProfileString("InsertService", "ClassName", (dialog.className.*convert)());
-        boost::shared_ptr<Instance> instance = dialog.selected;
-        if (!instance) {
-            CString error; error.Format(133, dialog.className);
-            std::string message((error.*convert)());
-            throw std::runtime_error(message);
-        }
-        if (!ServiceProvider::create(dataModel, instance->getClassName())) {
-            CString error; error.Format(137, dialog.className);
-            std::string message((error.*convert)());
-            throw std::runtime_error(message);
-        }
-    }
-}
-typedef char native_doc_DataModel_Lock_size[(sizeof(DataModel::Lock)==12)?1:-1];
-typedef char native_doc_CameraVerb_size[(sizeof(CameraVerb)==28)?1:-1];
-typedef char native_doc_ReportAbuseVerb_size[(sizeof(ReportAbuseVerb)==16)?1:-1];
-typedef char native_doc_ExitCommand_size[(sizeof(ExitCommand)==16)?1:-1];
-typedef char native_doc_CutVerb_size[(sizeof(CutVerb)==40)?1:-1];
-typedef char native_doc_CopyVerb_size[(sizeof(CopyVerb)==36)?1:-1];
-typedef char native_doc_PasteVerb_size[(sizeof(PasteVerb)==20)?1:-1];
-typedef char native_doc_InsertDecal_size[(sizeof(InsertDecal)==36)?1:-1];
-typedef char native_doc_InsertTexture_size[(sizeof(InsertTexture)==36)?1:-1];
-typedef char native_doc_InsertObject_size[(sizeof(InsertObject)==28)?1:-1];
-typedef char native_doc_InsertService_size[(sizeof(InsertService)==28)?1:-1];
-void CRobloxDoc::initializeCommands() {
-    HRESULT hr=createNativeWorkspace(&workspace);
-    if(hr==S_OK) {}
-    else throw std::runtime_error("Unable to create CWorkspace");
-    reinterpret_cast<IUnknown*>(workspace)->AddRef();
-    boost::shared_ptr<DataModel> dm=workspace->getDataModel();
-    DataModel::Lock lock(dm);
-    { const char* (CString::*convert)() const = &CString::operator const char*; std::string documentName((m_strTitle.*convert)()); dm->setName(documentName); }
-    reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs).reset(new StandardVerbs(dm.get()));
-    ownedVerbs.push_back(new ReportAbuseVerb(this,static_cast<VerbContainer*>(dm.get())));
-    ownedVerbs.push_back(new ExitCommand(this,static_cast<VerbContainer*>(dm.get())));
-    ownedVerbs.push_back(new FixedCameraCommand(workspace->getWorkspace()));
-    ownedVerbs.push_back(new CameraPanLeftCommand(workspace->getWorkspace()));
-    ownedVerbs.push_back(new CameraPanRightCommand(workspace->getWorkspace()));
-    ownedVerbs.push_back(new CameraTiltUpCommand(workspace->getWorkspace()));
-    ownedVerbs.push_back(new CameraTiltDownCommand(workspace->getWorkspace()));
-    ownedVerbs.push_back(new CameraZoomInCommand(workspace->getWorkspace()));
-    ownedVerbs.push_back(new CameraZoomOutCommand(workspace->getWorkspace()));
-    ownedVerbs.push_back(new CameraCenterCommand(workspace->getWorkspace()));
-    ownedVerbs.push_back(new CameraZoomExtentsCommand(workspace->getWorkspace()));
-    ownedVerbs.push_back(new CameraModelViewCommand(workspace->getWorkspace()));
-    bindExisting(0xe120,&reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->deleteSelection);
-    bindExisting(0xe12a,&reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->selectAll);
-    bindExisting(0x8005,&reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->duplicate);
-    bindExisting(0x8011,&reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->allCanSelect);
-    bindExisting(0x8010,&reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->canNotSelect);
-    bindExisting(0x80d8,&reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->join);
-    bindExisting(0x80d4,&reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->forceAssertion);
-    bindExisting(0x80d5,&reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->engineStats);
-    { const Name& name = Name::lookup("Group"); commandNames[0x8039] = &name; }
-    { const Name& name = Name::lookup("UnGroup"); commandNames[0x803a] = &name; }
-    { const Name& name = Name::lookup("WeldSelection"); commandNames[0x8061] = &name; }
-    { const Name& name = Name::lookup("SnapSelection"); commandNames[0x80a5] = &name; }
-    { const Name& name = Name::lookup("SelectionRotate"); commandNames[0x8043] = &name; }
-    { const Name& name = Name::lookup("SelectionTilt"); commandNames[0x8044] = &name; }
-    { const Name& name = Name::lookup("SelectionUpBrick"); commandNames[0x8057] = &name; }
-    { const Name& name = Name::lookup("SelectionUpPlate"); commandNames[0x8059] = &name; }
-    { const Name& name = Name::lookup("SelectionDown"); commandNames[0x8058] = &name; }
-    bindExisting(0x80aa,&reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->toolModelSetFront);
-    bindExisting(0x80ab,&reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->toolModelSetPrimaryPart);
-    bindOwned(0xe123,new CutVerb(dm.get()));
-    bindOwned(0xe122,new CopyVerb(dm.get()));
-    bindOwned(0xe125,new PasteVerb(dm.get(),false));
-    bindOwned(0x80f7,new PasteVerb(dm.get(),true));
-    bindOwned(0x8062,new InsertDecal(dm.get(),"InsertDecal"));
-    bindOwned(0x80ee,new InsertTexture(dm.get()));
-    bindOwned(0x807f,new InsertObject(dm.get()));
-    bindOwned(0x8107,new InsertService(dm.get()));
-    bindExisting(0x800d,&reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->clearStarterpack);
-    bindExisting(0x800e,&reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->clearBackpack);
-    { const Name& name = Name::lookup("FillTool"); commandNames[0x8040] = &name; }
-    { const Name& name = Name::lookup("DropperTool"); commandNames[0x8041] = &name; }
-    bindExisting(0x8063,&reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->toolArrow);
-    bindExisting(0x8065,&reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->toolResize);
-    bindExisting(0x8067,&reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->toolAxisMove);
-    bindExisting(0x8073,&reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->toolLock);
-    bindExisting(0x8074,&reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->toolAnchor);
-    bindExisting(0x8077,&reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->toolGlue);
-    bindExisting(0x8078,&reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->toolFlat);
-    bindExisting(0x8079,&reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->toolWeld);
-    bindExisting(0x80a7,&reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->toolStuds);
-    bindExisting(0x80a8,&reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->toolInlet);
-    bindExisting(0x807b,&reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->toolRightMotor);
-    bindExisting(0x807c,&reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->toolHinge);
-}
-
-InsertDecal::InsertDecal(DataModel* dm, const char* name)
-    : EditSelectionVerb(std::string(name), dm) {}
-boost::shared_ptr<Decal> InsertDecal::createInstance() {
-    return Creatable<Instance>::create<Decal>();
-}
-boost::shared_ptr<Decal> InsertTexture::createInstance() {
-    return Creatable<Instance>::create<Texture>();
-}
-Instance* InsertDecal::getTarget() const {
-    Selection* selected = ServiceProvider::create<Selection>(dataModel);
-    if (selected->size() == 1) {
-        Instance* item = selected->front().get();
-        if (dynamic_cast<PartInstance*>(item)) return item;
-        if (dynamic_cast<SpecialShape*>(item)) return item;
-    }
-    return NULL;
-}
-bool InsertDecal::isEnabled() const {
-    return EditSelectionVerb::isEnabled() && getTarget() != NULL;
-}
-
-template class boost::scoped_ptr<RBX::StandardVerbs>;
 
 namespace RBX {
 template<> boost::shared_ptr<Workspace> shared_from<Workspace>(Workspace*);
@@ -280,19 +245,6 @@ public:
     static bool canJoin(Instance*, Instance*);
     static void join(Instance*, Instance*);
 };
-
-namespace Network {
-class Client { public: static bool clientIsPresent(const Instance*, bool); };
-class Server { public: static bool serverIsPresent(const Instance*, bool); };
-}
-
-static __declspec(noinline) void checkRunPermissions(Instance* instance)
-{
-    if (Network::Client::clientIsPresent(instance, true) && !Network::Server::serverIsPresent(instance, true)) {
-        std::string message("Insufficinet permissions");
-        throw std::runtime_error(message);
-    }
-}
 
 bool JoinCommand::isEnabled() const
 {
@@ -318,32 +270,59 @@ void JoinCommand::doIt(IDataState*)
 
 }
 
-namespace RBX {
-EngineStatsCommand::EngineStatsCommand(RBX::DataModel* dm)
-    : Verb(dm ? reinterpret_cast<RBX::VerbContainer*>(reinterpret_cast<char*>(dm) + 0x1c8) : 0,
-           std::string("EngineStats")),
-      dataModel(dm)
-{
-}
-}
-
-#include "gui/Gui.h"
+#include "v8datamodel/PartInstance.h"
 
 namespace RBX {
-bool StatsCommand::isChecked() const
-{
-    GuiRoot* root = dataModel->getGuiRoot();
-    TopMenuBar* menu = dynamic_cast<TopMenuBar*>(root->findFirstChildByName("StatsHud1"));
-    return (menu && menu->isVisible()) ? 1 : 0;
-}
+
+void SelectAllCommand::doIt(IDataState*) {
+    checkRunPermissions(dataModel);
+    dataModel->getWorkspace()->selectAll();
 }
 
-namespace RBX {
-StatsCommand::StatsCommand(RBX::DataModel* dm)
-    : Verb(static_cast<RBX::VerbContainer*>(dm), std::string("Stats")),
-      dataModel(dm)
-{
+void AllCanSelectCommand::doIt(IDataState* state) {
+    checkRunPermissions(dataModel);
+    Workspace* workspace = dataModel->getWorkspace();
+    PartInstance::setLocked(workspace, false);
+    recordCameraHistory(getName().c_str(), workspace);
+    state->setDirty(true);
 }
+
+bool RunCommand::isEnabled() const {
+    RunState state = runService->getRunState();
+    return !Network::Client::clientIsPresent(dataModel, true) && state != RS_RUNNING;
+}
+
+bool ResetCommand::isEnabled() const {
+    RunState state = runService->getRunState();
+    return (state == RS_RUNNING || state == RS_PAUSED) && !Network::Players::findLocalPlayer(dataModel);
+}
+
+bool StopCommand::isEnabled() const {
+    return runService->getRunState() == RS_RUNNING;
+}
+
+bool FirstPersonCommand::isEnabled() const {
+    return dataModel->getWorkspace()->getCamera()->isFirstPersonCamera();
+}
+
+void RunCommand::doIt(IDataState*) {
+    checkRunPermissions(dataModel);
+    RunService* service = runService.operator->();
+    service->setRunState(RS_RUNNING);
+}
+
+void StopCommand::doIt(IDataState*) {
+    checkRunPermissions(dataModel);
+    RunService* service = runService.operator->();
+    service->setRunState(RS_PAUSED);
+}
+
+void ResetCommand::doIt(IDataState*) {
+    checkRunPermissions(dataModel);
+    RunService* service = runService.operator->();
+    service->setRunState(RS_NORMAL);
+}
+
 }
 
 namespace RBX {
@@ -372,12 +351,223 @@ MoveDownSelectionVerb::MoveDownSelectionVerb(DataModel* model) : EditSelectionVe
 
 }
 
-#include "util/Math.h"
+namespace RBX {
+
+void AttachCameraCommand::doIt(IDataState* state) {
+    PVInstance* subject = ServiceProvider::create<FilteredSelection<PVInstance> >(static_cast<const ServiceProvider*>(dataModel))->front();
+    workspace->getCamera()->setCameraType(Camera::ATTACH_CAMERA);
+    workspace->getCamera()->setCameraSubject(subject);
+    recordCameraHistory(getName().c_str(), workspace.get());
+    state->setDirty(true);
+}
+
+void WatchCameraCommand::doIt(IDataState* state) {
+    PVInstance* subject = ServiceProvider::create<FilteredSelection<PVInstance> >(static_cast<const ServiceProvider*>(dataModel))->front();
+    workspace->getCamera()->setCameraType(Camera::WATCH_CAMERA);
+    workspace->getCamera()->setCameraSubject(subject);
+    recordCameraHistory(getName().c_str(), workspace.get());
+    state->setDirty(true);
+}
+
+void TrackCameraCommand::doIt(IDataState* state) {
+    PVInstance* subject = dynamic_cast<PVInstance*>(ServiceProvider::create<Selection>(static_cast<const ServiceProvider*>(dataModel))->front().get());
+    if (subject) { workspace->getCamera()->setCameraSubject(subject); workspace->getCamera()->setCameraType(Camera::TRACK_CAMERA); }
+    recordCameraHistory(getName().c_str(), workspace.get()); state->setDirty(true);
+}
+
+void FollowCameraCommand::doIt(IDataState* state) {
+    PVInstance* subject = ServiceProvider::create<FilteredSelection<PVInstance> >(static_cast<const ServiceProvider*>(dataModel))->front();
+    workspace->getCamera()->setCameraType(Camera::FOLLOW_CAMERA);
+    workspace->getCamera()->setCameraSubject(subject);
+    recordCameraHistory(getName().c_str(), workspace.get()); state->setDirty(true);
+}
+
+bool WeldSelectionVerb::isEnabled() const { if (!(selection->size() > 0)) return false; Selection* selected = ServiceProvider::create<Selection>(static_cast<const ServiceProvider*>(dataModel)); return selected->size() > 0; }
+bool SnapSelectionVerb::isEnabled() const { if (!(selection->size() > 0)) return false; Selection* selected = ServiceProvider::create<Selection>(static_cast<const ServiceProvider*>(dataModel)); return selected->size() > 0; }
+bool DuplicateSelectionVerb::isEnabled() const { Selection* selected = ServiceProvider::create<Selection>(static_cast<const ServiceProvider*>(dataModel)); return selected->size() > 0; }
+bool GroupSelectionVerb::isEnabled() const { if (!(selection->size() > 0)) return false; bool ok; { ServiceClient<Selection> temporary(dataModel); ok = temporary->size() > 1; } return ok; }
+
+static __declspec(noinline) bool hasChildren(ModelInstance* model) { return model->numChildren() > 0; }
+bool UngroupSelectionVerb::isEnabled() const {
+    if (!(selection->size() > 0)) return false;
+    FilteredSelection<ModelInstance>* selected = ServiceProvider::create<FilteredSelection<ModelInstance> >(static_cast<const ServiceProvider*>(dataModel));
+    return selected->findFirst(hasChildren) != 0;
+}
+
+bool AttachCameraCommand::isEnabled() const {
+    if (!(selection->size() > 0)) return false;
+    bool ok;
+    { ServiceClient<FilteredSelection<PVInstance> > temporary(dataModel); ok = temporary->size() == 1; }
+    if (ok) return true;
+    return false;
+}
+bool TrackCameraCommand::isEnabled() const {
+    if (!(selection->size() > 0)) return false;
+    Selection* selected = ServiceProvider::create<Selection>(static_cast<const ServiceProvider*>(dataModel));
+    return selected->size() == 1;
+}
+bool FollowCameraCommand::isEnabled() const {
+    if (!(selection->size() > 0)) return false;
+    FilteredSelection<PVInstance>* selected = ServiceProvider::create<FilteredSelection<PVInstance> >(static_cast<const ServiceProvider*>(dataModel));
+    bool result = selected->size() == 1;
+    return result;
+}
+bool WatchCameraCommand::isEnabled() const {
+    if (!(selection->size() > 0)) return false;
+    FilteredSelection<PVInstance>* selected = ServiceProvider::create<FilteredSelection<PVInstance> >(static_cast<const ServiceProvider*>(dataModel));
+    bool result = selected->size() == 1;
+    return result;
+}
+
+bool AttachCameraCommand::isChecked() const { Camera* camera = workspace->getCamera(); return camera->getCameraType() == Camera::ATTACH_CAMERA; }
+bool TrackCameraCommand::isChecked() const { Camera* camera = workspace->getCamera(); return camera->getCameraType() == Camera::TRACK_CAMERA; }
+bool FollowCameraCommand::isChecked() const { Camera* camera = workspace->getCamera(); return camera->getCameraType() == Camera::FOLLOW_CAMERA; }
+bool WatchCameraCommand::isChecked() const { Camera* camera = workspace->getCamera(); return camera->getCameraType() == Camera::WATCH_CAMERA; }
+
+void DeleteBase::doIt(IDataState* state) {
+    checkRunPermissions(dataModel);
+    Selection* current = ServiceProvider::create<Selection>(static_cast<const ServiceProvider*>(dataModel));
+    if (current->size() > 0) {
+        typedef std::vector<boost::shared_ptr<Instance> > Instances;
+        boost::shared_ptr<const Instances> list = current->selection.read();
+        if (list) for (Instances::const_iterator i = list->begin(); i != list->end(); ++i) {
+            boost::shared_ptr<Instance> child = *i;
+            if (!dynamic_cast<Workspace*>(child.get()) && !dynamic_cast<Network::Players*>(child.get())) child->setParent(NULL);
+        }
+        Soundscape::SoundService* sound = ServiceProvider::create<Soundscape::SoundService>(static_cast<const ServiceProvider*>(dataModel));
+        sound->playSound(PAGE_SOUND);
+        recordCameraHistory(getName().c_str(), workspace.get());
+        state->setDirty(true);
+    }
+}
+
+void __cdecl cannotSelect(boost::shared_ptr<Instance> instance) {
+    PartInstance::setLocked(instance.get(), true);
+}
+
+void CanNotSelectCommand::doIt(IDataState* state) {
+    checkRunPermissions(dataModel);
+    FilteredSelection<PVInstance>* current = ServiceProvider::create<FilteredSelection<PVInstance> >(static_cast<const ServiceProvider*>(dataModel));
+    std::for_each(selection->selection->begin(), selection->selection->end(), cannotSelect);
+    current->rootSelection->clearSelection();
+    recordCameraHistory(getName().c_str(), workspace.get());
+    state->setDirty(true);
+}
+
+}
+
 #include "v8datamodel/ICameraOwner.h"
 
 namespace RBX {
 G3D::Matrix3 TiltSelectionVerb::getRotationAxis()
 {
     return Math::matrixTiltQuadrant(Math::toYAxisQuadrant(workspace->getGCamera().getCoordinateFrame()));
+}
+}
+
+bool RBX::Verb::isEnabled() const { return true; }
+bool RBX::Verb::isChecked() const { return false; }
+bool RBX::EditSelectionVerb::isEnabled() const { return selection->size() > 0; }
+
+namespace RBX {
+
+bool __cdecl testBooleanProperty(const Name* name, boost::shared_ptr<Instance> item) {
+    Reflection::PropertyIterator iter = item->findProperty(*name);
+    if (iter != item->properties_end() && dynamic_cast<const Reflection::TypedPropertyDescriptor<bool>*>(&iter.getDescriptor()))
+        if ((*iter).getValue<bool>()) return true;
+    return false;
+}
+
+struct SetBooleanProperty {
+    const Name* name;
+    bool value;
+    SetBooleanProperty(const Name* n, bool v) : name(n), value(v) {}
+    void operator()(boost::shared_ptr<Instance>) const;
+};
+
+void SetBooleanProperty::operator()(boost::shared_ptr<Instance> item) const {
+    Reflection::PropertyIterator iter = item->findProperty(*name);
+    if (iter != item->properties_end() && dynamic_cast<const Reflection::TypedPropertyDescriptor<bool>*>(&iter.getDescriptor()))
+        if ((*iter).getValue<bool>() != value) (*iter).setValue<bool>(value);
+}
+
+void BoolPropertyVerb::doIt(IDataState* state) {
+    checkRunPermissions(dataModel);
+    bool value = !isChecked();
+    std::for_each(selection->selection->begin(), selection->selection->end(), SetBooleanProperty(&propertyName, value));
+    recordCameraHistory(propertyName.c_str(), dataModel);
+    state->setDirty(true);
+}
+
+bool BoolPropertyVerb::isChecked() const {
+    return std::find_if(selection->selection->begin(), selection->selection->end(), boost::bind(testBooleanProperty, &propertyName, _1)) != selection->selection->end();
+}
+
+}
+
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
+template class boost::_bi::value<RBX::Name const *>;
+
+namespace RBX {
+void CameraCenterCommand::doIt(IDataState* state) {
+    ServiceClient<FilteredSelection<PVInstance> > selection(workspace);
+    G3D::Vector3 center;
+    if (selection->size() >= 1) {
+        const std::vector<PVInstance*>& items = selection->items();
+        Extents extents = items[0]->getExtentsWorld();
+        for (size_t i = 1; i < items.size(); ++i) extents.unionWith(items[i]->getExtentsWorld());
+        center = extents.center();
+    } else center = G3D::Vector3::zero();
+    workspace->getCamera()->setCameraType(Camera::FIXED_CAMERA);
+    workspace->getCamera()->setCameraFocus(G3D::CoordinateFrame(center));
+    ServiceProvider::create<Soundscape::SoundService>(static_cast<Instance*>(workspace))->playSound(STEP_SOUND);
+    state->setDirty(true);
+    state->setDirty(true);
+}
+}
+
+namespace RBX {
+void recordCameraHistory(const char*, const Instance*);
+
+void CameraZoomExtentsCommand::doIt(IDataState* state) {
+    ServiceClient<FilteredSelection<PVInstance> > selection(workspace);
+    Extents extents;
+    if (selection->size() >= 1) {
+        const std::vector<PVInstance*>& items = selection->items();
+        extents = items[0]->getExtentsWorld();
+        for (size_t i = 1; i < items.size(); ++i) extents.unionWith(items[i]->getExtentsWorld());
+        workspace->getCamera()->setCameraType(Camera::FIXED_CAMERA);
+        workspace->getCamera()->zoomExtents(extents, workspace->getViewPort(), Camera::ZOOM_IN_OR_OUT);
+        ServiceProvider::create<Soundscape::SoundService>(static_cast<Instance*>(workspace))->playSound(STEP_SOUND);
+        state->setDirty(true);
+        recordCameraHistory(getName().c_str(), workspace);
+        state->setDirty(true);
+        return;
+    }
+    G3D::Vector3::zero();
+    workspace->getCamera()->zoomExtents(workspace->getViewPort());
+    ServiceProvider::create<Soundscape::SoundService>(static_cast<Instance*>(workspace))->playSound(STEP_SOUND);
+    state->setDirty(true);
+}
+}
+
+namespace RBX {
+template<class T> T* FilteredSelection<T>::findFirst(bool (*predicate)(T*)) {
+    typename std::vector<T*>::iterator found = std::find_if(filteredSelection.begin(), filteredSelection.end(), predicate);
+    if (found != filteredSelection.end()) return *found;
+    return NULL;
+}
+
+template ModelInstance* FilteredSelection<ModelInstance>::findFirst(bool (*)(ModelInstance*));
+template PVInstance* FilteredSelection<PVInstance>::findFirst(bool (*)(PVInstance*));
+}
+
+#include "v8world/World.h"
+#include "v8world/ContactManager.h"
+#include "v8world/SpatialHash.h"
+
+namespace RBX {
+void EngineStatsCommand::doIt(IDataState*) {
+    dataModel->getWorkspace()->getWorld()->getContactManager().doStats();
 }
 }

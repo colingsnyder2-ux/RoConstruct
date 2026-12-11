@@ -37,9 +37,10 @@ typedef std::list<boost::shared_ptr<PropBinding> > Bindings;
 }
 
 // 0042b6d0 (with functor_manager<OnChangeCall>::manage 0042aba0 / manager 0042a6c0).
-template boost::function0<bool, std::allocator<boost::function_base> >::function0(OnChangeCall, int);
+// STOPGAP: VC9 rejects an explicit instantiation of this SFINAE constructor (C2770/C3190 in every spelling), so the
+// two function0 constructors are instantiated implicitly through the helper at the end of the unit.
 // 0042b950 (with assign_to 0042b8b0, functor_manager<UpdateCall>::manage 0042b870 / manager 0042b550).
-template boost::function0<void, std::allocator<boost::function_base> >::function0(UpdateCall, int);
+// (UpdateCall constructor: see the STOPGAP helper below.)
 // 0042b9a0 (with function<void(const PropertyDescriptor*)>::function 0042b800, functor_manager::manage 0042abe0 /
 // manager 0042a8a0 and void_function_obj_invoker1::invoke 0042b330).
 template boost::slot<boost::function<void(const PropertyDescriptor*)> >::slot(const PropertyChangedCall&);
@@ -50,3 +51,11 @@ template SetValueCall std::for_each(Bindings::iterator, Bindings::iterator, SetV
 template boost::detail::shared_count::shared_count(PropBinding*);
 // 0042aaf0 (the enable_shared_from_this hookup) and shared_count(Binder*) 0042a630 + catch funclet 0042a69e.
 template boost::shared_ptr<Binder>::shared_ptr(Binder*);
+
+// STOPGAP (not in the 2008 binary): implicit instantiation of the function0<bool>(OnChangeCall) and
+// function0<void>(UpdateCall) constructors 0042b6d0 / 0042b950.
+void AppUnit428_instantiateFunction0Ctors(const void* onChange, const void* update)
+{
+    boost::function0<bool, std::allocator<boost::function_base> > a(*static_cast<const OnChangeCall*>(onChange));
+    boost::function0<void, std::allocator<boost::function_base> > b(*static_cast<const UpdateCall*>(update));
+}

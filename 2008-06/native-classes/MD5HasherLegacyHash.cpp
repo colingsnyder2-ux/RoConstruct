@@ -8,7 +8,7 @@
 
 namespace RBX
 {
-#ifdef MD5HASHER_HEADER_DECLARES_CONVERTTOLEGACYHASH
+#if 1 // util/ContentProvider.h now declares MD5Hasher::convertToLegacyHash (INFERRED), so the body is enabled
 	// Pending: core util/ContentProvider.h declares no static MD5Hasher::convertToLegacyHash(std::string). With that one
 	// declaration added after create() (scratch copy, batch 43) this body is byte-identical to 0055bf20 (215 B).
 	// 0055bf20

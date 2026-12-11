@@ -1,4 +1,8 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: opaque type, only used by pointer in this unit
+struct TreeNode;
+struct Tree;
+struct Key;
 
 // INFERRED: this is a std::map<Key, Value>::operator[] instantiation (MSVC 2008, checked
 // iterators). The key layout, node layout and the exact types are guesses from the offsets.
@@ -22,7 +26,8 @@ struct MapContainer {
     MapNode* head;       // + 0x18
 };
 
-extern "C" TreeNode* __fastcall fn_004dc590(Tree* self, int unusedEdx, const Key* key);
+// INFERRED: single register arg, from the call site
+extern "C" TreeNode* __fastcall fn_004dc590(int key);
 extern "C" int __fastcall fn_004dc360(void* self, int unusedEdx);
 extern "C" int __fastcall fn_004dd9a0(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
 

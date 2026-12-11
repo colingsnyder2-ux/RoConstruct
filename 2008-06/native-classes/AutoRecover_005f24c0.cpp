@@ -26,7 +26,7 @@ struct SelfLayout {
     char pad04[0x41 - 0x04];              // 0x04..0x40
     char flag41;                          // INFERRED: 0x41
     char pad42[0x54 - 0x42];              // 0x42..0x53
-    int field54;                          // INFERRED: 0x54
+    int volatile field54;                 // INFERRED: volatile only keeps the store after the flag test (codegen analog, not proven original)                          // INFERRED: 0x54
 };
 
 extern "C" void __fastcall fn_005f24c0(SelfLayout* self, int unusedEdx)

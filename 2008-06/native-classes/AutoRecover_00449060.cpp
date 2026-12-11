@@ -15,7 +15,7 @@ extern "C" void __fastcall fn_0040db00(void* self, int unusedEdx, const void* de
 extern "C" void __fastcall fn_00449060(ClampedValueObject* self, int unusedEdx, float v)
 {
     const float zero = 0.0f;
-    float clamped = std::min(self->maxValue, std::max(zero, v));
+    float clamped = (std::min)(self->maxValue, (std::max)(zero, v));
     if (self->value != clamped) {
         self->value = clamped;
         fn_0040db00(self, 0, (const void*)0x96d480);

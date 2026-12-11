@@ -128,7 +128,8 @@ static void halveImage_ubyte(GLint components, GLuint width, GLuint height,
 
 namespace RBX { namespace RenderNew {
 extern bool shadeGroupCreated;
-extern Ogre::String shadeResourceGroup;
+// 0097f3b4 (initialized to "shadetex" at 007f9f80 in RobloxOrig.exe)
+Ogre::String shadeResourceGroup("shadetex");
 bool loadTexture(const std::string&, Ogre::Image&);
 int __fastcall nextPowerOfTwo(int);
 void collectUnusedTextures();
@@ -230,8 +231,8 @@ G3D::TextureRef TextureProxy::resolve(G3D::RenderDevice* rd) {
                     float scale = std::min(heightLimit, widthLimit);
                     scale = std::min(scale, floatProperty);
                     if (image.getWidth() > 128 && image.getHeight() > 128 && scale < 1.0f) {
-                        int width = image.getWidth() * scale;
-                        int height = image.getHeight() * scale;
+                        int width = static_cast<int>(image.getWidth() * scale);
+                        int height = static_cast<int>(image.getHeight() * scale);
                         Ogre::LogManager::getSingleton().logMessage("Texture resized (limit): ("
                             + Ogre::StringConverter::toString(image.getWidth()) + ","
                             + Ogre::StringConverter::toString(image.getHeight()) + ") -> ("

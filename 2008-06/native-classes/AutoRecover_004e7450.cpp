@@ -1,8 +1,11 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: opaque type, only used by pointer in this unit
+struct BodyRef4;
 // INFERRED: G3D Table<Vector3, V>::set-style insert; node layout from disassembly (hash, key, 16-byte value, next).
 extern "C" int __fastcall fn_004e6d50(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
 extern "C" int __fastcall fn_004e5d90(void* self, int unusedEdx, int a1);
-extern "C" BodyRef4* __fastcall fn_004e6050(BodyRef4* self, int unusedEdx, BodyRef4* src);
+// INFERRED: single register arg, from the call site
+extern "C" BodyRef4* __fastcall fn_004e6050(int src);
 extern "C" unsigned int __fastcall fn_005183a0(const float* v);
 extern "C" void* __cdecl fn_00508530(unsigned int n);
 

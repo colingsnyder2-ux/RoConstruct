@@ -5,6 +5,15 @@
 #include "ViewNewBrickBuild2008/BrickMeshCache2008.h"
 #include <G3D/g3dmath.h>
 #include <algorithm>
+
+bool Lookup::operator<(const Lookup& o) const {
+ if (size.x != o.size.x) return size.x < o.size.x;
+ if (size.y != o.size.y) return size.y < o.size.y;
+ if (size.z != o.size.z) return size.z < o.size.z;
+ if (surfaceTypes.data != o.surfaceTypes.data) return surfaceTypes.data < o.surfaceTypes.data;
+ return color.number < o.color.number;
+}
+
 namespace RBX { namespace ViewNew {
 // INFERRED: original global accesses at 009413c0 / 0097275c / 00972758.
 extern bool useBevels;

@@ -1,11 +1,11 @@
 #include "CPropGrid.h"
 #include "v8tree/Instance.h"
 
-void CPropGrid::removeInstance(boost::shared_ptr<RBX::Instance> instance)
-{
-    RBX::Notifier<RBX::Instance, RBX::PropertyChanged>::disconnect(instance, this);
-    groups.remove(instance.get());
-}
+// dedup: CPropGrid::removeInstance defined in AppUnit438PropGrid.obj
+
+
+
+
 
 void CPropGrid::addInstance(boost::shared_ptr<RBX::Instance> instance)
 {

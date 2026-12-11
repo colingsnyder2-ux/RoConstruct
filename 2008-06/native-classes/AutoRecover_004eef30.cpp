@@ -2,7 +2,7 @@
 // INFERRED: best-effort reconstruction, not compiled or diffed. Table layout is a guess from the disassembly.
 
 extern "C" int __fastcall fn_004e96f0(void* self, int unusedEdx, int a1, int a2);
-extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
+extern "C" int __fastcall fn_004d7e30(void* self);
 extern "C" int __fastcall fn_004e5cd0(void* self, int unusedEdx, int a1);
 extern "C" int __fastcall fn_004e7630(void* self, int unusedEdx, int a1, int a2);
 extern "C" int __fastcall fn_004e5d30(void* self, int unusedEdx, int a1);

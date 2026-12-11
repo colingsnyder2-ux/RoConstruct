@@ -1,0 +1,5 @@
+0044d440=?GetMessageMap@CRobloxApp@@MBEPBUAFX_MSGMAP@@XZ
+0070dee0=?IsVisible@CXTPStatusBarPane@@QBEHXZ
+005183a0=?hashCode@Vector3@G3D@@QBEIXZ
+006f6a50=?SetFont@CXTPFontDC@@QAEXPAVCFont@@@Z
+00612200=?lua_pushnumber@@YAXPAUlua_State@@N@Z

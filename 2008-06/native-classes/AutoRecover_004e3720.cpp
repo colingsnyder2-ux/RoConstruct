@@ -2,6 +2,8 @@
 // INFERRED: partial draft. The disassembly was truncated, so only the first part is modelled.
 // The argument types and the tail after 0x4e415f are guesses. Not compiled or diffed.
 #include "ViewNewBrickBuild2008/BrickMeshCache2008.h"
+// INFERRED: opaque mesh/vector types, only used through pointers in the callee prototypes
+struct Vector3; struct Vec3; struct V3; struct MeshData; struct MeshHolder; struct Mesh; struct MeshTarget;
 
 extern "C" int fn_006a0920(int a1, int a2, int a3, int a4, int a5, int a6);
 extern "C" void __cdecl fn_004de360(const Vector3* size, float depth, int face, float step, MeshData** mesh, unsigned* outVerts);

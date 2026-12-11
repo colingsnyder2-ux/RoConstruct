@@ -3,12 +3,14 @@
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
 //   Path    : rebuild/2008-06/layout/client/app/include/v8tree/Service.h
 //
-// Recovered from the shipped binary and tidied for this layout. Where this file
-// is a compiled unit, its object is checked identical to the live recovery source
-// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
@@ -20,6 +22,7 @@
 
 namespace RBX
 {
+namespace Reflection { template<class Class, typename Signature, int N> class BoundFuncDesc; }
 class Service {};
 class Closing;
 // Event payloads, copied from the SDK declarations (the copy constructors are defined elsewhere).
@@ -48,6 +51,11 @@ public:
 	mutable std::vector<boost::shared_ptr<Instance> > serviceArray;
 	std::map<const Name*, boost::shared_ptr<Instance> > serviceMap;
 	boost::shared_ptr<Instance> findServiceByClassName(const Name&) const;
+private:
+	boost::shared_ptr<Instance> findServiceByClassNameString(std::string name);   // 005729c0 (registry symbol)
+	static Reflection::BoundFuncDesc<ServiceProvider, boost::shared_ptr<Instance>(std::string), 1> func_GetService;
+	static Reflection::BoundFuncDesc<ServiceProvider, boost::shared_ptr<Instance>(std::string), 1> func_service;
+public:
 	static Instance* create(Instance* context, const Name&);
 	static size_t newIndex();
 	template<class Class> static size_t doGetClassIndex();
@@ -65,6 +73,13 @@ public:
 	ServiceProvider(void);   // INFERRED: ??0ServiceProvider@RBX@@QAE@XZ (header gap, header_gap_fill.py)
 protected:
 	void clearServices(void);   // INFERRED: ?clearServices@ServiceProvider@RBX@@IAEXXZ (header gap, header_gap_fill.py)
+	// INFERRED: 005726a0/005726c0/00572ca0/00572b40/00572bc0/00572e40 vtable overrides (slots 5-8, 13 + Notifier<ServiceAdded> slot 1)
+	virtual void onDescendentAdded(Instance* instance);
+	virtual void onDescendentRemoving(const boost::shared_ptr<Instance>& instance);
+	virtual void onChildAdded(Instance* child);
+	virtual void onChildRemoving(Instance* child);
+	virtual void onAddListener(Listener<ServiceProvider, ServiceAdded>* listener) const;
+	virtual boost::shared_ptr<Instance> createChild(const Name& className);
 };
 
 template<class T>

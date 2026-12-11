@@ -11,14 +11,8 @@
 extern "C" void __fastcall fn_0045b3a0(CRobloxWnd* self, int unusedEdx)
 {
     RBX::ViewBase* view = new RBX::ViewNew::ViewRbxGfx(self->dataModelPtr);
-    RBX::ViewBase* oldView = static_cast<RBX::ViewBase*>(self->slot_b0);
-    if (view != oldView)
-        delete oldView;
-    self->slot_b0 = view;
+    self->slot_b0.reset(view);   // INFERRED: slot_b0/slot_b4 are std::auto_ptr in CRobloxView.h; reset() is the compare/delete/store sequence
 
     RBX::AdornRbxGfx* adorn = new RBX::AdornRbxGfx(self->visualEngine);
-    RBX::AdornRbxGfx* oldAdorn = static_cast<RBX::AdornRbxGfx*>(self->slot_b4);
-    if (adorn != oldAdorn)
-        delete oldAdorn;
-    self->slot_b4 = adorn;
+    self->slot_b4.reset(adorn);
 }

@@ -1,0 +1,484 @@
+{
+"classes": {
+"ForceField": {
+"o": 3,
+"i": 37,
+"p": 1
+},
+"ClickDetector": {
+"o": 3,
+"i": 41,
+"p": 1
+},
+"Clothing": {
+"o": 0,
+"p": 1
+},
+"Sparkles": {
+"o": 3,
+"i": 42,
+"p": 1
+},
+"Explosion": {
+"o": 3,
+"i": 36,
+"p": 1
+},
+"Seat": {
+"o": 3,
+"i": 14,
+"p": 1
+},
+"Tool": {
+"o": 3,
+"i": 17,
+"p": 1
+},
+"Flag": {
+"o": 3,
+"i": 38
+},
+"FlagStand": {
+"o": 3,
+"i": 39
+},
+"BackpackItem": {
+"o": 0,
+"p": 1
+},
+"Decal": {
+"o": 4,
+"i": 7
+},
+"JointInstance": {
+"o": 20,
+"i": 34,
+"p": 1
+},
+"Message": {
+"o": 11,
+"i": 33
+},
+"Hint": {
+"o": 11,
+"i": 33
+},
+"IntValue": {
+"o": 3,
+"i": 4
+},
+"BoolValue": {
+"o": 3,
+"i": 4
+},
+"NumberValue": {
+"o": 3,
+"i": 4
+},
+"StringValue": {
+"o": 3,
+"i": 4
+},
+"Vector3Value": {
+"o": 3,
+"i": 4
+},
+"CFrameValue": {
+"o": 3,
+"i": 4
+},
+"Color3Value": {
+"o": 3,
+"i": 4
+},
+"BrickColorValue": {
+"o": 3,
+"i": 4
+},
+"ObjectValue": {
+"o": 3,
+"i": 4
+},
+"SpecialMesh": {
+"o": 3,
+"i": 8
+},
+"Texture": {
+"o": 4,
+"i": 10
+},
+"Sound": {
+"o": 1,
+"i": 11
+},
+"StockSound": {
+"o": -1,
+"nb": 1
+},
+"SoundService": {
+"o": 50,
+"i": 31
+},
+"Backpack": {
+"o": 3,
+"i": 20,
+"p": 1
+},
+"StarterPack": {
+"o": 3,
+"i": 20,
+"p": 1
+},
+"Sky": {
+"o": 0,
+"i": 28
+},
+"Motor": {
+"o": 0,
+"p": 1
+},
+"Humanoid": {
+"o": 3,
+"i": 9,
+"p": 1
+},
+"Visit": {
+"nb": 1
+},
+"BodyColors": {
+"o": 0,
+"p": 1
+},
+"Shirt": {
+"o": 0,
+"i": 43,
+"p": 1
+},
+"Pants": {
+"o": 0,
+"i": 44,
+"p": 1
+},
+"ShirtGraphic": {
+"o": 0,
+"i": 40
+},
+"Skin": {
+"o": 0,
+"p": 1
+},
+"DebugSettings": {
+"o": 0,
+"nb": 1
+},
+"FaceInstance": {
+"nb": 1
+},
+"GameSettings": {
+"o": 0,
+"nb": 1
+},
+"GlobalSettings": {
+"o": 0,
+"nb": 1
+},
+"Item": {
+"o": 0,
+"nb": 1
+},
+"NetworkPeer": {
+"nb": 1
+},
+"NetworkSettings": {
+"o": 0,
+"nb": 1
+},
+"PVInstance": {
+"nb": 1
+},
+"RenderSettings": {
+"o": 0,
+"nb": 1
+},
+"RootInstance": {
+"nb": 1
+},
+"ServiceProvider": {
+"nb": 1
+},
+"Hopper": {
+"o": 0,
+"d": 1
+},
+"Instance": {},
+"BodyGyro": {
+"o": 14,
+"i": 14
+},
+"BodyPosition": {
+"o": 14,
+"i": 14
+},
+"RocketPropulsion": {
+"o": 14,
+"i": 14,
+"p": 1
+},
+"BodyVelocity": {
+"o": 14,
+"i": 14
+},
+"BodyAngularVelocity": {
+"o": 14,
+"i": 14
+},
+"BodyForce": {
+"o": 14,
+"i": 14
+},
+"BodyThrust": {
+"o": 14,
+"i": 14
+},
+"Hole": {
+"o": 0,
+"p": 1
+},
+"Feature": {
+"o": 0
+},
+"Teams": {
+"o": 14,
+"i": 23
+},
+"Team": {
+"o": 1,
+"i": 24
+},
+"HtmlService": {
+"o": 20,
+"i": 27,
+"p": 1
+},
+"HtmlWindow": {
+"o": 0,
+"i": 26,
+"p": 1
+},
+"SpawnLocation": {
+"o": 3,
+"i": 25
+},
+"NetworkClient": {
+"o": 3,
+"i": 16
+},
+"NetworkServer": {
+"o": 3,
+"i": 15
+},
+"Script": {
+"o": 3,
+"i": 6
+},
+"LocalScript": {
+"o": 4,
+"i": 18,
+"p": 1
+},
+"NetworkReplicator": {
+"o": 3,
+"i": 29
+},
+"Model": {
+"o": 10,
+"i": 2
+},
+"DataModel": {},
+"HopperBin": {
+"o": 24,
+"i": 22
+},
+"Camera": {
+"o": 5,
+"i": 5
+},
+"Players": {
+"o": 2,
+"i": 21
+},
+"Lighting": {
+"o": 3,
+"i": 13
+},
+"Debris": {
+"o": 10,
+"i": 30
+},
+"Accoutrement": {
+"o": 0,
+"i": 32
+},
+"Player": {
+"o": 1,
+"i": 12
+},
+"Workspace": {
+"o": 1,
+"i": 19
+},
+"Part": {
+"o": 11,
+"i": 1
+}
+},
+"accel": [
+{
+"f": 3,
+"k": 46,
+"id": 57632
+},
+{
+"f": 11,
+"k": 67,
+"id": 57634
+},
+{
+"f": 11,
+"k": 45,
+"id": 57634
+},
+{
+"f": 7,
+"k": 46,
+"id": 57635
+},
+{
+"f": 11,
+"k": 88,
+"id": 57635
+},
+{
+"f": 11,
+"k": 68,
+"id": 32773
+},
+{
+"f": 11,
+"k": 86,
+"id": 57637
+},
+{
+"f": 7,
+"k": 45,
+"id": 57637
+},
+{
+"f": 11,
+"k": 89,
+"id": 57644
+},
+{
+"f": 15,
+"k": 90,
+"id": 57644
+},
+{
+"f": 11,
+"k": 65,
+"id": 57642
+},
+{
+"f": 19,
+"k": 8,
+"id": 57643
+},
+{
+"f": 11,
+"k": 90,
+"id": 57643
+},
+{
+"f": 11,
+"k": 78,
+"id": 57600
+},
+{
+"f": 11,
+"k": 79,
+"id": 57601
+},
+{
+"f": 11,
+"k": 80,
+"id": 57607
+},
+{
+"f": 11,
+"k": 83,
+"id": 57603
+},
+{
+"f": 11,
+"k": 71,
+"id": 32825
+},
+{
+"f": 11,
+"k": 82,
+"id": 32835
+},
+{
+"f": 11,
+"k": 85,
+"id": 32826
+},
+{
+"f": 3,
+"k": 112,
+"id": 57670
+},
+{
+"f": 3,
+"k": 117,
+"id": 57680
+},
+{
+"f": 7,
+"k": 117,
+"id": 57681
+},
+{
+"f": 11,
+"k": 70,
+"id": 57636
+},
+{
+"f": 3,
+"k": 114,
+"id": 57640
+},
+{
+"f": 139,
+"k": 72,
+"id": 57641
+}
+],
+"strings": {
+"128": "Roblox",
+"130": "&Undo %s\tCtrl+Z",
+"131": "&Redo %s\tCtrl+Y",
+"133": "Failed to insert object of type \"%s\".",
+"135": "Pointer",
+"186": "Frame",
+"190": "000FPS",
+"191": "Toolbox",
+"192": "Output",
+"193": "Properties",
+"194": "Explorer",
+"200": "Chat",
+"57345": "Ready",
+"9501": "Categorized",
+"9502": "Alphabetical"
+}
+}

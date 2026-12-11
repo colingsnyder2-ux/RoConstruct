@@ -1,51 +1,37 @@
-// from server: 76% by colin
-extern unsigned char g_flag;
-extern void* g_logger;
-extern void G1_func_00972290(int, const char*);
-extern void G1_func_005a2d10();
-
-struct S {
-    void* field0;
-    void f();
+// from server: 100% by Xemicl
+// roc-lang: cpp
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+namespace FLog { extern unsigned char Asserts; }
+namespace RBX {
+void FastLog(unsigned char level, const char* message);
+extern bool (*assertionHook)(const char* expr, const char* file, int line);
+#define RBXASSERT(expr, text) \
+    if (FLog::Asserts != 0 && !(expr)) { \
+        if (assertionHook == 0 || !assertionHook(#expr, "C:\\TeamCity\\buildAgent\\work\\8348b47e373515f7\\Client\\Base\\include\\RBX/Intrusive/Set.h", __LINE__)) \
+            FastLog(FLog::Asserts, text); \
+    }
+namespace Intrusive {
+struct Set {
+    struct Hook {
+        void* container;
+        void* next;
+        void* prev;
+        bool is_linked() const;
+    };
 };
-
-void S::f()
+struct ItemBase { char pad[0xcc]; };
+struct Item : ItemBase, Set::Hook {};
+struct Iterator {
+    Item* item;
+    Item* get() const;
+};
+Item* Iterator::get() const
 {
-    if (g_flag == 0) {
-        return;
-    }
-
-    if (field0 == 0) {
-        void* logger = g_logger;
-        if (logger != 0) {
-            bool result = ((bool (__stdcall*)(const char*, const char*, int))logger)((const char*)0xb4e9a4, (const char*)0xb7b080, 0x81);
-            if (result) {
-                goto after_assert1;
-            }
-        }
-        G1_func_00972290((int)g_flag, (const char*)0xb7b280);
-    }
-after_assert1:
-    if (g_flag == 0) {
-        return;
-    }
-
-    void* p = field0;
-    if (p == 0) {
-        return;
-    }
-
-    G1_func_005a2d10();
-    if (g_flag == 0) {
-        return;
-    }
-
-    void* logger = g_logger;
-    if (logger != 0) {
-        bool result = ((bool (__stdcall*)(const char*, const char*, int))logger)((const char*)0xb7b254, (const char*)0xb7b080, 0x82);
-        if (result) {
-            return;
-        }
-    }
-    G1_func_00972290((int)g_flag, (const char*)0xb7b1c8);
+#line 129
+    RBXASSERT(item, "item file: C:\\TeamCity\\buildAgent\\work\\8348b47e373515f7\\Client\\Base\\include\\RBX/Intrusive/Set.h line: 129");
+    RBXASSERT(!item || item->Set::Hook::is_linked(), "!item || item->Set::Hook::is_linked() file: C:\\TeamCity\\buildAgent\\work\\8348b47e373515f7\\Client\\Base\\include\\RBX/Intrusive/Set.h line: 130");
+    return item;
+}
+}
 }

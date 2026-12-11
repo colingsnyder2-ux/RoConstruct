@@ -1,3 +1,4 @@
+// from server: 100% by student
 // from server: 92% by tajop
 struct CXTPToolBar
 {

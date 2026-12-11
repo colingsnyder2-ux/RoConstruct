@@ -177,6 +177,8 @@ namespace RBX
 			// native-classes/RenderBaseMeshAccessors.cpp.
 			const G3D::Vector3& getVertex(int index) const;                           // 007a9c90
 			const G3D::Vector3& getNormal(int index) const;                           // 007a9ce0
+		public:
+			void* sub_0054a9c0(unsigned int flags);   // INFERRED: 0054a9c0, placeholder name (identity tier), body byte-proved (Inferred_0054a9c0.cpp)
 		};
 	}
 }

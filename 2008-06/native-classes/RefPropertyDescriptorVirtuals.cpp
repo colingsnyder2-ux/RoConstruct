@@ -1,5 +1,9 @@
 #include "reflection/property.h"
 #include "reflection/type.h"
+#include "reflection/reflection.h"
+#include <boost/any.hpp>
+#include <boost/shared_ptr.hpp>
+namespace { void probe0048q2(boost::shared_ptr<RBX::Instance> v) { boost::any a; a = v; } }
 
 namespace RBX {
 namespace Reflection {
@@ -9,16 +13,20 @@ namespace Reflection {
 // "Object" type instead, but this header's getRefValue() returns a raw
 // DescribedBase*, so provide the raw-pointer singleton using the same authentic
 // explicit-specialization pattern as AppUnit564_2008Type.cpp (0056ca70).
-template<>
-const Type& Type::singleton<DescribedBase*>()
-{
-    static Type type("Object", typeid(DescribedBase*));
-    return type;
-}
+// dedup: RBX::Reflection::Type::singleton<class RBX::Reflection::DescribedBase *> defined in dup5_client_app_v8tree_enumproperty.obj
+
+
+
+
+
 
 bool RefPropertyDescriptor::isWriteOnly() const
 {
-    return false;
+	// STOPGAP: 2008 body forwards through the typed descriptor's GetSet interface.
+	// INFERRED: derived RefPropDescriptor stores getset at +0x1c; target body loads it there.
+	typedef TypedPropertyDescriptor<DescribedBase*>::GetSet GetSet;
+	const GetSet* getset = *reinterpret_cast<const GetSet* const*>(reinterpret_cast<const char*>(this) + 0x1c);
+	return getset->isWriteOnly();
 }
 
 void RefPropertyDescriptor::getVariant(const DescribedBase* instance, Value& value) const
@@ -26,9 +34,23 @@ void RefPropertyDescriptor::getVariant(const DescribedBase* instance, Value& val
     value = getRefValue(instance);
 }
 
-void RefPropertyDescriptor::setVariant(DescribedBase* instance, const Value& value) const
+// dedup: RBX::Reflection::RefPropertyDescriptor::setVariant defined in Fn_005da5b0.obj
+
+
+
+
+
+// 005defb0 FOLDED (openrbx reflection/property.h inline body).
+std::string RefPropertyDescriptor::getStringValue(const DescribedBase* instance) const
 {
-    setRefValue(instance, value.cast<DescribedBase*>());
+    return PropertyDescriptor::getStringValue(instance);
+}
+
+// 004ab720 FOLDED (openrbx reflection/property.h inline body).
+bool RefPropertyDescriptor::setStringValue(DescribedBase* instance, const std::string& value) const
+{
+    hasStringValue();
+    return false;
 }
 
 }

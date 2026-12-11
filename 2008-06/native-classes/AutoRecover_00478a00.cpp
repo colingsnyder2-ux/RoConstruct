@@ -7,14 +7,16 @@
 
 namespace G3D {
 
-struct Color3 {
+class Color3 { // INFERRED: exe mangles Color3/GLight as class (V): ?AV01@M, QAEAAV01@ABV01@
+public:
     float r, g, b;
     Color3 operator*(float s) const;
 };
 
 struct CoordinateFrame;
 
-struct GLight {
+class GLight {
+public:
     float  position[4];      // 0x00
     float  spotDirection[3]; // 0x10
     double spotCutoff;       // 0x20

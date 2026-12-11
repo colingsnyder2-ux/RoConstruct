@@ -1,0 +1,79 @@
+// =============================================================================
+// Verb.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/v8tree/Verb.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
+#include "v8tree/Verb.h"
+#include "util/Name.h"
+
+namespace RBX
+{
+	VerbContainer::~VerbContainer()
+	{
+		while (verbs.begin() != verbs.end())
+		{
+			delete verbs.begin()->second;
+		}
+	}
+
+	Verb* VerbContainer::getVerb(std::string name)
+	{
+		return getVerb(Name::lookup(name));
+	}
+
+	Verb* VerbContainer::getVerb(const Name& name)
+	{
+		if (Name::getNullName() == name)
+			return NULL;
+
+		std::map<const Name*, Verb*>::iterator iter = verbs.find(&name);
+
+		if (iter != verbs.end())
+			return iter->second;
+
+		if (!parent)
+			return NULL;
+
+		return parent->getVerb(name);
+	}
+}
+
+#include "StandardVerbs.h"
+
+RBX::Verb::Verb(VerbContainer* container, std::string name)
+	: name(Name::declare(name.c_str(), -1)), container(container) {
+	container->verbs[&this->name] = this;
+}
+
+template class std::_Tmap_traits<RBX::Name const *,RBX::Verb *,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,RBX::Verb *> >,0>;
+template class std::_Tree<std::_Tmap_traits<RBX::Name const *,RBX::Verb *,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,RBX::Verb *> >,0> >;
+template class std::allocator<std::pair<RBX::Name const * const,RBX::Verb *> >;
+
+// dedup: RBX::Verb::~Verb defined in VerbBaseLifetime.obj
+
+
+
+
+template class std::pair<std::_Tree<std::_Tmap_traits<RBX::Name const *,RBX::Verb *,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,RBX::Verb *> >,0> >::iterator,std::_Tree<std::_Tmap_traits<RBX::Name const *,RBX::Verb *,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,RBX::Verb *> >,0> >::iterator>;
+
+#include "v8tree/VerbContainer.h"
+
+// dedup: RBX::VerbContainer::VerbContainer defined in VerbContainer.obj
+
+// removed: dead (OPT:REF), no original identity: VerbContainer::setVerbParent
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Name const * const,RBX::Verb *> > >;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Name const *,RBX::Verb *,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,RBX::Verb *> >,0> >::_Node *>;
+template class std::map<RBX::Name const *,RBX::Verb *,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,RBX::Verb *> > >;

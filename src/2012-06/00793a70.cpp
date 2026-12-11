@@ -1,29 +1,28 @@
-// from server: 63% by atomic.potato
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+struct P0 { char d[0x1c]; };
+struct P1 { int x; };
+struct C : P0, P1 { int fn(int); };
+typedef int (C::*PMF)(int);
+struct Val { void set(int* v); };
+struct Out { int pad; int type; Val val; };
+void* conv(Out* a, void* p, int z);
+int typeId();
 struct S {
-    char pad0[0x30];
-    int (__stdcall *fn)(int, int);
-    char pad34[0x4];
-    char pad38[0x8];
-    void method(int, int);
+    char pad[0x30];
+    PMF pmf;
+    char field[8];
+    void method(P1* b, Out* a);
 };
-
-extern "C" int __stdcall sub_532A10(int, void*, int);
-extern "C" int __stdcall sub_6C1280();
-extern "C" void __stdcall sub_40E3F0(void*, int*);
-
-void S::method(int a, int b)
+void S::method(P1* b, Out* a)
 {
-    int r;
-    sub_532A10(a, (char*)this + 0x38, 0);
-    int* p = (int*)b;
-    if (p)
-        p = (int*)((char*)p - 0x1c);
-    else
-        p = 0;
-    int (__stdcall *f)(int, int) = *(int (__stdcall**)(int, int))((char*)this + 0x30);
-    int off = *(int*)((char*)this + 0x34);
-    r = f((int)p + off, a);
-    int t = sub_6C1280();
-    *(int*)((char*)a + 4) = t;
-    sub_40E3F0((char*)a + 8, &r);
+    void* r = conv(a, field, 0);
+    C* c = static_cast<C*>(b);
+    PMF f = pmf;
+    int res = (c->*f)((int)r);
+    a->type = typeId();
+    a->val.set(&res);
 }
+
+

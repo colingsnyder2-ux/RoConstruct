@@ -17,7 +17,7 @@ namespace _internal {
 typedef bool (__cdecl *AssertHook)(const char* expr, const std::string& msg,
                                    const char* file, int line,
                                    bool& ignoreAlways, bool useGui);
-extern AssertHook g_0094278c;
+namespace _internal { extern AssertHook _failureHook; } // 0x0094278c
 
 class System {
 public:
@@ -70,9 +70,9 @@ public:
     if (!(flag) && !(cond)) { \
         _internal::_releaseInputGrab_(); \
         bool doExit = false; \
-        if (g_0094278c != 0) { \
+        if (_internal::_failureHook != 0) { \
             std::string m(msgText); \
-            doExit = g_0094278c(exprText, m, \
+            doExit = _internal::_failureHook(exprText, m, \
                 "d:\\Roblox\\Releases\\2008.06.17\\Client\\Rendering\\g3d\\include\\G3D/Table.h", \
                 line, flag, true); \
         } \

@@ -1,28 +1,34 @@
-// from server: 81% by tester
-// roc 2012-06 00814a10  unit: RBX::VWeld::?$FactoryProduct  size: 139 bytes
-// Make this compile to the exact bytes below, then: roc check 2012-06 00814a10
-
-extern "C" int __stdcall sub_983448(int, int, int, int, int);
-extern "C" void __stdcall sub_414da0();
-
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD /GR
+struct Desc;
+extern Desc desc;
+namespace RBX {
+class Joint { public: virtual ~Joint(); };
+class ManualWeldJoint : public Joint { public: char pad[0x90]; int v; };
+class ManualGlueJoint : public Joint { public: char pad[0xf8]; int v; };
+}
+using namespace RBX;
 struct S {
     char pad[0xa8];
-    int field_a8;
-    void f(int);
+    Joint* joint;
+    void raisePropertyChanged(Desc&);
+    void set(int v);
 };
 
-void S::f(int arg) {
-    int a = sub_983448(field_a8, 0, 0xdc2d44, 0xddba3c, 0);
-    int b = sub_983448(field_a8, 0, 0xdc2d44, 0xddbb24, 0);
-    if (a != 0) {
-        if (arg != *(int*)(a + 0x94)) {
-            *(int*)(a + 0x94) = arg;
-            sub_414da0();
+void S::set(int v)
+{
+    ManualWeldJoint* a = dynamic_cast<ManualWeldJoint*>(joint);
+    ManualGlueJoint* b = dynamic_cast<ManualGlueJoint*>(joint);
+    if (a) {
+        if (v != a->v) {
+            a->v = v;
+            raisePropertyChanged(desc);
         }
-    } else if (b != 0) {
-        if (arg != *(int*)(b + 0xfc)) {
-            *(int*)(b + 0xfc) = arg;
-            sub_414da0();
+    } else if (b) {
+        if (v != b->v) {
+            b->v = v;
+            raisePropertyChanged(desc);
         }
     }
 }

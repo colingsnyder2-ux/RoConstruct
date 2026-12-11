@@ -1,4 +1,5 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/g3d-image-2008
+// NOT BYTE-EXACT for encodeJPEG 0050e8a0, same behaviour as upstream; registered as a stopgap for the link.
 // 2008-06 native G3DGImage_jpeg (inactive): upstream tools/libs/g3d-6.09/source/G3Dcpp/GImage_jpeg.cpp, verbatim.
 #line 1 ".\\G3Dcpp\\GImage_jpeg.cpp"
 /**

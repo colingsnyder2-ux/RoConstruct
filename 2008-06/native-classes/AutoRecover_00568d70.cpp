@@ -2,20 +2,12 @@
 // INFERRED: header paths and the vtable layout are guesses. The thirteen vtable stores
 // at 0x00/0x10/0x14/0x20/0x24/0x44/0x64/0x84/0xa4/0xc4/0x130/0x150/0x170 come from
 // the compiler (base-class and virtual-base setup) after the ServiceProvider ctor call.
-#include "v8tree/ServiceProvider.h"
+#include "v8datamodel/GlobalSettings.h"
+#include "v8tree/Service.h" // INFERRED: ServiceProvider is declared in Service.h (no v8tree/ServiceProvider.h exists)
 
 namespace RBX {
 
-extern const char* const sGlobalSettings;
-
-// INFERRED: NonFactoryProduct<Base, &name> derives from Base and only adds vtables.
-template<class T, const char* const* Name>
-class NonFactoryProduct : public T {
-public:
-    NonFactoryProduct() : T() {}
-};
-
 // Explicit instantiation emits the target constructor.
-template class NonFactoryProduct<ServiceProvider, &sGlobalSettings>;
+template class NonFactoryProduct<ServiceProvider, sGlobalSettings>;
 
 }

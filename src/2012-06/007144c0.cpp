@@ -1,20 +1,16 @@
-// from server: 83% by Intel
-typedef unsigned long DWORD;
-typedef int BOOL;
+// from server: 100% by Xemicl
+// roc-lang: cpp
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+extern "C" void __cdecl sub_972290(unsigned char, const char*);
+extern unsigned char byte_E580B3;
+extern char (__cdecl *dword_E5809C)(const char*, const char*, int);
 
-extern "C" BOOL __stdcall G1_func_00972eb0(void* thisptr);
-extern "C" BOOL __stdcall G1_func_00972290(int, const char*);
-extern "C" BOOL __cdecl G1_func_00E5809C(int, const char*, const char*);
-
-extern unsigned char G1_byte_00E580B3;
-extern DWORD G1_dword_00E5809C;
-
-extern const char G1_str_00BA0D10[];
-extern const char G1_str_00BA1D98[];
-extern const char G1_str_00BA1EC0[];
-
+struct Connection { bool connected() const; };
 struct Tool
 {
+    char pad[0x244];
+    Connection handleTouched;
     void func_0070F460();
     void func_00713300();
     void func_00713530();
@@ -26,24 +22,10 @@ struct Tool
 
 void Tool::func_007144C0()
 {
-    if (G1_byte_00E580B3 != 0)
-    {
-        void* checkPtr = (char*)this + 0x244;
-        if (G1_func_00972eb0(checkPtr))
-        {
-            if (G1_dword_00E5809C != 0)
-            {
-                if (G1_func_00E5809C(0x147, G1_str_00BA0D10, G1_str_00BA1D98))
-                {
-                    goto LABEL_END;
-                }
-            }
-            int flag = G1_byte_00E580B3;
-            G1_func_00972290(flag, G1_str_00BA1EC0);
-        }
+    if (byte_E580B3 != 0 && handleTouched.connected()) {
+        if (dword_E5809C == 0 || !dword_E5809C("!handleTouched.connected()", "C:\\TeamCity\\buildAgent\\work\\8348b47e373515f7\\Client\\App\\v8datamodel\\Tool.cpp", 327))
+            sub_972290(byte_E580B3, "!handleTouched.connected() file: C:\\TeamCity\\buildAgent\\work\\8348b47e373515f7\\Client\\App\\v8datamodel\\Tool.cpp line: 327");
     }
-
-LABEL_END:
     this->func_0070F460();
     this->func_00713300();
     this->func_00713530();

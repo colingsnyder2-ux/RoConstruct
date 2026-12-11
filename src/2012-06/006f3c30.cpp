@@ -1,26 +1,9 @@
-// from server: 64% by atomic.potato
-struct S;
-
-typedef int (__thiscall S::*Method)();
-
-struct V
-{
-    int pad[1];
-    Method method;
-};
-
-struct S
-{
-    S* owner;
-    int pad[2];
-    V* value;
-    int f();
-};
-
-int S::f()
-{
-    S* p = owner;
-    V* v = *(V**)((char*)p + 0x150);
-    int result = (p->*v->method)();
-    return *(int*)((char*)result + 0x148) == 3;
-}
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+struct R { char pad[0x148]; int k; };
+struct Sub { virtual void v0(); virtual R* v1(); };
+struct O { char pad[0x150]; Sub sub; };
+struct S { int a, b, c; O* owner; };
+struct S2 { char pad[0xc]; O* o; bool f(); };
+bool S2::f() { return o->sub.v1()->k == 3; }

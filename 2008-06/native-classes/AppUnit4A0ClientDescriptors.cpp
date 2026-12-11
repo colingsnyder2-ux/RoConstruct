@@ -110,3 +110,8 @@ template RBX::Reflection::BoundFuncDesc<NetworkClient, void(int), 1>::BoundFuncD
 	const char*, const char*, int, RBX::Reflection::FunctionDescriptor::Security);
 template void RBX::Reflection::BoundFuncDesc<NetworkClient, void(int), 1>::execute(RBX::Reflection::DescribedBase*,
 	RBX::Reflection::FunctionDescriptor::Arguments&) const;
+
+// 007f1b60 (object 00970be8; atexit 007fbb60): the "Connect" descriptor. INFERRED: argument names from the donor Client.cpp
+// (strings at 008231f0..00823218); defaults 0 for clientPort and 30 for threadSleepTime, security AnyCaller.
+static RBX::Reflection::BoundFuncDesc<NetworkClient, void(std::string, int, int, int), 4> f_connect(&NetworkClient::connect, "Connect",
+	"server", "serverPort", "clientPort", 0, "threadSleepTime", 30, RBX::Reflection::FunctionDescriptor::AnyCaller);

@@ -1,3 +1,4 @@
+// from server: 33% by student
 // from server: 30% by colin
 struct CXTPOffice2007Image
 {

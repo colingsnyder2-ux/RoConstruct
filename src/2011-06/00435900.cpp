@@ -1,39 +1,22 @@
-// from server: 78% by colin
-// roc-lang: cpp
-// roc-cl: 21022
-// roc-flags: /O2 /GS- /EHsc /MD
-// roc-lib: boost-1.34.1 libs/regex/src/instances.cpp
+// from server: 100% by lenkuti
 
-// Candidate translation unit (score above; library headers required).
-/*
- *
- * Copyright (c) 1998-2002
- * John Maddock
- *
- * Use, modification and distribution are subject to the 
- * Boost Software License, Version 1.0. (See accompanying file 
- * LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
- *
- */
+extern "C" void __cdecl fn_00401610(void*, void*);
+extern "C" void __cdecl fn_0080b15d(void*);
+extern void fn_004358d0();
 
- /*
-  *   LOCATION:    see http://www.boost.org for most recent version.
-  *   FILE:        instances.cpp
-  *   VERSION:     see <boost/version.hpp>
-  *   DESCRIPTION: regex narrow character template instances.
-  */
+int g_00cb2728;
+int g_00cb272c;
+int g_00cb2730;
+char g_00cb2734;
 
-#define BOOST_REGEX_SOURCE
-
-#include <boost/regex/config.hpp>
-
-#if !defined(BOOST_REGEX_NO_EXTERNAL_TEMPLATES)
-#define BOOST_REGEX_NARROW_INSTANTIATE
-
-#ifdef __BORLANDC__
-#pragma hrdstop
-#endif
-
-#include <boost/regex.hpp>
-
-#endif
+int* func_00435900()
+{
+    fn_00401610((void*)0xcb2734, (void*)0x4358d0);
+    if (!(g_00cb2730 & 1)) {
+        g_00cb2730 |= 1;
+        g_00cb2728 = 0;
+        g_00cb272c = 0;
+        fn_0080b15d((void*)0xa30c10);
+    }
+    return &g_00cb2728;
+}

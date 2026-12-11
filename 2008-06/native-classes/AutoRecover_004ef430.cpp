@@ -49,7 +49,7 @@ namespace G3D {
 }
 
 extern "C" int __fastcall fn_004e9890(void* self, int unusedEdx, int a1, int a2);
-extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
+extern "C" int __fastcall fn_004d7e30(void* self);
 extern "C" int __fastcall fn_004e5cd0(void* self, int unusedEdx, int a1);
 extern "C" int __fastcall fn_004e7630(void* self, int unusedEdx, int a1, int a2);
 extern "C" int __fastcall fn_004e5d30(void* self, int unusedEdx, int a1);
@@ -128,7 +128,7 @@ extern "C" G3D::Texture* fn_004ef430(unsigned int a1, unsigned int a2)
         G3D::System::memset(tmp.buckets, 0, 0x28);
         fn_004e9890(reg, 0, (int)&a2, (int)&tmp);
         tmp.vtbl = (void*)g_00826c14;
-        fn_004d7e30(&tmp, 0);
+        fn_004d7e30(&tmp);
     }
 
     TexNode* node = findNode(reg, a2);

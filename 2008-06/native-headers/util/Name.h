@@ -10,8 +10,12 @@ namespace RBX
 	class Name : boost::noncopyable
 	{
 	private:
-		// TODO: NamMap is a new class, not a typedef
-		typedef std::map<std::string, Name*> NamMap;
+		// Nested class (donor Name.h): its own destructor ~NamMap 00553e60 deletes every Name; the static in namMap() is a NamMap.
+		class NamMap : public std::map<std::string, Name*>
+		{
+		public:
+			~NamMap();
+		};
 
 	private:
 		int dictionaryIndex;
@@ -67,7 +71,7 @@ namespace RBX
 	private:
 		static boost::mutex& mutex();
 		static std::map<int, Name*>& dictionary();
-		static NamMap& namMap();
+		static std::map<std::string, Name*>& namMap();  // returns the base: original mangling ?namMap@Name@RBX@@CAAAV?$map@...
 
 	public:
 		static const Name& getNullName();

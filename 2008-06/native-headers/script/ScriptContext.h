@@ -75,7 +75,10 @@ namespace RBX
         // Provisional member types; 005ae490/005ae730 establish offsets, not full ABI.
         double exeTime0;
         double exeTime1;
-        int exeState;
+        // INFERRED: volatile — the watchdog thread (005ab4b0) updates it through InterlockedExchange (005ab66b) and
+        // resume 005ae0d0 reads it with a plain mov/test; volatile reproduces the ctor 005ae490 store order
+        // (fstp [0x1c0] before mov [0x1c8]) byte-exactly.
+        volatile int exeState;
         boost::scoped_ptr<boost::thread> exeThread;
         boost::mutex exeMutex;
         boost::condition exeCondition;

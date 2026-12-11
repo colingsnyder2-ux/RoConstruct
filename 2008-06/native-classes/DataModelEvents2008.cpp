@@ -9,37 +9,37 @@
 
 namespace RBX
 {
-	void DataModel::onChildAdded(Instance* child)
-	{
-		ServiceProvider::onChildAdded(child);
+	// dedup: RBX::DataModel::onChildAdded defined in client_app_v8datamodel_DataModel.cpp.obj
 
-		if (child->getClassName() == "NetworkClient")
-		{
-			Verb* lockPlayMode = getVerb("LockPlayMode");
-			if (lockPlayMode)
-				lockPlayMode->doIt(NULL);
 
-			workspace->setNullMouseCommand();
-		}
-	}
 
-	void DataModel::onEvent(const RunService* source, RunTransition event)
-	{
-		if (!renderEnabled)
-			return;
 
-		switch (event.newState)
-		{
-		case RS_NORMAL:
-			if (event.oldState == RS_RUNNING)
-				workspace->reset();
-			break;
-		case RS_RUNNING:
-			workspace->start();
-			break;
-		case RS_PAUSED:
-			workspace->stop();
-			break;
-		}
-	}
+
+
+
+
+
+
+
+
+
+	// dedup: RBX::DataModel::onEvent defined in client_app_v8datamodel_DataModel.cpp.obj
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

@@ -1,6 +1,9 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: opaque type, only used by pointer in this unit
+struct ViewChunk;
+struct SharedInstance;
 // INFERRED: no class header available; layout reconstructed from raw offsets.
-extern "C" ViewChunk* __fastcall fn_004eaae0(ViewChunk* self, int unusedEdx, float arg1, SharedInstance* arg2, void* arg3);
+extern "C" ViewChunk* __fastcall fn_004eaae0(int self, int unusedEdx, int arg1);
 extern "C" int __fastcall fn_004ea490(void* self, int unusedEdx, int a1);
 extern "C" int __fastcall fn_004e9020(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
 

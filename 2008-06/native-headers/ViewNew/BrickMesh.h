@@ -11,12 +11,15 @@
 //   (called by the ViewG3D / ViewRbxGfx dtors 004dc2c0 / 004db58c), releaseUnused 004e5710. Cache, cache, cacheFlag,
 //   initCache and releaseUnused are descriptive names (no symbols); flushCache follows the donor BrickMesh.h.
 #include "ViewNew/RenderBaseMesh.h"
+#include <G3D/Vector4.h>
 #include <boost/thread/once.hpp>
 
 namespace RBX
 {
+	class BrickColor;
 	namespace ViewNew
 	{
+		class RenderSurfaceTypes;  // full definition: ViewNew/QuadVolume.h; by-value params only need the declaration
 		class BrickMesh : public RenderBase::Mesh
 		{
 		public:
@@ -36,6 +39,13 @@ namespace RBX
 			// LevelRef typedef, which the partsurface-profile copy of RenderBaseMesh.h does not declare.
 			void appendBevelQuad(G3D::ReferenceCountedPointer<RenderBase::Mesh::Level>& level, int a, int b, int c, int d,
 				int* corners);
+			// 004e2c80 (thiscall ret 0xc): plain brick level: a Level (new 0x28, QUADS) appended to levels, six
+			// buildBevelFace instances (004de360..004e2040, Fn_004de360.cpp) and, when meshBevel (0x972758) is
+			// positive, the twelve flat bevel quads and eight corner triangles. INFERRED: the name.
+			void buildPlain(const G3D::Vector3& size, RenderSurfaceTypes surfaceTypes, BrickColor color);
+			// 004e3720 (thiscall ret 0x1c): the bevelled builder; four extra arguments (unsigned* / Vector4* / unsigned* / float)
+			// are INFERRED from the callers' pushes. INFERRED: the name.
+			void buildBevel(const G3D::Vector3& size, RenderSurfaceTypes surfaceTypes, BrickColor color, const unsigned* atlasIndices, const G3D::Vector4* rectangles, const unsigned* flags, float margin);
 		};
 	}
 }

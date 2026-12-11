@@ -62,7 +62,7 @@ void call_once(void (*)(), long&);
 extern "C" void fn_0045b820(void);
 extern "C" long g_0096de94;
 void* __cdecl slot_index_fn();             // fn_0045b2b0
-extern "C" void (__cdecl* invalid_parameter_noinfo)();
+extern "C" void (__cdecl* _imp___invalid_parameter_noinfo)();
 
 struct RefAttach : Ref {
     void attach(S*); // Instance::setParent (thiscall)
@@ -77,7 +77,7 @@ extern "C" Ref* __fastcall fn_0045de20(S* self, int unusedEdx)
         boost::call_once(fn_0045b820, g_0096de94);
         unsigned index = (unsigned)slot_index_fn();
         if (index >= (unsigned)(self->last - self->first))
-            invalid_parameter_noinfo();
+            _imp___invalid_parameter_noinfo();
         Entry& entry = self->first[index];
         entry.value = p.value;
         entry.owner = p.owner;

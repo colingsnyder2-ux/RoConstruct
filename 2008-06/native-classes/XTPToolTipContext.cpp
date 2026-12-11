@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/Common
+// native-flags: /O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /D_WIN32_WINNT=0x0400 /DWINVER=0x0400 /D_WIN32_IE=0x0400 /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/Common
 // 2008-06 native XTPXTPToolTipContext (inactive): upstream tools/libs/xtp-11.2.2/Source/Common/XTPToolTipContext.cpp, verbatim.
 // XTPToolTipContext.cpp: implementation of the CXTPToolTipContext class.
 //
@@ -20,6 +20,12 @@
 //
 /////////////////////////////////////////////////////////////////////////////
 
+#include <mbstring.h>
+#undef _tcscmp
+#define _tcscmp(a,b) _mbscmp(reinterpret_cast<const unsigned char*>(a),reinterpret_cast<const unsigned char*>(b))
+#include <windows.h>
+#undef WM_KEYLAST
+#define WM_KEYLAST 0x0108   // INFERRED: target compares message <= 0x108 (pre-WM_UNICHAR SDK value; same as R1_XTPToolTipHelper.cpp)
 #include "stdafx.h"
 
 #if _MSC_VER < 1200
@@ -699,60 +705,7 @@ void CXTPToolTipContextToolTip::SetVisibleTool(TOOLITEM* pVisibleTool)
 	}
 }
 
-void CXTPToolTipContextToolTip::RelayEvent(LPMSG lpMsg)
-{
-	if (!m_bActive)
-		return;
-
-	if (!((lpMsg->message >= WM_MOUSEFIRST && lpMsg->message <= WM_MOUSELAST) ||
-		(lpMsg->message >= WM_NCMOUSEMOVE && lpMsg->message <= WM_NCMBUTTONDBLCLK)))
-		return;
-
-	TOOLITEM* pVisibleTool = FindTool();
-
-	if (lpMsg->message == WM_LBUTTONDOWN)
-	{
-		if (pVisibleTool)
-		{
-			m_toolDisabled = *pVisibleTool;
-			pVisibleTool = 0;
-		}
-	}
-	if (pVisibleTool && (m_toolDisabled.IsEqual(pVisibleTool)))
-	{
-		pVisibleTool = 0;
-	}
-
-	if (m_nDelayTimer && !m_toolDelay.IsEqual(pVisibleTool))
-	{
-		KillTimer(m_nDelayTimer);
-		m_nDelayTimer = 0;
-		m_toolDelay.Reset();
-	}
-
-	if (pVisibleTool)
-	{
-		if (!m_toolVisible.IsEqual(pVisibleTool))
-		{
-			if (GetTickCount() - m_dwLastTip < m_nDelayReshow)
-			{
-				SetVisibleTool(pVisibleTool);
-			}
-			else if (!m_toolDelay.IsEqual(pVisibleTool))
-			{
-				m_toolDelay = *pVisibleTool;
-				m_nDelayTimer = SetTimer(1, m_nDelayInitial, NULL);
-			}
-		}
-	}
-	else
-	{
-		SetVisibleTool(0);
-	}
-
-
-}
-
+// dedup: CXTPToolTipContextToolTip::RelayEvent defined in Fn_0070c200.obj
 void CXTPToolTipContextToolTip::DrawEntry(CDC* pDC, TOOLITEM* lpToolInfo, CRect rc)
 {
 	CString str = lpToolInfo->strCaption;
@@ -1507,42 +1460,42 @@ void CXTPToolTipContext::CHTMLToolTip::OnVisibleChanged(BOOL bVisble)
 // Construction/Destruction
 //////////////////////////////////////////////////////////////////////
 
-CXTPToolTipContext::CXTPToolTipContext()
-{
-	m_pToolTip = 0;
-	m_bShowTitleAndDescription = FALSE;
-	m_bShowImage = FALSE;
-	m_nImageSize = ICON_BIG;
-	m_nImageBase = 0;
-	m_toolStyle = xtpToolTipStandard;
-	m_nMaxTipWidth = ::GetSystemMetrics(SM_CXSCREEN) / 2;
-	ZeroMemory(&m_lastInfo, sizeof(m_lastInfo));
-
-	m_dwComCtlVersion = XTPSystemVersion()->GetComCtlVersion();
-
-	m_clrTipTextColor = m_clrTipBkColor = COLORREF_NULL;
-	m_nIconTitle = TTI_INFO;
-	m_dwStyle = TTS_NOPREFIX;
-	m_rcMargin.SetRect(0, 0, 0, 0);
-
-	m_nDelayAutoPop = m_nDelayInitial = m_nDelayReshow = -1;
+// dedup: CXTPToolTipContext::CXTPToolTipContext defined in Fn_0070b8e0.obj
 
 
-	NONCLIENTMETRICS ncm;
-	::ZeroMemory(&ncm, sizeof(NONCLIENTMETRICS));
-
-	ncm.cbSize = sizeof(NONCLIENTMETRICS);
-	VERIFY(::SystemParametersInfo(SPI_GETNONCLIENTMETRICS,
-		sizeof(NONCLIENTMETRICS), &ncm, 0));
-
-	ncm.lfStatusFont.lfWeight = FW_NORMAL;
-	m_fnt.CreateFontIndirect(&ncm.lfStatusFont);
-
-	ncm.lfStatusFont.lfWeight = FW_BOLD;
-	m_fntTitle.CreateFontIndirect(&ncm.lfStatusFont);
 
 
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 CXTPToolTipContext::~CXTPToolTipContext()
 {
@@ -1712,21 +1665,7 @@ void CXTPToolTipContext::SetDelayTime(DWORD dwDuration, int iTime)
 }
 
 
-void CXTPToolTipContext::RelayToolTipMessage(CWnd* pToolTip, MSG* pMsg)
-{
-	// transate the message based on TTM_WINDOWFROMPOINT
-	MSG msg = *pMsg;
-	msg.hwnd = (HWND)pToolTip->SendMessage(TTM_WINDOWFROMPOINT, 0, (LPARAM)&msg.pt);
-	CPoint pt = pMsg->pt;
-	if (msg.message >= WM_MOUSEFIRST && msg.message <= WM_MOUSELAST)
-		::ScreenToClient(msg.hwnd, &pt);
-	msg.lParam = MAKELONG(pt.x, pt.y);
-
-	// relay mouse event before deleting old tool
-	pToolTip->SendMessage(TTM_RELAYEVENT, 0, (LPARAM)&msg);
-}
-
-
+// dedup: CXTPToolTipContext::RelayToolTipMessage defined in Fn_0070bba0.obj
 void CXTPToolTipContext::FilterToolTipMessage(CWnd* pWndHost, UINT message, WPARAM wParam, LPARAM lParam)
 {
 	MSG msg;

@@ -48,12 +48,12 @@ void CRobloxWnd::sub_0045c890()
     // `std::auto_ptr<RBX::ViewBase>`, the same reset shape setDataModel 0045f7b0 uses for +0xb0 / +0xb4, and openrbx
     // RobloxWnd.cpp tests `m_unk0xa8.get() == NULL`). The cast stands in for that member type until the header has it.
     // The target reloads the member before every use, so no local copy is kept.
-    if (reinterpret_cast<std::auto_ptr<RBX::ViewBase>&>(slot_b0).get() == NULL || dataModelPtr == NULL)
+    if (slot_b0.get() == NULL || dataModelPtr == NULL)
         return;
 
     RBX::DataModel::Lock lock(dataModelPtr);
-    float shadingQuality = static_cast<RBX::ViewBase*>(slot_b0)->getShadingQuality();
-    float meshDetail = static_cast<RBX::ViewBase*>(slot_b0)->getMeshDetail();
+    float shadingQuality = slot_b0->getShadingQuality();
+    float meshDetail = slot_b0->getMeshDetail();
     if (throttle < -0.01) {
         shadingQuality *= 0.8f;
         meshDetail *= 0.8f;
@@ -73,6 +73,6 @@ void CRobloxWnd::sub_0045c890()
         if ((mode_5c == 4 || mode_5c == 3) && Ogre::sRoot && Ogre::sRoot->getRenderSystem()
             && !Ogre::sRoot->getRenderSystem()->getCapabilities()->hasCapability(Ogre::RSC_VERTEX_PROGRAM))
             RBX::shadowsEnabled = false;
-        static_cast<RBX::ViewBase*>(slot_b0)->updateSettings(shadingQuality, meshDetail, RBX::shadowsEnabled, distance);
+        slot_b0->updateSettings(shadingQuality, meshDetail, RBX::shadowsEnabled, distance);
     }
 }

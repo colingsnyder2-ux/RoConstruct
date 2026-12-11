@@ -96,6 +96,9 @@ namespace RBX
 		// (+0xc4), and for each joint in the kernel (IPipelined stage type 7) that isBroken (slot 7) raises AutoDestroy on
 		// the +0x20 base (005e99d0) under inJointNotification (+0xa5). Caller World::step 005e9fd0.
 		void doBreakJoints();
+		// 005e9dd0 (`ret 4`, built in AppUnit5E8_2008World.cpp against the engine-world header): raises AutoDestroy under
+		// inJointNotification; called by insertJoint 005ea320 for an existing joint between the same two primitives.
+		void destroyJoint(Joint* j);
 		// INFERRED: placeholder names (no name evidence; registry func_005e9550 / func_005e9bb0). Private World::step
 		// helpers (callers World::step 005e9fd0 / 005ea193): both walk primitives (+0xac / +0xb0), take getAssembly
 		// 005e7570 and the 2008 moving test (SleepInfo +0x18 non-NULL, state 3 / 1 / 2), then refresh the cached
@@ -152,7 +155,7 @@ namespace RBX
 		void onJointPrimitiveSet(Joint* j, Primitive* p);
 		void insertJoint(Joint* j);
 		void removeJoint(Joint* j);
-		void ticklePrimitive(Primitive* p, int value);   // 005e9410
+		void ticklePrimitive(Primitive* p, bool value);   // 005e9410
 
 		// 005e91c0: contactManager (+0x84) -> ContactManager 0060cc50 (tail jump); donor name by call site
 		// (Primitive setMassInertia 005e8000 / setCoordinateFrame 005e8200 after an extents change).

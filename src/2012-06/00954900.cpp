@@ -1,16 +1,13 @@
-// from server: 64% by atomic.potato
-struct S
-{
+// from server: 100% by Xemicl
+// roc-cl: 21022
+// roc-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD
+struct __declspec(dllimport) String { String(const char*); String(const String&); ~String(); char d[28]; };
+struct S {
     char pad[0x4c];
-    char flag;
-    int f(const char *);
+    bool flag;
+    String f();
 };
-
-extern "C" int __stdcall G1_func_00B22648(void *, const char *);
-
-int S::f(const char *arg)
+String S::f()
 {
-    const char *name = flag ? "DragCursor" : "GrabRotateCursor";
-    G1_func_00B22648((void *)this, name);
-    return (int)this;
+    return String(flag ? "GrabRotateCursor" : "DragCursor");
 }

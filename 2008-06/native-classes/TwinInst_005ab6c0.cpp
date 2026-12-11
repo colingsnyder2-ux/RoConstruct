@@ -7,5 +7,4 @@
 #include "LuaBridge2008/LuaInstanceBridge2008.h"
 template class RBX::Lua::Bridge<boost::shared_ptr<RBX::Lua::ThreadRef::Node>, true>;
 template bool RBX::Lua::Bridge<boost::shared_ptr<RBX::Lua::ThreadRef::Node>, true>::getValue<RBX::Reflection::Value>(lua_State*, size_t, RBX::Reflection::Value&);
-template class RBX::Lua::SharedPtrBridge<RBX::Lua::ThreadRef::Node>;
-template bool RBX::Lua::SharedPtrBridge<RBX::Lua::ThreadRef::Node>::getPtr<RBX::Reflection::Value>(lua_State*, size_t, RBX::Reflection::Value&);
+// INFERRED: the exe only has Bridge<shared_ptr<Node>, true> (593be0 on_index, 005aaa30/005ab6c0 registerClass); instantiating SharedPtrBridge<Node> would add the non-existent Bridge<..., false> base members, so it is omitted.

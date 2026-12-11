@@ -11,4 +11,9 @@
 #include "reflection/signal.h"
 #include "G3D/Vector3.h"
 typedef RBX::Reflection::SignalDescImpl<1,void (G3D::Vector3)>::GenericSlotAdapter F;
-template boost::function1<void, G3D::Vector3, std::allocator<void> >::function1(F, boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);
+// INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF), see fix_c2770.py
+#pragma auto_inline(off)
+#pragma inline_depth(0)
+void c2770_FunctorInst_00638e60_1(F g) { boost::function1<void, G3D::Vector3, std::allocator<void> > f(g); }
+#pragma inline_depth()
+#pragma auto_inline(on)

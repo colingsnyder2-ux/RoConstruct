@@ -39,7 +39,9 @@ template RunProcBind boost::bind<void, RBX::RunService, boost::shared_ptr<RBX::D
 	boost::shared_ptr<RBX::RunService>, boost::shared_ptr<RBX::DataModel> >(
 	void (RBX::RunService::*)(boost::shared_ptr<RBX::DataModel>), boost::shared_ptr<RBX::RunService>,
 	boost::shared_ptr<RBX::DataModel>);
-template boost::function0<void, std::allocator<boost::function_base> >::function0(RunProcBind, int);
+// INFERRED: second parameter spelled as boost's own enable_if_c<...>::type (as the FunctorInst_* units do); a plain `int` never matched the ctor template (C2770)
+// INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF), see fix_c2770.py
+void c2770_AppUnit554RunServiceTemplates_1(RunProcBind g) { boost::function0<void, std::allocator<boost::function_base> > f(g); }
 
 template boost::scoped_ptr<boost::thread>::~scoped_ptr();
 template std::deque<boost::function<void()> >::~deque();

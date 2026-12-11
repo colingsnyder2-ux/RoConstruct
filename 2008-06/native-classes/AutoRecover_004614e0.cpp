@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/scintilla-mfc-1.20
 #include "stdafx.h"
 // INFERRED: no -I in the fixed flags, so reach the Scintilla headers by relative path (CScriptEditor.h fails on Platform.h).
 #include "../../../tools/openrbx/Client/win/ScintillaDocView.h"

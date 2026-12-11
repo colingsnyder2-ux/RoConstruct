@@ -1,25 +1,15 @@
-// from server: 40% by atomic.potato
-struct UploadVideoVerb
-{
-    int Check();
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+struct Cb { virtual void a(); virtual bool b(); };
+struct Sink { virtual void v0(int x); };
+struct S {
+    int pad[0x20];
+    Cb *cb;
+    int g() { Cb *c = cb; if (c != 0 && c->b()) return 1; return 0; }
+    void f(Sink *s);
 };
-
-struct UploadVideoResult
+void S::f(Sink *s)
 {
-    int value;
-};
-
-int UploadVideoVerb::Check()
-{
-    UploadVideoResult* result = *(UploadVideoResult**)((char*)this + 0x80);
-    int value = 0;
-
-    if (result != 0)
-    {
-        int (**table)(UploadVideoResult*) = *(int (***)(UploadVideoResult*))result;
-        if (table[1](result))
-            value = 1;
-    }
-
-    return value;
+    s->v0(g());
 }

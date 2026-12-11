@@ -1,15 +1,20 @@
-// from server: 83% by atomic.potato
-extern "C" void __stdcall sub_00622f70(int);
-
-struct PrismBuilder
+// from server: 100% by Xemicl
+// roc-lang: cpp
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD /arch:SSE2
+struct Base
 {
-    PrismBuilder *f(int);
+    char pad[0x28];
+    Base(int);
 };
 
-PrismBuilder *PrismBuilder::f(int a1)
+struct PrismBuilder : Base
 {
-    sub_00622f70(a1);
-    *(int *)((char *)this + 0x28) = 0xc2;
-    *(volatile float *)((char *)this + 0x2c) = 0.0f;
-    return this;
+    int kind;
+    float value;
+    PrismBuilder(int);
+};
+
+PrismBuilder::PrismBuilder(int a1) : Base(a1), kind(0xc2), value(0.0f)
+{
 }

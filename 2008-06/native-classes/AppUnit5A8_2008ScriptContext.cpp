@@ -39,13 +39,13 @@ void ScriptContext::sandboxThread(lua_State* thread)
 }
 
 // 005a9120: RobloxExtraSpace (12 bytes before the lua_State, luaconf.h LUAI_EXTRASPACE) holds the thread counter.
-size_t ScriptContext::getThreadCount() const
-{
-    if (globalState)
-        return RobloxExtraSpace::get(globalState)->getThreadCount();
-    else
-        return 0;
-}
+// dedup: RBX::ScriptContext::getThreadCount defined in client_app_script_ScriptContext.cpp.obj
+
+
+
+
+
+
 
 // 005a86e0
 ScriptContext& ScriptContext::getContext(lua_State* thread)
@@ -100,39 +100,39 @@ int ScriptContext::wait(lua_State* thread)
 }
 
 // 005a9320
-int ScriptContext::print(lua_State* L)
-{
-    std::string msg;
-    int top = lua_gettop(L);
+// dedup: RBX::ScriptContext::print defined in Fn_005a9320.obj
 
-    lua_getglobal(L, "tostring");
 
-    for (int i = 1; i <= top; i++)
-    {
-        if (i > 1)
-            msg += ' ';
 
-        lua_pushvalue(L, -1);
-        lua_pushvalue(L, i);
-        lua_call(L, 1, 1);
 
-        const char* str = lua_tostring(L, -1);
 
-        if (!str)
-            throw std::runtime_error("'tostring' must return a string to 'print'");
 
-        msg += str;
 
-        if (i > 1)
-            fputs("\t", stdout);
 
-        lua_pop(L, 1);
-    }
 
-    StandardOut::singleton()->print(MESSAGE_OUTPUT, msg.c_str());
 
-    return 0;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // 005a8770 (Listener<RunService, RunTransition> slot: this is the listener subobject, globalState at +8)
 void ScriptContext::onEvent(const RunService* source, RunTransition event)
@@ -212,7 +212,7 @@ void ScriptContext::watchdog()
                 {
                     timeout = exeTime0;
 
-                    if (InterlockedExchange(reinterpret_cast<long*>(&exeState), 1) == 0)
+                    if (InterlockedExchange(reinterpret_cast<volatile long*>(&exeState), 1) == 0)
                         InterlockedIncrement(&timedOutScripts);
                 }
             }
@@ -235,7 +235,7 @@ void ScriptContext::onEvent(const RunService* source, Heartbeat event)
     if (exeTime0 > 0)
         exeTime1 = G3D::System::getLocalTime() + exeTime0;
 
-    if (InterlockedExchange(reinterpret_cast<long*>(&exeState), 0) == 1)
+    if (InterlockedExchange(reinterpret_cast<volatile long*>(&exeState), 0) == 1)
         InterlockedDecrement(&timedOutScripts);
 
     boost::posix_time::ptime t(boost::posix_time::second_clock::local_time());

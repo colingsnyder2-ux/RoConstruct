@@ -4,8 +4,7 @@ extern "C" void __fastcall fn_00502a70(void* self);
 extern "C" int __fastcall fn_004e60f0(void* self, int unusedEdx, void* a1);
 
 // INFERRED: local placement new, avoids <new>
-inline void* operator new(unsigned int, void* p) { return p; }
-inline void operator delete(void*, void*) {}
+// placement new provided by the forced-included MFC/CRT headers
 
 // INFERRED: element type of the 1-element array at +0x10; ctor/dtor are the vector-ctor/dtor callbacks
 struct Elem4 {

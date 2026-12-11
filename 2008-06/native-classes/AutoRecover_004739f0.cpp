@@ -26,7 +26,7 @@ extern bool g_00096ee7e;                         // 0x96ee7e: multitexture suppo
 extern void(__stdcall* g_0096f804)(unsigned);    // 0x96f804: glActiveTextureARB
 extern unsigned g_0096ef44;                      // 0x96ef44: texture memory counter
 extern bool g_0096efac;                          // 0x96efac: ignore-always flag
-extern bool(__cdecl* g_0094278c)(const char*, const std::string&, const char*, int, bool*, bool); // assert handler
+namespace G3D { namespace _internal { extern bool (__cdecl *_failureHook)(const char*, const std::string&, const char*, int, bool&, bool); } } // 0x94278c (real data pointer, not a toy g_ name)
 }
 
 namespace G3D {
@@ -94,11 +94,11 @@ extern "C" void __fastcall fn_004739f0(G3D::Texture* self, int unusedEdx, const 
 
     if (!g_0096efac && e != 0) {
         G3D::_internal::_releaseInputGrab_();
-        if (g_0094278c) {
+        if (G3D::_internal::_failureHook) {
             std::string msg = std::string("Error encountered during glBindTexture: ")
                               + (const char*)fn_00483a00((int)e);
-            bool r = g_0094278c("e == GL_NONE", msg, ".\\glg3dcpp\\Texture.cpp", 0x51c,
-                                &g_0096efac, true);
+            bool r = G3D::_internal::_failureHook("e == GL_NONE", msg, ".\\glg3dcpp\\Texture.cpp", 0x51c,
+                                g_0096efac, true);
             if (r) {
                 exit(-1);
             }

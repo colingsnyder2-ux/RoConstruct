@@ -25,11 +25,10 @@ public:
     static RBX::worker_thread::work_result upload(boost::shared_ptr<data>); // 0041d760
 };
 
-// CRuntimeClass via DECLARE_DYNAMIC (GetRuntimeClass 0044d440). Constructor 0044c3d0:
+// No DECLARE_DYNAMIC: original vtable 00816a64 slot 0 is the imported CWinApp::GetRuntimeClass (mfc90 #3659); 0044d440 is GetMessageMap. Constructor 0044c3d0:
 // CWinApp(NULL) (sizeof 0xa4), MainLogManager("Roblox") at +0xa4, std::string at +0xf0,
 // scoped_ptr<ErrorUploader> at +0x10c; vptr 00816a64.
 class CRobloxApp : public CWinApp {
-    DECLARE_DYNAMIC(CRobloxApp)
     DECLARE_MESSAGE_MAP()  // INFERRED: openrbx Client/win/Roblox.cpp BEGIN_MESSAGE_MAP(CRobloxApp, CWinApp)
 public:
     CRobloxApp();
@@ -37,6 +36,15 @@ public:
     virtual BOOL InitInstance();                   // 0044d810 (slot 22)
     virtual int Run();                             // 0044d790 (slot 23)
     virtual int ExitInstance();                    // 0044ad60 (slot 28)
+    afx_msg void OnAppAbout();                     // 00449d20 (ID_APP_ABOUT, first entry of the original map at 00816c58)
+    // Remaining entries of the original map at 00816c58 (names INFERRED from behavior; no symbols exist).
+    afx_msg void OnHelp();                         // 00449d90 (ID_HELP: opens wiki.roblox.com through rundll32 url.dll)
+    afx_msg void OnUpdateAlwaysEnable(CCmdUI*);    // 0042e550 (ID_HELP and 0x80de update-UI; ICF-shared with CBrowserView::OnUpdateRefresh)
+    afx_msg void OnObjectBrowser();                // 0044a2e0 (0x80de: opens IDE template +0x2c, the CObjectBrowser template)
+    afx_msg void OnQuitMessage(WPARAM, LPARAM);    // 00449550 (WM_USER+2 thread message: flash main window, string 0xc4, quit)
+    afx_msg void OnNewPlayDocument();              // 0044a300 (0x80f1: opens play template +0x24, then CRobloxDoc 00455c30)
+    afx_msg void OnUpdateReportErrors(CCmdUI*);    // 0044ce20 (0x80f1 update-UI: DebugSettings errorReporting + CApp::hasErrorFiles)
+    afx_msg void OnReportErrors();                 // 0044ce70 (0x8101: error report dialog or Dmp.ashx upload)
     BOOL initializeFramework(bool);                // 00449bf0
     void initializeSettings();                     // 0044c760
     void initializeEmptyDocument();                // 0044a2c0

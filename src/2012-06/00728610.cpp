@@ -1,27 +1,14 @@
-// from server: 65% by atomic.potato
-struct S {
-    char pad0[0x30];
-    int (__stdcall *fn30)(int, int);
-    int field34;
-    int field38;
-    char pad3c[0x84 - 0x3c];
-    int field84;
-    int method(int, int);
-};
-
-extern "C" int __stdcall G1_func_00534590(int, int, int);
-
-int S::method(int a, int b)
+// from server: 87% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+bool __cdecl g(bool, void*, int);
+struct S { char pad[0x30]; int (__thiscall *fn)(void*, bool); int adj; int idx; char m3c; int f(void* value, bool b); };
+int S::f(void* value, bool b)
 {
-    char ok = (char)G1_func_00534590(b, (int)(this->pad3c), 0);
-    int *p = (int *)a;
-    if (p)
-        p = (int *)((char *)p - 0x1c);
-    else
-        p = 0;
-    int idx = *(int *)((char *)p + 0x84);
-    int off = *(int *)(idx + this->field38);
-    int base = off + (int)p;
-    int arg = *(int *)(base + this->field34 + 0x84);
-    return this->fn30(arg, b);
+    b = g(b, &m3c, 0);
+    char* obj = (char*)value;
+    if (obj) obj -= 0x1c; else obj = 0;
+    int a = adj; int (__thiscall *p)(void*, bool) = fn; 
+    int off = *(int*)(*(char**)(obj + 0x84) + idx);
+    return p(obj + off + a + 0x84, b);
 }

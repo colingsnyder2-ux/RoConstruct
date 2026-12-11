@@ -1142,35 +1142,35 @@ void RenderDevice::setShininess(float s) {
 }
 
 
-void RenderDevice::setRenderMode(RenderMode m) {
-    minStateChange();
+// dedup: G3D::RenderDevice::setRenderMode defined in Fn_00476b50.obj
 
-    if (m == RENDER_CURRENT) {
-        return;
-    }
 
-    if (state.renderMode != m) {
-        minGLStateChange();
-        state.renderMode = m;
-        switch (m) {
-        case RENDER_SOLID:
-            glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
-            break;
 
-        case RENDER_WIREFRAME:
-            glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
-            break;
 
-        case RENDER_POINTS:
-            glPolygonMode(GL_FRONT_AND_BACK, GL_POINT);
-            break;
 
-        case RENDER_CURRENT:
-            return;
-            break;
-        }
-    }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 RenderDevice::RenderMode RenderDevice::renderMode() const {
@@ -1528,61 +1528,61 @@ void RenderDevice::setFramebuffer(const FramebufferRef &fbo) {
 }
 
 
-void RenderDevice::setDepthTest(DepthTest test) {
-    debugAssert(! inPrimitive);
+// dedup: G3D::RenderDevice::setDepthTest defined in Fn_00476d90.obj
 
-    minStateChange();
 
-	if (test == DEPTH_CURRENT) {
-		return;
-	}
 
-    if (state.depthTest != test) {
-        minGLStateChange();
-        if (test == DEPTH_ALWAYS_PASS) {
-            glDisable(GL_DEPTH_TEST);
-        } else {
-            minStateChange();
-            minGLStateChange();
-            glEnable(GL_DEPTH_TEST);
-            switch (test) {
-            case DEPTH_LESS:
-                glDepthFunc(GL_LESS);
-                break;
 
-            case DEPTH_LEQUAL:
-                glDepthFunc(GL_LEQUAL);
-                break;
 
-            case DEPTH_GREATER:
-                glDepthFunc(GL_GREATER);
-                break;
 
-            case DEPTH_GEQUAL:
-                glDepthFunc(GL_GEQUAL);
-                break;
 
-            case DEPTH_EQUAL:
-                glDepthFunc(GL_EQUAL);
-                break;
 
-            case DEPTH_NOTEQUAL:
-                glDepthFunc(GL_NOTEQUAL);
-                break;
 
-            case DEPTH_NEVER_PASS:
-                glDepthFunc(GL_NEVER);
-                break;
 
-            default:
-                debugAssertM(false, "Fell through switch");
-            }
-        }
 
-        state.depthTest = test;
 
-    }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 static GLenum toGLEnum(RenderDevice::StencilTest t) {
 
@@ -1710,105 +1710,105 @@ double RenderDevice::alphaTestReference() const {
 }
 
 
-void RenderDevice::setAlphaTest(AlphaTest test, double reference) {
-    debugAssert(! inPrimitive);
-
-    minStateChange();
-
-	if (test == ALPHA_CURRENT) {
-		return;
-	}
-
-    if ((state.alphaTest != test) || (state.alphaReference != reference)) {
-        minGLStateChange();
-        if (test == ALPHA_ALWAYS_PASS) {
-            
-            glDisable(GL_ALPHA_TEST);
-
-        } else {
-
-            glEnable(GL_ALPHA_TEST);
-            switch (test) {
-            case ALPHA_LESS:
-                glAlphaFunc(GL_LESS, reference);
-                break;
-
-            case ALPHA_LEQUAL:
-                glAlphaFunc(GL_LEQUAL, reference);
-                break;
-
-            case ALPHA_GREATER:
-                glAlphaFunc(GL_GREATER, reference);
-                break;
-
-            case ALPHA_GEQUAL:
-                glAlphaFunc(GL_GEQUAL, reference);
-                break;
-
-            case ALPHA_EQUAL:
-                glAlphaFunc(GL_EQUAL, reference);
-                break;
-
-            case ALPHA_NOTEQUAL:
-                glAlphaFunc(GL_NOTEQUAL, reference);
-                break;
-
-            case ALPHA_NEVER_PASS:
-                glAlphaFunc(GL_NEVER, reference);
-                break;
-
-            default:
-                debugAssertM(false, "Fell through switch");
-            }
-        }
-
-        state.alphaTest = test;
-        state.alphaReference = reference;
-    }
-}
+// dedup: G3D::RenderDevice::setAlphaTest defined in Fn_00477090.obj
 
 
 
 
-GLint RenderDevice::toGLStencilOp(RenderDevice::StencilOp op) const {
-
-    switch (op) {
-    case RenderDevice::STENCIL_KEEP:
-        return GL_KEEP;
-
-    case RenderDevice::STENCIL_ZERO:
-        return GL_ZERO;
-
-    case RenderDevice::STENCIL_REPLACE:
-        return GL_REPLACE;
-
-    case RenderDevice::STENCIL_INVERT:
-        return GL_INVERT;
-
-    case RenderDevice::STENCIL_INCR_WRAP:
-        if (GLCaps::supports_GL_EXT_stencil_wrap()) {
-            return GL_INCR_WRAP_EXT;
-        }
-        // Intentionally fall through
-
-    case RenderDevice::STENCIL_INCR:
-        return GL_INCR;
 
 
-    case RenderDevice::STENCIL_DECR_WRAP:
-        if (GLCaps::supports_GL_EXT_stencil_wrap()) {
-            return GL_DECR_WRAP_EXT;
-        }
-        // Intentionally fall through
 
-    case RenderDevice::STENCIL_DECR:
-        return GL_DECR;
 
-    default:
-        debugAssertM(false, "Fell through switch");
-        return GL_KEEP;
-    }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// dedup: G3D::RenderDevice::toGLStencilOp defined in Fn_004771b0.obj
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 void RenderDevice::setShader(const ShaderRef& s) {
@@ -2654,38 +2654,38 @@ void RenderDevice::endPrimitive() {
 }
 
 
-void RenderDevice::countTriangles(RenderDevice::Primitive primitive, int numVertices) {
-	switch (primitive) {
-    case LINES:
-        triangleCount += (numVertices / 2);
-        break;
+// dedup: G3D::RenderDevice::countTriangles defined in Fn_00477f00.obj
 
-    case LINE_STRIP:
-        triangleCount += (numVertices - 1);
-        break;
 
-    case TRIANGLES:
-        triangleCount += (numVertices / 3);
-        break;
 
-    case TRIANGLE_STRIP:
-    case TRIANGLE_FAN:
-        triangleCount += (numVertices - 2);
-        break;
 
-    case QUADS:
-        triangleCount += ((numVertices / 4) * 2);
-        break;
 
-    case QUAD_STRIP:
-        triangleCount += (((numVertices / 2) - 1) * 2);
-        break;
 
-    case POINTS:
-        triangleCount += numVertices;
-        break;
-    }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 void RenderDevice::setTexture(

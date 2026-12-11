@@ -1,12 +1,11 @@
-// from server: 65% by colin
-// roc-lang: cpp
+// from server: 100% by Xemicl
 // roc-cl: 21022
 // roc-flags: /O2 /GS- /EHsc /MD
-// roc-lib: templates-boost-1_34_1 signal_b.cpp
+#include <new>
+struct VT { void (__cdecl *m)(const void*, void*, int); };
+struct T {
+    const VT* vt; int pad; char buf[0x18]; int x;
+    T(const T& o) : vt(0) { if (o.vt) { vt = o.vt; o.vt->m(o.buf, buf, 0); } x = o.x; }
+};
+void construct(T* p, const T& v) { void* q = p; ::new(q) T(v); }
 
-// Candidate translation unit (score above; library headers required).
-#include <string>
-#include <boost/shared_ptr.hpp>
-struct T;
-#include <boost/signal.hpp>
-template class boost::signal<void (bool)>;

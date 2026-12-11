@@ -1,6 +1,9 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
+// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
 // roc-cl: 21022
 // roc-flags: /Od /Ob0 /GS /EHsc /MD
+// Batch 51: native-flags now match the block's real /Od /Ob0 /GS build (they were /O2 /Ob2 /Oy, so none of the rows matched):
+// with them every row 00551b30..00551f29, including both scalar deleting destructors 00551d50 / 00551f00 and
+// ~Render::TextureProxy 00551db0, is byte-exact.
 // RBX::TextureProxyBase and the (TextureManager&, name, tiled) constructors of Render::TextureProxy /
 // RenderNew::TextureProxy (2008-06, inactive native recovery).
 //

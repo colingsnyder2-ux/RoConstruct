@@ -27,12 +27,13 @@ namespace RBX
 		PluginReceiveResult Server::ClientProxy::OnReceive(RakPeerInterface* peer, Packet* packet)
 		{
 			const SystemAddress& systemAddress = packet->systemAddress;
-			if (systemAddress != remotePlayerId)
+			if (systemAddress == remotePlayerId)
 				return Replicator::OnReceive(peer, packet);
 
 			switch (packet->data[0])
 			{
 			case 0x4c: // ID_REQUEST_CHARACTER (2008 numbering)
+			{
 				try
 				{
 					RakNet::BitStream inBitstream(packet->data, packet->length, false);
@@ -67,9 +68,21 @@ namespace RBX
 						packet->data[0], e.what());
 				}
 				return RR_STOP_PROCESSING_AND_DEALLOCATE;
+			}
 
 			default:
-				return Replicator::OnReceive(peer, packet);
+				// BROWSER DEVIATION: a malformed packet used to crash the whole server
+				// (reportNullBinding's intentional null write). Drop this connection only.
+				try
+				{
+					return Replicator::OnReceive(peer, packet);
+				}
+				catch (std::exception& e)
+				{
+					StandardOut::singleton()->print(MESSAGE_ERROR, "Replicator::ClientProxy::OnReceive packet %d: %s",
+						packet->data[0], e.what());
+					return RR_STOP_PROCESSING_AND_DEALLOCATE;
+				}
 			}
 		}
 	}

@@ -1,19 +1,12 @@
-// from server: 66% by atomic.potato
-struct MegaClusterInstance
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+struct Q { void g(int a); };
+struct P { char pad[0xa4]; Q* q; };
+struct O { char pad[0xe4]; P* p; };
+struct S { char pad[0x198]; O* o; void f(int a); };
+void S::f(int a)
 {
-    int GetValue();
-};
-
-int MegaClusterInstance::GetValue()
-{
-    int value = *(int *)((char *)this + 0x198);
-    value = *(int *)((char *)value + 0xe4);
-    if (value == 0)
-        return 0;
-
-    value = *(int *)((char *)value + 0xa4);
-    if (value == 0)
-        return 0;
-
-    return value;
+    P* p = o->p;
+    if (p) { Q* q = p->q; if (q) q->g(a); }
 }

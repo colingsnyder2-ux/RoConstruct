@@ -16,7 +16,7 @@ ViewRbxGfx::ViewRbxGfx(boost::shared_ptr<DataModel> dm) : ViewBase(dm), skyValid
  sceneManager.reset(new RenderBase::SimpleSceneManager(renderLibScene.get()));
  materialFactory.reset(new MaterialFactory(textureManager.get()));
  renderLibScene->setThrottle(0.f,0.f,false,0.f);
- Lighting* lighting = ServiceProvider::find<Lighting>(dm.get());
+ Lighting* lighting = ServiceProvider::create<Lighting>(dm.get());
  lightingChangedConnection = Lighting::event_LightingChanged.connect(lighting, boost::bind(&ViewRbxGfx::invalidateLighting,this,_1),10);
  dm->getWorkspace()->visitDescendents(boost::bind(&ViewRbxGfx::onWorkspaceDescendentAdded,this,_1));
  workspaceDescendentAddedConnection = Instance::event_descendentAdded.connect(dm->getWorkspace(), boost::bind(&ViewRbxGfx::onWorkspaceDescendentAdded,this,_1),10);

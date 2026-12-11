@@ -1,14 +1,17 @@
-// from server: 80% by atomic.potato
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+struct Desc;
+extern Desc prop_A;
+extern Desc prop_B;
 struct S {
+    void base();
+    void raisePropertyChanged(Desc&);
     void f();
 };
-
-extern "C" void __cdecl sub_007ebac0(S *);
-extern "C" void sub_00414da0(S *, const char *);
-
 void S::f()
 {
-    sub_007ebac0(this);
-    sub_00414da0(this, (const char *)0x00e346b4);
-    sub_00414da0(this, (const char *)0x00e34600);
+    base();
+    raisePropertyChanged(prop_A);
+    raisePropertyChanged(prop_B);
 }

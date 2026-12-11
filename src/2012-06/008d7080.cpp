@@ -1,25 +1,19 @@
-// from server: 54% by atomic.potato
-struct Inner {
-    virtual void f();
-};
-
-struct Outer {
+// from server: 100% by Xemicl
+// roc-cl: 21022
+// roc-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD
+struct A { int v; };
+struct Getter { virtual void d0(); virtual void d1(); virtual int get(A* pa, A a); };
+struct Sub { void set(int r); };
+struct Out { int type; Sub s; };
+int typeId();
+struct D {
     char pad[0x28];
-    Inner* inner;
-    void func(int, int);
+    Getter* g;
+    void f(A a, Out* out);
 };
-
-extern "C" void* __cdecl sub_6c1bf0();
-extern "C" void __cdecl sub_575bc0(void*, void*);
-
-void Outer::func(int a, int b)
+void D::f(A a, Out* out)
 {
-    void* v;
-    Inner* p = inner;
-    void** vtbl = *(void***)p;
-    void* r = vtbl[2];
-    ((void (__thiscall*)(Inner*, int, void**))r)(p, a, &v);
-    void* q = sub_6c1bf0();
-    *(void**)v = q;
-    sub_575bc0((char*)v + 4, (void*)b);
+    int r = g->get(&a, a);
+    out->type = typeId();
+    out->s.set(r);
 }

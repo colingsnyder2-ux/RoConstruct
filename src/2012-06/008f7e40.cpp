@@ -1,20 +1,22 @@
-// from server: 81% by Intel
-struct VAnimationTrack_EventDesc
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD /arch:SSE
+struct Track
 {
-    void func_008f7e40(float a1, float a2, float a3, float a4);
+    char pad[0x90];
+    double f90, f98, fa0, fa8, fb0, fb8, fc0, fc8;
+    void set(float a1, float a2, float a3, float a4);
 };
 
-void VAnimationTrack_EventDesc::func_008f7e40(float a1, float a2, float a3, float a4)
+void Track::set(float a1, float a2, float a3, float a4)
 {
-    double val = *reinterpret_cast<double*>(reinterpret_cast<char*>(this) + 0x90);
-    if (a1 <= val)
-        return;
-
-    *reinterpret_cast<double*>(reinterpret_cast<char*>(this) + 0x90) = val;
-    *reinterpret_cast<double*>(reinterpret_cast<char*>(this) + 0xA8) = val;
-    *reinterpret_cast<double*>(reinterpret_cast<char*>(this) + 0xB0) = 0.0;
-    *reinterpret_cast<double*>(reinterpret_cast<char*>(this) + 0xB8) = val + a2;
-    *reinterpret_cast<double*>(reinterpret_cast<char*>(this) + 0xC0) = a3;
-    *reinterpret_cast<double*>(reinterpret_cast<char*>(this) + 0x98) = a4;
-    *reinterpret_cast<double*>(reinterpret_cast<char*>(this) + 0xC8) = a4;
+    if (a1 > f90) {
+        f90 = a1;
+        fa8 = a1;
+        fb0 = 0.0;
+        fb8 = a1 + a2;
+        fc0 = a3;
+        f98 = a4;
+        fc8 = 0.0;
+    }
 }

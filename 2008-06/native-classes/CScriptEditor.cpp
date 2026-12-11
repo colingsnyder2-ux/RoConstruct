@@ -10,7 +10,6 @@
 #include <sstream>
 
 namespace RBX {
-#ifdef REFLECTION_CONSTPROPERTY_CTOR_UNASSERTED
 	// INFERRED: marshal 00465110 copies the 8-byte PropertyChanged argument inline, loading both dwords before
 	// `sub esp, 8` (00465121..00465128). v8tree/PropertyChanged.h and reflection/property.h only declare these copy
 	// constructors, so they are defined unit-locally (pattern of AppUnit460_2008MarshaledEventData.cpp). The copy goes
@@ -21,7 +20,6 @@ namespace RBX {
 	inline Reflection::Property::Property(const Property& other) : ConstProperty(other) {}
 	inline PropertyChanged::PropertyChanged(const PropertyChanged& other)
 		: property(Reflection::Property(other.property.getDescriptor(), other.property.getInstance())) {}
-#endif
 }
 
 // Posted by setScript 00465260 and dispatched by the message map entry at 0081b648+0x1b0.
@@ -178,13 +176,13 @@ void CScriptEditor::setScript(boost::shared_ptr<RBX::Script> value)
 // copy through a temporary Property(desc, inst) -> 136 B (RBXASSERT isMemberOf); temporary Property(copy) -> 47 B
 // (elided). The temporary Property(desc, inst) form without the ConstProperty RBXASSERT is IDENTICAL (77 B): see the
 // REFLECTION_CONSTPROPERTY_CTOR_UNASSERTED block at the top of this file.
-void CScriptEditor::marshal(const RBX::Instance* source, RBX::PropertyChanged event) throw()
-{
-    if (&event.getDescriptor() == &RBX::Script::prop_EmbeddedSourceCode)
-        RBX::MarshaledListener<RBX::Instance, RBX::PropertyChanged>::marshal(source, event);
-    else if (&event.getDescriptor() == &RBX::Instance::desc_Name)
-        RBX::MarshaledListener<RBX::Instance, RBX::PropertyChanged>::marshal(source, event);
-}
+// dedup: CScriptEditor::marshal defined in Fn_00465110.obj
+
+
+
+
+
+
 
 // Original 004659f0.
 void CScriptEditor::onMarshaledEvent(const RBX::Instance*, RBX::PropertyChanged event)

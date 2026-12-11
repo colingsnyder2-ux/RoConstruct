@@ -23,7 +23,7 @@ extern "C" void fn_00507d00(void* p);
 // G3D::System::alignedFree
 extern "C" void fn_00507d20(void* p);
 
-extern "C" void __fastcall fn_004d7e30(Table* self, int unusedEdx)
+extern "C" void __fastcall fn_004d7e30(Table* self)
 {
     for (int i = 0; i < self->numBuckets; ++i) {
         TableNode* node = self->bucket[i];

@@ -3,12 +3,14 @@
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (organized layout, one file per original source path)
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
 //   Path    : rebuild/2008-06/layout/client/app/include/humanoid/Humanoid.h
 //
-// Recovered from the shipped binary and tidied for this layout. Where this file
-// is a compiled unit, its object is checked identical to the live recovery source
-// (same compiler and flags). Not a source-only client, a server match or a runtime gate.
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
@@ -33,12 +35,23 @@ namespace RBX
 	class Accoutrement;
 	class Controller;
 
+#ifndef RBX_IMODELMODIFIER_DEFINED
+#define RBX_IMODELMODIFIER_DEFINED
+	// INFERRED: +0x1a0 base of Humanoid (RTTI 0083d47c, Humanoid2008.h, Clothing.h)
+	class __declspec(novtable) IModelModifier
+	{
+	public:
+		virtual ~IModelModifier() {}
+	};
+#endif
+
 	extern char sHumanoid[];
 	class Humanoid : public DescribedCreatable<Humanoid, Instance, sHumanoid>,
 					 public Connector,
 					 public IControllable,
 					 public IRenderable,
 					 public ICharacterSubject,
+					 public IModelModifier, // INFERRED: +0x1a0 vptr (RTTI 0083d47c, sizeof(Humanoid)==0x22c)
 					 public Listener<RunService, Stepped>
 	{
 	private:
@@ -90,6 +103,7 @@ namespace RBX
 		bool imDead : 1;
 		bool hadHeadJoint : 1;
 		bool sit : 1;
+		bool strafe : 1; // INFERRED: +0x1e8 bit 4 (005d7540/005dc230, Humanoid2008.h)
 		mutable boost::shared_ptr<PartInstance> head;
 		mutable boost::shared_ptr<PartInstance> torso;
 		mutable boost::shared_ptr<PartInstance> leftLeg;
@@ -187,8 +201,8 @@ namespace RBX
 		void buildJoints();
 		Primitive* getHeadPrimitive();
 		Primitive* getTorsoPrimitive() const;
-		Primitive* getLeftLegPrimitive();
-		Primitive* getRightLegPrimitive();
+		Primitive* getLeftLegPrimitive() const; // INFERRED: exe ?getLeftLegPrimitive@Humanoid@RBX@@QBEPAVPrimitive@2@XZ (Humanoid2008.h)
+		Primitive* getRightLegPrimitive() const;
 		Primitive* getLeftArmPrimitive();
 		Primitive* getRightArmPrimitive();
 		PartInstance* getHead() const;

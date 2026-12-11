@@ -1,22 +1,13 @@
-// from server: 61% by atomic.potato
-struct BodyMover
-{
-    int f();
-};
-
-struct VTable
-{
-    void (__thiscall *fn)(void *, void *, char *);
-};
-
-extern VTable *g_table;
-
-int BodyMover::f()
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+struct Q { int q; };
+struct I { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(Q*, char*); };
+extern I* g;
+struct P { int p[7]; };
+struct BodyMover : P, Q { void f(); };
+void BodyMover::f()
 {
     char flag = 1;
-    char *p = 0;
-    if (this)
-        p = (char *)this + 0x1c;
-    g_table->fn(g_table, p, &flag);
-    return 0;
+    g->v3(this, &flag);
 }

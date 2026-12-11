@@ -4,6 +4,7 @@ struct TreeNode {
     TreeNode* left;
     TreeNode* parent;
     TreeNode* right;
+    char pad[0x38 - 3 * sizeof(TreeNode*)]; // INFERRED: key/value payload before color; isnil at 0x39 per binary
     char color;
     char isnil;
 };

@@ -280,6 +280,7 @@ namespace RBX
 			}
 		}
 
+#ifdef REPLICATOR_STATS_DUPLICATE_READMARKER // readMarker 004b8490 lives in ReplicatorReadMarker_004b8490.cpp
 		// 004b8490 (donor Replicator::readMarker; caller 004b8970): operator>>(BitStream&, long&) 004a61d0,
 		// NetworkSettings::singleton 0049e890 printInstances +0x131, "Received marker %d from %s" 008251c8,
 		// SystemAddress::ToString 004a98b0, SignalDescriptor::findSignalInstance 0056b620 on Marker::event_Returned
@@ -297,6 +298,7 @@ namespace RBX
 			Marker::event_Returned.fire(incomingMarkers.front().get());
 			incomingMarkers.pop();
 		}
+#endif
 	}
 }
 #endif

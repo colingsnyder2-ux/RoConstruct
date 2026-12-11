@@ -1,20 +1,11 @@
-// from server: 63% by atomic.potato
-struct P8GuiTextButton_GetImpl {
+// from server: 100% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD
+struct V2 { float x, y; V2() {} V2(float a, float b) : x(a), y(b) {} };
+struct S {
     char pad[8];
-    int (__stdcall *fn)(void*, int);
-    int offset;
-    void GetImpl(float* out, int arg);
+    V2 *(__thiscall *fn)(void *, V2 *);
+    int off;
+    V2 f(void *inst);
 };
-
-void P8GuiTextButton_GetImpl::GetImpl(float* out, int arg) {
-    int adjusted;
-    if (arg != 0) {
-        adjusted = arg - 0x1c;
-    } else {
-        adjusted = 0;
-    }
-    float temp[2];
-    int result = fn((char*)this + offset + adjusted, (int)temp);
-    out[0] = temp[0];
-    out[1] = temp[1];
-}
+V2 S::f(void *inst){ char *o = inst ? (char *)inst - 0x1c : 0; V2 t; V2 *r = fn(o + off, &t); return V2(r->x, r->y); }

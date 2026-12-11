@@ -38,14 +38,14 @@ MouseCommand* HammerTool::onMouseDown(const UIEvent&)
     return NULL;
 }
 
-template<> const Name& Named<MouseCommand, sHammerTool>::getName() const
-{
-    return NativeToolName<HammerTool>::get();
-}
-template<> MouseCommand* TToolVerb<HammerTool, RunStateVerb>::newMouseCommand()
-{
-    return new HammerTool(dataModel->getWorkspace());
-}
+// dedup: RBX::Named<class RBX::MouseCommand,&char * RBX::sHammerTool>::getName defined in client_app_v8datamodel_ToolVerbFactories.cpp.obj
+
+
+
+// dedup: RBX::TToolVerb<class RBX::HammerTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
+
+
+
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).

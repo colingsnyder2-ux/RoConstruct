@@ -1,20 +1,17 @@
-// from server: 62% by Intel
+// from server: 92% by Xemicl
+// roc-cl: 30729
+// roc-flags: /O2 /GS- /EHsc /MD
+struct VBase { int h(); };
+struct B2 : virtual VBase { };
+extern bool g_flag;
+extern int g_obj;
 struct VMegaClusterInstance {
-    int FactoryProduct();
+    char pad[0x84];
+    B2 sub;
+    int* FactoryProduct();
 };
-
-extern "C" void __stdcall sub_751750();
-
-int VMegaClusterInstance::FactoryProduct() {
-    extern unsigned char byte_E31ABE;
-    extern int dword_E4CEA0;
-
-    if (byte_E31ABE) {
-        return dword_E4CEA0;
-    }
-
-    int v1 = *(int *)((char *)this + 0x84);
-    int v2 = *(int *)v1;
-    sub_751750();
-    return 0;
+int* VMegaClusterInstance::FactoryProduct()
+{
+    if (g_flag) return &g_obj;
+    return (int*)sub.h();
 }

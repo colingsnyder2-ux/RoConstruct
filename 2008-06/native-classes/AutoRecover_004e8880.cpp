@@ -1,5 +1,5 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS
-extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
+extern "C" int __fastcall fn_004d7e30(void* self);
 extern "C" int __fastcall fn_004e7880(void* self, int unusedEdx, int a1);
 extern "C" void* __cdecl fn_00508580(unsigned size, unsigned align);
 extern "C" void __cdecl fn_00508a30(void* p, unsigned char v, unsigned n);
@@ -12,7 +12,7 @@ struct Arr {
     int a;
     void* data;
     int cap;
-    ~Arr() { vt = g_00826c1c; fn_004d7e30(this, 0); }
+    ~Arr() { vt = g_00826c1c; fn_004d7e30(this); }
 };
 
 struct Obj {
@@ -33,7 +33,7 @@ Obj::Obj(int a1, Arr src, int a6, int a7)
     fn_00508a30(arr.data, 0, arr.cap * 4);
     f4 = a1;
     if (&arr != &src) {
-        fn_004d7e30(&arr, 0);
+        fn_004d7e30(&arr);
         fn_004e7880(&arr, 0, (int)&src);
     }
     first = a6;

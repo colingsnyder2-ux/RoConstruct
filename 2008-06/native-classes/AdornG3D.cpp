@@ -162,7 +162,7 @@ namespace RBX
 namespace RBX
 {
     // 00677de0
-    void DrawPrimitives::rawSphere(float radius, G3D::RenderDevice* rd)
+    __declspec(noinline) void DrawPrimitives::rawSphere(float radius, G3D::RenderDevice* rd)
     {
         glPushMatrix();
 

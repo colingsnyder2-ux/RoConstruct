@@ -2,7 +2,7 @@
 
 // INFERRED: callee arities adjusted to match the pushes seen in the disassembly.
 extern "C" int __fastcall fn_00540660(void* self, int unusedEdx, int a1, int a2);
-extern "C" void* __fastcall fn_00540630(Fn540630Self* self, int unusedEdx, void* out);
+extern "C" void* __fastcall fn_00540630(void* self, int unusedEdx, int a1, int a2, int a3);
 extern "C" int __fastcall fn_00545d40(void* self, int unusedEdx, int a1, int a2, int a3);
 extern "C" int __fastcall fn_00540710(void* self, int unusedEdx, int a1, int a2, int a3);
 // SortedVertex::operator!=
