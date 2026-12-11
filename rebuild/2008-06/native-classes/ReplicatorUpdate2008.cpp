@@ -26,7 +26,7 @@ namespace RBX
 					instance->getClassName().c_str(),
 					instance->getGuid().readableString(4).c_str(),
 					replicator.remotePlayerId.ToString(true));
-			replicator.classNames.send(bitStream, instance->getDescriptor());
+			replicator.classNames.send(bitStream, &instance->getDescriptor());
 			bool deleteOnDisconnect = replicator.remoteDeleteOnDisconnect(instance.get());
 			bitStream << deleteOnDisconnect;
 			replicator.writeProperties(instance.get(), bitStream);

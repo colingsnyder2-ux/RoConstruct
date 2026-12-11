@@ -126,11 +126,7 @@ namespace RBX
 				writeItemType(bitStream, ItemTypeChangeProperty);
 
 				replicator.serializeId(bitStream, instance.get());
-#ifdef REPLICATOR_HEADER_DECLARES_SEND_BY_POINTER
 				replicator.propNames.send(bitStream, &desc);
-#else
-				replicator.propNames.send(bitStream, desc);
-#endif
 
 				if (NetworkSettings::singleton().printProperties)
 				{
@@ -525,21 +521,16 @@ namespace RBX
 		// (a reference needs a spilled &descriptor temporary: 110 B). With the pointer parameter this body measured
 		// 102 B, IDENTICAL (relocs masked) against 004aeba0 (scratch header copy). Guarded until
 		// Network/Replicator2008.h declares `void send(RakNet::BitStream&, const Descriptor* descriptor);` (proposal).
-#ifdef REPLICATOR_HEADER_DECLARES_SEND_BY_POINTER
 		template<class Descriptor>
 		void DescriptorDictionary<Descriptor>::send(RakNet::BitStream& bitStream, const Descriptor* descriptor)
 		{
 			int index = dictionary.find(descriptor)->second;
 			bitStream.WriteBits((const unsigned char*)&index, bits, true);
 		}
-#else
-		template<class Descriptor>
-		void DescriptorDictionary<Descriptor>::send(RakNet::BitStream& bitStream, const Descriptor& descriptor)
-		{
-			int index = dictionary.find(&descriptor)->second;
-			bitStream.WriteBits((const unsigned char*)&index, bits, true);
-		}
-#endif
+
+		// Explicit instantiation so ReplicatorUpdate2008's classNames.send (pointer form) links;
+		// the ClassDescriptor body is the same 102 B template body (004aeba0, ICF-folded in the client).
+		template void DescriptorDictionary<Reflection::ClassDescriptor>::send(RakNet::BitStream&, const Reflection::ClassDescriptor*);
 
 		// 004ab850 (static; template-instance caller: for_each over containerConnections +0x2c38)
 		void Replicator::closeReplicationItem(const std::pair<const Instance* const, ReplicationData>& item)

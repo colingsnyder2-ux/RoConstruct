@@ -26,8 +26,22 @@
 #include <OgreMaterialManager.h>
 #include <OgreQuaternion.h>
 #include <OgreMatrix4.h>
+#include <OgreColourValue.h>
+#include <OgreCamera.h>
+#include <stdexcept>
+#include "leaves2008/IndexBox2008.h"
 #include <stdio.h>
 #include <math.h>
+
+namespace Ogre
+{
+    // INFERRED: 006784d0 (Vector3) / 006784f0 (ColourValue) converters, cdecl by-value returns (see RenderSceneNew2008.cpp).
+    Vector3 toVector3(const G3D::Vector3& vector);
+    ColourValue toColourValue(const G3D::Color4& color);
+}
+
+static Ogre::MeshPtr adornQuadMesh;               // 0097dacc INFERRED name
+static std::string adornQuadSuffix("q0adorn");    // 0097da68 INFERRED name/content
 
 namespace RBX
 {
@@ -41,59 +55,71 @@ namespace RBX
         }
     }
 
-    // 00671fd0
+    // 00671fd0 box: donor-shaped IndexBox/face-table body rebuilt from the 2008 exe.
     void AdornRbxGfx::box(const G3D::AABox& box, const G3D::Color4& solidColor, const G3D::Color4& wireColor)
     {
-        // 2008-06: unlit per-color unit box ("c%d%d%d") using BaseWhiteNoLighting + vertex color (matches RobloxOrig 00671fd0).
-        char key[32];
+        IndexBox indexBox(G3D::Vector3(-1.0f, -1.0f, -1.0f), G3D::Vector3(1.0f, 1.0f, 1.0f));
+
+        char key[64];
         _snprintf(key, sizeof(key), "c%d%d%d", (int)(solidColor.r * 255.0f), (int)(solidColor.g * 255.0f), (int)(solidColor.b * 255.0f));
-        std::string name(key);
-        Ogre::MaterialPtr mat = Ogre::MaterialManager::getSingleton().getByName("BaseWhiteNoLighting");
-        Ogre::MeshPtr mesh = getMesh(name);
+        Ogre::MeshPtr mesh = getMesh(std::string(key));
         if (mesh.isNull())
         {
-            Ogre::ManualObject* object = visualEngine->sceneManager->createManualObject("box" + uniqueName());
-            object->begin("BaseWhiteNoLighting", Ogre::RenderOperation::OT_TRIANGLE_LIST);
-            static const float normals[6][3] = { {1,0,0}, {-1,0,0}, {0,1,0}, {0,-1,0}, {0,0,1}, {0,0,-1} };
+            Ogre::SceneManager* manager = visualEngine->sceneManager;
+            Ogre::ManualObject* object = manager->createManualObject("box" + uniqueName());
+            object->begin("", Ogre::RenderOperation::OT_TRIANGLE_LIST);
+            object->colour(Ogre::toColourValue(solidColor));
+
             int index = 0;
             for (int face = 0; face < 6; ++face)
             {
-                Ogre::Vector3 n(normals[face][0], normals[face][1], normals[face][2]);
-                Ogre::Vector3 u = (face < 2) ? Ogre::Vector3(0, 1, 0) : (face < 4) ? Ogre::Vector3(0, 0, 1) : Ogre::Vector3(1, 0, 0);
-                Ogre::Vector3 v = n.crossProduct(u);
-                Ogre::Vector3 c[4] = { n - u - v, n + u - v, n + u + v, n - u + v };
-                static const int tri[6] = { 0, 1, 2, 0, 2, 3 };
-                for (int t = 0; t < 6; ++t)
-                {
-                    object->position(c[tri[t]]);
-                    object->colour(solidColor.r, solidColor.g, solidColor.b, solidColor.a);
-                    object->index(index++);
-                }
+                G3D::Vector3 v0;
+                G3D::Vector3 v1;
+                G3D::Vector3 v2;
+                G3D::Vector3 v3;
+                indexBox.getFaceCorners(face, v0, v1, v2, v3);
+                object->normal(Ogre::toVector3(
+                    G3D::Vector3(IndexBox::INDEXBOX_FACE_TO_NORMAL[face][0], IndexBox::INDEXBOX_FACE_TO_NORMAL[face][1],
+                                 IndexBox::INDEXBOX_FACE_TO_NORMAL[face][2])));
+                object->position(Ogre::toVector3(v0));
+                object->index(index++);
+                object->position(Ogre::toVector3(v1));
+                object->index(index++);
+                object->position(Ogre::toVector3(v2));
+                object->index(index++);
+                object->position(Ogre::toVector3(v0));
+                object->index(index++);
+                object->position(Ogre::toVector3(v2));
+                object->index(index++);
+                object->position(Ogre::toVector3(v3));
+                object->index(index++);
             }
+
             object->end();
-            object->setMaterialName(0, "BaseWhiteNoLighting");
+            object->setMaterialName(0, solidMaterial->getName());
             mesh = object->convertToMesh(visualEngine->sceneManager->getName() + "bmsh" + Ogre::StringConverter::toString(meshes.size()),
                                          Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
-            meshes[name] = mesh;
-            registerBounds(mesh, renderNode);
+            registerMesh(std::string(key), mesh);
+            Ogre::Sphere bounds(mesh->getBounds().getCenter(), mesh->getBoundingSphereRadius());
+            renderNode->setSphere(mesh->getSubMesh(0), bounds);
         }
-        G3D::Vector3 center = box.center();
-        G3D::Vector3 half = (box.high() - box.low()) * 0.5f;
-        // 00671fd0 (exe 00672626..00672664): transform = objectToWorld.concatenate(makeTransform(center, half, identity)), so the box
-        // centre is rotated by the object-to-world rotation (the 4-argument getObjectToWorld adds the offset unrotated: rotated
-        // parts got their selection bars at unrotated offsets). The material is the ctor's lighting-off solidMaterial (+0x38).
-        Ogre::Matrix4 world;
-        getObjectToWorld(world);
+
         Ogre::Matrix4 local;
-        local.makeTransform(Ogre::Vector3(center.x, center.y, center.z), Ogre::Vector3(half.x, half.y, half.z),
-                            Ogre::Quaternion(1, 0, 0, 0));
-        addMesh(mesh, world.concatenate(local), solidMaterial);
+        Ogre::Matrix4 transform;
+        getObjectToWorld(transform, Ogre::Vector3(0.0f, 0.0f, 0.0f), Ogre::Vector3(1.0f, 1.0f, 1.0f), Ogre::Quaternion(1, 0, 0, 0));
+        local.makeTransform(
+            Ogre::toVector3(box.center()),
+            Ogre::Vector3((box.high().x - box.low().x) * 0.5f, (box.high().y - box.low().y) * 0.5f, (box.high().z - box.low().z) * 0.5f),
+            Ogre::Quaternion(1, 0, 0, 0));
+
+        Ogre::Matrix4 combined = transform.concatenate(local);
+        addMesh(mesh, combined, solidMaterial);
     }
 
     // 006726a0 cylinderAlongX: recovered from the exe in AdornRbxGfxCylX_006726a0.cpp (cylinder + two "dsk" end caps);
     // the old stopgap here built only the open tube, so cylinder caps (e.g. drag handles) did not draw.
 
-    // 00672f50
+    // 00672f50 quad: donor-shaped culling/throw/static-mesh body rebuilt from the 2008 exe (see lane notes).
     void AdornRbxGfx::quad(const G3D::Vector3& v0, const G3D::Vector3& v1, const G3D::Vector3& v2,
                            const G3D::Vector3& v3, const G3D::Color4& color)
     {
