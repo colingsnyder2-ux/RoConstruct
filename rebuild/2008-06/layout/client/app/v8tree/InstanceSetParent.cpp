@@ -32,7 +32,5 @@ namespace RBX
 		ChildRemoved(Instance* value) : child(shared_from(value)) {}
 	};
 
-	// setParent body removed: exact copy provided by SetParentFix.obj (server src/2008-06/0055a8f0.cpp, stand-in mangling bridged)
-
-	}
+	// setParent body removed: exact copy provided by SetParentFix2008.obj (server src/2008-06/0055a8f0.cpp, class-converted canonical mangling)
 }
