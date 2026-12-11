@@ -248,43 +248,7 @@ namespace RBX
 	}
 
 	// 0062ec40: donor tools/rbxgs Gyro.cpp BodyGyro::computeBalance.
-	void BodyGyro::computeBalance(Body* body)
-	{
-		if (G3D::fuzzyEq(maxTorque.x, 0.0f) && G3D::fuzzyEq(maxTorque.z, 0.0f))
-			return;
-
-		Body* root = body->getRoot();
-		G3D::Vector3 oldTorqueWorld = root->getBranchTorque();
-		G3D::Vector3 localYAxis = body->getCoordinateFrame().vectorToObjectSpace(cframe.upVector());
-		float desiredTorqueX = root->getBranchIBodyV3().x * localYAxis.z * kP;
-		float desiredTorqueZ = -(root->getBranchIBodyV3().z * localYAxis.x * kP);
-
-		G3D::Vector3 torqueBody = body->getCoordinateFrame().vectorToObjectSpace(oldTorqueWorld);
-
-		if (fabs(desiredTorqueX - torqueBody.x) < root->getBranchIBodyV3().x * maxTorque.x)
-			torqueBody.x = desiredTorqueX;
-		else
-			torqueBody.x += desiredTorqueX;
-
-		if (fabs(desiredTorqueZ - torqueBody.z) < root->getBranchIBodyV3().z * maxTorque.z)
-			torqueBody.z = desiredTorqueZ;
-		else
-			torqueBody.z += desiredTorqueZ;
-
-		G3D::Vector3 angVelBody = body->getCoordinateFrame().vectorToObjectSpace(body->getVelocity().rotational);
-		// Parked: 1136 bytes, first divergence at 0062ef27 (x87 scheduling only). The target loads kD first
-		// ((kD * I.x) * angVelBody.x) and orders the angVelBody row as m01*y + m02*z + m00*x; every form tried compiles
-		// to (I.x * angVelBody.x) * kD with m02*z first: `(I * a) * kD` (donor), `x = x - kD * I * a`,
-		// `-= kD * (I * a)`, `-= kD * I * a`. Batch 27 (rejected): defining computeBalance before computeOrientation
-		// (unit order) leaves the diff unchanged (insn 238). Every remaining diff is a mirrored commutative x87 operand
-		// (row sums, the kD product, the inline SimBody::accumulateTorque fadd), the same mirror as Rocket::turn 0062e530.
-		torqueBody.x -= (root->getBranchIBodyV3().x * angVelBody.x) * kD;
-		torqueBody.z -= (root->getBranchIBodyV3().z * angVelBody.z) * kD;
-
-		G3D::Vector3 addedTorque = body->getCoordinateFrame().vectorToWorldSpace(torqueBody) - oldTorqueWorld;
-
-		root->accumulateTorque(addedTorque);
-	}
+	// BodyGyro::computeBalance body removed: exact copy provided by BodyGyroFix2008.obj (server src/2008-06/0062ec40.cpp)
 }
 
 // removed: dead (OPT:REF), no original identity: Rocket::abort
