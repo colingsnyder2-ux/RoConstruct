@@ -117,17 +117,7 @@ namespace RBX
 	// Batch 36 rejected: 4. const PartInstance* part = dynamic_cast<const PartInstance*>(getParent()) -- identical to
 	//   this body (lea eax first). 5. early `if (!part) return false;` -- worse (the je becomes jne, first divergence
 	//   moves up to 0060a4b8).
-	bool Feature::getRenderCoord(G3D::CoordinateFrame& c) const
-	{
-		PartInstance* part = dynamic_cast<PartInstance*>(getParent());
-		if (part)
-		{
-			G3D::CoordinateFrame local = computeLocalCoordinateFrame();
-			c = part->getCoordinateFrame() * local;
-			return true;
-		}
-		return false;
-	}
+	// getRenderCoord body removed: exact copy provided by RenderCoordFix2008.obj (server src/2008-06/0060a490.cpp)
 
 	// 00609da0: __RTDynamicCast of the parent (+0x104) to PartInstance, else the default CoordinateFrame 004782d0; the
 	// embedded Primitive's geometry (PartInstance +0x2c4 = Primitive +0x228 + geometry +0x9c) grid size * 0.5f (inline
