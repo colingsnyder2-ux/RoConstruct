@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoConstruct Findings</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="roblox2010.css">
+<style>
+.hero { text-align:center; padding:12px 16px; margin-bottom:14px; border:1px solid var(--line2); background:linear-gradient(180deg,#1c2a3e 0%,var(--panel) 100%); }
+h1 { font:700 20px/1.2 var(--head); color:#ffffff; margin:0 0 5px; }
+.lede { color:var(--dim); max-width:680px; margin:0 auto; font-size:12px; }
+h2 { font:700 13px/1.25 var(--head); margin:16px 0 0; padding:6px 10px; color:#ffffff; background:linear-gradient(180deg,var(--hdr-top) 0%,var(--hdr-bot) 100%); border:1px solid var(--line2); border-bottom:0; text-shadow:0 1px 1px rgba(0,15,35,.55); }
+p { margin:7px 0 10px; }
+.card { border:1px solid var(--line2); background:var(--panel); padding:12px 14px; margin:0 0 12px; }
+.steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px; border:1px solid var(--line2); background:var(--panel); padding:12px; margin-bottom:12px; }
+.step { border:1px solid var(--line); padding:10px; background:var(--panel2); }
+.step b { display:block; color:var(--maroon); font:700 12px var(--sans); margin-bottom:4px; }
+.muted { color:var(--dim); }
+.download { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-top:12px; background:linear-gradient(180deg,var(--panel2) 0%,var(--panel) 100%); }
+.download .btn { border-radius:13px; border:1px solid #1d540d; padding:6px 14px; color:#ffffff; font:700 11px var(--sans); background:linear-gradient(180deg,#5ec435 0%,#37911a 52%,#277010 100%); box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 1px 3px rgba(0,0,0,.4); text-shadow:0 1px 1px rgba(0,35,0,.7); }
+.download .btn:hover { background:linear-gradient(180deg,#6ed444 0%,#41a621 52%,#2f8214 100%); color:#ffffff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="top-banner">
+      <div class="top-left">
+        <a class="btn discord" href="https://discord.gg/Tayg763nrG"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37A19.8 19.8 0 0015.4 2.85a.07.07 0 00-.08.04c-.21.38-.45.87-.61 1.26a18.3 18.3 0 00-5.48 0 12.6 12.6 0 00-.62-1.26.08.08 0 00-.08-.04 19.7 19.7 0 00-4.92 1.52.07.07 0 00-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 00.03.06 19.9 19.9 0 005.99 3.03.08.08 0 00.08-.03c.46-.63.87-1.29 1.23-1.99a.08.08 0 00-.04-.11 13.1 13.1 0 01-1.87-.89.08.08 0 01-.01-.13l.37-.29a.07.07 0 01.08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 01.08.01l.37.29a.07.07 0 01-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 00-.04.11c.36.7.77 1.36 1.22 1.99a.08.08 0 00.08.03 19.8 19.8 0 006-3.03.08.08 0 00.03-.05c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 00-.03-.03zM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.09-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.21 0 2.18 1.09 2.16 2.42 0 1.33-.95 2.42-2.16 2.42z"/></svg>Discord</a>
+      </div>
+      <a class="brand" href="index.html"><img src="logo.png" alt="RoConstruct"></a>
+      <div class="top-right">
+        <a class="btn play" href="https://github.com/colingsnyder2-ux/RoConstruct"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.6 0 0 3.6 0 8c0 3.5 2.3 6.5 5.5 7.6.4.1.5-.2.5-.4v-1.5c-2 .4-2.5-.5-2.7-.9-.1-.2-.5-.9-.8-1.1-.3-.2-.7-.5 0-.5.6 0 1.1.6 1.2.8.7 1.2 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8.6-.2 1.3-.3 2-.3s1.4.1 2 .3c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.7 4 .3.3.5.7.5 1.5v2.2c0 .2.2.5.6.4A8 8 0 0 0 16 8c0-4.4-3.6-8-8-8z"/></svg>GitHub</a>
+      </div>
+    </div>
+    <nav>
+      <a href="index.html">Home</a><a href="index.html#clients">Clients</a><a href="index.html#contributors">Contributors</a><a href="castle/">Demo</a><a href="sources.html">Sources</a><a href="findings.html" class="on">Findings</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Findings</h1>
+      <p class="lede">Mined function sources and native class integration, together on the RoConstruct work branch. Download recovered work, inspect evidence, or start a native worker.</p>
+    </section>
+
+    <section class="card download">
+      <div><strong>Mined + native integrated work</strong><br><span class="muted">Full work branch: mined sources, native C++ classes and headers, tests, tools, evidence and inactive drafts.</span></div>
+      <a class="btn" href="https://github.com/colingsnyder2-ux/RoConstruct/archive/refs/heads/work.zip">Download mined + native ZIP</a>
+    </section>
+
+    <section class="card download"><div><strong>Ready-to-use native Worker</strong><br><span class="muted">Packaged tools and native sources, with a SHA-256 manifest. Extract and follow the native prompt.</span></div><a class="btn" href="https://raw.githubusercontent.com/colingsnyder2-ux/RoConstruct/work/data/native-worker.zip">Download Worker ZIP</a><p><a href="https://raw.githubusercontent.com/colingsnyder2-ux/RoConstruct/work/data/native-worker.json">Verify download manifest</a> · <a href="https://raw.githubusercontent.com/colingsnyder2-ux/RoConstruct/work/data/NATIVE_AGENT.md">Native agent prompt</a></p></section>
+    <h2>Native integration now</h2><div class="card"><p>Recovered bodies become real native classes, headers and providers under <code>workspace/rebuild/2008-06/</code>. Workers lease files, batch original-MSVC comparisons, validate call identities and preserve evidence. Incomplete work uploads automatically for review.</p><p>Integrated coverage combines published integration and inactive receipt-exact native bodies once per address. Draft native code is separate and excluded from that percentage. Exact bytes alone do not prove ABI, link closure or runtime safety; executable selection requires affected P5/P6 gates. Only independent server verification grants credit.</p><p>Native MD5 has a tested runnable P6 integration; the four main class swaps remain incomplete. Downloads include inactive and unfinished work, not a fully reconstructed client.</p><p><a href="index.html#2008-06">See current native progress →</a> · <a href="https://github.com/colingsnyder2-ux/RoConstruct/tree/work/workspace/rebuild/2008-06">Browse native source →</a></p></div>
+    <h2>What these files are</h2>
+    <div class="card">
+      <p>Mined address files contain recovered functions; native C++ units restore classes, relationships and reusable providers. A 100% score means a byte-identical match; partial sources still differ from the original binary and may be incomplete or incorrect. Available sources are published regardless of score.</p>
+      <p>Files live under a client folder such as <code>src/2008-06/</code>. Comments at the top preserve compiler version, flags, library, and match provenance so results can be checked later.</p>
+      <p>Files containing <code>// roc-lib:</code> are reproducible build pointers, not the implementation body. Run <code>roc source 2008-06 ADDRESS</code> to read the actual implementation unit; <code>--output PATH</code> saves a separate readable copy. The original pointer stays intact for matching and verification.</p>
+      <p>Source-linked functions on the Clients page also link to their original source file or release archive when provenance is available. Match harnesses remain available beside those links; archive links show the original file path to find inside the download.</p>
+    </div>
+
+    <h2>Why names look random</h2>
+    <div class="card">
+      <p>Names like <code>00546900.cpp</code> are hexadecimal function addresses from the original executable. Address naming avoids inventing fake Roblox names and keeps every result traceable to its exact client location.</p>
+      <p>Many original symbols are stripped. Until a PDB, MAP, or reliable community name appears, random address names are more honest than guesses. Same address + same client means same recovered function.</p>
+    </div>
+
+    <h2>How matching works</h2>
+    <div class="steps">
+      <div class="step"><b>1 · Build candidates</b> Compile leaked, community, and open-source code with period-correct MSVC.</div>
+      <div class="step"><b>2 · Fingerprint bytes</b> Compare compiler output against each client function.</div>
+      <div class="step"><b>3 · Save proof</b> Write matching source and compiler metadata beside the function.</div>
+      <div class="step"><b>4 · Review</b> Analyze, classify, and improve names as new evidence arrives.</div>
+    </div>
+
+    <h2>What happens at 100%</h2>
+    <div class="card">
+      <p>“100% matched” means every detected function has a source-backed match. It does <strong>not</strong> mean the project is instantly buildable.</p>
+      <p>Next work: reintegrate files into modules and classes, replace address names with verified symbols, merge duplicate code across clients, restore missing headers/build scripts, resolve dependencies, then compile and test a reconstructed client.</p>
+      <p class="muted">Until that work is complete, findings ZIP is a forensic corpus: useful for research, comparison, and continued decompilation.</p>
+    </div>
+
+    <h2>One maintained work branch</h2>
+    <div class="card">
+      <p>RoConstruct’s work branch is the maintained source authority. Native code and tools live under workspace/; mined findings, draft archives and download bundles live alongside it. Main remains the lightweight bootstrap.</p>
+      <p><a href="https://github.com/colingsnyder2-ux/RoConstruct/tree/work">Browse work branch →</a> · <a href="sources.html">See source provenance →</a></p>
+    </div>
+  </main>
+</div>
+<footer>
+  <div class="foot-links"><a href="index.html">Home</a> | <a href="index.html#clients">Clients</a> | <a href="index.html#contributors">Contributors</a> | <a href="sources.html">Sources</a> | <a href="findings.html">Findings</a></div>
+  <div class="foot-sub"><a href="https://discord.gg/Tayg763nrG">Discord</a> | <a href="https://github.com/colingsnyder2-ux/RoConstruct">GitHub Repository</a> | <a href="https://github.com/colingsnyder2-ux/RoConstruct/tree/work">Work Branch</a></div>
+  <p class="foot-copy">RoConstruct — Classic Roblox client source recovery &amp; native reconstruction research project.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,329 @@
+/* Classic Roblox 2008–2010 Dark Theme for RoConstruct */
+:root {
+  color-scheme: dark;
+  --bg: #0c121c;
+  --shell: #141c28;
+  --panel: #192231;
+  --panel2: #1f2a3c;
+  --panel3: #253349;
+  --line: #2d425f;
+  --line2: #41618a;
+  --line-dark: #253b59;
+  --nav-top: #4b78b0;
+  --nav-bot: #355d8f;
+  --hdr-top: #446fa6;
+  --hdr-bot: #2f5482;
+  --text: #e3ecf7;
+  --dim: #95aac4;
+  --link: #6bb5ff;
+  --link-hover: #99ceff;
+  --maroon: #f0b35a;
+  --accent: #4b86d4;
+  --accent2: #6bb5ff;
+  --cyan: #6bb5ff;
+  --green: #46b949;
+  --blue: #4a90e2;
+  --amber: #e2a73b;
+  --red: #e55b5b;
+  --grey: #2a3547;
+  --sans: Verdana, Arial, Tahoma, sans-serif;
+  --head: Verdana, Arial, Tahoma, sans-serif;
+  --mono: Consolas, "Courier New", monospace;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  padding-top: 18px;
+  color: var(--text);
+  font: 12px/1.55 var(--sans);
+  min-height: 100vh;
+  background-color: #090e17;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 260' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='bf' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23162a47' stop-opacity='.28'/%3E%3Cstop offset='1' stop-color='%23090e17' stop-opacity='.92'/%3E%3C/linearGradient%3E%3ClinearGradient id='bn1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23162b4a'/%3E%3Cstop offset='.5' stop-color='%230e1c30'/%3E%3Cstop offset='1' stop-color='%23080f1a'/%3E%3C/linearGradient%3E%3ClinearGradient id='bn2' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%230a1322'/%3E%3Cstop offset='1' stop-color='%23060b14'/%3E%3C/linearGradient%3E%3ClinearGradient id='broof' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%2325436b' stop-opacity='.38'/%3E%3Cstop offset='1' stop-color='%23102038' stop-opacity='.38'/%3E%3C/linearGradient%3E%3ClinearGradient id='bhaze' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23090e17' stop-opacity='.35'/%3E%3Cstop offset='.55' stop-color='%23090e17' stop-opacity='.05'/%3E%3Cstop offset='1' stop-color='%23090e17' stop-opacity='.82'/%3E%3C/linearGradient%3E%3Cg id='bhalf' opacity='.5'%3E%3Cpath d='M0 260V126h28V82h26v44h20V54h34v72h24V90h30v36h24V70h34v56h26V98h32v30h26V86h34v44h28V110h36v28h30V122h38v28h32V134h40v28h36V150h46v110z' fill='url(%23bf)'/%3E%3Cpolygon points='8,94 38,94 50,99 20,99' fill='url(%23broof)'/%3E%3Crect x='8' y='94' width='30' height='166' fill='url(%23bn1)'/%3E%3Cpolygon points='38,94 50,99 50,260 38,260' fill='url(%23bn2)'/%3E%3Crect x='37.5' y='94' width='1' height='166' fill='%234b7bb5' opacity='.12'/%3E%3Cpolygon points='58,60 94,60 108,66 72,66' fill='url(%23broof)'/%3E%3Crect x='58' y='60' width='36' height='200' fill='url(%23bn1)'/%3E%3Cpolygon points='94,60 108,66 108,260 94,260' fill='url(%23bn2)'/%3E%3Crect x='93.5' y='60' width='1' height='200' fill='%234b7bb5' opacity='.14'/%3E%3Crect x='74' y='36' width='2.5' height='24' fill='%2328466e' opacity='.3'/%3E%3Cpolygon points='116,104 146,104 158,109 128,109' fill='url(%23broof)'/%3E%3Crect x='116' y='104' width='30' height='156' fill='url(%23bn1)'/%3E%3Cpolygon points='146,104 158,109 158,260 146,260' fill='url(%23bn2)'/%3E%3Cpolygon points='166,76 200,76 214,82 180,82' fill='url(%23broof)'/%3E%3Crect x='166' y='76' width='34' height='184' fill='url(%23bn1)'/%3E%3Cpolygon points='200,76 214,82 214,260 200,260' fill='url(%23bn2)'/%3E%3Crect x='199.5' y='76' width='1' height='184' fill='%234b7bb5' opacity='.13'/%3E%3Cpolygon points='222,114 252,114 264,119 234,119' fill='url(%23broof)'/%3E%3Crect x='222' y='114' width='30' height='146' fill='url(%23bn1)'/%3E%3Cpolygon points='252,114 264,119 264,260 252,260' fill='url(%23bn2)'/%3E%3Cpolygon points='274,90 306,90 318,95 286,95' fill='url(%23broof)'/%3E%3Crect x='274' y='90' width='32' height='170' fill='url(%23bn1)'/%3E%3Cpolygon points='306,90 318,95 318,260 306,260' fill='url(%23bn2)'/%3E%3Crect x='305.5' y='90' width='1' height='170' fill='%234b7bb5' opacity='.12'/%3E%3Cpolygon points='328,122 360,122 372,127 340,127' fill='url(%23broof)'/%3E%3Crect x='328' y='122' width='32' height='138' fill='url(%23bn1)'/%3E%3Cpolygon points='360,122 372,127 372,260 360,260' fill='url(%23bn2)'/%3E%3Cpolygon points='384,106 416,106 428,111 396,111' fill='url(%23broof)'/%3E%3Crect x='384' y='106' width='32' height='154' fill='url(%23bn1)'/%3E%3Cpolygon points='416,106 428,111 428,260 416,260' fill='url(%23bn2)'/%3E%3Cpolygon points='440,136 472,136 484,141 452,141' fill='url(%23broof)'/%3E%3Crect x='440' y='136' width='32' height='124' fill='url(%23bn1)'/%3E%3Cpolygon points='472,136 484,141 484,260 472,260' fill='url(%23bn2)'/%3E%3Cpolygon points='498,150 530,150 542,155 510,155' fill='url(%23broof)'/%3E%3Crect x='498' y='150' width='32' height='110' fill='url(%23bn1)'/%3E%3Cpolygon points='530,150 542,155 542,260 530,260' fill='url(%23bn2)'/%3E%3Cpolygon points='556,166 588,166 600,171 568,171' fill='url(%23broof)'/%3E%3Crect x='556' y='166' width='32' height='94' fill='url(%23bn1)'/%3E%3Cpolygon points='588,166 600,171 600,260 588,260' fill='url(%23bn2)'/%3E%3Cpolygon points='616,180 650,180 662,185 628,185' fill='url(%23broof)'/%3E%3Crect x='616' y='180' width='34' height='80' fill='url(%23bn1)'/%3E%3Cpolygon points='650,180 662,185 662,260 650,260' fill='url(%23bn2)'/%3E%3Cg fill='%23050a12' opacity='.42'%3E%3Crect x='14' y='104' width='4' height='6'/%3E%3Crect x='22' y='116' width='4' height='6'/%3E%3Crect x='66' y='72' width='4' height='6'/%3E%3Crect x='82' y='72' width='4' height='6'/%3E%3Crect x='74' y='84' width='4' height='6'/%3E%3Crect x='66' y='96' width='4' height='6'/%3E%3Crect x='124' y='114' width='4' height='6'/%3E%3Crect x='174' y='88' width='4' height='6'/%3E%3Crect x='190' y='100' width='4' height='6'/%3E%3Crect x='230' y='126' width='4' height='6'/%3E%3Crect x='282' y='102' width='4' height='6'/%3E%3Crect x='336' y='134' width='4' height='6'/%3E%3Crect x='392' y='118' width='4' height='6'/%3E%3Crect x='448' y='148' width='4' height='6'/%3E%3Crect x='506' y='162' width='4' height='6'/%3E%3Crect x='564' y='178' width='4' height='6'/%3E%3C/g%3E%3Cg fill='%23b5a474' opacity='.12'%3E%3Crect x='22' y='104' width='4' height='6'/%3E%3Crect x='14' y='116' width='4' height='6'/%3E%3Crect x='30' y='128' width='4' height='6'/%3E%3Crect x='74' y='72' width='4' height='6'/%3E%3Crect x='66' y='84' width='4' height='6'/%3E%3Crect x='82' y='96' width='4' height='6'/%3E%3Crect x='74' y='108' width='4' height='6'/%3E%3Crect x='82' y='120' width='4' height='6'/%3E%3Crect x='132' y='114' width='4' height='6'/%3E%3Crect x='124' y='126' width='4' height='6'/%3E%3Crect x='182' y='88' width='4' height='6'/%3E%3Crect x='174' y='100' width='4' height='6'/%3E%3Crect x='190' y='112' width='4' height='6'/%3E%3Crect x='182' y='124' width='4' height='6'/%3E%3Crect x='238' y='126' width='4' height='6'/%3E%3Crect x='290' y='102' width='4' height='6'/%3E%3Crect x='282' y='114' width='4' height='6'/%3E%3Crect x='298' y='126' width='4' height='6'/%3E%3Crect x='344' y='134' width='4' height='6'/%3E%3Crect x='400' y='118' width='4' height='6'/%3E%3Crect x='392' y='130' width='4' height='6'/%3E%3Crect x='456' y='148' width='4' height='6'/%3E%3Crect x='514' y='162' width='4' height='6'/%3E%3Crect x='572' y='178' width='4' height='6'/%3E%3Crect x='628' y='192' width='4' height='6'/%3E%3C/g%3E%3Cg fill='%236ea4cf' opacity='.10'%3E%3Crect x='30' y='116' width='4' height='6'/%3E%3Crect x='82' y='84' width='4' height='6'/%3E%3Crect x='138' y='126' width='4' height='6'/%3E%3Crect x='190' y='88' width='4' height='6'/%3E%3Crect x='244' y='138' width='4' height='6'/%3E%3Crect x='298' y='114' width='4' height='6'/%3E%3Crect x='352' y='146' width='4' height='6'/%3E%3Crect x='408' y='130' width='4' height='6'/%3E%3Crect x='464' y='160' width='4' height='6'/%3E%3Crect x='522' y='174' width='4' height='6'/%3E%3Crect x='636' y='192' width='4' height='6'/%3E%3C/g%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23bhalf'/%3E%3Cuse href='%23bhalf' transform='translate(1440,0) scale(-1,1)'/%3E%3Crect width='1440' height='260' fill='url(%23bhaze)'/%3E%3C/svg%3E"),
+    radial-gradient(960px 340px at 50% 0%, rgba(56, 125, 214, .24), transparent 72%),
+    radial-gradient(circle at 12px 12px, rgba(115, 175, 245, .06) 1.5px, transparent 2px),
+    linear-gradient(180deg, #102340 0%, #0c1729 300px, #090e17 680px);
+  background-size: 100% 260px, 100% 100%, 24px 24px, 100% 100%;
+  background-position: bottom center, top center, 0 0, top center;
+  background-repeat: no-repeat, no-repeat, repeat, no-repeat;
+  background-attachment: scroll;
+}
+
+a { color: var(--link); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; }
+code {
+  color: #8cc8ff;
+  background: #101722;
+  border: 1px solid var(--line);
+  padding: 1px 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+/* Centered classic 940px Roblox #Container shell (Dark) */
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  background: var(--shell);
+  border-top: 1px solid var(--line2);
+  border-left: 1px solid var(--line2);
+  border-right: 1px solid var(--line2);
+  box-shadow: 0 0 22px rgba(0, 0, 0, .55);
+  padding: 0 22px 28px;
+}
+
+/* Classic 2010 Site Banner (Night Cityscape) + Steel-Blue Primary Nav Bar */
+.top {
+  margin: 0 -22px 22px;
+  border-bottom: 1px solid var(--line-dark);
+  background: var(--shell);
+}
+
+.top-banner {
+  position: relative;
+  min-height: 88px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  overflow: hidden;
+  border-bottom: 1px solid #223b5c;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, .02) 44%, transparent 50%),
+    radial-gradient(460px 92px at 50% 95%, rgba(86, 160, 245, .42), transparent 74%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 88' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='f' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23203e66' stop-opacity='.38'/%3E%3Cstop offset='1' stop-color='%230e1e36' stop-opacity='.82'/%3E%3C/linearGradient%3E%3ClinearGradient id='m1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2321426e'/%3E%3Cstop offset='.6' stop-color='%23142a47'/%3E%3Cstop offset='1' stop-color='%230a1628'/%3E%3C/linearGradient%3E%3ClinearGradient id='m2' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%230e1f36'/%3E%3Cstop offset='1' stop-color='%23060e1a'/%3E%3C/linearGradient%3E%3ClinearGradient id='n1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231b375e'/%3E%3Cstop offset='.6' stop-color='%230f2038'/%3E%3Cstop offset='1' stop-color='%2307101e'/%3E%3C/linearGradient%3E%3ClinearGradient id='n2' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%230a1628'/%3E%3Cstop offset='1' stop-color='%23040912'/%3E%3C/linearGradient%3E%3ClinearGradient id='rf' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%233b6ca6' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%231a3559' stop-opacity='.55'/%3E%3C/linearGradient%3E%3ClinearGradient id='wg' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffe9a6'/%3E%3Cstop offset='1' stop-color='%23ad7f32'/%3E%3C/linearGradient%3E%3ClinearGradient id='wc' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23b5e6ff'/%3E%3Cstop offset='1' stop-color='%23437db3'/%3E%3C/linearGradient%3E%3ClinearGradient id='mist' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%233d72b8' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%233d72b8' stop-opacity='.24'/%3E%3C/linearGradient%3E%3Cg id='half' opacity='.65'%3E%3Cg fill='%23cde4ff'%3E%3Ccircle cx='18' cy='8' r='.7' opacity='.35'/%3E%3Ccircle cx='34' cy='12' r='1' opacity='.5'/%3E%3Ccircle cx='52' cy='6' r='.6' opacity='.3'/%3E%3Ccircle cx='66' cy='24' r='.8' opacity='.38'/%3E%3Ccircle cx='78' cy='19' r='.7' opacity='.32'/%3E%3Ccircle cx='92' cy='7' r='.9' opacity='.45'/%3E%3Ccircle cx='110' cy='16' r='.6' opacity='.28'/%3E%3Ccircle cx='126' cy='9' r='1.1' opacity='.52'/%3E%3Ccircle cx='144' cy='25' r='.7' opacity='.32'/%3E%3Ccircle cx='158' cy='13' r='.8' opacity='.4'/%3E%3Ccircle cx='172' cy='22' r='.8' opacity='.35'/%3E%3Ccircle cx='188' cy='7' r='.6' opacity='.3'/%3E%3Ccircle cx='204' cy='18' r='.9' opacity='.42'/%3E%3Ccircle cx='218' cy='12' r='1' opacity='.48'/%3E%3Ccircle cx='236' cy='28' r='.7' opacity='.34'/%3E%3Ccircle cx='248' cy='6' r='.8' opacity='.4'/%3E%3Ccircle cx='264' cy='18' r='.7' opacity='.32'/%3E%3Ccircle cx='278' cy='31' r='.6' opacity='.28'/%3E%3Ccircle cx='294' cy='14' r='.9' opacity='.44'/%3E%3Ccircle cx='312' cy='10' r='1.1' opacity='.52'/%3E%3Ccircle cx='328' cy='26' r='.7' opacity='.34'/%3E%3Ccircle cx='346' cy='8' r='.8' opacity='.4'/%3E%3Ccircle cx='366' cy='17' r='.8' opacity='.38'/%3E%3Ccircle cx='384' cy='29' r='.6' opacity='.3'/%3E%3Ccircle cx='402' cy='15' r='.9' opacity='.44'/%3E%3Ccircle cx='424' cy='11' r='1' opacity='.48'/%3E%3Ccircle cx='446' cy='23' r='.7' opacity='.34'/%3E%3Ccircle cx='468' cy='9' r='.8' opacity='.4'/%3E%3C/g%3E%3Cpath d='M0 88V48h28V30h22v18h20V22h28v26h24V34h26v14h24V42h28v16h26V52h22v36z' fill='url(%23f)'/%3E%3Cpolygon points='22,28 44,28 54,32 32,32' fill='url(%23rf)'/%3E%3Crect x='22' y='28' width='22' height='60' fill='url(%23m1)'/%3E%3Cpolygon points='44,28 54,32 54,88 44,88' fill='url(%23m2)'/%3E%3Crect x='43.5' y='28' width='1' height='60' fill='%236ea4e0' opacity='.26'/%3E%3Crect x='31' y='16' width='2' height='12' fill='%234674ab' opacity='.35'/%3E%3Cpolygon points='94,20 120,20 132,25 106,25' fill='url(%23rf)'/%3E%3Crect x='94' y='20' width='26' height='68' fill='url(%23m1)'/%3E%3Cpolygon points='120,20 132,25 132,88 120,88' fill='url(%23m2)'/%3E%3Crect x='119.5' y='20' width='1' height='68' fill='%236ea4e0' opacity='.28'/%3E%3Crect x='101' y='14' width='12' height='6' fill='url(%23m1)'/%3E%3Crect x='106' y='6' width='2' height='8' fill='%235a8ec7' opacity='.38'/%3E%3Cpolygon points='164,38 188,38 198,42 174,42' fill='url(%23rf)'/%3E%3Crect x='164' y='38' width='24' height='50' fill='url(%23m1)'/%3E%3Cpolygon points='188,38 198,42 198,88 188,88' fill='url(%23m2)'/%3E%3Crect x='187.5' y='38' width='1' height='50' fill='%236ea4e0' opacity='.22'/%3E%3Cpolygon points='224,52 246,52 255,56 233,56' fill='url(%23rf)'/%3E%3Crect x='224' y='52' width='22' height='36' fill='url(%23m1)'/%3E%3Cpolygon points='246,52 255,56 255,88 246,88' fill='url(%23m2)'/%3E%3Crect x='245.5' y='52' width='1' height='36' fill='%236ea4e0' opacity='.2'/%3E%3Cpolygon points='0,46 18,46 26,50 8,50' fill='url(%23rf)'/%3E%3Crect x='0' y='46' width='18' height='42' fill='url(%23n1)'/%3E%3Cpolygon points='18,46 26,50 26,88 18,88' fill='url(%23n2)'/%3E%3Cpolygon points='54,40 82,40 94,45 66,45' fill='url(%23rf)'/%3E%3Crect x='54' y='40' width='28' height='48' fill='url(%23n1)'/%3E%3Cpolygon points='82,40 94,45 94,88 82,88' fill='url(%23n2)'/%3E%3Crect x='81.5' y='40' width='1' height='48' fill='%235a92d1' opacity='.26'/%3E%3Cpolygon points='132,48 158,48 168,52 142,52' fill='url(%23rf)'/%3E%3Crect x='132' y='48' width='26' height='40' fill='url(%23n1)'/%3E%3Cpolygon points='158,48 168,52 168,88 158,88' fill='url(%23n2)'/%3E%3Crect x='157.5' y='48' width='1' height='40' fill='%235a92d1' opacity='.24'/%3E%3Cpolygon points='198,60 220,60 228,64 206,64' fill='url(%23rf)'/%3E%3Crect x='198' y='60' width='22' height='28' fill='url(%23n1)'/%3E%3Cpolygon points='220,60 228,64 228,88 220,88' fill='url(%23n2)'/%3E%3Cg fill='%23050b14' opacity='.55'%3E%3Crect x='32' y='34' width='3' height='4'/%3E%3Crect x='26' y='42' width='3' height='4'/%3E%3Crect x='105' y='26' width='3' height='4'/%3E%3Crect x='99' y='42' width='3' height='4'/%3E%3Crect x='66' y='47' width='3' height='4'/%3E%3Crect x='60' y='63' width='3' height='4'/%3E%3Crect x='144' y='54' width='3' height='4'/%3E%3Crect x='150' y='62' width='3' height='4'/%3E%3C/g%3E%3Cg fill='url(%23wg)' opacity='.45'%3E%3Crect x='26' y='34' width='3' height='4'/%3E%3Crect x='38' y='34' width='3' height='4'/%3E%3Crect x='38' y='42' width='3' height='4'/%3E%3Crect x='99' y='26' width='3' height='4'/%3E%3Crect x='111' y='26' width='3' height='4'/%3E%3Crect x='99' y='34' width='3' height='4'/%3E%3Crect x='111' y='34' width='3' height='4'/%3E%3Crect x='105' y='42' width='3' height='4'/%3E%3Crect x='111' y='50' width='3' height='4'/%3E%3Crect x='60' y='47' width='3' height='4'/%3E%3Crect x='72' y='47' width='3' height='4'/%3E%3Crect x='72' y='55' width='3' height='4'/%3E%3Crect x='66' y='63' width='3' height='4'/%3E%3Crect x='138' y='54' width='3' height='4'/%3E%3Crect x='150' y='54' width='3' height='4'/%3E%3Crect x='144' y='62' width='3' height='4'/%3E%3Crect x='170' y='44' width='3' height='4'/%3E%3Crect x='204' y='66' width='3' height='4'/%3E%3Crect x='230' y='58' width='3' height='4'/%3E%3C/g%3E%3Cg fill='url(%23wc)' opacity='.34'%3E%3Crect x='32' y='42' width='3' height='4'/%3E%3Crect x='105' y='34' width='3' height='4'/%3E%3Crect x='66' y='55' width='3' height='4'/%3E%3Crect x='138' y='62' width='3' height='4'/%3E%3Crect x='182' y='44' width='3' height='4'/%3E%3Crect x='210' y='66' width='3' height='4'/%3E%3C/g%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23half'/%3E%3Cuse href='%23half' transform='translate(960,0) scale(-1,1)'/%3E%3Crect y='56' width='960' height='32' fill='url(%23mist)'/%3E%3C/svg%3E") bottom center / 100% 88px no-repeat,
+    linear-gradient(180deg, #0b1b33 0%, #153158 55%, #224a80 100%);
+}
+
+.top-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 88' preserveAspectRatio='none'%3E%3Cg id='tw'%3E%3Cg fill='%23e8f4ff'%3E%3Ccircle cx='18' cy='8' r='.9'/%3E%3Ccircle cx='34' cy='12' r='1.3'/%3E%3Ccircle cx='66' cy='24' r='1'/%3E%3Ccircle cx='92' cy='7' r='1.1'/%3E%3Ccircle cx='126' cy='9' r='1.4'/%3E%3Ccircle cx='158' cy='13' r='1'/%3E%3Ccircle cx='204' cy='18' r='1.1'/%3E%3Ccircle cx='218' cy='12' r='1.2'/%3E%3Ccircle cx='248' cy='6' r='1'/%3E%3Ccircle cx='294' cy='14' r='1.1'/%3E%3Ccircle cx='312' cy='10' r='1.4'/%3E%3Ccircle cx='346' cy='8' r='1'/%3E%3Ccircle cx='402' cy='15' r='1.1'/%3E%3Ccircle cx='424' cy='11' r='1.2'/%3E%3Ccircle cx='468' cy='9' r='1'/%3E%3C/g%3E%3Cg fill='%23ffe9a6' opacity='.45'%3E%3Crect x='99' y='26' width='3' height='4'/%3E%3Crect x='111' y='34' width='3' height='4'/%3E%3Crect x='60' y='47' width='3' height='4'/%3E%3Crect x='144' y='62' width='3' height='4'/%3E%3C/g%3E%3Cg fill='%23b5e6ff' opacity='.4'%3E%3Crect x='105' y='34' width='3' height='4'/%3E%3Crect x='66' y='55' width='3' height='4'/%3E%3C/g%3E%3C/g%3E%3Cuse href='%23tw' transform='translate(960,0) scale(-1,1)'/%3E%3C/svg%3E") bottom center / 100% 88px no-repeat;
+  animation: rbx-twinkle 4.5s ease-in-out infinite alternate;
+}
+@keyframes rbx-twinkle {
+  0% { opacity: .18; }
+  100% { opacity: .78; }
+}
+
+.top .brand {
+  position: relative;
+  z-index: 1;
+  margin: 0 auto;
+  display: inline-flex;
+  align-items: center;
+}
+.top .brand img {
+  height: 40px;
+  display: block;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .55));
+}
+
+.top-left, .top-right {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 130px;
+}
+.top-right { justify-content: flex-end; }
+
+/* Classic 2010 #Header .Navigation steel-blue bar with 1px white dividers */
+.top nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0;
+  padding: 0 8px;
+  min-height: 34px;
+  background: linear-gradient(180deg, var(--nav-top) 0%, var(--nav-bot) 100%);
+  border-top: 1px solid #6b96cc;
+}
+
+.top nav a {
+  color: #ffffff;
+  font: 14px/32px Arial, Helvetica, sans-serif;
+  padding: 0 12px;
+  text-decoration: none;
+  position: relative;
+  text-shadow: 0 1px 1px rgba(0, 15, 35, .55);
+}
+.top nav a + a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  border-left: 1px solid rgba(255, 255, 255, .4);
+}
+.top nav a:hover {
+  background: rgba(255, 255, 255, .14);
+  text-decoration: underline;
+  color: #ffffff;
+}
+.top nav a.on,
+.top nav a[aria-current="page"] {
+  font-weight: 700;
+  background: #274873;
+  color: #ffffff;
+}
+
+/* Classic Web 2.0 Dark Buttons */
+.btn, button.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 11px;
+  font: 700 11px/1.2 var(--sans);
+  color: #e6effa;
+  background: linear-gradient(180deg, #334866 0%, #24344c 100%);
+  border: 1px solid #4c6c96;
+  border-radius: 3px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .15);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:hover, button.btn:hover {
+  background: linear-gradient(180deg, #3e587c 0%, #2c405e 100%);
+  border-color: #6b96cc;
+  text-decoration: none;
+  color: #ffffff;
+}
+.btn svg { width: 14px; height: 14px; flex: none; }
+
+/* Glossy steel-blue Login-style button */
+.btn.blue, .btn.discord {
+  color: #ffffff;
+  background: linear-gradient(180deg, #4f7db5 0%, #355d8f 100%);
+  border: 1px solid #244063;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, .5);
+}
+.btn.blue:hover, .btn.discord:hover {
+  background: linear-gradient(180deg, #5d8ec9 0%, #3f6ba3 100%);
+  color: #ffffff;
+}
+.btn.discord svg { color: #ffffff; }
+
+/* Iconic 2010 glossy green PLAY NOW pill CTA */
+.btn.play, .join, .join.solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #ffffff !important;
+  font: 700 11px/1.2 var(--sans);
+  padding: 6px 14px;
+  border-radius: 13px;
+  border: 1px solid #1d540d;
+  background: linear-gradient(180deg, #5ec435 0%, #37911a 52%, #277010 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 1px 3px rgba(0, 0, 0, .4);
+  text-shadow: 0 1px 1px rgba(0, 35, 0, .7);
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn.play:hover, .join:hover, .join.solid:hover {
+  background: linear-gradient(180deg, #6ed444 0%, #41a621 52%, #2f8214 100%);
+  text-decoration: none;
+  color: #ffffff !important;
+}
+
+/* Classic 2010 Module Header Bars */
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 28px 0 0;
+  padding: 8px 14px;
+  background: linear-gradient(180deg, var(--hdr-top) 0%, var(--hdr-bot) 100%);
+  border: 1px solid var(--line2);
+  border-bottom: 0;
+  color: #ffffff;
+}
+.head h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: 700 13px/1.25 var(--head);
+  color: #ffffff;
+  text-shadow: 0 1px 1px rgba(0, 15, 35, .55);
+}
+.head h2 small {
+  display: inline;
+  font: 400 10px var(--sans);
+  color: #c8def7;
+  margin-right: 6px;
+  text-transform: uppercase;
+}
+.head p {
+  margin: 0;
+  color: #dbe9f8;
+  font-size: 11px;
+  max-width: 580px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.warn {
+  margin: 4px 0 0 !important;
+  color: #ffe08a !important;
+  font-weight: 700;
+}
+
+/* Classic 2010 Dark #Footer */
+footer {
+  max-width: 960px;
+  margin: 0 auto 28px;
+  background: var(--shell);
+  border-left: 1px solid var(--line2);
+  border-right: 1px solid var(--line2);
+  border-bottom: 1px solid var(--line2);
+  padding: 14px 22px 18px;
+  text-align: center;
+  font-size: 10px;
+  color: var(--dim);
+}
+footer .foot-links {
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 7px;
+}
+footer .foot-links a {
+  color: var(--link);
+  margin: 0 4px;
+  font-weight: 700;
+}
+footer .foot-sub {
+  margin: 4px 0 6px;
+  color: var(--line2);
+  font-size: 10px;
+}
+footer .foot-sub a { color: #8cbef2; margin: 0 3px; }
+footer .foot-copy {
+  margin: 6px 0 0;
+  font-size: 10px;
+  color: var(--dim);
+}
+
+@media (max-width: 680px) {
+  .top-banner { flex-wrap: wrap; justify-content: center; min-height: auto; padding: 8px 10px; }
+  .top-left, .top-right { min-width: 0; }
+  .top .brand { order: -1; width: 100%; justify-content: center; margin-bottom: 4px; }
+  .top .brand img { height: 32px; }
+  .top nav a { padding: 0 8px; font-size: 12px; line-height: 28px; }
+}
