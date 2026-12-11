@@ -144,7 +144,7 @@ namespace RBX
 			DescriptorDictionary();
 			// 004aeba0 (thiscall (BitStream&, const Descriptor&), ret 8; ChangePropertyItem::write 004b6d10 calls it on
 			// propNames +0x2bf4 with the property descriptor). INFERRED name after the donor SharedStringDictionary::send.
-			void send(RakNet::BitStream& bitStream, const Descriptor& descriptor);
+			void send(RakNet::BitStream& bitStream, const Descriptor* descriptor);
 			// INFERRED: inline receive (no standalone body in the client; readChangedProperty 004b7a30 expands it:
 			// ReadBits 004a5210 of receiveBits (+0x3c) into a zeroed index, then the checked descriptors[index]).
 			void receive(RakNet::BitStream& bitStream, const Descriptor*& descriptor)
