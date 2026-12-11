@@ -22,22 +22,7 @@
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Decal.h"
 namespace RBX { namespace ViewNew {
-void ViewRbxGfx::onWorkspaceDescendentAdded(boost::shared_ptr<Instance> descendent)
-{
-    if (PartInstance* part=dynamic_cast<PartInstance*>(descendent.get())) {
-        new Part(shared_from(part),this);
-        return;
-    }
-    PartInstance* parent=dynamic_cast<PartInstance*>(descendent->getParent());
-    if (parent) {
-        if (RBX::Texture* texture=dynamic_cast<RBX::Texture*>(descendent.get())) {
-            new Texture(texture,parent,this);
-            return;
-        }
-    }
-    if (RBX::Decal* decal=dynamic_cast<RBX::Decal*>(descendent.get()))
-        new Decal(decal,dynamic_cast<PartInstance*>(decal->getParent()),this);
-}
+// ViewRbxGfx::onWorkspaceDescendentAdded body removed: exact copy provided by DescendantFix2008.obj (server src/2008-06/004db7c0.cpp)
 } }
 
 namespace RBX { namespace ViewNew {
