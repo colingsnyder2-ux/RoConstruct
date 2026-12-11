@@ -57,26 +57,7 @@ namespace RBX
 		return iWorldInv * angMomentum;
 	}
 
-	void SimBody::step()
-	{
-		static G3D::Vector3 denormalSmall(1e-20f, 1e-20f, 1e-20f);
-		updateIfDirty();
-		angMomentum *= 0.9998f;
-		angMomentum += torque * dt + rotImpulse;
-		pv.velocity.rotational = computeRotVel(pv.position.rotation, momentRecip, angMomentum) + denormalSmall;
-		Quaternion qDot(Quaternion(pv.velocity.rotational, 0.0f) * qOrientation * 0.5f);
-		qOrientation += qDot * dt;
-		qOrientation *= 1.0f / qOrientation.magnitude();
-		qOrientation.toRotationMatrix(pv.position.rotation);
-		pv.velocity.linear += (dt * force + impulse) * massRecip;
-		pv.position.translation += pv.velocity.linear * dt;
-		force = G3D::Vector3(0.0f, constantForceY, 0.0f);
-		torque = G3D::Vector3(0.0f, 0.0f, 0.0f);
-		impulse = G3D::Vector3(0.0f, 0.0f, 0.0f);
-		rotImpulse = G3D::Vector3(0.0f, 0.0f, 0.0f);
-		angMomentum += denormalSmall;
-		pv.velocity.linear += denormalSmall;
-	}
+	// step body removed: exact copy provided by SimBodyFix2008.obj (server src/2008-06/00658fb0.cpp)
 }
 
 #include "v8kernel/Constants.h"
