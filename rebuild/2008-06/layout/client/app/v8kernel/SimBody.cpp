@@ -58,6 +58,9 @@ namespace RBX
 	}
 
 	// step body removed: exact copy provided by SimBodyFix2008.obj (server src/2008-06/00658fb0.cpp)
+	// Keep the Quaternion::operator* COMDAT instantiation emitted in this TU (its only definer in
+	// the link before the strip; SimBodyFix2008.obj bridges its stand-in U-form to this name).
+	static Quaternion quatMulKeep(const Quaternion& a, const Quaternion& b) { return a * b; }
 }
 
 #include "v8kernel/Constants.h"
