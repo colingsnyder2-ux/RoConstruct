@@ -120,50 +120,7 @@ namespace RBX
 	// Math::fixDenorm 005dd940, Vector3::clamp 004a6100, Body::accumulateForceAtBranchCofm 0062e140 (out-of-line
 	// COMDAT), Vector3::direction 00518740 and turn 0062e530. Donor tools/rbxgs v8datamodel/Gyro.cpp
 	// Rocket::computeForce (part.lock() for the 2008 weak_ptr part).
-	void Rocket::computeForce(const float dt, bool throttling)
-	{
-		if (!active)
-			return;
-
-		Body* body = part.lock()->getPrimitive()->getBody();
-
-		G3D::Vector3 targetPos = target.get() ? target->getCoordinateFrame().pointToWorldSpace(targetOffset) : targetOffset;
-		G3D::Vector3 targetDelta = targetPos - body->getCoordinateFrame().translation;
-		G3D::Vector3 targetDir = targetDelta.direction();
-		G3D::Vector3 pAccel = targetDelta * kThrustP;
-		Body* root = body->getRoot();
-
-		G3D::Vector3 force = pAccel * root->getBranchMass();
-
-		if (root->getVelocity().linear.squaredMagnitude() > maxSpeed * maxSpeed)
-		{
-			G3D::Vector3 dir = root->getVelocity().linear.direction();
-			float dotProduct = dir.dot(force);
-			if (dotProduct > 0.0f)
-			{
-				force -= dir * dotProduct;
-				pAccel = dir * maxSpeed;
-				G3D::Vector3 low = root->getVelocity().linear - pAccel;
-				force -= (low * root->getBranchMass()) / dt;
-			}
-		}
-
-		G3D::Vector3 adjustedVelocity = (root->getBranchMass() * kThrustD) * root->getVelocity().linear;
-		force -= adjustedVelocity;
-
-		force -= body->getBranchForce();
-
-		Math::fixDenorm(force);
-
-		force = force.clamp(G3D::Vector3(-maxThrust, -maxThrust, -maxThrust), G3D::Vector3(maxThrust, maxThrust, maxThrust));
-
-		root->accumulateForceAtBranchCofm(force);
-
-		G3D::Vector3 unitForce = force.squaredMagnitude() > 0.000001f ? force.fastDirection() : G3D::Vector3::zero();
-		G3D::Vector3 forceCartoon = unitForce * (1.0f - cartoonFactor);
-		G3D::Vector3 newDirection = forceCartoon + (targetDir * cartoonFactor);
-		turn(body, newDirection.direction());
-	}
+	// Rocket::computeForce body removed: exact copy provided by RocketFix2008.obj (server src/2008-06/0062fc00.cpp)
 
 	// ---- BodyMover computeForce slots on the 2008 Body (Connector slot 1, `this` is the Connector subobject at
 	// +0x130; each starts with weak_ptr<PartInstance>::lock 005cab00 on part +0x140 and reads the Body* at
