@@ -23,42 +23,6 @@
 namespace RBX
 {
 #ifdef NATIVE_BACKPACK_ITEM_PENDING
-	void BackpackItem::render2d(Adorn* adorn)
-	{
-		bool imageServerViewHack = false;
-		Workspace* workspace = ServiceProvider::find<Workspace>(this);
-		if (workspace && workspace->imageServerViewHack)
-			imageServerViewHack = true;
-		Rect rect = imageServerViewHack ? Rect(GuiRoot::getCanvasSize()) : getMyRect();
-
-		int fontSize = GuiRoot::normalizedFontSize(12);
-		float side = rect.size().x * 0.2f;
-		Rect numberRect = Rect::fromLowSize(G3D::Vector2(rect.low.x + 2.0f, rect.high.y - 2.0f - side), G3D::Vector2(side, side));
-
-		if (!imageServerViewHack)
-			adorn->rect2d(rect.toRect2D(), translucentBackdrop());
-
-		if (isEnabled())
-		{
-			adorn->rect2d(numberRect.toRect2D(), G3D::Color3::gray());
-			G3D::Color4 fontColor(G3D::Color3::white());
-			int number = getParent()->findChildIndex(this) + 1;
-			adorn->drawFont2D(StringConverter<int>::convertToString(number), numberRect.center(), fontSize, fontColor,
-							  G3D::Color4::clear(), Adorn::XALIGN_CENTER, Adorn::YALIGN_CENTER, Adorn::PROPORTIONAL_SPACING);
-		}
-
-		if (drawSelected())
-			adorn->outlineRect2d(rect.toRect2D(), 3.0f, G3D::Color3::green());
-
-		if (guiImageDraw.setImage(adorn, textureId))
-		{
-			Rect imageRect(rect.low.x + fontSize, rect.low.y + fontSize, rect.high.x - fontSize, rect.high.y - fontSize);
-			guiImageDraw.render2d(adorn, isEnabled() || imageServerViewHack, imageRect, widgetState);
-		}
-		else
-		{
-			Widget::render2d(adorn);
-		}
-	}
+// render2d body removed: exact copy provided by BackpackItemFix2008.obj (server src/2008-06/005d05d0.cpp)
 #endif
 }
