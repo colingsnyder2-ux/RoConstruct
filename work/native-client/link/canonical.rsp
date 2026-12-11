@@ -228,7 +228,6 @@
 "C:\Users\colin\RoConstruct\out\one-build\native-sources\LiveARefPropEqualValues.obj"
 "C:\Users\colin\RoConstruct\out\one-build\native-sources\LiveASignalFire.obj"
 "/alternatename:?fire@?$SignalDesc@VReplicator@Network@RBX@@$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z@Reflection@RBX@@QBEXPAVDescribedBase@23@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z=?fire@?$SignalDescImpl@$01$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z@Reflection@RBX@@QAEXPAVSignalSource@23@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z"
-"/alternatename:?fire@?$TSignalDesc@$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H0@Z@Reflection@RBX@@QAEXPAVSignalSource@3@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H1@Z=@fire3_004a0f00@72"
 "C:\Users\colin\RoConstruct\out\one-build\native-sources\LiveB_PartAb.obj"
 "/alternatename:?readTime@@YANXZ=?getTick@System@G3D@@SANXZ"
 "/alternatename:_timeNow=?getLocalTime@System@G3D@@SANXZ"
@@ -2396,6 +2395,7 @@
 "C:\Users\colin\RoConstruct\out\one-build\native-sources\TwinInst_004b5100.obj"
 "C:\Users\colin\RoConstruct\out\one-build\native-sources\AppUnit564_2008Type.obj"
 "C:\Users\colin\RoConstruct\out\one-build\native-sources\TwinInst_005a4190.obj"
+"C:/Users/colin/RoConstruct/out/one-build/libs/cache/RakNet/layer-openrbx/BitStream.obj"
 "C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/n21/AppUnit49C_2008Streaming.obj"
 "C:\Users\colin\RoConstruct\out/one-build/native-sources/cand/s5b/AppUnit49C_2008IdSerializerTemplates.obj"
 "C:\Users\colin\RoConstruct\out\one-build\fresh\AppUnit4B0_2008Signals.obj"
@@ -5597,3 +5597,4 @@
 /alternatename:?acquire@S@@QAEPAUVChunk@@XZ=?_Buynode@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@XZ
 /alternatename:?stringConvert@@3P6EPAUString@@PAU1@PBG@ZA=__imp_??0?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@QAE@PB_W@Z
 /alternatename:?stringConstruct@@3P6EXPAUString@@@ZA=__imp_??0?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@QAE@XZ
+/alternatename:?fire@?$TSignalDesc@$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H0@Z@Reflection@RBX@@QAEXPAVSignalSource@3@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H1@Z=?fire3@Fire3Access@?A0xc6c13472@@QBEXPAVSignalSource@Reflection@RBX@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H1@Z
