@@ -1,0 +1,1534 @@
+{
+  "counts": {
+    "original_relocations": 211938,
+    "section_.text": 83510,
+    "in_cataloged_code": 72762,
+    "target_not_cataloged_or_unmapped": 56283,
+    "candidate_target_matches": 2309,
+    "caller_unpaired_or_unmatched": 14006,
+    "outside_cataloged_code": 139176,
+    "candidate_target_differs": 164,
+    "section_.rdata": 124156,
+    "section_.data": 4272
+  },
+  "candidate_groups": [
+    {
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908",
+      "sites": 66
+    },
+    {
+      "original_target": "007d8ee8",
+      "expected_candidate": "0088cff8",
+      "actual_target": "00893a28",
+      "sites": 6
+    },
+    {
+      "original_target": "005f1300",
+      "expected_candidate": "0054a260",
+      "actual_target": "007ddc30",
+      "sites": 6
+    },
+    {
+      "original_target": "005f1360",
+      "expected_candidate": "0054a2c0",
+      "actual_target": "007ddc38",
+      "sites": 6
+    },
+    {
+      "original_target": "007c7608",
+      "expected_candidate": "0089f458",
+      "actual_target": "00884938",
+      "sites": 4
+    },
+    {
+      "original_target": "007d8ec9",
+      "expected_candidate": "008999b9",
+      "actual_target": "00899389",
+      "sites": 3
+    },
+    {
+      "original_target": "0056ff50",
+      "expected_candidate": "004e7f20",
+      "actual_target": "004e89c0",
+      "sites": 3
+    },
+    {
+      "original_target": "007d8288",
+      "expected_candidate": "00896c88",
+      "actual_target": "00892f88",
+      "sites": 3
+    },
+    {
+      "original_target": "006433e0",
+      "expected_candidate": "00591830",
+      "actual_target": "004cfb40",
+      "sites": 3
+    },
+    {
+      "original_target": "007bd6e8",
+      "expected_candidate": "00898f28",
+      "actual_target": "00885158",
+      "sites": 2
+    },
+    {
+      "original_target": "007d4908",
+      "expected_candidate": "00886b88",
+      "actual_target": "00886b68",
+      "sites": 2
+    },
+    {
+      "original_target": "007bfb78",
+      "expected_candidate": "008884de",
+      "actual_target": "00887758",
+      "sites": 2
+    },
+    {
+      "original_target": "007bfe78",
+      "expected_candidate": "00887a58",
+      "actual_target": "00887a18",
+      "sites": 2
+    },
+    {
+      "original_target": "007d8da8",
+      "expected_candidate": "00899118",
+      "actual_target": "008a0278",
+      "sites": 2
+    },
+    {
+      "original_target": "007c6b49",
+      "expected_candidate": "00884a29",
+      "actual_target": "0088bf88",
+      "sites": 2
+    },
+    {
+      "original_target": "004cddf0",
+      "expected_candidate": "0068f3f0",
+      "actual_target": "00636380",
+      "sites": 2
+    },
+    {
+      "original_target": "00554160",
+      "expected_candidate": "007e6ad0",
+      "actual_target": "007a0380",
+      "sites": 2
+    },
+    {
+      "original_target": "007cddd8",
+      "expected_candidate": "0088c538",
+      "actual_target": "00894448",
+      "sites": 2
+    },
+    {
+      "original_target": "007d23e1",
+      "expected_candidate": "00892a11",
+      "actual_target": "00895720",
+      "sites": 2
+    },
+    {
+      "original_target": "007d9065",
+      "expected_candidate": "008a39a5",
+      "actual_target": "00899495",
+      "sites": 2
+    },
+    {
+      "original_target": "007de842",
+      "expected_candidate": "00884f52",
+      "actual_target": "00897f40",
+      "sites": 2
+    },
+    {
+      "original_target": "007fa300",
+      "expected_candidate": "005eee70",
+      "actual_target": "008d6b30",
+      "sites": 1
+    },
+    {
+      "original_target": "007bd5d1",
+      "expected_candidate": "008850ba",
+      "actual_target": "00885070",
+      "sites": 1
+    },
+    {
+      "original_target": "007bd5f6",
+      "expected_candidate": "00884f08",
+      "actual_target": "00885096",
+      "sites": 1
+    },
+    {
+      "original_target": "007bfa1a",
+      "expected_candidate": "0089f06a",
+      "actual_target": "008850db",
+      "sites": 1
+    },
+    {
+      "original_target": "007be43e",
+      "expected_candidate": "0088452e",
+      "actual_target": "0088601e",
+      "sites": 1
+    },
+    {
+      "original_target": "007be932",
+      "expected_candidate": "00886408",
+      "actual_target": "00886522",
+      "sites": 1
+    },
+    {
+      "original_target": "007beedc",
+      "expected_candidate": "008b4bec",
+      "actual_target": "00886b1c",
+      "sites": 1
+    },
+    {
+      "original_target": "007bf1d7",
+      "expected_candidate": "00886f19",
+      "actual_target": "00886ea3",
+      "sites": 1
+    },
+    {
+      "original_target": "007bfd80",
+      "expected_candidate": "00887758",
+      "actual_target": "00887960",
+      "sites": 1
+    },
+    {
+      "original_target": "007c1d4b",
+      "expected_candidate": "008894b8",
+      "actual_target": "0088953b",
+      "sites": 1
+    },
+    {
+      "original_target": "007c2971",
+      "expected_candidate": "00887578",
+      "actual_target": "00889ee1",
+      "sites": 1
+    },
+    {
+      "original_target": "007c2f38",
+      "expected_candidate": "008a8978",
+      "actual_target": "0088a338",
+      "sites": 1
+    },
+    {
+      "original_target": "007c6b49",
+      "expected_candidate": "00884a29",
+      "actual_target": "0088c7e8",
+      "sites": 1
+    },
+    {
+      "original_target": "007fbd10",
+      "expected_candidate": "008d6660",
+      "actual_target": "008d6b30",
+      "sites": 1
+    },
+    {
+      "original_target": "007cb31c",
+      "expected_candidate": "008a2bbc",
+      "actual_target": "008920a9",
+      "sites": 1
+    },
+    {
+      "original_target": "007fd160",
+      "expected_candidate": "008d66a0",
+      "actual_target": "008d6b30",
+      "sites": 1
+    },
+    {
+      "original_target": "007d7dc1",
+      "expected_candidate": "008989c1",
+      "actual_target": "00892ae0",
+      "sites": 1
+    },
+    {
+      "original_target": "007fd350",
+      "expected_candidate": "008d66e0",
+      "actual_target": "008d6b30",
+      "sites": 1
+    },
+    {
+      "original_target": "007d9065",
+      "expected_candidate": "008a39a5",
+      "actual_target": "008937a4",
+      "sites": 1
+    },
+    {
+      "original_target": "007d7dc1",
+      "expected_candidate": "008989c1",
+      "actual_target": "00894861",
+      "sites": 1
+    },
+    {
+      "original_target": "007d8ec9",
+      "expected_candidate": "008999b9",
+      "actual_target": "008a3339",
+      "sites": 1
+    },
+    {
+      "original_target": "007d8ee8",
+      "expected_candidate": "0088cff8",
+      "actual_target": "00894d68",
+      "sites": 1
+    },
+    {
+      "original_target": "005a8260",
+      "expected_candidate": "00514d80",
+      "actual_target": "00514e00",
+      "sites": 1
+    },
+    {
+      "original_target": "005ae230",
+      "expected_candidate": "00517bd0",
+      "actual_target": "00640680",
+      "sites": 1
+    },
+    {
+      "original_target": "007d4908",
+      "expected_candidate": "00886b88",
+      "actual_target": "00896f58",
+      "sites": 1
+    },
+    {
+      "original_target": "007d5c50",
+      "expected_candidate": "008918d0",
+      "actual_target": "00897120",
+      "sites": 1
+    },
+    {
+      "original_target": "007d7393",
+      "expected_candidate": "008a3443",
+      "actual_target": "00898173",
+      "sites": 1
+    },
+    {
+      "original_target": "007d7558",
+      "expected_candidate": "00898268",
+      "actual_target": "00898288",
+      "sites": 1
+    },
+    {
+      "original_target": "007d7ba3",
+      "expected_candidate": "008a3463",
+      "actual_target": "008987b3",
+      "sites": 1
+    },
+    {
+      "original_target": "007d8fc8",
+      "expected_candidate": "008a50f8",
+      "actual_target": "008993f8",
+      "sites": 1
+    },
+    {
+      "original_target": "007d94d2",
+      "expected_candidate": "0088b402",
+      "actual_target": "008996a0",
+      "sites": 1
+    },
+    {
+      "original_target": "007db7c8",
+      "expected_candidate": "0089aeb8",
+      "actual_target": "0089ae58",
+      "sites": 1
+    },
+    {
+      "original_target": "007dc8a9",
+      "expected_candidate": "00885449",
+      "actual_target": "0089afc8",
+      "sites": 1
+    },
+    {
+      "original_target": "007dc8a9",
+      "expected_candidate": "00885449",
+      "actual_target": "0089be78",
+      "sites": 1
+    },
+    {
+      "original_target": "00801550",
+      "expected_candidate": "008da570",
+      "actual_target": "008d64e0",
+      "sites": 1
+    },
+    {
+      "original_target": "0054ab60",
+      "expected_candidate": "004ca0c0",
+      "actual_target": "0066da20",
+      "sites": 1
+    },
+    {
+      "original_target": "007de842",
+      "expected_candidate": "00884f52",
+      "actual_target": "0089db42",
+      "sites": 1
+    },
+    {
+      "original_target": "00481520",
+      "expected_candidate": "004621e0",
+      "actual_target": "005f10e0",
+      "sites": 1
+    },
+    {
+      "original_target": "005a0240",
+      "expected_candidate": "0050e7a0",
+      "actual_target": "004f9bc0",
+      "sites": 1
+    },
+    {
+      "original_target": "004029f0",
+      "expected_candidate": "004091b0",
+      "actual_target": "007af400",
+      "sites": 1
+    }
+  ],
+  "zero_sites": [],
+  "sample_differences": [
+    {
+      "original_function": "00407b90",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "00407be0",
+      "offset": 3,
+      "original_target": "007c7608",
+      "expected_candidate": "0089f458",
+      "actual_target": "00884938"
+    },
+    {
+      "original_function": "0040ad20",
+      "offset": 59,
+      "original_target": "007fa300",
+      "expected_candidate": "005eee70",
+      "actual_target": "008d6b30"
+    },
+    {
+      "original_function": "00410830",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "004108b0",
+      "offset": 3,
+      "original_target": "007bd5d1",
+      "expected_candidate": "008850ba",
+      "actual_target": "00885070"
+    },
+    {
+      "original_function": "00410950",
+      "offset": 3,
+      "original_target": "007bd5f6",
+      "expected_candidate": "00884f08",
+      "actual_target": "00885096"
+    },
+    {
+      "original_function": "00410e20",
+      "offset": 3,
+      "original_target": "007bfa1a",
+      "expected_candidate": "0089f06a",
+      "actual_target": "008850db"
+    },
+    {
+      "original_function": "00411540",
+      "offset": 3,
+      "original_target": "007bd6e8",
+      "expected_candidate": "00898f28",
+      "actual_target": "00885158"
+    },
+    {
+      "original_function": "00414490",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "004199e0",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "0041abc0",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "0041ad40",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "0041af20",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "0041de20",
+      "offset": 9,
+      "original_target": "007be43e",
+      "expected_candidate": "0088452e",
+      "actual_target": "0088601e"
+    },
+    {
+      "original_function": "0041fcf0",
+      "offset": 3,
+      "original_target": "007c7608",
+      "expected_candidate": "0089f458",
+      "actual_target": "00884938"
+    },
+    {
+      "original_function": "00421bc0",
+      "offset": 3,
+      "original_target": "007be932",
+      "expected_candidate": "00886408",
+      "actual_target": "00886522"
+    },
+    {
+      "original_function": "004270c0",
+      "offset": 3,
+      "original_target": "007beedc",
+      "expected_candidate": "008b4bec",
+      "actual_target": "00886b1c"
+    },
+    {
+      "original_function": "004273b0",
+      "offset": 9,
+      "original_target": "007d4908",
+      "expected_candidate": "00886b88",
+      "actual_target": "00886b68"
+    },
+    {
+      "original_function": "004285e0",
+      "offset": 3,
+      "original_target": "007bf1d7",
+      "expected_candidate": "00886f19",
+      "actual_target": "00886ea3"
+    },
+    {
+      "original_function": "004293d0",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "00429780",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "0042d630",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "00431040",
+      "offset": 3,
+      "original_target": "007bfb78",
+      "expected_candidate": "008884de",
+      "actual_target": "00887758"
+    },
+    {
+      "original_function": "004310f0",
+      "offset": 3,
+      "original_target": "007bfb78",
+      "expected_candidate": "008884de",
+      "actual_target": "00887758"
+    },
+    {
+      "original_function": "004321f0",
+      "offset": 3,
+      "original_target": "007bfd80",
+      "expected_candidate": "00887758",
+      "actual_target": "00887960"
+    },
+    {
+      "original_function": "004333b0",
+      "offset": 3,
+      "original_target": "007bfe78",
+      "expected_candidate": "00887a58",
+      "actual_target": "00887a18"
+    },
+    {
+      "original_function": "004336e0",
+      "offset": 3,
+      "original_target": "007bfe78",
+      "expected_candidate": "00887a58",
+      "actual_target": "00887a18"
+    },
+    {
+      "original_function": "00436960",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "00443cf0",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "00443e50",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "00446110",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "004471e0",
+      "offset": 3,
+      "original_target": "007d8ec9",
+      "expected_candidate": "008999b9",
+      "actual_target": "00899389"
+    },
+    {
+      "original_function": "0044bee0",
+      "offset": 3,
+      "original_target": "007c7608",
+      "expected_candidate": "0089f458",
+      "actual_target": "00884938"
+    },
+    {
+      "original_function": "0044c160",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "00451ac0",
+      "offset": 3,
+      "original_target": "007c1d4b",
+      "expected_candidate": "008894b8",
+      "actual_target": "0088953b"
+    },
+    {
+      "original_function": "00459eb0",
+      "offset": 3,
+      "original_target": "007c2971",
+      "expected_candidate": "00887578",
+      "actual_target": "00889ee1"
+    },
+    {
+      "original_function": "0045e7a0",
+      "offset": 9,
+      "original_target": "007c2f38",
+      "expected_candidate": "008a8978",
+      "actual_target": "0088a338"
+    },
+    {
+      "original_function": "0046e3c0",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "0047bfc0",
+      "offset": 3,
+      "original_target": "007d8da8",
+      "expected_candidate": "00899118",
+      "actual_target": "008a0278"
+    },
+    {
+      "original_function": "0048cf10",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "00496480",
+      "offset": 3,
+      "original_target": "007c6b49",
+      "expected_candidate": "00884a29",
+      "actual_target": "0088bf88"
+    },
+    {
+      "original_function": "00498770",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "004987f0",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "00499170",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "004993c0",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "0049c6c0",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "0049e890",
+      "offset": 3,
+      "original_target": "007c7608",
+      "expected_candidate": "0089f458",
+      "actual_target": "00884938"
+    },
+    {
+      "original_function": "0049ef60",
+      "offset": 3,
+      "original_target": "007c6b49",
+      "expected_candidate": "00884a29",
+      "actual_target": "0088c7e8"
+    },
+    {
+      "original_function": "004a7ca0",
+      "offset": 59,
+      "original_target": "007fbd10",
+      "expected_candidate": "008d6660",
+      "actual_target": "008d6b30"
+    },
+    {
+      "original_function": "004a7fa0",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "004aefe0",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "004b0a80",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "004b0b90",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "004b0f20",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "004c76a0",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "004d25d0",
+      "offset": 167,
+      "original_target": "004cddf0",
+      "expected_candidate": "0068f3f0",
+      "actual_target": "00636380"
+    },
+    {
+      "original_function": "004d3b40",
+      "offset": 160,
+      "original_target": "004cddf0",
+      "expected_candidate": "0068f3f0",
+      "actual_target": "00636380"
+    },
+    {
+      "original_function": "004d8680",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "004f0fc0",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "00553f90",
+      "offset": 39,
+      "original_target": "00554160",
+      "expected_candidate": "007e6ad0",
+      "actual_target": "007a0380"
+    },
+    {
+      "original_function": "00554290",
+      "offset": 38,
+      "original_target": "00554160",
+      "expected_candidate": "007e6ad0",
+      "actual_target": "007a0380"
+    },
+    {
+      "original_function": "00555bb0",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "0055e530",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "0055e590",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "0055e5f0",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "00560b60",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "00562bd0",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "00563370",
+      "offset": 3,
+      "original_target": "007cb31c",
+      "expected_candidate": "008a2bbc",
+      "actual_target": "008920a9"
+    },
+    {
+      "original_function": "0056a790",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "0056ac60",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "0056b690",
+      "offset": 59,
+      "original_target": "007fd160",
+      "expected_candidate": "008d66a0",
+      "actual_target": "008d6b30"
+    },
+    {
+      "original_function": "0056f7e0",
+      "offset": 9,
+      "original_target": "007d7dc1",
+      "expected_candidate": "008989c1",
+      "actual_target": "00892ae0"
+    },
+    {
+      "original_function": "0056ff80",
+      "offset": 59,
+      "original_target": "007fd350",
+      "expected_candidate": "008d66e0",
+      "actual_target": "008d6b30"
+    },
+    {
+      "original_function": "005708f0",
+      "offset": 326,
+      "original_target": "0056ff50",
+      "expected_candidate": "004e7f20",
+      "actual_target": "004e89c0"
+    },
+    {
+      "original_function": "005708f0",
+      "offset": 374,
+      "original_target": "0056ff50",
+      "expected_candidate": "004e7f20",
+      "actual_target": "004e89c0"
+    },
+    {
+      "original_function": "005708f0",
+      "offset": 599,
+      "original_target": "0056ff50",
+      "expected_candidate": "004e7f20",
+      "actual_target": "004e89c0"
+    },
+    {
+      "original_function": "00571540",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "0057f180",
+      "offset": 3,
+      "original_target": "007d9065",
+      "expected_candidate": "008a39a5",
+      "actual_target": "008937a4"
+    },
+    {
+      "original_function": "00586330",
+      "offset": 3,
+      "original_target": "007d8ee8",
+      "expected_candidate": "0088cff8",
+      "actual_target": "00893a28"
+    },
+    {
+      "original_function": "005864d0",
+      "offset": 3,
+      "original_target": "007d8ee8",
+      "expected_candidate": "0088cff8",
+      "actual_target": "00893a28"
+    },
+    {
+      "original_function": "00589190",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "005892b0",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "00590550",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "005905c0",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "00591e00",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "005922d0",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "00594100",
+      "offset": 9,
+      "original_target": "007cddd8",
+      "expected_candidate": "0088c538",
+      "actual_target": "00894448"
+    },
+    {
+      "original_function": "00594ae0",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "00595de0",
+      "offset": 3,
+      "original_target": "007cddd8",
+      "expected_candidate": "0088c538",
+      "actual_target": "00894448"
+    },
+    {
+      "original_function": "00597bd0",
+      "offset": 3,
+      "original_target": "007d7dc1",
+      "expected_candidate": "008989c1",
+      "actual_target": "00894861"
+    },
+    {
+      "original_function": "00598610",
+      "offset": 9,
+      "original_target": "007d4908",
+      "expected_candidate": "00886b88",
+      "actual_target": "00886b68"
+    },
+    {
+      "original_function": "0059f280",
+      "offset": 3,
+      "original_target": "007d8ee8",
+      "expected_candidate": "0088cff8",
+      "actual_target": "00893a28"
+    },
+    {
+      "original_function": "0059f400",
+      "offset": 3,
+      "original_target": "007d8ee8",
+      "expected_candidate": "0088cff8",
+      "actual_target": "00893a28"
+    },
+    {
+      "original_function": "0059f630",
+      "offset": 3,
+      "original_target": "007d8ec9",
+      "expected_candidate": "008999b9",
+      "actual_target": "008a3339"
+    },
+    {
+      "original_function": "005a2fe0",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "005a38f0",
+      "offset": 9,
+      "original_target": "007d8ee8",
+      "expected_candidate": "0088cff8",
+      "actual_target": "00894d68"
+    },
+    {
+      "original_function": "005a82e0",
+      "offset": 6,
+      "original_target": "005a8260",
+      "expected_candidate": "00514d80",
+      "actual_target": "00514e00"
+    },
+    {
+      "original_function": "005ad190",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "005aefa0",
+      "offset": 2159,
+      "original_target": "005ae230",
+      "expected_candidate": "00517bd0",
+      "actual_target": "00640680"
+    },
+    {
+      "original_function": "005b7a80",
+      "offset": 9,
+      "original_target": "007d23e1",
+      "expected_candidate": "00892a11",
+      "actual_target": "00895720"
+    },
+    {
+      "original_function": "005b8240",
+      "offset": 3,
+      "original_target": "007d8ee8",
+      "expected_candidate": "0088cff8",
+      "actual_target": "00893a28"
+    },
+    {
+      "original_function": "005b9d90",
+      "offset": 3,
+      "original_target": "007d8ee8",
+      "expected_candidate": "0088cff8",
+      "actual_target": "00893a28"
+    },
+    {
+      "original_function": "005cf870",
+      "offset": 3,
+      "original_target": "007c6b49",
+      "expected_candidate": "00884a29",
+      "actual_target": "0088bf88"
+    },
+    {
+      "original_function": "005d0140",
+      "offset": 3,
+      "original_target": "007d8ec9",
+      "expected_candidate": "008999b9",
+      "actual_target": "00899389"
+    },
+    {
+      "original_function": "005d4120",
+      "offset": 9,
+      "original_target": "007d4908",
+      "expected_candidate": "00886b88",
+      "actual_target": "00896f58"
+    },
+    {
+      "original_function": "005d6bf0",
+      "offset": 6,
+      "original_target": "007d5c50",
+      "expected_candidate": "008918d0",
+      "actual_target": "00897120"
+    },
+    {
+      "original_function": "005d7080",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "005d8740",
+      "offset": 3,
+      "original_target": "007d9065",
+      "expected_candidate": "008a39a5",
+      "actual_target": "00899495"
+    },
+    {
+      "original_function": "005e50f0",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "005e9ec0",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "005eed50",
+      "offset": 3,
+      "original_target": "007de842",
+      "expected_candidate": "00884f52",
+      "actual_target": "00897f40"
+    },
+    {
+      "original_function": "005eee80",
+      "offset": 3,
+      "original_target": "007de842",
+      "expected_candidate": "00884f52",
+      "actual_target": "00897f40"
+    },
+    {
+      "original_function": "005ef530",
+      "offset": 3,
+      "original_target": "007bd6e8",
+      "expected_candidate": "00898f28",
+      "actual_target": "00885158"
+    },
+    {
+      "original_function": "005f2340",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "005f2390",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "005f2760",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "005f2b60",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "005f2e30",
+      "offset": 3,
+      "original_target": "007d7393",
+      "expected_candidate": "008a3443",
+      "actual_target": "00898173"
+    },
+    {
+      "original_function": "005f4500",
+      "offset": 3,
+      "original_target": "007d7558",
+      "expected_candidate": "00898268",
+      "actual_target": "00898288"
+    },
+    {
+      "original_function": "005f9620",
+      "offset": 3,
+      "original_target": "007d7ba3",
+      "expected_candidate": "008a3463",
+      "actual_target": "008987b3"
+    },
+    {
+      "original_function": "00615070",
+      "offset": 3,
+      "original_target": "007d8ec9",
+      "expected_candidate": "008999b9",
+      "actual_target": "00899389"
+    },
+    {
+      "original_function": "006154e0",
+      "offset": 9,
+      "original_target": "007d23e1",
+      "expected_candidate": "00892a11",
+      "actual_target": "00895720"
+    },
+    {
+      "original_function": "00616000",
+      "offset": 3,
+      "original_target": "007d8fc8",
+      "expected_candidate": "008a50f8",
+      "actual_target": "008993f8"
+    },
+    {
+      "original_function": "00616b00",
+      "offset": 3,
+      "original_target": "007d9065",
+      "expected_candidate": "008a39a5",
+      "actual_target": "00899495"
+    },
+    {
+      "original_function": "0061a200",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "0061f220",
+      "offset": 13,
+      "original_target": "007d94d2",
+      "expected_candidate": "0088b402",
+      "actual_target": "008996a0"
+    },
+    {
+      "original_function": "00621330",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "00649030",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "0064b2a0",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "0064ea20",
+      "offset": 3,
+      "original_target": "007d8288",
+      "expected_candidate": "00896c88",
+      "actual_target": "00892f88"
+    },
+    {
+      "original_function": "0064f2f0",
+      "offset": 3,
+      "original_target": "007d8288",
+      "expected_candidate": "00896c88",
+      "actual_target": "00892f88"
+    },
+    {
+      "original_function": "0064f600",
+      "offset": 3,
+      "original_target": "007d8288",
+      "expected_candidate": "00896c88",
+      "actual_target": "00892f88"
+    },
+    {
+      "original_function": "00651550",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "00651860",
+      "offset": 9,
+      "original_target": "007db7c8",
+      "expected_candidate": "0089aeb8",
+      "actual_target": "0089ae58"
+    },
+    {
+      "original_function": "006523b0",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "00653a10",
+      "offset": 9,
+      "original_target": "007dc8a9",
+      "expected_candidate": "00885449",
+      "actual_target": "0089afc8"
+    },
+    {
+      "original_function": "00653ae0",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "00671160",
+      "offset": 9,
+      "original_target": "007dc8a9",
+      "expected_candidate": "00885449",
+      "actual_target": "0089be78"
+    },
+    {
+      "original_function": "00671ae0",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "006798b0",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "0067a7e0",
+      "offset": 259,
+      "original_target": "00801550",
+      "expected_candidate": "008da570",
+      "actual_target": "008d64e0"
+    },
+    {
+      "original_function": "0067c020",
+      "offset": 34,
+      "original_target": "0054ab60",
+      "expected_candidate": "004ca0c0",
+      "actual_target": "0066da20"
+    },
+    {
+      "original_function": "00683170",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "006971a0",
+      "offset": 9,
+      "original_target": "007de842",
+      "expected_candidate": "00884f52",
+      "actual_target": "0089db42"
+    },
+    {
+      "original_function": "00699b30",
+      "offset": 3,
+      "original_target": "007d72e8",
+      "expected_candidate": "0089fd78",
+      "actual_target": "00884908"
+    },
+    {
+      "original_function": "007b9890",
+      "offset": 9,
+      "original_target": "007d8da8",
+      "expected_candidate": "00899118",
+      "actual_target": "008a0278"
+    },
+    {
+      "original_function": "007ba570",
+      "offset": 1,
+      "original_target": "006433e0",
+      "expected_candidate": "00591830",
+      "actual_target": "004cfb40"
+    },
+    {
+      "original_function": "007ba5e0",
+      "offset": 5,
+      "original_target": "006433e0",
+      "expected_candidate": "00591830",
+      "actual_target": "004cfb40"
+    },
+    {
+      "original_function": "007ba5e0",
+      "offset": 10,
+      "original_target": "00481520",
+      "expected_candidate": "004621e0",
+      "actual_target": "005f10e0"
+    },
+    {
+      "original_function": "007badc0",
+      "offset": 105,
+      "original_target": "006433e0",
+      "expected_candidate": "00591830",
+      "actual_target": "004cfb40"
+    },
+    {
+      "original_function": "007f4e60",
+      "offset": 14,
+      "original_target": "005a0240",
+      "expected_candidate": "0050e7a0",
+      "actual_target": "004f9bc0"
+    },
+    {
+      "original_function": "007f71e0",
+      "offset": 8,
+      "original_target": "005f1300",
+      "expected_candidate": "0054a260",
+      "actual_target": "007ddc30"
+    },
+    {
+      "original_function": "007f7210",
+      "offset": 8,
+      "original_target": "005f1360",
+      "expected_candidate": "0054a2c0",
+      "actual_target": "007ddc38"
+    },
+    {
+      "original_function": "007f72a0",
+      "offset": 8,
+      "original_target": "005f1300",
+      "expected_candidate": "0054a260",
+      "actual_target": "007ddc30"
+    },
+    {
+      "original_function": "007f72d0",
+      "offset": 8,
+      "original_target": "005f1360",
+      "expected_candidate": "0054a2c0",
+      "actual_target": "007ddc38"
+    },
+    {
+      "original_function": "007f7360",
+      "offset": 8,
+      "original_target": "005f1300",
+      "expected_candidate": "0054a260",
+      "actual_target": "007ddc30"
+    },
+    {
+      "original_function": "007f7390",
+      "offset": 8,
+      "original_target": "005f1360",
+      "expected_candidate": "0054a2c0",
+      "actual_target": "007ddc38"
+    },
+    {
+      "original_function": "007f7420",
+      "offset": 8,
+      "original_target": "005f1300",
+      "expected_candidate": "0054a260",
+      "actual_target": "007ddc30"
+    },
+    {
+      "original_function": "007f7450",
+      "offset": 8,
+      "original_target": "005f1360",
+      "expected_candidate": "0054a2c0",
+      "actual_target": "007ddc38"
+    },
+    {
+      "original_function": "007f74e0",
+      "offset": 8,
+      "original_target": "005f1300",
+      "expected_candidate": "0054a260",
+      "actual_target": "007ddc30"
+    },
+    {
+      "original_function": "007f7510",
+      "offset": 8,
+      "original_target": "005f1360",
+      "expected_candidate": "0054a2c0",
+      "actual_target": "007ddc38"
+    },
+    {
+      "original_function": "007f75a0",
+      "offset": 8,
+      "original_target": "005f1300",
+      "expected_candidate": "0054a260",
+      "actual_target": "007ddc30"
+    },
+    {
+      "original_function": "007f75d0",
+      "offset": 8,
+      "original_target": "005f1360",
+      "expected_candidate": "0054a2c0",
+      "actual_target": "007ddc38"
+    },
+    {
+      "original_function": "007fa0b0",
+      "offset": 7,
+      "original_target": "004029f0",
+      "expected_candidate": "004091b0",
+      "actual_target": "007af400"
+    }
+  ],
+  "limits": "Only PE HIGHLOW relocations are enumerated. Only original relocations inside inferred ordinary functions with same-offset matched callers can be compared; data pointers, indirect runtime targets, imports and other relocation types require separate checks. Mapped target identity remains inferred."
+}

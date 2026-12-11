@@ -1,0 +1,84 @@
+15:38:22: Creating resource group General
+15:38:22: Creating resource group Internal
+15:38:22: Creating resource group Autodetect
+15:38:22: SceneManagerFactory for type 'DefaultSceneManager' registered.
+15:38:22: Registering ResourceManager for type Material
+15:38:22: Registering ResourceManager for type Mesh
+15:38:22: Registering ResourceManager for type Skeleton
+15:38:22: MovableObjectFactory for type 'ParticleSystem' registered.
+15:38:22: OverlayElementFactory for type Panel registered.
+15:38:22: OverlayElementFactory for type BorderPanel registered.
+15:38:22: OverlayElementFactory for type TextArea registered.
+15:38:22: Registering ResourceManager for type Font
+15:38:22: ArchiveFactory for archive type FileSystem registered.
+15:38:22: ArchiveFactory for archive type Zip registered.
+15:38:22: FreeImage version: 3.10.0
+15:38:22: This program uses FreeImage, a free, open source image library supporting all common bitmap formats. See http://freeimage.sourceforge.net for details
+15:38:22: Supported formats: bmp,ico,jpg,jif,jpeg,jpe,jng,koa,iff,lbm,mng,pbm,pbm,pcd,pcx,pgm,pgm,png,ppm,ppm,ras,tga,targa,tif,tiff,wap,wbmp,wbm,psd,cut,xbm,xpm,gif,hdr,g3,sgi,exr,j2k,j2c,jp2
+15:38:22: DDS codec registering
+15:38:22: Registering ResourceManager for type HighLevelGpuProgram
+15:38:22: Registering ResourceManager for type Compositor
+15:38:22: MovableObjectFactory for type 'Entity' registered.
+15:38:22: MovableObjectFactory for type 'Light' registered.
+15:38:22: MovableObjectFactory for type 'BillboardSet' registered.
+15:38:22: MovableObjectFactory for type 'ManualObject' registered.
+15:38:22: MovableObjectFactory for type 'BillboardChain' registered.
+15:38:22: MovableObjectFactory for type 'RibbonTrail' registered.
+15:38:22: *-*-* OGRE Initialising
+15:38:22: *-*-* Version 1.4.4 (Eihort)
+15:38:22: SceneManagerFactory for type 'RbxSceneManager' registered.
+15:38:22: Initialising resource group General
+15:38:22: Parsing scripts for resource group General
+15:38:22: Finished parsing scripts for resource group General
+15:38:22: Added resource location '.' of type 'FileSystem' to resource group 'General'
+15:38:22: Loading library rgdx.dll
+15:38:22: Installing plugin: D3D9 RenderSystem
+15:38:22: D3D9 : Direct3D9 Rendering Subsystem created.
+15:38:22: D3D9: Driver Detection Starts
+15:38:22: D3D9: Driver Detection Ends
+15:38:22: Plugin successfully installed
+15:38:22: Loading library rgpar.dll
+15:38:22: Installing plugin: ParticleFX
+15:38:22: Particle Emitter Type 'Point' registered
+15:38:22: Particle Emitter Type 'Box' registered
+15:38:22: Particle Emitter Type 'Ellipsoid' registered
+15:38:22: Particle Emitter Type 'Cylinder' registered
+15:38:22: Particle Emitter Type 'Ring' registered
+15:38:22: Particle Emitter Type 'HollowEllipsoid' registered
+15:38:22: Particle Affector Type 'LinearForce' registered
+15:38:22: Particle Affector Type 'ColourFader' registered
+15:38:22: Particle Affector Type 'ColourFader2' registered
+15:38:22: Particle Affector Type 'ColourImage' registered
+15:38:22: Particle Affector Type 'ColourInterpolator' registered
+15:38:22: Particle Affector Type 'Scaler' registered
+15:38:22: Particle Affector Type 'Rotator' registered
+15:38:22: Particle Affector Type 'DirectionRandomiser' registered
+15:38:22: Particle Affector Type 'DeflectorPlane' registered
+15:38:22: Plugin successfully installed
+15:38:22: NOTE forcing Floating-point mode to be Consistent
+15:38:22: CPU Identifier & Features
+15:38:22: -------------------------
+15:38:22:  *   CPU ID: GenuineIntel: 12th Gen Intel(R) Core(TM) i7-12700K
+15:38:22:  *      SSE: yes
+15:38:22:  *     SSE2: yes
+15:38:22:  *     SSE3: yes
+15:38:22:  *      MMX: yes
+15:38:22:  *   MMXEXT: yes
+15:38:22:  *    3DNOW: no
+15:38:22:  * 3DNOWEXT: no
+15:38:22:  *     CMOV: yes
+15:38:22:  *      TSC: yes
+15:38:22:  *      FPU: yes
+15:38:22:  *      PRO: yes
+15:38:22:  *       HT: no
+15:38:22: -------------------------
+15:38:22: D3D9 : Subsystem Initialising
+15:38:22: ***************************************
+15:38:22: *** D3D9 : Subsystem Initialised OK ***
+15:38:22: ***************************************
+15:38:22: D3D9RenderSystem::createRenderWindow "win0", 100x100 windowed  miscParams: externalWindowHandle=3149932 
+15:38:22: D3D9 : Created D3D9 Rendering Window 'win0' : 100x100, 32bpp
+15:38:22: D3D9 : WARNING - disabling VSync in windowed mode can cause timing issues at lower frame rates, turn VSync on if you observe this problem.
+15:38:22: OGRE EXCEPTION(3:RenderingAPIException): Failed to create Direct3D9 Device: Not available in D3D9RenderWindow::createD3DResources at ..\src\OgreD3D9RenderWindow.cpp (line 573)
+15:38:22: Error createRenderWindow.
+

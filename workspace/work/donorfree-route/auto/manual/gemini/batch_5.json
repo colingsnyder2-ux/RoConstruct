@@ -1,0 +1,90 @@
+[
+  {
+    "addr": "00667ec0",
+    "status": "exact",
+    "baseline_score": 81.203008,
+    "best_score": 100.0,
+    "attempts": 3,
+    "results_json": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-190727-632593b8\\results.json",
+    "own_class": true,
+    "fake_names": [],
+    "blocker": null
+  },
+  {
+    "addr": "007baf50",
+    "status": "exact",
+    "baseline_score": 80.788177,
+    "best_score": 100.0,
+    "attempts": 1,
+    "results_json": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-185944-6daf4f4b\\results.json",
+    "own_class": false,
+    "fake_names": [],
+    "blocker": null
+  },
+  {
+    "addr": "00629ac0",
+    "status": "exact",
+    "baseline_score": 75.510204,
+    "best_score": 100.0,
+    "attempts": 1,
+    "results_json": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-190228-ddeece68\\results.json",
+    "own_class": false,
+    "fake_names": [],
+    "blocker": null
+  },
+  {
+    "addr": "005cc690",
+    "status": "exact",
+    "baseline_score": 74.698795,
+    "best_score": 100.0,
+    "attempts": 3,
+    "results_json": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-190417-882a385c\\results.json",
+    "own_class": false,
+    "fake_names": [],
+    "blocker": null
+  },
+  {
+    "addr": "0054aed0",
+    "status": "blocked",
+    "baseline_score": 74.137931,
+    "best_score": 89.671932,
+    "attempts": 5,
+    "results_json": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-191013-82e0863c\\results.json",
+    "own_class": true,
+    "fake_names": [],
+    "blocker": "Unnamed fn_0054aed0 requires extern \"C\" __fastcall (MSVC C3865 forbids __thiscall on free functions); /Od spills unused edx ([ebp-0x3c]=edx, +3B, +4 stack frame) shifting ebp-relative offsets."
+  },
+  {
+    "addr": "006662f0",
+    "status": "exact",
+    "baseline_score": 65.263158,
+    "best_score": 100.0,
+    "attempts": 1,
+    "results_json": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-190055-24c0daf1\\results.json",
+    "own_class": false,
+    "fake_names": [],
+    "blocker": null
+  },
+  {
+    "addr": "005ce480",
+    "status": "blocked",
+    "baseline_score": 46.35064,
+    "best_score": 99.16388,
+    "attempts": 6,
+    "results_json": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-191209-970f39c4\\results.json",
+    "own_class": false,
+    "fake_names": [],
+    "blocker": "598/598B match except 3-instruction x87 stack swap order (fxch st(2); fadd [esi] vs fld [esi]; faddp st(3)) in look*10+translation; Camera::setImageServerViewNoLerp in Camera.cpp is 598B exact."
+  },
+  {
+    "addr": "0068b6a0",
+    "status": "blocked",
+    "baseline_score": 0.0,
+    "best_score": 0.0,
+    "attempts": 6,
+    "results_json": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-191019-b94cea53\\results.json",
+    "own_class": true,
+    "fake_names": [],
+    "blocker": "function-files.json maps 0068b6a0 to ??_E (vtable alias) while MSVC emits ??_G (38B identical); delete[] forces ??_E vector loop (38.76%). exact_check 1/1 only matches header COMDAT ??_H (004066c0)."
+  }
+]

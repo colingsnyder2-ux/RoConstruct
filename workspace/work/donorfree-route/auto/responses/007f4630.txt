@@ -1,0 +1,168 @@
+
+============================== 16:23:06 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+extern "C" int __fastcall fn_0059ca00(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
+
+// INFERRED: the static prop_Color object lives at 0x0097610c
+extern "C" char g_0097610c[];
+
+// INFERRED: getter/setter descriptor vtables at these addresses (passed by value as {vptr,0,0})
+extern "C" char g_00598bf0[];
+extern "C" char g_0059e3d0[];
+
+// INFERRED: atexit destructor stub for prop_Color
+extern "C" void fn_007fde10(void);
+
+// INFERRED: the mangled dynamic-initializer name cannot be written in C++; using fn_<addr> convention
+extern "C" void fn_007f4630(void)
+{
+    fn_0059ca00(g_0097610c, 0,
+                (int)"Color", (int)"Appearance",
+                (int)g_00598bf0, 0, 0,
+                (int)g_0059e3d0, 0, 0,
+                0);
+    atexit(fn_007fde10);
+}
+```
+============================== 16:23:33 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+// INFERRED: two 12-byte by-value descriptor objects of the form {vptr, 0, 0}.
+// They are built directly in the argument slots, which gives the sub esp,0xc
+// plus three-store pattern in the target.
+struct PropGetterDesc
+{
+    virtual void getter_placeholder() {}
+    int a;
+    int b;
+    PropGetterDesc() : a(0), b(0) {}
+};
+
+struct PropSetterDesc
+{
+    virtual void setter_placeholder() {}
+    int a;
+    int b;
+    PropSetterDesc() : a(0), b(0) {}
+};
+
+extern "C" int __fastcall fn_0059ca00(void* self, int unusedEdx,
+                                      const char* name, const char* category,
+                                      PropGetterDesc getter, PropSetterDesc setter,
+                                      int flags);
+
+// INFERRED: the static prop_Color object lives at 0x0097610c
+extern "C" char g_0097610c[];
+
+// INFERRED: atexit destructor stub for prop_Color
+extern "C" void fn_007fde10(void);
+
+// INFERRED: the mangled dynamic-initializer name cannot be written in C++; using fn_<addr> convention
+extern "C" void fn_007f4630(void)
+{
+    fn_0059ca00(g_0097610c, 0,
+                "Color", "Appearance",
+                PropGetterDesc(), PropSetterDesc(),
+                0);
+    atexit(fn_007fde10);
+}
+```
+============================== 16:24:26 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+// INFERRED: two 12-byte by-value descriptor objects of the form {vptr, x, y}.
+// They are built directly in the argument slots (sub esp,0xc + three stores).
+// INFERRED: member types are guessed; the target keeps each zero in its own register.
+struct PropGetterDesc
+{
+    virtual void getter_placeholder() {}
+    void* a;
+    void* b;
+    PropGetterDesc() : a(0), b(0) {}
+};
+
+struct PropSetterDesc
+{
+    virtual void setter_placeholder() {}
+    void* a;
+    int b;
+    PropSetterDesc() : a(0), b(0) {}
+};
+
+extern "C" int __fastcall fn_0059ca00(void* self, int unusedEdx,
+                                      const char* name, const char* category,
+                                      PropGetterDesc getter, PropSetterDesc setter,
+                                      int flags);
+
+// INFERRED: the static prop_Color object lives at 0x0097610c
+extern "C" char g_0097610c[];
+
+// INFERRED: atexit destructor stub for prop_Color
+extern "C" void fn_007fde10(void);
+
+// INFERRED: the mangled dynamic-initializer name cannot be written in C++; using fn_<addr> convention
+extern "C" void fn_007f4630(void)
+{
+    fn_0059ca00(g_0097610c, 0,
+                "Color", "Appearance",
+                PropGetterDesc(), PropSetterDesc(),
+                0);
+    atexit(fn_007fde10);
+}
+```
+
+I could not make this byte-exact. The target keeps each zero in its own register (edx, esi, ebx, ebp) and pushes four callee-saved registers. I could not work out which source construct makes the compiler allocate registers that way, so the register allocation is likely still wrong. I have not compiled this draft. The two descriptor structs now carry differently typed members as a guess at forcing that allocation, which is unverified.
+============================== 16:24:57 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+namespace G3D { class Color3; }
+
+namespace RBX
+{
+    // INFERRED: a virtual base makes PartInstance pointer-to-members 12 bytes
+    // {code, this-adjust, vbtable index}, matching the three-dword argument blocks.
+    class PartInstanceVBase {};
+
+    class PartInstance : public virtual PartInstanceVBase
+    {
+    public:
+        // INFERRED: getter at 0x00598bf0, setter at 0x0059e3d0
+        const G3D::Color3& getColor() const;
+        void setColor(const G3D::Color3& c);
+    };
+}
+
+typedef const G3D::Color3& (RBX::PartInstance::*ColorGetter)() const;
+typedef void (RBX::PartInstance::*ColorSetter)(const G3D::Color3&);
+
+// PropDescriptor<PartInstance,Color3> constructor (thiscall)
+extern "C" int __fastcall fn_0059ca00(void* self, int unusedEdx,
+                                      const char* name, const char* category,
+                                      ColorGetter getter, ColorSetter setter,
+                                      int flags);
+
+// INFERRED: the static prop_Color object lives at 0x0097610c
+extern "C" char g_0097610c[];
+
+// INFERRED: atexit destructor stub for prop_Color
+extern "C" void fn_007fde10(void);
+
+// INFERRED: the mangled dynamic-initializer name cannot be written in C++; using fn_<addr> convention
+extern "C" void fn_007f4630(void)
+{
+    fn_0059ca00(g_0097610c, 0,
+                "Color", "Appearance",
+                &RBX::PartInstance::getColor, &RBX::PartInstance::setColor,
+                0);
+    atexit(fn_007fde10);
+}
+```

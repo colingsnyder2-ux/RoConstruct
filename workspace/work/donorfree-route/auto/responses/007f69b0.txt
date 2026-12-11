@@ -1,0 +1,216 @@
+
+============================== 16:51:40 api:claude-sonnet-5-5
+This is a static initializer that constructs a global `SignalDesc` and registers its destructor with `atexit`. The destructor at 0x7ff8c0 is the `atexit` callback.
+
+The `SignalDesc` constructor is a member function with a mangled name, but its header isn't available. I use `fn_` externs under the stated convention instead: `__fastcall`, object pointer first, then a dummy int, then the two string arguments. The pushes come in reverse order, so the first constructor argument is 'LightingChanged' (0x83df38) and the second is 'skyboxChanged' (0x83df48). The global sits at 0x97a88c. `fn_007f69b0` is the target itself. The `atexit` callee at 0x6a17af is declared as the named `_atexit`-equivalent through `fn_006a17af`, taking a function pointer. The destructor at 0x7ff8c0 is declared `extern "C" void fn_007ff8c0(void)`, and `atexit` is cdecl, so `pop ecx` fits.
+
+The global object is `extern char g_0097a88c[]`, and its address goes in ecx.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" char g_0097a88c[];
+extern "C" void* __fastcall fn_005e1490(void* self, int unusedEdx, const char* a, const char* b);
+extern "C" int fn_006a17af(void (*f)(void));
+extern "C" void fn_007ff8c0(void);
+
+extern "C" void fn_007f69b0(void)
+{
+    fn_005e1490((void*)g_0097a88c, 0, "LightingChanged", "skyboxChanged");
+    fn_006a17af(fn_007ff8c0);
+}
+```
+============================== 16:51:54 api:claude-sonnet-5-5
+The original pushes two string args and sets only ecx, so the callee is a plain `__thiscall` taking two stack arguments. My draft declared it `__fastcall` with an extra `int` in edx, which produced the stray `xor edx, edx`. The analog does this with a member function call, so I use a struct with a member function.
+
+The callee is `SignalDesc::SignalDesc(const char*, const char*)`, a constructor. To get a `__thiscall` call with only ecx set, I declare a file-local struct with a member function, and bind it to the symbol `fn_005e1490` with `extern "C"`. A member function cannot take C linkage by name. Instead I declare the struct and use `__asm` to name the symbol, which is not allowed here, so I use the analog's approach: a member function declared on a struct, with the real mangled name of the constructor.
+
+The real name is `??0?$SignalDesc@VRunService@RBX@@$$A6AXM@Z@Reflection@RBX@@QAE@PBD0@Z`. I can define the matching template in namespaces `RBX::Reflection`, declare the constructor without a body, and the compiler emits that mangled name. The signature is `template<class C, class Sig> class SignalDesc`, with `Sig = void(float)`. That is `$$A6AXM@Z`, a function type with float, and it mangles to this form.
+
+The atexit callee and the destructor thunk keep the `fn_` convention. The instance is the global at 0x97a88c, declared as `extern` of type `SignalDesc`. Its mangled name would need to be a real variable, but the call uses its address as a constant, so I declare `extern "C" SignalDesc g_0097a88c;`. The constructor call is `new (&g) SignalDesc(...)`, but without `<new>` that is awkward, so I call the constructor through a placement `operator new` declared locally.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+namespace RBX { class RunService; namespace Reflection {
+template<class C, class S> class SignalDesc {
+public:
+    SignalDesc(const char* a, const char* b);
+    char pad[64];
+};
+} }
+
+typedef RBX::Reflection::SignalDesc<RBX::RunService, void(float)> SD;
+extern "C" SD g_0097a88c;
+extern "C" int fn_006a17af(void (*f)(void));
+extern "C" void fn_007ff8c0(void);
+
+inline void* operator new(unsigned int, void* p) { return p; }
+
+extern "C" void fn_007f69b0(void)
+{
+    new (&g_0097a88c) SD("LightingChanged", "skyboxChanged");
+    fn_006a17af(fn_007ff8c0);
+}
+```
+============================== 16:51:59 api:claude-sonnet-5-5
+This version drops the custom placement `operator new`, which caused the C2084 error, and includes `<new>` instead. I haven't compiled it.
+
+The disassembly pushes the second argument (`skyboxChanged`) first, so the call is `SignalDesc(LightingChanged, skyboxChanged)`, with `this` = `0x97a88c` in ecx. The constructor is declared in the source as `SignalDesc(const char*, const char*)`, which gives `__thiscall` with `ret 8`, matching the call.
+
+`_atexit` is called with `0x7ff8c0`, a cdecl call, and `pop ecx` cleans up the single argument.
+
+Because the function is unnamed, it is defined as `extern "C" void fn_007f69b0(void)`. Constructing the global with placement new reproduces the `mov ecx` plus constructor call. The `SignalDesc` template parameters follow the mangled name: `RunService` and `void(float)`.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+namespace RBX { class RunService; namespace Reflection {
+template<class C, class S> class SignalDesc {
+public:
+    SignalDesc(const char* a, const char* b);
+    char pad[64];
+};
+} }
+
+typedef RBX::Reflection::SignalDesc<RBX::RunService, void(float)> SD;
+extern "C" SD g_0097a88c;
+extern "C" int fn_006a17af(void (*f)(void));
+extern "C" void fn_007ff8c0(void);
+
+extern "C" void fn_007f69b0(void)
+{
+    new (&g_0097a88c) SD("LightingChanged", "skyboxChanged");
+    fn_006a17af(fn_007ff8c0);
+}
+```
+============================== 16:52:14 api:claude-opus-5-5
+The previous attempt failed because it defined its own placement `operator new`, which conflicts with the one the build already provides. This version takes placement new from `<new>` instead. It also calls `atexit` from `<stdlib.h>`, since the disassembly names that callee `_atexit`.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+#include <stdlib.h>
+
+namespace RBX { class RunService; namespace Reflection {
+template<class C, class S> class SignalDesc {
+public:
+    SignalDesc(const char* a, const char* b);
+    char pad[64]; // INFERRED: size unknown, only storage
+};
+} }
+
+typedef RBX::Reflection::SignalDesc<RBX::RunService, void(float)> SD;
+// INFERRED: static SignalDesc object at 0x0097a88c
+extern "C" SD g_0097a88c;
+// INFERRED: atexit destructor stub at 0x007ff8c0
+extern "C" void __cdecl fn_007ff8c0(void);
+
+extern "C" void fn_007f69b0(void)
+{
+    new (&g_0097a88c) SD("LightingChanged", "skyboxChanged");
+    atexit(fn_007ff8c0);
+}
+```
+============================== 16:52:40 api:claude-sonnet-5-5
+This is a static initializer that constructs a global `SignalDesc` and registers its destructor with `atexit`. Since the target is unnamed, it gets the `fn_007f69b0` name. The constructor and the `_atexit` callee are declared as externs. The constructor's `__thiscall` is modeled as `__fastcall` with a dummy edx argument. Its arguments are pushed with `'skyboxChanged'` (0x83df48) first, so the real parameter order is `(name = LightingChanged, 'skyboxChanged')`. The destructor stub at 0x7ff8c0 is passed to `_atexit`.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: global SignalDesc object at 0x97a88c is opaque; constructor and atexit are extern.
+extern "C" void* g_0097a88c;
+extern "C" void __fastcall fn_005e1490(void* self, int unusedEdx, const char* a, const char* b);
+extern "C" void fn_007ff8c0(void);
+extern "C" int __cdecl fn_006a17af(void (*f)(void));
+
+extern "C" void fn_007f69b0(void)
+{
+    // INFERRED: the object lives at fixed address 0x97a88c
+    fn_005e1490((void*)0x97a88c, 0, "LightingChanged", "skyboxChanged");
+    fn_006a17af(fn_007ff8c0);
+}
+```
+============================== 16:52:43 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: global SignalDesc object at 0x97a88c is opaque (declared as a byte array); constructor and atexit are extern.
+extern "C" char g_0097a88c[];
+extern "C" void __fastcall fn_005e1490(void* self, int unusedEdx, const char* a, const char* b);
+extern "C" void fn_007ff8c0(void);
+extern "C" int __cdecl fn_006a17af(void (*f)(void));
+
+extern "C" void fn_007f69b0(void)
+{
+    fn_005e1490(g_0097a88c, 0, "LightingChanged", "skyboxChanged");
+    fn_006a17af(fn_007ff8c0);
+}
+```
+============================== 16:52:57 api:claude-sonnet-5-5
+The extra `xor edx, edx` came from passing a dummy edx argument to a `__fastcall` declaration. The original sets only ecx, so the constructor should be declared with a convention that leaves edx alone. A `__thiscall` member function does exactly that, so I used a struct with a member function bound to the symbol.
+
+The naming rule requires `extern "C"` `fn_<addr>` names. Without a `__fastcall` edx argument, the cleanest option is to declare the callee as `__fastcall` with only the `self` parameter: `extern "C" void __fastcall fn_005e1490(void* self, const char*, const char*)`. That would put the first string in edx, which is wrong. Instead I declared it `__fastcall` with `(void* self, int, ...)`, and it is still called with a dummy edx argument, which is what the compiler turned into the `xor`.
+
+To avoid that, I considered a cdecl-style call with ecx set some other way, but that is not expressible. The dummy edx argument is only a constant 0, so the compiler emits `xor edx, edx` regardless. Declaring the function `__fastcall` with `(void* self, int edx)` would emit it too, unless the call is made through a function type that omits edx.
+
+The remaining option is a `__thiscall` function pointer, which needs no edx. I cast the extern `__fastcall` symbol to a `__thiscall` pointer type, which gives a matching call with only ecx set and both strings pushed in the original order (`skyboxChanged` first, then `LightingChanged`). In the original, the arguments are pushed right to left, so `a` is `LightingChanged` and `b` is `skyboxChanged`, which matches the source.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: global SignalDesc object at 0x97a88c is opaque; constructor is a thiscall member.
+struct SignalDescOpaque {
+    void ctor(const char* a, const char* b);
+};
+extern "C" SignalDescOpaque g_0097a88c;
+extern "C" void fn_007ff8c0(void);
+extern "C" int __cdecl fn_006a17af(void (*f)(void));
+
+void SignalDescOpaque::ctor(const char*, const char*) {}
+
+extern "C" void fn_007f69b0(void)
+{
+    g_0097a88c.ctor("LightingChanged", "skyboxChanged");
+    fn_006a17af(fn_007ff8c0);
+}
+```
+============================== 16:53:16 api:claude-opus-5-5
+The extra `xor edx, edx` came from calling the constructor as a `__fastcall` helper with a dummy second argument. The fix calls the real constructor as a normal member call, which only loads `ecx` with the object address.
+
+The constructor is declared as the real template `RBX::Reflection::SignalDesc<RBX::RunService, void(float)>`, so it gets the mangled name shown in the disassembly. It runs on the global at 0x97a88c through placement `new`.
+
+The custom `operator new` has no `throw()` specification. The standard placement `new` would make the compiler add a null check before the constructor call. This is reasoned from MSVC behaviour and has not been compiled or diffed here.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+#include <stddef.h>
+
+namespace RBX {
+    class RunService;
+    namespace Reflection {
+        template<class Class, typename Signature>
+        class SignalDesc {
+        public:
+            SignalDesc(const char* name, const char* scriptName);
+        };
+    }
+}
+
+// INFERRED: global SignalDesc object storage at 0x97a88c is opaque.
+extern "C" char g_0097a88c[];
+extern "C" void fn_007ff8c0(void);
+
+namespace {
+    struct PlacementTag {};
+}
+// placement new without throw() spec so no null check is emitted
+inline void* operator new(size_t, void* p, PlacementTag) { return p; }
+inline void operator delete(void*, void*, PlacementTag) {}
+
+extern "C" void fn_007f69b0(void)
+{
+    new (g_0097a88c, PlacementTag()) RBX::Reflection::SignalDesc<RBX::RunService, void(float)>("LightingChanged", "skyboxChanged");
+    atexit(fn_007ff8c0);
+}
+```

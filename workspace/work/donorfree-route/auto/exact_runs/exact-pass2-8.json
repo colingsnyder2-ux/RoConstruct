@@ -1,0 +1,1 @@
+{"compiler_build": 21022, "jobs": [{"source": "native-classes/AutoRecover_0044bdc0.cpp", "checks": [{"addr": "00409140", "symbol": "??$create@VTeam@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VTeam@RBX@@@boost@@XZ"}]}]}

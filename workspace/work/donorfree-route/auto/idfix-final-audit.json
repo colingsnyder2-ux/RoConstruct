@@ -1,0 +1,3713 @@
+{
+ "inputs": {
+  "old_exe": "run\\RobloxQTSweepIR6.exe",
+  "old_exe_sha256": "c491568be4cea0f0693d02d335d72eea1996643eb826895d3f2d8938d7602e7c",
+  "old_map": "linkexp\\qt.map",
+  "old_map_sha256": "69aca4693a6a7f05039db909c68986f6df49e6cbc1e36c988cbf3c5710420cd1",
+  "new_exe": "run\\RobloxQTIDFIX.exe",
+  "new_exe_sha256": "1aeb91c404a278a97cbc86fc1cf14c838f412a55015903b058f06d34cf03c602",
+  "new_map": "linkexp\\qtIDFIX.map",
+  "new_map_sha256": "28a55b765d05e57e5ef2cfa57767e51fa849dc8a0841e9e516521f3ecf5f5cd1",
+  "orig_exe": "run\\RobloxOrig.exe",
+  "orig_exe_sha256": "2fbbfdf8577b5b28ea198c14747613ba8fd83d094363b2b23fe2f9e587343764",
+  "vt_pkl_sha256": "66d2cf9d0c1c3257abb875ed96140afb7cd9abcd9440946d91a31f62f18981a8"
+ },
+ "split_identities": {
+  "func_00458e90": {
+   "symbol": "func_00458e90",
+   "address": "004385d0",
+   "old_folded_address": "0044cc10",
+   "first_bytes": "c2 08 00 cc cc cc cc cc",
+   "ret_width_preserved": true
+  },
+  "func_0070bdf0": {
+   "symbol": "func_0070bdf0",
+   "address": "005c4520",
+   "old_folded_address": "005dd850",
+   "first_bytes": "c2 04 00 cc cc cc cc cc",
+   "ret_width_preserved": true
+  },
+  "addresses_distinct": true
+ },
+ "code_sites": [
+  {
+   "old_site": "0050f196",
+   "old_owner": "func_005a0e30",
+   "old_offset": 6,
+   "new_owner_address": "004f64b0",
+   "new_site": "004f64b6",
+   "instructions": [
+    {
+     "va": "004f64aa",
+     "text": "int3 "
+    },
+    {
+     "va": "004f64ab",
+     "text": "int3 "
+    },
+    {
+     "va": "004f64ac",
+     "text": "int3 "
+    },
+    {
+     "va": "004f64ad",
+     "text": "int3 "
+    },
+    {
+     "va": "004f64ae",
+     "text": "int3 "
+    },
+    {
+     "va": "004f64af",
+     "text": "int3 "
+    },
+    {
+     "va": "004f64b0",
+     "text": "mov ecx, dword ptr [ecx + 0x2e4]"
+    },
+    {
+     "va": "004f64b6",
+     "text": "jmp 0x52a920"
+    },
+    {
+     "va": "004f64bb",
+     "text": "int3 "
+    },
+    {
+     "va": "004f64bc",
+     "text": "int3 "
+    },
+    {
+     "va": "004f64bd",
+     "text": "int3 "
+    },
+    {
+     "va": "004f64be",
+     "text": "int3 "
+    },
+    {
+     "va": "004f64bf",
+     "text": "int3 "
+    },
+    {
+     "va": "004f64c0",
+     "text": "push ebx"
+    },
+    {
+     "va": "004f64c1",
+     "text": "push edi"
+    },
+    {
+     "va": "004f64c2",
+     "text": "mov edi, ecx"
+    },
+    {
+     "va": "004f64c4",
+     "text": "xor ebx, ebx"
+    },
+    {
+     "va": "004f64c6",
+     "text": "cmp dword ptr [edi + 4], ebx"
+    },
+    {
+     "va": "004f64c9",
+     "text": "jle 0x4f650f"
+    },
+    {
+     "va": "004f64cb",
+     "text": "push esi"
+    },
+    {
+     "va": "004f64cc",
+     "text": "lea esp, [esp]"
+    },
+    {
+     "va": "004f64d0",
+     "text": "mov eax, dword ptr [edi]"
+    },
+    {
+     "va": "004f64d2",
+     "text": "mov esi, dword ptr [eax + ebx*8 + 4]"
+    },
+    {
+     "va": "004f64d6",
+     "text": "lea eax, [eax + ebx*8 + 4]"
+    }
+   ]
+  },
+  {
+   "old_site": "0055db28",
+   "old_owner": "?getHit@ContactManager@RBX@@QBEPAVPrimitive@2@ABVRay@G3D@@PBV?$Array@PBVPrimitive@RBX@@@5@PBVHitTestFilter@2@AAVVector3@5@AA_N@Z",
+   "old_offset": 8,
+   "new_owner_address": "005451d0",
+   "new_site": "005451d8",
+   "instructions": [
+    {
+     "va": "005451cc",
+     "text": "int3 "
+    },
+    {
+     "va": "005451cd",
+     "text": "int3 "
+    },
+    {
+     "va": "005451ce",
+     "text": "int3 "
+    },
+    {
+     "va": "005451cf",
+     "text": "int3 "
+    },
+    {
+     "va": "005451d0",
+     "text": "push ebx"
+    },
+    {
+     "va": "005451d1",
+     "text": "push esi"
+    },
+    {
+     "va": "005451d2",
+     "text": "mov esi, ecx"
+    },
+    {
+     "va": "005451d4",
+     "text": "mov ecx, dword ptr [esi + 4]"
+    },
+    {
+     "va": "005451d7",
+     "text": "push edi"
+    },
+    {
+     "va": "005451d8",
+     "text": "call 0x52a920"
+    },
+    {
+     "va": "005451dd",
+     "text": "mov ebx, dword ptr [esp + 0x20]"
+    },
+    {
+     "va": "005451e1",
+     "text": "mov edi, dword ptr [esp + 0x1c]"
+    },
+    {
+     "va": "005451e5",
+     "text": "mov ecx, dword ptr [esp + 0x18]"
+    },
+    {
+     "va": "005451e9",
+     "text": "mov edx, dword ptr [esp + 0x14]"
+    },
+    {
+     "va": "005451ed",
+     "text": "lea eax, [esp + 0x20]"
+    },
+    {
+     "va": "005451f1",
+     "text": "push eax"
+    },
+    {
+     "va": "005451f2",
+     "text": "mov eax, dword ptr [esp + 0x14]"
+    },
+    {
+     "va": "005451f6",
+     "text": "push ebx"
+    },
+    {
+     "va": "005451f7",
+     "text": "push edi"
+    },
+    {
+     "va": "005451f8",
+     "text": "push ecx"
+    },
+    {
+     "va": "005451f9",
+     "text": "push edx"
+    },
+    {
+     "va": "005451fa",
+     "text": "push eax"
+    }
+   ]
+  },
+  {
+   "old_site": "0057e5c0",
+   "old_owner": "func_00629d60",
+   "old_offset": 128,
+   "new_owner_address": "005659f0",
+   "new_site": "00565a70",
+   "instructions": [
+    {
+     "va": "00565a64",
+     "text": "clc "
+    },
+    {
+     "va": "00565a65",
+     "text": "inc dword ptr [ebx + 0x3b]"
+    },
+    {
+     "va": "00565a68",
+     "text": "pop ebp"
+    },
+    {
+     "va": "00565a69",
+     "text": "add al, 0x7c"
+    },
+    {
+     "va": "00565a6b",
+     "text": "mov eax, 0x10244c8b"
+    },
+    {
+     "va": "00565a70",
+     "text": "call 0x52a920"
+    },
+    {
+     "va": "00565a75",
+     "text": "xor eax, eax"
+    },
+    {
+     "va": "00565a77",
+     "text": "cmp dword ptr [ebp + 4], eax"
+    },
+    {
+     "va": "00565a7a",
+     "text": "mov dword ptr [esp + 0x4c], eax"
+    },
+    {
+     "va": "00565a7e",
+     "text": "jle 0x565cb3"
+    },
+    {
+     "va": "00565a84",
+     "text": "mov ecx, dword ptr [ebp]"
+    },
+    {
+     "va": "00565a87",
+     "text": "fld dword ptr [edi + 0x154]"
+    },
+    {
+     "va": "00565a8d",
+     "text": "mov esi, dword ptr [ecx + eax*4]"
+    },
+    {
+     "va": "00565a90",
+     "text": "fadd st(0), st(0)"
+    },
+    {
+     "va": "00565a92",
+     "text": "mov edx, dword ptr [esi]"
+    }
+   ]
+  }
+ ],
+ "world_update": {
+  "original": "005e9520",
+  "old_rebuilt": "00543430",
+  "new_rebuilt": "0052a920",
+  "original_bytes": "56 8b b1 88 00 00 00 8b 06 8b 50 04 8b ce ff d2 83 f8 02 74 11 8b 76 08",
+  "old_bytes": "56 8b b1 88 00 00 00 8b 06 8b 50 04 8b ce ff d2 83 f8 02 74 11 8b 76 08",
+  "new_bytes": "56 8b b1 88 00 00 00 8b 06 8b 50 04 8b ce ff d2 83 f8 02 74 11 8b 76 08",
+  "old_byte_exact": true,
+  "new_byte_exact": true
+ },
+ "migrated_bad_slots": {
+  "definition": "IR6 slots whose current dword was exactly 005dd850, mapped by original vtable name and slot index",
+  "total": 1459,
+  "kinds": {
+   "expected_exact": 1004,
+   "split_func_0070bdf0": 326,
+   "table_missing": 120,
+   "other": 4,
+   "split_func_00458e90": 5
+  },
+  "pointer_returning_expected": 37,
+  "pointer_returning_kinds": {
+   "table_missing": 5,
+   "split_func_0070bdf0": 31,
+   "other": 1
+  },
+  "world_notifier_expected": 0,
+  "residual_rows": [
+   {
+    "table": "??_7ChatEnter@@6B@",
+    "slot": 6,
+    "expected": "func_005746a0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ChatEnter@@6B@",
+    "slot": 11,
+    "expected": "func_00559170",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ChatEnter@@6B@",
+    "slot": 12,
+    "expected": "func_00458e90",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ChatEnter@@6B@",
+    "slot": 13,
+    "expected": "func_0055a470",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ChatEnter@@6B@",
+    "slot": 16,
+    "expected": "func_0047d410",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CNameItem@CInstanceRecord@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CNameItem@CInstanceRecord@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CNameItem@CInstanceRecord@@6B@",
+    "slot": 76,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CInstanceRecord@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CInstanceRecord@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CEnabledCmdUI@@6B@",
+    "slot": 1,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CEnabledCmdUI@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CEnabledCmdUI@@6B@",
+    "slot": 3,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7MyXTPCommandBars@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7MyXTPCommandBars@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CWrapperView@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CWrapperView@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CWrapperView@@6B@",
+    "slot": 65,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CWrapperView@@6B@",
+    "slot": 95,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CSelectionPropGrid@@6B@",
+    "slot": 32,
+    "expected": "?GetScrollBarCtrl@CWnd@@UBEPAVCScrollBar@@H@Z",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CSelectionPropGrid@@6B@",
+    "slot": 47,
+    "expected": "?get_accHelp@CWnd@@UAEJUtagVARIANT@@PAPA_W@Z",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CSelectionPropGrid@@6B@",
+    "slot": 71,
+    "expected": "?OnWndMsg@CWnd@@MAEHIIJPAJ@Z",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CSelectionPropGrid@@6B@",
+    "slot": 86,
+    "expected": "?Reposition@CXTPPropertyGrid@@MAEXHH@Z",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7COutputView@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7COutputView@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7COutputView@@6B@",
+    "slot": 65,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7?$CMap@IIHAAH@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7?$XItem@VVector3@G3D@@VCXTPPropertyGridItem@@V?$TypedPropertyDescriptor@VVector3@G3D@@@Reflection@RBX@@@@6B@",
+    "slot": 42,
+    "expected": "func_0047d410",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7?$XItem@VVector3@G3D@@VCXTPPropertyGridItem@@V?$TypedPropertyDescriptor@VVector3@G3D@@@Reflection@RBX@@@@6B@",
+    "slot": 57,
+    "expected": "func_004384b0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7XBrickColorItem@@6B@",
+    "slot": 41,
+    "expected": "?SetVisible@CXTPPropertyGridItem@@MAEXH@Z",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7XBrickColorItem@@6B@",
+    "slot": 43,
+    "expected": "?OnSelect@CXTPPropertyGridItem@@MAEXXZ",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7Vector3ComponentItem@@6B@",
+    "slot": 4,
+    "expected": "?GetAccessibleName@CXTPPropertyGridItem@@MAEJUtagVARIANT@@PAPA_W@Z",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7Vector3ComponentItem@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7RefItem@@6B@",
+    "slot": 31,
+    "expected": "func_00711050",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7RefItem@@6B@",
+    "slot": 32,
+    "expected": "?GetViewValue@CXTPPropertyGridItem@@UAE?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7RefItem@@6B@",
+    "slot": 33,
+    "expected": "?GetInplaceEdit@CXTPPropertyGridItem@@UAEAAVCXTPPropertyGridInplaceEdit@@XZ",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7RefItem@@6B@",
+    "slot": 36,
+    "expected": "?OnRequestEdit@CXTPPropertyGridItem@@UAEHXZ",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7EnumItem@@6B@",
+    "slot": 45,
+    "expected": "?OnChar@CXTPPropertyGridItem@@MAEHI@Z",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7EnumItem@@6B@",
+    "slot": 46,
+    "expected": "?OnLButtonDblClk@CXTPPropertyGridItem@@MAEXIVCPoint@@@Z",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7EnumItem@@6B@",
+    "slot": 47,
+    "expected": "?OnCloseConnection@PluginInterface@@UAEXPAVRakPeerInterface@@USystemAddress@@@Z",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7EnumItem@@6B@",
+    "slot": 49,
+    "expected": "?OnCloseConnection@PluginInterface@@UAEXPAVRakPeerInterface@@USystemAddress@@@Z",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7SoundItem@@6B@",
+    "slot": 16,
+    "expected": "func_00712260",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7SoundItem@@6B@",
+    "slot": 17,
+    "expected": "func_006e8890",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7SoundItem@@6B@",
+    "slot": 16,
+    "expected": "func_007115f0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7SoundItem@@6B@",
+    "slot": 17,
+    "expected": "?GetEventSinkMap@CCmdTarget@@MBEPBUAFX_EVENTSINKMAP@@XZ",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CRobloxReportPaneView@@6B@",
+    "slot": 34,
+    "expected": "?HtmlHelpA@CWnd@@UAEXKI@Z",
+    "new_value": "00740700",
+    "kind": "other"
+   },
+   {
+    "table": "??_7CRobloxReportPaneView@@6B@",
+    "slot": 49,
+    "expected": "?get_accKeyboardShortcut@CWnd@@UAEJUtagVARIANT@@PAPA_W@Z",
+    "new_value": "007406a0",
+    "kind": "other"
+   },
+   {
+    "table": "??_7CRobloxReportPaneView@@6B@",
+    "slot": 73,
+    "expected": "?PostNcDestroy@CView@@MAEXXZ",
+    "new_value": "00745730",
+    "kind": "other"
+   },
+   {
+    "table": "??_7CRobloxReportPaneView@@6B@",
+    "slot": 88,
+    "expected": "?OnDropEx@CView@@UAEKPAVCOleDataObject@@KKVCPoint@@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CRobloxReportPaneView@@6B@",
+    "slot": 94,
+    "expected": "?OnUpdate@CView@@MAEXPAV1@JPAVCObject@@@Z",
+    "new_value": "00731b40",
+    "kind": "other"
+   },
+   {
+    "table": "??_7CSettingsDialog@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CSettingsDialog@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CSettingsDialog@@6B@",
+    "slot": 65,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CSettingsPropGrid@@6B@",
+    "slot": 29,
+    "expected": "?GetMenu@CWnd@@UBEPAVCMenu@@XZ",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CSettingsPropGrid@@6B@",
+    "slot": 44,
+    "expected": "?get_accDescription@CWnd@@UAEJUtagVARIANT@@PAPA_W@Z",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CSettingsPropGrid@@6B@",
+    "slot": 68,
+    "expected": "?PreTranslateMessage@CWnd@@UAEHPAUtagMSG@@@Z",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CSettingsPropGrid@@6B@",
+    "slot": 83,
+    "expected": "?OnVerbClick@CXTPPropertyGrid@@UAEXHVCPoint@@@Z",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CSettingsPropGrid@@6B@",
+    "slot": 89,
+    "expected": "?OnSortChanged@CXTPPropertyGrid@@MAEXXZ",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7ClientProxy@Server@Network@RBX@@6B@",
+    "slot": 1,
+    "expected": "func_00559230",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ClientProxy@Server@Network@RBX@@6B@",
+    "slot": 1,
+    "expected": "func_00558d90",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ClientProxy@Server@Network@RBX@@6B@",
+    "slot": 1,
+    "expected": "?getClassName@?$NonFactoryProduct@VInstance@RBX@@$0A@@RBX@@UBEABVName@2@XZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ClientProxy@Server@Network@RBX@@6B@",
+    "slot": 1,
+    "expected": "func_0055af90",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ClientProxy@Server@Network@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ClientProxy@Server@Network@RBX@@6B@",
+    "slot": 3,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ClientProxy@Server@Network@RBX@@6B@",
+    "slot": 6,
+    "expected": "func_0055ae90",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ClientProxy@Server@Network@RBX@@6B@",
+    "slot": 14,
+    "expected": "func_00416690",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ClientProxy@Server@Network@RBX@@6B@",
+    "slot": 15,
+    "expected": "func_00557490",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7Hint@RBX@@6B@",
+    "slot": 3,
+    "expected": "?askSetParent@Accoutrement@RBX@@MBE_NPBVInstance@2@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7Hint@RBX@@6B@",
+    "slot": 11,
+    "expected": "func_00559170",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7Hint@RBX@@6B@",
+    "slot": 12,
+    "expected": "func_00458e90",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7Hint@RBX@@6B@",
+    "slot": 15,
+    "expected": "func_00557490",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7Replicator@Network@RBX@@6B@",
+    "slot": 1,
+    "expected": "func_00559230",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7Replicator@Network@RBX@@6B@",
+    "slot": 1,
+    "expected": "func_00558d90",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7Replicator@Network@RBX@@6B@",
+    "slot": 1,
+    "expected": "?getClassName@?$NonFactoryProduct@VInstance@RBX@@$0A@@RBX@@UBEABVName@2@XZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7Replicator@Network@RBX@@6B@",
+    "slot": 1,
+    "expected": "func_0055af90",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7Replicator@Network@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7Replicator@Network@RBX@@6B@",
+    "slot": 3,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7Replicator@Network@RBX@@6B@",
+    "slot": 6,
+    "expected": "func_0055ae90",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7GuiItem@RBX@@6B@",
+    "slot": 18,
+    "expected": "func_004117f0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7GuiRoot@RBX@@6B@",
+    "slot": 16,
+    "expected": "func_0047d410",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7TopMenuBar@RBX@@6B@",
+    "slot": 10,
+    "expected": "func_0047d410",
+    "new_value": "004385d0",
+    "kind": "split_func_00458e90"
+   },
+   {
+    "table": "??_7UnifiedWidget@RBX@@6B@",
+    "slot": 6,
+    "expected": "func_005746a0",
+    "new_value": "004385d0",
+    "kind": "split_func_00458e90"
+   },
+   {
+    "table": "??_7TextDisplay@RBX@@6B@",
+    "slot": 4,
+    "expected": "func_0055acc0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7TextDisplay@RBX@@6B@",
+    "slot": 5,
+    "expected": "func_0055ae20",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7TextDisplay@RBX@@6B@",
+    "slot": 21,
+    "expected": "func_00565950",
+    "new_value": "004385d0",
+    "kind": "split_func_00458e90"
+   },
+   {
+    "table": "??_7ModelInstance@RBX@@6B@",
+    "slot": 2,
+    "expected": "?getCameraIgnorePrimitives@ModelInstance@RBX@@$4PPPPPPPM@A@AEXAAV?$vector@PBVPrimitive@RBX@@V?$allocator@PBVPrimitive@RBX@@@std@@@std@@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ModelInstance@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ModelInstance@RBX@@6B@",
+    "slot": 8,
+    "expected": "func_00584fc0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VDecal@RBX@@VFaceInstance@2@$1?sDecal@2@3PADA@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VDecal@RBX@@VFaceInstance@2@$1?sDecal@2@3PADA@RBX@@6B@",
+    "slot": 3,
+    "expected": "func_0062e190",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VDecal@RBX@@VFaceInstance@2@$1?sDecal@2@3PADA@RBX@@6B@",
+    "slot": 14,
+    "expected": "func_00558c50",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VDecal@RBX@@VFaceInstance@2@$1?sDecal@2@3PADA@RBX@@6B@",
+    "slot": 15,
+    "expected": "func_00557490",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VTexture@RBX@@VDecal@2@$1?sTexture@2@3PADA@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VTexture@RBX@@VDecal@2@$1?sTexture@2@3PADA@RBX@@6B@",
+    "slot": 3,
+    "expected": "func_0062e190",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VTexture@RBX@@VDecal@2@$1?sTexture@2@3PADA@RBX@@6B@",
+    "slot": 14,
+    "expected": "func_00558c50",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VDecal@RBX@@VFaceInstance@2@$1?sDecal@2@3PADA@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VDecal@RBX@@VFaceInstance@2@$1?sDecal@2@3PADA@RBX@@6B@",
+    "slot": 3,
+    "expected": "func_0062e190",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VDecal@RBX@@VFaceInstance@2@$1?sDecal@2@3PADA@RBX@@6B@",
+    "slot": 14,
+    "expected": "func_00558c50",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VDecal@RBX@@VFaceInstance@2@$1?sDecal@2@3PADA@RBX@@6B@",
+    "slot": 15,
+    "expected": "func_00557490",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7Decal@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7Decal@RBX@@6B@",
+    "slot": 3,
+    "expected": "func_0062e190",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7Decal@RBX@@6B@",
+    "slot": 10,
+    "expected": "func_0047d410",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7Decal@RBX@@6B@",
+    "slot": 11,
+    "expected": "func_00559170",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VTexture@RBX@@VDecal@2@$1?sTexture@2@3PADA@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VTexture@RBX@@VDecal@2@$1?sTexture@2@3PADA@RBX@@6B@",
+    "slot": 3,
+    "expected": "func_0062e190",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VTexture@RBX@@VDecal@2@$1?sTexture@2@3PADA@RBX@@6B@",
+    "slot": 14,
+    "expected": "func_00558c50",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7Texture@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7Texture@RBX@@6B@",
+    "slot": 3,
+    "expected": "func_0062e190",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7Accoutrement@RBX@@6B@",
+    "slot": 2,
+    "expected": "?askSetParent@Accoutrement@RBX@@MBE_NPBVInstance@2@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VStockSound@@VSoundChannel@Soundscape@RBX@@$1?sStockSound@@3PADA@RBX@@6B@",
+    "slot": 5,
+    "expected": "func_0055ae20",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VStockSound@@VSoundChannel@Soundscape@RBX@@$1?sStockSound@@3PADA@RBX@@6B@",
+    "slot": 6,
+    "expected": "func_0055ae90",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VStockSound@@VSoundChannel@Soundscape@RBX@@$1?sStockSound@@3PADA@RBX@@6B@",
+    "slot": 11,
+    "expected": "func_00559170",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7SoundService@Soundscape@RBX@@6B@",
+    "slot": 14,
+    "expected": "func_00558c50",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7SoundService@Soundscape@RBX@@6B@",
+    "slot": 15,
+    "expected": "func_00557490",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7StockSound@@6B@",
+    "slot": 11,
+    "expected": "func_00559170",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7StockSound@@6B@",
+    "slot": 12,
+    "expected": "?onServiceProvider@SoundChannel@Soundscape@RBX@@MAEXPBVServiceProvider@3@0@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$NonFactoryProduct@VWidget@RBX@@$1?sBackpackItem@2@3QBDB@RBX@@6B@",
+    "slot": 4,
+    "expected": "func_0055acc0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$NonFactoryProduct@VWidget@RBX@@$1?sBackpackItem@2@3QBDB@RBX@@6B@",
+    "slot": 10,
+    "expected": "func_0047d410",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$NonFactoryProduct@VWidget@RBX@@$1?sBackpackItem@2@3QBDB@RBX@@6B@",
+    "slot": 11,
+    "expected": "func_00559170",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$NonFactoryProduct@VWidget@RBX@@$1?sBackpackItem@2@3QBDB@RBX@@6B@",
+    "slot": 16,
+    "expected": "func_005cf4e0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$NonFactoryProduct@VWidget@RBX@@$1?sBackpackItem@2@3QBDB@RBX@@6B@",
+    "slot": 22,
+    "expected": "?getTitle@GuiItem@RBX@@MAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7RelativePanel@RBX@@6B@",
+    "slot": 4,
+    "expected": "func_0055acc0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7RelativePanel@RBX@@6B@",
+    "slot": 10,
+    "expected": "func_0047d410",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7RelativePanel@RBX@@6B@",
+    "slot": 16,
+    "expected": "func_0047d410",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7Hopper@RBX@@6B@",
+    "slot": 12,
+    "expected": "func_00458e90",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7Hopper@RBX@@6B@",
+    "slot": 24,
+    "expected": "?render2d@TopMenuBar@RBX@@UAEXPAVAdorn@2@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VHopperBin@RBX@@VBackpackItem@2@$1?sHopperBin@2@3QBDB@RBX@@6B@",
+    "slot": 4,
+    "expected": "func_0055acc0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VHopperBin@RBX@@VBackpackItem@2@$1?sHopperBin@2@3QBDB@RBX@@6B@",
+    "slot": 10,
+    "expected": "func_0047d410",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VHopperBin@RBX@@VBackpackItem@2@$1?sHopperBin@2@3QBDB@RBX@@6B@",
+    "slot": 11,
+    "expected": "func_00559170",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VHopperBin@RBX@@VBackpackItem@2@$1?sHopperBin@2@3QBDB@RBX@@6B@",
+    "slot": 16,
+    "expected": "func_005cf4e0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VHopperBin@RBX@@VBackpackItem@2@$1?sHopperBin@2@3QBDB@RBX@@6B@",
+    "slot": 22,
+    "expected": "?getTitle@GuiItem@RBX@@MAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedNonCreatable@VBackpackItem@RBX@@VWidget@2@$1?sBackpackItem@2@3QBDB@RBX@@6B@",
+    "slot": 4,
+    "expected": "func_0055acc0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedNonCreatable@VBackpackItem@RBX@@VWidget@2@$1?sBackpackItem@2@3QBDB@RBX@@6B@",
+    "slot": 10,
+    "expected": "func_0047d410",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedNonCreatable@VBackpackItem@RBX@@VWidget@2@$1?sBackpackItem@2@3QBDB@RBX@@6B@",
+    "slot": 11,
+    "expected": "func_00559170",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedNonCreatable@VBackpackItem@RBX@@VWidget@2@$1?sBackpackItem@2@3QBDB@RBX@@6B@",
+    "slot": 16,
+    "expected": "func_005cf4e0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedNonCreatable@VBackpackItem@RBX@@VWidget@2@$1?sBackpackItem@2@3QBDB@RBX@@6B@",
+    "slot": 22,
+    "expected": "?getTitle@GuiItem@RBX@@MAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VHopperBin@RBX@@VBackpackItem@2@$1?sHopperBin@2@3QBDB@RBX@@6B@",
+    "slot": 4,
+    "expected": "func_0055acc0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VHopperBin@RBX@@VBackpackItem@2@$1?sHopperBin@2@3QBDB@RBX@@6B@",
+    "slot": 10,
+    "expected": "func_0047d410",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VHopperBin@RBX@@VBackpackItem@2@$1?sHopperBin@2@3QBDB@RBX@@6B@",
+    "slot": 11,
+    "expected": "func_00559170",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VHopperBin@RBX@@VBackpackItem@2@$1?sHopperBin@2@3QBDB@RBX@@6B@",
+    "slot": 16,
+    "expected": "func_005cf4e0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VHopperBin@RBX@@VBackpackItem@2@$1?sHopperBin@2@3QBDB@RBX@@6B@",
+    "slot": 22,
+    "expected": "?getTitle@GuiItem@RBX@@MAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7HopperBin@RBX@@6B@",
+    "slot": 10,
+    "expected": "func_0047d410",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7HopperBin@RBX@@6B@",
+    "slot": 22,
+    "expected": "?getTitle@GuiItem@RBX@@MAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VShirtGraphic@RBX@@VCharacterAppearance@2@$1?sShirtGraphic@2@3QBDB@RBX@@6B@",
+    "slot": 6,
+    "expected": "func_0055ae90",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VShirtGraphic@RBX@@VCharacterAppearance@2@$1?sShirtGraphic@2@3QBDB@RBX@@6B@",
+    "slot": 12,
+    "expected": "func_00458e90",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VShirtGraphic@RBX@@VCharacterAppearance@2@$1?sShirtGraphic@2@3QBDB@RBX@@6B@",
+    "slot": 13,
+    "expected": "func_0055a470",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VSkin@RBX@@VCharacterAppearance@2@$1?sSkin@2@3QBDB@RBX@@6B@",
+    "slot": 4,
+    "expected": "func_005d4c40",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VSkin@RBX@@VCharacterAppearance@2@$1?sSkin@2@3QBDB@RBX@@6B@",
+    "slot": 10,
+    "expected": "func_0047d410",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VSkin@RBX@@VCharacterAppearance@2@$1?sSkin@2@3QBDB@RBX@@6B@",
+    "slot": 11,
+    "expected": "func_00559170",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VSkin@RBX@@VCharacterAppearance@2@$1?sSkin@2@3QBDB@RBX@@6B@",
+    "slot": 16,
+    "expected": "?receivePacket@DirectPhysicsReceiver@Network@RBX@@UAEXAAVBitStream@RakNet@@I@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VShirtGraphic@RBX@@VCharacterAppearance@2@$1?sShirtGraphic@2@3QBDB@RBX@@6B@",
+    "slot": 6,
+    "expected": "func_0055ae90",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VShirtGraphic@RBX@@VCharacterAppearance@2@$1?sShirtGraphic@2@3QBDB@RBX@@6B@",
+    "slot": 12,
+    "expected": "func_00458e90",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VShirtGraphic@RBX@@VCharacterAppearance@2@$1?sShirtGraphic@2@3QBDB@RBX@@6B@",
+    "slot": 13,
+    "expected": "func_0055a470",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VSkin@RBX@@VCharacterAppearance@2@$1?sSkin@2@3QBDB@RBX@@6B@",
+    "slot": 4,
+    "expected": "func_005d4c40",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VSkin@RBX@@VCharacterAppearance@2@$1?sSkin@2@3QBDB@RBX@@6B@",
+    "slot": 10,
+    "expected": "func_0047d410",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VSkin@RBX@@VCharacterAppearance@2@$1?sSkin@2@3QBDB@RBX@@6B@",
+    "slot": 11,
+    "expected": "func_00559170",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VSkin@RBX@@VCharacterAppearance@2@$1?sSkin@2@3QBDB@RBX@@6B@",
+    "slot": 16,
+    "expected": "?receivePacket@DirectPhysicsReceiver@Network@RBX@@UAEXAAVBitStream@RakNet@@I@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ShirtGraphic@RBX@@6B@",
+    "slot": 6,
+    "expected": "func_0055ae90",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7Skin@RBX@@6B@",
+    "slot": 4,
+    "expected": "func_005d4c40",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7TimerService@RBX@@6B@",
+    "slot": 13,
+    "expected": "func_0055a470",
+    "new_value": "004385d0",
+    "kind": "split_func_00458e90"
+   },
+   {
+    "table": "??_7Message@RBX@@6B@",
+    "slot": 3,
+    "expected": "?askSetParent@Accoutrement@RBX@@MBE_NPBVInstance@2@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7Message@RBX@@6B@",
+    "slot": 11,
+    "expected": "func_00559170",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7Message@RBX@@6B@",
+    "slot": 12,
+    "expected": "func_00458e90",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7Message@RBX@@6B@",
+    "slot": 15,
+    "expected": "func_00557490",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7JointInstance@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7JointInstance@RBX@@6B@",
+    "slot": 14,
+    "expected": "func_00558c50",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VSnap@RBX@@VJointInstance@2@$1?sSnap@2@3QBDB@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VSnap@RBX@@VJointInstance@2@$1?sSnap@2@3QBDB@RBX@@6B@",
+    "slot": 11,
+    "expected": "func_00559170",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VSnap@RBX@@VJointInstance@2@$1?sSnap@2@3QBDB@RBX@@6B@",
+    "slot": 12,
+    "expected": "func_00458e90",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VWeld@RBX@@VJointInstance@2@$1?sWeld@2@3QBDB@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VGlue@RBX@@VJointInstance@2@$1?sGlue@2@3QBDB@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VGlue@RBX@@VJointInstance@2@$1?sGlue@2@3QBDB@RBX@@6B@",
+    "slot": 14,
+    "expected": "func_00558c50",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VRotate@RBX@@VJointInstance@2@$1?sRotate@2@3QBDB@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VRotate@RBX@@VJointInstance@2@$1?sRotate@2@3QBDB@RBX@@6B@",
+    "slot": 14,
+    "expected": "func_00558c50",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VRotateP@RBX@@VJointInstance@2@$1?sRotateP@2@3QBDB@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VRotateP@RBX@@VJointInstance@2@$1?sRotateP@2@3QBDB@RBX@@6B@",
+    "slot": 14,
+    "expected": "func_00558c50",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VRotateV@RBX@@VJointInstance@2@$1?sRotateV@2@3QBDB@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VMotor@RBX@@VJointInstance@2@$1?sMotor@2@3QBDB@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VMotor@RBX@@VJointInstance@2@$1?sMotor@2@3QBDB@RBX@@6B@",
+    "slot": 14,
+    "expected": "func_00558c50",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VSnap@RBX@@VJointInstance@2@$1?sSnap@2@3QBDB@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VSnap@RBX@@VJointInstance@2@$1?sSnap@2@3QBDB@RBX@@6B@",
+    "slot": 14,
+    "expected": "func_00558c50",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VWeld@RBX@@VJointInstance@2@$1?sWeld@2@3QBDB@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VWeld@RBX@@VJointInstance@2@$1?sWeld@2@3QBDB@RBX@@6B@",
+    "slot": 14,
+    "expected": "func_00558c50",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VGlue@RBX@@VJointInstance@2@$1?sGlue@2@3QBDB@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VRotate@RBX@@VJointInstance@2@$1?sRotate@2@3QBDB@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VRotate@RBX@@VJointInstance@2@$1?sRotate@2@3QBDB@RBX@@6B@",
+    "slot": 14,
+    "expected": "func_00558c50",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VRotateP@RBX@@VJointInstance@2@$1?sRotateP@2@3QBDB@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VRotateV@RBX@@VJointInstance@2@$1?sRotateV@2@3QBDB@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VRotateV@RBX@@VJointInstance@2@$1?sRotateV@2@3QBDB@RBX@@6B@",
+    "slot": 12,
+    "expected": "func_00458e90",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VMotor@RBX@@VJointInstance@2@$1?sMotor@2@3QBDB@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VMotor@RBX@@VJointInstance@2@$1?sMotor@2@3QBDB@RBX@@6B@",
+    "slot": 14,
+    "expected": "func_00558c50",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7Snap@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7Glue@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7Rotate@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7Rotate@RBX@@6B@",
+    "slot": 14,
+    "expected": "func_00558c50",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7RotateP@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7RotateV@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7Motor@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7FaceInstance@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7FaceInstance@RBX@@6B@",
+    "slot": 3,
+    "expected": "func_0062e190",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7FaceInstance@RBX@@6B@",
+    "slot": 14,
+    "expected": "func_00558c50",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VTool@RBX@@VBackpackItem@2@$1?sTool@2@3QBDB@RBX@@6B@",
+    "slot": 4,
+    "expected": "func_0055acc0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VTool@RBX@@VBackpackItem@2@$1?sTool@2@3QBDB@RBX@@6B@",
+    "slot": 10,
+    "expected": "func_0047d410",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VTool@RBX@@VBackpackItem@2@$1?sTool@2@3QBDB@RBX@@6B@",
+    "slot": 11,
+    "expected": "func_00559170",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VTool@RBX@@VBackpackItem@2@$1?sTool@2@3QBDB@RBX@@6B@",
+    "slot": 16,
+    "expected": "func_005cf4e0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VTool@RBX@@VBackpackItem@2@$1?sTool@2@3QBDB@RBX@@6B@",
+    "slot": 22,
+    "expected": "?getTitle@GuiItem@RBX@@MAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VTool@RBX@@VBackpackItem@2@$1?sTool@2@3QBDB@RBX@@6B@",
+    "slot": 4,
+    "expected": "func_0055acc0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VTool@RBX@@VBackpackItem@2@$1?sTool@2@3QBDB@RBX@@6B@",
+    "slot": 10,
+    "expected": "func_0047d410",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VTool@RBX@@VBackpackItem@2@$1?sTool@2@3QBDB@RBX@@6B@",
+    "slot": 11,
+    "expected": "func_00559170",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VTool@RBX@@VBackpackItem@2@$1?sTool@2@3QBDB@RBX@@6B@",
+    "slot": 16,
+    "expected": "func_005cf4e0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VTool@RBX@@VBackpackItem@2@$1?sTool@2@3QBDB@RBX@@6B@",
+    "slot": 22,
+    "expected": "?getTitle@GuiItem@RBX@@MAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7MenuSpacer@RBX@@6B@",
+    "slot": 4,
+    "expected": "func_0055acc0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7MenuSpacer@RBX@@6B@",
+    "slot": 10,
+    "expected": "func_0047d410",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7UnifiedImageWidget@RBX@@6B@",
+    "slot": 8,
+    "expected": "func_0070bdf0",
+    "new_value": "004385d0",
+    "kind": "split_func_00458e90"
+   },
+   {
+    "table": "??_7ChatButton@RBX@@6B@",
+    "slot": 13,
+    "expected": "func_0055a470",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ChatButton@RBX@@6B@",
+    "slot": 14,
+    "expected": "func_00558c50",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ChatButton@RBX@@6B@",
+    "slot": 15,
+    "expected": "func_00557490",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ChatButton@RBX@@6B@",
+    "slot": 18,
+    "expected": "func_004117f0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ChatButton@RBX@@6B@",
+    "slot": 26,
+    "expected": "?firstChildPosition@UnifiedWidget@RBX@@MBE?AVVector2@G3D@@XZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ChatButton@RBX@@6B@",
+    "slot": 27,
+    "expected": "?childOffset@UnifiedWidget@RBX@@MBE?AVVector2@G3D@@XZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VVelocityMotor@RBX@@VJointInstance@2@$1?sVelocityMotor@2@3QBDB@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7Feature@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7Feature@RBX@@6B@",
+    "slot": 3,
+    "expected": "?askSetParent@Accoutrement@RBX@@MBE_NPBVInstance@2@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7Feature@RBX@@6B@",
+    "slot": 14,
+    "expected": "func_00558c50",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7VelocityMotor@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VMotorFeature@RBX@@VFeature@2@$1?sMotorFeature@2@3QBDB@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VMotorFeature@RBX@@VFeature@2@$1?sMotorFeature@2@3QBDB@RBX@@6B@",
+    "slot": 3,
+    "expected": "?askSetParent@Accoutrement@RBX@@MBE_NPBVInstance@2@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VMotorFeature@RBX@@VFeature@2@$1?sMotorFeature@2@3QBDB@RBX@@6B@",
+    "slot": 14,
+    "expected": "func_00558c50",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VHole@RBX@@VFeature@2@$1?sHole@2@3QBDB@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VHole@RBX@@VFeature@2@$1?sHole@2@3QBDB@RBX@@6B@",
+    "slot": 3,
+    "expected": "?askSetParent@Accoutrement@RBX@@MBE_NPBVInstance@2@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VHole@RBX@@VFeature@2@$1?sHole@2@3QBDB@RBX@@6B@",
+    "slot": 14,
+    "expected": "func_00558c50",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$FactoryProduct@VHole@RBX@@VFeature@2@$1?sHole@2@3QBDB@RBX@@6B@",
+    "slot": 15,
+    "expected": "func_00557490",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VVelocityMotor@RBX@@VJointInstance@2@$1?sVelocityMotor@2@3QBDB@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VVelocityMotor@RBX@@VJointInstance@2@$1?sVelocityMotor@2@3QBDB@RBX@@6B@",
+    "slot": 14,
+    "expected": "func_00558c50",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VVelocityMotor@RBX@@VJointInstance@2@$1?sVelocityMotor@2@3QBDB@RBX@@6B@",
+    "slot": 15,
+    "expected": "func_00557490",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VMotorFeature@RBX@@VFeature@2@$1?sMotorFeature@2@3QBDB@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VMotorFeature@RBX@@VFeature@2@$1?sMotorFeature@2@3QBDB@RBX@@6B@",
+    "slot": 3,
+    "expected": "?askSetParent@Accoutrement@RBX@@MBE_NPBVInstance@2@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VMotorFeature@RBX@@VFeature@2@$1?sMotorFeature@2@3QBDB@RBX@@6B@",
+    "slot": 14,
+    "expected": "func_00558c50",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VHole@RBX@@VFeature@2@$1?sHole@2@3QBDB@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VHole@RBX@@VFeature@2@$1?sHole@2@3QBDB@RBX@@6B@",
+    "slot": 3,
+    "expected": "?askSetParent@Accoutrement@RBX@@MBE_NPBVInstance@2@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VHole@RBX@@VFeature@2@$1?sHole@2@3QBDB@RBX@@6B@",
+    "slot": 10,
+    "expected": "func_0047d410",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$DescribedCreatable@VHole@RBX@@VFeature@2@$1?sHole@2@3QBDB@RBX@@6B@",
+    "slot": 16,
+    "expected": "func_007286a0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ClickDetector@RBX@@6B@",
+    "slot": 2,
+    "expected": "?askSetParent@Accoutrement@RBX@@MBE_NPBVInstance@2@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ClickDetector@RBX@@6B@",
+    "slot": 3,
+    "expected": "?askSetParent@ClickDetector@RBX@@MBE_NPBVInstance@2@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ClickDetector@RBX@@6B@",
+    "slot": 12,
+    "expected": "func_00458e90",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ForceField@RBX@@6B@",
+    "slot": 2,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7VerbWidget@RBX@@6B@",
+    "slot": 4,
+    "expected": "func_0055acc0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7VerbWidget@RBX@@6B@",
+    "slot": 10,
+    "expected": "func_0047d410",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7VerbWidget@RBX@@6B@",
+    "slot": 11,
+    "expected": "func_00559170",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7VerbWidget@RBX@@6B@",
+    "slot": 16,
+    "expected": "func_005cf4e0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7VerbWidget@RBX@@6B@",
+    "slot": 22,
+    "expected": "?getTitle@GuiItem@RBX@@MAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ChatWidget@RBX@@6B@",
+    "slot": 4,
+    "expected": "func_0055acc0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ChatWidget@RBX@@6B@",
+    "slot": 5,
+    "expected": "func_0055ae20",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ChatWidget@RBX@@6B@",
+    "slot": 10,
+    "expected": "func_0047d410",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ChatWidget@RBX@@6B@",
+    "slot": 11,
+    "expected": "func_00559170",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ChatWidget@RBX@@6B@",
+    "slot": 14,
+    "expected": "func_00558c50",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ChatWidget@RBX@@6B@",
+    "slot": 22,
+    "expected": "?getTitle@GuiItem@RBX@@MAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ChatWidget@RBX@@6B@",
+    "slot": 23,
+    "expected": "?getSize@GuiItem@RBX@@UBE?AVVector2@G3D@@XZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7MenuItem@RBX@@6B@",
+    "slot": 6,
+    "expected": "func_005746a0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7MenuItem@RBX@@6B@",
+    "slot": 12,
+    "expected": "func_00458e90",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7KeyButton@RBX@@6B@",
+    "slot": 14,
+    "expected": "func_00558c50",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ImageWidget@RBX@@6B@",
+    "slot": 4,
+    "expected": "func_0055acc0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ImageWidget@RBX@@6B@",
+    "slot": 16,
+    "expected": "func_005cf4e0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ImageWidget@RBX@@6B@",
+    "slot": 22,
+    "expected": "?getTitle@GuiItem@RBX@@MAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ImageButton@RBX@@6B@",
+    "slot": 20,
+    "expected": "?getFontSize@Widget@RBX@@MBEHXZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ImageButton@RBX@@6B@",
+    "slot": 26,
+    "expected": "func_0068e880",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ImageKeyButton@RBX@@6B@",
+    "slot": 6,
+    "expected": "func_005746a0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ImageKeyButton@RBX@@6B@",
+    "slot": 18,
+    "expected": "func_004117f0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ImageKeyButton@RBX@@6B@",
+    "slot": 24,
+    "expected": "?render2d@ImageKeyButton@RBX@@UAEXPAVAdorn@2@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7HealthHud@RBX@@6B@",
+    "slot": 14,
+    "expected": "func_00558c50",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7EquationDisplay@RBX@@6B@",
+    "slot": 4,
+    "expected": "func_0055acc0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7EquationDisplay@RBX@@6B@",
+    "slot": 5,
+    "expected": "func_0055ae20",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7EquationDisplay@RBX@@6B@",
+    "slot": 10,
+    "expected": "func_0047d410",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7EquationDisplay@RBX@@6B@",
+    "slot": 11,
+    "expected": "func_00559170",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7EquationDisplay@RBX@@6B@",
+    "slot": 16,
+    "expected": "func_0047d410",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7EquationDisplay@RBX@@6B@",
+    "slot": 22,
+    "expected": "?getTitle@GuiItem@RBX@@MAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7RbxEntity@Ogre@@6B@",
+    "slot": 24,
+    "expected": "?_notifyCurrentCamera@Entity@Ogre@@UAEXPAVCamera@2@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7RbxEntity@Ogre@@6B@",
+    "slot": 30,
+    "expected": "?getVisible@MovableObject@Ogre@@UBE_NXZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7RbxEntity@Ogre@@6B@",
+    "slot": 36,
+    "expected": "?setUserAny@MovableObject@Ogre@@UAEXABVAny@2@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7RbxEntity@Ogre@@6B@",
+    "slot": 50,
+    "expected": "?getListener@MovableObject@Ogre@@UBEPAVListener@12@XZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7Rectangle2D@Ogre@@6B@",
+    "slot": 21,
+    "expected": "?isAttached@MovableObject@Ogre@@UBE_NXZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7Rectangle2D@Ogre@@6B@",
+    "slot": 27,
+    "expected": "func_006a00f8",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7Rectangle2D@Ogre@@6B@",
+    "slot": 33,
+    "expected": "?getRenderingDistance@MovableObject@Ogre@@UBEMXZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7Rectangle2D@Ogre@@6B@",
+    "slot": 47,
+    "expected": "?removeVisibilityFlags@MovableObject@Ogre@@UAEXI@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CButton@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CButton@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CButton@@6B@",
+    "slot": 65,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CTreeCtrl@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CTreeCtrl@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CTreeCtrl@@6B@",
+    "slot": 65,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPCustomizeSheet@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPCustomizeSheet@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPCustomizeSheet@@6B@",
+    "slot": 65,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPCustomizeOptionsPage@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPCustomizeOptionsPage@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CComboBox@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CComboBox@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CComboBox@@6B@",
+    "slot": 65,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPGroupLine@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPGroupLine@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPGroupLine@@6B@",
+    "slot": 65,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPCustomizeCommandsListBox@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPCustomizeCommandsListBox@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPCustomizeCommandsListBox@@6B@",
+    "slot": 65,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7?$CArray@PAUXTP_COMMANDBARS_CATEGORYINFO@@PAU1@@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPCustomizeCommandsPage@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPCustomizeCommandsPage@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPPropertyGridToolBar@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPPropertyGridToolBar@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPPropertyGridToolBar@@6B@",
+    "slot": 65,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPPropertyGrid@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPPropertyGrid@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPPropertyGrid@@6B@",
+    "slot": 65,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7?$CArray@PAVCXTPPropertyGridVerb@@PAV1@@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPPropertyGridUpdateContext@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPPropertyGridUpdateContext@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPPropertyGridVerbs@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPPropertyGridVerbs@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPControlTabWorkspace@@6B@",
+    "slot": 12,
+    "expected": "func_006e8870",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPControlTabWorkspace@@6B@",
+    "slot": 12,
+    "expected": "?GetMessageMap@CCmdTarget@@MBEPBUAFX_MSGMAP@@XZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPControlTabWorkspace@@6B@",
+    "slot": 27,
+    "expected": "?GetToolTipContext@CXTPCommandBars@@QBEPAVCXTPToolTipContext@@XZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPControlTabWorkspace@@6B@",
+    "slot": 51,
+    "expected": "?GetIconSize@CXTPControl@@UBE?AVCSize@@XZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPControlTabWorkspace@@6B@",
+    "slot": 66,
+    "expected": "?CustomizeStartDrag@CXTPControl@@MAEXVCPoint@@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPControlTabWorkspace@@6B@",
+    "slot": 72,
+    "expected": "func_00416690",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPStatusBarPane@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPStatusBarPane@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7?$CArray@PAVCXTPPropertyGridItemConstraint@@PAV1@@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPPropertyGridItemConstraints@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPPropertyGridItemConstraints@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPPropertyGridToolTip@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPPropertyGridToolTip@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPPropertyGridToolTip@@6B@",
+    "slot": 65,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPNewToolbarDlg@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPNewToolbarDlg@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPRibbonBar@@6B@",
+    "slot": 16,
+    "expected": "?AccessibleLocation@CXTPCommandBar@@MAEJPAJ000UtagVARIANT@@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonBar@@6B@",
+    "slot": 16,
+    "expected": "func_006b5280",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonBar@@6B@",
+    "slot": 31,
+    "expected": "?OnToolHitTest@CXTPRibbonBar@@MBEHVCPoint@@PAUtagTOOLINFOA@@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonBar@@6B@",
+    "slot": 37,
+    "expected": "?EndModalLoop@CWnd@@UAEXH@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonBar@@6B@",
+    "slot": 53,
+    "expected": "?accSelect@CWnd@@UAEJJUtagVARIANT@@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonBar@@6B@",
+    "slot": 54,
+    "expected": "?accLocation@CWnd@@UAEJPAJ000UtagVARIANT@@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonBar@@6B@",
+    "slot": 58,
+    "expected": "?put_accName@CWnd@@UAEJUtagVARIANT@@PA_W@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonBar@@6B@",
+    "slot": 59,
+    "expected": "?put_accValue@CWnd@@UAEJUtagVARIANT@@PA_W@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonBar@@6B@",
+    "slot": 60,
+    "expected": "?SetProxy@CWnd@@UAEJPAUIAccessibleProxy@@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonBar@@6B@",
+    "slot": 63,
+    "expected": "?OnNotify@CWnd@@MAEHIJPAJ@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonBar@@6B@",
+    "slot": 71,
+    "expected": "?OnWndMsg@CXTPCommandBar@@UAEHIIJPAJ@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonBar@@6B@",
+    "slot": 72,
+    "expected": "?DefWindowProcA@CWnd@@MAEJIIJ@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonBar@@6B@",
+    "slot": 79,
+    "expected": "?SetOccDialogInfo@CWnd@@MAEHPAU_AFX_OCC_DIALOG_INFO@@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonBar@@6B@",
+    "slot": 80,
+    "expected": "?GetOccDialogInfo@CWnd@@MAEPAU_AFX_OCC_DIALOG_INFO@@XZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonBar@@6B@",
+    "slot": 85,
+    "expected": "?LoadToolBar@CXTPToolBar@@UAEHIH@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonBar@@6B@",
+    "slot": 86,
+    "expected": "?GetIconSize@CXTPRibbonBar@@UBE?AVCSize@@XZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonBar@@6B@",
+    "slot": 91,
+    "expected": "?SetPosition@CXTPToolBar@@UAEHW4XTPBarPosition@@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonBar@@6B@",
+    "slot": 97,
+    "expected": "?OnRecalcLayout@CXTPToolBar@@UAEXXZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonBar@@6B@",
+    "slot": 119,
+    "expected": "?Copy@CXTPRibbonBar@@MAEXPAVCXTPCommandBar@@H@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonBar@@6B@",
+    "slot": 131,
+    "expected": "?Create@CXTPToolBar@@MAEHPAVCWnd@@H@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonBar@@6B@",
+    "slot": 137,
+    "expected": "?SetRibbonMinimized@CXTPRibbonBar@@UAEXH@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPControlGallery@@6B@",
+    "slot": 23,
+    "expected": "?GetDescription@CXTPControl@@UBE?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPControlGallery@@6B@",
+    "slot": 38,
+    "expected": "?OnExecute@CXTPControlGallery@@MAEXXZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPControlGallery@@6B@",
+    "slot": 62,
+    "expected": "?OnLButtonDblClk@CXTPControlPopup@@MAEHVCPoint@@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPControlGallery@@6B@",
+    "slot": 77,
+    "expected": "?RestoreCommandBarList@CXTPControlPopup@@MAEXPAVCXTPCommandBarList@@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPControlGallery@@6B@",
+    "slot": 83,
+    "expected": "?UpdateShadow@CXTPControlPopup@@MAEXXZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CAlphaBitmap@CXTPImageEditorPicture@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CAlphaBitmap@CXTPImageEditorPicture@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CDlgToolBar@CXTPImageEditorDlg@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CDlgToolBar@CXTPImageEditorDlg@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CDlgToolBar@CXTPImageEditorDlg@@6B@",
+    "slot": 65,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPImageEditorPicker@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPImageEditorPicker@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPImageEditorPicker@@6B@",
+    "slot": 65,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPImageEditorPreview@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPImageEditorPreview@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPImageEditorPreview@@6B@",
+    "slot": 65,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7?$CList@PAVCAlphaBitmap@CXTPImageEditorPicture@@PAV12@@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPImageEditorPicture@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPImageEditorPicture@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPImageEditorPicture@@6B@",
+    "slot": 65,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPImageEditorDlg@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPImageEditorDlg@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPCustomizeToolbarsPageCheckListBox@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPCustomizeToolbarsPageCheckListBox@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPCustomizeToolbarsPageCheckListBox@@6B@",
+    "slot": 65,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPCustomizeToolbarsPage@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPCustomizeToolbarsPage@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPControlCustom@@6B@",
+    "slot": 26,
+    "expected": "?SetEnabled@CXTPControlCustom@@UAEXH@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPControlCustom@@6B@",
+    "slot": 41,
+    "expected": "?OnCalcDynamicSize@CXTPControlCustom@@MAEXK@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPControlCustom@@6B@",
+    "slot": 65,
+    "expected": "?OnSetSelected@CXTPControl@@MAEHH@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7?$CArray@PAVCXTPPropertyGridInplaceButton@@PAV1@@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPPropertyGridInplaceButtons@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPPropertyGridInplaceButtons@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTCaptionPopupWnd@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTCaptionPopupWnd@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTCaptionPopupWnd@@6B@",
+    "slot": 65,
+    "expected": "func_0070bdf0",
+    "new_value": null,
+    "kind": "table_missing"
+   },
+   {
+    "table": "??_7CXTPRibbonTabPopupToolBar@@6B@",
+    "slot": 12,
+    "expected": "func_006e8870",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonTabPopupToolBar@@6B@",
+    "slot": 13,
+    "expected": "func_006e8870",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonTabPopupToolBar@@6B@",
+    "slot": 17,
+    "expected": "func_006e8890",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonTabPopupToolBar@@6B@",
+    "slot": 18,
+    "expected": "?AccessibleHitTest@CXTPCommandBar@@MAEJJJPAUtagVARIANT@@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonTabPopupToolBar@@6B@",
+    "slot": 19,
+    "expected": "func_00709ee0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonTabPopupToolBar@@6B@",
+    "slot": 22,
+    "expected": "func_006b50f0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonTabPopupToolBar@@6B@",
+    "slot": 12,
+    "expected": "func_00797b90",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonTabPopupToolBar@@6B@",
+    "slot": 13,
+    "expected": "?GetCommandMap@CCmdTarget@@MBEPBUAFX_OLECMDMAP@@XZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonTabPopupToolBar@@6B@",
+    "slot": 17,
+    "expected": "?GetEventSinkMap@CCmdTarget@@MBEPBUAFX_EVENTSINKMAP@@XZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonTabPopupToolBar@@6B@",
+    "slot": 18,
+    "expected": "?OnCreateAggregates@CCmdTarget@@UAEHXZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonTabPopupToolBar@@6B@",
+    "slot": 19,
+    "expected": "?GetInterfaceHook@CCmdTarget@@UAEPAUIUnknown@@PBX@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonTabPopupToolBar@@6B@",
+    "slot": 22,
+    "expected": "?PreSubclassWindow@CWnd@@UAEXXZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonTabPopupToolBar@@6B@",
+    "slot": 30,
+    "expected": "?SetMenu@CWnd@@UAEHPAVCMenu@@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonTabPopupToolBar@@6B@",
+    "slot": 31,
+    "expected": "?OnToolHitTest@CXTPRibbonTabPopupToolBar@@UBEHVCPoint@@PAUtagTOOLINFOA@@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonTabPopupToolBar@@6B@",
+    "slot": 38,
+    "expected": "?EnsureStdObj@CWnd@@UAEJXZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonTabPopupToolBar@@6B@",
+    "slot": 39,
+    "expected": "?get_accParent@CWnd@@UAEJPAPAUIDispatch@@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonTabPopupToolBar@@6B@",
+    "slot": 44,
+    "expected": "?get_accDescription@CWnd@@UAEJUtagVARIANT@@PAPA_W@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonTabPopupToolBar@@6B@",
+    "slot": 45,
+    "expected": "?get_accRole@CWnd@@UAEJUtagVARIANT@@PAU2@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonTabPopupToolBar@@6B@",
+    "slot": 50,
+    "expected": "?get_accFocus@CWnd@@UAEJPAUtagVARIANT@@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonTabPopupToolBar@@6B@",
+    "slot": 56,
+    "expected": "?accHitTest@CWnd@@UAEJJJPAUtagVARIANT@@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonTabPopupToolBar@@6B@",
+    "slot": 78,
+    "expected": "?CreateControlSite@CWnd@@MAEHPAVCOleControlContainer@@PAPAVCOleControlSite@@IABU_GUID@@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonTabPopupToolBar@@6B@",
+    "slot": 90,
+    "expected": "?IsVisible@CXTPPopupBar@@UBEHXZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonTabPopupToolBar@@6B@",
+    "slot": 96,
+    "expected": "func_006a6ee0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonTabPopupToolBar@@6B@",
+    "slot": 130,
+    "expected": "?UpdateFlags@CXTPPopupBar@@MAEXXZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonGroupPopupToolBar@@6B@",
+    "slot": 0,
+    "expected": "func_007969e0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonGroupPopupToolBar@@6B@",
+    "slot": 16,
+    "expected": "?AccessibleLocation@CXTPCommandBar@@MAEJPAJ000UtagVARIANT@@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonGroupPopupToolBar@@6B@",
+    "slot": 17,
+    "expected": "func_006e8890",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonGroupPopupToolBar@@6B@",
+    "slot": 21,
+    "expected": "func_006e88a0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonGroupPopupToolBar@@6B@",
+    "slot": 22,
+    "expected": "func_006b50f0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonGroupPopupToolBar@@6B@",
+    "slot": 0,
+    "expected": "func_007969c0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonGroupPopupToolBar@@6B@",
+    "slot": 0,
+    "expected": "func_00796870",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonGroupPopupToolBar@@6B@",
+    "slot": 16,
+    "expected": "func_006b5280",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonGroupPopupToolBar@@6B@",
+    "slot": 17,
+    "expected": "?GetEventSinkMap@CCmdTarget@@MBEPBUAFX_EVENTSINKMAP@@XZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonGroupPopupToolBar@@6B@",
+    "slot": 21,
+    "expected": "?GetConnectionHook@CCmdTarget@@MAEPAUIConnectionPoint@@ABU_GUID@@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonGroupPopupToolBar@@6B@",
+    "slot": 22,
+    "expected": "?PreSubclassWindow@CWnd@@UAEXXZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonGroupPopupToolBar@@6B@",
+    "slot": 23,
+    "expected": "func_00760640",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonGroupPopupToolBar@@6B@",
+    "slot": 26,
+    "expected": "?DestroyWindow@CXTPPopupBar@@UAEHXZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonGroupPopupToolBar@@6B@",
+    "slot": 34,
+    "expected": "?HtmlHelpA@CWnd@@UAEXKI@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonGroupPopupToolBar@@6B@",
+    "slot": 35,
+    "expected": "?WinHelpInternal@CWnd@@UAEXKI@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonGroupPopupToolBar@@6B@",
+    "slot": 42,
+    "expected": "?get_accName@CWnd@@UAEJUtagVARIANT@@PAPA_W@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonGroupPopupToolBar@@6B@",
+    "slot": 43,
+    "expected": "?get_accValue@CWnd@@UAEJUtagVARIANT@@PAPA_W@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonGroupPopupToolBar@@6B@",
+    "slot": 48,
+    "expected": "?get_accHelpTopic@CWnd@@UAEJPAPA_WUtagVARIANT@@PAJ@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonGroupPopupToolBar@@6B@",
+    "slot": 49,
+    "expected": "?get_accKeyboardShortcut@CWnd@@UAEJUtagVARIANT@@PAPA_W@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonGroupPopupToolBar@@6B@",
+    "slot": 54,
+    "expected": "?accLocation@CWnd@@UAEJPAJ000UtagVARIANT@@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonGroupPopupToolBar@@6B@",
+    "slot": 60,
+    "expected": "?SetProxy@CWnd@@UAEJPAUIAccessibleProxy@@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonGroupPopupToolBar@@6B@",
+    "slot": 82,
+    "expected": "?SetTrackingMode@CXTPRibbonTabPopupToolBar@@UAEHHHH@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonGroupPopupToolBar@@6B@",
+    "slot": 94,
+    "expected": "?OnCustomizeDragOver@CXTPCommandBar@@UAEKPAVCXTPControl@@VCPoint@@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonGroupPopupToolBar@@6B@",
+    "slot": 100,
+    "expected": "?OnControlSelected@CXTPCommandBar@@UAEXHPAVCXTPControl@@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonControlTab@@6B@",
+    "slot": 12,
+    "expected": "func_006e8870",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonControlTab@@6B@",
+    "slot": 12,
+    "expected": "?GetMessageMap@CCmdTarget@@MBEPBUAFX_MSGMAP@@XZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonControlTab@@6B@",
+    "slot": 27,
+    "expected": "?GetToolTipContext@CXTPCommandBars@@QBEPAVCXTPToolTipContext@@XZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonControlTab@@6B@",
+    "slot": 33,
+    "expected": "?IsCaptionVisible@CXTPControl@@UBEHXZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonControlTab@@6B@",
+    "slot": 49,
+    "expected": "?SetHeight@CXTPControl@@UAEXH@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonControlTab@@6B@",
+    "slot": 50,
+    "expected": "?GetButtonSize@CXTPControl@@UBE?AVCSize@@XZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonControlTab@@6B@",
+    "slot": 54,
+    "expected": "?OnHookMouseWheel@CXTPControl@@MAEHIFVCPoint@@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonControlTab@@6B@",
+    "slot": 55,
+    "expected": "?SetParent@CXTPControl@@MAEXPAVCXTPCommandBar@@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonControlTab@@6B@",
+    "slot": 56,
+    "expected": "?Copy@CXTPRibbonControlTab@@MAEXPAVCXTPControl@@H@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonControlTab@@6B@",
+    "slot": 59,
+    "expected": "?OnLButtonUp@CXTPControlPopup@@MAEXVCPoint@@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonControlTab@@6B@",
+    "slot": 67,
+    "expected": "?CustomizeStartResize@CXTPControl@@MAEHVCPoint@@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonControlTab@@6B@",
+    "slot": 68,
+    "expected": "?OnCustomizeDragOver@CXTPControlPopup@@MAEXPAVCXTPControl@@VCPoint@@AAK@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonControlTab@@6B@",
+    "slot": 75,
+    "expected": "?OnToolHitTest@CXTPControl@@MBEHVCPoint@@PAUtagTOOLINFOA@@@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonControlTab@@6B@",
+    "slot": 76,
+    "expected": "?IsCustomizeMovable@CXTPControl@@MBEHXZ",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonControlTab@@6B@",
+    "slot": 81,
+    "expected": "func_007995e0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7CXTPRibbonControlTab@@6B@",
+    "slot": 82,
+    "expected": "?AdjustExcludeRect@CXTPControlPopup@@UAEXAAVCRect@@H@Z",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   }
+  ],
+  "examples": [
+   {
+    "table": "??_7CNullDoc@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": "005c4520",
+    "kind": "expected_exact"
+   },
+   {
+    "table": "??_7CNullDoc@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": "005c4520",
+    "kind": "expected_exact"
+   },
+   {
+    "table": "??_7?$CXTPCommandBarsSiteBase@VCSecureHtmlView@@@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": "005c4520",
+    "kind": "expected_exact"
+   },
+   {
+    "table": "??_7?$CXTPCommandBarsSiteBase@VCSecureHtmlView@@@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": "005c4520",
+    "kind": "expected_exact"
+   },
+   {
+    "table": "??_7?$CXTPCommandBarsSiteBase@VCSecureHtmlView@@@@6B@",
+    "slot": 65,
+    "expected": "func_0070bdf0",
+    "new_value": "005c4520",
+    "kind": "expected_exact"
+   },
+   {
+    "table": "??_7CBrowserDoc@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": "005c4520",
+    "kind": "expected_exact"
+   },
+   {
+    "table": "??_7CBrowserDoc@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": "005c4520",
+    "kind": "expected_exact"
+   },
+   {
+    "table": "??_7CBrowserView@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": "005c4520",
+    "kind": "expected_exact"
+   },
+   {
+    "table": "??_7CBrowserView@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": "005c4520",
+    "kind": "expected_exact"
+   },
+   {
+    "table": "??_7CBrowserView@@6B@",
+    "slot": 65,
+    "expected": "func_0070bdf0",
+    "new_value": "005c4520",
+    "kind": "expected_exact"
+   },
+   {
+    "table": "??_7CIDEBrowserView@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": "005c4520",
+    "kind": "expected_exact"
+   },
+   {
+    "table": "??_7CIDEBrowserView@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": "005c4520",
+    "kind": "expected_exact"
+   },
+   {
+    "table": "??_7CIDEBrowserView@@6B@",
+    "slot": 65,
+    "expected": "func_0070bdf0",
+    "new_value": "005c4520",
+    "kind": "expected_exact"
+   },
+   {
+    "table": "??_7CPlayBrowserView@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": "005c4520",
+    "kind": "expected_exact"
+   },
+   {
+    "table": "??_7CPlayBrowserView@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": "005c4520",
+    "kind": "expected_exact"
+   },
+   {
+    "table": "??_7CPlayBrowserView@@6B@",
+    "slot": 65,
+    "expected": "func_0070bdf0",
+    "new_value": "005c4520",
+    "kind": "expected_exact"
+   },
+   {
+    "table": "??_7CGdiObject@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": "005c4520",
+    "kind": "expected_exact"
+   },
+   {
+    "table": "??_7CGdiObject@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": "005c4520",
+    "kind": "expected_exact"
+   },
+   {
+    "table": "??_7CBrush@@6B@",
+    "slot": 2,
+    "expected": "func_0070bdf0",
+    "new_value": "005c4520",
+    "kind": "expected_exact"
+   },
+   {
+    "table": "??_7CBrush@@6B@",
+    "slot": 4,
+    "expected": "func_0070bdf0",
+    "new_value": "005c4520",
+    "kind": "expected_exact"
+   },
+   {
+    "table": "??_7ChatEnter@@6B@",
+    "slot": 6,
+    "expected": "func_005746a0",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ChatEnter@@6B@",
+    "slot": 7,
+    "expected": "func_0070bdf0",
+    "new_value": "005c4520",
+    "kind": "expected_exact"
+   },
+   {
+    "table": "??_7ChatEnter@@6B@",
+    "slot": 11,
+    "expected": "func_00559170",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ChatEnter@@6B@",
+    "slot": 12,
+    "expected": "func_00458e90",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   },
+   {
+    "table": "??_7ChatEnter@@6B@",
+    "slot": 13,
+    "expected": "func_0055a470",
+    "new_value": "005c4520",
+    "kind": "split_func_0070bdf0"
+   }
+  ]
+ },
+ "raw_folded_dwords": [
+  {
+   "section": ".rdata",
+   "va": "008ae36c",
+   "map_symbol": "??_7EventHandler@@6B@",
+   "previous_symbol": null,
+   "next_symbol": null
+  },
+  {
+   "section": ".data",
+   "va": "00c9bd50",
+   "map_symbol": null,
+   "previous_symbol": null,
+   "next_symbol": null
+  }
+ ]
+}

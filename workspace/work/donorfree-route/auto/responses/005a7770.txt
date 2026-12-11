@@ -1,0 +1,97 @@
+
+============================== 16:21:41 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <windows.h>
+
+namespace RBX {
+
+// INFERRED: minimal local layout; the module handle lives at offset 4.
+class VistaAPIs {
+    void* unknown0;     // INFERRED: member at offset 0, not touched by the destructor
+    HMODULE hModule;    // offset 4
+public:
+    ~VistaAPIs();
+};
+
+VistaAPIs::~VistaAPIs()
+{
+    if (hModule)
+        FreeLibrary(hModule);
+}
+
+}
+```
+============================== 16:21:59 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <windows.h>
+
+namespace RBX {
+
+// INFERRED: minimal local layout; the module handle lives at offset 4.
+struct VistaAPIs {
+    void* unknown0;     // INFERRED: member at offset 0, not touched by the destructor
+    HMODULE hModule;    // offset 4
+};
+
+}
+
+// Body of RBX::VistaAPIs::~VistaAPIs (??1VistaAPIs@RBX@@QAE@XZ), exported under the fn_<addr> convention.
+extern "C" void __fastcall fn_005a7770(RBX::VistaAPIs* self, int unusedEdx)
+{
+    if (self->hModule)
+        FreeLibrary(self->hModule);
+}
+```
+============================== 16:22:13 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <windows.h>
+
+namespace RBX {
+
+// INFERRED: minimal local layout; the module handle lives at offset 4.
+class VistaAPIs {
+public:
+    ~VistaAPIs();
+    void* unknown0;     // INFERRED: member at offset 0, not touched by the destructor
+    HMODULE hModule;    // offset 4
+};
+
+// ??1VistaAPIs@RBX@@QAE@XZ
+VistaAPIs::~VistaAPIs()
+{
+    if (hModule)
+        FreeLibrary(hModule);
+}
+
+}
+```
+============================== 16:22:34 api:claude-opus-5-5
+The function body already compiled to the right bytes. The 0% score came from the symbol name, not the code. The previous draft exported it as `fn_005a7770`, but the target is a named library function, `??1VistaAPIs@RBX@@QAE@XZ`. So it is now defined as the real out-of-line destructor `RBX::VistaAPIs::~VistaAPIs()`. No header for the class was found, so the class layout is declared locally and marked as inferred.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <windows.h>
+
+namespace RBX {
+
+// INFERRED: minimal local layout of VistaAPIs (util/FileSystem.cpp); the module handle lives at offset 4.
+class VistaAPIs
+{
+public:
+    ~VistaAPIs();
+private:
+    void* unknown0;     // INFERRED: member at offset 0, not touched by the destructor
+    HMODULE hModule;    // offset 4
+};
+
+VistaAPIs::~VistaAPIs()
+{
+    if (hModule)
+        FreeLibrary(hModule);
+}
+
+}
+```

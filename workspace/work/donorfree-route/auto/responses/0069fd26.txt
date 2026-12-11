@@ -1,0 +1,101 @@
+
+============================== 21:22:55 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// The target at 0x0069fd26 is a linker-generated import thunk (jmp dword ptr [0x804150]) into the Ogre DLL.
+// A C++ source file cannot define the thunk itself. It comes from referencing the symbol
+// ?getClipPlanes@Renderable@Ogre@@UBEABV?$vector@...@XZ without dllimport, so the linker emits the jmp
+// through the import library. This file therefore only declares the member and makes a direct call to it.
+#include <vector>
+
+namespace Ogre
+{
+	class Plane;
+
+	// INFERRED: minimal declaration, since no Ogre header excerpt was provided.
+	class Renderable
+	{
+	public:
+		virtual const std::vector<Plane>& getClipPlanes() const;
+	};
+}
+
+// INFERRED: the qualified call forces a direct (non-virtual) reference to the imported symbol, so the linker emits the thunk.
+const std::vector<Ogre::Plane>& fn_use_Renderable_getClipPlanes(const Ogre::Renderable* r)
+{
+	return r->Ogre::Renderable::getClipPlanes();
+}
+```
+============================== 21:23:27 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// The address 0x0069fd26 is a linker import thunk (jmp dword ptr [0x804150]) into the Ogre DLL.
+// A C++ source file cannot emit the thunk itself, so this defines the real member under its real name.
+// INFERRED: no Ogre headers were provided, so the minimal declarations below are guesses.
+#include <vector>
+
+namespace Ogre
+{
+	// INFERRED: minimal Plane (normal + distance), only needed to be a complete type for the vector.
+	class Plane
+	{
+	public:
+		float normal[3];
+		float d;
+	};
+
+	// INFERRED: Ogre 1.x Renderable holds a PlaneList and the base implementation returns it.
+	class Renderable
+	{
+	public:
+		virtual ~Renderable() {}
+		virtual const std::vector<Plane>& getClipPlanes() const;
+
+	protected:
+		std::vector<Plane> mClipPlanes;
+	};
+
+	const std::vector<Plane>& Renderable::getClipPlanes() const
+	{
+		return mClipPlanes;
+	}
+}
+```
+============================== 21:24:12 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// The original at 0x0069fd26 is a linker import thunk: jmp dword ptr [__imp_...getClipPlanes].
+// INFERRED: no Ogre headers were provided, so the declarations below are guesses.
+// To make the compiler emit "jmp dword ptr [imp]", the member forwards to a dllimport'ed
+// member with the same signature (ecx passes through, so the call becomes a tail jump).
+#include <vector>
+
+namespace Ogre
+{
+	// INFERRED: minimal Plane, only needed to be a complete type for the vector.
+	class Plane
+	{
+	public:
+		float normal[3];
+		float d;
+	};
+
+	// INFERRED: stand-in for the import-library entry of Renderable::getClipPlanes.
+	class __declspec(dllimport) RenderableClipPlanesImport
+	{
+	public:
+		const std::vector<Plane>& getClipPlanesImported() const;
+	};
+
+	class Renderable
+	{
+	public:
+		virtual const std::vector<Plane>& getClipPlanes() const;
+	};
+
+	const std::vector<Plane>& Renderable::getClipPlanes() const
+	{
+		return reinterpret_cast<const RenderableClipPlanesImport*>(this)->getClipPlanesImported();
+	}
+}
+```

@@ -1,0 +1,42 @@
+{
+  "candidate_sha256": "5cd29fe1632d3e32084876eaafcc4148f3366a8c4e6bd181742ead4a16dbe9cd",
+  "candidate": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxQTSweepMax2.exe",
+  "safe_patch_count": 2,
+  "reason_counts": {
+    "body_differs": 1833,
+    "expected_not_code": 1025,
+    "thunk_slot": 233,
+    "layout_shifted": 157,
+    "expected_unmapped": 38,
+    "body_unreadable": 9,
+    "external_relative_transfer": 5
+  },
+  "patches": [
+    {
+      "vtable": "??_7BodyForce@RBX@@6B?$GuidItem@VInstance@RBX@@@1@@",
+      "index": 16,
+      "slot_va": "00999aac",
+      "file_offset": 5866156,
+      "from": "007a0a20",
+      "to": "005846a0",
+      "expected_symbol": "?preventBodySleep@BodyThrust@RBX@@MBE_NXZ",
+      "current_symbol": "?preventBodySleep@BodyForce@RBX@@MBE_NXZ",
+      "original_target": "00632720",
+      "size": 102,
+      "safe_reason": "identical bytes; direct transfers internal or absolute"
+    },
+    {
+      "vtable": "??_7CRobloxWnd@@6BIRunView@RBX@@@",
+      "index": 0,
+      "slot_va": "0099d998",
+      "file_offset": 5882264,
+      "from": "007a7220",
+      "to": "0076b470",
+      "expected_symbol": "?RedrawScrollBar@CXTPScrollBar@@MAEXXZ",
+      "current_symbol": "?InvalidateRunView@CRobloxWnd@@UAEXXZ",
+      "original_target": "0045c870",
+      "size": 15,
+      "safe_reason": "identical bytes; direct transfers internal or absolute"
+    }
+  ]
+}

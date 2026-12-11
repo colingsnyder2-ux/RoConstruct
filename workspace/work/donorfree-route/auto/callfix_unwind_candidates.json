@@ -1,0 +1,123 @@
+{
+ "00415ff0.obj": {
+  "??1BadCast@@QAE@XZ": "func_0040a360"
+ },
+ "00445a80.obj": {
+  "??1BadCast@@QAE@XZ": "func_0040a360"
+ },
+ "005ab1b0.obj": {
+  "??1BadCast@@QAE@XZ": "func_0040a360"
+ },
+ "005b8000.obj": {
+  "??1BadCast@@QAE@XZ": "func_0040a360"
+ },
+ "005edaf0.obj": {
+  "??1BadCast@@QAE@XZ": "func_0040a360"
+ },
+ "00416080.obj": {
+  "??1BadAnyCast@@UAE@XZ": "func_0040a360"
+ },
+ "00416260.obj": {
+  "??1BadAnyCast@@QAE@XZ": "func_0040a360"
+ },
+ "00563f60.obj": {
+  "??1BadAnyCast@@QAE@XZ": "func_0040a360"
+ },
+ "00586140.obj": {
+  "??1BadAnyCast@@QAE@XZ": "func_0040a360"
+ },
+ "004230f0.obj": {
+  "??1FlagGuard@@QAE@XZ": "func_004207c0"
+ },
+ "00423510.obj": {
+  "??1FlagGuard@@QAE@XZ": "func_004207c0"
+ },
+ "004318b0.obj": {
+  "??1?$ScopedAssign@_N@@QAE@XZ": "func_004207c0"
+ },
+ "004364b0.obj": {
+  "??1Variant@@QAE@XZ": "func_006fc7f0"
+ },
+ "00439d70.obj": {
+  "??1?$set@PAUItem@CPropGrid@@U?$less@PAUItem@CPropGrid@@@std@@V?$allocator@PAUItem@CPropGrid@@@4@@std@@QAE@XZ": "func_0064b320"
+ },
+ "0045bc80.obj": {
+  "??1MutexScope@@QAE@XZ": "func_0045afe0"
+ },
+ "0045e3f0.obj": {
+  "??1StopwatchScope@RBX@@QAE@XZ": "func_0045afe0"
+ },
+ "0045e6c0.obj": {
+  "??1FlagGuard@@QAE@XZ": "func_004207c0"
+ },
+ "0046d590.obj": {
+  "??1?$map@HPAVColor@LDraw2Lua@RBX@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAVColor@LDraw2Lua@RBX@@@std@@@5@@std@@QAE@XZ": "func_0059f470",
+  "??1?$map@V?$bstr@D@@PAVColor@LDraw2Lua@RBX@@U?$less@V?$bstr@D@@@std@@V?$allocator@U?$pair@$$CBV?$bstr@D@@PAVColor@LDraw2Lua@RBX@@@std@@@6@@std@@QAE@XZ": "func_0046d580"
+ },
+ "004ef930.obj": {
+  "??1InlineMeshRef@RBX@@QAE@XZ": "func_00502a70"
+ },
+ "00502d30.obj": {
+  "??1?$ReferenceCountedPointer@UControl@@@@QAE@XZ": "func_00502a70"
+ },
+ "007aa770.obj": {
+  "??1?$ReferenceCountedPointer@UControl@@@@QAE@XZ": "func_00502a70"
+ },
+ "007aa8b0.obj": {
+  "??1?$ReferenceCountedPointer@UControl@@@@QAE@XZ": "func_00502a70"
+ },
+ "005033e0.obj": {
+  "??1Vertex@@QAE@XZ": "func_00502a70"
+ },
+ "00568760.obj": {
+  "??1?$auto_ptr@UProduct@@@std@@QAE@XZ": "func_00443570"
+ },
+ "0056f7e0.obj": {
+  "??1Guid@@QAE@XZ": "func_0068b7e0"
+ },
+ "0057a6c0.obj": {
+  "??1Buffer@@QAE@XZ": "func_006433e0"
+ },
+ "00586960.obj": {
+  "??1Guid@@QAE@XZ": "func_0068b7e0"
+ },
+ "00588780.obj": {
+  "??1RestoreFlag@@QAE@XZ": "func_004207c0"
+ },
+ "0058a130.obj": {
+  "??1RestoreFlag@@QAE@XZ": "func_004207c0"
+ },
+ "0058bba0.obj": {
+  "??1?$pair@$$CBIUValue@@@std@@QAE@XZ": "func_005897d0"
+ },
+ "0059d4d0.obj": {
+  "??1NativeStringScope@RBX@@QAE@XZ": "func_0068b7e0"
+ },
+ "005ae280.obj": {
+  "??1?$set@PAUScript@@U?$less@PAUScript@@@std@@V?$allocator@PAUScript@@@3@@std@@QAE@XZ": "func_0064b320"
+ },
+ "005b6f70.obj": {
+  "??1?$basic_string@DU?$char_traits@D@std@@U?$allocator@D@2@@std@@QAE@XZ": "func_0068b7e0"
+ },
+ "005d5510.obj": {
+  "??1Guid@@QAE@XZ": "func_0068b7e0"
+ },
+ "005ed770.obj": {
+  "??1bad_any_cast@@QAE@XZ": "func_0040a360"
+ },
+ "006010e0.obj": {
+  "??1Scope@@QAE@XZ": "func_0068b7e0"
+ },
+ "0062b700.obj": {
+  "??1Array@@QAE@XZ": "func_006433e0"
+ },
+ "0066daf0.obj": {
+  "??1?$Array@PAUPrimitive@@@G3D@@QAE@XZ": "func_006433e0"
+ },
+ "00678310.obj": {
+  "??1FontRef@@QAE@XZ": "func_00502a70"
+ },
+ "006832b0.obj": {
+  "??1?$list@UBatch@@V?$allocator@UBatch@@@std@@@std@@QAE@XZ": "func_00429420"
+ }
+}

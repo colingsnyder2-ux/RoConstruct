@@ -1,0 +1,107 @@
+[w-] control
+[w0] drafting
+[w0] draft 1/3 (api:claude-sonnet-5-5)
+[w1] drafting
+[w1] draft 1/3 (api:claude-sonnet-5-5)
+[w2] drafting
+[w3] drafting
+[w2] draft 1/3 (api:claude-sonnet-5-5)
+[w4] drafting
+[w4] draft 1/3 (api:claude-sonnet-5-5)
+[w3] draft 1/3 (api:claude-sonnet-5-5)
+[w2] compiling draft 1
+[w0] compiling draft 1
+[w3] compiling draft 1
+[w2] AutoRecover_00678910.cpp                 exact 1/1 []
+[w2] drafting
+[w2] draft 1/3 (api:claude-sonnet-5-5)
+[w0] byte score 87.8%: retrying with the diff
+[w0] draft 2/3 (api:claude-sonnet-5-5)
+[w3] byte score 77.9%: retrying with the diff
+[w3] draft 2/3 (api:claude-sonnet-5-5)
+[w1] compiling draft 1
+[w4] compiling draft 1
+[w4] draft 2/3 (api:claude-sonnet-5-5)
+[w0] compiling draft 2
+[w2] compiling draft 1
+[w2] draft 2/3 (api:claude-sonnet-5-5)
+[w1] byte score 86.5%: retrying with the diff
+[w1] draft 2/3 (api:claude-sonnet-5-5)
+[w3] compiling draft 2
+[w0] byte score 82.1%: retrying with the diff
+[w0] draft 3/3 (api:claude-sonnet-5-5)
+[w3] AutoRecover_00678950.cpp                 exact 1/1 []
+[w3] drafting
+[w3] draft 1/3 (api:claude-sonnet-5-5)
+[w4] compiling draft 2
+[w0] compiling draft 3
+[w4] byte score 66.1%: retrying with the diff
+[w4] draft 3/3 (api:claude-sonnet-5-5)
+[w0] escalating to Opus (best 87.8%)
+[w1] compiling draft 2
+[w3] compiling draft 1
+[w2] compiling draft 2
+[w1] byte score 86.5%: retrying with the diff
+[w1] draft 3/3 (api:claude-sonnet-5-5)
+[w3] byte score 80.2%: retrying with the diff
+[w3] draft 2/3 (api:claude-sonnet-5-5)
+[w2] byte score 32.3%: retrying with the diff
+[w2] draft 3/3 (api:claude-sonnet-5-5)
+[w0] AutoRecover_0065a830.cpp                 exact 0/1 [('0065a830', '_fn_0065a830', 87.804878)]
+[w0] drafting
+[w0] draft 1/3 (api:claude-sonnet-5-5)
+[w2] compiling draft 3
+[w2] escalating to Opus (best 32.3%)
+[w3] compiling draft 2
+[w4] compiling draft 3
+[w4] escalating to Opus (best 66.1%)
+[w3] byte score 67.6%: retrying with the diff
+[w3] draft 3/3 (api:claude-sonnet-5-5)
+[w2] AutoRecover_00678d70.cpp                 exact 0/1 [('00678d70', '@fn_00678d70@8', 32.258065)]
+[w2] drafting
+[w2] draft 1/3 (api:claude-sonnet-5-5)
+[w0] compiling draft 1
+[w0] draft 2/3 (api:claude-sonnet-5-5)
+[w1] compiling draft 3
+[w1] escalating to Opus (best 86.5%)
+[w2] compiling draft 1
+[w4] AutoRecover_006789e0.cpp                 exact 0/1 [('006789e0', '_fn_006789e0', 86.089239)]
+[w4] drafting
+[w4] draft 1/3 (api:claude-sonnet-5-5)
+[w2] byte score 92.4%: retrying with the diff
+[w2] draft 2/3 (api:claude-sonnet-5-5)
+[w3] compiling draft 3
+[w3] escalating to Opus (best 80.2%)
+[w1] AutoRecover_0065ac20.cpp                 exact 0/1 [('0065ac20', '@fn_0065ac20@20', 86.538462)]
+[w0] compiling draft 2
+[w0] draft 3/3 (api:claude-sonnet-5-5)
+[w2] compiling draft 2
+[w2] byte score 92.4%: retrying with the diff
+[w2] draft 3/3 (api:claude-sonnet-5-5)
+[w0] compiling draft 3
+[w3] AutoRecover_006790b0.cpp                 exact 1/1 []
+[w0] escalating to Opus (best 44.1%)
+[w2] compiling draft 3
+[w2] escalating to Opus (best 92.4%)
+[w4] compiling draft 1
+[w4] byte score 81.0%: retrying with the diff
+[w4] draft 2/3 (api:claude-sonnet-5-5)
+[w2] AutoRecover_0067c780.cpp                 exact 0/1 [('0067c780', '_fn_0067c780', 92.372881)]
+[w0] AutoRecover_00679120.cpp                 exact 0/1 [('00679120', '@fn_00679120@24', 49.689441)]
+[w4] compiling draft 2
+[w4] AutoRecover_0067d5b0.cpp                 exact 1/1 []
+00678910 func_00678910 compiled AutoRecover_00678910.cpp                 exact 1/1 []
+00678950 func_00678950 compiled AutoRecover_00678950.cpp                 exact 1/1 []
+0065a830 func_0065a830 compiled AutoRecover_0065a830.cpp                 exact 0/1 [('0065a830', '_fn_0065a830', 87.804878)]
+00678d70 func_00678d70 FAILED AutoRecover_00678d70.cpp                 exact 0/1 [('00678d70', '@fn_00678d70@8', 32.258065)]
+006789e0 func_006789e0 compiled AutoRecover_006789e0.cpp                 exact 0/1 [('006789e0', '_fn_006789e0', 86.089239)]
+0065ac20 func_0065ac20 compiled AutoRecover_0065ac20.cpp                 exact 0/1 [('0065ac20', '@fn_0065ac20@20', 86.538462)]
+006790b0 func_006790b0 compiled AutoRecover_006790b0.cpp                 exact 1/1 []
+0067c780 func_0067c780 compiled AutoRecover_0067c780.cpp                 exact 0/1 [('0067c780', '_fn_0067c780', 92.372881)]
+00679120 func_00679120 compiled AutoRecover_00679120.cpp                 exact 0/1 [('00679120', '@fn_00679120@24', 49.689441)]
+0067d5b0 func_0067d5b0 compiled AutoRecover_0067d5b0.cpp                 exact 1/1 []
+[w0] slot_stopped
+[w1] slot_stopped
+[w2] slot_stopped
+[w3] slot_stopped
+[w4] slot_stopped

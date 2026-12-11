@@ -1,0 +1,24 @@
+exception c0000005 at 004016fb @fn_004025b0@12+2b (tid 36684, main 36684)
+fault rva 000016fb
+fault module \Device\HarddiskVolume3\Users\colin\RoConstruct\work\donorfree-route\run\RobloxDonorFree.exe access 3131961361 addr 00000000
+eax baadf011 ecx ffffffff edx 00000001 esp 001a14ec ebp 0369ab98
+peek esp 036ca218 0000000b 0cbdb448 0070db03 001a1510 00000000 0cbd4bf8 0369ab28 0cbdb448 0cbdb608 0070f5d8 0369abe8 0369aa78 001a15ac 0369ab28 0369ab8c 001a1560 00740e98 00000000 00000000 036ca218 0cbd4bf8 001a15ac 763911cc 6cdfd98d 0cbd4b78 0cbd4bd0 0cbd4c28 001a15a0 00763813 00000006 0049e4a6 036cdfd8 0369aa78 6cdfddf9 00000000 772c5c5e 6cfd6ca0 77281819 0369aa78 6cfd3928 00000000 0369ab28 00000000 001a1570 001a1644 00748bd7 00000000 001a1654 6cdcbe80 b63f18ee 00000364 0369aa78 00cd5418 014e0000 00000000 6cd80e00 6cd80e30 7fffffff 0369a7ac 6cd2ccc9 6cd2ccc9 001a1698 6ca05d47
+  stack 0070db03 @fn_0045de20@8+73
+  stack 0070f5d8 ?setDataModel@CRobloxWnd@@QAEXPAX@Z+378
+  stack 00740e98 __ehhandler$??1call_notification@detail@signals@boost@@QAE@XZ+0
+  stack 00763813 __ehhandler$?setDataModel@CRobloxWnd@@QAEXPAX@Z+0
+  stack 0049e4a6 ?OnInitialUpdate@CRobloxView@@UAEXXZ+66
+  stack 00748bd7 __ehhandler$?OnInitialUpdate@CRobloxView@@UAEXXZ+0
+  stack 0040fda0 ?OnFileNew@CIDEDocManager@@UAEXXZ+50
+  stack 007415c0 __ehhandler$?OnFileNew@CIDEDocManager@@UAEXXZ+0
+  stack 0048af9d ?OnCmdMsg@CXTPMDIFrameWnd@@UAEHIHPAXPAUAFX_CMDHANDLERINFO@@@Z+5d
+  stack 00940aca ?mutex@GlobalSettings@RBX@@2Vrecursive_mutex@boost@@A+d96
+  stack 00940aca ?mutex@GlobalSettings@RBX@@2Vrecursive_mutex@boost@@A+d96
+  stack 00610cbb ?OnFrameWndMsg@CXTPCommandBars@@QAEHIIJPAJ@Z+11b
+  stack 007c6db0 ?classCXTPEdit@CXTPEdit@@2UCRuntimeClass@@B+0
+  stack 0048ac98 ?OnWndMsg@?$CXTPCommandBarsSiteBase@VCMDIFrameWnd@@@@MAEHIIJPAJ@Z+48
+  stack 0079f710 ??_C@_04DJCMGLJH@Drop?$AA@+d4
+  stack 0079f644 ??_C@_04DJCMGLJH@Drop?$AA@+8
+  stack 0064fe4e ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+de
+  stack 0064fd70 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 0075b608 __ehhandler$?

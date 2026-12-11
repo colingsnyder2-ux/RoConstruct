@@ -1,0 +1,16 @@
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+
+// INFERRED: The object pointer arrives in ECX, and the string begins at offset 4.
+struct Local_00413460 {
+    char prefix[4];
+    std::string value;
+};
+
+#pragma inline_depth(0)
+extern "C" const char* __fastcall fn_00413460(Local_00413460* self)
+{
+    return self->value.c_str();
+}
+```

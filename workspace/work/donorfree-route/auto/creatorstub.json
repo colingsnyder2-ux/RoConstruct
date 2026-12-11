@@ -1,0 +1,26 @@
+[
+{
+"class": "BodyThrust",
+"slot": 2,
+"target": "?create@Creator@?$FactoryProduct@VRocket@RBX@@VBodyMover@2@$1?sRocket@2@3PBDB@RBX@@UBE?AV?$shared_pt",
+"stub": "?create@Creator@?$FactoryProduct@VRocket@RBX@@VBodyMover@2@$1?sRocket@2@3PBDB@RBX@@UBE?AV?$shared_ptr@VObject@RBX@@@boost@@XZ"
+},
+{
+"class": "Rocket",
+"slot": 0,
+"target": "?create@Creator@?$FactoryProduct@VRocket@RBX@@VBodyMover@2@$1?sRocket@2@3PBDB@RBX@@UBE?AV?$shared_pt",
+"stub": "?create@Creator@?$FactoryProduct@VRocket@RBX@@VBodyMover@2@$1?sRocket@2@3PBDB@RBX@@UBE?AV?$shared_ptr@VObject@RBX@@@boost@@XZ"
+},
+{
+"class": "Server",
+"slot": 0,
+"target": "?create@Creator@?$FactoryProduct@VServer@Network@RBX@@VPeer@23@$1?sServer@23@3PADA@RBX@@UBE?AV?$shar",
+"stub": "?create@Creator@?$FactoryProduct@VServer@Network@RBX@@VPeer@23@$1?sServer@23@3PADA@RBX@@UBE?AV?$shared_ptr@VObject@RBX@@@boost@@XZ"
+},
+{
+"class": "DebugSettings",
+"slot": 0,
+"target": "?create@Creator@?$FactoryProduct@VDebugSettings@RBX@@VItem@GlobalSettings@2@$1?sDebugSettings@2@3PBD",
+"stub": "?create@Creator@?$FactoryProduct@VDebugSettings@RBX@@VItem@GlobalSettings@2@$1?sDebugSettings@2@3PBDB@RBX@@UBE?AV?$shared_ptr@VObject@RBX@@@boost@@XZ"
+}
+]

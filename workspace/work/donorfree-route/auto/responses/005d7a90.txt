@@ -1,0 +1,121 @@
+
+============================== 15:01:08 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+
+namespace RBX {
+class Instance {
+public:
+    Instance* findFirstChildByName(const std::string& name) const;
+};
+}
+
+// INFERRED: owner class is unknown; only the Instance* at offset 0x104 matters.
+struct Fn5d7a90Owner {
+    char pad[0x104];
+    RBX::Instance* instance;
+};
+
+extern "C" RBX::Instance* __fastcall fn_005d7a90(Fn5d7a90Owner* self, int unusedEdx)
+{
+    RBX::Instance* result;
+    if (self->instance) {
+        std::string name("Right Arm");
+        result = self->instance->findFirstChildByName(name);
+    } else {
+        result = 0;
+    }
+    return result;
+}
+```
+============================== 15:01:22 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+
+namespace RBX {
+class Instance {
+public:
+    Instance* findFirstChildByName(const std::string& name) const;
+};
+}
+
+// INFERRED: owner class is unknown; only the Instance* at offset 0x104 matters.
+struct Fn5d7a90Owner {
+    char pad[0x104];
+    RBX::Instance* instance;
+};
+
+extern "C" RBX::Instance* __fastcall fn_005d7a90(Fn5d7a90Owner* self, int unusedEdx)
+{
+    // INFERRED: the original keeps a conditional-destruct flag for the string temporary,
+    // which suggests the temporary was created inside a ternary expression.
+    return self->instance
+        ? self->instance->findFirstChildByName(std::string("Right Arm"))
+        : 0;
+}
+```
+============================== 15:01:46 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+
+namespace RBX {
+class Instance {
+public:
+    Instance* findFirstChildByName(const std::string& name) const;
+};
+}
+
+// INFERRED: owner class is unknown; only the Instance* at offset 0x104 matters.
+struct Fn5d7a90Owner {
+    char pad[0x104];
+    RBX::Instance* instance;
+};
+
+extern "C" RBX::Instance* __fastcall fn_005d7a90(Fn5d7a90Owner* self, int unusedEdx)
+{
+    // INFERRED: the original loads the pointer into a register for the null test and
+    // reloads it from the member after the string temporary is built. A local copy used
+    // only for the test reproduces that load pattern.
+    RBX::Instance* p = self->instance;
+    return p
+        ? self->instance->findFirstChildByName(std::string("Right Arm"))
+        : 0;
+}
+```
+
+I have not compiled this, so it may still not match byte-for-byte. The change from the previous draft is a local copy `p` of the pointer used only for the null test. The original loads `[esi+0x104]` into `eax`, compares it, then reloads it after building the string. A local used only for the test should produce that load pattern.
+
+I also expect the `lea eax, [esp+0xc]` before the argument push to reappear. That is a guess, since I could not tell why the previous draft dropped it.
+============================== 15:02:01 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <boost/shared_ptr.hpp>
+
+namespace RBX {
+class Instance {
+public:
+    Instance* findFirstChildByName(const std::string& name) const;
+};
+}
+
+// INFERRED: owner class is unknown; the member at offset 0x104 is a
+// boost::shared_ptr<Instance> (px at 0x104, pn at 0x108). Its bool conversion
+// loads px into a register and compares it, then operator-> reloads px.
+struct Fn5d7a90Owner {
+    char pad[0x104];
+    boost::shared_ptr<RBX::Instance> instance;
+};
+
+extern "C" RBX::Instance* __fastcall fn_005d7a90(Fn5d7a90Owner* self, int unusedEdx)
+{
+    // INFERRED: the string temporary is created inside a ternary, which is why
+    // the code keeps a flag to decide whether to destroy it.
+    return self->instance
+        ? self->instance->findFirstChildByName(std::string("Right Arm"))
+        : 0;
+}
+```

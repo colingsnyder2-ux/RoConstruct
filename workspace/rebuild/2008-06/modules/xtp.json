@@ -1,6 +1,6 @@
 {
  "name": "XTP",
- "description": "Codejock Xtreme Toolkit Pro 11.2.2 as the 2008 exe links it statically against shared MFC 9.0 RTM (recipe xtp-11.2.2-lib-strlen: XTPDLLExports.h prelude, _LIB, noinline CString accessors). Exacts from the other XTP configs swap in through the verified layer.",
+ "description": "Codejock Xtreme Toolkit Pro 11.2.2 as the 2008 exe links it statically against shared MFC 9.0 RTM (recipe xtp-11.2.2-lib-strlen: XTPDLLExports.h prelude, _LIB, noinline CString accessors). Exacts from the other XTP configs swap in through the verified layer. Overlay marks CSimpleStringT PCXSTR/IsEmpty/GetLength/GetString __declspec(noinline) so the dllimport'd accessors are called through the IAT like the original (the recipe noinline list only applied to mining units, not this direct build).",
  "mfc_import": true,
  "layers": [
   {
@@ -9,12 +9,14 @@
    "recipe": "xtp-11.2.2-lib-strlen",
    "files": "recipe",
    "direct": true,
-   "flags": "/O2 /MD /GS /EHsc /Ob1"
+   "flags": "/O2 /MD /GS /EHsc /Ob1",
+   "extra_defines": "_MBCS",
+   "note": "_MBCS: original imports _mbschr/_ismbc*/_mbstok_s from XTP code (CXTPControl::SetPrompt 006ab030 calls _mbschr; ours strchr) - import agent 12-06"
   },
   {
    "name": "internals",
    "note": "extra_defines: XP target for files the recipe build fails on. The 2008 build used a pre-Vista SDK; this SDK hides TMT_STOCKIMAGEFILE (XTPSkinObjectTab.cpp) when NTDDI_VERSION defaults to Vista.",
-   "extra_defines": "_WIN32_WINNT=0x0501 WINVER=0x0501",
+   "extra_defines": "_WIN32_WINNT=0x0501 WINVER=0x0501 _MBCS",
    "mode": "recipe",
    "recipe": "xtp-11.2.2-shared-mfc-internals-rtm",
    "files": "Source/Controls/XTComboBoxEx.cpp Source/Controls/XTDateTimeCtrl.cpp Source/Controls/XTExcelTabCtrl.cpp Source/CommandBars/XTPCommandBar.cpp Source/CommandBars/XTPCustomizeSheet.cpp Source/Common/XTPDrawHelpers.cpp Source/PropertyGrid/XTPPropertyGridInplaceEdit.cpp Source/PropertyGrid/XTPPropertyGridItemExt.cpp Source/Controls/XTPPropertyPage.cpp Source/SkinFramework/XTPSkinObjectTab.cpp Source/CommandBars/XTPStatusBar.cpp Source/Controls/XTSplitterWnd.cpp",
@@ -33,5 +35,9 @@
  "force_verified": true,
  "depends": [
   "libpng"
- ]
+ ],
+ "overlay": {
+  "root": "tools/libs/mfc-9.0/atlmfc/include",
+  "patches": "rebuild/2008-06/patches/xtp-mfc-noinline.json"
+ }
 }

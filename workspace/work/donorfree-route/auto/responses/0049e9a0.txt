@@ -1,0 +1,79 @@
+
+============================== 17:18:56 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the header declaration of Described<> was not checked. This is the usual
+// function-local-static singleton, built from the base descriptor and the class name.
+// The 'ServiceProvider' string at 0x82f7d8 is the sInstance value in this build.
+#include "reflection/Reflection.h"
+#include "v8tree/Instance.h"
+
+namespace RBX {
+namespace Reflection {
+
+template<>
+ClassDescriptor& Described<Instance, &sInstance, DescribedBase>::classDescriptor()
+{
+    static ClassDescriptor desc(DescribedBase::classDescriptor(), sInstance);
+    return desc;
+}
+
+}
+}
+```
+
+I didn't compile this or check it against the headers. The `Described<>` declaration and the base `classDescriptor()` call are guesses, and the call at 0x40ad80 may resolve to a different symbol.
+
+============================== 17:19:18 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: sInstance is `const char* const` (mangled ...$1?sInstance@2@3QBDB), not an array.
+// The previous attempt failed because the header's array declaration gave the template
+// argument the type const char(*)[]. Instance.h is not included, so that declaration is not seen.
+// INFERRED: Described<> body is the usual function-local static built from the base descriptor
+// and the class name ('ServiceProvider' string at 0x82f7d8).
+#include "reflection/Reflection.h"
+
+namespace RBX {
+
+class Instance;
+extern const char* const sInstance;
+
+namespace Reflection {
+
+template<>
+ClassDescriptor& Described<Instance, &sInstance, DescribedBase>::classDescriptor()
+{
+    static ClassDescriptor desc(DescribedBase::classDescriptor(), sInstance);
+    return desc;
+}
+
+}
+}
+```
+
+I couldn't compile this, and I couldn't read the headers because Grep and Bash were disabled. The fix is a guess. I assumed the header declares `sInstance` as an array. If `reflection/Reflection.h` already declares it, this will give a redeclaration conflict.
+
+============================== 17:19:47 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: Described<> body is the usual function-local static built from the base descriptor
+// and the class name ('ServiceProvider' string at 0x82f7d8 is sInstance's value).
+// INFERRED: the earlier C2440 came from re-declaring sInstance locally; use the real header's declaration.
+#include "v8tree/Instance.h"
+
+namespace RBX {
+namespace Reflection {
+
+template<>
+ClassDescriptor& Described<Instance, &sInstance, DescribedBase>::classDescriptor()
+{
+    static ClassDescriptor desc(DescribedBase::classDescriptor(), sInstance);
+    return desc;
+}
+
+}
+}
+```
+
+I haven't compiled this. The compile tool and the shell were both denied, so I couldn't read the `Described` header either. Whether `v8tree/Instance.h` declares `sInstance` in a way that fits the template's parameter type is a guess.

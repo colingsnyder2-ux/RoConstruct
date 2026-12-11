@@ -1,0 +1,10 @@
+_fn_00544720=?f@@YAPADPAUVChunk@@@Z
+_fn_00545ae0=?f@@YAPAUVChunk@@PAU1@@Z
+_fn_0054ce40=?f@@YAPAUVChunk@@PAU1@@Z
+?G1_func_00495e70@@YAXXZ=?check@@YA_NPAX@Z
+?G1_func_00495e60@@YAXXZ=?func_0049fe20@@YA_NPAX@Z
+?G1_func_00643d00@@YAXXZ=?func_006434f0@@YAPAXXZ
+?G1_func_0049f200@@YAXXZ=?func_0049f030@@YAPAXXZ
+?XTPHookManager@@YAPAVCXTPHookManager@@XZ=?ray@Shape@G3D@@UBEABVRay@2@XZ
+?context@S@@QAEPAUContext@@XZ=?f@@YAPAXXZ
+?intersects@Contact@@QAE_NPAUGeometry@@0@Z=?overlaps@@YG_NPAUNode@@0@Z

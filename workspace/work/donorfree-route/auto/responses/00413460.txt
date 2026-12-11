@@ -1,0 +1,53 @@
+
+============================== 22:52:39 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+
+// INFERRED: ECX points to an object containing a string at offset 4.
+struct Local_00413460 {
+    char prefix[4];
+    std::string value;
+};
+
+// INFERRED: __fastcall exposes the ECX input and preserves a plain return.
+extern "C" const char* __fastcall fn_00413460(Local_00413460* self, int unusedEdx)
+{
+    return self->value.c_str();
+}
+```
+============================== 22:53:04 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+
+// INFERRED: The string begins four bytes into the object.
+struct Local_00413460 {
+    char prefix[4];
+    std::string value;
+};
+
+// INFERRED: The required cdecl signature passes self on the stack.
+// The disassembly instead receives the object in ECX, so this cannot match its ABI.
+extern "C" const char* __cdecl fn_00413460(Local_00413460* self)
+{
+    return self->value.c_str();
+}
+```
+============================== 22:54:23 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+
+// INFERRED: The object pointer arrives in ECX, and the string begins at offset 4.
+struct Local_00413460 {
+    char prefix[4];
+    std::string value;
+};
+
+#pragma inline_depth(0)
+extern "C" const char* __fastcall fn_00413460(Local_00413460* self)
+{
+    return self->value.c_str();
+}
+```

@@ -1,0 +1,621 @@
+
+============================== 17:11:27 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no native header was shown for GlobalSettingsItem, so this is a file-local analog.
+// Callees use the fn_<address> convention; globals use g_<address>.
+extern "C" long __cdecl _InterlockedDecrement(volatile long*);
+#pragma intrinsic(_InterlockedDecrement)
+
+struct Local_Control
+{
+    virtual ~Local_Control();
+    virtual void dispose() = 0;
+    virtual void destroy() = 0;
+    volatile long strong;
+    volatile long weak;
+    void release()
+    {
+        if (_InterlockedDecrement(&strong) == 0)
+        {
+            dispose();
+            if (_InterlockedDecrement(&weak) == 0)
+                destroy();
+        }
+    }
+};
+
+template<class T>
+struct Local_Shared
+{
+    T* object;
+    Local_Control* control;
+    ~Local_Shared() { if (control) control->release(); }
+    T* get() const { return object; }
+};
+
+struct Local_Mutex
+{
+    void* handle;
+    bool criticalSection;
+    unsigned int count;
+};
+
+struct Local_Object;
+struct Local_Holder;
+
+extern "C" void __fastcall fn_00563090(Local_Mutex* self, int unusedEdx);
+extern "C" void __fastcall fn_005630e0(Local_Mutex* self, int unusedEdx);
+extern "C" Local_Shared<Local_Holder> __cdecl fn_00408ed0();
+extern "C" Local_Shared<Local_Object> __cdecl fn_005690f0();
+extern "C" void __fastcall fn_0055a8f0(Local_Holder* self, int unusedEdx, Local_Object* parent);
+
+extern Local_Mutex g_00974aa0;
+extern Local_Object* g_0096cbec;
+
+struct Local_Lock
+{
+    Local_Mutex* mutex;
+    bool locked;
+    Local_Lock(Local_Mutex& m) : mutex(&m)
+    {
+        fn_00563090(mutex, 0);
+        locked = true;
+    }
+    ~Local_Lock()
+    {
+        if (locked)
+            fn_005630e0(mutex, 0);
+    }
+};
+
+extern "C" Local_Object* __cdecl fn_00412d50()
+{
+    Local_Lock lock(g_00974aa0);
+    if (g_0096cbec == 0)
+    {
+        Local_Shared<Local_Holder> holder = fn_00408ed0();
+        fn_0055a8f0(holder.object, 0, fn_005690f0().get());
+    }
+    return g_0096cbec;
+}
+```
+
+============================== 17:11:44 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no native header was shown for GlobalSettingsItem, so this is a file-local analog.
+// INFERRED: shared_ptr returns are hidden-pointer returns; C-linkage externs take the out pointer and return it.
+extern "C" long __cdecl _InterlockedDecrement(volatile long*);
+#pragma intrinsic(_InterlockedDecrement)
+
+struct Local_Control
+{
+    virtual ~Local_Control();
+    virtual void dispose() = 0;
+    virtual void destroy() = 0;
+    volatile long strong;
+    volatile long weak;
+    void release()
+    {
+        if (_InterlockedDecrement(&strong) == 0)
+        {
+            dispose();
+            if (_InterlockedDecrement(&weak) == 0)
+                destroy();
+        }
+    }
+};
+
+template<class T>
+struct Local_Shared
+{
+    T* object;
+    Local_Control* control;
+    ~Local_Shared() { if (control) control->release(); }
+};
+
+struct Local_Mutex
+{
+    void* handle;
+    bool criticalSection;
+    unsigned int count;
+};
+
+struct Local_Object;
+struct Local_Holder;
+
+extern "C" void __fastcall fn_00563090(Local_Mutex* self, int unusedEdx);
+extern "C" void __fastcall fn_005630e0(Local_Mutex* self, int unusedEdx);
+extern "C" Local_Shared<Local_Holder>* __cdecl fn_00408ed0(Local_Shared<Local_Holder>* out);
+extern "C" Local_Shared<Local_Object>* __cdecl fn_005690f0(Local_Shared<Local_Object>* out);
+extern "C" void __fastcall fn_0055a8f0(Local_Holder* self, int unusedEdx, Local_Object* parent);
+
+extern Local_Mutex g_00974aa0;
+extern Local_Object* g_0096cbec;
+
+struct Local_Lock
+{
+    Local_Mutex* mutex;
+    bool locked;
+    Local_Lock(Local_Mutex& m) : mutex(&m)
+    {
+        fn_00563090(mutex, 0);
+        locked = true;
+    }
+    ~Local_Lock()
+    {
+        if (locked)
+            fn_005630e0(mutex, 0);
+    }
+};
+
+extern "C" Local_Object* __cdecl fn_00412d50()
+{
+    Local_Lock lock(g_00974aa0);
+    if (g_0096cbec == 0)
+    {
+        Local_Shared<Local_Holder> holder;
+        Local_Shared<Local_Object> parent;
+        fn_00408ed0(&holder);
+        Local_Shared<Local_Object>* p = fn_005690f0(&parent);
+        fn_0055a8f0(holder.object, 0, p->object);
+    }
+    return g_0096cbec;
+}
+```
+
+============================== 17:12:07 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no native header was shown for GlobalSettingsItem, so this is a file-local analog.
+// INFERRED: fastcall helpers take only the object pointer so no dummy edx is emitted.
+extern "C" long __cdecl _InterlockedDecrement(volatile long*);
+#pragma intrinsic(_InterlockedDecrement)
+
+struct Local_Control
+{
+    virtual ~Local_Control();
+    virtual void dispose() = 0;
+    virtual void destroy() = 0;
+    volatile long strong;
+    volatile long weak;
+    void release()
+    {
+        if (_InterlockedDecrement(&strong) == 0)
+        {
+            dispose();
+            if (_InterlockedDecrement(&weak) == 0)
+                destroy();
+        }
+    }
+};
+
+template<class T>
+struct Local_Shared
+{
+    T* object;
+    Local_Control* control;
+    ~Local_Shared() { if (control) control->release(); }
+    T* get() const { return object; }
+};
+
+struct Local_Mutex
+{
+    void* handle;
+    bool criticalSection;
+    unsigned int count;
+};
+
+struct Local_Object;
+struct Local_Holder;
+
+extern "C" void __fastcall fn_00563090(Local_Mutex* self);
+extern "C" void __fastcall fn_005630e0(Local_Mutex* self);
+extern "C" Local_Shared<Local_Holder> __cdecl fn_00408ed0();
+extern "C" Local_Shared<Local_Object> __cdecl fn_005690f0();
+extern "C" void __fastcall fn_0055a8f0(Local_Holder* self, Local_Object* parent);
+
+extern Local_Mutex g_00974aa0;
+extern Local_Object* g_0096cbec;
+
+struct Local_Lock
+{
+    Local_Mutex* mutex;
+    bool locked;
+    Local_Lock(Local_Mutex& m) : mutex(&m)
+    {
+        fn_00563090(mutex);
+        locked = true;
+    }
+    ~Local_Lock()
+    {
+        if (locked)
+            fn_005630e0(mutex);
+    }
+};
+
+extern "C" Local_Object* __cdecl fn_00412d50()
+{
+    Local_Lock lock(g_00974aa0);
+    if (g_0096cbec == 0)
+    {
+        Local_Shared<Local_Holder> holder = fn_00408ed0();
+        fn_0055a8f0(holder.object, fn_005690f0().get());
+    }
+    return g_0096cbec;
+}
+```
+
+============================== 17:43:04 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: header path and member names below are guesses; no headers were shown.
+#include "v8datamodel/GlobalSettings.h"
+#include "v8tree/Instance.h"
+
+extern char* sRenderSettings;
+class CRenderSettings;
+
+namespace RBX {
+
+// INFERRED: the singleton pointer at 0x96cbec is a static member of the template.
+// INFERRED: GuidRegistryMutex at 0x974aa0 is used through a scoped lock (lock/unlock).
+template<>
+CRenderSettings& GlobalSettingsItem<CRenderSettings, &sRenderSettings>::singleton()
+{
+    GuidRegistryMutex::scoped_lock lock(GuidRegistryMutex::singleton());
+    if (instance == 0)
+    {
+        boost::shared_ptr<CRenderSettings> item = Creatable<Instance>::create<CRenderSettings>();
+        item->setParent(GlobalSettings::singleton().get());
+    }
+    return *instance;
+}
+
+}
+```
+
+============================== 17:43:26 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no native headers were shown, so the template, mutex and shared_ptr shapes below are local guesses.
+extern "C" long __cdecl _InterlockedDecrement(volatile long*);
+#pragma intrinsic(_InterlockedDecrement)
+
+char* sRenderSettings;
+class CRenderSettings;
+
+struct Local_Control
+{
+    virtual void dispose() = 0;
+    virtual void destroy() = 0;
+    volatile long strong;
+    volatile long weak;
+    void release()
+    {
+        if (_InterlockedDecrement(&strong) == 0)
+        {
+            dispose();
+            if (_InterlockedDecrement(&weak) == 0)
+                destroy();
+        }
+    }
+};
+
+template<class T>
+struct Local_Shared
+{
+    T* object;
+    Local_Control* control;
+    ~Local_Shared() { if (control) control->release(); }
+};
+
+struct Local_Holder;
+struct Local_Settings;
+
+extern "C" Local_Shared<Local_Holder> __cdecl fn_00408ed0();
+extern "C" Local_Shared<Local_Settings> __cdecl fn_005690f0();
+extern "C" void __fastcall fn_0055a8f0(Local_Holder* self, int unusedEdx, Local_Settings* parent);
+extern "C" void __fastcall fn_00563090(void* mutex, int unusedEdx);
+extern "C" void __fastcall fn_005630e0(void* mutex, int unusedEdx);
+
+// INFERRED: mutex object at 0x974aa0
+extern char g_00974aa0[];
+
+struct Local_Lock
+{
+    void* mutex;
+    bool locked;
+    Local_Lock(void* m) : mutex(m)
+    {
+        fn_00563090(mutex, 0);
+        locked = true;
+    }
+    ~Local_Lock()
+    {
+        if (locked)
+            fn_005630e0(mutex, 0);
+    }
+};
+
+namespace RBX {
+
+template<class T, char** Name>
+struct GlobalSettingsItem
+{
+    static T& singleton();
+    static T* instance; // INFERRED: lives at 0x96cbec
+};
+
+template<class T, char** Name>
+T* GlobalSettingsItem<T, Name>::instance = 0;
+
+template<class T, char** Name>
+T& GlobalSettingsItem<T, Name>::singleton()
+{
+    Local_Lock lock(g_00974aa0);
+    if (instance == 0)
+    {
+        Local_Shared<Local_Holder> holder = fn_00408ed0();
+        fn_0055a8f0(holder.object, 0, fn_005690f0().object);
+    }
+    return *instance;
+}
+
+template struct GlobalSettingsItem<CRenderSettings, &sRenderSettings>;
+
+}
+```
+
+============================== 17:43:44 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/GlobalSettings.h"
+
+// INFERRED: CRenderSettings is only forward-declared here; no native header for it was shown.
+class CRenderSettings;
+// INFERRED: declaration of the template's non-type argument.
+extern char* sRenderSettings;
+
+extern "C" void __fastcall fn_00563090(void* mutex, int unusedEdx); // GuidRegistryMutex::lock
+extern "C" void __fastcall fn_005630e0(void* mutex, int unusedEdx); // GuidRegistryMutex::unlock
+
+// INFERRED: mutex object at 0x974aa0 and the singleton pointer at 0x96cbec.
+extern char g_00974aa0[];
+extern CRenderSettings* g_0096cbec;
+
+namespace {
+struct Local_00412d50Lock
+{
+    void* mutex;
+    bool locked;
+    Local_00412d50Lock(void* m) : mutex(m)
+    {
+        fn_00563090(mutex, 0);
+        locked = true;
+    }
+    ~Local_00412d50Lock()
+    {
+        if (locked)
+            fn_005630e0(mutex, 0);
+    }
+};
+}
+
+template<>
+CRenderSettings& RBX::GlobalSettingsItem<CRenderSettings, &sRenderSettings>::singleton()
+{
+    Local_00412d50Lock lock(g_00974aa0);
+    if (g_0096cbec == 0)
+    {
+        boost::shared_ptr<CRenderSettings> holder = RBX::Creatable<RBX::Instance>::create<CRenderSettings>();
+        // INFERRED: CRenderSettings derives from Instance at offset 0.
+        reinterpret_cast<RBX::Instance*>(holder.get())->setParent(RBX::GlobalSettings::singleton().get());
+    }
+    return *g_0096cbec;
+}
+```
+
+============================== 18:07:23 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/GlobalSettings.h"
+#include "v8tree/Instance.h"
+
+// INFERRED: header paths and the names of the GuidRegistryMutex scoped lock
+// and of the static singleton pointer (at 0x96cbec) are guesses; no class
+// header excerpt was provided.
+extern char* sRenderSettings;
+
+namespace RBX {
+
+template<>
+CRenderSettings& GlobalSettingsItem<CRenderSettings, &sRenderSettings>::singleton()
+{
+    // INFERRED: lock on GuidRegistryMutex (0x974aa0) held for the whole function
+    GuidRegistryMutex::scoped_lock lock;
+    if (!instance)
+    {
+        boost::shared_ptr<CRenderSettings> settings = Creatable<Instance>::create<CRenderSettings>();
+        settings->setParent(GlobalSettings::singleton().get());
+    }
+    return *instance;
+}
+
+} // namespace RBX
+```
+
+============================== 18:07:53 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were available, so this file declares minimal local
+// stand-ins for the callee types (declarations only, nothing exported).
+// The mutex and singleton globals are guessed names for 0x974aa0 and 0x96cbec.
+
+extern "C" long __cdecl _InterlockedDecrement(volatile long*);
+#pragma intrinsic(_InterlockedDecrement)
+
+namespace boost {
+class Local_Control
+{
+public:
+    virtual ~Local_Control();
+    virtual void dispose() = 0;
+    virtual void destroy() = 0;
+    volatile long strong;
+    volatile long weak;
+    void release()
+    {
+        if (_InterlockedDecrement(&strong) == 0)
+        {
+            dispose();
+            if (_InterlockedDecrement(&weak) == 0)
+                destroy();
+        }
+    }
+};
+
+template<class T>
+class shared_ptr
+{
+public:
+    T* px;
+    Local_Control* pn;
+    ~shared_ptr()
+    {
+        if (pn)
+            pn->release();
+    }
+    T* get() const { return px; }
+};
+}
+
+namespace RBX {
+
+class Instance
+{
+public:
+    void setParent(Instance* parent);
+};
+
+class GlobalSettings : public Instance
+{
+public:
+    static boost::shared_ptr<GlobalSettings> singleton();
+};
+
+class GuidRegistryMutex
+{
+public:
+    void lock();
+    void unlock();
+};
+
+template<class B>
+class Creatable
+{
+public:
+    template<class T>
+    static boost::shared_ptr<T> create();
+};
+
+template<class T, char** P>
+class GlobalSettingsItem
+{
+public:
+    static T& singleton();
+};
+
+} // namespace RBX
+
+class CRenderSettings : public RBX::Instance
+{
+};
+
+extern RBX::GuidRegistryMutex g_guidRegistryMutex;
+extern CRenderSettings* g_renderSettingsInstance;
+extern char* sRenderSettings;
+
+namespace {
+struct Local_ScopedLock
+{
+    RBX::GuidRegistryMutex* mutex;
+    bool locked;
+    Local_ScopedLock(RBX::GuidRegistryMutex& m) : mutex(&m)
+    {
+        mutex->lock();
+        locked = true;
+    }
+    ~Local_ScopedLock()
+    {
+        if (locked)
+            mutex->unlock();
+    }
+};
+}
+
+namespace RBX {
+
+template<>
+CRenderSettings& GlobalSettingsItem<CRenderSettings, &sRenderSettings>::singleton()
+{
+    Local_ScopedLock lock(g_guidRegistryMutex);
+    if (g_renderSettingsInstance == 0)
+    {
+        boost::shared_ptr<CRenderSettings> settings = Creatable<Instance>::create<CRenderSettings>();
+        settings.px->setParent(GlobalSettings::singleton().get());
+    }
+    return *g_renderSettingsInstance;
+}
+
+} // namespace RBX
+```
+
+============================== 18:08:03 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "CRenderSettings.h"
+#include "creatable-n-params/util/Object.h"
+#include "v8datamodel/GlobalSettings.h"
+#include "util/GuidRegistry.h"
+#include "instance-ancestor-inline/v8tree/Instance.h"
+
+// INFERRED: the mutex lives at 0x974aa0 and the cached singleton pointer at 0x96cbec.
+extern RBX::GuidRegistryMutex g_00974aa0;
+extern CRenderSettings* g_0096cbec;
+
+namespace {
+struct Local_00412d50
+{
+    RBX::GuidRegistryMutex* mutex;
+    bool locked;
+    Local_00412d50(RBX::GuidRegistryMutex& m) : mutex(&m)
+    {
+        mutex->lock();
+        locked = true;
+    }
+    ~Local_00412d50()
+    {
+        if (locked)
+            mutex->unlock();
+    }
+};
+}
+
+namespace RBX {
+
+template<>
+CRenderSettings& GlobalSettingsItem<CRenderSettings, &sRenderSettings>::singleton()
+{
+    Local_00412d50 lock(g_00974aa0);
+    if (g_0096cbec == 0)
+    {
+        boost::shared_ptr<CRenderSettings> settings = Creatable<Instance>::create<CRenderSettings>();
+        settings->setParent(GlobalSettings::singleton().get());
+    }
+    return *g_0096cbec;
+}
+
+} // namespace RBX
+```

@@ -1,0 +1,346 @@
+{
+ "ToggleToolboxVerb.cpp": [
+  "coldek/claude/p6-startup-20261101",
+  "rebuild/2008-06/native-classes/ToggleToolboxVerb.cpp"
+ ],
+ "Mfcafxtoolbarimages.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/Mfcafxtoolbarimages.cpp"
+ ],
+ "OgreMainOgreAnimable.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreAnimable.cpp"
+ ],
+ "OgreMainOgreAnimation.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreAnimation.cpp"
+ ],
+ "OgreMainOgreAnimationState.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreAnimationState.cpp"
+ ],
+ "OgreMainOgreAnimationTrack.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreAnimationTrack.cpp"
+ ],
+ "OgreMainOgreArchiveManager.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreArchiveManager.cpp"
+ ],
+ "OgreMainOgreAutoParamDataSource.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreAutoParamDataSource.cpp"
+ ],
+ "OgreMainOgreBillboard.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreBillboard.cpp"
+ ],
+ "OgreMainOgreBillboardChain.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreBillboardChain.cpp"
+ ],
+ "OgreMainOgreBillboardParticleRenderer.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreBillboardParticleRenderer.cpp"
+ ],
+ "OgreMainOgreBillboardSet.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreBillboardSet.cpp"
+ ],
+ "OgreMainOgreBone.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreBone.cpp"
+ ],
+ "OgreMainOgreBorderPanelOverlayElement.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreBorderPanelOverlayElement.cpp"
+ ],
+ "OgreMainOgreCamera.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreCamera.cpp"
+ ],
+ "OgreMainOgreCodec.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreCodec.cpp"
+ ],
+ "OgreMainOgreColourValue.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreColourValue.cpp"
+ ],
+ "OgreMainOgreCommon.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreCommon.cpp"
+ ],
+ "OgreMainOgreCompiler2Pass.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreCompiler2Pass.cpp"
+ ],
+ "OgreMainOgreCompositionPass.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreCompositionPass.cpp"
+ ],
+ "OgreMainOgreCompositionTargetPass.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreCompositionTargetPass.cpp"
+ ],
+ "OgreMainOgreCompositionTechnique.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreCompositionTechnique.cpp"
+ ],
+ "OgreMainOgreCompositor.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreCompositor.cpp"
+ ],
+ "OgreMainOgreCompositorChain.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreCompositorChain.cpp"
+ ],
+ "OgreMainOgreCompositorInstance.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreCompositorInstance.cpp"
+ ],
+ "OgreMainOgreCompositorScriptCompiler.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreCompositorScriptCompiler.cpp"
+ ],
+ "OgreMainOgreCompositorSerializer.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreCompositorSerializer.cpp"
+ ],
+ "OgreMainOgreConfigFile.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreConfigFile.cpp"
+ ],
+ "OgreMainOgreControllerManager.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreControllerManager.cpp"
+ ],
+ "OgreMainOgreConvexBody.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreConvexBody.cpp"
+ ],
+ "OgreMainOgreDDSCodec.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreDDSCodec.cpp"
+ ],
+ "OgreMainOgreDataStream.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreDataStream.cpp"
+ ],
+ "OgreMainOgreDefaultHardwareBufferManager.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreDefaultHardwareBufferManager.cpp"
+ ],
+ "OgreMainOgreDefaultSceneQueries.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreDefaultSceneQueries.cpp"
+ ],
+ "OgreMainOgreDynLib.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreDynLib.cpp"
+ ],
+ "OgreMainOgreDynLibManager.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreDynLibManager.cpp"
+ ],
+ "OgreMainOgreEdgeListBuilder.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreEdgeListBuilder.cpp"
+ ],
+ "OgreMainOgreEntity.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreEntity.cpp"
+ ],
+ "OgreMainOgreException.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreException.cpp"
+ ],
+ "OgreMainOgreExternalTextureSource.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreExternalTextureSource.cpp"
+ ],
+ "OgreMainOgreExternalTextureSourceManager.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreExternalTextureSourceManager.cpp"
+ ],
+ "OgreMainOgreFileSystem.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreFileSystem.cpp"
+ ],
+ "OgreMainOgreFontManager.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreFontManager.cpp"
+ ],
+ "OgreMainOgreFrustum.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreFrustum.cpp"
+ ],
+ "OgreMainOgreGpuProgram.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreGpuProgram.cpp"
+ ],
+ "OgreMainOgreGpuProgramManager.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreGpuProgramManager.cpp"
+ ],
+ "OgreMainOgreGpuProgramUsage.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreGpuProgramUsage.cpp"
+ ],
+ "OgreMainOgreHardwareBufferManager.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreHardwareBufferManager.cpp"
+ ],
+ "OgreMainOgreHardwareIndexBuffer.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreHardwareIndexBuffer.cpp"
+ ],
+ "OgreMainOgreHardwareOcclusionQuery.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreHardwareOcclusionQuery.cpp"
+ ],
+ "OgreMainOgreHardwarePixelBuffer.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreHardwarePixelBuffer.cpp"
+ ],
+ "OgreMainOgreHardwareVertexBuffer.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreHardwareVertexBuffer.cpp"
+ ],
+ "OgreMainOgreHighLevelGpuProgram.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreHighLevelGpuProgram.cpp"
+ ],
+ "OgreMainOgreHighLevelGpuProgramManager.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreHighLevelGpuProgramManager.cpp"
+ ],
+ "OgreMainOgreImage.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreImage.cpp"
+ ],
+ "OgreMainOgreInstancedGeometry.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreInstancedGeometry.cpp"
+ ],
+ "OgreMainOgreKeyFrame.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreKeyFrame.cpp"
+ ],
+ "OgreMainOgreLight.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreLight.cpp"
+ ],
+ "OgreMainOgreLog.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreLog.cpp"
+ ],
+ "OgreMainOgreLogManager.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreLogManager.cpp"
+ ],
+ "OgreMainOgreManualObject.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreManualObject.cpp"
+ ],
+ "OgreMainOgreMaterial.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreMaterial.cpp"
+ ],
+ "OgreMainOgreMaterialManager.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreMaterialManager.cpp"
+ ],
+ "OgreMainOgreMaterialScriptCompiler.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreMaterialScriptCompiler.cpp"
+ ],
+ "OgreMainOgreMaterialSerializer.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreMaterialSerializer.cpp"
+ ],
+ "OgreMainOgreMath.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreMath.cpp"
+ ],
+ "OgreMainOgreMatrix3.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreMatrix3.cpp"
+ ],
+ "OgreMainOgreMatrix4.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreMatrix4.cpp"
+ ],
+ "OgreMainOgreMemoryManager.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreMemoryManager.cpp"
+ ],
+ "OgreMainOgreMesh.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreMesh.cpp"
+ ],
+ "OgreMainOgreMeshManager.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreMeshManager.cpp"
+ ],
+ "OgreMainOgreMeshSerializer.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreMeshSerializer.cpp"
+ ],
+ "OgreMainOgreMeshSerializerImpl.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreMeshSerializerImpl.cpp"
+ ],
+ "OgreMainOgreMovableObject.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreMovableObject.cpp"
+ ],
+ "OgreMainOgreMovablePlane.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreMovablePlane.cpp"
+ ],
+ "OgreMainOgreNode.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreNode.cpp"
+ ],
+ "OgreMainOgreNumerics.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreNumerics.cpp"
+ ],
+ "OgreMainOgreOptimisedUtil.cpp": [
+  "findings/HEAD",
+  "2008-06/native-classes/OgreMainOgreOptimisedUtil.cpp"
+ ],
+ "CChatPromptLifetime.cpp": [
+  "findings/work",
+  "2008-06/native-classes/CChatPromptLifetime.cpp"
+ ],
+ "CRenderSettingsFactory.cpp": [
+  "findings/work",
+  "2008-06/native-classes/CRenderSettingsFactory.cpp"
+ ],
+ "HttpLifetime.cpp": [
+  "findings/work",
+  "2008-06/native-classes/HttpLifetime.cpp"
+ ],
+ "InstanceChildLookup.cpp": [
+  "findings/work",
+  "2008-06/native-classes/InstanceChildLookup.cpp"
+ ],
+ "InstanceContains.cpp": [
+  "findings/work",
+  "2008-06/native-classes/InstanceContains.cpp"
+ ],
+ "RunServiceFind.cpp": [
+  "findings/work",
+  "2008-06/native-classes/RunServiceFind.cpp"
+ ],
+ "WorkspaceCamera.cpp": [
+  "findings/work",
+  "2008-06/native-classes/WorkspaceCamera.cpp"
+ ],
+ "XmlNameValuePairClear.cpp": [
+  "findings/work",
+  "2008-06/native-classes/XmlNameValuePairClear.cpp"
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "004614e0": [
+  "?OnUpdateNeedFind@CScintillaView@@IAEXPAVCCmdUI@@@Z",
+  [
+   "ScintillaDocView.cpp"
+  ]
+ ],
+ "00462040": [
+  "?OnDestroy@CScintillaView@@IAEXXZ",
+  [
+   "ScintillaDocView.cpp"
+  ]
+ ],
+ "005b2670": [
+  "?setAttachmentPoint@Accoutrement@RBX@@QAEXABVCoordinateFrame",
+  [
+   "AppUnit5B0_2008Accoutrement.cpp"
+  ]
+ ],
+ "00603c60": [
+  "?buildControlHud@GuiBuilder@RBX@@AAE?AV?$shared_ptr@VTopMenu",
+  [
+   "GuiHudBuilder2008.cpp"
+  ]
+ ]
+}

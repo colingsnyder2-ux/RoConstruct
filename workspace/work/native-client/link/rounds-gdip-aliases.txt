@@ -1,0 +1,2 @@
+"/alternatename:@fn_00442cd0@12=?GetBitmap@CXTPImageManagerIconHandle@@QBEPAUHBITMAP__@@XZ"
+"/alternatename:@fn_00442cd0@8=?GetBitmap@CXTPImageManagerIconHandle@@QBEPAUHBITMAP__@@XZ"

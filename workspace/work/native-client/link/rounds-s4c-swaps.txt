@@ -1,0 +1,13 @@
+C:\Users\colin\RoConstruct\out\one-build\fresh\NameConstants2008.obj=out/one-build/native-sources/cand/s4c/NameConstants2008.obj
+C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/epd2/Hopper.obj=out/one-build/native-sources/cand/s4c/Hopper.obj
+C:\Users\colin\RoConstruct\out\one-build\native-sources\ServiceLookup.obj=out/one-build/native-sources/cand/s4c/ServiceLookup.obj
+C:\Users\colin\RoConstruct\out\one-build\fresh\AppUnit5E4Primitive.obj=out/one-build/native-sources/cand/s4c/AppUnit5E4Primitive.obj
+C:\Users\colin\RoConstruct\out\one-build\fresh\AppUnit5E8_2008World.obj=out/one-build/native-sources/cand/s4c/AppUnit5E8_2008World.obj
+C:\Users\colin\RoConstruct\out\one-build\fresh\L2_Tiny_Forwarders.obj=out/one-build/native-sources/cand/s4c/L2_Tiny_Forwarders.obj
+C:\Users\colin\RoConstruct\out\one-build\native-sources\StatsService.obj=out/one-build/native-sources/cand/s4c/StatsService.obj
+C:\Users\colin\RoConstruct\out\one-build\fresh\ContactUnit2008Manager.obj=out/one-build/native-sources/cand/s4c/ContactUnit2008Manager.obj
+C:\Users\colin\RoConstruct\out\one-build\native-sources\MouseCommandGetMousePart.obj=out/one-build/native-sources/cand/s4c/MouseCommandGetMousePart.obj
+C:\Users\colin\RoConstruct\out\one-build\native-sources\ContactUnit2008Contact.obj=out/one-build/native-sources/cand/s4c/ContactUnit2008Contact.obj
+C:\Users\colin\RoConstruct\out\one-build\native-sources\PlayersLifetime.obj=out/one-build/native-sources/cand/s4c/PlayersLifetime.obj
+C:\Users\colin\RoConstruct\out\one-build\native-sources\AppUnit5B4SoundReflection.obj=out/one-build/native-sources/cand/s4c/AppUnit5B4SoundReflection.obj
+C:\Users\colin\RoConstruct\out\one-build\native-sources\cand\nam169\FamA_NameDeclare_00553f90.obj=out/one-build/native-sources/cand/s4c/FamA_NameDeclare_00553f90.obj

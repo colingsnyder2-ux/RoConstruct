@@ -1,0 +1,147 @@
+
+============================== 17:10:44 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <exception>
+#include <string>
+
+// INFERRED: invoker object with a virtual call taking (adjusted this, a, b); from vtable[0] call at 0x40a20b.
+struct Local_0040a1c0Invoker {
+    virtual void invoke(void* adjusted, int a, int b) = 0;
+};
+
+// INFERRED: layout of boost::shared_ptr<StandardOut> (ptr + count); only the pointer is read.
+struct Local_0040a1c0Ptr {
+    void* px;
+    void* pn;
+};
+
+extern "C" Local_0040a1c0Ptr* __cdecl fn_00569620(Local_0040a1c0Ptr* out);
+extern "C" void __cdecl fn_005693a0(void* so, int type, const char* fmt, ...);
+extern "C" void __fastcall fn_00600660(Local_0040a1c0Ptr* self);
+
+struct Local_0040a1c0Owner {
+    char pad[0xc4]; // INFERRED: this is a subobject at +0xc4 of the full object
+};
+
+extern "C" void __fastcall fn_0040a1c0(Local_0040a1c0Owner* self, int unusedEdx, int a, int b, Local_0040a1c0Invoker* inv)
+{
+    void* adjusted = self ? (void*)((char*)self - 0xc4) : 0;
+    try {
+        inv->invoke(adjusted, a, b);
+    } catch (std::exception& e) {
+        std::string msg(e.what());
+        Local_0040a1c0Ptr so;
+        Local_0040a1c0Ptr* p = fn_00569620(&so);
+        fn_005693a0(p->px, 2, "Exception caught in onEvent. %s", msg.c_str());
+        fn_00600660(&so);
+    }
+}
+```
+
+============================== 17:11:12 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <exception>
+#include <string>
+
+// INFERRED: 8-byte by-value argument pair; the call copies (a, b) onto the stack before the pointer arg.
+struct Local_0040a1c0Pair {
+    int a;
+    int b;
+};
+
+struct Local_0040a1c0Owner {
+    char pad[0xc4]; // INFERRED: this is a subobject at +0xc4 of the full object
+};
+
+// INFERRED: invoker with a virtual call vtable[0](adjusted this, Pair by value)
+struct Local_0040a1c0Invoker {
+    virtual void invoke(Local_0040a1c0Owner* adjusted, Local_0040a1c0Pair p) = 0;
+};
+
+// INFERRED: layout of boost::shared_ptr<StandardOut> (ptr + count); only the pointer is read.
+struct Local_0040a1c0Ptr {
+    void* px;
+    void* pn;
+};
+
+extern "C" Local_0040a1c0Ptr* __cdecl fn_00569620(Local_0040a1c0Ptr* out);
+extern "C" void __cdecl fn_005693a0(void* so, int type, const char* fmt, ...);
+extern "C" void __fastcall fn_00600660(Local_0040a1c0Ptr* self);
+
+extern "C" void __fastcall fn_0040a1c0(Local_0040a1c0Owner* self, int unusedEdx, int a, int b, Local_0040a1c0Invoker* inv)
+{
+    Local_0040a1c0Owner* adjusted = self ? (Local_0040a1c0Owner*)((char*)self - 0xc4) : 0;
+    Local_0040a1c0Pair p;
+    p.a = a;
+    p.b = b;
+    try {
+        inv->invoke(adjusted, p);
+    } catch (std::exception& e) {
+        std::string msg(e.what());
+        Local_0040a1c0Ptr so;
+        Local_0040a1c0Ptr* sp = fn_00569620(&so);
+        fn_005693a0(sp->px, 2, "Exception caught in onEvent. %s", msg.c_str());
+        fn_00600660(&so);
+    }
+}
+```
+
+============================== 17:11:52 sonnet
+I couldn't compile this draft, so I don't know how close it is to byte-exact. The `compile_and_diff` call was denied for lack of permission. The file below is my best guess and has not been checked against the original.
+
+The previous draft was 67.0% byte-identical. I changed two things to address its biggest diffs:
+- **By-value argument:** the pair now has a user-written copy constructor. This should make the compiler build the argument on the stack and save `esp` to a frame slot, as the original does at `0040a1f6`–`0040a205`.
+- **`c_str()` call:** `<string>` is included with `#pragma auto_inline(off)`. This is meant to turn the inlined `c_str()` back into the out-of-line call the original makes at `0040a251`.
+
+I'm not sure the `auto_inline` pragma makes the compiler emit the import call. The original call goes through `dword ptr [0x802464]`, and the pragma may produce a local out-of-line copy instead.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <exception>
+#pragma auto_inline(off)
+#include <string>
+#pragma auto_inline(on)
+
+// INFERRED: 8-byte by-value argument with a user copy ctor (forces the esp-save slot in the original frame).
+struct Local_0040a1c0Pair {
+    int a;
+    int b;
+    Local_0040a1c0Pair(int x, int y) : a(x), b(y) {}
+    Local_0040a1c0Pair(const Local_0040a1c0Pair& o) : a(o.a), b(o.b) {}
+};
+
+struct Local_0040a1c0Owner {
+    char pad[0xc4]; // INFERRED: subobject at +0xc4 of the full object
+};
+
+// INFERRED: invoker with a virtual call vtable[0](adjusted this, Pair by value)
+struct Local_0040a1c0Invoker {
+    virtual void invoke(Local_0040a1c0Owner* adjusted, Local_0040a1c0Pair p) = 0;
+};
+
+// INFERRED: layout of boost::shared_ptr<StandardOut> (ptr + count); only the pointer is read.
+struct Local_0040a1c0Ptr {
+    void* px;
+    void* pn;
+};
+
+extern "C" Local_0040a1c0Ptr* __cdecl fn_00569620(Local_0040a1c0Ptr* out);
+extern "C" void __cdecl fn_005693a0(void* so, int type, const char* fmt, ...);
+extern "C" void __fastcall fn_00600660(Local_0040a1c0Ptr* self);
+
+extern "C" void __fastcall fn_0040a1c0(Local_0040a1c0Owner* self, int unusedEdx, int a, int b, Local_0040a1c0Invoker* inv)
+{
+    Local_0040a1c0Owner* adjusted = self ? (Local_0040a1c0Owner*)((char*)self - 0xc4) : 0;
+    try {
+        inv->invoke(adjusted, Local_0040a1c0Pair(a, b));
+    } catch (std::exception& e) {
+        std::string msg(e.what());
+        Local_0040a1c0Ptr so;
+        Local_0040a1c0Ptr* sp = fn_00569620(&so);
+        fn_005693a0(sp->px, 2, "Exception caught in onEvent. %s", msg.c_str());
+        fn_00600660(&so);
+    }
+}
+```

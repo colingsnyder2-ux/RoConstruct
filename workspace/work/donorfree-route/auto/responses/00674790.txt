@@ -1,0 +1,1675 @@
+
+============================== 21:11:40 api:claude-sonnet-5-5
+
+============================== 21:11:42 api:claude-sonnet-5-5
+
+============================== 21:11:43 api:claude-sonnet-5-5
+
+============================== 21:11:45 api:claude-sonnet-5-5
+
+============================== 21:24:58 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: this file is a partial recovery. The supplied disassembly stops at 0x67510c, so the
+// code from 0x67510c onward and the continuation at 0x67533e (where the first branch exits with
+// particles still alive) are not reproduced. The class name, member names, the object at
+// +0x30 and the Ogre header include path are guesses.
+#include <Ogre.h>
+#include <map>
+#include <vector>
+#include <string>
+#include <cstdio>
+
+// vendor helpers / unknown callees
+extern "C" int __fastcall fn_006740e0(void* self, int unusedEdx, int a1);
+extern "C" int fn_006a0920(int a1);
+
+namespace RBX { namespace LDraw2Lua {
+std::string resolveMapPath(const std::string& p);
+} }
+
+extern std::string g_0097db10;   // sparkle material script
+extern std::string g_0097daf4;   // sparkle particle template script
+
+typedef std::map<std::string, void*> SparkleMap;   // INFERRED: value is a SceneNode*-like object
+typedef SparkleMap::const_iterator SparkleIter;
+
+static inline void* vslot(void* o, int off) { return (*(void***)o)[off / 4]; }
+
+// INFERRED: object with vtable slot 0x13c returning a MovableObject* (ParticleSystem is at -0x20)
+static inline Ogre::ParticleSystem* getPS(void* node)
+{
+    void* mo = ((void* (__thiscall*)(void*, int))vslot(node, 0x13c))(node, 0);
+    return mo ? (Ogre::ParticleSystem*)((char*)mo - 0x20) : 0;
+}
+
+struct SceneHolder  { char pad[4]; void* sceneMgr; };
+struct SparkleOwner { char pad[4]; SceneHolder* holder; };
+
+// INFERRED layout, offsets taken from the disassembly
+struct SparkleEffect {
+    char pad0[4];
+    SparkleOwner* owner;                 // +0x04
+    char pad1[0x30 - 0x08];
+    void* context;                       // +0x30
+    char pad2[0xd8 - 0x34];
+    void* rootNode;                      // +0xd8
+    char pad3[0xe8 - 0xdc];
+    void** nodesBegin;                   // +0xe8
+    void** nodesEnd;                     // +0xec
+    char pad4[0xf4 - 0xf0];
+    SparkleMap sparkles;                 // +0xf4
+    char pad5[0x114 - 0xf4 - sizeof(SparkleMap)];
+    Ogre::Matrix3 rotation;              // +0x114
+    Ogre::Vector3 position;              // +0x138
+};
+
+extern "C" void __fastcall fn_00674790(SparkleEffect* self, int unusedEdx)
+{
+    Ogre::Quaternion q(1.0f, 0.0f, 0.0f, 0.0f);
+    q.FromRotationMatrix(self->rotation);
+
+    Ogre::Vector3 tmp;
+    void* r = ((void* (__stdcall*)(Ogre::Vector3*, Ogre::Vector3*))
+               vslot(self->context, 0x188))(&self->position, &tmp);
+    const float* p = ((const float* (__thiscall*)(void*))vslot(r, 0x70))(r);
+
+    float x = p[0], y = p[1], z = p[2];
+    char buf[0x40];
+    _snprintf(buf, 0x40, "%.1f %.1f %.1f", (double)x, (double)y, (double)z);
+
+    SparkleMap& map = self->sparkles;
+    bool found;
+    {
+        std::string key(buf);
+        found = map.find(key) != map.end();
+    }
+
+    if (found) {
+        Ogre::ParticleSystem* ps;
+        {
+            std::string key(buf);
+            ps = getPS(map[key]);
+        }
+        if (ps->getNumParticles() == 0) {
+            ps->getEmitter(0)->setEnabled(false);
+            ps->setParticleQuota(1);
+            std::string key(buf);
+            SparkleMap::iterator it = map.find(key);
+            map.erase(it, it);   // INFERRED: erase(first,last) form as called at 0x696c50
+            return;
+        }
+        // INFERRED: continuation at 0x67533e is not in the supplied disassembly
+        return;
+    }
+
+    // collect finished sparkle systems
+    std::vector<SparkleIter> finished;
+    for (SparkleIter it = map.begin(); it != map.end(); ++it) {
+        Ogre::ParticleSystem* ps = getPS(it->second);
+        if (ps->getNumParticles() == 0)
+            fn_006740e0(&finished, 0, (int)&it);   // push_back(it)
+    }
+    for (size_t i = 0; i < finished.size(); ++i) {
+        Ogre::ParticleSystem* ps = getPS(finished[i]->second);
+        ps->getEmitter(0)->setEnabled(false);
+        map.erase(finished[i], finished[i]);
+        ps->setParticleQuota(1);
+    }
+
+    // look for a pooled node whose emitter is disabled
+    size_t count = self->nodesEnd - self->nodesBegin;
+    size_t i = 0;
+    for (; i < count; ++i) {
+        Ogre::ParticleSystem* ps = getPS(self->nodesBegin[i]);
+        if (!ps->getEmitter(0)->getEnabled())
+            break;
+        count = self->nodesEnd - self->nodesBegin;
+    }
+
+    if (i != (size_t)(self->nodesEnd - self->nodesBegin)) {
+        void* node = self->nodesBegin[i];
+        map[std::string(buf)] = node;
+        ((void (__thiscall*)(void*, float, float, float))vslot(node, 0x68))(node, x, y, z);
+        Ogre::ParticleSystem* ps = getPS(node);
+        ps->getEmitter(0)->setEnabled(true);
+        ps->_update(0.0f);   // INFERRED: constant from [0x81839c]
+        // falls through to material / root-node setup below
+    }
+
+    if (i == (size_t)(self->nodesEnd - self->nodesBegin)) {
+        std::string matName("sparkle/sparkleMatl");
+        if (!Ogre::MaterialManager::getSingleton().resourceExists(matName)) {
+            // INFERRED: build a MemoryDataStream from g_0097db10 and parse it as a material script
+            Ogre::DataStreamPtr ds(new Ogre::MemoryDataStream(
+                (void*)g_0097db10.c_str(), g_0097db10.size() + 1, false));
+            Ogre::
+============================== 21:25:16 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: partial, best-effort reconstruction. The disassembly given ends mid-function
+// (at the 'sparkle' string concatenation), so only the covered part is reproduced.
+// No Ogre headers were available, so Ogre imports are declared as opaque fn_ externs.
+#include <map>
+#include <string>
+#include <vector>
+#include <stdio.h>
+
+struct OgreQuat { float w, x, y, z; };
+
+struct SparkleObj;   // INFERRED: object with vtable (slot 0x13c returns a ParticleSystem subobject + 0x20)
+struct PSys;         // Ogre::ParticleSystem
+struct PEmitter;     // Ogre::ParticleEmitter
+
+// Ogre imports (rgmain) - INFERRED: declared with fn_ naming since no headers are shown
+extern "C" void  __fastcall fn_ogre_Quaternion_ctor(OgreQuat* self, int, float w, float x, float y, float z);
+extern "C" void  __fastcall fn_ogre_Quaternion_FromRotationMatrix(OgreQuat* self, int, const void* m3);
+extern "C" unsigned __fastcall fn_ogre_getNumParticles(PSys* self, int);
+extern "C" PEmitter* __fastcall fn_ogre_getEmitter(PSys* self, int, unsigned short idx);
+extern "C" void  __fastcall fn_ogre_setParticleQuota(PSys* self, int, unsigned q);
+
+extern "C" int __fastcall fn_006740e0(void* self, int unusedEdx, int a1);
+extern "C" int fn_006a0920(int a1);
+
+typedef std::map<std::string, SparkleObj*> SparkleMap;
+
+// INFERRED: helper to fetch the ParticleSystem pointer via vtable slot 0x13c(0)
+static PSys* getSystem(SparkleObj* o)
+{
+    typedef char* (__fastcall *Fn)(SparkleObj*, int, int);
+    void** vt = *(void***)o;
+    char* p = ((Fn)vt[0x13c / 4])(o, 0, 0);
+    return p ? (PSys*)(p - 0x20) : 0;
+}
+
+static void setEmitterEnabled(PSys* ps, bool on)
+{
+    PEmitter* e = fn_ogre_getEmitter(ps, 0, 0);
+    typedef void (__fastcall *Fn)(PEmitter*, int, bool);
+    void** vt = *(void***)e;
+    ((Fn)vt[0xa4 / 4])(e, 0, on);
+}
+
+extern "C" void __fastcall fn_00674790(char* self, int unusedEdx)
+{
+    OgreQuat q;
+    fn_ogre_Quaternion_ctor(&q, 0, 1.0f, 0.0f, 0.0f, 0.0f);
+    fn_ogre_Quaternion_FromRotationMatrix(&q, 0, self + 0x114);
+
+    // INFERRED: vtable call at slot 0x188 of object at +0x30 yielding a Vector3-like
+    typedef float* (__fastcall *Fn1)(void*, int, void*, void*);
+    void* owner = *(void**)(self + 0x30);
+    float tmp[4];
+    void** vt = *(void***)owner;
+    float* v = (float*)((Fn1)vt[0x188 / 4])(owner, 0, self + 0x138, tmp);
+    typedef float* (__fastcall *Fn2)(float*, int);
+    float* pos = ((Fn2)(*(void***)v)[0x70 / 4])(v, 0);
+
+    char buf[64];
+    _snprintf(buf, 64, "%.1f %.1f %.1f", (double)pos[0], (double)pos[1], (double)pos[2]);
+
+    SparkleMap& m = *(SparkleMap*)(self + 0xf4);
+    std::string key(buf);
+    bool missing = (m.find(key) != m.end()) ? false : true;
+
+    if (!missing) {
+        // existing entry: if its system has no particles, turn emitter off, shrink quota, erase
+        SparkleObj* o = m[std::string(buf)];
+        PSys* ps = getSystem(o);
+        if (fn_ogre_getNumParticles(ps, 0) == 0) {
+            setEmitterEnabled(ps, false);
+            fn_ogre_setParticleQuota(ps, 0, 1);
+            m.erase(m.find(std::string(buf)));
+        }
+        return;
+    }
+
+    // otherwise sweep all entries, retire those with no particles
+    std::vector<SparkleMap::iterator> dead;
+    for (SparkleMap::iterator it = m.begin(); it != m.end(); ++it) {
+        PSys* ps = getSystem(it->second);
+        if (fn_ogre_getNumParticles(ps, 0) == 0)
+            dead.push_back(it);
+    }
+    for (size_t i = 0; i < dead.size(); ++i) {
+        PSys* ps = getSystem(dead[i]->second);
+        setEmitterEnabled(ps, false);
+        m.erase(dead[i]);
+        fn_ogre_setParticleQuota(ps, 0, 1);
+    }
+
+    // INFERRED: remainder (pool search for idle emitter, sparkle material/template creation,
+    // scene node 'rbxsparkle', per-instance name 'sparkle' + index) is cut off in the
+    // supplied disassembly and is not reproduced.
+    (void)q;
+}
+```
+============================== 21:25:35 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: partial, best-effort reconstruction. The disassembly given ends mid-function
+// (at the 'sparkle' string concatenation), so only the covered part is reproduced.
+// No Ogre headers were available, so Ogre imports are declared as opaque fn_ externs,
+// named after their IAT slot addresses.
+#include <map>
+#include <string>
+#include <vector>
+#include <stdio.h>
+
+struct OgreQuat { float w, x, y, z; };
+
+struct SparkleObj;   // INFERRED: object with vtable (slot 0x13c returns a ParticleSystem subobject + 0x20)
+struct PSys;         // Ogre::ParticleSystem
+struct PEmitter;     // Ogre::ParticleEmitter
+
+// Ogre imports (rgmain), INFERRED: named by IAT address
+// 0x80431c Ogre::Quaternion::Quaternion(float,float,float,float)
+extern "C" void __fastcall fn_0080431c(OgreQuat* self, int unusedEdx, float w, float x, float y, float z);
+// 0x804c78 Ogre::Quaternion::FromRotationMatrix(const Matrix3&)
+extern "C" void __fastcall fn_00804c78(OgreQuat* self, int unusedEdx, const void* m3);
+// 0x804318 Ogre::ParticleSystem::getNumParticles() const
+extern "C" unsigned __fastcall fn_00804318(PSys* self, int unusedEdx);
+// 0x804264 Ogre::ParticleSystem::getEmitter(unsigned short) const
+extern "C" PEmitter* __fastcall fn_00804264(PSys* self, int unusedEdx, unsigned short idx);
+// 0x804c6c Ogre::ParticleSystem::setParticleQuota(unsigned)
+extern "C" void __fastcall fn_00804c6c(PSys* self, int unusedEdx, unsigned q);
+
+extern "C" int __fastcall fn_006740e0(void* self, int unusedEdx, int a1);
+extern "C" int fn_006a0920(int a1);
+
+typedef std::map<std::string, SparkleObj*> SparkleMap;
+
+// INFERRED: helper to fetch the ParticleSystem pointer via vtable slot 0x13c(0)
+static PSys* getSystem(SparkleObj* o)
+{
+    typedef char* (__fastcall *Fn)(SparkleObj*, int, int);
+    void** vt = *(void***)o;
+    char* p = ((Fn)vt[0x13c / 4])(o, 0, 0);
+    return p ? (PSys*)(p - 0x20) : 0;
+}
+
+static void setEmitterEnabled(PSys* ps, bool on)
+{
+    PEmitter* e = fn_00804264(ps, 0, 0);
+    typedef void (__fastcall *Fn)(PEmitter*, int, bool);
+    void** vt = *(void***)e;
+    ((Fn)vt[0xa4 / 4])(e, 0, on);
+}
+
+extern "C" void __fastcall fn_00674790(char* self, int unusedEdx)
+{
+    OgreQuat q;
+    fn_0080431c(&q, 0, 1.0f, 0.0f, 0.0f, 0.0f);
+    fn_00804c78(&q, 0, self + 0x114);
+
+    // INFERRED: vtable call at slot 0x188 of object at +0x30 yielding a Vector3-like
+    typedef float* (__fastcall *Fn1)(void*, int, void*, void*);
+    void* owner = *(void**)(self + 0x30);
+    float tmp[4];
+    void** vt = *(void***)owner;
+    float* v = (float*)((Fn1)vt[0x188 / 4])(owner, 0, self + 0x138, tmp);
+    typedef float* (__fastcall *Fn2)(float*, int);
+    float* pos = ((Fn2)(*(void***)v)[0x70 / 4])(v, 0);
+
+    char buf[64];
+    _snprintf(buf, 64, "%.1f %.1f %.1f", (double)pos[0], (double)pos[1], (double)pos[2]);
+
+    SparkleMap& m = *(SparkleMap*)(self + 0xf4);
+    std::string key(buf);
+    bool missing = (m.find(key) != m.end()) ? false : true;
+
+    if (!missing) {
+        // existing entry: if its system has no particles, turn emitter off, shrink quota, erase
+        SparkleObj* o = m[std::string(buf)];
+        PSys* ps = getSystem(o);
+        if (fn_00804318(ps, 0) == 0) {
+            setEmitterEnabled(ps, false);
+            fn_00804c6c(ps, 0, 1);
+            m.erase(m.find(std::string(buf)));
+        }
+        return;
+    }
+
+    // otherwise sweep all entries, retire those with no particles
+    std::vector<SparkleMap::iterator> dead;
+    for (SparkleMap::iterator it = m.begin(); it != m.end(); ++it) {
+        PSys* ps = getSystem(it->second);
+        if (fn_00804318(ps, 0) == 0)
+            dead.push_back(it);
+    }
+    for (size_t i = 0; i < dead.size(); ++i) {
+        PSys* ps = getSystem(dead[i]->second);
+        setEmitterEnabled(ps, false);
+        m.erase(dead[i]);
+        fn_00804c6c(ps, 0, 1);
+    }
+
+    // INFERRED: remainder (pool search for idle emitter, sparkle material/template creation,
+    // scene node 'rbxsparkle', per-instance name 'sparkle' + index) is cut off in the
+    // supplied disassembly and is not reproduced.
+    (void)q;
+}
+```
+============================== 21:26:49 api:claude-sonnet-5-5
+
+============================== 21:27:41 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <cstdio>
+#include <string>
+#include <vector>
+#include <map>
+#include "Ogre.h"
+
+namespace RBX { namespace LDraw2Lua {
+	// INFERRED: argument type truncated in the mangled name
+	std::string resolveMapPath(const char* path);
+} }
+
+extern "C" int __fastcall fn_006740e0(void* self, int unusedEdx, int a1);
+extern "C" int fn_006a0920(int a1);
+
+// INFERRED: global script text strings used to build the sparkle material / particle templates
+extern std::string g_0097db10; // sparkle material script
+extern std::string g_0097daf4; // sparkle particle script
+
+// INFERRED: MemoryDataStream subclass that does not free the borrowed buffer (vtable 0x826cc4)
+class SparkleStaticStream : public Ogre::MemoryDataStream
+{
+public:
+	SparkleStaticStream(void* p, size_t n) : Ogre::MemoryDataStream(p, n, false) {}
+};
+
+typedef std::map<std::string, Ogre::SceneNode*> SparkleMap;
+typedef std::vector<SparkleMap::iterator> SparkleItVec;
+
+// INFERRED: opaque layout of the owning object
+struct SparkleOwnerHolder { void* pad0; Ogre::SceneManager* sceneManager; };
+struct SparkleOwner
+{
+	char pad00[0x04];
+	SparkleOwnerHolder* holder;              // +0x04
+	char pad08[0x30 - 0x08];
+	void* positionSource;                    // +0x30
+	char pad34[0xd8 - 0x34];
+	Ogre::SceneNode* sparkleRoot;            // +0xd8
+	std::vector<Ogre::SceneNode*> pool;      // +0xdc
+	char padPool[0xf4 - 0xdc - sizeof(std::vector<Ogre::SceneNode*>)];
+	SparkleMap sparkles;                     // +0xf4
+	char padMap[0x114 - 0xf4 - sizeof(SparkleMap)];
+	Ogre::Matrix3 rotation;                  // +0x114
+	Ogre::Vector3 position;                  // +0x138
+};
+
+typedef void* (__thiscall *PosFn)(void*, const Ogre::Vector3*, const Ogre::Quaternion*);
+typedef const Ogre::Vector3* (__thiscall *GetVecFn)(void*);
+
+static inline Ogre::ParticleSystem* sparklePS(Ogre::SceneNode* node)
+{
+	return static_cast<Ogre::ParticleSystem*>(node->getAttachedObject(0));
+}
+
+extern "C" void __fastcall fn_00674790(SparkleOwner* self, int unusedEdx)
+{
+	Ogre::Quaternion q(1.0f, 0.0f, 0.0f, 0.0f);
+	q.FromRotationMatrix(self->rotation);
+
+	// INFERRED: virtual at +0x188 on positionSource, then +0x70 on the result
+	void* src = self->positionSource;
+	void* r = (*(PosFn*)(*(char**)src + 0x188))(src, &self->position, &q);
+	const Ogre::Vector3* v = (*(GetVecFn*)(*(char**)r + 0x70))(r);
+	Ogre::Vector3 pos = *v;
+
+	char buf[64];
+	_snprintf(buf, 0x40, "%.1f %.1f %.1f", (double)pos.x, (double)pos.y, (double)pos.z);
+
+	SparkleMap& sparkles = self->sparkles;
+
+	if (sparkles.find(std::string(buf)) != sparkles.end())
+	{
+		Ogre::ParticleSystem* ps = sparklePS(sparkles[std::string(buf)]);
+		if (ps->getNumParticles() == 0)
+		{
+			ps->getEmitter(0)->setEnabled(false);
+			ps->setParticleQuota(1);
+			sparkles.erase(sparkles.find(std::string(buf)));
+		}
+		return;
+	}
+
+	SparkleItVec dead;
+	for (SparkleMap::iterator it = sparkles.begin(); it != sparkles.end(); ++it)
+	{
+		if (sparklePS(it->second)->getNumParticles() == 0)
+			dead.push_back(it);
+	}
+	for (unsigned int i = 0; i < dead.size(); ++i)
+	{
+		Ogre::ParticleSystem* ps = sparklePS(dead[i]->second);
+		ps->getEmitter(0)->setEnabled(false);
+		sparkles.erase(dead[i]);
+		ps->setParticleQuota(1);
+	}
+
+	unsigned int i = 0;
+	for (; i < self->pool.size(); ++i)
+	{
+		if (!sparklePS(self->pool[i])->getEmitter(0)->getEnabled())
+		{
+			Ogre::SceneNode* node = self->pool[i];
+			sparkles[std::string(buf)] = node;
+			node->setPosition(pos.x, pos.y, pos.z);
+			Ogre::ParticleSystem* ps = sparklePS(node);
+			ps->getEmitter(0)->setEnabled(true);
+			ps->_update(0.1f); // INFERRED: constant at 0x81839c
+			break;
+		}
+	}
+	if (i != self->pool.size())
+		return;
+
+	if (!Ogre::MaterialManager::getSingleton().resourceExists(std::string("sparkle/sparkleMatl")))
+	{
+		Ogre::DataStreamPtr stream(new SparkleStaticStream((void*)g_0097db10.c_str(), g_0097db10.size() + 1));
+		Ogre::MaterialManager::getSingleton().parseScript(stream, std::string("General"));
+		Ogre::MaterialPtr mat = Ogre::MaterialManager::getSingleton().getByName(std::string("sparkle/sparkleMatl"));
+		mat->getTechnique(0)->getPass(0)->getTextureUnitState(0)->setTextureName(
+			RBX::LDraw2Lua::resolveMapPath("textures\\sparkle.png"), Ogre::TEX_TYPE_2D);
+
+		if (Ogre::ParticleSystemManager::getSingleton().getTemplate(std::string("sparkle/sparkle1")) == 0)
+		{
+			Ogre::DataStreamPtr pstream(new SparkleStaticStream((void*)g_0097daf4.c_str(), g_0097daf4.size() + 1));
+			Ogre::ParticleSystemManager::getSingleton().parseScript(pstream, std::string("General"));
+		}
+	}
+
+	Ogre::SceneManager* sm = self->holder->sceneManager;
+	if (self->sparkleRoot == 0)
+	{
+		self->sparkleRoot = static_cast<Ogre::SceneNode*>(sm->getRootSceneNode()->createChild(
+			sm->getName() + "rbxsparkle", Ogre::Vector3::ZERO, Ogre::Quaternion::IDENTITY));
+	}
+
+	// INFERRED: remainder past the visible disassembly
+	std::string templ("sparkle/sparkle1");
+	std::string name = sm->getName() + "sparkle" + Ogre::StringConverter::toString(i, 0, ' ', 0);
+	Ogre::ParticleSystem* ps = sm->createParticleSystem(name, templ);
+	Ogre::SceneNode* node = self->sparkleRoot->createChildSceneNode();
+	node->attachObject(ps);
+	self->pool.push_back(node);
+	sparkles[std::string(buf)] = node;
+	node->setPosition(pos.x, pos.y, pos.z);
+	ps->getEmitter(0)->setEnabled(true);
+	ps->_update(0.1f);
+}
+```
+============================== 22:00:52 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: partial recovery. The disassembly given stops at 0x67510c, so the
+// tail of the function (new sparkle particle-system creation and attach) is not
+// recovered. Class layout, vtable slot names and the Ogre header names are guesses.
+#include <stdio.h>
+#include <string>
+#include <map>
+#include <vector>
+#include "OgreQuaternion.h"
+#include "OgreMatrix3.h"
+#include "OgreVector3.h"
+#include "OgreParticleSystem.h"
+#include "OgreParticleEmitter.h"
+#include "OgreParticleSystemManager.h"
+#include "OgreMaterialManager.h"
+#include "OgreMaterial.h"
+#include "OgreStringConverter.h"
+
+extern "C" int __fastcall fn_006740e0(void* self, int unusedEdx, int a1);
+extern "C" int fn_006a0920(int a1);
+
+// INFERRED: opaque vtable-driven objects
+struct SparkleObj {
+    virtual void v0() {}
+};
+
+static inline void* vcall_ptr(void* obj, int off)
+{
+    return *(void**)(*(char**)obj + off);
+}
+
+// INFERRED: the part held in the map (ParticleSystem is its secondary base at -0x20)
+static Ogre::ParticleSystem* psOf(void* part)
+{
+    typedef void* (__thiscall *Fn)(void*, int);
+    void* p = ((Fn)vcall_ptr(part, 0x13c))(part, 0);
+    return p ? (Ogre::ParticleSystem*)((char*)p - 0x20) : 0;
+}
+
+typedef std::map<std::string, void*> PartMap;
+
+struct SparkleCtx {
+    char pad0[4];
+    struct { char pad[4]; struct { char pad[4]; std::string name; }* inner; }* link; // +4
+    char pad1[0x30 - 8];
+    void* world;                  // +0x30
+    char pad2[0xd8 - 0x34];
+    void* node;                   // +0xd8
+    std::vector<void*> pool;      // +0xdc
+    char pad3[0xf4 - 0xe8 - sizeof(std::vector<void*>) + 0xc];
+    PartMap parts;                // +0xf4
+    char pad4[0x114 - 0xf4 - sizeof(PartMap)];
+    Ogre::Matrix3 rot;            // +0x114
+    char pad5[0x138 - 0x114 - sizeof(Ogre::Matrix3)];
+    Ogre::Vector3 pos;            // +0x138
+};
+
+extern "C" void __fastcall fn_00674790(SparkleCtx* self, int unusedEdx)
+{
+    Ogre::Quaternion q(1.0f, 0.0f, 0.0f, 0.0f);
+    q.FromRotationMatrix(self->rot);
+
+    typedef void* (__thiscall *Xform)(void*, const Ogre::Vector3*, Ogre::Quaternion*);
+    void* r = ((Xform)vcall_ptr(self->world, 0x188))(self->world, &self->pos, &q);
+    typedef const float* (__thiscall *GetV)(void*);
+    const float* v = ((GetV)vcall_ptr(r, 0x70))(r);
+
+    char buf[64];
+    _snprintf(buf, 64, "%.1f %.1f %.1f", (double)v[0], (double)v[1], (double)v[2]);
+
+    if (self->parts.find(std::string(buf)) != self->parts.end()) {
+        Ogre::ParticleSystem* ps = psOf(self->parts[std::string(buf)]);
+        if (ps->getNumParticles() == 0) {
+            typedef void (__thiscall *SetEn)(void*, bool);
+            void* em = ps->getEmitter(0);
+            ((SetEn)vcall_ptr(em, 0xa4))(em, false);
+            ps->setParticleQuota(1);
+            self->parts.erase(self->parts.find(std::string(buf)));
+        }
+        return;
+    }
+
+    // collect finished systems
+    std::vector<PartMap::iterator> done;
+    for (PartMap::iterator it = self->parts.begin(); it != self->parts.end(); ) {
+        Ogre::ParticleSystem* ps = psOf(it->second);
+        if (ps->getNumParticles() == 0)
+            fn_006740e0(&done, 0, (int)&it);
+        ++it;
+    }
+    for (size_t i = 0; i < done.size(); ++i) {
+        Ogre::ParticleSystem* ps = psOf(done[i]->second);
+        typedef void (__thiscall *SetEn)(void*, bool);
+        void* em = ps->getEmitter(0);
+        ((SetEn)vcall_ptr(em, 0xa4))(em, false);
+        self->parts.erase(done[i]);
+        ps->setParticleQuota(1);
+    }
+
+    // look for an idle pooled system
+    size_t i = 0;
+    size_t n = self->pool.size();
+    for (; i < n; ++i) {
+        typedef bool (__thiscall *GetEn)(void*);
+        void* em = psOf(self->pool[i])->getEmitter(0);
+        if (((GetEn)vcall_ptr(em, 0xa8))(em)) {
+            void* part = self->pool[i];
+            self->parts[std::string(buf)] = part;
+            typedef void (__thiscall *SetPos)(void*, float, float, float);
+            ((SetPos)vcall_ptr(part, 0x68))(part, v[0], v[1], v[2]);
+            Ogre::ParticleSystem* ps = psOf(part);
+            typedef void (__thiscall *SetEn)(void*, bool);
+            void* em2 = ps->getEmitter(0);
+            ((SetEn)vcall_ptr(em2, 0xa4))(em2, true);
+            ps->_update(0.0f);
+            break;
+        }
+    }
+
+    if (i == self->pool.size()) {
+        // INFERRED: material "sparkle/sparkleMatl" is created if missing, using a
+        // MemoryDataStream built from a static script string; texture set to
+        // textures\sparkle.png; template "sparkle/sparkle1" is registered likewise.
+        // The remainder (node creation "rbxsparkle", naming with
+        // StringConverter::toString and instantiating the system) is cut off.
+        Ogre::ParticleSystemManager::getSingleton();
+        Ogre::MaterialManager::getSingleton();
+        (void)fn_006a0920;
+    }
+}
+```
+============================== 22:01:19 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: partial recovery. The disassembly given stops at 0x67510c, so the
+// tail of the function (new sparkle particle-system creation and attach) is not
+// recovered. Class layout, vtable slot names and the Ogre declarations are guesses.
+// INFERRED: the Ogre headers are not reachable under the names tried before
+// (OgreQuaternion.h failed to open), so minimal local dllimport declarations
+// of the used Ogre classes are provided here instead.
+#include <stdio.h>
+#include <string>
+#include <map>
+#include <vector>
+
+namespace Ogre {
+    struct Matrix3 { float m[3][3]; };
+    struct Vector3 { float x, y, z; };
+
+    class __declspec(dllimport) Quaternion {
+    public:
+        float w, x, y, z;
+        Quaternion(float fW, float fX, float fY, float fZ);
+        void FromRotationMatrix(const Matrix3& rot);
+    };
+
+    class ParticleEmitter;
+
+    class __declspec(dllimport) ParticleSystem {
+    public:
+        unsigned int getNumParticles() const;
+        ParticleEmitter* getEmitter(unsigned short index) const;
+        void setParticleQuota(unsigned int quota);
+        void _update(float timeSinceLastFrame);
+    };
+}
+
+extern "C" int __fastcall fn_006740e0(void* self, int unusedEdx, int a1);
+extern "C" int fn_006a0920(int a1);
+
+static inline void* vcall_ptr(void* obj, int off)
+{
+    return *(void**)(*(char**)obj + off);
+}
+
+// INFERRED: the part held in the map (ParticleSystem is its secondary base at -0x20)
+static Ogre::ParticleSystem* psOf(void* part)
+{
+    typedef void* (__thiscall *Fn)(void*, int);
+    void* p = ((Fn)vcall_ptr(part, 0x13c))(part, 0);
+    return p ? (Ogre::ParticleSystem*)((char*)p - 0x20) : 0;
+}
+
+typedef std::map<std::string, void*> PartMap;
+
+struct SparkleCtx {
+    char pad0[4];
+    struct { char pad[4]; struct { char pad[4]; std::string name; }* inner; }* link; // +4
+    char pad1[0x30 - 8];
+    void* world;                  // +0x30
+    char pad2[0xd8 - 0x34];
+    void* node;                   // +0xd8
+    std::vector<void*> pool;      // +0xdc
+    char pad3[0xf4 - 0xe8 - sizeof(std::vector<void*>) + 0xc];
+    PartMap parts;                // +0xf4
+    char pad4[0x114 - 0xf4 - sizeof(PartMap)];
+    Ogre::Matrix3 rot;            // +0x114
+    char pad5[0x138 - 0x114 - sizeof(Ogre::Matrix3)];
+    Ogre::Vector3 pos;            // +0x138
+};
+
+extern "C" void __fastcall fn_00674790(SparkleCtx* self, int unusedEdx)
+{
+    Ogre::Quaternion q(1.0f, 0.0f, 0.0f, 0.0f);
+    q.FromRotationMatrix(self->rot);
+
+    typedef void* (__thiscall *Xform)(void*, const Ogre::Vector3*, Ogre::Quaternion*);
+    void* r = ((Xform)vcall_ptr(self->world, 0x188))(self->world, &self->pos, &q);
+    typedef const float* (__thiscall *GetV)(void*);
+    const float* v = ((GetV)vcall_ptr(r, 0x70))(r);
+
+    char buf[64];
+    _snprintf(buf, 64, "%.1f %.1f %.1f", (double)v[0], (double)v[1], (double)v[2]);
+
+    if (self->parts.find(std::string(buf)) != self->parts.end()) {
+        Ogre::ParticleSystem* ps = psOf(self->parts[std::string(buf)]);
+        if (ps->getNumParticles() == 0) {
+            typedef void (__thiscall *SetEn)(void*, bool);
+            void* em = ps->getEmitter(0);
+            ((SetEn)vcall_ptr(em, 0xa4))(em, false);
+            ps->setParticleQuota(1);
+            self->parts.erase(self->parts.find(std::string(buf)));
+        }
+        return;
+    }
+
+    // collect finished systems
+    std::vector<PartMap::iterator> done;
+    for (PartMap::iterator it = self->parts.begin(); it != self->parts.end(); ) {
+        Ogre::ParticleSystem* ps = psOf(it->second);
+        if (ps->getNumParticles() == 0)
+            fn_006740e0(&done, 0, (int)&it);
+        ++it;
+    }
+    for (size_t i = 0; i < done.size(); ++i) {
+        Ogre::ParticleSystem* ps = psOf(done[i]->second);
+        typedef void (__thiscall *SetEn)(void*, bool);
+        void* em = ps->getEmitter(0);
+        ((SetEn)vcall_ptr(em, 0xa4))(em, false);
+        self->parts.erase(done[i]);
+        ps->setParticleQuota(1);
+    }
+
+    // look for an idle pooled system
+    size_t i = 0;
+    size_t n = self->pool.size();
+    for (; i < n; ++i) {
+        typedef bool (__thiscall *GetEn)(void*);
+        void* em = psOf(self->pool[i])->getEmitter(0);
+        if (((GetEn)vcall_ptr(em, 0xa8))(em)) {
+            void* part = self->pool[i];
+            self->parts[std::string(buf)] = part;
+            typedef void (__thiscall *SetPos)(void*, float, float, float);
+            ((SetPos)vcall_ptr(part, 0x68))(part, v[0], v[1], v[2]);
+            Ogre::ParticleSystem* ps = psOf(part);
+            typedef void (__thiscall *SetEn)(void*, bool);
+            void* em2 = ps->getEmitter(0);
+            ((SetEn)vcall_ptr(em2, 0xa4))(em2, true);
+            ps->_update(0.0f);
+            break;
+        }
+    }
+
+    if (i == self->pool.size()) {
+        // INFERRED: material "sparkle/sparkleMatl" is created if missing, using a
+        // MemoryDataStream built from a static script string; texture set to
+        // textures\sparkle.png; template "sparkle/sparkle1" is registered likewise.
+        // The remainder (node creation "rbxsparkle", naming with
+        // StringConverter::toString and instantiating the system) is cut off.
+        (void)fn_006a0920;
+    }
+}
+```
+============================== 22:01:38 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: partial recovery. The disassembly given stops at 0x67510c, so the
+// tail of the function (new sparkle particle-system creation and attach) is not
+// recovered. Class layout, vtable slot names and the Ogre declarations are guesses.
+// INFERRED: the Ogre headers are not reachable under the names tried before,
+// so minimal local dllimport declarations of the used Ogre classes are provided.
+#include <stdio.h>
+#include <string>
+#include <map>
+#include <vector>
+
+namespace Ogre {
+    struct Matrix3 { float m[3][3]; };
+    struct Vector3 { float x, y, z; };
+
+    class __declspec(dllimport) Quaternion {
+    public:
+        float w, x, y, z;
+        Quaternion(float fW, float fX, float fY, float fZ);
+        void FromRotationMatrix(const Matrix3& rot);
+    };
+
+    class ParticleEmitter;
+
+    class __declspec(dllimport) ParticleSystem {
+    public:
+        unsigned int getNumParticles() const;
+        ParticleEmitter* getEmitter(unsigned short index) const;
+        void setParticleQuota(unsigned int quota);
+        void _update(float timeSinceLastFrame);
+    };
+}
+
+extern "C" int __fastcall fn_006740e0(void* self, int unusedEdx, int a1);
+extern "C" int fn_006a0920(int a1);
+
+static inline void* vcall_ptr(void* obj, int off)
+{
+    return *(void**)(*(char**)obj + off);
+}
+
+// INFERRED: the part held in the map (ParticleSystem is its secondary base at -0x20)
+static Ogre::ParticleSystem* psOf(void* part)
+{
+    typedef void* (__thiscall *Fn)(void*, int);
+    void* p = ((Fn)vcall_ptr(part, 0x13c))(part, 0);
+    return p ? (Ogre::ParticleSystem*)((char*)p - 0x20) : 0;
+}
+
+typedef std::map<std::string, void*> PartMap;
+
+// INFERRED: layout accessed by raw offsets only.
+struct SparkleCtx {
+    char raw[1];
+};
+
+#define CTX_AT(T, off) (*(T*)((char*)self + (off)))
+
+extern "C" void __fastcall fn_00674790(SparkleCtx* self, int unusedEdx)
+{
+    Ogre::Matrix3& rot = CTX_AT(Ogre::Matrix3, 0x114);
+    Ogre::Vector3& pos = CTX_AT(Ogre::Vector3, 0x138);
+    PartMap& parts = CTX_AT(PartMap, 0xf4);
+    std::vector<void*>& pool = CTX_AT(std::vector<void*>, 0xdc);
+    void* world = CTX_AT(void*, 0x30);
+
+    Ogre::Quaternion q(1.0f, 0.0f, 0.0f, 0.0f);
+    q.FromRotationMatrix(rot);
+
+    typedef void* (__thiscall *Xform)(void*, const Ogre::Vector3*, Ogre::Quaternion*);
+    void* r = ((Xform)vcall_ptr(world, 0x188))(world, &pos, &q);
+    typedef const float* (__thiscall *GetV)(void*);
+    const float* v = ((GetV)vcall_ptr(r, 0x70))(r);
+
+    char buf[64];
+    _snprintf(buf, 64, "%.1f %.1f %.1f", (double)v[0], (double)v[1], (double)v[2]);
+
+    if (parts.find(std::string(buf)) != parts.end()) {
+        Ogre::ParticleSystem* ps = psOf(parts[std::string(buf)]);
+        if (ps->getNumParticles() == 0) {
+            typedef void (__thiscall *SetEn)(void*, bool);
+            void* em = ps->getEmitter(0);
+            ((SetEn)vcall_ptr(em, 0xa4))(em, false);
+            ps->setParticleQuota(1);
+            parts.erase(parts.find(std::string(buf)));
+        }
+        return;
+    }
+
+    // collect finished systems
+    std::vector<PartMap::iterator> done;
+    for (PartMap::iterator it = parts.begin(); it != parts.end(); ) {
+        Ogre::ParticleSystem* ps = psOf(it->second);
+        if (ps->getNumParticles() == 0)
+            fn_006740e0(&done, 0, (int)&it);
+        ++it;
+    }
+    for (size_t i = 0; i < done.size(); ++i) {
+        Ogre::ParticleSystem* ps = psOf(done[i]->second);
+        typedef void (__thiscall *SetEn)(void*, bool);
+        void* em = ps->getEmitter(0);
+        ((SetEn)vcall_ptr(em, 0xa4))(em, false);
+        parts.erase(done[i]);
+        ps->setParticleQuota(1);
+    }
+
+    // look for an idle pooled system
+    size_t i = 0;
+    size_t n = pool.size();
+    for (; i < n; ++i) {
+        typedef bool (__thiscall *GetEn)(void*);
+        void* em = psOf(pool[i])->getEmitter(0);
+        if (((GetEn)vcall_ptr(em, 0xa8))(em)) {
+            void* part = pool[i];
+            parts[std::string(buf)] = part;
+            typedef void (__thiscall *SetPos)(void*, float, float, float);
+            ((SetPos)vcall_ptr(part, 0x68))(part, v[0], v[1], v[2]);
+            Ogre::ParticleSystem* ps = psOf(part);
+            typedef void (__thiscall *SetEn)(void*, bool);
+            void* em2 = ps->getEmitter(0);
+            ((SetEn)vcall_ptr(em2, 0xa4))(em2, true);
+            ps->_update(0.0f);
+            break;
+        }
+    }
+
+    if (i == pool.size()) {
+        // INFERRED: material "sparkle/sparkleMatl" is created if missing, using a
+        // MemoryDataStream built from a static script string; texture set to
+        // textures\sparkle.png; template "sparkle/sparkle1" is registered likewise.
+        // The remainder (node creation "rbxsparkle", naming with
+        // StringConverter::toString and instantiating the system) is cut off.
+        (void)fn_006a0920;
+    }
+}
+```
+============================== 22:02:08 api:claude-opus-5-5
+The previous compile error came from the hand-computed padding in `SparkleCtx`, which became zero or negative. Members are now reached through fixed-offset accessors, so the struct size no longer depends on how big `std::vector` or `std::map` are in this build.
+
+This is still only a partial recovery. The disassembly I was given stops at 0x67510c, so the tail of the function is not reproduced. That tail creates the `rbxsparkle` scene node, names a new `sparkle` system with `StringConverter::toString`, and instantiates and attaches it. The class layout, the vtable slot meanings and the local Ogre declarations are guesses, marked `// INFERRED:`.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: partial recovery. The disassembly given stops at 0x67510c, so the
+// tail of the function (new sparkle particle-system creation and attach) is not
+// recovered. Class layout, vtable slot names and the Ogre declarations are guesses.
+// INFERRED: minimal local dllimport declarations of the used Ogre classes.
+#include <stdio.h>
+#include <string>
+#include <map>
+#include <vector>
+
+namespace Ogre {
+    struct Matrix3 { float m[3][3]; };
+    struct Vector3 { float x, y, z; };
+
+    class __declspec(dllimport) Quaternion {
+    public:
+        float w, x, y, z;
+        Quaternion(float fW, float fX, float fY, float fZ);
+        void FromRotationMatrix(const Matrix3& rot);
+    };
+
+    class ParticleEmitter;
+
+    class __declspec(dllimport) ParticleSystem {
+    public:
+        unsigned int getNumParticles() const;
+        ParticleEmitter* getEmitter(unsigned short index) const;
+        void setParticleQuota(unsigned int quota);
+        void _update(float timeSinceLastFrame);
+    };
+}
+
+extern "C" int __fastcall fn_006740e0(void* self, int unusedEdx, int a1);
+extern "C" int fn_006a0920(int a1);
+
+static inline void* vcall_ptr(void* obj, int off)
+{
+    return *(void**)(*(char**)obj + off);
+}
+
+// INFERRED: the part held in the map (ParticleSystem is its secondary base at -0x20)
+static Ogre::ParticleSystem* psOf(void* part)
+{
+    typedef void* (__thiscall *Fn)(void*, int);
+    void* p = ((Fn)vcall_ptr(part, 0x13c))(part, 0);
+    return p ? (Ogre::ParticleSystem*)((char*)p - 0x20) : 0;
+}
+
+typedef std::map<std::string, void*> PartMap;
+
+// INFERRED: layout accessed by fixed offsets
+struct SparkleCtx {
+    char raw[0x144];
+
+    void*& world() { return *(void**)(raw + 0x30); }
+    void*& node() { return *(void**)(raw + 0xd8); }
+    void** poolBegin() { return *(void***)(raw + 0xe8); }
+    void** poolEnd() { return *(void***)(raw + 0xec); }
+    size_t poolSize() { return (size_t)(poolEnd() - poolBegin()); }
+    PartMap& parts() { return *(PartMap*)(raw + 0xf4); }
+    Ogre::Matrix3& rot() { return *(Ogre::Matrix3*)(raw + 0x114); }
+    Ogre::Vector3& pos() { return *(Ogre::Vector3*)(raw + 0x138); }
+};
+
+extern "C" void __fastcall fn_00674790(SparkleCtx* self, int unusedEdx)
+{
+    Ogre::Quaternion q(1.0f, 0.0f, 0.0f, 0.0f);
+    q.FromRotationMatrix(self->rot());
+
+    typedef void* (__thiscall *Xform)(void*, const Ogre::Vector3*, Ogre::Quaternion*);
+    void* w = self->world();
+    void* r = ((Xform)vcall_ptr(w, 0x188))(w, &self->pos(), &q);
+    typedef const float* (__thiscall *GetV)(void*);
+    const float* v = ((GetV)vcall_ptr(r, 0x70))(r);
+    float vx = v[0], vy = v[1], vz = v[2];
+
+    char buf[64];
+    _snprintf(buf, 64, "%.1f %.1f %.1f", (double)vx, (double)vy, (double)vz);
+
+    PartMap& parts = self->parts();
+
+    if (parts.find(std::string(buf)) != parts.end()) {
+        Ogre::ParticleSystem* ps = psOf(parts[std::string(buf)]);
+        if (ps->getNumParticles() == 0) {
+            typedef void (__thiscall *SetEn)(void*, bool);
+            void* em = ps->getEmitter(0);
+            ((SetEn)vcall_ptr(em, 0xa4))(em, false);
+            ps->setParticleQuota(1);
+            parts.erase(parts.find(std::string(buf)));
+        }
+        return;
+    }
+
+    // collect finished systems
+    std::vector<PartMap::iterator> done;
+    for (PartMap::iterator it = parts.begin(); it != parts.end(); ) {
+        Ogre::ParticleSystem* ps = psOf(it->second);
+        if (ps->getNumParticles() == 0)
+            fn_006740e0(&done, 0, (int)&it);
+        ++it;
+    }
+    for (size_t i = 0; i < done.size(); ++i) {
+        Ogre::ParticleSystem* ps = psOf(done[i]->second);
+        typedef void (__thiscall *SetEn)(void*, bool);
+        void* em = ps->getEmitter(0);
+        ((SetEn)vcall_ptr(em, 0xa4))(em, false);
+        parts.erase(done[i]);
+        ps->setParticleQuota(1);
+    }
+
+    // look for an idle pooled system
+    size_t i = 0;
+    for (; i < self->poolSize(); ++i) {
+        typedef bool (__thiscall *GetEn)(void*);
+        void* em = psOf(self->poolBegin()[i])->getEmitter(0);
+        if (!((GetEn)vcall_ptr(em, 0xa8))(em)) {
+            void* part = self->poolBegin()[i];
+            parts[std::string(buf)] = part;
+            typedef void (__thiscall *SetPos)(void*, float, float, float);
+            ((SetPos)vcall_ptr(part, 0x68))(part, vx, vy, vz);
+            Ogre::ParticleSystem* ps = psOf(part);
+            typedef void (__thiscall *SetEn)(void*, bool);
+            void* em2 = ps->getEmitter(0);
+            ((SetEn)vcall_ptr(em2, 0xa4))(em2, true);
+            ps->_update(0.0f);
+            break;
+        }
+    }
+
+    if (i == self->poolSize()) {
+        // INFERRED: material "sparkle/sparkleMatl" is created if missing, using a
+        // MemoryDataStream built from a static script string; texture set to
+        // textures\sparkle.png; template "sparkle/sparkle1" is registered likewise.
+        // The remainder (node creation "rbxsparkle", naming with
+        // StringConverter::toString and instantiating the system) is cut off.
+        (void)fn_006a0920;
+    }
+}
+```
+============================== 22:18:54 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: only the first ~60% of this function was visible (the listing is truncated at
+// 0x6750d4), so everything after the pool search is a best-effort reconstruction.
+// INFERRED: no Ogre header path was given, so minimal local declarations stand in for the
+// Ogre/Roblox types. Layouts are guesses that follow the observed member offsets.
+#include <string>
+#include <map>
+#include <vector>
+#include <cstdio>
+
+namespace Ogre {
+struct Matrix3 { float m[3][3]; };
+struct Vector3 { float x, y, z; };
+struct ParticleEmitter;
+struct Quaternion {
+    float w, x, y, z;
+    __declspec(dllimport) Quaternion(float, float, float, float);
+    __declspec(dllimport) void FromRotationMatrix(const Matrix3&);
+};
+class ParticleSystem {
+public:
+    __declspec(dllimport) unsigned int getNumParticles() const;
+    __declspec(dllimport) ParticleEmitter* getEmitter(unsigned short) const;
+    __declspec(dllimport) void setParticleQuota(unsigned int);
+    __declspec(dllimport) void _update(float);
+};
+}
+
+// Virtual call helper: __thiscall via __fastcall with a dummy edx.
+template <class R, class A0>
+static inline R vcall1(void* obj, int off, A0 a0) {
+    typedef R (__fastcall *F)(void*, int, A0);
+    void** vt = *(void***)obj;
+    return ((F)vt[off / 4])(obj, 0, a0);
+}
+template <class R>
+static inline R vcall0(void* obj, int off) {
+    typedef R (__fastcall *F)(void*, int);
+    void** vt = *(void***)obj;
+    return ((F)vt[off / 4])(obj, 0);
+}
+
+struct PartObj; // map value, has a vtable (slot 0x13c yields the ParticleSystem MovableObject base)
+
+static inline Ogre::ParticleSystem* getPS(PartObj* o) {
+    char* p = vcall1<char*, int>(o, 0x13c, 0);
+    return p ? (Ogre::ParticleSystem*)(p - 0x20) : 0;
+}
+
+struct PartPool {
+    int pad0, pad1;
+    std::vector<PartObj*> v;
+};
+
+struct SparkleOwner;
+
+struct SparkleEffect {
+    char pad0[4];
+    SparkleOwner* owner;                  // +4
+    char pad1[0x30 - 8];
+    void* sceneMgr;                       // +0x30
+    char pad2[0xd8 - 0x34];
+    void* sceneNode;                      // +0xd8
+    PartPool pool;                        // +0xdc
+    std::map<std::string, PartObj*> active; // +0xf4
+    Ogre::Matrix3 rot;                    // +0x114 (approx.)
+    Ogre::Vector3 pos;                    // +0x138 (approx.)
+
+    void update();
+};
+
+extern "C" int __fastcall fn_006740e0(void* self, int unusedEdx, int a1);
+extern "C" int fn_006a0920(int a1);
+
+void SparkleEffect::update()
+{
+    Ogre::Quaternion q(1.0f, 0.0f, 0.0f, 0.0f);
+    q.FromRotationMatrix(rot);
+
+    // vtable slot 0x188 of sceneMgr, then slot 0x70 of the result returns a float[3]
+    typedef void* (__stdcall *F188)(void*, void*);
+    char tmp[16];
+    void* thisp = sceneMgr;
+    F188 f188 = (F188)(*(void***)thisp)[0x188 / 4];
+    void* r;
+    __asm {} // (placeholder removed by compiler; no inline asm semantics used)
+    (void)f188; (void)tmp; (void)r;
+
+    float* v = vcall0<float*>(vcall0<void*>(sceneMgr, 0x188), 0x70);
+    char buf[64];
+    _snprintf(buf, 0x40, "%.1f %.1f %.1f", (double)v[0], (double)v[1], (double)v[2]);
+
+    std::string key(buf);
+    bool found = active.find(key) != active.end();
+    if (found) {
+        Ogre::ParticleSystem* ps = getPS(active[std::string(buf)]);
+        if (ps->getNumParticles() == 0) {
+            Ogre::ParticleEmitter* e = ps->getEmitter(0);
+            vcall1<void, bool>(e, 0xa4, false);
+            ps->setParticleQuota(1);
+            active.erase(active.find(std::string(buf)));
+            return;
+        }
+        // INFERRED: remainder of the "found" path lies beyond the visible code
+        return;
+    }
+
+    // Collect finished systems.
+    std::vector<std::map<std::string, PartObj*>::iterator> done;
+    for (std::map<std::string, PartObj*>::iterator it = active.begin(); it != active.end(); ++it) {
+        Ogre::ParticleSystem* ps = getPS(it->second);
+        if (ps->getNumParticles() == 0)
+            done.push_back(it);
+    }
+    for (unsigned i = 0; i < done.size(); ++i) {
+        Ogre::ParticleSystem* ps = getPS(done[i]->second);
+        vcall1<void, bool>(ps->getEmitter(0), 0xa4, false);
+        active.erase(done[i]);
+        ps->setParticleQuota(1);
+    }
+
+    // Look for an idle pooled system.
+    std::vector<PartObj*>& pv = pool.v;
+    unsigned idx = 0;
+    for (; idx < pv.size(); ++idx) {
+        Ogre::ParticleSystem* ps = getPS(pv[idx]);
+        if (!vcall0<bool>(ps->getEmitter(0), 0xa8))
+            break;
+    }
+
+    if (idx != pv.size()) {
+        PartObj* o = pv[idx];
+        active[std::string(buf)] = o;
+        vcall1<void, Ogre::Vector3*>(o, 0x68, &pos); // INFERRED: setPosition
+        Ogre::ParticleSystem* ps = getPS(o);
+        vcall1<void, bool>(ps->getEmitter(0), 0xa4, true);
+        ps->_update(0.0f); // INFERRED: constant at 0x81839c
+        return;
+    }
+
+    // INFERRED: no idle system; the original creates the "sparkle/sparkleMatl" material
+    // and "sparkle/sparkle1" template if missing, then builds a new particle system named
+    // "rbxsparkle..." / "sparkle<N>" and attaches it to sceneNode. That code is
+    // truncated in the listing and is not reproduced.
+    (void)fn_006740e0; (void)fn_006a0920;
+}
+```
+============================== 22:19:31 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the listing is truncated at 0x6750d4, so everything after the
+// "sparkle<N>" name construction is a best-effort reconstruction. This will
+// not be byte-exact.
+// INFERRED: no Ogre header path was given, so minimal local declarations stand in
+// for the Ogre/Roblox types. Layouts follow the observed member offsets.
+#include <string>
+#include <map>
+#include <vector>
+#include <cstdio>
+
+namespace Ogre {
+struct Matrix3 { float m[3][3]; };
+struct Vector3 { float x, y, z; };
+struct ParticleEmitter;
+struct Quaternion {
+    float w, x, y, z;
+    __declspec(dllimport) Quaternion(float, float, float, float);
+    __declspec(dllimport) void FromRotationMatrix(const Matrix3&);
+    __declspec(dllimport) static const Quaternion IDENTITY;
+};
+struct Vector3Consts { __declspec(dllimport) static const Vector3 ZERO; };
+class ParticleSystem {
+public:
+    __declspec(dllimport) unsigned int getNumParticles() const;
+    __declspec(dllimport) ParticleEmitter* getEmitter(unsigned short) const;
+    __declspec(dllimport) void setParticleQuota(unsigned int);
+    __declspec(dllimport) void _update(float);
+};
+}
+
+// __thiscall virtual call helpers (ecx = object, edx dummy).
+template <class R, class A0>
+static inline R vcall1(void* obj, int off, A0 a0) {
+    typedef R (__fastcall *F)(void*, int, A0);
+    void** vt = *(void***)obj;
+    return ((F)vt[off / 4])(obj, 0, a0);
+}
+template <class R>
+static inline R vcall0(void* obj, int off) {
+    typedef R (__fastcall *F)(void*, int);
+    void** vt = *(void***)obj;
+    return ((F)vt[off / 4])(obj, 0);
+}
+
+struct PartObj; // map value; vtable slot 0x13c yields the ParticleSystem MovableObject base
+
+static inline Ogre::ParticleSystem* getPS(PartObj* o) {
+    char* p = vcall1<char*, int>(o, 0x13c, 0);
+    return p ? (Ogre::ParticleSystem*)(p - 0x20) : 0;
+}
+
+struct Inner { int pad; void* scene; };
+struct Outer { int pad; Inner* inner; };
+
+typedef std::map<std::string, PartObj*> ActiveMap;
+
+class SparkleEffect {
+public:
+    int pad0;
+    Outer* owner;                         // +4
+    char pad1[0x30 - 8];
+    void* sceneMgr;                       // +0x30
+    char pad2[0xd8 - 0x34];
+    void* sceneNode;                      // +0xd8
+    std::vector<PartObj*> pool;           // +0xdc
+    ActiveMap active;                     // +0xf4
+    Ogre::Matrix3 rot;                    // +0x114
+    Ogre::Vector3 pos;                    // +0x138
+
+    void update();
+};
+
+extern "C" int __fastcall fn_006740e0(void* self, int unusedEdx, int a1);
+extern "C" int fn_006a0920(int a1);
+
+void SparkleEffect::update()
+{
+    Ogre::Quaternion q(1.0f, 0.0f, 0.0f, 0.0f);
+    q.FromRotationMatrix(rot);
+
+    // INFERRED: sceneMgr slot 0x188 takes (&pos, &q) and returns an object whose slot 0x70 gives float[3]
+    typedef void* (__stdcall *F188)(const void*, const void*);
+    F188 f188 = (F188)(*(void***)sceneMgr)[0x188 / 4];
+    void* r = ((void*(__fastcall*)(void*, int, const void*, const void*))f188)(sceneMgr, 0, &pos, &q);
+    float* v = vcall0<float*>(r, 0x70);
+
+    char buf[64];
+    _snprintf(buf, 0x40, "%.1f %.1f %.1f", (double)v[0], (double)v[1], (double)v[2]);
+
+    if (active.find(std::string(buf)) != active.end()) {
+        Ogre::ParticleSystem* ps = getPS(active[std::string(buf)]);
+        if (ps->getNumParticles() == 0) {
+            Ogre::ParticleEmitter* e = ps->getEmitter(0);
+            vcall1<void, bool>(e, 0xa4, false);
+            ps->setParticleQuota(1);
+            active.erase(active.find(std::string(buf)));
+        }
+        return;
+    }
+
+    // Collect finished systems.
+    std::vector<ActiveMap::iterator> done;
+    for (ActiveMap::iterator it = active.begin(); it != active.end(); ++it) {
+        Ogre::ParticleSystem* ps = getPS(it->second);
+        if (ps->getNumParticles() == 0)
+            done.push_back(it);
+    }
+    for (unsigned i = 0; i < done.size(); ++i) {
+        Ogre::ParticleSystem* ps = getPS(done[i]->second);
+        vcall1<void, bool>(ps->getEmitter(0), 0xa4, false);
+        active.erase(done[i]);
+        ps->setParticleQuota(1);
+    }
+
+    // Look for an idle pooled system.
+    unsigned idx = 0;
+    for (; idx < pool.size(); ++idx) {
+        Ogre::ParticleSystem* ps = getPS(pool[idx]);
+        if (vcall0<bool>(ps->getEmitter(0), 0xa8))
+            break;
+    }
+
+    if (idx != pool.size()) {
+        PartObj* o = pool[idx];
+        active[std::string(buf)] = o;
+        // INFERRED: setPosition(x,y,z) via slot 0x68 with three float args
+        typedef void (__fastcall *FPos)(void*, int, float, float, float);
+        ((FPos)(*(void***)o)[0x68 / 4])(o, 0, pos.x, pos.y, pos.z);
+        Ogre::ParticleSystem* ps = getPS(o);
+        vcall1<void, bool>(ps->getEmitter(0), 0xa4, true);
+        ps->_update(0.0f); // INFERRED: constant at 0x81839c
+        return;
+    }
+
+    // INFERRED: no idle system; the original creates the "sparkle/sparkleMatl" material
+    // and "sparkle/sparkle1" template if missing (MemoryDataStream + script parse), then
+    // builds "rbxsparkle..." / "sparkle<N>" names and attaches a new system to sceneNode.
+    // That code is truncated in the listing and is not reproduced here.
+    (void)fn_006740e0; (void)fn_006a0920;
+}
+```
+============================== 22:20:39 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the listing is truncated at 0x6750d4, so everything after the
+// "<name>sparkle<N>" construction is a best-effort reconstruction. This will
+// not be byte-exact.
+// INFERRED: no Ogre header path was given, so minimal local declarations stand in
+// for the Ogre/Roblox types. Layouts follow the observed member offsets.
+#include <string>
+#include <map>
+#include <vector>
+#include <cstdio>
+
+namespace Ogre {
+struct Matrix3 { float m[3][3]; };
+struct Vector3 { float x, y, z; __declspec(dllimport) static const Vector3 ZERO; };
+struct ParticleEmitter;
+struct Quaternion {
+    float w, x, y, z;
+    __declspec(dllimport) Quaternion(float, float, float, float);
+    __declspec(dllimport) void FromRotationMatrix(const Matrix3&);
+    __declspec(dllimport) static const Quaternion IDENTITY;
+};
+class TextureUnitState {
+public:
+    __declspec(dllimport) void setTextureName(const std::string&, int texType);
+};
+class Pass {
+public:
+    __declspec(dllimport) TextureUnitState* getTextureUnitState(unsigned short);
+};
+class Technique {
+public:
+    __declspec(dllimport) Pass* getPass(unsigned short);
+};
+class Material {
+public:
+    __declspec(dllimport) Technique* getTechnique(unsigned short);
+};
+class ParticleSystem {
+public:
+    __declspec(dllimport) unsigned int getNumParticles() const;
+    __declspec(dllimport) ParticleEmitter* getEmitter(unsigned short) const;
+    __declspec(dllimport) void setParticleQuota(unsigned int);
+    __declspec(dllimport) void _update(float);
+};
+class ParticleSystemManager {
+public:
+    __declspec(dllimport) static ParticleSystemManager& getSingleton();
+    __declspec(dllimport) ParticleSystem* getTemplate(const std::string&);
+};
+class MaterialManager {
+public:
+    __declspec(dllimport) static MaterialManager& getSingleton();
+};
+struct MemoryDataStream {
+    __declspec(dllimport) MemoryDataStream(void*, unsigned int, bool);
+};
+struct ResourcePtr { void* vt; void* rep; int* cnt; };
+struct MaterialPtr {
+    void* vt; Material* pRep; int* cnt;
+    __declspec(dllimport) MaterialPtr(const ResourcePtr&);
+    __declspec(dllimport) ~MaterialPtr();
+};
+struct StringConverter {
+    __declspec(dllimport) static std::string toString(int val, unsigned short width,
+                                                      char fill, int flags);
+};
+}
+
+// __thiscall virtual call helpers (ecx = object, edx dummy).
+template <class R>
+static inline R vcall0(void* obj, int off) {
+    typedef R (__fastcall *F)(void*, int);
+    void** vt = *(void***)obj;
+    return ((F)vt[off / 4])(obj, 0);
+}
+template <class R, class A0>
+static inline R vcall1(void* obj, int off, A0 a0) {
+    typedef R (__fastcall *F)(void*, int, A0);
+    void** vt = *(void***)obj;
+    return ((F)vt[off / 4])(obj, 0, a0);
+}
+template <class R, class A0, class A1>
+static inline R vcall2(void* obj, int off, A0 a0, A1 a1) {
+    typedef R (__fastcall *F)(void*, int, A0, A1);
+    void** vt = *(void***)obj;
+    return ((F)vt[off / 4])(obj, 0, a0, a1);
+}
+
+struct PartObj; // map value; vtable slot 0x13c yields the ParticleSystem MovableObject base
+
+static inline Ogre::ParticleSystem* getPS(PartObj* o) {
+    char* p = vcall1<char*, int>(o, 0x13c, 0);
+    return p ? (Ogre::ParticleSystem*)(p - 0x20) : 0;
+}
+
+struct SceneMgr { int vt; std::string name; };
+struct Owner { int pad; SceneMgr*
+============================== 22:21:34 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <vector>
+#include <map>
+#include <stdio.h>
+
+// Minimal Ogre 1.4.5 declarations (only the imported members used here).
+namespace Ogre
+{
+    typedef std::string String;
+    class Matrix3;
+    class ParticleEmitter;
+
+    class Vector3
+    {
+    public:
+        float x, y, z;
+        __declspec(dllimport) static const Vector3 ZERO;
+    };
+
+    class Quaternion
+    {
+    public:
+        float w, x, y, z;
+        __declspec(dllimport) Quaternion(float fW, float fX, float fY, float fZ);
+        __declspec(dllimport) void FromRotationMatrix(const Matrix3& kRot);
+        __declspec(dllimport) static const Quaternion IDENTITY;
+    };
+
+    class ParticleSystem
+    {
+    public:
+        __declspec(dllimport) unsigned int getNumParticles(void) const;
+        __declspec(dllimport) ParticleEmitter* getEmitter(unsigned short index) const;
+        __declspec(dllimport) void setParticleQuota(unsigned int quota);
+        __declspec(dllimport) void _update(float timeElapsed);
+    };
+
+    class ParticleSystemManager
+    {
+    public:
+        __declspec(dllimport) static ParticleSystemManager& getSingleton(void);
+        __declspec(dllimport) ParticleSystem* getTemplate(const String& name);
+    };
+
+    class MaterialManager
+    {
+    public:
+        __declspec(dllimport) static MaterialManager& getSingleton(void);
+    };
+
+    class MemoryDataStream
+    {
+    public:
+        __declspec(dllimport) MemoryDataStream(void* pMem, unsigned int size, bool freeOnClose);
+    };
+
+    class StringConverter
+    {
+    public:
+        __declspec(dllimport) static String toString(unsigned int val, unsigned short width,
+                                                     char fill, int flags);
+    };
+}
+
+namespace RBX { namespace LDraw2Lua {
+    std::string resolveMapPath(const char* path);
+} }
+
+extern "C" int __fastcall fn_006740e0(void* self, int unusedEdx, int a1);
+extern "C" int fn_006a0920(int a1);
+
+// INFERRED: embedded material / particle script sources (std::string globals)
+extern std::string g_0097db10;
+extern std::string g_0097daf4;
+
+// ---- vtable call helpers (thiscall through fastcall with dummy edx) ----
+typedef void* (__fastcall *VFn0)(void*, int);
+typedef void* (__fastcall *VFn1)(void*, int, int);
+typedef void* (__fastcall *VFn2)(void*, int, void*, void*);
+typedef void* (__fastcall *VFn3)(void*, int, void*, void*, void*);
+typedef void  (__fastcall *VFnF3)(void*, int, float, float, float);
+typedef bool  (__fastcall *VFnB)(void*, int);
+typedef bool  (__fastcall *VFnS)(void*, int, void*);
+
+static inline void* vslot(void* obj, int off)
+{
+    return *(void**)(*(char**)obj + off);
+}
+
+// SceneNode::getAttachedObject(0) cast to ParticleSystem (MovableObject base at +0x20)
+static inline Ogre::ParticleSystem* nodeParticles(void* node)
+{
+    char* mo = (char*)((VFn1)vslot(node, 0x13c))(node, 0, 0);
+    return mo ? (Ogre::ParticleSystem*)(mo - 0x20) : 0;
+}
+
+static inline void emitterEnable(Ogre::ParticleEmitter* e, int on)
+{
+    ((VFn1)vslot(e, 0xa4))(e, 0, on);
+}
+
+typedef std::map<std::string, void*> NodeMap;   // map<string, SceneNode*>
+typedef std::vector<void*> NodePool;            // vector<SceneNode*>
+
+// INFERRED: sparkle context layout (offsets from disassembly)
+#define CTX_SCENE(self)   (*(char**)((char*)(self) + 0x4))
+#define CTX_OBJ30(self)   (*(void**)((char*)(self) + 0x30))
+#define CTX_ROOT(self)    (*(void**)((char*)(self) + 0xd8))
+#define CTX_POOL(self)    (*(NodePool*)((char*)(self) + 0xdc))
+#define CTX_MAP(self)     (*(NodeMap*)((char*)(self) + 0xf4))
+#define CTX_ROT(self)     (*(Ogre::Matrix3*)((char*)(self) + 0x114))
+#define CTX_POS(self)     ((char*)(self) + 0x138)
+
+extern "C" void __fastcall fn_00674790(void* self, int unusedEdx)
+{
+    Ogre::Quaternion q(1.0f, 0.0f, 0.0f, 0.0f);
+    q.FromRotationMatrix(CTX_ROT(self));
+
+    void* o30 = CTX_OBJ30(self);
+    void* xf = ((VFn2)vslot(o30, 0x188))(o30, 0, CTX_POS(self), &q);
+    Ogre::Vector3* p = (Ogre::Vector3*)((VFn0)vslot(xf, 0x70))(xf, 0);
+    Ogre::Vector3 pos;
+    pos.x = p->x; pos.y = p->y; pos.z = p->z;
+
+    char key[64];
+    _snprintf(key, 64, "%.1f %.1f %.1f", (double)pos.x, (double)pos.y, (double)pos.z);
+
+    NodeMap& nodes = CTX_MAP(self);
+    if (nodes.find(std::string(key)) != nodes.end())
+    {
+        Ogre::ParticleSystem* ps = nodeParticles(nodes[std::string(key)]);
+        if (ps->getNumParticles() == 0)
+        {
+            emitterEnable(ps->getEmitter(0), 0);
+            ps->setParticleQuota(1);
+            nodes.erase(nodes.find(std::string(key)));
+        }
+        return;
+    }
+
+    // collect finished sparkles
+    std::vector<NodeMap::iterator> dead;
+    for (NodeMap::iterator it = nodes.begin(); it != nodes.end(); ++it)
+    {
+        if (nodeParticles(it->second)->getNumParticles() == 0)
+            fn_006740e0(&dead, 0, (int)&it);   // dead.push_back(it)
+    }
+    for (unsigned int i = 0; i < dead.size(); ++i)
+    {
+        Ogre::ParticleSystem* ps = nodeParticles(dead[i]->second);
+        emitterEnable(ps->getEmitter(0), 0);
+        nodes.erase(dead[i]);
+        ps->setParticleQuota(1);
+    }
+
+    // look for a free pooled node
+    NodePool& pool = CTX_POOL(self);
+    unsigned int idx = 0;
+    for (; idx < pool.size(); ++idx)
+    {
+        Ogre::ParticleSystem* ps = nodeParticles(pool[idx]);
+        Ogre::ParticleEmitter* em = ps->getEmitter(0);
+        if (!((VFnB)vslot(em, 0xa8))(em, 0))
+        {
+            void* node = pool[idx];
+            nodes[std::string(key)] = node;
+            ((VFnF3)vslot(node, 0x68))(node, 0, pos.x, pos.y, pos.z);
+            Ogre::ParticleSystem* ps2 = nodeParticles(node);
+            emitterEnable(ps2->getEmitter(0), 1);
+            ps2->_update(0.1f);   // INFERRED: constant at 0x81839c
+            break;
+        }
+    }
+    if (idx != pool.size())
+        return;
+
+    // material / template creation on first use
+    {
+        Ogre::MaterialManager& mm = Ogre::MaterialManager::getSingleton();
+        std::string matName("sparkle/sparkleMatl");
+        if (!((VFnS)vslot(&mm, 0x58))(&mm, 0, &matName))
+        {
+            // INFERRED: parse embedded material script, then set sparkle texture
+            Ogre::MemoryDataStream* ds = (Ogre::MemoryDataStream*)fn_006a0920(0x34);
+            if (ds)
+                new (ds) Ogre::MemoryDataStream((void*)g_0097db10.c_str(),
+                                                (unsigned int)g_0097db10.size() + 1, false);
+            std::string tex = RBX::LDraw2Lua::resolveMapPath("textures\\sparkle.png");
+            (void)tex;
+        }
+        std::string tmplName("sparkle/sparkle1");
+        if (Ogre::ParticleSystemManager::getSingleton().getTemplate(tmplName) == 0)
+        {
+            Ogre::MemoryDataStream* ds = (Ogre::MemoryDataStream*)fn_006a0920(0x34);
+            if (ds)
+                new (ds) Ogre::MemoryDataStream((void*)g_0097daf4.c_str(),
+                                                (unsigned int)g_0097daf4.size() + 1, false);
+        }
+    }
+
+    char* sceneMgr = *(char**)(CTX_SCENE(self) + 4);
+    if (CTX_ROOT(self) == 0)
+    {
+        void* root = ((VFn0)vslot(sceneMgr, 0xb4))(sceneMgr, 0);
+        std::string n = *(std::string*)(sceneMgr + 4) + "rbxsparkle";
+        CTX_ROOT(self) = ((VFn3)vslot(root, 0x184))(root, 0, &n,
+                              (void*)&Ogre::Vector3::ZERO, (void*)&Ogre::Quaternion::IDENTITY);
+    }
+
+    // INFERRED: remainder (truncated disassembly) creates a new pooled sparkle node
+    std::string tmpl("sparkle/sparkle1");
+    std::string name = *(std::string*)(sceneMgr + 4) + "sparkle"
+                       + Ogre::StringConverter::toString(idx, 0, ' ', 0);
+    (void)tmpl;
+    (void)name;
+}
+```

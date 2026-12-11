@@ -1,0 +1,520 @@
+
+============================== 21:10:39 api:claude-sonnet-5-5
+
+============================== 21:10:44 api:claude-sonnet-5-5
+
+============================== 21:10:46 api:claude-sonnet-5-5
+
+============================== 21:10:47 api:claude-sonnet-5-5
+
+============================== 21:10:48 api:claude-opus-5-5
+
+============================== 21:14:55 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+#include <math.h>
+
+// INFERRED: local Vector3 matching G3D 6.09 layout (x, y, z floats)
+struct Vector3 {
+    float x, y, z;
+    Vector3() : x(0.0f), y(0.0f), z(0.0f) {}
+    Vector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    float squaredMagnitude() const { return x * x + y * y + z * z; }
+    float magnitude() const { return sqrtf(squaredMagnitude()); }
+    void unitize() {
+        float mag = magnitude();
+        // INFERRED: fuzzy epsilon from the constant at 0x826e70
+        if (mag > 1e-5f) {
+            float inv = 1.0f / mag;
+            x *= inv;
+            y *= inv;
+            z *= inv;
+        }
+    }
+};
+
+// INFERRED: uniformRandom(-1, 1) inlined as rand() * (2/RAND_MAX) - 1
+static inline float uniformRandomPM1() {
+    return (float)rand() * (2.0f / (float)RAND_MAX) - 1.0f;
+}
+
+extern "C" Vector3 fn_00518650() {
+    Vector3 result;
+    do {
+        float x = uniformRandomPM1();
+        float y = uniformRandomPM1();
+        float z = uniformRandomPM1();
+        result = Vector3(x, y, z);
+    } while (result.squaredMagnitude() >= 1.0f);
+    result.unitize();
+    return result;
+}
+```
+============================== 21:15:22 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+#include <math.h>
+
+// INFERRED: local Vector3 matching G3D 6.09 layout (x, y, z floats)
+struct Vector3 {
+    float x, y, z;
+    Vector3() : x(0.0f), y(0.0f), z(0.0f) {}
+    Vector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    float squaredMagnitude() const { return x * x + y * y + z * z; }
+    float magnitude() const { return sqrtf(squaredMagnitude()); }
+    void unitize() {
+        float mag = magnitude();
+        // INFERRED: fuzzy epsilon from the constant at 0x826e70
+        if (mag > 1e-5f) {
+            float inv = 1.0f / mag;
+            x *= inv;
+            y *= inv;
+            z *= inv;
+        }
+    }
+};
+
+// INFERRED: G3D 6.09 uniformRandom
+static inline float uniformRandom(float low, float hi) {
+    return (hi - low) * rand() / (float)RAND_MAX + low;
+}
+
+// Vector3::random()
+extern "C" Vector3 fn_00518650() {
+    Vector3 result;
+    do {
+        result = Vector3(uniformRandom(-1.0f, 1.0f),
+                         uniformRandom(-1.0f, 1.0f),
+                         uniformRandom(-1.0f, 1.0f));
+    } while (result.squaredMagnitude() >= 1.0f);
+    result.unitize();
+    return result;
+}
+```
+============================== 21:15:54 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+#include <math.h>
+
+// INFERRED: local Vector3 matching G3D 6.09 layout (x, y, z floats)
+struct Vector3 {
+    float x, y, z;
+    Vector3() : x(0.0f), y(0.0f), z(0.0f) {}
+
+    __forceinline float squaredMagnitude() const {
+        return x * x + y * y + z * z;
+    }
+
+    __forceinline void unitize() {
+        float mag = sqrtf(squaredMagnitude());
+        // INFERRED: fuzzy epsilon from the constant at 0x826e70
+        if (mag > 1e-5f) {
+            float inv = 1.0f / mag;
+            x *= inv;
+            y *= inv;
+            z *= inv;
+        }
+    }
+};
+
+// INFERRED: G3D 6.09 uniformRandom(-1, 1), with (hi-low)/RAND_MAX folded into one float constant
+static __forceinline float uniformRandomPM1() {
+    return (float)rand() * (2.0f / 32767.0f) - 1.0f;
+}
+
+// Vector3::random()
+extern "C" Vector3 fn_00518650() {
+    Vector3 result;
+    do {
+        // arguments of Vector3(x,y,z) are evaluated right to left (z first)
+        float z = uniformRandomPM1();
+        float y = uniformRandomPM1();
+        float x = uniformRandomPM1();
+        result.x = x;
+        result.y = y;
+        result.z = z;
+    } while (result.squaredMagnitude() >= 1.0f);
+    result.unitize();
+    return result;
+}
+```
+============================== 21:16:25 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+#include <math.h>
+
+// INFERRED: the original was built with /fp:fast; request the fast model from here on
+#pragma float_control(precise, off)
+
+// INFERRED: local Vector3 matching the G3D 6.09 layout (x, y, z floats)
+struct Vector3 {
+    float x, y, z;
+    Vector3() : x(0.0f), y(0.0f), z(0.0f) {}
+    Vector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+
+    __forceinline float squaredMagnitude() const {
+        return x * x + y * y + z * z;
+    }
+
+    __forceinline float magnitude() const {
+        return sqrtf(x * x + y * y + z * z);
+    }
+
+    // INFERRED: the tolerance is the constant at 0x826e70 (G3D fuzzy epsilon)
+    __forceinline float unitize(float tolerance = 1e-5f) {
+        float mag = magnitude();
+        if (mag > tolerance) {
+            float inv = 1.0f / mag;
+            x *= inv;
+            y *= inv;
+            z *= inv;
+        }
+        return mag;
+    }
+};
+
+// INFERRED: uniformRandom(-1, 1) with (hi-low)/RAND_MAX folded into one float constant
+static __forceinline float uniformRandom() {
+    return (float)rand() * 6.1037019e-5f - 1.0f;
+}
+
+// Vector3::random()
+extern "C" Vector3 fn_00518650() {
+    Vector3 result;
+    do {
+        result = Vector3(uniformRandom(), uniformRandom(), uniformRandom());
+    } while (result.squaredMagnitude() >= 1.0f);
+    result.unitize();
+    return result;
+}
+```
+============================== 21:16:48 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+#include <math.h>
+
+// INFERRED: original vendor TU built with /fp:fast; emulate locally
+#pragma float_control(precise, off)
+
+// INFERRED: local Vector3 matching G3D 6.09 layout (x, y, z floats)
+struct Vector3 {
+    float x, y, z;
+    Vector3() : x(0.0f), y(0.0f), z(0.0f) {}
+
+    __forceinline float squaredLength() const {
+        return x * x + y * y + z * z;
+    }
+
+    __forceinline float length() const {
+        return sqrtf(x * x + y * y + z * z);
+    }
+
+    __forceinline void unitize() {
+        float len = length();
+        // INFERRED: fuzzy epsilon from the constant at 0x826e70
+        if (len > 1e-5f) {
+            float inv = 1.0f / len;
+            x *= inv;
+            y *= inv;
+            z *= inv;
+        }
+    }
+};
+
+// INFERRED: G3D 6.09 uniformRandom(-1, 1), with (hi-low)/RAND_MAX folded into one float constant
+static __forceinline float uniformRandomPM1() {
+    return (float)rand() * (2.0f / 32767.0f) - 1.0f;
+}
+
+// Vector3::random()
+extern "C" Vector3 fn_00518650() {
+    Vector3 result;
+    do {
+        // arguments of Vector3(x,y,z) are evaluated right to left (z first)
+        float z = uniformRandomPM1();
+        float y = uniformRandomPM1();
+        float x = uniformRandomPM1();
+        result.x = x;
+        result.y = y;
+        result.z = z;
+    } while (result.squaredLength() >= 1.0f);
+    result.unitize();
+    return result;
+}
+```
+============================== 21:48:04 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+#include <math.h>
+
+// INFERRED: local stand-in for G3D::Vector3 (12 bytes, returned via hidden pointer).
+struct FnVec3 {
+    float x, y, z;
+    FnVec3() : x(0.0f), y(0.0f), z(0.0f) {}
+    FnVec3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+};
+
+// INFERRED: uniformRandom(-1, 1) built from rand() with scale 2/RAND_MAX.
+static inline float fnUniform() {
+    return (float)rand() * (2.0f / 32767.0f) - 1.0f;
+}
+
+// G3D Vector3::random(): rejection-sample inside the unit sphere, then unitize.
+extern "C" FnVec3* fn_00518650(FnVec3* out)
+{
+    FnVec3 result;
+    do {
+        // arguments are evaluated right to left
+        float z = fnUniform();
+        float y = fnUniform();
+        float x = fnUniform();
+        result = FnVec3(x, y, z);
+    } while (result.x * result.x + result.y * result.y + result.z * result.z >= 1.0f);
+
+    // unitize()
+    float mag = sqrtf(result.x * result.x + result.y * result.y + result.z * result.z);
+    // INFERRED: epsilon constant value
+    if (mag > 1e-5f) {
+        float inv = 1.0f / mag;
+        result.x *= inv;
+        result.y *= inv;
+        result.z *= inv;
+    }
+    *out = result;
+    return out;
+}
+```
+============================== 21:48:42 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+#include <math.h>
+
+// The original object was built with /fp:fast; reproduce that at function scope.
+#pragma float_control(precise, off, push)
+
+// INFERRED: local stand-in for G3D::Vector3 (12 bytes, returned via hidden pointer).
+struct FnVec3 {
+    float x, y, z;
+};
+
+// INFERRED: uniformRandom(-1, 1) folded to rand() * (2/RAND_MAX) - 1 as float constants.
+static const float kScale = 2.0f / 32767.0f;
+static const float kOne = 1.0f;
+
+// G3D Vector3::random(): rejection-sample inside the unit sphere, then unitize.
+extern "C" FnVec3* fn_00518650(FnVec3* out)
+{
+    out->x = 0.0f;
+    out->y = 0.0f;
+    out->z = 0.0f;
+    do {
+        // arguments are evaluated right to left
+        float z = (float)rand() * kScale - kOne;
+        float y = (float)rand() * kScale - kOne;
+        float x = (float)rand() * kScale - kOne;
+        out->x = x;
+        out->y = y;
+        out->z = z;
+    } while (out->x * out->x + out->y * out->y + out->z * out->z >= 1.0f);
+
+    // unitize()
+    float mag = sqrtf(out->x * out->x + out->y * out->y + out->z * out->z);
+    // INFERRED: epsilon constant value
+    if (mag > 1e-5f) {
+        float inv = 1.0f / mag;
+        out->x *= inv;
+        out->y *= inv;
+        out->z *= inv;
+    }
+    return out;
+}
+
+#pragma float_control(pop)
+```
+============================== 21:49:19 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+#include <math.h>
+
+// The original object was built with /fp:fast; reproduce that at function scope.
+#pragma float_control(precise, off, push)
+
+// INFERRED: local stand-in for G3D::Vector3 (12 bytes, returned via hidden pointer).
+struct FnVec3 {
+    float x, y, z;
+
+    FnVec3() : x(0.0f), y(0.0f), z(0.0f) {}
+    FnVec3(float _x, float _y, float _z) : x(_x), y(_y), z(_z) {}
+
+    float squaredMagnitude() const {
+        return x * x + y * y + z * z;
+    }
+
+    float magnitude() const {
+        return (float)sqrt((double)squaredMagnitude());
+    }
+
+    float unitize(float fTolerance = 1e-06f) {
+        float fMagnitude = magnitude();
+        if (fMagnitude > fTolerance) {
+            float fInvMagnitude = 1.0f / fMagnitude;
+            x *= fInvMagnitude;
+            y *= fInvMagnitude;
+            z *= fInvMagnitude;
+        }
+        return fMagnitude;
+    }
+};
+
+// G3D uniformRandom
+static inline float fnUniformRandom(float low, float high)
+{
+    return (rand() * (high - low) / (float)RAND_MAX) + low;
+}
+
+// G3D Vector3::random(): rejection-sample inside the unit sphere, then unitize.
+extern "C" FnVec3 fn_00518650_impl()
+{
+    FnVec3 result;
+    do {
+        result = FnVec3(fnUniformRandom(-1.0f, 1.0f),
+                        fnUniformRandom(-1.0f, 1.0f),
+                        fnUniformRandom(-1.0f, 1.0f));
+    } while (result.squaredMagnitude() >= 1.0f);
+
+    result.unitize();
+    return result;
+}
+
+#pragma float_control(pop)
+
+// INFERRED: exported symbol name per the convention; same hidden-pointer ABI.
+extern "C" FnVec3 fn_00518650()
+{
+    FnVec3 result;
+    do {
+        result = FnVec3(fnUniformRandom(-1.0f, 1.0f),
+                        fnUniformRandom(-1.0f, 1.0f),
+                        fnUniformRandom(-1.0f, 1.0f));
+    } while (result.squaredMagnitude() >= 1.0f);
+
+    result.unitize();
+    return result;
+}
+```
+============================== 21:49:33 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+#include <math.h>
+
+// The original object was built with /fp:fast; reproduce that at function scope.
+#pragma float_control(precise, off, push)
+
+// INFERRED: local stand-in for G3D::Vector3 (12 bytes, returned via hidden pointer).
+struct FnVec3 {
+    float x, y, z;
+
+    FnVec3() : x(0.0f), y(0.0f), z(0.0f) {}
+    FnVec3(float _x, float _y, float _z) : x(_x), y(_y), z(_z) {}
+
+    float squaredMagnitude() const {
+        return x * x + y * y + z * z;
+    }
+
+    float magnitude() const {
+        return (float)sqrt((double)squaredMagnitude());
+    }
+
+    float unitize(float fTolerance = 1e-06f) {
+        float fMagnitude = magnitude();
+        if (fMagnitude > fTolerance) {
+            float fInvMagnitude = 1.0f / fMagnitude;
+            x *= fInvMagnitude;
+            y *= fInvMagnitude;
+            z *= fInvMagnitude;
+        }
+        return fMagnitude;
+    }
+};
+
+// G3D uniformRandom
+static inline float fnUniformRandom(float low, float high)
+{
+    return (rand() * (high - low) / (float)RAND_MAX) + low;
+}
+
+// G3D Vector3::random(): rejection-sample inside the unit sphere, then unitize.
+// INFERRED: exported symbol name per the convention; hidden-pointer return ABI.
+extern "C" FnVec3 fn_00518650()
+{
+    FnVec3 result;
+    do {
+        result = FnVec3(fnUniformRandom(-1.0f, 1.0f),
+                        fnUniformRandom(-1.0f, 1.0f),
+                        fnUniformRandom(-1.0f, 1.0f));
+    } while (result.squaredMagnitude() >= 1.0f);
+
+    result.unitize();
+    return result;
+}
+
+#pragma float_control(pop)
+```
+============================== 21:50:13 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+#include <math.h>
+
+// The original object was built with /fp:fast; reproduce that at function scope.
+#pragma float_control(precise, off, push)
+
+// INFERRED: local stand-in for G3D::Vector3 (12 bytes, returned via hidden pointer).
+struct FnVec3 {
+    float x, y, z;
+};
+
+// G3D uniformRandom(-1, 1)
+static inline float fnUniformRandom(float low, float high)
+{
+    return (rand() * (high - low) / (float)RAND_MAX) + low;
+}
+
+// G3D Vector3::random(): rejection-sample inside the unit sphere, then unitize.
+// INFERRED: exported symbol name per the convention; hidden-pointer return written as an explicit pointer.
+extern "C" FnVec3* fn_00518650(FnVec3* result)
+{
+    result->x = 0.0f;
+    result->y = 0.0f;
+    result->z = 0.0f;
+    do {
+        // Arguments are evaluated right to left: the first rand() call feeds z.
+        float z = fnUniformRandom(-1.0f, 1.0f);
+        float y = fnUniformRandom(-1.0f, 1.0f);
+        float x = fnUniformRandom(-1.0f, 1.0f);
+        result->x = x;
+        result->y = y;
+        result->z = z;
+    } while (result->x * result->x + result->y * result->y + result->z * result->z >= 1.0f);
+
+    float fMagnitude = (float)sqrt((double)(result->x * result->x + result->y * result->y + result->z * result->z));
+    if (fMagnitude > 1e-06f) {
+        float fInv = 1.0f / fMagnitude;
+        result->x *= fInv;
+        result->y *= fInv;
+        result->z *= fInv;
+    }
+    return result;
+}
+
+#pragma float_control(pop)
+```

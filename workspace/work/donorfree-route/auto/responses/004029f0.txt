@@ -1,0 +1,88 @@
+
+============================== 17:10:18 sonnet
+I couldn't check the header path or the `callDoDeclare` declaration, because the decomp tools were denied. The include path and the `callDoDeclare` declaration below are guesses, and I haven't compiled this.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "util/Name.h" // INFERRED: header path for RBX::Name, not verified
+
+extern "C" void fn_00401a00(); // tail-call target at 0x401a00, no args
+
+namespace RBX {
+extern char* sRunService;
+
+// INFERRED: the body is a single tail jump to 0x401a00 (probably Name::doDeclare with the sRunService name)
+template<> void Name::callDoDeclare<&sRunService>()
+{
+    fn_00401a00();
+}
+}
+```
+
+============================== 17:42:36 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "util/Name.h"
+
+// INFERRED: unknown callee at 0x00401a00, called with no arguments (tail jmp)
+extern "C" void fn_00401a00();
+
+namespace RBX {
+
+extern char* sRunService;
+
+// INFERRED: the header path above and the member template declaration in Name are guesses
+template<>
+void Name::callDoDeclare<&sRunService>()
+{
+    fn_00401a00();
+}
+
+}
+```
+
+============================== 18:07:02 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "util/Name.h"
+
+// INFERRED: the header path and the declarations of Name::callDoDeclare and RBX::sRunService are guesses.
+// INFERRED: the target is a one-instruction tail jump to 0x00401a00, probably the shared declare helper, called with no arguments.
+extern "C" void fn_00401a00();
+
+namespace RBX {
+
+extern char* sRunService;
+
+template<>
+void Name::callDoDeclare<&sRunService>()
+{
+    fn_00401a00();
+}
+
+}
+```
+
+============================== 18:19:15 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "util/Name.h"
+
+// INFERRED: the callee at 0x00401a00 is unnamed, so it is declared with the fn_ convention.
+// The target is a tail jump to it, which is probably the inlined doDeclare body.
+extern "C" void fn_00401a00();
+
+namespace RBX {
+
+// INFERRED: sRunService is declared as `extern char* sRunService`, matching the mangled template argument.
+extern char* sRunService;
+
+// INFERRED: Name::callDoDeclare is assumed to be declared in the header as a private static template member.
+template<>
+void Name::callDoDeclare<&sRunService>()
+{
+    fn_00401a00();
+}
+
+}
+```

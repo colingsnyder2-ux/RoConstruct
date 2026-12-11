@@ -1,0 +1,4 @@
+link              219s  ok
+startup          | no window                          | ok 3.3s                            | DIFF
+file_new         | SKIP                               | alive "Roblox - [Place1]"          | DIFF
+score: 0/9

@@ -1,0 +1,640 @@
+
+============================== 16:44:22 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "ProfiledRakPeer.h"
+#include "BitStream.h"
+#include "StringCompressor.h"
+#include "NetworkIDManager.h"
+#include <malloc.h>
+
+extern "C" int fn_006a0920(int a1);
+
+// INFERRED: header does not show this declaration; assuming it is declared protected in the real header.
+// INFERRED: field names of RPCNode/RPCParameters follow RakNet 3.0.
+bool ProfiledRakPeer::HandleRPCPacket(const char *data, int length, SystemAddress systemAddress)
+{
+    RPCIndex rpcIndex;
+    char uniqueIdentifier[256];
+    unsigned int bitLength;
+    unsigned char *userData;
+    bool nameIsEncoded, networkIDIsEncoded, blockingCommand;
+    NetworkID networkID;
+    RPCNode *node;
+    RPCParameters rpcParms;
+
+    RakNet::BitStream incomingBitStream((unsigned char *)data, length, false);
+    RakNet::BitStream replyToSender;
+    rpcParms.replyToSender = &replyToSender;
+    rpcParms.recipient = this;
+    rpcParms.sender = systemAddress;
+
+    incomingBitStream.IgnoreBits(8);
+    if (data[0] == ID_TIMESTAMP)
+    {
+        incomingBitStream.IgnoreBits(8 * (sizeof(RakNetTime) + sizeof(unsigned char)));
+        rpcParms.remoteTimestamp = *(RakNetTime *)(data + 1);
+    }
+    else
+        rpcParms.remoteTimestamp = 0;
+
+    if (incomingBitStream.Read(nameIsEncoded) == false)
+        return false;
+
+    if (nameIsEncoded)
+    {
+        if (StringCompressor::Instance()->DecodeString(uniqueIdentifier, 256, &incomingBitStream, 0) == false)
+            return false;
+        rpcIndex = rpcMap.GetIndexFromFunctionName(uniqueIdentifier);
+    }
+    else
+    {
+        if (incomingBitStream.ReadCompressed(rpcIndex) == false)
+            return false;
+    }
+
+    if (incomingBitStream.Read(blockingCommand) == false)
+        return false;
+    if (incomingBitStream.ReadCompressed(bitLength) == false)
+        return false;
+    if (incomingBitStream.Read(networkIDIsEncoded) == false)
+        return false;
+    if (networkIDIsEncoded)
+    {
+        if (incomingBitStream.Read(networkID) == false)
+            return false;
+    }
+
+    if (rpcIndex == UNASSIGNED_RPC_INDEX)
+        return false;
+
+    node = rpcMap.GetNodeFromIndex(rpcIndex);
+    if (node == 0)
+        return false;
+
+    if (node->isPointerToMember == true && networkIDIsEncoded == false)
+        return false;
+    if (node->isPointerToMember == false && networkIDIsEncoded == true)
+        return false;
+
+    if (nameIsEncoded)
+    {
+        // Send the index mapping back to the sender
+        if (GetRemoteSystemFromSystemAddress(systemAddress, false, true))
+        {
+            RakNet::BitStream outgoingBitStream;
+            unsigned char c = ID_RPC_MAPPING;
+            outgoingBitStream.WriteBits(&c, 8, true);
+            StringCompressor::Instance()->EncodeString(node->uniqueIdentifier, 256, &outgoingBitStream, 0);
+            c = rpcIndex;
+            outgoingBitStream.WriteCompressed(&c, 8, true);
+            SendBuffered((const char *)outgoingBitStream.GetData(), outgoingBitStream.GetNumberOfBitsUsed(),
+                         HIGH_PRIORITY, UNRELIABLE, 0, systemAddress, false, RemoteSystemStruct::NO_ACTION);
+        }
+    }
+
+    rpcParms.functionName = node->uniqueIdentifier;
+
+    if (bitLength == 0)
+    {
+        rpcParms.input = 0;
+        rpcParms.numberOfBitsOfData = 0;
+        if (networkIDIsEncoded)
+        {
+            if (networkIDManager)
+            {
+                void *object = networkIDManager->GET_OBJECT_FROM_ID(networkID);
+                if (object)
+                    node->memberFunctionPointer(object, &rpcParms);
+            }
+        }
+        else
+        {
+            node->staticFunctionPointer(&rpcParms);
+        }
+    }
+    else
+    {
+        if (incomingBitStream.GetNumberOfUnreadBits() == 0)
+            return false;
+
+        bool usedAlloca = false;
+        if (BITS_TO_BYTES(incomingBitStream.GetNumberOfUnreadBits()) < 1048576)
+        {
+            userData = (unsigned char *)_malloca(BITS_TO_BYTES(incomingBitStream.GetNumberOfUnreadBits()));
+            usedAlloca = true;
+        }
+        else
+            userData = (unsigned char *)fn_006a0920(BITS_TO_BYTES(incomingBitStream.GetNumberOfUnreadBits()));
+
+        if (incomingBitStream.ReadBits(userData, bitLength, false) == false)
+            return false;
+
+        rpcParms.input = userData;
+        rpcParms.numberOfBitsOfData = bitLength;
+
+        if (networkIDIsEncoded)
+        {
+            if (networkIDManager)
+            {
+                void *object = networkIDManager->GET_OBJECT_FROM_ID(networkID);
+                if (object)
+                    node->memberFunctionPointer(object, &rpcParms);
+            }
+        }
+        else
+        {
+            node->staticFunctionPointer(&rpcParms);
+        }
+
+        if (usedAlloca == false)
+            delete userData;
+    }
+
+    if (blockingCommand)
+    {
+        RakNet::BitStream reply;
+        unsigned char c = ID_RPC_REPLY;
+        reply.WriteBits(&c, 8, true);
+        reply.Write((const char *)replyToSender.GetData(), BITS_TO_BYTES(replyToSender.GetNumberOfBitsUsed()));
+        Send(&reply, HIGH_PRIORITY, RELIABLE, 0, systemAddress, false);
+    }
+
+    return true;
+}
+```
+============================== 16:46:15 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: ProfiledRakPeer.h -> RakPeer.h -> ReliabilityLayer.h needs DS_LinkedList.h, which is not in
+// native-headers, so this file declares minimal layout-compatible local types instead of including them.
+// The mangled names of every callee are kept so the symbols still link.
+#include <malloc.h>
+
+extern "C" int fn_006a0920(int a1);
+
+typedef unsigned char RPCIndex;
+typedef unsigned int RakNetTime;
+#define UNASSIGNED_RPC_INDEX ((RPCIndex)255)
+#define BITS_TO_BYTES(x) (((x)+7)>>3)
+
+enum { ID_TIMESTAMP = 24, ID_RPC_MAPPING = 7, ID_RPC_REPLY = 12 };
+
+enum PacketPriority { SYSTEM_PRIORITY, HIGH_PRIORITY, MEDIUM_PRIORITY, LOW_PRIORITY, NUMBER_OF_PRIORITIES };
+enum PacketReliability { UNRELIABLE, UNRELIABLE_SEQUENCED, RELIABLE, RELIABLE_ORDERED, RELIABLE_SEQUENCED };
+
+struct SystemAddress
+{
+    unsigned int binaryAddress;
+    unsigned short port;
+};
+
+struct NetworkID
+{
+    SystemAddress systemAddress;
+    unsigned short localSystemAddress;
+};
+
+namespace RakNet
+{
+    class BitStream
+    {
+    public:
+        BitStream();
+        BitStream(unsigned char *_data, unsigned int lengthInBytes, bool _copyData);
+        ~BitStream();
+        void IgnoreBits(int numberOfBits);
+        bool ReadBits(unsigned char *output, int numberOfBitsToRead, bool alignBitsToRight);
+        void WriteBits(const unsigned char *input, int numberOfBitsToWrite, bool rightAlignedBits);
+        void Write(const char *input, int numberOfBytes);
+        template <class T> bool Read(T &var);
+
+        __forceinline bool ReadBitInline(bool &var)
+        {
+            if (readOffset + 1 > numberOfBitsUsed)
+                return false;
+            var = (data[readOffset >> 3] & (0x80 >> (readOffset & 7))) != 0;
+            readOffset++;
+            return true;
+        }
+        template <class T> bool ReadCompressed(T &var)
+        {
+            return ReadCompressed((unsigned char *)&var, sizeof(T) * 8, true);
+        }
+        template <class T> void WriteCompressed(const T &var)
+        {
+            WriteCompressed((const unsigned char *)&var, sizeof(T) * 8, true);
+        }
+        int GetNumberOfBitsUsed() const { return numberOfBitsUsed; }
+        int GetNumberOfUnreadBits() const { return numberOfBitsUsed - readOffset; }
+        unsigned char *GetData() const { return data; }
+
+    private:
+        bool ReadCompressed(unsigned char *output, int size, bool unsignedData);
+        void WriteCompressed(const unsigned char *input, int size, bool unsignedData);
+
+        int numberOfBitsUsed;
+        int numberOfBitsAllocated;
+        int readOffset;
+        unsigned char *data;
+        bool copyData;
+        unsigned char stackData[256];
+    };
+}
+
+class StringCompressor
+{
+public:
+    static StringCompressor *Instance();
+    void EncodeString(const char *input, int maxCharsToWrite, RakNet::BitStream *output, int languageID);
+    bool DecodeString(char *output, int maxCharsToWrite, RakNet::BitStream *input, int languageID);
+};
+
+class NetworkIDManager
+{
+public:
+    void *GET_OBJECT_FROM_ID(NetworkID x);
+};
+
+class ProfiledRakPeer;
+
+struct RPCParameters
+{
+    unsigned char *input;
+    unsigned int numberOfBitsOfData;
+    SystemAddress sender;
+    ProfiledRakPeer *recipient;
+    RakNetTime remoteTimestamp;
+    char *functionName;
+    RakNet::BitStream *replyToSender;
+};
+
+struct RPCNode
+{
+    char *uniqueIdentifier;
+    union
+    {
+        void (*staticFunctionPointer)(RPCParameters *rpcParms);
+        void (*memberFunctionPointer)(void *object, RPCParameters *rpcParms);
+    };
+    bool isPointerToMember;
+};
+
+struct RPCMap
+{
+    RPCIndex GetIndexFromFunctionName(const char *uniqueIdentifier);
+    RPCNode *GetNodeFromIndex(RPCIndex index);
+};
+
+// INFERRED: layout reconstructed from the disassembly (vptr, rpcMap at 0x6fc, networkIDManager at 0x900,
+// Send at vtable slot 13).
+class ProfiledRakPeer
+{
+public:
+    virtual void vf0() = 0;
+    virtual void vf1() = 0;
+    virtual void vf2() = 0;
+    virtual void vf3() = 0;
+    virtual void vf4() = 0;
+    virtual void vf5() = 0;
+    virtual void vf6() = 0;
+    virtual void vf7() = 0;
+    virtual void vf8() = 0;
+    virtual void vf9() = 0;
+    virtual void vf10() = 0;
+    virtual void vf11() = 0;
+    virtual void vf12() = 0;
+    virtual bool Send(RakNet::BitStream *bitStream, PacketPriority priority, PacketReliability reliability,
+                      char orderingChannel, SystemAddress systemAddress, bool broadcast) = 0;
+
+protected:
+    struct RemoteSystemStruct
+    {
+        enum ConnectMode { NO_ACTION };
+    };
+
+    bool HandleRPCPacket(const char *data, int length, SystemAddress systemAddress);
+    RemoteSystemStruct *GetRemoteSystemFromSystemAddress(const SystemAddress systemAddress, bool neverMatchPort,
+                                                         bool onlyActive) const;
+    void SendBuffered(const char *data, int numberOfBitsToSend, PacketPriority priority,
+                      PacketReliability reliability, char orderingChannel, SystemAddress systemAddress,
+                      bool broadcast, RemoteSystemStruct::ConnectMode connectionMode);
+
+    char pad0[0x6fc - 4];
+    RPCMap rpcMap;
+    char pad1[0x900 - 0x6fc - 1];
+    NetworkIDManager *networkIDManager;
+};
+
+bool ProfiledRakPeer::HandleRPCPacket(const char *data, int length, SystemAddress systemAddress)
+{
+    RPCIndex rpcIndex;
+    char uniqueIdentifier[256];
+    unsigned char *userData;
+    bool nameIsEncoded, networkIDIsEncoded, blockingCommand;
+    NetworkID networkID;
+    RPCNode *node;
+    RPCParameters rpcParms;
+
+    RakNet::BitStream incomingBitStream((unsigned char *)data, length, false);
+    RakNet::BitStream replyToSender;
+    rpcParms.replyToSender = &replyToSender;
+    rpcParms.recipient = this;
+    rpcParms.sender.binaryAddress = systemAddress.binaryAddress;
+    rpcParms.sender.port = systemAddress.port;
+
+    incomingBitStream.IgnoreBits(8);
+    if (data[0] == ID_TIMESTAMP)
+    {
+        incomingBitStream.IgnoreBits(8 * (sizeof(RakNetTime) + sizeof(unsigned char)));
+        rpcParms.remoteTimestamp = *(RakNetTime *)(data + 1);
+    }
+    else
+        rpcParms.remoteTimestamp = 0;
+
+    if (incomingBitStream.ReadBitInline(nameIsEncoded) == false)
+        return false;
+
+    if (nameIsEncoded)
+    {
+        if (StringCompressor::Instance()->DecodeString(uniqueIdentifier, 256, &incomingBitStream, 0) == false)
+            return false;
+        rpcIndex = rpcMap.GetIndexFromFunctionName(uniqueIdentifier);
+    }
+    else
+    {
+        if (incomingBitStream.ReadCompressed(rpcIndex) == false)
+            return false;
+    }
+
+    if (incomingBitStream.ReadBitInline(blockingCommand) == false)
+        return false;
+    if (incomingBitStream.ReadCompressed(rpcParms.numberOfBitsOfData) == false)
+        return false;
+    if (incomingBitStream.Read(networkIDIsEncoded) == false)
+        return false;
+    if (networkIDIsEncoded)
+    {
+        if (incomingBitStream.Read(networkID) == false)
+            return false;
+    }
+
+    if (rpcIndex == UNASSIGNED_RPC_INDEX)
+        return false;
+
+    node = rpcMap.GetNodeFromIndex(rpcIndex);
+    if (node == 0)
+        return false;
+
+    if (node->isPointerToMember == true && networkIDIsEncoded == false)
+        return false;
+    if (node->isPointerToMember == false && networkIDIsEncoded == true)
+        return false;
+
+    if (nameIsEncoded)
+    {
+        if (GetRemoteSystemFromSystemAddress(systemAddress, false, true))
+        {
+            RakNet::BitStream outgoingBitStream;
+            unsigned char c = ID_RPC_MAPPING;
+            outgoingBitStream.WriteBits(&c, 8, true);
+            StringCompressor::Instance()->EncodeString(node->uniqueIdentifier, 256, &outgoingBitStream, 0);
+            c = rpcIndex;
+            outgoingBitStream.WriteCompressed(c);
+            SendBuffered((const char *)outgoingBitStream.GetData(), outgoingBitStream.GetNumberOfBitsUsed(),
+                         HIGH_PRIORITY, UNRELIABLE, 0, systemAddress, false, RemoteSystemStruct::NO_ACTION);
+        }
+    }
+
+    rpcParms.functionName = node->uniqueIdentifier;
+
+    if (rpcParms.numberOfBitsOfData == 0)
+    {
+        rpcParms.input = 0;
+        if (networkIDIsEncoded)
+        {
+            if (networkIDManager)
+            {
+                void *object = networkIDManager->GET_OBJECT_FROM_ID(networkID);
+                if (object)
+                    node->memberFunctionPointer(object, &rpcParms);
+            }
+        }
+        else
+        {
+            node->staticFunctionPointer(&rpcParms);
+        }
+    }
+    else
+    {
+        if (incomingBitStream.GetNumberOfUnreadBits() == 0)
+            return false;
+
+        bool usedAlloca = false;
+        if (BITS_TO_BYTES(incomingBitStream.GetNumberOfUnreadBits()) < 1048576)
+        {
+            userData = (unsigned char *)_malloca(BITS_TO_BYTES(incomingBitStream.GetNumberOfUnreadBits()));
+            usedAlloca = true;
+        }
+        else
+            userData = (unsigned char *)fn_006a0920(BITS_TO_BYTES(incomingBitStream.GetNumberOfUnreadBits()));
+
+        if (incomingBitStream.ReadBits(userData, rpcParms.numberOfBitsOfData, false) == false)
+            return false;
+
+        rpcParms.input = userData;
+
+        if (networkIDIsEncoded)
+        {
+            if (networkIDManager)
+            {
+                void *object = networkIDManager->GET_OBJECT_FROM_ID(networkID);
+                if (object)
+                    node->memberFunctionPointer(object, &rpcParms);
+            }
+        }
+        else
+        {
+            node->staticFunctionPointer(&rpcParms);
+        }
+
+        if (usedAlloca == false)
+            delete userData;
+    }
+
+    if (blockingCommand)
+    {
+        RakNet::BitStream reply;
+        unsigned char c = ID_RPC_REPLY;
+        reply.WriteBits(&c, 8, true);
+        reply.Write((const char *)replyToSender.GetData(), BITS_TO_BYTES(replyToSender.GetNumberOfBitsUsed()));
+        Send(&reply, H
+============================== 16:48:01 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <malloc.h>
+#include <string.h>
+#include "ProfiledRakPeer.h"
+
+// INFERRED: unknown allocator at 0x006a0920 (operator new[] style) used for large RPC payloads
+extern "C" int fn_006a0920(int a1);
+
+bool ProfiledRakPeer::HandleRPCPacket(const char *data, int length, SystemAddress systemAddress)
+{
+    RakNet::BitStream incomingBitStream((unsigned char *)data, length, false);
+    RakNet::BitStream replyToSender;
+    RPCParameters rpcParms;
+    RakNetTime time;
+    bool nameIsEncoded, blockingCommand, hasNetworkID;
+    RPCIndex rpcIndex;
+    NetworkID networkID;
+    char uniqueIdentifier[256];
+    RPCNode *node;
+
+    rpcParms.replyToSender = &replyToSender;
+    rpcParms.recipient = this;
+    rpcParms.sender = systemAddress;
+
+    incomingBitStream.IgnoreBits(8);
+
+    if (data[0] == ID_TIMESTAMP)
+    {
+        incomingBitStream.IgnoreBits(8 * (sizeof(RakNetTime) + sizeof(unsigned char)));
+        // INFERRED: timestamp copied straight from the raw packet
+        memcpy(&time, data + 1, sizeof(RakNetTime));
+    }
+    else
+        time = 0;
+    rpcParms.remoteTimestamp = time;
+
+    if (!incomingBitStream.Read(nameIsEncoded))
+        return false;
+
+    if (nameIsEncoded)
+    {
+        if (!StringCompressor::Instance()->DecodeString(uniqueIdentifier, 256, &incomingBitStream))
+            return false;
+        rpcIndex = rpcMap.GetIndexFromFunctionName(uniqueIdentifier);
+    }
+    else
+    {
+        if (!incomingBitStream.ReadCompressed(rpcIndex))
+            return false;
+    }
+
+    if (!incomingBitStream.Read(blockingCommand))
+        return false;
+
+    if (!incomingBitStream.ReadCompressed(rpcParms.numberOfBitsOfData))
+        return false;
+
+    if (!incomingBitStream.Read(hasNetworkID))
+        return false;
+
+    if (hasNetworkID)
+    {
+        if (!incomingBitStream.Read(networkID))
+            return false;
+    }
+
+    if (rpcIndex == UNDEFINED_RPC_INDEX)
+        return false;
+
+    node = rpcMap.GetNodeFromIndex(rpcIndex);
+    if (node == 0)
+        return false;
+
+    // INFERRED: field names of RPCNode
+    if (node->isPointerToMember == true && hasNetworkID == false)
+        return false;
+    if (node->isPointerToMember == false && hasNetworkID == true)
+        return false;
+
+    if (nameIsEncoded)
+    {
+        if (GetRemoteSystemFromSystemAddress(systemAddress, false, true))
+        {
+            RakNet::BitStream outgoingBitStream;
+            unsigned char id = ID_RPC_MAPPING;
+            outgoingBitStream.WriteBits(&id, 8, true);
+            StringCompressor::Instance()->EncodeString(node->uniqueIdentifier, 256, &outgoingBitStream);
+            unsigned char idx = rpcIndex;
+            outgoingBitStream.WriteCompressed(idx);
+            SendBuffered((const char *)outgoingBitStream.GetData(), outgoingBitStream.GetNumberOfBitsUsed(),
+                         HIGH_PRIORITY, UNRELIABLE, 0, systemAddress, false, RemoteSystemStruct::NO_ACTION);
+        }
+    }
+
+    rpcParms.functionName = node->uniqueIdentifier;
+
+    if (rpcParms.numberOfBitsOfData == 0)
+    {
+        rpcParms.input = 0;
+        if (hasNetworkID)
+        {
+            if (networkIDManager)
+            {
+                void *object = networkIDManager->GET_OBJECT_FROM_ID(networkID);
+                if (object)
+                    node->memberFunctionPointer(object, &rpcParms);
+            }
+        }
+        else
+        {
+            node->staticFunctionPointer(&rpcParms);
+        }
+    }
+    else
+    {
+        int unread = incomingBitStream.GetNumberOfUnreadBits();
+        if (unread == 0)
+            return false;
+
+        bool callerAllocationDataUsed;
+        unsigned char *userData;
+        if (BITS_TO_BYTES(unread) < 1048576)
+        {
+            userData = (unsigned char *)_malloca(BITS_TO_BYTES(unread));
+            callerAllocationDataUsed = true;
+        }
+        else
+        {
+            userData = (unsigned char *)fn_006a0920(BITS_TO_BYTES(unread));
+            callerAllocationDataUsed = false;
+        }
+
+        if (!incomingBitStream.ReadBits(userData, rpcParms.numberOfBitsOfData, false))
+            return false;
+
+        rpcParms.input = userData;
+
+        if (hasNetworkID)
+        {
+            if (networkIDManager)
+            {
+                void *object = networkIDManager->GET_OBJECT_FROM_ID(networkID);
+                if (object)
+                    node->memberFunctionPointer(object, &rpcParms);
+            }
+        }
+        else
+        {
+            node->staticFunctionPointer(&rpcParms);
+        }
+
+        if (callerAllocationDataUsed == false)
+            delete userData;
+    }
+
+    if (blockingCommand)
+    {
+        RakNet::BitStream reply;
+        unsigned char id = ID_RPC_REPLY;
+        reply.WriteBits(&id, 8, true);
+        reply.Write((const char *)replyToSender.GetData(), BITS_TO_BYTES(replyToSender.GetNumberOfBitsUsed()));
+        Send(&reply, HIGH_PRIORITY, RELIABLE, 0, systemAddress, false);
+    }
+
+    return true;
+}
+```

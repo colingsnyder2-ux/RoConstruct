@@ -1,0 +1,31 @@
+
+============================== 16:46:53 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: minimal local declaration of RBX::Name so the file is self-contained;
+// the real header was not shown.
+namespace RBX {
+class Name {
+public:
+    static const Name& declare(const char* name, int index);
+};
+}
+
+// INFERRED: tag_color_map is a global reference to an interned Name, so the compiler
+// emits this dynamic initializer, which stores the pointer returned by declare().
+const RBX::Name& tag_color_map = RBX::Name::declare("color_map", -1);
+```
+============================== 16:47:25 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: Name is declared locally, since the header path is not known.
+namespace RBX {
+    class Name {
+    public:
+        static const Name& declare(const char* name, int index);
+    };
+}
+
+// INFERRED: the global is a reference, so the initializer stores the returned pointer.
+static const RBX::Name& tag_color_map = RBX::Name::declare("color_map", -1);
+```

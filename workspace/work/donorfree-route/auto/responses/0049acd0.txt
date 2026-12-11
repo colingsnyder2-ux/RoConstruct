@@ -1,0 +1,275 @@
+
+============================== 16:27:58 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <boost/shared_ptr.hpp>
+
+// INFERRED: no class headers were provided, so these are minimal local
+// declarations. The template statics are declared but not defined, so they
+// link to the mangled symbols named in the disassembly comments.
+namespace RBX {
+    class Instance;
+    class PartInstance;
+    namespace Network { class Players; }
+
+    class ServiceProvider {
+    public:
+        template<class T> static T* find(const Instance* context);
+    };
+
+    template<class T> boost::shared_ptr<T> shared_from(T* p);
+}
+
+// INFERRED: the callee is a thiscall on Players that takes a hidden result
+// pointer plus a shared_ptr<PartInstance> by value (3 stack args, callee pops).
+// The result is a shared_ptr<Instance>.
+extern "C" void __fastcall fn_00498030(void* self, int unusedEdx,
+                                       boost::shared_ptr<RBX::Instance>* result,
+                                       boost::shared_ptr<RBX::PartInstance> part);
+
+extern "C" RBX::Instance* fn_0049acd0(RBX::PartInstance* part)
+{
+    RBX::Network::Players* players =
+        RBX::ServiceProvider::find<RBX::Network::Players>(
+            reinterpret_cast<const RBX::Instance*>(part));
+    if (!players)
+        return 0;
+
+    boost::shared_ptr<RBX::Instance> result;
+    fn_00498030(players, 0, &result, RBX::shared_from<RBX::PartInstance>(part));
+    return result.get();
+}
+```
+============================== 16:28:39 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <boost/shared_ptr.hpp>
+
+// INFERRED: no class headers were provided, so these are minimal local
+// declarations. The template statics are declared but not defined, so they
+// link to the mangled symbols named in the disassembly comments.
+namespace RBX {
+    class Instance;
+    class PartInstance;
+    namespace Network { class Players; }
+
+    class ServiceProvider {
+    public:
+        template<class T> static T* find(const Instance* context);
+    };
+
+    template<class T> boost::shared_ptr<T> shared_from(T* p);
+}
+
+// INFERRED: the callee is a thiscall on Players taking a hidden result pointer
+// (an uninitialised shared_ptr<Instance> slot it fills in) and a
+// shared_ptr<PartInstance> by value, which it destroys itself (3 stack dwords).
+extern "C" void __fastcall fn_00498030(void* self, int unusedEdx,
+                                       void* result,
+                                       boost::shared_ptr<RBX::PartInstance> part);
+
+extern "C" RBX::Instance* fn_0049acd0(RBX::PartInstance* part)
+{
+    RBX::Network::Players* players =
+        RBX::ServiceProvider::find<RBX::Network::Players>(
+            reinterpret_cast<const RBX::Instance*>(part));
+    if (!players)
+        return 0;
+
+    // INFERRED: result is written by the callee (no default construction).
+    struct Raw { void* a; void* b; } buf;
+    fn_00498030(players, 0, &buf, RBX::shared_from<RBX::PartInstance>(part));
+    boost::shared_ptr<RBX::Instance>& r =
+        *reinterpret_cast<boost::shared_ptr<RBX::Instance>*>(&buf);
+    RBX::Instance* p = r.get();
+    r.~shared_ptr();
+    return p;
+}
+```
+============================== 16:29:34 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <boost/shared_ptr.hpp>
+
+// INFERRED: no class headers were provided, so these are minimal local
+// declarations. The template statics are declared but not defined, so they
+// link to the mangled symbols named in the disassembly comments.
+namespace RBX {
+    class Instance;
+    class PartInstance;
+    namespace Network { class Players; }
+
+    class ServiceProvider {
+    public:
+        template<class T> static T* find(const Instance* context);
+    };
+
+    template<class T> boost::shared_ptr<T> shared_from(T* p);
+}
+
+// INFERRED: the callee is a thiscall on Players taking a hidden result pointer
+// (the slot for a shared_ptr<Instance> it fills in) and a shared_ptr<PartInstance>
+// passed by value (callee cleans it up). That is 3 stack dwords.
+extern "C" void __fastcall fn_00498030(void* self, int unusedEdx,
+                                       void* result,
+                                       boost::shared_ptr<RBX::PartInstance> part);
+
+extern "C" RBX::Instance* fn_0049acd0(RBX::PartInstance* part)
+{
+    RBX::Network::Players* players =
+        RBX::ServiceProvider::find<RBX::Network::Players>(
+            reinterpret_cast<const RBX::Instance*>(part));
+    if (!players)
+        return 0;
+
+    // INFERRED: raw result slot, written by the callee (no default construction).
+    // The shared_ptr<Instance> is destroyed after reading the pointer.
+    union {
+        char raw[sizeof(boost::shared_ptr<RBX::Instance>)];
+        void* align;
+    } buf;
+    // INFERRED: the edx argument is left uninitialised (the original does not set edx).
+    int unusedEdx;
+    fn_00498030(players, unusedEdx, &buf,
+                RBX::shared_from<RBX::PartInstance>(part));
+    boost::shared_ptr<RBX::Instance>& r =
+        *reinterpret_cast<boost::shared_ptr<RBX::Instance>*>(&buf);
+    RBX::Instance* p = r.get();
+    r.~shared_ptr();
+    return p;
+}
+```
+============================== 16:30:05 api:claude-opus-5-5
+The fix makes three changes:
+
+- **No `xor edx, edx`.** The dummy edx argument is now an uninitialised local, so the compiler should not load anything into edx before the call.
+- **Null case at the end.** The non-null path sits inside the `if`, so the `return 0` epilogue lands after the main path. That matches the original's forward `je` to the tail.
+- **8-byte frame (intended, not compiled).** The result slot is scoped inside the `if`, which I expect to let the argument temporary share it. I haven't compiled this version, so the frame size still needs checking against the original.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <boost/shared_ptr.hpp>
+
+// INFERRED: no class headers were provided, so these are minimal local
+// declarations. The template statics are declared but not defined, so they
+// link to the mangled symbols named in the disassembly comments.
+namespace RBX {
+    class Instance;
+    class PartInstance;
+    namespace Network { class Players; }
+
+    class ServiceProvider {
+    public:
+        template<class T> static T* find(const Instance* context);
+    };
+
+    template<class T> boost::shared_ptr<T> shared_from(T* p);
+}
+
+// INFERRED: thiscall on Players with hidden result pointer and a
+// shared_ptr<PartInstance> by value (3 stack dwords).
+extern "C" void __fastcall fn_00498030(void* self, int unusedEdx,
+                                       void* result,
+                                       boost::shared_ptr<RBX::PartInstance> part);
+
+#pragma warning(disable: 4700)
+
+extern "C" RBX::Instance* fn_0049acd0(RBX::PartInstance* part)
+{
+    RBX::Network::Players* players =
+        RBX::ServiceProvider::find<RBX::Network::Players>(
+            reinterpret_cast<const RBX::Instance*>(part));
+    if (players)
+    {
+        int edxDummy; // INFERRED: edx is not set by the original (thiscall)
+        struct Raw { void* a; void* b; } buf;
+        fn_00498030(players, edxDummy, &buf, RBX::shared_from<RBX::PartInstance>(part));
+        boost::shared_ptr<RBX::Instance>& r =
+            *reinterpret_cast<boost::shared_ptr<RBX::Instance>*>(&buf);
+        RBX::Instance* p = r.get();
+        r.~shared_ptr();
+        return p;
+    }
+    return 0;
+}
+```
+============================== 17:17:49 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/Instance.h"
+#include "v8datamodel/PartInstance.h"
+#include <boost/shared_ptr.hpp>
+
+namespace RBX { namespace Network { class Players; } }
+
+// INFERRED: ServiceProvider::find<Players> and shared_from<PartInstance> come from real headers; declared here only if headers lack them.
+extern "C" int __fastcall fn_00498030(void* self, int unusedEdx, int a1, int a2, int a3);
+
+extern "C" void* fn_0049acd0(const RBX::Instance* instance)
+{
+    RBX::Network::Players* players = RBX::ServiceProvider::find<RBX::Network::Players>(instance);
+    if (!players)
+        return 0;
+    boost::shared_ptr<RBX::PartInstance> part = RBX::shared_from<RBX::PartInstance>((RBX::PartInstance*)instance);
+    // INFERRED: callee takes shared_ptr by pointer (one stack arg observed via lea); return value passed through
+    return (void*)fn_00498030(players, 0, (int)&part, 0, 0);
+}
+```
+
+============================== 17:18:20 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/Instance.h"
+#include "v8datamodel/PartInstance.h"
+#include <boost/shared_ptr.hpp>
+
+// INFERRED: the headers don't expose ServiceProvider::find<Players>, so the callees use fn_ externs.
+// Last attempt failed with C2027 on ServiceProvider.
+extern "C" void* fn_00491d50(const RBX::Instance* instance);
+extern "C" int __fastcall fn_00498030(void* self, int unusedEdx, int a1, int a2, int a3);
+
+// INFERRED: shared_from<PartInstance>(PartInstance*) returns shared_ptr through a hidden pointer (cdecl).
+extern "C" boost::shared_ptr<RBX::PartInstance>* fn_00618a40(boost::shared_ptr<RBX::PartInstance>* out, RBX::PartInstance* part);
+
+extern "C" RBX::PartInstance* fn_0049acd0(const RBX::Instance* instance)
+{
+    void* players = fn_00491d50(instance);
+    if (!players)
+        return 0;
+    boost::shared_ptr<RBX::PartInstance> part;
+    fn_00618a40(&part, (RBX::PartInstance*)instance);
+    // INFERRED: callee takes the shared_ptr by pointer; function returns the raw part pointer
+    fn_00498030(players, 0, (int)&part, 0, 0);
+    return part.get();
+}
+```
+
+I didn't compile this. It swaps the missing `ServiceProvider::find<Players>` and `shared_from<PartInstance>` for `fn_` externs, which removes the three C2027/C2065/C2275 errors. The return value, the argument count for `fn_00498030` and the temp handling are inferred from the disassembly, so the bytes may still differ.
+
+============================== 17:19:04 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/Instance.h"
+#include "v8datamodel/PartInstance.h"
+#include <boost/shared_ptr.hpp>
+
+// INFERRED: throw() on the externs keeps the compiler from emitting an EH frame (target has none).
+extern "C" void* fn_00491d50(const RBX::Instance* instance) throw();
+extern "C" int __fastcall fn_00498030(void* self, int unusedEdx, boost::shared_ptr<RBX::PartInstance>** a1) throw();
+extern "C" boost::shared_ptr<RBX::PartInstance>* fn_00618a40(boost::shared_ptr<RBX::PartInstance>* out, RBX::PartInstance* part) throw();
+
+extern "C" RBX::PartInstance* fn_0049acd0(const RBX::Instance* instance)
+{
+    void* players = fn_00491d50(instance);
+    if (!players)
+        return 0;
+    boost::shared_ptr<RBX::PartInstance> part;
+    // INFERRED: target passes the address of a local slot holding &temp; callee takes one stack arg.
+    boost::shared_ptr<RBX::PartInstance>* ref = &part;
+    fn_00618a40(&part, (RBX::PartInstance*)instance);
+    fn_00498030(players, 0, &ref);
+    return part.get();
+}
+```
+
+I couldn't compile this draft because the compile tool was denied permission. It is untested, and I don't know whether it matches the target bytes.

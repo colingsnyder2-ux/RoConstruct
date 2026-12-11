@@ -1,0 +1,5 @@
+_fn_004d9870=?initializeTable@@YAXXZ
+_fn_004d98d0=?initializeTable@@YAXXZ
+_fn_004d9930=?initializeTable@@YAXXZ
+@fn_00551600@4=??0S@@QAE@XZ
+@fn_00595370@8=??1Connection@@QAE@XZ

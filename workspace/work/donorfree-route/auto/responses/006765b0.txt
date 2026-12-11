@@ -1,0 +1,36 @@
+
+============================== 22:18:39 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "AppDraw/AdornG3D2008.h"
+#include "AppDraw/DrawPrimitives.h"
+#include "GLG3D/Draw.h"
+#include "GLG3D/Sphere.h"
+
+namespace RBX
+{
+    void AdornG3D::sphere(const G3D::Sphere& sphere, const G3D::Color4& solidColor, const G3D::Color4& wireColor)
+    {
+        setColor(solidColor);
+        DrawPrimitives::rawSphere(sphere.radius, renderDevice);
+    }
+}
+```
+============================== 22:18:48 api:claude-sonnet-5-5
+The previous attempt failed because `GLG3D/Sphere.h` does not exist. Sphere lives in the G3D headers, and I could not check its exact path. The sibling source includes `GLG3D/Draw.h`, which most likely pulls in `Sphere` already, and `AdornG3D2008.h` includes `RenderDevice.h`, so I dropped the explicit Sphere include. I did not verify that either header declares `G3D::Sphere` with a `radius` member.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "AppDraw/AdornG3D2008.h"
+#include "AppDraw/DrawPrimitives.h"
+#include "GLG3D/Draw.h"
+
+namespace RBX
+{
+    void AdornG3D::sphere(const G3D::Sphere& sphere, const G3D::Color4& solidColor, const G3D::Color4& wireColor)
+    {
+        setColor(solidColor);
+        DrawPrimitives::rawSphere(sphere.radius, renderDevice);
+    }
+}
+```

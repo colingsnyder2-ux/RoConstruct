@@ -1,0 +1,46 @@
+
+============================== 16:34:39 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/Value.h"
+#include <new>
+
+// INFERRED: Constructor arguments and member-pointer types from stack layout.
+// INFERRED: Exact code generation is unverified; supplied analog source was empty.
+extern "C" RBX::Reflection::BoundProp<G3D::CoordinateFrame, 1>* __fastcall
+fn_006376e0(
+    RBX::Reflection::BoundProp<G3D::CoordinateFrame, 1>* self,
+    int unusedEdx,
+    const char* name,
+    const char* category,
+    G3D::CoordinateFrame RBX::CFrameValue::*member,
+    void (RBX::CFrameValue::*changed)(const RBX::Reflection::PropertyDescriptor&),
+    RBX::Reflection::PropertyDescriptor::Functionality flags)
+{
+    return new (self) RBX::Reflection::BoundProp<G3D::CoordinateFrame, 1>(
+        name, category, member, changed, flags);
+}
+```
+============================== 16:35:31 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/Value.h"
+#include <new>
+
+// INFERRED: Argument types follow the native BoundProp constructor.
+// INFERRED: Byte-exact code generation remains unverified.
+extern "C" RBX::Reflection::BoundProp<G3D::CoordinateFrame, 1>* __fastcall
+fn_006376e0(
+    RBX::Reflection::BoundProp<G3D::CoordinateFrame, 1>* self,
+    int unusedEdx,
+    const char* name,
+    const char* category,
+    G3D::CoordinateFrame RBX::CFrameValue::*member,
+    void (RBX::CFrameValue::*changed)(const RBX::Reflection::PropertyDescriptor&),
+    RBX::Reflection::PropertyDescriptor::Functionality flags)
+{
+    __assume(self != 0);
+    return new (self) RBX::Reflection::BoundProp<G3D::CoordinateFrame, 1>(
+        name, category, member, changed, flags);
+}
+```

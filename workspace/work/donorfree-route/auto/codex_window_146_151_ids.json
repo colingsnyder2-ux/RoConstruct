@@ -1,0 +1,26 @@
+[
+ {
+  "id": 33028,
+  "label": "menu 128: Tools/Test/Play Solo"
+ },
+ {
+  "id": 33031,
+  "label": "menu 128: Insert/Service..."
+ },
+ {
+  "id": 33032,
+  "label": "menu 128: Tools/Test/Start Server"
+ },
+ {
+  "id": 33033,
+  "label": "menu 128: Tools/Test/Start Player"
+ },
+ {
+  "id": 35000,
+  "label": "menu 128: Window/Window List"
+ },
+ {
+  "id": 35001,
+  "label": "menu 128: View/Toolbars/Customize..."
+ }
+]

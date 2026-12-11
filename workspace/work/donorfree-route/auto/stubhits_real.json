@@ -1,0 +1,99 @@
+[
+{
+"stub": "func_0079b7d0",
+"addr": "008428b0",
+"hits": 3,
+"callers": [
+"func_006a1274+6c378ba7",
+"func_006a1274+6c378ba7",
+"func_006a1274+6c378ba7"
+]
+},
+{
+"stub": "func_00798f70",
+"addr": "00842874",
+"hits": 3,
+"callers": [
+"func_006a1274+6c378ba7",
+"func_006a1274+6c378ba7",
+"func_006a1274+6c378ba7"
+]
+},
+{
+"stub": "func_0077cba0",
+"addr": "0084275c",
+"hits": 3,
+"callers": [
+"func_006a1274+6c378ba7",
+"func_006a1274+6c378ba7",
+"func_006a1274+6c378ba7"
+]
+},
+{
+"stub": "func_00761800",
+"addr": "00842628",
+"hits": 3,
+"callers": [
+"func_006a1274+6c378ba7",
+"func_006a1274+6c378ba7",
+"func_006a1274+6c378ba7"
+]
+},
+{
+"stub": "func_006dd6b0",
+"addr": "00841fac",
+"hits": 3,
+"callers": [
+"func_006a1274+7954095",
+"func_006a1274+7954095",
+"func_006a1274+7954095"
+]
+},
+{
+"stub": "?getCPUSpeed@Render@RBX@@YAHXZ",
+"addr": "00839b80",
+"hits": 3,
+"callers": [
+"??0SpecData@Render@RBX@@QAE@XZ+4d",
+"??0SpecData@Render@RBX@@QAE@XZ+4d",
+"??0SpecData@Render@RBX@@QAE@XZ+4d"
+]
+},
+{
+"stub": "func_005a12e0",
+"addr": "007ee808",
+"hits": 3,
+"callers": [
+"func_005a55a0+55",
+"func_005a4cb0+77",
+"func_005a4190+a7"
+]
+},
+{
+"stub": "??_Eplaceholder@any@boost@@UAEPAXI@Z",
+"addr": "007df2f0",
+"hits": 3,
+"callers": [
+"?addArgument@SignatureDescriptor@Reflection@RBX@@QAEXABVName@3@ABVType@23@ABVVal+9a",
+"?addArgument@SignatureDescriptor@Reflection@RBX@@QAEXABVName@3@ABVType@23@ABVVal+9a",
+"?addArgument@SignatureDescriptor@Reflection@RBX@@QAEXABVName@3@ABVType@23@ABVVal+9a"
+]
+},
+{
+"stub": "func_00707950",
+"addr": "008421b8",
+"hits": 2,
+"callers": [
+"func_006a1274+6c378ba7",
+"func_006a1274+6c378ba7"
+]
+},
+{
+"stub": "func_00760990",
+"addr": "00842610",
+"hits": 1,
+"callers": [
+"?_UpdateSplitters@CXTPDockingPaneSplitterContainer@@AAEXXZ+46"
+]
+}
+]

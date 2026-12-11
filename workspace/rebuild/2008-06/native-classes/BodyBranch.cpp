@@ -14,21 +14,21 @@ namespace RBX
 	// updated, the frame in parent is Link::getChildInParent 00613d60 when link +0x34 is set, else meInParent +0x38;
 	// the parent pv +0x94 is re-read through getPV (second parent updatePV call) and transformed into pv +0x94 by the
 	// cdecl helper 005991c0 (PVFrameOps.h, descriptive name); finally stateIndex = root stateIndex (root updated again).
-	void Body::updatePV() const
-	{
-		if (parent)
-		{
-			const Body* rootNow = root;              // root read once per state-index read (edi in the target)
-			rootNow->updatePV();
-			if (stateIndex != rootNow->stateIndex)
-			{
-				parent->updatePV();
-				const G3D::CoordinateFrame& meInParentNow = link ? link->getChildInParent() : meInParent;
-				recoveredPVLocalFrame(parent->getPV(), meInParentNow, pv);
-				const Body* rootAfter = root;
-				rootAfter->updatePV();
-				stateIndex = rootAfter->stateIndex;
-			}
-		}
-	}
+	// dedup: RBX::Body::updatePV defined in client_app_v8kernel_Body.cpp.obj
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

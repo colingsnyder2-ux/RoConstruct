@@ -19,6 +19,7 @@
 #include "util/scopedassign.h"
 #include "v8datamodel/Camera.h" // wantReplicate 004aaf90
 #include <stdexcept>
+#include <boost/bind.hpp> // disconnectReplicationData 004afd00 (visitChildren instance 004ae690)
 
 namespace RBX
 {
@@ -125,7 +126,7 @@ namespace RBX
 				writeItemType(bitStream, ItemTypeChangeProperty);
 
 				replicator.serializeId(bitStream, instance.get());
-				replicator.propNames.send(bitStream, desc);
+				replicator.propNames.send(bitStream, &desc);
 
 				if (NetworkSettings::singleton().printProperties)
 				{
@@ -133,7 +134,7 @@ namespace RBX
 					// Guid::readableString reads it inline (the 2008 getGuid() registers first; util/GuidItem.h proposal).
 					StandardOut::singleton()->print(MESSAGE_INFO, "Replication: %s:%s.%s >> %s",
 						instance->getClassName().c_str(),
-						(const_cast<Instance*>(instance.get())->registerGuid(), instance->getGuid()).readableString(4).c_str(),
+						instance->getGuid().readableString(4).c_str(),
 						desc.name.c_str(),
 						replicator.remotePlayerId.ToString(true));
 				}
@@ -162,12 +163,80 @@ namespace RBX
 			replicator.pendingDeleteInstances.insert(instance.get());
 		}
 
+		// INFERRED: models the 2008 getGuid() that registers the guid before returning it (0049bba0 then the inline
+		// `lea ecx,[instance+8]`, the instance pointer loaded once): util/GuidItem.h proposal. Unit-local, no body.
+		static inline const Guid& registeredGuidOf(const Instance* instance)
+		{
+			return instance->getGuid();
+		}
+
+		// 004b47b0 (donor Replicator::DeleteInstanceItem::write, vtable 00824b2c slot 1; catch(std::runtime_error&)
+		// funclet 004b4965 returns to 004b486c). Identity: pendingDeleteInstances +0x2cb0 erase 005e9f60,
+		// "Replication: ~NULL >> %s" 00824d24 (MESSAGE_ERROR), writeItemType 004ab5d0 (ItemTypeDelete), serializeId
+		// 004a8ae0, printInstances +0x131, registerGuid 0049bba0, Guid::readableString 004aadd0,
+		// "Replication: ~%s:%s >> %s" 00824d08, catch print "Replication: ~%s >> %s, %s" 00824cec (MESSAGE_ERROR,
+		// e.what() last); remotePlayerId +0x2d54 ToString(true) 004a98b0. The 2008 strings differ from the donor's.
+		void Replicator::DeleteInstanceItem::write(RakNet::BitStream& bitStream)
+		{
+			if (replicator.pendingDeleteInstances.erase(instance.get()))
+			{
+				if (!instance)
+				{
+					StandardOut::singleton()->print(MESSAGE_ERROR, "Replication: ~NULL >> %s", replicator.remotePlayerId.ToString(true));
+					return;
+				}
+
+				try
+				{
+					writeItemType(bitStream, ItemTypeDelete);
+					replicator.serializeId(bitStream, instance.get());
+
+					if (NetworkSettings::singleton().printInstances)
+					{
+						// INFERRED: registerGuid (0049bba0) runs right before readableString, as in ChangePropertyItem::write.
+						StandardOut::singleton()->print(MESSAGE_INFO, "Replication: ~%s:%s >> %s",
+							instance->getClassName().c_str(),
+							registeredGuidOf(instance.get()).readableString(4).c_str(),
+							replicator.remotePlayerId.ToString(true));
+					}
+				}
+				catch (std::runtime_error& e)
+				{
+					StandardOut::singleton()->print(MESSAGE_ERROR, "Replication: ~%s >> %s, %s",
+						instance->getClassName().c_str(),
+						replicator.remotePlayerId.ToString(true),
+						e.what());
+				}
+			}
+		}
+
 		// INFERRED: donor Replicator.cpp inline helper (no standalone body in the client: onParentChanged 004b01e0
 		// tests the set erase 005e9f60 result through `setne al; test al,al`).
 		inline bool Replicator::removeFromPendingNewInstances(const Instance* instance)
 		{
 			bool removed = pendingNewInstances.erase(instance) != 0;
 			return removed;
+		}
+
+		// 004afd00 (donor Replicator::disconnectReplicationData; thiscall, shared_ptr by value, ret 8). Identity: the
+		// containerConnections (+0x2c38) find 004adfd0, the recursive visitChildren instance 004ae690 over a
+		// bind(&Replicator::disconnectReplicationData, this, _1) (the bound pointer is 004afd00 itself), both
+		// connection disconnects 00595230 on node +0x18 / +0x28, the removeOnClose test with setParent(NULL) 0055a8f0
+		// and the map erase 004aed00; callers onParentChanged 004b01e0 and the delete reader 004b0800.
+		bool Replicator::disconnectReplicationData(boost::shared_ptr<Instance> instance)
+		{
+			if (!instance)
+				return false;
+
+			std::map<const Instance*, ReplicationData>::iterator iter = containerConnections.find(instance.get());
+			if (iter == containerConnections.end())
+				return false;
+
+			instance->visitChildren(boost::bind(&Replicator::disconnectReplicationData, this, _1));
+
+			closeReplicationItem(*iter);   // inlined 004ab850 (one checked dereference after the visit)
+			containerConnections.erase(iter);
+			return true;
 		}
 
 		// 004b01e0 (donor Replicator::onParentChanged; identity: the parent lookup in the +0x2c38 map (find
@@ -350,7 +419,12 @@ namespace RBX
 		// this compile reuses ecx (downstream: the hold shared_ptr release blocks are laid out in the other order).
 		// Rejected: (1) pendingNewInstances.erase(instance) instead of the inline helper (608 B); (2) a
 		// `const Instance*` removingInstance with ScopedAssign<const Instance*> (scratch header; still 623 B);
-		// (3) `Instance* instance = NULL` (632 B, prologue differs). Guarded only because it is not exact.
+		// (3) `Instance* instance = NULL` (632 B, prologue differs); (4, nw03 b36) a by-value ScopedAssign newValue
+		// (scratch copy, still 623 B). SOLVED in a scratch measurement (nw03 b36): with the donor ScopedAssign
+		// constructor body `*this->value = newValue;` (tools/openrbx util/scopedassign.h; the native core
+		// util/scopedassign.h writes `value = newValue` through the parameter reference) this body is 627 B IDENTICAL and
+		// the unit gains 004b0800 plus its EH handler 007c8659 with no loss. Remaining blocker: that one-line change to
+		// core util/scopedassign.h (proposal). Guarded until it lands.
 		void Replicator::readInstanceDelete(RakNet::BitStream& stream)
 		{
 			Instance* instance;
@@ -438,6 +512,26 @@ namespace RBX
 			peer->Send(&bitStream, MEDIUM_PRIORITY, RELIABLE_ORDERED, 0, remotePlayerId, false);
 		}
 
+		// 004aeba0 (registry placeholder func_004aeba0, 102 B, thiscall ret 8): DescriptorDictionary<Descriptor>::send,
+		// declared by Network/Replicator2008.h; called by ChangePropertyItem::write 004b6d10 on propNames (+0x2bf4) and by
+		// 004b8781. Body: map::find 00451600 (COMDAT) keyed by the descriptor address, the checked iterator ->second
+		// (two _invalid_parameter_noinfo tests), then BitStream::WriteBits 004a5600 of `bits` (+0x20), right aligned.
+		// Batch 55 r02pn: the target passes the address of the incoming argument slot itself as the map::find key
+		// (`lea eax,[esp+0x20]`, no temporary), so the parameter is the key type `const Descriptor*`, not a reference
+		// (a reference needs a spilled &descriptor temporary: 110 B). With the pointer parameter this body measured
+		// 102 B, IDENTICAL (relocs masked) against 004aeba0 (scratch header copy). Guarded until
+		// Network/Replicator2008.h declares `void send(RakNet::BitStream&, const Descriptor* descriptor);` (proposal).
+		template<class Descriptor>
+		void DescriptorDictionary<Descriptor>::send(RakNet::BitStream& bitStream, const Descriptor* descriptor)
+		{
+			int index = dictionary.find(descriptor)->second;
+			bitStream.WriteBits((const unsigned char*)&index, bits, true);
+		}
+
+		// Explicit instantiation so ReplicatorUpdate2008's classNames.send (pointer form) links;
+		// the ClassDescriptor body is the same 102 B template body (004aeba0, ICF-folded in the client).
+		template void DescriptorDictionary<Reflection::ClassDescriptor>::send(RakNet::BitStream&, const Reflection::ClassDescriptor*);
+
 		// 004ab850 (static; template-instance caller: for_each over containerConnections +0x2c38)
 		void Replicator::closeReplicationItem(const std::pair<const Instance* const, ReplicationData>& item)
 		{
@@ -446,6 +540,12 @@ namespace RBX
 			if (item.second.removeOnClose)
 				item.second.instance->setParent(NULL);
 		}
+
+		// Reflected functions, initializers 007f21d0 (object 00971710, ctor 004b40a0), 007f2200 (00971750, 004b40a0) and
+		// 007f2230 (00971790, 004b4170): all AnyCaller. INFERRED: object names; the binary records none.
+		static Reflection::BoundFuncDesc<Replicator, void(), 0> f_requestCharacter(&Replicator::requestCharacter, "RequestCharacter", Reflection::FunctionDescriptor::AnyCaller);
+		static Reflection::BoundFuncDesc<Replicator, void(), 0> f_closeConnection(&Replicator::closeConnection, "CloseConnection", Reflection::FunctionDescriptor::AnyCaller);
+		static Reflection::BoundFuncDesc<Replicator, boost::shared_ptr<Instance>(), 0> f_getPlayer(&Replicator::getPlayer, "GetPlayer", Reflection::FunctionDescriptor::AnyCaller);
 	}
 }
 

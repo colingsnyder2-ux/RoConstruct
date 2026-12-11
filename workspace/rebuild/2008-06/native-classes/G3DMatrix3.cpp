@@ -163,12 +163,12 @@ Vector3 Matrix3::getRow (int iRow) const {
     return Vector3(elt[iRow][0], elt[iRow][1], elt[iRow][2]);
 }
 
-void Matrix3::setColumn(int iCol, const Vector3 &vector) {
-    debugAssert((iCol >= 0) && (iCol < 3));
-    elt[0][iCol] = vector.x;
-    elt[1][iCol] = vector.y;
-    elt[2][iCol] = vector.z;
-}
+// dedup: G3D::Matrix3::setColumn defined in client_rendering_g3d_g3dcpp_G3dcppMiscA.cpp.obj
+
+
+
+
+
 
 
 void Matrix3::setRow(int iRow, const Vector3 &vector) {
@@ -323,17 +323,17 @@ Matrix3 operator* (int fScalar, const Matrix3& rkMatrix) {
     return (double)fScalar * rkMatrix;
 }
 //----------------------------------------------------------------------------
-Matrix3 Matrix3::transpose () const {
-    Matrix3 kTranspose;
+// dedup: G3D::Matrix3::transpose defined in client_rendering_g3d_g3dcpp_G3dcppMiscA.cpp.obj
 
-    for (int iRow = 0; iRow < 3; iRow++) {
-        for (int iCol = 0; iCol < 3; iCol++) {
-            kTranspose[iRow][iCol] = elt[iCol][iRow];
-        }
-    }
 
-    return kTranspose;
-}
+
+
+
+
+
+
+
+
 
 //----------------------------------------------------------------------------
 bool Matrix3::inverse (Matrix3& rkInverse, float fTolerance) const {

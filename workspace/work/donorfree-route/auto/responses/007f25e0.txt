@@ -1,0 +1,123 @@
+
+============================== 16:22:09 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <limits>
+
+// INFERRED: this is the static initializer for a G3D Vector3 constant
+// (Vector3::inf) built from three inlined calls to G3D::inf().
+// inf() holds a function-local static, which explains the repeated guard
+// checks on the one guard bit at 0x96f020.
+// INFERRED: the three destination floats are the x/y/z members of a global
+// Vector3 at 0x973834.
+extern float g_00973834;
+extern float g_00973838;
+extern float g_0097383c;
+
+static inline double g3d_inf()
+{
+    static double i = std::numeric_limits<double>::infinity();
+    return i;
+}
+
+extern "C" void fn_007f25e0()
+{
+    float x = (float)g3d_inf();
+    float y = (float)g3d_inf();
+    float z = (float)g3d_inf();
+    g_00973834 = x;
+    g_00973838 = y;
+    g_0097383c = z;
+}
+```
+============================== 16:22:40 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <limits>
+
+// INFERRED: static initializer for a G3D Vector3 constant (Vector3::inf)
+// built from three inlined calls to G3D::inf(). inf() holds a function-local
+// static, which explains the repeated guard checks on the guard bit at 0x96f020.
+// INFERRED: the three destination floats are x/y/z of a global Vector3 at 0x973834.
+extern float g_00973834;
+extern float g_00973838;
+extern float g_0097383c;
+
+static inline double g3d_inf()
+{
+    static double i = std::numeric_limits<double>::infinity();
+    return i;
+}
+
+extern "C" void fn_007f25e0()
+{
+    // INFERRED: keep the values as doubles and convert to float only at the
+    // stores, so the compiler can reuse one load of the static after the guards.
+    double a = g3d_inf();
+    double b = g3d_inf();
+    double c = g3d_inf();
+    g_00973834 = (float)a;
+    g_00973838 = (float)b;
+    g_0097383c = (float)c;
+}
+```
+============================== 16:23:10 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <limits>
+
+// The original unit was built with /fp:fast; emulate that for this file.
+#pragma float_control(precise, off)
+
+// INFERRED: static initializer for G3D Vector3::inf(), built from three
+// inlined G3D::inf() calls. They share one function-local static, hence the
+// repeated guard-bit checks on the guard word at 0x96f020.
+struct Vector3 {
+    float x, y, z;
+    Vector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+};
+
+// INFERRED: the global Vector3 lives at 0x973834 (x, y, z at +0, +4, +8).
+extern Vector3 g_00973834;
+
+static inline double g3d_inf()
+{
+    static double i = std::numeric_limits<double>::infinity();
+    return i;
+}
+
+extern "C" void fn_007f25e0()
+{
+    // INFERRED: all three inf() reads are merged into one load after the guards.
+    g_00973834 = Vector3((float)g3d_inf(), (float)g3d_inf(), (float)g3d_inf());
+}
+```
+============================== 16:23:34 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <limits>
+
+// INFERRED: static initializer for a G3D Vector3 constant built from three
+// inlined calls to G3D::inf(). inf() holds a function-local static const
+// double. That explains the repeated guard checks on the guard bit at
+// 0x96f020 and the single reload of the cached value at 0x96f018.
+struct G3DVector3Analog
+{
+    float x, y, z;
+    inline G3DVector3Analog(float _x, float _y, float _z) : x(_x), y(_y), z(_z) {}
+};
+
+// INFERRED: global Vector3 whose x/y/z live at 0x973834/0x973838/0x97383c
+extern G3DVector3Analog g_00973834;
+
+static inline double g3d_inf()
+{
+    static const double i = std::numeric_limits<double>::infinity();
+    return i;
+}
+
+extern "C" void fn_007f25e0()
+{
+    g_00973834 = G3DVector3Analog((float)g3d_inf(), (float)g3d_inf(), (float)g3d_inf());
+}
+```

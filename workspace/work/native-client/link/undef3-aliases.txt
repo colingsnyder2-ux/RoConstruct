@@ -1,0 +1,3 @@
+"/alternatename:??0Error@@QAE@ABU0@@Z=??0runtime_error@std@@QAE@ABV01@@Z"
+"/alternatename:??0ReadError@@QAE@ABU0@@Z=??0runtime_error@std@@QAE@ABV01@@Z"
+"/alternatename:??0Shared@@QAE@PAUObject@@H@Z=??$?0VScript@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@1@@?$shared_ptr@VScript@RBX@@@boost@@QAE@PAVScript@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@3@@Z"

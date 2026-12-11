@@ -1,0 +1,252 @@
+
+============================== 17:14:44 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" long __cdecl _InterlockedExchangeAdd(volatile long*, long);
+#pragma intrinsic(_InterlockedExchangeAdd)
+extern "C" long __cdecl _InterlockedDecrement(volatile long*);
+#pragma intrinsic(_InterlockedDecrement)
+
+// INFERRED: shapes taken from the server-verified analog; names are local.
+struct Local_00458610_S;
+
+struct Local_00458610_Ref {
+    virtual void reserved();
+    virtual void dispose();
+    virtual void destroy();
+
+    volatile long strong;
+    volatile long weak;
+
+    void release();
+};
+
+inline void Local_00458610_Ref::release() {
+    if (_InterlockedDecrement(&strong) == 0) {
+        dispose();
+        if (_InterlockedDecrement(&weak) == 0)
+            destroy();
+    }
+}
+
+struct Local_00458610_Slot {
+    Local_00458610_Ref* value;
+    Local_00458610_Slot& operator=(const Local_00458610_Slot&);
+};
+
+struct Local_00458610_Pair {
+    void* value;
+    Local_00458610_Slot owner;
+    ~Local_00458610_Pair();
+};
+
+inline Local_00458610_Pair::~Local_00458610_Pair() {
+    if (owner.value)
+        owner.value->release();
+}
+
+struct Local_00458610_Entry {
+    void* value;
+    Local_00458610_Slot owner;
+};
+
+struct Local_00458610_S {
+    char padding[0x19c];
+    Local_00458610_Entry* first;
+    Local_00458610_Entry* last;
+};
+
+struct Local_00458610_Target {
+    void setParent(Local_00458610_S*);
+};
+
+extern "C" int fn_00457b60(int a1, int a2, int a3, int a4);
+extern "C" int fn_00458590(int a1, int a2, int a3);
+extern "C" int fn_00455ea0(void);
+extern "C" void (__cdecl* invalid_parameter_noinfo)();
+void __cdecl call_once_00458610(void (__cdecl*)(), void*);
+void __cdecl cleanup_00456400();
+extern char g_0096dd9c;
+
+extern "C" void* __fastcall fn_00458610(Local_00458610_S* self, int unusedEdx) {
+    void* result = (void*)fn_00457b60(0, 0, 0, 0);
+    if (!result) {
+        Local_00458610_Pair p;
+        fn_00458590((int)&p, 0, 0);
+        result = p.value;
+        call_once_00458610(cleanup_00456400, &g_0096dd9c);
+        unsigned index = (unsigned)fn_00455ea0();
+        if (index >= (unsigned)(self->last - self->first))
+            invalid_parameter_noinfo();
+        Local_00458610_Entry& entry = self->first[index];
+        entry.value = p.value;
+        entry.owner = p.owner;
+        ((Local_00458610_Target*)result)->setParent(self);
+    }
+    return result;
+}
+```
+
+============================== 17:15:13 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" long __cdecl _InterlockedDecrement(volatile long*);
+#pragma intrinsic(_InterlockedDecrement)
+
+// INFERRED: shapes taken from the server-verified analog; names are local.
+struct Local_00458610_S;
+
+struct Local_00458610_Ref {
+    virtual void reserved();
+    virtual void dispose();
+    virtual void destroy();
+
+    volatile long strong;
+    volatile long weak;
+
+    void release() {
+        if (_InterlockedDecrement(&strong) == 0) {
+            dispose();
+            if (_InterlockedDecrement(&weak) == 0)
+                destroy();
+        }
+    }
+};
+
+struct Local_00458610_Slot {
+    Local_00458610_Ref* value;
+    Local_00458610_Slot& operator=(const Local_00458610_Slot&);
+};
+
+struct Local_00458610_Pair {
+    Local_00458610_Ref* value;
+    Local_00458610_Slot owner;
+    ~Local_00458610_Pair() {
+        if (owner.value)
+            owner.value->release();
+    }
+};
+
+struct Local_00458610_Entry {
+    Local_00458610_Ref* value;
+    Local_00458610_Slot owner;
+};
+
+struct Local_00458610_S {
+    char padding[0x19c];
+    Local_00458610_Entry* first;
+    Local_00458610_Entry* last;
+};
+
+// INFERRED: setParent is a __thiscall member (ecx = child, one stack arg).
+struct Local_00458610_Target {
+    void setParent(Local_00458610_S*);
+};
+
+extern "C" Local_00458610_Target* __fastcall fn_00457b60(Local_00458610_S* self, int unusedEdx);
+extern "C" Local_00458610_Pair __cdecl fn_00458590();
+extern "C" int fn_00455ea0(void);
+extern "C" void (__cdecl* invalid_parameter_noinfo)();
+void __cdecl call_once_00458610(void (__cdecl*)(), void*);
+void __cdecl cleanup_00456400();
+extern char g_0096dd9c;
+
+extern "C" Local_00458610_Target* __fastcall fn_00458610(Local_00458610_S* self, int unusedEdx) {
+    Local_00458610_Target* result = fn_00457b60(self, 0);
+    if (!result) {
+        Local_00458610_Pair p = fn_00458590();
+        result = (Local_00458610_Target*)p.value;
+        call_once_00458610(cleanup_00456400, &g_0096dd9c);
+        unsigned index = (unsigned)fn_00455ea0();
+        if (index >= (unsigned)(self->last - self->first))
+            invalid_parameter_noinfo();
+        Local_00458610_Entry& entry = self->first[index];
+        entry.value = p.value;
+        entry.owner = p.owner;
+        result->setParent(self);
+    }
+    return result;
+}
+```
+
+============================== 17:15:44 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" long __cdecl _InterlockedDecrement(volatile long*);
+#pragma intrinsic(_InterlockedDecrement)
+
+// INFERRED: shapes taken from the server-verified analog; names are local.
+struct Local_00458610_S;
+
+struct Local_00458610_Ref {
+    virtual void reserved();
+    virtual void dispose();
+    virtual void destroy();
+
+    volatile long strong;
+    volatile long weak;
+
+    __forceinline void release() {
+        if (_InterlockedDecrement(&strong) == 0) {
+            dispose();
+            if (_InterlockedDecrement(&weak) == 0)
+                destroy();
+        }
+    }
+};
+
+struct Local_00458610_Slot {
+    Local_00458610_Ref* value;
+    Local_00458610_Slot& operator=(const Local_00458610_Slot&);
+};
+
+struct Local_00458610_Pair {
+    Local_00458610_Ref* value;
+    Local_00458610_Slot owner;
+    __forceinline ~Local_00458610_Pair() {
+        if (owner.value)
+            owner.value->release();
+    }
+};
+
+struct Local_00458610_Entry {
+    Local_00458610_Ref* value;
+    Local_00458610_Slot owner;
+};
+
+struct Local_00458610_S {
+    char padding[0x19c];
+    Local_00458610_Entry* first;
+    Local_00458610_Entry* last;
+};
+
+// INFERRED: setParent is a __thiscall member (ecx = child, one stack arg).
+struct Local_00458610_Target {
+    void setParent(Local_00458610_S*);
+};
+
+extern "C" Local_00458610_Target* __fastcall fn_00457b60(Local_00458610_S* self, int unusedEdx);
+extern "C" Local_00458610_Pair __cdecl fn_00458590();
+extern "C" int fn_00455ea0(void);
+extern "C" void (__cdecl* invalid_parameter_noinfo)();
+void __cdecl call_once_00458610(void (__cdecl*)(), void*);
+void __cdecl cleanup_00456400();
+extern char g_0096dd9c;
+
+extern "C" Local_00458610_Target* __fastcall fn_00458610(Local_00458610_S* self, int unusedEdx) {
+    Local_00458610_Target* result = fn_00457b60(self, 0);
+    if (!result) {
+        Local_00458610_Pair p = fn_00458590();
+        result = (Local_00458610_Target*)p.value;
+        call_once_00458610(cleanup_00456400, &g_0096dd9c);
+        unsigned index = (unsigned)fn_00455ea0();
+        if (index >= (unsigned)(self->last - self->first))
+            invalid_parameter_noinfo();
+        Local_00458610_Entry& entry = self->first[index];
+        entry.value = p.value;
+        entry.owner = p.owner;
+        result->setParent(self);
+    }
+    return result;
+}
+```

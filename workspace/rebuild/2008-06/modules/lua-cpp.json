@@ -5,6 +5,15 @@
  "force_owned": true,
  "layers": [
   {
+   "name": "lmathlib-fpfast",
+   "mode": "recipe",
+   "recipe": "lua-5.1.4",
+   "files": "lmathlib.c",
+   "direct": true,
+   "flags": "/O2 /GS- /MD /EHsc /TP /fp:fast",
+   "note": "original imports only _CIsinh/_CIcosh/_CItanh/_CIpow from lmathlib (not inlinable); sin/cos/tan/atan/exp/log inline as x87 => /fp:fast (stage5 extra-import scan 12-06)"
+  },
+  {
    "name": "upstream",
    "mode": "recipe",
    "recipe": "lua-5.1.4",

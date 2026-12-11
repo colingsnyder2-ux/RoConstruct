@@ -1,0 +1,361 @@
+
+============================== 21:11:07 api:claude-sonnet-5-5
+
+============================== 21:11:07 api:claude-sonnet-5-5
+
+============================== 21:11:08 api:claude-sonnet-5-5
+
+============================== 21:11:08 api:claude-sonnet-5-5
+
+============================== 21:11:08 api:claude-opus-5-5
+
+============================== 21:18:57 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the target is a compiler-generated adjustor thunk (this -= 0x14, then jmp to
+// the primary vector deleting destructor). It cannot be written directly in C++, so I
+// model the class layout that makes MSVC emit it: TypedMemItem has a primary base of
+// size 0x14 and a second polymorphic base at offset 0x14 with a virtual destructor.
+// The base names, members and bodies below are guesses.
+
+namespace RBX {
+namespace Stats {
+
+class ItemBase {
+public:
+    virtual ~ItemBase();
+    char data[16];   // INFERRED: padding so the secondary base lands at +0x14
+};
+
+class ItemInterface {
+public:
+    virtual ~ItemInterface();
+};
+
+class TypedMemItem : public ItemBase, public ItemInterface {
+public:
+    virtual ~TypedMemItem();
+};
+
+ItemBase::~ItemBase() {}
+ItemInterface::~ItemInterface() {}
+TypedMemItem::~TypedMemItem() {}
+
+} // namespace Stats
+} // namespace RBX
+```
+============================== 21:19:25 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the target is a compiler-generated adjustor thunk (sub ecx,0x14 / jmp to the
+// primary vector deleting destructor). It cannot be written by hand without inline asm,
+// so I model the class layout that makes MSVC emit it: a 0x14-byte polymorphic primary
+// base plus a second polymorphic base at +0x14 with a virtual destructor.
+// A constructor is defined out of line so that the vftables, and with them the
+// destructor thunk, are emitted. All base names, members and bodies are guesses.
+
+namespace RBX {
+namespace Stats {
+
+class ItemBase {
+public:
+    ItemBase() {}
+    virtual ~ItemBase() {}
+    char data[16];   // INFERRED: padding so the secondary base lands at +0x14
+};
+
+class ItemInterface {
+public:
+    ItemInterface() {}
+    virtual ~ItemInterface() {}
+};
+
+class TypedMemItem : public ItemBase, public ItemInterface {
+public:
+    TypedMemItem();
+    virtual ~TypedMemItem();
+};
+
+TypedMemItem::TypedMemItem() {}
+TypedMemItem::~TypedMemItem() {}
+
+} // namespace Stats
+} // namespace RBX
+```
+============================== 17:49:58 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+namespace Stats {
+
+// INFERRED: no class header was available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// TypedMemItem::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to the real vector deleting destructor.
+
+// INFERRED: the primary base is 20 bytes (vfptr + 16 bytes) and has no
+// virtual destructor.
+class Local_005a4150_Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: the secondary base at offset 20 owns the virtual destructor.
+class Local_005a4150_Base1 {
+public:
+    virtual ~Local_005a4150_Base1() {}
+    int x;
+};
+
+class TypedMemItem : public Local_005a4150_Base0, public Local_005a4150_Base1 {
+public:
+    TypedMemItem();
+    virtual ~TypedMemItem();
+    int y;
+};
+
+// Out-of-line definitions emit the vftables and the adjustor{20} thunk.
+TypedMemItem::TypedMemItem() : y(0) {}
+TypedMemItem::~TypedMemItem() {}
+
+}
+}
+```
+
+============================== 17:50:07 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "stats/Stats.h"
+
+namespace RBX {
+namespace Stats {
+
+// INFERRED: the target is the compiler-generated thunk
+// TypedMemItem::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to the real vector deleting destructor.
+// No class body was available, so I assume the header declares
+// ~TypedMemItem() as virtual. Defining it out of line here makes the compiler
+// emit the vftable and the adjustor thunk.
+TypedMemItem::~TypedMemItem()
+{
+}
+
+}
+}
+```
+
+============================== 17:50:28 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "stats/Stats.h"
+
+namespace RBX {
+namespace Stats {
+
+// INFERRED: TypedMemItem's destructor is compiler-generated (the header does not
+// declare it), so it cannot be defined out of line (C2600). The target is the
+// compiler-generated thunk TypedMemItem::`vector deleting destructor'`adjustor{20}'
+// (sub ecx,14h; jmp real vector deleting dtor). It is emitted together with the
+// vftable when the class's implicit constructor is instantiated. A helper that
+// constructs and deletes an instance forces that emission.
+// INFERRED: assumes a default constructor is available.
+static TypedMemItem* Local_005a4150_make()
+{
+    return new TypedMemItem();
+}
+
+void Local_005a4150_use()
+{
+    delete Local_005a4150_make();
+}
+
+}
+}
+```
+
+============================== 18:12:40 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+namespace Stats {
+
+// INFERRED: no class header was available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// `TypedMemItem::`vector deleting destructor'`adjustor{20}'.
+// It exists because a secondary base with a virtual destructor sits at
+// offset 20. The thunk does `sub ecx,14h` and jumps to TypedMemItem's own
+// vector deleting destructor.
+
+// INFERRED: the primary base is 20 bytes (vfptr + 16 bytes), with no virtual destructor.
+class Local_005a4150_Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: the secondary base at offset 20 owns the virtual destructor.
+class Local_005a4150_Base1 {
+public:
+    virtual ~Local_005a4150_Base1() {}
+    int x;
+};
+
+class TypedMemItem : public Local_005a4150_Base0, public Local_005a4150_Base1 {
+public:
+    TypedMemItem();
+    virtual ~TypedMemItem();
+    int y;
+};
+
+// Out-of-line definitions force the vftables and the adjustor{20} thunk to be emitted.
+TypedMemItem::TypedMemItem() : y(0) {}
+TypedMemItem::~TypedMemItem() {}
+
+}
+}
+```
+
+============================== 18:12:49 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "stats/Stats.h"
+
+namespace RBX {
+namespace Stats {
+
+// INFERRED: the real TypedMemItem comes from the header. The target is the
+// compiler-generated `vector deleting destructor'`adjustor{20}' thunk
+// (sub ecx,14h; jmp to the vector deleting destructor). Defining the
+// destructor out of line makes the compiler emit the vftable and that thunk.
+TypedMemItem::~TypedMemItem()
+{
+}
+
+}
+}
+```
+
+============================== 18:13:04 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "stats/Stats.h"
+
+namespace RBX {
+namespace Stats {
+
+// INFERRED: the header declares no TypedMemItem destructor, so it cannot be
+// defined out of line (C2600). The target is the compiler-generated
+// `vector deleting destructor'`adjustor{20}' thunk (sub ecx,14h; jmp to the
+// vector deleting destructor). It is emitted together with the vftable, which
+// the compiler instantiates when the class is constructed and destroyed here.
+// INFERRED: assumes a default constructor; adjust if the header differs.
+static void Local_005a4150()
+{
+    TypedMemItem* item = new TypedMemItem();
+    delete item;
+}
+
+}
+}
+```
+
+============================== 18:24:14 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+namespace Stats {
+
+// INFERRED: no class header was available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// `TypedMemItem::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to TypedMemItem's own vector deleting destructor.
+
+// INFERRED: the primary base is 20 bytes (vfptr + 16 bytes) and has no virtual destructor.
+class Local_005a4150_Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: the secondary base at offset 20 owns the virtual destructor that TypedMemItem overrides.
+class Local_005a4150_Base1 {
+public:
+    virtual ~Local_005a4150_Base1() {}
+    int x;
+};
+
+class TypedMemItem : public Local_005a4150_Base0, public Local_005a4150_Base1 {
+public:
+    TypedMemItem();
+    virtual ~TypedMemItem();
+    int y;
+};
+
+// Defining these out of line emits the vftables and the adjustor{20} thunk.
+TypedMemItem::TypedMemItem() : y(0) {}
+TypedMemItem::~TypedMemItem() {}
+
+}
+}
+```
+
+============================== 18:24:22 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "stats/Stats.h"
+
+namespace RBX {
+namespace Stats {
+
+// INFERRED: the target is the compiler-generated thunk
+// `TypedMemItem::`vector deleting destructor'`adjustor{20}'`
+// (sub ecx,14h; jmp to the primary vector deleting destructor).
+// The real TypedMemItem comes from the header. Defining its destructor
+// out of line makes the compiler emit the vftable and this thunk.
+// INFERRED: the destructor is declared in the header but not defined inline.
+TypedMemItem::~TypedMemItem()
+{
+}
+
+}
+}
+```
+
+============================== 18:24:39 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "stats/Stats.h"
+
+namespace RBX {
+namespace Stats {
+
+// INFERRED: the target is the compiler-generated thunk
+// `TypedMemItem::`vector deleting destructor'`adjustor{20}'`
+// (sub ecx,14h; jmp to the primary vector deleting destructor).
+// The destructor is implicit in the header, so it cannot be defined out of
+// line (C2600). Constructing and deleting an object makes the compiler emit
+// the vftable and with it this thunk.
+// INFERRED: TypedMemItem is assumed to be default-constructible.
+TypedMemItem* Local_005a4150_make()
+{
+    return new TypedMemItem();
+}
+
+void Local_005a4150_free(TypedMemItem* p)
+{
+    delete p;
+}
+
+}
+}
+```

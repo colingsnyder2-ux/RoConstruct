@@ -1,0 +1,243 @@
+{
+  "name": "RobloxQTSweepIR3",
+  "source": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxQTSweepIR2.exe",
+  "source_sha256": "aed58ee1596a5e2790a0025e34f388b35e10813aaceac04dec53272d83400e2f",
+  "target": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxQTSweepIR3.exe",
+  "output_sha256": "19b2c67f9e6ec921e649b4262bd546b422e946d600bdd7beddaa055ce85c3e0c",
+  "sites_patched": 21,
+  "zero_sites_included": false,
+  "criteria": "accepted masked-equality handler rule: masked-identical callers and target bodies; zero calls may target a masked-identical mapped function",
+  "patches": [
+    {
+      "site": "00625f45",
+      "file_offset": 2249541,
+      "old_target": "004c4620",
+      "new_target": "0050a1e0",
+      "original_target": "00598fa0",
+      "original_offset": 101,
+      "caller_masked_equal": true,
+      "expected_masked_equal": true,
+      "actual_masked_equal": true
+    },
+    {
+      "site": "0060ee5d",
+      "file_offset": 2155101,
+      "old_target": "004c4620",
+      "new_target": "0050a1e0",
+      "original_target": "00598fa0",
+      "original_offset": 221,
+      "caller_masked_equal": true,
+      "expected_masked_equal": true,
+      "actual_masked_equal": true
+    },
+    {
+      "site": "00625790",
+      "file_offset": 2247568,
+      "old_target": "004c4620",
+      "new_target": "0050a1e0",
+      "original_target": "00598fa0",
+      "original_offset": 208,
+      "caller_masked_equal": true,
+      "expected_masked_equal": true,
+      "actual_masked_equal": true
+    },
+    {
+      "site": "006c4866",
+      "file_offset": 2899046,
+      "old_target": "004c4620",
+      "new_target": "0050a1e0",
+      "original_target": "00598fa0",
+      "original_offset": 182,
+      "caller_masked_equal": true,
+      "expected_masked_equal": true,
+      "actual_masked_equal": true
+    },
+    {
+      "site": "006351cf",
+      "file_offset": 2311631,
+      "old_target": "004da180",
+      "new_target": "00635f30",
+      "original_target": "005a7920",
+      "original_offset": 15,
+      "caller_masked_equal": true,
+      "expected_masked_equal": true,
+      "actual_masked_equal": true
+    },
+    {
+      "site": "006351ee",
+      "file_offset": 2311662,
+      "old_target": "004da180",
+      "new_target": "00635f30",
+      "original_target": "005a7920",
+      "original_offset": 46,
+      "caller_masked_equal": true,
+      "expected_masked_equal": true,
+      "actual_masked_equal": true
+    },
+    {
+      "site": "00418be7",
+      "file_offset": 98279,
+      "old_target": "00625260",
+      "new_target": "00507120",
+      "original_target": "00594a50",
+      "original_offset": 7,
+      "caller_masked_equal": true,
+      "expected_masked_equal": true,
+      "actual_masked_equal": true
+    },
+    {
+      "site": "00418bf2",
+      "file_offset": 98290,
+      "old_target": "00625260",
+      "new_target": "00624f50",
+      "original_target": "0056cae0",
+      "original_offset": 18,
+      "caller_masked_equal": true,
+      "expected_masked_equal": true,
+      "actual_masked_equal": true
+    },
+    {
+      "site": "00668ce0",
+      "file_offset": 2523360,
+      "old_target": "005f6460",
+      "new_target": "0043dd30",
+      "original_target": "00444550",
+      "original_offset": 0,
+      "caller_masked_equal": true,
+      "expected_masked_equal": true,
+      "actual_masked_equal": true
+    },
+    {
+      "site": "0060e131",
+      "file_offset": 2151729,
+      "old_target": "0060ab40",
+      "new_target": "0060ab60",
+      "original_target": "004851b0",
+      "original_offset": 17,
+      "caller_masked_equal": true,
+      "expected_masked_equal": true,
+      "actual_masked_equal": true
+    },
+    {
+      "site": "004757f5",
+      "file_offset": 478197,
+      "old_target": "00624f50",
+      "new_target": "00625260",
+      "original_target": "0056cdf0",
+      "original_offset": 85,
+      "caller_masked_equal": true,
+      "expected_masked_equal": true,
+      "actual_masked_equal": true
+    },
+    {
+      "site": "00485b75",
+      "file_offset": 544629,
+      "old_target": "006250a0",
+      "new_target": "00625260",
+      "original_target": "0056cdf0",
+      "original_offset": 85,
+      "caller_masked_equal": true,
+      "expected_masked_equal": true,
+      "actual_masked_equal": true
+    },
+    {
+      "site": "00605ba7",
+      "file_offset": 2117543,
+      "old_target": "004c3a50",
+      "new_target": "004bbb50",
+      "original_target": "00502a70",
+      "original_offset": 135,
+      "caller_masked_equal": true,
+      "expected_masked_equal": true,
+      "actual_masked_equal": true
+    },
+    {
+      "site": "00668c3d",
+      "file_offset": 2523197,
+      "old_target": "005f6460",
+      "new_target": "00525810",
+      "original_target": "005c00f0",
+      "original_offset": 93,
+      "caller_masked_equal": true,
+      "expected_masked_equal": true,
+      "actual_masked_equal": true
+    },
+    {
+      "site": "00668c6a",
+      "file_offset": 2523242,
+      "old_target": "00668b70",
+      "new_target": "00525ce0",
+      "original_target": "005c0780",
+      "original_offset": 138,
+      "caller_masked_equal": true,
+      "expected_masked_equal": true,
+      "actual_masked_equal": true
+    },
+    {
+      "site": "00668c6f",
+      "file_offset": 2523247,
+      "old_target": "00525ce0",
+      "new_target": "00633940",
+      "original_target": "005c0080",
+      "original_offset": 143,
+      "caller_masked_equal": true,
+      "expected_masked_equal": true,
+      "actual_masked_equal": true
+    },
+    {
+      "site": "00668c74",
+      "file_offset": 2523252,
+      "old_target": "00633940",
+      "new_target": "0044bed0",
+      "original_target": "00457af0",
+      "original_offset": 148,
+      "caller_masked_equal": true,
+      "expected_masked_equal": true,
+      "actual_masked_equal": true
+    },
+    {
+      "site": "00668c79",
+      "file_offset": 2523257,
+      "old_target": "0044bed0",
+      "new_target": "00525b20",
+      "original_target": "005c05c0",
+      "original_offset": 153,
+      "caller_masked_equal": true,
+      "expected_masked_equal": true,
+      "actual_masked_equal": true
+    },
+    {
+      "site": "00668c7e",
+      "file_offset": 2523262,
+      "old_target": "00525b20",
+      "new_target": "00668b70",
+      "original_target": "005c3a40",
+      "original_offset": 158,
+      "caller_masked_equal": true,
+      "expected_masked_equal": true,
+      "actual_masked_equal": true
+    },
+    {
+      "site": "0058e229",
+      "file_offset": 1627689,
+      "old_target": "0058eeb0",
+      "new_target": "006a7e50",
+      "original_target": "0063f040",
+      "original_offset": 9,
+      "caller_masked_equal": true,
+      "expected_masked_equal": true,
+      "actual_masked_equal": true
+    },
+    {
+      "site": "0078825a",
+      "file_offset": 3700314,
+      "old_target": "005dbcc0",
+      "new_target": "00717f30",
+      "original_target": "006bb570",
+      "original_offset": 10,
+      "caller_masked_equal": true,
+      "expected_masked_equal": true,
+      "actual_masked_equal": true
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/std-noinline-string
 #include "CRenderSettings.h"
 #include "reflection/enumconverter.h"
 #include <GLG3D/DXCaps.h>
@@ -121,6 +121,45 @@ void CRenderSettings::setShadowMode(ShadowMode value)
         raisePropertyChanged(prop_shadow);
     }
 }
+
+// INFERRED name; original 009317fc, a data-initialized pointer to "profiled5" (2007 analog: openrbx
+// Client/win/RenderSettings.cpp g_unk0x0091b48c).
+static const char* currentProfileName = "profiled5";
+
+#ifdef CRENDERSETTINGS_HEADER_DECLARES_CHECK_PROFILE
+// 004492d0 (thiscall ret 4; only caller CRobloxWnd::setDataModel 0045fa71 with false). Statement shape from the
+// 2007 analog FUN_0044d1b0; prop_profileName.getset +0x18 is 0096d52c.
+// Blocked: CRenderSettings.h (not this unit's file) must declare 'void checkProfile(bool force);' (INFERRED name).
+void CRenderSettings::checkProfile(bool force)
+{
+    if (force || profileName != currentProfileName) {
+        setMaxMeshDetail(100.0f);
+        setMinMeshDetail(100.0f);
+        setMaxMeshDetail(100.0f);
+        setMaxShadingQuality(100.0f);
+        setMinShadingQuality(100.0f);
+        setMaxShadingQuality(100.0f);
+        prop_profileName.setValue(this, currentProfileName);
+    }
+}
+#endif
+
+// 00449440 (registry placeholder func_00449440; thiscall, no arguments). Latches the graphics mode once per process:
+// the global 0096d358 (registry ?nativeStartupMode@@3HA) takes graphicsMode (+0x130) the first time it is still 0 and is
+// returned from then on. Callers: CRobloxWnd 0045d1da / 0045d377 / 0045d41e on CRenderSettings::singleton() (compare
+// with 1); the 2007 analog is openrbx Client/win/RenderSettings.h FUN_0044d430 (inline there, global g_unk0x00953ae0).
+// INFERRED: the name. GUARDED: CRenderSettings.h (not owned here) needs the declaration
+//     GraphicsMode getLatchedGraphicsMode();
+// A scratch compile with that declaration is IDENTICAL to 00449440 (21 B, relocs masked).
+#ifdef CRENDERSETTINGS_HEADER_DECLARES_LATCHED_GRAPHICS_MODE
+extern int nativeStartupMode;   // 0096d358
+CRenderSettings::GraphicsMode CRenderSettings::getLatchedGraphicsMode()
+{
+    if (!nativeStartupMode)
+        nativeStartupMode = graphicsMode;
+    return (GraphicsMode)nativeStartupMode;
+}
+#endif
 
 // 004491b0.
 void CRenderSettings::setFrameRateManagerMode(FrameRateManagerMode value)

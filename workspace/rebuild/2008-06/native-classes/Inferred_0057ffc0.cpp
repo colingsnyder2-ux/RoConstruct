@@ -5,6 +5,6 @@
 
 namespace RBX {
 
-template boost::shared_ptr<Hole> Creatable<Instance>::create<Hole>();
+template boost::shared_ptr<MotorFeature> Creatable<Instance>::create<MotorFeature>();
 
 }

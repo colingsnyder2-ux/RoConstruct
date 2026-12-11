@@ -1,0 +1,28 @@
+{
+  "counts": {
+    "observed": 1911,
+    "same": 1895,
+    "unpaired": 15,
+    "different": 1
+  },
+  "examples": [
+    {
+      "original_function": "0074a520",
+      "linked_function": "00751aa0",
+      "offset": 213,
+      "mnemonic": "mov",
+      "operand": 1,
+      "expected": [
+        "msvcr90.dll",
+        "_mbstok_s"
+      ],
+      "actual": [
+        "msvcr90.dll",
+        "strtok_s"
+      ],
+      "linked_slot": "00aa3c04",
+      "caller_masked_equal": true
+    }
+  ],
+  "limits": "Candidate pairing and matching instruction offsets inferred; indirect value use and runtime effects unverified."
+}

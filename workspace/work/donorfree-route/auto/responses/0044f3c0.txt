@@ -1,0 +1,224 @@
+
+============================== 17:13:20 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: static-local guard in a template static member; newIndex is a plain static of ServiceProvider.
+namespace RBX {
+class RunService;
+class ServiceProvider {
+public:
+    static unsigned int newIndex();
+    template<class T> static unsigned int doGetClassIndex();
+};
+
+template<class T>
+unsigned int ServiceProvider::doGetClassIndex() {
+    static unsigned int index = newIndex();
+    return index;
+}
+
+template unsigned int ServiceProvider::doGetClassIndex<RunService>();
+}
+```
+
+============================== 17:13:37 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/Service.h"
+
+namespace RBX {
+class RunService;
+
+// INFERRED: header (not checked) declares doGetClassIndex<T> and newIndex. An explicit specialization emits the same mangled symbol and works even if the primary template has no body.
+template<>
+unsigned int ServiceProvider::doGetClassIndex<RunService>() {
+    static unsigned int index = newIndex();
+    return index;
+}
+}
+```
+
+I haven't compiled this, and I couldn't read `v8tree/Service.h`. Both search tools were denied. If the header already has a body for the primary template, this may collide with it.
+
+============================== 17:43:01 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/ServiceProvider.h"
+
+namespace RBX {
+class RunService;
+}
+
+// INFERRED: header path and the static-member template declaration shape.
+template<>
+unsigned int RBX::ServiceProvider::doGetClassIndex<RBX::RunService>()
+{
+    static unsigned int index = RBX::ServiceProvider::newIndex();
+    return index;
+}
+```
+
+============================== 17:43:12 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the header path for ServiceProvider is unknown (v8datamodel/ServiceProvider.h does not exist),
+// so this file declares only the minimal members it needs. A class with only static member
+// declarations emits no code or vtable.
+namespace RBX {
+class RunService;
+
+class ServiceProvider {
+public:
+    static unsigned int newIndex();
+    template<typename T>
+    static unsigned int doGetClassIndex();
+};
+
+template<>
+unsigned int ServiceProvider::doGetClassIndex<RunService>()
+{
+    static unsigned int index = ServiceProvider::newIndex();
+    return index;
+}
+}
+```
+
+============================== 17:43:20 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/Service.h"
+
+namespace RBX {
+class RunService;
+
+// INFERRED: doGetClassIndex<T> is assumed to be declared in ServiceProvider (v8tree/Service.h)
+// as a static member template; newIndex() is the real static member called for the index.
+template<>
+unsigned int ServiceProvider::doGetClassIndex<RunService>()
+{
+    static unsigned int index = ServiceProvider::newIndex();
+    return index;
+}
+}
+```
+
+============================== 18:07:51 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/ServiceProvider.h"
+
+namespace RBX {
+class RunService;
+
+// INFERRED: header declares the static member template; this is the RunService specialization
+template<>
+unsigned int ServiceProvider::doGetClassIndex<RunService>()
+{
+    static unsigned int index = ServiceProvider::newIndex();
+    return index;
+}
+}
+```
+
+============================== 18:08:01 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/ServiceProvider.h"
+
+namespace RBX {
+class RunService;
+
+// INFERRED: header path v8tree/ServiceProvider.h (v8datamodel/ServiceProvider.h does not exist)
+// INFERRED: header declares the static member template; this is the RunService specialization
+template<>
+unsigned int ServiceProvider::doGetClassIndex<RunService>()
+{
+    static unsigned int index = ServiceProvider::newIndex();
+    return index;
+}
+}
+```
+
+============================== 18:08:11 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/DataModel.h"
+
+namespace RBX {
+class RunService;
+
+// INFERRED: v8tree/ServiceProvider.h is not in native-headers, so ServiceProvider comes in through DataModel.h
+// INFERRED: the header declares the static member template; this is the RunService specialization
+template<>
+unsigned int ServiceProvider::doGetClassIndex<RunService>()
+{
+    static unsigned int index = ServiceProvider::newIndex();
+    return index;
+}
+}
+```
+
+============================== 18:19:18 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/ServiceProvider.h"
+#include "v8datamodel/RunService.h"
+
+namespace RBX {
+
+// INFERRED: explicit specialization of the static member template, with a function-local static caching newIndex()
+template<>
+unsigned int ServiceProvider::doGetClassIndex<RunService>()
+{
+    static unsigned int index = ServiceProvider::newIndex();
+    return index;
+}
+
+}
+```
+
+============================== 18:19:27 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: ServiceProvider.h lives under v8tree (v8datamodel/ServiceProvider.h does not exist).
+#include "v8tree/ServiceProvider.h"
+
+namespace RBX {
+
+// RunService is only used as a template argument, so a forward declaration is enough.
+class RunService;
+
+// INFERRED: explicit specialization of the static member template, with a function-local static caching newIndex()
+template<>
+unsigned int ServiceProvider::doGetClassIndex<RunService>()
+{
+    static unsigned int index = ServiceProvider::newIndex();
+    return index;
+}
+
+}
+```
+
+============================== 18:19:40 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: v8tree/ServiceProvider.h and v8datamodel/ServiceProvider.h are both missing,
+// so ServiceProvider is reached through DataModel.h, which should pull it in.
+#include "v8datamodel/DataModel.h"
+
+namespace RBX {
+
+// RunService is only used as a template argument, so a forward declaration is enough.
+class RunService;
+
+// INFERRED: explicit specialization of the static member template, with a function-local static caching newIndex()
+template<>
+unsigned int ServiceProvider::doGetClassIndex<RunService>()
+{
+    static unsigned int index = ServiceProvider::newIndex();
+    return index;
+}
+
+}
+```

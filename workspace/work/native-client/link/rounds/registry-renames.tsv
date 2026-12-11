@@ -1,0 +1,19 @@
+addr	registry_now	proposed	evidence
+00409dc0	??_EBadConversion@RenderNew@RBX@@UAEPAXI@Z	??_GBadConversion@RenderNew@RBX@@UAEPAXI@Z	Fn_00409dc0.cpp
+00411350	func_00411350	?_GetBaseClass@CChatPrompt@@KGPAUCRuntimeClass@@XZ	agent report (exact unit)
+00411370	?PreCreateWindow@CEditView@@MAEHAAUtagCREATESTRUCTA@@@Z	?PreCreateWindow@CChatPrompt@@UAEHAAUtagCREATESTRUCTA@@@Z	agent report (exact unit)
+004120a0	?GetMessageMap@CEditView@@MBEPBUAFX_MSGMAP@@XZ	?GetMessageMap@CChatPrompt@@MBEPBUAFX_MSGMAP@@XZ	agent report (exact unit)
+00412aa0	??_ECChatPrompt@@UAEPAXI@Z	??_GCChatPrompt@@UAEPAXI@Z	agent report (exact unit)
+00432e20	func_00432e20	?GetRuntimeClass@CMultiPlayerPane@@UBEPAUCRuntimeClass@@XZ	agent report (exact unit)
+00432f70	func_00432f70	??_GCMultiPlayerPane@@UAEPAXI@Z	agent report (exact unit)
+00432fa0	func_00432fa0	?GetMessageMap@CMultiPlayerPane@@MBEPBUAFX_MSGMAP@@XZ	agent report (exact unit)
+00432fb0	func_00432fb0	?_GetBaseClass@CMultiPlayerPane@@KGPAUCRuntimeClass@@XZ	agent report (exact unit)
+00449d20	func_00449d20	?OnAppAbout@CRobloxApp@@QAEXXZ	Fn_00449d20.cpp
+004d7350	??_ESceneManager@RenderBase@RBX@@UAEPAXI@Z	??_GSceneManager@RenderBase@RBX@@UAEPAXI@Z	Fn_004d7350.cpp
+004e5b40	??_E_WeakPtr@G3D@@UAEPAXI@Z	??_G_WeakPtr@G3D@@UAEPAXI@Z	Fn_004e5b40.cpp
+004f0b60	??_E?$WeakReferenceCountedPointer@VChunk@RenderBase@RBX@@@G3D@@UAEPAXI@Z	??_G?$WeakReferenceCountedPointer@VChunk@RenderBase@RBX@@@G3D@@UAEPAXI@Z	Fn_004f0b60.cpp
+005a8720	func_005a8720	?getVersion@RBX@@YAHPAUlua_State@@@Z	Fn_005a8720.cpp
+005a9320	func_005a9320	?print@ScriptContext@RBX@@CAHPAUlua_State@@@Z	Fn_005a9320.cpp
+005aefa0	RBX::ScriptContext::openState	?openState@ScriptContext@RBX@@AAEXXZ	Fn_005aefa0.cpp
+005eca30	?getSurfaceInput@Surfaces@RBX@@QBEABVPropertyDescriptor@Reflection@2@W4NormalId@2@@Z	?getSurfaceType@Surfaces@RBX@@QBEABVPropertyDescriptor@Reflection@2@W4NormalId@2@@Z	Fn_005eca30.cpp
+007eee20	??__Edesc_setPing@@YAXXZ	??__Efunc_Resize@@YAXXZ	agent report (exact unit)

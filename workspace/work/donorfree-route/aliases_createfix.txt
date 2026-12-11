@@ -1,0 +1,2 @@
+func_00639900=??$create@V?$Value@VVector3@G3D@@$1?sVector3Value@RBX@@3PADA@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@V?$Value@VVector3@G3D@@$1?sVector3Value@RBX@@3PADA@RBX@@@boost@@XZ
+func_00639a00=??$create@V?$Value@VColor3@G3D@@$1?sColor3Value@RBX@@3PADA@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@V?$Value@VColor3@G3D@@$1?sColor3Value@RBX@@3PADA@RBX@@@boost@@XZ

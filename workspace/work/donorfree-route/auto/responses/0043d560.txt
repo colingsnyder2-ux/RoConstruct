@@ -1,0 +1,21 @@
+
+============================== 17:25:31 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+struct Local_0043d560 {
+    void* vtbl;
+    char pad[0x300]; // INFERRED: size covers offsets touched (0x20, 0x118)
+};
+
+extern "C" void* __fastcall fn_0043b400(Local_0043d560* self, int unusedEdx, int arg1, int arg2);
+
+extern "C" Local_0043d560* __fastcall fn_0043d560(Local_0043d560* self, int unusedEdx, int arg1, int arg2)
+{
+    fn_0043b400(self, 0, arg1, arg2);
+    // INFERRED: derived-class ctor resetting vtables (primary, +0x20, +0x118)
+    *(void**)self = (void*)0x81480c;
+    *(void**)((char*)self + 0x20) = (void*)0x8147ac;
+    *(void**)((char*)self + 0x118) = (void*)0x8147a4;
+    return self;
+}
+```

@@ -1,0 +1,71 @@
+
+============================== 18:02:03 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+// INFERRED: the disassembly pushes no stack args before this call, so only ecx is passed.
+extern "C" int __fastcall fn_0053f160(void* self, int unusedEdx);
+
+// INFERRED: scalar deleting destructor of Wml::ConvexHull3<float>::Triangle; the self type is unknown, so void* is used.
+extern "C" void* __fastcall fn_00540300(void* self, int unusedEdx, unsigned int flags)
+{
+    fn_0053f160(self, 0);
+    if (flags & 1)
+        ::operator delete(self);
+    return self;
+}
+```
+
+============================== 18:02:27 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+// The original was built with /Od (ebp frame, 'this' spilled to [ebp-4]), so optimization is turned off here.
+#pragma optimize("", off)
+
+// INFERRED: the disassembly pushes no stack args before this call, so only ecx is passed.
+extern "C" int __fastcall fn_0053f160(void* self);
+
+// INFERRED: scalar deleting destructor of Wml::ConvexHull3<float>::Triangle; the self type is unknown, so void* is used.
+extern "C" void* __fastcall fn_00540300(void* self, int, unsigned int flags)
+{
+    fn_0053f160(self);
+    if (flags & 1)
+        ::operator delete(self);
+    return self;
+}
+
+#pragma optimize("", on)
+```
+
+============================== 18:02:53 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+// INFERRED: the original was built with /Od (ebp frame, 'this' spilled to [ebp-4]), so optimization is off here.
+#pragma optimize("", off)
+
+// INFERRED: the disassembly pushes no stack args before this call, so only ecx is passed.
+extern "C" int __fastcall fn_0053f160(void* self);
+
+// INFERRED: file-local stand-in for Wml::ConvexHull3<float>::Triangle (real type not in the headers).
+struct Local_00540300
+{
+    // INFERRED: real __thiscall member so 'this' arrives in ecx only and edx is not spilled.
+    void* __thiscall scalarDelete(unsigned int flags)
+    {
+        fn_0053f160(this);
+        if (flags & 1)
+            ::operator delete(this);
+        return this;
+    }
+};
+
+// INFERRED: the C-linkage name fn_00540300 is bound to the member function via alternatename.
+#pragma comment(linker, "/alternatename:_fn_00540300=?scalarDelete@Local_00540300@@QAEPAXI@Z")
+
+#pragma optimize("", on)
+```

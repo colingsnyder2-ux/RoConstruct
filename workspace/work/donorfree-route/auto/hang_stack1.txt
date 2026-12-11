@@ -1,0 +1,373 @@
+************* Preparing the environment for Debugger Extensions Gallery repositories **************
+   ExtensionRepository : Implicit
+   UseExperimentalFeatureForNugetShare : true
+   AllowNugetExeUpdate : true
+   NonInteractiveNuget : true
+   AllowNugetMSCredentialProviderInstall : true
+   AllowParallelInitializationOfLocalRepositories : true
+   -- Configuring repositories
+      ----> Repository : LocalInstalled, Enabled: true
+      ----> Repository : UserExtensions, Enabled: true
+>>>>>>>>>>>>> Preparing the environment for Debugger Extensions Gallery repositories completed, duration 0.000 seconds
+************* Waiting for Debugger Extensions Gallery to Initialize **************
+>>>>>>>>>>>>> Waiting for Debugger Extensions Gallery to Initialize completed, duration 0.266 seconds
+   ----> Repository : UserExtensions, Enabled: true, Packages count: 0
+   ----> Repository : LocalInstalled, Enabled: true, Packages count: 46
+Microsoft (R) Windows Debugger Version 10.0.29680.1004 X86
+Copyright (c) Microsoft Corporation. All rights reserved.
+*** wait with pending attach
+************* Path validation summary **************
+Response                         Time (ms)     Location
+Deferred                                       srv*
+Symbol search path is: srv*
+Executable search path is: 
+WARNING: Process 47036 is not attached as a debuggee
+         The process can be examined but debug events will not be received
+................................................................
+................................................................
+...
+Loading unloaded module list
+...........
+(b7bc.b718): Wake debugger - code 80000007 (first chance)
+eax=00000000 ebx=009d02b6 ecx=00000011 edx=0125fd44 esi=00000000 edi=00000000
+eip=74b7123c esp=001adfec ebp=001ae030 iopl=0         nv up ei pl nz na po nc
+cs=0023  ss=002b  ds=002b  es=002b  fs=0053  gs=002b             efl=00000202
+win32u!NtUserWaitMessage+0xc:
+74b7123c c3              ret
+0:000> cdb: Reading initial command '!runaway 3;~*k 12;qd'
+ User Mode Time
+  Thread       Time
+    0:b718     0 days 0:00:02.109
+   23:6fac     0 days 0:00:00.015
+   18:ad90     0 days 0:00:00.015
+   26:a144     0 days 0:00:00.000
+   25:6bbc     0 days 0:00:00.000
+   24:6644     0 days 0:00:00.000
+   22:7ddc     0 days 0:00:00.000
+   21:2244     0 days 0:00:00.000
+   20:b038     0 days 0:00:00.000
+   19:b538     0 days 0:00:00.000
+   17:b5f8     0 days 0:00:00.000
+   16:b7e8     0 days 0:00:00.000
+   15:e70      0 days 0:00:00.000
+   14:62c4     0 days 0:00:00.000
+   13:b61c     0 days 0:00:00.000
+   12:b560     0 days 0:00:00.000
+   11:b628     0 days 0:00:00.000
+   10:b5e4     0 days 0:00:00.000
+    9:b5e0     0 days 0:00:00.000
+    8:a11c     0 days 0:00:00.000
+    7:6bd0     0 days 0:00:00.000
+    6:9780     0 days 0:00:00.000
+    5:e6c      0 days 0:00:00.000
+    4:7d00     0 days 0:00:00.000
+    3:6c64     0 days 0:00:00.000
+    2:340c     0 days 0:00:00.000
+    1:4020     0 days 0:00:00.000
+ Kernel Mode Time
+  Thread       Time
+    0:b718     0 days 0:00:00.906
+   26:a144     0 days 0:00:00.000
+   25:6bbc     0 days 0:00:00.000
+   24:6644     0 days 0:00:00.000
+   23:6fac     0 days 0:00:00.000
+   22:7ddc     0 days 0:00:00.000
+   21:2244     0 days 0:00:00.000
+   20:b038     0 days 0:00:00.000
+   19:b538     0 days 0:00:00.000
+   18:ad90     0 days 0:00:00.000
+   17:b5f8     0 days 0:00:00.000
+   16:b7e8     0 days 0:00:00.000
+   15:e70      0 days 0:00:00.000
+   14:62c4     0 days 0:00:00.000
+   13:b61c     0 days 0:00:00.000
+   12:b560     0 days 0:00:00.000
+   11:b628     0 days 0:00:00.000
+   10:b5e4     0 days 0:00:00.000
+    9:b5e0     0 days 0:00:00.000
+    8:a11c     0 days 0:00:00.000
+    7:6bd0     0 days 0:00:00.000
+    6:9780     0 days 0:00:00.000
+    5:e6c      0 days 0:00:00.000
+    4:7d00     0 days 0:00:00.000
+    3:6c64     0 days 0:00:00.000
+    2:340c     0 days 0:00:00.000
+    1:4020     0 days 0:00:00.000
+.  0  Id: b7bc.b718 Suspend: 1 Teb: 002ef000 Unfrozen
+ChildEBP RetAddr      
+001adfe8 7691fa39     win32u!NtUserWaitMessage+0xc
+001ae030 7691fe84     USER32!DialogBox2+0x1ba
+001ae060 76940a83     USER32!InternalDialogBox+0x11c
+001ae12c 7693f812     USER32!SoftModalMessageBox+0x6f3
+001ae288 76940317     USER32!MessageBoxWorker+0x309
+001ae314 7694014e     USER32!MessageBoxTimeoutW+0x187
+001ae348 7693fe65     USER32!MessageBoxTimeoutA+0xae
+*** WARNING: Unable to verify checksum for C:\Users\colin\RoConstruct\work\donorfree-route\run\RobloxQT.exe
+001ae368 004279be     USER32!MessageBoxA+0x45
+WARNING: Stack unwind information not available. Following frames may be wrong.
+001ae41c 76fe0fe0     RobloxQT!Ogre::MovableObject::getVisibilityFlags+0x694e
+001ae4c0 76f3a686     ntdll!LdrpLogFatalUserCallbackException+0x7f
+001ae4cc 76f7a292     ntdll!KiUserCallbackExceptionHandler+0x26
+001ae4f0 76f7a264     ntdll!ExecuteHandler2+0x26
+001ae5b8 76f3a73f     ntdll!ExecuteHandler+0x24
+001ae5b8 100c5974     ntdll!KiUserExceptionDispatcher+0xf
+00000000 00000000     rgmain!Ogre::Mesh::getSubMesh+0xc4
+   1  Id: b7bc.4020 Suspend: 1 Teb: 002f3000 Unfrozen
+ChildEBP RetAddr      
+0199fdb0 76f151b7     ntdll!NtWaitForWorkViaWorkerFactory+0xc
+0199ff74 74965d49     ntdll!TppWorkerThread+0x347
+0199ff84 76f2c88b     KERNEL32!BaseThreadInitThunk+0x19
+0199ffdc 76f2c811     ntdll!__RtlUserThreadStart+0x2b
+0199ffec 00000000     ntdll!_RtlUserThreadStart+0x1b
+   2  Id: b7bc.340c Suspend: 1 Teb: 002f7000 Unfrozen
+ChildEBP RetAddr      
+01adfdb0 76f151b7     ntdll!NtWaitForWorkViaWorkerFactory+0xc
+01adff74 74965d49     ntdll!TppWorkerThread+0x347
+01adff84 76f2c88b     KERNEL32!BaseThreadInitThunk+0x19
+01adffdc 76f2c811     ntdll!__RtlUserThreadStart+0x2b
+01adffec 00000000     ntdll!_RtlUserThreadStart+0x1b
+   3  Id: b7bc.6c64 Suspend: 1 Teb: 002fb000 Unfrozen
+ChildEBP RetAddr      
+01c1fdb0 76f151b7     ntdll!NtWaitForWorkViaWorkerFactory+0xc
+01c1ff74 74965d49     ntdll!TppWorkerThread+0x347
+01c1ff84 76f2c88b     KERNEL32!BaseThreadInitThunk+0x19
+01c1ffdc 76f2c811     ntdll!__RtlUserThreadStart+0x2b
+01c1ffec 00000000     ntdll!_RtlUserThreadStart+0x1b
+   4  Id: b7bc.7d00 Suspend: 1 Teb: 002ff000 Unfrozen
+ChildEBP RetAddr      
+039afdb0 76f151b7     ntdll!NtWaitForWorkViaWorkerFactory+0xc
+039aff74 74965d49     ntdll!TppWorkerThread+0x347
+039aff84 76f2c88b     KERNEL32!BaseThreadInitThunk+0x19
+039affdc 76f2c811     ntdll!__RtlUserThreadStart+0x2b
+039affec 00000000     ntdll!_RtlUserThreadStart+0x1b
+   5  Id: b7bc.e6c Suspend: 1 Teb: 00303000 Unfrozen
+ChildEBP RetAddr      
+0587f960 75ad0f3f     ntdll!NtWaitForMultipleObjects+0xc
+0587faf0 6c4b1cca     KERNELBASE!WaitForMultipleObjectsEx+0x18f
+0587fb88 6c46bf42     CoreMessaging!Microsoft::CoreUI::Dispatch::WaitController::Callback_WaitAny+0xb8
+0587fc08 6c46b727     CoreMessaging!Microsoft::CoreUI::Dispatch::Win32EventLoopBridge::Callback_DoWait+0xeb
+0587fc50 6c4a3d53     CoreMessaging!Microsoft::CoreUI::Dispatch::Win32EventLoopBridge::Callback_Wait+0xe7
+0587fcc4 6c4a4eea     CoreMessaging!Microsoft::CoreUI::Dispatch::WaitCollection::Callback_DoGeneralWait+0x102
+0587fd28 6c46a3eb     CoreMessaging!Microsoft::CoreUI::Dispatch::WaitController::Callback_OnDispatch+0x8a
+0587fd6c 6c469c90     CoreMessaging!Microsoft::CoreUI::Dispatch::Dispatcher::Callback_DispatchNextItem+0x149
+0587fdc4 6c45f782     CoreMessaging!Microsoft::CoreUI::Dispatch::Dispatcher::Callback_DispatchLoop+0xcd
+0587fe0c 6c46b365     CoreMessaging!Microsoft::CoreUI::Dispatch::EventLoop::Callback_RunCoreLoop+0x104
+0587fe60 6c45f616     CoreMessaging!Microsoft::CoreUI::Dispatch::Win32EventLoopBridge::Callback_Run+0xa5
+0587fec0 6c498244     CoreMessaging!Microsoft::CoreUI::Dispatch::EventLoop::Callback_Run+0x105
+0587fef4 6c48dcdb     CoreMessaging!Microsoft::CoreUI::Messaging::MessageSession::InterfaceImplementation$::_Microsoft_CoreUI_IExportMessageSession::Dispatcher::Run+0x34
+0587ff04 6c48c51d     CoreMessaging!Microsoft::CoreUI::IExportMessageSession::Interface$::StaticDispatcher::Run+0x24
+0587ff38 6c5b16cd     CoreMessaging!Microsoft::CoreUI::IExportMessageSession::ExportAdapter$::Run+0x7d
+0587ff6c 6c5b14bd     inputhost!MessagingThread::ThreadProc+0xae
+0587ff74 74965d49     inputhost!<lambda_cecc6f9ce105046d7a8accc8eef6a7fe>::<lambda_invoker_stdcall>+0xd
+0587ff84 76f2c88b     KERNEL32!BaseThreadInitThunk+0x19
+   6  Id: b7bc.9780 Suspend: 1 Teb: 00307000 Unfrozen
+ChildEBP RetAddr      
+05cbfd24 75ad00c8     ntdll!NtWaitForSingleObject+0xc
+05cbfd94 75ad0032     KERNELBASE!WaitForSingleObjectEx+0x88
+05cbfda8 0054ad04     KERNELBASE!WaitForSingleObject+0x12
+WARNING: Stack unwind information not available. Following frames may be wrong.
+05cbfdc4 00508105     RobloxQT!Ogre::MovableObject::getName+0x9854
+00000000 00000000     RobloxQT!Ogre::MovableObject::_notifyCreator+0xf9c5
+   7  Id: b7bc.6bd0 Suspend: 1 Teb: 0030b000 Unfrozen
+ChildEBP RetAddr      
+0668fdbc 75ad0f3f     ntdll!NtWaitForMultipleObjects+0xc
+0668ff4c 763e0f46     KERNELBASE!WaitForMultipleObjectsEx+0x18f
+0668ff74 74965d49     CRYPT32!ILS_WaitForThreadProc+0x26
+0668ff84 76f2c88b     KERNEL32!BaseThreadInitThunk+0x19
+0668ffdc 76f2c811     ntdll!__RtlUserThreadStart+0x2b
+0668ffec 00000000     ntdll!_RtlUserThreadStart+0x1b
+   8  Id: b7bc.a11c Suspend: 1 Teb: 00313000 Unfrozen
+ChildEBP RetAddr      
+0688fdb0 76f151b7     ntdll!NtWaitForWorkViaWorkerFactory+0xc
+0688ff74 74965d49     ntdll!TppWorkerThread+0x347
+0688ff84 76f2c88b     KERNEL32!BaseThreadInitThunk+0x19
+0688ffdc 76f2c811     ntdll!__RtlUserThreadStart+0x2b
+0688ffec 00000000     ntdll!_RtlUserThreadStart+0x1b
+   9  Id: b7bc.b5e0 Suspend: 1 Teb: 00317000 Unfrozen
+ChildEBP RetAddr      
+03defc28 75ad0f3f     ntdll!NtWaitForMultipleObjects+0xc
+03defdb8 76b77a87     KERNELBASE!WaitForMultipleObjectsEx+0x18f
+03defef4 76b7abc3     combase!WaitCoalesced+0xad
+03deff2c 76b777ec     combase!CROIDTable::WorkerThreadLoop+0x53
+03deff64 76bb3c0f     combase!CRpcThread::WorkerLoop+0x4b
+03deff74 74965d49     combase!CRpcThreadCache::RpcWorkerThreadEntry+0x1f
+03deff84 76f2c88b     KERNEL32!BaseThreadInitThunk+0x19
+03deffdc 76f2c811     ntdll!__RtlUserThreadStart+0x2b
+03deffec 00000000     ntdll!_RtlUserThreadStart+0x1b
+  10  Id: b7bc.b5e4 Suspend: 1 Teb: 0031b000 Unfrozen
+ChildEBP RetAddr      
+03f2fdb0 76f151b7     ntdll!NtWaitForWorkViaWorkerFactory+0xc
+03f2ff74 74965d49     ntdll!TppWorkerThread+0x347
+03f2ff84 76f2c88b     KERNEL32!BaseThreadInitThunk+0x19
+03f2ffdc 76f2c811     ntdll!__RtlUserThreadStart+0x2b
+03f2ffec 00000000     ntdll!_RtlUserThreadStart+0x1b
+  11  Id: b7bc.b628 Suspend: 1 Teb: 0031f000 Unfrozen
+ChildEBP RetAddr      
+0406fdb0 76f151b7     ntdll!NtWaitForWorkViaWorkerFactory+0xc
+0406ff74 74965d49     ntdll!TppWorkerThread+0x347
+0406ff84 76f2c88b     KERNEL32!BaseThreadInitThunk+0x19
+0406ffdc 76f2c811     ntdll!__RtlUserThreadStart+0x2b
+0406ffec 00000000     ntdll!_RtlUserThreadStart+0x1b
+  12  Id: b7bc.b560 Suspend: 1 Teb: 00323000 Unfrozen
+ChildEBP RetAddr      
+0dd0fc30 76f53a89     ntdll!NtDelayExecution+0xc
+0dd0fc54 75adbb50     ntdll!RtlDelayExecution+0xe9
+0dd0fcbc 75adbaef     KERNELBASE!SleepEx+0x50
+0dd0fccc 00513912     KERNELBASE!Sleep+0xf
+WARNING: Stack unwind information not available. Following frames may be wrong.
+00000000 00000000     RobloxQT!Ogre::ShadowRenderable::getSquaredViewDepth+0x9bf2
+  13  Id: b7bc.b61c Suspend: 1 Teb: 00333000 Unfrozen
+ChildEBP RetAddr      
+0614fe44 75ad00c8     ntdll!NtWaitForSingleObject+0xc
+0614feb4 75ad0032     KERNELBASE!WaitForSingleObjectEx+0x88
+0614fec8 65eb9a46     KERNELBASE!WaitForSingleObject+0x12
+0614ff34 754d8ca5     mshtml!Memory::RecyclerParallelThread::StaticThreadProc+0x76
+0614ff6c 754d8d71     msvcrt!_callthreadstartex+0x25
+0614ff74 74965d49     msvcrt!_threadstartex+0x61
+0614ff84 76f2c88b     KERNEL32!BaseThreadInitThunk+0x19
+0614ffdc 76f2c811     ntdll!__RtlUserThreadStart+0x2b
+0614ffec 00000000     ntdll!_RtlUserThreadStart+0x1b
+  14  Id: b7bc.62c4 Suspend: 1 Teb: 00337000 Unfrozen
+ChildEBP RetAddr      
+064ffe44 75ad00c8     ntdll!NtWaitForSingleObject+0xc
+064ffeb4 75ad0032     KERNELBASE!WaitForSingleObjectEx+0x88
+064ffec8 65eb9a46     KERNELBASE!WaitForSingleObject+0x12
+064fff34 754d8ca5     mshtml!Memory::RecyclerParallelThread::StaticThreadProc+0x76
+064fff6c 754d8d71     msvcrt!_callthreadstartex+0x25
+064fff74 74965d49     msvcrt!_threadstartex+0x61
+064fff84 76f2c88b     KERNEL32!BaseThreadInitThunk+0x19
+064fffdc 76f2c811     ntdll!__RtlUserThreadStart+0x2b
+064fffec 00000000     ntdll!_RtlUserThreadStart+0x1b
+  15  Id: b7bc.e70 Suspend: 1 Teb: 0033b000 Unfrozen
+ChildEBP RetAddr      
+0e08fd1c 75ad0f3f     ntdll!NtWaitForMultipleObjects+0xc
+0e08feac 65eb6fed     KERNELBASE!WaitForMultipleObjectsEx+0x18f
+0e08fefc 65eb570c     mshtml!Memory::Recycler::ThreadProc+0xff
+0e08ff34 754d8ca5     mshtml!Memory::Recycler::StaticThreadProc+0x1c
+0e08ff6c 754d8d71     msvcrt!_callthreadstartex+0x25
+0e08ff74 74965d49     msvcrt!_threadstartex+0x61
+0e08ff84 76f2c88b     KERNEL32!BaseThreadInitThunk+0x19
+0e08ffdc 76f2c811     ntdll!__RtlUserThreadStart+0x2b
+0e08ffec 00000000     ntdll!_RtlUserThreadStart+0x1b
+  16  Id: b7bc.b7e8 Suspend: 1 Teb: 0033f000 Unfrozen
+ChildEBP RetAddr      
+0e1bfdb0 768b8ba1     win32u!NtUserMsgWaitForMultipleObjectsEx+0xc
+0e1bfdd4 76b7604e     USER32!MsgWaitForMultipleObjectsEx+0x51
+0e1bfe44 76ba8173     combase!CCliModalLoop::BlockFn+0x152
+0e1bff04 76ba8045     combase!ClassicSTAThreadWaitForHandles+0xb3
+0e1bff2c 65ee884f     combase!CoWaitForMultipleHandles+0x75
+0e1bff58 65f5904f     mshtml!CDwnTaskExec::ThreadExec+0x12f
+0e1bff6c 65f58fed     mshtml!CExecFT::ThreadProc+0x58
+0e1bff74 74965d49     mshtml!CExecFT::StaticThreadProc+0xd
+0e1bff84 76f2c88b     KERNEL32!BaseThreadInitThunk+0x19
+0e1bffdc 76f2c811     ntdll!__RtlUserThreadStart+0x2b
+0e1bffec 00000000     ntdll!_RtlUserThreadStart+0x1b
+  17  Id: b7bc.b5f8 Suspend: 1 Teb: 0034b000 Unfrozen
+ChildEBP RetAddr      
+061ef6fc 75ad00c8     ntdll!NtWaitForSingleObject+0xc
+061ef76c 75ad0032     KERNELBASE!WaitForSingleObjectEx+0x88
+061ef780 62c70a59     KERNELBASE!WaitForSingleObject+0x12
+WARNING: Stack unwind information not available. Following frames may be wrong.
+061ef7bc 62c6e1c3     nvd3dum+0x14d0a59
+061eff2c 62c7a717     nvd3dum+0x14ce1c3
+061eff3c 62f8ac40     nvd3dum+0x14da717
+061eff74 74965d49     nvd3dum!SetDependencyInfo+0x262590
+061eff84 76f2c88b     KERNEL32!BaseThreadInitThunk+0x19
+061effdc 76f2c811     ntdll!__RtlUserThreadStart+0x2b
+061effec 00000000     ntdll!_RtlUserThreadStart+0x1b
+  18  Id: b7bc.ad90 Suspend: 1 Teb: 0034f000 Unfrozen
+ChildEBP RetAddr      
+0c4bfea8 737174e6     ntdll!NtWaitForMultipleObjects+0xc
+0c4bff74 74965d49     WINMM!timeThread+0x56
+0c4bff84 76f2c88b     KERNEL32!BaseThreadInitThunk+0x19
+0c4bffdc 76f2c811     ntdll!__RtlUserThreadStart+0x2b
+0c4bffec 00000000     ntdll!_RtlUserThreadStart+0x1b
+  19  Id: b7bc.b538 Suspend: 1 Teb: 00353000 Unfrozen
+ChildEBP RetAddr      
+0c5ffec0 76f53a89     ntdll!NtDelayExecution+0xc
+0c5ffee0 75adbb50     ntdll!RtlDelayExecution+0xe9
+0c5fff48 75adbaef     KERNELBASE!SleepEx+0x50
+*** WARNING: Unable to verify checksum for C:\Users\colin\RoConstruct\work\donorfree-route\run\fmodex.dll
+0c5fff58 01d32ce5     KERNELBASE!Sleep+0xf
+WARNING: Stack unwind information not available. Following frames may be wrong.
+0c5fff74 74965d49     fmodex+0x2ce5
+0c5fff84 76f2c88b     KERNEL32!BaseThreadInitThunk+0x19
+0c5fffdc 76f2c811     ntdll!__RtlUserThreadStart+0x2b
+0c5fffec 00000000     ntdll!_RtlUserThreadStart+0x1b
+  20  Id: b7bc.b038 Suspend: 1 Teb: 00357000 Unfrozen
+ChildEBP RetAddr      
+0c73fd24 75ad00c8     ntdll!NtWaitForSingleObject+0xc
+0c73fd94 75ad0032     KERNELBASE!WaitForSingleObjectEx+0x88
+0c73fda8 0054ad04     KERNELBASE!WaitForSingleObject+0x12
+WARNING: Stack unwind information not available. Following frames may be wrong.
+0c73fdc4 00508105     RobloxQT!Ogre::MovableObject::getName+0x9854
+00000000 00000000     RobloxQT!Ogre::MovableObject::_notifyCreator+0xf9c5
+  21  Id: b7bc.2244 Suspend: 1 Teb: 0035b000 Unfrozen
+ChildEBP RetAddr      
+0c87fc48 76f55461     ntdll!NtWaitForAlertByThreadId+0xc
+0c87fc7c 76f29120     ntdll!RtlpWaitOnAddressWithTimeout+0xca
+0c87fd1c 76f5017c     ntdll!RtlpWaitOnCriticalSection+0x2c0
+0c87fd4c 76f12743     ntdll!RtlpEnterCriticalSectionContended+0x1dc
+0c87fd60 004ded32     ntdll!RtlEnterCriticalSection+0x63
+WARNING: Stack unwind information not available. Following frames may be wrong.
+0c87feb0 00508667     RobloxQT!Ogre::MemoryManager::operator=+0xd882
+0c87ff68 739234c7     RobloxQT!Ogre::MovableObject::_notifyCreator+0xff27
+0c87ff74 74965d49     MSVCR90!_threadstartex+0x69
+0c87ff84 76f2c88b     KERNEL32!BaseThreadInitThunk+0x19
+0c87ffdc 76f2c811     ntdll!__RtlUserThreadStart+0x2b
+0c87ffec 00000000     ntdll!_RtlUserThreadStart+0x1b
+  22  Id: b7bc.7ddc Suspend: 1 Teb: 0035f000 Unfrozen
+ChildEBP RetAddr      
+0e89fe9c 75ad00c8     ntdll!NtWaitForSingleObject+0xc
+0e89ff0c 75ad0032     KERNELBASE!WaitForSingleObjectEx+0x88
+0e89ff20 65f5927f     KERNELBASE!WaitForSingleObject+0x12
+0e89ff58 65f5904f     mshtml!CTimerMan::ThreadExec+0x7f
+0e89ff6c 65f58fed     mshtml!CExecFT::ThreadProc+0x58
+0e89ff74 74965d49     mshtml!CExecFT::StaticThreadProc+0xd
+0e89ff84 76f2c88b     KERNEL32!BaseThreadInitThunk+0x19
+0e89ffdc 76f2c811     ntdll!__RtlUserThreadStart+0x2b
+0e89ffec 00000000     ntdll!_RtlUserThreadStart+0x1b
+  23  Id: b7bc.6fac Suspend: 1 Teb: 00363000 Unfrozen
+ChildEBP RetAddr      
+0e99fc6c 75ad0f3f     ntdll!NtWaitForMultipleObjects+0xc
+0e99fdfc 75ad0d98     KERNELBASE!WaitForMultipleObjectsEx+0x18f
+0e99fe18 65fea2cc     KERNELBASE!WaitForMultipleObjects+0x18
+0e99ff64 65f3aa60     mshtml!CVSyncProvider::Run+0x131
+0e99ff74 74965d49     mshtml!CVSyncProvider::RunThread+0x20
+0e99ff84 76f2c88b     KERNEL32!BaseThreadInitThunk+0x19
+0e99ffdc 76f2c811     ntdll!__RtlUserThreadStart+0x2b
+0e99ffec 00000000     ntdll!_RtlUserThreadStart+0x1b
+  24  Id: b7bc.6644 Suspend: 1 Teb: 00367000 Unfrozen
+ChildEBP RetAddr      
+0ea9fdb0 76f151b7     ntdll!NtWaitForWorkViaWorkerFactory+0xc
+0ea9ff74 74965d49     ntdll!TppWorkerThread+0x347
+0ea9ff84 76f2c88b     KERNEL32!BaseThreadInitThunk+0x19
+0ea9ffdc 76f2c811     ntdll!__RtlUserThreadStart+0x2b
+0ea9ffec 00000000     ntdll!_RtlUserThreadStart+0x1b
+  25  Id: b7bc.6bbc Suspend: 1 Teb: 0036b000 Unfrozen
+ChildEBP RetAddr      
+0ec2fdb0 76f151b7     ntdll!NtWaitForWorkViaWorkerFactory+0xc
+0ec2ff74 74965d49     ntdll!TppWorkerThread+0x347
+0ec2ff84 76f2c88b     KERNEL32!BaseThreadInitThunk+0x19
+0ec2ffdc 76f2c811     ntdll!__RtlUserThreadStart+0x2b
+0ec2ffec 00000000     ntdll!_RtlUserThreadStart+0x1b
+  26  Id: b7bc.a144 Suspend: 1 Teb: 0036f000 Unfrozen
+ChildEBP RetAddr      
+0ff6fef8 7694efc2     win32u!NtUserGetMessage+0xc
+0ff6ff3c 73716829     USER32!GetMessageA+0xf2
+0ff6ff74 74965d49     WINMM!mciwindow+0xc9
+0ff6ff84 76f2c88b     KERNEL32!BaseThreadInitThunk+0x19
+0ff6ffdc 76f2c811     ntdll!__RtlUserThreadStart+0x2b
+0ff6ffec 00000000     ntdll!_RtlUserThreadStart+0x1b
+quit:
+NatVis script unloaded from 'C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2611.4001.0_x64__8wekyb3d8bbwe\x86\Visualizers\atlmfc.natvis'
+NatVis script unloaded from 'C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2611.4001.0_x64__8wekyb3d8bbwe\x86\Visualizers\concurrency.natvis'
+NatVis script unloaded from 'C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2611.4001.0_x64__8wekyb3d8bbwe\x86\Visualizers\cpp_rest.natvis'
+NatVis script unloaded from 'C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2611.4001.0_x64__8wekyb3d8bbwe\x86\Visualizers\ObjectiveC.natvis'
+NatVis script unloaded from 'C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2611.4001.0_x64__8wekyb3d8bbwe\x86\Visualizers\stl.natvis'
+NatVis script unloaded from 'C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2611.4001.0_x64__8wekyb3d8bbwe\x86\Visualizers\Windows.Data.Json.natvis'
+NatVis script unloaded from 'C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2611.4001.0_x64__8wekyb3d8bbwe\x86\Visualizers\Windows.Devices.Geolocation.natvis'
+NatVis script unloaded from 'C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2611.4001.0_x64__8wekyb3d8bbwe\x86\Visualizers\Windows.Devices.Sensors.natvis'
+NatVis script unloaded from 'C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2611.4001.0_x64__8wekyb3d8bbwe\x86\Visualizers\Windows.Media.natvis'
+NatVis script unloaded from 'C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2611.4001.0_x64__8wekyb3d8bbwe\x86\Visualizers\windows.natvis'
+NatVis script unloaded from 'C:\Program Files\WindowsApps\Microsoft.WinDbg_1.2611.4001.0_x64__8wekyb3d8bbwe\x86\Visualizers\winrt.natvis'

@@ -1,0 +1,20 @@
+lua_core batch 1 {'pass': 10}
+lua_core batch 2 {'pass': 10}
+lua_string_table_math batch 1 {'pass': 10}
+lua_string_table_math batch 2 {'pass': 10}
+lua_string_table_math batch 3 {'pass': 9}
+value_types batch 1 {'pass': 8, 'original_failed': 2}
+value_types batch 2 {'pass': 4, 'original_failed': 2}
+instance_values batch 1 {'pass': 10}
+instance_values batch 2 {'pass': 10}
+instance_values batch 3 {'pass': 4}
+services_and_properties batch 1 {'pass': 10}
+services_and_properties batch 2 {'pass': 9, 'original_failed': 1}
+services_and_properties batch 3 {'pass': 8, 'original_failed': 2}
+services_and_properties batch 4 {'pass': 5, 'fail': 1}
+gui_camera_physics batch 1 {'original_failed': 10}
+gui_camera_physics batch 2 {'original_failed': 9, 'pass': 1}
+gui_camera_physics batch 3 {'pass': 3, 'original_failed': 3, 'fail': 4}
+gui_camera_physics batch 4 {'original_failed': 5, 'pass': 1}
+API PARITY: 122 / 127 scored original-supported comparisons; 0 unknown; 34 original failed
+Results: C:\Users\colin\RoConstruct\work\donorfree-route\auto\api_parity_scorecard.json

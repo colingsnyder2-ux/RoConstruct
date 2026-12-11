@@ -1,0 +1,68 @@
+
+============================== 17:00:48 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: static BoundProp<TextureId,1> Sky::prop_SkyRt atexit destructor.
+// Member at 0x97b814 is a heap pointer freed by operator delete; 0x97b7fc gets vtable 0x80b730.
+extern "C" void __cdecl operator_delete_6a067a(void*) __asm__("");
+
+extern void* g_0097b814;
+extern void* g_0097b7fc;
+
+namespace RBX { namespace Reflection {
+template<class T, int N> class BoundProp;
+} class TextureId; }
+
+extern "C" void __cdecl fn_006a067a(void* p);
+extern void* g_0097b814_ptr;
+
+static void __cdecl dtor_prop_SkyRt()
+{
+    extern void* volatile g_0097b814_p;
+    if (g_0097b814_p)
+        operator delete(g_0097b814_p);
+}
+```
+
+I did not compile or check this, and it is probably wrong. I wrote it from the disassembly alone, so treat it as a rough draft.
+
+- **Linkage and name:** The function has no mangled name, so it won't link under the target symbol. I didn't define it as `RBX::Sky::prop_SkyRt`'s atexit destructor.
+- **Missing vtable store:** It also skips the vtable store to `0x97b7fc`.
+- **Invalid constructs:** The `__asm__` declaration, the unused externs and the `volatile` are invalid or pointless for MSVC.
+
+A usable attempt needs the real `Sky`/`BoundProp` headers. It also needs the global declared as the static member, so the compiler generates the destructor itself.
+
+============================== 17:01:06 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the layout is guessed. The object at 0x97b7fc has a vtable at +0, and a heap pointer at +0x18 (0x97b814) that the base destructor frees. 0x80b730 is the base-class vtable that the derived destructor stores during teardown.
+#include <new>
+
+namespace RBX {
+class TextureId {};
+
+namespace Reflection {
+class PropDescriptorBase {
+public:
+    PropDescriptorBase() : owned(0) {}
+    virtual ~PropDescriptorBase() { if (owned) operator delete(owned); }
+    int pad[5]; // INFERRED: fills the gap between the vtable and the pointer at +0x18
+    void* owned;
+};
+
+template<class T, int N>
+class BoundProp : public PropDescriptorBase {
+public:
+    BoundProp() {}
+    virtual ~BoundProp() {}
+};
+}
+
+class Sky {
+public:
+    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
+};
+
+Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+}
+```

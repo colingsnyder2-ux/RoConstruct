@@ -1,0 +1,107 @@
+{
+  "groups": {
+    "pe_headers": {
+      "total": 1024,
+      "equal": 640,
+      "different": 384,
+      "missing": 0
+    },
+    "uncataloged_code": {
+      "total": 222304,
+      "equal": 16795,
+      "different": 205509,
+      "missing": 0
+    },
+    "rdata_other": {
+      "total": 954316,
+      "equal": 76945,
+      "different": 877371,
+      "missing": 0
+    },
+    "data_other": {
+      "total": 279552,
+      "equal": 14560,
+      "different": 264992,
+      "missing": 0
+    },
+    "tls": {
+      "total": 512,
+      "equal": 139,
+      "different": 373,
+      "missing": 0
+    },
+    "resource_region": {
+      "total": 524800,
+      "equal": 56714,
+      "different": 468086,
+      "missing": 0
+    },
+    "relocations": {
+      "total": 580096,
+      "equal": 6990,
+      "different": 573106,
+      "missing": 0
+    },
+    "cataloged_code": {
+      "total": 3742156,
+      "equal": 119561,
+      "different": 3622595,
+      "missing": 0
+    },
+    "cataloged_generated": {
+      "total": 67517,
+      "equal": 2365,
+      "different": 65152,
+      "missing": 0
+    },
+    "cataloged_adjustor": {
+      "total": 18145,
+      "equal": 858,
+      "different": 17287,
+      "missing": 0
+    },
+    "cataloged_thunk": {
+      "total": 9605,
+      "equal": 330,
+      "different": 9275,
+      "missing": 0
+    },
+    "cataloged_exception_handling": {
+      "total": 137649,
+      "equal": 6059,
+      "different": 131590,
+      "missing": 0
+    },
+    "vtable_candidate": {
+      "total": 223024,
+      "equal": 18618,
+      "different": 204406,
+      "missing": 0
+    },
+    "import_table_subset": {
+      "total": 24836,
+      "equal": 938,
+      "different": 23898,
+      "missing": 0
+    }
+  },
+  "original_bytes": 6785536,
+  "rebuilt_bytes": 15268352,
+  "rebuilt_extra_bytes": 8482816,
+  "original_missing_bytes": 0,
+  "rebuilt_extra_by_section": {
+    "rdata_other": 842752,
+    "data_other": 6417920,
+    "tls": 512,
+    "resource_region": 525312,
+    "relocations": 696320
+  },
+  "source_sha256": {
+    "original": "2fbbfdf8577b5b28ea198c14747613ba8fd83d094363b2b23fe2f9e587343764",
+    "rebuilt": "2f52de7b6f9e3e13d3237b40f7d94257a90eab2f16b5da55f2b139d0809e3fa4"
+  },
+  "cataloged_function_ranges_painted": 41112,
+  "vtable_candidate_ranges_painted": 6449,
+  "category_priority": "imports > candidate vtables > function ranges > PE section > header > unclassified; overlapping ranges assigned once",
+  "limits": "Literal same-file-offset comparisons only: shifted sections/code often appear different even when semantically equivalent. Original catalog ranges and vtables are inferred. Imports cover descriptor and thunk subsets. Additional rebuilt bytes are grouped by PE section, without inferred symbol boundaries."
+}

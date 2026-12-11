@@ -1,0 +1,296 @@
+[
+{
+"addr": "00401e80",
+"name": "func_00401e80",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00401f50",
+"name": "func_00401f50",
+"size": 112,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00401fc0",
+"name": "func_00401fc0",
+"size": 64,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "004021d0",
+"name": "func_004021d0",
+"size": 80,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00403ab0",
+"name": "func_00403ab0",
+"size": 64,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00403f40",
+"name": "func_00403f40",
+"size": 256,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00405060",
+"name": "func_00405060",
+"size": 304,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "004056f0",
+"name": "func_004056f0",
+"size": 256,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "004057f0",
+"name": "func_004057f0",
+"size": 656,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0042ba50",
+"name": "func_0042ba50",
+"size": 160,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0044a320",
+"name": "func_0044a320",
+"size": 176,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0044a3d0",
+"name": "func_0044a3d0",
+"size": 128,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0044b6b0",
+"name": "func_0044b6b0",
+"size": 144,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0044c620",
+"name": "func_0044c620",
+"size": 320,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0056ac60",
+"name": "func_0056ac60",
+"size": 96,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0056fe30",
+"name": "?axes@Shape@G3D@@UAEAAVCoordinateFrame@2@XZ",
+"size": 96,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00574fc0",
+"name": "func_00574fc0",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00596700",
+"name": "func_00596700",
+"size": 208,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "005f24c0",
+"name": "func_005f24c0",
+"size": 54,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "005f24f6",
+"name": "func_005f24f6",
+"size": 31,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "005f3a90",
+"name": "func_005f3a90",
+"size": 48,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006a1304",
+"name": "?LoadStdProfileSettings@CWinApp@@IAEXI@Z",
+"size": 6,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006a2046",
+"name": "func_006a2046",
+"size": 6,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006a2550",
+"name": "func_006a2550",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006aca90",
+"name": "func_006aca90",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006ae0e0",
+"name": "func_006ae0e0",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006b4de0",
+"name": "func_006b4de0",
+"size": 48,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006bc0f0",
+"name": "?Add@CPtrArray@@QAEHPAX@Z",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006bc160",
+"name": "func_006bc160",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006e3490",
+"name": "func_006e3490",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006e8030",
+"name": "?box@Shape@G3D@@UAEAAVBox@2@XZ",
+"size": 48,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006e8d40",
+"name": "func_006e8d40",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "006f70a0",
+"name": "?supports@GLCaps@G3D@@SA_NPBVTextureFormat@2@@Z",
+"size": 128,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "007017e0",
+"name": "func_007017e0",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0070e980",
+"name": "func_0070e980",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00718990",
+"name": "func_00718990",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0071c740",
+"name": "?ray@Shape@G3D@@UAEAAVRay@2@XZ",
+"size": 48,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0071f200",
+"name": "func_0071f200",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "00754fd0",
+"name": "func_00754fd0",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0075b120",
+"name": "func_0075b120",
+"size": 16,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0077d680",
+"name": "func_0077d680",
+"size": 32,
+"kind": "recover",
+"mentions": []
+},
+{
+"addr": "0078e670",
+"name": "?axes@Shape@G3D@@UAEAAVCoordinateFrame@2@XZ",
+"size": 112,
+"kind": "recover",
+"mentions": []
+}
+]

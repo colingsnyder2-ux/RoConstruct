@@ -1,0 +1,32 @@
+[w-] control
+[w1] drafting
+[w1] draft 1/2 (sonnet)
+[w0] drafting
+[w0] draft 1/2 (sonnet)
+[w1] compiling draft 1
+[w0] compiling draft 1
+[w1] byte score 63.2%: retrying with the diff
+[w1] draft 2/2 (sonnet)
+[w0] byte score 27.0%: retrying with the diff
+[w0] draft 2/2 (sonnet)
+[w0] compiling draft 2
+[w0] AutoRecover_0054f3f0.cpp                 exact 0/3 [('00402420', '??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@', 57.142857), ('00409db0', '?what@logic_error@std@@UBEPBDXZ', 50.0), ('00
+[w0] drafting
+[w0] draft 1/2 (sonnet)
+[w1] compiling draft 2
+[w1] AutoRecover_0054aed0.cpp                 exact 5/7 [('005025c0', '?resize@?$Array@VVector3@G3D@@@G3D@@QAEXH_N@Z', 82.926829), ('0054aed0', '@fn_0054aed0@16', 63.227513)]
+[w1] drafting
+[w1] draft 1/2 (sonnet)
+[w1] compiling draft 1
+[w1] draft 2/2 (sonnet)
+[w1] compiling draft 2
+[w0] compiling draft 1
+[w1] AutoRecover_0040a6c0.cpp                 exact 0/0 []
+[w1] drafting
+[w1] draft 1/2 (sonnet)
+[w0] byte score 26.9%: retrying with the diff
+[w0] draft 2/2 (sonnet)
+[w1] compiling draft 1
+[w1] draft 2/2 (sonnet)
+[w0] compiling draft 2
+[w1] compiling draft 2

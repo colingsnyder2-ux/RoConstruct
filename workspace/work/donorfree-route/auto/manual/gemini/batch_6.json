@@ -1,0 +1,90 @@
+[
+  {
+    "addr": "00473980",
+    "status": "exact",
+    "baseline_score": 92.093023,
+    "best_score": 100.0,
+    "attempts": 4,
+    "results_json": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-192649-3e217add\\results.json",
+    "own_class": false,
+    "fake_names": [],
+    "blocker": null
+  },
+  {
+    "addr": "00473350",
+    "status": "exact",
+    "baseline_score": 96.036585,
+    "best_score": 100.0,
+    "attempts": 2,
+    "results_json": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-192654-82016a3c\\results.json",
+    "own_class": false,
+    "fake_names": [],
+    "blocker": null
+  },
+  {
+    "addr": "00474c60",
+    "status": "exact",
+    "baseline_score": 63.19683,
+    "best_score": 100.0,
+    "attempts": 3,
+    "results_json": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-192700-dbcd3439\\results.json",
+    "own_class": false,
+    "fake_names": [],
+    "blocker": null
+  },
+  {
+    "addr": "00474a50",
+    "status": "exact",
+    "baseline_score": 62.113127,
+    "best_score": 100.0,
+    "attempts": 4,
+    "results_json": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-192705-382c176d\\results.json",
+    "own_class": false,
+    "fake_names": [],
+    "blocker": null
+  },
+  {
+    "addr": "00472f10",
+    "status": "exact",
+    "baseline_score": 47.247706,
+    "best_score": 100.0,
+    "attempts": 2,
+    "results_json": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-192710-8b02d80c\\results.json",
+    "own_class": false,
+    "fake_names": [],
+    "blocker": null
+  },
+  {
+    "addr": "004737b0",
+    "status": "exact",
+    "baseline_score": 46.359223,
+    "best_score": 100.0,
+    "attempts": 1,
+    "results_json": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-192717-9658ade3\\results.json",
+    "own_class": true,
+    "fake_names": [],
+    "blocker": null
+  },
+  {
+    "addr": "00472920",
+    "status": "exact",
+    "baseline_score": 7.142857,
+    "best_score": 100.0,
+    "attempts": 3,
+    "results_json": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-192722-4807f32c\\results.json",
+    "own_class": false,
+    "fake_names": [],
+    "blocker": null
+  },
+  {
+    "addr": "00475d60",
+    "status": "exact",
+    "baseline_score": 2.292264,
+    "best_score": 100.0,
+    "attempts": 3,
+    "results_json": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-192728-005bc7b9\\results.json",
+    "own_class": true,
+    "fake_names": [],
+    "blocker": null
+  }
+]

@@ -1,0 +1,155 @@
+{
+ "compiler_build": 21022,
+ "jobs": [
+  {
+   "source": "native-classes/CachedFileCheck.cpp"
+  },
+  {
+   "source": "native-classes/FillToolColorRaise.cpp"
+  },
+  {
+   "source": "native-classes/FilteredSelectionInstanceService.cpp"
+  },
+  {
+   "source": "native-classes/FlagStandServiceCtor.cpp"
+  },
+  {
+   "source": "native-classes/MeshIdValueConvert.cpp"
+  },
+  {
+   "source": "native-classes/ScriptMouseCommand.cpp"
+  },
+  {
+   "source": "native-classes/ScriptMouseCommandCtor.cpp"
+  },
+  {
+   "source": "native-classes/TreeStageAscend.cpp"
+  },
+  {
+   "source": "native-classes/ValueGetMeshId.cpp"
+  },
+  {
+   "source": "native-classes/ViewNewMaterialFactorySurfaces.cpp"
+  },
+  {
+   "source": "native-classes/ViewNewPartChunkChildRemoved.cpp"
+  },
+  {
+   "source": "native-classes/WorldJointRemoval.cpp"
+  },
+  {
+   "source": "native-classes/AppUnit438PropGrid.cpp"
+  },
+  {
+   "source": "native-classes/AppUnit480_2008PlayerTemplates.cpp"
+  },
+  {
+   "source": "native-classes/AppUnit49C_2008Streaming.cpp"
+  },
+  {
+   "source": "native-classes/AppUnit54C_2008RunService.cpp"
+  },
+  {
+   "source": "native-classes/AppUnit564_2008Type.cpp"
+  },
+  {
+   "source": "native-classes/AppUnit570_2008ServiceProvider.cpp"
+  },
+  {
+   "source": "native-classes/AppUnit5A0_2008Workspace.cpp"
+  },
+  {
+   "source": "native-classes/AppUnit5ACScriptContext.cpp"
+  },
+  {
+   "source": "native-classes/BallBlockContactStep.cpp"
+  },
+  {
+   "source": "native-classes/CDeclarationView.cpp"
+  },
+  {
+   "source": "native-classes/Clump.cpp"
+  },
+  {
+   "source": "native-classes/ConstantsJoint.cpp"
+  },
+  {
+   "source": "native-classes/DataModelHttpPostDescriptor.cpp"
+  },
+  {
+   "source": "native-classes/DataModelPrintExceptionInvoker.cpp"
+  },
+  {
+   "source": "native-classes/Face.cpp"
+  },
+  {
+   "source": "native-classes/FlagStand.cpp"
+  },
+  {
+   "source": "native-classes/GeoPair.cpp"
+  },
+  {
+   "source": "native-classes/Humanoid2008.cpp"
+  },
+  {
+   "source": "native-classes/InitStatics_NetworkServer.cpp"
+  },
+  {
+   "source": "native-classes/JointStageOrdering.cpp"
+  },
+  {
+   "source": "native-classes/Lighting2008.cpp"
+  },
+  {
+   "source": "native-classes/LuaBridge2008Enum.cpp"
+  },
+  {
+   "source": "native-classes/LuaHtmlBinder2008.cpp"
+  },
+  {
+   "source": "native-classes/LuaThreadRef.cpp"
+  },
+  {
+   "source": "native-classes/NetworkClientServer2008Server.cpp"
+  },
+  {
+   "source": "native-classes/NetworkPlayer.cpp"
+  },
+  {
+   "source": "native-classes/NetworkPlayers.cpp"
+  },
+  {
+   "source": "native-classes/NetworkPlayersAbuseReporter.cpp"
+  },
+  {
+   "source": "native-classes/NotifierRaiseTemplatesB2008.cpp"
+  },
+  {
+   "source": "native-classes/RBXWorldRecovery_005e9170.cpp"
+  },
+  {
+   "source": "native-classes/RectPositioning.cpp"
+  },
+  {
+   "source": "native-classes/ReflectionDescriptors.cpp"
+  },
+  {
+   "source": "native-classes/RotateJointChannel.cpp"
+  },
+  {
+   "source": "native-classes/Seat.cpp"
+  },
+  {
+   "source": "native-classes/SeatTouched.cpp"
+  },
+  {
+   "source": "native-classes/UserController.cpp"
+  },
+  {
+   "source": "native-classes/WorkspaceUpdate.cpp"
+  },
+  {
+   "source": "native-classes/XmlElement.cpp"
+  }
+ ]
+}

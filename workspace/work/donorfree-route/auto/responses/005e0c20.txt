@@ -1,0 +1,201 @@
+
+============================== 18:01:51 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: this is boost::posix_time::duration_from_string. I wrote the tokenizer
+// loop by hand with std::string instead of boost::tokenizer, so the bytes will not
+// match the original exactly.
+// INFERRED: the disassembly reads the string from the first stack slot and also
+// stores the 64-bit result through that same slot. I model it as an output pointer.
+#include <string>
+
+extern "C" int fn_005be120(int a1);
+extern "C" int fn_005e01b0(int a1);
+extern "C" long long fn_005e0020(int a1);
+
+// INFERRED: stands in for time_resolution_traits::to_tick_count (0x0055c930)
+static long long Local_005e0c20_ticks(int hours, int mins, int secs, long long frac)
+{
+    return ((long long)hours * 3600 + (long long)mins * 60 + secs) * 1000000LL + frac;
+}
+
+extern "C" long long* fn_005e0c20(std::string* str)
+{
+    bool neg = (!str->empty() && (*str)[0] == '-');
+    int hours = 0, mins = 0, secs = 0;
+    long long frac = 0;
+    int digits = 0;
+    int field = 0;
+    const char* delims = "-:,.";
+    std::string s = *str;
+    size_t pos = 0;
+    while (pos < s.size()) {
+        size_t start = s.find_first_not_of(delims, pos);
+        if (start == std::string::npos)
+            break;
+        size_t end = s.find_first_of(delims, start);
+        if (end == std::string::npos)
+            end = s.size();
+        std::string tok = s.substr(start, end - start);
+        switch (field) {
+        case 0: hours = fn_005be120((int)&tok); break;
+        case 1: mins = (unsigned short)fn_005e01b0((int)&tok); break;
+        case 2: secs = (unsigned short)fn_005e01b0((int)&tok); break;
+        case 3: {
+            digits = (int)tok.size();
+            if (digits >= 6) {
+                std::string sub = tok.substr(0, 6);
+                frac = fn_005e0020((int)&sub);
+            } else {
+                frac = fn_005e0020((int)&tok);
+                int n = 6 - digits;
+                long long mul = 1;
+                while (n-- > 0)
+                    mul *= 10;
+                frac *= mul;
+            }
+            break;
+        }
+        default: break;
+        }
+        ++field;
+        pos = end;
+    }
+    long long ticks = Local_005e0c20_ticks(hours, mins, secs, frac);
+    if (neg)
+        ticks = -ticks;
+    *(long long*)str = ticks;
+    return (long long*)str;
+}
+```
+
+============================== 18:02:18 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: this is boost::date_time::parse_delimited_time_duration<posix_time::time_duration>.
+// INFERRED: the disassembly reads the string from the first stack slot and stores the 64-bit
+// result through that same slot, so I model it as one std::string* that is overwritten.
+#include <string>
+#include <boost/tokenizer.hpp>
+#include <boost/date_time/posix_time/posix_time.hpp>
+
+extern "C" int fn_005be120(int a1);
+extern "C" int fn_005e01b0(int a1);
+extern "C" long long fn_005e0020(int a1);
+
+extern "C" long long* fn_005e0c20(std::string* sp)
+{
+    const std::string& s = *sp;
+    unsigned short min = 0, sec = 0;
+    int hour = 0;
+    bool is_neg = (s.at(0) == '-');
+    long long fs = 0;
+    int pos = 0;
+
+    boost::char_separator<char> sep("-:,.");
+    typedef boost::tokenizer<boost::char_separator<char> > Tok;
+    Tok tok(s, sep);
+    for (Tok::iterator beg = tok.begin(); beg != tok.end(); ++beg) {
+        switch (pos) {
+        case 0:
+            hour = fn_005be120((int)&*beg);
+            break;
+        case 1:
+            min = (unsigned short)fn_005e01b0((int)&*beg);
+            break;
+        case 2:
+            sec = (unsigned short)fn_005e01b0((int)&*beg);
+            break;
+        case 3: {
+            int digits = static_cast<int>(beg->length());
+            if (digits >= 6) {
+                std::string sub = beg->substr(0, 6);
+                fs = fn_005e0020((int)&sub);
+            } else {
+                fs = fn_005e0020((int)&*beg);
+            }
+            if (digits < 6) {
+                int n = 6 - digits;
+                long long m = 1;
+                for (int i = n; i > 0; --i)
+                    m *= 10;
+                fs *= m;
+            }
+            break;
+        }
+        }
+        pos++;
+    }
+    boost::posix_time::time_duration td(hour, min, sec, fs);
+    if (is_neg)
+        td = -td;
+    *(long long*)sp = td.ticks();
+    return (long long*)sp;
+}
+```
+
+============================== 18:03:11 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: this is boost::date_time::parse_delimited_time_duration<posix_time::time_duration>.
+// INFERRED: the disassembly reads the string from the first stack slot and stores the 64-bit
+// result through that same slot, so I model it as one std::string* that is overwritten.
+// INFERRED: the delimiter literal is copied to a stack array in the original (extra 4 bytes of frame).
+#include <string>
+#include <boost/tokenizer.hpp>
+#include <boost/date_time/posix_time/posix_time.hpp>
+
+extern "C" int fn_005be120(int a1);
+extern "C" int fn_005e01b0(int a1);
+extern "C" long long fn_005e0020(int a1);
+
+extern "C" long long* fn_005e0c20(std::string* sp)
+{
+    const std::string& s = *sp;
+    unsigned short min = 0, sec = 0;
+    int hour = 0;
+    bool is_neg = (s.at(0) == '-');
+    long long fs = 0;
+    int pos = 0;
+
+    const char delims[] = "-:,.";
+    boost::char_separator<char> sep(delims);
+    typedef boost::tokenizer<boost::char_separator<char> > Tok;
+    Tok tok(s.begin(), s.end(), sep);
+    for (Tok::iterator beg = tok.begin(); beg != tok.end(); ++beg) {
+        switch (pos) {
+        case 0:
+            hour = fn_005be120((int)&*beg);
+            break;
+        case 1:
+            min = (unsigned short)fn_005e01b0((int)&*beg);
+            break;
+        case 2:
+            sec = (unsigned short)fn_005e01b0((int)&*beg);
+            break;
+        case 3: {
+            int digits = static_cast<int>(beg->length());
+            if (digits >= 6) {
+                fs = fn_005e0020((int)&beg->substr(0, 6));
+            } else {
+                fs = fn_005e0020((int)&*beg);
+            }
+            if (digits < 6) {
+                int n = 6 - digits;
+                long long m = 1;
+                for (int i = n; i > 0; --i)
+                    m *= 10;
+                fs *= m;
+            }
+            break;
+        }
+        }
+        pos++;
+    }
+    boost::posix_time::time_duration td(hour, min, sec, fs);
+    if (is_neg)
+        td = td.invert_sign();
+    *(long long*)sp = td.ticks();
+    return (long long*)sp;
+}
+```

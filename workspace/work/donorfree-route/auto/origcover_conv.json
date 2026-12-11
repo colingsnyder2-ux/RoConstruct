@@ -1,0 +1,674 @@
+[
+[
+"007a6116",
+"?method_7a6116@CXTIconHandle@@QAEXXZ",
+"??0_ATL_WIN_MODULE70@ATL@@QAE@XZ",
+"object linked"
+],
+[
+"007a60c2",
+"_sub_7a60c2@4",
+"?AtlWinModuleInit@ATL@@YGJPAU_ATL_WIN_MODULE70@1@@Z",
+"object linked"
+],
+[
+"00557330",
+"?initialize@@YAXP6AXXZPAX@Z",
+"?call_once@boost@@YAXP6AXXZAAJ@Z",
+"object linked"
+],
+[
+"00594c90",
+"??0MarshalLock@@QAE@XZ",
+"??0mutex@boost@@QAE@XZ",
+"object linked"
+],
+[
+"00699b30",
+"??0?$_Tree@V?$_Tset_traits@UE@@U?$less@UE@@@std@@V?$allocator@UE@@@3@$0A@@std@@@std@@QAE@ABU?$less@UE@@@1@ABV?$allocator@UE@@@1@@Z",
+"??0?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@@std@@@2@$0A@@std@@@std@@QAE@ABU?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@1@ABV?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@@std@@@1@@Z",
+"object linked"
+],
+[
+"00553980",
+"?_Lbound@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@@std@@@2@$0A@@std@@@std@@IBEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@@std@@@2@$0A@@std@@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
+"?_Lbound@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@@std@@@2@$0A@@std@@@std@@IBEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@@std@@@2@$0A@@std@@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
+"object linked"
+],
+[
+"006713b0",
+"?insert@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@Vconst_iterator@12@ABU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@@2@@Z",
+"?insert@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@Vconst_iterator@12@ABU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@@2@@Z",
+"object linked"
+],
+[
+"00668010",
+"?_Insert@?$_Tree@V?$_Tmap_traits@PAUK@@PAUT@@U?$less@PAUK@@@std@@V?$allocator@U?$pair@QAUK@@PAUT@@@std@@@4@$0A@@std@@@std@@IAE?AViterator@12@_NPAU_Node@?$_Tree_nod@V?$_Tmap_traits@PAUK@@PAUT@@U?$less@PAUK@@@std@@V?$allocator@U?$pair@QAUK@@PAUT@@@std@@@4@$0A@@std@@@2@ABU?$pair@QAUK@@PAUT@@@2@@Z",
+"?_Insert@?$_Tree@V?$_Tmap_traits@PAVIRunView@RBX@@_NU?$less@PAVIRunView@RBX@@@std@@V?$allocator@U?$pair@QAVIRunView@RBX@@_N@std@@@4@$0A@@std@@@std@@IAE?AViterator@12@_NPAU_Node@?$_Tree_nod@V?$_Tmap_traits@PAVIRunView@RBX@@_NU?$less@PAVIRunView@RBX@@@std@@V?$allocator@U?$pair@QAVIRunView@RBX@@_N@std@@@4@$0A@@std@@@2@ABU?$pair@QAVIRunView@RBX@@_N@2@@Z",
+"object linked"
+],
+[
+"00594d00",
+"?release@Mutex@@QAEXXZ",
+"func_00594d00",
+"object linked"
+],
+[
+"005642c0",
+"?insert@?$_Tree@V?$_Tmap_traits@PAUK@@PAUT@@U?$less@PAUK@@@std@@V?$allocator@U?$pair@QAUK@@PAUT@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@Vconst_iterator@12@ABU?$pair@QAUK@@PAUT@@@2@@Z",
+"?insert@?$_Tree@V?$_Tmap_traits@IPBVName@RBX@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPBVName@RBX@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@Vconst_iterator@12@ABU?$pair@$$CBIPBVName@RBX@@@2@@Z",
+"object linked"
+],
+[
+"0068d350",
+"?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@@std@@@2@$0A@@std@@@std@@QAEXXZ",
+"?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@@std@@@2@$0A@@std@@@std@@QAEXXZ",
+"object linked"
+],
+[
+"0068df00",
+"?_Lrotate@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@@std@@@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@@std@@@2@$0A@@std@@@2@@Z",
+"?_Lrotate@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@@std@@@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@@std@@@2@$0A@@std@@@2@@Z",
+"object linked"
+],
+[
+"0068cfd0",
+"?_Rrotate@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@@std@@@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@@std@@@2@$0A@@std@@@2@@Z",
+"?_Rrotate@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@@std@@@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@@std@@@2@$0A@@std@@@2@@Z",
+"object linked"
+],
+[
+"00563070",
+"??0Resource@@QAE@XZ",
+"func_00563070",
+"object linked"
+],
+[
+"00563090",
+"?acquire@Lock@@QAEXXZ",
+"func_00563090",
+"object linked"
+],
+[
+"004213a0",
+"?push_back@?$vector@PAUNode@@V?$allocator@PAUNode@@@std@@@std@@QAEXABQAUNode@@@Z",
+"func_004213a0",
+"object linked"
+],
+[
+"00420b50",
+"??$_Allocate@PAPAUT@@@std@@YAPAPAPAUT@@IPAPAPAU1@@Z",
+"??$_Allocate@V_Aux_cont@std@@@std@@YAPAV_Aux_cont@0@IPAV10@@Z",
+"object NOT linked"
+],
+[
+"005630e0",
+"?do_unlock@recursive_mutex@boost@@QAEXXZ",
+"func_005630e0",
+"object linked"
+],
+[
+"0056c650",
+"??0Base@@QAE@PAX0HHH@Z",
+"??0PropertyDescriptor@Reflection@RBX@@IAE@AAVClassDescriptor@12@ABVType@12@PBD2W4Functionality@012@@Z",
+"object linked"
+],
+[
+"00609bd0",
+"?_Dec@const_iterator@?$_Tree@V?$_Tset_traits@V?$WeakReferenceCountedPointer@VChunk@Render@RBX@@@G3D@@U?$less@V?$WeakReferenceCountedPointer@VChunk@Render@RBX@@@G3D@@@std@@V?$allocator@V?$WeakReferenceCountedPointer@VChunk@Render@RBX@@@G3D@@@4@$0A@@std@@@std@@QAEXXZ",
+"?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@IPBVName@RBX@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPBVName@RBX@@@std@@@4@$0A@@std@@@std@@QAEXXZ",
+"object linked"
+],
+[
+"0056cbc0",
+"_sub_56cbc0",
+"??$singleton@H@Type@Reflection@RBX@@SAABV012@XZ",
+"object linked"
+],
+[
+"005b6c40",
+"?_Rrotate@?$_Tree@V?$_Tset_traits@V?$shared_ptr@UT@@@boost@@U?$less@V?$shared_ptr@UT@@@boost@@@std@@V?$allocator@V?$shared_ptr@UT@@@boost@@@4@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tset_traits@V?$shared_ptr@UT@@@boost@@U?$less@V?$shared_ptr@UT@@@boost@@@std@@V?$allocator@V?$shared_ptr@UT@@@boost@@@4@$0A@@std@@@2@@Z",
+"?_Rrotate@?$_Tree@V?$_Tmap_traits@PBVName@RBX@@W4GraphicsMode@CRenderSettings@@U?$less@PBVName@RBX@@@std@@V?$allocator@U?$pair@QBVName@RBX@@W4GraphicsMode@CRenderSettings@@@std@@@6@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@PBVName@RBX@@W4GraphicsMode@CRenderSettings@@U?$less@PBVName@RBX@@@std@@V?$allocator@U?$pair@QBVName@RBX@@W4GraphicsMode@CRenderSettings@@@std@@@6@$0A@@std@@@2@@Z",
+"object linked"
+],
+[
+"005a7ac0",
+"?getAppPath@@YA?AUStdString@@_N0@Z",
+"?getUserAppDataDirectory@FileSystem@RBX@@SA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_NPBD@Z",
+"object linked"
+],
+[
+"0040e160",
+"?append@@YA?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@ABV12@PBD@Z",
+"??HATL@@YA?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@0@ABV10@PBD@Z",
+"object NOT linked"
+],
+[
+"00508580",
+"?allocate@@YAPAXII@Z",
+"?alignedMalloc@System@G3D@@SAPAXII@Z",
+"object NOT linked"
+],
+[
+"00508a30",
+"?fill@@YAPAXPAXHI@Z",
+"?memset@System@G3D@@SAXPAXEI@Z",
+"object NOT linked"
+],
+[
+"004782d0",
+"??0Frame@@QAE@XZ",
+"??0CoordinateFrame@G3D@@QAE@XZ",
+"object NOT linked"
+],
+[
+"00513220",
+"??0Frame@@QAE@ABUMatrix3@@@Z",
+"func_00513220",
+"object linked"
+],
+[
+"00481520",
+"??0Array@@QAE@XZ",
+"func_00481520",
+"object linked"
+],
+[
+"00489470",
+"func_00489470",
+"??0VAR@G3D@@QAE@XZ",
+"object NOT linked"
+],
+[
+"004452a0",
+"?_Lrotate@?$_Tree@V?$_Tset_traits@V?$shared_ptr@UT@@@boost@@U?$less@V?$shared_ptr@UT@@@boost@@@std@@V?$allocator@V?$shared_ptr@UT@@@boost@@@4@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tset_traits@V?$shared_ptr@UT@@@boost@@U?$less@V?$shared_ptr@UT@@@boost@@@std@@V?$allocator@V?$shared_ptr@UT@@@boost@@@4@$0A@@std@@@2@@Z",
+"?_Lrotate@?$_Tree@V?$_Tmap_traits@PBVName@RBX@@W4GraphicsMode@CRenderSettings@@U?$less@PBVName@RBX@@@std@@V?$allocator@U?$pair@QBVName@RBX@@W4GraphicsMode@CRenderSettings@@@std@@@6@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@PBVName@RBX@@W4GraphicsMode@CRenderSettings@@U?$less@PBVName@RBX@@@std@@V?$allocator@U?$pair@QBVName@RBX@@W4GraphicsMode@CRenderSettings@@@std@@@6@$0A@@std@@@2@@Z",
+"object linked"
+],
+[
+"0047d410",
+"??1Member@@UAE@XZ",
+"func_0047d410",
+"object linked"
+],
+[
+"00597fb0",
+"?descriptor@@YAIXZ",
+"?classDescriptor@?$Described@VFaceInstance@RBX@@$1?sFaceInstance@2@3PADAVInstance@2@@Reflection@RBX@@SAAAVClassDescriptor@23@XZ",
+"object linked"
+],
+[
+"005d0300",
+"?enumDescriptor@@YAPAXXZ",
+"func_005d0300",
+"object linked"
+],
+[
+"005ef470",
+"?makeOwner@@YA?AUOwner@@HHHH@Z",
+"func_005ef470",
+"object NOT linked"
+],
+[
+"005c0940",
+"?getSettings@@YAPAXXZ",
+"?classDescriptor@?$Described@VFeature@RBX@@$1?sFeature@2@3PADAV?$NonFactoryProduct@VInstance@RBX@@$1?sFeature@2@3PADA@2@@Reflection@RBX@@SAAAVClassDescriptor@23@XZ",
+"object linked"
+],
+[
+"004f0fc0",
+"??0?$_Tree@V?$_Tmap_traits@KVSphere@Ogre@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVSphere@Ogre@@@std@@@4@$0A@@std@@@std@@QAE@ABU?$less@K@1@ABV?$allocator@U?$pair@$$CBKVSphere@Ogre@@@std@@@1@@Z",
+"??0?$_Tree@V?$_Tset_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@$0A@@std@@@std@@QAE@ABU?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@1@ABV?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@1@@Z",
+"object linked"
+],
+[
+"0042bc10",
+"??0Scope@@QAE@H@Z",
+"func_0042bc10",
+"object linked"
+],
+[
+"0060a2f0",
+"?func_0060a2f0@@YA_NPBUData@@@Z",
+"func_0060a2f0",
+"object linked"
+],
+[
+"0049f710",
+"??1Function@@QAE@XZ",
+"??1?$slot@V?$function@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@ZV?$allocator@X@std@@@boost@@@boost@@QAE@XZ",
+"object linked"
+],
+[
+"0055af90",
+"?setName@Base@@QAEXABUString@@@Z",
+"func_0055af90",
+"object linked"
+],
+[
+"0040db00",
+"?changed@S@@QAEXPBX@Z",
+"?raisePropertyChanged@Instance@RBX@@QAEXABVPropertyDescriptor@Reflection@2@@Z",
+"object linked"
+],
+[
+"0056b620",
+"?find@Registry@@QAEPAUConnection@@PAX@Z",
+"func_0056b620",
+"object linked"
+],
+[
+"00589190",
+"??0?$_Tree@V?$_Tmap_traits@PBUDescriptor@@UVariant@@U?$less@PBUDescriptor@@@std@@V?$allocator@U?$pair@QBUDescriptor@@UVariant@@@std@@@4@$0A@@std@@@std@@QAE@ABU?$less@PBUDescriptor@@@1@ABV?$allocator@U?$pair@QBUDescriptor@@UVariant@@@std@@@1@@Z",
+"??0?$_Tree@V?$_Tmap_traits@PBVPropertyDescriptor@Reflection@RBX@@VValue@23@U?$less@PBVPropertyDescriptor@Reflection@RBX@@@std@@V?$allocator@U?$pair@QBVPropertyDescriptor@Reflection@RBX@@VValue@23@@std@@@6@$0A@@std@@@std@@QAE@ABU?$less@PBVPropertyDescriptor@Reflection@RBX@@@1@ABV?$allocator@U?$pair@QBVPropertyDescriptor@Reflection@RBX@@VValue@23@@std@@@1@@Z",
+"object linked"
+],
+[
+"004c9c50",
+"?isAncestorOf@Instance@RBX@@QAE_NPAV12@@Z",
+"?isAncestorOf@Instance@RBX@@QBE_NPBV12@@Z",
+"object linked"
+],
+[
+"004025b0",
+"??4Owner@@QAEAAU0@ABU0@@Z",
+"??4shared_count@detail@boost@@QAEAAV012@ABV012@@Z",
+"object linked"
+],
+[
+"00412240",
+"?_Insert_n@?$vector@V?$shared_ptr@UT@@@boost@@V?$allocator@V?$shared_ptr@UT@@@boost@@@std@@@std@@IAEXV?$_Vector_const_iterator@V?$shared_ptr@UT@@@boost@@V?$allocator@V?$shared_ptr@UT@@@boost@@@std@@@2@IABV?$shared_ptr@UT@@@boost@@@Z",
+"?_Insert_n@?$vector@V?$shared_ptr@Voption_description@program_options@boost@@@boost@@V?$allocator@V?$shared_ptr@Voption_description@program_options@boost@@@boost@@@std@@@std@@IAEXV?$_Vector_const_iterator@V?$shared_ptr@Voption_description@program_options@boost@@@boost@@V?$allocator@V?$shared_ptr@Voption_description@program_options@boost@@@boost@@@std@@@2@IABV?$shared_ptr@Voption_description@program_options@boost@@@boost@@@Z",
+"object linked"
+],
+[
+"0066fd40",
+"??$_Allocate@V?$weak_ptr@UT@@@boost@@@std@@YAPAV?$weak_ptr@UT@@@boost@@IPAV12@@Z",
+"??$_Allocate@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@YAPAV?$shared_ptr@VInstance@RBX@@@boost@@IPAV12@@Z",
+"object linked"
+],
+[
+"004116f0",
+"??$?0VReplicator@Network@RBX@@@?$shared_ptr@VInstance@RBX@@@boost@@QAE@ABV?$shared_ptr@VReplicator@Network@RBX@@@1@@Z",
+"??0Shared@@QAE@ABU0@@Z",
+"object linked"
+],
+[
+"00600660",
+"??1?$shared_ptr@UInstance@RBX@@@boost@@QAE@XZ",
+"func_00600660",
+"object linked"
+],
+[
+"006fccf0",
+"?PreformatString@CXTPPropExchange@@SAXAAV?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@H@Z",
+"?PreformatString@CXTPPropExchange@@SAXAAV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@H@Z",
+"object NOT linked"
+],
+[
+"00412d50",
+"?getContext@@YAPAUNativeContext@@XZ",
+"func_00412d50",
+"object linked"
+],
+[
+"005a1990",
+"??$_Destroy_range@V?$allocator@V?$shared_ptr@UT@@@boost@@@std@@@std@@YAXPAV?$shared_ptr@UT@@@boost@@0AAV?$allocator@V?$shared_ptr@UT@@@boost@@@0@U_Nonscalar_ptr_iterator_tag@0@@Z",
+"??$_Destroy_range@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@YAXPAV?$shared_ptr@VInstance@RBX@@@boost@@0AAV?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@0@U_Nonscalar_ptr_iterator_tag@0@@Z",
+"object linked"
+],
+[
+"00436800",
+"?_Growmap@?$deque@PAUT@@V?$allocator@PAUT@@@std@@@std@@IAEXI@Z",
+"?_Growmap@?$deque@PAUHistoryItem@RBX@@V?$allocator@PAUHistoryItem@RBX@@@std@@@std@@IAEXI@Z",
+"object linked"
+],
+[
+"004147c0",
+"??1Parser@@QAE@XZ",
+"??1TextXmlParser@@QAE@XZ",
+"object linked"
+],
+[
+"00509b10",
+"?format@@YA?AUString@@PBDZZ",
+"?format@G3D@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBDZZ",
+"object NOT linked"
+],
+[
+"00565950",
+"?nothing@@YAXXZ",
+"func_00565950",
+"object linked"
+],
+[
+"00448360",
+"?convert@EnumDescriptor@@QAEXPAXPBH@Z",
+"?convertToString@?$EnumDesc@W4GraphicsMode@CRenderSettings@@@Reflection@RBX@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABW4GraphicsMode@CRenderSettings@@@Z",
+"object linked"
+],
+[
+"005014b0",
+"func_005014b0",
+"?Delay@Render@RBX@@YAXI@Z",
+"object linked"
+],
+[
+"00501520",
+"func_00501520",
+"?DelayOverhead@Render@RBX@@YAXI@Z",
+"object NOT linked"
+],
+[
+"004060d0",
+"?baseUrl@@YA?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ",
+"?applicationBaseUrl@@YA?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ",
+"object linked"
+],
+[
+"00409d50",
+"??0Error@@QAE@ABUString@@@Z",
+"??0runtime_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z",
+"object NOT linked"
+],
+[
+"007a5f56",
+"_InitializeThunkHeap",
+"func_007a5f56",
+"object linked"
+],
+[
+"006e4a80",
+"??0WindowPos@@QAE@XZ",
+"??0CXTWindowPos@@QAE@XZ",
+"object NOT linked"
+],
+[
+"006e6b80",
+"??0DockingPaneManager@@QAE@XZ",
+"??0CXTPDockingPaneManager@@QAE@XZ",
+"object NOT linked"
+],
+[
+"00703600",
+"??0TabClientWnd@@QAE@XZ",
+"??0CXTPTabClientWnd@@QAE@XZ",
+"object NOT linked"
+],
+[
+"006c0e80",
+"?XTPImageManager@@YAPAVCCmdTargetLike@@XZ",
+"?XTPImageManager@@YAPAVCXTPImageManager@@XZ",
+"object NOT linked"
+],
+[
+"00401810",
+"func_00401810",
+"?tcsncpy_s@Checked@ATL@@YAHPADIPBDI@Z",
+"object NOT linked"
+],
+[
+"0070dbb0",
+"??0ThemeManager@@QAE@XZ",
+"??0CXTThemeManager@@QAE@XZ",
+"object NOT linked"
+],
+[
+"0070ea60",
+"??0StatusBar@@QAE@XZ",
+"??0CXTPStatusBar@@QAE@XZ",
+"object NOT linked"
+],
+[
+"006e4f50",
+"?SetImageManager@DockingPaneManager@@QAEXPAVCCmdTargetLike@@@Z",
+"?SetImageManager@CXTPDockingPaneManager@@QAEXPAVCXTPImageManager@@@Z",
+"object NOT linked"
+],
+[
+"00577110",
+"??$bind@XV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@boost@@YA?AV?$bind_t@XP6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@ZV?$list1@V?$value@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@_bi@boost@@@_bi@boost@@@_bi@0@P6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z0@Z",
+"??$bind@W4work_result@worker_thread@RBX@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V45@@boost@@YA?AV?$bind_t@W4work_result@worker_thread@RBX@@P6A?AW4123@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@ZV?$list1@V?$value@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@_bi@boost@@@_bi@boost@@@_bi@0@P6A?AW4work_result@worker_thread@RBX@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z0@Z",
+"object linked"
+],
+[
+"0042eb40",
+"??0FullyConnectedMesh2@RakNet@@QAE@XZ",
+"??0CWrapperView@@IAE@XZ",
+"object linked"
+],
+[
+"00432ce0",
+"?getValue@@YAKXZ",
+"?acquireMarshalWindow@RBX@@YAPAVCMarshalWindow@1@XZ",
+"object linked"
+],
+[
+"00411b40",
+"??0Lock@@QAE@U?$shared_ptr@UDataModel@@@@@Z",
+"func_00411b40",
+"object linked"
+],
+[
+"00456e80",
+"?reset@Holder@@QAEXXZ",
+"?reset@?$shared_ptr@VInstance@RBX@@@boost@@QAEXXZ",
+"object linked"
+],
+[
+"00693cd0",
+"?insert@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@@2@@Z",
+"?insert@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVName@RBX@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVName@RBX@@@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVName@RBX@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVName@RBX@@@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVName@RBX@@@2@@Z",
+"object linked"
+],
+[
+"006831d0",
+"??0Listener@Ogre@@QAE@XZ",
+"??0TwoDManager@Ogre@@QAE@XZ",
+"object linked"
+],
+[
+"00683170",
+"??0?$list@UQuad@Ogre@@V?$allocator@UQuad@Ogre@@@std@@@std@@QAE@XZ",
+"??0?$list@UQuad@TwoDManager@Ogre@@V?$allocator@UQuad@TwoDManager@Ogre@@@std@@@std@@QAE@XZ",
+"object linked"
+],
+[
+"0045bf60",
+"func_0045bf60",
+"?OnEnable@CXTPSyntaxEditColorSampleText@@QAEXH@Z",
+"object NOT linked"
+],
+[
+"005fb650",
+"??0Node@@QAE@PAX@Z",
+"??0Kernel@RBX@@QAE@PAVIStage@1@@Z",
+"object linked"
+],
+[
+"007188c0",
+"??A?$CMap@V?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@PBDVCOleVariant@@AAV3@@@QAEAAVCOleVariant@@PBD@Z",
+"func_007188c0",
+"object linked"
+],
+[
+"005a2fb0",
+"??$_Ucopy@PAV?$shared_ptr@UT@@@boost@@@?$vector@V?$shared_ptr@UT@@@boost@@V?$allocator@V?$shared_ptr@UT@@@boost@@@std@@@std@@IAEPAV?$shared_ptr@UT@@@boost@@PAV23@00@Z",
+"??$_Ucopy@PAV?$shared_ptr@VInstance@RBX@@@boost@@@?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@IAEPAV?$shared_ptr@VInstance@RBX@@@boost@@PAV23@00@Z",
+"object linked"
+],
+[
+"004b0d80",
+"?_Erase@?$_Tree@V?$_Tmap_traits@HV?$shared_ptr@UT@@@boost@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHV?$shared_ptr@UT@@@boost@@@std@@@4@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HV?$shared_ptr@UT@@@boost@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHV?$shared_ptr@UT@@@boost@@@std@@@4@$0A@@std@@@2@@Z",
+"?_Erase@?$_Tree@V?$_Tmap_traits@PBVSignalDescriptor@Reflection@RBX@@V?$shared_ptr@VSignalInstance@Reflection@RBX@@@boost@@U?$less@PBVSignalDescriptor@Reflection@RBX@@@std@@V?$allocator@U?$pair@QBVSignalDescriptor@Reflection@RBX@@V?$shared_ptr@VSignalInstance@Reflection@RBX@@@boost@@@std@@@7@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@PBVSignalDescriptor@Reflection@RBX@@V?$shared_ptr@VSignalInstance@Reflection@RBX@@@boost@@U?$less@PBVSignalDescriptor@Reflection@RBX@@@std@@V?$allocator@U?$pair@QBVSignalDescriptor@Reflection@RBX@@V?$shared_ptr@VSignalInstance@Reflection@RBX@@@boost@@@std@@@7@$0A@@std@@@2@@Z",
+"object linked"
+],
+[
+"0041eea0",
+"?prepare@EditSession@@QAEXXZ",
+"func_0041eea0",
+"object linked"
+],
+[
+"005613f0",
+"??0?$DescribedNonCreatable@VContentProvider@RBX@@VInstance@2@$1?sContentProvider@2@3PBDB@RBX@@IAE@XZ",
+"??0?$DescribedNonCreatable@VContentProvider@RBX@@VInstance@2@$1?sContentProvider@2@3PADA@RBX@@IAE@XZ",
+"object linked"
+],
+[
+"005ba480",
+"?insert@?$_Tree@V?$_Tmap_traits@HV?$shared_ptr@UT@@@boost@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHV?$shared_ptr@UT@@@boost@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@Vconst_iterator@12@ABU?$pair@$$CBHV?$shared_ptr@UT@@@boost@@@2@@Z",
+"?insert@?$_Tree@V?$_Tmap_traits@W4SoundType@RBX@@V?$shared_ptr@VSoundChannel@Soundscape@RBX@@@boost@@U?$less@W4SoundType@RBX@@@std@@V?$allocator@U?$pair@$$CBW4SoundType@RBX@@V?$shared_ptr@VSoundChannel@Soundscape@RBX@@@boost@@@std@@@6@$0A@@std@@@std@@QAE?AViterator@12@Vconst_iterator@12@ABU?$pair@$$CBW4SoundType@RBX@@V?$shared_ptr@VSoundChannel@Soundscape@RBX@@@boost@@@2@@Z",
+"object linked"
+],
+[
+"00412180",
+"?erase@?$vector@V?$shared_ptr@UT@@@boost@@V?$allocator@V?$shared_ptr@UT@@@boost@@@std@@@std@@QAE?AV?$_Vector_iterator@V?$shared_ptr@UT@@@boost@@V?$allocator@V?$shared_ptr@UT@@@boost@@@std@@@2@V?$_Vector_const_iterator@V?$shared_ptr@UT@@@boost@@V?$allocator@V?$shared_ptr@UT@@@boost@@@std@@@2@0@Z",
+"?erase@?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@QAE?AV?$_Vector_iterator@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@2@V?$_Vector_const_iterator@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@2@0@Z",
+"object linked"
+],
+[
+"00491e50",
+"?func_00491e50@@YAPAVServiceProvider@RBX@@PAVInstance@2@@Z",
+"func_00491e50",
+"object linked"
+],
+[
+"007b6860",
+"??0Matrix@@QAE@XZ",
+"??0LightingParameters@G3D@@QAE@XZ",
+"object NOT linked"
+],
+[
+"0055d0b0",
+"?makeString@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBD@Z",
+"func_0055d0b0",
+"object linked"
+],
+[
+"00684eb0",
+"?loadRbxFont@Ogre@@YA?AV?$SharedPtr@VRbxFont@Ogre@@@1@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+"func_00684eb0",
+"object linked"
+],
+[
+"00670670",
+"??4?$SharedPtr@VRbxFont@Ogre@@@Ogre@@QAEAAV01@ABV01@@Z",
+"func_00670670",
+"object linked"
+],
+[
+"0067c510",
+"?setContext18@RbxEntity@Ogre@@QAEXPAX@Z",
+"func_0067c510",
+"object linked"
+],
+[
+"0045ac40",
+"??GVector3@G3D@@QBE?AU01@ABU01@@Z",
+"??GVector3@G3D@@QBE?AV01@ABV01@@Z",
+"object NOT linked"
+],
+[
+"0045ad90",
+"?release@Image@@QAEXXZ",
+"?release@Control@@QAEXXZ",
+"object linked"
+],
+[
+"0068dfa0",
+"?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@PAUK@@PAUT@@U?$less@PAUK@@@std@@V?$allocator@U?$pair@QAUK@@PAUT@@@std@@@4@$0A@@std@@@std@@QAEXXZ",
+"?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@PBVName@RBX@@W4GraphicsMode@CRenderSettings@@U?$less@PBVName@RBX@@@std@@V?$allocator@U?$pair@QBVName@RBX@@W4GraphicsMode@CRenderSettings@@@std@@@6@$0A@@std@@@std@@QAEXXZ",
+"object linked"
+],
+[
+"00615440",
+"??0Value@@QAE@ABUString@@@Z",
+"??0ContentId@RBX@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+"object linked"
+],
+[
+"00423e30",
+"?_Insert@?$_Tree@V?$_Tset_traits@V?$WeakReferenceCountedPointer@VChunk@Render@RBX@@@G3D@@U?$less@V?$WeakReferenceCountedPointer@VChunk@Render@RBX@@@G3D@@@std@@V?$allocator@V?$WeakReferenceCountedPointer@VChunk@Render@RBX@@@G3D@@@4@$0A@@std@@@std@@IAE?AViterator@12@_NPAU_Node@?$_Tree_nod@V?$_Tset_traits@V?$WeakReferenceCountedPointer@VChunk@Render@RBX@@@G3D@@U?$less@V?$WeakReferenceCountedPointer@VChunk@Render@RBX@@@G3D@@@std@@V?$allocator@V?$WeakReferenceCountedPointer@VChunk@Render@RBX@@@G3D@@@4@$0A@@std@@@2@ABV?$WeakReferenceCountedPointer@VChunk@Render@RBX@@@G3D@@@Z",
+"?_Insert@?$_Tree@V?$_Tset_traits@V?$WeakReferenceCountedPointer@VChunk@RenderBase@RBX@@@G3D@@U?$less@V?$WeakReferenceCountedPointer@VChunk@RenderBase@RBX@@@G3D@@@std@@V?$allocator@V?$WeakReferenceCountedPointer@VChunk@RenderBase@RBX@@@G3D@@@4@$0A@@std@@@std@@IAE?AViterator@12@_NPAU_Node@?$_Tree_nod@V?$_Tset_traits@V?$WeakReferenceCountedPointer@VChunk@RenderBase@RBX@@@G3D@@U?$less@V?$WeakReferenceCountedPointer@VChunk@RenderBase@RBX@@@G3D@@@std@@V?$allocator@V?$WeakReferenceCountedPointer@VChunk@RenderBase@RBX@@@G3D@@@4@$0A@@std@@@2@ABV?$WeakReferenceCountedPointer@VChunk@RenderBase@RBX@@@G3D@@@Z",
+"object linked"
+],
+[
+"00413b90",
+"?_Buy@?$vector@V?$shared_ptr@UT@@@boost@@V?$allocator@V?$shared_ptr@UT@@@boost@@@std@@@std@@IAE_NI@Z",
+"?_Buy@?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@IAE_NI@Z",
+"object linked"
+],
+[
+"00438940",
+"??0Guard@@QAE@PAUObject@@@Z",
+"??0Lock@DataModel@RBX@@QAE@PBV12@@Z",
+"object linked"
+],
+[
+"004d7240",
+"?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@UAttributes@MaterialFactory@View@RBX@@V?$WeakReferenceCountedPointer@VMaterial@Render@RBX@@@G3D@@U?$less@UAttributes@MaterialFactory@View@RBX@@@std@@V?$allocator@U?$pair@$$CBUAttributes@MaterialFactory@View@RBX@@V?$WeakReferenceCountedPointer@VMaterial@Render@RBX@@@G3D@@@std@@@8@$0A@@std@@@std@@QAEXXZ",
+"?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@W4Number@BrickColor@RBX@@VColor4@G3D@@U?$less@W4Number@BrickColor@RBX@@@std@@V?$allocator@U?$pair@$$CBW4Number@BrickColor@RBX@@VColor4@G3D@@@std@@@7@$0A@@std@@@std@@QAEXXZ",
+"object linked"
+],
+[
+"0064b230",
+"??1Tree@@QAE@XZ",
+"??1?$_Tree@V?$_Tset_traits@PAVScript@RBX@@U?$less@PAVScript@RBX@@@std@@V?$allocator@PAVScript@RBX@@@4@$0A@@std@@@std@@QAE@XZ",
+"object linked"
+],
+[
+"0048ae20",
+"?childCount@Instance@@QAEIXZ",
+"?numChildren@Instance@RBX@@QBEIXZ",
+"object linked"
+],
+[
+"00594e00",
+"??0Shared@@QAE@PAX@Z",
+"??0ChildAdded@RBX@@QAE@PAVInstance@1@@Z",
+"object linked"
+],
+[
+"00682b40",
+"?_Tidy@?$list@UQuad@Ogre@@V?$allocator@UQuad@Ogre@@@std@@@std@@IAEXXZ",
+"?_Tidy@?$list@PAV?$linked_streambuf@DU?$char_traits@D@std@@@detail@iostreams@boost@@V?$allocator@PAV?$linked_streambuf@DU?$char_traits@D@std@@@detail@iostreams@boost@@@std@@@std@@IAEXXZ",
+"object linked"
+],
+[
+"004908a0",
+"??0?$slot_call_iterator@U?$caller@NV?$function1@XNV?$allocator@Vfunction_base@boost@@@std@@@boost@@@?$call_bound1@X@detail@signals@boost@@Vnamed_slot_map_iterator@345@@detail@signals@boost@@QAE@Vnamed_slot_map_iterator@123@0U?$caller@NV?$function1@XNV?$allocator@Vfunction_base@boost@@@std@@@boost@@@?$call_bound1@X@123@AAV?$optional@Uunusable@detail@signals@boost@@@3@@Z",
+"??0?$slot_call_iterator@U?$caller@V?$shared_ptr@VInstance@RBX@@@boost@@V?$function@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@ZV?$allocator@X@std@@@2@@?$call_bound1@X@detail@signals@boost@@Vnamed_slot_map_iterator@345@@detail@signals@boost@@QAE@Vnamed_slot_map_iterator@123@0U?$caller@V?$shared_ptr@VInstance@RBX@@@boost@@V?$function@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@ZV?$allocator@X@std@@@2@@?$call_bound1@X@123@AAV?$optional@Uunusable@detail@signals@boost@@@3@@Z",
+"object linked"
+],
+[
+"00555350",
+"?update@ServiceProvider@RBX@@QAEXXZ",
+"?invalidateRunViews@RunService@RBX@@QAEXXZ",
+"object linked"
+],
+[
+"00514be0",
+"??4Vector3@@QAEAAU0@ABU0@@Z",
+"??0Vector3@G3D@@QAE@ABV01@@Z",
+"object NOT linked"
+],
+[
+"0068d1a0",
+"?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@@std@@@2@$0A@@std@@@std@@QAEXXZ",
+"?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@@std@@@2@$0A@@std@@@std@@QAEXXZ",
+"object linked"
+],
+[
+"00693970",
+"?_Erase@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@@std@@@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@@std@@@2@$0A@@std@@@2@@Z",
+"?_Erase@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@@std@@@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@@std@@@2@$0A@@std@@@2@@Z",
+"object linked"
+],
+[
+"0046cee0",
+"?_Min@?$_Tree@V?$_Tset_traits@V?$shared_ptr@UT@@@boost@@U?$less@V?$shared_ptr@UT@@@boost@@@std@@V?$allocator@V?$shared_ptr@UT@@@boost@@@4@$0A@@std@@@std@@KAPAU_Node@?$_Tree_nod@V?$_Tset_traits@V?$shared_ptr@UT@@@boost@@U?$less@V?$shared_ptr@UT@@@boost@@@std@@V?$allocator@V?$shared_ptr@UT@@@boost@@@4@$0A@@std@@@2@PAU342@@Z",
+"?_Min@?$_Tree@V?$_Tmap_traits@PBVName@RBX@@W4GraphicsMode@CRenderSettings@@U?$less@PBVName@RBX@@@std@@V?$allocator@U?$pair@QBVName@RBX@@W4GraphicsMode@CRenderSettings@@@std@@@6@$0A@@std@@@std@@KAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@PBVName@RBX@@W4GraphicsMode@CRenderSettings@@U?$less@PBVName@RBX@@@std@@V?$allocator@U?$pair@QBVName@RBX@@W4GraphicsMode@CRenderSettings@@@std@@@6@$0A@@std@@@2@PAU342@@Z",
+"object linked"
+]
+]

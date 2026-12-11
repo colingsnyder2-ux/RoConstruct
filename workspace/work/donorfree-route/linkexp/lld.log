@@ -1,0 +1,1009 @@
+lld-link: warning: duplicate symbol: public: void __thiscall ActiveDocView::refresh(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-011\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-012\candidate.obj
+
+lld-link: warning: duplicate symbol: class ATL::CAtlWinModule ATL::_AtlWinModule
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-195\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-196\candidate.obj
+
+lld-link: warning: duplicate symbol: void __cdecl RBX::collectPart(class boost::shared_ptr<class RBX::Instance>, class std::vector<class RBX::Primitive *, class std::allocator<class RBX::Primitive *>> *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-201\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-202\candidate.obj
+
+lld-link: warning: duplicate symbol: private: bool __thiscall RBX::AxisMoveTool::bounds(class RBX::Extents &)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-201\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-202\candidate.obj
+
+lld-link: warning: duplicate symbol: char *RBX::sAxisMoveTool
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-201\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-203\candidate.obj
+
+lld-link: warning: duplicate symbol: public: __thiscall RBX::AxisMoveTool::AxisMoveTool(class RBX::Workspace *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-201\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-203\candidate.obj
+
+lld-link: warning: duplicate symbol: public: virtual class RBX::MouseCommand * __thiscall RBX::TToolVerb<class RBX::AxisMoveTool, class RBX::RunStateVerb>::newMouseCommand(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-201\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-203\candidate.obj
+
+lld-link: warning: duplicate symbol: public: virtual class RBX::Name const & __thiscall RBX::Named<class RBX::ArrowToolBase, &char *RBX::sAxisMoveTool>::getName(void) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-201\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-203\candidate.obj
+
+lld-link: warning: duplicate symbol: private: bool __thiscall RBX::AxisMoveTool::hitHandle(class RBX::UIEvent const &, class G3D::Vector3 &, enum RBX::NormalId &)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-201\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-204\candidate.obj
+
+lld-link: warning: duplicate symbol: private: virtual class RBX::MouseCommand * __thiscall RBX::AxisMoveTool::onMouseDown(class RBX::UIEvent const &)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-201\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-204\candidate.obj
+
+lld-link: warning: duplicate symbol: public: virtual class RBX::MouseCommand * __thiscall RBX::AxisMoveTool::isSticky(void) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-201\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-205\candidate.obj
+
+lld-link: warning: duplicate symbol: private: virtual void __thiscall RBX::AxisMoveTool::onMouseIdle(class RBX::UIEvent const &)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-201\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-205\candidate.obj
+
+lld-link: warning: duplicate symbol: private: virtual class RBX::MouseCommand * __thiscall RBX::AxisMoveTool::onMouseUp(class RBX::UIEvent const &)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-201\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-205\candidate.obj
+
+lld-link: warning: duplicate symbol: private: virtual void __thiscall RBX::AxisMoveTool::onMouseMove(class RBX::UIEvent const &)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-201\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-206\candidate.obj
+
+lld-link: warning: duplicate symbol: private: virtual void __thiscall RBX::AxisMoveTool::render2d(class RBX::Adorn *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-201\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-207\candidate.obj
+
+lld-link: warning: duplicate symbol: private: virtual void __thiscall RBX::AxisMoveTool::render3dAdorn(class RBX::Adorn *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-201\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-207\candidate.obj
+
+lld-link: warning: duplicate symbol: private: void __thiscall RBX::BlockBlockContact::loadGeoPairEdgeEdge(int, int, int, int)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-217\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-218\candidate.obj
+
+lld-link: warning: duplicate symbol: private: void __thiscall RBX::BlockBlockContact::loadGeoPairEdgeEdgePlane(int, int, int, int)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-217\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-218\candidate.obj
+
+lld-link: warning: duplicate symbol: private: void __thiscall RBX::BlockBlockContact::loadGeoPairEdgeEdge(int, int, int, int)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-217\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-219\candidate.obj
+
+lld-link: warning: duplicate symbol: private: void __thiscall RBX::BlockBlockContact::loadGeoPairEdgeEdgePlane(int, int, int, int)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-217\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-219\candidate.obj
+
+lld-link: warning: duplicate symbol: public: class G3D::Color4uint8 __thiscall RBX::BrickColor::color4uint8(void) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-269\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-270\candidate.obj
+
+lld-link: warning: duplicate symbol: public: virtual long __stdcall CBrowserViewExternal::GetApp(struct IDispatch **)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-051\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-276\candidate.obj
+
+lld-link: warning: duplicate symbol: public: virtual long __stdcall CBrowserViewExternal::get_IsIDE(short *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-051\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-278\candidate.obj
+
+lld-link: warning: duplicate symbol: public: virtual __thiscall CChatPrompt::~CChatPrompt(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-052\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-291\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall CFileVersionInfo::Reset(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-069\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-305\candidate.obj
+
+lld-link: warning: duplicate symbol: public: int __thiscall CFileVersionInfo::Create(class ATL::CStringT<char, class StrTraitMFC_DLL<char, class ATL::ChTraitsCRT<char>>> const &)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-069\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-305\candidate.obj
+
+lld-link: warning: duplicate symbol: public: class ATL::CStringT<char, class StrTraitMFC_DLL<char, class ATL::ChTraitsCRT<char>>> __thiscall CFileVersionInfo::GetVersionInfo(class ATL::CStringT<char, class StrTraitMFC_DLL<char, class ATL::ChTraitsCRT<char>>> const &)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-069\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-305\candidate.obj
+
+lld-link: warning: duplicate symbol: public: class ATL::CStringT<char, class StrTraitMFC_DLL<char, class ATL::ChTraitsCRT<char>>> __thiscall CFileVersionInfo::GetFileVersion(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-069\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-305\candidate.obj
+
+lld-link: warning: duplicate symbol: public: __thiscall CFileVersionInfo::CFileVersionInfo(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-069\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-305\candidate.obj
+
+lld-link: warning: duplicate symbol: public: __thiscall CIDEDocManager::CIDEDocManager(bool)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-038\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-306\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall CInsertObjectDialog::addClasses(class RBX::Reflection::ClassDescriptor const *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-307\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-308\candidate.obj
+
+lld-link: warning: duplicate symbol: protected: static struct CRuntimeClass * __stdcall CInsertObjectDialog::_GetBaseClass(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-307\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-309\candidate.obj
+
+lld-link: warning: duplicate symbol: public: static struct CRuntimeClass * __stdcall CInsertObjectDialog::GetThisClass(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-307\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-309\candidate.obj
+
+lld-link: warning: duplicate symbol: public: virtual struct CRuntimeClass * __thiscall CInsertObjectDialog::GetRuntimeClass(void) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-307\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-309\candidate.obj
+
+lld-link: warning: duplicate symbol: public: virtual int __thiscall CInsertObjectDialog::OnInitDialog(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-307\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-309\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall CInsertObjectDialog::OnNMDblclk(struct tagNMHDR *, long *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-307\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-309\candidate.obj
+
+lld-link: warning: duplicate symbol: public: static int __stdcall CInsertObjectDialog::compareItems(long, long, long)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-307\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-309\candidate.obj
+
+lld-link: warning: duplicate symbol: protected: static struct AFX_MSGMAP const * __stdcall CInsertObjectDialog::GetThisMessageMap(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-307\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-309\candidate.obj
+
+lld-link: warning: duplicate symbol: protected: virtual struct AFX_MSGMAP const * __thiscall CInsertObjectDialog::GetMessageMap(void) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-307\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-309\candidate.obj
+
+lld-link: warning: duplicate symbol: public: __thiscall CInsertObjectDialog::CInsertObjectDialog(class boost::shared_ptr<class RBX::Instance>, class CWnd *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-307\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-309\candidate.obj
+
+lld-link: warning: duplicate symbol: public: virtual __thiscall CInsertObjectDialog::~CInsertObjectDialog(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-307\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-309\candidate.obj
+
+lld-link: warning: duplicate symbol: public: virtual void __thiscall CInsertObjectDialog::DoDataExchange(class CDataExchange *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-307\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-309\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall CMemberTreeView::addProperty(class RBX::Reflection::PropertyDescriptor const *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-328\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-329\candidate.obj
+
+lld-link: warning: duplicate symbol: public: long __thiscall CPropGrid::OnUpdate(unsigned int, long)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-342\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-343\candidate.obj
+
+lld-link: warning: duplicate symbol: public: virtual void __thiscall CRbxPlayDocTemplate::RemoveDocument(class CDocument *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-034\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-347\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall CRobloxView::showHelp(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-369\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-370\candidate.obj
+
+lld-link: warning: duplicate symbol: public: virtual void __thiscall CSelectionPropGrid::onEvent(class RBX::Selection const *, class RBX::SelectionChanged)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-387\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-388\candidate.obj
+
+lld-link: warning: duplicate symbol: private: void __thiscall RBX::Camera::tellCameraMoved(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-409\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-412\candidate.obj
+
+lld-link: warning: duplicate symbol: private: void __thiscall RBX::Camera::setGCameraCoordinateFrame(class G3D::CoordinateFrame const &)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-409\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-412\candidate.obj
+
+lld-link: warning: duplicate symbol: private: virtual bool __thiscall RBX::Camera::askSetParent(class RBX::Instance const *) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-409\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-412\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall RBX::Camera::lookAt(class G3D::Vector3 const &)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-409\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-412\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall RBX::Camera::autoMode(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-409\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-412\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall RBX::Camera::setCameraType(enum RBX::Camera::CameraType)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-409\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-412\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall RBX::Camera::setCameraFocus(class G3D::CoordinateFrame const &)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-409\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-412\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall RBX::Camera::zoomExtents(class RBX::Extents, class G3D::Rect2D const &, enum RBX::Camera::ZoomType)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-409\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-412\candidate.obj
+
+lld-link: warning: duplicate symbol: public: bool __thiscall RBX::Camera::zoomExtents(class G3D::Rect2D const &)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-409\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-412\candidate.obj
+
+lld-link: warning: duplicate symbol: public: class RBX::Instance * __thiscall RBX::Camera::getCameraSubjectInstance(void) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-409\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-412\candidate.obj
+
+lld-link: warning: duplicate symbol: public: class RBX::ICameraSubject * __thiscall RBX::Camera::getCameraSubject(void) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-409\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-412\candidate.obj
+
+lld-link: warning: duplicate symbol: public: bool __thiscall RBX::Camera::zoom(float)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-409\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-412\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall RBX::Camera::setCameraSubject(class RBX::Instance *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-409\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-412\candidate.obj
+
+lld-link: warning: duplicate symbol: public: static class RBX::ChangeHistoryService * __cdecl RBX::ServiceProvider::find<class RBX::ChangeHistoryService>(class RBX::Instance const *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-414\candidate.obj
+
+lld-link: warning: duplicate symbol: void __cdecl RBX::recordCameraHistory(char const *, class RBX::Instance const *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-414\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall RBX::ChangeHistoryService::initializeBase(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-417\candidate.obj
+
+lld-link: warning: duplicate symbol: public: bool __thiscall RBX::HistoryRecord::empty(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-418\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall RBX::HistoryItem::mergeProperty(struct std::pair<class RBX::Reflection::PropertyDescriptor const *, class RBX::Reflection::Value> const &)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-418\candidate.obj
+
+lld-link: warning: duplicate symbol: public: __thiscall RBX::HistoryItem::HistoryItem(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-418\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall RBX::HistoryRecord::merge(struct RBX::HistoryRecord *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-418\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall RBX::ChangeHistoryService::mergeFirst(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-418\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall RBX::ChangeHistoryService::prepare(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-418\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall RBX::ChangeHistoryService::commit(char const *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-418\candidate.obj
+
+lld-link: warning: duplicate symbol: public: virtual void __thiscall RBX::ChangeHistoryService::onServiceProvider(class RBX::ServiceProvider const *, class RBX::ServiceProvider const *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-419\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall RBX::ChangeHistoryService::setEnabled(bool)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-419\candidate.obj
+
+lld-link: warning: duplicate symbol: public: virtual void __thiscall RBX::ChangeHistoryService::onHistoryAdded(class boost::shared_ptr<class RBX::Instance>)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-420\candidate.obj
+
+lld-link: warning: duplicate symbol: public: virtual void __thiscall RBX::ChangeHistoryService::onHistoryRemoving(class boost::shared_ptr<class RBX::Instance>)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-420\candidate.obj
+
+lld-link: warning: duplicate symbol: public: virtual void __thiscall RBX::ChangeHistoryService::onHistoryChanged(class boost::shared_ptr<class RBX::Instance>, class RBX::Reflection::PropertyDescriptor const *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-420\candidate.obj
+
+lld-link: warning: duplicate symbol: public: virtual __thiscall RBX::ChangeHistoryService::~ChangeHistoryService(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-422\candidate.obj
+
+lld-link: warning: duplicate symbol: public: __thiscall RBX::ChangeHistoryService::ChangeHistoryService(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-422\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall RBX::ChangeHistoryService::play(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-423\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall RBX::ChangeHistoryService::unplay(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-423\candidate.obj
+
+lld-link: warning: duplicate symbol: public: bool __thiscall RBX::ChangeHistoryService::queryPlay(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> &, int)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-424\candidate.obj
+
+lld-link: warning: duplicate symbol: public: bool __thiscall RBX::ChangeHistoryService::queryUnplay(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> &, int)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-424\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall RBX::ChangeHistoryService::reset(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-425\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall RBX::ChangeHistoryService::start(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-428\candidate.obj
+
+lld-link: warning: duplicate symbol: public: __thiscall RBX::ChatLine::ChatLine(class RBX::Network::Player *, class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &, float)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-165\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-431\candidate.obj
+
+lld-link: warning: duplicate symbol: public: __thiscall RBX::ClearBackpack::ClearBackpack(class RBX::DataModel *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-214\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-435\candidate.obj
+
+lld-link: warning: duplicate symbol: public: __thiscall RBX::ClearStarterpack::ClearStarterpack(class RBX::DataModel *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-214\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-436\candidate.obj
+
+lld-link: warning: duplicate symbol: public: static class G3D::Color3 const & __cdecl RBX::Color::red(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-165\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-501\candidate.obj
+
+lld-link: warning: duplicate symbol: public: static class G3D::Color3 const & __cdecl RBX::Color::blue(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-165\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-501\candidate.obj
+
+lld-link: warning: duplicate symbol: public: static class G3D::Color3 const & __cdecl RBX::Color::green(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-165\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-501\candidate.obj
+
+lld-link: warning: duplicate symbol: public: static class G3D::Color3 const & __cdecl RBX::Color::purple(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-165\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-501\candidate.obj
+
+lld-link: warning: duplicate symbol: public: static class G3D::Color3 const & __cdecl RBX::Color::orange(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-165\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-501\candidate.obj
+
+lld-link: warning: duplicate symbol: public: static class G3D::Color3 const & __cdecl RBX::Color::yellow(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-165\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-501\candidate.obj
+
+lld-link: warning: duplicate symbol: public: static class G3D::Color3 const & __cdecl RBX::Color::pink(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-165\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-501\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall RBX::Primitive::setCanSleep(bool)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-149\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-511\candidate.obj
+
+lld-link: warning: duplicate symbol: bool __cdecl RBX::operator<(class RBX::ContentId const &, class RBX::ContentId const &)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-106\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-516\candidate.obj
+
+lld-link: warning: duplicate symbol: public: bool __thiscall RBX::ContentId::isAsset(void) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-515\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-523\candidate.obj
+
+lld-link: warning: duplicate symbol: public: bool __thiscall RBX::ContentId::isHttp(void) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-515\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-523\candidate.obj
+
+lld-link: warning: duplicate symbol: public: bool __thiscall RBX::ContentId::isHttp(void) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-515\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-527\candidate.obj
+
+lld-link: warning: duplicate symbol: private: void __thiscall RBX::DataModel::Lock::doLock(class RBX::DataModel const *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-342\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-566\candidate.obj
+
+lld-link: warning: duplicate symbol: public: __thiscall RBX::DataModel::Lock::Lock(class RBX::DataModel const *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-342\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-566\candidate.obj
+
+lld-link: warning: duplicate symbol: public: __thiscall RBX::DataModel::Lock::Lock(class boost::shared_ptr<class RBX::DataModel const>)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-342\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-566\candidate.obj
+
+lld-link: warning: duplicate symbol: public: __thiscall RBX::DataModel::Lock::~Lock(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-342\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-566\candidate.obj
+
+lld-link: warning: duplicate symbol: public: bool __thiscall RBX::DebugSettings::getShowModelCoordinateFrames(void) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-573\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-574\candidate.obj
+
+lld-link: warning: duplicate symbol: public: int __thiscall RBX::DebugSettings::cpuSpeed(void) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-573\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-577\candidate.obj
+
+lld-link: warning: duplicate symbol: public: int __thiscall RBX::DebugSettings::cpuCount(void) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-573\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-577\candidate.obj
+
+lld-link: warning: duplicate symbol: public: int __thiscall RBX::DebugSettings::ram(void) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-573\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-577\candidate.obj
+
+lld-link: warning: duplicate symbol: public: float __thiscall RBX::DebugSettings::shaderModel(void) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-573\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-577\candidate.obj
+
+lld-link: warning: duplicate symbol: public: int __thiscall RBX::DebugSettings::videoMemory(void) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-573\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-577\candidate.obj
+
+lld-link: warning: duplicate symbol: char *RBX::sDecal
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-127\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-579\candidate.obj
+
+lld-link: warning: duplicate symbol: private: static class RBX::Name const & __cdecl RBX::Name::doDeclare<&char *RBX::sDecal>(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-056\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-579\candidate.obj
+
+lld-link: warning: duplicate symbol: private: static class RBX::Name const & __cdecl RBX::Name::doDeclare<&char *RBX::sTexture>(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-056\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-579\candidate.obj
+
+lld-link: warning: duplicate symbol: public: virtual class RBX::Name const & __thiscall RBX::FactoryProduct<class RBX::Decal, class RBX::FaceInstance, &char *RBX::sDecal>::getClassName(void) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-127\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-579\candidate.obj
+
+lld-link: warning: duplicate symbol: public: virtual class RBX::Name const & __thiscall RBX::FactoryProduct<class RBX::Texture, class RBX::Decal, &char *RBX::sTexture>::getClassName(void) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-127\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-579\candidate.obj
+
+lld-link: warning: duplicate symbol: public: __thiscall RBX::Decal::Decal(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-127\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-580\candidate.obj
+
+lld-link: warning: duplicate symbol: public: __thiscall RBX::Texture::Texture(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-127\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-580\candidate.obj
+
+lld-link: warning: duplicate symbol: protected: void __thiscall boost::iostreams::detail::zlib_base::reset(bool, bool)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-260\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-602\candidate.obj
+
+lld-link: warning: duplicate symbol: public: class G3D::Vector2 __thiscall RBX::DxUserInput::getCenteredPosition(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-001\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-616\candidate.obj
+
+lld-link: warning: duplicate symbol: public: __thiscall ErrorUploader::ErrorUploader(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-623\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-625\candidate.obj
+
+lld-link: warning: duplicate symbol: public: __thiscall ErrorUploader::~ErrorUploader(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-623\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-626\candidate.obj
+
+lld-link: warning: duplicate symbol: public: static enum RBX::worker_thread::work_result __cdecl ErrorUploader::upload(class boost::shared_ptr<struct ErrorUploader::data>)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-624\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-628\candidate.obj
+
+lld-link: warning: duplicate symbol: private: virtual void __thiscall RBX::Explosion::onServiceProvider(class RBX::ServiceProvider const *, class RBX::ServiceProvider const *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-163\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-630\candidate.obj
+
+lld-link: warning: duplicate symbol: char *RBX::sFaceInstance
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-150\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-633\candidate.obj
+
+lld-link: warning: duplicate symbol: public: __thiscall RBX::FaceInstance::FaceInstance(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-150\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-633\candidate.obj
+
+lld-link: warning: duplicate symbol: public: class G3D::CoordinateFrame __thiscall RBX::Feature::computeLocalCoordinateFrame(void) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-639\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-640\candidate.obj
+
+lld-link: warning: duplicate symbol: protected: bool __thiscall RBX::Feature::getRenderCoord(class G3D::CoordinateFrame &) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-639\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-640\candidate.obj
+
+lld-link: warning: duplicate symbol: public: __thiscall boost::function0<void, class std::allocator<class boost::function_base>>::function0<void, class std::allocator<class boost::function_base>><class boost::_bi::bind_t<void, class boost::_mfi::mf0<void, class RBX::Flag>, class boost::_bi::list1<class boost::_bi::value<class boost::shared_ptr<class RBX::Flag>>>>>(class boost::_bi::bind_t<void, class boost::_mfi::mf0<void, class RBX::Flag>, class boost::_bi::list1<class boost::_bi::value<class boost::shared_ptr<class RBX::Flag>>>>, int)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-232\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-648\candidate.obj
+
+lld-link: warning: duplicate symbol: public: virtual void __thiscall RBX::Flag::onChildAdded(class RBX::Instance *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-648\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-649\candidate.obj
+
+lld-link: warning: duplicate symbol: public: __thiscall boost::function0<void, class std::allocator<class boost::function_base>>::function0<void, class std::allocator<class boost::function_base>><class boost::_bi::bind_t<void, class boost::_mfi::mf0<void, class RBX::Flag>, class boost::_bi::list1<class boost::_bi::value<class boost::shared_ptr<class RBX::Flag>>>>>(class boost::_bi::bind_t<void, class boost::_mfi::mf0<void, class RBX::Flag>, class boost::_bi::list1<class boost::_bi::value<class boost::shared_ptr<class RBX::Flag>>>>, int)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-232\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-649\candidate.obj
+
+lld-link: warning: duplicate symbol: public: virtual void __thiscall RBX::Flag::onServiceProvider(class RBX::ServiceProvider const *, class RBX::ServiceProvider const *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-648\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-649\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall G3D::BinaryOutput::setLength(int)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-727\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-748\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall G3D::BinaryOutput::setLength(int)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-727\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-751\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall G3D::BinaryOutput::setLength(int)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-727\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-755\candidate.obj
+
+lld-link: warning: duplicate symbol: public: class G3D::Vector3 __thiscall G3D::Vector3::operator-(class G3D::Vector3 const &) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-120\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-810\candidate.obj
+
+lld-link: warning: duplicate symbol: private: bool __thiscall RBX::GameTool::canDrag(class RBX::PartInstance *, class G3D::Vector3 const &)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-830\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-831\candidate.obj
+
+lld-link: warning: duplicate symbol: void __cdecl RBX::makeGuidString(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> &)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-849\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-850\candidate.obj
+
+lld-link: warning: duplicate symbol: public: static void __cdecl RBX::Guid::generateGUID(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> &)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-849\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-850\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall RBX::HistoryItem::captureProperty(class RBX::Reflection::PropertyDescriptor const *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-861\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall RBX::HistoryItem::play(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-862\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall RBX::HistoryItem::unplay(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-862\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall RBX::HistoryItem::applyProperty(struct std::pair<class RBX::Reflection::PropertyDescriptor const *, class RBX::Reflection::Value> const &)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-863\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall RBX::HistoryItem::unplayProperty(struct std::pair<class RBX::Reflection::PropertyDescriptor const *, class RBX::Reflection::Value> const &)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-863\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall RBX::HistoryItem::captureProperty(class RBX::Reflection::PropertyDescriptor const *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-863\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall RBX::HistoryItem::capture(class RBX::Reflection::Property const &)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-864\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall RBX::HistoryItem::update(class RBX::Reflection::PropertyDescriptor const *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-864\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall RBX::HistoryItem::captureAll(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-864\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall RBX::HistoryItem::reset(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-864\candidate.obj
+
+lld-link: warning: duplicate symbol: public: __thiscall RBX::HistoryRecord::HistoryRecord(class RBX::ChangeHistoryService *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-865\candidate.obj
+
+lld-link: warning: duplicate symbol: public: __thiscall RBX::HistoryItem::HistoryItem(class RBX::ChangeHistoryService *, class boost::shared_ptr<class RBX::Instance>)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-866\candidate.obj
+
+lld-link: warning: duplicate symbol: public: struct RBX::HistoryItem * __thiscall RBX::HistoryRecord::get(class boost::shared_ptr<class RBX::Instance>)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-866\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall RBX::HistoryRecord::play(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-867\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall RBX::HistoryRecord::unplay(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-124\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-867\candidate.obj
+
+lld-link: warning: duplicate symbol: public: static bool __cdecl RBX::HitTest::hitTest(class RBX::Part const &, class G3D::Ray &, class G3D::Vector3 &, float)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-612\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-868\candidate.obj
+
+lld-link: warning: duplicate symbol: public: __thiscall RBX::IRenderableBucket::~IRenderableBucket(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-140\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-901\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall RBX::IRenderableBucket::render2dItems(class RBX::Adorn *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-140\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-901\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall RBX::IRenderableBucket::render3dAdornItems(class RBX::Adorn *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-140\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-901\candidate.obj
+
+lld-link: warning: duplicate symbol: protected: void __thiscall RBX::IRenderableBucket::onRemoving(class RBX::IRenderable *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-140\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-901\candidate.obj
+
+lld-link: warning: duplicate symbol: protected: void __thiscall RBX::IRenderableBucket::recomputeShouldRender(class RBX::IRenderable *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-140\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-901\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall RBX::IRenderable::shouldRenderSetDirty(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-140\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-901\candidate.obj
+
+lld-link: warning: duplicate symbol: protected: void __thiscall RBX::IRenderableBucket::onAdded(class RBX::IRenderable *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-140\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-901\candidate.obj
+
+lld-link: warning: duplicate symbol: public: static class boost::shared_ptr<class DHTMLWindowService> __cdecl RBX::Creatable<class RBX::Instance>::create<class DHTMLWindowService>(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-056\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-913\candidate.obj
+
+lld-link: warning: duplicate symbol: public: static class boost::shared_ptr<class RBX::ScriptContext> __cdecl RBX::Creatable<class RBX::Instance>::create<class RBX::ScriptContext>(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-057\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-929\candidate.obj
+
+lld-link: warning: duplicate symbol: public: static class boost::shared_ptr<class RBX::Hat> __cdecl RBX::Creatable<class RBX::Instance>::create<class RBX::Hat>(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-934\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-935\candidate.obj
+
+lld-link: warning: duplicate symbol: public: static class boost::shared_ptr<class RBX::Reflection::Metadata::Properties> __cdecl RBX::Creatable<class RBX::Instance>::create<class RBX::Reflection::Metadata::Properties>(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-050\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-948\candidate.obj
+
+lld-link: warning: duplicate symbol: public: static class boost::shared_ptr<class RBX::LegacyHopperService> __cdecl RBX::Creatable<class RBX::Instance>::create<class RBX::LegacyHopperService>(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-074\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-967\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall RBX::UnifiedWidget::setMenuState(enum RBX::UnifiedWidget::MenuState)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-842\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1020\candidate.obj
+
+lld-link: warning: duplicate symbol: private: void __thiscall RBX::Camera::updateFocus(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-409\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1078\candidate.obj
+
+lld-link: warning: duplicate symbol: private: class RBX::PartInstance * __thiscall RBX::Clothing::getLeftLeg(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-494\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1079\candidate.obj
+
+lld-link: warning: duplicate symbol: public: static void __cdecl RBX::HUMAN::HumanoidState::stepState(class std::auto_ptr<class RBX::HUMAN::HumanoidState> &, float, class RBX::Controller *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-889\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1114\candidate.obj
+
+lld-link: warning: duplicate symbol: public: virtual void __thiscall RBX::CleanStage::onEdgeAdded(class RBX::Edge *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-433\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1117\candidate.obj
+
+lld-link: warning: duplicate symbol: public: virtual void __thiscall RBX::Instance::onAncestorChanged(struct RBX::AncestorChanged const &)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1148\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1149\candidate.obj
+
+lld-link: warning: duplicate symbol: public: class RBX::JointsService * __thiscall RBX::ServiceProvider::find<class RBX::JointsService>(void) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-565\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1182\candidate.obj
+
+lld-link: warning: duplicate symbol: public: virtual bool __thiscall RBX::ContactConnector::canThrottle(void) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-510\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1227\candidate.obj
+
+lld-link: warning: duplicate symbol: public: __thiscall RBX::Kernel::Kernel(class RBX::IStage *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1226\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1229\candidate.obj
+
+lld-link: warning: duplicate symbol: public: static class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> __cdecl RBX::Log::formatMem(unsigned int)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1250\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1258\candidate.obj
+
+lld-link: warning: duplicate symbol: public: static class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> __cdecl RBX::Log::formatTime(double)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1250\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1259\candidate.obj
+
+lld-link: warning: duplicate symbol: public: __thiscall RBX::Log::Log(char const *, char const *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1250\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1260\candidate.obj
+
+lld-link: warning: duplicate symbol: public: virtual __thiscall RBX::Log::~Log(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1250\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1260\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall RBX::Log::writeEntry(enum RBX::Log::Severity, char const *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1250\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1266\candidate.obj
+
+lld-link: warning: duplicate symbol: _luaopen_base
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1269\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1272\candidate.obj
+
+lld-link: warning: duplicate symbol: public: static bool __cdecl RBX::Lua::Bridge<class G3D::CoordinateFrame, 1>::getValue<class RBX::Reflection::Value>(struct lua_State *, unsigned int, class RBX::Reflection::Value &)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1292\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1299\candidate.obj
+
+lld-link: warning: duplicate symbol: public: static class G3D::Matrix3 const __cdecl RBX::Math::matrixTiltQuadrant(int)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-141\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1345\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall G3D::Matrix3::setColumn(int, class G3D::Vector3 const &)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-771\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1347\candidate.obj
+
+lld-link: warning: duplicate symbol: public: class G3D::Matrix3 __thiscall G3D::Matrix3::transpose(void) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-771\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1347\candidate.obj
+
+lld-link: warning: duplicate symbol: public: virtual class RBX::Name const & __thiscall RBX::FactoryProduct<class RBX::Reflection::Metadata::Class, class RBX::Reflection::Metadata::Item, &char *RBX::Reflection::Metadata::sClass>::getClassName(void) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-050\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1362\candidate.obj
+
+lld-link: warning: duplicate symbol: public: __thiscall RBX::Reflection::Metadata::Class::Class(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1362\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1364\candidate.obj
+
+lld-link: warning: duplicate symbol: public: class RBX::Reflection::Metadata::Member * __thiscall RBX::Metadata::Reflection::lookup(class RBX::Reflection::PropertyDescriptor const &) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-062\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1366\candidate.obj
+
+lld-link: warning: duplicate symbol: public: class RBX::Reflection::Metadata::Member * __thiscall RBX::Metadata::Reflection::lookup(class RBX::Reflection::FunctionDescriptor const &) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-062\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1366\candidate.obj
+
+lld-link: warning: duplicate symbol: public: class RBX::Reflection::Metadata::Member * __thiscall RBX::Metadata::Reflection::lookup(class RBX::Reflection::SignalDescriptor const &) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-062\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1366\candidate.obj
+
+lld-link: warning: duplicate symbol: public: __thiscall RBX::MergeBinder::MergeBinder(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1353\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1367\candidate.obj
+
+lld-link: warning: duplicate symbol: public: class RBX::Reflection::Metadata::Member * __thiscall RBX::Metadata::Reflection::lookup(class RBX::Reflection::PropertyDescriptor const &) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-062\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1368\candidate.obj
+
+lld-link: warning: duplicate symbol: public: class RBX::Reflection::Metadata::Member * __thiscall RBX::Metadata::Reflection::lookup(class RBX::Reflection::PropertyDescriptor const &) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-062\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1371\candidate.obj
+
+lld-link: warning: duplicate symbol: public: class RBX::Reflection::Metadata::Member * __thiscall RBX::Metadata::Reflection::lookup(class RBX::Reflection::FunctionDescriptor const &) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-062\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1371\candidate.obj
+
+lld-link: warning: duplicate symbol: public: class RBX::Reflection::Metadata::Member * __thiscall RBX::Metadata::Reflection::lookup(class RBX::Reflection::SignalDescriptor const &) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-062\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1371\candidate.obj
+
+lld-link: warning: duplicate symbol: public: __thiscall G3D::GThread::GThread(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-760\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1452\candidate.obj
+
+lld-link: warning: duplicate symbol: public: virtual __thiscall G3D::GThread::~GThread(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-760\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1452\candidate.obj
+
+lld-link: warning: duplicate symbol: public: bool __thiscall G3D::GThread::start(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-760\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1452\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall G3D::GThread::terminate(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-760\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1452\candidate.obj
+
+lld-link: warning: duplicate symbol: public: bool __thiscall G3D::GThread::running(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-760\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1452\candidate.obj
+
+lld-link: warning: duplicate symbol: public: bool __thiscall G3D::GThread::completed(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-760\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1452\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall G3D::GThread::waitForCompletion(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-760\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1452\candidate.obj
+
+lld-link: warning: duplicate symbol: public: __thiscall G3D::GMutex::GMutex(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-760\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1452\candidate.obj
+
+lld-link: warning: duplicate symbol: public: __thiscall G3D::GMutex::~GMutex(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-760\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1452\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall G3D::GMutex::lock(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-760\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1452\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall G3D::GMutex::unlock(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-760\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1452\candidate.obj
+
+lld-link: warning: duplicate symbol: public: static class G3D::GThread * __cdecl G3D::GThread::create(class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const &, void (__cdecl *)(void))
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-760\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1452\candidate.obj
+
+lld-link: warning: duplicate symbol: public: class CRobloxTreeCtrlNode * __thiscall CRobloxTreeCtrlNode::findChild(class boost::shared_ptr<class RBX::Instance> const &)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1455\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1456\candidate.obj
+
+lld-link: warning: duplicate symbol: protected: virtual void __thiscall RBX::ModelInstance::onDescendentAdded(class RBX::Instance *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-120\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1457\candidate.obj
+
+lld-link: warning: duplicate symbol: protected: virtual void __thiscall RBX::ModelInstance::onDescendentRemoving(class boost::shared_ptr<class RBX::Instance> const &)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-120\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1457\candidate.obj
+
+lld-link: warning: duplicate symbol: public: static bool __cdecl RBX::MotorFeature::canJoin(class RBX::Instance *, class RBX::Instance *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-639\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1465\candidate.obj
+
+lld-link: warning: duplicate symbol: public: static void __cdecl RBX::MotorFeature::join(class RBX::Instance *, class RBX::Instance *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-639\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1465\candidate.obj
+
+lld-link: warning: duplicate symbol: protected: virtual void __thiscall RBX::MouseCommand::capture(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1468\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1469\candidate.obj
+
+lld-link: warning: duplicate symbol: int nativeStartupMode
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-943\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1481\candidate.obj
+
+lld-link: warning: duplicate symbol: char *RBX::sTexture
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-127\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1483\candidate.obj
+
+lld-link: warning: duplicate symbol: char *RBX::sModel
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-120\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1492\candidate.obj
+
+lld-link: warning: duplicate symbol: char *RBX::sNewNullTool
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-161\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1513\candidate.obj
+
+lld-link: warning: duplicate symbol: public: virtual __thiscall RBX::NewNullTool::~NewNullTool(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-161\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1513\candidate.obj
+
+lld-link: warning: duplicate symbol: private: virtual class RBX::MouseCommand * __thiscall RBX::NewNullTool::onMouseUp(class RBX::UIEvent const &)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-161\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1513\candidate.obj
+
+lld-link: warning: duplicate symbol: private: bool __thiscall RBX::NewNullTool::isLocalHeadHidden(void) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-161\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1513\candidate.obj
+
+lld-link: warning: duplicate symbol: private: virtual void __thiscall RBX::NewNullTool::onMouseIdle(class RBX::UIEvent const &)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-161\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1513\candidate.obj
+
+lld-link: warning: duplicate symbol: private: virtual void __thiscall RBX::NewNullTool::onMouseHover(class RBX::UIEvent const &)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-161\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1513\candidate.obj
+
+lld-link: warning: duplicate symbol: private: virtual class RBX::MouseCommand * __thiscall RBX::NewNullTool::onMouseDown(class RBX::UIEvent const &)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-161\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1513\candidate.obj
+
+lld-link: warning: duplicate symbol: private: virtual void __thiscall RBX::NewNullTool::render3dAdorn(class RBX::Adorn *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-161\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1513\candidate.obj
+
+lld-link: warning: duplicate symbol: public: __thiscall RBX::NewNullTool::NewNullTool(class RBX::Workspace *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-161\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1513\candidate.obj
+
+lld-link: warning: duplicate symbol: public: virtual class RBX::Name const & __thiscall RBX::Named<class RBX::MouseCommand, &char *RBX::sNewNullTool>::getName(void) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-161\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1513\candidate.obj
+
+lld-link: warning: duplicate symbol: public: virtual __thiscall RBX::NullTool::~NullTool(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-161\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1517\candidate.obj
+
+lld-link: warning: duplicate symbol: private: virtual class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char>> const __thiscall RBX::NullTool::getCursorName(void) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-161\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1517\candidate.obj
+
+lld-link: warning: duplicate symbol: public: virtual class RBX::MouseCommand * __thiscall RBX::NullTool::onMouseUp(class RBX::UIEvent const &)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-161\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1517\candidate.obj
+
+lld-link: warning: duplicate symbol: public: __thiscall RBX::NullTool::NullTool(class RBX::Workspace *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-161\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1517\candidate.obj
+
+lld-link: warning: duplicate symbol: public: virtual class RBX::MouseCommand * __thiscall RBX::NullTool::isSticky(void) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-161\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1517\candidate.obj
+
+lld-link: warning: duplicate symbol: public: virtual class RBX::Name const & __thiscall RBX::Named<class RBX::MouseCommand, &char *RBX::sNullTool>::getName(void) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-161\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1517\candidate.obj
+
+lld-link: warning: duplicate symbol: public: virtual int __thiscall CMainFrame::PreCreateWindow(struct tagCREATESTRUCTA &)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-325\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1519\candidate.obj
+
+lld-link: warning: duplicate symbol: public: virtual void __thiscall CMainFrame::OnSetPreviewMode(int, struct CPrintPreviewState *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-325\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1519\candidate.obj
+
+lld-link: warning: duplicate symbol: private: virtual bool __thiscall RBX::ChatButton::isVisible(void) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-847\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1522\candidate.obj
+
+lld-link: warning: duplicate symbol: private: virtual void __thiscall RBX::ChatOutput::render2d(class RBX::Adorn *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-432\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1523\candidate.obj
+
+lld-link: warning: duplicate symbol: public: static float __cdecl RBX::Contact::contactFeatureHitRatio(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-511\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1524\candidate.obj
+
+lld-link: warning: duplicate symbol: public: __thiscall RBX::EngineStatsCommand::EngineStatsCommand(class RBX::DataModel *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-214\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1525\candidate.obj
+
+lld-link: warning: duplicate symbol: class G3D::Vector3 __cdecl RBX::HUMAN::maxMoveForce(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-173\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1528\candidate.obj
+
+lld-link: warning: duplicate symbol: class G3D::Vector3 __cdecl RBX::HUMAN::minMoveForce(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-173\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1528\candidate.obj
+
+lld-link: warning: duplicate symbol: private: class RBX::IStage * __thiscall RBX::IPipelined::getStage(enum RBX::IStage::StageType) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-900\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1529\candidate.obj
+
+lld-link: warning: duplicate symbol: private: void __thiscall RBX::JointStage::insertToListAndMap(class RBX::Edge *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1179\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1530\candidate.obj
+
+lld-link: warning: duplicate symbol: public: virtual __thiscall RBX::LDraw2Lua::LDrawModel::~LDrawModel(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1232\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1531\candidate.obj
+
+lld-link: warning: duplicate symbol: public: __thiscall RBX::Lua::FunctionRef::FunctionRef(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1031\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1532\candidate.obj
+
+lld-link: warning: duplicate symbol: public: class RBX::Reflection::Metadata::Class * __thiscall RBX::Metadata::Reflection::lookup(class RBX::Reflection::ClassDescriptor const &, bool) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1371\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1535\candidate.obj
+
+lld-link: warning: duplicate symbol: public: class RBX::Surface * __thiscall RBX::MouseCommand::getSurface(class RBX::UIEvent const &, class RBX::PartInstance *&, int &)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1472\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1536\candidate.obj
+
+lld-link: warning: duplicate symbol: public: class RBX::Reflection::Metadata::Class * __thiscall RBX::Reflection::Metadata::Classes::lookup(class RBX::Reflection::ClassDescriptor const &, bool) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1361\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1538\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall RBX::Reflection::Metadata::Classes::addClass(class RBX::Reflection::ClassDescriptor const &)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1362\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1538\candidate.obj
+
+lld-link: warning: duplicate symbol: public: __thiscall RBX::StatsCommand::StatsCommand(class RBX::DataModel *)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-214\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1542\candidate.obj
+
+lld-link: warning: duplicate symbol: public: void __thiscall RBX::UnifiedWidget::setMenuState(enum RBX::UnifiedWidget::MenuState)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-842\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1544\candidate.obj
+
+lld-link: warning: duplicate symbol: public: static class G3D::Vector3 __cdecl RBX::Units::kmsAccelerationToRbx(class G3D::Vector3 const &)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-172\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1545\candidate.obj
+
+lld-link: warning: duplicate symbol: public: virtual __thiscall RBX::PartInstance::~PartInstance(void)
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-128\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1583\candidate.obj
+
+lld-link: warning: duplicate symbol: public: class G3D::Vector3 const & __thiscall RBX::PartInstance::getPartSizeXml(void) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-128\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1587\candidate.obj
+
+lld-link: warning: duplicate symbol: public: class G3D::CoordinateFrame const & __thiscall RBX::PartInstance::getCoordinateFrame(void) const
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-128\candidate.obj
+>>> defined at C:\Users\colin\RoConstruct\work\2008-06\native-check-runs\20261122-230453-334afbd4\unit-1587\candidate.obj
+
+lld-link: error: /alternatename: conflicts: ??$bind@XV?$shared_ptr@VInstance@RBX@@@boost@@V?$shared_ptr@VRunService@RBX@@@2@W4RequestResult@ContentProvider@RBX@@V?$shared_ptr@V?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@@2@V?$shared_ptr@VModelInstance@RBX@@@2@V32@V?$arg@$00@2@V?$arg@$01@2@@boost@@YA?AV?$bind_t@XP6AXV?$shared_ptr@VInstance@RBX@@@boost@@V?$shared_ptr@VRunService@RBX@@@2@W4RequestResult@ContentProvider@RBX@@V?$shared_ptr@V?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@@2@@ZV?$list4@V?$value@V?$shared_ptr@VModelInstance@RBX@@@boost@@@_bi@boost@@V?$value@V?$shared_ptr@VRunService@RBX@@@boost@@@23@V?$arg@$00@3@V?$arg@$01@3@@_bi@2@@_bi@0@P6AXV?$shared_ptr@VInstance@RBX@@@0@V?$shared_ptr@VRunService@RBX@@@0@W4RequestResult@ContentProvider@RBX@@V?$shared_ptr@V?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@@0@@ZV?$shared_ptr@VModelInstance@RBX@@@0@1V?$arg@$00@0@V?$arg@$01@0@@Z=?bind@boost@@YA?AV?$bind_t@XP6AXV?$shared_ptr@VInstance@RBX@@@boost@@V?$shared_ptr@VRunService@RBX@@@2@W4RequestResult@ContentProvider@RBX@@V?$shared_ptr@V?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@@2@@ZV?$list4@V?$value@V?$shared_ptr@VModelInstance@RBX@@@boost@@@_bi@boost@@V?$value@V?$shared_ptr@VRunService@RBX@@@boost@@@23@V?$arg@$00@3@V?$arg@$01@3@@_bi@2@@_bi@1@P6AXV?$shared_ptr@VInstance@RBX@@@1@V?$shared_ptr@VRunService@RBX@@@1@W4RequestResult@ContentProvider@RBX@@V?$shared_ptr@V?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@@1@@ZV?$shared_ptr@VModelInstance@RBX@@@1@1V?$arg@$00@1@V?$arg@$01@1@@Z

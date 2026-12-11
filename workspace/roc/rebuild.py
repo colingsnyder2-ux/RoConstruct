@@ -68,12 +68,17 @@ sdk_roots.cache_clear = setup.toolchain_paths.cache_clear
 sdk_roots.cache_info = setup.toolchain_paths.cache_info
 
 
-def toolchain(build=BUILD):
+def toolchain(build=BUILD, variant=None):
     """Paths for one period toolchain; None where a piece is missing. Never substitutes a newer build."""
-    cl = setup.compilers().get(build)
-    cl = Path(cl) if cl else None
-    vc = cl.parents[1] if cl else None
-    ide = cl.parents[2] / "Common7" / "IDE" if cl else None
+    if build == 50727 and variant == "rtm":
+        vc = TOOLS / "vc2005" / "Program Files" / "Microsoft Visual Studio 8" / "VC"
+        cl = _first(vc / "bin" / "cl.exe")
+        ide = _first(vc.parent / "Common7" / "IDE") if vc.exists() else None
+    else:
+        cl = setup.compilers().get(build)
+        cl = Path(cl) if cl else None
+        vc = cl.parents[1] if cl else None
+        ide = cl.parents[2] / "Common7" / "IDE" if cl else None
     candidates = [Path(p) for p in os.environ.get("ROC_WINSDK", "").split(os.pathsep) if p]
     sdk = next((r for r in candidates if _ci(r / "Lib", "kernel32.lib")), None)
     if sdk is None:
@@ -143,6 +148,8 @@ def run(tc, tool, args, cwd, timeout=None):
         timeout = int(os.environ.get("ROC_CL_TIMEOUT", "600" if setup.WINDOWS else "1800"))
     exe = tc[tool] if isinstance(tool, str) and tool in tc else Path(tool)
     cmd = setup.cl_command(exe) + [_wine_arg(str(a)) for a in args]  # Wine on Linux
+    if tool == "cl" and os.environ.get("ROC_SCCACHE"):  # opt-in compile cache (owner OK 2026-12-07); cache hits are byte-identical objs
+        cmd = [os.environ["ROC_SCCACHE"]] + cmd
     done = subprocess.run(cmd, cwd=cwd, env=env(tc), stdin=subprocess.DEVNULL, capture_output=True, text=True, errors="replace", timeout=timeout)
     return done.returncode, (done.stdout + done.stderr).strip()
 
@@ -556,7 +563,8 @@ def coff_externals(data):
     _, _, _, symptr, nsym, _, _ = struct.unpack_from("<HHIIIHH", data, 0)
     strtab, out, i = symptr + nsym * 18, {}, 0
     while i < nsym:
-        raw, _, secnum, _, cls, naux = struct.unpack_from("<8sIhHBB", data, symptr + 18 * i)
+        raw, _, secnum, _, cls, naux = struct.unpack_from("<8sIHHBB", data, symptr + 18 * i)
+        secnum = secnum - 0x10000 if secnum >= 0xFFFE else secnum   # unsigned section number; -1 abs / -2 debug stay special
         if cls == 2:
             if raw[:4] == b"\0\0\0\0":  # find the terminator in place: slicing to the end copied the rest per name
                 at = strtab + struct.unpack_from("<I", raw, 4)[0]
@@ -569,7 +577,7 @@ def coff_externals(data):
     return out
 
 
-def strip_symbols(data, keep=None, drop=(), live_references_only=False):
+def strip_symbols(data, keep=None, drop=(), live_references_only=False, statics=False):
     """COFF rewrite for per-function swaps. Each external definition that is dropped (named in drop, or, with
     keep given, not named in keep) becomes an undefined external, so references resolve to the definition
     another object supplies; a COMDAT section keyed by it, and its associative sections, are removed. With
@@ -583,7 +591,8 @@ def strip_symbols(data, keep=None, drop=(), live_references_only=False):
     remove, comdat_key, assoc, shared, twins, i = set(), {}, [], set(), {}, 0
     while i < nsym:
         at = symptr + 18 * i
-        raw, value, secnum, typ, cls, naux = struct.unpack_from("<8sIhHBB", data, at)
+        raw, value, secnum, typ, cls, naux = struct.unpack_from("<8sIHHBB", data, at)
+        secnum = secnum - 0x10000 if secnum >= 0xFFFE else secnum   # unsigned section number; -1 abs / -2 debug stay special
         if cls == 3 and naux and secnum > 0 and value == 0:  # section symbol: aux holds COMDAT selection
             number, selection = struct.unpack_from("<HB", data, at + 18 + 12)
             if selection == 5:
@@ -592,7 +601,7 @@ def strip_symbols(data, keep=None, drop=(), live_references_only=False):
                 comdat_key.setdefault(secnum, None)
                 if selection != 1 and not struct.unpack_from("<I", data, sec_at(secnum - 1) + 36)[0] & 0x20:
                     shared.add(secnum)  # shared data (e.g. string literals), never unrequested inline code
-        elif cls == 2 and secnum > 0:
+        elif (cls == 2 or (statics and cls == 3 and not naux)) and secnum > 0:   # statics: local copies named in drop too
             if raw[:4] == b"\0\0\0\0":  # slice up to the NUL: slicing the whole tail copies MBs per symbol
                 start = strtab + struct.unpack_from("<I", raw, 4)[0]
                 end = data.find(b"\0", start)
@@ -611,6 +620,7 @@ def strip_symbols(data, keep=None, drop=(), live_references_only=False):
                     twins[i] = bytes(raw) + struct.pack("<IhHBB", 0, 0, typ, 2, 0)
                 else:
                     struct.pack_into("<Ih", data, at + 8, 0, 0)
+                    data[at + 16] = 2   # (a dropped static becomes an undefined EXTERNAL)
         i += 1 + naux
     if keep is not None:
         for s in range(1, nsec + 1):
@@ -738,10 +748,10 @@ def _twin(path, overlay):
 
 
 def compile_direct(client, sources, out_dir, includes, defines, flags="/O2 /GS- /EHsc /MD", cl=BUILD, append=None,
-                   overlay=None):
+                   overlay=None, cl_variant=None):
     """Plain whole-file cl /c build (no mining wrapper): header search order is the ABI choice.
     append: a header included after each source, e.g. template bodies a tree declares but never defines."""
-    tc = toolchain(cl)
+    tc = toolchain(cl, variant=cl_variant)
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     includes, compiled = _overlaid(includes, sources, overlay)
@@ -1258,7 +1268,8 @@ def build_module(client, name, log=print):
                 append = (ROOT / layer["append_include"]).resolve() if layer.get("append_include") else None
                 flags = " ".join([layer["flags"]] + ["/FI" + h for h in recipe.get("preinclude", [])])  # recipe preludes
                 res = compile_direct(client, [tree / rel for rel in errors], folder, includes, defines,
-                                     flags, cl=layer.get("cl", BUILD), append=append, overlay=ov)
+                                     flags, cl=layer.get("cl", BUILD), append=append, overlay=ov,
+                                     cl_variant=layer.get("cl_variant"))
                 if layer.get("fallback_cl"):  # e.g. VS2005 accepts access checks VS2008 rejects
                     res.update(compile_direct(client, [Path(k) for k, (ok, _) in res.items() if not ok], folder, includes,
                                               defines, layer["flags"], cl=layer["fallback_cl"], append=append, overlay=ov))
@@ -1273,7 +1284,7 @@ def build_module(client, name, log=print):
                        if not p.name.startswith("roc_") and p.name not in layer.get("exclude", [])]
             live_objects = {p.stem + ".obj" for p in sources}
             append = (ROOT / layer["append_include"]).resolve() if layer.get("append_include") else None
-            res = compile_direct(client, sources, folder, includes, defines, layer["flags"], cl=layer.get("cl", BUILD), append=append, overlay=ov)
+            res = compile_direct(client, sources, folder, includes, defines, layer["flags"], cl=layer.get("cl", BUILD), append=append, overlay=ov, cl_variant=layer.get("cl_variant"))
             if layer.get("fallback_cl"):
                 res.update(compile_direct(client, [Path(k) for k, (ok, _) in res.items() if not ok], folder, includes,
                                           defines, layer["flags"], cl=layer["fallback_cl"], append=append, overlay=ov))

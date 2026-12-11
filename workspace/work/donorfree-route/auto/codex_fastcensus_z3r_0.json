@@ -1,0 +1,12 @@
+{
+"tested": 233,
+"secs": 40,
+"relaunches": 1,
+"killers": [
+{
+"id": "0xe125",
+"label": "menu 128: Edit/Paste",
+"exit": "0xc000041d"
+}
+]
+}

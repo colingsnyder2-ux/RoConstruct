@@ -35,7 +35,7 @@ worker_thread::work_result ContentProvider::processRequests()
     } catch (std::exception& error) {
         StandardOut::singleton()->print(MESSAGE_ERROR, "Content failed for %s because %s", request.id.c_str(), error.what());
     }
-    std::for_each(request.callbacks.begin(), request.callbacks.end(), boost::bind(&readContent, _1, result, text));
+    std::for_each(request.callbacks.begin(), request.callbacks.end(), boost::bind(&::RBX::readContent, _1, result, text));
     {
         boost::mutex::scoped_lock lock(requestSync);
         requestQueue.erase(requestQueue.begin());

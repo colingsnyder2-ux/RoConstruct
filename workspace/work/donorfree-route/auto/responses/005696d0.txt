@@ -1,0 +1,81 @@
+
+============================== 17:47:41 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include <new>
+
+// INFERRED: no StandardOut class header was provided, so the object is treated as an opaque void*.
+// INFERRED: the target is the compiler-generated deleting destructor of RBX::StandardOut,
+// i.e. a call to ~StandardOut followed by the optional global operator delete.
+// INFERRED: the 0x569590 callee (??1StandardOut@RBX@@UAE@XZ) is declared as a C-linkage extern
+// helper, following the fn_<address> convention.
+extern "C" void __fastcall fn_00569590(void* self, int unusedEdx);
+
+extern "C" void* __fastcall fn_005696d0(void* self, int unusedEdx, unsigned int flags)
+{
+    fn_00569590(self, 0);
+    if (flags & 1)
+        ::operator delete(self);
+    return self;
+}
+```
+
+============================== 17:48:04 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided, so RBX::StandardOut is declared locally.
+// Its constructor and destructor (??1StandardOut@RBX@@UAE@XZ at 0x569590)
+// are declared but not defined here, so no vtable is emitted for it.
+// INFERRED: the target is the compiler-generated deleting destructor of a class
+// derived from StandardOut. The derived destructor is empty and inlined: it calls
+// the base destructor, then the optional global operator delete.
+
+namespace RBX
+{
+    class StandardOut
+    {
+    public:
+        StandardOut();
+        virtual ~StandardOut();
+    };
+}
+
+class Local_005696d0 : public RBX::StandardOut
+{
+public:
+    Local_005696d0();
+    virtual ~Local_005696d0() {}
+};
+
+// INFERRED: defining the constructor out of line makes this translation unit
+// emit the vtable, and with it the deleting destructor (the target).
+Local_005696d0::Local_005696d0()
+{
+}
+```
+
+============================== 17:48:11 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "util/standardout.h"
+
+// INFERRED: the target is the compiler-generated deleting destructor of a class
+// derived from the real RBX::StandardOut. The derived destructor is empty and
+// inlined: it calls the base destructor, then the optional global operator delete.
+
+class Local_005696d0 : public RBX::StandardOut
+{
+public:
+    Local_005696d0();
+    virtual ~Local_005696d0() {}
+};
+
+// INFERRED: defining the constructor out of line makes this translation unit
+// emit the vtable, and with it the deleting destructor (the target).
+Local_005696d0::Local_005696d0()
+{
+}
+```

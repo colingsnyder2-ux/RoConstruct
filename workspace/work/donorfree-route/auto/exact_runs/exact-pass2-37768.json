@@ -1,0 +1,1 @@
+{"compiler_build": 21022, "jobs": [{"source": "native-classes/AutoRecover_00492850.cpp", "checks": [{"addr": "0055a540", "symbol": "??1Instance@RBX@@UAE@XZ"}, {"addr": "00494c60", "symbol": "??1Player@Network@RBX@@UAE@XZ"}, {"addr": "004899e0", "symbol": "??1?$FactoryProduct@VPlayer@Network@RBX@@VInstance@3@$1?sPlayer@23@3PADA@RBX@@MAE@XZ"}]}]}

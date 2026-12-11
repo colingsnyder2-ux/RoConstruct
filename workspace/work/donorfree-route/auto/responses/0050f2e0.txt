@@ -1,0 +1,250 @@
+
+============================== 18:01:00 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "G3D/GImage.h"
+
+namespace G3D {
+
+void GImage::encode(Format format, BinaryOutput& out) const {
+    switch (format) {
+    case PPM_ASCII:
+        encodePPMASCII(out);
+        break;
+
+    case PPM:
+        encodePPM(out);
+        break;
+
+    case PNG:
+        encodePNG(out);
+        break;
+
+    case JPEG:
+        encodeJPEG(out);
+        break;
+
+    case BMP:
+        encodeBMP(out);
+        break;
+
+    case TGA:
+        encodeTGA(out);
+        break;
+
+    default:
+        // INFERRED: PCX/ICO/other formats have no encoder and fall through to return
+        break;
+    }
+}
+
+} // namespace G3D
+```
+
+============================== 18:01:20 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "G3D/GImage.h"
+
+namespace G3D {
+
+void GImage::encode(Format format, BinaryOutput& out) const {
+    // INFERRED: jump table maps 0=JPEG 1=BMP 2=TGA 5=PNG 6=PPM ASCII 7=PPM binary; numeric cases keep the table exact
+    switch ((int)format) {
+    case 6:
+        encodePPMASCII(out);
+        break;
+
+    case 7:
+        encodePPM(out);
+        break;
+
+    case 5:
+        encodePNG(out);
+        break;
+
+    case 0:
+        encodeJPEG(out);
+        break;
+
+    case 1:
+        encodeBMP(out);
+        break;
+
+    case 2:
+        encodeTGA(out);
+        break;
+
+    default:
+        break;
+    }
+}
+
+} // namespace G3D
+```
+
+============================== 18:01:42 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "G3D/GImage.h"
+
+namespace G3D {
+
+void GImage::encode(Format format, BinaryOutput& out) const {
+    // INFERRED: jump table maps 0=JPEG 1=BMP 2=TGA 5=PNG 6=PPM ASCII 7=PPM binary; numeric cases keep the table exact
+    switch ((int)format) {
+    case 6:
+        encodePPMASCII(out);
+        break;
+
+    case 7:
+        encodePPM(out);
+        break;
+
+    case 5:
+        encodePNG(out);
+        break;
+
+    case 0:
+        encodeJPEG(out);
+        break;
+
+    case 1:
+        encodeBMP(out);
+        break;
+
+    case 2:
+        encodeTGA(out);
+        break;
+
+    default:
+        break;
+    }
+}
+
+} // namespace G3D
+```
+
+============================== 22:10:10 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "G3D/GImage.h"
+
+namespace G3D {
+
+void GImage::encode(Format format, BinaryOutput& out) const {
+    switch (format) {
+    case PPM_ASCII:
+        encodePPMASCII(out);
+        break;
+
+    case PPM:
+        encodePPM(out);
+        break;
+
+    case PNG:
+        encodePNG(out);
+        break;
+
+    case JPEG:
+        encodeJPEG(out);
+        break;
+
+    case BMP:
+        encodeBMP(out);
+        break;
+
+    case TGA:
+        encodeTGA(out);
+        break;
+
+    default:
+        break;
+    }
+}
+
+} // namespace G3D
+```
+
+============================== 22:10:29 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "G3D/GImage.h"
+
+namespace G3D {
+
+void GImage::encode(Format format, BinaryOutput& out) const {
+    switch (format) {
+    case JPEG:
+        encodeJPEG(out);
+        break;
+
+    case BMP:
+        encodeBMP(out);
+        break;
+
+    case TGA:
+        encodeTGA(out);
+        break;
+
+    case PNG:
+        encodePNG(out);
+        break;
+
+    case PPM_ASCII:
+        encodePPMASCII(out);
+        break;
+
+    case PPM:
+        encodePPM(out);
+        break;
+
+    default:
+        break;
+    }
+}
+
+} // namespace G3D
+```
+
+============================== 22:10:51 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "G3D/GImage.h"
+
+namespace G3D {
+
+void GImage::encode(Format format, BinaryOutput& out) const {
+    // INFERRED: case order follows the code layout in the original (PPM_ASCII first, TGA last).
+    switch (format) {
+    case PPM_ASCII:
+        encodePPMASCII(out);
+        break;
+
+    case PPM:
+        encodePPM(out);
+        break;
+
+    case PNG:
+        encodePNG(out);
+        break;
+
+    case JPEG:
+        encodeJPEG(out);
+        break;
+
+    case BMP:
+        encodeBMP(out);
+        break;
+
+    case TGA:
+        encodeTGA(out);
+        break;
+
+    default:
+        break;
+    }
+}
+
+} // namespace G3D
+```

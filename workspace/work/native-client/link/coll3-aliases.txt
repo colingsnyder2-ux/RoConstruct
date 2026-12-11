@@ -1,0 +1,4 @@
+"/alternatename:_flag_slot=?fn_00542e00@@YAPADPAUVChunk@@@Z"
+"/alternatename:?chunk_data@@YAPADPAUVChunk@@@Z=?fn_00543640@@YAPADPAUVChunk@@@Z"
+"/alternatename:?getPointer@@YAPADPAUVChunk@@@Z=?fn_0054c640@@YAPADPAUVChunk@@@Z"
+"/alternatename:?nodeFlag@@YAPADPAUNode_00540b10@@@Z=?fn_00541d90@@YAPADPAUVChunk@@@Z"

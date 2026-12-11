@@ -1,0 +1,394 @@
+
+============================== 21:11:18 api:claude-sonnet-5-5
+
+============================== 21:11:18 api:claude-sonnet-5-5
+
+============================== 21:11:18 api:claude-sonnet-5-5
+
+============================== 21:11:18 api:claude-sonnet-5-5
+
+============================== 21:11:18 api:claude-opus-5-5
+
+============================== 21:22:45 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were provided, so the hierarchy is declared locally.
+// The disassembly stores the base-class vtable (0x8436e8) and then conditionally
+// calls operator delete. That is the deleting-destructor wrapper around an empty
+// derived destructor and an empty (inlined) base destructor.
+namespace RBX {
+
+class Contact {
+public:
+    Contact() {}
+    virtual ~Contact() {}
+};
+
+class BallBlockContact : public Contact {
+public:
+    BallBlockContact();
+    virtual ~BallBlockContact();
+};
+
+// INFERRED: the constructor is defined only so the compiler emits the vtable and
+// the deleting destructor.
+BallBlockContact::BallBlockContact() {}
+
+// The compiler generates the `vector deleting destructor' (??_E) from this.
+BallBlockContact::~BallBlockContact() {}
+
+} // namespace RBX
+```
+============================== 21:23:15 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were provided, so the hierarchy is declared locally.
+// The disassembly stores a single vtable pointer (the base class's, 0x8436e8) and then
+// conditionally calls operator delete. That means both destructors are empty and
+// inline, so the base destructor's vptr store is the only one that survives.
+namespace RBX {
+
+class Contact {
+public:
+    Contact() {}
+    virtual ~Contact() {}
+    virtual void pad() {}
+};
+
+class BallBlockContact : public Contact {
+public:
+    BallBlockContact();
+    // Inline destructor so it is folded into the deleting destructor.
+    virtual ~BallBlockContact() {}
+};
+
+// INFERRED: the constructor is defined out of line only so the compiler emits the
+// vtable and the deleting destructor.
+BallBlockContact::BallBlockContact() {}
+
+} // namespace RBX
+```
+============================== 21:23:41 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were provided, so the hierarchy is declared locally.
+// The disassembly stores only the base class vtable pointer (0x8436e8) and then
+// conditionally calls operator delete. Both destructors are empty and inline, so
+// the derived class's vptr store is dead and only the base's survives.
+// INFERRED: the deleting destructor tests only bit 0 (no array branch). I assume
+// that happens because the classes have no default constructor, so they cannot be
+// array-allocated. I have not confirmed this against the compiler output.
+namespace RBX {
+
+class Contact {
+public:
+    explicit Contact(int a) : m_a(a) {}
+    virtual ~Contact() {}
+    virtual void pad(int) {}
+protected:
+    int m_a;
+};
+
+class BallBlockContact : public Contact {
+public:
+    explicit BallBlockContact(int a);
+    virtual ~BallBlockContact() {}
+};
+
+// INFERRED: the constructor is defined out of line only so the compiler emits the
+// vtable and the deleting destructor.
+BallBlockContact::BallBlockContact(int a) : Contact(a) {}
+
+} // namespace RBX
+```
+============================== 21:24:15 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were provided, so the class is declared locally.
+// The disassembly stores a single vptr (0x8436e8) and then conditionally calls
+// operator delete. That points to one class with a virtual destructor and no
+// base that would add a second vptr store. Compared with the previous draft, I
+// removed the base class, which would have added a second vptr store.
+// INFERRED: no accessible default constructor, so the compiler omits the array
+// branch and tests only bit 0 in the vector deleting destructor.
+namespace RBX {
+
+class BallBlockContact {
+public:
+    explicit BallBlockContact(int a);
+    virtual ~BallBlockContact() {}
+protected:
+    int m_a;
+};
+
+// INFERRED: the constructor is defined out of line so the compiler emits the
+// vtable and the deleting destructor.
+BallBlockContact::BallBlockContact(int a) : m_a(a) {}
+
+} // namespace RBX
+```
+============================== 21:24:42 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were provided, so the hierarchy is declared locally.
+// The disassembly stores a single vtable pointer (0x8436e8) and then calls
+// operator delete only when bit 0 of the flags is set. Both destructors are
+// empty and inline, which would leave only one vptr store.
+// INFERRED: the previous draft gave the classes no default constructor. It
+// emitted matching-looking code but scored 0% byte-identical, so the generated
+// deleting-destructor symbol probably did not match ??_E. This version gives
+// BallBlockContact a default constructor instead. I have not confirmed that
+// this makes the compiler emit the ??_E symbol.
+namespace RBX {
+
+class Contact {
+public:
+    Contact() : m_a(0) {}
+    virtual ~Contact() {}
+    virtual void pad(int) {}
+protected:
+    int m_a;
+};
+
+class BallBlockContact : public Contact {
+public:
+    BallBlockContact();
+    virtual ~BallBlockContact() {}
+};
+
+// INFERRED: out-of-line constructor forces the vtable and its deleting
+// destructor to be emitted in this translation unit.
+BallBlockContact::BallBlockContact() {}
+
+} // namespace RBX
+```
+============================== 21:59:36 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. This is a minimal stand-in, and the real
+// BallBlockContact derives from a Contact base. The disassembly only sets the
+// vtable pointer to 0x8436e8 and then conditionally calls operator delete, so the
+// body is trivial.
+namespace RBX {
+
+class BallBlockContact {
+public:
+    virtual ~BallBlockContact() {}
+    int placeholder_; // INFERRED: stand-in for the real members
+};
+
+// Force emission of the deleting destructor (??_E / ??_G) for this class.
+BallBlockContact* g_force_emit_BallBlockContact(BallBlockContact* p)
+{
+    delete p;
+    return p;
+}
+
+} // namespace RBX
+```
+============================== 22:00:11 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided, so this is a minimal stand-in for
+// BallBlockContact. The target is the compiler-generated deleting destructor.
+// It stores the class vtable pointer, then calls operator delete if bit 0 of
+// the flag argument is set. The real class derives from a Contact base.
+// Constructing an instance forces the vtable, and with it the ??_E entry, to
+// be emitted.
+namespace RBX {
+
+class BallBlockContact {
+public:
+    BallBlockContact() : placeholder_(0) {}
+    virtual ~BallBlockContact() {}
+    int placeholder_; // INFERRED: stand-in for the real members
+};
+
+BallBlockContact* g_make_BallBlockContact()
+{
+    return new BallBlockContact();
+}
+
+} // namespace RBX
+```
+============================== 22:00:29 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided, so this is a minimal stand-in for
+// BallBlockContact. The target is the compiler-generated vector deleting
+// destructor (??_E). It stores the class vtable pointer, then calls
+// operator delete(this) if bit 0 of the flag argument is set, and returns this.
+// The destructor body is empty, and no base destructor call appears in the
+// disassembly, so the stand-in has no out-of-line base class.
+// Constructing an instance forces the vtable, and with it the ??_E entry, to
+// be emitted.
+namespace RBX {
+
+class BallBlockContact {
+public:
+    BallBlockContact() : placeholder_(0) {}
+    virtual ~BallBlockContact() {}
+    int placeholder_; // INFERRED: stand-in for the real members
+};
+
+BallBlockContact* g_make_BallBlockContact()
+{
+    return new BallBlockContact();
+}
+
+void g_destroy_BallBlockContact(BallBlockContact* p)
+{
+    delete p;
+}
+
+} // namespace RBX
+```
+============================== 22:00:52 api:claude-opus-5-5
+The target is the compiler-generated deleting destructor, so this file only arranges for the compiler to emit it rather than writing its body by hand. I have not compiled this revision, so it may still not match byte-for-byte.
+
+- **What the original code shows:** it stores one vtable pointer, then calls `operator delete` only if bit 0 of the flag argument is set. That means the destructor chain is trivial apart from the vtable store, so the class has no members that need destroying. I removed the stand-in member and the base class.
+- **How this version emits it:** I dropped the factory function. Instead, the virtual destructor is defined out of line with an empty body. That forces the vtable, and with it the deleting destructor, to be emitted in this file. The destructor still inlines into the deleting destructor under `/Ob2`.
+- **Remaining naming risk:** the original symbol is `??_E` (vector deleting), but its body has no array loop. That suggests the linker folded it with the scalar `??_G` version, which is what MSVC normally emits here. If the matcher keys on the exact `??_E` name, this may still not line up. Forcing a real `??_E` would add array-handling code the original does not have.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. The target is the compiler-generated
+// deleting destructor of BallBlockContact: it stores the vtable, then calls
+// operator delete when bit 0 of the flags is set. The destructor chain is
+// trivial apart from the vtable store, so the class has no members that need
+// destruction. Defining the virtual destructor out-of-line here forces the
+// vtable (and with it the deleting destructor) to be emitted in this unit.
+namespace RBX {
+
+class BallBlockContact {
+public:
+    virtual ~BallBlockContact();
+};
+
+BallBlockContact::~BallBlockContact()
+{
+}
+
+} // namespace RBX
+```
+============================== 22:18:05 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// No class header was provided, so this class is a minimal local stand-in.
+// INFERRED: BallBlockContact is the root of its own vtable chain. The
+// disassembly only stores its own vtable (0x8436e8) and calls no base
+// destructor before the conditional operator delete.
+namespace RBX {
+
+class BallBlockContact {
+public:
+    virtual ~BallBlockContact();
+};
+
+// INFERRED: the destructor body is empty. The compiler emits the
+// vector/scalar deleting destructor (??_E) as a wrapper around it.
+BallBlockContact::~BallBlockContact()
+{
+}
+
+} // namespace RBX
+```
+============================== 22:18:24 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// No class header was provided, so this class is a minimal local stand-in.
+// INFERRED: BallBlockContact is the root of its own vtable chain. The
+// disassembly only stores its own vtable (0x8436e8) and calls no base
+// destructor before the conditional operator delete.
+namespace RBX {
+
+class BallBlockContact {
+public:
+    BallBlockContact();
+    // INFERRED: implicit/inline empty destructor so the deleting destructor
+    // (??_E) inlines it and only resets the vtable pointer.
+    virtual ~BallBlockContact() {}
+};
+
+// INFERRED: an out-of-line constructor forces the compiler to emit the vtable
+// and with it the deleting destructor (??_E) that the vtable slot references.
+BallBlockContact::BallBlockContact()
+{
+}
+
+} // namespace RBX
+```
+============================== 22:18:57 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// No class header was provided, so these classes are minimal local stand-ins.
+namespace RBX {
+
+// INFERRED: the original has a base class whose empty inline destructor gets
+// inlined into BallBlockContact's destructor. MSVC then keeps only the last
+// vtable store, which matches the single `mov [esi], 0x8436e8` in the
+// disassembly. The disassembly calls no base destructor.
+class Contact {
+public:
+    Contact() {}
+    virtual ~Contact() {}
+    int pad;
+};
+
+class BallBlockContact : public Contact {
+public:
+    BallBlockContact();
+    // INFERRED: empty inline destructor, so the compiler emits the vector
+    // deleting destructor (??_E) as a flag-test plus operator delete.
+    virtual ~BallBlockContact() {}
+};
+
+// INFERRED: an out-of-line constructor forces the vtable, and with it the
+// deleting destructor, to be emitted.
+BallBlockContact::BallBlockContact()
+{
+}
+
+} // namespace RBX
+```
+
+I could not confirm this version is byte-exact; I couldn't determine why the earlier draft scored 0.0%. The base-class stand-in is a guess, and the earlier draft may simply have produced the scalar deleting destructor (`??_G`) instead of `??_E`.
+============================== 22:19:20 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// No class header was provided, so this file uses a minimal local stand-in class.
+// INFERRED: BallBlockContact is the root of its own vtable chain. The
+// disassembly stores only its own vtable (0x8436e8) and calls no base
+// destructor before the conditional operator delete.
+// INFERRED: the original body has the scalar-deleting shape: it tests only
+// bit 0 and has no vector-delete branch. The ??_E name probably comes from
+// identical-COMDAT folding of ??_G and ??_E in the original link.
+namespace RBX {
+
+class BallBlockContact {
+public:
+    virtual ~BallBlockContact();
+};
+
+// INFERRED: an empty out-of-line virtual destructor acts as the key function.
+// It forces the vtable and its deleting destructor to be emitted in this TU,
+// and /Ob2 inlines it so only the vtable-pointer reset remains.
+BallBlockContact::~BallBlockContact()
+{
+}
+
+} // namespace RBX
+```

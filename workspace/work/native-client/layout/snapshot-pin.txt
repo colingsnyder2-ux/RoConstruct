@@ -1,0 +1,1 @@
+baa46ae09a   # layoutpatch.py on 62e3e66d30: http86-shadow evidence flag for unsplit unit (Visit::ping 005c45c0 exact) (owner-approved targeted re-export, 2026-12-07). Previous pin: 62e3e66d30

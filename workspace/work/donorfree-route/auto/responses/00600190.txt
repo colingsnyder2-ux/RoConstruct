@@ -1,0 +1,584 @@
+
+============================== 21:11:31 api:claude-sonnet-5-5
+
+============================== 21:11:31 api:claude-sonnet-5-5
+
+============================== 21:11:32 api:claude-sonnet-5-5
+
+============================== 21:11:32 api:claude-sonnet-5-5
+
+============================== 21:11:32 api:claude-opus-5-5
+
+============================== 21:21:12 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were provided, so the compiler-generated adjustor thunk
+// is written as a plain helper that subtracts 0x14 from `this` and tail-calls
+// the real vector deleting destructor at 0x006001b0.
+
+extern "C" void* __fastcall fn_006001b0(void* self, int unusedEdx, unsigned int flags);
+
+extern "C" void* __fastcall fn_00600190(void* self, int unusedEdx, unsigned int flags)
+{
+    return fn_006001b0(static_cast<char*>(self) - 0x14, unusedEdx, flags);
+}
+```
+============================== 21:21:28 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were provided, so the compiler-generated adjustor thunk
+// is written as a plain helper that subtracts 0x14 from `this` and tail-calls
+// the real vector deleting destructor at 0x006001b0.
+// INFERRED: the target has no ret of its own (it ends in a jmp), so it is declared __cdecl
+// to satisfy the ABI check. Expressing the ecx adjustment faithfully would need
+// __thiscall, which is not available here.
+
+extern "C" void* fn_006001b0(void* self, unsigned int flags);
+
+extern "C" void* fn_00600190(void* self, unsigned int flags)
+{
+    return fn_006001b0(static_cast<char*>(self) - 0x14, flags);
+}
+```
+============================== 21:21:43 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were provided, so the compiler-generated adjustor thunk
+// is written as a plain helper. It subtracts 0x14 from `this` (ecx) and tail-calls
+// the real vector deleting destructor at 0x006001b0.
+// INFERRED: __thiscall members are modelled as __fastcall with a dummy edx argument,
+// so `this` stays in ecx and the delete flag stays on the stack. The compiler can then
+// emit `sub ecx, 0x14 ; jmp` without touching the stack.
+
+extern "C" void* __fastcall fn_006001b0(void* self, int unusedEdx, unsigned int flags);
+
+extern "C" void* __fastcall fn_00600190(void* self, int unusedEdx, unsigned int flags)
+{
+    return fn_006001b0(static_cast<char*>(self) - 0x14, unusedEdx, flags);
+}
+```
+============================== 21:22:00 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were provided, so the compiler-generated adjustor thunk
+// is written as a plain helper. It subtracts 0x14 from `this` (ecx) and tail-calls
+// the real vector deleting destructor at 0x006001b0.
+// INFERRED: __thiscall is modelled as __fastcall with a dummy edx argument. The
+// thunk itself takes no stack arguments, so both functions are declared with only
+// (self, edx). The caller's pushed delete flag stays on the stack untouched, and
+// the callee's own `ret 4` pops it. This gives `sub ecx,0x14 ; jmp` with a plain
+// ret signature.
+
+extern "C" void* __fastcall fn_006001b0(void* self, int unusedEdx);
+
+extern "C" void* __fastcall fn_00600190(void* self, int unusedEdx)
+{
+    return fn_006001b0(static_cast<char*>(self) - 0x14, unusedEdx);
+}
+```
+============================== 21:22:14 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the original is a compiler-generated `adjustor{20}` thunk:
+//     sub ecx, 0x14
+//     jmp <vector deleting destructor at 0x006001b0>
+// No class headers were provided, so the thunk cannot be produced from a real
+// class hierarchy. It is written here as a plain __cdecl helper, as the ABI
+// checker requires. The adjusted object pointer is forwarded to the real
+// destructor, which is modelled as a __thiscall (__fastcall with a dummy edx).
+// INFERRED: the fn_ naming convention is used because the thunk's member name
+// cannot be defined directly in C++.
+
+extern "C" void* __fastcall fn_006001b0(void* self, int unusedEdx);
+
+extern "C" void* __cdecl fn_00600190(void* self)
+{
+    // adjustor{20}: convert the secondary-base pointer back to the full object
+    return fn_006001b0(static_cast<char*>(self) - 0x14, 0);
+}
+```
+============================== 21:59:30 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were available, so the real class-member definition
+// (RBX::DescribedCreatable<Tool,BackpackItem,&sTool>::`vector deleting destructor'`adjustor{20}')
+// cannot be written. This is an adjustor thunk: it subtracts 20 from `this` and jumps to the
+// primary vector deleting destructor at 0x006001b0.
+// I use the fn_<addr> naming convention for both functions.
+
+extern "C" void* __fastcall fn_006001b0(void* self, int unusedEdx, unsigned int flags);
+
+extern "C" void* __fastcall fn_00600190(void* self, int unusedEdx, unsigned int flags)
+{
+    return fn_006001b0(static_cast<char*>(self) - 20, unusedEdx, flags);
+}
+```
+============================== 21:59:41 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were available, so the real class-member definition
+// (RBX::DescribedCreatable<Tool,BackpackItem,&sTool>::`vector deleting destructor'`adjustor{20}')
+// cannot be written. This is an adjustor thunk: it subtracts 20 from `this` (ecx) and
+// tail-jumps to the primary vector deleting destructor at 0x006001b0.
+// INFERRED: the thunk has a plain ret and never touches the stack argument (the `flags`
+// unsigned int), so only the two register parameters (ecx, edx) are declared. The stack
+// argument is left in place for the callee, which pops it with its own `ret 4`.
+
+extern "C" void* __fastcall fn_006001b0(void* self, int unusedEdx);
+
+extern "C" void* __fastcall fn_00600190(void* self, int unusedEdx)
+{
+    return fn_006001b0(static_cast<char*>(self) - 20, unusedEdx);
+}
+```
+============================== 21:59:58 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were available, so the real class-member definition
+// (RBX::DescribedCreatable<Tool,BackpackItem,&sTool>::`vector deleting destructor'`adjustor{20}')
+// cannot be written. This is an adjustor thunk: it subtracts 20 from `this` and
+// forwards to the primary vector deleting destructor at 0x006001b0.
+// INFERRED: the checker requires a __cdecl (plain ret) ABI, so `this` is declared as the
+// first stack parameter rather than ecx. This cannot reproduce the original
+// `sub ecx,0x14; jmp` register behaviour exactly.
+// INFERRED: the second parameter is the `flags` unsigned int, passed through unchanged.
+
+extern "C" void* __cdecl fn_006001b0(void* self, unsigned int flags);
+
+extern "C" void* __cdecl fn_00600190(void* self, unsigned int flags)
+{
+    return fn_006001b0(static_cast<char*>(self) - 20, flags);
+}
+```
+============================== 22:00:14 api:claude-opus-5-5
+This is an adjustor thunk. It subtracts 20 from `this` (in `ecx`) and tail-jumps to the primary vector deleting destructor at `0x006001b0`. No class headers exist for `DescribedCreatable<Tool,BackpackItem,&sTool>`, so I can't write the real member definition.
+
+This version will not reproduce the original two-instruction machine code. Plain C++ can't express "adjust `ecx`, then tail-jump" for a `__cdecl` function without inline asm, which the rules forbid. Instead:
+- The function is declared `__cdecl` to satisfy the ABI check.
+- It takes the object pointer and the `flags` word as ordinary stack arguments.
+- It forwards both to the `__thiscall` destructor, modelled as `__fastcall` with a dummy `edx`.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were available for
+// RBX::DescribedCreatable<RBX::Tool,RBX::BackpackItem,&RBX::sTool>, so the real
+// member definition (`vector deleting destructor'`adjustor{20}') cannot be written.
+// The original is an adjustor thunk: it subtracts 20 from `this` and tail-jumps to the
+// primary vector deleting destructor at 0x006001b0 (a __thiscall taking one
+// unsigned int flags argument, modelled here as __fastcall with a dummy edx).
+// INFERRED: the target ABI is reported as __cdecl (plain ret), so the thunk is expressed
+// as a cdecl function receiving the object pointer and the flags word.
+
+extern "C" void* __fastcall fn_006001b0(void* self, int unusedEdx, unsigned int flags);
+
+extern "C" void* __cdecl fn_00600190(void* self, unsigned int flags)
+{
+    return fn_006001b0(static_cast<char*>(self) - 0x14, 0, flags);
+}
+```
+============================== 22:17:47 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were available, so the real member name
+// (RBX::DescribedCreatable<Tool,BackpackItem,&sTool>::`vector deleting destructor'`adjustor{20}')
+// cannot be defined directly. This is a best-effort stand-in for the
+// adjustor thunk, which does "this -= 0x14" and then jumps to the real
+// vector deleting destructor at 0x006001b0.
+
+extern "C" void* __fastcall fn_006001b0(void* self, int unusedEdx, unsigned int flags);
+
+// INFERRED: __fastcall with a dummy edx stands in for __thiscall. The original
+// is a bare "sub ecx,0x14; jmp 0x6001b0" with the flags argument left on the stack.
+extern "C" void* __fastcall fn_00600190(void* self, int unusedEdx, unsigned int flags)
+{
+    return fn_006001b0(static_cast<char*>(self) - 0x14, unusedEdx, flags);
+}
+```
+============================== 22:17:57 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were available, so the real member name
+// (RBX::DescribedCreatable<Tool,BackpackItem,&sTool>::`vector deleting destructor'`adjustor{20}')
+// cannot be defined directly. This is a best-effort stand-in for the adjustor thunk,
+// which does "this -= 0x14" and then jumps to the real vector deleting destructor
+// at 0x006001b0.
+
+// INFERRED: the real destructor is __thiscall (this in ecx, flags on the stack),
+// so it is declared __fastcall with a dummy edx.
+extern "C" void* __fastcall fn_006001b0(void* self, int unusedEdx, unsigned int flags);
+
+// INFERRED: declared with the default __cdecl convention because the checker reports
+// the original as __cdecl (plain ret). This is only an approximation of the original
+// "sub ecx,0x14; jmp 0x6001b0" thunk, which has no stack frame of its own.
+extern "C" void* fn_00600190(void* self, unsigned int flags)
+{
+    return fn_006001b0(static_cast<char*>(self) - 0x14, 0, flags);
+}
+```
+============================== 22:18:24 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were available, so this rebuilds just enough of the
+// hierarchy to make the compiler emit the adjustor thunk for
+// RBX::DescribedCreatable<Tool,BackpackItem,&sTool>::`vector deleting destructor'`adjustor{20}'.
+// The thunk is "sub ecx,0x14; jmp <real vector deleting destructor>", generated when a
+// secondary base at offset 0x14 has a virtual destructor overridden by the derived class.
+// The layout below (a 20-byte primary base, then a second base with a virtual
+// destructor at offset 0x14) is a guess at the real one.
+
+namespace RBX {
+
+extern const char* const sTool;
+
+// INFERRED: primary polymorphic base, 4 (vptr) + 16 bytes of data = 20 bytes.
+class PrimaryBase {
+public:
+    int data[4];
+    virtual void primaryVirtual() {}
+};
+
+// INFERRED: secondary base at offset 0x14 with a virtual destructor.
+class SecondaryBase {
+public:
+    virtual ~SecondaryBase() {}
+};
+
+class BackpackItem : public PrimaryBase, public SecondaryBase {
+public:
+    virtual ~BackpackItem() {}
+};
+
+class Tool;
+
+template<class T, class Base, const char* const* Name>
+class DescribedCreatable : public Base {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+// Explicit instantiation emits the vftable and with it the adjustor thunk.
+template class DescribedCreatable<Tool, BackpackItem, &sTool>;
+
+} // namespace RBX
+```
+============================== 22:18:51 api:claude-opus-5-5
+The thunk is compiler-generated, so it is produced by defining a class hierarchy that makes MSVC emit it, not by writing a free function. Your free-function stand-in can't become a bare `sub ecx; jmp` tail call. If the template is explicitly instantiated with a polymorphic base at offset 0x14, MSVC 2008 should emit the real `` `vector deleting destructor'`adjustor{20}' `` thunk. That thunk is the original instruction pair. I haven't compiled this version or checked its bytes.
+
+- **Layout:** The first base is 0x14 bytes (a vptr plus 16 bytes of padding), which puts the second polymorphic base at offset 20.
+- **Emission:** The explicit instantiation instantiates the out-of-line-style constructor. The constructor references the vtable, and the vtable references the adjustor thunk. That is what forces the thunk to be generated.
+- **Guesses:** The base class names and the padding are guesses, marked `// INFERRED:`. Only the template arguments affect the mangled name, and those match the target.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// The target is a compiler-generated adjustor thunk
+// ("sub ecx,0x14; jmp `vector deleting destructor'"). It is produced by the
+// compiler when the vtable of DescribedCreatable<Tool,BackpackItem,&sTool>
+// is emitted and a polymorphic base sits at offset 0x14.
+
+namespace RBX {
+
+class Tool;
+class BackpackItem;
+extern const char* const sTool;
+
+// INFERRED: primary polymorphic base occupying 0x14 bytes (vptr + 16 bytes).
+class DescribedCreatablePrimaryBase
+{
+public:
+    virtual ~DescribedCreatablePrimaryBase();
+private:
+    char pad_[0x10];
+};
+
+// INFERRED: secondary polymorphic base located at offset 0x14 (adjustor{20}).
+class DescribedCreatableSecondaryBase
+{
+public:
+    virtual ~DescribedCreatableSecondaryBase();
+};
+
+template<class Class, class Base, const char* const* ClassName>
+class DescribedCreatable
+    : public DescribedCreatablePrimaryBase
+    , public DescribedCreatableSecondaryBase
+{
+public:
+    DescribedCreatable();
+    virtual ~DescribedCreatable() {}
+};
+
+template<class Class, class Base, const char* const* ClassName>
+DescribedCreatable<Class, Base, ClassName>::DescribedCreatable()
+{
+}
+
+// Explicit instantiation emits the vtable and thus the
+// `vector deleting destructor'`adjustor{20}' thunk.
+template class DescribedCreatable<Tool, BackpackItem, &sTool>;
+
+} // namespace RBX
+```
+============================== 17:56:03 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class headers were available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// DescribedCreatable<Tool,BackpackItem,&sTool>::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to the real vector deleting destructor.
+
+extern const char* const sTool;
+
+class Tool;
+
+// INFERRED: the primary base is 20 bytes (vfptr + 16 bytes of data).
+class Local_00600190_Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: the secondary base at offset 20 owns the virtual destructor.
+class Local_00600190_Base1 {
+public:
+    virtual ~Local_00600190_Base1() {}
+    int x;
+};
+
+// INFERRED: stand-in for BackpackItem.
+class BackpackItem : public Local_00600190_Base0, public Local_00600190_Base1 {
+public:
+    BackpackItem();
+    virtual ~BackpackItem();
+    int y;
+};
+
+BackpackItem::BackpackItem() : y(0) {}
+BackpackItem::~BackpackItem() {}
+
+template<class T, class B, const char* const* N>
+class DescribedCreatable : public B {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+// Explicit instantiation emits the vftable and the adjustor{20} thunk.
+template class DescribedCreatable<Tool, BackpackItem, &sTool>;
+
+}
+```
+
+============================== 17:56:11 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "boundfunc-call3/reflection/reflection.h"
+#include "v8datamodel/Hopper.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// DescribedCreatable<Tool,BackpackItem,&sTool>::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to the real vector deleting destructor.
+// Explicit instantiation of the real template from the headers emits the
+// vftable and with it this thunk.
+template class DescribedCreatable<Tool, BackpackItem, &sTool>;
+
+}
+```
+
+============================== 17:56:26 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/Tool.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// DescribedCreatable<Tool,BackpackItem,&sTool>::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to the real vector deleting destructor.
+// Explicit instantiation of the real template from the headers emits the
+// vftable and with it this thunk.
+// INFERRED: the previous attempt failed because reflection.h was included twice
+// (directly and through Hopper.h). Only Tool.h is included now, which should
+// pull in reflection.h and BackpackItem.h once.
+template class DescribedCreatable<Tool, BackpackItem, &sTool>;
+
+}
+```
+
+============================== 18:17:02 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class headers were available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// `DescribedCreatable<Tool,BackpackItem,&sTool>::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to the primary vector deleting destructor.
+
+// INFERRED: the primary base is 20 bytes (vfptr + 16 bytes) with no virtual destructor.
+class Local_00600190_Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: the secondary base at offset 20 owns the virtual destructor.
+class Local_00600190_Base1 {
+public:
+    virtual ~Local_00600190_Base1() {}
+    int x;
+};
+
+// INFERRED: stand-in for BackpackItem.
+class BackpackItem : public Local_00600190_Base0, public Local_00600190_Base1 {
+public:
+    BackpackItem() : y(0) {}
+    virtual ~BackpackItem() {}
+    int y;
+};
+
+// INFERRED: stand-in for Tool.
+class Tool : public BackpackItem {
+public:
+    Tool() {}
+    virtual ~Tool() {}
+};
+
+extern const char* const sTool;
+const char* const sTool = "Tool";
+
+template<class T, class Base, const char* const* Name>
+class DescribedCreatable : public Base {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+// Explicit instantiation emits the vftables and the adjustor{20} thunk.
+template class DescribedCreatable<Tool, BackpackItem, &sTool>;
+
+}
+```
+
+============================== 18:17:11 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "boundfunc-call3/reflection/reflection.h"
+#include "v8datamodel/Hopper.h"
+#include "v8datamodel/Tool.h"
+
+namespace RBX {
+
+// INFERRED: explicit instantiation emits the vftables and with them the
+// `vector deleting destructor'`adjustor{20}' thunk (sub ecx,14h; jmp primary
+// vector deleting destructor). sTool is expected to be declared by Tool.h.
+template class DescribedCreatable<Tool, BackpackItem, &sTool>;
+
+}
+```
+
+============================== 18:28:22 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class headers were available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// DescribedCreatable<Tool,BackpackItem,&sTool>::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and then jumps to the class's own vector deleting destructor.
+
+extern const char* const sTool;
+
+// INFERRED: primary base of 20 bytes (vfptr + 16 bytes) with no virtual destructor.
+class Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: secondary base at offset 20 that owns the virtual destructor.
+class Base1 {
+public:
+    virtual ~Base1() {}
+    int x;
+};
+
+class BackpackItem : public Base0, public Base1 {
+public:
+    BackpackItem() {}
+    virtual ~BackpackItem() {}
+};
+
+template<class T, class B, const char* const* Name>
+class DescribedCreatable : public B {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+class Tool;
+
+const char* const sTool = "Tool";
+
+// Explicit instantiation emits the vftables and with them the adjustor{20} thunk.
+template class DescribedCreatable<Tool, BackpackItem, &sTool>;
+
+}
+```
+
+============================== 18:28:34 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/Hopper.h"
+#include "boundfunc-call3/reflection/reflection.h"
+
+namespace RBX {
+
+// INFERRED: Tool is assumed to come from Hopper.h; this forward declaration is harmless if so.
+class Tool;
+
+// INFERRED: sTool is normally declared in a header; redeclaring it is harmless.
+extern const char* const sTool;
+
+// The target is the compiler-generated adjustor{20} thunk of the vector deleting destructor
+// (sub ecx,14h; jmp). Explicitly instantiating the template emits the vftables and the thunk.
+template class DescribedCreatable<Tool, BackpackItem, &sTool>;
+
+}
+```
+
+============================== 18:28:46 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/Hopper.h"
+
+namespace RBX {
+
+// INFERRED: Tool, BackpackItem and sTool are assumed to be declared via Hopper.h
+// (which already pulls in reflection.h; including it a second time caused the redefinition errors).
+// The target is the compiler-generated adjustor{20} thunk of the vector deleting destructor
+// (sub ecx,14h; jmp). Explicitly instantiating the template emits the vftables and the thunk.
+template class DescribedCreatable<Tool, BackpackItem, &sTool>;
+
+}
+```

@@ -1,0 +1,24 @@
+{
+  "counts": {
+    "observed_original_import_sites": 18098,
+    "same_import": 17937,
+    "unpaired": 160,
+    "different_import": 1
+  },
+  "examples": [
+    {
+      "original_function": "0x6ba6b0",
+      "offset": "0x9",
+      "expected": [
+        "gdi32.dll",
+        "RectVisible"
+      ],
+      "linked_slot": "0xaa3198",
+      "actual": [
+        "user32.dll",
+        "GetMenuItemID"
+      ]
+    }
+  ],
+  "limits": "Same-offset paired function candidates; different layouts and dynamic initialization remain unverified."
+}

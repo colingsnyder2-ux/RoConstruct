@@ -1,0 +1,178 @@
+
+============================== 14:59:23 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+struct TypeInfo;
+
+struct Placeholder
+{
+    virtual ~Placeholder();
+    virtual const TypeInfo& type() const;
+};
+
+struct Any
+{
+    Placeholder* content;
+};
+
+struct BadCast
+{
+    unsigned long words[3];
+    BadCast();
+    ~BadCast();
+};
+
+// INFERRED: imports are MSVCR90 type_info::operator== (0x802878) and std::bad_cast ctor (0x802864)
+extern bool (__thiscall *g_00802878)(const TypeInfo*, const TypeInfo&);
+extern void (__thiscall *g_00802864)(void*, const char*);
+extern "C" __declspec(noreturn) void __cdecl fn_0040a3f0(const void*);
+
+__forceinline BadCast::BadCast()
+{
+    g_00802864(this, reinterpret_cast<const char*>(0x0080BA34UL));
+    words[0] = 0x0080BA2CUL;
+}
+
+extern "C" void* __cdecl fn_005ab090(Any* value)
+{
+    void* result = 0;
+
+    if (value)
+    {
+        const TypeInfo* type = value->content
+            ? &value->content->type()
+            : reinterpret_cast<const TypeInfo*>(0x00929614UL);
+
+        if (g_00802878(type, *reinterpret_cast<const TypeInfo*>(0x0092C2D0UL)))
+            result = reinterpret_cast<char*>(value->content) + 4;
+    }
+
+    if (!result)
+    {
+        BadCast error;
+        fn_0040a3f0(&error);
+    }
+
+    return result;
+}
+```
+============================== 18:05:45 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+struct TypeInfo;
+
+struct Placeholder
+{
+    virtual ~Placeholder();
+    virtual const TypeInfo& type() const;
+};
+
+struct Any
+{
+    Placeholder* content;
+};
+
+struct BadCast
+{
+    unsigned long words[3];
+    BadCast();
+    ~BadCast();
+};
+
+// INFERRED: type_info::operator== imported through the IAT (0x802878)
+extern bool (__thiscall *type_equal)(const TypeInfo*, const TypeInfo&);
+// INFERRED: std::bad_cast::bad_cast(const char*) imported through the IAT (0x802864)
+extern void (__thiscall *construct_bad_cast)(void*, const char*);
+// INFERRED: boost::throw_exception<boost::bad_any_cast>
+extern "C" __declspec(noreturn) void __cdecl fn_0040a3f0(const void*);
+
+__forceinline BadCast::BadCast()
+{
+    construct_bad_cast(this, reinterpret_cast<const char*>(0x0080BA34UL));
+    words[0] = 0x0080BA2CUL;
+}
+
+extern "C" void* __cdecl fn_005ab090(Any* value)
+{
+    void* result = 0;
+
+    if (value)
+    {
+        const TypeInfo* type = value->content
+            ? &value->content->type()
+            : reinterpret_cast<const TypeInfo*>(0x00929614UL);
+
+        // INFERRED: target typeinfo at 0x0092c2d0 (boost::any holder type)
+        if (type_equal(type, *reinterpret_cast<const TypeInfo*>(0x0092C2D0UL)))
+            result = reinterpret_cast<char*>(value->content) + 4;
+    }
+
+    if (!result)
+    {
+        BadCast error;
+        fn_0040a3f0(&error);
+    }
+
+    return result;
+}
+```
+
+============================== 18:18:49 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+struct TypeInfo;
+
+struct Placeholder
+{
+    virtual ~Placeholder();
+    virtual const TypeInfo& type() const;
+};
+
+struct Any
+{
+    Placeholder* content;
+};
+
+struct BadCast
+{
+    unsigned long words[3];
+    BadCast();
+    ~BadCast();
+};
+
+// INFERRED: imports through the IAT (type_info::operator==, std::bad_cast ctor)
+extern bool (__thiscall *type_equal)(const TypeInfo*, const TypeInfo&);
+extern void (__thiscall *construct_bad_cast)(void*, const char*);
+// boost::throw_exception<boost::bad_any_cast>
+extern "C" __declspec(noreturn) void __cdecl fn_0040a3f0(const void*);
+
+__forceinline BadCast::BadCast()
+{
+    construct_bad_cast(this, reinterpret_cast<const char*>(0x0080BA34UL));
+    words[0] = 0x0080BA2CUL;
+}
+
+// INFERRED: boost::any_cast<T>(any*) for some T whose typeid is at 0x92c2d0
+extern "C" void* __cdecl fn_005ab090(Any* value)
+{
+    void* result = 0;
+
+    if (value)
+    {
+        const TypeInfo* type = value->content
+            ? &value->content->type()
+            : reinterpret_cast<const TypeInfo*>(0x00929614UL);
+
+        if (type_equal(type, *reinterpret_cast<const TypeInfo*>(0x0092C2D0UL)))
+            result = reinterpret_cast<char*>(value->content) + 4;
+    }
+
+    if (!result)
+    {
+        BadCast error;
+        fn_0040a3f0(&error);
+    }
+
+    return result;
+}
+```

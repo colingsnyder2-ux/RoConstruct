@@ -1,0 +1,949 @@
+
+============================== 21:10:39 api:claude-sonnet-5-5
+
+============================== 21:10:41 api:claude-sonnet-5-5
+
+============================== 21:10:43 api:claude-sonnet-5-5
+
+============================== 21:10:43 api:claude-sonnet-5-5
+
+============================== 21:10:44 api:claude-opus-5-5
+
+============================== 21:13:38 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <windows.h>
+#include <math.h>
+#include <string.h>
+#include "util/StandardOut.h"   // INFERRED: header path for RBX::StandardOut
+
+DEVMODEA findDisplayMode(const char* deviceName, int targetPixels)
+{
+    DEVMODEA cur;
+    memset(&cur, 0, sizeof(cur));
+    cur.dmSize = sizeof(DEVMODEA);
+
+    if (!EnumDisplaySettingsExA(deviceName, ENUM_CURRENT_SETTINGS, &cur, 0))
+    {
+        RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR,
+            "EnumDisplaySettings failed. GetLastError() == %d", GetLastError());
+    }
+
+    double aspect = (double)cur.dmPelsWidth / (double)cur.dmPelsHeight;
+
+    DEVMODEA result = cur;
+
+    double invAspect = 0.0;
+    int i = 0;
+    while (EnumDisplaySettingsExA(deviceName, i, &cur, 0))
+    {
+        invAspect = 1.0 / aspect;
+        ++i;
+        // INFERRED: aspect-ratio tolerance constant (value at 0x811230 unknown)
+        if (fabs(aspect - (double)cur.dmPelsWidth / (double)cur.dmPelsHeight) * invAspect <= 0.1
+            && result.dmBitsPerPel == cur.dmBitsPerPel
+            && result.dmDisplayFrequency == cur.dmDisplayFrequency)
+        {
+            int dBest = abs(targetPixels - (int)(result.dmPelsHeight * result.dmPelsWidth));
+            int dCur  = abs(targetPixels - (int)(cur.dmPelsHeight * cur.dmPelsWidth));
+            if (dCur < dBest)
+                result = cur;
+        }
+    }
+
+    result.dmFields = DM_PELSWIDTH | DM_PELSHEIGHT;
+    return result;
+}
+```
+============================== 21:14:25 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <windows.h>
+#include <math.h>
+#include <string.h>
+#include "util/StandardOut.h"   // INFERRED: header path for RBX::StandardOut
+
+DEVMODEA findDisplayMode(const char* deviceName, int targetPixels)
+{
+    DEVMODEA cur;
+    memset(&cur, 0, sizeof(cur));
+    cur.dmSize = sizeof(DEVMODEA);
+
+    if (!EnumDisplaySettingsExA(deviceName, ENUM_CURRENT_SETTINGS, &cur, 0))
+    {
+        RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR,
+            "EnumDisplaySettings failed. GetLastError() == %d", GetLastError());
+    }
+
+    double aspect = (double)cur.dmPelsWidth / (double)cur.dmPelsHeight;
+
+    DEVMODEA result = cur;
+
+    int i = 0;
+    while (EnumDisplaySettingsExA(deviceName, i, &cur, 0))
+    {
+        // INFERRED: invAspect declared in loop scope so stack slots can be packed
+        double invAspect = 1.0 / aspect;
+        ++i;
+        // INFERRED: aspect-ratio tolerance constant (value at 0x811230 unknown)
+        if (fabs(aspect - (double)cur.dmPelsWidth / (double)cur.dmPelsHeight) * invAspect <= 0.1
+            && result.dmBitsPerPel == cur.dmBitsPerPel
+            && result.dmDisplayFrequency == cur.dmDisplayFrequency)
+        {
+            int dBest = abs(targetPixels - (int)(result.dmPelsHeight * result.dmPelsWidth));
+            int dCur  = abs(targetPixels - (int)(cur.dmPelsHeight * cur.dmPelsWidth));
+            if (dCur < dBest)
+                result = cur;
+        }
+    }
+
+    result.dmFields = DM_PELSWIDTH | DM_PELSHEIGHT;
+    return result;
+}
+```
+============================== 21:15:15 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <windows.h>
+#include <math.h>
+#include <string.h>
+#include "util/StandardOut.h"   // INFERRED: header path for RBX::StandardOut
+
+DEVMODEA findDisplayMode(const char* deviceName, int targetPixels)
+{
+    // INFERRED: result declared first so it is the NRVO'd return slot (ebx loaded early)
+    DEVMODEA result;
+    DEVMODEA cur;
+    memset(&cur, 0, sizeof(cur));
+    cur.dmSize = sizeof(DEVMODEA);
+
+    if (!EnumDisplaySettingsExA(deviceName, ENUM_CURRENT_SETTINGS, &cur, 0))
+    {
+        RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR,
+            "EnumDisplaySettings failed. GetLastError() == %d", GetLastError());
+    }
+
+    // INFERRED: separate scope so the singleton temporary shares a stack slot with aspect
+    {
+        double aspect = (double)cur.dmPelsWidth / (double)cur.dmPelsHeight;
+
+        result = cur;
+
+        int i = 0;
+        while (EnumDisplaySettingsExA(deviceName, i, &cur, 0))
+        {
+            double invAspect = 1.0 / aspect;
+            ++i;
+            // INFERRED: aspect-ratio tolerance constant (value at 0x811230 unknown)
+            if (fabs(aspect - (double)cur.dmPelsWidth / (double)cur.dmPelsHeight) * invAspect <= 0.1
+                && result.dmBitsPerPel == cur.dmBitsPerPel
+                && result.dmDisplayFrequency == cur.dmDisplayFrequency)
+            {
+                int dBest = abs(targetPixels - (int)(result.dmPelsHeight * result.dmPelsWidth));
+                int dCur  = abs(targetPixels - (int)(cur.dmPelsHeight * cur.dmPelsWidth));
+                if (dCur < dBest)
+                    result = cur;
+            }
+        }
+    }
+
+    result.dmFields = DM_PELSWIDTH | DM_PELSHEIGHT;
+    return result;
+}
+```
+============================== 21:16:04 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <windows.h>
+#include <math.h>
+#include <string.h>
+#include "util/StandardOut.h"   // INFERRED: header path for RBX::StandardOut
+
+DEVMODEA findDisplayMode(const char* deviceName, int targetPixels)
+{
+    // INFERRED: this is a best guess and has not been compiled or diffed against the target.
+    // The previous draft's two mismatches were an 8-byte larger frame (0xc8 vs 0xc0) and a late load of the return pointer.
+    // This version removes the inner scope, hoping the shared_ptr temp from singleton() reuses the slot that holds `aspect`.
+    DEVMODEA result;
+    DEVMODEA cur;
+    memset(&cur, 0, sizeof(cur));
+    cur.dmSize = sizeof(DEVMODEA);
+
+    if (!EnumDisplaySettingsExA(deviceName, ENUM_CURRENT_SETTINGS, &cur, 0))
+    {
+        RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR,
+            "EnumDisplaySettings failed. GetLastError() == %d", GetLastError());
+    }
+
+    double aspect = (double)cur.dmPelsWidth / (double)cur.dmPelsHeight;
+
+    result = cur;
+
+    int i = 0;
+    while (EnumDisplaySettingsExA(deviceName, i, &cur, 0))
+    {
+        double invAspect = 1.0 / aspect;
+        ++i;
+        // INFERRED: aspect-ratio tolerance constant (value at 0x811230 unknown)
+        if (fabs(aspect - (double)cur.dmPelsWidth / (double)cur.dmPelsHeight) * invAspect <= 0.1
+            && result.dmBitsPerPel == cur.dmBitsPerPel
+            && result.dmDisplayFrequency == cur.dmDisplayFrequency)
+        {
+            int dBest = abs(targetPixels - (int)(result.dmPelsHeight * result.dmPelsWidth));
+            int dCur  = abs(targetPixels - (int)(cur.dmPelsHeight * cur.dmPelsWidth));
+            if (dCur < dBest)
+                result = cur;
+        }
+    }
+
+    result.dmFields = DM_PELSWIDTH | DM_PELSHEIGHT;
+    return result;
+}
+```
+============================== 21:16:27 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <windows.h>
+#include <math.h>
+#include <string.h>
+#include "util/StandardOut.h"   // INFERRED: header path for RBX::StandardOut
+
+DEVMODEA findDisplayMode(const char* deviceName, int targetPixels)
+{
+    DEVMODEA cur;
+    memset(&cur, 0, sizeof(cur));
+    cur.dmSize = sizeof(DEVMODEA);
+
+    if (!EnumDisplaySettingsExA(deviceName, ENUM_CURRENT_SETTINGS, &cur, 0))
+    {
+        RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR,
+            "EnumDisplaySettings failed. GetLastError() == %d", GetLastError());
+    }
+
+    double aspect = (double)cur.dmPelsWidth / (double)cur.dmPelsHeight;
+
+    // INFERRED: best declared after the error print (NRVO return slot)
+    DEVMODEA best = cur;
+
+    int i = 0;
+    while (EnumDisplaySettingsExA(deviceName, i, &cur, 0))
+    {
+        ++i;
+        // INFERRED: aspect-ratio tolerance constant (value at 0x811230 unknown)
+        if (fabs(aspect - (double)cur.dmPelsWidth / (double)cur.dmPelsHeight) / aspect <= 0.1
+            && best.dmBitsPerPel == cur.dmBitsPerPel
+            && best.dmDisplayFrequency == cur.dmDisplayFrequency)
+        {
+            int dBest = abs(targetPixels - (int)(best.dmPelsHeight * best.dmPelsWidth));
+            int dCur  = abs(targetPixels - (int)(cur.dmPelsHeight * cur.dmPelsWidth));
+            if (dCur < dBest)
+                best = cur;
+        }
+    }
+
+    best.dmFields = DM_PELSWIDTH | DM_PELSHEIGHT;
+    return best;
+}
+```
+============================== 21:47:39 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <windows.h>
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+#include "util/StandardOut.h"
+
+// INFERRED: header path for StandardOut and the MESSAGE_ERROR enumerator name (value 3 in the disassembly)
+DEVMODEA findDisplayMode(const char* deviceName, int targetPixels)
+{
+    DEVMODEA current;
+    memset(&current, 0, sizeof(DEVMODEA));
+    current.dmSize = sizeof(DEVMODEA);
+
+    if (!EnumDisplaySettingsExA(deviceName, ENUM_CURRENT_SETTINGS, &current, 0))
+    {
+        RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR,
+            "EnumDisplaySettings failed. GetLastError() == %d", GetLastError());
+    }
+
+    double aspect = (double)current.dmPelsWidth / (double)current.dmPelsHeight;
+
+    DEVMODEA result = current;
+
+    double invAspect = 1.0 / aspect;
+    int i = 0;
+    while (EnumDisplaySettingsExA(deviceName, i, &current, 0))
+    {
+        ++i;
+        // INFERRED: tolerance 0.01 (constant at 0x811230)
+        if (fabs(aspect - (double)current.dmPelsWidth / (double)current.dmPelsHeight) * invAspect <= 0.01)
+        {
+            if (result.dmBitsPerPel == current.dmBitsPerPel &&
+                result.dmDisplayFrequency == current.dmDisplayFrequency)
+            {
+                int resultArea = (int)(result.dmPelsHeight * result.dmPelsWidth);
+                int modeArea = (int)(current.dmPelsWidth * current.dmPelsHeight);
+                int resultDiff = abs(targetPixels - resultArea);
+                int modeDiff = abs(targetPixels - modeArea);
+                if (modeDiff < resultDiff)
+                    result = current;
+            }
+        }
+    }
+
+    result.dmFields = DM_PELSWIDTH | DM_PELSHEIGHT;
+    return result;
+}
+```
+============================== 21:48:21 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <windows.h>
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+#include "util/StandardOut.h"
+
+// INFERRED: header path for StandardOut and the MESSAGE_ERROR enumerator name (value 3 in the disassembly)
+DEVMODEA findDisplayMode(const char* deviceName, int targetPixels)
+{
+    DEVMODEA result;
+    DEVMODEA current;
+    memset(&current, 0, sizeof(DEVMODEA));
+    current.dmSize = sizeof(DEVMODEA);
+
+    if (!EnumDisplaySettingsExA(deviceName, ENUM_CURRENT_SETTINGS, &current, 0))
+    {
+        RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR,
+            "EnumDisplaySettings failed. GetLastError() == %d", GetLastError());
+    }
+
+    double aspect = (double)current.dmPelsWidth / (double)current.dmPelsHeight;
+
+    result = current;
+
+    // INFERRED: the 1.0/aspect reciprocal is written inline so the optimizer hoists it
+    // out of the loop after the first EnumDisplaySettingsExA test
+    int i = 0;
+    while (EnumDisplaySettingsExA(deviceName, i, &current, 0))
+    {
+        ++i;
+        // INFERRED: tolerance 0.01 (constant at 0x811230)
+        if (fabs(aspect - (double)current.dmPelsWidth / (double)current.dmPelsHeight) * (1.0 / aspect) <= 0.01)
+        {
+            if (result.dmBitsPerPel == current.dmBitsPerPel &&
+                result.dmDisplayFrequency == current.dmDisplayFrequency)
+            {
+                int resultArea = (int)(result.dmPelsHeight * result.dmPelsWidth);
+                int modeArea = (int)(current.dmPelsWidth * current.dmPelsHeight);
+                int resultDiff = abs(targetPixels - resultArea);
+                int modeDiff = abs(targetPixels - modeArea);
+                if (modeDiff < resultDiff)
+                    result = current;
+            }
+        }
+    }
+
+    result.dmFields = DM_PELSWIDTH | DM_PELSHEIGHT;
+    return result;
+}
+```
+============================== 21:48:49 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <windows.h>
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+#include "util/StandardOut.h"
+
+// INFERRED: header path for StandardOut and the MESSAGE_ERROR enumerator name (value 3 in the disassembly)
+DEVMODEA findDisplayMode(const char* deviceName, int targetPixels)
+{
+    DEVMODEA result;
+    DEVMODEA current;
+    memset(&current, 0, sizeof(DEVMODEA));
+    current.dmSize = sizeof(DEVMODEA);
+
+    if (!EnumDisplaySettingsExA(deviceName, ENUM_CURRENT_SETTINGS, &current, 0))
+    {
+        // INFERRED: named shared_ptr in its own scope so its slot can overlap later locals
+        {
+            boost::shared_ptr<RBX::StandardOut> so = RBX::StandardOut::singleton();
+            so->print(RBX::MESSAGE_ERROR,
+                "EnumDisplaySettings failed. GetLastError() == %d", GetLastError());
+        }
+    }
+
+    double aspect = (double)current.dmPelsWidth / (double)current.dmPelsHeight;
+
+    result = current;
+
+    int i = 0;
+    while (EnumDisplaySettingsExA(deviceName, i, &current, 0))
+    {
+        ++i;
+        // INFERRED: tolerance 0.01 (constant at 0x811230)
+        if (fabs(aspect - (double)current.dmPelsWidth / (double)current.dmPelsHeight) * (1.0 / aspect) <= 0.01)
+        {
+            if (result.dmBitsPerPel == current.dmBitsPerPel &&
+                result.dmDisplayFrequency == current.dmDisplayFrequency)
+            {
+                int resultArea = (int)(result.dmPelsHeight * result.dmPelsWidth);
+                int modeArea = (int)(current.dmPelsWidth * current.dmPelsHeight);
+                int resultDiff = abs(targetPixels - resultArea);
+                int modeDiff = abs(targetPixels - modeArea);
+                if (modeDiff < resultDiff)
+                    result = current;
+            }
+        }
+    }
+
+    result.dmFields = DM_PELSWIDTH | DM_PELSHEIGHT;
+    return result;
+}
+```
+============================== 21:49:21 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <windows.h>
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+#include "util/StandardOut.h"
+
+// INFERRED: header path for StandardOut and the MESSAGE_ERROR enumerator name (value 3 in the disassembly)
+DEVMODEA findDisplayMode(const char* deviceName, int targetPixels)
+{
+    DEVMODEA current;
+    memset(&current, 0, sizeof(DEVMODEA));
+    current.dmSize = sizeof(DEVMODEA);
+
+    if (!EnumDisplaySettingsExA(deviceName, ENUM_CURRENT_SETTINGS, &current, 0))
+    {
+        // INFERRED: temporary shared_ptr (not a named local), operator-> uses the returned pointer directly
+        RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR,
+            "EnumDisplaySettings failed. GetLastError() == %d", GetLastError());
+    }
+
+    double aspect = (double)current.dmPelsWidth / (double)current.dmPelsHeight;
+
+    // INFERRED: result is the named return value (NRVO into the hidden return slot)
+    DEVMODEA result = current;
+
+    int i = 0;
+    while (EnumDisplaySettingsExA(deviceName, i, &current, 0))
+    {
+        ++i;
+        // INFERRED: tolerance 0.01 (constant at 0x811230)
+        if (fabs(aspect - (double)current.dmPelsWidth / (double)current.dmPelsHeight) * (1.0 / aspect) <= 0.01)
+        {
+            if (result.dmBitsPerPel == current.dmBitsPerPel &&
+                result.dmDisplayFrequency == current.dmDisplayFrequency)
+            {
+                int resultArea = (int)(result.dmPelsHeight * result.dmPelsWidth);
+                int modeArea = (int)(current.dmPelsWidth * current.dmPelsHeight);
+                int resultDiff = abs(targetPixels - resultArea);
+                int modeDiff = abs(targetPixels - modeArea);
+                if (modeDiff < resultDiff)
+                    result = current;
+            }
+        }
+    }
+
+    result.dmFields = DM_PELSWIDTH | DM_PELSHEIGHT;
+    return result;
+}
+```
+============================== 21:50:14 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <windows.h>
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+#include "util/StandardOut.h"
+
+// INFERRED: header path for StandardOut and the MESSAGE_ERROR enumerator name (value 3 in the disassembly)
+DEVMODEA findDisplayMode(const char* deviceName, int targetPixels)
+{
+    DEVMODEA current;
+    memset(&current, 0, sizeof(DEVMODEA));
+    current.dmSize = sizeof(DEVMODEA);
+
+    if (!EnumDisplaySettingsExA(deviceName, ENUM_CURRENT_SETTINGS, &current, 0))
+    {
+        // INFERRED: scoped shared_ptr so its stack slot can be shared with later doubles
+        boost::shared_ptr<RBX::StandardOut> so = RBX::StandardOut::singleton();
+        so->print(RBX::MESSAGE_ERROR,
+            "EnumDisplaySettings failed. GetLastError() == %d", GetLastError());
+    }
+
+    double aspect = (double)current.dmPelsWidth / (double)current.dmPelsHeight;
+
+    // INFERRED: result is the named return value (NRVO into the hidden return slot)
+    DEVMODEA result = current;
+
+    int i = 0;
+    while (EnumDisplaySettingsExA(deviceName, i, &current, 0))
+    {
+        ++i;
+        // INFERRED: tolerance 0.01 (constant at 0x811230)
+        if (fabs(aspect - (double)current.dmPelsWidth / (double)current.dmPelsHeight) * (1.0 / aspect) <= 0.01)
+        {
+            if (result.dmBitsPerPel == current.dmBitsPerPel &&
+                result.dmDisplayFrequency == current.dmDisplayFrequency)
+            {
+                int resultArea = (int)(result.dmPelsHeight * result.dmPelsWidth);
+                int modeArea = (int)(current.dmPelsWidth * current.dmPelsHeight);
+                int resultDiff = abs(targetPixels - resultArea);
+                int modeDiff = abs(targetPixels - modeArea);
+                if (modeDiff < resultDiff)
+                    result = current;
+            }
+        }
+    }
+
+    result.dmFields = DM_PELSWIDTH | DM_PELSHEIGHT;
+    return result;
+}
+```
+============================== 21:50:37 api:claude-opus-5-5
+The original frame is 8 bytes smaller, so the `StandardOut` handle's stack slot must be reused for `aspect` later in the function. Holding the `singleton()` result as a named `shared_ptr` inside the `if` block ends its lifetime there, which lets the compiler share the slot. That should restore the `sub esp, 0xc0` frame and the `[esp+...]` offsets. I haven't compiled this, so I can't confirm the early `mov ebx, [ebp+8]` placement also comes out right.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <windows.h>
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+#include "util/StandardOut.h"
+
+// INFERRED: header path for StandardOut and the MESSAGE_ERROR enumerator name (value 3 in the disassembly)
+DEVMODEA findDisplayMode(const char* deviceName, int targetPixels)
+{
+    DEVMODEA current;
+    memset(&current, 0, sizeof(DEVMODEA));
+    current.dmSize = sizeof(DEVMODEA);
+
+    if (!EnumDisplaySettingsExA(deviceName, ENUM_CURRENT_SETTINGS, &current, 0))
+    {
+        // INFERRED: named block-scoped shared_ptr so its stack slot is reused later
+        boost::shared_ptr<RBX::StandardOut> out = RBX::StandardOut::singleton();
+        out->print(RBX::MESSAGE_ERROR,
+            "EnumDisplaySettings failed. GetLastError() == %d", GetLastError());
+    }
+
+    double aspect = (double)current.dmPelsWidth / (double)current.dmPelsHeight;
+
+    // INFERRED: result is the named return value (NRVO into the hidden return slot)
+    DEVMODEA result = current;
+
+    int i = 0;
+    while (EnumDisplaySettingsExA(deviceName, i, &current, 0))
+    {
+        ++i;
+        // INFERRED: tolerance 0.01 (constant at 0x811230)
+        if (fabs(aspect - (double)current.dmPelsWidth / (double)current.dmPelsHeight) * (1.0 / aspect) <= 0.01)
+        {
+            if (result.dmBitsPerPel == current.dmBitsPerPel &&
+                result.dmDisplayFrequency == current.dmDisplayFrequency)
+            {
+                int resultArea = (int)(result.dmPelsHeight * result.dmPelsWidth);
+                int modeArea = (int)(current.dmPelsWidth * current.dmPelsHeight);
+                int resultDiff = abs(targetPixels - resultArea);
+                int modeDiff = abs(targetPixels - modeArea);
+                if (modeDiff < resultDiff)
+                    result = current;
+            }
+        }
+    }
+
+    result.dmFields = DM_PELSWIDTH | DM_PELSHEIGHT;
+    return result;
+}
+```
+============================== 21:53:19 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <windows.h>
+#include <string.h>
+#include <math.h>
+#include <stdlib.h>
+#include "util/StandardOut.h"
+
+// INFERRED: header path and message-type enum name for StandardOut.
+// INFERRED: the aspect-ratio tolerance constant at 0x811230 is assumed to be 0.01.
+DEVMODEA findDisplayMode(const char* deviceName, int targetPixels)
+{
+    DEVMODEA dm;
+    memset(&dm, 0, sizeof(dm));
+    dm.dmSize = sizeof(DEVMODEA);
+
+    if (!EnumDisplaySettingsExA(deviceName, ENUM_CURRENT_SETTINGS, &dm, 0))
+    {
+        RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR,
+            "EnumDisplaySettings failed. GetLastError() == %d", GetLastError());
+    }
+
+    double aspect = (double)dm.dmPelsWidth / (double)dm.dmPelsHeight;
+
+    DEVMODEA result = dm;
+
+    int i = 0;
+    while (EnumDisplaySettingsExA(deviceName, i, &dm, 0))
+    {
+        double inv = 1.0 / aspect;
+        ++i;
+        if (fabs(aspect - (double)dm.dmPelsWidth / (double)dm.dmPelsHeight) * inv <= 0.01
+            && result.dmBitsPerPel == dm.dmBitsPerPel
+            && result.dmDisplayFrequency == dm.dmDisplayFrequency)
+        {
+            int curDiff = abs(targetPixels - (int)(result.dmPelsHeight * result.dmPelsWidth));
+            int newDiff = abs(targetPixels - (int)(dm.dmPelsWidth * dm.dmPelsHeight));
+            if (newDiff < curDiff)
+                result = dm;
+        }
+    }
+
+    result.dmFields = 0x180000;
+    return result;
+}
+```
+============================== 21:53:59 api:claude-sonnet-5-5
+The two frame differences are the 8 extra bytes of locals and the early load of `ebx`. I could not compile this, so the fix below is a guess.
+
+My guess is that the original's `1.0/aspect` and the `shared_ptr` temporary shared slots as compiler temporaries. I removed the named `inv` local and wrote `1.0 / aspect` inline in the condition. The `aspect` local itself stays named, since the loop reads it each iteration. This may still leave the frame at 0xc8 and the `ebx` load in the wrong place.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <windows.h>
+#include <string.h>
+#include <math.h>
+#include <stdlib.h>
+#include "util/StandardOut.h"
+
+// INFERRED: header path and message-type enum name for StandardOut.
+// INFERRED: the aspect-ratio tolerance constant at 0x811230 is assumed to be 0.01.
+DEVMODEA findDisplayMode(const char* deviceName, int targetPixels)
+{
+    DEVMODEA dm;
+    memset(&dm, 0, sizeof(dm));
+    dm.dmSize = sizeof(DEVMODEA);
+
+    if (!EnumDisplaySettingsExA(deviceName, ENUM_CURRENT_SETTINGS, &dm, 0))
+    {
+        RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR,
+            "EnumDisplaySettings failed. GetLastError() == %d", GetLastError());
+    }
+
+    double aspect = (double)dm.dmPelsWidth / (double)dm.dmPelsHeight;
+
+    DEVMODEA result = dm;
+
+    int i = 0;
+    while (EnumDisplaySettingsExA(deviceName, i, &dm, 0))
+    {
+        ++i;
+        if (fabs(aspect - (double)dm.dmPelsWidth / (double)dm.dmPelsHeight) * (1.0 / aspect) <= 0.01
+            && result.dmBitsPerPel == dm.dmBitsPerPel
+            && result.dmDisplayFrequency == dm.dmDisplayFrequency)
+        {
+            int curDiff = abs(targetPixels - (int)(result.dmPelsHeight * result.dmPelsWidth));
+            int newDiff = abs(targetPixels - (int)(dm.dmPelsWidth * dm.dmPelsHeight));
+            if (newDiff < curDiff)
+                result = dm;
+        }
+    }
+
+    result.dmFields = 0x180000;
+    return result;
+}
+```
+============================== 21:55:16 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <windows.h>
+#include <string.h>
+#include <math.h>
+#include <stdlib.h>
+#include "util/StandardOut.h"
+
+// INFERRED: header path and message-type enum name for StandardOut.
+// INFERRED: the aspect-ratio tolerance constant at 0x811230 is assumed to be 0.01.
+DEVMODEA findDisplayMode(const char* deviceName, int targetPixels)
+{
+    // INFERRED: named return value declared first so the hidden return pointer is live from entry.
+    DEVMODEA result;
+    DEVMODEA dm;
+    memset(&dm, 0, sizeof(dm));
+    dm.dmSize = sizeof(DEVMODEA);
+
+    if (!EnumDisplaySettingsExA(deviceName, ENUM_CURRENT_SETTINGS, &dm, 0))
+    {
+        RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR,
+            "EnumDisplaySettings failed. GetLastError() == %d", GetLastError());
+    }
+
+    double aspect = (double)dm.dmPelsWidth / (double)dm.dmPelsHeight;
+
+    result = dm;
+
+    int i = 0;
+    while (EnumDisplaySettingsExA(deviceName, i, &dm, 0))
+    {
+        ++i;
+        if (fabs(aspect - (double)dm.dmPelsWidth / (double)dm.dmPelsHeight) * (1.0 / aspect) <= 0.01
+            && result.dmBitsPerPel == dm.dmBitsPerPel
+            && result.dmDisplayFrequency == dm.dmDisplayFrequency)
+        {
+            int curDiff = abs(targetPixels - (int)(result.dmPelsHeight * result.dmPelsWidth));
+            int newDiff = abs(targetPixels - (int)(dm.dmPelsWidth * dm.dmPelsHeight));
+            if (newDiff < curDiff)
+                result = dm;
+        }
+    }
+
+    result.dmFields = 0x180000;
+    return result;
+}
+```
+============================== 21:55:39 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <windows.h>
+#include <string.h>
+#include <math.h>
+#include <stdlib.h>
+#include "util/StandardOut.h"
+
+// INFERRED: header path and message-type enum name for StandardOut.
+// INFERRED: the aspect-ratio tolerance constant at 0x811230 is assumed to be 0.01.
+DEVMODEA findDisplayMode(const char* deviceName, int targetPixels)
+{
+    DEVMODEA result;
+    DEVMODEA dm;
+    memset(&dm, 0, sizeof(dm));
+    dm.dmSize = sizeof(DEVMODEA);
+
+    if (!EnumDisplaySettingsExA(deviceName, ENUM_CURRENT_SETTINGS, &dm, 0))
+    {
+        RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR,
+            "EnumDisplaySettings failed. GetLastError() == %d", GetLastError());
+    }
+
+    {
+        double aspect = (double)dm.dmPelsWidth / (double)dm.dmPelsHeight;
+
+        result = dm;
+
+        int i = 0;
+        while (EnumDisplaySettingsExA(deviceName, i, &dm, 0))
+        {
+            ++i;
+            if (fabs(aspect - (double)dm.dmPelsWidth / (double)dm.dmPelsHeight) * (1.0 / aspect) <= 0.01
+                && result.dmBitsPerPel == dm.dmBitsPerPel
+                && result.dmDisplayFrequency == dm.dmDisplayFrequency)
+            {
+                int curDiff = abs(targetPixels - (int)(result.dmPelsHeight * result.dmPelsWidth));
+                int newDiff = abs(targetPixels - (int)(dm.dmPelsWidth * dm.dmPelsHeight));
+                if (newDiff < curDiff)
+                    result = dm;
+            }
+        }
+    }
+
+    result.dmFields = 0x180000;
+    return result;
+}
+```
+============================== 22:13:15 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <windows.h>
+#include <math.h>
+#include <string.h>
+#include "util/StandardOut.h"
+
+// INFERRED: header path and MESSAGE_ERROR enum name
+DEVMODEA findDisplayMode(const char* deviceName, int targetPixels)
+{
+    DEVMODEA dm;
+    memset(&dm, 0, sizeof(dm));
+    dm.dmSize = sizeof(DEVMODEA);
+
+    if (!EnumDisplaySettingsExA(deviceName, ENUM_CURRENT_SETTINGS, &dm, 0))
+    {
+        RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR,
+            "EnumDisplaySettings failed. GetLastError() == %d", GetLastError());
+    }
+
+    double aspect = (double)dm.dmPelsWidth / (double)dm.dmPelsHeight;
+
+    DEVMODEA best = dm;
+
+    int i = 0;
+    while (EnumDisplaySettingsExA(deviceName, i, &dm, 0))
+    {
+        double inv = 1.0 / aspect;
+        ++i;
+        // INFERRED: tolerance constant (value at 0x811230)
+        if (fabs(aspect - (double)dm.dmPelsWidth / (double)dm.dmPelsHeight) * inv <= 0.01
+            && best.dmBitsPerPel == dm.dmBitsPerPel
+            && best.dmDisplayFrequency == dm.dmDisplayFrequency)
+        {
+            int bestDiff = abs(targetPixels - (int)(best.dmPelsHeight * best.dmPelsWidth));
+            int curDiff = abs(targetPixels - (int)(dm.dmPelsHeight * dm.dmPelsWidth));
+            if (curDiff < bestDiff)
+                best = dm;
+        }
+    }
+
+    best.dmFields = DM_PELSWIDTH | DM_PELSHEIGHT;
+    return best;
+}
+```
+============================== 22:14:11 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <windows.h>
+#include <math.h>
+#include <string.h>
+#include "util/StandardOut.h"
+
+// INFERRED: header path and MESSAGE_ERROR enum name
+DEVMODEA findDisplayMode(const char* deviceName, int targetPixels)
+{
+    DEVMODEA dm;
+    memset(&dm, 0, sizeof(dm));
+    dm.dmSize = sizeof(DEVMODEA);
+
+    if (!EnumDisplaySettingsExA(deviceName, ENUM_CURRENT_SETTINGS, &dm, 0))
+    {
+        // INFERRED: named shared_ptr local so its stack slot can be shared with FP spill temps
+        boost::shared_ptr<RBX::StandardOut> so = RBX::StandardOut::singleton();
+        so->print(RBX::MESSAGE_ERROR,
+            "EnumDisplaySettings failed. GetLastError() == %d", GetLastError());
+    }
+
+    double aspect = (double)dm.dmPelsWidth / (double)dm.dmPelsHeight;
+
+    DEVMODEA best = dm;
+
+    int i = 0;
+    while (EnumDisplaySettingsExA(deviceName, i, &dm, 0))
+    {
+        double inv = 1.0 / aspect;
+        ++i;
+        // INFERRED: tolerance constant (value at 0x811230)
+        if (fabs(aspect - (double)dm.dmPelsWidth / (double)dm.dmPelsHeight) * inv <= 0.01
+            && best.dmBitsPerPel == dm.dmBitsPerPel
+            && best.dmDisplayFrequency == dm.dmDisplayFrequency)
+        {
+            int bestDiff = abs(targetPixels - (int)(best.dmPelsHeight * best.dmPelsWidth));
+            int curDiff = abs(targetPixels - (int)(dm.dmPelsHeight * dm.dmPelsWidth));
+            if (curDiff < bestDiff)
+                best = dm;
+        }
+    }
+
+    best.dmFields = DM_PELSWIDTH | DM_PELSHEIGHT;
+    return best;
+}
+```
+============================== 22:14:34 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <windows.h>
+#include <math.h>
+#include <string.h>
+#include "util/StandardOut.h"
+
+// INFERRED: header path and MESSAGE_ERROR enum name
+DEVMODEA findDisplayMode(const char* deviceName, int targetPixels)
+{
+    DEVMODEA dm;
+    memset(&dm, 0, sizeof(dm));
+    dm.dmSize = sizeof(DEVMODEA);
+
+    if (!EnumDisplaySettingsExA(deviceName, ENUM_CURRENT_SETTINGS, &dm, 0))
+    {
+        // INFERRED: unnamed temporary shared_ptr from singleton()
+        RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR,
+            "EnumDisplaySettings failed. GetLastError() == %d", GetLastError());
+    }
+
+    double aspect = (double)dm.dmPelsWidth / (double)dm.dmPelsHeight;
+
+    DEVMODEA best = dm;
+
+    int i = 0;
+    while (EnumDisplaySettingsExA(deviceName, i, &dm, 0))
+    {
+        double inv = 1.0 / aspect;
+        ++i;
+        // INFERRED: tolerance constant (value at 0x811230)
+        if (fabs(aspect - (double)dm.dmPelsWidth / (double)dm.dmPelsHeight) * inv <= 0.01
+            && best.dmBitsPerPel == dm.dmBitsPerPel
+            && best.dmDisplayFrequency == dm.dmDisplayFrequency)
+        {
+            int bestDiff = abs(targetPixels - (int)(best.dmPelsHeight * best.dmPelsWidth));
+            int curDiff = abs(targetPixels - (int)(dm.dmPelsHeight * dm.dmPelsWidth));
+            if (curDiff < bestDiff)
+                best = dm;
+        }
+    }
+
+    best.dmFields = DM_PELSWIDTH | DM_PELSHEIGHT;
+    return best;
+}
+```
+============================== 22:14:50 api:claude-opus-5-5
+The original prints through a temporary `shared_ptr` instead of a named local. That temporary's stack slot is reused for the aspect spill, which saves the extra 8 bytes of stack. It also writes `best` straight into the return slot (NRVO), so the return pointer is loaded into `ebx` early.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <windows.h>
+#include <math.h>
+#include <string.h>
+#include "util/StandardOut.h"
+
+// INFERRED: header path and MESSAGE_ERROR enum name
+DEVMODEA findDisplayMode(const char* deviceName, int targetPixels)
+{
+    DEVMODEA dm;
+    memset(&dm, 0, sizeof(dm));
+    dm.dmSize = sizeof(DEVMODEA);
+
+    if (!EnumDisplaySettingsExA(deviceName, ENUM_CURRENT_SETTINGS, &dm, 0))
+    {
+        RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR,
+            "EnumDisplaySettings failed. GetLastError() == %d", GetLastError());
+    }
+
+    double aspect = (double)dm.dmPelsWidth / (double)dm.dmPelsHeight;
+
+    DEVMODEA best = dm;
+
+    int i = 0;
+    while (EnumDisplaySettingsExA(deviceName, i, &dm, 0))
+    {
+        double inv = 1.0 / aspect;
+        ++i;
+        // INFERRED: tolerance constant (value at 0x811230)
+        if (fabs(aspect - (double)dm.dmPelsWidth / (double)dm.dmPelsHeight) * inv <= 0.01
+            && best.dmBitsPerPel == dm.dmBitsPerPel
+            && best.dmDisplayFrequency == dm.dmDisplayFrequency)
+        {
+            int bestDiff = abs(targetPixels - (int)(best.dmPelsHeight * best.dmPelsWidth));
+            int curDiff = abs(targetPixels - (int)(dm.dmPelsHeight * dm.dmPelsWidth));
+            if (curDiff < bestDiff)
+                best = dm;
+        }
+    }
+
+    best.dmFields = DM_PELSWIDTH | DM_PELSHEIGHT;
+    return best;
+}
+```

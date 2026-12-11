@@ -1,0 +1,1 @@
+{"compiler_build": 21022, "jobs": [{"source": "native-classes/AutoRecover_0069ff4e.cpp", "checks": [{"addr": "0069ff4e", "symbol": "?getAutoTrackOffset@SceneNode@Ogre@@UAEABVVector3@2@XZ"}]}]}

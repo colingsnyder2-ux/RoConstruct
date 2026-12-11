@@ -1,0 +1,880 @@
+verdict	from	to	to_addr_ours	callers	note
+wrong	??$?4VBlockMesh@RBX@@@MeshRef@RBX@@QAEAAU01@PAVBlockMesh@1@@Z	??4?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@QAEAAV01@PAVMesh@RenderBase@RBX@@@Z	0044de30	1	?updateMesh@Part@ViewNew@RBX@@QAEXXZ+87e orig->004dc4e0 proven=0 wrong=1 unproven=0
+wrong	??$?4VCylinderMesh@RBX@@@MeshRef@RBX@@QAEAAU01@PAVCylinderMesh@1@@Z	??4?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@QAEAAV01@PAVMesh@RenderBase@RBX@@@Z	0044de30	1	?updateMesh@Part@ViewNew@RBX@@QAEXXZ+85f orig->004dc4e0 proven=0 wrong=1 unproven=0
+wrong	??$?4VHeadMesh@RBX@@@MeshRef@RBX@@QAEAAU01@PAVHeadMesh@1@@Z	??4?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@QAEAAV01@PAVMesh@RenderBase@RBX@@@Z	0044de30	1	?updateMesh@Part@ViewNew@RBX@@QAEXXZ+7e3 orig->004dc4e0 proven=0 wrong=1 unproven=0
+wrong	??$?4VSphereMesh@RBX@@@MeshRef@RBX@@QAEAAU01@PAVSphereMesh@1@@Z	??4?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@QAEAAV01@PAVMesh@RenderBase@RBX@@@Z	0044de30	1	?updateMesh@Part@ViewNew@RBX@@QAEXXZ+840 orig->004dc4e0 proven=0 wrong=1 unproven=0
+wrong	??$?4VTorsoMesh@RBX@@@MeshRef@RBX@@QAEAAU01@PAVTorsoMesh@1@@Z	??4?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@QAEAAV01@PAVMesh@RenderBase@RBX@@@Z	0044de30	1	?updateMesh@Part@ViewNew@RBX@@QAEXXZ+802 orig->004dc4e0 proven=0 wrong=1 unproven=0
+wrong	??$?4VWedgeMesh@RBX@@@MeshRef@RBX@@QAEAAU01@PAVWedgeMesh@1@@Z	??4?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@QAEAAV01@PAVMesh@RenderBase@RBX@@@Z	0044de30	1	?updateMesh@Part@ViewNew@RBX@@QAEXXZ+821 orig->004dc4e0 proven=0 wrong=1 unproven=0
+wrong	??$createBoundChildItem@I@Item@Stats@RBX@@QAEPAV012@PBDABI@Z	?f@S@@QAEPAUObject@@PBDI@Z	007c4c60	2	??0SoundServiceStatsItem@@QAE@PBVSoundService@Soundscape@RBX@@@Z+f7 orig->??$createBoundChildItem@I@Item@Stats@RBX@@QAEPAV012@PBDABI@Z proven=0 wrong=2 unproven=0
+wrong	??1MeshRef@RBX@@QAE@XZ	??1?$ReferenceCountedPointer@VController@RBX@@@G3D@@QAE@XZ	00425710	9	?updateMesh@Part@ViewNew@RBX@@QAEXXZ+65d orig->?zeroPointer@?$ReferenceCountedPointer@VVertexAndPixelShader@G3D@@@G3D@@AAEXXZ proven=0 wrong=2 unproven=7
+wrong	?composeClothingTexture@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@ABVName@RBX@@_NM@Z	?migrateAtlas@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@ABVName@RBX@@_NM@Z	005131c0	2	?getMaterial@Part@ViewNew@RBX@@UAE?AV?$ReferenceCountedPointer@VMaterialBase@RenderBase@RBX@@@G3D@@XZ+3dd orig->005ef840 proven=0 wrong=2 unproven=0
+wrong	?convertToString@?$StringConverter@VContentId@RBX@@@RBX@@SA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVContentId@2@@Z	?convertToString@?$StringConverter@VMeshId@RBX@@@RBX@@SA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVMeshId@2@@Z	005a9420	1	?getStringValue@?$TypedPropertyDescriptor@VContentId@RBX@@@Reflection@RBX@@UBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBVDescribedBase@23@@Z+3f orig->?to_internal@program_options@boost@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV34@@Z proven=0 wrong=1 unproven=0
+wrong	?convertToString@?$StringConverter@VSoundId@Soundscape@RBX@@@RBX@@SA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVSoundId@Soundscape@2@@Z	?convertToString@?$StringConverter@VMeshId@RBX@@@RBX@@SA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVMeshId@2@@Z	005a9420	1	?getStringValue@?$TypedPropertyDescriptor@VSoundId@Soundscape@RBX@@@Reflection@RBX@@UBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBVDescribedBase@23@@Z+3f orig->?to_internal@program_options@boost@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV34@@Z proven=0 wrong=1 unproven=0
+wrong	?convertToString@?$StringConverter@VTextureId@RBX@@@RBX@@SA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVTextureId@2@@Z	?convertToString@?$StringConverter@VMeshId@RBX@@@RBX@@SA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVMeshId@2@@Z	005a9420	1	?getStringValue@?$TypedPropertyDescriptor@VTextureId@RBX@@@Reflection@RBX@@UBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBVDescribedBase@23@@Z+3f orig->?to_internal@program_options@boost@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV34@@Z proven=0 wrong=1 unproven=0
+wrong	?convertToValue@?$StringConverter@VContentId@RBX@@@RBX@@SA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAVContentId@2@@Z	?convertToValue@?$StringConverter@VMeshId@RBX@@@RBX@@SA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAVMeshId@2@@Z	005787a0	2	??$genericConvert@VContentId@RBX@@@Value@Reflection@RBX@@QAEAAVContentId@2@XZ+8b orig->?convertToValue@?$StringConverter@VSoundId@Soundscape@RBX@@@RBX@@SA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAVSoundId@Soundscape@2@@Z proven=0 wrong=2 unproven=0
+wrong	?convertToValue@?$StringConverter@VCoordinateFrame@G3D@@@RBX@@SA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAVCoordinateFrame@G3D@@@Z	?func_0060a2f0@@YA_NXZ	004ef5a0	1	??$genericConvert@VCoordinateFrame@G3D@@@Value@Reflection@RBX@@QAEAAVCoordinateFrame@G3D@@XZ+7c orig->?convertToValue@?$StringConverter@VCoordinateFrame@G3D@@@RBX@@SA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAVCoordinateFrame@G3D@@@Z proven=0 wrong=1 unproven=0
+wrong	?createBlock@ViewNew@RBX@@YAPAVBlockMesh@2@ABUVector3@G3D@@VRenderSurfaceTypes@12@@Z	?create@?$MeshFactory@VPBBMesh@ViewNew@RBX@@$03@ViewNew@RBX@@SAPAVPBBMesh@23@ABVVector3@G3D@@VRenderSurfaceTypes@23@@Z	004fae90	2	?updateMesh@Part@ViewNew@RBX@@QAEXXZ+756 orig->004edb20 proven=0 wrong=2 unproven=0
+wrong	?createBrick0@ViewNew@RBX@@YA?AUInlineMeshRef@2@ABUVector3@G3D@@VRenderSurfaceTypes@12@VBrickColor@2@@Z	?create@BrickMesh@ViewNew@RBX@@SA?AV?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@ABVVector3@5@VRenderSurfaceTypes@23@VBrickColor@3@@Z	00448430	1	?updateMesh@Part@ViewNew@RBX@@QAEXXZ+6a0 orig->004e58b0 proven=0 wrong=1 unproven=0
+wrong	?createBrick@ViewNew@RBX@@YA?AUMeshRef@2@ABUVector3@G3D@@VRenderSurfaceTypes@12@VBrickColor@2@@Z	?create@BrickMesh@ViewNew@RBX@@SA?AV?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@ABVVector3@5@VRenderSurfaceTypes@23@VBrickColor@3@@Z	00448430	1	?updateMesh@Part@ViewNew@RBX@@QAEXXZ+636 orig->004e58b0 proven=0 wrong=1 unproven=0
+wrong	?createClothed@ViewNew@RBX@@YA?AUMeshRef@2@ABUVector3@G3D@@VRenderSurfaceTypes@12@VBrickColor@2@PBHPBM3M@Z	?createSpecialBrick@ViewNew@RBX@@YA?AV?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@ABVVector3@4@VRenderSurfaceTypes@12@VBrickColor@2@HHHM@Z	00447b40	5	?updateMesh@Part@ViewNew@RBX@@QAEXXZ+46f orig->004e54e0 proven=0 wrong=5 unproven=0
+wrong	?createCylinder@ViewNew@RBX@@YAPAVCylinderMesh@2@ABUVector3@G3D@@VRenderSurfaceTypes@12@@Z	?create@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@SAPAVCylinderAlongXMesh@23@ABVVector3@G3D@@VRenderSurfaceTypes@23@@Z	004f84b0	2	?updateMesh@Part@ViewNew@RBX@@QAEXXZ+737 orig->004eef30 proven=0 wrong=2 unproven=0
+wrong	?createHead@ViewNew@RBX@@YAPAVHeadMesh@2@ABUVector3@G3D@@VRenderSurfaceTypes@12@@Z	?create@?$MeshFactory@VHeadMesh@ViewNew@RBX@@$00@ViewNew@RBX@@SAPAVHeadMesh@23@ABVVector3@G3D@@VRenderSurfaceTypes@23@@Z	004f8f30	1	?updateMesh@Part@ViewNew@RBX@@QAEXXZ+7d4 orig->004ee030 proven=0 wrong=1 unproven=0
+wrong	?createPartMaterial@@YAPAVMaterialBase@RenderBase@RBX@@XZ	?createMaterial@@YAPAVMaterialBase@@XZ	00666380	2	?getMaterial@Decal@ViewNew@RBX@@UAE?AV?$ReferenceCountedPointer@VMaterialBase@RenderBase@RBX@@@G3D@@XZ+a3 orig->00551730 proven=0 wrong=1 unproven=1
+wrong	?createSphere@ViewNew@RBX@@YAPAVSphereMesh@2@ABUVector3@G3D@@VRenderSurfaceTypes@12@@Z	?create@?$MeshFactory@VSphereMesh@ViewNew@RBX@@$00@ViewNew@RBX@@SAPAVSphereMesh@23@ABVVector3@G3D@@VRenderSurfaceTypes@23@@Z	004f7a30	2	?updateMesh@Part@ViewNew@RBX@@QAEXXZ+775 orig->004eea30 proven=0 wrong=2 unproven=0
+wrong	?createTorso@ViewNew@RBX@@YAPAVTorsoMesh@2@ABUVector3@G3D@@VRenderSurfaceTypes@12@@Z	?create@?$MeshFactory@VTorsoMesh@ViewNew@RBX@@$00@ViewNew@RBX@@SAPAVTorsoMesh@23@ABVVector3@G3D@@VRenderSurfaceTypes@23@@Z	004fa430	1	?updateMesh@Part@ViewNew@RBX@@QAEXXZ+7f3 orig->004ef430 proven=0 wrong=1 unproven=0
+wrong	?createWedge@ViewNew@RBX@@YAPAVWedgeMesh@2@ABUVector3@G3D@@VRenderSurfaceTypes@12@@Z	?create@?$MeshFactory@VWedgeMesh@ViewNew@RBX@@$00@ViewNew@RBX@@SAPAVWedgeMesh@23@ABVVector3@G3D@@VRenderSurfaceTypes@23@@Z	004f99b0	1	?updateMesh@Part@ViewNew@RBX@@QAEXXZ+812 orig->004ee530 proven=0 wrong=1 unproven=0
+wrong	?find@ContentProvider@RBX@@SAPAV12@PAVInstance@2@@Z	?func_00465210@@YAPAVServiceProvider@RBX@@PAVInstance@2@@Z	004ca540	1	?updateMesh@Part@ViewNew@RBX@@QAEXXZ+8b2 orig->??$create@VContentProvider@RBX@@@ServiceProvider@RBX@@SAPAVContentProvider@1@PBVInstance@1@@Z proven=0 wrong=1 unproven=0
+wrong	?getGuid@Primitive@RBX@@QBEABVGuid@2@XZ	?f@S_func_005e7440@@QAEPAHXZ	007c4a00	6	?biggerJointGuid@RBX@@YAHPBVJoint@1@0@Z+c orig->005e7440 proven=0 wrong=4 unproven=2
+wrong	?getKernel@StatsWorldView@RBX@@QBEABVStatsKernelView@2@XZ	?getKernel@World@RBX@@QAEAAVKernel@2@XZ	004c4960	2	??0WorkspaceStatsItem@RBX@@QAE@PBVStatsWorkspaceView@1@PBVStatsWorldView@1@PBVStatsRunView@1@@Z+2fe orig->005e9150 proven=0 wrong=2 unproven=0
+wrong	?getSleepStage@StatsWorldView@RBX@@QBEPBUStatsSleepView@2@XZ	?getSleepStage@World@RBX@@QAEPAVSleepStage@2@XZ	004c4ab0	3	??0WorkspaceStatsItem@RBX@@QAE@PBVStatsWorkspaceView@1@PBVStatsWorldView@1@PBVStatsRunView@1@@Z+2b4 orig->005e93e0 proven=0 wrong=3 unproven=0
+wrong	?legacyHash@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@Z	?transform@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@Z	005fc150	1	?parse@TextXmlParser@@UAE?AV?$auto_ptr@VXmlElement@@@std@@XZ+4ac orig->0055bf20 proven=0 wrong=1 unproven=0
+wrong	?loadCharacterAppearance@Player@Network@RBX@@AAEX_N@Z	?loadCharacterAppearance@Player@Network@RBX@@QAEX_N@Z	007c5190	2	?loadCharacter@Player@Network@RBX@@QAEX_N@Z+4ba orig->?loadCharacterAppearance@Player@Network@RBX@@AAEX_N@Z proven=0 wrong=2 unproven=0
+wrong	?onAncestorChanged@Instance@RBX@@MAEXABUAncestorChanged@2@@Z	?onAncestorChanged@Instance@RBX@@UAEXABUAncestorChanged@2@@Z	004d85e0	2	?onAncestorChanged@?$FilteredSelection@VInstance@RBX@@@RBX@@MAEXABUAncestorChanged@2@@Z unpaired proven=0 wrong=1 unproven=1
+wrong	?onStep@MovingNoPhysicsBase@HUMAN@RBX@@UAEXMPAVController@3@@Z	?update@Moving@@QAEXMM@Z	007c4a10	2	?onStep@RunningNoPhysics@HUMAN@RBX@@UAEXMPAVController@3@@Z+e orig->?onStep@MovingNoPhysicsBase@HUMAN@RBX@@UAEXMPAVController@3@@Z proven=0 wrong=2 unproven=0
+wrong	?openScript@CRobloxAppOpenScript@@QAEXV?$shared_ptr@VScript@RBX@@@boost@@@Z	?apply@CRobloxApp@@QAEXV?$shared_ptr@X@boost@@@Z	007b1a30	1	?OnInplaceButtonDown@ScriptItem@@MAEXPAVCXTPPropertyGridInplaceButton@@@Z+1ce orig->0044ae00 proven=0 wrong=1 unproven=0
+wrong	?predelete@Instance@RBX@@SAXPAV12@@Z	?predelete@Instance@RBX@@CAXPAV12@@Z	005b3c00	1	??RDeleter@?$Creatable@VInstance@RBX@@@RBX@@QAEXPAVInstance@2@@Z+7 orig->?hashCode@@YAIABVSettings@Texture@G3D@@@Z proven=0 wrong=1 unproven=0
+wrong	?queryClickDetectors@RBX@@YA_NPAVPartInstance@1@M_N@Z	?func_00629b20@@YA_NPAUInstance@@M_N@Z	007c4980	3	?onMouseDown@NewNullTool@RBX@@EAEPAVMouseCommand@2@ABVUIEvent@2@@Z+3c orig->?queryClickDetectors@RBX@@YA_NPAVPartInstance@1@M_N@Z proven=0 wrong=3 unproven=0
+wrong	?render3dAdorn@HumanoidState@HUMAN@RBX@@QAEXPAVAdorn@3@@Z	?f@S@@QAEXPAURender@@@Z	007c4680	1	?render3dAdorn@Humanoid@RBX@@EAEXPAVAdorn@2@@Z+d2 orig->00645060 proven=0 wrong=1 unproven=0
+wrong	?requestContentFile@ContentProvider@RBX@@QAEXABVContentId@2@PAW4Status@12@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?sub_00562670@ContentProvider@RBX@@QAEXABVContentId@2@AAW4RequestResult@2@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	00528690	6	?getMaterial@Decal@ViewNew@RBX@@UAE?AV?$ReferenceCountedPointer@VMaterialBase@RenderBase@RBX@@@G3D@@XZ+87 orig->00562670 proven=0 wrong=5 unproven=1
+wrong	?send@?$DescriptorDictionary@VClassDescriptor@Reflection@RBX@@@Network@RBX@@QAEXAAVBitStream@RakNet@@ABVClassDescriptor@Reflection@3@@Z	?send@?$DescriptorDictionary@VPropertyDescriptor@Reflection@RBX@@@Network@RBX@@QAEXAAVBitStream@RakNet@@ABVPropertyDescriptor@Reflection@3@@Z	00435940	1	?write@NewInstanceItem@Replicator@Network@RBX@@UAEXAAVBitStream@RakNet@@@Z+162 orig->004aeba0 proven=0 wrong=1 unproven=0
+wrong	?setPointer@MeshRef@RBX@@QAEXPAUMesh@RenderBase@@@Z	?setPointer@?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@AAEXPAVMesh@RenderBase@RBX@@@Z	004b2a90	1	?assign@MeshRef@RBX@@QAEAAU12@ABU12@@Z+d orig->?setPointer@?$ReferenceCountedPointer@VTexture@G3D@@@G3D@@AAEXPAVTexture@2@@Z proven=0 wrong=1 unproven=0
+wrong	?setPointer@MeshRef@RBX@@QAEXPAVMesh@RenderBase@2@@Z	?setPointer@?$ReferenceCountedPointer@VChunk@RenderBase@RBX@@@G3D@@AAEXPAVChunk@RenderBase@RBX@@@Z	004b2a90	6	?updateMesh@Part@ViewNew@RBX@@QAEXXZ+485 orig->?setPointer@?$ReferenceCountedPointer@VTexture@G3D@@@G3D@@AAEXPAVTexture@2@@Z proven=0 wrong=6 unproven=0
+wrong	?setProfiler@StatsItemShim@@QAEXPAX@Z	?createBoundChildItem@Item@Stats@RBX@@QAEPAV123@ABVProfiler@Profiling@3@@Z	004d50c0	1	?setDataModel@CRobloxWnd@@QAEXPAX@Z+3e1 orig->005ca240 proven=0 wrong=1 unproven=0
+wrong	?shadePixel@TextureProxy@Render@RBX@@SAXABVColor3uint8@G3D@@AAV45@@Z	?shadePixel@TextureProxy@RenderNew@RBX@@SAXABVColor3uint8@G3D@@AAV45@@Z	00641140	3	?resolve@MegaTextureProxy@Render@RBX@@UAE?AV?$ReferenceCountedPointer@VTexture@G3D@@@G3D@@PAVRenderDevice@5@@Z+11a orig->007add10 proven=0 wrong=2 unproven=1
+wrong	?sub_0045f730@@YA?AV?$shared_ptr@VInstance@RBX@@@boost@@PAVInstance@RBX@@@Z	??$create@VRenderStatsItem@CRobloxWnd@@PAVRenderStats@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VRenderStatsItem@CRobloxWnd@@@boost@@PAVRenderStats@@@Z	004fba70	1	?setDataModel@CRobloxWnd@@QAEXPAX@Z+347 orig->0045f730 proven=0 wrong=1 unproven=0
+wrong	?sub_00618a40@@YA?AV?$shared_ptr@VRunService@RBX@@@boost@@PAVRunService@RBX@@@Z	??$shared_from@$$CBVInstance@RBX@@@RBX@@YA?AV?$shared_ptr@$$CBVInstance@RBX@@@boost@@PBVInstance@0@@Z	004873d0	1	?setDataModel@CRobloxWnd@@QAEXPAX@Z+260 orig->??$shared_from@VPartInstance@RBX@@@RBX@@YA?AV?$shared_ptr@VPartInstance@RBX@@@boost@@PAVPartInstance@0@@Z proven=0 wrong=1 unproven=0
+wrong	?worldStepsPerUiStep@Constants@RBX@@SA?BHXZ	?getJointType@MotorJoint@RBX@@EBE?AW4JointType@Joint@2@XZ	00475ed0	3	?stepMoveBodiesTest@Kernel@RBX@@AAEXH@Z unpaired proven=0 wrong=1 unproven=2
+wrong	_FMOD_Memory_GetStats@8	_FMOD_Memory_GetStats	007c567a	1	?update@SoundServiceStatsItem@@UAEXXZ+66 orig->0069fc5a proven=0 wrong=1 unproven=0
+wrong	_fn_0049e890	?singleton@?$GlobalSettingsItem@VNetworkSettings@RBX@@$1?sNetworkSettings@2@3QBDB@RBX@@SAAAVNetworkSettings@2@XZ	0065d510	1	?nativeSetVersion@@YAXPBD@Z+2f orig->0049e890 proven=0 wrong=1 unproven=0
+wrong	_fn_0049eb30	?classDescriptor@?$Described@VClient@Network@RBX@@$1?sClient@23@3PADAV?$FactoryProduct@VClient@Network@RBX@@VPeer@23@$1?sClient@23@3PADA@3@@Reflection@RBX@@SAAAVClassDescriptor@23@XZ	00437b00	1	?nativeSetVersion@@YAXPBD@Z+11 orig->?classDescriptor@?$Described@VInstance@RBX@@$1?sInstance@2@3QBDBVDescribedBase@Reflection@2@@Reflection@RBX@@SAAAVClassDescriptor@23@XZ proven=0 wrong=1 unproven=0
+unproven	??$singleton@VSoundId@Soundscape@RBX@@@Type@Reflection@RBX@@SAABV012@XZ	??$singleton@VContentId@RBX@@@Type@Reflection@RBX@@SAABV012@XZ	004e1ad0	5	??$convert@VSoundId@Soundscape@RBX@@@Value@Reflection@RBX@@QAEAAVSoundId@Soundscape@2@XZ unpaired proven=0 wrong=0 unproven=5
+unproven	??0Array@@QAE@ABU0@@Z	?_copy@?$Array@VVector4@G3D@@@G3D@@AAEXABV12@@Z	004ca3e0	1	??0S@@QAE@HHUPayload@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	??0Base@@QAE@HHUPayload@@@Z	??0S@@QAE@HHUArgument@@@Z	00665f70	1	??0S@@QAE@HHUPayload@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	??0Base@@QAE@PAX@Z	??0RunningBase@HUMAN@RBX@@QAE@PAVHumanoid@2@@Z	0054e950	0	no reloc alias sites
+unproven	??0ContentProvider@RBX@@AAE@XZ	??0ContentProvider@RBX@@QAE@XZ	00493e90	1	?singleton@ContentProvider@RBX@@SAAAV12@XZ unpaired proven=0 wrong=0 unproven=1
+unproven	??0Error@@QAE@ABU0@@Z	??0runtime_error@std@@QAE@ABV01@@Z	004028b0	0	no reloc alias sites
+unproven	??0Error@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	??0runtime_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z	00402840	0	no reloc alias sites
+unproven	??0Fn00578ca0Array@@QAE@ABU0@@Z	?_copy@?$Array@VVector4@G3D@@@G3D@@AAEXABV12@@Z	004ca3e0	1	?doStep@DataModel@RBX@@QAEXM@Z unpaired proven=0 wrong=0 unproven=1
+unproven	??0Function@@QAE@HHU0@@Z	??0S@@QAE@PAX0UFunction@@@Z	006662e0	1	?bindCallback@@YA?AUResult@@P6AXXZHHUFunction@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	??0Function@@QAE@UResult@@H@Z	??0S@@QAE@UArgument@@@Z	00667d90	1	?f@S@@QAEXABUString@@UFunction@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	??0Iterator@@QAE@PAXPAUBucket@@@Z	??0?$_Vector_iterator@GV?$allocator@G@std@@@std@@QAE@PAGPBV_Container_base_aux@1@@Z	00644160	0	no reloc alias sites
+unproven	??0Level2008@@QAE@W4Primitive@RenderDevice@G3D@@@Z	??0Level@Mesh@RenderBase@RBX@@QAE@W4Primitive@RenderDevice@G3D@@@Z	0043b0c0	2	?populate@BrickMeshPlainRecovery@@QAEXABVVector3@G3D@@VRenderSurfaceTypes@View@RBX@@VBrickColor@6@@Z unpaired proven=0 wrong=0 unproven=2
+unproven	??0Material@Render@@QAE@XZ	??0Material@Render@RBX@@QAE@XZ	00634190	1	?createMaterial@@YAPAVMaterialBase@@XZ unpaired proven=0 wrong=0 unproven=1
+unproven	??0Material@RenderNew@@QAE@XZ	??0Material@RenderNew@RBX@@QAE@XZ	0063a0e0	1	?createMaterial@@YAPAVMaterialBase@@XZ unpaired proven=0 wrong=0 unproven=1
+unproven	??0MutexRef@@QAE@V?$shared_ptr@VDataModel@RBX@@@boost@@@Z	??0?$args1@V?$shared_ptr@VInstance@RBX@@@boost@@H@detail@signals@boost@@QAE@V?$shared_ptr@VInstance@RBX@@@3@@Z	00403a20	3	??0CNameItem@CStatsItemRecord@CRobloxReportView@@QAE@PAVItem@Stats@RBX@@V?$shared_ptr@VDataModel@RBX@@@boost@@@Z unpaired proven=0 wrong=0 unproven=3
+unproven	??0Object@@QAE@H@Z	??0?$TypedStatsItem@H@Stats@RBX@@QAE@PBH@Z	004e1fb0	1	?create@@YA?AUShared@@H@Z unpaired proven=0 wrong=0 unproven=1
+unproven	??0Object@@QAE@I@Z	??0?$TypedStatsItem@I@Stats@RBX@@QAE@PBI@Z	004d3960	1	?create@@YA?AUResult@@I@Z unpaired proven=0 wrong=0 unproven=1
+unproven	??0Object@@QAE@UFunction@@@Z	??0?$TypedStatsItem@N@Stats@RBX@@QAE@V?$function0@NV?$allocator@Vfunction_base@boost@@@std@@@boost@@@Z	004e0550	0	no reloc alias sites
+unproven	??0ProfilerMark@@QAE@PAX_N@Z	??0Mark@Profiling@RBX@@QAE@AAVCodeProfiler@12@_N@Z	0045ed60	1	?tryPaint@CRobloxWnd@@QAE_NXZ unpaired proven=0 wrong=0 unproven=1
+unproven	??0ReadError@@QAE@ABU0@@Z	??0runtime_error@std@@QAE@ABV01@@Z	004028b0	0	no reloc alias sites
+unproven	??0ReadError@@QAE@ABUString@@@Z	??0runtime_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z	00402840	2	?readString@@YAAAUStream@@AAU1@AAUString@@@Z unpaired proven=0 wrong=0 unproven=2
+unproven	??0Result@@QAE@PAUObject@@UEmpty@@@Z	??$?0VScript@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@1@@?$shared_ptr@VScript@RBX@@@boost@@QAE@PAVScript@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@3@@Z	004a85d0	1	?create@@YA?AUResult@@I@Z unpaired proven=0 wrong=0 unproven=1
+unproven	??0Result@@QAE@PAUObject@@UTag@@@Z	??$?0VScript@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@1@@?$shared_ptr@VScript@RBX@@@boost@@QAE@PAVScript@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@3@@Z	004a85d0	0	no reloc alias sites
+unproven	??0Shared@@QAE@PAUObject@@H@Z	??$?0VScript@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@1@@?$shared_ptr@VScript@RBX@@@boost@@QAE@PAVScript@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@3@@Z	004a85d0	1	?create@@YA?AUShared@@H@Z unpaired proven=0 wrong=0 unproven=1
+unproven	??0Tuple@Reflection@RBX@@QAE@I@Z	??0?$vector@VValue@Reflection@RBX@@V?$allocator@VValue@Reflection@RBX@@@std@@@std@@QAE@I@Z	0040b6a0	5	?getCanRedo@ChangeHistoryService@RBX@@QAE?AUTuple@Reflection@2@XZ unpaired proven=0 wrong=0 unproven=5
+unproven	??0WorkspaceStatsItem@RBX@@QAE@PBVWorkspace@1@PBVWorld@1@PBVRunService@1@@Z	??0WorkspaceStatsItem@RBX@@QAE@PBVStatsWorkspaceView@1@PBVStatsWorldView@1@PBVStatsRunView@1@@Z	004671d0	1	??$create@VWorkspaceStatsItem@RBX@@PAVWorkspace@2@PAVWorld@2@PAVRunService@2@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VWorkspaceStatsItem@RBX@@@boost@@PAVWorkspace@1@PAVWorld@1@PAVRunService@1@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	??1Base@@UAE@XZ	??1Chunk@RenderBase@RBX@@UAE@XZ	00512820	0	no reloc alias sites
+unproven	??1ContentProvider@RBX@@AAE@XZ	??1ContentProvider@RBX@@UAE@XZ	00493880	1	??__Fsing@?1??singleton@ContentProvider@RBX@@SAAAV12@XZ@YAXXZ unpaired proven=0 wrong=0 unproven=1
+unproven	??1Error@@QAE@XZ	??1runtime_error@std@@UAE@XZ	00596c80	0	no reloc alias sites
+unproven	??1ItemPtr@Network@RBX@@QAE@XZ	??1?$shared_ptr@VInstance@RBX@@@boost@@QAE@XZ	0040f400	2	?OnReceive@Replicator@Network@RBX@@UAE?AW4PluginReceiveResult@@PAVRakPeerInterface@@PAUPacket@@@Z unpaired proven=0 wrong=0 unproven=2
+unproven	??1Member@@QAE@XZ	??1scoped_connection@signals@boost@@QAE@XZ	005fc500	0	no reloc alias sites
+unproven	??1ProfilerMark@@QAE@XZ	??1Mark@Profiling@RBX@@QAE@XZ	0045edb0	2	?tryPaint@CRobloxWnd@@QAE_NXZ unpaired proven=0 wrong=0 unproven=2
+unproven	??1ReadError@@QAE@XZ	??1runtime_error@std@@UAE@XZ	00596c80	0	no reloc alias sites
+unproven	??1Reference@@QAE@XZ	??1?$ReferenceCountedPointer@VTexture@G3D@@@G3D@@QAE@XZ	00425710	0	no reloc alias sites
+unproven	??1StandardOutPtr@RBX@@QAE@XZ	??1?$shared_ptr@VInstance@RBX@@@boost@@QAE@XZ	0040f400	5	?OnReceive@Replicator@Network@RBX@@UAE?AW4PluginReceiveResult@@PAVRakPeerInterface@@PAUPacket@@@Z unpaired proven=0 wrong=0 unproven=5
+unproven	??1Values@@QAE@XZ	??1?$vector@VValue@Reflection@RBX@@V?$allocator@VValue@Reflection@RBX@@@std@@@std@@QAE@XZ	004082c0	0	no reloc alias sites
+unproven	??2@YAPAXI@Z	??_U@YAPAXI@Z	007affdc	0	no reloc alias sites
+unproven	??3@YAXPAX@Z	??_V@YAXPAX@Z	007b2184	0	no reloc alias sites
+unproven	??4Array@@QAEAAU0@ABU0@@Z	??4?$Array@VVector4@G3D@@@G3D@@QAEAAV01@ABV01@@Z	004ca380	1	?getRenderSettings@DataModel@@QAEXAAUSettings@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	??4Control@@QAEAAU0@ABU0@@Z	??4shared_count@detail@boost@@QAEAAV012@ABV012@@Z	00403780	1	?f@S@@QAEPAXXZ unpaired proven=0 wrong=0 unproven=1
+unproven	??5@YAAAVBitStream@RakNet@@AAV01@AAH@Z	??5Network@RBX@@YAAAVBitStream@RakNet@@AAV23@AAJ@Z	004e27d0	1	?OnReceive@Replicator@Network@RBX@@UAE?AW4PluginReceiveResult@@PAVRakPeerInterface@@PAUPacket@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	??5@YAAAVBitStream@RakNet@@AAV01@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?readString@@YAAAUStream@@AAU1@AAUString@@@Z	0063a130	1	?OnReceive@Replicator@Network@RBX@@UAE?AW4PluginReceiveResult@@PAVRakPeerInterface@@PAUPacket@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	??5Network@RBX@@YAAAVBitStream@RakNet@@AAV23@AAVColor3@G3D@@@Z	??5Network@RBX@@YAAAVBitStream@RakNet@@AAV23@AAVVector3@G3D@@@Z	004e31f0	1	??$deserialize@VColor3@G3D@@@Network@RBX@@YAXAAVProperty@Reflection@1@AAVBitStream@RakNet@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	??6@YAAAVBitStream@RakNet@@AAV01@E@Z	??6Network@RBX@@YAAAVBitStream@RakNet@@AAV23@E@Z	004e28d0	1	?OnReceive@Replicator@Network@RBX@@UAE?AW4PluginReceiveResult@@PAVRakPeerInterface@@PAUPacket@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	??AInstanceVector@RBX@@QAEAAPAVInstance@1@I@Z	??A?$vector@PAV?$Listener@VFillToolColor@RBX@@VBrickColor@2@@RBX@@V?$allocator@PAV?$Listener@VFillToolColor@RBX@@VBrickColor@2@@RBX@@@std@@@std@@QAEAAPAV?$Listener@VFillToolColor@RBX@@VBrickColor@2@@RBX@@I@Z	005729e0	1	?OnReceive@Replicator@Network@RBX@@UAE?AW4PluginReceiveResult@@PAVRakPeerInterface@@PAUPacket@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	??DInstanceIterator@RBX@@QBEAAPAVInstance@1@XZ	??D?$_Vector_const_iterator@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@QBEABV?$shared_ptr@VInstance@RBX@@@boost@@XZ	005188c0	2	?OnReceive@Replicator@Network@RBX@@UAE?AW4PluginReceiveResult@@PAVRakPeerInterface@@PAUPacket@@@Z unpaired proven=0 wrong=0 unproven=2
+unproven	??DMatrix3@@QBE?AU0@ABU0@@Z	??DMatrix3@G3D@@QBE?AV01@ABV01@@Z	004bd540	1	?rotate@@YAXAAUMatrix3@@M@Z unpaired proven=0 wrong=0 unproven=1
+unproven	??EInstanceIterator@RBX@@QAEAAU01@XZ	??E?$_Vector_const_iterator@PAVPropertyDescriptor@Reflection@RBX@@V?$allocator@PAVPropertyDescriptor@Reflection@RBX@@@std@@@std@@QAEAAV01@XZ	00429a20	1	?OnReceive@Replicator@Network@RBX@@UAE?AW4PluginReceiveResult@@PAVRakPeerInterface@@PAUPacket@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	??RDeleter@@QBEXPAX@Z	??RDeleter@?$Creatable@VInstance@RBX@@@RBX@@QAEXPAVInstance@2@@Z	004b0d90	0	no reloc alias sites
+unproven	?FindAndSelect@CScintillaView@Scintilla@@MAEJKAAUTextToFind@@@Z	?FindAndSelect@CScintillaView@Scintilla@@MAEJKAAUTextToFind@2@@Z	00661e70	0	no reloc alias sites
+unproven	?Fn007bca0bGetModuleState@@YGPAUFn007bca0bModuleState@@XZ	?AfxGetModuleState@@YGPAVAFX_MODULE_STATE@@XZ	007b2166	1	?Fn007bca0bSetCodePage@@YGHHH@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?G1_func_0042d090@@YAXXZ	??$doDeclare@$1?sScriptContext@RBX@@3PADA@Name@RBX@@CAABV01@XZ	004d8c10	0	no reloc alias sites
+unproven	?G1_func_0045b820@@YAXXZ	??$doGetClassIndex@VControllerService@RBX@@@ServiceProvider@RBX@@SAIXZ	004c56b0	0	no reloc alias sites
+unproven	?G1_func_004968f0@@YAXXZ	??$doDeclare@$1?sClient@Network@RBX@@3PADA@Name@RBX@@CAABV01@XZ	00437140	1	?func_004968f0@@YAXXZ unpaired proven=0 wrong=0 unproven=1
+unproven	?G1_func_0049f200@@YAXXZ	?func_0049f200@@YAXXZ	006665a0	1	?func_0049f200@@YAXXZ unpaired proven=0 wrong=0 unproven=1
+unproven	?G1_func_005ed620@@YAXXZ	?doSingleton@?$EnumDesc@W4SurfaceType@RBX@@@Reflection@RBX@@CAAAV123@XZ	00422c80	0	no reloc alias sites
+unproven	?G1_func_005ed690@@YAXXZ	?doSingleton@?$EnumDesc@W4InputType@Controller@RBX@@@Reflection@RBX@@CAAAV123@XZ	00422cf0	0	no reloc alias sites
+unproven	?LuaArguments@Lua@RBX@@YAPBDPAUlua_State@@H@Z	?tostringOrEmpty@Lua@RBX@@YAPBDPAUlua_State@@H@Z	00582d90	1	?executeInNewThread@ScriptContext@RBX@@QAEXW4Identities@Security@2@PBD1V?$function1@IPAUlua_State@@V?$allocator@Vfunction_base@boost@@@std@@@boost@@V?$function2@XPAUlua_State@@IV?$allocator@Vfunction_base@boost@@@std@@@6@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?OnAutoCSelection@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z	?Dump@CObject@@UBEXAAVCDumpContext@@@Z	004a8cc0	0	no reloc alias sites
+unproven	?OnCallTipClick@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z	?Dump@CObject@@UBEXAAVCDumpContext@@@Z	004a8cc0	0	no reloc alias sites
+unproven	?OnDoubleClick@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z	?Dump@CObject@@UBEXAAVCDumpContext@@@Z	004a8cc0	0	no reloc alias sites
+unproven	?OnHotSpotClick@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z	?Dump@CObject@@UBEXAAVCDumpContext@@@Z	004a8cc0	0	no reloc alias sites
+unproven	?OnHotSpotDoubleClick@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z	?Dump@CObject@@UBEXAAVCDumpContext@@@Z	004a8cc0	0	no reloc alias sites
+unproven	?OnMacroRecord@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z	?Dump@CObject@@UBEXAAVCDumpContext@@@Z	004a8cc0	0	no reloc alias sites
+unproven	?OnMarginClick@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z	?OnMarginClick@CScintillaView@Scintilla@@MAEXPAUSCNotification@2@@Z	00662140	0	no reloc alias sites
+unproven	?OnModified@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z	?Dump@CObject@@UBEXAAVCDumpContext@@@Z	004a8cc0	0	no reloc alias sites
+unproven	?OnModifyAttemptRO@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z	?Dump@CObject@@UBEXAAVCDumpContext@@@Z	004a8cc0	0	no reloc alias sites
+unproven	?OnNeedShown@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z	?Dump@CObject@@UBEXAAVCDumpContext@@@Z	004a8cc0	0	no reloc alias sites
+unproven	?OnPainted@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z	?Dump@CObject@@UBEXAAVCDumpContext@@@Z	004a8cc0	0	no reloc alias sites
+unproven	?OnReceive_ID_TIMESTAMP@Replicator@Network@RBX@@AAE?AW4PluginReceiveResult@@PAUPacket@@@Z	?OnReceive_ID_TIMESTAMP@Replicator@Network@RBX@@AAEXPAUPacket@@@Z	0049c5e0	1	?OnReceive@Replicator@Network@RBX@@UAE?AW4PluginReceiveResult@@PAVRakPeerInterface@@PAUPacket@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?OnSavePointLeft@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z	?Dump@CObject@@UBEXAAVCDumpContext@@@Z	004a8cc0	0	no reloc alias sites
+unproven	?OnSavePointReached@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z	?Dump@CObject@@UBEXAAVCDumpContext@@@Z	004a8cc0	0	no reloc alias sites
+unproven	?OnStyleNeeded@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z	?Dump@CObject@@UBEXAAVCDumpContext@@@Z	004a8cc0	0	no reloc alias sites
+unproven	?OnUpdateUI@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z	?Dump@CObject@@UBEXAAVCDumpContext@@@Z	004a8cc0	0	no reloc alias sites
+unproven	?OnUserListSelection@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z	?Dump@CObject@@UBEXAAVCDumpContext@@@Z	004a8cc0	0	no reloc alias sites
+unproven	?OnValueChanged@CXTPPropertyGridItem@@QAEXH@Z	?Refresh@CXTPPropertyGridItem@@AAEXH@Z	0066dfa0	0	no reloc alias sites
+unproven	?OnZoom@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z	?Dump@CObject@@UBEXAAVCDumpContext@@@Z	004a8cc0	0	no reloc alias sites
+unproven	?PrintHeader@CScintillaView@Scintilla@@MAEXPAVCDC@@PAUCPrintInfo@@AAURangeToFormat@@@Z	?PrintHeader@CScintillaView@Scintilla@@MAEXPAVCDC@@PAUCPrintInfo@@AAURangeToFormat@2@@Z	00662c00	0	no reloc alias sites
+unproven	?ToString@SystemAddress@@QBEPBD_N@Z	?ToString@SystemAddress@@QBEPAD_N@Z	006db3f0	3	?OnReceive@Replicator@Network@RBX@@UAE?AW4PluginReceiveResult@@PAVRakPeerInterface@@PAUPacket@@@Z unpaired proven=0 wrong=0 unproven=3
+unproven	?accept@S_00562670@@QAE_NPAUNode_00562670@@@Z	?isHttp@ContentId@RBX@@QBE_NXZ	0045fd30	0	no reloc alias sites
+unproven	?addInstance@Replicator@Network@RBX@@AAEXPAVInstance@3@UData@Guid@3@@Z	?resolvePendingBindings@IdSerializer@Network@RBX@@QAEXPAVInstance@3@UData@Guid@3@@Z	004e4dd0	1	?OnReceive@Replicator@Network@RBX@@UAE?AW4PluginReceiveResult@@PAVRakPeerInterface@@PAUPacket@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?addNode@SpatialHash@A65A5N@@QAEXHPAUPrimitive@2@ABUVector3int32@2@@Z	?addNode@SpatialHash@RBX@@QAEXHPAVPrimitive@2@ABVVector3int32@2@@Z	004df340	0	no reloc alias sites
+unproven	?alignedFree@@YAXPAX@Z	?alignedFree@System@G3D@@SAXPAX@Z	004a0960	5	??0S@@QAE@HHUArgument@@@Z unpaired proven=0 wrong=0 unproven=5
+unproven	?allocVertex@Mesh@Render@RBX@@SAIABVVector3@G3D@@0ABVVector2@5@_N@Z	?allocVertex@Mesh@RenderBase@RBX@@SAIABVVector3@G3D@@0ABVVector2@5@_N@Z	006364f0	54	??$recoveredMeshFace@$00@@YAXABVVector3@G3D@@MVRenderSurfaceTypes@View@RBX@@MAAV?$ReferenceCountedPointer@VLevel@Mesh@Render@RBX@@@1@PAI@Z unpaired proven=0 wrong=0 unproven=54
+unproven	?allocVertex@Mesh@Render@RBX@@SAIII@Z	?allocVertex@Mesh@RenderBase@RBX@@SAIII@Z	006366a0	81	?populate@BrickMeshPlainRecovery@@QAEXABVVector3@G3D@@VRenderSurfaceTypes@View@RBX@@VBrickColor@6@@Z unpaired proven=0 wrong=0 unproven=81
+unproven	?ascend@TreeStage@RBX@@QAEPAVPrimitive@2@_NPAV32@PAX2@Z	?ascend@TreeStage@RBX@@QAEPAVPrimitive@2@HPAV32@AAPAVJoint@2@AAH@Z	005f9960	0	no reloc alias sites
+unproven	?askAddChild@Instance@RBX@@MBE_NPBV12@@Z	?askAddChild@Instance@RBX@@UBE_NPBV12@@Z	00522d80	0	no reloc alias sites
+unproven	?askSetParent@Explosion@RBX@@EBE_NPBVInstance@2@@Z	?askAddChild@Accoutrement@RBX@@MBE_NPBVInstance@2@@Z	0048a440	0	no reloc alias sites
+unproven	?askSetParent@Instance@RBX@@MBE_NPBV12@@Z	?askSetParent@Instance@RBX@@UBE_NPBV12@@Z	00522d80	0	no reloc alias sites
+unproven	?askSetParent@ModelInstance@RBX@@MBE_NPBVInstance@2@@Z	?askSetParent@CharacterAppearance@RBX@@MBE_NPBVInstance@2@@Z	005bc610	0	no reloc alias sites
+unproven	?askSetParent@ObjectValue@RBX@@MBE_NPBVInstance@2@@Z	?askAddChild@Accoutrement@RBX@@MBE_NPBVInstance@2@@Z	0048a440	0	no reloc alias sites
+unproven	?askSetParent@PartInstance@RBX@@UBE_NPBVInstance@2@@Z	?askSetParent@CharacterAppearance@RBX@@MBE_NPBVInstance@2@@Z	005bc610	0	no reloc alias sites
+unproven	?askSetParent@SoundChannel@Soundscape@RBX@@MBE_NPBVInstance@3@@Z	?askAddChild@Accoutrement@RBX@@MBE_NPBVInstance@2@@Z	0048a440	0	no reloc alias sites
+unproven	?assign@Holder@@QAEAAU1@ABU1@@Z	??4shared_count@detail@boost@@QAEAAV012@ABV012@@Z	00403780	1	?f@S@@QAEXRAUDocument@@UHolder@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?begin@InstanceVector@RBX@@QAE?AUInstanceIterator@2@XZ	?begin@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE?AV?$_Vector_iterator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@XZ	00617b60	1	?OnReceive@Replicator@Network@RBX@@UAE?AW4PluginReceiveResult@@PAVRakPeerInterface@@PAUPacket@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?begin@S@@QAEXXZ	??1?$GuidItem@VInstance@RBX@@@RBX@@QAE@XZ	004d01b0	1	?f@S@@QAEXABUKey@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?beginFrame@RbxRenderDeviceOps@@QAEXXZ	?beginFrame@RenderDevice@G3D@@QAEXXZ	004b74f0	1	?tryPaint@CRobloxWnd@@QAE_NXZ unpaired proven=0 wrong=0 unproven=1
+unproven	?buildBevel@BrickMesh@ViewNew@RBX@@QAEXABVVector3@G3D@@VRenderSurfaceTypes@23@VBrickColor@3@@Z	?populate@BrickMeshPlainRecovery@@QAEXABVVector3@G3D@@VRenderSurfaceTypes@View@RBX@@VBrickColor@6@@Z	004430d0	2	??0BrickMesh@ViewNew@RBX@@QAE@ABVVector3@G3D@@VRenderSurfaceTypes@12@VBrickColor@2@HHHM@Z unpaired proven=0 wrong=0 unproven=2
+unproven	?buildBevel@BrickMesh@ViewNew@RBX@@QAEXABVVector3@G3D@@VRenderSurfaceTypes@23@VBrickColor@3@HHHM@Z	?populate@BrickMeshRecovery@@QAEXABVVector3@G3D@@VRenderSurfaceTypes@View@RBX@@VBrickColor@6@PBIPBVVector4@3@3M@Z	004414f0	2	??0BrickMesh@ViewNew@RBX@@QAE@ABVVector3@G3D@@VRenderSurfaceTypes@12@VBrickColor@2@HHHM@Z unpaired proven=0 wrong=0 unproven=2
+unproven	?call_once@@YAXP6AXXZPAK@Z	?call_once@boost@@YAXP6AXXZAAJ@Z	004acae0	0	no reloc alias sites
+unproven	?canLoseFocus@UnifiedWidget@RBX@@EAE_NXZ	?canLoseFocus@MenuItem@RBX@@MAE_NXZ	00546fb0	0	no reloc alias sites
+unproven	?clampValue@@YAHHHH@Z	?iClamp@G3D@@YAHHHH@Z	004947b0	0	no reloc alias sites
+unproven	?collect@Fn00578ca0Collector@@QAEXPAUFn00578ca0State@@@Z	?getRenderSettings@DataModel@@QAEXAAUSettings@@@Z	004da590	1	?doStep@DataModel@RBX@@QAEXM@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?collect@Fn0057a6c0Collector@@QAEXPAX@Z	?getRenderSettings@DataModel@@QAEXAAUSettings@@@Z	004da590	1	?renderPass3dAdorn@DataModel@RBX@@QAEXPAVAdorn@2@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?collectUnusedTextures@RenderNew@RBX@@YAXXZ	?collectUnusedTextures@PlayerNativeMaterial@@YAXXZ	00664d40	2	?resolve@TextureProxy@RenderNew@RBX@@UAE?AV?$ReferenceCountedPointer@VTexture@G3D@@@G3D@@PAVRenderDevice@5@@Z unpaired proven=0 wrong=0 unproven=2
+unproven	?compareFiles@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z	?isCachedFileCurrent@RBX@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z	005dbc90	1	?migrateAtlas@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@ABVName@RBX@@_NM@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?consume@Fn0057a6c0Array@@QAEXPAVAdorn@RBX@@@Z	?render@RegionRenderer@@QAEXPAVAdorn@@@Z	007c55b0	1	?renderPass3dAdorn@DataModel@RBX@@QAEXPAVAdorn@2@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?consume@Item@@QAEXPAX@Z	?setParent@Instance@RBX@@QAEXPAV12@@Z	0058feb0	1	?func_005fdfa0@@YAXPAUSource@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?contactFeatureHitRatio@BlockBlockContact@RBX@@SAMXZ	?contactFeatureHitRatio@Contact@RBX@@SAMXZ	00514d20	1	?evaluate@DataModel@RBX@@UBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV34@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?contactPairHitRatio@BlockBlockContact@RBX@@SAMXZ	?contactPairHitRatio@Contact@RBX@@SAMXZ	00514cf0	1	?evaluate@DataModel@RBX@@UBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV34@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?convert@@YA_NABVVector3@G3D@@AAUFMOD_VECTOR@@@Z	?toFmodVector@Soundscape@RBX@@YA_NABVVector3@G3D@@AAUFMOD_VECTOR@@@Z	00472500	2	?update3D@SoundChannel@Soundscape@RBX@@AAEXPAVChannel@FMOD@@@Z unpaired proven=0 wrong=0 unproven=2
+unproven	?copyStream@RBX@@YAXAAV?$basic_istream@DU?$char_traits@D@std@@@std@@AAV?$basic_ostream@DU?$char_traits@D@std@@@3@H@Z	??$copy_impl@V?$reference_wrapper@V?$basic_istream@DU?$char_traits@D@std@@@std@@@boost@@V?$reference_wrapper@V?$basic_ostream@DU?$char_traits@D@std@@@std@@@2@@detail@iostreams@boost@@YAHV?$reference_wrapper@V?$basic_istream@DU?$char_traits@D@std@@@std@@@2@V?$reference_wrapper@V?$basic_ostream@DU?$char_traits@D@std@@@std@@@2@H@Z	00484f30	1	?sub_00562730@ContentProvider@RBX@@QAE?AV?$shared_ptr@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@ABVContentId@2@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?create@@YA?AUShared@@XZ	??$create@VGameSettings@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VGameSettings@RBX@@@boost@@XZ	00459430	0	no reloc alias sites
+unproven	?create@S@@QAE?AUPair@@PAX@Z	?findServiceByClassName@ServiceProvider@RBX@@QBE?AV?$shared_ptr@VInstance@RBX@@@boost@@ABVName@2@@Z	00486460	0	no reloc alias sites
+unproven	?create@S@@QAE?AUValue@@PAX@Z	?findServiceByClassName@ServiceProvider@RBX@@QBE?AV?$shared_ptr@VInstance@RBX@@@boost@@ABVName@2@@Z	00486460	1	?f@S@@QAEPAXXZ unpaired proven=0 wrong=0 unproven=1
+unproven	?create_ff@@YA?AUPair@@XZ	??$create@VControllerService@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VControllerService@RBX@@@boost@@XZ	004c3b20	0	no reloc alias sites
+unproven	?decrement@AtomicInt32@@QAEIXZ	?decrement@AtomicInt32@G3D@@QAEIXZ	0041bdd0	0	no reloc alias sites
+unproven	?deserializeId@Replicator@Network@RBX@@AAE_NAAVBitStream@RakNet@@AAUData@Guid@3@@Z	?deserializeId@IdSerializer@Network@RBX@@QAEXAAVBitStream@RakNet@@AAUData@Guid@3@@Z	004e3530	1	?OnReceive@Replicator@Network@RBX@@UAE?AW4PluginReceiveResult@@PAVRakPeerInterface@@PAUPacket@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?destroyNode@SpatialHash@A65A5N@@QAEXPAUSpatialNode@2@@Z	?destroyNode@SpatialHash@RBX@@QAEXPAUSpatialNode@2@@Z	004899c0	0	no reloc alias sites
+unproven	?disconnect@Connection_00595370@@QAEXXZ	?disconnect@connection@signals@boost@@QBEXXZ	005fc280	0	no reloc alias sites
+unproven	?end@InstanceVector@RBX@@QAE?AUInstanceIterator@2@XZ	?end@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE?AV?$_Vector_iterator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@XZ	0045d780	1	?OnReceive@Replicator@Network@RBX@@UAE?AW4PluginReceiveResult@@PAVRakPeerInterface@@PAUPacket@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?end@S@@QAEXXZ	?registerGuid@?$GuidItem@VInstance@RBX@@@RBX@@QAEXXZ	005287e0	1	?f@S@@QAEXABUKey@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?endFrame@RbxRenderDeviceOps@@QAEXXZ	?endFrame@RenderDevice@G3D@@QAEXXZ	004b7550	1	?tryPaint@CRobloxWnd@@QAE_NXZ unpaired proven=0 wrong=0 unproven=1
+unproven	?execute@ScriptContext@@QAEXHPBD0V?$function1@IPAUlua_State@@V?$allocator@Vfunction_base@boost@@@std@@@boost@@V?$function2@XPAUlua_State@@IV?$allocator@Vfunction_base@boost@@@std@@@3@@Z	?executeInNewThread@ScriptContext@RBX@@QAEXW4Identities@Security@2@PBD1V?$function1@IPAUlua_State@@V?$allocator@Vfunction_base@boost@@@std@@@boost@@V?$function2@XPAUlua_State@@IV?$allocator@Vfunction_base@boost@@@std@@@6@@Z	00558070	0	no reloc alias sites
+unproven	?factory@@YA?AUShared@@XZ	?singleton@GlobalSettings@RBX@@SA?AV?$shared_ptr@VGlobalSettings@RBX@@@boost@@XZ	004c6ce0	0	no reloc alias sites
+unproven	?fallback@S_00562670@@QAE_NPBD@Z	?isUrlBad@ContentProvider@RBX@@QAE_NPBD@Z	00528500	0	no reloc alias sites
+unproven	?find@Container@@QAE?AUIterator@@PBI@Z	?find@?$_Tree@V?$_Tset_traits@PAVPrimitive@RBX@@U?$less@PAVPrimitive@RBX@@@std@@V?$allocator@PAVPrimitive@RBX@@@4@$0A@@std@@@std@@QBE?AVconst_iterator@12@ABQAVPrimitive@RBX@@@Z	0057de60	1	?f@S@@QAE_NI@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?find@S@@QAEPAUNode@@HIABUKey@@@Z	?findTreeNode@SpatialHash@RBX@@QAEPAUSpatialTreeNode@2@HHABVVector3int32@2@@Z	004df0a0	0	no reloc alias sites
+unproven	?find@S_00562670@@QAEPAUNode_00562670@@UValue@@HH@Z	?loadContent@ContentProvider@RBX@@QAEPAUCachedContent@12@VContentId@2@HPBV?$function@$$A6AXW4RequestResult@RBX@@AAV?$basic_istream@DU?$char_traits@D@std@@@std@@@ZV?$allocator@X@4@@boost@@@Z	0048e2b0	0	no reloc alias sites
+unproven	?findLocalPlayer@@YAPAUPlayer@@PAUDataModel@@@Z	?findLocalPlayer@Players@Network@RBX@@SAPAVPlayer@23@PBVInstance@3@@Z	004c1190	1	?getRenderSettings@DataModel@@QAEXAAUSettings@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?findNode@SpatialHash@A65A5N@@QAEPAUSpatialNode@2@PAUPrimitive@2@ABUVector3int32@2@@Z	?findNode@SpatialHash@RBX@@QAEPAUSpatialNode@2@PAVPrimitive@2@ABVVector3int32@2@@Z	004e0320	0	no reloc alias sites
+unproven	?findPlayers@DataModel@@QAEPAUPlayers@@XZ	??$find@VPlayers@Network@RBX@@@ServiceProvider@RBX@@QBEPAVPlayers@Network@1@XZ	0046b560	1	?getRenderSettings@DataModel@@QAEXAAUSettings@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?findServiceByClassName@ServiceProvider@RBX@@ABE?AV?$shared_ptr@VInstance@RBX@@@boost@@ABVName@2@@Z	?findServiceByClassName@ServiceProvider@RBX@@QBE?AV?$shared_ptr@VInstance@RBX@@@boost@@ABVName@2@@Z	00486460	0	no reloc alias sites
+unproven	?fire@?$SignalDesc@VReplicator@Network@RBX@@$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z@Reflection@RBX@@QBEXPAVDescribedBase@23@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z	?fire@?$SignalDescImpl@$01$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z@Reflection@RBX@@QAEXPAVSignalSource@23@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z	004036e0	1	?OnReceive@Replicator@Network@RBX@@UAE?AW4PluginReceiveResult@@PAVRakPeerInterface@@PAUPacket@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?fn_00412d50@@YAPADXZ	?singleton@?$GlobalSettingsItem@VCRenderSettings@@$1?sRenderSettings@@3PADA@RBX@@SAAAVCRenderSettings@@XZ	0056ef50	1	?tryPaint@CRobloxWnd@@QAE_NXZ unpaired proven=0 wrong=0 unproven=1
+unproven	?fn_00548cb0@@YAXXZ	?makeVAR@Mesh@RenderBase@RBX@@CAXXZ	0063c770	1	?tryPaint@CRobloxWnd@@QAE_NXZ unpaired proven=0 wrong=0 unproven=1
+unproven	?forward@Q2Global9336b0@@QAEXH@Z	?containsKey@?$Table@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@G3D@@QBE_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	0049e1d0	0	no reloc alias sites
+unproven	?fromAxisAngle@Matrix3@@SA?AU1@ABUVector3@@M@Z	?fromAxisAngle@Matrix3@G3D@@SA?AV12@ABVVector3@2@M@Z	004bd870	1	?rotate@@YAXAAUMatrix3@@M@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?func_004961d0@@YAPAXXZ	??$doDeclare@$1?sClient@Network@RBX@@3PADA@Name@RBX@@CAABV01@XZ	00437140	1	?f@S@@QAEPAXXZ unpaired proven=0 wrong=0 unproven=1
+unproven	?func_00577460@DxUserInput@RBX@@QAEXABVUIEvent@2@@Z	?func_00577460@DataModel@RBX@@QAEXABVUIEvent@2@@Z	0049ab50	1	?postEvent@DxUserInput@RBX@@QAEXABVUIEvent@2@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?func_005a3380@@YAPAXPAUSource@@@Z	?findWorkspace@Workspace@RBX@@SAPAV12@PBVInstance@2@@Z	004cb2b0	1	?func_005fdfa0@@YAXPAUSource@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?g@P_func_005e7760@@QAEXXZ	?setVelocity@Body@RBX@@QAEXABVVelocity@2@@Z	00560fa0	1	?f@S_func_005e7760@@QAEXXZ unpaired proven=0 wrong=0 unproven=1
+unproven	?getC0@JointInstance@RBX@@QBEABVCoordinateFrame@G3D@@XZ	?getC0@AutoJoint@RBX@@QBEABVCoordinateFrame@G3D@@XZ	0046a150	0	no reloc alias sites
+unproven	?getC1@JointInstance@RBX@@QBEABVCoordinateFrame@G3D@@XZ	?getC1@AutoJoint@RBX@@QBEABVCoordinateFrame@G3D@@XZ	0046a160	0	no reloc alias sites
+unproven	?getClassName@?$NonFactoryProduct@VServiceProvider@RBX@@$1?sGlobalSettings@2@3PADA@RBX@@UBEABVName@2@XZ	?getClassName@?$NonFactoryProduct@VServiceProvider@RBX@@$1?sGlobalSettings@2@3QBDB@RBX@@UBEABVName@2@XZ	004c6000	0	no reloc alias sites
+unproven	?getContentProvider@DataModel@RBX@@QAEPAVContentProvider@2@XZ	??$create@VContentProvider@RBX@@@ServiceProvider@RBX@@QBEPAVContentProvider@1@XZ	004da4a0	2	?draw@CRobloxWnd@@QAEXH@Z unpaired proven=0 wrong=0 unproven=2
+unproven	?getDefaults@@YAPAUSettings@@XZ	_fn_00577690	005917b0	1	?getRenderSettings@DataModel@@QAEXAAUSettings@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?getEncoder@@YAPAUEncoder@@XZ	?Instance@StringCompressor@@SAPAV1@XZ	006df7a0	0	no reloc alias sites
+unproven	?getLocalScope@@YAABUName@@XZ	?getLocalScope@Guid@RBX@@SAABVName@2@XZ	006045b0	0	no reloc alias sites
+unproven	?getMesh@PartChunk@ViewNew@RBX@@UAE?AV?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@XZ	?get@Chunk@@QAE?AUStrongPointer@@XZ	007c5150	0	no reloc alias sites
+unproven	?getMeshDetail@ViewG3D@ViewNew@RBX@@UBEMXZ	?getMeshDetail@ViewRbxGfx@ViewNew@RBX@@UBEMXZ	0048ed00	0	no reloc alias sites
+unproven	?getMode@@YAHPAUDataModel@@@Z	_fn_00574fe0	005ab4b0	1	?getRenderSettings@DataModel@@QAEXAAUSettings@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?getName@ScriptMouseCommand@RBX@@UBEABVName@2@XZ	?getClassName@?$NonFactoryProduct@VInstance@RBX@@$1?sMouse@2@3QBDB@RBX@@UBEABVName@2@XZ	005d5750	0	no reloc alias sites
+unproven	?getPrimitivesInGrid@SpatialHash@RBX@@QAEXABVVector3int32@2@AAV?$Array@PAVPrimitive@RBX@@@G3D@@@Z	?getPrimitivesAtAllLevels@SpatialHash@RBX@@QAEXABVVector3int32@2@AAV?$Array@PAVPrimitive@RBX@@@G3D@@@Z	00489d50	1	?getFastHit@ContactManager@RBX@@ABEPAVPrimitive@2@ABVRay@G3D@@PBV?$Array@PBVPrimitive@RBX@@@5@PBVHitTestFilter@2@AAVVector3@5@AA_N4@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?getReader@@YAPAUReader@@XZ	?Instance@StringCompressor@@SAPAV1@XZ	006df7a0	1	?readString@@YAAAUStream@@AAU1@AAUString@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?getRenderStats@ViewG3D@ViewNew@RBX@@UAEAAVRenderStats@@XZ	?getRenderStats@ViewRbxGfx@ViewNew@RBX@@UAEAAVRenderStats@@XZ	0048eeb0	0	no reloc alias sites
+unproven	?getShadingQuality@ViewG3D@ViewNew@RBX@@UBEMXZ	?getKernel@IStage@RBX@@UAEPAVKernel@2@XZ	00449f70	0	no reloc alias sites
+unproven	?getSimJob@MechanismTracker@RBX@@QAEPAVSimJob@2@XZ	?GetWriteOffset@BitStream@RakNet@@QBEHXZ	00455870	1	??$reportMechanisms@VJobSender@RoundRobinPhysicsSender@Network@RBX@@@SimJobStage@RBX@@QAEXAAVJobSender@RoundRobinPhysicsSender@Network@1@AAVMechanismTracker@1@PBVSimJob@1@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?getTopPrimitive@TreeStage@RBX@@SAPAVPrimitive@2@PAVJoint@2@@Z	?sub_005e7490@RBX@@YAPAVPrimitive@1@PAVEdge@1@@Z	005a01f0	3	?ascend@TreeStage@RBX@@QAEPAVPrimitive@2@HPAV32@AAPAVJoint@2@AAH@Z unpaired proven=0 wrong=0 unproven=3
+unproven	?getVelocity@PartInstance@RBX@@QBEABVVelocity@2@XZ	?getLinearVelocity@PartInstance@RBX@@QBEABVVector3@G3D@@XZ	004884b0	1	?update3D@SoundChannel@Soundscape@RBX@@AAEXPAVChannel@FMOD@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?getWorkspace@ViewG3D@ViewNew@RBX@@UAEPAVInstance@3@XZ	?getWorkspace@ViewRbxGfx@ViewNew@RBX@@UAEPAVInstance@3@XZ	0048ecf0	0	no reloc alias sites
+unproven	?glLoadMatrix@G3D@@YAXABUCoordinateFrame@1@@Z	?glLoadMatrix@G3D@@YAXABVCoordinateFrame@1@@Z	004c4650	0	no reloc alias sites
+unproven	?heartbeat@Fn00578ca0Run@@QAEXM@Z	?raiseHeartbeat@RunService@RBX@@QAEXM@Z	004d25e0	1	?doStep@DataModel@RBX@@QAEXM@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?idleCPU@StatsRunView@RBX@@QBENXZ	?getIdleCpuPercent@RunService@RBX@@QBENXZ	0049af80	0	no reloc alias sites
+unproven	?initialize_first@@YAXXZ	?func_0049f200@@YAXXZ	006665a0	0	no reloc alias sites
+unproven	?initialize_index@@YAXXZ	??$callDoGetClassIndex@VScriptContext@RBX@@@ServiceProvider@RBX@@SAXXZ	004d8cf0	0	no reloc alias sites
+unproven	?initialize_second@@YAXXZ	?func_004968f0@@YAXXZ	00437360	0	no reloc alias sites
+unproven	?insertEdgeIntoPrimitives@RBX@@YAXPAVEdge@1@@Z	?insertEdge@Primitive@RBX@@SAXPAVEdge@2@@Z	00490580	1	?onEdgeAdded@TreeStage@RBX@@UAEXPAVEdge@2@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?invoke@S@@QAEXABUString@@UFunction@@@Z	?sub_00562530@ContentProvider@RBX@@QAEXABVContentId@2@V?$function@$$A6AXW4RequestResult@RBX@@AAV?$basic_istream@DU?$char_traits@D@std@@@std@@@ZV?$allocator@X@4@@boost@@@Z	004f2440	1	?f@S@@QAEXABUString@@UFunction@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?loadTexture@RenderNew@RBX@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAVImage@Ogre@@@Z	?loadTexture@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAVImage@Ogre@@@Z	00641240	1	?resolve@TextureProxy@RenderNew@RBX@@UAE?AV?$ReferenceCountedPointer@VTexture@G3D@@@G3D@@PAVRenderDevice@5@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?lookupName@RBX@@YAABVName@1@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?lookup@Name@RBX@@SAABV12@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	0052d620	1	?OnReceive@Replicator@Network@RBX@@UAE?AW4PluginReceiveResult@@PAVRakPeerInterface@@PAUPacket@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?makeAssetPath@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBD@Z	?resolveMapPath@LDraw2Lua@RBX@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBD@Z	00575bf0	3	??0MaterialFactory@ViewNew@RBX@@QAE@PAVTextureManager@G3D@@@Z unpaired proven=0 wrong=0 unproven=3
+unproven	?makeCurrent@RbxGWindowOps@@QAEXXZ	?makeCurrent@GWindow@G3D@@QBEXXZ	00407bd0	1	?tryPaint@CRobloxWnd@@QAE_NXZ unpaired proven=0 wrong=0 unproven=1
+unproven	?make_value_0049f030@@YGPAXXZ	?newIndex@ServiceProvider@RBX@@SAIXZ	00463d90	1	?func_0049f030@@YAPAXXZ unpaired proven=0 wrong=0 unproven=1
+unproven	?make_value_006434f0@@YGPAXXZ	?newIndex@ServiceProvider@RBX@@SAIXZ	00463d90	0	no reloc alias sites
+unproven	?newIndex@ServiceProvider@RBX@@CAIXZ	?newIndex@ServiceProvider@RBX@@SAIXZ	00463d90	0	no reloc alias sites
+unproven	?next@Source@@QAEPAUItem@@XZ	?f@S@@QAEPAXXZ	0064f4c0	2	?func_005fdfa0@@YAXPAUSource@@@Z unpaired proven=0 wrong=0 unproven=2
+unproven	?numJoints@StatsWorldView@RBX@@QBEHXZ	?f@S_func_00574fc0@@QAEHXZ	006f8ca0	0	no reloc alias sites
+unproven	?onAddListener@Instance@RBX@@MBEXPAV?$Listener@VInstance@RBX@@UChildAdded@2@@2@@Z	?onAddListener@Instance@RBX@@UBEXPAV?$Listener@VInstance@RBX@@UChildAdded@2@@2@@Z	004d6670	0	no reloc alias sites
+unproven	?onAddListener@Instance@RBX@@MBEXPAV?$Listener@VInstance@RBX@@UDescendentAdded@2@@2@@Z	?onAddListener@Instance@RBX@@UBEXPAV?$Listener@VInstance@RBX@@UDescendantAdded@2@@2@@Z	004d6ca0	0	no reloc alias sites
+unproven	?onChildChanged@Instance@RBX@@MAEXPAV12@ABVPropertyChanged@2@@Z	?onChildChanged@Instance@RBX@@UAEXPAV12@ABVPropertyChanged@2@@Z	004d5b90	0	no reloc alias sites
+unproven	?onDescendentAdded@Instance@RBX@@MAEXPAV12@@Z	?onDescendentAdded@Instance@RBX@@UAEXPAV12@@Z	004d8740	0	no reloc alias sites
+unproven	?onEvent@PlayerController@RBX@@EAEXPBVRunService@2@VHeartbeat@2@@Z	?onEvent@PlayerController@RBX@@UAEXPBURunService@2@UHeartbeat@2@@Z	007c4d70	0	no reloc alias sites
+unproven	?onEvent@ScoreHud@RBX@@MAEXPBVInstance@2@UChildRemoved@2@@Z	?onEvent@ScoreHud@RBX@@MAEXPBVInstance@2@UChildAdded@2@@Z	0040af50	0	no reloc alias sites
+unproven	?onHeartbeat@Fn00578e50Backpack@@QAEXXZ	?onHeartbeat@LocalBackpack@RBX@@QAEXXZ	004be9d0	1	?step@DataModel@RBX@@QAEXM@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?onJointPrimitiveNulling@JointStage@RBX@@QAEXPAVJoint@2@PAVPrimitive@2@@Z	?onJointPrimitiveNulling@CleanStage@RBX@@QAEXPAVJoint@2@PAVPrimitive@2@@Z	004e0090	0	no reloc alias sites
+unproven	?onJointPrimitiveSet@JointStage@RBX@@QAEXPAVJoint@2@PAVPrimitive@2@@Z	?onJointPrimitiveSet@CleanStage@RBX@@QAEXPAVJoint@2@PAVPrimitive@2@@Z	004e00d0	0	no reloc alias sites
+unproven	?onMenuStateChanged@UnifiedWidget@RBX@@MAEXXZ	??1?$external_device_closer@UString_sink@@@detail@iostreams@boost@@QAE@XZ	0075d410	0	no reloc alias sites
+unproven	?onPrimitiveRemovingAnchor@ClumpStage@RBX@@QAEXPAVPrimitive@2@@Z	?onPrimitiveRemovedAnchor@ClumpStage@RBX@@QAEXPAVPrimitive@2@@Z	004caa30	1	?onPrimitiveRemovingAnchor@World@RBX@@QAEXPAVPrimitive@2@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?onSentMarker@Replicator@Network@RBX@@MAEXJ@Z	?Dump@CObject@@UBEXAAVCDumpContext@@@Z	004a8cc0	0	no reloc alias sites
+unproven	?onServiceProvider@IdManager@RBX@@MAEXPBVServiceProvider@2@0@Z	?onServiceProvider@Instance@RBX@@UAEXPBVServiceProvider@2@0@Z	0070eb30	0	no reloc alias sites
+unproven	?process@S@@QAEXPAUItem@@PAX@Z	?onPrimitiveExtentsChanged@SpatialHash@RBX@@QAEXPAVPrimitive@2@ABVExtents@2@@Z	004851d0	0	no reloc alias sites
+unproven	?processEvent@DataModel@RBX@@QAEXABVUIEvent@2@@Z	?processEvent@S@@QAEXPBUEvent@@@Z	004fef10	1	?func_00577460@DataModel@RBX@@QAEXABVUIEvent@2@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?processLocal@S@@QAEPAUResult@@PAU2@PBUInput@@@Z	?processAccelerators@DataModel@RBX@@QAE?AVGuiResponse@2@ABVGuiEvent@2@@Z	007b02d0	1	?processEvent@S@@QAEXPBUEvent@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?push_back@ItemList@Network@RBX@@QAEXABUItemPtr@23@@Z	?push_back@?$list@V?$shared_ptr@VBinder@CLuaHtmlView@@@boost@@V?$allocator@V?$shared_ptr@VBinder@CLuaHtmlView@@@boost@@@std@@@std@@QAEXABV?$shared_ptr@VBinder@CLuaHtmlView@@@boost@@@Z	004a4170	1	?OnReceive@Replicator@Network@RBX@@UAE?AW4PluginReceiveResult@@PAVRakPeerInterface@@PAUPacket@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?putInKernel@Clump@RBX@@QAEXPAVKernel@2@@Z	?putInKernel@Clump@RBX@@UAEXPAVKernel@2@@Z	005fbb10	0	no reloc alias sites
+unproven	?q2_findLocalPlayer@@YAPAXPAUDataModel@@@Z	?findLocalPlayer@Players@Network@RBX@@SAPAVPlayer@23@PBVInstance@3@@Z	004c1190	0	no reloc alias sites
+unproven	?q2_isNetworkClient@@YA_NPAUDataModel@@H@Z	?clientIsPresent@Client@Network@RBX@@SA_NPBVInstance@3@_N@Z	00437ad0	0	no reloc alias sites
+unproven	?q2_isNetworkServer@@YA_NPAUDataModel@@H@Z	?serverIsPresent@Server@Network@RBX@@SA_NPBVInstance@3@_N@Z	00410710	0	no reloc alias sites
+unproven	?raisePropertyChanged@PartInstance@@QAEXABUPropertyDescriptor@@@Z	?raisePropertyChanged@Instance@RBX@@QAEXABVPropertyDescriptor@Reflection@2@@Z	004b8000	0	no reloc alias sites
+unproven	?raycast@RayQuery@RBX@@QAE?AVVector3@G3D@@PAVInstance@2@VRay@4@@Z	?getHitLocationFilterStairs@GeometryService@RBX@@QAE?AVVector3@G3D@@PAVInstance@2@VRay@4@@Z	005cfbf0	0	no reloc alias sites
+unproven	?read@Reader@@QAEXPADIPAUStream@@_N@Z	?DecodeString@StringCompressor@@QAE_NPADHPAVBitStream@RakNet@@H@Z	006dfc50	1	?readString@@YAAAUStream@@AAU1@AAUString@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?readBits@Stream@@QAE_NPAEH_N@Z	?ReadBits@BitStream@RakNet@@QAE_NPAEH_N@Z	006db700	0	no reloc alias sites
+unproven	?readBits@Stream@@QAE_NPAXH_N@Z	?ReadBits@BitStream@RakNet@@QAE_NPAEH_N@Z	006db700	1	?readString@@YAAAUStream@@AAU1@AAUString@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?readInstances@Replicator@Network@RBX@@AAEXAAVBitStream@RakNet@@PAVInstance@3@@Z	?readProperties@Replicator@Network@RBX@@AAEXAAVBitStream@RakNet@@PAVInstance@3@@Z	00435620	1	?OnReceive@Replicator@Network@RBX@@UAE?AW4PluginReceiveResult@@PAVRakPeerInterface@@PAUPacket@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?readProperties@Surfaces@RBX@@QAEXPBVXmlElement@@AAVIReferenceBinder@2@@Z	?readValue@Surface@RBX@@QAEXPBVXmlElement@@AAVIReferenceBinder@2@@Z	005dc020	0	no reloc alias sites
+unproven	?readProperty@Instance@RBX@@MAEXPBVXmlElement@@AAVIReferenceBinder@2@@Z	?readProperty@Instance@RBX@@UAEXPBVXmlElement@@AAVIReferenceBinder@2@@Z	004d6790	0	no reloc alias sites
+unproven	?readResults@@YAXAAV?$auto_ptr@UValues@@@std@@PAUlua_State@@I@Z	?sub_005ad6d0@RBX@@YAXAAV?$auto_ptr@V?$vector@VValue@Reflection@RBX@@V?$allocator@VValue@Reflection@RBX@@@std@@@std@@@std@@PAUlua_State@@I@Z	0040be70	0	no reloc alias sites
+unproven	?receiveData@Replicator@Network@RBX@@AAEXPAUPacket@@@Z	?OnReceive_ID_TIMESTAMP@Replicator@Network@RBX@@AAEXPAUPacket@@@Z	0049c5e0	1	?OnReceive@Replicator@Network@RBX@@UAE?AW4PluginReceiveResult@@PAVRakPeerInterface@@PAUPacket@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?releaseScript@IScriptOwner@RBX@@MAEXPAVScript@2@@Z	?Dump@CObject@@UBEXAAVCDumpContext@@@Z	004a8cc0	0	no reloc alias sites
+unproven	?removeEdgeFromPrimitives@RBX@@YAXPAVEdge@1@@Z	?removeEdge@Primitive@RBX@@SAXPAVEdge@2@@Z	00490520	1	?onEdgeRemoving@TreeStage@RBX@@UAEXPAVEdge@2@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?render@CRobloxWnd@@QAEXH@Z	?render@CRobloxWnd@@QAEX_N@Z	0049b3c0	1	?draw@CRobloxWnd@@QAEXH@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?replicates@Replicator@Network@RBX@@MBE_NPBVInstance@3@@Z	?askAddChild@Accoutrement@RBX@@MBE_NPBVInstance@2@@Z	0048a440	0	no reloc alias sites
+unproven	?reportViewException@@YAXABVexception@std@@@Z	?update@@YAXPAUSource@@@Z	007c5060	0	no reloc alias sites
+unproven	?resize@Vector@@QAEXIUEmptyPair@@@Z	?resize@?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@QAEXIV?$shared_ptr@VInstance@RBX@@@boost@@@Z	00436bc0	0	no reloc alias sites
+unproven	?resize@Vector@@QAEXIUValue@@@Z	?resize@?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@QAEXIV?$shared_ptr@VInstance@RBX@@@boost@@@Z	00436bc0	1	?f@S@@QAEPAXXZ unpaired proven=0 wrong=0 unproven=1
+unproven	?resolveMapPath@LDraw2Lua@RBX@@YA?AUString@@PBD@Z	?resolveMapPath@LDraw2Lua@RBX@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBD@Z	00575bf0	0	no reloc alias sites
+unproven	?rotateAboutYGlobal@Math@RBX@@SAXAAVCoordinateFrame@G3D@@M@Z	?rotate@@YAXAAUMatrix3@@M@Z	00514bf0	1	?moveBodiesTest@Kernel@RBX@@AAEXABVVector3@G3D@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?rotateRegion@@YAXAAVGImage@G3D@@HHHHH@Z	?smoothRegion@G3D@@YAXAAVGImage@1@HHHHH@Z	00516ee0	49	?migrateAtlas@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@ABVName@RBX@@_NM@Z unpaired proven=0 wrong=0 unproven=49
+unproven	?rotatedPaste@@YA_NAAVGImage@G3D@@ABV12@HHHHHHH@Z	?sub_0050e280@@YA_NAAVGImage@G3D@@ABV12@HHHHHHH@Z	005dbd20	34	?migrateAtlas@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@ABVName@RBX@@_NM@Z unpaired proven=0 wrong=0 unproven=34
+unproven	?run@World5E9520@@QAEXXZ	?update@World@RBX@@QAEXXZ	004c4b60	0	no reloc alias sites
+unproven	?runScript@IScriptOwner@RBX@@MAEXPAVScript@2@PAVScriptContext@2@@Z	?GetItemMetrics@CXTPReportRecord@@UAEXPAUXTP_REPORTRECORDITEM_DRAWARGS@@PAUXTP_REPORTRECORDITEM_METRICS@@@Z	0070eb30	0	no reloc alias sites
+unproven	?segmentFrom@RBX@@YA?AVLineSegment@G3D@@ABVVector3@3@0@Z	?fromOriginAndDirection@Ray@G3D@@SA?AV12@ABVVector3@2@0@Z	004249e0	0	no reloc alias sites
+unproven	?set@Object@@QAEXPAX@Z	?setParent@Instance@RBX@@QAEXPAV12@@Z	0058feb0	0	no reloc alias sites
+unproven	?setGuid@Instance@RBX@@QAEXABUData@Guid@2@@Z	?f@S@@QAEXABUKey@@@Z	006662b0	1	?OnReceive@Replicator@Network@RBX@@UAE?AW4PluginReceiveResult@@PAVRakPeerInterface@@PAUPacket@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?setPixel@G3D@@YAXAAVGImage@1@HHVColor4uint8@1@@Z	_fn_0050d3a0	00591930	0	no reloc alias sites
+unproven	?setSimJob@MechanismTracker@RBX@@QAEXPAVSimJob@2@@Z	?setSimJob@Mechanism@RBX@@QAEXPAVSimJob@2@@Z	005f8b20	2	??$reportMechanisms@VJobSender@RoundRobinPhysicsSender@Network@RBX@@@SimJobStage@RBX@@QAEXAAVJobSender@RoundRobinPhysicsSender@Network@1@AAVMechanismTracker@1@PBVSimJob@1@@Z unpaired proven=0 wrong=0 unproven=2
+unproven	?setStringValue@?$TypedPropertyDescriptor@VTextureId@RBX@@@Reflection@RBX@@UBE_NPAVDescribedBase@23@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	?setStringValue@?$TypedPropertyDescriptor@VContentId@RBX@@@Reflection@RBX@@UBE_NPAVDescribedBase@23@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	004eb720	0	no reloc alias sites
+unproven	?singleton@StandardOut@RBX@@SA?AUStandardOutPtr@2@XZ	?singleton@StandardOut@RBX@@SA?AV?$shared_ptr@VStandardOut@RBX@@@boost@@XZ	005b49f0	0	no reloc alias sites
+unproven	?size@Values@@QAEHXZ	?GetLabel@MTVertex@Wml@@QBEHXZ	004f1390	0	no reloc alias sites
+unproven	?slot_index_fn@@YAPAXXZ	??$doGetClassIndex@VControllerService@RBX@@@ServiceProvider@RBX@@SAIXZ	004c56b0	0	no reloc alias sites
+unproven	?soundChannelCallback@Soundscape@RBX@@YG?AW4FMOD_RESULT@@PAUFMOD_CHANNEL@@W4FMOD_CHANNEL_CALLBACKTYPE@@HII@Z	?sub_005bc6c0@Soundscape@RBX@@YG?AW4FMOD_RESULT@@PAUFMOD_CHANNEL@@W4FMOD_CHANNEL_CALLBACKTYPE@@HII@Z	005ae220	0	no reloc alias sites
+unproven	?standardOut@RBX@@YA?AUStandardOutPtr@1@XZ	?singleton@StandardOut@RBX@@SA?AV?$shared_ptr@VStandardOut@RBX@@@boost@@XZ	005b49f0	2	?OnReceive@Replicator@Network@RBX@@UAE?AW4PluginReceiveResult@@PAVRakPeerInterface@@PAUPacket@@@Z unpaired proven=0 wrong=0 unproven=2
+unproven	?step@SpatialHash@RBX@@QAEXABU?$Array@PAUPrimitive@RBX@@@G3D@@@Z	?onPrimitivesExtentsChanged@SpatialHash@RBX@@QAEXABV?$Array@PAVPrimitive@RBX@@@G3D@@@Z	00489c40	1	?stepWorld@ContactManager@RBX@@QAEXABU?$Array@PAUPrimitive@RBX@@@G3D@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?stepWith@Fn00578ca0WsStep@@QAENMPAUFn00578ca0State@@@Z	?step@Workspace@RBX@@QAEMMH@Z	004acf10	1	?doStep@DataModel@RBX@@QAEXM@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?stepped@Fn00578ca0Run@@QAEXM@Z	?raiseStepped@RunService@RBX@@QAEXM@Z	004d3590	1	?doStep@DataModel@RBX@@QAEXM@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?sub_00469320@@YAXABVVector2@G3D@@AAV12@1@Z	?Add@@YAXPAUDxUserInput@@0@Z	00590b00	1	?applyMouseDelta@DxUserInput@RBX@@QAEXABVVector2@G3D@@AAV34@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?sub_00469340@@YA?AVVector2@G3D@@ABUDxDeviceObjectData@@@Z	?f@@YAXPAVVector2@G3D@@PBH@Z	00590ab0	1	?processMouse@DxUserInput@RBX@@QAEXXZ unpaired proven=0 wrong=0 unproven=1
+unproven	?sub_004697e0@@YAHW4SDLKey@@@Z	?sub_004697e0@@YAHH@Z	00590fa0	1	?keyDown@DxUserInput@RBX@@UBE_NW4SDLKey@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?sub_0049ba80@?$GuidItem@VInstance@RBX@@@RBX@@SA_NABUData@Guid@2@AAPAVInstance@2@@Z	?lookup@@YA_NABUGuid@@PAI@Z	007c4860	3	?deserializeInstanceRef@IdSerializer@Network@RBX@@QAE_NAAVBitStream@RakNet@@AAPAVInstance@3@AAUData@Guid@3@@Z unpaired proven=0 wrong=0 unproven=3
+unproven	?throwIfFailure@Http@RBX@@AAEX_NPBD@Z	?checkHttpResult@Http@RBX@@AAEX_NPBD@Z	005a29a0	0	no reloc alias sites
+unproven	?unknown575820@RbxDataModelOps@@QAE_NXZ	@fn_00575820@8	004d96f0	1	?tryPaint@CRobloxWnd@@QAE_NXZ unpaired proven=0 wrong=0 unproven=1
+unproven	?update@Ball@@QAEXABUKey_0059d370@@@Z	?setGuid@Primitive@RBX@@QAEXABVGuid@2@@Z	0044d410	0	no reloc alias sites
+unproven	?update@S@@QAEXHHH@Z	?UpdateAllViews@CDocument@@QAEXPAVCView@@JPAVCObject@@@Z	007c5668	1	?f@S@@QAEXRAUDocument@@UHolder@@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?updateMesh@Part@ViewNew@RBX@@EAEXXZ	?updateMesh@Part@ViewNew@RBX@@QAEXXZ	00666d50	0	no reloc alias sites
+unproven	?updatePV@Body@RBX@@QBEXXZ	?updatePV@Body@RBX@@ABEXXZ	004c70e0	0	no reloc alias sites
+unproven	?updateRigidChild@Clump@RBX@@SAXPAVPrimitive@2@PAVJoint@2@0@Z	?update@@YAXPAUBody@@PAUJoint@@0@Z	005a01c0	1	?processEdge@TreeStage@RBX@@QAEXPAVEdge@2@PAVPrimitive@2@@Z unpaired proven=0 wrong=0 unproven=1
+unproven	?updateSettings@ViewG3D@ViewNew@RBX@@UAEXMM_NM@Z	?updateSettings@ViewRbxGfx@ViewNew@RBX@@UAEXMM_NM@Z	0048ed10	0	no reloc alias sites
+unproven	?valid@Value@@QBE_NXZ	?isHttp@ContentId@RBX@@QBE_NXZ	0045fd30	0	no reloc alias sites
+unproven	?write@Client@Network@RBX@@UAEPAVXmlElement@@XZ	?GetCommandBar@CXTPControl@@UBEPAVCXTPCommandBar@@XZ	00500e90	0	no reloc alias sites
+unproven	?write@Encoder@@QAEXPBDIPAUStream@@H@Z	?EncodeString@StringCompressor@@QAEXPBDHPAVBitStream@RakNet@@H@Z	006dfaf0	0	no reloc alias sites
+unproven	?write@MarkerItem@Network@RBX@@UAEXAAVBitStream@RakNet@@@Z	?write@MarkerItem@Replicator@Network@RBX@@UAEXAAVBitStream@RakNet@@@Z	00434ae0	0	no reloc alias sites
+unproven	?write@Replicator@Network@RBX@@UAEPAVXmlElement@@XZ	?GetCommandBar@CXTPControl@@UBEPAVCXTPCommandBar@@XZ	00500e90	0	no reloc alias sites
+unproven	?write@ScriptContext@RBX@@UAEPAVXmlElement@@XZ	?GetCommandBar@CXTPControl@@UBEPAVCXTPCommandBar@@XZ	00500e90	0	no reloc alias sites
+unproven	?write@Server@Network@RBX@@UAEPAVXmlElement@@XZ	?GetCommandBar@CXTPControl@@UBEPAVCXTPCommandBar@@XZ	00500e90	0	no reloc alias sites
+unproven	?writeBits@Stream@@QAEXPBIH_N@Z	?WriteBits@BitStream@RakNet@@QAEXPBEH_N@Z	006dbaf0	0	no reloc alias sites
+unproven	?writeValue@?$XItem@HVCXTPPropertyGridItem@@V?$TypedPropertyDescriptor@H@Reflection@RBX@@@@UAEXPAVInstance@RBX@@ABH@Z	?writeValue@?$XItem@MVCXTPPropertyGridItem@@V?$TypedPropertyDescriptor@M@Reflection@RBX@@@@UAEXPAVInstance@RBX@@ABM@Z	00429ef0	0	no reloc alias sites
+unproven	?writeValue@?$XItem@VColor3@G3D@@VCXTPPropertyGridItemColor@@V?$TypedPropertyDescriptor@VColor3@G3D@@@Reflection@RBX@@@@UAEXPAVInstance@RBX@@ABVColor3@G3D@@@Z	?writeValue@?$XItem@VBrickColor@RBX@@VCPropertyGridItemBrickColor@@V?$TypedPropertyDescriptor@VBrickColor@RBX@@@Reflection@2@@@UAEXPAVInstance@RBX@@ABVBrickColor@3@@Z	00429dc0	0	no reloc alias sites
+unproven	@fn_004025b0@12	??4shared_count@detail@boost@@QAEAAV012@ABV012@@Z	00403780	0	no reloc alias sites
+unproven	@fn_00405e30@12	??RDeleter@?$Creatable@VInstance@RBX@@@RBX@@QAEXPAVInstance@2@@Z	004b0d90	0	no reloc alias sites
+unproven	@fn_004097a0@12	??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z	006468f0	1	?RobloxAuthenticate@CApp@@UAGJPA_W0@Z unpaired proven=0 wrong=0 unproven=1
+unproven	@fn_004097c0@20	?negotiate@HttpNegotiation@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBD0@Z	00486270	1	?RobloxAuthenticate@CApp@@UAGJPA_W0@Z unpaired proven=0 wrong=0 unproven=1
+unproven	@fn_00409f60@8	?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@ULookup@@UVariations@@U?$less@ULookup@@@std@@V?$allocator@U?$pair@$$CBULookup@@UVariations@@@std@@@4@$0A@@std@@@std@@QAEXXZ	00447ad0	0	no reloc alias sites
+unproven	@fn_0040aaa0@8	?increment@named_slot_map_iterator@detail@signals@boost@@QAEXXZ	00402eb0	0	no reloc alias sites
+unproven	@fn_0040db00@12	?raisePropertyChanged@Instance@RBX@@QAEXABVPropertyDescriptor@Reflection@2@@Z	004b8000	0	no reloc alias sites
+unproven	@fn_004125d0@8	??$find@VPlayers@Network@RBX@@@ServiceProvider@RBX@@QBEPAVPlayers@Network@1@XZ	0046b560	0	no reloc alias sites
+unproven	@fn_00416e10@16	?print@StandardOut@RBX@@QAEXW4MessageType@2@ABVexception@std@@@Z	005b48d0	0	no reloc alias sites
+unproven	@fn_0041ad40@4	??0data_t@slot_base@detail@signals@boost@@QAE@XZ	00411b50	0	no reloc alias sites
+unproven	@fn_0041b0f0@12	??$reset@Udata_t@slot_base@detail@signals@boost@@@?$shared_ptr@Udata_t@slot_base@detail@signals@boost@@@boost@@QAEXPAUdata_t@slot_base@detail@signals@1@@Z	00412420	0	no reloc alias sites
+unproven	@fn_00422c60@4	??1?$storage2@V?$value@V?$shared_ptr@VDHTMLWindow@@@boost@@@_bi@boost@@V?$value@V?$shared_ptr@VInstance@RBX@@@boost@@@23@@_bi@boost@@QAE@XZ	004c9db0	0	no reloc alias sites
+unproven	@fn_0042a800@12	??$?0H@shared_count@detail@boost@@QAE@PAH@Z	00410b90	0	no reloc alias sites
+unproven	@fn_0042b220@12	??$?0V?$function@$$A6AXPBVPropertyDescriptor@Reflection@RBX@@@ZV?$allocator@X@std@@@boost@@@any@boost@@QAE@ABV?$function@$$A6AXPBVPropertyDescriptor@Reflection@RBX@@@ZV?$allocator@X@std@@@1@@Z	00420a10	0	no reloc alias sites
+unproven	@fn_0043b400@16	??0?$XItem@VBrickColor@RBX@@VCPropertyGridItemBrickColor@@V?$TypedPropertyDescriptor@VBrickColor@RBX@@@Reflection@2@@@QAE@PBV?$TypedPropertyDescriptor@VBrickColor@RBX@@@Reflection@RBX@@PAVCPropGrid@@@Z	0042a6b0	0	no reloc alias sites
+unproven	@fn_0043c020@16	??0?$XItem@VVector3@G3D@@VCXTPPropertyGridItem@@V?$TypedPropertyDescriptor@VVector3@G3D@@@Reflection@RBX@@@@QAE@PBV?$TypedPropertyDescriptor@VVector3@G3D@@@Reflection@RBX@@PAVCPropGrid@@@Z	0042a1f0	0	no reloc alias sites
+unproven	@fn_00442cd0@8	?GetBitmap@CXTPImageManagerIconHandle@@QBEPAUHBITMAP__@@XZ	0052e010	0	no reloc alias sites
+unproven	@fn_00445dc0@28	?erase@?$vector@IV?$allocator@I@std@@@std@@QAE?AV?$_Vector_iterator@IV?$allocator@I@std@@@2@V?$_Vector_const_iterator@IV?$allocator@I@std@@@2@0@Z	005f8a10	0	no reloc alias sites
+unproven	@fn_00449060@12	?setMinMeshDetail@CRenderSettings@@QAEXM@Z	005f2620	0	no reloc alias sites
+unproven	@fn_00449180@12	?setGraphicsMode@CRenderSettings@@QAEXW4GraphicsMode@1@@Z	005f2340	0	no reloc alias sites
+unproven	@fn_004530f0@8	??$create@VRunService@RBX@@@ServiceProvider@RBX@@QBEPAVRunService@1@XZ	00458530	1	_fn_00492e00 unpaired proven=0 wrong=0 unproven=1
+unproven	@fn_00456f10@16	??$?0VStatsService@Stats@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@2@@?$shared_ptr@VStatsService@Stats@RBX@@@boost@@QAE@PAVStatsService@Stats@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@4@@Z	004943b0	0	no reloc alias sites
+unproven	@fn_00458520@8	??0StatsService@Stats@RBX@@QAE@XZ	004d4940	0	no reloc alias sites
+unproven	@fn_0045ace0@8	??0Settings@GWindow@G3D@@QAE@XZ	004b1590	2	?initG3DRenderer@CRobloxWnd@@QAEXHH@Z unpaired proven=0 wrong=0 unproven=2
+unproven	@fn_0045ad90@8	?ReferenceCountedObject_zeroWeakPointers@ReferenceCountedObject@G3D@@QAEXXZ	0041bde0	0	no reloc alias sites
+unproven	@fn_0045c0f0@16	??$?0VScript@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@1@@?$shared_ptr@VScript@RBX@@@boost@@QAE@PAVScript@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@3@@Z	004a85d0	0	no reloc alias sites
+unproven	@fn_0045ebe0@8	??0Item@Stats@RBX@@QAE@XZ	00433100	0	no reloc alias sites
+unproven	@fn_0045f120@16	??$createBoundChildItem@VStopwatch@G3D@@@Item@Stats@RBX@@QAEPAV012@PBDABVStopwatch@G3D@@@Z	004e7260	0	no reloc alias sites
+unproven	@fn_0045f230@16	??$createBoundChildItem@H@Item@Stats@RBX@@QAEPAV012@PBDABH@Z	004e7370	0	no reloc alias sites
+unproven	@fn_00467ad0@12	?getCenteredPosition@DxUserInput@RBX@@QAE?AVVector2@G3D@@XZ	004e5850	0	no reloc alias sites
+unproven	@fn_00468a60@12	?updateMouseWanted@DxUserInput@RBX@@QAEXABVVector2@G3D@@@Z	004e6130	0	no reloc alias sites
+unproven	@fn_004728b0@16	??0Error@GImage@G3D@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z	004906e0	0	no reloc alias sites
+unproven	@fn_004782d0@8	??0CoordinateFrame@G3D@@QAE@XZ	004250a0	0	no reloc alias sites
+unproven	@fn_00478450@8	?width@RenderDevice@G3D@@QBEHXZ	004b2c00	0	no reloc alias sites
+unproven	@fn_0048a7c0@16	?resize@?$Array@VRect2D@G3D@@@G3D@@QAEXH_N@Z	004d0b20	1	@fn_0048ae50@12 unpaired proven=0 wrong=0 unproven=1
+unproven	@fn_0048d9e0@16	??$?0PBD@?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@QAE@PBD0@Z	00544d90	0	no reloc alias sites
+unproven	@fn_0048e110@12	??$?0V?$function@$$A6AXMM@ZV?$allocator@X@std@@@boost@@@any@boost@@QAE@ABV?$function@$$A6AXMM@ZV?$allocator@X@std@@@1@@Z	005b0ce0	0	no reloc alias sites
+unproven	@fn_004915b0@12	?getTarget@InstanceHandle@RBX@@QBE?AV?$shared_ptr@VInstance@RBX@@@boost@@XZ	00409a40	1	?run@fn_004984d0_Holder@@QAEXHHPAX0HHHH@Z unpaired proven=0 wrong=0 unproven=1
+unproven	@fn_004915b0@16	?getTarget@InstanceHandle@RBX@@QBE?AV?$shared_ptr@VInstance@RBX@@@boost@@XZ	00409a40	0	no reloc alias sites
+unproven	@fn_00492320@12	?onLocalPlayerNotIdle@Player@Network@RBX@@SAXPAVServiceProvider@3@@Z	005252d0	0	no reloc alias sites
+unproven	@fn_00494c60@8	??1Player@Network@RBX@@UAE@XZ	004efe70	0	no reloc alias sites
+unproven	@fn_00496910@12	??R?$mf2@XVChangeHistoryService@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@PBVPropertyDescriptor@Reflection@2@@_mfi@boost@@QBEXAAVChangeHistoryService@RBX@@V?$shared_ptr@VInstance@RBX@@@2@PBVPropertyDescriptor@Reflection@4@@Z	004a38c0	1	?run@fn_004984d0_Holder@@QAEXHHPAX0HHHH@Z unpaired proven=0 wrong=0 unproven=1
+unproven	@fn_00496ef0@12	?_copy@?$Array@VVector4@G3D@@@G3D@@AAEXABV12@@Z	004ca3e0	0	no reloc alias sites
+unproven	@fn_00498e80@32	??0S@@QAE@HHUPayload@@@Z	00666520	1	_fn_00499430 unpaired proven=0 wrong=0 unproven=1
+unproven	@fn_0049f710@8	??1?$slot@V?$function@$$A6AXH@ZV?$allocator@X@std@@@boost@@@boost@@QAE@XZ	004a40e0	0	no reloc alias sites
+unproven	@fn_004ad470@16	??$?0VLighting@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@1@@?$shared_ptr@VLighting@RBX@@@boost@@QAE@PAVLighting@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@3@@Z	0052eed0	0	no reloc alias sites
+unproven	@fn_004b34c0@8	??$find@VJointsService@RBX@@@ServiceProvider@RBX@@QBEPAVJointsService@1@XZ	004581c0	0	no reloc alias sites
+unproven	@fn_004b96b0@8	??1Replicator@Network@RBX@@UAE@XZ	00414de0	0	no reloc alias sites
+unproven	@fn_004c7700@20	?_Ufill@?$vector@MV?$allocator@M@std@@@std@@IAEPAMPAMIABM@Z	00430b90	0	no reloc alias sites
+unproven	@fn_004d7a10@12	??0?$holder@V?$function@$$A6AX_N@ZV?$allocator@X@std@@@boost@@@any@boost@@QAE@ABV?$function@$$A6AX_N@ZV?$allocator@X@std@@@2@@Z	0047bdd0	0	no reloc alias sites
+unproven	@fn_004d7d50@12	??$?0V?$function@$$A6AX_N@ZV?$allocator@X@std@@@boost@@@any@boost@@QAE@ABV?$function@$$A6AX_N@ZV?$allocator@X@std@@@1@@Z	0047bea0	0	no reloc alias sites
+unproven	@fn_004d83e0@12	?_Erase@?$_Tree@V?$_Tmap_traits@VDecalKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@V?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@U?$less@VDecalKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@@std@@V?$allocator@U?$pair@$$CBVDecalKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@V?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@@std@@@8@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@VDecalKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@V?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@U?$less@VDecalKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@@std@@V?$allocator@U?$pair@$$CBVDecalKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@V?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@@std@@@8@$0A@@std@@@2@@Z	004f57d0	0	no reloc alias sites
+unproven	@fn_004d8470@12	?_Erase@?$_Tree@V?$_Tmap_traits@VTextureKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@V?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@U?$less@VTextureKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@@std@@V?$allocator@U?$pair@$$CBVTextureKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@V?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@@std@@@8@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@VTextureKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@V?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@U?$less@VTextureKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@@std@@V?$allocator@U?$pair@$$CBVTextureKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@V?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@@std@@@8@$0A@@std@@@2@@Z	004f5310	0	no reloc alias sites
+unproven	@fn_004dc6a0@24	?append@?$Array@I@G3D@@QAEXABI000@Z	004385b0	0	no reloc alias sites
+unproven	@fn_004dcbb0@12	?append@?$Array@V?$ReferenceCountedPointer@VLevel@Mesh@Render@RBX@@@G3D@@@G3D@@QAEXABV?$ReferenceCountedPointer@VLevel@Mesh@Render@RBX@@@2@@Z	0043c880	0	no reloc alias sites
+unproven	@fn_004dcdd0@24	?_Insert@?$_Tree@V?$_Tmap_traits@ULookup@@UVariations@@U?$less@ULookup@@@std@@V?$allocator@U?$pair@$$CBULookup@@UVariations@@@std@@@4@$0A@@std@@@std@@IAE?AViterator@12@_NPAU_Node@?$_Tree_nod@V?$_Tmap_traits@ULookup@@UVariations@@U?$less@ULookup@@@std@@V?$allocator@U?$pair@$$CBULookup@@UVariations@@@std@@@4@$0A@@std@@@2@ABU?$pair@$$CBULookup@@UVariations@@@2@@Z	00447dd0	0	no reloc alias sites
+unproven	@fn_004dd2e0@12	??0Level@Mesh@RenderBase@RBX@@QAE@W4Primitive@RenderDevice@G3D@@@Z	0043b0c0	0	no reloc alias sites
+unproven	@fn_004dd360@12	?reserve@?$vector@GV?$allocator@G@std@@@std@@QAEXI@Z	004f2730	0	no reloc alias sites
+unproven	@fn_004dd610@16	?insert@?$_Tree@V?$_Tmap_traits@ULookup@@UVariations@@U?$less@ULookup@@@std@@V?$allocator@U?$pair@$$CBULookup@@UVariations@@@std@@@4@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@ULookup@@UVariations@@U?$less@ULookup@@@std@@V?$allocator@U?$pair@$$CBULookup@@UVariations@@@std@@@4@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBULookup@@UVariations@@@2@@Z	00447fd0	0	no reloc alias sites
+unproven	@fn_004ddbc0@24	?_Insert_n@?$vector@VVector3@Ogre@@V?$allocator@VVector3@Ogre@@@std@@@std@@IAEXV?$_Vector_const_iterator@VVector3@Ogre@@V?$allocator@VVector3@Ogre@@@std@@@2@IABVVector3@Ogre@@@Z	005795d0	0	no reloc alias sites
+unproven	@fn_004e3720@8	?populate@BrickMeshRecovery@@QAEXABVVector3@G3D@@VRenderSurfaceTypes@View@RBX@@VBrickColor@6@PBIPBVVector4@3@3M@Z	004414f0	0	no reloc alias sites
+unproven	@fn_004e53c0@36	??0BrickMesh@ViewNew@RBX@@QAE@ABVVector3@G3D@@VRenderSurfaceTypes@12@VBrickColor@2@HHHM@Z	004486b0	0	no reloc alias sites
+unproven	@fn_004e6f50@4	?clone@Node@?$Table@VVector3@G3D@@UVariations@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@@G3D@@QAEPAV123@XZ	004f3fe0	0	no reloc alias sites
+unproven	@fn_004e8720@16	?find@?$_Tree@V?$_Tmap_traits@VTextureKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@V?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@U?$less@VTextureKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@@std@@V?$allocator@U?$pair@$$CBVTextureKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@V?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@@std@@@8@$0A@@std@@@std@@QAE?AViterator@12@ABVTextureKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@@Z	004f47b0	0	no reloc alias sites
+unproven	@fn_004ea000@12	??A?$map@VTextureKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@V?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@U?$less@VTextureKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@@std@@V?$allocator@U?$pair@$$CBVTextureKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@V?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@@std@@@8@@std@@QAEAAV?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@ABVTextureKey@?$MeshFactory@VCylinderAlongXMesh@ViewNew@RBX@@$00@ViewNew@RBX@@@Z	004f5c20	0	no reloc alias sites
+unproven	@fn_004f0840@8	?zeroPointer@?$WeakReferenceCountedPointer@VAggregateChunk@RenderBase@RBX@@@G3D@@AAEXXZ	004fe9f0	0	no reloc alias sites
+unproven	@fn_004f7a30@20	??0WedgeMesh@ViewNew@RBX@@QAE@ABVVector3@G3D@@W4NormalId@2@ABVVector2@4@@Z	005954c0	0	no reloc alias sites
+unproven	@fn_00500ca0@16	?allocVertex@Mesh@RenderBase@RBX@@SAIII@Z	006366a0	0	no reloc alias sites
+unproven	@fn_00500d80@28	??0LevelBuilder@ViewNew@RBX@@IAE@AAV?$ReferenceCountedPointer@VLevel@Mesh@RenderBase@RBX@@@G3D@@VVector3@4@VRenderSurfaceTypes@12@@Z	00438360	0	no reloc alias sites
+unproven	@fn_005029c0@16	??$sendIndices@H@RenderDevice@G3D@@QAEXW4Primitive@01@ABV?$Array@H@1@@Z	00634b40	0	no reloc alias sites
+unproven	@fn_0050aa30@12	?getFilename@BinaryInput@G3D@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	004907c0	0	no reloc alias sites
+unproven	@fn_005122d0@12	??0Vector2int16@G3D@@QAE@ABVVector2@1@@Z	006b14a0	2	@fn_0048b8a0@20 unpaired proven=0 wrong=0 unproven=2
+unproven	@fn_00540f20@12	??9?$_Vector_const_iterator@PAVChunk@RenderBase@RBX@@V?$allocator@PAVChunk@RenderBase@RBX@@@std@@@std@@QBE_NABV01@@Z	00632150	0	no reloc alias sites
+unproven	@fn_005426f0@16	??0?$_Vector_iterator@GV?$allocator@G@std@@@std@@QAE@PAGPBV_Container_base_aux@1@@Z	00644160	0	no reloc alias sites
+unproven	@fn_00548570@8	??0Mesh@RenderBase@RBX@@IAE@XZ	0063b920	0	no reloc alias sites
+unproven	@fn_00550e50@28	??0_Node@?$_Tree_nod@V?$_Tmap_traits@PAVRbxSubMesh@Ogre@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@PAVRbxSubMesh@Ogre@@@4@V?$allocator@U?$pair@QAVRbxSubMesh@Ogre@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@4@$0A@@std@@@std@@QAE@PAU012@00ABU?$pair@QAVRbxSubMesh@Ogre@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@D@Z	005d3240	0	no reloc alias sites
+unproven	@fn_00551b30@20	??0TextureProxy@Render@RBX@@QAE@AAVTextureManager@G3D@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z	00609700	0	no reloc alias sites
+unproven	@fn_00551e30@20	??0TextureProxy@RenderNew@RBX@@QAE@AAVTextureManager@G3D@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z	006097c0	0	no reloc alias sites
+unproven	@fn_005555e0@12	?runViewValid@RunService@RBX@@QAEXPAVIRunView@2@@Z	00417210	0	no reloc alias sites
+unproven	@fn_0055a8f0@12	?setParent@Instance@RBX@@QAEXPAV12@@Z	0058feb0	0	no reloc alias sites
+unproven	@fn_00562730@16	?sub_00562730@ContentProvider@RBX@@QAE?AV?$shared_ptr@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@ABVContentId@2@@Z	00527fb0	0	no reloc alias sites
+unproven	@fn_00563090@8	?lock@GuidRegistryMutex@RBX@@QAEXXZ	0069cb70	0	no reloc alias sites
+unproven	@fn_005630e0@8	?unlock@GuidRegistryMutex@RBX@@QAEXXZ	005a05c0	0	no reloc alias sites
+unproven	@fn_005644a0@12	??A?$map@IPBVName@RBX@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPBVName@RBX@@@std@@@4@@std@@QAEAAPBVName@RBX@@ABI@Z	005f2c40	0	no reloc alias sites
+unproven	@fn_00568910@8	?saveState@GlobalSettings@RBX@@QAEXXZ	004c6930	0	no reloc alias sites
+unproven	@fn_0056a870@8	?clear@?$list@Uconnection_slot_pair@detail@signals@boost@@V?$allocator@Uconnection_slot_pair@detail@signals@boost@@@std@@@std@@QAEXXZ	004d56b0	0	no reloc alias sites
+unproven	@fn_0056a900@20	?connect_slot@signal_base_impl@detail@signals@boost@@QAE?AVconnection@34@ABVany@4@ABVstored_group@234@V?$shared_ptr@Udata_t@slot_base@detail@signals@boost@@@4@W4connect_position@34@@Z	0069cd30	0	no reloc alias sites
+unproven	@fn_0056a900@32	?connect_slot@signal_base_impl@detail@signals@boost@@QAE?AVconnection@34@ABVany@4@ABVstored_group@234@V?$shared_ptr@Udata_t@slot_base@detail@signals@boost@@@4@W4connect_position@34@@Z	0069cd30	0	no reloc alias sites
+unproven	@fn_0056c590@16	??0EnumDescriptor@Reflection@RBX@@IAE@PBDABVtype_info@@@Z	0049d690	0	no reloc alias sites
+unproven	@fn_0056ea60@8	??$convert@H@Value@Reflection@RBX@@QAEAAHXZ	005486b0	0	no reloc alias sites
+unproven	@fn_00570d40@8	?_Buynode@?$list@Uconnection_slot_pair@detail@signals@boost@@V?$allocator@Uconnection_slot_pair@detail@signals@boost@@@std@@@std@@IAEPAU_Node@?$_List_nod@Uconnection_slot_pair@detail@signals@boost@@V?$allocator@Uconnection_slot_pair@detail@signals@boost@@@std@@@2@XZ	004d54c0	0	no reloc alias sites
+unproven	@fn_00571380@12	?begin@named_slot_map@detail@signals@boost@@QAE?AVnamed_slot_map_iterator@234@XZ	0069c200	0	no reloc alias sites
+unproven	@fn_005713b0@12	?end@named_slot_map@detail@signals@boost@@QAE?AVnamed_slot_map_iterator@234@XZ	0069c230	0	no reloc alias sites
+unproven	@fn_00575890@16	?processAccelerators@DataModel@RBX@@QAE?AVGuiResponse@2@ABVGuiEvent@2@@Z	007b02d0	0	no reloc alias sites
+unproven	@fn_00576f90@12	??4?$Array@VVector4@G3D@@@G3D@@QAEAAV01@ABV01@@Z	004ca380	0	no reloc alias sites
+unproven	@fn_00578ca0@12	?doStep@DataModel@RBX@@QAEXM@Z	0049b0f0	0	no reloc alias sites
+unproven	@fn_0057b570@24	?fire@?$SignalDescImpl@$01$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@PBVPropertyDescriptor@Reflection@RBX@@@Z@Reflection@RBX@@QAEXPAVSignalSource@23@V?$shared_ptr@VInstance@RBX@@@boost@@PBVPropertyDescriptor@23@@Z	004ee900	0	no reloc alias sites
+unproven	@fn_005835b0@8	??1?$FactoryProduct@VModelInstance@RBX@@VPVInstance@2@$1?sModel@2@3PADA@RBX@@MAE@XZ	004f1260	0	no reloc alias sites
+unproven	@fn_00591e00@8	??0?$list@UIDREFBinding@ArchiveBinder@@V?$allocator@UIDREFBinding@ArchiveBinder@@@std@@@std@@QAE@XZ	0046e940	0	no reloc alias sites
+unproven	@fn_00595020@16	?signal_connected@trackable@signals@boost@@ABEXVconnection@23@AAUbound_object@detail@23@@Z	0069d510	0	no reloc alias sites
+unproven	@fn_005950f0@12	??0connection@signals@boost@@QAE@ABV012@@Z	005fc250	0	no reloc alias sites
+unproven	@fn_00595140@20	?_Buynode@?$list@UIDREFBinding@ArchiveBinder@@V?$allocator@UIDREFBinding@ArchiveBinder@@@std@@@std@@IAEPAU_Node@?$_List_nod@UIDREFBinding@ArchiveBinder@@V?$allocator@UIDREFBinding@ArchiveBinder@@@std@@@2@PAU342@0ABUIDREFBinding@ArchiveBinder@@@Z	0058f0e0	0	no reloc alias sites
+unproven	@fn_00595470@12	??0scoped_connection@signals@boost@@QAE@ABVconnection@12@@Z	005fc4c0	0	no reloc alias sites
+unproven	@fn_005954b0@8	??1scoped_connection@signals@boost@@QAE@XZ	005fc500	0	no reloc alias sites
+unproven	@fn_00595500@12	?release@scoped_connection@signals@boost@@QAE?AVconnection@23@XZ	005fc550	0	no reloc alias sites
+unproven	@fn_00595700@12	??$reset@Udata_t@slot_base@detail@signals@boost@@@?$shared_ptr@Udata_t@slot_base@detail@signals@boost@@@boost@@QAEXPAUdata_t@slot_base@detail@signals@1@@Z	00412420	0	no reloc alias sites
+unproven	@fn_00595f90@12	??0?$storage2@V?$value@V?$shared_ptr@Udata@worker_thread@RBX@@@boost@@@_bi@boost@@V?$value@V?$function0@W4work_result@worker_thread@RBX@@V?$allocator@Vfunction_base@boost@@@std@@@boost@@@23@@_bi@boost@@QAE@ABU012@@Z	00595b60	0	no reloc alias sites
+unproven	@fn_005962d0@12	??0?$storage2@V?$value@V?$function0@XV?$allocator@Vfunction_base@boost@@@std@@@boost@@@_bi@boost@@V?$value@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@23@@_bi@boost@@QAE@ABU012@@Z	00595de0	0	no reloc alias sites
+unproven	@fn_00596340@68	??0?$storage2@V?$value@V?$function0@XV?$allocator@Vfunction_base@boost@@@std@@@boost@@@_bi@boost@@V?$value@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@23@@_bi@boost@@QAE@V?$value@V?$function0@XV?$allocator@Vfunction_base@boost@@@std@@@boost@@@12@V?$value@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@12@@Z	00595e50	0	no reloc alias sites
+unproven	@fn_00596470@8	??1?$storage2@V?$value@V?$function0@XV?$allocator@Vfunction_base@boost@@@std@@@boost@@@_bi@boost@@V?$value@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@23@@_bi@boost@@QAE@XZ	00595f90	0	no reloc alias sites
+unproven	@fn_00598fa0@12	?setPointer@?$ReferenceCountedPointer@VAggregateChunk@RenderBase@RBX@@@G3D@@AAEXPAVAggregateChunk@RenderBase@RBX@@@Z	004b2a90	0	no reloc alias sites
+unproven	@fn_0059b970@4	??1PartInstance@RBX@@UAE@XZ	004b8b60	0	no reloc alias sites
+unproven	@fn_0059b970@8	??1PartInstance@RBX@@UAE@XZ	004b8b60	0	no reloc alias sites
+unproven	@fn_0059c860@44	??$?0P8PartInstance@RBX@@BEABVCoordinateFrame@G3D@@XZP801@AEXABV23@@Z@?$PropDescriptor@VPartInstance@RBX@@VCoordinateFrame@G3D@@@Reflection@RBX@@QAE@PBD0P8PartInstance@2@BEABVCoordinateFrame@G3D@@XZP832@AEXABV45@@ZW4Functionality@PropertyDescriptor@12@@Z	00488990	0	no reloc alias sites
+unproven	@fn_005a0610@8	?setNullMouseCommand@Workspace@RBX@@QAEXXZ	004cb430	0	no reloc alias sites
+unproven	@fn_005c92e0@16	??$?0VProfilingItem@@VDeleter@?$Creatable@VInstance@RBX@@@RBX@@@?$shared_ptr@VProfilingItem@@@boost@@QAE@PAVProfilingItem@@VDeleter@?$Creatable@VInstance@RBX@@@RBX@@@Z	004d4160	0	no reloc alias sites
+unproven	@fn_005c9c70@12	?createChildItem@Item@Stats@RBX@@QAEPAV123@PBD@Z	004d3800	0	no reloc alias sites
+unproven	@fn_005c9ed0@4	??0?$DescribedNonCreatable@VProfilingItem@@VItem@Stats@RBX@@$1?sProfilingItem@@3QBDB@RBX@@IAE@XZ	004d4f10	0	no reloc alias sites
+unproven	@fn_005d8540@12	??$visitDescendents@V?$bind_t@XP6AXV?$shared_ptr@VInstance@RBX@@@boost@@AAV?$vector@PAVPrimitive@RBX@@V?$allocator@PAVPrimitive@RBX@@@std@@@std@@@ZV?$list2@V?$arg@$00@boost@@V?$reference_wrapper@V?$vector@PAVPrimitive@RBX@@V?$allocator@PAVPrimitive@RBX@@@std@@@std@@@2@@_bi@2@@_bi@boost@@@Instance@RBX@@QBEXV?$bind_t@XP6AXV?$shared_ptr@VInstance@RBX@@@boost@@AAV?$vector@PAVPrimitive@RBX@@V?$allocator@PAVPrimitive@RBX@@@std@@@std@@@ZV?$list2@V?$arg@$00@boost@@V?$reference_wrapper@V?$vector@PAVPrimitive@RBX@@V?$allocator@PAVPrimitive@RBX@@@std@@@std@@@2@@_bi@2@@_bi@boost@@@Z	00486d80	0	no reloc alias sites
+unproven	@fn_005da640@44	??$?0P8Humanoid@RBX@@BEABVVector3@G3D@@XZP801@AEXABV23@@Z@?$PropDescriptor@VHumanoid@RBX@@VVector3@G3D@@@Reflection@RBX@@QAE@PBD0P8Humanoid@2@BEABVVector3@G3D@@XZP832@AEXABV45@@ZW4Functionality@PropertyDescriptor@12@@Z	00489660	0	no reloc alias sites
+unproven	@fn_005da710@44	??$?0P8Humanoid@RBX@@BE?AVVector3@G3D@@XZP801@AEXABV23@@Z@?$PropDescriptor@VHumanoid@RBX@@VVector3@G3D@@@Reflection@RBX@@QAE@PBD0P8Humanoid@2@BE?AVVector3@G3D@@XZP832@AEXABV45@@ZW4Functionality@PropertyDescriptor@12@@Z	00489730	0	no reloc alias sites
+unproven	@fn_005da8b0@44	??$?0P8Humanoid@RBX@@BE_NXZP801@AEX_N@Z@?$PropDescriptor@VHumanoid@RBX@@_N@Reflection@RBX@@QAE@PBD0P8Humanoid@2@BE_NXZP832@AEX_N@ZW4Functionality@PropertyDescriptor@12@@Z	00489800	0	no reloc alias sites
+unproven	@fn_005dd360@12	?render3dAdornItems@IRenderableBucket@RBX@@QAEXPAVAdorn@2@@Z	00456c10	0	no reloc alias sites
+unproven	@fn_005e1a40@8	??0Lighting@RBX@@QAE@XZ	005424b0	0	no reloc alias sites
+unproven	@fn_005fbd80@8	?onHeartbeat@LocalBackpack@RBX@@QAEXXZ	004be9d0	0	no reloc alias sites
+unproven	@fn_00600660@8	??1?$CopyOnWrite@V?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@@RBX@@QAE@XZ	0040f400	0	no reloc alias sites
+unproven	@fn_0062e320@12	??0BodyMover@RBX@@IAE@PBD@Z	004763f0	0	no reloc alias sites
+unproven	@fn_006435c0@4	??1HumanoidState@HUMAN@RBX@@UAE@XZ	0054df10	0	no reloc alias sites
+unproven	@fn_0064d530@16	?addPair@?$EnumDesc@W4AASamples@CRenderSettings@@@Reflection@RBX@@AAEXW4AASamples@CRenderSettings@@PBD@Z	004655a0	0	no reloc alias sites
+unproven	@fn_0066ff20@8	?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@ULookup@@UVariations@@U?$less@ULookup@@@std@@V?$allocator@U?$pair@$$CBULookup@@UVariations@@@std@@@4@$0A@@std@@@std@@QAEXXZ	004d5cb0	0	no reloc alias sites
+unproven	@fn_00670a50@20	?erase@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VMeshPtr@Ogre@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VMeshPtr@Ogre@@@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@Vconst_iterator@12@@Z	004998f0	0	no reloc alias sites
+unproven	@fn_00671160@12	?_Erase@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VMeshPtr@Ogre@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VMeshPtr@Ogre@@@std@@@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VMeshPtr@Ogre@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VMeshPtr@Ogre@@@std@@@2@$0A@@std@@@2@@Z	00499bf0	0	no reloc alias sites
+unproven	@fn_006719f0@16	??A?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VMeshPtr@Ogre@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VMeshPtr@Ogre@@@std@@@2@@std@@QAEAAVMeshPtr@Ogre@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z	00427010	0	no reloc alias sites
+unproven	@fn_00673a90@8	??1AdornRbxGfx@RBX@@UAE@XZ	0058a020	0	no reloc alias sites
+unproven	@fn_0068b7e0@8	??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ	007affe2	1	?RobloxAuthenticate@CApp@@UAGJPA_W0@Z unpaired proven=0 wrong=0 unproven=1
+unproven	@fn_006a107c@8	?OnDestroy@CWnd@@IAEXXZ	007b2550	0	no reloc alias sites
+unproven	@fn_007ae4b0@16	??0MegaTextureProxy@RenderNew@RBX@@QAE@AAVTextureManager@G3D@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	006432f0	0	no reloc alias sites
+unproven	@fn_007b8fb0@16	??0MegaTextureProxy@Render@RBX@@QAE@AAVTextureManager@G3D@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	00642a80	0	no reloc alias sites
+unproven	_FMOD_Channel_GetUserData@8	_FMOD_Channel_GetUserData	007c5674	1	?sub_005bc6c0@Soundscape@RBX@@YG?AW4FMOD_RESULT@@PAUFMOD_CHANNEL@@W4FMOD_CHANNEL_CALLBACKTYPE@@HII@Z unpaired proven=0 wrong=0 unproven=1
+unproven	_FMOD_System_Create@4	_FMOD_System_Create	007c566e	1	?openFmod@SoundService@Soundscape@RBX@@AAEXXZ unpaired proven=0 wrong=0 unproven=1
+unproven	_Function_006A067A	??3@YAXPAX@Z	007b216c	0	no reloc alias sites
+unproven	_clockSeconds	?getRealTime@RBX@@YANXZ	004cad80	2	?processEvent@S@@QAEXPBUEvent@@@Z unpaired proven=0 wrong=0 unproven=2
+unproven	_dz3t_00433240	??_GCBrowserFrameWnd@@UAEPAXI@Z	0065bbc0	0	no reloc alias sites
+unproven	_dz3t_004dc340	??_GViewG3D@ViewNew@RBX@@UAEPAXI@Z	0047c270	0	no reloc alias sites
+unproven	_dz3t_004e6400	?onEvent@Part@ViewNew@RBX@@MAEXPBVPartInstance@3@UCanAggregateChanged@3@@Z	00607520	0	no reloc alias sites
+unproven	_dz3t_004e80a0	?invoke@?$void_function_obj_invoker1@V?$bind_t@XV?$mf1@XVDecal@ViewNew@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@boost@@V?$list2@V?$value@PAVDecal@ViewNew@RBX@@@_bi@boost@@V?$arg@$00@3@@_bi@3@@_bi@boost@@XV?$shared_ptr@VInstance@RBX@@@3@@function@detail@boost@@SAXAATfunction_buffer@234@V?$shared_ptr@VInstance@RBX@@@4@@Z	0044e940	0	no reloc alias sites
+unproven	_dz3t_004e8140	?invoke@?$void_function_obj_invoker1@V?$bind_t@XV?$mf1@XVDecal@ViewNew@RBX@@PBVPropertyDescriptor@Reflection@3@@_mfi@boost@@V?$list2@V?$value@PAVDecal@ViewNew@RBX@@@_bi@boost@@V?$arg@$00@3@@_bi@3@@_bi@boost@@XPBVPropertyDescriptor@Reflection@RBX@@@function@detail@boost@@SAXAATfunction_buffer@234@PBVPropertyDescriptor@Reflection@RBX@@@Z	00512af0	0	no reloc alias sites
+unproven	_dz3t_004e8fc0	??_GPartChunk@ViewNew@RBX@@UAEPAXI@Z	0044f970	0	no reloc alias sites
+unproven	_dz3t_005acaf0	?invoke@?$void_function_obj_invoker0@V?$bind_t@XV?$mf0@XVPlayer@Network@RBX@@@_mfi@boost@@V?$list1@V?$value@V?$shared_ptr@VPlayer@Network@RBX@@@boost@@@_bi@boost@@@_bi@3@@_bi@boost@@X@function@detail@boost@@SAXAATfunction_buffer@234@@Z	004ef2e0	0	no reloc alias sites
+unproven	_dz3t_006a0698	?OnFinalRelease@CWnd@@UAEXXZ	007b2262	0	no reloc alias sites
+unproven	_dz3t_006a069e	?IsInvokeAllowed@CCmdTarget@@UAEHJ@Z	007b21de	0	no reloc alias sites
+unproven	_dz3t_006a06a4	?GetDispatchIID@CCmdTarget@@UAEHPAU_GUID@@@Z	007b21e4	0	no reloc alias sites
+unproven	_dz3t_006a06aa	?GetTypeInfoCount@CCmdTarget@@UAEIXZ	007b21ea	0	no reloc alias sites
+unproven	_dz3t_006a06b0	?GetTypeLibCache@CCmdTarget@@UAEPAVCTypeLibCache@@XZ	007b21f0	0	no reloc alias sites
+unproven	_dz3t_006a06b6	?GetTypeLib@CCmdTarget@@UAEJKPAPAUITypeLib@@@Z	007b21f6	0	no reloc alias sites
+unproven	_dz3t_006a06bc	?GetCommandMap@CCmdTarget@@MBEPBUAFX_OLECMDMAP@@XZ	007b2202	0	no reloc alias sites
+unproven	_dz3t_006a0d3a	?OnCmdMsg@CFrameWnd@@UAEHIHPAXPAUAFX_CMDHANDLERINFO@@@Z	007b2ea4	0	no reloc alias sites
+unproven	_dz3t_006a0e9c	?OnCmdMsg@CCmdTarget@@UAEHIHPAXPAUAFX_CMDHANDLERINFO@@@Z	007b21d2	0	no reloc alias sites
+unproven	_dz3t_006e8860	?GetAccessibleChildCount@CXTPAccessible@@UAEJPAJ@Z	0050c740	0	no reloc alias sites
+unproven	_dz3t_006e8890	?GetAccessibleHelpTopic@CXTPAccessible@@UAEJPAPA_WUtagVARIANT@@PAJ@Z	006f7a90	0	no reloc alias sites
+unproven	_dz3t_006e88a0	?GetAccessibleHelp@CXTPAccessible@@UAEJUtagVARIANT@@PAPA_W@Z	006f7f70	0	no reloc alias sites
+unproven	_dz3t_0070bdf0	?setActive@CRobloxWnd@@QAEX_N@Z	004a8cc0	0	no reloc alias sites
+unproven	_dz3t_00711270	?GetAccessibleName@CXTPPropertyGridItem@@MAEJUtagVARIANT@@PAPA_W@Z	0066e2c0	0	no reloc alias sites
+unproven	_dz3t_00711300	?GetAccessibleDescription@CXTPPropertyGridItem@@MAEJUtagVARIANT@@PAPA_W@Z	0066e350	0	no reloc alias sites
+unproven	_dz3t_00711390	?GetAccessibleRole@CXTPPropertyGridItem@@MAEJUtagVARIANT@@PAU2@@Z	0066e3e0	0	no reloc alias sites
+unproven	_dz3t_007113d0	?GetAccessibleState@CXTPPropertyGridItem@@MAEJUtagVARIANT@@PAU2@@Z	0066e420	0	no reloc alias sites
+unproven	_dz3t_00711440	?GetAccessibleValue@CXTPPropertyGridItem@@MAEJUtagVARIANT@@PAPA_W@Z	0066e650	0	no reloc alias sites
+unproven	_dz3t_007121c0	?GetAccessibleParent@CXTPPropertyGridItem@@MAEJPAPAUIDispatch@@@Z	0066e220	0	no reloc alias sites
+unproven	_fn_00401670	??2@YAPAXIPAX@Z	00402830	0	no reloc alias sites
+unproven	_fn_004057f0@16	?UpdateRegistryFromResourceS@CAtlModule@ATL@@QAGJIHPAU_ATL_REGMAP_ENTRY@2@@Z	0057db50	0	no reloc alias sites
+unproven	_fn_0040a3f0	??$throw_exception@Vbad_any_cast@boost@@@boost@@YAXABVbad_any_cast@0@@Z	00407a10	0	no reloc alias sites
+unproven	_fn_00412d50	?singleton@?$GlobalSettingsItem@VCRenderSettings@@$1?sRenderSettings@@3PADA@RBX@@SAAAVCRenderSettings@@XZ	0056ef50	4	?initRbxGfxRenderer@CRobloxWnd@@QAEXHH@Z unpaired proven=0 wrong=0 unproven=4
+unproven	_fn_00420b50	??$_Allocate@H@std@@YAPAHIPAH@Z	004e7cd0	0	no reloc alias sites
+unproven	_fn_0042b550	?func_00418f10@@YAXPBUValue@@PAU1@H@Z	00666480	1	_fn_0042b870 unpaired proven=0 wrong=0 unproven=1
+unproven	_fn_00450850	??$callDoGetClassIndex@VChangeHistoryService@RBX@@@ServiceProvider@RBX@@SAXXZ	00458db0	0	no reloc alias sites
+unproven	_fn_0047d410	??1?$external_device_closer@UString_sink@@@detail@iostreams@boost@@QAE@XZ	0075d410	0	no reloc alias sites
+unproven	_fn_00482b30	?create@Win32Window@G3D@@SAPAV12@ABVSettings@GWindow@2@PAUHDC__@@@Z	004de4b0	1	?initG3DRenderer@CRobloxWnd@@QAEXHH@Z unpaired proven=0 wrong=0 unproven=1
+unproven	_fn_0048e3b0@4	??$assign_to@V?$bind_t@XV?$mf0@XVPlayer@Network@RBX@@@_mfi@boost@@V?$list1@V?$value@V?$shared_ptr@VPlayer@Network@RBX@@@boost@@@_bi@boost@@@_bi@3@@_bi@boost@@@?$function0@XV?$allocator@Vfunction_base@boost@@@std@@@boost@@AAEXABV?$bind_t@XV?$mf0@XVPlayer@Network@RBX@@@_mfi@boost@@V?$list1@V?$value@V?$shared_ptr@VPlayer@Network@RBX@@@boost@@@_bi@boost@@@_bi@3@@_bi@1@@Z	004ef3d0	0	no reloc alias sites
+unproven	_fn_0049ac80	?findLocalPlayer@Players@Network@RBX@@SAPAVPlayer@23@PBVInstance@3@@Z	004c1190	0	no reloc alias sites
+unproven	_fn_0049e9a0	?classDescriptor@?$Described@VServiceProvider@RBX@@$1?sServiceProvider@2@3PADAV?$NonFactoryProduct@VInstance@RBX@@$1?sServiceProvider@2@3PADA@2@@Reflection@RBX@@SAAAVClassDescriptor@23@XZ	00463e80	1	_fn_0049ec10 unpaired proven=0 wrong=0 unproven=1
+unproven	_fn_0049ea10	?classDescriptor@?$Described@VPeer@Network@RBX@@$1?sPeer@23@3QBDBVInstance@3@@Reflection@RBX@@SAAAVClassDescriptor@23@XZ	004124c0	1	_fn_0049eba0 unpaired proven=0 wrong=0 unproven=1
+unproven	_fn_004c6d40	?_Xlen@?$vector@EV?$allocator@E@std@@@std@@KAXXZ	00617840	0	no reloc alias sites
+unproven	_fn_004d9870	?initCache@?$MeshFactory@VHeadMesh@ViewNew@RBX@@$00@ViewNew@RBX@@CAXXZ	004f8aa0	0	no reloc alias sites
+unproven	_fn_004d98d0	?initCache@?$MeshFactory@VWedgeMesh@ViewNew@RBX@@$00@ViewNew@RBX@@CAXXZ	004f9520	0	no reloc alias sites
+unproven	_fn_004d9930	?initCache@?$MeshFactory@VTorsoMesh@ViewNew@RBX@@$00@ViewNew@RBX@@CAXXZ	004f9fa0	0	no reloc alias sites
+unproven	_fn_004dc670	??$_Uninit_copy@PAVVector3@G3D@@PAV12@V?$allocator@VVector3@G3D@@@std@@@std@@YAPAVVector3@G3D@@PAV12@00AAV?$allocator@VVector3@G3D@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z	00579540	0	no reloc alias sites
+unproven	_fn_004dca70	??$_Uninit_fill_n@PAVVector3@G3D@@IV12@V?$allocator@VVector3@G3D@@@std@@@std@@YAXPAVVector3@G3D@@IABV12@AAV?$allocator@VVector3@G3D@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z	00579570	0	no reloc alias sites
+unproven	_fn_004e6740	?invalidateMesh@PartChunk@ViewNew@RBX@@IAEXXZ	0044e110	0	no reloc alias sites
+unproven	_fn_004e68b0	?invalidateMaterial@PartChunk@ViewNew@RBX@@IAEXXZ	0044e280	0	no reloc alias sites
+unproven	_fn_00507d00	?free@System@G3D@@SAXPAX@Z	004a0940	0	no reloc alias sites
+unproven	_fn_00507d20	?alignedFree@System@G3D@@SAXPAX@Z	004a0960	5	??1Fn00578ca0State@@QAE@XZ unpaired proven=0 wrong=0 unproven=5
+unproven	_fn_00508530	?malloc@System@G3D@@SAPAXI@Z	004a1170	0	no reloc alias sites
+unproven	_fn_00508580	?alignedMalloc@System@G3D@@SAPAXII@Z	004a11c0	0	no reloc alias sites
+unproven	_fn_00508a30	?memset@System@G3D@@SAXPAXEI@Z	004a1670	0	no reloc alias sites
+unproven	_fn_0050a6e0	?_handleErrorCheck_@_internal@G3D@@YA_NPBDABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0HAA_N_N@Z	004c87d0	0	no reloc alias sites
+unproven	_fn_0050ad20	?jpeg_memory_src@G3D@@YAXPAUjpeg_decompress_struct@@PAEH@Z	004923b0	0	no reloc alias sites
+unproven	_fn_0051e280	_jpeg_CreateDecompress	006af830	0	no reloc alias sites
+unproven	_fn_0051e380	_jpeg_destroy_compress	006af930	0	no reloc alias sites
+unproven	_fn_0051e630	_jpeg_finish_decompress	006afbe0	0	no reloc alias sites
+unproven	_fn_0051e700	_jpeg_read_header	006afcb0	0	no reloc alias sites
+unproven	_fn_0051e850	_jpeg_read_scanlines	006afe00	0	no reloc alias sites
+unproven	_fn_0051e8f0	_jpeg_start_decompress	006afea0	0	no reloc alias sites
+unproven	_fn_0051eb40	_jpeg_std_error	006af7e0	0	no reloc alias sites
+unproven	_fn_00548000	?allocVertex@Mesh@RenderBase@RBX@@SAIABVVector3@G3D@@0ABVVector2@5@_N@Z	006364f0	0	no reloc alias sites
+unproven	_fn_00553f90	?declare@Name@RBX@@SAABV12@PBDH@Z	004b0bc0	0	no reloc alias sites
+unproven	_fn_00557330	?call_once@boost@@YAXP6AXXZAAJ@Z	004acae0	0	no reloc alias sites
+unproven	_fn_005690f0	?singleton@GlobalSettings@RBX@@SA?AV?$shared_ptr@VGlobalSettings@RBX@@@boost@@XZ	004c6ce0	0	no reloc alias sites
+unproven	_fn_005693a0	?print@StandardOut@RBX@@QAAXW4MessageType@2@PBDZZ	005b4600	0	no reloc alias sites
+unproven	_fn_00569620	?singleton@StandardOut@RBX@@SA?AV?$shared_ptr@VStandardOut@RBX@@@boost@@XZ	005b49f0	0	no reloc alias sites
+unproven	_fn_0056cae0	??$singleton@V?$shared_ptr@VInstance@RBX@@@boost@@@Type@Reflection@RBX@@SAABV012@XZ	004e1830	0	no reloc alias sites
+unproven	_fn_00572690	?newIndex@ServiceProvider@RBX@@SAIXZ	00463d90	0	no reloc alias sites
+unproven	_fn_005767e0	??$checked_delete@Vmutex@boost@@@boost@@YAXPAVmutex@0@@Z	004ad2e0	0	no reloc alias sites
+unproven	_fn_00596c90	?manage@?$functor_manager@V?$bind_t@XP6AXV?$shared_ptr@Udata@worker_thread@RBX@@@boost@@ABV?$function0@W4work_result@worker_thread@RBX@@V?$allocator@Vfunction_base@boost@@@std@@@2@@ZV?$list2@V?$value@V?$shared_ptr@Udata@worker_thread@RBX@@@boost@@@_bi@boost@@V?$value@V?$function0@W4work_result@worker_thread@RBX@@V?$allocator@Vfunction_base@boost@@@std@@@boost@@@23@@_bi@2@@_bi@boost@@V?$allocator@Vfunction_base@boost@@@std@@@function@detail@boost@@SAXABTfunction_buffer@234@AAT5234@W4functor_manager_operation_type@234@@Z	00596620	0	no reloc alias sites
+unproven	_fn_005c0860	?classDescriptor@?$Described@VHumanoid@RBX@@$1?sHumanoid@2@3PADAV?$FactoryProduct@VHumanoid@RBX@@VInstance@2@$1?sHumanoid@2@3PADA@2@@Reflection@RBX@@SAAAVClassDescriptor@23@XZ	0044bea0	0	no reloc alias sites
+unproven	_fn_005d1fa0@4	??0?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@IAE@XZ	005da330	0	no reloc alias sites
+unproven	_fn_005d74d0	?getWalkDirection@Humanoid@RBX@@QBE?AVVector3@G3D@@XZ	00489340	0	no reloc alias sites
+unproven	_fn_005d9d10	?collectAllDescendantCharacterPrims@RBX@@YAXV?$shared_ptr@VInstance@RBX@@@boost@@AAV?$vector@PAVPrimitive@RBX@@V?$allocator@PAVPrimitive@RBX@@@std@@@std@@@Z	004876e0	0	no reloc alias sites
+unproven	_fn_005dbf80	?setWalkDirection@Humanoid@RBX@@QAEXABVVector3@G3D@@@Z	0050da30	0	no reloc alias sites
+unproven	_fn_005dc090	?setWalkRotationalVelocity@Humanoid@RBX@@QAEXABM@Z	004866f0	0	no reloc alias sites
+unproven	_fn_005dc0c0	?setWalkToPoint@Humanoid@RBX@@QAEXABVVector3@G3D@@@Z	0050d490	0	no reloc alias sites
+unproven	_fn_005dc270	?setJump@Humanoid@RBX@@QAEX_N@Z	0050d560	0	no reloc alias sites
+unproven	_fn_005ec220	??$uvwToObject@$04@RBX@@YA?AVVector3@G3D@@ABV12@@Z	005a95c0	0	no reloc alias sites
+unproven	_fn_005ec9d0	?mapToUvw_Legacy@RBX@@YA?AVVector3@G3D@@ABV23@W4NormalId@1@@Z	005a9d70	0	no reloc alias sites
+unproven	_fn_0060a2f0	?a1_@?$storage1@V?$arg@$00@boost@@@_bi@boost@@SA?AV?$arg@$00@3@XZ	004ef5a0	0	no reloc alias sites
+unproven	_fn_00618a40	??$shared_from@$$CBVInstance@RBX@@@RBX@@YA?AV?$shared_ptr@$$CBVInstance@RBX@@@boost@@PBVInstance@0@@Z	004873d0	0	no reloc alias sites
+unproven	_fn_0063c650@4	??0?$FactoryProduct@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@IAE@XZ	005d7870	0	no reloc alias sites
+unproven	_fn_00678660	??$_Push_heap@PAMHM@std@@YAXPAMHHM@Z	0060efb0	0	no reloc alias sites
+unproven	_fn_00678720	??$_Med3@PAM@std@@YAXPAM00@Z	0060f040	0	no reloc alias sites
+unproven	_fn_00678950	??$_Insertion_sort1@PAMM@std@@YAXPAM00@Z	0060f240	0	no reloc alias sites
+unproven	_fn_00678d70	??$_Sort_heap@PAM@std@@YAXPAM0@Z	0060f910	0	no reloc alias sites
+unproven	_fn_0067f1d0	??$_Copy_backward_opt@PAVVector3@G3D@@PAV12@@std@@YAPAVVector3@G3D@@PAV12@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z	004f25e0	0	no reloc alias sites
+unproven	_fn_00687860	?partialDisk@RbxAdornState@Ogre@@QAEPAVManualObject@2@PAVSceneManager@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV32@MMHHMM@Z	00613970	0	no reloc alias sites
+unproven	_fn_006a1082	?GetThisMessageMap@CWnd@@KGPBUAFX_MSGMAP@@XZ	007b21c6	0	no reloc alias sites
+unproven	_fn_006a17c6	___RTDynamicCast	007b40cc	0	no reloc alias sites
+unproven	_fn_007baf10	?zero@Color4@G3D@@SAABV12@XZ	004ce320	0	no reloc alias sites
+unproven	_g_0047d410	??1?$external_device_closer@UString_sink@@@detail@iostreams@boost@@QAE@XZ	0075d410	0	no reloc alias sites
+unproven	_g_00598cb0	?getCoordinateFrame@PartInstance@RBX@@QBEABVCoordinateFrame@G3D@@XZ	005632d0	0	no reloc alias sites
+unproven	_g_0059d8a0	?setCoordinateFrame@PartInstance@RBX@@QAEXABVCoordinateFrame@G3D@@@Z	00488670	0	no reloc alias sites
+unproven	_op	??3@YAXPAX@Z	007b216c	0	no reloc alias sites
+unproven	_op2	??3@YAXPAX@Z	007b216c	0	no reloc alias sites
+unproven	_register_value	?call_once@boost@@YAXP6AXXZAAJ@Z	004acae0	2	?f@S@@QAEPAXXZ unpaired proven=0 wrong=0 unproven=2
+unproven	_stopgap_pbb_mesh_create	?create@?$MeshFactory@VPBBMesh@ViewNew@RBX@@$03@ViewNew@RBX@@SAPAVPBBMesh@23@ABVVector3@G3D@@VRenderSurfaceTypes@23@@Z	004fae90	0	no reloc alias sites
+unproven	_sub_495E60	?clientIsPresent@Client@Network@RBX@@SA_NPBVInstance@3@_N@Z	00437ad0	0	no reloc alias sites
+unproven	_sub_495E70	?serverIsPresent@Server@Network@RBX@@SA_NPBVInstance@3@_N@Z	00410710	0	no reloc alias sites
+unproven	_sub_49AC80	?findLocalPlayer@Players@Network@RBX@@SAPAVPlayer@23@PBVInstance@3@@Z	004c1190	0	no reloc alias sites
+data/undef	??0BitStream@RakNet@@QAE@PAEI_N@Z	func_004a5120	00000000	0	TO not a mapped code fn
+data/undef	??1Base@@QAE@XZ	func_0049edb0	00000000	0	TO not a mapped code fn
+data/undef	??_L@YGXPAXIHP6EX0@Z1@Z	?ehvec_ctor_006a1598@@YGXPAXIHP6EX0@Z1@Z	00000000	0	TO not a mapped code fn
+data/undef	??_M@YGXPAXIHP6EX0@Z@Z	?vector_destructor@@YGXPAXIHP6EX0@Z@Z	00000000	0	TO not a mapped code fn
+data/undef	??__C@YGXPAX0IHP6EX00@ZP6EX0@Z@Z	?ehvec_copy_ctor_006a1bb6@@YGXPAX0IHP6EX00@ZP6EX0@Z@Z	00000000	0	TO not a mapped code fn
+data/undef	?G1_func_008015a0@@3UT_func_008015a0@@A	?FACTORY_TYPE_NAME@RbxSceneManagerFactory@Ogre@@2V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@B	00991e48	0	TO not a mapped code fn
+data/undef	?GetAppearance@CXTPTabPaintManager@@QBE?AW4XTPTabAppearanceStyle@@XZ	?f@S_func_007110c0@@QAEHXZ	00000000	0	TO not a mapped code fn
+data/undef	?GetPaintManager@CXTPPropertyGridView@@QBEPAVCXTPPropertyGridPaintManager@@XZ	?f@S_func_00714140@@QAEHXZ	00000000	0	TO not a mapped code fn
+data/undef	?GetScreenArea@CXTPMultiMonitor@@QAE?AVCRect@@PBVCWnd@@@Z	?func_00671bc0@@YGPAXPAXPAUCPropertyGridItemBrickColor@@@Z	00000000	0	TO not a mapped code fn
+data/undef	?LoadToolBar@CXTPCommandBar@@UAEHIH@Z	?LoadToolbar@CommandBar@@QAEHIH@Z	00000000	0	TO not a mapped code fn
+data/undef	?OnRemoved@CXTPControlComboBox@@MAEXXZ	?f@S_func_006a8000@@QAEXXZ	00000000	0	TO not a mapped code fn
+data/undef	?__AllocStdCallThunk@ATL@@YGPAXXZ	?func_007a60bd@@YAXXZ	00000000	0	TO not a mapped code fn
+data/undef	?acquire@Lock@@QAEXXZ	?lock@S@@QAEXXZ	00000000	0	TO not a mapped code fn
+data/undef	?assignString@@3P6EPAUString_00562670@@PAU1@ABU1@@ZA	__imp_??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z	00815510	0	TO not a mapped code fn
+data/undef	?canvasSize@@3VVector2@G3D@@A	?canvasSize@GuiRoot@RBX@@0VVector2@G3D@@A	00991228	0	TO not a mapped code fn
+data/undef	?checkNearObstruction@HumanoidState@HUMAN@RBX@@QAE_NPAVAdorn@3@@Z	?check@Climbing@@QAE_NPAUAdorn@@@Z	00000000	0	TO not a mapped code fn
+data/undef	?chunk_data@@YAPADPAUVChunk@@@Z	?fn_00543640@@YAPADPAUVChunk@@@Z	00000000	0	TO not a mapped code fn
+data/undef	?classId@@3UGUID@@B	?g_clsid@@3U_GUID@@B	00821140	0	TO not a mapped code fn
+data/undef	?clear@Worker@@QAEXXZ	?reset@RootInstance@@QAEXXZ	00000000	0	TO not a mapped code fn
+data/undef	?construct_bad_cast@@3P6EXPAXPBD@ZA	__imp_??0bad_cast@std@@QAE@PBD@Z	008156c4	0	TO not a mapped code fn
+data/undef	?convert_pointer@@YAPAXPAX@Z	?_Right@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z	00000000	0	TO not a mapped code fn
+data/undef	?dispose@Ref@@QAEXXZ	?release@Control@@QAEXXZ	00000000	0	TO not a mapped code fn
+data/undef	?expected_type@@3UTypeInfo@@A	??_R0?AV?$bind_t@XV?$mf0@XVBinder@CLuaHtmlView@@@_mfi@boost@@V?$list1@V?$value@V?$shared_ptr@VBinder@CLuaHtmlView@@@boost@@@_bi@boost@@@_bi@3@@_bi@boost@@@8	0095f348	0	TO not a mapped code fn
+data/undef	?f@B@@QAEXXZ	?f@S_00553310@@QAEIXZ	00000000	0	TO not a mapped code fn
+data/undef	?findRayQuery@RBX@@YAPAVRayQuery@1@PAVInstance@1@@Z	?func_006449e0@@YAPAVServiceProvider@RBX@@PAVInstance@2@@Z	00000000	0	TO not a mapped code fn
+data/undef	?func_0042d030@@YAPAXXZ	func_0042d030	00000000	0	TO not a mapped code fn
+data/undef	?g_0080b730@@3QBDB	??_7Descriptor@Reflection@RBX@@6B@	0081a8ec	0	TO not a mapped code fn
+data/undef	?g_0094a240@@3QBDB	?sPart@RBX@@3PADA	0096bf1c	0	TO not a mapped code fn
+data/undef	?g_0096fca0_obj@@3UChatted_Event@@A	?event_Chatted@Player@Network@RBX@@2V?$SignalDesc@VPlayer@Network@RBX@@$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$shared_ptr@VInstance@RBX@@@boost@@@Z@Reflection@3@A	00986a54	0	TO not a mapped code fn
+data/undef	?g_00970b88@@3V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A	?version@API@Network@RBX@@2V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A	00980254	0	TO not a mapped code fn
+data/undef	?g_00973960@@3UVAR@@A	?texCoordVAR@Mesh@RenderBase@RBX@@0VVAR@G3D@@A	009920b8	0	TO not a mapped code fn
+data/undef	?g_96f044@@3MA	?v@?1??zero@Vector3@G3D@@SAABV23@XZ@4V23@A	0097fef0	0	TO not a mapped code fn
+data/undef	?g_96f050@@3IA	??_B?1??zero@Vector3@G3D@@SAABV12@XZ@51	0097fefc	0	TO not a mapped code fn
+data/undef	?g_vtbl_80b730@@3PADA	??_7Descriptor@Reflection@RBX@@6B@	0081a8ec	0	TO not a mapped code fn
+data/undef	?getPointer@@YAPADPAUVChunk@@@Z	?fn_0054c640@@YAPADPAUVChunk@@@Z	00000000	0	TO not a mapped code fn
+data/undef	?importedStringConstructor@@3P6EXPAXPBD@ZA	__imp_??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z	00815500	0	TO not a mapped code fn
+data/undef	?initialize_type@@YAXXZ	?func_0042d090@@YAXXZ	00000000	0	TO not a mapped code fn
+data/undef	?interfaceId@@3UGUID@@B	?g_iid@@3U_GUID@@B	00821150	0	TO not a mapped code fn
+data/undef	?invalid_parameter@@3P6AXXZA	__imp___invalid_parameter_noinfo	008155f4	0	TO not a mapped code fn
+data/undef	?invalid_parameter_handler@@3P6AXXZA	__imp___invalid_parameter_noinfo	008155f4	0	TO not a mapped code fn
+data/undef	?levelLimit@@3HA	?spatialHashLevels@RBX@@3HA	00960878	0	TO not a mapped code fn
+data/undef	?materialFactoryType@@3HA	?renderMode@RBX@@3HA	0098c884	0	TO not a mapped code fn
+data/undef	?meshPositions@@3V?$Array@VVector3@G3D@@@G3D@@A	?visibleGeometry@Mesh@RenderBase@RBX@@0VGeometry@MeshAlg@G3D@@A	00992030	0	TO not a mapped code fn
+data/undef	?meshTextures@@3V?$Array@VVector2@G3D@@@G3D@@A	?texCoordArray@Mesh@RenderBase@RBX@@0V?$Array@VVector2@G3D@@@G3D@@A	00992048	0	TO not a mapped code fn
+data/undef	?prop_RenderImportance@@3UPropertyDescriptor@@B	?prop_RenderImportance@PartInstance@RBX@@2V?$PropDescriptor@VPartInstance@RBX@@M@Reflection@2@B	00990098	0	TO not a mapped code fn
+data/undef	?pushArguments@@YAIABUValues@@PAUlua_State@@@Z	?processRange@@YAHPAV?$vector@UItem@@V?$allocator@UItem@@@std@@@std@@PAX@Z	00000000	0	TO not a mapped code fn
+data/undef	?release@Lock@@QAEXXZ	?f@ContentProvider@@QAEXXZ	00000000	0	TO not a mapped code fn
+data/undef	?release@Resource@@QAEXXZ	?release@Control@@QAEXXZ	00000000	0	TO not a mapped code fn
+data/undef	?remove@S@@QAEXPAUNode@@@Z	func_006597d0	00000000	0	TO not a mapped code fn
+data/undef	?sSelection@RBX@@3QBDB	?sSelection@RBX@@3PADA	009729d8	0	TO not a mapped code fn
+data/undef	?stringAssign@@3P6EAAUString@@PAU1@PBD@ZA	__imp_??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@PBD@Z	00815504	0	TO not a mapped code fn
+data/undef	?stringCompare@@3P6EHPBUString_0041faa0@@ABU1@@ZA	__imp_?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHABV12@@Z	00815580	0	TO not a mapped code fn
+data/undef	?stringConstruct@@3P6EPAUString@@PAU1@PBD@ZA	__imp_??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z	00815500	0	TO not a mapped code fn
+data/undef	?stringConstruct@@3P6EXPAXPBD@ZA	__imp_??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z	00815500	0	TO not a mapped code fn
+data/undef	?stringCopy@@3P6EPAUString@@PAU1@ABU1@@ZA	__imp_??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@@Z	008154f8	0	TO not a mapped code fn
+data/undef	?string_c_str@@3P6EPBDPBUString@@@ZA	__imp_?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ	008154fc	0	TO not a mapped code fn
+data/undef	?textConstruct@@3Q6EXPAUText@@@ZA	__imp_??0?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@QAE@XZ	0081708c	0	TO not a mapped code fn
+data/undef	?textData@@3Q6EPBDPBUText@@@ZA	__imp_??B?$CSimpleStringT@D$00@ATL@@QBEPBDXZ	00817094	0	TO not a mapped code fn
+data/undef	?textFormat@@3Q6AXPAUText@@PBDZZA	__imp_?Format@?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@QAAXPBDZZ	00817090	0	TO not a mapped code fn
+data/undef	?textLength@@3Q6EHPBUText@@@ZA	__imp_?GetLength@?$CSimpleStringT@D$00@ATL@@QBEHXZ	00816124	0	TO not a mapped code fn
+data/undef	?type_equal@@3P6E_NPBUTypeInfo@@0@ZA	__imp_??8type_info@@QBE_NABV0@@Z	0081560c	0	TO not a mapped code fn
+data/undef	?type_info_equal@@3P6E_NPBX0@ZA	__imp_??8type_info@@QBE_NABV0@@Z	0081560c	0	TO not a mapped code fn
+data/undef	?writeUnlocked@Accoutrement@RBX@@2_NA	?nativeLockB@@3_NA	0098c88d	0	TO not a mapped code fn
+data/undef	@fn_00402410@8	@stopgapC_00402410@8	00000000	0	TO not a mapped code fn
+data/undef	@fn_00423c00@20	??$_Ucopy@PAI@?$vector@IV?$allocator@I@std@@@std@@IAEPAIPAI00@Z	00000000	0	TO not a mapped code fn
+data/undef	@fn_00446110@16	??0?$_Tree@V?$_Tmap_traits@EPAVRenderQueueGroup@Ogre@@U?$less@E@std@@V?$allocator@U?$pair@$$CBEPAVRenderQueueGroup@Ogre@@@std@@@4@$0A@@std@@@std@@QAE@ABU?$less@E@1@ABV?$allocator@U?$pair@$$CBEPAVRenderQueueGroup@Ogre@@@std@@@1@@Z	00000000	0	TO not a mapped code fn
+data/undef	@fn_004995d0@12	@stopgapC_004995d0@12	00000000	0	TO not a mapped code fn
+data/undef	@fn_004d71d0@12	??8?$ReferenceCountedPointer@VChunk@RenderBase@RBX@@@G3D@@QBE_NABV01@@Z	00000000	0	TO not a mapped code fn
+data/undef	@fn_004d7e30@4	?clear@S_004d7e30@@QAEXXZ	00000000	0	TO not a mapped code fn
+data/undef	@fn_004dc430@16	??R?$less@ULookup@@@std@@QBE_NABULookup@@0@Z	00000000	0	TO not a mapped code fn
+data/undef	@fn_00502a70@8	??1?$ComputeProp@V?$ReferenceCountedPointer@VController@RBX@@@G3D@@VPVInstance@RBX@@@RBX@@QAE@XZ	00000000	0	TO not a mapped code fn
+data/undef	@fn_005185d0@8	?x0y0@Rect2D@G3D@@QBE?AVVector2@2@XZ	00000000	0	TO not a mapped code fn
+data/undef	@fn_00595190@12	?_Incsize@?$list@U?$pair@V?$shared_ptr@$$CBV?$w32_regex_traits_implementation@D@re_detail@boost@@@boost@@PBK@std@@V?$allocator@U?$pair@V?$shared_ptr@$$CBV?$w32_regex_traits_implementation@D@re_detail@boost@@@boost@@PBK@std@@@2@@std@@IAEXI@Z	00000000	0	TO not a mapped code fn
+data/undef	@fn_00595370@8	??1Connection_00595370@@QAE@XZ	00000000	0	TO not a mapped code fn
+data/undef	@fn_005ecca0@12	??8?$_Const_iterator@$00@?$list@PAV?$linked_streambuf@DU?$char_traits@D@std@@@detail@iostreams@boost@@V?$allocator@PAV?$linked_streambuf@DU?$char_traits@D@std@@@detail@iostreams@boost@@@std@@@std@@QBE_NABV012@@Z	00000000	0	TO not a mapped code fn
+data/undef	@fn_005f1270@16	??0?$PODptr@I@details@boost@@QAE@QADI@Z	00000000	0	TO not a mapped code fn
+data/undef	@fn_0064a900@16	??G?$_Revranit@V?$_Vector_const_iterator@PAVRbxSubEntity@Ogre@@V?$allocator@PAVRbxSubEntity@Ogre@@@std@@@std@@U?$iterator@Urandom_access_iterator_tag@std@@PAVRbxSubEntity@Ogre@@HPBQAV34@ABQAV34@@2@@std@@QBE?AV01@H@Z	00000000	0	TO not a mapped code fn
+data/undef	_EnterCriticalSection	_EnterCriticalSection@4	00000000	0	TO not a mapped code fn
+data/undef	_LeaveCriticalSection	_LeaveCriticalSection@4	00000000	0	TO not a mapped code fn
+data/undef	_ReleaseMutex	_ReleaseMutex@4	00000000	0	TO not a mapped code fn
+data/undef	_WaitForSingleObject	_WaitForSingleObject@8	00000000	0	TO not a mapped code fn
+data/undef	__allrem	__allrem@16	00000000	0	TO not a mapped code fn
+data/undef	__imp_??$?8DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@0@Z	__imp_??8std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@0@Z	00000000	0	TO not a mapped code fn
+data/undef	__imp_??$?8DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z	__imp_??8std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z	00000000	0	TO not a mapped code fn
+data/undef	__imp_??$?MDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@0@Z	__imp_??Mstd@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@0@Z	00000000	0	TO not a mapped code fn
+data/undef	__imp_??$?ODU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@0@Z	__imp_??Ostd@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@0@Z	00000000	0	TO not a mapped code fn
+data/undef	__imp_??0String_00562670@@QAE@ABU0@@Z	__imp_??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@@Z	008154f8	0	TO not a mapped code fn
+data/undef	__imp_??1String_00562670@@QAE@XZ	__imp_??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ	008154f4	0	TO not a mapped code fn
+data/undef	__imp_??1Text2@@QAE@XZ	__imp_??1?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@QAE@XZ	008170bc	0	TO not a mapped code fn
+data/undef	__imp_??1Text@@QAE@XZ	__imp_??1?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@QAE@XZ	008170bc	0	TO not a mapped code fn
+data/undef	__imp_?SendMessageW@@YGJPAXIKJ@Z	__imp__SendMessageA@16	00815b4c	0	TO not a mapped code fn
+data/undef	__imp_?m@T_func_008015a0@@QAEXXZ	__imp_??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ	008154f4	0	TO not a mapped code fn
+data/undef	__imp__CoCreateInstance	__imp__CoCreateInstance@20	0081711c	0	TO not a mapped code fn
+data/undef	__imp__CoInitialize	__imp__CoInitialize@4	00817108	0	TO not a mapped code fn
+data/undef	__imp__CoUninitialize	__imp__CoUninitialize@0	0081710c	0	TO not a mapped code fn
+data/undef	__imp__LeaveCriticalSection@4	KERNEL32.dll!ReleaseMutex	00000000	0	TO not a mapped code fn
+data/undef	__imp__ReleaseMutex@4	KERNEL32.dll!LeaveCriticalSection	00000000	0	TO not a mapped code fn
+data/undef	_dz3t_0080ad70	??_C@_08KAAPDIAN@NoRemove?$AA@	0081a3d0	0	TO not a mapped code fn
+data/undef	_dz3t_0080ad7c	??_C@_0M@DBGDLGLL@ForceRemove?$AA@	0081a3dc	0	TO not a mapped code fn
+data/undef	_dz3t_0080ad88	??_C@_03LAIAPFCB@Val?$AA@	0081a3e8	0	TO not a mapped code fn
+data/undef	_dz3t_0081ce1c	??_7?$Table@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@G3D@@6B@	008298a4	0	TO not a mapped code fn
+data/undef	_dz3t_00848428	??_7Creator@?$FactoryProduct@V?$Value@H$1?sIntValue@RBX@@3PADA@RBX@@VInstance@2@$1?sIntValue@2@3PADA@RBX@@6B@	00839704	0	TO not a mapped code fn
+data/undef	_dz3t_00848504	??_7Creator@?$FactoryProduct@V?$Value@_N$1?sBoolValue@RBX@@3PADA@RBX@@VInstance@2@$1?sBoolValue@2@3PADA@RBX@@6B@	0083970c	0	TO not a mapped code fn
+data/undef	_dz3t_008485e4	??_7Creator@?$FactoryProduct@V?$Value@N$1?sDoubleValue@RBX@@3PADA@RBX@@VInstance@2@$1?sDoubleValue@2@3PADA@RBX@@6B@	00839714	0	TO not a mapped code fn
+data/undef	_dz3t_00850180	??_7type_info@@6B@	00886f24	0	TO not a mapped code fn
+data/undef	_dz3t_0088f404	??_R4PartChunk@ViewNew@RBX@@6B@	00890c80	0	TO not a mapped code fn
+data/undef	_dz3t_0088f5dc	??_R4Part@ViewNew@RBX@@6B?$Listener@VPartInstance@RBX@@UCanAggregateChanged@2@@2@@	008bfb80	0	TO not a mapped code fn
+data/undef	_fn_00459670	??$_Copy_backward_opt@PAIPAIUrandom_access_iterator_tag@std@@@std@@YAPAIPAI00Urandom_access_iterator_tag@0@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z	00000000	0	TO not a mapped code fn
+data/undef	_fn_004974f0@0	?func_004974f0@@YGXUShared_004974f0@@PAUOutput@@@Z	00000000	0	TO not a mapped code fn
+data/undef	_fn_004c71b0	??$_Fill@PAMM@std@@YAXPAM0ABM@Z	00000000	0	TO not a mapped code fn
+data/undef	_fn_004ca360	?manage@@YAXPAUData@@0H@Z	00000000	0	TO not a mapped code fn
+data/undef	_fn_004de1d0	?appendQuad@@YAXAAV?$vector@FV?$allocator@F@std@@@std@@IIII@Z	00000000	0	TO not a mapped code fn
+data/undef	_fn_00545e60	??$unchecked_copy@PAGPAG@stdext@@YAPAGPAG00@Z	00000000	0	TO not a mapped code fn
+data/undef	_fn_00545f10	??$_Destroy_range@V?$allocator@VEdge@?$ConvexClipper@M@Wml@@@std@@@std@@YAXPAVEdge@?$ConvexClipper@M@Wml@@0AAV?$allocator@VEdge@?$ConvexClipper@M@Wml@@@0@@Z	00000000	0	TO not a mapped code fn
+data/undef	_fn_005875e0@4	?sig@?$TSignalDesc@$$A6AXH@Z@Reflection@RBX@@IBEAAVTSignalInstance@123@AAVSignalSource@23@@Z	00000000	0	TO not a mapped code fn
+data/undef	_fn_005a09d0	?manage@@YAXPBTBuffer@@PAT1@H@Z	00000000	0	TO not a mapped code fn
+data/undef	_fn_005d7500	?f@S_func_005d7500@@QAEMXZ	00000000	0	TO not a mapped code fn
+data/undef	_fn_005d7510	?f@S_func_005d7510@@QAEPAHXZ	00000000	0	TO not a mapped code fn
+data/undef	_fn_005d7520	?getFlag@Ogre_RbxSceneManager@@QAE_NXZ	00000000	0	TO not a mapped code fn
+data/undef	_fn_006434f0	?func_006434f0@@YAPAXXZ	00000000	0	TO not a mapped code fn
+data/undef	_fn_00643d00	?func_00643d00@@YAXXZ	00000000	0	TO not a mapped code fn
+data/undef	_fn_006a165b@16	?vector_destructor@@YGXPAXIHP6EX0@Z@Z	00000000	0	TO not a mapped code fn
+data/undef	_fn_007fb770	_stopgapD_007fb770	00000000	0	TO not a mapped code fn
+data/undef	_fn_007fc680	?f@@YAXXZ	00000000	0	TO not a mapped code fn
+data/undef	_fn_007fc690	?f@@YAXXZ	00000000	0	TO not a mapped code fn
+data/undef	_fn_007fc6a0	?f@@YAXXZ	00000000	0	TO not a mapped code fn
+data/undef	_fn_007fdd90	_stopgapD_007fdd90	00000000	0	TO not a mapped code fn
+data/undef	_fn_007ff3c0	_stopgapD_007fdd90	00000000	0	TO not a mapped code fn
+data/undef	_fn_007ff3e0	_stopgapD_007fdd90	00000000	0	TO not a mapped code fn
+data/undef	_fn_007ff400	_stopgapD_007fdd90	00000000	0	TO not a mapped code fn
+data/undef	_fn_007ff420	_stopgapD_007fdd90	00000000	0	TO not a mapped code fn
+data/undef	_fn_00801450	?func_00801450@@YAXXZ	00000000	0	TO not a mapped code fn
+data/undef	_fn_008014c0	?func_008014c0@@YAXXZ	00000000	0	TO not a mapped code fn
+data/undef	_fn_008015a0	?func_008015a0@@YAXXZ	00000000	0	TO not a mapped code fn
+data/undef	_fn_data_00941700	??_R0?AV?$bind_t@XV?$mf1@XVPartChunk@ViewNew@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@boost@@V?$list2@V?$value@PAVPartChunk@ViewNew@RBX@@@_bi@boost@@V?$arg@$00@3@@_bi@3@@_bi@boost@@@8	0093d920	0	TO not a mapped code fn
+data/undef	_g_0080ba2c	??_7bad_any_cast@boost@@6B@	0081ab2c	0	TO not a mapped code fn
+data/undef	_g_0080ba94	??_7?$GlobalSettingsItem@VAuthoringSettings@@$1?sAuthoringSettings@@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@VPropertyChanged@2@@1@@	00846740	0	TO not a mapped code fn
+data/undef	_g_0080baa4	??_7?$GlobalSettingsItem@VAuthoringSettings@@$1?sAuthoringSettings@@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@UAncestorChanged@2@@1@@	00846750	0	TO not a mapped code fn
+data/undef	_g_0080bab4	??_7?$GlobalSettingsItem@VAuthoringSettings@@$1?sAuthoringSettings@@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@UDescendantRemoving@2@@1@@	00846760	0	TO not a mapped code fn
+data/undef	_g_0080bac4	??_7?$GlobalSettingsItem@VAuthoringSettings@@$1?sAuthoringSettings@@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@UDescendantAdded@2@@1@@	00846770	0	TO not a mapped code fn
+data/undef	_g_0080bad4	??_7?$GlobalSettingsItem@VAuthoringSettings@@$1?sAuthoringSettings@@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@UChildRemoved@2@@1@@	00846780	0	TO not a mapped code fn
+data/undef	_g_0080bae4	??_7?$GlobalSettingsItem@VAuthoringSettings@@$1?sAuthoringSettings@@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@UChildAdded@2@@1@@	00846790	0	TO not a mapped code fn
+data/undef	_g_0080baf4	??_7?$GlobalSettingsItem@VAuthoringSettings@@$1?sAuthoringSettings@@3PADA@RBX@@6BDebugable@1@@	008467a0	0	TO not a mapped code fn
+data/undef	_g_0080bafc	??_7?$GlobalSettingsItem@VAuthoringSettings@@$1?sAuthoringSettings@@3PADA@RBX@@6B?$Described@VInstance@RBX@@$1?sInstance@2@3QBDBVDescribedBase@Reflection@2@@Reflection@1@@	008467a8	0	TO not a mapped code fn
+data/undef	_g_0080bb04	??_7?$GlobalSettingsItem@VAuthoringSettings@@$1?sAuthoringSettings@@3PADA@RBX@@6B?$AbstractFactoryProduct@VInstance@RBX@@@1@@	008467b0	0	TO not a mapped code fn
+data/undef	_g_0080bb14	??_7?$GlobalSettingsItem@VAuthoringSettings@@$1?sAuthoringSettings@@3PADA@RBX@@6B?$GuidItem@VInstance@RBX@@@1@@	008467bc	0	TO not a mapped code fn
+data/undef	_g_0080e684	??_7CRbxChildFrame@@6B@	00857ae4	0	TO not a mapped code fn
+data/undef	_g_008106dc	??_7?$sp_counted_impl_pd@PAVScriptContext@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@2@@detail@boost@@6B@	0082c1b4	0	TO not a mapped code fn
+data/undef	_g_008147a4	??_7XBrickColorItem@@6B@	0081d5dc	0	TO not a mapped code fn
+data/undef	_g_008147ac	??_7XBrickColorItem@@6BCXTPAccessible@@@	0081d5e4	0	TO not a mapped code fn
+data/undef	_g_0081480c	??_7XBrickColorItem@@6BCCmdTarget@@@	0081d644	0	TO not a mapped code fn
+data/undef	_g_00815ed4	??_7?$EnumDesc@W4GraphicsMode@CRenderSettings@@@Reflection@RBX@@6B@	0081a584	0	TO not a mapped code fn
+data/undef	_g_008233c4	??_7ClientProxy@Server@Network@RBX@@6B@	0081b268	0	TO not a mapped code fn
+data/undef	_g_008233f4	??_7ClientProxy@Server@Network@RBX@@6B?$Notifier@VInstance@RBX@@VPropertyChanged@2@@3@@	0081b298	0	TO not a mapped code fn
+data/undef	_g_00823404	??_7ClientProxy@Server@Network@RBX@@6B?$Notifier@VInstance@RBX@@UAncestorChanged@2@@3@@	0081b2a8	0	TO not a mapped code fn
+data/undef	_g_00823414	??_7ClientProxy@Server@Network@RBX@@6B?$Notifier@VInstance@RBX@@UDescendantRemoving@2@@3@@	0081b2b8	0	TO not a mapped code fn
+data/undef	_g_00823424	??_7ClientProxy@Server@Network@RBX@@6B?$Notifier@VInstance@RBX@@UDescendantAdded@2@@3@@	0081b2c8	0	TO not a mapped code fn
+data/undef	_g_00823434	??_7ClientProxy@Server@Network@RBX@@6B?$Notifier@VInstance@RBX@@UChildRemoved@2@@3@@	0081b2d8	0	TO not a mapped code fn
+data/undef	_g_00823444	??_7ClientProxy@Server@Network@RBX@@6B?$Notifier@VInstance@RBX@@UChildAdded@2@@3@@	0081b2e8	0	TO not a mapped code fn
+data/undef	_g_00823454	??_7ClientProxy@Server@Network@RBX@@6BDebugable@3@@	0081b2f8	0	TO not a mapped code fn
+data/undef	_g_0082345c	??_7ClientProxy@Server@Network@RBX@@6B?$Described@VInstance@RBX@@$1?sInstance@2@3QBDBVDescribedBase@Reflection@2@@Reflection@3@@	0081b300	0	TO not a mapped code fn
+data/undef	_g_00823464	??_7ClientProxy@Server@Network@RBX@@6B?$AbstractFactoryProduct@VInstance@RBX@@@3@@	0081b308	0	TO not a mapped code fn
+data/undef	_g_00823474	??_7ClientProxy@Server@Network@RBX@@6B?$GuidItem@VInstance@RBX@@@3@@	0081b314	0	TO not a mapped code fn
+data/undef	_g_008240c4	??_7?$EnumDesc@W4PhysicsReceiveMethod@NetworkSettings@RBX@@@Reflection@RBX@@6B@	008379b4	0	TO not a mapped code fn
+data/undef	_g_008247a8	??_7?$sp_counted_impl_pd@PAV?$TypedStatsItem@_N@Stats@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@3@@detail@boost@@6B@	0081e630	0	TO not a mapped code fn
+data/undef	_g_00826c0c	??_7?$Table@VVector3@G3D@@UVariations@?$MeshFactory@VTorsoMesh@ViewNew@RBX@@$00@ViewNew@RBX@@@G3D@@6B@	0083297c	0	TO not a mapped code fn
+data/undef	_g_00826c1c	??_7?$Table@VVector3@G3D@@UVariations@?$MeshFactory@VWedgeMesh@ViewNew@RBX@@$00@ViewNew@RBX@@@G3D@@6B@	00832974	0	TO not a mapped code fn
+data/undef	_g_00827194	??_7HeadBuilder@ViewNew@RBX@@6B@	00850c2c	0	TO not a mapped code fn
+data/undef	_g_008271b8	??_7HeadMesh@ViewNew@RBX@@6B@	00850c4c	0	TO not a mapped code fn
+data/undef	_g_0082e2f0	??_7?$EnumDesc@W4ErrorReporting@DebugSettings@RBX@@@Reflection@RBX@@6B@	00821840	0	TO not a mapped code fn
+data/undef	_g_0082fdac	??_7?$sp_counted_impl_p@Vrecursive_mutex@boost@@@detail@boost@@6B@	0082be3c	0	TO not a mapped code fn
+data/undef	_g_0082fdc0	??_7?$sp_counted_impl_pd@PAVDataModel@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@2@@detail@boost@@6B@	0082be78	0	TO not a mapped code fn
+data/undef	_g_0082fde8	??_7?$sp_counted_impl_pd@PAVGuiRoot@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@2@@detail@boost@@6B@	0082be64	0	TO not a mapped code fn
+data/undef	_g_00832db8	??_7?$EnumDesc@W4FormFactor@PartInstance@RBX@@@Reflection@RBX@@6B@	008228ac	0	TO not a mapped code fn
+data/undef	_g_00832dc4	??_7?$EnumDesc@W4PartType@Part@RBX@@@Reflection@RBX@@6B@	008228b8	0	TO not a mapped code fn
+data/undef	_g_00839e8c	??_7ProfilingItem@@6B?$Notifier@VInstance@RBX@@VPropertyChanged@2@@RBX@@@	0082ffcc	0	TO not a mapped code fn
+data/undef	_g_00839e9c	??_7ProfilingItem@@6B?$Notifier@VInstance@RBX@@UAncestorChanged@2@@RBX@@@	0082ffdc	0	TO not a mapped code fn
+data/undef	_g_00839eac	??_7ProfilingItem@@6B?$Notifier@VInstance@RBX@@UDescendantRemoving@2@@RBX@@@	0082ffec	0	TO not a mapped code fn
+data/undef	_g_00839ebc	??_7ProfilingItem@@6B?$Notifier@VInstance@RBX@@UDescendantAdded@2@@RBX@@@	0082fffc	0	TO not a mapped code fn
+data/undef	_g_00839ecc	??_7ProfilingItem@@6B?$Notifier@VInstance@RBX@@UChildRemoved@2@@RBX@@@	0083000c	0	TO not a mapped code fn
+data/undef	_g_00839edc	??_7ProfilingItem@@6B?$Notifier@VInstance@RBX@@UChildAdded@2@@RBX@@@	0083001c	0	TO not a mapped code fn
+data/undef	_g_00839eec	??_7ProfilingItem@@6BDebugable@RBX@@@	0083002c	0	TO not a mapped code fn
+data/undef	_g_00839ef4	??_7ProfilingItem@@6B?$Described@VInstance@RBX@@$1?sInstance@2@3QBDBVDescribedBase@Reflection@2@@Reflection@RBX@@@	00830034	0	TO not a mapped code fn
+data/undef	_g_00839efc	??_7ProfilingItem@@6B?$AbstractFactoryProduct@VInstance@RBX@@@RBX@@@	0083003c	0	TO not a mapped code fn
+data/undef	_g_00839f0c	??_7ProfilingItem@@6B?$GuidItem@VInstance@RBX@@@RBX@@@	0083004c	0	TO not a mapped code fn
+data/undef	_g_0083ba4c	??_7?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@6BICameraSubject@1@@	0084be5c	0	TO not a mapped code fn
+data/undef	_g_0083ba68	??_7?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@6BILocation@1@@	0084be78	0	TO not a mapped code fn
+data/undef	_g_0083ba70	??_7?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@6BIPrimaryPart@1@@	0084be80	0	TO not a mapped code fn
+data/undef	_g_0083ba7c	??_7?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@6BIRenderable@1@@	0084be8c	0	TO not a mapped code fn
+data/undef	_g_0083ba94	??_7?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@6BIMoving@1@@	0084bea4	0	TO not a mapped code fn
+data/undef	_g_0083baa0	??_7?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@6B?$Notifier@VPartInstance@RBX@@UCanAggregateChanged@2@@1@@	0084beb0	0	TO not a mapped code fn
+data/undef	_g_0083bab0	??_7?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@6BIControllable@1@@	0084bec0	0	TO not a mapped code fn
+data/undef	_g_0083babc	??_7?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@VPropertyChanged@2@@1@@	0084becc	0	TO not a mapped code fn
+data/undef	_g_0083bacc	??_7?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@UAncestorChanged@2@@1@@	0084bedc	0	TO not a mapped code fn
+data/undef	_g_0083badc	??_7?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@UDescendantRemoving@2@@1@@	0084beec	0	TO not a mapped code fn
+data/undef	_g_0083baec	??_7?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@UDescendantAdded@2@@1@@	0084befc	0	TO not a mapped code fn
+data/undef	_g_0083bafc	??_7?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@UChildRemoved@2@@1@@	0084bf0c	0	TO not a mapped code fn
+data/undef	_g_0083bb0c	??_7?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@UChildAdded@2@@1@@	0084bf1c	0	TO not a mapped code fn
+data/undef	_g_0083bb1c	??_7?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@6BDebugable@1@@	0084bf2c	0	TO not a mapped code fn
+data/undef	_g_0083bb24	??_7?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@6B?$Described@VInstance@RBX@@$1?sInstance@2@3QBDBVDescribedBase@Reflection@2@@Reflection@1@@	0084bf34	0	TO not a mapped code fn
+data/undef	_g_0083bb2c	??_7?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@6B?$AbstractFactoryProduct@VInstance@RBX@@@1@@	0084bf3c	0	TO not a mapped code fn
+data/undef	_g_0083bb3c	??_7?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@6B?$GuidItem@VInstance@RBX@@@1@@	0084bf4c	0	TO not a mapped code fn
+data/undef	_g_0083be90	??_7?$DescribedCreatable@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@6BICameraSubject@1@@	0084c2ac	0	TO not a mapped code fn
+data/undef	_g_0083beac	??_7?$DescribedCreatable@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@6BILocation@1@@	0084c2c8	0	TO not a mapped code fn
+data/undef	_g_0083beb4	??_7?$DescribedCreatable@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@6BIPrimaryPart@1@@	0084c2d0	0	TO not a mapped code fn
+data/undef	_g_0083bec0	??_7?$DescribedCreatable@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@6BIRenderable@1@@	0084c2dc	0	TO not a mapped code fn
+data/undef	_g_0083bed8	??_7?$DescribedCreatable@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@6BIMoving@1@@	0084c2f4	0	TO not a mapped code fn
+data/undef	_g_0083bee4	??_7?$DescribedCreatable@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@6B?$Notifier@VPartInstance@RBX@@UCanAggregateChanged@2@@1@@	0084c300	0	TO not a mapped code fn
+data/undef	_g_0083bef4	??_7?$DescribedCreatable@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@6BIControllable@1@@	0084c310	0	TO not a mapped code fn
+data/undef	_g_0083bf00	??_7?$DescribedCreatable@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@VPropertyChanged@2@@1@@	0084c31c	0	TO not a mapped code fn
+data/undef	_g_0083bf10	??_7?$DescribedCreatable@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@UAncestorChanged@2@@1@@	0084c32c	0	TO not a mapped code fn
+data/undef	_g_0083bf20	??_7?$DescribedCreatable@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@UDescendantRemoving@2@@1@@	0084c33c	0	TO not a mapped code fn
+data/undef	_g_0083bf30	??_7?$DescribedCreatable@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@UDescendantAdded@2@@1@@	0084c34c	0	TO not a mapped code fn
+data/undef	_g_0083bf40	??_7?$DescribedCreatable@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@UChildRemoved@2@@1@@	0084c35c	0	TO not a mapped code fn
+data/undef	_g_0083bf50	??_7?$DescribedCreatable@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@UChildAdded@2@@1@@	0084c36c	0	TO not a mapped code fn
+data/undef	_g_0083bf60	??_7?$DescribedCreatable@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@6BDebugable@1@@	0084c37c	0	TO not a mapped code fn
+data/undef	_g_0083bf68	??_7?$DescribedCreatable@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@6B?$Described@VInstance@RBX@@$1?sInstance@2@3QBDBVDescribedBase@Reflection@2@@Reflection@1@@	0084c384	0	TO not a mapped code fn
+data/undef	_g_0083bf70	??_7?$DescribedCreatable@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@6B?$AbstractFactoryProduct@VInstance@RBX@@@1@@	0084c38c	0	TO not a mapped code fn
+data/undef	_g_0083bf7c	??_7?$DescribedCreatable@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@6B?$GuidItem@VInstance@RBX@@@1@@	0084c39c	0	TO not a mapped code fn
+data/undef	_g_0083d654	??_7?$PropDescriptor@VHumanoid@RBX@@M@Reflection@RBX@@6B@	00827504	0	TO not a mapped code fn
+data/undef	_g_00845f30	??_7?$FactoryProduct@VFlagStand@RBX@@VPartInstance@2@$1?sFlagStand@2@3PADA@RBX@@6BICameraSubject@1@@	0084d694	0	TO not a mapped code fn
+data/undef	_g_00845f4c	??_7?$FactoryProduct@VFlagStand@RBX@@VPartInstance@2@$1?sFlagStand@2@3PADA@RBX@@6BILocation@1@@	0084d6b0	0	TO not a mapped code fn
+data/undef	_g_00845f54	??_7?$FactoryProduct@VFlagStand@RBX@@VPartInstance@2@$1?sFlagStand@2@3PADA@RBX@@6BIPrimaryPart@1@@	0084d6b8	0	TO not a mapped code fn
+data/undef	_g_00845f60	??_7?$FactoryProduct@VFlagStand@RBX@@VPartInstance@2@$1?sFlagStand@2@3PADA@RBX@@6BIRenderable@1@@	0084d6c4	0	TO not a mapped code fn
+data/undef	_g_00845f78	??_7?$FactoryProduct@VFlagStand@RBX@@VPartInstance@2@$1?sFlagStand@2@3PADA@RBX@@6BIMoving@1@@	0084d6dc	0	TO not a mapped code fn
+data/undef	_g_00845f84	??_7?$FactoryProduct@VFlagStand@RBX@@VPartInstance@2@$1?sFlagStand@2@3PADA@RBX@@6B?$Notifier@VPartInstance@RBX@@UCanAggregateChanged@2@@1@@	0084d6e8	0	TO not a mapped code fn
+data/undef	_g_00845f94	??_7?$FactoryProduct@VFlagStand@RBX@@VPartInstance@2@$1?sFlagStand@2@3PADA@RBX@@6BIControllable@1@@	0084d6f8	0	TO not a mapped code fn
+data/undef	_g_00845fa0	??_7?$FactoryProduct@VFlagStand@RBX@@VPartInstance@2@$1?sFlagStand@2@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@VPropertyChanged@2@@1@@	0084d704	0	TO not a mapped code fn
+data/undef	_g_00845fb0	??_7?$FactoryProduct@VFlagStand@RBX@@VPartInstance@2@$1?sFlagStand@2@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@UAncestorChanged@2@@1@@	0084d714	0	TO not a mapped code fn
+data/undef	_g_00845fc0	??_7?$FactoryProduct@VFlagStand@RBX@@VPartInstance@2@$1?sFlagStand@2@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@UDescendantRemoving@2@@1@@	0084d724	0	TO not a mapped code fn
+data/undef	_g_00845fd0	??_7?$FactoryProduct@VFlagStand@RBX@@VPartInstance@2@$1?sFlagStand@2@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@UDescendantAdded@2@@1@@	0084d734	0	TO not a mapped code fn
+data/undef	_g_00845fe0	??_7?$FactoryProduct@VFlagStand@RBX@@VPartInstance@2@$1?sFlagStand@2@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@UChildRemoved@2@@1@@	0084d744	0	TO not a mapped code fn
+data/undef	_g_00845ff0	??_7?$FactoryProduct@VFlagStand@RBX@@VPartInstance@2@$1?sFlagStand@2@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@UChildAdded@2@@1@@	0084d754	0	TO not a mapped code fn
+data/undef	_g_00846000	??_7?$FactoryProduct@VFlagStand@RBX@@VPartInstance@2@$1?sFlagStand@2@3PADA@RBX@@6BDebugable@1@@	0084d764	0	TO not a mapped code fn
+data/undef	_g_00846008	??_7?$FactoryProduct@VFlagStand@RBX@@VPartInstance@2@$1?sFlagStand@2@3PADA@RBX@@6B?$Described@VInstance@RBX@@$1?sInstance@2@3QBDBVDescribedBase@Reflection@2@@Reflection@1@@	0084d76c	0	TO not a mapped code fn
+data/undef	_g_00846010	??_7?$FactoryProduct@VFlagStand@RBX@@VPartInstance@2@$1?sFlagStand@2@3PADA@RBX@@6B?$AbstractFactoryProduct@VInstance@RBX@@@1@@	0084d774	0	TO not a mapped code fn
+data/undef	_g_0084601c	??_7?$FactoryProduct@VFlagStand@RBX@@VPartInstance@2@$1?sFlagStand@2@3PADA@RBX@@6B?$GuidItem@VInstance@RBX@@@1@@	0084d784	0	TO not a mapped code fn
+data/undef	_g_008470e4	??_7?$FactoryProduct@VBodyAngularVelocity@RBX@@VBodyMover@2@$1?sBodyAngularVelocity@2@3PADA@RBX@@6B?$Listener@VRunService@RBX@@VStepped@2@@1@@	00824ab4	0	TO not a mapped code fn
+data/undef	_g_008470f0	??_7?$FactoryProduct@VBodyAngularVelocity@RBX@@VBodyMover@2@$1?sBodyAngularVelocity@2@3PADA@RBX@@6BConnector@1@@	00824ac0	0	TO not a mapped code fn
+data/undef	_g_0084710c	??_7?$FactoryProduct@VBodyAngularVelocity@RBX@@VBodyMover@2@$1?sBodyAngularVelocity@2@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@VPropertyChanged@2@@1@@	00824adc	0	TO not a mapped code fn
+data/undef	_g_0084711c	??_7?$FactoryProduct@VBodyAngularVelocity@RBX@@VBodyMover@2@$1?sBodyAngularVelocity@2@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@UAncestorChanged@2@@1@@	00824aec	0	TO not a mapped code fn
+data/undef	_g_0084712c	??_7?$FactoryProduct@VBodyAngularVelocity@RBX@@VBodyMover@2@$1?sBodyAngularVelocity@2@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@UDescendantRemoving@2@@1@@	00824afc	0	TO not a mapped code fn
+data/undef	_g_0084713c	??_7?$FactoryProduct@VBodyAngularVelocity@RBX@@VBodyMover@2@$1?sBodyAngularVelocity@2@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@UDescendantAdded@2@@1@@	00824b0c	0	TO not a mapped code fn
+data/undef	_g_0084714c	??_7?$FactoryProduct@VBodyAngularVelocity@RBX@@VBodyMover@2@$1?sBodyAngularVelocity@2@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@UChildRemoved@2@@1@@	00824b1c	0	TO not a mapped code fn
+data/undef	_g_0084715c	??_7?$FactoryProduct@VBodyAngularVelocity@RBX@@VBodyMover@2@$1?sBodyAngularVelocity@2@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@UChildAdded@2@@1@@	00824b2c	0	TO not a mapped code fn
+data/undef	_g_0084716c	??_7?$FactoryProduct@VBodyAngularVelocity@RBX@@VBodyMover@2@$1?sBodyAngularVelocity@2@3PADA@RBX@@6BDebugable@1@@	00824b3c	0	TO not a mapped code fn
+data/undef	_g_00847174	??_7?$FactoryProduct@VBodyAngularVelocity@RBX@@VBodyMover@2@$1?sBodyAngularVelocity@2@3PADA@RBX@@6B?$Described@VInstance@RBX@@$1?sInstance@2@3QBDBVDescribedBase@Reflection@2@@Reflection@1@@	00824b44	0	TO not a mapped code fn
+data/undef	_g_0084717c	??_7?$FactoryProduct@VBodyAngularVelocity@RBX@@VBodyMover@2@$1?sBodyAngularVelocity@2@3PADA@RBX@@6B?$AbstractFactoryProduct@VInstance@RBX@@@1@@	00824b4c	0	TO not a mapped code fn
+data/undef	_g_0084718c	??_7?$FactoryProduct@VBodyAngularVelocity@RBX@@VBodyMover@2@$1?sBodyAngularVelocity@2@3PADA@RBX@@6B?$GuidItem@VInstance@RBX@@@1@@	00824b5c	0	TO not a mapped code fn
+data/undef	_g_00849b9c	??_7?$FactoryProduct@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@6BICameraSubject@1@@	0084b84c	0	TO not a mapped code fn
+data/undef	_g_00849bb8	??_7?$FactoryProduct@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@6BILocation@1@@	0084b868	0	TO not a mapped code fn
+data/undef	_g_00849bc0	??_7?$FactoryProduct@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@6BIPrimaryPart@1@@	0084b870	0	TO not a mapped code fn
+data/undef	_g_00849bcc	??_7?$FactoryProduct@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@6BIRenderable@1@@	0084b87c	0	TO not a mapped code fn
+data/undef	_g_00849be4	??_7?$FactoryProduct@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@6BIMoving@1@@	0084b894	0	TO not a mapped code fn
+data/undef	_g_00849bf0	??_7?$FactoryProduct@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@6B?$Notifier@VPartInstance@RBX@@UCanAggregateChanged@2@@1@@	0084b8a0	0	TO not a mapped code fn
+data/undef	_g_00849c00	??_7?$FactoryProduct@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@6BIControllable@1@@	0084b8b0	0	TO not a mapped code fn
+data/undef	_g_00849c0c	??_7?$FactoryProduct@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@VPropertyChanged@2@@1@@	0084b8bc	0	TO not a mapped code fn
+data/undef	_g_00849c1c	??_7?$FactoryProduct@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@UAncestorChanged@2@@1@@	0084b8cc	0	TO not a mapped code fn
+data/undef	_g_00849c2c	??_7?$FactoryProduct@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@UDescendantRemoving@2@@1@@	0084b8dc	0	TO not a mapped code fn
+data/undef	_g_00849c3c	??_7?$FactoryProduct@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@UDescendantAdded@2@@1@@	0084b8ec	0	TO not a mapped code fn
+data/undef	_g_00849c4c	??_7?$FactoryProduct@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@UChildRemoved@2@@1@@	0084b8fc	0	TO not a mapped code fn
+data/undef	_g_00849c5c	??_7?$FactoryProduct@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@UChildAdded@2@@1@@	0084b90c	0	TO not a mapped code fn
+data/undef	_g_00849c6c	??_7?$FactoryProduct@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@6BDebugable@1@@	0084b91c	0	TO not a mapped code fn
+data/undef	_g_00849c74	??_7?$FactoryProduct@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@6B?$Described@VInstance@RBX@@$1?sInstance@2@3QBDBVDescribedBase@Reflection@2@@Reflection@1@@	0084b924	0	TO not a mapped code fn
+data/undef	_g_00849c7c	??_7?$FactoryProduct@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@6B?$AbstractFactoryProduct@VInstance@RBX@@@1@@	0084b92c	0	TO not a mapped code fn
+data/undef	_g_00849c8c	??_7?$FactoryProduct@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@6B?$GuidItem@VInstance@RBX@@@1@@	0084b93c	0	TO not a mapped code fn
+data/undef	_g_00849d14	??_7?$DescribedCreatable@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@6BICameraSubject@1@@	0084b9b4	0	TO not a mapped code fn
+data/undef	_g_00849d30	??_7?$DescribedCreatable@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@6BILocation@1@@	0084b9d0	0	TO not a mapped code fn
+data/undef	_g_00849d38	??_7?$DescribedCreatable@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@6BIPrimaryPart@1@@	0084b9d8	0	TO not a mapped code fn
+data/undef	_g_00849d44	??_7?$DescribedCreatable@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@6BIRenderable@1@@	0084b9e4	0	TO not a mapped code fn
+data/undef	_g_00849d5c	??_7?$DescribedCreatable@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@6BIMoving@1@@	0084b9fc	0	TO not a mapped code fn
+data/undef	_g_00849d68	??_7?$DescribedCreatable@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@6B?$Notifier@VPartInstance@RBX@@UCanAggregateChanged@2@@1@@	0084ba08	0	TO not a mapped code fn
+data/undef	_g_00849d78	??_7?$DescribedCreatable@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@6BIControllable@1@@	0084ba18	0	TO not a mapped code fn
+data/undef	_g_00849d84	??_7?$DescribedCreatable@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@VPropertyChanged@2@@1@@	0084ba24	0	TO not a mapped code fn
+data/undef	_g_00849d94	??_7?$DescribedCreatable@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@UAncestorChanged@2@@1@@	0084ba34	0	TO not a mapped code fn
+data/undef	_g_00849da4	??_7?$DescribedCreatable@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@UDescendantRemoving@2@@1@@	0084ba44	0	TO not a mapped code fn
+data/undef	_g_00849db4	??_7?$DescribedCreatable@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@UDescendantAdded@2@@1@@	0084ba54	0	TO not a mapped code fn
+data/undef	_g_00849dc4	??_7?$DescribedCreatable@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@UChildRemoved@2@@1@@	0084ba64	0	TO not a mapped code fn
+data/undef	_g_00849dd4	??_7?$DescribedCreatable@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@6B?$Notifier@VInstance@RBX@@UChildAdded@2@@1@@	0084ba74	0	TO not a mapped code fn
+data/undef	_g_00849de4	??_7?$DescribedCreatable@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@6BDebugable@1@@	0084ba84	0	TO not a mapped code fn
+data/undef	_g_00849dec	??_7?$DescribedCreatable@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@6B?$Described@VInstance@RBX@@$1?sInstance@2@3QBDBVDescribedBase@Reflection@2@@Reflection@1@@	0084ba8c	0	TO not a mapped code fn
+data/undef	_g_00849df4	??_7?$DescribedCreatable@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@6B?$AbstractFactoryProduct@VInstance@RBX@@@1@@	0084ba94	0	TO not a mapped code fn
+data/undef	_g_00849e04	??_7?$DescribedCreatable@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@6B?$GuidItem@VInstance@RBX@@@1@@	0084baa4	0	TO not a mapped code fn
+data/undef	_g_0084cc30	??_7RunningBase@HUMAN@RBX@@6BHitTestFilter@2@@	0083bd6c	0	TO not a mapped code fn
+data/undef	_g_0084cc38	??_7RunningBase@HUMAN@RBX@@6BINamed@2@@	0083bd74	0	TO not a mapped code fn
+data/undef	_invalid_parameter_noinfo	__imp___invalid_parameter_noinfo	008155f4	0	TO not a mapped code fn
+data/undef	_sub_4CA360	?manage@@YAXPBTBuffer@@PAT1@H@Z	00000000	0	TO not a mapped code fn
+proven	??0DepthBlur@Render@RBX@@QAE@XZ	??0DepthBlur@Render@RBX@@QAE@XZ	007b1530	1	 proven=1 wrong=0 unproven=0
+proven	??0Instance@RBX@@IAE@PBD@Z	??0Instance@RBX@@QAE@PBD@Z	00410250	1	 proven=1 wrong=0 unproven=0
+proven	??0Instance@RBX@@IAE@XZ	??0Instance@RBX@@QAE@XZ	004100d0	2	 proven=2 wrong=0 unproven=0
+proven	??1Instance@RBX@@MAE@XZ	??1Instance@RBX@@UAE@XZ	0040fa50	6	??1?$NonFactoryProduct@VInstance@RBX@@$0A@@RBX@@UAE@XZ unpaired proven=2 wrong=0 unproven=4
+proven	??ASurfacesView@RBX@@QBEABVSurfaceView@1@W4NormalId@1@@Z	??ASurfaces@RBX@@QAEAAVSurface@1@W4NormalId@1@@Z	00422230	6	 proven=6 wrong=0 unproven=0
+proven	?_mul@Matrix3@G3D@@SAXABV12@0AAV12@@Z	?_mul@Matrix3@G3D@@CAXABV12@0AAV12@@Z	004bd9e0	1	 proven=1 wrong=0 unproven=0
+proven	?attach@Object@@QAEXPAUS@@@Z	?setParent@Instance@RBX@@QAEXPAV12@@Z	0058feb0	1	 proven=1 wrong=0 unproven=0
+proven	?begin@Instances@RBX@@QBE?AV?$_Vector_const_iterator@UInstancePtr@RBX@@V?$allocator@UInstancePtr@RBX@@@std@@@std@@XZ	?begin@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE?AV?$_Vector_iterator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@XZ	00617b60	1	 proven=1 wrong=0 unproven=0
+proven	?createFileMesh@ViewNew@RBX@@YA?AUMeshRef@2@PAVContentProvider@2@ABUVector3@G3D@@VMeshId@2@@Z	?create@FileMesh@ViewNew@RBX@@SA?AV?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@PAVContentProvider@3@ABVVector3@5@VMeshId@3@@Z	006032e0	1	 proven=1 wrong=0 unproven=0
+proven	?end@Instances@RBX@@QBE?AV?$_Vector_const_iterator@UInstancePtr@RBX@@V?$allocator@UInstancePtr@RBX@@@std@@@std@@XZ	?end@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE?AV?$_Vector_iterator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@XZ	0045d780	1	 proven=1 wrong=0 unproven=0
+proven	?formatResource@@YGXAAUText2@@IPBD@Z	?AfxFormatString1@@YGXAAV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@IPBD@Z	007b2fd0	1	 proven=1 wrong=0 unproven=0
+proven	?fromInstance@Humanoid@RBX@@SAPAV12@PAVInstance@2@@Z	?modelIsCharacter@Humanoid@RBX@@SAPAV12@PBVInstance@2@@Z	00488c60	1	 proven=1 wrong=0 unproven=0
+proven	?getHandleConst@Tool@RBX@@QBEPBVPartInstance@2@XZ	?getHandleConst@Accoutrement@RBX@@QBEPBVPartInstance@2@XZ	0054aff0	6	?connectTouchEvent@Tool@RBX@@AAEXXZ unpaired proven=1 wrong=0 unproven=5
+proven	?getMeshId@SpecialShape@RBX@@QBE?AVMeshId@2@XZ	?getMeshId@SpecialShape@RBX@@QBE?BVMeshId@2@XZ	005eaaf0	1	 proven=1 wrong=0 unproven=0
+proven	?getPartSizeXml@PartInstance@RBX@@QBEABUVector3@G3D@@XZ	?getPartSizeXml@PartInstance@RBX@@QBEABVVector3@G3D@@XZ	005632e0	1	 proven=1 wrong=0 unproven=0
+proven	?getSurfaceType@SurfaceView@RBX@@QBE?AW4SurfaceType@2@XZ	?getSurfaceType@Surface@RBX@@QBE?AW4SurfaceType@2@XZ	005db9d0	6	 proven=6 wrong=0 unproven=0
+proven	?getSurfaces@PartInstance@RBX@@QBEABVSurfacesView@2@XZ	?getSurfaces@PartInstance@RBX@@QAEAAVSurfaces@2@XZ	005631e0	6	 proven=6 wrong=0 unproven=0
+proven	?isRobloxUrl@@YA_NPBD@Z	?isRobloxSite@Http@RBX@@SA_NPBD@Z	005a2c50	1	 proven=1 wrong=0 unproven=0
+proven	?lineTo@DC@@QAEHHH@Z	?LineTo@CDC@@QAEHHH@Z	007b2fbe	1	 proven=1 wrong=0 unproven=0
+proven	?linkTo@InstanceHandle@RBX@@QAEXV?$shared_ptr@VInstance@RBX@@@boost@@@Z	?linkTo@InstanceHandle@RBX@@QAEXV?$shared_ptr@VInstance@RBX@@@boost@@@Z	007b0bf0	2	 proven=2 wrong=0 unproven=0
+proven	?loadBrowserIcons@@YAXPAVCXTPImageManager@@@Z	?InitializeIcons@@YAXPAVCXTPImageManager@@@Z	0056e740	1	 proven=1 wrong=0 unproven=0
+proven	?lua_tofunction@Lua@RBX@@YA?AVFunctionRef@12@PAUlua_State@@H@Z	?fromPointAndDirection@Line@G3D@@SA?AV12@ABVVector3@2@0@Z	005e9120	1	 proven=1 wrong=0 unproven=0
+proven	?moveTo@DC@@QAE?AUPoint@@HH@Z	?MoveTo@CDC@@QAE?AVCPoint@@HH@Z	007b2fc4	1	 proven=1 wrong=0 unproven=0
+proven	?onDescendentRemoving@Instance@RBX@@MAEXABV?$shared_ptr@VInstance@RBX@@@boost@@@Z	?onDescendentRemoving@Instance@RBX@@UAEXABV?$shared_ptr@VInstance@RBX@@@boost@@@Z	004d87b0	1	 proven=1 wrong=0 unproven=0
+proven	?pvsToParts@DragUtilities@RBX@@SAXABV?$vector@PAVPVInstance@RBX@@V?$allocator@PAVPVInstance@RBX@@@std@@@std@@AAV?$vector@V?$weak_ptr@VPartInstance@RBX@@@boost@@V?$allocator@V?$weak_ptr@VPartInstance@RBX@@@boost@@@std@@@4@@Z	?collectDragParts@RBX@@YAXABV?$vector@PAVInstance@RBX@@V?$allocator@PAVInstance@RBX@@@std@@@std@@AAV?$vector@V?$weak_ptr@VPartInstance@RBX@@@boost@@V?$allocator@V?$weak_ptr@VPartInstance@RBX@@@boost@@@std@@@3@@Z	005bf0c0	1	 proven=1 wrong=0 unproven=0
+proven	?readableString@Guid@RBX@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z	?readableString@Guid@RBX@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z	007b05e0	3	?write@DeleteInstanceItem@Replicator@Network@RBX@@UAEXAAVBitStream@RakNet@@@Z unpaired proven=2 wrong=0 unproven=1
+proven	?registerContent@ContentProvider@RBX@@SA?AVContentId@2@AAV?$basic_istream@DU?$char_traits@D@std@@@std@@ABVName@2@@Z	?registerImageContent@RBX@@YA?AVContentId@1@AAV?$basic_istream@DU?$char_traits@D@std@@@std@@ABVName@1@@Z	005a6f90	1	 proven=1 wrong=0 unproven=0
+proven	?reset@SharedPtrResetShim@@QAEXXZ	?reset@?$shared_ptr@VInstance@RBX@@@boost@@QAEXXZ	0057ee70	3	 proven=3 wrong=0 unproven=0
+proven	?setAlignment@DC@@QAEII@Z	?SetTextAlign@CDC@@QAEII@Z	007b2fca	2	 proven=2 wrong=0 unproven=0
+proven	?setC0@JointInstance@RBX@@QAEXABVCoordinateFrame@G3D@@@Z	?setC0@AutoJoint@RBX@@QAEXABVCoordinateFrame@G3D@@@Z	0046a0f0	2	 proven=2 wrong=0 unproven=0
+proven	?setC1@JointInstance@RBX@@QAEXABVCoordinateFrame@G3D@@@Z	?setC1@AutoJoint@RBX@@QAEXABVCoordinateFrame@G3D@@@Z	0046a120	4	 proven=4 wrong=0 unproven=0
+proven	?setPart0@JointInstance@RBX@@QAEXPAVPartInstance@2@@Z	?setPart0@AutoJoint@RBX@@QAEXPAVPartInstance@2@@Z	005880d0	3	 proven=3 wrong=0 unproven=0
+proven	?setPart1@JointInstance@RBX@@QAEXPAVPartInstance@2@@Z	?setPart1@AutoJoint@RBX@@QAEXPAVPartInstance@2@@Z	005880f0	3	 proven=3 wrong=0 unproven=0
+proven	?showBrowserPopup@@YAPAVCBrowserView@?1??showHelp@CRobloxView@@QAEXXZ@UtagRECT@@PAVCWnd@@V?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@PAUIDispatch@@@Z	?showBrowserPopup@@YAPAVCBrowserView@@UtagRECT@@PAVCWnd@@V?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@PAUIDispatch@@@Z	00648fc0	1	 proven=1 wrong=0 unproven=0
+proven	?usesMegaTexture@Part@ViewNew@RBX@@QBE_NXZ	?usesMegaTexture@Part@ViewNew@RBX@@ABE_NXZ	00607460	1	 proven=1 wrong=0 unproven=0
+proven	_fn_00401a00	??$doDeclare@$1?sRunService@RBX@@3PADA@Name@RBX@@CAABV01@XZ	00459150	1	 proven=1 wrong=0 unproven=0
+proven	_fn_00491360	?classDescriptor@?$Described@VPlayer@Network@RBX@@$1?sPlayer@23@3PADAV?$FactoryProduct@VPlayer@Network@RBX@@VInstance@3@$1?sPlayer@23@3PADA@3@@Reflection@RBX@@SAAAVClassDescriptor@23@XZ	0042f1b0	1	 proven=1 wrong=0 unproven=0
+proven	_fn_0049a8a0	?classDescriptor@?$Described@VPlayers@Network@RBX@@$1?sPlayers@23@3PADAV?$NonFactoryProduct@VInstance@RBX@@$1?sPlayers@Network@2@3PADA@3@@Reflection@RBX@@SAAAVClassDescriptor@23@XZ	0042f220	1	 proven=1 wrong=0 unproven=0
+proven	_fn_0049ec80	?classDescriptor@?$Described@VNetworkSettings@RBX@@$1?sNetworkSettings@2@3QBDBV?$FactoryProduct@VNetworkSettings@RBX@@VItem@GlobalSettings@2@$1?sNetworkSettings@2@3QBDB@2@@Reflection@RBX@@SAAAVClassDescriptor@23@XZ	0042f140	1	 proven=1 wrong=0 unproven=0
+proven	_fn_006a0920	??2@YAPAXI@Z	007b2196	1	 proven=1 wrong=0 unproven=0
+proven	_g@4	?findColor@LDraw2RobloxMapRoot@LDraw2Lua@RBX@@QAEPAVLDraw2RobloxColorMap@23@H@Z	005a86c0	1	 proven=1 wrong=0 unproven=0

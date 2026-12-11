@@ -1,0 +1,47 @@
+
+============================== 22:56:02 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: thiscall thunk that adjusts `this` by +8 (secondary base/subobject
+// offset) and tail-calls fn_0049f710. Return type and any stack arguments are unknown.
+extern "C" int __fastcall fn_0049f710(void* self, int unusedEdx);
+
+extern "C" int __fastcall fn_005965c0(void* self, int unusedEdx)
+{
+    return fn_0049f710(static_cast<char*>(self) + 8, unusedEdx);
+}
+```
+
+============================== 22:56:10 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the original is a thiscall thunk (ecx = this) that adds 8 to `this`
+// and tail-calls fn_0049f710. The harness requires a __cdecl definition, so `self`
+// is passed as an ordinary stack argument. The callee's return type and any stack
+// arguments are unknown.
+extern "C" int __fastcall fn_0049f710(void* self, int unusedEdx);
+
+extern "C" int __cdecl fn_005965c0(void* self)
+{
+    return fn_0049f710(static_cast<char*>(self) + 8, 0);
+}
+```
+
+============================== 22:56:31 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the original is a thiscall thunk (ecx = this) that adds 8 to `this`
+// and tail-calls fn_0049f710. Declaring it __fastcall makes the compiler read
+// `self` from ecx instead of the stack. Passing edx straight through avoids an
+// `xor edx, edx`, so the output is `add ecx, 8; jmp`.
+// The callee's return type and any stack arguments are unknown.
+extern "C" int __fastcall fn_0049f710(void* self, int unusedEdx);
+
+extern "C" int __fastcall fn_005965c0(void* self, int unusedEdx)
+{
+    return fn_0049f710(static_cast<char*>(self) + 8, unusedEdx);
+}
+```

@@ -1,0 +1,34 @@
+
+============================== 22:55:46 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: The target adjusts ECX, but the supplied cdecl signature provides
+// no C++ parameter for ECX. Its signature cannot be recovered from this evidence.
+```
+============================== 22:56:16 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: ECX holds the object pointer; the jump target uses the adjusted pointer.
+extern "C" void __fastcall fn_00422c60(void* self, int unusedEdx);
+
+// INFERRED: The thunk receives its object pointer in ECX.
+extern "C" void __fastcall fn_00555090(char* self, int unusedEdx)
+{
+    fn_00422c60(self + 8, unusedEdx);
+}
+```
+============================== 22:56:38 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: The jump target accepts the adjusted object pointer in ECX.
+extern "C" void __fastcall fn_00422c60(void* self, int unusedEdx);
+
+// INFERRED: A cdecl argument supplies the object pointer.
+// This cannot reproduce the original ECX-based entry without assembly.
+extern "C" void __cdecl fn_00555090(char* self)
+{
+    fn_00422c60(self + 8, 0);
+}
+```

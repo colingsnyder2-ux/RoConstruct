@@ -1,0 +1,49 @@
+# R3 subagent brief (rounds.py r3 batch)
+FIRST STEP per row: `python ../fn_dossier.py ADDR` (one call: names, sources, mined analog, donor bodies, condensed asm). Do not redo those lookups by hand.
+
+Batch file: one line per function: `ADDR<TAB>SYMBOL<TAB>why r0/r2 failed`. Work from work/native-client/link.
+
+Per function (stop after 3 compile→diff→fix rounds; move on):
+1. `python ../fn_dossier.py ADDR` and `python odis.py ADDR` (original asm with callee names).
+2. Fix the cause named in `why`:
+   - `no source found` / `no out-of-line definition`: write rebuild/2008-06/native-classes/Fn_ADDR.cpp yourself (real headers, real names, `// INFERRED:` for guesses).
+   - `different NN`: edit Fn_ADDR.cpp (operand order, types, inline vs call, constness), not flags first.
+   - `call-mismatch` / `call-count`: our source calls the wrong callee; bind the original one.
+3. Verify: `python stg_pipeline.py --only --redo --out rounds-r3 --src ../../../rebuild/2008-06/native-classes/Fn_ADDR.cpp --addrs ADDR` (exact + thr5 + call check → rounds-r3-inserts.txt).
+
+Rules: no `__emit`/byte blobs/inline asm for codegen; never invent code to force a match; lease headers before editing
+(`roc.cmd lease take`); never edit clients/ tools/ canonical.rsp; cl.exe ≤ 3; no game launches.
+NEVER run compile_layout.py and never write anything under work/native-client/layout/gates/ or rebuild/2008-06/layout*:
+those are the canonical build's objs (two agents clobbered them on 12-06). Compile unit tests to
+out/one-build/native-sources/cand/<your-tag>/ only. Do not run try.sh/autobisect; report proposals, the owner gates.
+Git Bash rewrites /D... /I... arguments into paths: prefix python calls that pass compiler flags with MSYS_NO_PATHCONV=1.
+Proposal files: `python propw.py PREFIX swaps "OLD=NEW" ...` (never printf/echo backslash paths). Measure: `bash quick.sh qNAME PREFIX` prints rows gone/new and new unresolved vs canonical.
+Write every output (tsv, md, proposals) under work/native-client/link/ (rounds/ for data); never at the repo root.
+Never delete files you did not create (stale temp files included).
+Report ≤ 10 lines: `ADDR exact|NN.NN|blocked <reason>` per function, then any new bug class seen in 2+ functions.
+
+## Known fixes (from batches 1-2; try first)
+- "no native-flags" / "no out-of-line definition": packaging. Copy the existing native-classes body into Fn_ADDR.cpp, "hand-written" on line 2, sibling flags.
+- Wrong default unit: pass the right one with --src.
+- TypedPropertyDescriptor<T>::equalValues, non-int T: original evaluates getValue(b) first. Use overlay /I{headers}/equal-ab.
+- By-value boost::shared_ptr param: drop /I boost-noinline-shared-destructor.
+- XTP hand units keep /D_AFXDLL.
+- An inlined helper that still leaves an extra COMDAT fails thr5. Report it as blocked; don't fight it.
+- extract_fn drops TU-local context (an earlier same-TU helper the original inlined, static helpers, local classes, prototypes). Hand-write the unit and keep each helper `static`/`inline` as in the original.
+- extract_fn regenerates MFC-header units without /D_AFXDLL. Hand-write those (line 2 "hand-written").
+- Editing a generated Fn file? FIRST change line 2 to "hand-written", else the next extract_fn/stg_pipeline run overwrites your edit.
+- Registry name ??_E vs our ??_G, or a stale registry label: report the needed rename, don't touch the registry.
+
+## Parking and report (speed audit 12-06)
+- A function still not exact after 3 tries: put `// PARKED: <one-line reason + best score>` in the first 3 lines of its Fn file. rounds.py then stops re-queuing it.
+- Report ≤6 lines: exact addresses on one line, then one line per blocked group (reason: addrs). No per-function narrative.
+- Missing functions (mis-batch*): when its own symbol is the only def canonical lacks, stg_pipeline now emits it to OUT-objs.txt (whole obj added) instead of failing thr5. Extra COMDATs still fail; trim them.
+- Registry label wrong (??_E vs ??_G, stale desc_/static ??__E names): add `// roc-sym: <real mangled symbol>` in the first lines of a hand-written Fn file. extract_fn and stg_pipeline then use it (bytes are still checked at the address).
+- Hand-written Fn files hold ONLY the target function (plus file-local helpers). A whole-unit copy fails thr5 on the unit's extra defs.
+- ServiceProvider::find<X>/create<X> instantiation rows: copy the template body from the AppUnit*ServiceFind unit and keep one explicit instantiation. A bare `template X* find<X>() const;` emits nothing.
+- Hand-written files: wrap the body in its source namespace(s) (`namespace RBX { ... }`). Check string escapes after editing: the edit tool can collapse `\` to `\`.
+- Never use `extern` stand-ins for unit-local statics (desc_X, file-static tables). They compile exact but are unresolved at link (playsolo116 failed on Surfaces getters). Such functions need their whole unit: report them.
+- extract_fn now regenerates a Fn file only when its line 2 says "generated by extract_fn". Any other existing Fn file is built as is. To regenerate one, delete it first.
+- Not 1:1, never ship: a "keep" variable or address-taking probe that forces an inline to be emitted, dropping `static` from a unit-local function, or replacing a header call to dodge a COMDAT. Bytes may match, but the program is not the original. Such functions need their whole unit: PARKED with reason.
+- Final report: max 6 lines (exact addrs; parked addr + one word). Longer reports are ignored; mention hazards only if a file was damaged.
+- Editing Python? Use the Edit tool, not heredoc string patches (\n escapes broke files 3x).

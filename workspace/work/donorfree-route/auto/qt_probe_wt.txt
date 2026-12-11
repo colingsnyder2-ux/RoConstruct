@@ -1,0 +1,43 @@
+armed import breakpoint _invalid_parameter_noinfo 0x72f3ccc9
+armed import breakpoint _purecall 0x72f419d7
+armed import breakpoint abort 0x72f4256b
+C++ throw #1; code addresses on stack:
+    0059893c ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    0076006e ?DrawControlGroupPopup@CXTPRibbonTheme@@UAE?AVCSize@@PAVCDC@@PAVCXTPControlPopup@@H@Z+12e
+    00640069 _png_read_row+369
+    00610069 __catch$?_Copy@?$_Tree@V?$_Tmap_traits@IVVector3@Ogre@@U?$less@I@std@@V?$allocator@U?$pair+7
+    0064005f _png_read_row+35f
+    00760065 ?DrawControlGroupPopup@CXTPRibbonTheme@@UAE?AVCSize@@PAVCDC@@PAVCXTPControlPopup@@H@Z+125
+    0057005c ??0RenderState@RenderDevice@G3D@@QAE@HHH@Z+1cc
+    004e0049 ??0?$stream_buffer@V?$basic_gzip_compressor@V?$allocator@D@std@@@iostreams@boost@@U?$char_+39
+    004f0044 ?insert@?$_Tree@V?$_Tmap_traits@PAVTeam@RBX@@V?$vector@V?$basic_string@DU?$char_traits@D@s+134
+    00530057 ?writeXmlSelection@CWorkspace@@QAE?AV?$auto_ptr@VXmlElement@@@std@@XZ+47
+first-chance AV (left to the app) at 6d16633a $R00017A+6c3bc03a
+exception c0000005 at 6d16633a $R00017A+6c3bc03a (tid 40704, main 33488)
+crash after 2.96s
+fault rva 0000633a
+fault module \Device\HarddiskVolume3\Windows\WinSxS\x86_microsoft.vc90.crt_1fc8b3b9a1e18e3b_9.0.30729.9635_none_508ff82ebcbafee0\msvcp90.dll access 3131961381 addr 00000000
+eax 00000000 ecx 0cdbfda4 edx baadf011 esp 0cdbfd74 ebp 0cdbfd80
+seh chain (teb32 296000):
+   rec 0cdbfe2c next 0cdbfe78 handler 00845942 __ehhandler$?threadProc@worker_thread@RBX@@CAXV?$shared_ptr@Udata@worker_thread@RBX@@@boos+0
+   rec 0cdbfe78 next 0cdbfea4 handler 0081ef68 __ehhandler$?combine@@YG?AUResult@@UIterator@@0@Z+0
+   rec 0cdbfea4 next 0cdbff58 handler 0083bae9 __ehhandler$?run_in_background@RBX@@YAXABV?$function0@XV?$allocator@Vfunction_base@boost@@+0
+   rec 0cdbff58 next 0cdbffcc handler 72f3cf5e $R00017A+72192c5e
+   rec 0cdbffcc next 0cdbffe4 handler 772b0d40 $R00017A+76506a40
+   rec 0cdbffe4 next ffffffff handler 772ea401 $R00017A+76540101
+  stack 005c31fa ?invoke@?$function_obj_invoker0@V?$bind_t@W4work_result@worker_thread@RBX@@P6A?AW4123@V?$b+1a
+  stack 0048be5a ??$_Allocate@W4TopBottom@Feature@RBX@@@std@@YAPAW4TopBottom@Feature@RBX@@IPAW4123@@Z+1a
+  stack 0048e062 ?_Insert_n@?$vector@PBVPrimitive@RBX@@V?$allocator@PBVPrimitive@RBX@@@std@@@std@@IAEXV?$_V+a2
+  stack 007aecd4 ?threadProc@worker_thread@RBX@@CAXV?$shared_ptr@Udata@worker_thread@RBX@@@boost@@ABV?$func+44
+  stack 0044f601 func_005a7410+d1
+  stack 0081fec3 __ehhandler$?get_slots@?A0x91ea0cf3@@YAPAV?$vector@PAXV?$allocator@PAX@std@@@std@@_N@Z+0
+  stack 0044f83a ?set@tss@detail@boost@@QAEXPAX@Z+6a
+  stack 00845942 __ehhandler$?threadProc@worker_thread@RBX@@CAXV?$shared_ptr@Udata@worker_thread@RBX@@@boos+0
+  stack 0044b592 func_00596430+32
+  stack 0049baad ??R?$function0@_NV?$allocator@Vfunction_base@boost@@@std@@@boost@@QBE_NXZ+3d
+  stack 0081ef68 __ehhandler$?combine@@YG?AUResult@@UIterator@@0@Z+0
+  stack 006955b7 ?run_in_background@RBX@@YAXABV?$function0@XV?$allocator@Vfunction_base@boost@@@std@@@boost+77
+  stack 0083bae9 __ehhandler$?run_in_background@RBX@@YAXABV?$function0@XV?$allocator@Vfunction_base@boost@@+0
+  stack 0044b557 func_00596400+27
+  stack 00505d0a _thread_proxy@4+5a
+  stack 008e7364 ?stored_vtable@?1???$assign_to@V?$bind_t@XP6AXABV?$function0@XV?$allocator@Vfunction_base@+0

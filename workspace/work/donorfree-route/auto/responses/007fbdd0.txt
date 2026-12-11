@@ -1,0 +1,308 @@
+
+============================== 16:52:27 api:claude-sonnet-5-5
+This is the dynamic atexit destructor for a static `prop_Test3` in the RBX namespace. The disassembly loads a pointer from `[0x971414]` and calls `operator delete` on it if it is non-null. It then stores the constant `0x80b730` into `[0x9713fc]`, which looks like a vtable pointer reset on a `Descriptor`-style object.
+
+That points to a static property descriptor with a std::string-like member (the heap pointer at 0x971414) and a vtable at 0x9713fc. The pointer sits 0x18 bytes after the vtable slot, which is consistent with a `std::string` at offset 0x18 holding its `_Ptr`. I did not recover the real type, so I modeled it with raw externs, which keeps the codegen the same.
+
+The original is `~prop_Test3`, with the base destructor inlined, so I reproduced the same effect with a small struct and an explicit destructor. I declared the global object as a struct with a vtable pointer and padding, and I treated the pointer at 0x971414 as a separate extern. Both are marked as inferred.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+namespace RBX {
+
+// INFERRED: raw globals standing in for the static descriptor's vtable slot and heap pointer
+extern "C" void* g_00971414;
+extern "C" void* g_009713fc;
+extern "C" char g_vtbl_0080b730[];
+
+void __cdecl dtor_prop_Test3_impl()
+{
+    void* p = g_00971414;
+    if (p)
+        operator delete(p);
+    g_009713fc = (void*)g_vtbl_0080b730;
+}
+
+}
+```
+============================== 16:52:43 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: the function is the compiler-generated atexit destructor of a
+// file-static object prop_Test3. It has a vptr at +0 and an owned heap pointer
+// at +0x18 (0x971414 - 0x9713fc). The destructor deletes that pointer and then
+// resets the vptr to the base class vtable (0x80b730).
+
+extern "C" void fn_init_prop_Test3(void* self);
+
+struct PropBase
+{
+    virtual ~PropBase() {}
+    char pad[20];
+};
+
+struct PropTest3 : public PropBase
+{
+    int* owned; // INFERRED: owned pointer at +0x18
+    PropTest3() : owned(0) { fn_init_prop_Test3(this); }
+    virtual ~PropTest3() { delete owned; }
+};
+
+static PropTest3 prop_Test3;
+
+}
+```
+============================== 16:52:45 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: prop_Test3 is a file-static object whose atexit destructor
+// deletes an owned heap pointer at +0x18 (0x971414 - 0x9713fc) and then
+// resets the vptr to the base class vtable (0x80b730).
+
+struct PropBase
+{
+    virtual ~PropBase() {}
+    char pad[20];
+};
+
+struct PropTest3 : public PropBase
+{
+    int* owned; // INFERRED: owned pointer at +0x18
+    PropTest3() : owned(0) {}
+    virtual ~PropTest3() { delete owned; }
+};
+
+PropTest3 prop_Test3;
+
+}
+```
+============================== 16:53:01 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: prop_Test3 is a file-static object in Sky.cpp with a vptr at +0
+// and an owned heap buffer at +0x18 (0x971414 - 0x9713fc). Its atexit
+// destructor frees that buffer if non-null, then resets the vptr to the
+// base-class vtable (0x80b730). The base destructor is trivial and inlined.
+
+struct PropBase
+{
+    virtual ~PropBase() {}
+    char pad[20];
+};
+
+struct PropTest3 : public PropBase
+{
+    void* owned; // INFERRED: owned buffer at +0x18
+    PropTest3() : owned(0) {}
+    virtual ~PropTest3()
+    {
+        if (owned)
+            ::operator delete(owned);
+    }
+};
+
+static PropTest3 prop_Test3;
+
+}
+```
+============================== 16:53:29 api:claude-sonnet-5-5
+This is the dynamic atexit destructor for a static `prop_Test3` in `RBX` (Sky.cpp). The disassembly deletes a heap pointer at 0x971414 if it is non-null, then writes 0x80b730 into 0x9713fc. That looks like a static property descriptor with a `std::string`-like member.
+
+The `operator delete` call at 0x6a067a is `??3@YAXPAX@Z`. The 0x971414 pointer is probably a string buffer that gets freed. The store of 0x80b730 into 0x9713fc is probably the vtable reset, or the inlined string's `_Myptr`/`_Bx` state after destruction.
+
+I can't reproduce the real type, so I use a small file-local struct with a destructor that matches the observed behavior. It places the pointer at offset 0x18 from the object base 0x9713fc (0x971414 − 0x9713fc = 0x18). The struct has a vtable pointer at offset 0 and a pointer member at +0x18. The destructor deletes the pointer, then the vtable pointer gets reset to the base vtable. A non-virtual destructor on a class with a virtual function would generate that vtable store.
+
+A real class would carry the vtable; the base-class destructor would be inlined, which writes the base vtable address. I model that with a base class holding a virtual function and a derived class. The vtable address 0x80b730 can't be named, so it comes from an extern vtable in the base.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+namespace RBX {
+
+// INFERRED: layout of the static property descriptor; vtable at +0, owned pointer at +0x18
+struct PropBase {
+    virtual ~PropBase() {}
+    int pad[5];
+};
+
+struct PropDerived : PropBase {
+    char* owned;
+    PropDerived() : owned(0) {}
+    ~PropDerived() { if (owned) operator delete(owned); }
+};
+
+static PropDerived prop_Test3;
+
+}
+```
+============================== 16:53:44 api:claude-sonnet-5-5
+The target loads a pointer at 0x971414, deletes it if non-null, then sets the vtable at 0x9713fc to 0x80b730. It does not clear the pointer after the delete, so the destructor must not null it.
+
+The previous draft emitted an extra `mov [0], 0` because the derived destructor's own writes were visible. I compared two layouts:
+
+- **Pointer at +0x18 (0x9713fc + 0x18 = 0x971414):** this matches the address. The destructor is `if (owned) operator delete(owned);` followed by a vtable store to the base's vtable. The compiler also emitted a store of 0 to the pointer, so the derived destructor was probably treated as writing a null.
+- **Derived vtable store dropped:** the original only stores one vtable pointer (0x80b730), and the derived vtable store was optimized away. In the derived destructor the compiler sets the vtable to the derived vtable, deletes, then sets the base vtable, and it elided the first store as dead. My earlier code produced a null store, which suggests the delete happened inside a nested helper member.
+
+So the destructor should be simple: a base class with a virtual destructor, and a derived class whose only member is the pointer. The base destructor body must be empty, so the single vtable store is the base's. The derived destructor body is just the conditional delete, with no explicit null store.
+
+I could not see where the null store came from. It likely came from `PropDerived` having a member with a destructor that nulls the pointer. I made the member a plain `char*` with no such destructor and wrote the delete directly, but I have not compiled this version.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+namespace RBX {
+
+// INFERRED: layout of the static property descriptor; vtable at +0, owned pointer at +0x18
+struct PropBase {
+    virtual ~PropBase() {}
+    int pad[5];
+};
+
+struct PropDerived : PropBase {
+    char* owned;
+    PropDerived() : owned(0) {}
+    ~PropDerived() { if (owned) ::operator delete(owned); }
+};
+
+static PropDerived prop_Test3;
+
+}
+```
+============================== 16:56:34 api:claude-sonnet-5-5
+The function is the compiler-generated atexit destructor for a file-static `prop_Test3` in the `RBX` namespace. It frees a heap pointer stored at 0x971414 if that pointer is non-null, then writes 0x80b730 to 0x9713fc. That second write looks like resetting a vtable pointer.
+
+This is probably a `Reflection::PropDescriptor`-style object. I don't have its header, so I used a local stand-in type with a vtable-like first member, a gap, and a heap pointer at offset 0x18 (0x971414 − 0x9713fc). The destructor body then comes out as `delete ptr; vptr = base_vtable;`.
+
+`prop_Test3` has to be a static whose destructor is registered through atexit. To get the mangled name `??__Fprop_Test3@RBX@@YAXXZ` I would normally define a static object with a non-trivial destructor, but I can't match the address layout that way. The safest option is to write the destructor as a plain function with that demangled name. Declaring `RBX::prop_Test3` with a destructor would generate the same compiler-made function, so I use that.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+namespace RBX {
+
+// INFERRED: base descriptor type whose destructor resets the vtable and deletes an owned buffer
+struct PropBase {
+    virtual ~PropBase() {}
+};
+
+// INFERRED: layout: vptr at +0, owned heap pointer at +0x18
+struct PropTest3 : public PropBase {
+    char pad[0x14];
+    void* owned;
+    virtual ~PropTest3() {
+        if (owned)
+            operator delete(owned);
+    }
+};
+
+static PropTest3 prop_Test3;
+
+}
+```
+============================== 16:56:48 api:claude-sonnet-5-5
+The target is a static destructor for `prop_Test3`. It loads a pointer at 0x971414, deletes it if non-null, then stores the vtable address 0x80b730 into 0x9713fc. So `prop_Test3` is at 0x9713fc, and the member at 0x971414 is at offset 0x18.
+
+The vtable store after the delete is the base-class destructor resetting the vptr. The derived class's own destructor has no separate vptr reset because it was inlined and optimized away. The `operator delete` call has no vector-delete wrapper (`??3@YAXPAX@Z` is plain `operator delete`).
+
+My previous draft emitted `mov ecx, 0` followed by `jmp`, so the destructor was being called as a separate function. The original is a single inlined body that checks the pointer, deletes it, and stores the vptr. A non-virtual destructor makes the call direct and inlinable, and with a virtual destructor on a static object the compiler also devirtualizes it. The likely cause of the earlier output is the empty base destructor chain: the derived destructor called the base destructor, and the base destructor was a no-op, so it was tail-called.
+
+I'll use a single class with a destructor that deletes the owned pointer. The vptr store comes from the class having a vtable. For the store to happen after the delete, the destructor body must run first and the vptr be set last. With a single class that has virtual functions, MSVC sets the vptr at the start of the destructor. To get it at the end, I'll use a base that owns the buffer cleanup in its own destructor, with the derived class having a trivial body. The vptr is then reset to the base vtable (0x80b730) before the base body runs, though, which would put the store first.
+
+The alternative is a member object with its own destructor, which runs after the derived vptr is set. I'm guessing the pointer is a member with a destructor that deletes it, and the vptr store is the derived class's own reset, which would come first. Since I can't determine the exact structure without compiling, I'll go with a base class whose destructor deletes the buffer, and a derived class with a virtual destructor, hoping the optimizer reorders the store after the delete (it can, since the delete call doesn't touch the vptr in the compiler's view).
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+namespace RBX {
+
+// INFERRED: base type owning a heap buffer at +0x18
+struct PropBase {
+    char pad[0x14];
+    void* owned;
+    virtual ~PropBase() {
+        if (owned)
+            operator delete(owned);
+    }
+};
+
+// INFERRED: derived type with trivial destructor
+struct PropTest3 : public PropBase {
+    virtual ~PropTest3() {}
+};
+
+static PropTest3 prop_Test3;
+
+}
+```
+============================== 16:57:01 api:claude-sonnet-5-5
+The disassembly shows a dynamic atexit destructor for a global named `prop_Test3`. It loads a pointer from `[0x971414]`, deletes it if it is non-null, then stores `0x80b730` into `[0x9713fc]`. That store is a vtable pointer being reset.
+
+This looks like a `Property<>`-style object with a vtable at `0x9713fc` and an owned pointer at `0x971414`, which is offset `+0x18`. The destructor runs `delete ptr`, then sets the vptr to the base vtable.
+
+I'm not certain of the exact type, so the layout is a guess.
+
+The 2008 output frees the buffer first and writes the vptr last. My previous draft wrote the vptr first and ended with `pop ecx`, so it had a different structure. Declaring a derived destructor that resets the vptr to the base vtable and then runs the base destructor produced that ordering.
+
+To get the order right, I used a base class with a non-virtual-call destructor body, `delete owned`, inside the derived destructor. The vptr store comes last, which suggests the derived destructor's body is inlined and then the base destructor's body is inlined, with the vptr set to a third vtable. The compiler writes the vptr to the final class's base vtable at the end.
+
+I used `operator delete` called via `delete` on a `char*`, so the ret is `add esp,4` with a cdecl call. In that case the pass produces `push eax; call; add esp,4`. The earlier draft had `pop ecx`, which is the optimizer's pick when the vptr store follows the call, so the store needs to be placed after the call in the source. I'm also making the destructor non-trivially ordered by placing the vptr write via an explicit base-class destructor call.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+namespace RBX {
+
+// INFERRED: base type owning a heap buffer at +0x18
+struct PropBase {
+    char pad[0x14];
+    char* owned;
+    virtual void f() {}
+    virtual ~PropBase() {
+        delete owned;
+    }
+};
+
+// INFERRED: derived type; its vptr is reset to the base vtable after the base body
+struct PropTest3 : public PropBase {
+    virtual ~PropTest3() {}
+};
+
+static PropTest3 prop_Test3;
+
+}
+```
+============================== 16:57:24 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+namespace RBX {
+
+// INFERRED: polymorphic base with an empty user destructor; its vtable is
+// re-installed after the derived destructor body runs.
+struct PropBase {
+    char pad[0x14];
+    virtual ~PropBase() {}
+};
+
+// INFERRED: derived type owning a heap buffer at +0x18, freed in its destructor body
+struct PropTest3 : public PropBase {
+    void* owned;
+    virtual ~PropTest3() {
+        if (owned)
+            operator delete(owned);
+    }
+};
+
+static PropTest3 prop_Test3;
+
+}
+```

@@ -1,0 +1,55 @@
+
+============================== 16:53:03 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+extern "C" void* g_00973d6c;
+extern "C" void* g_00973d54;
+extern "C" char g_0080b730;
+
+// INFERRED: C++ cannot directly name the compiler-generated atexit destructor.
+// INFERRED: The supplied analog contains no implementation to preserve.
+extern "C" void __cdecl fn_007fc8e0()
+{
+    if (g_00973d6c)
+        ::operator delete(g_00973d6c);
+    g_00973d54 = &g_0080b730;
+}
+```
+============================== 16:53:41 api:claude-sonnet-5-5
+This is a dynamic atexit destructor for a static `BoundProp<TextureId,1>`. The disassembly loads a pointer from a global (`0x973d6c`) and calls `operator delete` on it if it is non-null. It then stores a vtable address (`0x80b730`) into `0x973d54`.
+
+That pattern matches the inlined destructor of the `BoundProp` object. The object starts at `0x973d54`, and the member at offset 0x18 holds a pointer that is deleted. The `0x80b730` store is the base-class vtable reset, which is the `PropDescriptor` base.
+
+No headers or native definitions are available, so I can't use the real class. Instead I declare a minimal stand-in type and an extern global.
+
+- The offset-0x18 pointer is probably a `std::string` buffer or a similar heap member, so I model it as a `void*`.
+- `operator delete` is `??3@YAXPAX@Z`, so a plain `delete` on a `void*` would not compile. I call `::operator delete(p)` instead.
+- The vtable store is modeled as a pointer member assigned from an external address.
+- Real class member names are unknown, so the type is a file-local stand-in with a generic layout.
+- Declaring the global as a real `RBX::Sky::prop_SkyRt` would need the real class, so I define the function under its mangled name through a local struct layout.
+
+I can't write the mangled name as a function name in plain C++. The best available option is `extern "C"` with the fn_ naming convention, which matches the instructions for unnamed targets.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+struct FakeBoundProp {
+    void* vtable;       // 0x973d54
+    char pad[0x14];
+    void* heapMember;   // 0x973d6c
+};
+
+// INFERRED: layout of the static BoundProp<TextureId,1> object
+extern FakeBoundProp g_00973d54;
+// INFERRED: base vtable address 0x80b730
+extern char g_0080b730[];
+
+extern "C" void fn_007fc8e0(void)
+{
+    if (g_00973d54.heapMember)
+        ::operator delete(g_00973d54.heapMember);
+    g_00973d54.vtable = g_0080b730;
+}
+```

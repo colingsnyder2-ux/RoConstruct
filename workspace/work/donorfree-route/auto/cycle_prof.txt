@@ -1,0 +1,13 @@
+classnames_gen.py     1s  classnames_gen: stubbed class-name globals {'PADA': 21, 'PBDB': 0, 'QBDB': 10}, sources ok 2/2
+declare_gen.py      1s  declare_gen: stubbed declare-family 57, class names 35, defined directly 8, spelling aliases 30
+createfix.py        1s  createfix: stubbed create<T> bodies 5 aliased, 2 without a linked create<T>
+creator_gen.py      5s  creator_gen: stubbed Creator members 50, headers 8, defined directly 3, aliased spellings 3
+facprod_gen.py      4s  facprod_gen: stubbed FactoryProduct ctors 15, headers 3, built+aliased 0
+boundprop_gen.py     2s  boundprop_gen: stubbed ctors 2, headers 1, aliased 0
+spellalias.py       1s  spellalias: named stubs 32289, aliased to a real definition 386, ambiguous 2
+creatorinit.py      1s  creatorinit: original creator registrations 94, natively registered classes 47, converted registrations run 55 (['sAuthoringSettings', 'sBoolValue', '
+vtcolfix.py         0s  vtcolfix: tables given the original RTTI locator: 0 (no unique registry address: 2)
+deldtor_gen.py      1s  deldtor_gen: deleting dtors 376 (vtable-setting 79), adjustors 370, stubs bound 513, skipped {'gen-shape': 0, 'adj-target': 281, 'unresolved': 249}
+zerodata_gen.py     1s  zerodata_gen: zero-stubbed original strings 47 (e.g. ['HKU', 'url', 'PNG', '{', 'A', 'Top'])
+hardaddr            1s  hardaddr aliases 57
+link              399s  ok

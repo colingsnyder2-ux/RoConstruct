@@ -1,0 +1,2 @@
+G3D.lib=C:\Users\colin\RoConstruct\out\one-build\lib2\G3D.lib
+G3D-GL.lib=C:\Users\colin\RoConstruct\out\one-build\lib2\G3D-GL.lib

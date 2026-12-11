@@ -1,0 +1,212 @@
+[
+{
+"orig": "004116c0",
+"name": "??$throw_exception@Vbad_weak_ptr@boost@@@boost@@YAXABVbad_weak_ptr@0@@Z",
+"obj": "vto_ns_20261125_121911_dd428f61_unit_003_candidate_obj_b611fba0.obj",
+"ratio": 1.0,
+"effective": false
+},
+{
+"orig": "004337c0",
+"name": "?PreSubclassWindow@CXTTreeViewBase@@MAEXXZ",
+"obj": "vto_ns_20261125_135638_96b13132_unit_369_candidate_obj_a3739b6e.obj",
+"ratio": 1.0,
+"effective": false
+},
+{
+"orig": "00436100",
+"name": "?_AtlCopyNCRPair@ATL@@YAHKPA_W@Z",
+"obj": "ca_vto_ns_20261125_135638_96b13132_unit_061_candidate_obj_9ff828d3.obj",
+"ratio": 1.0,
+"effective": false
+},
+{
+"orig": "004644e0",
+"name": "?OnDwellEnd@CScriptEditor@@MAEXPAUSCNotification@@@Z",
+"obj": "004644e0.obj",
+"ratio": 1.0,
+"effective": false
+},
+{
+"orig": "00477db0",
+"name": "?setNormal@RenderDevice@G3D@@QAEXABVVector3@2@@Z",
+"obj": "nx_vto_ns_20261125_121844_be87eb00_unit_015_candidate_obj_6bdf8e92.obj",
+"ratio": 1.0,
+"effective": false
+},
+{
+"orig": "0048f030",
+"name": "func_0048f030",
+"obj": "0048f030.obj",
+"ratio": 0.982,
+"effective": false
+},
+{
+"orig": "0049b810",
+"name": "??$call@V?$shared_ptr@VInstance@RBX@@@boost@@@?$BoundFuncDesc@VPlayers@Network@RBX@@$$A6A?AV?$shared_ptr@VInstance@RBX@@@boost@@V45@@Z$00@Reflection@RBX@@ABEXPAVPlayers@Network@2@AAVValue@12@1@Z",
+"obj": "vto_ns_20261125_121844_be87eb00_unit_023_candidate_obj_3143a5a1.obj",
+"ratio": 0.984,
+"effective": false
+},
+{
+"orig": "004cb1b0",
+"name": "func_004cb1b0",
+"obj": "004cb1b0.obj",
+"ratio": 1.0,
+"effective": false
+},
+{
+"orig": "004d87f0",
+"name": "func_004d87f0",
+"obj": "004d87f0.obj",
+"ratio": 0.667,
+"effective": false
+},
+{
+"orig": "004dc620",
+"name": "?_Lrotate@?$_Tree@V?$_Tmap_traits@VSoundId@Soundscape@RBX@@V?$shared_ptr@VSound@Soundscape@RBX@@@boost@@U?$less@VSoundId@Soundscape@RBX@@@std@@V?$allocator@U?$pair@$$CBVSoundId@Soundscape@RBX@@V?$shared_ptr@VSound@Soundscape@RBX@@@boost@@@std@@@7@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@VSoundId@Soundscape@RBX@@V?$shared_ptr@VSound@Soundscape@RBX@@@boost@@U?$less@VSoundId@Soundscape@RBX@@@std@@V?$allocator@U?$pair@$$CBVSoundId@Soundscape@RBX@@V?$shared_ptr@VSound@Soundscape@RBX@@@boost@@@std@@@7@$0A@@std@@@2@@Z",
+"obj": "004dc620.obj",
+"ratio": 1.0,
+"effective": false
+},
+{
+"orig": "00557a00",
+"name": "?raise@?$Notifier@VInstance@RBX@@UChildAdded@2@@RBX@@IBEXUChildAdded@2@PAV?$Listener@VInstance@RBX@@UChildAdded@2@@2@@Z",
+"obj": "00557a00.obj",
+"ratio": 0.785,
+"effective": false
+},
+{
+"orig": "00571c10",
+"name": "?insert@?$_Tree@V?$_Tmap_traits@Vstored_group@detail@signals@boost@@V?$list@Uconnection_slot_pair@detail@signals@boost@@V?$allocator@Uconnection_slot_pair@detail@signals@boost@@@std@@@std@@V?$function2@_NVstored_group@detail@signals@boost@@V1234@V?$allocator@Vfunction_base@boost@@@std@@@4@V?$allocator@U?$pair@$$CBVstored_group@detail@signals@boost@@V?$list@Uconnection_slot_pair@detail@signals@boost@@V?$allocator@Uconnection_slot_pair@detail@signals@boost@@@std@@@std@@@std@@@6@$0A@@std@@@std@@QAE?AViterator@12@Vconst_iterator@12@ABU?$pair@$$CBVstored_group@detail@signals@boost@@V?$list@Uconnection_slot_pair@detail@signals@boost@@V?$allocator@Uconnection_slot_pair@detail@signals@boost@@@std@@@std@@@2@@Z",
+"obj": "00571c10.obj",
+"ratio": 0.997,
+"effective": false
+},
+{
+"orig": "0059ece0",
+"name": "??1?$FactoryProduct@VSpecialShape@RBX@@VInstance@2@$1?sSpecialShape@2@3PADA@RBX@@MAE@XZ",
+"obj": "0059ece0.obj",
+"ratio": 0.909,
+"effective": false
+},
+{
+"orig": "005ac450",
+"name": "func_005ac450",
+"obj": "005ac450.obj",
+"ratio": 0.982,
+"effective": false
+},
+{
+"orig": "005e3520",
+"name": "func_005e3520",
+"obj": "005e3520.obj",
+"ratio": 0.0,
+"effective": false
+},
+{
+"orig": "005f9a80",
+"name": "?seekoff@?$indirect_streambuf@VWinHttpRequest_source@@U?$char_traits@D@std@@V?$allocator@D@3@Uinput@iostreams@boost@@@detail@iostreams@boost@@MAE?AV?$fpos@H@std@@JHH@Z",
+"obj": "005f9a80.obj",
+"ratio": 1.0,
+"effective": false
+},
+{
+"orig": "00658ae0",
+"name": "??0SimBody@RBX@@QAE@PAVBody@1@@Z",
+"obj": "00658ae0.obj",
+"ratio": 0.976,
+"effective": false
+},
+{
+"orig": "0068eaa0",
+"name": "?_areRenderStateChangesSuppressed@RbxSceneManager@Ogre@@UBE_NXZ",
+"obj": "0068eaa0.obj",
+"ratio": 1.0,
+"effective": false
+},
+{
+"orig": "0068f750",
+"name": "func_0068f750",
+"obj": "0068f750.obj",
+"ratio": 1.0,
+"effective": false
+},
+{
+"orig": "00693c90",
+"name": "func_00693c90",
+"obj": "00693c90.obj",
+"ratio": 1.0,
+"effective": false
+},
+{
+"orig": "006a4d30",
+"name": "?OnFrameWndMsg@CXTPCommandBars@@QAEHIIJPAJ@Z",
+"obj": "vto_ns_20261125_135638_96b13132_unit_244_candidate_obj_d99355ac.obj",
+"ratio": 1.0,
+"effective": false
+},
+{
+"orig": "006ad410",
+"name": "?NotifyExecute@@YAXPAVCXTPControl@@PAVCWnd@@@Z",
+"obj": "vto_ns_20261125_135638_96b13132_unit_245_candidate_obj_a9b1e195.obj",
+"ratio": 1.0,
+"effective": false
+},
+{
+"orig": "0070d650",
+"name": "?CreateThemeFactory@CXTThemeManagerStyleHost@@MAEPAVCXTThemeManagerStyleFactory@@XZ",
+"obj": "vto_ns_20261125_135638_96b13132_unit_367_candidate_obj_863b4141.obj",
+"ratio": 1.0,
+"effective": false
+},
+{
+"orig": "0071f3e0",
+"name": "?CreateIconFromResource@CXTPResourceManager@@UAEPAUHICON__@@PAUHINSTANCE__@@PBDVCSize@@@Z",
+"obj": "vto_ns_20261125_135638_96b13132_unit_319_candidate_obj_78101278.obj",
+"ratio": 1.0,
+"effective": false
+},
+{
+"orig": "007765b0",
+"name": "?AdjustItemValueRect@CXTPPropertyGridPaintManager@@UAEXPAVCXTPPropertyGridItem@@AAVCRect@@@Z",
+"obj": "vto_ns_20261125_135638_96b13132_unit_301_candidate_obj_8147cce3.obj",
+"ratio": 1.0,
+"effective": false
+},
+{
+"orig": "00792670",
+"name": "??0CXTButton@@QAE@PAUCRuntimeClass@@@Z",
+"obj": "vto_ns_20261125_135638_96b13132_unit_351_candidate_obj_d0802add.obj",
+"ratio": 0.963,
+"effective": false
+},
+{
+"orig": "007a3070",
+"name": "func_007a3070",
+"obj": "007a3070.obj",
+"ratio": 1.0,
+"effective": false
+},
+{
+"orig": "007f7fe0",
+"name": "??__E?prop_MaxThrust@Rocket@RBX@@2V?$BoundProp@M$00@Reflection@2@A@@YAXXZ",
+"obj": "vto_ns_20261125_185227_34d4a3a9_unit_036_candidate_obj_2ac1d088.obj",
+"ratio": 0.9,
+"effective": false
+},
+{
+"orig": "007f8a70",
+"name": "func_007f8a70",
+"obj": "rs_007f8a70.obj",
+"ratio": 0.833,
+"effective": false
+},
+{
+"orig": "007f8b60",
+"name": "??__Eprop_MaxItems@@YAXXZ",
+"obj": "nf_vto_ns_20261125_120403_33529394_unit_001_candidate_obj_dcab3eba.obj",
+"ratio": 0.895,
+"effective": false
+}
+]

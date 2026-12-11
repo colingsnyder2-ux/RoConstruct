@@ -1,0 +1,609 @@
+
+============================== 21:11:30 api:claude-sonnet-5-5
+
+============================== 21:11:31 api:claude-sonnet-5-5
+
+============================== 21:11:31 api:claude-sonnet-5-5
+
+============================== 21:11:32 api:claude-sonnet-5-5
+
+============================== 21:11:32 api:claude-opus-5-5
+
+============================== 21:22:02 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated `adjustor{20}` thunk (sub ecx,20; jmp real vector deleting dtor).
+// No class headers were available, so FaceInstance is modelled with a minimal layout:
+// a 20-byte primary base and a secondary base at offset 20 that has the virtual destructor.
+// Defining the constructor and destructor makes the compiler emit the vtable and the thunk.
+
+namespace RBX {
+
+// INFERRED: primary base, 20 bytes (vptr + 16 bytes)
+struct FaceInstancePrimaryBase {
+    virtual void primaryVirtual() {}
+    int pad[4];
+};
+
+// INFERRED: secondary base at offset 20 carrying the virtual destructor
+struct FaceInstanceSecondaryBase {
+    virtual ~FaceInstanceSecondaryBase() {}
+};
+
+class FaceInstance : public FaceInstancePrimaryBase, public FaceInstanceSecondaryBase {
+public:
+    FaceInstance();
+    virtual ~FaceInstance();
+};
+
+FaceInstance::FaceInstance()
+{
+}
+
+FaceInstance::~FaceInstance()
+{
+}
+
+} // namespace RBX
+```
+============================== 21:22:26 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated `adjustor{20}` thunk (sub ecx,20; jmp real vector deleting dtor).
+// No class headers were available, so FaceInstance is modelled with a minimal layout:
+// a 20-byte primary base (virtual destructor) and a secondary base at offset 20 that also
+// has a virtual destructor. FaceInstance's destructor overrides both, so the compiler emits
+// the primary vector deleting destructor and the adjustor{20} thunk for the secondary vtable.
+
+namespace RBX {
+
+// INFERRED: primary base, 20 bytes (vptr + 16 bytes)
+struct FaceInstancePrimaryBase {
+    int pad[4];
+    FaceInstancePrimaryBase() {}
+    virtual ~FaceInstancePrimaryBase() {}
+};
+
+// INFERRED: secondary base at offset 20 carrying a virtual destructor
+struct FaceInstanceSecondaryBase {
+    FaceInstanceSecondaryBase() {}
+    virtual ~FaceInstanceSecondaryBase() {}
+};
+
+class FaceInstance : public FaceInstancePrimaryBase, public FaceInstanceSecondaryBase {
+public:
+    FaceInstance();
+    virtual ~FaceInstance();
+};
+
+FaceInstance::FaceInstance()
+{
+}
+
+FaceInstance::~FaceInstance()
+{
+}
+
+} // namespace RBX
+```
+============================== 21:22:52 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated `adjustor{20}` thunk (sub ecx,20; jmp real vector deleting dtor).
+// No class headers were available, so FaceInstance is modelled with a minimal layout:
+// a 20-byte primary base (virtual destructor) and a secondary base at offset 20 that also
+// has a virtual destructor. FaceInstance's destructor overrides both, so the compiler emits
+// the primary vector deleting destructor and the adjustor{20} thunk for the secondary vtable.
+
+namespace RBX {
+
+// INFERRED: primary base, 20 bytes (vptr + 16 bytes)
+struct FaceInstancePrimaryBase {
+    int pad[4];
+    FaceInstancePrimaryBase() {}
+    virtual ~FaceInstancePrimaryBase() {}
+};
+
+// INFERRED: secondary base at offset 20 carrying a virtual destructor
+struct FaceInstanceSecondaryBase {
+    FaceInstanceSecondaryBase() {}
+    virtual ~FaceInstanceSecondaryBase() {}
+};
+
+class FaceInstance : public FaceInstancePrimaryBase, public FaceInstanceSecondaryBase {
+public:
+    FaceInstance();
+    virtual ~FaceInstance();
+};
+
+FaceInstance::FaceInstance()
+{
+}
+
+FaceInstance::~FaceInstance()
+{
+}
+
+} // namespace RBX
+```
+============================== 21:23:21 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated `adjustor{20}` thunk (sub ecx,20; jmp real vector deleting dtor).
+// No class headers were available, so FaceInstance is modelled with a minimal layout:
+// a 20-byte primary base (virtual destructor) and a secondary base at offset 20 that also
+// has a virtual destructor. FaceInstance's destructor overrides both, so the compiler emits
+// the primary vector deleting destructor and the adjustor{20} thunk for the secondary vtable.
+
+namespace RBX {
+
+// INFERRED: primary base, 20 bytes (vptr + 16 bytes)
+struct FaceInstancePrimaryBase {
+    int pad[4];
+    FaceInstancePrimaryBase() {}
+    virtual ~FaceInstancePrimaryBase() {}
+};
+
+// INFERRED: secondary base at offset 20 carrying a virtual destructor
+struct FaceInstanceSecondaryBase {
+    FaceInstanceSecondaryBase() {}
+    virtual ~FaceInstanceSecondaryBase() {}
+};
+
+class FaceInstance : public FaceInstancePrimaryBase, public FaceInstanceSecondaryBase {
+public:
+    FaceInstance();
+    virtual ~FaceInstance();
+};
+
+FaceInstance::FaceInstance()
+{
+}
+
+FaceInstance::~FaceInstance()
+{
+}
+
+} // namespace RBX
+```
+============================== 21:23:34 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated `adjustor{20}` thunk (sub ecx,20; jmp to the
+// real vector deleting destructor). No class headers were available, so FaceInstance is
+// modelled with a minimal layout: a 20-byte primary base with a virtual destructor, and a
+// secondary base at offset 20 that also has a virtual destructor. FaceInstance's destructor
+// overrides both, so the compiler emits the primary vector deleting destructor plus the
+// adjustor{20} thunk for the secondary vtable.
+
+namespace RBX {
+
+// INFERRED: primary base, 20 bytes (vptr + 16 bytes)
+struct FaceInstancePrimaryBase {
+    int pad[4];
+    FaceInstancePrimaryBase() {}
+    virtual ~FaceInstancePrimaryBase() {}
+};
+
+// INFERRED: secondary base at offset 20 carrying a virtual destructor
+struct FaceInstanceSecondaryBase {
+    FaceInstanceSecondaryBase() {}
+    virtual ~FaceInstanceSecondaryBase() {}
+};
+
+class FaceInstance : public FaceInstancePrimaryBase, public FaceInstanceSecondaryBase {
+public:
+    FaceInstance();
+    virtual ~FaceInstance();
+};
+
+// INFERRED: an out-of-line constructor is needed so the vtables (and with them the
+// vector deleting destructor and its adjustor thunk) are emitted in this file.
+FaceInstance::FaceInstance()
+{
+}
+
+FaceInstance::~FaceInstance()
+{
+}
+
+} // namespace RBX
+```
+============================== 21:59:26 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: The target is a compiler-generated adjustor thunk (this -= 0x14; jmp to
+// FaceInstance's vector deleting destructor). No class headers were provided, so it
+// cannot be written directly. This file instead declares a minimal layout in which
+// FaceInstance has a primary base followed by a secondary polymorphic base at offset
+// 20, so MSVC emits the thunk `??_EFaceInstance@RBX@@WBE@AEPAXI@Z` itself.
+// The bases, field sizes and names below are guesses.
+
+namespace RBX {
+
+struct PrimaryBase {           // INFERRED: vptr + 16 bytes of data = 20 bytes
+    int pad[4];
+    virtual ~PrimaryBase() {}
+};
+
+struct SecondaryBase {         // INFERRED: sits at offset 20 in FaceInstance
+    virtual ~SecondaryBase() {}
+};
+
+class FaceInstance : public PrimaryBase, public SecondaryBase {
+public:
+    FaceInstance() {}
+    virtual ~FaceInstance() {}
+};
+
+// Forces the vtable, and with it the adjustor{20} deleting-destructor thunk, to be emitted.
+extern "C" FaceInstance* rbx_make_face_instance_stub()
+{
+    return new FaceInstance();
+}
+
+} // namespace RBX
+```
+============================== 21:59:57 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: The target is a compiler-generated adjustor thunk (this -= 0x14; jmp to
+// FaceInstance's vector deleting destructor). No class headers were provided, so the
+// thunk cannot be written directly. Instead this file declares a minimal layout where
+// FaceInstance has a primary base followed by a secondary polymorphic base at offset
+// 20, so MSVC emits `??_EFaceInstance@RBX@@WBE@AEPAXI@Z` itself.
+// The bases, field sizes and names are guesses.
+
+namespace RBX {
+
+struct PrimaryBase {           // INFERRED: vptr + 16 bytes of data = 20 bytes
+    int pad[4];
+    virtual ~PrimaryBase() {}
+};
+
+struct SecondaryBase {         // INFERRED: sits at offset 20 in FaceInstance
+    virtual ~SecondaryBase() {}
+};
+
+class FaceInstance : public PrimaryBase, public SecondaryBase {
+public:
+    FaceInstance();
+    virtual ~FaceInstance() {}
+};
+
+// Out-of-line constructor: forces the vtable (and with it the adjustor{20}
+// deleting-destructor thunk) to be emitted, with no extra helper functions.
+FaceInstance::FaceInstance() {}
+
+} // namespace RBX
+```
+============================== 22:00:19 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: The target is a compiler-generated adjustor thunk (this -= 0x14; jmp to
+// FaceInstance's vector deleting destructor). No class headers were provided, so the
+// thunk cannot be written directly. Instead this file declares a minimal layout where
+// FaceInstance has a primary base followed by a secondary polymorphic base at offset
+// 20, so MSVC emits `??_EFaceInstance@RBX@@WBE@AEPAXI@Z` itself.
+// The bases, field sizes and names are guesses.
+
+namespace RBX {
+
+struct PrimaryBase {           // INFERRED: vptr + 16 bytes of data = 20 bytes
+    int pad[4];
+    virtual ~PrimaryBase() {}
+};
+
+struct SecondaryBase {         // INFERRED: sits at offset 20 in FaceInstance
+    virtual ~SecondaryBase() {}
+};
+
+class FaceInstance : public PrimaryBase, public SecondaryBase {
+public:
+    FaceInstance();
+    virtual ~FaceInstance() {}
+};
+
+// Out-of-line constructor: forces the vtable (and with it the adjustor{20}
+// deleting-destructor thunk) to be emitted, with no extra helper functions.
+FaceInstance::FaceInstance() {}
+
+} // namespace RBX
+```
+============================== 22:00:30 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: The target is a compiler-generated adjustor thunk: it subtracts 0x14 from
+// `this` and jumps to FaceInstance's vector deleting destructor. No class headers were
+// provided, so the thunk cannot be written directly. Instead this file declares a
+// minimal layout in which FaceInstance has a primary base followed by a secondary
+// polymorphic base at offset 20. With that layout MSVC emits
+// `??_EFaceInstance@RBX@@WBE@AEPAXI@Z` itself.
+// The bases, field sizes and names are guesses.
+
+namespace RBX {
+
+struct PrimaryBase {           // INFERRED: vptr + 16 bytes of data = 20 bytes
+    int pad[4];
+    virtual ~PrimaryBase() {}
+};
+
+struct SecondaryBase {         // INFERRED: sits at offset 20 in FaceInstance
+    virtual ~SecondaryBase() {}
+};
+
+class FaceInstance : public PrimaryBase, public SecondaryBase {
+public:
+    FaceInstance();
+    virtual ~FaceInstance() {}
+};
+
+// Out-of-line constructor: forces the vtable to be emitted, and with it the
+// adjustor{20} deleting-destructor thunk.
+FaceInstance::FaceInstance() {}
+
+} // namespace RBX
+```
+
+The previous diff already reports the thunk as identical with relocations masked. I left the source unchanged because I couldn't see what causes the 0.0% score. One possible cause is a mismatch in symbol matching or in the extra functions this file emits, but I haven't confirmed that.
+============================== 17:55:00 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/FaceInstance.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// FaceInstance::`vector deleting destructor'`adjustor{20}'
+// (sub ecx,14h; jmp FaceInstance's vector deleting destructor).
+// I could not see the FaceInstance header, so this assumes it declares an
+// out-of-line virtual destructor. Defining that destructor makes the
+// compiler emit the vftable entries and the adjustor thunk.
+FaceInstance::~FaceInstance()
+{
+}
+
+}
+```
+
+============================== 17:55:16 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/FaceInstance.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// FaceInstance::`vector deleting destructor'`adjustor{20}'
+// (sub ecx,14h; jmp FaceInstance's vector deleting destructor).
+// FaceInstance's destructor is implicit, so it cannot be defined here (C2600).
+// Constructing an instance makes the compiler emit the vftable. The vftable
+// in turn pulls in the vector deleting destructor and its adjustor thunk.
+FaceInstance* Local_005ef660_make()
+{
+    return new FaceInstance();
+}
+
+}
+```
+
+============================== 17:55:46 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/FaceInstance.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// FaceInstance::`vector deleting destructor'`adjustor{20}'
+// (sub ecx,14h; jmp FaceInstance's vector deleting destructor).
+// FaceInstance is abstract and Creatable<T>::operator new/delete are private,
+// so it cannot be created with `new` or deleted with `delete`.
+// A direct virtual destructor call avoids both restrictions and still
+// odr-uses the implicit destructor, which should make the compiler emit the
+// destructor thunks.
+void Local_005ef660_destroy(FaceInstance* p)
+{
+    p->~FaceInstance();
+}
+
+}
+```
+
+============================== 18:15:47 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class header was available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// FaceInstance::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to FaceInstance's own vector deleting
+// destructor.
+
+// INFERRED: the primary base is 20 bytes (vfptr + 16 bytes), with no
+// virtual destructor.
+class Local_005ef660_Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: the secondary base at offset 20 owns the virtual destructor
+// that FaceInstance overrides.
+class Local_005ef660_Base1 {
+public:
+    virtual ~Local_005ef660_Base1() {}
+    int x;
+};
+
+class FaceInstance : public Local_005ef660_Base0, public Local_005ef660_Base1 {
+public:
+    FaceInstance();
+    virtual ~FaceInstance();
+    int y;
+};
+
+// Defining these out of line emits the vftables and the adjustor{20}
+// vector deleting destructor thunk.
+FaceInstance::FaceInstance() : y(0) {}
+FaceInstance::~FaceInstance() {}
+
+}
+```
+
+============================== 18:15:57 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "partsurface-profile/v8datamodel/FaceInstance.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// FaceInstance::`vector deleting destructor'`adjustor{20}'
+// (sub ecx,14h; jmp FaceInstance's own vector deleting destructor).
+// Defining the destructor out of line in this unit makes the compiler emit
+// the vftable and the adjustor thunk. I assume the real header declares
+// ~FaceInstance() but does not define it inline.
+FaceInstance::~FaceInstance()
+{
+}
+
+}
+```
+
+============================== 18:16:12 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "partsurface-profile/v8datamodel/FaceInstance.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// FaceInstance::`vector deleting destructor'`adjustor{20}'
+// (sub ecx,14h; jmp FaceInstance's own vector deleting destructor).
+// The header does not declare ~FaceInstance(), so it is implicit and cannot be
+// defined out of line (C2600). Using the class here forces the compiler to
+// emit its vftable, and with it the adjustor thunk.
+// INFERRED: FaceInstance has an accessible default constructor.
+void Local_005ef660_force_emit()
+{
+    FaceInstance* f = new FaceInstance();
+    delete f;
+}
+
+}
+```
+
+============================== 18:27:36 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class header was available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// FaceInstance::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to FaceInstance's own vector deleting
+// destructor.
+
+// INFERRED: the primary base is 20 bytes (vfptr + 16 bytes), with no virtual destructor.
+class Local_005ef660_Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: the secondary base at offset 20 owns the virtual destructor that
+// FaceInstance overrides.
+class Local_005ef660_Base1 {
+public:
+    virtual ~Local_005ef660_Base1() {}
+    int x;
+};
+
+class FaceInstance : public Local_005ef660_Base0, public Local_005ef660_Base1 {
+public:
+    FaceInstance();
+    virtual ~FaceInstance();
+    int y;
+};
+
+// Defining these out of line emits the vftables and the adjustor{20} thunk.
+FaceInstance::FaceInstance() : y(0) {}
+FaceInstance::~FaceInstance() {}
+
+}
+```
+
+============================== 18:27:44 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "partsurface-profile/v8datamodel/FaceInstance.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated
+// FaceInstance::`vector deleting destructor'`adjustor{20}' thunk (sub ecx,14h; jmp).
+// Defining the destructor out of line in the real class makes the compiler emit
+// the vector deleting destructor and its adjustor thunk.
+FaceInstance::~FaceInstance()
+{
+}
+
+}
+```
+
+============================== 18:28:04 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: the real FaceInstance header declares no destructor, so the
+// previous attempt to define ~FaceInstance() failed with C2600. The
+// compiler-generated `vector deleting destructor'`adjustor{20}' thunk
+// (sub ecx,14h; jmp) is therefore reproduced with minimal stand-ins, following
+// the byte-exact twin draft. The stand-in is intentionally self-contained and
+// does not include the real header. It declares the class at the real name
+// RBX::FaceInstance so the emitted thunk has the target's mangled name.
+
+// INFERRED: the primary base is 20 bytes (vfptr + 16 bytes) with no virtual
+// destructor.
+class FaceBase0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: the secondary base at offset 20 owns the virtual destructor.
+class FaceBase1 {
+public:
+    virtual ~FaceBase1() {}
+    int x;
+};
+
+class FaceInstance : public FaceBase0, public FaceBase1 {
+public:
+    FaceInstance();
+    virtual ~FaceInstance();
+    int y;
+};
+
+// Out-of-line definitions emit the vftables and the adjustor{20} thunk.
+FaceInstance::FaceInstance() : y(0) {}
+FaceInstance::~FaceInstance() {}
+
+}
+```

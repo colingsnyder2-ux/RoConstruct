@@ -1,0 +1,126 @@
+
+============================== 21:10:59 api:claude-sonnet-5-5
+
+============================== 21:11:00 api:claude-sonnet-5-5
+
+============================== 21:11:01 api:claude-sonnet-5-5
+
+============================== 21:11:02 api:claude-sonnet-5-5
+
+============================== 21:11:03 api:claude-opus-5-5
+
+============================== 21:19:34 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: g3d-6.09 style static AABB built from Vector3::zero() for both corners.
+// The 0x975550 object is 24 bytes (two Vector3); the guard dword at 0x96f050 belongs
+// to the inlined Vector3::zero() static, and the one at 0x975568 to this function's static.
+
+namespace {
+
+struct Vector3 {
+    float x, y, z;
+    Vector3() : x(0.0f), y(0.0f), z(0.0f) {}
+    Vector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+
+    static const Vector3& zero() {
+        static Vector3 v(0.0f, 0.0f, 0.0f);
+        return v;
+    }
+};
+
+struct AABB {
+    Vector3 lo;
+    Vector3 hi;
+    AABB(const Vector3& l, const Vector3& h) : lo(l), hi(h) {}
+};
+
+}
+
+extern "C" const AABB* fn_00583860()
+{
+    static AABB b(Vector3::zero(), Vector3::zero());
+    return &b;
+}
+```
+============================== 21:19:59 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: g3d-6.09 style static AABB built from Vector3::zero() for both corners.
+// The 0x975550 object is 24 bytes (two Vector3); the guard dword at 0x96f050 belongs
+// to the inlined Vector3::zero() static, and the one at 0x975568 to this function's static.
+// INFERRED: the original copies the corners component by component through the FPU,
+// so Vector3 gets an explicit float-wise copy constructor. This is a guess at what makes
+// the bytes match and has not been compiled against the original.
+
+namespace {
+
+struct Vector3 {
+    float x, y, z;
+    Vector3() : x(0.0f), y(0.0f), z(0.0f) {}
+    Vector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    Vector3(const Vector3& v) : x(v.x), y(v.y), z(v.z) {}
+
+    static const Vector3& zero() {
+        static Vector3 v(0.0f, 0.0f, 0.0f);
+        return v;
+    }
+};
+
+struct AABB {
+    Vector3 lo;
+    Vector3 hi;
+    AABB(const Vector3& l, const Vector3& h) : lo(l), hi(h) {}
+};
+
+}
+
+extern "C" const AABB* fn_00583860()
+{
+    static AABB b(Vector3::zero(), Vector3::zero());
+    return &b;
+}
+```
+============================== 21:21:15 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the vendor g3d-6.09 code was built with /fp:fast; the pragma below approximates it.
+#pragma float_control(precise, off, push)
+
+namespace {
+
+struct Vector3 {
+    float x, y, z;
+    Vector3() : x(0.0f), y(0.0f), z(0.0f) {}
+    Vector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+    // INFERRED: float-wise copy (the original copies via the FPU, not integer moves).
+    Vector3(const Vector3& v) : x(v.x), y(v.y), z(v.z) {}
+    Vector3& operator=(const Vector3& v) { x = v.x; y = v.y; z = v.z; return *this; }
+
+    // INFERRED: Vector3::zero() is inlined with its own static guard bit.
+    static const Vector3& zero() {
+        static const Vector3 v(0.0f, 0.0f, 0.0f);
+        return v;
+    }
+};
+
+struct AABB {
+    Vector3 lo;
+    Vector3 hi;
+    AABB(const Vector3& l, const Vector3& h) : lo(l), hi(h) {}
+};
+
+}
+
+// INFERRED: a static AABB built from two Vector3::zero() corners (24 bytes at 0x975550).
+extern "C" const AABB* fn_00583860()
+{
+    static const AABB b(Vector3::zero(), Vector3::zero());
+    return &b;
+}
+
+#pragma float_control(pop)
+```

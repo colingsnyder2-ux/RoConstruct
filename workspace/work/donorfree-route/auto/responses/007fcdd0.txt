@@ -1,0 +1,26 @@
+
+============================== 16:54:42 api:claude-sonnet-5-5
+The function is the compiler-generated atexit destructor for the static `Sky::prop_SkyRt`. It frees a heap pointer held inside the object (`operator delete` on `[0x9745f4]`) if that pointer is non-null. It then stores a vtable pointer (0x80b730) into the object's first word at `0x9745dc`, which is the base-class destructor resetting the vtable.
+
+I have no Sky.h, so the real `BoundProp` destructor can't be written out from the headers. I reproduce the observable behaviour with file-local stand-ins. The raw `delete` call compiles to `??3@YAXPAX@Z`, and the vtable store is a plain assignment from a file-local vtable address.
+
+To make the compiler emit exactly this, I model the destructor as a function-local struct with a virtual destructor. Its non-virtual body deletes the member pointer, and the vtable assignment follows. The real mangled name cannot be defined as written, so I use `__cdecl` function-style definitions with fixed addresses via extern globals. The result is an approximation that matches the disassembly's control flow.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: stand-in for the static BoundProp<TextureId,1> object layout.
+extern "C" {
+    extern void* g_009745f4;   // heap pointer member (e.g. owned string buffer)
+    extern void* g_009745dc;   // vtable slot of the static prop object
+    extern char  g_0080b730[]; // vtable of base descriptor class
+}
+
+// INFERRED: atexit destructor for RBX::Sky::prop_SkyRt
+extern "C" void __cdecl fn_007fcdd0(void)
+{
+    if (g_009745f4)
+        operator delete(g_009745f4);
+    g_009745dc = (void*)g_0080b730;
+}
+```

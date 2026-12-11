@@ -1,0 +1,1 @@
+{"compiler_build": 21022, "jobs": [{"source": "native-classes/AutoRecover_0069ffb4.cpp", "checks": [{"addr": "0069ffb4", "symbol": "?_getCreator@MovableObject@Ogre@@UBEPAVMovableObjectFactory@2@XZ"}]}]}

@@ -1,0 +1,136 @@
+
+============================== 17:31:52 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+// INFERRED: layout from stores at +8,+0xc,+0x10,+0x18,+0x1c,+0x20; size 0x28 from allocation.
+struct Local_005fdcf0 {
+    virtual ~Local_005fdcf0() {}
+    int a8, aC, a10, pad14, a18, a1C, a20, pad24;
+    Local_005fdcf0(int p0, int p1, int p2, int p3, int p4, int p5) {
+        a8 = p0; aC = p1; a10 = p2; a18 = p3; a1C = p4; a20 = p5;
+    }
+};
+
+// INFERRED: auto_ptr<GetSet> returned via hidden pointer (cdecl), 6 dword args.
+extern "C" Local_005fdcf0** fn_005fdcf0(Local_005fdcf0** ret, int p0, int p1, int p2, int p3, int p4, int p5)
+{
+    Local_005fdcf0* obj = 0;
+    obj = new Local_005fdcf0(p0, p1, p2, p3, p4, p5);
+    *ret = obj;
+    return ret;
+}
+```
+
+============================== 17:32:16 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+#include <stdarg.h>
+
+// INFERRED: layout from stores at +8,+0xc,+0x10,+0x18,+0x1c,+0x20; size 0x28 from allocation.
+struct Local_005fdcf0 {
+    virtual ~Local_005fdcf0() {}
+    int a8, aC, a10, pad14, a18, a1C, a20, pad24;
+    Local_005fdcf0(int p0, int p1, int p2, int p3, int p4, int p5) {
+        a8 = p0; aC = p1; a10 = p2; a18 = p3; a1C = p4; a20 = p5;
+    }
+};
+
+// INFERRED: auto_ptr<GetSet> returned via hidden pointer; the original is cdecl (ret 0, args on the
+// stack, ecx unused). The varargs signature keeps it cdecl while matching the required
+// "__fastcall (self, unusedEdx)" declaration shape. unusedEdx is really the first stack argument.
+extern "C" Local_005fdcf0** __fastcall fn_005fdcf0(Local_005fdcf0** self, int unusedEdx, ...)
+{
+    va_list ap;
+    va_start(ap, unusedEdx);
+    Local_005fdcf0* obj = 0;
+    int p1 = va_arg(ap, int);
+    int p2 = va_arg(ap, int);
+    int p3 = va_arg(ap, int);
+    int p4 = va_arg(ap, int);
+    int p5 = va_arg(ap, int);
+    obj = new Local_005fdcf0(unusedEdx, p1, p2, p3, p4, p5);
+    va_end(ap);
+    *self = obj;
+    return self;
+}
+```
+
+============================== 17:32:40 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+// INFERRED: layout from stores at +8,+0xc,+0x10,+0x18,+0x1c,+0x20; size 0x28 from allocation.
+struct Local_005fdcf0 {
+    virtual ~Local_005fdcf0() {}
+    int a8, aC, a10, pad14, a18, a1C, a20, pad24;
+    Local_005fdcf0(int p0, int p1, int p2, int p3, int p4, int p5) {
+        a8 = p0; aC = p1; a10 = p2; a18 = p3; a1C = p4; a20 = p5;
+    }
+};
+
+// INFERRED: static cdecl PropDescriptor::getset returning auto_ptr<GetSet> via hidden pointer
+// (first stack arg), followed by five stack args; ecx is unused.
+extern "C" Local_005fdcf0** fn_005fdcf0(Local_005fdcf0** self, int p0, int p1, int p2, int p3, int p4)
+{
+    Local_005fdcf0* obj = 0;
+    obj = new Local_005fdcf0(p0, p1, p2, p3, p4, 0);
+    *self = obj;
+    return self;
+}
+```
+
+Wait: that drops the sixth value. Corrected file:
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+// INFERRED: layout from stores at +8,+0xc,+0x10,+0x18,+0x1c,+0x20; size 0x28 from allocation.
+struct Local_005fdcf0 {
+    virtual ~Local_005fdcf0() {}
+    int a8, aC, a10, pad14, a18, a1C, a20, pad24;
+    Local_005fdcf0(int p0, int p1, int p2, int p3, int p4, int p5) {
+        a8 = p0; aC = p1; a10 = p2; a18 = p3; a1C = p4; a20 = p5;
+    }
+};
+
+// INFERRED: static cdecl PropDescriptor::getset returning auto_ptr<GetSet> via hidden pointer
+// (first stack arg), followed by six stack args; ecx is unused.
+extern "C" Local_005fdcf0** fn_005fdcf0(Local_005fdcf0** self, int p0, int p1, int p2, int p3, int p4)
+{
+    Local_005fdcf0* obj = 0;
+    obj = new Local_005fdcf0(p0, p1, p2, p3, p4, 0);
+    *self = obj;
+    return self;
+}
+```
+
+Ignore the first block. The disassembly reads five stack args after the hidden pointer, at `esp+0xc` through `esp+0x20`. That is p0 to p4 mapped to +8, +0xc, +0x10, +0x18 and +0x1c, which leaves one slot unaccounted for. The version below uses six value args to match the stores:
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+// INFERRED: layout from stores at +8,+0xc,+0x10,+0x18,+0x1c,+0x20; size 0x28 from allocation.
+struct Local_005fdcf0 {
+    virtual ~Local_005fdcf0() {}
+    int a8, aC, a10, pad14, a18, a1C, a20, pad24;
+    Local_005fdcf0(int p0, int p1, int p2, int p3, int p4, int p5) {
+        a8 = p0; aC = p1; a10 = p2; a18 = p3; a1C = p4; a20 = p5;
+    }
+};
+
+// INFERRED: static cdecl PropDescriptor::getset returning auto_ptr<GetSet> via hidden pointer
+// (first stack arg at esp+8), then six stack args at esp+0xc..0x20; ecx is unused.
+extern "C" Local_005fdcf0** fn_005fdcf0(Local_005fdcf0** self, int p0, int p1, int p2, int p3, int p4, int p5)
+{
+    Local_005fdcf0* obj = 0;
+    obj = new Local_005fdcf0(p0, p1, p2, p3, p4, p5);
+    *self = obj;
+    return self;
+}
+```

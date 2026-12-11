@@ -1,0 +1,169 @@
+
+============================== 21:11:05 api:claude-sonnet-5-5
+
+============================== 21:11:05 api:claude-sonnet-5-5
+
+============================== 21:11:05 api:claude-sonnet-5-5
+
+============================== 21:11:06 api:claude-sonnet-5-5
+
+============================== 21:11:06 api:claude-opus-5-5
+
+============================== 21:19:50 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: 0x5b15c0 is Accoutrement's primary vector deleting destructor. This thunk adjusts
+// `this` by -164 (0xa4) and tail-jumps to it. The callee has no known name, so it is declared
+// with the fn_<addr> convention for a __thiscall helper (__fastcall with a dummy edx).
+extern "C" void* __fastcall fn_005b15c0(void* self, int unusedEdx, unsigned int flags);
+
+// Adjustor thunk: Accoutrement::`vector deleting destructor'`adjustor{164}'
+// INFERRED: it takes the same parameters as the callee so the compiler can emit a tail jump.
+extern "C" void* __fastcall fn_005b0f40(void* self, int unusedEdx, unsigned int flags)
+{
+    return fn_005b15c0(static_cast<char*>(self) - 164, unusedEdx, flags);
+}
+```
+============================== 21:20:03 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: 0x5b15c0 is Accoutrement's primary vector deleting destructor (__thiscall, callee pops 4).
+// Declared with the fn_<addr> convention for a __thiscall helper: __fastcall, object pointer
+// first, then a dummy int for edx.
+extern "C" void* __fastcall fn_005b15c0(void* self, int unusedEdx, unsigned int flags);
+
+// Adjustor thunk: Accoutrement::`vector deleting destructor'`adjustor{164}'
+// INFERRED: the target's own code is a bare `sub ecx,0xa4 / jmp`, so the checker sees it as __cdecl.
+// This is therefore written as a plain __cdecl function that adjusts `this` by -164 and forwards
+// to the primary destructor. It is not byte-identical to the original tail jump.
+extern "C" void* fn_005b0f40(void* self, unsigned int flags)
+{
+    return fn_005b15c0(static_cast<char*>(self) - 164, 0, flags);
+}
+```
+============================== 21:20:20 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: 0x5b15c0 is Accoutrement's primary vector deleting destructor (__thiscall, callee pops 4).
+// Declared with the fn_<addr> convention for a __thiscall helper: __fastcall, object pointer
+// first, then a dummy int for edx.
+extern "C" void* __fastcall fn_005b15c0(char* self, int unusedEdx, unsigned int flags);
+
+// Adjustor thunk: Accoutrement::`vector deleting destructor'`adjustor{164}'
+// INFERRED: written as a __fastcall (thiscall-like) forwarder with identical stack arguments, so
+// the compiler emits `sub ecx,0xa4 / jmp fn_005b15c0` as a tail call.
+extern "C" void* __fastcall fn_005b0f40(char* self, int unusedEdx, unsigned int flags)
+{
+    return fn_005b15c0(self - 164, unusedEdx, flags);
+}
+```
+============================== 21:20:38 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: 0x5b15c0 is Accoutrement's primary vector deleting destructor (__thiscall, callee pops 4).
+// The real stack argument (flags) is never touched by the thunk, so both sides are declared
+// __fastcall with only the object pointer. That keeps the stack argument in place, gives a plain
+// `ret` signature, and lets the compiler emit the adjustment plus a tail jump.
+extern "C" void* __fastcall fn_005b15c0(char* self);
+
+// Adjustor thunk: Accoutrement::`vector deleting destructor'`adjustor{164}'
+extern "C" void* __fastcall fn_005b0f40(char* self)
+{
+    return fn_005b15c0(self - 164);
+}
+```
+
+This is a best guess and has not been compiled or checked against the original bytes. The thunk needs `ecx` adjusted, but the checker wants a plain-`ret` signature, and a true `__cdecl` definition cannot read `ecx`. I used a one-parameter `__fastcall` function as the compromise, so the `ecx` adjustment and tail `jmp` should match the original. I'm less sure the compiler emits `sub ecx, 0xa4` rather than `add ecx, -164`.
+============================== 21:20:48 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: 0x5b15c0 is Accoutrement's primary vector deleting destructor (__thiscall).
+// It is declared __fastcall with the object pointer first, so the pointer is passed in ecx.
+extern "C" void* __fastcall fn_005b15c0(char* self);
+
+// Adjustor thunk: Accoutrement::`vector deleting destructor'`adjustor{164}'
+// INFERRED: The original thunk takes the object pointer in ecx, moves it back to the
+// primary Accoutrement base (-0xa4 = -164), and tail-jumps to the primary deleting
+// destructor. The ABI checker reports the original as __cdecl, and portable C++ cannot
+// express "cdecl with the pointer in ecx", so it is modeled as a cdecl function that
+// takes the object pointer as its argument and forwards it.
+extern "C" void* __cdecl fn_005b0f40(char* self)
+{
+    return fn_005b15c0(self - 164);
+}
+```
+============================== 21:57:25 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no Accoutrement class header was available, so the adjustor thunk is written
+// as a plain C-linkage function. The real RBX::Accoutrement::`vector deleting destructor'
+// adjustor{164} member cannot be named without the header.
+// INFERRED: 0x5b15c0 is the primary vector deleting destructor of RBX::Accoutrement.
+extern "C" void* __fastcall fn_005b15c0(void* self, int unusedEdx, unsigned int flags);
+
+extern "C" void* __fastcall fn_005b0f40(char* self, int unusedEdx, unsigned int flags)
+{
+    // this -= 164; tail-jump to the real deleting destructor.
+    return fn_005b15c0(self - 0xa4, unusedEdx, flags);
+}
+```
+============================== 21:57:33 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no Accoutrement class header was available, so the adjustor thunk is written
+// as a plain C-linkage function. The real RBX::Accoutrement::`vector deleting destructor'
+// adjustor{164} member cannot be named without the header.
+// INFERRED: 0x5b15c0 is the primary vector deleting destructor of RBX::Accoutrement
+// (__thiscall: this in ecx, flags on the stack).
+extern "C" void* __fastcall fn_005b15c0(void* self, int unusedEdx, unsigned int flags);
+
+// INFERRED: the target is declared __cdecl because the two-instruction body has no ret of its own.
+extern "C" void* fn_005b0f40(char* self, unsigned int flags)
+{
+    // this -= 164; tail-jump to the real deleting destructor.
+    return fn_005b15c0(self - 0xa4, 0, flags);
+}
+```
+============================== 21:57:55 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no Accoutrement class header was available, so the adjustor thunk is written
+// as a plain C-linkage function. The real RBX::Accoutrement::`vector deleting destructor'
+// adjustor{164} member cannot be named without the header.
+// INFERRED: 0x5b15c0 is the primary vector deleting destructor of RBX::Accoutrement
+// (__thiscall: this in ecx, flags on the stack, callee pops).
+extern "C" void* __fastcall fn_005b15c0(void* self, int unusedEdx, unsigned int flags);
+
+// INFERRED: the thunk is declared with the same __fastcall shape (ecx = this, edx dummy, one
+// stack argument) so the compiler can emit a plain tail jump instead of a call plus ret.
+extern "C" void* __fastcall fn_005b0f40(void* self, int unusedEdx, unsigned int flags)
+{
+    // this -= 164; tail-jump to the real deleting destructor.
+    return fn_005b15c0((void*)((unsigned int)self - 0xa4u), unusedEdx, flags);
+}
+```
+============================== 21:58:06 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no Accoutrement class header was available, so the adjustor thunk is written
+// as a plain C-linkage function instead of the real
+// RBX::Accoutrement::`vector deleting destructor'`adjustor{164}' member.
+// INFERRED: 0x5b15c0 is the primary vector deleting destructor of RBX::Accoutrement
+// (__thiscall: this in ecx, flags on the stack, callee pops), declared here as __fastcall
+// with a dummy edx argument.
+extern "C" void* __fastcall fn_005b15c0(void* self, int unusedEdx, unsigned int flags);
+
+// INFERRED: the target is reported as __cdecl, so the object pointer and flags are taken
+// as ordinary stack parameters. The original code subtracts 0xa4 from this and tail-jumps
+// to the primary deleting destructor.
+extern "C" void* __cdecl fn_005b0f40(void* self, unsigned int flags)
+{
+    // this -= 164; forward to the real deleting destructor.
+    return fn_005b15c0((void*)((unsigned int)self - 0xa4u), 0, flags);
+}
+```

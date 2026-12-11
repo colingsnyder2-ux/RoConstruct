@@ -1,0 +1,696 @@
+
+============================== 21:11:18 api:claude-sonnet-5-5
+
+============================== 21:11:18 api:claude-sonnet-5-5
+
+============================== 21:11:18 api:claude-sonnet-5-5
+
+============================== 21:11:19 api:claude-sonnet-5-5
+
+============================== 21:11:19 api:claude-opus-5-5
+
+============================== 21:19:44 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no ScriptContext header is available, so the MSVC-generated
+// adjustor thunk is written as a plain tail call. Under /O2 this should become
+// "sub ecx,14h ; jmp real_dtor". It uses the fn_ naming convention for the
+// target instead of the mangled class-member name.
+
+// Real ScriptContext vector deleting destructor (this-adjusted, __thiscall).
+extern "C" void* __fastcall fn_005aed20(void* self, int unusedEdx, unsigned int flags);
+
+// [thunk] ScriptContext::`vector deleting destructor'`adjustor{20}'(unsigned int)
+extern "C" void* __fastcall fn_005ae6e0(void* self, int unusedEdx, unsigned int flags)
+{
+    return fn_005aed20(static_cast<char*>(self) - 0x14, unusedEdx, flags);
+}
+```
+============================== 21:19:51 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no ScriptContext header is available, so the MSVC-generated
+// adjustor thunk is written as a plain function that adjusts "this" by -0x14
+// and forwards to the real vector deleting destructor at 0x005aed20.
+// INFERRED: the checker requires a __cdecl definition. The original thunk is
+// really "sub ecx,14h ; jmp 005aed20", with ecx as the this pointer and the
+// flags argument on the stack. A __cdecl function cannot reach ecx, so this
+// source cannot reproduce the thunk exactly.
+
+// Real ScriptContext vector deleting destructor (this-adjusted, __thiscall).
+extern "C" void* __fastcall fn_005aed20(void* self, int unusedEdx, unsigned int flags);
+
+// [thunk] ScriptContext::`vector deleting destructor'`adjustor{20}'(unsigned int)
+extern "C" void* fn_005ae6e0(void* self, unsigned int flags)
+{
+    return fn_005aed20(static_cast<char*>(self) - 0x14, 0, flags);
+}
+```
+============================== 21:20:13 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no ScriptContext header is available, so a minimal stand-in class
+// layout is used. ScriptContext has a primary base of size 0x14 (vptr + 16
+// bytes) and a secondary base at offset 0x14 that carries the virtual
+// destructor. The compiler then emits the adjustor{20} vector deleting
+// destructor thunk itself ("sub ecx,14h ; jmp ScriptContext vdtor").
+
+namespace RBX {
+
+// INFERRED: primary base, 0x14 bytes
+struct ScriptContextBase0
+{
+    virtual void primarySlot() = 0;
+    int pad[4];
+};
+
+// INFERRED: secondary base at +0x14 carrying the virtual destructor
+struct ScriptContextBase1
+{
+    virtual ~ScriptContextBase1() {}
+    int pad1;
+};
+
+class ScriptContext : public ScriptContextBase0, public ScriptContextBase1
+{
+public:
+    ScriptContext();
+    virtual ~ScriptContext();
+    virtual void primarySlot();
+};
+
+ScriptContext::ScriptContext()
+{
+}
+
+ScriptContext::~ScriptContext()
+{
+}
+
+void ScriptContext::primarySlot()
+{
+}
+
+}
+```
+============================== 21:20:32 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no ScriptContext header is available, so a minimal stand-in class
+// layout is used. ScriptContext has a primary base of size 0x14 (vptr + 16
+// bytes) and a secondary base at offset 0x14 that carries the virtual
+// destructor. The compiler emits the adjustor{20} vector deleting
+// destructor thunk itself ("sub ecx,14h ; jmp ScriptContext vdtor").
+
+namespace RBX {
+
+// INFERRED: primary base, 0x14 bytes
+struct ScriptContextBase0
+{
+    virtual void primarySlot() = 0;
+    int pad[4];
+};
+
+// INFERRED: secondary base at +0x14 carrying the virtual destructor
+struct ScriptContextBase1
+{
+    virtual ~ScriptContextBase1() {}
+    int pad1;
+};
+
+class ScriptContext : public ScriptContextBase0, public ScriptContextBase1
+{
+public:
+    ScriptContext();
+    virtual ~ScriptContext();
+    virtual void primarySlot();
+};
+
+ScriptContext::ScriptContext()
+{
+}
+
+ScriptContext::~ScriptContext()
+{
+}
+
+void ScriptContext::primarySlot()
+{
+}
+
+}
+```
+============================== 21:20:42 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no ScriptContext header is available, so a minimal stand-in class
+// layout is used. ScriptContext's primary base is 0x14 bytes (vptr + 16 bytes).
+// The secondary base at offset 0x14 holds the virtual destructor. With this
+// layout the compiler emits the adjustor{20} vector deleting destructor thunk
+// itself ("sub ecx,14h ; jmp ScriptContext vdtor").
+
+namespace RBX {
+
+// INFERRED: primary base, 0x14 bytes
+struct ScriptContextBase0
+{
+    virtual void primarySlot() = 0;
+    int pad[4];
+};
+
+// INFERRED: secondary base at +0x14 carrying the virtual destructor
+struct ScriptContextBase1
+{
+    virtual ~ScriptContextBase1() {}
+    int pad1;
+};
+
+class ScriptContext : public ScriptContextBase0, public ScriptContextBase1
+{
+public:
+    virtual ~ScriptContext();
+    virtual void primarySlot();
+};
+
+ScriptContext::~ScriptContext()
+{
+}
+
+void ScriptContext::primarySlot()
+{
+}
+
+}
+```
+============================== 21:57:16 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header is available, so the real ScriptContext vector deleting
+// destructor at 0x005aed20 is declared as an extern "C" __fastcall helper
+// (this in ecx, dummy edx, flags on the stack).
+extern "C" void* __fastcall fn_005aed20(void* self, int unusedEdx, unsigned int flags);
+
+// INFERRED: the target is an adjustor thunk (this -= 0x14, then tail jump). Without the
+// class definition it is emitted as fn_005ae6e0 instead of the mangled member name.
+extern "C" void* __fastcall fn_005ae6e0(void* self, int unusedEdx, unsigned int flags)
+{
+    return fn_005aed20(static_cast<char*>(self) - 0x14, unusedEdx, flags);
+}
+```
+============================== 21:57:22 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header is available, so the real ScriptContext vector deleting
+// destructor at 0x005aed20 is declared as an extern "C" __fastcall helper
+// (this in ecx, dummy edx, flags on the stack).
+extern "C" void* __fastcall fn_005aed20(void* self, int unusedEdx, unsigned int flags);
+
+// INFERRED: the target is an adjustor thunk (this -= 0x14, then tail jump). Without the
+// class definition it is emitted as fn_005ae6e0 instead of the mangled member name.
+// The checker expects a plain __cdecl definition, so the thunk has default calling convention.
+extern "C" void* fn_005ae6e0(void* self, unsigned int flags)
+{
+    return fn_005aed20(static_cast<char*>(self) - 0x14, 0, flags);
+}
+```
+============================== 21:57:50 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the target is a compiler-generated adjustor{20} thunk for the vector deleting
+// destructor of RBX::ScriptContext. No class header is available, so a minimal layout is
+// reconstructed here: a primary base of 20 bytes (vptr + 16 bytes) and a secondary base
+// with a virtual destructor at offset 20. Emitting the vtable makes the compiler generate
+// the thunk "sub ecx,14h ; jmp vector deleting destructor".
+namespace RBX {
+
+// INFERRED: primary base, 20 bytes in size
+struct ScriptContextPrimaryBase {
+    virtual ~ScriptContextPrimaryBase() {}
+    char pad[16];
+};
+
+// INFERRED: secondary base located at offset 20 with a virtual destructor
+struct ScriptContextSecondaryBase {
+    virtual ~ScriptContextSecondaryBase() {}
+};
+
+class ScriptContext : public ScriptContextPrimaryBase, public ScriptContextSecondaryBase {
+public:
+    ScriptContext();
+    virtual ~ScriptContext(); // defined elsewhere (0x005aed20 holds the vector deleting dtor)
+    int member;
+};
+
+// Defining the constructor forces emission of the vtable and its adjustor thunks.
+ScriptContext::ScriptContext()
+    : member(0)
+{
+}
+
+} // namespace RBX
+```
+============================== 21:58:25 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no ScriptContext header is available. A minimal layout is used instead:
+// the primary base takes 0x14 bytes (vptr plus 16 bytes of padding), so the second
+// polymorphic base sits at offset 0x14 (20). The compiler then generates the
+// `vector deleting destructor' adjustor{20} thunk itself:
+//     sub ecx, 0x14
+//     jmp ??_EScriptContext@RBX@@UAEPAXI@Z
+// The real ~ScriptContext (and everything else) is defined elsewhere.
+
+namespace RBX {
+
+// INFERRED: primary base, 0x14 bytes (vptr + 16 bytes).
+class ScriptContextPrimaryBase
+{
+public:
+    virtual ~ScriptContextPrimaryBase();
+private:
+    char pad_[0x10];
+};
+
+// INFERRED: secondary polymorphic base located at offset 0x14 in ScriptContext.
+class ScriptContextSecondaryBase
+{
+public:
+    virtual ~ScriptContextSecondaryBase();
+};
+
+class ScriptContext : public ScriptContextPrimaryBase, public ScriptContextSecondaryBase
+{
+public:
+    ScriptContext();
+    virtual ~ScriptContext();
+};
+
+// INFERRED: defining a constructor here forces the compiler to emit ScriptContext's
+// vftables. That in turn makes it emit the compiler-generated
+// ??_EScriptContext@RBX@@WBE@AEPAXI@Z adjustor thunk, which is the target.
+ScriptContext::ScriptContext()
+{
+}
+
+} // namespace RBX
+```
+============================== 22:17:08 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header was provided, so this is a minimal model of the layout.
+// The target is a compiler-generated `vector deleting destructor'`adjustor{20}' thunk.
+// It is emitted for a virtual destructor of a secondary base at offset 0x14.
+// MSVC emits it as `sub ecx,0x14; jmp ScriptContext::`vector deleting destructor''.
+// The model below makes the compiler generate that thunk.
+
+namespace RBX {
+
+// INFERRED: primary base occupying 0x14 bytes (vptr + 16 bytes of data)
+struct ScriptContextPrimaryBase {
+    char data[16];
+    virtual ~ScriptContextPrimaryBase() {}
+};
+
+// INFERRED: secondary base located at offset 0x14 with a virtual destructor
+struct ScriptContextSecondaryBase {
+    virtual ~ScriptContextSecondaryBase() {}
+};
+
+class ScriptContext : public ScriptContextPrimaryBase, public ScriptContextSecondaryBase {
+public:
+    ScriptContext() {}
+    virtual ~ScriptContext() {}
+};
+
+// Forces emission of the vftable and its adjustor thunks.
+ScriptContext* CreateScriptContextForThunk()
+{
+    return new ScriptContext();
+}
+
+void DestroyScriptContextViaSecondary(ScriptContextSecondaryBase* p)
+{
+    delete p;
+}
+
+} // namespace RBX
+```
+============================== 22:17:22 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header was provided, so this is a minimal model of the layout.
+// The target is a compiler-generated `vector deleting destructor'`adjustor{20}' thunk.
+// It is emitted for a virtual destructor of a secondary base at offset 0x14.
+// MSVC emits it as `sub ecx,0x14; jmp ScriptContext::`vector deleting destructor''.
+// The model below makes the compiler generate that thunk.
+
+namespace RBX {
+
+// INFERRED: primary base occupying 0x14 bytes (vptr + 16 bytes of data)
+struct ScriptContextPrimaryBase {
+    char data[16];
+    virtual ~ScriptContextPrimaryBase() {}
+};
+
+// INFERRED: secondary base located at offset 0x14 with a virtual destructor
+struct ScriptContextSecondaryBase {
+    virtual ~ScriptContextSecondaryBase() {}
+};
+
+class ScriptContext : public ScriptContextPrimaryBase, public ScriptContextSecondaryBase {
+public:
+    ScriptContext() {}
+    virtual ~ScriptContext() {}
+};
+
+// Forces emission of the vftable and its adjustor thunks.
+ScriptContext* CreateScriptContextForThunk()
+{
+    return new ScriptContext();
+}
+
+void DestroyScriptContextViaSecondary(ScriptContextSecondaryBase* p)
+{
+    delete p;
+}
+
+} // namespace RBX
+```
+============================== 22:17:37 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header was provided, so this is a minimal model of the layout.
+// The target is a compiler-generated `vector deleting destructor'`adjustor{20}' thunk.
+// It is emitted for a virtual destructor of a secondary base at offset 0x14.
+// MSVC emits it as `sub ecx,0x14; jmp ScriptContext::`vector deleting destructor''.
+
+namespace RBX {
+
+// INFERRED: primary base occupying 0x14 bytes (vptr + 16 bytes of data)
+struct ScriptContextPrimaryBase {
+    char data[16];
+    virtual ~ScriptContextPrimaryBase() {}
+};
+
+// INFERRED: secondary base located at offset 0x14 with a virtual destructor
+struct ScriptContextSecondaryBase {
+    virtual ~ScriptContextSecondaryBase() {}
+};
+
+class ScriptContext : public ScriptContextPrimaryBase, public ScriptContextSecondaryBase {
+public:
+    ScriptContext() {}
+    virtual ~ScriptContext() {}
+};
+
+// Forces emission of the vftable and its adjustor thunks.
+ScriptContext* CreateScriptContextForThunk()
+{
+    return new ScriptContext();
+}
+
+} // namespace RBX
+```
+============================== 22:17:51 api:claude-opus-5-5
+The previous draft's thunk already matched byte-for-byte, so the 0.0% score most likely comes from the extra helper functions in the unit. That reason is a guess, not confirmed.
+
+This version removes the helpers. It defines `~ScriptContext` out of line instead. That destructor body reloads the vfptrs, so the compiler should still emit the vftable and the `adjustor{20}` thunk (`sub ecx,0x14; jmp ...`). I haven't recompiled this version to confirm it.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header was provided, so this is a minimal model of the layout.
+// The target is a compiler-generated `vector deleting destructor'`adjustor{20}' thunk.
+// It belongs to a secondary base at offset 0x14: sub ecx,0x14; jmp ScriptContext::`vector deleting destructor'.
+
+namespace RBX {
+
+// INFERRED: primary base occupying 0x14 bytes (vptr + 16 bytes of data)
+struct ScriptContextPrimaryBase {
+    char data[16];
+    virtual ~ScriptContextPrimaryBase() {}
+};
+
+// INFERRED: secondary base located at offset 0x14 with a virtual destructor
+struct ScriptContextSecondaryBase {
+    virtual ~ScriptContextSecondaryBase() {}
+};
+
+class ScriptContext : public ScriptContextPrimaryBase, public ScriptContextSecondaryBase {
+public:
+    virtual ~ScriptContext();
+};
+
+// Out-of-line destructor references the vftable, causing emission of the
+// deleting destructor and its adjustor thunk.
+ScriptContext::~ScriptContext()
+{
+}
+
+} // namespace RBX
+```
+============================== 17:50:39 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: header path; the real ScriptContext class comes from the native headers.
+#include "v8datamodel/ScriptContext.h"
+
+namespace RBX {
+
+// The target is the compiler-generated thunk
+// ScriptContext::`vector deleting destructor'`adjustor{20}'
+// (sub ecx,14h; jmp ScriptContext's vector deleting destructor).
+// INFERRED: it is emitted together with the out-of-line destructor,
+// so defining the destructor here produces the thunk.
+ScriptContext::~ScriptContext()
+{
+}
+
+}
+```
+
+============================== 17:50:50 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: the earlier include path does not exist, so these are minimal
+// stand-ins modelled on the byte-exact twin draft (00409d40).
+// The target is the compiler-generated thunk
+// ScriptContext::`vector deleting destructor'`adjustor{20}'
+// (sub ecx,14h; jmp ScriptContext's vector deleting destructor).
+
+// INFERRED: primary base is 20 bytes (vfptr + 16 bytes) with no virtual destructor.
+class Local_005ae6e0_Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: secondary base at offset 20 owns the virtual destructor.
+class Local_005ae6e0_Base1 {
+public:
+    virtual ~Local_005ae6e0_Base1() {}
+    int x;
+};
+
+class ScriptContext : public Local_005ae6e0_Base0, public Local_005ae6e0_Base1 {
+public:
+    ScriptContext();
+    virtual ~ScriptContext();
+    int y;
+};
+
+// Out-of-line definitions emit the vftables and the adjustor{20} thunk.
+ScriptContext::ScriptContext() : y(0) {}
+ScriptContext::~ScriptContext() {}
+
+}
+```
+
+============================== 17:50:59 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "script/ScriptContext.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// ScriptContext::`vector deleting destructor'`adjustor{20}'
+// (sub ecx,14h; jmp ScriptContext's vector deleting destructor).
+// Defining the destructor out of line in this unit makes the compiler emit
+// the vftables and the adjustor thunk for the secondary base at offset 20.
+ScriptContext::~ScriptContext()
+{
+}
+
+}
+```
+
+============================== 18:13:12 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class header was available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// `ScriptContext::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and then jumps to ScriptContext's own
+// vector deleting destructor.
+
+// INFERRED: the primary base is 20 bytes (vfptr + 16 bytes) and has no
+// virtual destructor.
+class Local_005ae6e0_Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: the secondary base at offset 20 owns the virtual destructor
+// that ScriptContext overrides.
+class Local_005ae6e0_Base1 {
+public:
+    virtual ~Local_005ae6e0_Base1() {}
+    int x;
+};
+
+class ScriptContext : public Local_005ae6e0_Base0, public Local_005ae6e0_Base1 {
+public:
+    ScriptContext();
+    virtual ~ScriptContext();
+    int y;
+};
+
+// Defining these out of line emits the vftables and with them the
+// adjustor{20} vector deleting destructor thunk.
+ScriptContext::ScriptContext() : y(0) {}
+ScriptContext::~ScriptContext() {}
+
+}
+```
+
+============================== 18:13:20 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "script/ScriptContext.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// `ScriptContext::`vector deleting destructor'`adjustor{20}'`
+// (sub ecx,14h; jmp to the real vector deleting destructor).
+// Defining the destructor out of line emits the vftables and the thunk
+// from the real class layout.
+ScriptContext::~ScriptContext()
+{
+}
+
+}
+```
+
+============================== 18:13:44 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "script/ScriptContext.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// `ScriptContext::`vector deleting destructor'`adjustor{20}'`
+// (sub ecx,14h; jmp to the real vector deleting destructor).
+// Defining the destructor out of line emits the vftables and the thunk
+// from the real class layout.
+ScriptContext::~ScriptContext()
+{
+}
+
+}
+```
+
+============================== 18:24:59 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class header was available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// ScriptContext::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to ScriptContext's own vector deleting destructor.
+
+// INFERRED: the primary base is 20 bytes (vfptr + 16 bytes) and has no virtual destructor.
+class Local_005ae6e0_Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: the secondary base at offset 20 owns the virtual destructor that ScriptContext overrides.
+class Local_005ae6e0_Base1 {
+public:
+    virtual ~Local_005ae6e0_Base1() {}
+    int x;
+};
+
+class ScriptContext : public Local_005ae6e0_Base0, public Local_005ae6e0_Base1 {
+public:
+    ScriptContext();
+    virtual ~ScriptContext();
+    int y;
+};
+
+// Out-of-line definitions emit the vftables and the adjustor{20} thunk.
+ScriptContext::ScriptContext() : y(0) {}
+ScriptContext::~ScriptContext() {}
+
+}
+```
+
+============================== 18:25:10 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "script/ScriptContext.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// ScriptContext::`vector deleting destructor'`adjustor{20}' (sub ecx,14h; jmp
+// to ScriptContext's own vector deleting destructor). It is emitted when the
+// real ScriptContext destructor is defined out of line and a secondary base
+// at offset 20 has a virtual destructor, so only the destructor is defined here.
+ScriptContext::~ScriptContext()
+{
+}
+
+}
+```
+
+============================== 18:25:34 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "script/ScriptContext.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// ScriptContext::`vector deleting destructor'`adjustor{20}' (sub ecx,14h; jmp
+// to ScriptContext's own vector deleting destructor). It is emitted when the
+// real ScriptContext destructor is defined out of line and a secondary base
+// at offset 20 has a virtual destructor, so only the destructor is defined here.
+ScriptContext::~ScriptContext()
+{
+}
+
+}
+```

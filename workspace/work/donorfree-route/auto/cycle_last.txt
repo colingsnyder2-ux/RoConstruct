@@ -1,0 +1,31 @@
+classnames_gen.py     2s  classnames_gen: stubbed class-name globals {'PADA': 52, 'PBDB': 26, 'QBDB': 13}, sources ok 3/3
+declare_gen.py      2s  declare_gen: stubbed declare-family 185, class names 64, defined directly 10, spelling aliases 72
+createfix.py        1s  createfix: stubbed create<T> bodies 5 aliased, 2 without a linked create<T>
+creator_gen.py     12s  creator_gen: stubbed Creator members 46, headers 8, defined directly 2, aliased spellings 0
+facprod_gen.py      4s  facprod_gen: stubbed FactoryProduct ctors 15, headers 3, built+aliased 0
+boundprop_gen.py    36s  boundprop_gen: stubbed ctors 29, headers 13, aliased 27
+spellalias.py       1s  spellalias: named stubs 32068, aliased to a real definition 468, ambiguous 0
+creatorinit.py      2s  creatorinit: original creator registrations 94, natively registered classes 47, converted registrations run 55 (['sAuthoringSettings', 'sBoolValue', '
+vtcolfix.py         1s  vtcolfix: tables given the original RTTI locator: 0 (no unique registry address: 0)
+deldtor_gen.py      2s  deldtor_gen: deleting dtors 365 (vtable-setting 79), adjustors 440, stubs bound 507, skipped {'gen-shape': 0, 'adj-target': 181, 'unresolved': 261}
+zerodata_gen.py     1s  zerodata_gen: zero-stubbed original strings 49 (e.g. ['HKU', 'url', 'PNG', '{', 'A', 'Top'])
+datcode_alias.py     1s  datcode_alias: code-address dat_ placeholders 88, aliased to their function 0
+dupnative.py        1s  dupnative: converted copies of natively defined functions rebound 0 (total 12) e.g. []
+zeroreloc.py        5s  zeroreloc: retargeted 5 (zero 3, IAT 0, ThrowInfo 2) in 5 objects
+relocsplit.py       2s  relocsplit: S+addend relocations crossing into another original item: 308 in 141 objects (004eae10: [[585, 15, '?propArchivable@Instance@RBX@@2V?$Boun
+colalias.py         0s  colalias: stubbed original RTTI locators bound to our ??_R4: 0 (e.g. [])
+hardaddr            1s  hardaddr aliases 59
+link              405s  ok
+step             | ours                               | orig                               | ok
+startup          | ok 3.2s                            | ok 3.3s                            | ok
+file_new         | alive ""                           | alive "Roblox - [Place1]"          | DIFF
+cpu_idle         | 0%                                 | 7%                                 | ok
+explorer_roots   |                                    | Workspace, Players, Lighting, Star | missing=['Lighting', 'Players', 'Soundscape', 'StarterPack', 'Workspace'] extra=[]
+insert_dialog    | missing                            | visible                            | DIFF
+insert_items     | n/a                                | Accoutrement, Backpack, BodyColors | DIFF
+run              | CRASH 0xC0000005                   | alive                              | DIFF
+game_time        | SKIP                               | advanced                           | DIFF
+reset            | SKIP                               | alive                              | DIFF
+score: 2/9
+feature_test.lua     9s  CRASH 0xC0000005
+solo_test.lua       4s  CRASH 0xC0000005

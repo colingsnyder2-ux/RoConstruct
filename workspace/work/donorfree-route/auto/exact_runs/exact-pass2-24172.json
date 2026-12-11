@@ -1,0 +1,1 @@
+{"compiler_build": 21022, "jobs": [{"source": "native-classes/AutoRecover_005ef660.cpp", "checks": [{"addr": "005ef530", "symbol": "??0FaceInstance@RBX@@QAE@XZ"}, {"addr": "00597500", "symbol": "??1FaceInstance@RBX@@UAE@XZ"}, {"addr": "005ef660", "symbol": "??_EFaceInstance@RBX@@WBE@AEPAXI@Z"}]}]}

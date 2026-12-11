@@ -1,0 +1,39 @@
+{
+ "orig": {
+  "R1": {
+   "pass": 1,
+   "fail": []
+  },
+  "R2": {
+   "pass": 1,
+   "fail": []
+  },
+  "_workspace": 3,
+  "_roots": [
+   "Workspace",
+   "Players",
+   "Lighting",
+   "StarterPack",
+   "Soundscape"
+  ]
+ },
+ "ours": {
+  "R1": {
+   "pass": 1,
+   "fail": []
+  },
+  "R2": {
+   "pass": 1,
+   "fail": []
+  },
+  "_workspace": 3,
+  "_roots": [
+   "Workspace",
+   "Players",
+   "Lighting",
+   "StarterPack",
+   "Soundscape"
+  ]
+ },
+ "bad": []
+}

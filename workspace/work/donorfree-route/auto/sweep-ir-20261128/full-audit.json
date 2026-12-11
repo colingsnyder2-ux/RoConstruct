@@ -1,0 +1,838 @@
+{
+  "schema": 1,
+  "inputs": {
+    "rebuilt": {
+      "source": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxQTSweepIR.exe",
+      "snapshot": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\auto\\sweep-ir-20261128\\rebuilt.exe",
+      "sha256": "8ddb079a43682d5bf70cd027b26d23fb9b74f46dc07f26ed708e933a97e473ef",
+      "bytes": 15268352
+    },
+    "original": {
+      "source": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxOrig.exe",
+      "snapshot": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\auto\\sweep-vt-20261128\\original.exe",
+      "sha256": "2fbbfdf8577b5b28ea198c14747613ba8fd83d094363b2b23fe2f9e587343764",
+      "bytes": 6785536
+    },
+    "map": {
+      "source": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\linkexp\\qt.map",
+      "snapshot": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\auto\\linked-audit-20261128\\map.map",
+      "sha256": "69aca4693a6a7f05039db909c68986f6df49e6cbc1e36c988cbf3c5710420cd1",
+      "bytes": 36618325
+    },
+    "registry": {
+      "source": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\identity-registry.json",
+      "snapshot": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\auto\\linked-audit-20261128\\registry.json",
+      "sha256": "6b6db1362e9d7105425476c8e0714bbb24c2599acc4ba156e78856ff38c0f0a4",
+      "bytes": 25783870
+    },
+    "rename": {
+      "source": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\renamed\\rename.json",
+      "snapshot": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\auto\\linked-audit-20261128\\rename.json",
+      "sha256": "108367fdfeefc26116827d2353828d8d173b1391c7c7590d7a3ffa39487c505a",
+      "bytes": 30056919
+    },
+    "functions": {
+      "source": "C:\\Users\\colin\\RoConstruct\\work\\native-client\\layout\\function-files.json",
+      "snapshot": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\auto\\linked-audit-20261128\\functions.json",
+      "sha256": "344df15a93e64de70a78951aadf616ab9f5bf68474b931815d931276aee9f9f9",
+      "bytes": 16713144
+    },
+    "analysis": {
+      "source": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\functions.jsonl",
+      "snapshot": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\auto\\sweep-vt-20261128\\analysis.jsonl",
+      "sha256": "4624039658d03ec46bd93ac88eacb67fa0e8cd670cb147cff7377b0068c62bba",
+      "bytes": 50879342
+    }
+  },
+  "function_groups": {
+    "code": {
+      "catalog": {
+        "functions": 22293,
+        "bytes": 3742156,
+        "paired": 17842,
+        "paired_bytes": 3212937,
+        "masked_equal": 17638,
+        "masked_equal_bytes": 3132580,
+        "unmapped": 3790,
+        "unmapped_bytes": 357084,
+        "raw_equal": 2378,
+        "raw_equal_bytes": 149447,
+        "stub_or_import": 580,
+        "stub_or_import_bytes": 148432,
+        "partial_disassembly": 152,
+        "ambiguous": 81,
+        "ambiguous_bytes": 23703
+      },
+      "target_aware": {
+        "compared": 18312,
+        "compared_bytes": 3354115,
+        "normalized_match": 11249,
+        "normalized_match_bytes": 1205318
+      }
+    },
+    "gen": {
+      "catalog": {
+        "functions": 2387,
+        "bytes": 67517,
+        "paired": 315,
+        "paired_bytes": 9368,
+        "masked_equal": 255,
+        "masked_equal_bytes": 7505,
+        "unmapped": 1614,
+        "unmapped_bytes": 45366,
+        "raw_equal": 3,
+        "raw_equal_bytes": 25,
+        "stub_or_import": 458,
+        "stub_or_import_bytes": 12783
+      },
+      "target_aware": {
+        "compared": 279,
+        "compared_bytes": 8249,
+        "normalized_match": 207,
+        "normalized_match_bytes": 6043
+      }
+    },
+    "adjustor": {
+      "catalog": {
+        "functions": 1958,
+        "bytes": 18145,
+        "unmapped": 68,
+        "unmapped_bytes": 617,
+        "paired": 1307,
+        "paired_bytes": 12157,
+        "masked_equal": 1259,
+        "masked_equal_bytes": 11703,
+        "stub_or_import": 583,
+        "stub_or_import_bytes": 5371,
+        "raw_equal": 180,
+        "raw_equal_bytes": 1625
+      },
+      "target_aware": {
+        "compared": 1284,
+        "compared_bytes": 11928,
+        "normalized_match": 157,
+        "normalized_match_bytes": 1468
+      }
+    },
+    "thunk": {
+      "catalog": {
+        "functions": 1571,
+        "bytes": 9605,
+        "stub_or_import": 1467,
+        "stub_or_import_bytes": 8972,
+        "unmapped": 53,
+        "unmapped_bytes": 326,
+        "paired": 51,
+        "paired_bytes": 307,
+        "raw_equal": 5,
+        "raw_equal_bytes": 31,
+        "masked_equal": 7,
+        "masked_equal_bytes": 43
+      },
+      "target_aware": {
+        "compared": 42,
+        "compared_bytes": 253,
+        "normalized_match": 7,
+        "normalized_match_bytes": 43
+      }
+    },
+    "eh": {
+      "catalog": {
+        "functions": 12903,
+        "bytes": 137649,
+        "unmapped": 7737,
+        "unmapped_bytes": 81838,
+        "stub_or_import": 4781,
+        "stub_or_import_bytes": 51961,
+        "paired": 385,
+        "paired_bytes": 3850,
+        "masked_equal": 381,
+        "masked_equal_bytes": 3810
+      },
+      "target_aware": {
+        "compared": 55,
+        "compared_bytes": 550
+      }
+    },
+    "bad": {
+      "catalog": {
+        "functions": 1,
+        "bytes": 211,
+        "paired": 1,
+        "paired_bytes": 211,
+        "masked_equal": 1,
+        "masked_equal_bytes": 211,
+        "partial_disassembly": 1
+      },
+      "target_aware": {
+        "compared": 1,
+        "compared_bytes": 211
+      }
+    },
+    "data": {
+      "catalog": {
+        "functions": 2,
+        "bytes": 4272,
+        "unmapped": 2,
+        "unmapped_bytes": 4272
+      },
+      "target_aware": {}
+    }
+  },
+  "direct_calls": {
+    "counts": {
+      "direct_total": 69753,
+      "direct_unknown": 27130,
+      "indirect_unknown": 40015,
+      "direct_match_candidate": 42257,
+      "incomplete_original_disassembly": 190,
+      "direct_different_candidate": 366,
+      "direct_zero": 3
+    },
+    "zero_sites": [
+      {
+        "original_function": "0055fa70",
+        "offset": 33,
+        "linked_site": "004dc191"
+      },
+      {
+        "original_function": "00562a30",
+        "offset": 187,
+        "linked_site": "004de83b"
+      },
+      {
+        "original_function": "006203a0",
+        "offset": 73,
+        "linked_site": "00569e19"
+      }
+    ],
+    "sample_differences": [
+      {
+        "function": "0040e230",
+        "offset": 68,
+        "original_target": "00465a80",
+        "expected_candidate": "007a79b0",
+        "actual_target": "008ddcce"
+      },
+      {
+        "function": "00416f10",
+        "offset": 7,
+        "original_target": "00594a50",
+        "expected_candidate": "00507120",
+        "actual_target": "00625260"
+      },
+      {
+        "function": "00416f10",
+        "offset": 18,
+        "original_target": "0056cae0",
+        "expected_candidate": "00624f50",
+        "actual_target": "00625260"
+      },
+      {
+        "function": "00420f60",
+        "offset": 25,
+        "original_target": "00420a80",
+        "expected_candidate": "004211e0",
+        "actual_target": "006b8910"
+      },
+      {
+        "function": "00436ab0",
+        "offset": 119,
+        "original_target": "00465a80",
+        "expected_candidate": "007a79b0",
+        "actual_target": "008ddcce"
+      },
+      {
+        "function": "004448f0",
+        "offset": 0,
+        "original_target": "00444550",
+        "expected_candidate": "0043dd30",
+        "actual_target": "005f6460"
+      },
+      {
+        "function": "004448f0",
+        "offset": 10,
+        "original_target": "0040c0d0",
+        "expected_candidate": "00410a40",
+        "actual_target": "005f8c20"
+      },
+      {
+        "function": "004448f0",
+        "offset": 20,
+        "original_target": "0040be10",
+        "expected_candidate": "004107d0",
+        "actual_target": "005f8bb0"
+      },
+      {
+        "function": "00444dd0",
+        "offset": 402,
+        "original_target": "0040be10",
+        "expected_candidate": "004107d0",
+        "actual_target": "005f8bb0"
+      },
+      {
+        "function": "00444dd0",
+        "offset": 419,
+        "original_target": "0040c0d0",
+        "expected_candidate": "00410a40",
+        "actual_target": "005f8c20"
+      },
+      {
+        "function": "00444dd0",
+        "offset": 436,
+        "original_target": "0040c3c0",
+        "expected_candidate": "00410cb0",
+        "actual_target": "005f8c90"
+      },
+      {
+        "function": "00449650",
+        "offset": 76,
+        "original_target": "0040df80",
+        "expected_candidate": "004124a0",
+        "actual_target": "007a2fa0"
+      },
+      {
+        "function": "0044b6b0",
+        "offset": 122,
+        "original_target": "0044b590",
+        "expected_candidate": "00441370",
+        "actual_target": "006a5410"
+      },
+      {
+        "function": "00453c30",
+        "offset": 809,
+        "original_target": "0042dfd0",
+        "expected_candidate": "0042d780",
+        "actual_target": "005fac70"
+      },
+      {
+        "function": "00454ac0",
+        "offset": 218,
+        "original_target": "0042dfd0",
+        "expected_candidate": "0042d780",
+        "actual_target": "005fac70"
+      },
+      {
+        "function": "0045a4a0",
+        "offset": 1852,
+        "original_target": "00452a00",
+        "expected_candidate": "00447ec0",
+        "actual_target": "005fcb60"
+      },
+      {
+        "function": "0045bf60",
+        "offset": 10,
+        "original_target": "0045beb0",
+        "expected_candidate": "0044eff0",
+        "actual_target": "00770160"
+      },
+      {
+        "function": "0046a7e0",
+        "offset": 71,
+        "original_target": "00465a80",
+        "expected_candidate": "007a79b0",
+        "actual_target": "008ddcce"
+      },
+      {
+        "function": "00475ec0",
+        "offset": 17,
+        "original_target": "004789e0",
+        "expected_candidate": "0060e120",
+        "actual_target": "0060e140"
+      },
+      {
+        "function": "00476270",
+        "offset": 174,
+        "original_target": "00475fb0",
+        "expected_candidate": "007c0380",
+        "actual_target": "00625b70"
+      },
+      {
+        "function": "004763d0",
+        "offset": 101,
+        "original_target": "00598fa0",
+        "expected_candidate": "0050a1e0",
+        "actual_target": "004c4620"
+      },
+      {
+        "function": "004789e0",
+        "offset": 17,
+        "original_target": "004851b0",
+        "expected_candidate": "0060ab60",
+        "actual_target": "0060ab40"
+      },
+      {
+        "function": "00479700",
+        "offset": 221,
+        "original_target": "00598fa0",
+        "expected_candidate": "0050a1e0",
+        "actual_target": "004c4620"
+      },
+      {
+        "function": "0047a4f0",
+        "offset": 1256,
+        "original_target": "00478a00",
+        "expected_candidate": "00461470",
+        "actual_target": "0060e160"
+      },
+      {
+        "function": "00480970",
+        "offset": 100,
+        "original_target": "00480020",
+        "expected_candidate": "00462050",
+        "actual_target": "005f1520"
+      },
+      {
+        "function": "00485ef0",
+        "offset": 673,
+        "original_target": "00483a00",
+        "expected_candidate": "004621f0",
+        "actual_target": "0062bd20"
+      },
+      {
+        "function": "00485ef0",
+        "offset": 739,
+        "original_target": "00483a00",
+        "expected_candidate": "004621f0",
+        "actual_target": "0062bd20"
+      },
+      {
+        "function": "00485ef0",
+        "offset": 773,
+        "original_target": "00483a00",
+        "expected_candidate": "004621f0",
+        "actual_target": "0062bd20"
+      },
+      {
+        "function": "00485ef0",
+        "offset": 810,
+        "original_target": "00483a00",
+        "expected_candidate": "004621f0",
+        "actual_target": "0062bd20"
+      },
+      {
+        "function": "00485ef0",
+        "offset": 847,
+        "original_target": "00483a00",
+        "expected_candidate": "004621f0",
+        "actual_target": "0062bd20"
+      },
+      {
+        "function": "00486370",
+        "offset": 466,
+        "original_target": "00483a00",
+        "expected_candidate": "004621f0",
+        "actual_target": "0062bd20"
+      },
+      {
+        "function": "00489490",
+        "offset": 208,
+        "original_target": "00598fa0",
+        "expected_candidate": "0050a1e0",
+        "actual_target": "004c4620"
+      },
+      {
+        "function": "004957a0",
+        "offset": 595,
+        "original_target": "0048cc00",
+        "expected_candidate": "00466570",
+        "actual_target": "00678f30"
+      },
+      {
+        "function": "004957a0",
+        "offset": 801,
+        "original_target": "0048cc00",
+        "expected_candidate": "00466570",
+        "actual_target": "00678f30"
+      },
+      {
+        "function": "004957a0",
+        "offset": 1007,
+        "original_target": "0048cc00",
+        "expected_candidate": "00466570",
+        "actual_target": "00678f30"
+      },
+      {
+        "function": "0049add0",
+        "offset": 271,
+        "original_target": "005acb00",
+        "expected_candidate": "00516ad0",
+        "actual_target": "00606210"
+      },
+      {
+        "function": "004a0020",
+        "offset": 85,
+        "original_target": "0056cdf0",
+        "expected_candidate": "00625260",
+        "actual_target": "00624f50"
+      },
+      {
+        "function": "004b3e00",
+        "offset": 85,
+        "original_target": "0056cdf0",
+        "expected_candidate": "00625260",
+        "actual_target": "006250a0"
+      },
+      {
+        "function": "004b6ab0",
+        "offset": 381,
+        "original_target": "004a67c0",
+        "expected_candidate": "0047a5a0",
+        "actual_target": "00600370"
+      },
+      {
+        "function": "004c1b80",
+        "offset": 14,
+        "original_target": "004bfde0",
+        "expected_candidate": "0048ac20",
+        "actual_target": "0068f9f0"
+      },
+      {
+        "function": "004c1c20",
+        "offset": 14,
+        "original_target": "004bfde0",
+        "expected_candidate": "0048ac20",
+        "actual_target": "0068f9f0"
+      },
+      {
+        "function": "004c1c50",
+        "offset": 68,
+        "original_target": "004bfde0",
+        "expected_candidate": "0048ac20",
+        "actual_target": "0068f9f0"
+      },
+      {
+        "function": "004c1db0",
+        "offset": 257,
+        "original_target": "004bfde0",
+        "expected_candidate": "0048ac20",
+        "actual_target": "0068f9f0"
+      },
+      {
+        "function": "004c1f50",
+        "offset": 170,
+        "original_target": "004bfde0",
+        "expected_candidate": "0048ac20",
+        "actual_target": "0068f9f0"
+      },
+      {
+        "function": "004c2100",
+        "offset": 148,
+        "original_target": "004bfd30",
+        "expected_candidate": "0048ab70",
+        "actual_target": "0068f940"
+      },
+      {
+        "function": "004c2100",
+        "offset": 215,
+        "original_target": "004c0420",
+        "expected_candidate": "0048ad20",
+        "actual_target": "006975c0"
+      },
+      {
+        "function": "004c2250",
+        "offset": 138,
+        "original_target": "004c0420",
+        "expected_candidate": "0048ad20",
+        "actual_target": "006975c0"
+      },
+      {
+        "function": "004c2250",
+        "offset": 165,
+        "original_target": "004bfde0",
+        "expected_candidate": "0048ac20",
+        "actual_target": "0068f9f0"
+      },
+      {
+        "function": "004c25e0",
+        "offset": 266,
+        "original_target": "004c0420",
+        "expected_candidate": "0048ad20",
+        "actual_target": "006975c0"
+      },
+      {
+        "function": "004c42c0",
+        "offset": 151,
+        "original_target": "004bfd30",
+        "expected_candidate": "0048ab70",
+        "actual_target": "0068f940"
+      }
+    ],
+    "limits": "Candidate targets and extents are inferred. Indirect targets, unresolved imports and unpaired functions remain unknown; this is not semantic proof."
+  },
+  "imports": {
+    "original": 3011,
+    "present_in_rebuilt": 2961,
+    "original_missing_from_rebuilt": 50,
+    "additional_in_rebuilt": 4699,
+    "sample_original_missing": [
+      [
+        "mfc90.dll",
+        "#3726"
+      ],
+      [
+        "mfc90.dll",
+        "#5304"
+      ],
+      [
+        "mfc90.dll",
+        "#729"
+      ],
+      [
+        "msvcp90.dll",
+        "??0id@locale@std@@QAE@I@Z"
+      ],
+      [
+        "msvcr90.dll",
+        "_mbsrchr"
+      ],
+      [
+        "msvcr90.dll",
+        "_mbsspnp"
+      ],
+      [
+        "rgmain.dll",
+        "??0Quaternion@Ogre@@QAE@MMMM@Z"
+      ],
+      [
+        "rgmain.dll",
+        "?_getCreator@MovableObject@Ogre@@UBEPAVMovableObjectFactory@2@XZ"
+      ],
+      [
+        "rgmain.dll",
+        "?_getManager@MovableObject@Ogre@@UBEPAVSceneManager@2@XZ"
+      ],
+      [
+        "rgmain.dll",
+        "?_notifyCreator@MovableObject@Ogre@@UAEXPAVMovableObjectFactory@2@@Z"
+      ],
+      [
+        "rgmain.dll",
+        "?_notifyManager@MovableObject@Ogre@@UAEXPAVSceneManager@2@@Z"
+      ],
+      [
+        "rgmain.dll",
+        "?_notifyRootNode@SceneNode@Ogre@@UAEXXZ"
+      ],
+      [
+        "rgmain.dll",
+        "?_updateCustomGpuParameter@Renderable@Ogre@@UBEXABVAutoConstantEntry@GpuProgramParameters@2@PAV42@@Z"
+      ],
+      [
+        "rgmain.dll",
+        "?addQueryFlags@MovableObject@Ogre@@UAEXI@Z"
+      ],
+      [
+        "rgmain.dll",
+        "?addVisibilityFlags@MovableObject@Ogre@@UAEXI@Z"
+      ],
+      [
+        "rgmain.dll",
+        "?createAnimableValue@AnimableObject@Ogre@@UAE?AV?$SharedPtr@VAnimableValue@Ogre@@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+      ],
+      [
+        "rgmain.dll",
+        "?getAnimableDictionaryName@AnimableObject@Ogre@@MBEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ"
+      ],
+      [
+        "rgmain.dll",
+        "?getAutoTrackLocalDirection@SceneNode@Ogre@@UAEABVVector3@2@XZ"
+      ],
+      [
+        "rgmain.dll",
+        "?getAutoTrackOffset@SceneNode@Ogre@@UAEABVVector3@2@XZ"
+      ],
+      [
+        "rgmain.dll",
+        "?getAutoTrackTarget@SceneNode@Ogre@@UAEPAV12@XZ"
+      ],
+      [
+        "rgmain.dll",
+        "?getCastShadows@MovableObject@Ogre@@UBE_NXZ"
+      ],
+      [
+        "rgmain.dll",
+        "?getCastsShadows@Renderable@Ogre@@UBE_NXZ"
+      ],
+      [
+        "rgmain.dll",
+        "?getClipPlanes@Renderable@Ogre@@UBEABV?$vector@VPlane@Ogre@@V?$allocator@VPlane@Ogre@@@std@@@std@@XZ"
+      ],
+      [
+        "rgmain.dll",
+        "?getListener@MovableObject@Ogre@@UBEPAVListener@12@XZ"
+      ],
+      [
+        "rgmain.dll",
+        "?getListener@Node@Ogre@@UBEPAVListener@12@XZ"
+      ],
+      [
+        "rgmain.dll",
+        "?getMaterial@ShadowRenderable@Ogre@@UBEABVMaterialPtr@2@XZ"
+      ],
+      [
+        "rgmain.dll",
+        "?getName@MovableObject@Ogre@@UBEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ"
+      ],
+      [
+        "rgmain.dll",
+        "?getNormaliseNormals@Renderable@Ogre@@UBE_NXZ"
+      ],
+      [
+        "rgmain.dll",
+        "?getNumWorldTransforms@Renderable@Ogre@@UBEGXZ"
+      ],
+      [
+        "rgmain.dll",
+        "?getPolygonModeOverrideable@Renderable@Ogre@@UBE_NXZ"
+      ]
+    ],
+    "limits": "Import-list presence does not verify which call sites use an import; alternate library linkage can be valid."
+  },
+  "vtables": {
+    "status": "unknown",
+    "reason": "Slot-level audit is separate; identity, aliases and secondary-table completeness need independent proof."
+  },
+  "object_layout": {
+    "status": "unknown",
+    "reason": "No exhaustive trusted size, member-offset, inheritance and runtime-layout inventory."
+  },
+  "rtti_type_names": {
+    "original_candidates": 2926,
+    "present_in_rebuilt": 2905,
+    "limits": "Mangled string presence alone does not prove hierarchy, object offsets or vtables."
+  },
+  "strings": {
+    "original_ascii_candidates": 9281,
+    "present_in_rebuilt": 9134,
+    "not_found": 147,
+    "limits": "Unique null-terminated printable ASCII strings of six or more bytes in original .rdata/.data; does not cover Unicode, dynamic strings or references."
+  },
+  "resources": {
+    "original_entries": 379,
+    "same_key_and_bytes": 379,
+    "missing_or_different": 0,
+    "rebuilt_entries": 379,
+    "limits": "Leaf-resource payload SHA-256 and IDs/languages; directory ordering and runtime asset files are not verified."
+  },
+  "pe_structure": {
+    "literal_file_equal": false,
+    "original_bytes": 6785536,
+    "rebuilt_bytes": 15268352,
+    "header_fields": [
+      {
+        "field": "machine",
+        "original": 332,
+        "rebuilt": 332,
+        "equal": true
+      },
+      {
+        "field": "optional_magic",
+        "original": 267,
+        "rebuilt": 267,
+        "equal": true
+      },
+      {
+        "field": "subsystem",
+        "original": 2,
+        "rebuilt": 2,
+        "equal": true
+      },
+      {
+        "field": "image_base",
+        "original": 4194304,
+        "rebuilt": 4194304,
+        "equal": true
+      },
+      {
+        "field": "section_alignment",
+        "original": 4096,
+        "rebuilt": 4096,
+        "equal": true
+      },
+      {
+        "field": "file_alignment",
+        "original": 512,
+        "rebuilt": 512,
+        "equal": true
+      },
+      {
+        "field": "dll_characteristics",
+        "original": 32768,
+        "rebuilt": 32768,
+        "equal": true
+      },
+      {
+        "field": "entrypoint_rva",
+        "original": 2759590,
+        "rebuilt": 4708586,
+        "equal": false
+      },
+      {
+        "field": "image_size",
+        "original": 6881280,
+        "rebuilt": 16433152,
+        "equal": false
+      },
+      {
+        "field": "timestamp",
+        "original": 1213941341,
+        "rebuilt": 1795874165,
+        "equal": false
+      }
+    ],
+    "original_sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".tls",
+      ".rsrc",
+      ".reloc"
+    ],
+    "rebuilt_sections": [
+      ".text",
+      ".rdata",
+      ".data",
+      ".tls",
+      ".rsrc",
+      ".reloc"
+    ],
+    "limits": "Header checks are only selected fields; a full PE match requires equality of the entire file."
+  },
+  "build_inputs": {
+    "snapshot_integrity": {
+      "rebuilt": {
+        "snapshot_sha256": "8ddb079a43682d5bf70cd027b26d23fb9b74f46dc07f26ed708e933a97e473ef",
+        "source_unchanged": true
+      },
+      "original": {
+        "snapshot_sha256": "2fbbfdf8577b5b28ea198c14747613ba8fd83d094363b2b23fe2f9e587343764",
+        "source_unchanged": true
+      },
+      "map": {
+        "snapshot_sha256": "69aca4693a6a7f05039db909c68986f6df49e6cbc1e36c988cbf3c5710420cd1",
+        "source_unchanged": true
+      },
+      "registry": {
+        "snapshot_sha256": "6b6db1362e9d7105425476c8e0714bbb24c2599acc4ba156e78856ff38c0f0a4",
+        "source_unchanged": true
+      },
+      "rename": {
+        "snapshot_sha256": "108367fdfeefc26116827d2353828d8d173b1391c7c7590d7a3ffa39487c505a",
+        "source_unchanged": true
+      },
+      "functions": {
+        "snapshot_sha256": "344df15a93e64de70a78951aadf616ab9f5bf68474b931815d931276aee9f9f9",
+        "source_unchanged": true
+      },
+      "analysis": {
+        "snapshot_sha256": "4624039658d03ec46bd93ac88eacb67fa0e8cd670cb147cff7377b0068c62bba",
+        "source_unchanged": true
+      }
+    },
+    "clean_rebuild": "unknown",
+    "toolchain_and_libraries": "unknown",
+    "source_to_executable": "unknown",
+    "limits": "Matching snapshot hashes only proves inputs did not change since this audit, not source provenance or reproducibility."
+  }
+}

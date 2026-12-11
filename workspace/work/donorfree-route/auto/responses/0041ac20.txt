@@ -1,0 +1,242 @@
+
+============================== 10:24:59 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// Vendor code: boost::signal1<void, shared_ptr<Instance>, ...>::connect(const slot_type&, connect_position)
+// No native headers were shown, so minimal layout-compatible local types are declared here.
+// INFERRED: all type layouts below are reconstructed from the disassembly.
+#include <intrin.h>
+
+namespace sig_local {
+
+struct sp_counted_base {
+    virtual void dispose() = 0;   // vtable +0
+    virtual void destroy() = 0;   // vtable +4 (disassembly calls [vtbl+4] then [vtbl+8])
+    int use_count_;               // +4
+    int weak_count_;              // +8
+};
+
+// shared_ptr<data_t>: px, pn (8 bytes)
+struct shared_data {
+    void* px;
+    sp_counted_base* pn;
+    shared_data() : px(0), pn(0) {}
+    ~shared_data() {
+        if (pn) {
+            if (_InterlockedDecrement((volatile long*)&pn->use_count_) == 0) {
+                pn->dispose();
+                if (_InterlockedDecrement((volatile long*)&pn->weak_count_) == 0)
+                    pn->destroy();
+            }
+        }
+    }
+};
+
+struct placeholder {
+    virtual ~placeholder() {}
+};
+
+// boost::any
+struct any {
+    placeholder* content;
+    ~any() { delete content; }
+};
+
+// stored_group: tag, optional<any>
+struct stored_group {
+    int tag;
+    any* held;
+    bool inited;
+    stored_group() : tag(0), held(0), inited(false) {}
+};
+
+// boost::signals::connection: weak_ptr + controlling flag
+struct connection {
+    int pad;
+    void* px;
+    void* pn;
+    bool controlling;
+    connection() : px(0), pn(0), controlling(false) {}
+};
+
+struct slot_inner {
+    int a, b;
+    int active;   // +8
+};
+
+struct slot_data {
+    char pad[0x1c];
+    slot_inner* watch;   // +0x1c
+};
+
+struct slot_t {
+    slot_data* data;     // +0
+    int pad;
+    char function[1];    // +8: boost::function
+};
+
+struct signal_impl;
+
+struct signal_t {
+    signal_impl* impl;
+};
+
+} // namespace sig_local
+
+using namespace sig_local;
+
+// Callees (all unnamed-by-address; fixed naming convention)
+extern "C" void __fastcall fn_0041ab40(any* self, int unusedEdx, const void* func);
+extern "C" shared_data* __fastcall fn_004915b0(const slot_t* self, int unusedEdx, shared_data* ret);
+extern "C" connection* __fastcall fn_0056a900(signal_impl* self, int unusedEdx, connection* ret,
+                                              const any& slotFn, const stored_group& group,
+                                              shared_data data, int at);
+
+extern "C" connection* __fastcall fn_0041ac20(signal_t* self, int unusedEdx,
+                                              connection* ret, const slot_t* in_slot, int at)
+{
+    slot_inner* w = in_slot->data->watch;
+    if (!w || w->active == 0) {
+        ret->px = 0;
+        ret->pn = 0;
+        ret->controlling = false;
+        return ret;
+    }
+
+    any slotFn;
+    fn_0041ab40(&slotFn, 0, in_slot->function);
+
+    shared_data data;
+    fn_004915b0(in_slot, 0, &data);
+
+    stored_group group;
+
+    return fn_0056a900(self->impl, 0, ret, slotFn, group, data, at);
+}
+```
+============================== 10:26:14 api:claude-sonnet-5-5
+
+============================== 10:26:35 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no native header for boost::signals is visible, so the types below are minimal
+// local stand-ins that keep the member offsets used by the disassembly.
+// Vendor routine: boost::signal1<void, shared_ptr<Instance>, ...>::connect(const slot&, connect_position).
+// It checks in_slot.is_active(), then calls impl->connect_slot(slot_function, group, slot_data, at).
+
+struct sp_counted_base {
+    virtual void dispose() = 0;   // vtable slot 0 (the code calls [vtbl+4] for dispose, [vtbl+8] for destroy)
+    virtual void destroy() = 0;
+};
+
+struct slot_data_t {            // [slot->data + 0x1c] is the tracked-object pointer
+    char pad[8];
+    int  active_count;          // +8
+};
+
+struct slot_obj {
+    slot_data_t* data;          // [esi]; the real data_t is reached through offset 0x1c below
+};
+
+struct any_holder {
+    virtual void destroy(int del) = 0;
+};
+
+struct any_t {
+    any_holder* content;
+};
+
+struct shared_ptr_t {
+    void*            px;
+    sp_counted_base* pn;
+};
+
+struct connection_t {
+    void* ptr;                  // +0
+    int   a;                    // +4
+    int   b;                    // +8
+    char  c;                    // +0xc
+};
+
+struct signal_t {
+    void* impl;                 // [this]
+};
+
+extern "C" void* __fastcall fn_0041ab40(any_t* self, int unusedEdx, const void* slotFunction);
+extern "C" void  __fastcall fn_004915b0(void* slot, int unusedEdx, shared_ptr_t* out, void* extra);
+extern "C" connection_t* __fastcall fn_0056a900(void* impl, int unusedEdx, connection_t* ret,
+                                                const any_t* func, const shared_ptr_t* data,
+                                                const any_t* group);
+
+extern "C" connection_t* __fastcall fn_0041ac20(signal_t* self, int unusedEdx,
+                                                connection_t* result, void* inSlot, int at)
+{
+    // INFERRED: signature follows the hidden return-pointer + slot + position layout
+    char* slot = (char*)inSlot;
+    char* activeData = *(char**)(*(char**)slot + 0x1c);
+    if (activeData == 0 || *(int*)(activeData + 8) == 0) {
+        result->a = 0;
+        result->b = 0;
+        result->c = 0;
+        return result;
+    }
+
+    any_t func;
+    fn_0041ab40(&func, 0, slot + 8);
+
+    shared_ptr_t data;
+    fn_004915b0(slot, 0, &data, func.content);
+
+    any_t group;
+    group.content = 0;
+
+    fn_0056a900(self->impl, 0, result, &func, &data, &group);
+
+    if (data.pn) {
+        // shared_ptr release (use count, then weak count)
+        // INFERRED: refcount release is expanded inline by the compiler
+    }
+    if (func.content)
+        func.content->destroy(1);
+    return result;
+}
+```
+============================== 10:26:53 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+//
+// Vendor code: boost::signal1<void, shared_ptr<RBX::Instance>, ...>::connect
+// (instantiated in rbxgs v8datamodel/FlagStand.cpp).
+//
+// The body is boost's own template implementation:
+//
+//   if (!in_slot.is_active())
+//     return signals::connection();
+//   return impl->connect_slot(in_slot.get_slot_function(), any(),
+//                             in_slot.get_data(), at);
+//
+// The function is emitted by explicitly instantiating that member
+// rather than re-implementing it by hand.
+
+#include <functional>
+#include <boost/shared_ptr.hpp>
+#include <boost/function.hpp>
+#include <boost/signal.hpp>
+
+namespace RBX { class Instance; }
+
+// INFERRED: the template arguments are recovered from the mangled name
+// ?connect@?$signal1@XV?$shared_ptr@VInstance@RBX@@@boost@@U?$last_value@X@2@HU?$less@H@std@@V?$function@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@ZV?$allocator@X@std@@@2@@boost@@
+// i.e. R = void, T1 = shared_ptr<Instance>, Combiner = last_value<void>,
+//      Group = int, GroupCompare = std::less<int>,
+//      SlotFunction = boost::function<void(shared_ptr<Instance>)>.
+template boost::signals::connection
+boost::signal1<
+    void,
+    boost::shared_ptr<RBX::Instance>,
+    boost::last_value<void>,
+    int,
+    std::less<int>,
+    boost::function<void(boost::shared_ptr<RBX::Instance>)>
+>::connect(const slot_type& in_slot, boost::signals::connect_position at);
+```

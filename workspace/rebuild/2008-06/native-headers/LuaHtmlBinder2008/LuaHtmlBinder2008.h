@@ -122,7 +122,7 @@ private:
 // list<shared_ptr<Replicator::Item>> one), updatePending +0x28 = false, handler +0x2c = 0, element +0x30 (AddRef).
 // Destructor 0042c3c0: handler->handler = a function returning true (00565950), detachEvent, then the members in
 // reverse order (element/handler Release, ~list 004b0a80, weak_ptr release).
-class CLuaHtmlView::Binder : public boost::enable_shared_from_this<CLuaHtmlView::Binder>, boost::noncopyable
+class CLuaHtmlView::Binder : public boost::enable_shared_from_this<CLuaHtmlView::Binder>, public boost::noncopyable // orig R1 attr 0x40 (public base); 2026-12-07
 {
 public:
     // sizeof 0x20: Binder::bind (0042c760) news 0x20 before the constructor 0042c630; destructor 0042a720 (inline,

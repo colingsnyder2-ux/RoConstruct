@@ -1,0 +1,60 @@
+
+============================== 16:50:49 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <boost/shared_ptr.hpp>
+
+namespace RBX {
+class Instance;
+namespace Reflection {
+template<class C, class Sig> class SignalDesc;
+template<>
+class SignalDesc<Instance, void(boost::shared_ptr<Instance>)> {
+public:
+    SignalDesc(const char* name, const char* arg0);
+    char storage[0x40];
+};
+}
+class Instance {
+public:
+    static Reflection::SignalDesc<Instance, void(boost::shared_ptr<Instance>)> event_childRemoved;
+};
+
+// INFERRED: constructor is defined elsewhere (linked symbol at 0x559b10)
+
+Reflection::SignalDesc<Instance, void(boost::shared_ptr<Instance>)> Instance::event_childRemoved("ChildRemoved", "child");
+}
+```
+============================== 16:51:03 api:claude-sonnet-5-5
+The missing `atexit` call means the destructor needs to be non-trivial. The original pushes 0x7fca40, which is the address of a `__cdecl` atexit stub that destroys the object. So `SignalDesc` must have a non-trivial destructor, which I declare out of line.
+
+The argument order also matters. The original pushes 'child' first and 'ChildRemoved' second, so the constructor is `(name, arg)` with name pushed last. That means the first parameter, `ChildRemoved`, is pushed last, but the disassembly pushes `ChildRemoved` (0x82d9f4) after `child` (0x82d9ec). This is consistent with the constructor taking `(name="ChildRemoved", arg="child")`, so the existing call order is already correct.
+
+The destructor is declared but not defined. The compiler then emits a call to the destructor from a generated stub, which is the function at 0x7fca40. The stub is passed to `atexit` as a push of its address followed by a call and `pop ecx`, which matches the original.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <boost/shared_ptr.hpp>
+
+namespace RBX {
+class Instance;
+namespace Reflection {
+template<class C, class Sig> class SignalDesc;
+template<>
+class SignalDesc<Instance, void(boost::shared_ptr<Instance>)> {
+public:
+    SignalDesc(const char* name, const char* arg0);
+    ~SignalDesc();
+    char storage[0x40];
+};
+}
+class Instance {
+public:
+    static Reflection::SignalDesc<Instance, void(boost::shared_ptr<Instance>)> event_childRemoved;
+};
+
+// INFERRED: constructor and destructor are defined elsewhere
+
+Reflection::SignalDesc<Instance, void(boost::shared_ptr<Instance>)> Instance::event_childRemoved("ChildRemoved", "child");
+}
+```

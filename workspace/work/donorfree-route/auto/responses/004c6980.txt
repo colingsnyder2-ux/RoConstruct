@@ -1,0 +1,112 @@
+
+============================== 16:21:48 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: red-black style tree node with parent pointer and color in bit 0 of word 0.
+struct RbNode {
+    unsigned int parentColor; // parent pointer | color bit
+    RbNode* left;
+    RbNode* right;
+};
+
+// INFERRED: rebalance helper called after insertion; caller cleans the 2 stack args.
+extern "C" int fn_004c6870(RbNode* node, RbNode* header);
+
+extern "C" void fn_004c6980(RbNode* node, int goRight, RbNode* parent, RbNode* header)
+{
+    if (goRight == 0) {
+        parent->left = node;
+        if (parent == header) {
+            header->parentColor = (header->parentColor & 1) | (unsigned int)node;
+            header->right = node;
+        } else if (parent == header->left) {
+            header->left = node;
+        }
+    } else {
+        parent->right = node;
+        if (parent == header->right) {
+            header->right = node;
+        }
+    }
+    node->parentColor = (node->parentColor & 1) | (unsigned int)parent;
+    node->left = 0;
+    node->right = 0;
+    fn_004c6870(node, header);
+}
+```
+============================== 18:01:02 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: red-black style tree node: packed parent|color word, left, right.
+struct Local_004c6980 {
+    unsigned int parentColor;
+    Local_004c6980* left;
+    Local_004c6980* right;
+};
+
+// INFERRED: the call site pushes two stack args and the caller pops them (add esp, 8),
+// so this is declared as plain cdecl with two arguments.
+extern "C" void fn_004c6870(Local_004c6980* node, Local_004c6980* root);
+
+extern "C" void fn_004c6980(Local_004c6980* node, int isRight, Local_004c6980* parent, Local_004c6980* root)
+{
+    if (isRight == 0) {
+        parent->left = node;
+        if (parent == root) {
+            root->parentColor = (root->parentColor & 1) | (unsigned int)node;
+            root->right = node;
+        } else if (parent == root->left) {
+            root->left = node;
+        }
+    } else {
+        parent->right = node;
+        if (parent == root->right) {
+            root->right = node;
+        }
+    }
+    node->parentColor = (node->parentColor & 1) | (unsigned int)parent;
+    node->left = 0;
+    node->right = 0;
+    fn_004c6870(node, root);
+}
+```
+
+============================== 18:18:52 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: red-black style tree node / header; field layout taken from the disassembly offsets.
+struct Local_004c6980 {
+    unsigned int parentAndColor; // +0
+    Local_004c6980* left;        // +4
+    Local_004c6980* right;       // +8
+};
+
+// INFERRED: the disassembly pushes two args and the caller pops them (add esp, 8),
+// so this is declared as plain cdecl with two args rather than the suggested __fastcall form.
+extern "C" int fn_004c6870(Local_004c6980* node, Local_004c6980* root);
+
+extern "C" void fn_004c6980(Local_004c6980* node, int isRight, Local_004c6980* parent, Local_004c6980* root)
+{
+    if (isRight == 0) {
+        parent->left = node;
+        if (parent == root) {
+            root->parentAndColor = (root->parentAndColor & 1) | (unsigned int)node;
+            root->right = node;
+        } else if (parent == root->left) {
+            root->left = node;
+        }
+    } else {
+        parent->right = node;
+        if (parent == root->right) {
+            root->right = node;
+        }
+    }
+    node->parentAndColor = (node->parentAndColor & 1) | (unsigned int)parent;
+    node->left = 0;
+    node->right = 0;
+    fn_004c6870(node, root);
+}
+```

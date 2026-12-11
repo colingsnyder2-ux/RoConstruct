@@ -1,0 +1,268 @@
+
+============================== 18:06:59 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: Local_0053fa50_Handle ctor/dtor mapping (copy ctor = fn_005410d0, dtor = zeroPointer 00502a70).
+struct Local_0053fa50_Node;
+
+extern "C" int __fastcall fn_00540fb0(void* self, int unusedEdx, Local_0053fa50_Node* a1);
+extern "C" void __fastcall fn_00541030(void* self, int unusedEdx);
+extern "C" int __fastcall fn_00540ce0(void* self, int unusedEdx, void* a1);
+extern "C" int __fastcall fn_00540b10(void* self, int unusedEdx, void* a1, void* a2);
+extern "C" int __fastcall fn_0053f340(void* self, int unusedEdx, Local_0053fa50_Node* a1);
+extern "C" int __fastcall fn_0053f470(void* self, int unusedEdx, Local_0053fa50_Node* a1);
+extern "C" int __fastcall fn_0071f210(Local_0053fa50_Node* self, int unusedEdx);
+extern "C" void __fastcall fn_004e6c00(void* self, int unusedEdx, void* ret);
+extern "C" int __fastcall fn_00402410(void* self, int unusedEdx);
+extern "C" void __fastcall fn_00502a70(void* self, int unusedEdx);
+extern "C" int __fastcall fn_005410d0(void* self, int unusedEdx, void* src);
+
+struct Local_0053fa50_Key {
+    void* value;
+    void* control;
+    Local_0053fa50_Key(Local_0053fa50_Node* n) { fn_00540fb0(this, 0, n); }
+    ~Local_0053fa50_Key() { fn_00541030(this, 0); }
+};
+
+struct Local_0053fa50_Handle {
+    void* value;
+    Local_0053fa50_Handle() {}
+    Local_0053fa50_Handle(const Local_0053fa50_Handle& o) { fn_005410d0(this, 0, (void*)&o); }
+    ~Local_0053fa50_Handle() { fn_00502a70(this, 0); }
+};
+
+struct Local_0053fa50_Result {
+    void* a;
+    void* b;
+    bool c;
+};
+
+extern "C" int __fastcall fn_005400f0(void* self, int unusedEdx, Local_0053fa50_Handle a1);
+
+extern "C" void __fastcall fn_0053fa50(char* self, int unusedEdx, Local_0053fa50_Node* node, bool enabled)
+{
+    if (enabled) {
+        bool erased;
+        {
+            Local_0053fa50_Key key(node);
+            erased = fn_00540ce0(self + 0x48, 0, &key) == 1;
+        }
+        if (erased) {
+            Local_0053fa50_Key key(node);
+            Local_0053fa50_Result result;
+            fn_00540b10(self + 0x28, 0, &result, &key);
+        }
+        fn_0053f340(self, 0, node);
+        return;
+    }
+
+    bool erased;
+    {
+        Local_0053fa50_Key key(node);
+        erased = fn_00540ce0(self + 0x28, 0, &key) == 1;
+    }
+    if (erased) {
+        Local_0053fa50_Key key(node);
+        Local_0053fa50_Result result;
+        fn_00540b10(self + 0x48, 0, &result, &key);
+    }
+
+    Local_0053fa50_Handle handle;
+    {
+        int owner = fn_0071f210(node, 0);
+        fn_004e6c00((void*)(owner + 0x20), 0, &handle);
+    }
+    if ((unsigned char)fn_00402410(&handle, 0))
+        fn_005400f0(self, 0, handle);
+    fn_0053f470(self, 0, node);
+}
+```
+
+============================== 18:07:34 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: Local_0053fa50_Handle ctor/dtor mapping (copy ctor = fn_005410d0, dtor = zeroPointer 00502a70).
+struct Local_0053fa50_Node;
+
+extern "C" int __fastcall fn_00540fb0(void* self, int unusedEdx, Local_0053fa50_Node* a1);
+extern "C" void __fastcall fn_00541030(void* self, int unusedEdx);
+extern "C" int __fastcall fn_00540ce0(void* self, int unusedEdx, void* a1);
+extern "C" int __fastcall fn_00540b10(void* self, int unusedEdx, void* a1, void* a2);
+extern "C" int __fastcall fn_0053f340(void* self, int unusedEdx, Local_0053fa50_Node* a1);
+extern "C" int __fastcall fn_0053f470(void* self, int unusedEdx, Local_0053fa50_Node* a1);
+extern "C" int __fastcall fn_0071f210(Local_0053fa50_Node* self, int unusedEdx);
+extern "C" void __fastcall fn_004e6c00(void* self, int unusedEdx, void* ret);
+extern "C" int __fastcall fn_00402410(void* self, int unusedEdx);
+extern "C" void __fastcall fn_00502a70(void* self, int unusedEdx);
+extern "C" int __fastcall fn_005410d0(void* self, int unusedEdx, void* src);
+
+struct Local_0053fa50_Key {
+    void* value;
+    void* control;
+    __forceinline Local_0053fa50_Key(Local_0053fa50_Node* n) { fn_00540fb0(this, 0, n); }
+    __forceinline ~Local_0053fa50_Key() { fn_00541030(this, 0); }
+};
+
+struct Local_0053fa50_Handle {
+    void* value;
+    __forceinline Local_0053fa50_Handle() {}
+    __forceinline Local_0053fa50_Handle(const Local_0053fa50_Handle& o) { fn_005410d0(this, 0, (void*)&o); }
+    __forceinline ~Local_0053fa50_Handle() { fn_00502a70(this, 0); }
+};
+
+struct Local_0053fa50_Result {
+    void* a;
+    void* b;
+    bool c;
+};
+
+extern "C" int __fastcall fn_005400f0(void* self, int unusedEdx, Local_0053fa50_Handle a1);
+
+extern "C" void __fastcall fn_0053fa50(char* self, int unusedEdx, Local_0053fa50_Node* node, bool enabled)
+{
+    if (enabled) {
+        bool erased;
+        {
+            Local_0053fa50_Key key(node);
+            erased = fn_00540ce0(self + 0x48, 0, &key) == 1;
+        }
+        if (erased) {
+            Local_0053fa50_Key key(node);
+            Local_0053fa50_Result result;
+            fn_00540b10(self + 0x28, 0, &result, &key);
+        }
+        fn_0053f340(self, 0, node);
+        return;
+    }
+
+    bool erased;
+    {
+        Local_0053fa50_Key key(node);
+        erased = fn_00540ce0(self + 0x28, 0, &key) == 1;
+    }
+    if (erased) {
+        Local_0053fa50_Key key(node);
+        Local_0053fa50_Result result;
+        fn_00540b10(self + 0x48, 0, &result, &key);
+    }
+
+    Local_0053fa50_Handle handle;
+    {
+        int owner = fn_0071f210(node, 0);
+        fn_004e6c00((void*)(owner + 0x20), 0, &handle);
+    }
+    if ((unsigned char)fn_00402410(&handle, 0))
+        fn_005400f0(self, 0, handle);
+    fn_0053f470(self, 0, node);
+}
+```
+
+============================== 18:08:09 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: Local_0053fa50_Handle ctor/dtor mapping (copy ctor = fn_005410d0, dtor = zeroPointer 00502a70).
+struct Local_0053fa50_Node;
+
+extern "C" int __fastcall fn_00540fb0(void* self, int unusedEdx, Local_0053fa50_Node* a1);
+extern "C" void __fastcall fn_00541030(void* self, int unusedEdx);
+extern "C" int __fastcall fn_00540ce0(void* self, int unusedEdx, void* a1);
+extern "C" int __fastcall fn_00540b10(void* self, int unusedEdx, void* a1, void* a2);
+extern "C" int __fastcall fn_0053f340(void* self, int unusedEdx, Local_0053fa50_Node* a1);
+extern "C" int __fastcall fn_0053f470(void* self, int unusedEdx, Local_0053fa50_Node* a1);
+extern "C" int __fastcall fn_0071f210(Local_0053fa50_Node* self, int unusedEdx);
+extern "C" void __fastcall fn_004e6c00(void* self, int unusedEdx, void* ret);
+extern "C" int __fastcall fn_00402410(void* self, int unusedEdx);
+extern "C" void __fastcall fn_00502a70(void* self, int unusedEdx);
+extern "C" int __fastcall fn_005410d0(void* self, int unusedEdx, void* src);
+
+namespace {
+
+struct Local_0053fa50_Key {
+    void* value;
+    void* control;
+    __forceinline Local_0053fa50_Key(Local_0053fa50_Node* n) { fn_00540fb0(this, 0, n); }
+    __forceinline ~Local_0053fa50_Key() { fn_00541030(this, 0); }
+};
+
+struct Local_0053fa50_Handle {
+    void* value;
+    __forceinline Local_0053fa50_Handle() {}
+    __forceinline Local_0053fa50_Handle(const Local_0053fa50_Handle& o) { fn_005410d0(this, 0, (void*)&o); }
+    __forceinline ~Local_0053fa50_Handle() { fn_00502a70(this, 0); }
+};
+
+struct Local_0053fa50_Result {
+    void* a;
+    void* b;
+    bool c;
+};
+
+}
+
+extern "C" int __fastcall fn_005400f0(void* self, int unusedEdx, Local_0053fa50_Handle a1);
+
+extern "C" void __fastcall fn_0053fa50(char* self, int unusedEdx, Local_0053fa50_Node* node, bool enabled)
+{
+    if (enabled) {
+        bool erased;
+        {
+            Local_0053fa50_Key key(node);
+            erased = fn_00540ce0(self + 0x48, 0, &key) == 1;
+        }
+        if (erased) {
+            Local_0053fa50_Key key(node);
+            Local_0053fa50_Result result;
+            fn_00540b10(self + 0x28, 0, &result, &key);
+        }
+        fn_0053f340(self, 0, node);
+        return;
+    }
+
+    bool erased;
+    {
+        Local_0053fa50_Key key(node);
+        erased = fn_00540ce0(self + 0x28, 0, &key) == 1;
+    }
+    if (erased) {
+        Local_0053fa50_Key key(node);
+        Local_0053fa50_Result result;
+        fn_00540b10(self + 0x48, 0, &result, &key);
+    }
+
+    Local_0053fa50_Handle handle;
+    {
+        int owner = fn_0071f210(node, 0);
+        fn_004e6c00((void*)(owner + 0x20), 0, &handle);
+    }
+    if ((unsigned char)fn_00402410(&handle, 0))
+        fn_005400f0(self, 0, handle);
+    fn_0053f470(self, 0, node);
+}
+```
+
+============================== 22:10:49 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: No native declarations found for the named callees at
+// 0x00541030, 0x0071f210, 0x004e6c00, or 0x00502a70.
+// Their required types and layouts remain unresolved, so a linkable,
+// byte-exact implementation cannot be established from this evidence.
+```
+============================== 22:11:27 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: The supplied symbols for 0x00541030, 0x0071f210,
+// 0x004e6c00, and 0x00502a70 appear to be folded functions.
+// Their displayed signatures do not establish the actual object types
+// and ABIs used here. A linkable, byte-exact definition is unresolved.
+//
+// Observed control flow:
+// enabled: erase from self+0x48; if erased, insert into self+0x28;
+//          call fn_0053f340(self, node).
+// disabled: erase from self+0x28; if erased, insert into self+0x48;
+//           obtain a handle from node; if valid, call fn_005400f0;
+//           call fn_0053f470(self, node); release the handle.
+```

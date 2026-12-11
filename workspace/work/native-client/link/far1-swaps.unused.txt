@@ -1,0 +1,6 @@
+AutoRecover_004471e0.obj=out/one-build/native-sources/AutoRecover_004471e0.obj
+AutoRecover_004aa150.obj=out/one-build/native-sources/AutoRecover_004aa150.obj
+AutoRecover_004aa2c0.obj=out/one-build/native-sources/AutoRecover_004aa2c0.obj
+AutoRecover_00564a60.obj=out/one-build/native-sources/AutoRecover_00564a60.obj
+AutoRecover_0049d480.obj=out/one-build/native-sources/AutoRecover_0049d480.obj
+AutoRecover_0067f230.obj=out/one-build/native-sources/AutoRecover_0067f230.obj

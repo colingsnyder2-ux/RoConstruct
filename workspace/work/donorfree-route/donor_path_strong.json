@@ -1,0 +1,419 @@
+{
+ "rebuild/2008-06/native-classes/PartInstanceProperties.cpp": {
+  "donor_file": "App/v8datamodel/PartInstance.cpp",
+  "share": 0.8,
+  "classes": {
+   "PartInstance": 24,
+   "Draw": 4,
+   "Dragger": 1,
+   "DrawAdorn": 1
+  },
+  "others": {
+   "Rendering/g3d/GLG3Dcpp/Draw.cpp": 4,
+   "App/tool/Dragger.cpp": 1
+  }
+ },
+ "rebuild/2008-06/native-classes/AppUnit5B0_2008Accoutrement.cpp": {
+  "donor_file": "App/v8datamodel/Accoutrement.cpp",
+  "share": 0.8,
+  "classes": {
+   "Accoutrement": 12,
+   "Instance": 3
+  },
+  "others": {
+   "App/v8tree/Instance.cpp": 3
+  }
+ },
+ "rebuild/2008-06/native-classes/Humanoid2008.cpp": {
+  "donor_file": "App/humanoid/Humanoid.cpp",
+  "share": 0.93,
+  "classes": {
+   "Humanoid": 26,
+   "Instance": 1,
+   "DrawAdorn": 1
+  },
+  "others": {
+   "App/v8tree/Instance.cpp": 1,
+   "App/v8datamodel/Feature.cpp": 1
+  }
+ },
+ "rebuild/2008-06/native-classes/NetworkPlayers.cpp": {
+  "donor_file": "Network/Players.cpp",
+  "share": 0.92,
+  "classes": {
+   "Players": 22,
+   "Client": 1,
+   "Server": 1
+  },
+  "others": {
+   "Rendering/g3d/demos/Network_Demo/Client.cpp": 1,
+   "Network/Server.cpp": 1
+  }
+ },
+ "rebuild/2008-06/native-classes/LuaThreadRef.cpp": {
+  "donor_file": "App/script/ThreadRef.cpp",
+  "share": 1.0,
+  "classes": {
+   "ThreadRef": 4,
+   "Node": 1
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/ViewNewQuadVolume.cpp": {
+  "donor_file": "RbxView/QuadVolume.cpp",
+  "share": 1.0,
+  "classes": {
+   "Mesh": 17,
+   "LevelBuilder": 7
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/ClumpStage2008.cpp": {
+  "donor_file": "App/v8world/ClumpStage.cpp",
+  "share": 1.0,
+  "classes": {
+   "ClumpStage": 5
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/DrawSelectionBox.cpp": {
+  "donor_file": "Rendering/g3d/GLG3Dcpp/Draw.cpp",
+  "share": 1.0,
+  "classes": {
+   "Draw": 4
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/InstanceSignalDescriptors.cpp": {
+  "donor_file": "App/v8tree/Instance.cpp",
+  "share": 1.0,
+  "classes": {
+   "Instance": 3
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/LuaThreadRefNode.cpp": {
+  "donor_file": "App/script/ThreadRef.cpp",
+  "share": 1.0,
+  "classes": {
+   "Node": 3,
+   "FunctionRef": 3
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/RBXWorldRecovery_005e9170.cpp": {
+  "donor_file": "App/v8world/World.cpp",
+  "share": 1.0,
+  "classes": {
+   "World": 3
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/ScriptApp2008Equipable.cpp": {
+  "donor_file": "App/v8datamodel/IEquipable.cpp",
+  "share": 1.0,
+  "classes": {
+   "IEquipable": 3
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/AppUnit5B4SoundReflection.cpp": {
+  "donor_file": "App/util/Sound.cpp",
+  "share": 1.0,
+  "classes": {
+   "SoundChannel": 5
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/GuiDrawImageSize.cpp": {
+  "donor_file": "App/gui/GuiDraw.cpp",
+  "share": 1.0,
+  "classes": {
+   "GuiDrawImage": 2,
+   "Textures": 1
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/Lighting2008.cpp": {
+  "donor_file": "App/v8datamodel/Lighting.cpp",
+  "share": 0.93,
+  "classes": {
+   "Lighting": 14,
+   "Instance": 1
+  },
+  "others": {
+   "App/v8tree/Instance.cpp": 1
+  }
+ },
+ "rebuild/2008-06/native-classes/Recovery_0064a740_SleepStageRecovery_0064a740.cpp": {
+  "donor_file": "App/v8world/SleepStage.cpp",
+  "share": 1.0,
+  "classes": {
+   "SleepStage": 2
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/AppUnit5E4Primitive.cpp": {
+  "donor_file": "App/v8world/Primitive.cpp",
+  "share": 0.89,
+  "classes": {
+   "Primitive": 7,
+   "Constants": 1,
+   "EdgeList": 1
+  },
+  "others": {
+   "App/v8kernel/Constants.cpp": 1
+  }
+ },
+ "rebuild/2008-06/native-classes/BlockBallShape.cpp": {
+  "donor_file": "App/v8world/Block.cpp",
+  "share": 1.0,
+  "classes": {
+   "Block": 1
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/BodyBranch.cpp": {
+  "donor_file": "App/v8kernel/Body.cpp",
+  "share": 1.0,
+  "classes": {
+   "Body": 1
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/CollectDragParts.cpp": {
+  "donor_file": "App/v8datamodel/PartInstance.cpp",
+  "share": 1.0,
+  "classes": {
+   "PartInstance": 1
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/ContentProviderServiceCreate.cpp": {
+  "donor_file": "App/v8tree/Service.cpp",
+  "share": 1.0,
+  "classes": {
+   "ServiceProvider": 5
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/ContentProviderSub00562730.cpp": {
+  "donor_file": "App/util/ContentProvider.cpp",
+  "share": 1.0,
+  "classes": {
+   "ContentProvider": 1
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/DragUtilitiesJoin.cpp": {
+  "donor_file": "App/tool/DragUtilities.cpp",
+  "share": 1.0,
+  "classes": {
+   "DragUtilities": 2
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/FaceInstanceLifetime.cpp": {
+  "donor_file": "App/v8datamodel/FaceInstance.cpp",
+  "share": 1.0,
+  "classes": {
+   "FaceInstance": 2
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/FlagStandServiceClosest.cpp": {
+  "donor_file": "App/v8datamodel/FlagStand.cpp",
+  "share": 1.0,
+  "classes": {
+   "FlagStandService": 1
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/GlueJointKernel.cpp": {
+  "donor_file": "App/v8world/GlueJoint.cpp",
+  "share": 0.8,
+  "classes": {
+   "GlueJoint": 4,
+   "MultiJoint": 1
+  },
+  "others": {
+   "App/v8world/MutilJoint.cpp": 1
+  }
+ },
+ "rebuild/2008-06/native-classes/IWorldStage2008.cpp": {
+  "donor_file": "App/v8world/IWorldStage.cpp",
+  "share": 1.0,
+  "classes": {
+   "IWorldStage": 1
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/ImageMimeType.cpp": {
+  "donor_file": "App/util/Name.cpp",
+  "share": 1.0,
+  "classes": {
+   "Name": 5
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/Inferred_005fdbc0.cpp": {
+  "donor_file": "App/v8datamodel/Tool.cpp",
+  "share": 1.0,
+  "classes": {
+   "Tool": 1
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/InstanceArchivableDescriptor.cpp": {
+  "donor_file": "App/v8tree/Instance.cpp",
+  "share": 1.0,
+  "classes": {
+   "Instance": 1
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/InstanceChildPermission.cpp": {
+  "donor_file": "App/v8tree/Instance.cpp",
+  "share": 1.0,
+  "classes": {
+   "Instance": 2
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/InstanceNameDescriptor.cpp": {
+  "donor_file": "App/v8tree/Instance.cpp",
+  "share": 1.0,
+  "classes": {
+   "Instance": 1
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/InstanceParentDescriptor.cpp": {
+  "donor_file": "App/v8tree/Instance.cpp",
+  "share": 1.0,
+  "classes": {
+   "Instance": 1
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/Leaves2008Point.cpp": {
+  "donor_file": "App/v8kernel/Point.cpp",
+  "share": 1.0,
+  "classes": {
+   "Point": 1
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/MouseGetSurface.cpp": {
+  "donor_file": "App/v8datamodel/MouseCommand.cpp",
+  "share": 1.0,
+  "classes": {
+   "MouseCommand": 1
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/NetworkClientServer2008Client.cpp": {
+  "donor_file": "Rendering/g3d/demos/Network_Demo/Client.cpp",
+  "share": 1.0,
+  "classes": {
+   "Client": 5
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/PartOutfitChanged2008.cpp": {
+  "donor_file": "App/v8datamodel/PartInstance.cpp",
+  "share": 1.0,
+  "classes": {
+   "PartInstance": 1
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/PlayersServiceCreate.cpp": {
+  "donor_file": "App/v8tree/Service.cpp",
+  "share": 1.0,
+  "classes": {
+   "ServiceProvider": 4
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/PrimitiveEdges.cpp": {
+  "donor_file": "App/v8world/Primitive.cpp",
+  "share": 1.0,
+  "classes": {
+   "Primitive": 1
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/Quaternion_maxComponent_006689b0.cpp": {
+  "donor_file": "App/util/Quaternion.cpp",
+  "share": 1.0,
+  "classes": {
+   "Quaternion": 1
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/RakPeerSendImmediate2008.cpp": {
+  "donor_file": "Network/raknet30/Source/RakPeer.cpp",
+  "share": 1.0,
+  "classes": {
+   "RakPeer": 1
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/SelectionIsSelected.cpp": {
+  "donor_file": "App/v8datamodel/Selection.cpp",
+  "share": 1.0,
+  "classes": {
+   "Selection": 1
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/SimBodyStep.cpp": {
+  "donor_file": "App/v8kernel/SimBody.cpp",
+  "share": 1.0,
+  "classes": {
+   "SimBody": 1
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/SocketLayerLifetime2008.cpp": {
+  "donor_file": "Network/raknet30/Source/SocketLayer.cpp",
+  "share": 1.0,
+  "classes": {
+   "SocketLayer": 2
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/SoundServiceProvider.cpp": {
+  "donor_file": "App/v8tree/Service.cpp",
+  "share": 1.0,
+  "classes": {
+   "ServiceProvider": 6
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/SpatialHashRecovery_0065abd0.cpp": {
+  "donor_file": "App/v8world/SpatialHash.cpp",
+  "share": 1.0,
+  "classes": {
+   "SpatialHash": 1
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/TextureShadePixel2008.cpp": {
+  "donor_file": "Rendering/RenderLib/TextureProxy.cpp",
+  "share": 1.0,
+  "classes": {
+   "TextureProxy": 1
+  },
+  "others": {}
+ },
+ "rebuild/2008-06/native-classes/WorkspaceSiteTrust.cpp": {
+  "donor_file": "App/util/Http.cpp",
+  "share": 1.0,
+  "classes": {
+   "Http": 1
+  },
+  "others": {}
+ }
+}

@@ -1,0 +1,156 @@
+
+============================== 17:15:27 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "util/Name.h"
+
+namespace RBX {
+    extern char* sControllerService;
+}
+
+// INFERRED: callee at 0x45b160 is the shared declare body, called with no args (tail jmp).
+extern "C" void fn_0045b160();
+
+// INFERRED: assumes Name declares `template<char** N> static void callDoDeclare();`
+// (private, per demangled name). If the header lacks it, add it there.
+namespace RBX {
+    template<>
+    void Name::callDoDeclare<&sControllerService>()
+    {
+        fn_0045b160();
+    }
+}
+```
+
+============================== 17:44:14 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "util/Name.h"
+
+// INFERRED: header path and the template parameter form (char*& non-type) come from the mangled name.
+namespace RBX {
+    extern char* sControllerService;
+}
+
+extern "C" void fn_0045b160();
+
+template<>
+void RBX::Name::callDoDeclare<&RBX::sControllerService>()
+{
+    fn_0045b160();
+}
+```
+
+============================== 18:08:44 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: header path for RBX::Name and the declaration of RBX::sControllerService.
+#include "util/Name.h"
+
+// The target is a one-instruction tail jump (jmp 0x45b160).
+// INFERRED: the callee is unnamed, so it uses the fn_<address> convention.
+extern "C" void fn_0045b160();
+
+template<>
+void RBX::Name::callDoDeclare<&RBX::sControllerService>()
+{
+    fn_0045b160();
+}
+```
+
+============================== 18:08:56 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: header path for RBX::Name.
+#include "util/Name.h"
+
+// INFERRED: RBX::sControllerService is a plain `char*` global (mangled PADA),
+// declared here because the header does not declare it.
+namespace RBX {
+    extern char* sControllerService;
+}
+
+// The target is a one-instruction tail jump (jmp 0x45b160).
+// INFERRED: the callee is unnamed, so it uses the fn_<address> convention.
+extern "C" void fn_0045b160();
+
+template<>
+void RBX::Name::callDoDeclare<RBX::sControllerService>()
+{
+    fn_0045b160();
+}
+```
+
+============================== 18:09:16 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: header path for RBX::Name.
+#include "util/Name.h"
+
+// The target is a one-instruction tail jump (jmp 0x45b160).
+// INFERRED: the callee is unnamed, so it uses the fn_<address> convention.
+extern "C" void fn_0045b160();
+
+// INFERRED: RBX::sControllerService is assumed to be declared by the Name.h header
+// as a char* global (mangled PADA). My previous local extern declaration is removed
+// because it may have caused the C2975 template-argument error.
+template<>
+void RBX::Name::callDoDeclare<RBX::sControllerService>()
+{
+    fn_0045b160();
+}
+```
+
+============================== 18:20:50 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "util/Name.h"
+
+// INFERRED: 0x45b160 is the shared declare body; this instantiation only tail-jumps to it.
+extern "C" void fn_0045b160();
+
+namespace RBX {
+
+extern char* sControllerService;
+
+// INFERRED: the header path "util/Name.h" and the template parameter form (char*& N) are guesses.
+template<>
+void Name::callDoDeclare<sControllerService>()
+{
+    fn_0045b160();
+}
+
+}
+```
+
+============================== 18:21:03 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "util/Name.h"
+
+namespace RBX {
+
+// INFERRED: sControllerService is a plain char* global; the header path and the template parameter form (char** non-type argument) are guesses.
+extern char* sControllerService;
+
+// INFERRED: the header's callDoDeclare body compiles to a tail jump to the shared declare routine at 0x45b160, so an explicit instantiation reproduces it.
+template void Name::callDoDeclare<&sControllerService>();
+
+}
+```
+
+============================== 18:21:17 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "util/Name.h"
+
+namespace RBX {
+
+// INFERRED: the mangled type PADA with a $1 template argument matches an unsized char array (MSVC encodes arrays as PAD), so the template argument is the array decaying to a pointer.
+extern char sControllerService[];
+
+// INFERRED: callDoDeclare tail-jumps to the shared declare routine at 0x45b160, so an explicit instantiation reproduces it.
+template void Name::callDoDeclare<sControllerService>();
+
+}
+```

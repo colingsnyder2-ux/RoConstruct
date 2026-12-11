@@ -1,0 +1,114 @@
+
+============================== 17:11:36 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/Instance.h"
+
+namespace RBX {
+// 0040db00
+void Instance::raisePropertyChanged(const Reflection::PropertyDescriptor& descriptor)
+{
+    // INFERRED: PropertyChanged{ notifier-subobject ptr, descriptor } built twice (by-value arg copy), as in the bytes.
+    Notifier<Instance, PropertyChanged>::raise(PropertyChanged(this, &descriptor));
+
+    // INFERRED: signal fires only if a connected slot exists (func_0056ab90 test)
+    Reflection::SignalInstance* s = event_itemChanged.findSignalInstance(this);
+    if (s && !s->empty()) {
+        s = event_itemChanged.findSignalInstance(this);
+        if (s)
+            s->fire(shared_from_this(), &descriptor);
+    }
+
+    // INFERRED: owner/listener at +0x104, virtual slot 0x3c(this, &event)
+    if (propertyListener) {
+        PropertyChanged ev(this, &descriptor);
+        propertyListener->onPropertyChanged(this, ev);
+    }
+}
+}
+```
+
+I haven't compiled this or checked it against the bytes. `SignalInstance::empty`, `fire`, `propertyListener` and `onPropertyChanged` are my guesses at names, not taken from the headers. Compile and diff it before you rely on it.
+
+============================== 17:12:04 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/Instance.h"
+
+// INFERRED: raw callees; the typed members are protected or have no usable ctor in the native headers.
+extern "C" int __fastcall fn_0040a530(void* self, int unusedEdx, int a1, int a2);
+extern "C" char* __fastcall fn_0056b620(void* self, int unusedEdx, void* source);
+extern "C" int __fastcall fn_0056ab90(void* self, int unusedEdx);
+extern "C" int __fastcall fn_006390a0(void* self, int unusedEdx, void* a1, void* a2);
+
+namespace RBX {
+// 0040db00
+void Instance::raisePropertyChanged(const Reflection::PropertyDescriptor& descriptor)
+{
+    // INFERRED: PropertyChanged event = { descriptor, notifier subobject (this + 0x14) }
+    struct Local_0040db00 { const void* desc; void* src; };
+    Local_0040db00 ev;
+    ev.desc = &descriptor;
+    ev.src = this ? (char*)this + 0x14 : 0;
+
+    fn_0040a530((char*)this + 0xc4, 0, (int)ev.desc, (int)ev.src);
+
+    char* s = fn_0056b620((void*)&event_itemChanged, 0, this ? (char*)this + 0x14 : 0);
+    if (s && !(char)fn_0056ab90(*(void**)(s + 0x10), 0)) {
+        s = fn_0056b620((void*)&event_itemChanged, 0, this ? (char*)this + 0x14 : 0);
+        if (s)
+            fn_006390a0(s + 0x10, 0, &ev, (void*)&descriptor);
+    }
+
+    // INFERRED: listener at +0x104, virtual slot 0x3c (this, &ev)
+    void* listener = *(void**)((char*)this + 0x104);
+    if (listener) {
+        typedef void (__thiscall *Slot)(void*, Instance*, void*);
+        (*(Slot*)(*(char**)listener + 0x3c))(listener, this, &ev);
+    }
+}
+}
+```
+
+============================== 17:12:51 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/Instance.h"
+
+// INFERRED: PropertyChanged event = { descriptor, notifier subobject (this + 0x14) }, passed by value
+struct Local_0040db00 { const void* desc; void* src; };
+
+// INFERRED: raw callees; the typed members are protected or have no usable ctor in the native headers.
+extern "C" int __fastcall fn_0040a530(void* self, int unusedEdx, Local_0040db00 ev);
+extern "C" char* __fastcall fn_0056b620(void* self, int unusedEdx, void* source);
+extern "C" int __fastcall fn_0056ab90(void* self, int unusedEdx);
+extern "C" int __fastcall fn_006390a0(void* self, int unusedEdx, void* a1, const void* a2);
+
+namespace RBX {
+// 0040db00
+void Instance::raisePropertyChanged(const Reflection::PropertyDescriptor& descriptor)
+{
+    // INFERRED: edx is dead at every call (thiscall); left uninitialised so no "xor edx, edx" is emitted
+    int e;
+    Local_0040db00 ev;
+    ev.src = this ? (char*)this + 0x14 : 0;
+    ev.desc = &descriptor;
+
+    fn_0040a530((char*)this + 0xc4, e, ev);
+
+    char* s = fn_0056b620((void*)&event_itemChanged, e, this ? (char*)this + 0x14 : 0);
+    if (s && !(char)fn_0056ab90(*(void**)(s + 0x10), e)) {
+        s = fn_0056b620((void*)&event_itemChanged, e, this ? (char*)this + 0x14 : 0);
+        if (s)
+            fn_006390a0(s + 0x10, e, &ev, &descriptor);
+    }
+
+    // INFERRED: listener at +0x104, virtual slot 0x3c (this, &ev)
+    void* listener = *(void**)((char*)this + 0x104);
+    if (listener) {
+        typedef void (__thiscall *Slot)(void*, Instance*, void*);
+        (*(Slot*)(*(char**)listener + 0x3c))(listener, this, &ev);
+    }
+}
+}
+```

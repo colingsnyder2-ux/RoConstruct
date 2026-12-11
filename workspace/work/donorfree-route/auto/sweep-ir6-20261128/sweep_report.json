@@ -1,0 +1,155 @@
+{
+ "part_parent": {
+  "result": "ok",
+  "raw": {
+   "R1": {
+    "pass": 1,
+    "fail": []
+   },
+   "_workspace": 2,
+   "_roots": [
+    "Workspace",
+    "Players",
+    "Lighting",
+    "StarterPack",
+    "Soundscape"
+   ]
+  }
+ },
+ "part_props": {
+  "result": "ok",
+  "raw": {
+   "R1": {
+    "pass": 1,
+    "fail": []
+   },
+   "_workspace": 3,
+   "_roots": [
+    "Workspace",
+    "Players",
+    "Lighting",
+    "StarterPack",
+    "Soundscape"
+   ]
+  }
+ },
+ "model_seat": {
+  "result": "ok",
+  "raw": {
+   "R1": {
+    "pass": 1,
+    "fail": []
+   },
+   "_workspace": 2,
+   "_roots": [
+    "Workspace",
+    "Players",
+    "Lighting",
+    "StarterPack",
+    "Soundscape"
+   ]
+  }
+ },
+ "spawn_decal": {
+  "result": "ok",
+  "raw": {
+   "R1": {
+    "pass": 1,
+    "fail": []
+   },
+   "_workspace": 2,
+   "_roots": [
+    "Workspace",
+    "Players",
+    "Lighting",
+    "StarterPack",
+    "Soundscape"
+   ]
+  }
+ },
+ "sound": {
+  "result": "ok",
+  "raw": {
+   "R1": {
+    "pass": 1,
+    "fail": []
+   },
+   "_workspace": 3,
+   "_roots": [
+    "Workspace",
+    "Players",
+    "Lighting",
+    "StarterPack",
+    "Soundscape"
+   ]
+  }
+ },
+ "explosion": {
+  "result": "ok",
+  "raw": {
+   "R1": {
+    "pass": 1,
+    "fail": []
+   },
+   "_workspace": 2,
+   "_roots": [
+    "Workspace",
+    "Players",
+    "Lighting",
+    "StarterPack",
+    "Soundscape"
+   ]
+  }
+ },
+ "remove_clone": {
+  "result": "ok",
+  "raw": {
+   "R1": {
+    "pass": 1,
+    "fail": []
+   },
+   "_workspace": 3,
+   "_roots": [
+    "Workspace",
+    "Players",
+    "Lighting",
+    "StarterPack",
+    "Soundscape"
+   ]
+  }
+ },
+ "changed_event": {
+  "result": "ok",
+  "raw": {
+   "R1": {
+    "pass": 1,
+    "fail": []
+   },
+   "_workspace": 3,
+   "_roots": [
+    "Workspace",
+    "Players",
+    "Lighting",
+    "StarterPack",
+    "Soundscape"
+   ]
+  }
+ },
+ "humanoid": {
+  "result": "ok",
+  "raw": {
+   "R1": {
+    "pass": 1,
+    "fail": []
+   },
+   "_workspace": 3,
+   "_roots": [
+    "Workspace",
+    "Players",
+    "Lighting",
+    "StarterPack",
+    "Soundscape"
+   ]
+  }
+ }
+}

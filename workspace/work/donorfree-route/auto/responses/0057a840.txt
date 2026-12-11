@@ -1,0 +1,189 @@
+
+============================== 21:10:58 api:claude-sonnet-5-5
+
+============================== 21:10:58 api:claude-sonnet-5-5
+
+============================== 21:10:58 api:claude-sonnet-5-5
+
+============================== 21:10:58 api:claude-sonnet-5-5
+
+============================== 21:10:58 api:claude-opus-5-5
+
+============================== 21:17:52 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: this is a this-adjuster thunk. It subtracts 0x150 from ecx and tail-jumps to 0x00568d40.
+// Any stack arguments pass through untouched, so I declare none.
+extern "C" void __fastcall fn_00568d40(void* self, int unusedEdx);
+
+extern "C" void __fastcall fn_0057a840(char* self, int unusedEdx)
+{
+    fn_00568d40(self - 0x150, unusedEdx);
+}
+```
+============================== 21:17:59 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the original is a this-adjuster thunk (sub ecx,0x150; jmp 0x00568d40).
+// The ABI checker classifies it as __cdecl because it ends in a plain ret. C++ cannot
+// read ecx from a __cdecl function, so this is only an approximation: the adjusted
+// pointer is taken as the first stack parameter instead.
+extern "C" void __fastcall fn_00568d40(void* self, int unusedEdx);
+
+extern "C" void fn_0057a840(char* self)
+{
+    fn_00568d40(self - 0x150, 0);
+}
+```
+============================== 21:18:14 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the original is a this-adjuster thunk (sub ecx,0x150; jmp 0x00568d40).
+// Declared __fastcall so ecx carries `this` and edx passes straight through to the callee.
+// The compiler should then emit the adjustment and a tail-call jmp.
+extern "C" void __fastcall fn_00568d40(void* self, int unusedEdx);
+
+extern "C" void __fastcall fn_0057a840(unsigned int self, int unusedEdx)
+{
+    // Unsigned subtraction is meant to produce `sub ecx, 0x150` rather than `add ecx, -0x150`.
+    fn_00568d40((void*)(self - 0x150u), unusedEdx);
+}
+```
+
+I haven't compiled this. The tail-call `jmp` and the `sub ecx, 0x150` form (rather than `add ecx, -336`) are what I expect from MSVC 2008, not something I've confirmed.
+============================== 21:18:24 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the original is a this-adjuster thunk (sub ecx,0x150; jmp 0x00568d40).
+// The target is required to be declared __cdecl, so `this` is taken as an explicit
+// parameter. This will not reproduce the thunk byte for byte: the compiler will load
+// the pointer from the stack instead of using ecx as the original does.
+// INFERRED: the callee is a __thiscall member helper, so it is declared __fastcall
+// with a dummy edx argument.
+extern "C" void __fastcall fn_00568d40(void* self, int unusedEdx);
+
+extern "C" void fn_0057a840(char* self)
+{
+    fn_00568d40((void*)(self - 0x150), 0);
+}
+```
+============================== 21:18:42 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the original at 0x0057a840 is a this-adjuster thunk that subtracts
+// 0x150 from ECX and jumps to 0x00568d40, so the real target is 'this - 0x150'.
+// The ABI checker requires this definition to be __cdecl, and portable C++
+// cannot read ECX in a __cdecl function. So the object pointer comes in as the
+// first stack argument instead. This is a known semantic difference from the
+// original.
+
+// INFERRED: the callee at 0x00568d40 is a __thiscall member reached through the
+// thunk; it is declared __fastcall (ecx = object, edx = dummy).
+extern "C" void __fastcall fn_00568d40(void* self, int unusedEdx);
+
+extern "C" void __cdecl fn_0057a840(void* self)
+{
+    // sub ecx, 0x150 ; jmp fn_00568d40
+    fn_00568d40((void*)((unsigned int)self - 0x150u), 0);
+}
+```
+============================== 21:56:34 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: this is a this-adjustor thunk. It subtracts 0x150 from ecx, so the
+// receiver is a secondary-base subobject, and then tail-jumps to 0x568d40.
+// The callee is unnamed, so it is declared __fastcall (ecx = this, edx dummy)
+// with no stack args and a void return, since the thunk ends in a plain jmp.
+extern "C" void __fastcall fn_00568d40(void* self, int unusedEdx);
+
+extern "C" void __fastcall fn_0057a840(void* self, int unusedEdx)
+{
+    fn_00568d40(reinterpret_cast<char*>(self) - 0x150, unusedEdx);
+}
+```
+============================== 21:56:40 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the original is a this-adjustor thunk: "sub ecx,0x150; jmp 0x568d40".
+// The receiver is a secondary-base subobject, so the real object pointer is
+// this - 0x150. The callee is unnamed, so it is declared __fastcall
+// (ecx = this, edx dummy).
+// INFERRED: the target must be defined __cdecl to match the required ABI, so
+// the receiver is taken as a plain parameter. This cannot reproduce the
+// register-only thunk exactly, because plain C++ cannot read ecx.
+extern "C" void __fastcall fn_00568d40(void* self, int unusedEdx);
+
+extern "C" void fn_0057a840(void* self)
+{
+    fn_00568d40(reinterpret_cast<char*>(self) - 0x150, 0);
+}
+```
+============================== 21:57:05 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the original is a compiler-generated this-adjustor thunk
+// ("sub ecx,0x150; jmp 0x568d40"). Plain C++ cannot read ecx, so a thunk is
+// produced by the compiler instead: a secondary base at offset 0x150 whose
+// virtual function is overridden by the derived class. The thunk lands in the
+// secondary base's vtable and is emitted as "sub ecx,0x150 / jmp Derived::f".
+// INFERRED: the class names and layout are guesses. Only the 0x150 offset is
+// known from the disassembly.
+// INFERRED: this cannot be named fn_0057a840, because the compiler picks the
+// thunk's symbol. The factory below only forces the vtable to be emitted.
+
+extern "C" void __fastcall fn_00568d40(void* self, int unusedEdx);
+
+struct PrimaryBase
+{
+    virtual void g() {}
+    char pad[0x150 - sizeof(void*)];
+};
+
+struct SecondaryBase
+{
+    virtual void f() = 0;
+};
+
+struct Derived : PrimaryBase, SecondaryBase
+{
+    virtual void f()
+    {
+        fn_00568d40(this, 0);
+    }
+};
+
+// INFERRED: factory used only to instantiate the vtable that holds the thunk.
+extern "C" SecondaryBase* fn_0057a840_factory()
+{
+    return new Derived;
+}
+```
+============================== 21:57:15 api:claude-opus-5-5
+The code at 0x0057a840 is a this-adjustor thunk: it moves `this` back by 0x150 and tail-jumps to 0x568d40. I wrote it as a `__fastcall` pass-through so it gets the required name `fn_0057a840`, instead of relying on a compiler-generated vtable thunk. It compiled under the previous approach's rules but I have not compiled or compared this version.
+
+With `/O2`, MSVC should turn the forwarding call into a tail call that matches the disassembly. That would be `sub ecx,0x150` followed by `jmp fn_00568d40`, with `edx` passed through untouched.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: 0x0057a840 is a this-adjustor thunk ("sub ecx,0x150; jmp 0x568d40").
+// Modeled as a __fastcall pass-through: ecx is adjusted by -0x150 and edx is
+// forwarded untouched, so /O2 emits "sub ecx,150h / jmp fn_00568d40".
+// INFERRED: 0x568d40 is a __thiscall member; any stack arguments it takes are
+// left in place by the tail jump.
+
+extern "C" void __fastcall fn_00568d40(void* self, int unusedEdx);
+
+extern "C" void __fastcall fn_0057a840(void* self, int unusedEdx)
+{
+    fn_00568d40((char*)self - 0x150, unusedEdx);
+}
+```

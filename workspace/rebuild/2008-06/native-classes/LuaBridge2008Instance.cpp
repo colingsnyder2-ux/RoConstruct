@@ -29,6 +29,17 @@ using namespace RBX::Lua;
 using namespace RBX::Reflection;
 using namespace RBX::Soundscape;
 
+// 00443530 ?equalValues@?$TypedPropertyDescriptor@H@Reflection@RBX@@UBE_NPBVDescribedBase@23@0@Z: the target reads a
+// first ([esp+4] before [esp+8]); the in-class property.h body (getValue(b) == getValue(a)) reads b first. Specialized
+// before the `template class TypedPropertyDescriptor<int>` instantiation below (inline, like the header body), as
+// AppUnit480_2008Player.cpp does for BrickColor.
+template<>
+inline bool RBX::Reflection::TypedPropertyDescriptor<int>::equalValues(
+	const RBX::Reflection::DescribedBase* a, const RBX::Reflection::DescribedBase* b) const
+{
+	return getValue(a) == getValue(b);
+}
+
 void RBX::Lua::newweaktable(lua_State* L, const char* mode)
 {
     lua_newtable(L);
@@ -56,6 +67,17 @@ const luaL_Reg ObjectBridge::classLibrary[] =
     {NULL, NULL}
 };
 
+// 0061a400 ?setEnumItem@EnumPropertyDescriptor@Reflection@RBX@@QBE_NPAVDescribedBase@23@ABVItem@EnumDescriptor@23@@Z
+// Declared in reflection/property.h, defined in no other native file. Called by assignLuaValue (call 0061b6f5).
+// Compares item.owner (+8) with this->enumDescriptor (+0x18), then tail-calls setEnumValue (vtable +0x3c) with
+// item.value (+0xc); ret 8.
+bool Reflection::EnumPropertyDescriptor::setEnumItem(Reflection::DescribedBase* instance, const Reflection::EnumDescriptor::Item& item) const
+{
+    if (&item.owner != &enumDescriptor)
+        return false;
+    return setEnumValue(instance, item.value);
+}
+
 int ObjectBridge::newInstance(lua_State* thread)
 {
     const Name& name = Name::lookup(tostringChecked(thread, 1));
@@ -66,7 +88,7 @@ int ObjectBridge::newInstance(lua_State* thread)
         boost::shared_ptr<Instance> parent = ObjectBridge::getInstance(thread, 2);
 
         if (parent)
-            instance->setParent(parent.get());
+            instance->setParent(parent.get()); // 0061bb70: original calls setParent(Instance*) here
     }
 
     ObjectBridge::push(thread, instance);
@@ -193,7 +215,16 @@ static void pushLuaValue(ConstProperty p, lua_State* L)
     EnumPropertyDescriptor* enumDesc = dynamic_cast<EnumPropertyDescriptor*>(&descriptor);
     if (enumDesc)
     {
-        lua_pushinteger(L, enumDesc->getEnumValue(p.getInstance()));
+        int val = enumDesc->getEnumValue(p.getInstance());
+        for (std::vector<const EnumDescriptor::Item*>::const_iterator it = enumDesc->enumDescriptor.begin(); it != enumDesc->enumDescriptor.end(); ++it)
+        {
+            if ((*it)->value == val)
+            {
+                EnumItem::push(L, *it);
+                return;
+            }
+        }
+        lua_pushinteger(L, val);
         return;
     }
 
@@ -464,9 +495,8 @@ void ObjectBridge::on_newindex(boost::shared_ptr<DescribedBase>& object, const c
                 if (!instance->canSetParent(parent.get()))
                     StandardOut::singleton()->print(MESSAGE_WARNING, "%s should not be a child of %s", instance->getName().c_str(), parent->getName().c_str());
 
-#ifdef NATIVE_LUABRIDGE_PENDING
+                // 0061bda0: original calls Instance::setParent2(shared_ptr) (header inline forwards to setParent); 59.55 vs 56.54 with raw setParent
                 instance->setParent2(parent);
-#endif
             }
         }
         else
@@ -614,12 +644,11 @@ template class RBX::Lua::SharedPtrBridge<RBX::Reflection::SignalInstance>;
 template class RBX::Reflection::TypedPropertyDescriptor<G3D::Color3>;
 template class RBX::Reflection::TypedPropertyDescriptor<G3D::CoordinateFrame>;
 template class RBX::Reflection::TypedPropertyDescriptor<RBX::ContentId>;
-template class RBX::Reflection::TypedPropertyDescriptor<RBX::Lua::FunctionRef>;
+// no vtable for TypedPropertyDescriptor<FunctionRef|shared_ptr<Instance>|shared_ptr<const vector>> in the 2008-06 exe (type descriptors only, from dynamic_cast in Property::getValue); no explicit class instantiation
 template class RBX::Reflection::TypedPropertyDescriptor<RBX::Soundscape::SoundId>;
 template class RBX::Reflection::TypedPropertyDescriptor<RBX::TextureId>;
-template class RBX::Reflection::TypedPropertyDescriptor<boost::shared_ptr<RBX::Instance> >;
-template class RBX::Reflection::TypedPropertyDescriptor<boost::shared_ptr<RBX::Reflection::DescribedBase> >;
-template class RBX::Reflection::TypedPropertyDescriptor<boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > > const > >;
+// no vtable for TypedPropertyDescriptor<FunctionRef|shared_ptr<Instance>|shared_ptr<const vector>> in the 2008-06 exe (type descriptors only, from dynamic_cast in Property::getValue); no explicit class instantiation
+// no vtable for TypedPropertyDescriptor<FunctionRef|shared_ptr<Instance>|shared_ptr<const vector>> in the 2008-06 exe (type descriptors only, from dynamic_cast in Property::getValue); no explicit class instantiation
 template class RBX::Reflection::TypedPropertyDescriptor<int>;
 template class boost::shared_ptr<RBX::Reflection::DescribedBase>;
 template class boost::shared_ptr<RBX::Reflection::SignalInstance>;

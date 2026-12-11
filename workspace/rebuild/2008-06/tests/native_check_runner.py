@@ -12,6 +12,7 @@ Manifest: {"jobs":[{"source":
 "thiscall":true}]}]}. Source paths relative to rebuild/2008-06; other CLI paths
 relative to cwd. Three workers default. No client run,
 link, server match or P5/P6 gate. Range hits prove masked bytes, not identity.
+A `// native-compiler: 50727` first-column source line pins that source's compiler build (overrides the manifest).
 Optional manifest compiler_build selects 21022 (default) or 50727; the recorded
 compiler is retained during analysis. Optional compiler_variant="rtm" selects
 the installed VS2005 RTM toolchain instead of the default detected 50727 release.
@@ -94,6 +95,12 @@ def selected_toolchain(data):
     return tc
 
 
+def source_toolchain(source, tc):
+    """A first-column `// native-compiler: 21022|50727` line pins the compiler build for that source, like `// native-flags:`."""
+    pinned = re.search(r'^// native-compiler: (21022|50727)\s*$', Path(source).read_text(encoding='utf-8-sig'), re.M)
+    return rebuild.toolchain(int(pinned[1])) if pinned else tc
+
+
 def jobs_from(data):
     jobs = {}
     if not data.get('jobs'):
@@ -120,7 +127,7 @@ def jobs_from(data):
     return list(jobs.values())
 
 
-def compiler_flags(source, override=None):
+def _compiler_flags(source, override=None):
     recipe = libs.RECIPES['rbxgs']
     headers = str(BASE / 'native-headers')
     pinned = re.search(r'^// native-flags: (.*)$', source.read_text(encoding='utf-8-sig'), re.M)
@@ -136,9 +143,69 @@ def compiler_flags(source, override=None):
     if re.search(r'^// native-profile: vendor\s*$', source.read_text(encoding='utf-8-sig'), re.M):
         return flags  # vendor wrappers: only the pinned native-flags, no rbxgs defines/includes/native-headers
     flags = ['/DBOOST_ALL_NO_LIB'] + ['/D' + v for v in recipe['defines'].split()] + flags
+    # The original exe is MFC-integrated ATL (AtlThrowImpl 00401000 throws via AfxThrowOleException/AfxThrowMemoryException).
+    # atlbase.h included before afx*.h would otherwise inline ATL's plain RaiseException copy; /EH only: _AFX forbids _ATL_NO_EXCEPTIONS.
+    # Opt-out: sources built on ATL's own CString/path classes (MFC's afx.h remaps them) or defining the MFC AtlThrowImpl themselves.
+    # /MD without _AFXDLL can't include afx.h at all (C1189), so the forced include is only added where it can compile.
+    mfc_ok = '/D_AFXDLL' in flags or not any(f.upper() in ('/MD', '/MDD') for f in flags)
+    if mfc_ok and any(f.upper().startswith('/EH') for f in flags) and not re.search(
+            r'ATL::CString|atlpath\.h|atlstr\.h|ATL::CTempBuffer|AtlThrowImpl\s*\([^;)]*\)\s*\{', source.read_text(encoding='utf-8-sig')):
+        flags = ['/FIafx.h'] + flags
     flags += ['/I' + headers, '/I' + str(ROOT / 'tools/libs/mfc-9.0-rtm/atlmfc/include')]
     flags += ['/I' + str((libs.LIBS / v).resolve()) for v in recipe['include'] if v != 'WINSDK']
     return flags + ['/D_XTP_STATICLINK', '/D_XTPLIB_NOAUTOLINK', '/I' + str(ROOT / 'tools/libs/xtp-11.2.2/Source')]
+
+
+_EVIDENCE = {}
+
+
+def layout_evidence_flags(source):
+    """Per-file build flags (-I/-D/-TC) recorded for layout sources, as compile_layout.flags_by_file reads them.
+    evidence.json sits in the export root, or in layout-overlay while the export is regenerated; split units
+    (Name__Part.cpp) fall back to their parent file's entry."""
+    if not _EVIDENCE:
+        for d in ('layout', 'layout-overlay', 'layout-snapshot'):
+            p = BASE / d / 'evidence.json'
+            if p.is_file():
+                for k, v in json.loads(p.read_text(encoding='utf-8')).items():
+                    _EVIDENCE.setdefault(k.replace(chr(92), '/').casefold(), (v.get('build') or {}).get('flags'))
+    rel = ('rebuild/2008-06/layout/' + Path(source).resolve().relative_to((ROOT / 'rebuild/2008-06/layout').resolve()).as_posix()).casefold()
+    return _EVIDENCE.get(rel) or _EVIDENCE.get(re.sub(r'__[^/]*\.cpp$', '.cpp', rel))
+
+
+def ensure_md(flags):
+    t = flags.split()
+    up = [x.upper() for x in t]
+    if '/MD' in up or '/MDD' in up:
+        return flags
+    t = ['/MD' if x.upper() in ('/MT', '/MTD') else x for x in t]
+    if '/MD' not in [x.upper() for x in t]:
+        t.append('/MD')
+    if '/D_AFXDLL' not in t:
+        t.append('/D_AFXDLL')
+    return ' '.join(t)
+
+
+def compiler_flags(source, override=None):
+    try:
+        Path(source).resolve().relative_to((ROOT / 'rebuild/2008-06/layout').resolve())
+    except ValueError:
+        return _compiler_flags(source, override)
+    pinned = bool(re.search(r'^// native-flags: ', Path(source).read_text(encoding='utf-8-sig', errors='replace'), re.M))  # same rule as _compiler_flags: pin may follow other header comments
+    if not override and not os.environ.get('NATIVE_FLAGS') and not pinned:  # a pinned first-line native-flags wins over evidence
+        override = layout_evidence_flags(source)
+        override = ensure_md(override) if override else None
+    flags = _compiler_flags(source, override)
+    # Layout-tree sources: same include setup as work/native-client/layout/compile_layout.py (overlay stage first, vendor
+    # fallback dirs last, donor rbxgs dirs after everything native). Keep in sync with compile_layout.FALLBACK_INCLUDES.
+    x = ROOT / 'tools/libs'
+    fallback = [str(p) for p in sorted((x / 'xtp-11.2.2/Source').iterdir()) if p.is_dir()] + [
+        str(x / 'ogre-1.4.5/ogrenew/OgreMain/include'), str(ROOT / 'tools/rbxgs/Client/Network/raknet30/Source'),
+        str(x / 'xtp-11.2.2/Source'), str(x / 'g3d-6.09/source/include'), str(x / 'g3d-6.09/source/GLG3Dcpp'),
+        str(x / 'mfc-9.0-rtm/atlmfc/src/mfc')]
+    flags = ['/I' + str(ROOT / 'work/layout-stage/overlay')] + flags + ['/I' + d for d in fallback]
+    donor = [f for f in flags if f.startswith('/I') and 'rbxgs' in f.replace(chr(92), '/').casefold()]
+    return [f for f in flags if f not in donor] + donor
 
 
 def import_evidence():
@@ -682,6 +749,7 @@ def store_cached_result(key, result):
 
 
 def build_changes(receipt, tc):
+    tc = source_toolchain(receipt['source'], tc)
     changed = []
     if not receipt.get('build_inputs'):
         changed.append('build configuration unrecorded; historical evidence only')
@@ -700,6 +768,7 @@ def compile_job(job, folder, tc):
     started = time.time_ns()
     clock = time.monotonic()
     source = Path(job['source'])
+    tc = source_toolchain(source, tc)
     result = {'source': str(source), 'status': 'failed', 'object': str(folder / 'candidate.obj')}
     try:
         exhausted = native_work.over_budget(job.get('checks', []))

@@ -1,0 +1,1283 @@
+[
+{
+"orig": "00401000",
+"name": "?AtlThrowImpl@ATL@@YGXJ@Z",
+"obj": "candidate.obj",
+"ratio": 0.235,
+"effective": false
+},
+{
+"orig": "00401f50",
+"name": "?ChToByte@CRegParser@ATL@@KAED@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_1138_candidate_obj_e76915ee.obj",
+"ratio": 0.25,
+"effective": false
+},
+{
+"orig": "004035a0",
+"name": "??1CRegObject@ATL@@UAE@XZ",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_1138_candidate_obj_e76915ee.obj",
+"ratio": 0.197,
+"effective": false
+},
+{
+"orig": "00403dd0",
+"name": "?Add@CExpansionVector@ATL@@QAEHPBDPB_W@Z",
+"obj": "00403dd0.obj",
+"ratio": 0.388,
+"effective": false
+},
+{
+"orig": "00404040",
+"name": "func_00404040",
+"obj": "00404040.obj",
+"ratio": 0.363,
+"effective": false
+},
+{
+"orig": "00409db0",
+"name": "?what@logic_error@std@@UBEPBDXZ",
+"obj": "vto_ns_20261123_011334_96a529c6_unit_005_candidate_obj_4f60d653.obj",
+"ratio": 0.0,
+"effective": false
+},
+{
+"orig": "0040ef00",
+"name": "func_0040ef00",
+"obj": "0040ef00.obj",
+"ratio": 0.429,
+"effective": false
+},
+{
+"orig": "0040f570",
+"name": "?Init@?$CComEnumImpl@UIEnumConnectionPoints@@$1?_GUID_b196b285_bab4_101a_b69c_00aa00341d07@@3U__s_GUID@@BPAUIConnectionPoint@@V?$_CopyInterface@UIConnectionPoint@@@ATL@@@ATL@@QAEJPAPAUIConnectionPoint@@0PAUIUnknown@@W4CComEnumFlags@2@@Z",
+"obj": "vto_ns_20261124_015202_c0ad3e45_unit_051_candidate_obj_aca46fe0.obj",
+"ratio": 0.437,
+"effective": false
+},
+{
+"orig": "004111a0",
+"name": "??1CGdiObject@@UAE@XZ",
+"obj": "vto_ns_20261124_015202_c0ad3e45_unit_052_candidate_obj_e31ff1ce.obj",
+"ratio": 0.463,
+"effective": false
+},
+{
+"orig": "004120a0",
+"name": "?GetMessageMap@CEditView@@MBEPBUAFX_MSGMAP@@XZ",
+"obj": "mfc90:mfc90.dll",
+"ratio": 0.0,
+"effective": false
+},
+{
+"orig": "0043d880",
+"name": "??AVector3@G3D@@QBEABMH@Z",
+"obj": "ca_vto_ns_20261124_015202_c0ad3e45_unit_024_candidate_obj_43d40fe3.obj",
+"ratio": 0.308,
+"effective": false
+},
+{
+"orig": "004448f0",
+"name": "?nativeInitializeTypes@@YAXXZ",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_1648_candidate_obj_3614ba89.obj",
+"ratio": 0.333,
+"effective": false
+},
+{
+"orig": "0044f220",
+"name": "??HATL@@YA?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@0@PBDABV10@@Z",
+"obj": "candidate.obj",
+"ratio": 0.478,
+"effective": false
+},
+{
+"orig": "00461b90",
+"name": "?GetTextExtent@CDC@@QBE?AVCSize@@ABV?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@@Z",
+"obj": "ns_20261124_113150_125ddc1a_unit_026_candidate_obj_56929136.obj",
+"ratio": 0.233,
+"effective": false
+},
+{
+"orig": "00467260",
+"name": "??0Vector2@G3D@@QAE@XZ",
+"obj": "ca_vto_ns_20261124_015202_c0ad3e45_unit_094_candidate_obj_43d40fe3.obj",
+"ratio": 0.211,
+"effective": false
+},
+{
+"orig": "00468b90",
+"name": "func_00468b90",
+"obj": "00468b90.obj",
+"ratio": 0.426,
+"effective": false
+},
+{
+"orig": "0046cf40",
+"name": "??Y?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@H@Z",
+"obj": "candidate.obj",
+"ratio": 0.389,
+"effective": false
+},
+{
+"orig": "0046fc30",
+"name": "?iMin@G3D@@YAHHH@Z",
+"obj": "vto_ns_20261124_015202_c0ad3e45_unit_022_candidate_obj_7a8dd3ae.obj",
+"ratio": 0.095,
+"effective": false
+},
+{
+"orig": "0046fc40",
+"name": "?iMax@G3D@@YAHHH@Z",
+"obj": "vto_ns_20261124_015202_c0ad3e45_unit_022_candidate_obj_7a8dd3ae.obj",
+"ratio": 0.095,
+"effective": false
+},
+{
+"orig": "00476520",
+"name": "?inf@G3D@@YAABNXZ",
+"obj": "ca_vto_ns_20261124_015202_c0ad3e45_unit_024_candidate_obj_43d40fe3.obj",
+"ratio": 0.273,
+"effective": false
+},
+{
+"orig": "00476570",
+"name": "??AMatrix3@G3D@@QBEPBMH@Z",
+"obj": "ca_vto_ns_20261124_015202_c0ad3e45_unit_024_candidate_obj_43d40fe3.obj",
+"ratio": 0.111,
+"effective": false
+},
+{
+"orig": "004769a0",
+"name": "??4GLight@G3D@@QAEAAV01@ABV01@@Z",
+"obj": "candidate.obj",
+"ratio": 0.065,
+"effective": false
+},
+{
+"orig": "00478230",
+"name": "??A?$Array@G@G3D@@QAEAAGH@Z",
+"obj": "candidate.obj",
+"ratio": 0.211,
+"effective": false
+},
+{
+"orig": "00478240",
+"name": "?realloc@?$Array@G@G3D@@AAEXH@Z",
+"obj": "vto_ns_20261124_015202_c0ad3e45_unit_022_candidate_obj_7a8dd3ae.obj",
+"ratio": 0.132,
+"effective": false
+},
+{
+"orig": "004782a0",
+"name": "?zero@Vector3@G3D@@SAABV12@XZ",
+"obj": "vto_ns_20261124_015202_c0ad3e45_unit_022_candidate_obj_7a8dd3ae.obj",
+"ratio": 0.085,
+"effective": false
+},
+{
+"orig": "004782d0",
+"name": "??0CoordinateFrame@G3D@@QAE@XZ",
+"obj": "vto_ns_20261124_015202_c0ad3e45_unit_022_candidate_obj_7a8dd3ae.obj",
+"ratio": 0.2,
+"effective": false
+},
+{
+"orig": "00478bd0",
+"name": "?resize@?$Array@G@G3D@@QAEXH_N@Z",
+"obj": "vto_ns_20261124_015202_c0ad3e45_unit_022_candidate_obj_7a8dd3ae.obj",
+"ratio": 0.047,
+"effective": false
+},
+{
+"orig": "004805b0",
+"name": "?resize@?$Array@I@G3D@@QAEXH_N@Z",
+"obj": "candidate.obj",
+"ratio": 0.039,
+"effective": false
+},
+{
+"orig": "004815d0",
+"name": "?init@Win32Window@G3D@@AAEXPAUHWND__@@_N@Z",
+"obj": "nx_vto_s_20261124_015202_c0ad3e45_unit_1042_candidate_obj_f4c1402b.obj",
+"ratio": 0.339,
+"effective": false
+},
+{
+"orig": "00483410",
+"name": "??GVector3@G3D@@QBE?AV01@XZ",
+"obj": "candidate.obj",
+"ratio": 0.278,
+"effective": false
+},
+{
+"orig": "00485360",
+"name": "??DVector3@G3D@@QBE?AV01@M@Z",
+"obj": "candidate.obj",
+"ratio": 0.093,
+"effective": false
+},
+{
+"orig": "0049d770",
+"name": "?OnReceive@Players@Network@RBX@@QAE_NPAVRakPeerInterface@@PAUPacket@@@Z",
+"obj": "0049d770.obj",
+"ratio": 0.475,
+"effective": false
+},
+{
+"orig": "004a1070",
+"name": "?OnReceive@Client@Network@RBX@@UAE?AW4PluginReceiveResult@@PAVRakPeerInterface@@PAUPacket@@@Z",
+"obj": "004a1070.obj",
+"ratio": 0.415,
+"effective": false
+},
+{
+"orig": "004a56a0",
+"name": "??$Write@_N@BitStream@RakNet@@QAEX_N@Z",
+"obj": "vto_ns_20261124_015202_c0ad3e45_unit_078_candidate_obj_1c4f5851.obj",
+"ratio": 0.105,
+"effective": false
+},
+{
+"orig": "004a5940",
+"name": "?isFinite@G3D@@YA_NN@Z",
+"obj": "ca_vto_ns_20261124_015202_c0ad3e45_unit_024_candidate_obj_43d40fe3.obj",
+"ratio": 0.071,
+"effective": false
+},
+{
+"orig": "004a59e0",
+"name": "?isFinite@Vector3@G3D@@QBE_NXZ",
+"obj": "ca_vto_ns_20261124_015202_c0ad3e45_unit_024_candidate_obj_43d40fe3.obj",
+"ratio": 0.388,
+"effective": false
+},
+{
+"orig": "004b58f0",
+"name": "??1Attachment@Framebuffer@G3D@@QAE@XZ",
+"obj": "vto_ns_20261124_015202_c0ad3e45_unit_973_candidate_obj_45f18d8e.obj",
+"ratio": 0.341,
+"effective": false
+},
+{
+"orig": "004dab30",
+"name": "??_EMemoryDataStream@Ogre@@UAEPAXI@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_1719_candidate_obj_cc3822c2.obj",
+"ratio": 0.4,
+"effective": false
+},
+{
+"orig": "004dab50",
+"name": "func_004dab50",
+"obj": "004dab50.obj",
+"ratio": 0.397,
+"effective": false
+},
+{
+"orig": "004dc480",
+"name": "??$_Allocate@G@std@@YAPAGIPAG@Z",
+"obj": "ca_vto_ns_20261124_015202_c0ad3e45_unit_094_candidate_obj_43d40fe3.obj",
+"ratio": 0.226,
+"effective": false
+},
+{
+"orig": "004f0b60",
+"name": "func_004f0b60",
+"obj": "vto_ns_20261124_015202_c0ad3e45_unit_026_candidate_obj_e7ac5cd0.obj",
+"ratio": 0.195,
+"effective": false
+},
+{
+"orig": "004fab70",
+"name": "?direction@Vector3@G3D@@QBE?AV12@XZ",
+"obj": "candidate.obj",
+"ratio": 0.092,
+"effective": false
+},
+{
+"orig": "00501ee0",
+"name": "?inArray@?$Array@VVector3@G3D@@@G3D@@AAE_NPBVVector3@2@@Z",
+"obj": "candidate.obj",
+"ratio": 0.105,
+"effective": false
+},
+{
+"orig": "00501f10",
+"name": "?realloc@?$Array@VVector3@G3D@@@G3D@@AAEXH@Z",
+"obj": "candidate.obj",
+"ratio": 0.09,
+"effective": false
+},
+{
+"orig": "005025c0",
+"name": "?resize@?$Array@VVector3@G3D@@@G3D@@QAEXH_N@Z",
+"obj": "candidate.obj",
+"ratio": 0.045,
+"effective": false
+},
+{
+"orig": "00502910",
+"name": "??$?0VVector3@G3D@@@VAR@G3D@@QAE@ABV?$Array@VVector3@G3D@@@1@V?$ReferenceCountedPointer@VVARArea@G3D@@@1@@Z",
+"obj": "candidate.obj",
+"ratio": 0.218,
+"effective": false
+},
+{
+"orig": "005029c0",
+"name": "??$sendIndices@H@RenderDevice@G3D@@QAEXW4Primitive@01@ABV?$Array@H@1@@Z",
+"obj": "candidate.obj",
+"ratio": 0.1,
+"effective": false
+},
+{
+"orig": "00502ab0",
+"name": "??4VAR@G3D@@QAEAAV01@ABV01@@Z",
+"obj": "candidate.obj",
+"ratio": 0.063,
+"effective": false
+},
+{
+"orig": "00502f50",
+"name": "?append@?$Array@VVector3@G3D@@@G3D@@QAEXABVVector3@2@@Z",
+"obj": "candidate.obj",
+"ratio": 0.027,
+"effective": false
+},
+{
+"orig": "0050e8a0",
+"name": "?encodeJPEG@GImage@G3D@@ABEXAAVBinaryOutput@2@@Z",
+"obj": "vto_ns_20261124_015202_c0ad3e45_unit_980_candidate_obj_0bd69e3e.obj",
+"ratio": 0.392,
+"effective": false
+},
+{
+"orig": "00511ce0",
+"name": "?abs@G3D@@YANN@Z",
+"obj": "ca_vto_ns_20261124_015202_c0ad3e45_unit_024_candidate_obj_43d40fe3.obj",
+"ratio": 0.167,
+"effective": false
+},
+{
+"orig": "0051d490",
+"name": "_png_set_iCCP",
+"obj": "candidate.obj",
+"ratio": 0.453,
+"effective": false
+},
+{
+"orig": "0051dd00",
+"name": "_png_zalloc",
+"obj": "candidate.obj",
+"ratio": 0.318,
+"effective": false
+},
+{
+"orig": "00524990",
+"name": "_png_get_IHDR",
+"obj": "candidate.obj",
+"ratio": 0.466,
+"effective": false
+},
+{
+"orig": "00527a20",
+"name": "_png_write_IDAT",
+"obj": "candidate.obj",
+"ratio": 0.085,
+"effective": false
+},
+{
+"orig": "0052a4a0",
+"name": "_png_malloc",
+"obj": "candidate.obj",
+"ratio": 0.366,
+"effective": false
+},
+{
+"orig": "0052e180",
+"name": "_png_handle_tRNS",
+"obj": "candidate.obj",
+"ratio": 0.45,
+"effective": false
+},
+{
+"orig": "00541580",
+"name": "??1?$_Container_base_aux_alloc_real@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@std@@IAE@XZ",
+"obj": "pre17451_vto_s_20261124_015202_c0ad3e45_unit_1099_candidate_obj_28927479.obj",
+"ratio": 0.171,
+"effective": false
+},
+{
+"orig": "0054fc70",
+"name": "?resize@?$Array@VVertex@MeshAlg@G3D@@@G3D@@QAEXH_N@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_1001_candidate_obj_a942dd91.obj",
+"ratio": 0.056,
+"effective": false
+},
+{
+"orig": "00550c20",
+"name": "?realloc@?$Array@VVertex@MeshAlg@G3D@@@G3D@@AAEXH@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_1001_candidate_obj_a942dd91.obj",
+"ratio": 0.112,
+"effective": false
+},
+{
+"orig": "00550fb0",
+"name": "?_copy@?$Array@H@G3D@@AAEXABV12@@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_1001_candidate_obj_a942dd91.obj",
+"ratio": 0.125,
+"effective": false
+},
+{
+"orig": "005b7940",
+"name": "??$for_each@Viterator@?$_Tree@V?$_Tmap_traits@VSoundId@Soundscape@RBX@@V?$shared_ptr@VSound@Soundscape@RBX@@@boost@@U?$less@VSoundId@Soundscape@RBX@@@std@@V?$allocator@U?$pair@$$CBVSoundId@Soundscape@RBX@@V?$shared_ptr@VSound@Soundscape@RBX@@@boost@@@std@@@7@$0A@@std@@@std@@P6AXABU?$pair@$$CBVSoundId@Soundscape@RBX@@V?$shared_ptr@VSound@Soundscape@RBX@@@boost@@@3@@Z@std@@YAP6AXABU?$pair@$$CBVSoundId@Soundscape@RBX@@V?$shared_ptr@VSound@Soundscape@RBX@@@boost@@@0@@ZViterator@?$_Tree@V?$_Tmap_traits@VSoundId@Soundscape@RBX@@V?$shared_ptr@VSound@Soundscape@RBX@@@boost@@U?$less@VSoundId@Soundscape@RBX@@@std@@V?$allocator@U?$pair@$$CBVSoundId@Soundscape@RBX@@V?$shared_ptr@VSound@Soundscape@RBX@@@boost@@@std@@@7@$0A@@std@@@0@1P6AX0@Z@Z",
+"obj": "ca_vto_s_20261124_015202_c0ad3e45_unit_2013_candidate_obj_da5dd9ce.obj",
+"ratio": 0.259,
+"effective": false
+},
+{
+"orig": "005d7560",
+"name": "?renderMultiplayer@Humanoid@RBX@@AAEXPAVAdorn@2@ABVGCamera@G3D@@@Z",
+"obj": "005db680.obj",
+"ratio": 0.008,
+"effective": false
+},
+{
+"orig": "00602770",
+"name": "?buildMenu@GuiBuilder@RBX@@AAE?AV?$shared_ptr@VTopMenuBar@RBX@@@boost@@XZ",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_1071_candidate_obj_59528300.obj",
+"ratio": 0.272,
+"effective": false
+},
+{
+"orig": "00626d20",
+"name": "func_00626d20",
+"obj": "00626d20.obj",
+"ratio": 0.331,
+"effective": false
+},
+{
+"orig": "006274b0",
+"name": "func_006274b0",
+"obj": "006274b0.obj",
+"ratio": 0.317,
+"effective": false
+},
+{
+"orig": "006426f0",
+"name": "?silentGetTextureProxyBase@RBX@@YA?AV?$ReferenceCountedPointer@VTextureProxyBase@RBX@@@G3D@@PAVAdorn@1@ABVContentId@1@@Z",
+"obj": "00642750.obj",
+"ratio": 0.475,
+"effective": false
+},
+{
+"orig": "0066b320",
+"name": "_luaK_nil",
+"obj": "candidate.obj",
+"ratio": 0.41,
+"effective": false
+},
+{
+"orig": "006700c0",
+"name": "??_EFileStreamDataStream@Ogre@@UAEPAXI@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_1719_candidate_obj_cc3822c2.obj",
+"ratio": 0.4,
+"effective": false
+},
+{
+"orig": "00674210",
+"name": "??0AdornRbxGfx@RBX@@QAE@PAVVisualEngine@Ogre@@@Z",
+"obj": "00674210.obj",
+"ratio": 0.492,
+"effective": false
+},
+{
+"orig": "0067a7e0",
+"name": "func_0067a7e0",
+"obj": "ca_0067a7e0.obj",
+"ratio": 0.156,
+"effective": false
+},
+{
+"orig": "0068b780",
+"name": "??_ERenderQueue@Ogre@@UAEPAXI@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_1719_candidate_obj_cc3822c2.obj",
+"ratio": 0.4,
+"effective": false
+},
+{
+"orig": "0068cb60",
+"name": "??_EDefaultAxisAlignedBoxSceneQuery@Ogre@@UAEPAXI@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_1719_candidate_obj_cc3822c2.obj",
+"ratio": 0.4,
+"effective": false
+},
+{
+"orig": "0068cc10",
+"name": "??_EDefaultSphereSceneQuery@Ogre@@UAEPAXI@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_1719_candidate_obj_cc3822c2.obj",
+"ratio": 0.4,
+"effective": false
+},
+{
+"orig": "0068ccc0",
+"name": "??_EDefaultPlaneBoundedVolumeListSceneQuery@Ogre@@UAEPAXI@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_1719_candidate_obj_cc3822c2.obj",
+"ratio": 0.4,
+"effective": false
+},
+{
+"orig": "0068cd70",
+"name": "??_EDefaultRaySceneQuery@Ogre@@UAEPAXI@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_1719_candidate_obj_cc3822c2.obj",
+"ratio": 0.4,
+"effective": false
+},
+{
+"orig": "0068ce10",
+"name": "??_EDefaultIntersectionSceneQuery@Ogre@@UAEPAXI@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_1719_candidate_obj_cc3822c2.obj",
+"ratio": 0.4,
+"effective": false
+},
+{
+"orig": "006918c0",
+"name": "??_ERectangle2D@Ogre@@UAEPAXI@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_1719_candidate_obj_cc3822c2.obj",
+"ratio": 0.4,
+"effective": false
+},
+{
+"orig": "0069a2e0",
+"name": "??_ESceneNode@Ogre@@UAEPAXI@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_1719_candidate_obj_cc3822c2.obj",
+"ratio": 0.4,
+"effective": false
+},
+{
+"orig": "0069a930",
+"name": "??_EAnimation@Ogre@@UAEPAXI@Z",
+"obj": "ns_20261124_113150_125ddc1a_unit_108_candidate_obj_e2a96738.obj",
+"ratio": 0.4,
+"effective": false
+},
+{
+"orig": "0069af30",
+"name": "??_EInstancedGeometry@Ogre@@UAEPAXI@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_1719_candidate_obj_cc3822c2.obj",
+"ratio": 0.4,
+"effective": false
+},
+{
+"orig": "006ae310",
+"name": "?SplitString@CXTPPaintManager@@IAEXABV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@AAV23@1@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2575_candidate_obj_53f6d915.obj",
+"ratio": 0.439,
+"effective": false
+},
+{
+"orig": "006b4d00",
+"name": "?OnPaint@CXTPCommandBar@@QAEXXZ",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2527_candidate_obj_117129ef.obj",
+"ratio": 0.441,
+"effective": false
+},
+{
+"orig": "006b6600",
+"name": "?OnMouseHitTest@CXTPCommandBar@@MAEHVCPoint@@@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2527_candidate_obj_117129ef.obj",
+"ratio": 0.448,
+"effective": false
+},
+{
+"orig": "006b7e80",
+"name": "??1CXTPCommandBarList@@UAE@XZ",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2527_candidate_obj_117129ef.obj",
+"ratio": 0.471,
+"effective": false
+},
+{
+"orig": "006badf0",
+"name": "?LoadAlphaBitmap@CXTPImageManagerIcon@@SAPAUHBITMAP__@@PAUHINSTANCE__@@PBD@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2568_candidate_obj_8a8efbb1.obj",
+"ratio": 0.437,
+"effective": false
+},
+{
+"orig": "006bdc00",
+"name": "??1CXTPImageManagerIcon@@UAE@XZ",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2568_candidate_obj_8a8efbb1.obj",
+"ratio": 0.442,
+"effective": false
+},
+{
+"orig": "006bef50",
+"name": "?CreateDisabledIcon@CXTPImageManagerIcon@@QAEXKK@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2568_candidate_obj_8a8efbb1.obj",
+"ratio": 0.354,
+"effective": false
+},
+{
+"orig": "006bfc30",
+"name": "??1CXTPImageManager@@UAE@XZ",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2568_candidate_obj_8a8efbb1.obj",
+"ratio": 0.476,
+"effective": false
+},
+{
+"orig": "006c0930",
+"name": "?DoPropExchange@CXTPImageManager@@QAEXPAVCXTPPropExchange@@@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2568_candidate_obj_8a8efbb1.obj",
+"ratio": 0.49,
+"effective": false
+},
+{
+"orig": "006c0e80",
+"name": "?XTPImageManager@@YAPAVCXTPImageManager@@XZ",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2568_candidate_obj_8a8efbb1.obj",
+"ratio": 0.444,
+"effective": false
+},
+{
+"orig": "006c1480",
+"name": "?DrawAlphaBitmap@CXTPImageManagerIcon@@SAXPAVCDC@@PAUHBITMAP__@@VCPoint@@VCSize@@23@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2568_candidate_obj_8a8efbb1.obj",
+"ratio": 0.458,
+"effective": false
+},
+{
+"orig": "006c57b0",
+"name": "?PrintRow@CXTPReportView@@MAEXPAVCDC@@PAVCXTPReportRow@@VCRect@@H@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2602_candidate_obj_a5347145.obj",
+"ratio": 0.499,
+"effective": false
+},
+{
+"orig": "006c8090",
+"name": "?OnInplaceButtonDown@CXTPReportRecordItem@@UAEXPAVCXTPReportInplaceButton@@@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2127_candidate_obj_87f8dbfc.obj",
+"ratio": 0.492,
+"effective": false
+},
+{
+"orig": "006cb9e0",
+"name": "?Format@COleDateTime@ATL@@QBE?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@2@PBD@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2577_candidate_obj_8760e84f.obj",
+"ratio": 0.439,
+"effective": false
+},
+{
+"orig": "006cda30",
+"name": "func_006cda30",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2612_candidate_obj_ec1d38cd.obj",
+"ratio": 0.129,
+"effective": false
+},
+{
+"orig": "006d86a0",
+"name": "?GetCaption@CXTPReportRecordItemNumber@@UAE?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@PAVCXTPReportColumn@@@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2597_candidate_obj_57718176.obj",
+"ratio": 0.457,
+"effective": false
+},
+{
+"orig": "006d8a90",
+"name": "?GetCaption@CXTPReportRecordItemText@@UAE?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@PAVCXTPReportColumn@@@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2597_candidate_obj_57718176.obj",
+"ratio": 0.237,
+"effective": false
+},
+{
+"orig": "006d8b70",
+"name": "??0CXTPReportRecordItemNumber@@QAE@N@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2597_candidate_obj_57718176.obj",
+"ratio": 0.453,
+"effective": false
+},
+{
+"orig": "006d8c20",
+"name": "??0CXTPReportRecordItemDateTime@@QAE@VCOleDateTime@ATL@@@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2597_candidate_obj_57718176.obj",
+"ratio": 0.458,
+"effective": false
+},
+{
+"orig": "006db8f0",
+"name": "?OnPaint@CXTTreeViewBase@@IAEXXZ",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2653_candidate_obj_0400edeb.obj",
+"ratio": 0.492,
+"effective": false
+},
+{
+"orig": "006dbac0",
+"name": "??1CXTTreeCtrl@@UAE@XZ",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2653_candidate_obj_0400edeb.obj",
+"ratio": 0.0,
+"effective": false
+},
+{
+"orig": "006de790",
+"name": "?GetItemFont@CXTTreeBase@@UAEHPAU_TREEITEM@@PAUtagLOGFONTA@@@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2652_candidate_obj_61b056e7.obj",
+"ratio": 0.354,
+"effective": false
+},
+{
+"orig": "006dfd40",
+"name": "?Instance@CXTPColorManager@@CAAAV1@XZ",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2526_candidate_obj_1a6efee0.obj",
+"ratio": 0.444,
+"effective": false
+},
+{
+"orig": "006e4ab0",
+"name": "?SaveWindowPos@CXTWindowPos@@QAEHPAVCWnd@@PBD1@Z",
+"obj": "candidate.obj",
+"ratio": 0.482,
+"effective": false
+},
+{
+"orig": "006e4bf0",
+"name": "?LoadWindowPos@CXTWindowPos@@QAEHPBD0@Z",
+"obj": "candidate.obj",
+"ratio": 0.433,
+"effective": false
+},
+{
+"orig": "006ec620",
+"name": "??1CXTPCustomizeOptionsPage@@UAE@XZ",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2543_candidate_obj_2537e8d9.obj",
+"ratio": 0.333,
+"effective": false
+},
+{
+"orig": "006ed750",
+"name": "?InsertBuiltInMenus@CXTPCustomizeCommandsPage@@QAEHIIH@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2541_candidate_obj_3a75ff94.obj",
+"ratio": 0.473,
+"effective": false
+},
+{
+"orig": "006eddf0",
+"name": "?AddCategories@CXTPCustomizeCommandsPage@@QAEHIH@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2541_candidate_obj_3a75ff94.obj",
+"ratio": 0.486,
+"effective": false
+},
+{
+"orig": "006f65d0",
+"name": "?CreateObject@CXTPControlButton@@SGPAVCObject@@XZ",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2531_candidate_obj_f3f73986.obj",
+"ratio": 0.316,
+"effective": false
+},
+{
+"orig": "006f7050",
+"name": "?XTPEnumFontFamExProc@@YGHPAUtagENUMLOGFONTEXA@@PAUtagNEWTEXTMETRICEXA@@HPAX@Z",
+"obj": "linked:XTPDrawHelpers.obj",
+"ratio": 0.296,
+"effective": false
+},
+{
+"orig": "006f8a10",
+"name": "?Triangle@CXTPPaintManager@@SAXPAVCDC@@VCPoint@@11K@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2575_candidate_obj_53f6d915.obj",
+"ratio": 0.496,
+"effective": false
+},
+{
+"orig": "006fa430",
+"name": "?OnPaint@CXTPPropertyGrid@@IAEXXZ",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2578_candidate_obj_7725b8bd.obj",
+"ratio": 0.456,
+"effective": false
+},
+{
+"orig": "006faf20",
+"name": "?HitTest@CXTPPropertyGrid@@MAEHVCPoint@@@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2578_candidate_obj_7725b8bd.obj",
+"ratio": 0.209,
+"effective": false
+},
+{
+"orig": "006fd230",
+"name": "?BstrToString@CXTPPropExchangeXMLNode@@AAE?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@PA_W@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2577_candidate_obj_8760e84f.obj",
+"ratio": 0.476,
+"effective": false
+},
+{
+"orig": "006fd940",
+"name": "?FormatDateTimeISO8601@@YA?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@ABVCOleDateTime@2@@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2577_candidate_obj_8760e84f.obj",
+"ratio": 0.47,
+"effective": false
+},
+{
+"orig": "006fdeb0",
+"name": "?CopyPropValue@CXTPPropExchange@@IAEHGPAXPBX@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2577_candidate_obj_8760e84f.obj",
+"ratio": 0.496,
+"effective": false
+},
+{
+"orig": "00701610",
+"name": "??1CXTPControlTabWorkspace@@UAE@XZ",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2625_candidate_obj_a670e5b5.obj",
+"ratio": 0.471,
+"effective": false
+},
+{
+"orig": "00701a20",
+"name": "?OnPaint@CXTPTabClientWnd@@IAEXXZ",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2625_candidate_obj_a670e5b5.obj",
+"ratio": 0.463,
+"effective": false
+},
+{
+"orig": "00707140",
+"name": "?SetID@CXTPDockingPane@@IAEXH@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2552_candidate_obj_baf4fc2a.obj",
+"ratio": 0.492,
+"effective": false
+},
+{
+"orig": "0070adb0",
+"name": "?GetToolSize@CRichEditToolTip@CXTPToolTipContext@@MAE?AVCSize@@PAUTOOLITEM@CXTPToolTipContextToolTip@@@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2633_candidate_obj_edf393cb.obj",
+"ratio": 0.377,
+"effective": false
+},
+{
+"orig": "0070b2c0",
+"name": "?GetToolSize@CHTMLToolTip@CXTPToolTipContext@@MAE?AVCSize@@PAUTOOLITEM@CXTPToolTipContextToolTip@@@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2633_candidate_obj_edf393cb.obj",
+"ratio": 0.488,
+"effective": false
+},
+{
+"orig": "0070d010",
+"name": "?DrawBackground@COffice2007ToolTip@CXTPToolTipContext@@UAEXPAVCDC@@PAUTOOLITEM@CXTPToolTipContextToolTip@@VCRect@@@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2633_candidate_obj_edf393cb.obj",
+"ratio": 0.497,
+"effective": false
+},
+{
+"orig": "0070ea60",
+"name": "??0CXTPStatusBar@@QAE@XZ",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2617_candidate_obj_4303d59e.obj",
+"ratio": 0.471,
+"effective": false
+},
+{
+"orig": "0070fa10",
+"name": "?OnPaint@CXTPStatusBar@@QAEXXZ",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2617_candidate_obj_4303d59e.obj",
+"ratio": 0.465,
+"effective": false
+},
+{
+"orig": "00710fb0",
+"name": "?OnCancelEdit@CXTPPropertyGridItem@@UAEXXZ",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2582_candidate_obj_c7cd03fe.obj",
+"ratio": 0.492,
+"effective": false
+},
+{
+"orig": "00714720",
+"name": "?OnPaint@CXTPPropertyGridToolTip@@IAEXXZ",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2586_candidate_obj_4d6fd340.obj",
+"ratio": 0.472,
+"effective": false
+},
+{
+"orig": "00717b20",
+"name": "??0CXTPPropertyGridItemBool@@QAE@PBDHPAH@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2583_candidate_obj_da49e3c0.obj",
+"ratio": 0.481,
+"effective": false
+},
+{
+"orig": "00717f10",
+"name": "?GetSharedData@CXTPWinThemeWrapper@@ABEAAVCSharedData@1@XZ",
+"obj": "nx_vto_s_20261124_015202_c0ad3e45_unit_2634_candidate_obj_ede6d2d7.obj",
+"ratio": 0.441,
+"effective": false
+},
+{
+"orig": "0071c890",
+"name": "?KeyboardProc@CXTPKeyboardManager@@KGJHIJ@Z",
+"obj": "nx_vto_s_20261124_015202_c0ad3e45_unit_2566_candidate_obj_6e7d4b4b.obj",
+"ratio": 0.468,
+"effective": false
+},
+{
+"orig": "0071e1f0",
+"name": "?GetLocalKeyNameText@CKeyHelper@CXTPShortcutManager@@SA?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@I@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2614_candidate_obj_589cf72c.obj",
+"ratio": 0.451,
+"effective": false
+},
+{
+"orig": "0071e570",
+"name": "?CompareAccelKey@CXTPShortcutManager@@SAHDI@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2614_candidate_obj_589cf72c.obj",
+"ratio": 0.432,
+"effective": false
+},
+{
+"orig": "0071eff0",
+"name": "?SetAt@CKeyNameText@CXTPShortcutManager@@QAEXIPBD@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2614_candidate_obj_589cf72c.obj",
+"ratio": 0.186,
+"effective": false
+},
+{
+"orig": "0071fca0",
+"name": "?LoadToolBar@CXTPResourceManager@@UAEHPAVCToolBar@@I@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2603_candidate_obj_78101278.obj",
+"ratio": 0.453,
+"effective": false
+},
+{
+"orig": "00727a10",
+"name": "?FormatName@@YA?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@PBD0@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2610_candidate_obj_bc1f0d0f.obj",
+"ratio": 0.386,
+"effective": false
+},
+{
+"orig": "00727bc0",
+"name": "?RefreshMetrics@CXTPRibbonTheme@@UAEXXZ",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2610_candidate_obj_bc1f0d0f.obj",
+"ratio": 0.299,
+"effective": false
+},
+{
+"orig": "0072ea90",
+"name": "??1CXTPControlGallery@@UAE@XZ",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2537_candidate_obj_743eefcd.obj",
+"ratio": 0.476,
+"effective": false
+},
+{
+"orig": "00730cc0",
+"name": "?GetText@CXTPControlComboBoxGalleryPopupBar@@MBEXHAAV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2537_candidate_obj_743eefcd.obj",
+"ratio": 0.49,
+"effective": false
+},
+{
+"orig": "00734230",
+"name": "?DrawShadedRect@CXTPDefaultTheme@XTPPaintThemes@@IAEXPAVCDC@@AAVCRect@@@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2547_candidate_obj_c2be50a3.obj",
+"ratio": 0.394,
+"effective": false
+},
+{
+"orig": "0073d5d0",
+"name": "??1CXTPNativeXPTheme@XTPPaintThemes@@UAE@XZ",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2571_candidate_obj_3a97614c.obj",
+"ratio": 0.451,
+"effective": false
+},
+{
+"orig": "00745560",
+"name": "?LoadFromResource@CXTPGraphicBitmapPng@@QAEHPAUHINSTANCE__@@PAUHRSRC__@@@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2565_candidate_obj_65b094cd.obj",
+"ratio": 0.391,
+"effective": false
+},
+{
+"orig": "007469f0",
+"name": "?GetTextExtentX@@YAHPAVCDC@@ABV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2594_candidate_obj_24950231.obj",
+"ratio": 0.449,
+"effective": false
+},
+{
+"orig": "00746ae0",
+"name": "?GetTextExtentX@@YAHPAVCDC@@PADH@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2594_candidate_obj_24950231.obj",
+"ratio": 0.486,
+"effective": false
+},
+{
+"orig": "00746e80",
+"name": "?DrawGrid@CXTPReportPaintManager@@UAEXPAVCDC@@HVCRect@@@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2594_candidate_obj_24950231.obj",
+"ratio": 0.412,
+"effective": false
+},
+{
+"orig": "0074b740",
+"name": "?CalculateRowHeight@CXTPReportPaintManager@@MAEHPAVCDC@@ABV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@HH@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2594_candidate_obj_24950231.obj",
+"ratio": 0.484,
+"effective": false
+},
+{
+"orig": "00753be0",
+"name": "?OnPaint@CXTPReportHeaderDragWnd@@IAEXXZ",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2588_candidate_obj_ab514c16.obj",
+"ratio": 0.495,
+"effective": false
+},
+{
+"orig": "007545b0",
+"name": "?GetProfileStringA@CXTRegistryManager@@QAE?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@PBD00@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2645_candidate_obj_3faf948d.obj",
+"ratio": 0.288,
+"effective": false
+},
+{
+"orig": "007554d0",
+"name": "??1CXTPDockingPaneLayout@@UAE@XZ",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2558_candidate_obj_fa856021.obj",
+"ratio": 0.491,
+"effective": false
+},
+{
+"orig": "00756fc0",
+"name": "?OnPaint@CXTPDockingPaneAutoHideWnd@@IAEXXZ",
+"obj": "ca_vto_s_20261124_015202_c0ad3e45_unit_2553_candidate_obj_fde843f8.obj",
+"ratio": 0.43,
+"effective": false
+},
+{
+"orig": "00758930",
+"name": "?OnPaint@CXTPDockingPaneAutoHidePanel@@IAEXXZ",
+"obj": "ca_vto_s_20261124_015202_c0ad3e45_unit_2553_candidate_obj_fde843f8.obj",
+"ratio": 0.427,
+"effective": false
+},
+{
+"orig": "007606c0",
+"name": "?OnPaint@CXTPDockingPaneSplitterWnd@@IAEXXZ",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2562_candidate_obj_d2df779b.obj",
+"ratio": 0.361,
+"effective": false
+},
+{
+"orig": "00766070",
+"name": "?RefreshMetrics@CXTPDockingPaneOffice2007Theme@XTPDockingPanePaintThemes@@UAEXXZ",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2561_candidate_obj_09886a11.obj",
+"ratio": 0.422,
+"effective": false
+},
+{
+"orig": "00768f50",
+"name": "?OnPaint@CXTPDockingPaneContextAlphaWnd@@IAEXXZ",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2556_candidate_obj_79ef7fb4.obj",
+"ratio": 0.453,
+"effective": false
+},
+{
+"orig": "007694d0",
+"name": "?OnPaint@CXTPDockingPaneContextStickerWnd@@IAEXXZ",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2556_candidate_obj_79ef7fb4.obj",
+"ratio": 0.437,
+"effective": false
+},
+{
+"orig": "007695a0",
+"name": "?HitTest@CXTPDockingPaneContextStickerWnd@@QAE?AW4XTPDockingPaneStickerType@@VCPoint@@@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2556_candidate_obj_79ef7fb4.obj",
+"ratio": 0.433,
+"effective": false
+},
+{
+"orig": "00769a40",
+"name": "?_CreateRectangleRgn@CXTPDockingPaneContext@@IAEXAAVCRgn@@VCRect@@@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2556_candidate_obj_79ef7fb4.obj",
+"ratio": 0.485,
+"effective": false
+},
+{
+"orig": "0076a8d0",
+"name": "??1CXTPDockingPaneContext@@UAE@XZ",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2556_candidate_obj_79ef7fb4.obj",
+"ratio": 0.441,
+"effective": false
+},
+{
+"orig": "00773710",
+"name": "??1thread_resource_error@boost@@UAE@XZ",
+"obj": "vto_ns_20261124_015202_c0ad3e45_unit_448_candidate_obj_1034c777.obj",
+"ratio": 0.0,
+"effective": false
+},
+{
+"orig": "00773970",
+"name": "?ConvertUnicodeAlpha@?$CXTMaskEditT@VCEdit@@@@QBEDDH@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2580_candidate_obj_77c3eb1e.obj",
+"ratio": 0.431,
+"effective": false
+},
+{
+"orig": "00773f80",
+"name": "??0?$CXTMaskEditT@VCEdit@@@@QAE@XZ",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2580_candidate_obj_77c3eb1e.obj",
+"ratio": 0.475,
+"effective": false
+},
+{
+"orig": "00774330",
+"name": "?IsAlphaChar@?$CXTMaskEditT@VCEdit@@@@MAEHD@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2580_candidate_obj_77c3eb1e.obj",
+"ratio": 0.31,
+"effective": false
+},
+{
+"orig": "00778190",
+"name": "?RefreshMetrics@CXTPPropertyGridOffice2007Theme@XTPPropertyGridPaintThemes@@UAEXXZ",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2585_candidate_obj_8147cce3.obj",
+"ratio": 0.492,
+"effective": false
+},
+{
+"orig": "0077d990",
+"name": "??1CColorSetWinXP@CXTPTabPaintManager@@UAE@XZ",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2627_candidate_obj_51c9317e.obj",
+"ratio": 0.471,
+"effective": false
+},
+{
+"orig": "0077dd50",
+"name": "?GetPrefixTextExtent@CXTPTabPaintManager@@IAEHPAVCDC@@ABV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@I@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2627_candidate_obj_51c9317e.obj",
+"ratio": 0.397,
+"effective": false
+},
+{
+"orig": "0078a460",
+"name": "??1CXTColorWnd@@UAE@XZ",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2641_candidate_obj_a78f723b.obj",
+"ratio": 0.49,
+"effective": false
+},
+{
+"orig": "0078b180",
+"name": "??0CXTColorPageCustom@@QAE@PAVCXTColorDialog@@@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2641_candidate_obj_a78f723b.obj",
+"ratio": 0.498,
+"effective": false
+},
+{
+"orig": "0078be30",
+"name": "?OnPaint@CXTColorWnd@@IAEXXZ",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2641_candidate_obj_a78f723b.obj",
+"ratio": 0.456,
+"effective": false
+},
+{
+"orig": "0078c580",
+"name": "?GetPropPageIDs@COleControl@@MAEPAU_GUID@@AAK@Z",
+"obj": "mfc90:mfc90.dll",
+"ratio": 0.0,
+"effective": false
+},
+{
+"orig": "0078d000",
+"name": "?DrawImage@CXTPOffice2007Image@@QAEXPAVCDC@@ABVCRect@@V3@2@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2573_candidate_obj_bf2a14f3.obj",
+"ratio": 0.347,
+"effective": false
+},
+{
+"orig": "0078d9f0",
+"name": "?GetImageValue@CXTPOffice2007Images@@QAE?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@V23@0@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2573_candidate_obj_bf2a14f3.obj",
+"ratio": 0.493,
+"effective": false
+},
+{
+"orig": "0078df70",
+"name": "?GetImageColor@CXTPOffice2007Images@@QAEKV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@0@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2573_candidate_obj_bf2a14f3.obj",
+"ratio": 0.494,
+"effective": false
+},
+{
+"orig": "0078e0a0",
+"name": "?GetImageString@CXTPOffice2007Images@@QAE?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@V23@0@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2573_candidate_obj_bf2a14f3.obj",
+"ratio": 0.447,
+"effective": false
+},
+{
+"orig": "0078e3a0",
+"name": "?_ImageNameToResourceName@CXTPOffice2007Images@@IAE?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@V23@@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2573_candidate_obj_bf2a14f3.obj",
+"ratio": 0.407,
+"effective": false
+},
+{
+"orig": "00792280",
+"name": "?OnPaint@CXTButton@@IAEXXZ",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2635_candidate_obj_5831a6cc.obj",
+"ratio": 0.456,
+"effective": false
+},
+{
+"orig": "007a1f40",
+"name": "?CreateTheme@CXTButtonThemeFactory@@UAEPAVCXTThemeManagerStyle@@W4XTThemeStyle@@@Z",
+"obj": "vto_s_20261124_015202_c0ad3e45_unit_2636_candidate_obj_a6ecf4a7.obj",
+"ratio": 0.295,
+"effective": false
+},
+{
+"orig": "007ee760",
+"name": "??__E?creator@?$FactoryProduct@VRunService@RBX@@VInstance@2@$1?sRunService@2@3QBDB@RBX@@0VCreator@12@B@@YAXXZ",
+"obj": "vto_ns_20261124_015202_c0ad3e45_unit_829_candidate_obj_4313d272.obj",
+"ratio": 0.0,
+"effective": false
+},
+{
+"orig": "007ef080",
+"name": "??__E?creator@?$FactoryProduct@VPartInstance@RBX@@VPVInstance@2@$1?sPart@2@3PADA@RBX@@0VCreator@12@B@@YAXXZ",
+"obj": "vto_ns_20261124_015202_c0ad3e45_unit_829_candidate_obj_4313d272.obj",
+"ratio": 0.0,
+"effective": false
+},
+{
+"orig": "007f5830",
+"name": "??__E?creator@?$FactoryProduct@VBodyGyro@RBX@@VBodyMover@2@$1?sBodyGyro@2@3PADA@RBX@@0VCreator@12@B@@YAXXZ",
+"obj": "vto_ns_20261124_015202_c0ad3e45_unit_829_candidate_obj_4313d272.obj",
+"ratio": 0.0,
+"effective": false
+},
+{
+"orig": "007f5880",
+"name": "??__E?creator@?$FactoryProduct@VBodyForce@RBX@@VBodyMover@2@$1?sBodyForce@2@3PADA@RBX@@0VCreator@12@B@@YAXXZ",
+"obj": "vto_ns_20261124_015202_c0ad3e45_unit_829_candidate_obj_4313d272.obj",
+"ratio": 0.0,
+"effective": false
+},
+{
+"orig": "007f58d0",
+"name": "??__E?creator@?$FactoryProduct@VBodyThrust@RBX@@VBodyMover@2@$1?sBodyThrust@2@3PADA@RBX@@0VCreator@12@B@@YAXXZ",
+"obj": "vto_ns_20261124_015202_c0ad3e45_unit_829_candidate_obj_4313d272.obj",
+"ratio": 0.0,
+"effective": false
+},
+{
+"orig": "007f5920",
+"name": "??__E?creator@?$FactoryProduct@VBodyPosition@RBX@@VBodyMover@2@$1?sBodyPosition@2@3PADA@RBX@@0VCreator@12@B@@YAXXZ",
+"obj": "vto_ns_20261124_015202_c0ad3e45_unit_829_candidate_obj_4313d272.obj",
+"ratio": 0.0,
+"effective": false
+},
+{
+"orig": "007f5970",
+"name": "??__E?creator@?$FactoryProduct@VBodyVelocity@RBX@@VBodyMover@2@$1?sBodyVelocity@2@3PADA@RBX@@0VCreator@12@B@@YAXXZ",
+"obj": "vto_ns_20261124_015202_c0ad3e45_unit_829_candidate_obj_4313d272.obj",
+"ratio": 0.0,
+"effective": false
+},
+{
+"orig": "007f5a10",
+"name": "??__E?creator@?$FactoryProduct@VRocket@RBX@@VBodyMover@2@$1?sRocket@2@3PADA@RBX@@0VCreator@12@B@@YAXXZ",
+"obj": "vto_ns_20261124_015202_c0ad3e45_unit_829_candidate_obj_4313d272.obj",
+"ratio": 0.25,
+"effective": false
+}
+]

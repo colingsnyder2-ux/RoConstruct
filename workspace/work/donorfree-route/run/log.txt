@@ -1,0 +1,4 @@
+Application Log
+Start: Tue Nov 24 21:39:00 2026
+
+Version 1.0 - 3.0 model files not supported - all future version will be supported

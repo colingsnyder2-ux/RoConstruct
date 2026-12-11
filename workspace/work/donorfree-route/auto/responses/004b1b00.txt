@@ -1,0 +1,176 @@
+
+============================== 22:13:21 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header was provided, so this relies on the boost headers being on the include path.
+// INFERRED: this is the boost::signal1<void, shared_ptr<Instance>>::connect(slot, at) overload, called through a C-linkage wrapper.
+// INFERRED: the by-value connection return is the hidden first stack argument, so the stack args are (hidden ret, in_slot, at), i.e. ret 12.
+#include <boost/signal.hpp>
+#include <boost/function.hpp>
+#include <boost/shared_ptr.hpp>
+#include <functional>
+
+namespace RBX { class Instance; }
+
+typedef boost::signal1<
+    void,
+    boost::shared_ptr<RBX::Instance>,
+    boost::last_value<void>,
+    int,
+    std::less<int>,
+    boost::function<void (boost::shared_ptr<RBX::Instance>)>
+> InstanceSignal;
+
+extern "C" boost::signals::connection __fastcall fn_004b1b00(
+    InstanceSignal* self,
+    int unusedEdx,
+    const InstanceSignal::slot_type& in_slot,
+    boost::signals::connect_position at)
+{
+    // INFERRED: the vendor body (is_active check, then impl->connect_slot(get_slot_function(), group, get_data(), at))
+    // is reached through the public connect overload because impl is private.
+    return self->connect(in_slot, at);
+}
+```
+============================== 22:13:34 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header was provided, so this relies on the boost headers being on the include path.
+// INFERRED: this is boost::signal1<void, shared_ptr<Instance>>::connect(slot, at), called through a C-linkage wrapper.
+// INFERRED: the stack args are (hidden connection return pointer, in_slot, at), which gives ret 12.
+#include <new>
+#include <boost/signal.hpp>
+#include <boost/function.hpp>
+#include <boost/shared_ptr.hpp>
+#include <functional>
+
+namespace RBX { class Instance; }
+
+typedef boost::signal1<
+    void,
+    boost::shared_ptr<RBX::Instance>,
+    boost::last_value<void>,
+    int,
+    std::less<int>,
+    boost::function<void (boost::shared_ptr<RBX::Instance>)>
+> InstanceSignal;
+
+extern "C" boost::signals::connection* __fastcall fn_004b1b00(
+    InstanceSignal* self,
+    int unusedEdx,
+    boost::signals::connection* ret,
+    const InstanceSignal::slot_type& in_slot,
+    boost::signals::connect_position at)
+{
+    // INFERRED: the vendor body (is_active check, then impl->connect_slot(get_slot_function(), group,
+    // get_data(), at)) is reached through the public connect overload because impl is private.
+    // The result is constructed into the caller-supplied hidden return slot.
+    new (ret) boost::signals::connection(self->connect(in_slot, at));
+    return ret;
+}
+```
+============================== 22:14:32 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header was provided, so this relies on the boost headers being on the include path.
+// INFERRED: this is boost::signal1<void, shared_ptr<Instance>>::connect(slot, at), written out as a C-linkage wrapper.
+// INFERRED: the stack args are (hidden connection return pointer, in_slot, at), which gives ret 12.
+#include <new>
+#include <functional>
+#include <boost/signal.hpp>
+#include <boost/function.hpp>
+#include <boost/shared_ptr.hpp>
+
+namespace RBX { class Instance; }
+
+typedef boost::signal1<
+    void,
+    boost::shared_ptr<RBX::Instance>,
+    boost::last_value<void>,
+    int,
+    std::less<int>,
+    boost::function<void (boost::shared_ptr<RBX::Instance>)>
+> InstanceSignal;
+
+// INFERRED: 'impl' is protected in signal_base, so it is reached through a derived accessor.
+struct InstanceSignalAccess : InstanceSignal
+{
+    static boost::signals::connection* connectImpl(
+        InstanceSignal* self,
+        boost::signals::connection* ret,
+        const InstanceSignal::slot_type& in_slot,
+        boost::signals::connect_position at)
+    {
+        InstanceSignalAccess* a = static_cast<InstanceSignalAccess*>(self);
+        if (!in_slot.is_active()) {
+            new (ret) boost::signals::connection();
+            return ret;
+        }
+        new (ret) boost::signals::connection(
+            a->impl->connect_slot(in_slot.get_slot_function(),
+                                  boost::signals::detail::stored_group(),
+                                  in_slot.get_data(),
+                                  at));
+        return ret;
+    }
+};
+
+extern "C" boost::signals::connection* __fastcall fn_004b1b00(
+    InstanceSignal* self,
+    int unusedEdx,
+    boost::signals::connection* ret,
+    const InstanceSignal::slot_type& in_slot,
+    boost::signals::connect_position at)
+{
+    return InstanceSignalAccess::connectImpl(self, ret, in_slot, at);
+}
+```
+============================== 22:15:05 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: this is boost::signal1<void, shared_ptr<Instance>>::connect(slot, at) with the vendor body
+// written out here, so it is inlined instead of being emitted as a separate call.
+// INFERRED: the stack args are (hidden connection return pointer, in_slot, at), which gives ret 12.
+#include <boost/signal.hpp>
+#include <boost/function.hpp>
+#include <boost/shared_ptr.hpp>
+#include <functional>
+
+namespace RBX { class Instance; }
+
+typedef boost::signal1<
+    void,
+    boost::shared_ptr<RBX::Instance>,
+    boost::last_value<void>,
+    int,
+    std::less<int>,
+    boost::function<void (boost::shared_ptr<RBX::Instance>)>
+> InstanceSignal;
+
+namespace {
+// INFERRED: accessor for the protected signal_base::impl (at offset 0 of the signal).
+struct InstanceSignalAccess : InstanceSignal
+{
+    static boost::shared_ptr<boost::signals::detail::signal_base_impl>& implOf(InstanceSignal* s)
+    {
+        return static_cast<InstanceSignalAccess*>(s)->impl;
+    }
+};
+}
+
+#pragma warning(disable: 4190)
+extern "C" boost::signals::connection __fastcall fn_004b1b00(
+    InstanceSignal* self,
+    int unusedEdx,
+    const InstanceSignal::slot_type& in_slot,
+    boost::signals::connect_position at)
+{
+    using boost::signals::detail::stored_group;
+    if (!in_slot.is_active()) {
+        return boost::signals::connection();
+    }
+    return InstanceSignalAccess::implOf(self)->connect_slot(in_slot.get_slot_function(),
+                                                            stored_group(),
+                                                            in_slot.get_data(), at);
+}
+```

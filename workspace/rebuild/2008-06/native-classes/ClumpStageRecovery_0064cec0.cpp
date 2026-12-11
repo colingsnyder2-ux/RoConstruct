@@ -1,5 +1,5 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
-// 2008-06 native RBX::ClumpStage::onEdgeAdded 0064cec0 and onEdgeRemoving 0064cf10 (inactive). Evidence in
+// 2008-06 native RBX::ClumpStage::onEdgeAdded 0064cec0 (inactive); onEdgeRemoving 0064cf10 is owned by ClumpStageRecovery_0064cf10.cpp (duplicate removed). Evidence in
 // native-headers/v8world/ClumpStage2008.h; vtable 0084b14c slots 4 / 5. Both bodies read the edge's slot 3
 // (Edge::getEdgeType, JOINT == 0) and, for joints, the edge's slot 12 (Joint::canStepUi, offset 0x30), maintain the
 // +0x10 set of Edge* pointers, and reach the IWorldStage base bodies (native-classes/AppUnit668IWorldStage.cpp:
@@ -26,16 +26,4 @@ namespace RBX
 		}
 	}
 
-	// 0064cf10
-	void ClumpStage::onEdgeRemoving(Edge* e)
-	{
-		if (e->getEdgeType() == Edge::JOINT)
-		{
-			Joint* joint = static_cast<Joint*>(e);
-			Edge* entry = e;
-			if (joint->canStepUi())
-				set10.erase(entry);
-		}
-		IWorldStage::onEdgeRemoving(e);
-	}
 }

@@ -1,0 +1,770 @@
+[
+ {
+  "addr": "006a17af",
+  "stub": "_tail",
+  "name": "_atexit",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "006a0920",
+  "stub": "?allocate@@YAPAXI@Z",
+  "name": "func_006a0920",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "00553980",
+  "stub": "?_Lbound@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@@std@@@2@$0A@@std@@@std@@IBEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@@std@@@2@$0A@@std@@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
+  "name": "?_Lbound@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@@std@@@2@$0A@@std@@@std@@IBEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@@std@@@2@$0A@@std@@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
+  "kind": "converted object exists, not linked/aliased (binding fix)"
+ },
+ {
+  "addr": "006713b0",
+  "stub": "?insert@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@Vconst_iterator@12@ABU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@@2@@Z",
+  "name": "?insert@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@Vconst_iterator@12@ABU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@@2@@Z",
+  "kind": "converted object exists, not linked/aliased (binding fix)"
+ },
+ {
+  "addr": "0068df00",
+  "stub": "?_Lrotate@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@@std@@@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@@std@@@2@$0A@@std@@@2@@Z",
+  "name": "?_Lrotate@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@@std@@@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@@std@@@2@$0A@@std@@@2@@Z",
+  "kind": "converted object exists, not linked/aliased (binding fix)"
+ },
+ {
+  "addr": "0068cfd0",
+  "stub": "?_Rrotate@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@@std@@@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@@std@@@2@$0A@@std@@@2@@Z",
+  "name": "?_Rrotate@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@@std@@@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@@std@@@2@$0A@@std@@@2@@Z",
+  "kind": "converted object exists, not linked/aliased (binding fix)"
+ },
+ {
+  "addr": "006a067a",
+  "stub": "?freeObject@@YAXPAX@Z",
+  "name": "??3@YAXPAX@Z",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "00609bd0",
+  "stub": "?_Dec@const_iterator@?$_Tree@V?$_Tset_traits@V?$WeakReferenceCountedPointer@VChunk@Render@RBX@@@G3D@@U?$less@V?$WeakReferenceCountedPointer@VChunk@Render@RBX@@@G3D@@@std@@V?$allocator@V?$WeakReferenceCountedPointer@VChunk@Render@RBX@@@G3D@@@4@$0A@@std@@@std@@QAEXXZ",
+  "name": "?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@IPBVName@RBX@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPBVName@RBX@@@std@@@4@$0A@@std@@@std@@QAEXXZ",
+  "kind": "converted object exists, not linked/aliased (binding fix)"
+ },
+ {
+  "addr": "00682cc0",
+  "stub": "func_00682cc0",
+  "name": "?_Incsize@?$list@UItem@SignatureDescriptor@Reflection@RBX@@V?$allocator@UItem@SignatureDescriptor@Reflection@RBX@@@std@@@std@@IAEXI@Z",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "004471e0",
+  "stub": "func_004471e0",
+  "name": "func_004471e0",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "00508580",
+  "stub": "?allocate@@YAPAXII@Z",
+  "name": "?alignedMalloc@System@G3D@@SAPAXII@Z",
+  "kind": "converted object exists, not linked/aliased (binding fix)"
+ },
+ {
+  "addr": "00508a30",
+  "stub": "?fill@@YAPAXPAXHI@Z",
+  "name": "?memset@System@G3D@@SAXPAXEI@Z",
+  "kind": "converted object exists, not linked/aliased (binding fix)"
+ },
+ {
+  "addr": "0048b250",
+  "stub": "??_Eplaceholder@any@boost@@UAEPAXI@Z",
+  "name": "??_Eplaceholder@any@boost@@UAEPAXI@Z",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "004aa9a0",
+  "stub": "func_004aa9a0",
+  "name": "func_004aa9a0",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "004aa150",
+  "stub": "func_004aa150",
+  "name": "func_004aa150",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "004aa2c0",
+  "stub": "func_004aa2c0",
+  "name": "func_004aa2c0",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "004782d0",
+  "stub": "??0Frame@@QAE@XZ",
+  "name": "??0CoordinateFrame@G3D@@QAE@XZ",
+  "kind": "converted object exists, not linked/aliased (binding fix)"
+ },
+ {
+  "addr": "00489470",
+  "stub": "func_00489470",
+  "name": "??0VAR@G3D@@QAE@XZ",
+  "kind": "converted object exists, not linked/aliased (binding fix)"
+ },
+ {
+  "addr": "005656b0",
+  "stub": "func_005656b0",
+  "name": "func_005656b0",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "00564be0",
+  "stub": "func_00564be0",
+  "name": "func_00564be0",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "00564d70",
+  "stub": "func_00564d70",
+  "name": "func_00564d70",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "00564a60",
+  "stub": "func_00564a60",
+  "name": "func_00564a60",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "0056d020",
+  "stub": "func_0056d020",
+  "name": "func_0056d020",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "0059d130",
+  "stub": "func_0059d130",
+  "name": "func_0059d130",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "00614e00",
+  "stub": "func_00614e00",
+  "name": "func_00614e00",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "0059a7c0",
+  "stub": "func_0059a7c0",
+  "name": "func_0059a7c0",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "0059d390",
+  "stub": "func_0059d390",
+  "name": "func_0059d390",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "0059c4a0",
+  "stub": "func_0059c4a0",
+  "name": "func_0059c4a0",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "005ad2b0",
+  "stub": "func_005ad2b0",
+  "name": "func_005ad2b0",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "005b13d0",
+  "stub": "func_005b13d0",
+  "name": "func_005b13d0",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "005bb940",
+  "stub": "func_005bb940",
+  "name": "func_005bb940",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "005d0140",
+  "stub": "func_005d0140",
+  "name": "func_005d0140",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "005d2990",
+  "stub": "func_005d2990",
+  "name": "func_005d2990",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "005d4d20",
+  "stub": "func_005d4d20",
+  "name": "func_005d4d20",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "005d4ec0",
+  "stub": "func_005d4ec0",
+  "name": "func_005d4ec0",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "005d8170",
+  "stub": "func_005d8170",
+  "name": "func_005d8170",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "005d81d0",
+  "stub": "func_005d81d0",
+  "name": "func_005d81d0",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "005edde0",
+  "stub": "func_005edde0",
+  "name": "func_005edde0",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "005ee120",
+  "stub": "func_005ee120",
+  "name": "func_005ee120",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "005ee4a0",
+  "stub": "func_005ee4a0",
+  "name": "func_005ee4a0",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "005eea70",
+  "stub": "func_005eea70",
+  "name": "func_005eea70",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "005eeb20",
+  "stub": "func_005eeb20",
+  "name": "func_005eeb20",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "005fdcf0",
+  "stub": "func_005fdcf0",
+  "name": "func_005fdcf0",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "005fe930",
+  "stub": "func_005fe930",
+  "name": "func_005fe930",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "0060c180",
+  "stub": "func_0060c180",
+  "name": "func_0060c180",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "006188e0",
+  "stub": "func_006188e0",
+  "name": "func_006188e0",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "00631280",
+  "stub": "func_00631280",
+  "name": "func_00631280",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "006372d0",
+  "stub": "func_006372d0",
+  "name": "func_006372d0",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "006373a0",
+  "stub": "func_006373a0",
+  "name": "func_006373a0",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "00637470",
+  "stub": "func_00637470",
+  "name": "func_00637470",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "00637540",
+  "stub": "func_00637540",
+  "name": "func_00637540",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "00637610",
+  "stub": "func_00637610",
+  "name": "func_00637610",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "006376e0",
+  "stub": "func_006376e0",
+  "name": "func_006376e0",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "006377b0",
+  "stub": "func_006377b0",
+  "name": "func_006377b0",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "00637880",
+  "stub": "func_00637880",
+  "name": "func_00637880",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "006a17c6",
+  "stub": "_castObject",
+  "name": "___RTDynamicCast",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "0044bdc0",
+  "stub": "func_0044bdc0",
+  "name": "??$create@VTeam@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VTeam@RBX@@@boost@@XZ",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "00557630",
+  "stub": "func_00557630",
+  "name": "func_00557630",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "00409620",
+  "stub": "func_00409620",
+  "name": "??$create@VSelection@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VSelection@RBX@@@boost@@XZ",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "005016f0",
+  "stub": "?getCPUSpeed@Render@RBX@@YAHXZ",
+  "name": "?getCPUSpeed@Render@RBX@@YAHXZ",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "00501590",
+  "stub": "?getCPUMake@Render@RBX@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+  "name": "?getCPUMake@Render@RBX@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+  "kind": "template member (tmplinst / LLM)"
+ },
+ {
+  "addr": "005019f0",
+  "stub": "?getMaxRes@Render@RBX@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+  "name": "?getMaxRes@Render@RBX@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ",
+  "kind": "template member (tmplinst / LLM)"
+ },
+ {
+  "addr": "006e4a80",
+  "stub": "??0WindowPos@@QAE@XZ",
+  "name": "??0CXTWindowPos@@QAE@XZ",
+  "kind": "converted object exists, not linked/aliased (binding fix)"
+ },
+ {
+  "addr": "006e6b80",
+  "stub": "??0DockingPaneManager@@QAE@XZ",
+  "name": "??0CXTPDockingPaneManager@@QAE@XZ",
+  "kind": "converted object exists, not linked/aliased (binding fix)"
+ },
+ {
+  "addr": "00703600",
+  "stub": "??0TabClientWnd@@QAE@XZ",
+  "name": "??0CXTPTabClientWnd@@QAE@XZ",
+  "kind": "converted object exists, not linked/aliased (binding fix)"
+ },
+ {
+  "addr": "006c0e80",
+  "stub": "?XTPImageManager@@YAPAVCCmdTargetLike@@XZ",
+  "name": "?XTPImageManager@@YAPAVCXTPImageManager@@XZ",
+  "kind": "converted object exists, not linked/aliased (binding fix)"
+ },
+ {
+  "addr": "00401810",
+  "stub": "func_00401810",
+  "name": "?tcsncpy_s@Checked@ATL@@YAHPADIPBDI@Z",
+  "kind": "converted object exists, not linked/aliased (binding fix)"
+ },
+ {
+  "addr": "0070dbb0",
+  "stub": "??0ThemeManager@@QAE@XZ",
+  "name": "??0CXTThemeManager@@QAE@XZ",
+  "kind": "converted object exists, not linked/aliased (binding fix)"
+ },
+ {
+  "addr": "0070ea60",
+  "stub": "??0StatusBar@@QAE@XZ",
+  "name": "??0CXTPStatusBar@@QAE@XZ",
+  "kind": "converted object exists, not linked/aliased (binding fix)"
+ },
+ {
+  "addr": "006e4f50",
+  "stub": "?SetImageManager@DockingPaneManager@@QAEXPAVCCmdTargetLike@@@Z",
+  "name": "?SetImageManager@CXTPDockingPaneManager@@QAEXPAVCXTPImageManager@@@Z",
+  "kind": "converted object exists, not linked/aliased (binding fix)"
+ },
+ {
+  "addr": "006c0bb0",
+  "stub": "func_006c0bb0",
+  "name": "func_006c0bb0",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "00768650",
+  "stub": "func_00768650",
+  "name": "func_00768650",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "006a0974",
+  "stub": "?nativeGetParentFrame@NativeFrameView@@QBEPAU1@XZ",
+  "name": "?GetParentFrame@CWnd@@QBEPAVCFrameWnd@@XZ",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "006a0962",
+  "stub": "??0Guard@@QAE@PAX@Z",
+  "name": "??0AFX_MAINTAIN_STATE2@@QAE@PAVAFX_MODULE_STATE@@@Z",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "00798f70",
+  "stub": "func_00798f70",
+  "name": "func_00798f70",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "006a1076",
+  "stub": "func_006a1076",
+  "name": "??1CWnd@@UAE@XZ",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "007457e0",
+  "stub": "func_007457e0",
+  "name": "func_007457e0",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "0075d4f0",
+  "stub": "func_0075d4f0",
+  "name": "func_0075d4f0",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "00761800",
+  "stub": "func_00761800",
+  "name": "func_00761800",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "00760990",
+  "stub": "func_00760990",
+  "name": "func_00760990",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "0075d8c0",
+  "stub": "func_0075d8c0",
+  "name": "func_0075d8c0",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "0075df20",
+  "stub": "func_0075df20",
+  "name": "func_0075df20",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "00707950",
+  "stub": "func_00707950",
+  "name": "func_00707950",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "006bdea0",
+  "stub": "func_006bdea0",
+  "name": "func_006bdea0",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "006bdec0",
+  "stub": "func_006bdec0",
+  "name": "func_006bdec0",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "00577110",
+  "stub": "??$bind@XV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@boost@@YA?AV?$bind_t@XP6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@ZV?$list1@V?$value@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@_bi@boost@@@_bi@boost@@@_bi@0@P6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z0@Z",
+  "name": "??$bind@W4work_result@worker_thread@RBX@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V45@@boost@@YA?AV?$bind_t@W4work_result@worker_thread@RBX@@P6A?AW4123@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@ZV?$list1@V?$value@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@_bi@boost@@@_bi@boost@@@_bi@0@P6A?AW4work_result@worker_thread@RBX@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z0@Z",
+  "kind": "converted object exists, not linked/aliased (binding fix)"
+ },
+ {
+  "addr": "006dba00",
+  "stub": "func_006dba00",
+  "name": "func_006dba00",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "0077a3c0",
+  "stub": "func_0077a3c0",
+  "name": "func_0077a3c0",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "00778840",
+  "stub": "func_00778840",
+  "name": "func_00778840",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "006a10fa",
+  "stub": "_sub_6a10fa@0",
+  "name": "??0CHtmlView@@IAE@XZ",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "006a0ad0",
+  "stub": "func_006a0ad0",
+  "name": "?OnInitialUpdate@CFormView@@UAEXXZ",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "007a6380",
+  "stub": "func_007a6380",
+  "name": "_IsNetworkAlive@4",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "006a1370",
+  "stub": "??0Base@@QAE@III@Z",
+  "name": "??0CDHtmlDialog@@QAE@IIPAVCWnd@@@Z",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "0045bf60",
+  "stub": "func_0045bf60",
+  "name": "?OnEnable@CXTPSyntaxEditColorSampleText@@QAEXH@Z",
+  "kind": "converted object exists, not linked/aliased (binding fix)"
+ },
+ {
+  "addr": "005a8dd0",
+  "stub": "func_005a8dd0",
+  "name": "func_005a8dd0",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "005a1220",
+  "stub": "func_005a1220",
+  "name": "func_005a1220",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "005a1260",
+  "stub": "func_005a1260",
+  "name": "func_005a1260",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "005a12a0",
+  "stub": "func_005a12a0",
+  "name": "func_005a12a0",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "005a12e0",
+  "stub": "func_005a12e0",
+  "name": "func_005a12e0",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "005a1380",
+  "stub": "func_005a1380",
+  "name": "func_005a1380",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "005fceb0",
+  "stub": "??0Workspace@RBX@@QAE@XZ",
+  "name": "??0LocalBackpack@RBX@@QAE@XZ",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "005b87a0",
+  "stub": "func_005b87a0",
+  "name": "func_005b87a0",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "0069fbee",
+  "stub": "_sub_69fbee@16",
+  "name": "func_0069fbee",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "0055d670",
+  "stub": "func_0055d670",
+  "name": "func_0055d670",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "006159f0",
+  "stub": "?f@Base@@QAEHH@Z",
+  "name": "??0MouseCommand@RBX@@IAE@PAVWorkspace@1@@Z",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "0069fc48",
+  "stub": "_setListener@24",
+  "name": "func_0069fc48",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "0069fc42",
+  "stub": "_updateSystem@4",
+  "name": "func_0069fc42",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "006a14a8",
+  "stub": "?nativeGetTopLevelFrame@NativeFrameView@@QBEPAU1@XZ",
+  "name": "?GetTopLevelFrame@CWnd@@QBEPAVCFrameWnd@@XZ",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "00467550",
+  "stub": "?initializeFirst@DxUserInput@@QAEXXZ",
+  "name": "func_00467550",
+  "kind": "native body exists (alias fix)"
+ },
+ {
+  "addr": "004675e0",
+  "stub": "?initializeSecond@DxUserInput@@QAEXXZ",
+  "name": "func_004675e0",
+  "kind": "native body exists (alias fix)"
+ },
+ {
+  "addr": "007b6860",
+  "stub": "??0Matrix@@QAE@XZ",
+  "name": "??0LightingParameters@G3D@@QAE@XZ",
+  "kind": "converted object exists, not linked/aliased (binding fix)"
+ },
+ {
+  "addr": "005e0c20",
+  "stub": "func_005e0c20",
+  "name": "func_005e0c20",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "0041aba0",
+  "stub": "??_E?$holder@V?$function@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@PBVPropertyDescriptor@Reflection@RBX@@@ZV?$allocator@X@std@@@boost@@@any@boost@@UAEPAXI@Z",
+  "name": "??_E?$holder@V?$function@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@PBVPropertyDescriptor@Reflection@RBX@@@ZV?$allocator@X@std@@@boost@@@any@boost@@UAEPAXI@Z",
+  "kind": "template member (tmplinst / LLM)"
+ },
+ {
+  "addr": "00415000",
+  "stub": "??_E?$sp_counted_impl_p@VMarker@Network@RBX@@@detail@boost@@UAEPAXI@Z",
+  "name": "??_E?$sp_counted_impl_p@VMarker@Network@RBX@@@detail@boost@@UAEPAXI@Z",
+  "kind": "template member (tmplinst / LLM)"
+ },
+ {
+  "addr": "0069fc7e",
+  "stub": "func_0069fc7e",
+  "name": "func_0069fc7e",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "0045ac40",
+  "stub": "??GVector3@G3D@@QBE?AU01@ABU01@@Z",
+  "name": "??GVector3@G3D@@QBE?AV01@ABV01@@Z",
+  "kind": "converted object exists, not linked/aliased (binding fix)"
+ },
+ {
+  "addr": "00423e30",
+  "stub": "?_Insert@?$_Tree@V?$_Tset_traits@V?$WeakReferenceCountedPointer@VChunk@Render@RBX@@@G3D@@U?$less@V?$WeakReferenceCountedPointer@VChunk@Render@RBX@@@G3D@@@std@@V?$allocator@V?$WeakReferenceCountedPointer@VChunk@Render@RBX@@@G3D@@@4@$0A@@std@@@std@@IAE?AViterator@12@_NPAU_Node@?$_Tree_nod@V?$_Tset_traits@V?$WeakReferenceCountedPointer@VChunk@Render@RBX@@@G3D@@U?$less@V?$WeakReferenceCountedPointer@VChunk@Render@RBX@@@G3D@@@std@@V?$allocator@V?$WeakReferenceCountedPointer@VChunk@Render@RBX@@@G3D@@@4@$0A@@std@@@2@ABV?$WeakReferenceCountedPointer@VChunk@Render@RBX@@@G3D@@@Z",
+  "name": "?_Insert@?$_Tree@V?$_Tset_traits@V?$WeakReferenceCountedPointer@VChunk@RenderBase@RBX@@@G3D@@U?$less@V?$WeakReferenceCountedPointer@VChunk@RenderBase@RBX@@@G3D@@@std@@V?$allocator@V?$WeakReferenceCountedPointer@VChunk@RenderBase@RBX@@@G3D@@@4@$0A@@std@@@std@@IAE?AViterator@12@_NPAU_Node@?$_Tree_nod@V?$_Tset_traits@V?$WeakReferenceCountedPointer@VChunk@RenderBase@RBX@@@G3D@@U?$less@V?$WeakReferenceCountedPointer@VChunk@RenderBase@RBX@@@G3D@@@std@@V?$allocator@V?$WeakReferenceCountedPointer@VChunk@RenderBase@RBX@@@G3D@@@4@$0A@@std@@@2@ABV?$WeakReferenceCountedPointer@VChunk@RenderBase@RBX@@@G3D@@@Z",
+  "kind": "converted object exists, not linked/aliased (binding fix)"
+ },
+ {
+  "addr": "0043d6c0",
+  "stub": "func_0043d6c0",
+  "name": "func_0043d6c0",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "0043d560",
+  "stub": "func_0043d560",
+  "name": "func_0043d560",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "004d7240",
+  "stub": "?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@UAttributes@MaterialFactory@View@RBX@@V?$WeakReferenceCountedPointer@VMaterial@Render@RBX@@@G3D@@U?$less@UAttributes@MaterialFactory@View@RBX@@@std@@V?$allocator@U?$pair@$$CBUAttributes@MaterialFactory@View@RBX@@V?$WeakReferenceCountedPointer@VMaterial@Render@RBX@@@G3D@@@std@@@8@$0A@@std@@@std@@QAEXXZ",
+  "name": "?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@W4Number@BrickColor@RBX@@VColor4@G3D@@U?$less@W4Number@BrickColor@RBX@@@std@@V?$allocator@U?$pair@$$CBW4Number@BrickColor@RBX@@VColor4@G3D@@@std@@@7@$0A@@std@@@std@@QAEXXZ",
+  "kind": "converted object exists, not linked/aliased (binding fix)"
+ },
+ {
+  "addr": "005cfc30",
+  "stub": "func_005cfc30",
+  "name": "func_005cfc30",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "004908a0",
+  "stub": "??0?$slot_call_iterator@U?$caller@NV?$function1@XNV?$allocator@Vfunction_base@boost@@@std@@@boost@@@?$call_bound1@X@detail@signals@boost@@Vnamed_slot_map_iterator@345@@detail@signals@boost@@QAE@Vnamed_slot_map_iterator@123@0U?$caller@NV?$function1@XNV?$allocator@Vfunction_base@boost@@@std@@@boost@@@?$call_bound1@X@123@AAV?$optional@Uunusable@detail@signals@boost@@@3@@Z",
+  "name": "??0?$slot_call_iterator@U?$caller@V?$shared_ptr@VInstance@RBX@@@boost@@V?$function@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@ZV?$allocator@X@std@@@2@@?$call_bound1@X@detail@signals@boost@@Vnamed_slot_map_iterator@345@@detail@signals@boost@@QAE@Vnamed_slot_map_iterator@123@0U?$caller@V?$shared_ptr@VInstance@RBX@@@boost@@V?$function@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@@ZV?$allocator@X@std@@@2@@?$call_bound1@X@123@AAV?$optional@Uunusable@detail@signals@boost@@@3@@Z",
+  "kind": "converted object exists, not linked/aliased (binding fix)"
+ },
+ {
+  "addr": "0069fcae",
+  "stub": "func_0069fcae",
+  "name": "func_0069fcae",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "0069fc8a",
+  "stub": "func_0069fc8a",
+  "name": "func_0069fc8a",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "0069fc9c",
+  "stub": "func_0069fc9c",
+  "name": "func_0069fc9c",
+  "kind": "no body anywhere (LLM worker draft)"
+ },
+ {
+  "addr": "00514be0",
+  "stub": "??4Vector3@@QAEAAU0@ABU0@@Z",
+  "name": "??0Vector3@G3D@@QAE@ABV01@@Z",
+  "kind": "converted object exists, not linked/aliased (binding fix)"
+ },
+ {
+  "addr": "0068d1a0",
+  "stub": "?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@@std@@@2@$0A@@std@@@std@@QAEXXZ",
+  "name": "?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@@std@@@2@$0A@@std@@@std@@QAEXXZ",
+  "kind": "converted object exists, not linked/aliased (binding fix)"
+ },
+ {
+  "addr": "00693970",
+  "stub": "?_Erase@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@@std@@@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAUT@@@std@@@2@$0A@@std@@@2@@Z",
+  "name": "?_Erase@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@@std@@@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVLDraw2RobloxPartMap@LDraw2Lua@RBX@@@std@@@2@$0A@@std@@@2@@Z",
+  "kind": "converted object exists, not linked/aliased (binding fix)"
+ }
+]

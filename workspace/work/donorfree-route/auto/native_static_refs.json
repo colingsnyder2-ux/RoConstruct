@@ -1,0 +1,206 @@
+{
+ "0097db50": {
+  "native": [
+   "OgreVisualEngine.cpp",
+   "sVideoMemoryQueried"
+  ],
+  "conv": [
+   "00678510"
+  ]
+ },
+ "0097db4c": {
+  "native": [
+   "OgreVisualEngine.cpp",
+   "sVideoMemory"
+  ],
+  "conv": [
+   "00678510"
+  ]
+ },
+ "00668e20": {
+  "native": [
+   "TreeStageAscend.cpp",
+   "lighterJoint"
+  ],
+  "conv": [
+   "00668ea0",
+   "00669b60"
+  ]
+ },
+ "005ad380": {
+  "native": [
+   "TwinInst_005a9c70.cpp",
+   "get"
+  ],
+  "conv": [
+   "005ad6d0",
+   "0061bcb0",
+   "005ad380"
+  ]
+ },
+ "0097d5ec": {
+  "native": [
+   "Block.cpp",
+   "blockTemplates"
+  ],
+  "conv": [
+   "008010b0",
+   "00648f30"
+  ]
+ },
+ "005aba50": {
+  "native": [
+   "TwinInst_005a9c70.cpp",
+   "push"
+  ],
+  "conv": [
+   "005abf90",
+   "0061c0e0",
+   "005aa000",
+   "005aa000",
+   "005ac2f0",
+   "005ac2f0"
+  ]
+ },
+ "0096cee4": {
+  "native": [
+   "AppLeaves2008DHTMLWindowService.cpp",
+   "marshallersLock"
+  ],
+  "conv": [
+   "0041b6f0"
+  ]
+ },
+ "0096cec4": {
+  "native": [
+   "AppLeaves2008DHTMLWindowService.cpp",
+   "marshallers"
+  ],
+  "conv": [
+   "0041b6f0"
+  ]
+ },
+ "0096dd84": {
+  "native": [
+   "CRobloxReportView.cpp",
+   "NULL"
+  ],
+  "conv": [
+   "00456820",
+   "00456c30"
+  ]
+ },
+ "0095a898": {
+  "native": [
+   "BodyPrimitive2008Body.cpp",
+   "1"
+  ],
+  "conv": [
+   "006148b0",
+   "006149c0",
+   "006142d0",
+   "00613fb0",
+   "00614380",
+   "00613f40"
+  ]
+ },
+ "00970520": {
+  "native": [
+   "NetworkPlayers.cpp",
+   "void"
+  ],
+  "conv": [
+   "0049daa0"
+  ]
+ },
+ "0096fe90": {
+  "native": [
+   "NetworkPlayer.cpp",
+   "prop_characterAppearance"
+  ],
+  "conv": [
+   "00495d00"
+  ]
+ },
+ "0096dbb1": {
+  "native": [
+   "CRobloxReportView.cpp",
+   "false"
+  ],
+  "conv": [
+   "00456c30"
+  ]
+ },
+ "00932028": {
+  "native": [
+   "CRobloxReportView.cpp",
+   "0"
+  ],
+  "conv": [
+   "00456c30"
+  ]
+ },
+ "00931800": {
+  "native": [
+   "CRobloxReportView.cpp",
+   "0f"
+  ],
+  "conv": [
+   "00456c30"
+  ]
+ },
+ "0096fc84": {
+  "native": [
+   "NetworkPlayer.cpp",
+   "prop_userId"
+  ],
+  "conv": [
+   "00494830"
+  ]
+ },
+ "009704a0": {
+  "native": [
+   "NetworkPlayers.cpp",
+   "void"
+  ],
+  "conv": [
+   "0049dc70"
+  ]
+ },
+ "008270f8": {
+  "native": [
+   "ViewNewTorsoMesh.cpp",
+   "065f"
+  ],
+  "conv": [
+   "004fa700"
+  ]
+ },
+ "00827080": {
+  "native": [
+   "ViewNewWedgeMesh.cpp",
+   "065f"
+  ],
+  "conv": [
+   "004f7a30"
+  ]
+ },
+ "0064d410": {
+  "native": [
+   "JointBuilder.cpp",
+   "canJoin"
+  ],
+  "conv": [
+   "005ea4d0"
+  ]
+ },
+ "00648f30": {
+  "native": [
+   "Block.cpp",
+   "getVertices"
+  ],
+  "conv": [
+   "00648fd0"
+  ]
+ }
+}

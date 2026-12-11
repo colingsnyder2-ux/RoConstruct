@@ -1,0 +1,960 @@
+{
+ ".?AVChatEnter@@": {
+  "orig": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196,
+   304
+  ],
+  "ours": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196
+  ]
+ },
+ ".?AV?$FactoryProduct@VClothing@RBX@@VCharacterAppearance@2@$1?sClothing@2@3QBDB@RBX@@": {
+  "orig": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196,
+   304
+  ],
+  "ours": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196
+  ]
+ },
+ ".?AV?$FactoryProduct@VPants@RBX@@VClothing@2@$1?sPants@2@3QBDB@RBX@@": {
+  "orig": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196,
+   304
+  ],
+  "ours": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196
+  ]
+ },
+ ".?AV?$FactoryProduct@VShirt@RBX@@VClothing@2@$1?sShirt@2@3QBDB@RBX@@": {
+  "orig": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196,
+   304
+  ],
+  "ours": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196
+  ]
+ },
+ ".?AV?$DescribedCreatable@VPants@RBX@@VClothing@2@$1?sPants@2@3QBDB@RBX@@": {
+  "orig": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196,
+   304
+  ],
+  "ours": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196
+  ]
+ },
+ ".?AV?$DescribedCreatable@VShirt@RBX@@VClothing@2@$1?sShirt@2@3QBDB@RBX@@": {
+  "orig": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196,
+   304
+  ],
+  "ours": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196
+  ]
+ },
+ ".?AVPants@RBX@@": {
+  "orig": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196,
+   304
+  ],
+  "ours": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196
+  ]
+ },
+ ".?AVShirt@RBX@@": {
+  "orig": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196,
+   304
+  ],
+  "ours": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196
+  ]
+ },
+ ".?AVHat@RBX@@": {
+  "orig": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196,
+   304,
+   320,
+   456,
+   464
+  ],
+  "ours": [
+   0
+  ]
+ },
+ ".?AV?$FactoryProduct@VStarterPackService@RBX@@VHopper@2@$1?sStarterPackService@2@3QBDB@RBX@@": {
+  "orig": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196,
+   304
+  ],
+  "ours": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196
+  ]
+ },
+ ".?AV?$FactoryProduct@VLegacyHopperService@RBX@@VHopper@2@$1?sLegacyHopperService@2@3QBDB@RBX@@": {
+  "orig": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196,
+   304
+  ],
+  "ours": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196
+  ]
+ },
+ ".?AV?$NonFactoryProduct@VWidget@RBX@@$1?sBackpackItem@2@3QBDB@RBX@@": {
+  "orig": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196,
+   304
+  ],
+  "ours": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196
+  ]
+ },
+ ".?AVLegacyHopperService@RBX@@": {
+  "orig": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196,
+   304
+  ],
+  "ours": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196
+  ]
+ },
+ ".?AV?$FactoryProduct@VHopperBin@RBX@@VBackpackItem@2@$1?sHopperBin@2@3QBDB@RBX@@": {
+  "orig": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196,
+   304
+  ],
+  "ours": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196
+  ]
+ },
+ ".?AV?$DescribedNonCreatable@VBackpackItem@RBX@@VWidget@2@$1?sBackpackItem@2@3QBDB@RBX@@": {
+  "orig": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196,
+   304
+  ],
+  "ours": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196
+  ]
+ },
+ ".?AV?$DescribedCreatable@VStarterPackService@RBX@@VHopper@2@$1?sStarterPackService@2@3QBDB@RBX@@": {
+  "orig": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196,
+   304
+  ],
+  "ours": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196
+  ]
+ },
+ ".?AV?$DescribedCreatable@VLegacyHopperService@RBX@@VHopper@2@$1?sLegacyHopperService@2@3QBDB@RBX@@": {
+  "orig": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196,
+   304
+  ],
+  "ours": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196
+  ]
+ },
+ ".?AV?$DescribedCreatable@VHopperBin@RBX@@VBackpackItem@2@$1?sHopperBin@2@3QBDB@RBX@@": {
+  "orig": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196,
+   304
+  ],
+  "ours": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196
+  ]
+ },
+ ".?AV?$FactoryProduct@VBackpack@RBX@@VHopper@2@$1?sBackpack@2@3QBDB@RBX@@": {
+  "orig": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196,
+   304
+  ],
+  "ours": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196
+  ]
+ },
+ ".?AV?$DescribedCreatable@VBackpack@RBX@@VHopper@2@$1?sBackpack@2@3QBDB@RBX@@": {
+  "orig": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196,
+   304
+  ],
+  "ours": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196
+  ]
+ },
+ ".?AV?$FactoryProduct@VShirtGraphic@RBX@@VCharacterAppearance@2@$1?sShirtGraphic@2@3QBDB@RBX@@": {
+  "orig": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196,
+   304
+  ],
+  "ours": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196
+  ]
+ },
+ ".?AV?$FactoryProduct@VBodyColors@RBX@@VCharacterAppearance@2@$1?sBodyColors@2@3QBDB@RBX@@": {
+  "orig": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196,
+   304
+  ],
+  "ours": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196
+  ]
+ },
+ ".?AV?$FactoryProduct@VSkin@RBX@@VCharacterAppearance@2@$1?sSkin@2@3QBDB@RBX@@": {
+  "orig": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196,
+   304
+  ],
+  "ours": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196
+  ]
+ },
+ ".?AV?$DescribedCreatable@VShirtGraphic@RBX@@VCharacterAppearance@2@$1?sShirtGraphic@2@3QBDB@RBX@@": {
+  "orig": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196,
+   304
+  ],
+  "ours": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196
+  ]
+ },
+ ".?AV?$DescribedCreatable@VClothing@RBX@@VCharacterAppearance@2@$1?sClothing@2@3QBDB@RBX@@": {
+  "orig": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196,
+   304
+  ],
+  "ours": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196
+  ]
+ },
+ ".?AV?$DescribedCreatable@VBodyColors@RBX@@VCharacterAppearance@2@$1?sBodyColors@2@3QBDB@RBX@@": {
+  "orig": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196,
+   304
+  ],
+  "ours": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196
+  ]
+ },
+ ".?AV?$DescribedCreatable@VSkin@RBX@@VCharacterAppearance@2@$1?sSkin@2@3QBDB@RBX@@": {
+  "orig": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196,
+   304
+  ],
+  "ours": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196
+  ]
+ },
+ ".?AV?$FactoryProduct@VLocalBackpackItem@RBX@@VWidget@2@$1?sLocalBackpackItem@2@3QBDB@RBX@@": {
+  "orig": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196,
+   304
+  ],
+  "ours": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196
+  ]
+ },
+ ".?AV?$FactoryProduct@VLocalBackpack@RBX@@VRelativePanel@2@$1?sLocalBackpack@2@3QBDB@RBX@@": {
+  "orig": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196,
+   304
+  ],
+  "ours": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196
+  ]
+ },
+ ".?AV?$DescribedCreatable@VLocalBackpackItem@RBX@@VWidget@2@$1?sLocalBackpackItem@2@3QBDB@RBX@@": {
+  "orig": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196,
+   304
+  ],
+  "ours": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196
+  ]
+ },
+ ".?AV?$DescribedCreatable@VLocalBackpack@RBX@@VRelativePanel@2@$1?sLocalBackpack@2@3QBDB@RBX@@": {
+  "orig": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196,
+   304
+  ],
+  "ours": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196
+  ]
+ },
+ ".?AV?$FactoryProduct@VTool@RBX@@VBackpackItem@2@$1?sTool@2@3QBDB@RBX@@": {
+  "orig": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196,
+   304
+  ],
+  "ours": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196
+  ]
+ },
+ ".?AV?$DescribedCreatable@VTool@RBX@@VBackpackItem@2@$1?sTool@2@3QBDB@RBX@@": {
+  "orig": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196,
+   304
+  ],
+  "ours": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196
+  ]
+ },
+ ".?AVMotorFeature@RBX@@": {
+  "orig": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196,
+   304
+  ],
+  "ours": [
+   0
+  ]
+ },
+ ".?AV?$DescribedCreatable@VBodyAngularVelocity@RBX@@VBodyMover@2@$1?sBodyAngularVelocity@2@3PADA@RBX@@": {
+  "orig": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196,
+   304,
+   312
+  ],
+  "ours": [
+   0
+  ]
+ },
+ ".?AVVerbWidget@RBX@@": {
+  "orig": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196,
+   304
+  ],
+  "ours": [
+   0,
+   16,
+   20,
+   32,
+   36,
+   68,
+   100,
+   132,
+   164,
+   196
+  ]
+ },
+ ".?AVLanded@HUMAN@RBX@@": {
+  "orig": [
+   0,
+   4
+  ],
+  "ours": [
+   0
+  ]
+ }
+}

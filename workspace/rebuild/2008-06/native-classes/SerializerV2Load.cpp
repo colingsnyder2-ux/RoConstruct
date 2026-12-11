@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /DNATIVE_CONTENTPROVIDER_READCONTENT_DECLARED /DNATIVE_INSTANCE_READ_DECLARED /U_RELEASEASSERT
 // SerializerV2::loadInstances 00593250 (550 B) and SerializerV2::load(std::istream&, DataModel*) 00593730 (1142 B).
 // Both follow ~ArchiveBinder 005931e0 in the SerializerV2 / ArchiveBinder object (ArchiveBinder.cpp holds the binder
 // rows, SerializerRoot.cpp loadXML; neither is this batch's file, flags copied from them). Identities: registry
@@ -15,13 +15,27 @@
 #include "metadata-load/v8xml/SerializerV2.h"
 #include "v8xml/XmlSerializer.h"
 #include <G3D/Log.h>
+#ifndef NATIVE_CONTENTPROVIDER_READCONTENT_DECLARED
+#include "v8datamodel/DataModel.h" // SerializerV2::load(XmlElement*, DataModel*) converts DataModel* to Instance*
+#endif
+
+// 00593500 ?load@SerializerV2@@SAXPAVXmlElement@@PAVDataModel@RBX@@@Z (static, registry identity-closure; callers
+// CRobloxDoc::handle_455580 at 00455744 and loadXML 00593570 at 00593690; both are call sites, not functions).
+// Same ArchiveBinder object: ArchiveBinder() 00592940, the data model's Instance::readChildren 0055b6a0 (public in v8tree/Instance.h), resolveRefs 00592720 called directly,
+// ~ArchiveBinder 005931e0 (EH state 0, handler 007d1df8). Body follows openrbx v8xml/SerializerV2.cpp.
+// dedup: SerializerV2::load defined in client_app_v8xml_SerializerV2.cpp.obj
+
+
+
+
+
 
 #ifdef NATIVE_INSTANCE_READ_DECLARED
 // 00593250 (`ret 8`). Callees: findAttribute 0057c2b0, getValue(int&) 0057c4f0, ArchiveBinder() 00592940,
 // findFirstChildByTag 0057c230, getValue(const Name*&) 0057c360, AbstractFactoryProduct<Instance>::create 00420190,
 // Instance::read 0055b6f0, vector push_back 00420110, StandardOut::singleton 00569620 / print 005693a0
-// ("Unknown object class \"%s\" while reading XML" 00831f34), findNextChildWithSameTag 0057c250, resolveRefs
-// 00592720, ~ArchiveBinder 005931e0, G3D::Log::common 00509db0 / println 00509ef0 (00831ee0).
+// ("Unknown object class \"%s\" while reading XML" 00831f34), findNextChildWithSameTag 0057c250,
+// resolveRefs 00592720, ~ArchiveBinder 005931e0, G3D::Log::common 00509db0 / println 00509ef0 (00831ee0).
 // BLOCKER: core v8tree/Instance.h does not declare `void read(const ::XmlElement*, IReferenceBinder&); // 0055b6f0`
 // (public; the body is in AppUnit558_2008Instance.cpp). With that one line in a scratch copy of Instance.h this body
 // compiles to 550 bytes, IDENTICAL to 00593250 (relocations masked).

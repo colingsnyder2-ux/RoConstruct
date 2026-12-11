@@ -1,0 +1,58 @@
+{
+ "rebuild/2008-06/native-classes/AppUnit609_2008Dragger.cpp": [
+  "rebuild/2008-06/layout/client/app/tool/Dragger.cpp",
+  "inferred"
+ ],
+ "rebuild/2008-06/native-classes/AppUnit610_2008NullTool.cpp": [
+  "rebuild/2008-06/layout/client/app/tool/NullTool.cpp",
+  "inferred"
+ ],
+ "rebuild/2008-06/native-classes/AxisMoveTool.cpp": [
+  "rebuild/2008-06/layout/client/app/tool/ToolsSurface.cpp",
+  "inferred"
+ ],
+ "rebuild/2008-06/native-classes/AnchorTool.cpp": [
+  "rebuild/2008-06/layout/client/app/tool/ToolsSurface.cpp",
+  "inferred"
+ ],
+ "rebuild/2008-06/native-classes/MathTiltQuadrant.cpp": [
+  "rebuild/2008-06/layout/client/app/util/Math.cpp",
+  "inferred"
+ ],
+ "rebuild/2008-06/native-classes/AppUnit5F0_2008Surface.cpp": [
+  "rebuild/2008-06/layout/client/app/v8datamodel/Surface.cpp",
+  "inferred"
+ ],
+ "rebuild/2008-06/native-classes/AppUnit634_2008Value.cpp": [
+  "rebuild/2008-06/layout/client/app/v8datamodel/Value.cpp",
+  "inferred"
+ ],
+ "rebuild/2008-06/native-classes/SoundValueGenericFloat.cpp": [
+  "rebuild/2008-06/layout/client/app/v8datamodel/Value.cpp",
+  "inferred"
+ ],
+ "rebuild/2008-06/native-classes/SoundValueGet.cpp": [
+  "rebuild/2008-06/layout/client/app/v8datamodel/Value.cpp",
+  "inferred"
+ ],
+ "rebuild/2008-06/native-classes/Tool.cpp": [
+  "rebuild/2008-06/layout/client/app/v8datamodel/tool.cpp",
+  "inferred"
+ ],
+ "rebuild/2008-06/native-classes/AppUnit5A0_2008Workspace.cpp": [
+  "rebuild/2008-06/layout/client/app/v8datamodel/Workspace.cpp",
+  "inferred"
+ ],
+ "rebuild/2008-06/native-classes/AxisMoveToolCore.cpp": [
+  "rebuild/2008-06/layout/client/app/v8datamodel/Workspace.cpp",
+  "inferred"
+ ],
+ "rebuild/2008-06/native-classes/ToolVerbFactoriesBasic.cpp": [
+  "rebuild/2008-06/layout/client/app/v8datamodel/Workspace.cpp",
+  "inferred"
+ ],
+ "rebuild/2008-06/native-classes/AppLeaves2008DHTMLWindow.cpp": [
+  "rebuild/2008-06/layout/client/win/DHTMLWindow.cpp",
+  "inferred"
+ ]
+}

@@ -1,0 +1,12 @@
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/GameSettings.h"
+
+namespace RBX
+{
+	// INFERRED: Generates the target dynamic atexit destructor.
+	static Reflection::BoundProp<bool, 1> prop_SoundEnabled(
+		"SoundEnabled", "Sound", &GameSettings::soundEnabled,
+		Reflection::PropertyDescriptor::STANDARD);
+}
+```

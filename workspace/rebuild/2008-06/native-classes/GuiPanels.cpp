@@ -5,9 +5,28 @@
 // +0x15c, yLocation +0x160, offset +0x164; PercentPanel position +0x164) and util/Rect.h. GuiTarget::process 005732d0
 // and TopMenuBar::isVisible 00573e00 are inline in-class bodies already (gui/GuiEvent.h, gui/Gui.h).
 #include "gui/Gui.h"
+#include "RbxGraphics/Adorn.h"
 
 namespace RBX
 {
+	// INFERRED: setCanvasSize is inline in the 2008 header (stores straight into 00974d78 / 00974d7c here and in
+	// GuiRoot::render2d 00573c00, no out-of-line copy); the read-only gui/Gui.h only declares it (GuiRootRender.cpp
+	// pattern; proposal: make it inline there).
+	inline void GuiRoot::setCanvasSize(const G3D::Vector2& size)
+	{
+		canvasSize = size;
+	}
+
+	// 00573430 (registry placeholder func_00573430, cdecl): GuiRoot::render2dItem, called by the DataModel GUI
+	// render 0057a1b0 (0057a231) with the Adorn and the root GuiItem. Adorn getHeight (+0x18) / getWidth (+0x14)
+	// through Vector2int16 into canvasSize, then the item's render2d slot (+0x60). Statement shape of the 2007
+	// openrbx gui/GUI.cpp GuiRoot::render2dItem (ROBLOX 0x0058cd90).
+	void GuiRoot::render2dItem(Adorn* adorn, GuiItem* item)
+	{
+		setCanvasSize(G3D::Vector2(G3D::Vector2int16(adorn->getWidth(), adorn->getHeight())));
+		item->render2d(adorn);
+	}
+
 	// 00573480: setName("RelativePanel") through the Instance vtable, then the Layout fields in this order.
 	void RelativePanel::init(const Layout& layout)
 	{
@@ -38,70 +57,7 @@ namespace RBX
 		G3D::Vector2 pixelPosition = GuiRoot::toPixelSize(position);
 		return canvas.positionPoint(pixelPosition, xLocation, yLocation);
 	}
-
-	// 005cef00. The original Rect bodies sit in their own unit (005cef00..005cf000, away from the panels at
-	// 00573480..00574130), so the panel callers call them; noinline keeps this shared unit from inlining them.
-	__declspec(noinline) G3D::Vector2 Rect::positionPoint(const G3D::Vector2& point, Location xLocation, Location yLocation) const
-	{
-		G3D::Vector2 answer;
-
-		switch (xLocation)
-		{
-		case LEFT:
-			answer.x = point.x + low.x;
-			break;
-		case RIGHT:
-			answer.x = high.x - point.x;
-			break;
-		}
-
-		switch (yLocation)
-		{
-		case TOP:
-			answer.y = point.y + low.y;
-			break;
-		case BOTTOM:
-			answer.y = high.y - point.y;
-			break;
-		}
-
-		return answer;
-	}
-
-	// 005cef60 (see positionPoint for noinline)
-	__declspec(noinline) Rect Rect::positionChild(const RBX::Rect& child, Location xLocation, Location yLocation) const
-	{
-		G3D::Vector2 newLow;
-		G3D::Vector2 childSize = child.size();
-
-		switch (xLocation)
-		{
-		case LEFT:
-			newLow.x = low.x;
-			break;
-		case RIGHT:
-			newLow.x = high.x - childSize.x;
-			break;
-		case CENTER:
-			newLow.x = (high.x - childSize.x) * 0.5f;
-			break;
-		}
-
-		switch (yLocation)
-		{
-		case TOP:
-			newLow.y = low.y;
-			break;
-		case BOTTOM:
-			newLow.y = high.y - childSize.y;
-			break;
-		case CENTER:
-			newLow.y = (high.y - childSize.y) * 0.5f;
-			break;
-		}
-
-		return fromLowSize(newLow, childSize);
-	}
+	// Rect::positionPoint 005cef00 / positionChild 005cef60 live in RectPositioning.cpp (their own original unit).
 }
 
 namespace RBX {

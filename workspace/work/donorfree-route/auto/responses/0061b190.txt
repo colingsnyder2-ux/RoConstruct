@@ -1,0 +1,422 @@
+
+============================== 16:47:07 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is the Lua property-setter dispatch (set a reflection property from a Lua value).
+// INFERRED: the original takes the lua_State in EDI and the stack index in ECX, which cannot be expressed
+// in C++. L is modelled as an extra stack parameter, so the calling convention only approximates the original.
+#include <string>
+#include <stdexcept>
+
+struct lua_State;
+
+extern "C" {
+    int lua_tointeger(lua_State* L, int idx);
+}
+const char* lua_tolstring(lua_State* L, int idx, unsigned int* len);
+
+namespace boost { template<class T> class shared_ptr; }
+namespace G3D {
+    class Vector3; class CoordinateFrame; class Color3;
+    std::string format(const char* fmt, ...);
+}
+namespace RBX {
+    class Instance; class BrickColor;
+    namespace Reflection {
+        class DescribedBase;
+        class Property {
+        public:
+            template<class T> void setValue(const T&);
+        };
+        class Type {
+        public:
+            void* pad;
+            struct Named* name;
+            template<class T> static const Type& singleton();
+        };
+    }
+    namespace Lua {
+        const char* safe_lua_tostring(lua_State* L, int idx);
+        float tonumberClamped(lua_State* L, int idx);
+        class FunctionRef {
+        public:
+            FunctionRef(lua_State* L, int idx);
+            ~FunctionRef();
+            int a, b;
+        };
+        template<class T, bool B> class Bridge {
+        public:
+            static T& getObject(lua_State* L, int idx);
+        };
+    }
+    class ContentId {
+    public:
+        ContentId(const char* s);
+        std::string id;
+    };
+}
+
+struct Named { int pad; std::string s; };
+
+namespace {
+    // INFERRED: descriptor layout from the offsets used (+4 name, +0x14 type)
+    struct Desc {
+        int pad0;
+        Named* name;
+        int pad1[3];
+        const RBX::Reflection::Type* type;
+        virtual void vf0() = 0;
+        virtual void vf1() = 0;
+        virtual void vf2() = 0;
+        virtual void vf3() = 0;
+        virtual void vf4() = 0;
+        virtual void vf5() = 0;
+        virtual void vf6() = 0;
+        virtual void vf7() = 0;
+        virtual bool setFromString(RBX::Reflection::Property* p, const std::string& s) = 0;
+        virtual void vf9() = 0;
+        virtual void vf10() = 0;
+        virtual void vf11() = 0;
+        virtual void vf12() = 0;
+        virtual void setFromRef(RBX::Reflection::Property* p, void* ref) = 0;
+        virtual void vf14() = 0;
+        virtual bool setFromInt(RBX::Reflection::Property* p, int v) = 0;
+    };
+    struct ContentDescA : Desc {};
+    struct ContentDescB : Desc {};
+    struct EnumDesc : Desc {};
+    struct RefDesc : Desc {};
+
+    struct EnumItem { int a, b; Desc* owner; };
+    struct InstBase { char pad[0x14]; char base; };
+}
+
+extern "C" {
+    int  fn_00611fe0(lua_State* L, int idx);
+    int  fn_00611e70(lua_State* L, int idx);
+    int  fn_00611eb0(lua_State* L, int idx);
+    int  __fastcall fn_004ad240(void* self, int unusedEdx, int a1);
+    int  __fastcall fn_004ad2a0(void* self, int unusedEdx, float* a1);
+    int  __fastcall fn_004adcf0(void* self, int unusedEdx, double* a1);
+    int  __fastcall fn_0061a600(void* self, int unusedEdx, std::string* a1);
+    int  __fastcall fn_0061a9a0(void* self, int unusedEdx, void* a1);
+    int  __fastcall fn_0061aa00(void* self, int unusedEdx, void* a1);
+    int  __fastcall fn_0061aa60(void* self, int unusedEdx, void* a1);
+    int  __fastcall fn_004acd50(void* self, int unusedEdx, void* a1);
+    int  __fastcall fn_004ad360(void* self, int unusedEdx, void* a1);
+    int  __fastcall fn_004ad300(void* self, int unusedEdx, void* a1);
+    int  __fastcall fn_004a74c0(void* self, int unusedEdx, void* a1);
+    int  __fastcall fn_00415ae0(void* self, int unusedEdx, void* a1);
+    int  __fastcall fn_0061a660(void* self, int unusedEdx, void* a1);
+    int  __fastcall fn_0061a6c0(void* self, int unusedEdx, void* a1);
+    bool __fastcall fn_0061a400(void* self, int unusedEdx, void* a1, void* a2);
+    void __fastcall fn_00600660(void* self, int unusedEdx);
+}
+
+struct SharedPtrTmp {
+    InstBase* px;
+    void* pn;
+    ~SharedPtrTmp() { fn_00600660(this, 0); }
+};
+extern "C" SharedPtrTmp* fn_0061aac0(SharedPtrTmp* out, lua_State* L, int idx);
+extern "C" SharedPtrTmp* fn_0061a4f0(SharedPtrTmp* out, lua_State* L, int idx);
+extern "C" bool fn_0061a470(lua_State* L, int idx, EnumItem** out);
+
+extern "C" void __fastcall fn_0061b190(int index, int unusedEdx, lua_State* L, Desc* d, RBX::Reflection::Property* prop)
+{
+    using namespace RBX;
+    using namespace RBX::Reflection;
+
+    if (d->type == &Type::singleton<int>()) {
+        int v = lua_tointeger(L, index);
+        fn_004ad240(prop, 0, v);
+        return;
+    }
+    if (d->type == &Type::singleton<bool>()) {
+        bool b = fn_00611fe0(L, index) != 0;
+        prop->setValue<bool>(b);
+        return;
+    }
+    if (d->type == &Type::singleton<float>()) {
+        float f = Lua::tonumberClamped(L, index);
+        fn_004ad2a0(prop, 0, &f);
+        return;
+    }
+    if (d->type == &Type::singleton<double>()) {
+        double v = Lua::tonumberClamped(L, index);
+        fn_004adcf0(prop, 0, &v);
+        return;
+    }
+    if (d->type == &Type::singleton<std::string>()) {
+        std::string s(Lua::safe_lua_tostring(L, index));
+        fn_0061a600(prop, 0, &s);
+        return;
+    }
+    if (d->type == &Type::singleton<Lua::FunctionRef>()) {
+        Lua::FunctionRef fr(L, index);
+        fn_0061a9a0(prop, 0, &fr);
+        return;
+    }
+    if (d->type == &Type::singleton< boost::shared_ptr<Instance> >()) {
+        SharedPtrTmp tmp;
+        fn_0061aa00(prop, 0, fn_0061aac0(&tmp, L, index));
+        return;
+    }
+    if (d->type == &Type::singleton< boost::shared_ptr<DescribedBase> >()) {
+        SharedPtrTmp tmp;
+        fn_0061aa60(prop, 0, fn_0061a4f0(&tmp, L, index));
+        return;
+    }
+    if (d->type == &Type::singleton<G3D::Vector3>()) {
+        fn_004acd50(prop, 0, &Lua::Bridge<G3D::Vector3, true>::getObject(L, index));
+        return;
+    }
+    if (d->type == &Type::singleton<G3D::CoordinateFrame>()) {
+        fn_004ad360(prop, 0, &Lua::Bridge<G3D::CoordinateFrame, true>::getObject(L, index));
+        return;
+    }
+    if (d->type == &Type::singleton<G3D::Color3>()) {
+        fn_004ad300(prop, 0, &Lua::Bridge<G3D::Color3, true>::getObject(L, index));
+        return;
+    }
+    if (d->type == &Type::singleton<BrickColor>()) {
+        fn_004a74c0(prop, 0, &Lua::Bridge<B
+============================== 16:49:01 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: partial, best-effort reconstruction. I could not see the native headers, so this is not a byte-exact match.
+// The real function is a Lua property-setter dispatcher, roughly:
+//   if (desc->type == Type::singleton<int>())  prop.setValue(lua_tointeger(L, idx));
+//   else if (type == singleton<bool>())  ...
+// and so on for each supported type. It then falls back to dynamic_cast to the enum, ContentId and
+// Instance descriptors, and finally throws runtime_error("Unable to set property %s, type %s").
+// The function is declared with two stack arguments (descriptor, property) because the
+// disassembly reads them from the stack, even though the stated ABI says 0 stack args.
+#include <string>
+#include <stdexcept>
+
+struct lua_State;
+struct TypeDesc { int pad[5]; const void* type; };   // type pointer is at +0x14
+
+extern "C" int lua_tointeger(lua_State*, int);
+extern "C" int fn_00611fe0(int a1, int a2);
+extern "C" int __fastcall fn_004ad2a0(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_004adcf0(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_004ad240(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_004ad1e0(void* self, int unusedEdx, int a1);
+extern "C" const void* fn_0056cbc0(void);
+extern "C" const void* fn_0056cc30(void);
+extern "C" const void* fn_0056cca0(void);
+extern "C" const void* fn_0056cd10(void);
+extern "C" float fn_0061c830(lua_State* L, int idx);
+
+// INFERRED: the stack args and edi are modeled as parameters here.
+extern "C" void __fastcall fn_0061b190(lua_State* L, int unusedEdx, TypeDesc* desc, void* prop, int idx)
+{
+    if (desc->type == fn_0056cbc0()) {
+        int v = lua_tointeger(L, idx);
+        fn_004ad240(prop, 0, (int)&v);
+        return;
+    }
+    if (desc->type == fn_0056cc30()) {
+        bool b = fn_00611fe0((int)L, idx) != 0;
+        fn_004ad1e0(prop, 0, (int)&b);
+        return;
+    }
+    if (desc->type == fn_0056cca0()) {
+        float f = fn_0061c830(L, idx);
+        fn_004ad2a0(prop, 0, (int)&f);
+        return;
+    }
+    if (desc->type == fn_0056cd10()) {
+        double d = fn_0061c830(L, idx);
+        fn_004adcf0(prop, 0, (int)&d);
+        return;
+    }
+    // INFERRED: the remaining type branches (string, FunctionRef, shared_ptr<Instance>,
+    // Vector3, CoordinateFrame, Color3, BrickColor, ContentId, enum, Instance ref) are omitted.
+    throw std::runtime_error("Unable to set property");
+}
+```
+============================== 16:49:10 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: partial, best-effort reconstruction; not byte-exact. The disassembly reads its
+// real inputs from esi/edi/stack, which a two-parameter __fastcall cannot express, so they
+// are modeled as fields of a context struct passed through `self`.
+// I could not compile this, and the string, FunctionRef, shared_ptr, Vector3, CoordinateFrame,
+// Color3, BrickColor, ContentId, enum and Instance-ref branches are omitted.
+#include <string>
+#include <stdexcept>
+
+struct lua_State;
+struct TypeDesc { int pad[5]; const void* type; };   // type pointer at +0x14
+
+// INFERRED: models esi/edi and the stack slots read by the original.
+struct SetterCtx {
+    lua_State* L;
+    int idx;
+    TypeDesc* desc;
+    void* prop;
+};
+
+extern "C" int lua_tointeger(lua_State*, int);
+extern "C" int fn_00611fe0(int a1, int a2);
+extern "C" int __fastcall fn_004ad2a0(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_004adcf0(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_004ad240(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_004ad1e0(void* self, int unusedEdx, int a1);
+extern "C" const void* fn_0056cbc0(void);
+extern "C" const void* fn_0056cc30(void);
+extern "C" const void* fn_0056cca0(void);
+extern "C" const void* fn_0056cd10(void);
+extern "C" float fn_0061c830(lua_State* L, int idx);
+
+extern "C" void __fastcall fn_0061b190(SetterCtx* self, int unusedEdx)
+{
+    TypeDesc* desc = self->desc;
+    lua_State* L = self->L;
+    int idx = self->idx;
+    void* prop = self->prop;
+
+    if (desc->type == fn_0056cbc0()) {
+        int v = lua_tointeger(L, idx);
+        fn_004ad240(prop, 0, (int)&v);
+        return;
+    }
+    if (desc->type == fn_0056cc30()) {
+        bool b = fn_00611fe0((int)L, idx) != 0;
+        fn_004ad1e0(prop, 0, (int)&b);
+        return;
+    }
+    if (desc->type == fn_0056cca0()) {
+        float f = fn_0061c830(L, idx);
+        fn_004ad2a0(prop, 0, (int)&f);
+        return;
+    }
+    if (desc->type == fn_0056cd10()) {
+        double d = fn_0061c830(L, idx);
+        fn_004adcf0(prop, 0, (int)&d);
+        return;
+    }
+    throw std::runtime_error("Unable to set property");
+}
+```
+============================== 16:49:33 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: partial, best-effort reconstruction. It is not byte-exact and has not been compiled or checked against the original.
+// INFERRED: the original takes L in ecx (esi) and the stack index in edi (an implicit register input).
+// It also takes a descriptor pointer at [esp+4] and a by-value property object at [esp+8].
+// A fastcall signature cannot express edi, so the index is passed in edx here.
+// INFERRED: the Instance, shared_ptr, Vector3, CoordinateFrame, Color3, BrickColor, ContentId,
+// enum and FunctionRef branches are omitted. Only the first five type tests and the final
+// "Unable to set property" throw are reproduced.
+#include <string>
+#include <stdexcept>
+
+struct lua_State;
+struct TypeDesc { int pad[5]; const void* type; };   // type pointer at +0x14
+struct PropObj { int pad[16]; };                     // INFERRED: by-value property object
+
+extern "C" int lua_tointeger(lua_State*, int);
+extern "C" int fn_00611fe0(int a1, int a2);
+extern "C" int __fastcall fn_004ad2a0(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_004adcf0(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_004ad240(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_004ad1e0(void* self, int unusedEdx, int a1);
+extern "C" const void* fn_0056cbc0(void);
+extern "C" const void* fn_0056cc30(void);
+extern "C" const void* fn_0056cca0(void);
+extern "C" const void* fn_0056cd10(void);
+extern "C" float fn_0061c830(lua_State* L, int idx);
+extern "C" const char* fn_0061c7b0(lua_State* L, int idx);
+
+extern "C" void __fastcall fn_0061b190(lua_State* L, int idx, TypeDesc* desc, PropObj prop)
+{
+    if (desc->type == fn_0056cbc0()) {
+        int v = lua_tointeger(L, idx);
+        fn_004ad240(&prop, 0, (int)&v);
+        return;
+    }
+    if (desc->type == fn_0056cc30()) {
+        bool b = fn_00611fe0((int)L, idx) != 0;
+        fn_004ad1e0(&prop, 0, (int)&b);
+        return;
+    }
+    if (desc->type == fn_0056cca0()) {
+        float f = fn_0061c830(L, idx);
+        fn_004ad2a0(&prop, 0, (int)&f);
+        return;
+    }
+    if (desc->type == fn_0056cd10()) {
+        double d = fn_0061c830(L, idx);
+        fn_004adcf0(&prop, 0, (int)&d);
+        return;
+    }
+    throw std::runtime_error("Unable to set property");
+}
+```
+============================== 16:49:54 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: partial, best-effort reconstruction. It is not byte-exact.
+// INFERRED: the original receives lua_State* in ecx and the stack index in edi, an implicit register input.
+// It also reads a descriptor pointer at [esp+4] and a by-value property object at [esp+8], and the caller pops them.
+// The required ABI declaration has no stack parameters, so those slots are read relative to the return address.
+// INFERRED: unusedEdx carries the lua stack index here, because edi cannot be expressed.
+// INFERRED: the FunctionRef, shared_ptr, Vector3, CoordinateFrame, Color3, BrickColor, ContentId
+// and enum branches are omitted.
+#include <intrin.h>
+#include <string>
+#include <stdexcept>
+
+#pragma intrinsic(_AddressOfReturnAddress)
+
+struct lua_State;
+struct TypeDesc { int pad[5]; const void* type; };   // type pointer at +0x14
+
+extern "C" int lua_tointeger(lua_State*, int);
+extern "C" int fn_00611fe0(int a1, int a2);
+extern "C" int __fastcall fn_004ad240(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_004ad1e0(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_004ad2a0(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_004adcf0(void* self, int unusedEdx, int a1);
+extern "C" const void* fn_0056cbc0(void);
+extern "C" const void* fn_0056cc30(void);
+extern "C" const void* fn_0056cca0(void);
+extern "C" const void* fn_0056cd10(void);
+extern "C" float fn_0061c830(lua_State* L, int idx);
+
+extern "C" void __fastcall fn_0061b190(lua_State* self, int unusedEdx)
+{
+    // INFERRED: stack argument layout taken from the disassembly
+    char* args = (char*)_AddressOfReturnAddress() + 4;
+    TypeDesc* desc = *(TypeDesc**)args;
+    void* prop = args + 4;
+    lua_State* L = self;
+    int idx = unusedEdx;
+
+    if (desc->type == fn_0056cbc0()) {
+        int v = lua_tointeger(L, idx);
+        fn_004ad240(prop, 0, (int)&v);
+        return;
+    }
+    if (desc->type == fn_0056cc30()) {
+        bool b = fn_00611fe0((int)L, idx) != 0;
+        fn_004ad1e0(prop, 0, (int)&b);
+        return;
+    }
+    if (desc->type == fn_0056cca0()) {
+        float f = fn_0061c830(L, idx);
+        fn_004ad2a0(prop, 0, (int)&f);
+        return;
+    }
+    if (desc->type == fn_0056cd10()) {
+        double d = fn_0061c830(L, idx);
+        fn_004adcf0(prop, 0, (int)&d);
+        return;
+    }
+    throw std::runtime_error("Unable to set property");
+}
+```

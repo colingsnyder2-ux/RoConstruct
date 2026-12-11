@@ -1,0 +1,267 @@
+
+============================== 16:26:01 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+extern "C" int __fastcall fn_005da8b0(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
+extern "C" void fn_007ff320(void);
+
+// INFERRED: global object at 0x0097a3ec (a property/descriptor object)
+extern "C" char g_0097a3ec[];
+
+// INFERRED: the two 12-byte by-value structs are {fn ptr, offset(-0x14c), 0} (getter/setter-like descriptors)
+extern "C" void fn_007f6630(void)
+{
+    fn_005da8b0(g_0097a3ec, 0,
+        (int)"Sit",
+        (int)"Control",
+        0x5d7530, -0x14c, 0,
+        0x5dc2b0, -0x14c, 0,
+        4);
+    atexit(fn_007ff320);
+}
+```
+============================== 16:26:09 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+extern "C" int __fastcall fn_005da8b0(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
+extern "C" void fn_007ff320(void);
+
+// INFERRED: the two function-pointer values stored in the descriptors (getter/setter-like callbacks)
+extern "C" void fn_005d7530(void);
+extern "C" void fn_005dc2b0(void);
+
+// INFERRED: global property/descriptor object at 0x0097a3ec
+extern "C" char g_0097a3ec[];
+
+extern "C" void fn_007f6630(void)
+{
+    fn_005da8b0(g_0097a3ec, 0,
+        (int)"Sit",
+        (int)"Control",
+        (int)&fn_005d7530, -0x14c, 0,
+        (int)&fn_005dc2b0, -0x14c, 0,
+        4);
+    atexit(fn_007ff320);
+}
+```
+============================== 16:26:41 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+// INFERRED: 12-byte accessor descriptor passed by value on the stack (fn, offset, extra)
+struct AccessorDesc {
+    void* fn;
+    int off;
+    int extra;
+    AccessorDesc(void* f, int o, int e) : fn(f), off(o), extra(e) {}
+};
+
+extern "C" int __fastcall fn_005da8b0(void* self, int unusedEdx, const char* a1, const char* a2, AccessorDesc getter, AccessorDesc setter, int a9);
+extern "C" void fn_007ff320(void);
+
+// INFERRED: the two function values stored in the descriptors (getter/setter callbacks)
+extern "C" void fn_005d7530(void);
+extern "C" void fn_005dc2b0(void);
+
+// INFERRED: global property/descriptor object at 0x0097a3ec
+extern "C" char g_0097a3ec[];
+
+extern "C" void fn_007f6630(void)
+{
+    fn_005da8b0(g_0097a3ec, 0,
+        "Sit",
+        "Control",
+        AccessorDesc((void*)&fn_005d7530, -0x14c, 0),
+        AccessorDesc((void*)&fn_005dc2b0, -0x14c, 0),
+        4);
+    atexit(fn_007ff320);
+}
+```
+============================== 16:27:05 api:claude-opus-5-5
+The original builds two 12-byte structs on the stack with `sub esp, 0xc` and `mov [eax+n]` stores. That pattern means two member-function-pointer-like values are passed by value, not six separate ints. My previous draft passed six ints, which produced plain `push`es. This version declares a 12-byte struct and passes it by value for the getter and setter. It has not been compiled or byte-checked against the target yet.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+// INFERRED: 12-byte member-function-pointer representation (virtual inheritance model):
+// { code pointer, this-adjustment, vbase index }, passed by value
+struct MemFnPtr12
+{
+    void* fn;
+    int adjust;
+    int vbindex;
+};
+
+extern "C" int __fastcall fn_005da8b0(void* self, int unusedEdx, const char* name, const char* category, MemFnPtr12 getter, MemFnPtr12 setter, int flags);
+extern "C" void fn_007ff320(void);
+
+// INFERRED: getter/setter callbacks stored in the descriptor
+extern "C" void fn_005d7530(void);
+extern "C" void fn_005dc2b0(void);
+
+// INFERRED: global property descriptor object at 0x0097a3ec
+extern "C" char g_0097a3ec[];
+
+extern "C" void fn_007f6630(void)
+{
+    MemFnPtr12 setter = { (void*)&fn_005dc2b0, -0x14c, 0 };
+    MemFnPtr12 getter = { (void*)&fn_005d7530, -0x14c, 0 };
+    fn_005da8b0(g_0097a3ec, 0, "Sit", "Control", getter, setter, 4);
+    atexit(fn_007ff320);
+}
+```
+============================== 16:33:47 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+// INFERRED: the two 12-byte by-value structs are {function ptr, this-adjust (-332), 0} member-function-pointer-like records.
+struct FnPtrRec {
+    int fn;
+    int adj;
+    int zero;
+};
+
+// Callee takes 9 stack dwords: name, category, two 12-byte records, and a trailing int.
+extern "C" int __fastcall fn_005da8b0(void* self, int unusedEdx,
+                                      const char* name, const char* category,
+                                      FnPtrRec first, FnPtrRec second, int flags);
+
+extern "C" void fn_007ff320(void);
+
+// INFERRED: global object at 0x97a3ec constructed during static initialization.
+extern "C" char g_0097a3ec[];
+
+extern "C" void fn_007f6630(void)
+{
+    FnPtrRec getter = { 0x5dc2b0, -332, 0 };
+    FnPtrRec setter = { 0x5d7530, -332, 0 };
+    fn_005da8b0(g_0097a3ec, 0, "Sit", "Control", setter, getter, 4);
+    atexit(fn_007ff320);
+}
+```
+============================== 16:33:55 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+// INFERRED: the two 12-byte by-value structs are {function ptr, this-adjust (-332), 0} member-function-pointer-like records.
+struct FnPtrRec {
+    int fn;
+    int adj;
+    int zero;
+};
+
+// Callee takes 9 stack dwords: name, category, two 12-byte records, and a trailing int.
+extern "C" int __fastcall fn_005da8b0(void* self, int unusedEdx,
+                                      const char* name, const char* category,
+                                      FnPtrRec first, FnPtrRec second, int flags);
+
+// INFERRED: the two function targets stored in the records (unknown functions).
+extern "C" void fn_005d7530(void);
+extern "C" void fn_005dc2b0(void);
+
+extern "C" void fn_007ff320(void);
+
+// INFERRED: global object at 0x97a3ec constructed during static initialization.
+extern "C" char g_0097a3ec[];
+
+extern "C" void fn_007f6630(void)
+{
+    FnPtrRec getter = { (int)&fn_005dc2b0, -332, 0 };
+    FnPtrRec setter = { (int)&fn_005d7530, -332, 0 };
+    fn_005da8b0(g_0097a3ec, 0, "Sit", "Control", setter, getter, 4);
+    atexit(fn_007ff320);
+}
+```
+============================== 16:34:17 api:claude-sonnet-5-5
+I could not compile or compare this, so it may still not be byte-exact. The change from the previous draft is a guess at the original's register allocation.
+
+In the original, `-332` and `0` each appear to be held in a second register (`ebx` copies `edx`, `ebp` is a separate zero). That suggests each 12-byte record was built by a separate inlined constructor call rather than from literals. I therefore build the two records through a `__forceinline` helper, `make`, hoping the compiler picks the original register copies.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+// INFERRED: the two 12-byte by-value structs are {function ptr, this-adjust (-332), 0} member-function-pointer-like records.
+struct FnPtrRec {
+    int fn;
+    int adj;
+    int zero;
+};
+
+// Callee takes 9 stack dwords: name, category, two 12-byte records, and a trailing int.
+extern "C" int __fastcall fn_005da8b0(void* self, int unusedEdx,
+                                      const char* name, const char* category,
+                                      FnPtrRec first, FnPtrRec second, int flags);
+
+// INFERRED: the two function targets stored in the records (unknown functions).
+extern "C" void fn_005d7530(void);
+extern "C" void fn_005dc2b0(void);
+
+extern "C" void fn_007ff320(void);
+
+// INFERRED: global object at 0x97a3ec constructed during static initialization.
+extern "C" char g_0097a3ec[];
+
+// INFERRED: record builder, inlined separately for each record.
+static __forceinline FnPtrRec make(void (*f)(void))
+{
+    FnPtrRec r;
+    r.fn = (int)f;
+    r.adj = -332;
+    r.zero = 0;
+    return r;
+}
+
+extern "C" void fn_007f6630(void)
+{
+    FnPtrRec getter = make(&fn_005dc2b0);
+    FnPtrRec setter = make(&fn_005d7530);
+    fn_005da8b0(g_0097a3ec, 0, "Sit", "Control", setter, getter, 4);
+    atexit(fn_007ff320);
+}
+```
+============================== 16:34:31 api:claude-opus-5-5
+The extra `xor edx, edx` comes from passing a literal 0 as the dummy edx argument. The original is `__thiscall`, so it never writes edx before the call. At that point edx already holds -332 from building the records. Passing -332 as the dummy argument should let the compiler reuse edx without emitting a write. That should also restore the original `mov ebx, edx` placement. I haven't compiled this version to confirm it is byte-exact.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+// INFERRED: the two 12-byte by-value structs are {function ptr, this-adjust (-332), 0} member-function-pointer-like records.
+struct FnPtrRec {
+    int fn;
+    int adj;
+    int zero;
+};
+
+// Callee takes 9 stack dwords: name, category, two 12-byte records, and a trailing int.
+extern "C" int __fastcall fn_005da8b0(void* self, int unusedEdx,
+                                      const char* name, const char* category,
+                                      FnPtrRec first, FnPtrRec second, int flags);
+
+// INFERRED: the two function targets stored in the records (unknown functions).
+extern "C" void fn_005d7530(void);
+extern "C" void fn_005dc2b0(void);
+
+extern "C" void fn_007ff320(void);
+
+// INFERRED: global object at 0x97a3ec constructed during static initialization.
+extern "C" char g_0097a3ec[];
+
+extern "C" void fn_007f6630(void)
+{
+    FnPtrRec getter = { (int)&fn_005dc2b0, -332, 0 };
+    FnPtrRec setter = { (int)&fn_005d7530, -332, 0 };
+    // INFERRED: dummy edx value chosen to equal the value already in edx (original is __thiscall, edx untouched)
+    fn_005da8b0(g_0097a3ec, -332, "Sit", "Control", setter, getter, 4);
+    atexit(fn_007ff320);
+}
+```

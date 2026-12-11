@@ -1,0 +1,158 @@
+{
+  "definitions": {
+    "alias_331": "distinct keys with >1 target in HEAD^ aliases_renamed.txt + aliases_override.txt",
+    "map_418": "qt.map addresses with func plus data/vtable/RTTI symbol categories"
+  },
+  "alias": {
+    "parent": {
+      "rows": 11757,
+      "unique_keys": 10040,
+      "conflicting_keys": 331,
+      "conflicting_key_examples": {
+        "??$?0P8Instance@RBX@@BE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZH@?$PropDescriptor@VInstance@RBX@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Reflection@RBX@@QAE@PBD0P8Instance@2@BE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZHW4Functionality@PropertyDescriptor@12@@Z": [
+          "func_0049a910",
+          "func_004a3f80",
+          "func_005597d0",
+          "func_00564f50",
+          "func_00564ff0",
+          "func_00565090",
+          "func_005bbcd0",
+          "func_0064e2f0",
+          "func_0064e440"
+        ],
+        "??$?0P8Instance@RBX@@BEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZP801@AEXABV23@@Z@?$PropDescriptor@VInstance@RBX@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Reflection@RBX@@QAE@PBD0P8Instance@2@BEABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZP832@AEXABV45@@ZW4Functionality@PropertyDescriptor@12@@Z": [
+          "func_004479f0",
+          "func_00447aa0",
+          "func_00447b50",
+          "func_004918f0",
+          "func_004919a0",
+          "func_00491bf0",
+          "func_00491ca0",
+          "func_0049a9b0",
+          "func_00559870",
+          "func_00565200",
+          "func_005652b0",
+          "func_00566220",
+          "func_005662d0",
+          "func_00566380",
+          "func_005865b0",
+          "func_00586660",
+          "func_00598100",
+          "func_005981b0",
+          "func_00598260",
+          "func_0059f850",
+          "func_0059f900",
+          "func_0059f9b0",
+          "func_005bba10",
+          "func_005bbac0",
+          "func_005bbb70",
+          "func_005bbc20",
+          "func_005cd600",
+          "func_005cd6b0",
+          "func_005d0370",
+          "func_005d5060",
+          "func_005d5110",
+          "func_005dcf40",
+          "func_005e3630",
+          "func_005e36e0",
+          "func_0060ba00",
+          "func_00629560",
+          "func_0062a880",
+          "func_0064e4e0"
+        ],
+        "??$?0P8Instance@RBX@@BEPAV01@XZP801@AEXPAV01@@Z@?$RefPropDescriptor@VInstance@RBX@@V12@@Reflection@RBX@@QAE@PBD0P8Instance@2@BEPAV32@XZP832@AEXPAV32@@ZW4Functionality@PropertyDescriptor@12@@Z": [
+          "func_004913d0",
+          "func_00559920",
+          "func_005cd760",
+          "func_005e3540",
+          "func_0060b8c0",
+          "func_006310d0",
+          "func_00637950"
+        ],
+        "??$?0P8Lighting@RBX@@BE?AVColor3@G3D@@XZP801@AEXV23@@Z@?$PropDescriptor@VLighting@RBX@@VColor3@G3D@@@Reflection@RBX@@QAE@PBD0P8Lighting@2@BE?AVColor3@G3D@@XZP832@AEXV45@@ZW4Functionality@PropertyDescriptor@12@@Z": [
+          "func_005e1170",
+          "func_005e1220",
+          "func_005e12d0"
+        ],
+        "??$?0P8Surface@RBX@@BEMXZP801@AEXM@Z@?$SurfacePropDescriptor@$00M@RBX@@QAE@PBD0P8Surface@1@BEMXZP821@AEXM@ZW4Functionality@PropertyDescriptor@Reflection@1@@Z": [
+          "func_005edd40",
+          "func_005ee080",
+          "func_005ee400",
+          "func_005ee700",
+          "func_005ee9d0",
+          "func_005eec20"
+        ]
+      }
+    },
+    "head": {
+      "rows": 10022,
+      "unique_keys": 10022,
+      "conflicting_keys": 0,
+      "conflicting_key_examples": {}
+    },
+    "files": [
+      "aliases_renamed.txt",
+      "aliases_override.txt"
+    ],
+    "override_untouched": true
+  },
+  "map": {
+    "source": "linkexp/qt.map",
+    "addresses": 418,
+    "breakdown": {
+      "data+func": 384,
+      "data+func+other": 34
+    },
+    "examples": {
+      "004085f0": {
+        "func": [
+          "func_00401960"
+        ],
+        "data": [
+          "?GetTypeInfoCount@?$IDispatchImpl@UIApp@@$1?IID_IApp@@3U_GUID@@B$1?LIBID_RobloxLib@@3U3@B$00$01VCComTypeInfoHolder@ATL@@@ATL@@UAGJPAI@Z",
+          "?GetTypeInfoCount@?$IDispatchImpl@UIBrowserViewExternal@@$1?IID_IBrowserViewExternal@@3U_GUID@@B$1?LIBID_RobloxLib@@3U3@B$00$0A@VCComTypeInfoHolder@ATL@@@ATL@@UAGJPAI@Z",
+          "?GetTypeInfoCount@?$IDispatchImpl@UIContent@@$1?IID_IContent@@3U_GUID@@B$1?LIBID_RobloxLib@@3U3@B$00$0A@VCComTypeInfoHolder@ATL@@@ATL@@UAGJPAI@Z"
+        ]
+      },
+      "0040bf50": {
+        "func": [
+          "?erase@?$_Tree@V?$_Tmap_traits@PBVName@RBX@@PBVICreator@2@U?$less@PBVName@RBX@@@std@@V?$allocator@U?$pair@QBVName@RBX@@PBVICreator@2@@std@@@5@$0A@@std@@@std@@QAEIABQBVName@RBX@@@Z",
+          "func_00405ce0"
+        ],
+        "data": [
+          "?erase@?$_Tree@V?$_Tmap_traits@PAVIRunView@RBX@@_NU?$less@PAVIRunView@RBX@@@std@@V?$allocator@U?$pair@QAVIRunView@RBX@@_N@std@@@4@$0A@@std@@@std@@QAEIABQAVIRunView@RBX@@@Z"
+        ]
+      },
+      "0040cac0": {
+        "data": [
+          "??$?0PAVDebugSettings@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@1@@shared_count@detail@boost@@QAE@PAVDebugSettings@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@4@@Z"
+        ],
+        "func": [
+          "func_00406ed0"
+        ]
+      },
+      "0040cf80": {
+        "data": [
+          "??$?0VDebugSettings@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@1@@?$shared_ptr@VDebugSettings@RBX@@@boost@@QAE@PAVDebugSettings@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@3@@Z"
+        ],
+        "func": [
+          "func_00407450"
+        ]
+      },
+      "0040f000": {
+        "data": [
+          "?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@Vstored_group@detail@signals@boost@@V?$list@Uconnection_slot_pair@detail@signals@boost@@V?$allocator@Uconnection_slot_pair@detail@signals@boost@@@std@@@std@@V?$function2@_NVstored_group@detail@signals@boost@@V1234@V?$allocator@Vfunction_base@boost@@@std@@@4@V?$allocator@U?$pair@$$CBVstored_group@detail@signals@boost@@V?$list@Uconnection_slot_pair@detail@signals@boost@@V?$allocator@Uconnection_slot_pair@detail@signals@boost@@@std@@@std@@@std@@@6@$0A@@std@@@std@@QAEXXZ"
+        ],
+        "func": [
+          "?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VMeshPtr@Ogre@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@VMeshPtr@Ogre@@@std@@@2@$0A@@std@@@std@@QAEXXZ",
+          "?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@VSoundId@Soundscape@RBX@@V?$shared_ptr@VSound@Soundscape@RBX@@@boost@@U?$less@VSoundId@Soundscape@RBX@@@std@@V?$allocator@U?$pair@$$CBVSoundId@Soundscape@RBX@@V?$shared_ptr@VSound@Soundscape@RBX@@@boost@@@std@@@7@$0A@@std@@@std@@QAEXXZ"
+        ]
+      }
+    }
+  },
+  "interpretation": [
+    "331 is historical and is fixed at HEAD; it is not the direct_different=331 static count.",
+    "418 is a mixed-category map heuristic, not a count of proven bad bindings.",
+    "No safe deletion or retarget is implied by the 418 map overlaps alone."
+  ]
+}

@@ -1,0 +1,41 @@
+
+============================== 17:53:47 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/Instance.h"
+#include "script/Script.h"
+
+// INFERRED: the header locations above are guesses. The FactoryProduct template
+// is assumed to be defined there with a protected default constructor, which
+// calls Instance::Instance() and then sets the vtable pointers for each base.
+// This explicit instantiation emits that constructor.
+template RBX::FactoryProduct<RBX::Script, RBX::Instance, RBX::sScript>::FactoryProduct();
+```
+
+============================== 17:54:16 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/Instance.h"
+#include "script/Script.h"
+
+// INFERRED: the header locations above are guesses. I could not see the headers, so I
+// assume FactoryProduct<Script, Instance, sScript> is defined there with a protected
+// default constructor. That constructor would call Instance::Instance() and then reset
+// the vtable pointers of each base subobject.
+// The explicit instantiation below emits that constructor.
+template RBX::FactoryProduct<RBX::Script, RBX::Instance, RBX::sScript>::FactoryProduct();
+```
+
+============================== 17:54:49 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/Instance.h"
+#include "script/Script.h"
+
+// INFERRED: I could not see the native headers, so the include paths above are guesses.
+// I assume FactoryProduct<Script, Instance, sScript> is declared there with a protected
+// default constructor. That constructor calls Instance::Instance() and then rewrites the
+// vtable pointers of each base subobject.
+// The explicit instantiation below emits that constructor.
+template RBX::FactoryProduct<RBX::Script, RBX::Instance, RBX::sScript>::FactoryProduct();
+```

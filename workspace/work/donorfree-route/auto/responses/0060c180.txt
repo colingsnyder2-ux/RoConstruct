@@ -1,0 +1,583 @@
+
+============================== 17:39:02 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: structure copied from the server-verified analog; helper names mapped to fn_ addresses.
+extern "C" void __cdecl fn_00557330(void (__cdecl *)(), void *);
+extern "C" void *__cdecl fn_0060b7e0();
+extern "C" void *__cdecl fn_005c0940();
+extern "C" void __cdecl destroyObject(void *);
+
+struct Owner {
+    void *pointer;
+
+    Owner(void *);
+    ~Owner();
+    void *release();
+};
+
+inline Owner::Owner(void *value) : pointer(value)
+{
+}
+
+inline Owner::~Owner()
+{
+    if (pointer)
+        destroyObject(pointer);
+}
+
+inline void *Owner::release()
+{
+    void *result = pointer;
+    pointer = 0;
+    return result;
+}
+
+// INFERRED: getset helper returning an owning accessor
+Owner __cdecl fn_0060aa20(
+    unsigned long, unsigned long, unsigned long, unsigned long);
+
+struct Local_0060c180;
+extern "C" void *__fastcall fn_0056c650(void *self, int unusedEdx, void *, void *,
+                                        const char *, const char *, unsigned long);
+
+struct Local_0060c180Base {
+    virtual ~Local_0060c180Base();
+    unsigned long data[5];
+
+    Local_0060c180Base(void *settings, void *type, const char *name,
+                       const char *category, unsigned long flags)
+    {
+        fn_0056c650(this, 0, settings, type, name, category, flags);
+    }
+};
+
+struct Local_0060c180Enum : Local_0060c180Base {
+    void *enumType;
+
+    Local_0060c180Enum(void *settings, void *type, const char *name,
+                       const char *category, unsigned long flags)
+        : Local_0060c180Base(settings, type, name, category, flags),
+          enumType(type)
+    {
+    }
+    ~Local_0060c180Enum();
+};
+
+struct Local_0060c180 : Local_0060c180Enum {
+    Owner accessor;
+    void *cachedEnum;
+
+    Local_0060c180(const char *, const char *,
+                   unsigned long, unsigned long, unsigned long, unsigned long,
+                   unsigned long);
+    virtual ~Local_0060c180();
+};
+
+Local_0060c180::Local_0060c180(const char *name, const char *category,
+                               unsigned long a, unsigned long b,
+                               unsigned long c, unsigned long d, unsigned long flags)
+    : Local_0060c180Enum(
+          fn_005c0940(),
+          (fn_00557330(
+               reinterpret_cast<void (__cdecl *)()>(0x60b840),
+               reinterpret_cast<void *>(0x97bda8)),
+           fn_0060b7e0()),
+          name, category, flags),
+      accessor(fn_0060aa20(a, b, c, d).release())
+{
+    fn_00557330(
+        reinterpret_cast<void (__cdecl *)()>(0x60b840),
+        reinterpret_cast<void *>(0x97bda8));
+    cachedEnum = fn_0060b7e0();
+}
+
+extern "C" Local_0060c180 *__fastcall fn_0060c180(Local_0060c180 *self, int unusedEdx,
+                                                  const char *name, const char *category,
+                                                  unsigned long a, unsigned long b,
+                                                  unsigned long c, unsigned long d,
+                                                  unsigned long flags)
+{
+    return new (self) Local_0060c180(name, category, a, b, c, d, flags);
+}
+
+inline void *operator new(unsigned int, void *p) { return p; }
+```
+
+============================== 17:39:17 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: structure copied from the server-verified analog; helper names mapped to fn_ addresses.
+#include <new>
+
+extern "C" void __cdecl fn_00557330(void (__cdecl *)(), void *);
+extern "C" void *__cdecl fn_0060b7e0();
+extern "C" void *__cdecl fn_005c0940();
+extern "C" void __cdecl destroyObject(void *);
+
+struct Owner {
+    void *pointer;
+
+    Owner(void *);
+    ~Owner();
+    void *release();
+};
+
+inline Owner::Owner(void *value) : pointer(value)
+{
+}
+
+inline Owner::~Owner()
+{
+    if (pointer)
+        destroyObject(pointer);
+}
+
+inline void *Owner::release()
+{
+    void *result = pointer;
+    pointer = 0;
+    return result;
+}
+
+// INFERRED: getset helper returning an owning accessor
+Owner __cdecl fn_0060aa20(
+    unsigned long, unsigned long, unsigned long, unsigned long);
+
+struct Local_0060c180;
+extern "C" void *__fastcall fn_0056c650(void *self, int unusedEdx, void *, void *,
+                                        const char *, const char *, unsigned long);
+
+struct Local_0060c180Base {
+    virtual ~Local_0060c180Base();
+    unsigned long data[5];
+
+    Local_0060c180Base(void *settings, void *type, const char *name,
+                       const char *category, unsigned long flags)
+    {
+        fn_0056c650(this, 0, settings, type, name, category, flags);
+    }
+};
+
+struct Local_0060c180Enum : Local_0060c180Base {
+    void *enumType;
+
+    Local_0060c180Enum(void *settings, void *type, const char *name,
+                       const char *category, unsigned long flags)
+        : Local_0060c180Base(settings, type, name, category, flags),
+          enumType(type)
+    {
+    }
+    ~Local_0060c180Enum();
+};
+
+struct Local_0060c180 : Local_0060c180Enum {
+    Owner accessor;
+    void *cachedEnum;
+
+    Local_0060c180(const char *, const char *,
+                   unsigned long, unsigned long, unsigned long, unsigned long,
+                   unsigned long);
+    virtual ~Local_0060c180();
+};
+
+Local_0060c180::Local_0060c180(const char *name, const char *category,
+                               unsigned long a, unsigned long b,
+                               unsigned long c, unsigned long d, unsigned long flags)
+    : Local_0060c180Enum(
+          fn_005c0940(),
+          (fn_00557330(
+               reinterpret_cast<void (__cdecl *)()>(0x60b840),
+               reinterpret_cast<void *>(0x97bda8)),
+           fn_0060b7e0()),
+          name, category, flags),
+      accessor(fn_0060aa20(a, b, c, d).release())
+{
+    fn_00557330(
+        reinterpret_cast<void (__cdecl *)()>(0x60b840),
+        reinterpret_cast<void *>(0x97bda8));
+    cachedEnum = fn_0060b7e0();
+}
+
+extern "C" Local_0060c180 *__fastcall fn_0060c180(Local_0060c180 *self, int unusedEdx,
+                                                  const char *name, const char *category,
+                                                  unsigned long a, unsigned long b,
+                                                  unsigned long c, unsigned long d,
+                                                  unsigned long flags)
+{
+    return new (self) Local_0060c180(name, category, a, b, c, d, flags);
+}
+```
+
+============================== 17:39:48 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" char g_0060b840[];   // INFERRED: unnamed global at 0x0060b840 in the original
+extern "C" char g_0097bda8[];   // INFERRED: unnamed global at 0x0097bda8 in the original
+// INFERRED: structure copied from the server-verified analog; helper names mapped to fn_ addresses.
+#include <new>
+
+extern "C" void __cdecl fn_00557330(void (__cdecl *)(), void *);
+extern "C" void *__cdecl fn_0060b7e0();
+extern "C" void *__cdecl fn_005c0940();
+extern "C" void __cdecl destroyObject(void *);
+
+struct Owner {
+    void *pointer;
+
+    Owner(void *);
+    ~Owner();
+    void *release();
+};
+
+inline Owner::Owner(void *value) : pointer(value)
+{
+}
+
+inline Owner::~Owner()
+{
+    if (pointer)
+        destroyObject(pointer);
+}
+
+inline void *Owner::release()
+{
+    void *result = pointer;
+    pointer = 0;
+    return result;
+}
+
+// INFERRED: getset helper returning an owning accessor
+Owner __cdecl fn_0060aa20(
+    unsigned long, unsigned long, unsigned long, unsigned long);
+
+struct Local_0060c180;
+extern "C" void *__fastcall fn_0056c650(void *self, int unusedEdx, void *, void *,
+                                        const char *, const char *, unsigned long);
+
+struct Local_0060c180Base {
+    virtual ~Local_0060c180Base();
+    unsigned long data[5];
+
+    __forceinline Local_0060c180Base(void *settings, void *type, const char *name,
+                       const char *category, unsigned long flags)
+    {
+        fn_0056c650(this, 0, settings, type, name, category, flags);
+    }
+};
+
+struct Local_0060c180Enum : Local_0060c180Base {
+    void *enumType;
+
+    __forceinline Local_0060c180Enum(void *settings, void *type, const char *name,
+                       const char *category, unsigned long flags)
+        : Local_0060c180Base(settings, type, name, category, flags),
+          enumType(type)
+    {
+    }
+    ~Local_0060c180Enum();
+};
+
+struct Local_0060c180 : Local_0060c180Enum {
+    Owner accessor;
+    void *cachedEnum;
+
+    __forceinline Local_0060c180(const char *, const char *,
+                   unsigned long, unsigned long, unsigned long, unsigned long,
+                   unsigned long);
+    virtual ~Local_0060c180();
+};
+
+__forceinline Local_0060c180::Local_0060c180(const char *name, const char *category,
+                               unsigned long a, unsigned long b,
+                               unsigned long c, unsigned long d, unsigned long flags)
+    : Local_0060c180Enum(
+          fn_005c0940(),
+          (fn_00557330(
+               reinterpret_cast<void (__cdecl *)()>(((int)&g_0060b840)),
+               reinterpret_cast<void *>(((int)&g_0097bda8))),
+           fn_0060b7e0()),
+          name, category, flags),
+      accessor(fn_0060aa20(a, b, c, d).release())
+{
+    fn_00557330(
+        reinterpret_cast<void (__cdecl *)()>(((int)&g_0060b840)),
+        reinterpret_cast<void *>(((int)&g_0097bda8)));
+    cachedEnum = fn_0060b7e0();
+}
+
+extern "C" Local_0060c180 *__fastcall fn_0060c180(Local_0060c180 *self, int unusedEdx,
+                                                  const char *name, const char *category,
+                                                  unsigned long a, unsigned long b,
+                                                  unsigned long c, unsigned long d,
+                                                  unsigned long flags)
+{
+    return new (self) Local_0060c180(name, category, a, b, c, d, flags);
+}
+```
+
+============================== 17:47:16 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: layout and statements follow the server-verified analog. The target is unnamed, so it is built as S::S, a codegen analog.
+extern "C" void __cdecl fn_00557330(void (__cdecl *)(), void *);
+extern "C" void *__cdecl fn_0060b7e0();
+extern "C" void *__cdecl fn_005c0940();
+extern "C" void __cdecl fn_006a067a(void *);
+
+struct Owner {
+    void *pointer;
+
+    Owner(void *);
+    ~Owner();
+    void *release();
+};
+
+inline Owner::Owner(void *value) : pointer(value)
+{
+}
+
+inline Owner::~Owner()
+{
+    if (pointer)
+        fn_006a067a(pointer);
+}
+
+inline void *Owner::release()
+{
+    void *result = pointer;
+    pointer = 0;
+    return result;
+}
+
+extern "C" Owner __cdecl fn_0060aa20(
+    unsigned long, unsigned long, unsigned long, unsigned long);
+
+struct Local_0056c650 {
+    virtual ~Local_0056c650();
+    unsigned long data[5];
+
+    Local_0056c650(void *, void *, const char *, const char *, unsigned long);
+};
+
+struct Local_0060c180Base : Local_0056c650 {
+    void *enumType;
+
+    Local_0060c180Base(void *, void *, const char *, const char *, unsigned long);
+    ~Local_0060c180Base();
+};
+
+inline Local_0060c180Base::Local_0060c180Base(
+    void *settings, void *type, const char *name,
+    const char *category, unsigned long flags)
+    : Local_0056c650(settings, type, name, category, flags),
+      enumType(type)
+{
+}
+
+struct Local_0060c180 : Local_0060c180Base {
+    Owner accessor;
+    void *cachedEnum;
+
+    Local_0060c180(const char *, const char *,
+      unsigned long, unsigned long, unsigned long, unsigned long,
+      unsigned long);
+    virtual ~Local_0060c180();
+};
+
+Local_0060c180::Local_0060c180(const char *name, const char *category,
+     unsigned long a, unsigned long b,
+     unsigned long c, unsigned long d, unsigned long flags)
+    : Local_0060c180Base(
+          fn_0060b7e0(),
+          (fn_00557330(
+               reinterpret_cast<void (__cdecl *)()>(0x60b840),
+               reinterpret_cast<void *>(0x97bda8)),
+           fn_005c0940()),
+          name, category, flags),
+      accessor(fn_0060aa20(a, b, c, d).release())
+{
+    fn_00557330(
+        reinterpret_cast<void (__cdecl *)()>(0x60b840),
+        reinterpret_cast<void *>(0x97bda8));
+    cachedEnum = fn_005c0940();
+}
+```
+
+============================== 17:47:46 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" char g_0060b840[];   // INFERRED: unnamed global at 0x0060b840 in the original
+extern "C" char g_0097bda8[];   // INFERRED: unnamed global at 0x0097bda8 in the original
+// INFERRED: layout and statements follow the server-verified analog. The target is unnamed, so it is built as a codegen analog.
+extern "C" void __cdecl fn_00557330(void (__cdecl *)(), void *);
+extern "C" void *__cdecl fn_0060b7e0();
+extern "C" void *__cdecl fn_005c0940();
+extern "C" void __cdecl fn_006a067a(void *);
+
+struct Local_0060c180Owner {
+    void *pointer;
+
+    Local_0060c180Owner(void *);
+    ~Local_0060c180Owner();
+    void *release();
+};
+
+inline Local_0060c180Owner::Local_0060c180Owner(void *value) : pointer(value)
+{
+}
+
+inline Local_0060c180Owner::~Local_0060c180Owner()
+{
+    if (pointer)
+        fn_006a067a(pointer);
+}
+
+inline void *Local_0060c180Owner::release()
+{
+    void *result = pointer;
+    pointer = 0;
+    return result;
+}
+
+extern "C" Local_0060c180Owner __cdecl fn_0060aa20(
+    unsigned long, unsigned long, unsigned long, unsigned long);
+
+struct Local_0056c650 {
+    virtual ~Local_0056c650();
+    unsigned long data[5];
+
+    Local_0056c650(void *, void *, const char *, const char *, unsigned long);
+};
+
+struct Local_0060c180Base : Local_0056c650 {
+    void *enumType;
+
+    __forceinline Local_0060c180Base(void *settings, void *type, const char *name,
+                                     const char *category, unsigned long flags)
+        : Local_0056c650(settings, type, name, category, flags),
+          enumType(type)
+    {
+    }
+    ~Local_0060c180Base();
+};
+
+struct Local_0060c180 : Local_0060c180Base {
+    Local_0060c180Owner accessor;
+    void *cachedEnum;
+
+    Local_0060c180(const char *, const char *,
+      unsigned long, unsigned long, unsigned long, unsigned long,
+      unsigned long);
+    virtual ~Local_0060c180();
+};
+
+Local_0060c180::Local_0060c180(const char *name, const char *category,
+     unsigned long a, unsigned long b,
+     unsigned long c, unsigned long d, unsigned long flags)
+    : Local_0060c180Base(
+          fn_0060b7e0(),
+          (fn_00557330(
+               reinterpret_cast<void (__cdecl *)()>(g_0060b840),
+               reinterpret_cast<void *>(g_0097bda8)),
+           fn_005c0940()),
+          name, category, flags),
+      accessor(fn_0060aa20(a, b, c, d).release())
+{
+    fn_00557330(
+        reinterpret_cast<void (__cdecl *)()>(g_0060b840),
+        reinterpret_cast<void *>(g_0097bda8));
+    cachedEnum = fn_005c0940();
+}
+```
+
+I didn't compile this, so it is unverified.
+
+- **Previous diff:** it compared the 52-byte `Local_0060c180Base` constructor. The compiler had emitted that constructor out of line instead of inlining it into the target.
+- **Inlining fix:** I put the base constructor inline in the class body and marked it `__forceinline`.
+- **Other changes:** I changed `/EHs` to `/EHsc` in the flags line, as required. I also changed the global casts from `&g_...` to the array names, which have the same addresses.
+
+============================== 17:48:00 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: unnamed globals at 0x0060b840 (once-init function) and 0x0097bda8 (once flag).
+// Declared as a function and a long so the original addresses are the real symbol types.
+extern "C" void __cdecl g_0060b840();
+extern "C" long g_0097bda8;
+// INFERRED: layout and statements follow the server-verified analog. The target is unnamed, so it is built as a codegen analog.
+extern "C" void __cdecl fn_00557330(void (__cdecl *)(), long *);
+extern "C" void *__cdecl fn_0060b7e0();
+extern "C" void *__cdecl fn_005c0940();
+extern "C" void __cdecl fn_006a067a(void *);
+
+struct Local_0060c180Owner {
+    void *pointer;
+
+    Local_0060c180Owner(void *);
+    ~Local_0060c180Owner();
+    void *release();
+};
+
+inline Local_0060c180Owner::Local_0060c180Owner(void *value) : pointer(value)
+{
+}
+
+inline Local_0060c180Owner::~Local_0060c180Owner()
+{
+    if (pointer)
+        fn_006a067a(pointer);
+}
+
+inline void *Local_0060c180Owner::release()
+{
+    void *result = pointer;
+    pointer = 0;
+    return result;
+}
+
+extern "C" Local_0060c180Owner __cdecl fn_0060aa20(
+    unsigned long, unsigned long, unsigned long, unsigned long);
+
+struct Local_0056c650 {
+    virtual ~Local_0056c650();
+    unsigned long data[5];
+
+    Local_0056c650(void *, void *, const char *, const char *, unsigned long);
+};
+
+struct Local_0060c180Base : Local_0056c650 {
+    void *enumType;
+
+    __forceinline Local_0060c180Base(void *settings, void *type, const char *name,
+                                     const char *category, unsigned long flags)
+        : Local_0056c650(settings, type, name, category, flags),
+          enumType(type)
+    {
+    }
+    ~Local_0060c180Base();
+};
+
+struct Local_0060c180 : Local_0060c180Base {
+    Local_0060c180Owner accessor;
+    void *cachedEnum;
+
+    Local_0060c180(const char *, const char *,
+      unsigned long, unsigned long, unsigned long, unsigned long,
+      unsigned long);
+    virtual ~Local_0060c180();
+};
+
+Local_0060c180::Local_0060c180(const char *name, const char *category,
+     unsigned long a, unsigned long b,
+     unsigned long c, unsigned long d, unsigned long flags)
+    : Local_0060c180Base(
+          fn_0060b7e0(),
+          (fn_00557330(g_0060b840, &g_0097bda8),
+           fn_005c0940()),
+          name, category, flags),
+      accessor(fn_0060aa20(a, b, c, d).release())
+{
+    fn_00557330(g_0060b840, &g_0097bda8);
+    cachedEnum = fn_005c0940();
+}
+```

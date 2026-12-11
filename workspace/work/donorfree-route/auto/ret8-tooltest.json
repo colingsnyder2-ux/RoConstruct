@@ -1,0 +1,95 @@
+{
+ "orig": {
+  "select-click": "alive, view changed 0.0%",
+  "Drag": "alive, view changed 0.0%",
+  "Resize": "alive, view changed 0.0%",
+  "MoveAxis": "alive, view changed 0.0%",
+  "Rotate": "alive, view changed 0.0%",
+  "Tilt": "alive, view changed 0.0%",
+  "Anchor": "alive, view changed 0.0%",
+  "Lock": "alive, view changed 0.0%",
+  "Glue": "alive, view changed 0.0%",
+  "Weld": "alive, view changed 0.0%",
+  "Hinge": "alive, view changed 0.0%",
+  "Paint": "alive, view changed 0.0%",
+  "MoveUp": "alive, view changed 0.0%",
+  "MoveDown": "alive, view changed 0.0%",
+  "Run": "alive, view changed 0.0%",
+  "Reset": "alive, view changed 0.0%",
+  "_part_before": {
+   "xyz": [
+    "-5.5",
+    "6.4000001",
+    "11.5"
+   ],
+   "size": [
+    [
+     "43",
+     "1.20000005",
+     "35"
+    ]
+   ]
+  },
+  "_part_after": {
+   "xyz": [
+    "-5.5",
+    "6.4000001",
+    "11.5"
+   ],
+   "size": [
+    [
+     "43",
+     "1.20000005",
+     "35"
+    ]
+   ]
+  }
+ },
+ "ours": {
+  "select-click": "alive, view changed 0.0%",
+  "Drag": "alive, view changed 0.0%",
+  "Resize": "alive, view changed 0.0%",
+  "MoveAxis": "alive, view changed 0.0%",
+  "Rotate": "alive, view changed 0.0%",
+  "Tilt": "alive, view changed 0.0%",
+  "Anchor": "alive, view changed 0.0%",
+  "Lock": "alive, view changed 0.0%",
+  "Glue": "alive, view changed 0.0%",
+  "Weld": "alive, view changed 0.0%",
+  "Hinge": "alive, view changed 0.0%",
+  "Paint": "alive, view changed 0.0%",
+  "MoveUp": "alive, view changed 0.0%",
+  "MoveDown": "alive, view changed 0.0%",
+  "Run": "alive, view changed 0.0%",
+  "Reset": "alive, view changed 0.0%",
+  "_part_before": {
+   "xyz": [
+    "-5.5",
+    "6.4000001",
+    "11.5"
+   ],
+   "size": [
+    [
+     "43",
+     "1.20000005",
+     "35"
+    ]
+   ]
+  },
+  "_part_after": {
+   "xyz": [
+    "-5.5",
+    "6.4000001",
+    "11.5"
+   ],
+   "size": [
+    [
+     "43",
+     "1.20000005",
+     "35"
+    ]
+   ]
+  }
+ },
+ "bad": {}
+}

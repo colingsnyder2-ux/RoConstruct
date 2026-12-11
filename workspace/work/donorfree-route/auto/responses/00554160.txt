@@ -1,0 +1,81 @@
+
+============================== 16:46:32 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: minimal local declaration of RBX::Name (no header excerpt was provided).
+namespace RBX {
+    class Name {
+    public:
+        static const Name& declare(const char* text, int sortOrder);
+    };
+}
+
+// INFERRED: the string constant at 0x80b716 is a literal in .rdata; referenced as an extern.
+extern const char g_0080b716[];
+
+// INFERRED: global holding the address of the declared null Name (at 0x9739d0).
+extern const RBX::Name* g_009739d0;
+
+void __cdecl initNullName(void)
+{
+    g_009739d0 = &RBX::Name::declare(g_0080b716, 0);
+}
+```
+============================== 17:46:13 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "util/Name.h"
+
+// INFERRED: global holding the null Name pointer at 0x9739d0
+const RBX::Name* g_009739d0;
+
+// INFERRED: string literal at 0x80b716 is the null name string (likely empty or "NULL")
+void initNullName()
+{
+    g_009739d0 = &RBX::Name::declare((const char*)0x80b716, 0);
+}
+```
+
+============================== 18:09:24 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/Name.h"
+
+// INFERRED: global holding the "null" Name reference, address 0x009739d0
+const RBX::Name* g_009739d0;
+
+void __cdecl initNullName(void)
+{
+    g_009739d0 = &RBX::Name::declare((const char*)0x80b716, 0);
+}
+```
+
+============================== 18:09:35 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/DataModel.h"
+
+// INFERRED: global holding the "null" Name reference, address 0x009739d0
+const RBX::Name* g_009739d0;
+
+void __cdecl initNullName(void)
+{
+    g_009739d0 = &RBX::Name::declare((const char*)0x80b716, 0);
+}
+```
+
+============================== 18:21:31 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: header path for RBX::Name; the global at 0x9739d0 is a pointer to the null Name.
+#include "util/Name.h"
+
+const RBX::Name* g_009739d0;
+
+void initNullName()
+{
+    // INFERRED: string literal at 0x80b716 is the null name text (likely "")
+    g_009739d0 = &RBX::Name::declare((const char*)0x80b716, 0);
+}
+```

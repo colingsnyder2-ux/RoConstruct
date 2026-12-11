@@ -10,7 +10,7 @@
 
 namespace RBX
 {
-	extern char sGlobalSettings[];
+	extern const char sGlobalSettings[]; // INFERRED: exe RTTI $1?sGlobalSettings@2@3QBDB (const char array)
 
 	class GlobalSettings : public DescribedNonCreatable<GlobalSettings, ServiceProvider, sGlobalSettings>
 	{

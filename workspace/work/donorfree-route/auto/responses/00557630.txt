@@ -1,0 +1,48 @@
+
+============================== 22:12:25 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: Virtual method signature and return type are unknown.
+struct Local_00557630 {
+    virtual void slot0();
+    virtual void slot1();
+};
+
+extern "C" void __fastcall fn_00557630(Local_00557630* self, int unusedEdx)
+{
+    self->slot1();
+}
+```
+============================== 22:12:55 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: Virtual method signature and return type are unknown.
+struct Local_00557630;
+typedef void (__fastcall *Local_00557630_Method)(Local_00557630*, int);
+
+struct Local_00557630 {
+    Local_00557630_Method* vtable;
+};
+
+extern "C" void __fastcall fn_00557630(Local_00557630* self, int unusedEdx)
+{
+    self->vtable[1](self, unusedEdx);
+}
+```
+============================== 22:13:27 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: Virtual method signatures and return type are unknown.
+struct Local_00557630 {
+    virtual void first();
+    virtual void second();
+};
+
+extern "C" void __fastcall fn_00557630(Local_00557630* self, int unusedEdx)
+{
+    self->second();
+}
+```

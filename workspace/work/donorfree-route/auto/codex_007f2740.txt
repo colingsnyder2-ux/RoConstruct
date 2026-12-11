@@ -1,0 +1,23 @@
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#pragma optimize("g", off)
+
+#include <new>
+
+// INFERRED: Only the constructor is needed here.
+namespace G3D {
+class VAR {
+public:
+    VAR();
+};
+}
+
+extern "C" G3D::VAR g_00973940;
+extern "C" int __cdecl atexit(void (__cdecl*)());
+
+extern "C" void __cdecl fn_007f2740()
+{
+    new (&g_00973940) G3D::VAR;
+    atexit((void (__cdecl*)())0x7fc690);
+}
+```

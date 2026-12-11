@@ -8,8 +8,8 @@ FirstPersonCommand::FirstPersonCommand(DataModel* model) : Verb(model, "FirstPer
 StatsCommand::StatsCommand(DataModel* model) : Verb(model, "Stats"), dataModel(model) {}
 EngineStatsCommand::EngineStatsCommand(DataModel* model) : Verb(model, "EngineStats"), dataModel(model) {}
 JoinCommand::JoinCommand(DataModel* model) : Verb(model, "JoinCommand"), dataModel(model) {}
-ClearStarterpack::ClearStarterpack(DataModel* model) : Verb(model, "ClearStarterpack"), dataModel(model) {}
-ClearBackpack::ClearBackpack(DataModel* model) : Verb(model, "ClearBackpack"), dataModel(model) {}
+// dedup: RBX::ClearStarterpack::ClearStarterpack defined in client_app_v8datamodel_ClearStarterpack.cpp.obj
+// dedup: RBX::ClearBackpack::ClearBackpack defined in client_app_v8datamodel_ClearBackpack.cpp.obj
 ForceAssertionCommand::ForceAssertionCommand(DataModel* model) : Verb(model, "ForceAssertion") {}
 DeleteBase::DeleteBase(DataModel* model, std::string name, bool reward) : EditSelectionVerb(name, model), rewardHopper(reward) {}
 inline MoveUpSelectionVerb::MoveUpSelectionVerb(DataModel* dm, const std::string& name, float height)

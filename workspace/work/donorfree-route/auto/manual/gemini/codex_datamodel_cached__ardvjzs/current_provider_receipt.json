@@ -1,0 +1,119 @@
+{
+  "checks": [
+    {
+      "addr": "0057ad70",
+      "requested_symbol": "??1DataModel@RBX@@UAE@XZ",
+      "status": "exact",
+      "symbol": "??1DataModel@RBX@@UAE@XZ",
+      "score": 100.0,
+      "legacy_score": 100,
+      "metrics": {
+        "fuzzy_percent": 100.0,
+        "positional_percent": 100.0,
+        "raw_positional_percent": 90.207715,
+        "target_bytes": 674,
+        "candidate_bytes": 674,
+        "length_delta": 0,
+        "compared_unmasked_bytes": 586,
+        "unmasked_differences": 0,
+        "masked_bytes": 88,
+        "mismatch_offsets": [],
+        "mismatch_offsets_truncated": false,
+        "target_relocations": 19,
+        "candidate_relocations": 22,
+        "missing_relocations": [],
+        "extra_relocations": [
+          209,
+          637,
+          652
+        ],
+        "scope": "Fuzzy: aligned bytes after zeroing relocation fields. Positional: same-offset unmasked bytes, including missing tails. Raw: includes unresolved address fields. None proves reference identity."
+      },
+      "target_size": 674,
+      "object_size": 674,
+      "target_sha256": "33198229d785dc1ffde877b58b7764b87d736545e6fce530a139eafde1c46ffd",
+      "first_byte_difference": null,
+      "data_matches": [
+        [
+          8586188,
+          64
+        ],
+        [
+          8586176,
+          8
+        ],
+        [
+          8586168,
+          4
+        ],
+        [
+          8586160,
+          4
+        ],
+        [
+          8586144,
+          12
+        ],
+        [
+          8586128,
+          12
+        ],
+        [
+          8586112,
+          12
+        ],
+        [
+          8586096,
+          12
+        ],
+        [
+          8586080,
+          12
+        ],
+        [
+          8586064,
+          12
+        ],
+        [
+          8586048,
+          12
+        ],
+        [
+          8586032,
+          12
+        ],
+        [
+          8586016,
+          12
+        ],
+        [
+          8586008,
+          4
+        ],
+        [
+          8585996,
+          8
+        ],
+        [
+          8585988,
+          4
+        ],
+        [
+          8585976,
+          8
+        ]
+      ],
+      "data_errors": [],
+      "check_seconds": 0.546
+    }
+  ],
+  "coverage": [],
+  "layouts": [],
+  "receipt": "C:\\Users\\colin\\RoConstruct\\work\\native-client\\prove-out\\prove-DataModelRecovery_00578ef0\\manifest.json",
+  "source": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-classes\\DataModelRecovery_00578ef0.cpp",
+  "source_sha256": "f1bf5375e6e40478d17fb30a0b5d37d73e79de805b1e06efcd19173c61b7acec",
+  "source_matches": true,
+  "object": "C:\\Users\\colin\\RoConstruct\\work\\native-client\\prove-out\\prove-DataModelRecovery_00578ef0\\objects\\0dae1f24d2193b6c\\candidate.obj",
+  "object_sha256": "93a339a4ed8751b4b74d560dbd7e5b5cef61dfd8f0fa67578096b71b2fb7fcb9",
+  "changed_dependencies": []
+}

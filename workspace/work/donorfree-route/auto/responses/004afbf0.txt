@@ -1,0 +1,486 @@
+
+============================== 21:10:36 api:claude-sonnet-5-5
+
+============================== 21:10:36 api:claude-sonnet-5-5
+
+============================== 21:10:36 api:claude-sonnet-5-5
+
+============================== 21:10:37 api:claude-sonnet-5-5
+
+============================== 21:10:37 api:claude-opus-5-5
+
+============================== 21:13:26 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no headers or class excerpt were provided. This is a thunk that
+// does `this -= 16` and jumps to JointsService's vector deleting destructor.
+// C++ cannot express a bare adjustor thunk, so I model JointsService with a
+// secondary polymorphic base at offset 16. That makes the compiler emit the
+// `adjustor{16}' vector deleting destructor thunk itself.
+// The base layouts and names are guesses.
+
+namespace RBX {
+
+struct JointsPrimaryBase {
+    virtual ~JointsPrimaryBase();
+    int pad[3]; // INFERRED: primary base occupies 16 bytes (vfptr + 12)
+};
+
+struct JointsSecondaryBase {
+    virtual ~JointsSecondaryBase();
+};
+
+class JointsService : public JointsPrimaryBase, public JointsSecondaryBase {
+public:
+    JointsService();
+    virtual ~JointsService();
+    int data;
+};
+
+JointsService::JointsService() : data(0) {}
+
+JointsService::~JointsService() {}
+
+} // namespace RBX
+```
+============================== 21:13:41 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no headers or class excerpt were provided. This is a thunk that
+// does `this -= 16` and jumps to JointsService's vector deleting destructor.
+// C++ cannot express a bare adjustor thunk, so I model JointsService with a
+// secondary polymorphic base at offset 16. That makes the compiler emit the
+// `adjustor{16}' vector deleting destructor thunk itself.
+// The base layouts and names are guesses.
+
+namespace RBX {
+
+struct JointsPrimaryBase {
+    virtual ~JointsPrimaryBase();
+    int pad[3]; // INFERRED: primary base occupies 16 bytes (vfptr + 12)
+};
+
+struct JointsSecondaryBase {
+    virtual ~JointsSecondaryBase();
+};
+
+class JointsService : public JointsPrimaryBase, public JointsSecondaryBase {
+public:
+    JointsService();
+    virtual ~JointsService();
+    int data;
+};
+
+JointsService::JointsService() : data(0) {}
+
+JointsService::~JointsService() {}
+
+} // namespace RBX
+```
+============================== 21:13:59 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no headers or class excerpt were provided. The target is a bare
+// `this -= 16; jmp JointsService::vector deleting destructor` adjustor thunk.
+// C++ cannot express that thunk directly, so JointsService is modeled with a
+// secondary polymorphic base at offset 16. The compiler then emits the
+// `adjustor{16}' vector deleting destructor thunk itself.
+// The base layouts and names are guesses.
+
+namespace RBX {
+
+struct JointsPrimaryBase {
+    virtual ~JointsPrimaryBase() {}
+    int pad[3]; // INFERRED: primary base occupies 16 bytes (vfptr + 12)
+};
+
+struct JointsSecondaryBase {
+    virtual ~JointsSecondaryBase() {}
+};
+
+class JointsService : public JointsPrimaryBase, public JointsSecondaryBase {
+public:
+    JointsService();
+    virtual ~JointsService();
+    int data;
+};
+
+JointsService::JointsService() : data(0) {}
+
+JointsService::~JointsService() {}
+
+} // namespace RBX
+```
+============================== 21:14:12 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no headers or class excerpt were provided. The target is a bare
+// `this -= 16; jmp JointsService::vector deleting destructor` adjustor thunk.
+// C++ cannot express that thunk directly, so JointsService is modeled with a
+// secondary polymorphic base at offset 16. The compiler then emits the
+// `adjustor{16}' vector deleting destructor thunk itself.
+// The base layouts and names are guesses.
+
+namespace RBX {
+
+struct JointsPrimaryBase {
+    virtual ~JointsPrimaryBase() {}
+    int pad[3]; // INFERRED: primary base occupies 16 bytes (vfptr + 12)
+};
+
+struct JointsSecondaryBase {
+    virtual ~JointsSecondaryBase() {}
+};
+
+class JointsService : public JointsPrimaryBase, public JointsSecondaryBase {
+public:
+    JointsService();
+    virtual ~JointsService();
+    int data;
+};
+
+JointsService::JointsService() : data(0) {}
+
+JointsService::~JointsService() {}
+
+} // namespace RBX
+```
+============================== 21:14:23 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no headers or class excerpt were provided. The target is a bare
+// `this -= 16; jmp JointsService::vector deleting destructor` adjustor thunk.
+// C++ cannot express that thunk directly. Instead, JointsService is modeled with
+// a secondary polymorphic base at offset 16, so the compiler emits the
+// `adjustor{16}' vector deleting destructor thunk on its own.
+// The base layouts and names are guesses.
+
+namespace RBX {
+
+struct JointsPrimaryBase {
+    virtual ~JointsPrimaryBase() {}
+    int pad[3]; // INFERRED: primary base occupies 16 bytes (vfptr + 12)
+};
+
+struct JointsSecondaryBase {
+    virtual ~JointsSecondaryBase() {}
+};
+
+class JointsService : public JointsPrimaryBase, public JointsSecondaryBase {
+public:
+    JointsService();
+    virtual ~JointsService();
+    int data;
+};
+
+JointsService::JointsService() : data(0) {}
+
+JointsService::~JointsService() {}
+
+} // namespace RBX
+```
+============================== 21:47:26 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header for RBX::JointsService is available, so the adjustor thunk
+// is written as a plain function. It subtracts 16 from `this` and tail-calls the real
+// vector deleting destructor at 0x004afc50.
+// INFERRED: the callee is unnamed in the disassembly, so it uses the fn_<addr> convention.
+extern "C" void* __fastcall fn_004afc50(void* self, int unusedEdx, unsigned int flags);
+
+// INFERRED: name follows the fn_<addr> convention because the class-member form can't be defined without headers.
+extern "C" void* __fastcall fn_004afbf0(char* self, int unusedEdx, unsigned int flags)
+{
+    return fn_004afc50(self - 0x10, unusedEdx, flags);
+}
+```
+============================== 21:47:42 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no header for RBX::JointsService exists. The target is the compiler-generated
+// adjustor{16} thunk for the vector deleting destructor (sub ecx,16 ; jmp primary dtor).
+// To make the compiler emit that thunk, JointsService is modelled with a primary base
+// (vptr + 12 bytes, size 16) and a second polymorphic base placed at offset 16.
+// INFERRED: the real class hierarchy is unknown; only the 16-byte offset is taken from the thunk.
+
+namespace RBX {
+
+struct JointsServicePrimaryBase {
+    virtual ~JointsServicePrimaryBase() {}
+    int pad[3]; // INFERRED: fills the first 16 bytes
+};
+
+struct JointsServiceSecondaryBase {
+    virtual ~JointsServiceSecondaryBase() {}
+};
+
+class JointsService : public JointsServicePrimaryBase, public JointsServiceSecondaryBase {
+public:
+    JointsService();
+    virtual ~JointsService();
+};
+
+// Defining the constructor and destructor forces the vtable, and with it the
+// adjustor thunk for the secondary base, to be emitted.
+JointsService::JointsService() {}
+JointsService::~JointsService() {}
+
+} // namespace RBX
+```
+============================== 21:48:00 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no header for RBX::JointsService exists. The target is the compiler-generated
+// adjustor{16} thunk for the vector deleting destructor (sub ecx,16 ; jmp primary deleting dtor).
+// To make the compiler emit that thunk, JointsService is modelled with a primary base
+// (vptr + 12 bytes, size 16) and a second polymorphic base placed at offset 16.
+// INFERRED: the real class hierarchy is unknown; only the 16-byte offset is taken from the thunk.
+
+namespace RBX {
+
+struct JointsServicePrimaryBase {
+    virtual ~JointsServicePrimaryBase();
+    int pad[3]; // INFERRED: fills the first 16 bytes
+};
+
+struct JointsServiceSecondaryBase {
+    virtual ~JointsServiceSecondaryBase();
+};
+
+class JointsService : public JointsServicePrimaryBase, public JointsServiceSecondaryBase {
+public:
+    JointsService();
+    // INFERRED: destructor is defined elsewhere; only the vtable (with its adjustor thunk)
+    // is emitted from this translation unit.
+    virtual ~JointsService();
+};
+
+// Defining only the constructor forces the vtable, and with it the adjustor
+// thunk for the secondary base, to be emitted. The destructors stay external,
+// so no extra function bodies are produced here.
+JointsService::JointsService() {}
+
+} // namespace RBX
+```
+============================== 21:48:20 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no header for RBX::JointsService exists. The target is the compiler-generated
+// adjustor{16} thunk for the vector deleting destructor (sub ecx,16 ; jmp primary deleting dtor).
+// INFERRED: the real class hierarchy is unknown; only the 16-byte offset of the second
+// polymorphic base is taken from the thunk.
+
+namespace RBX {
+
+struct JointsServicePrimaryBase {
+    virtual ~JointsServicePrimaryBase() {}
+    int pad[3]; // INFERRED: fills the first 16 bytes (vptr + 12 bytes)
+};
+
+struct JointsServiceSecondaryBase {
+    virtual ~JointsServiceSecondaryBase() {}
+};
+
+class JointsService : public JointsServicePrimaryBase, public JointsServiceSecondaryBase {
+public:
+    JointsService();
+    virtual ~JointsService() {}
+};
+
+// Defining the constructor forces emission of the vtable, and with it the
+// `vector deleting destructor'`adjustor{16}' thunk for the secondary base.
+JointsService::JointsService() {}
+
+} // namespace RBX
+```
+============================== 21:48:37 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no header for RBX::JointsService exists. The target is the compiler-generated
+// adjustor{16} thunk for the vector deleting destructor (sub ecx,16 ; jmp primary deleting dtor).
+// INFERRED: the real class hierarchy is unknown; only the 16-byte offset of the second
+// polymorphic base is taken from the thunk.
+
+namespace RBX {
+
+struct JointsServicePrimaryBase {
+    virtual ~JointsServicePrimaryBase();
+    int pad[3]; // INFERRED: fills the first 16 bytes (vptr + 12 bytes)
+};
+
+struct JointsServiceSecondaryBase {
+    virtual ~JointsServiceSecondaryBase();
+};
+
+class JointsService : public JointsServicePrimaryBase, public JointsServiceSecondaryBase {
+public:
+    JointsService();
+    virtual ~JointsService();
+};
+
+// Defining these out of line forces emission of the vtable, and with it the
+// `vector deleting destructor'`adjustor{16}' thunk for the secondary base.
+JointsService::JointsService() {}
+JointsService::~JointsService() {}
+
+} // namespace RBX
+```
+============================== 21:48:52 api:claude-opus-5-5
+The previous diff already reports the 8-byte thunk as identical once relocations are masked, so this draft makes only a minor change. The 0.0% score is therefore probably about how the `jmp` target symbol resolves, not the instructions themselves.
+
+- **The thunk:** It is compiler-generated. The original subtracts 16 from `ecx` (`sub ecx,0x10`) and jumps to the class's vector deleting destructor at 0x4afc50. Any class whose second polymorphic base sits at offset 16 produces it.
+- **What changed:** The destructor is now declared in the class and defined out of line. The intent is for the `jmp` to target the class's own deleting destructor rather than an inline-expanded copy.
+- **Unverified:** I have not checked that this fixes the score.
+- **Base classes:** These are placeholders, because no header for `RBX::JointsService` was available. Only the 16-byte offset is taken from the thunk.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no header for RBX::JointsService exists. The target is the compiler-generated
+// adjustor{16} thunk for the vector deleting destructor (sub ecx,16 ; jmp primary deleting dtor).
+// INFERRED: the real class hierarchy is unknown; only the 16-byte offset of the second
+// polymorphic base is taken from the thunk.
+
+namespace RBX {
+
+struct JointsServicePrimaryBase {
+    virtual ~JointsServicePrimaryBase() {}
+    int pad[3]; // INFERRED: fills the first 16 bytes (vptr + 12 bytes)
+};
+
+struct JointsServiceSecondaryBase {
+    virtual ~JointsServiceSecondaryBase() {}
+};
+
+class JointsService : public JointsServicePrimaryBase, public JointsServiceSecondaryBase {
+public:
+    JointsService();
+    virtual ~JointsService();
+};
+
+// Defining the constructor forces emission of the vtable, and with it the
+// `vector deleting destructor'`adjustor{16}' thunk for the secondary base.
+JointsService::JointsService() {}
+
+JointsService::~JointsService() {}
+
+} // namespace RBX
+```
+============================== 17:21:19 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. The target is the compiler-generated
+// adjustor thunk (this -= 16; jmp JointsService::`vector deleting destructor')
+// for the secondary-base vtable slot of JointsService. JointsService is modelled
+// locally as a class with a 16-byte primary base and a second polymorphic base
+// placed at offset 16.
+
+namespace RBX {
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+struct JointsPrimaryBase {
+    virtual ~JointsPrimaryBase() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct JointsSecondaryBase {
+    virtual ~JointsSecondaryBase() {}
+};
+
+class JointsService : public JointsPrimaryBase, public JointsSecondaryBase {
+public:
+    JointsService();
+    virtual ~JointsService();
+private:
+    int data;
+};
+
+JointsService::JointsService()
+    : data(0)
+{
+}
+
+JointsService::~JointsService()
+{
+}
+
+} // namespace RBX
+```
+
+============================== 17:21:28 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/JointsService.h"
+
+// INFERRED: the target is the compiler-generated adjustor{16} thunk for the
+// vector deleting destructor (this -= 16; jmp primary). Defining the real
+// destructor makes the compiler emit it. I could not see the header, so this
+// assumes ~JointsService is declared there and not yet defined.
+namespace RBX {
+
+JointsService::~JointsService()
+{
+}
+
+} // namespace RBX
+```
+
+============================== 17:21:46 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: JointsService.h does not declare ~JointsService (C2600), so the
+// destructor cannot be defined against the real header. The target is the
+// compiler-generated adjustor{16} thunk (this -= 16; jmp primary vector
+// deleting dtor). It is modelled locally as a class with a 16-byte primary
+// base and a second polymorphic base at offset 16, as in the byte-exact twin.
+
+namespace RBX {
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+struct JointsPrimaryBase_004afbf0 {
+    virtual ~JointsPrimaryBase_004afbf0() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct JointsSecondaryBase_004afbf0 {
+    virtual ~JointsSecondaryBase_004afbf0() {}
+};
+
+class JointsService : public JointsPrimaryBase_004afbf0, public JointsSecondaryBase_004afbf0 {
+public:
+    JointsService();
+    virtual ~JointsService();
+private:
+    int data;
+};
+
+JointsService::JointsService()
+    : data(0)
+{
+}
+
+JointsService::~JointsService()
+{
+}
+
+} // namespace RBX
+```
+
+I didn't compile this. It follows the byte-exact twin 00455f30 and defines a local `JointsService`. I couldn't read `JointsService.h`, because the search tool was denied.
+
+If the real header is later checked and the class exists there, this local class could conflict with it at link time. The fix would be to declare `~JointsService` in the header and include it.

@@ -1,0 +1,96 @@
+
+============================== 16:53:50 api:claude-sonnet-5-5
+This is the compiler-generated atexit destructor for the static `Sky::prop_SkyRt`. The disassembly does two things:
+
+- It loads a pointer from `0x9746f8`, which is a member inside the object, and calls `operator delete` on it if it is non-null. That member is most likely a `std::string` buffer pointer or a similar owned allocation.
+- It then writes `0x80b730` to `0x9746e0`, which is the object's base address. That value is a vtable pointer, so the destructor resets the vptr to the base-class vtable.
+
+The offset between the two addresses is `0x18`. The `BoundProp` object therefore has a vptr at +0 and a pointer-like member at +0x18, which I guess is a `std::string` internal buffer.
+
+I cannot reproduce the real class layout, because no headers were given. Instead I model the object as a minimal struct with a vptr, filler up to +0x18, and the owned pointer. The `0x9746e0` address is defined as an extern global named `g_009746e0`. The vptr store is written as an assignment of a constant pointer to the first field.
+
+`operator delete` is called implicitly via `delete`, which on `void*` compiles to a call to `??3@YAXPAX@Z`.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: minimal layout; real BoundProp<TextureId,1> comes from Reflection headers.
+struct FakeVtbl;
+struct BoundPropLayout {
+    const void* vptr;
+    int pad[5];
+    void* owned; // at +0x18
+};
+
+extern "C" BoundPropLayout g_009746e0;
+extern "C" const void* const g_0080b730;
+
+extern "C" void __cdecl fn_007fcd10(void)
+{
+    // INFERRED: destructor frees owned buffer, then resets vptr to base vtable
+    void* p = g_009746e0.owned;
+    if (p)
+        operator delete(p);
+    g_009746e0.vptr = g_0080b730;
+}
+```
+============================== 16:56:39 api:claude-sonnet-5-5
+This is the compiler-generated dynamic atexit destructor for the static `Sky::prop_SkyRt`. The disassembly does two things:
+
+1. It loads a pointer from 0x9746f8, and if it is non-null calls `operator delete` on it (`??3@YAXPAX@Z`). That is a member of the `BoundProp` object, probably a `std::string` heap buffer or a similar owned pointer.
+2. It stores 0x80b730 into 0x9746e0, which is the object's vtable pointer. This is the base-class destructor resetting the vtable.
+
+The static is at 0x9746e0, so the member at 0x9746f8 is at offset 0x18. I cannot reproduce the real `BoundProp` destructor chain without the class headers, which weren't provided. Instead I declare file-local extern globals for the two addresses and write the same operations directly. These names and types are guesses.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the exact BoundProp layout is unavailable; model the two touched words as globals.
+extern "C" {
+    extern void* g_009746f8;
+    extern void* g_009746e0;
+}
+
+extern void* const g_vtable_0080b730;
+
+void __cdecl dynamic_atexit_destructor_prop_SkyRt(void)
+{
+    if (g_009746f8)
+        operator delete(g_009746f8);
+    g_009746e0 = (void*)&g_vtable_0080b730;
+}
+```
+============================== 16:56:51 api:claude-sonnet-5-5
+The target is the compiler-generated atexit destructor for the static `Sky::prop_SkyRt`, so it has to be defined under its mangled name. The earlier draft used a plain function name, which is likely why nothing matched.
+
+The disassembly shows two steps: delete a pointer member at 0x9746f8, then store the vtable address 0x80b730 into the object's first word at 0x9746e0. That means the object starts at 0x9746e0 and the pointer sits 0x18 bytes in. The pointer is probably a `std::string` heap buffer or a `shared_ptr`-like member inside a base class. I could not confirm that without the class headers.
+
+I model this with a file-local struct that has the right offsets. A `BoundProp` destructor would normally be a real member, but the compiler's own atexit stub is just `__cdecl` code, so I define the stub directly under its mangled name with `extern "C"` and `__declspec(naked)`-free C++.
+
+To get the exact symbol, `extern "C"` cannot carry a C++ mangled name. Instead I use `#pragma comment(linker, "/alternatename:...")` to alias a plain function to the mangled symbol. That alias pragma is a linker directive, not inline asm or a byte blob, so it fits the rules. The delete is `operator delete`, which is `??3@YAXPAX@Z`. The vtable store is a constant, so I assign it through an integer cast. This was not compiled or diffed.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: layout of BoundProp modeled as a file-local struct; object at 0x9746e0,
+// pointer member at +0x18 (0x9746f8), vtable pointer at +0.
+struct FakeBoundProp {
+    const void* vtable;
+    char pad[0x14];
+    void* ptr;
+};
+
+extern FakeBoundProp prop_SkyRt_obj;
+extern const char g_vtable_0080b730[];
+
+extern "C" void fn_007fcd10(void);
+
+#pragma comment(linker, "/alternatename:fn_007fcd10=??__F?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A@@YAXXZ")
+
+extern "C" void fn_007fcd10(void)
+{
+    if (prop_SkyRt_obj.ptr)
+        operator delete(prop_SkyRt_obj.ptr);
+    prop_SkyRt_obj.vtable = g_vtable_0080b730;
+}
+```

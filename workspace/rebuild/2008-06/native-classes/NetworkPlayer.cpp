@@ -2,7 +2,7 @@
 // Verified by tests/record_native_network_player.py. Network/Players.h and v8datamodel/ModelInstance.h
 // do not compile against the 2008 const-char-array DescribedCreatable; the recorder supplies
 // declaration-only stand-ins (tests/NativeNetworkPlayerPlayers.h, tests/NativeTeamPendingModel.h).
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}-parent
 // /fp:fast: doPeriodicIdleCheck 00494650 stores the double idle time straight to the float argument (fld 004946ba /
 // fstp dword [esp] 004946c2), without the /fp:precise rounding spill of the explicit float conversion.
 #include "Network/Player.h"
@@ -83,7 +83,7 @@ Reflection::BoundProp<G3D::Vector2int16, 1> Player::prop_ClientSimulateLow("Clie
 Reflection::BoundProp<G3D::Vector2int16, 1> Player::prop_ClientSimulateHigh("ClientSimulateHigh", "DPHYS", &Player::clientSimulateHigh, Reflection::PropertyDescriptor::STREAMING); // 0096fcf0
 static Reflection::PropDescriptor<Player, BrickColor> prop_teamColor("TeamColor", "Team", &Player::getTeamColor, &Player::setTeamColor, Reflection::PropertyDescriptor::STANDARD); // 0096fd68
 static Reflection::PropDescriptor<Player, bool> prop_neutral("Neutral", "Team", &Player::getNeutral, &Player::setNeutral, Reflection::PropertyDescriptor::STANDARD); // 0096fec8
-static Reflection::SignalDesc<Player, void(std::string, boost::shared_ptr<Instance>)> event_Chatted("Chatted", "message", "recipient"); // 0096fca0
+Reflection::SignalDesc<Player, void(std::string, boost::shared_ptr<Instance>)> Player::event_Chatted("Chatted", "message", "recipient"); // 0096fca0 (class static: Players::addChatMessage 0049d630 fires it)
 static Reflection::SignalDesc<Player, void(float)> event_Idled("Idled", "time"); // 0096fc50
 
 namespace RBX
@@ -271,10 +271,25 @@ namespace RBX
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class RBX::Reflection::SignalDescImpl<2,void __cdecl(std::basic_string<char,std::char_traits<char>,std::allocator<char> >,boost::shared_ptr<RBX::Instance>)>;
 template class RBX::Reflection::TSignalDesc<void __cdecl(std::basic_string<char,std::char_traits<char>,std::allocator<char> >,boost::shared_ptr<RBX::Instance>)>;
-template class RBX::Reflection::TypedPropertyDescriptor<RBX::ModelInstance *>;
+// 12-07: no `template class TypedPropertyDescriptor<ModelInstance*>`: the original has only its GetSet RTTI (009350d0), no vtable or members.
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterAdded> *> >;
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterRemoving> *> >;
 
 // Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
 template void RBX::Name::callDoDeclare<RBX::Network::sPlayer>();
 
+
+// 004917f0 (registry placeholder func_004917f0): Reflection::Value::get<boost::shared_ptr<DescribedBase> >() const, the
+// only caller RefPropertyDescriptor::setVariant 005da5b0 (OgreAuto_RBX_Reflection_RefPropertyDescriptor.cpp): typeid
+// 00937010 compare, any_cast 00491690, else convert 0056f3b0 on a copy. reflection/type.h declares get<T> only; same
+// template body as Inferred_0056f0b0.cpp / SoundValueGet.cpp / AppUnit57C_2008ModelInstance.cpp.
+namespace RBX { namespace Reflection {
+template<class T> T Value::get() const
+{
+	if (isType<T>())
+		return boost::any_cast<const T&>(value);
+	Value copy(*this);
+	return copy.convert<T>();
+}
+template boost::shared_ptr<DescribedBase> Value::get<boost::shared_ptr<DescribedBase> >() const;
+} }

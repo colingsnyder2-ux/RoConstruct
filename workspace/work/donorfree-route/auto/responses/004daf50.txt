@@ -1,0 +1,291 @@
+
+============================== 17:21:59 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: layout from byte-exact analog; all names file-local, real symbols supplied via extern "C" fn_ names.
+struct Local_004daf50_Mutex {
+    unsigned char data[12];
+    // ?lock@GuidRegistryMutex@RBX@@QAEXXZ
+    void lock();
+    // ?unlock@GuidRegistryMutex@RBX@@QAEXXZ
+    void unlock();
+};
+
+struct Local_004daf50_Node {
+    Local_004daf50_Node* left;
+    Local_004daf50_Node* parent;
+    Local_004daf50_Node* right;
+};
+
+struct Local_004daf50_TreeA {
+    unsigned char data[24];
+    Local_004daf50_Node* head;
+    unsigned int size;
+    void erase(Local_004daf50_Node*);
+};
+
+struct Local_004daf50_TreeB {
+    unsigned char data[24];
+    Local_004daf50_Node* head;
+    unsigned int size;
+    void erase(Local_004daf50_Node*);
+};
+
+struct Local_004daf50_State {
+    unsigned int unknown;
+    unsigned int count;
+    void* buffer;
+    unsigned int capacity;
+    Local_004daf50_Mutex mutex;
+    Local_004daf50_TreeA first;
+    Local_004daf50_TreeB second;
+    void reset();
+};
+
+struct Local_004daf50_Lock {
+    Local_004daf50_Mutex* mutex;
+    bool acquired;
+    Local_004daf50_Lock(Local_004daf50_Mutex* p) : mutex(p) {
+        mutex->lock();
+        acquired = true;
+    }
+    ~Local_004daf50_Lock() {
+        if (acquired)
+            mutex->unlock();
+    }
+};
+
+extern Local_004daf50_State* g_00972724;
+extern unsigned int g_0097273c;
+extern "C" void __cdecl fn_004d9750();
+extern "C" void __cdecl fn_00557330(void (__cdecl*)(), unsigned int*);
+extern "C" void* __cdecl fn_00508580(unsigned int, unsigned int);
+extern "C" void* __cdecl fn_00508a30(void*, int, unsigned int);
+
+extern "C" int __fastcall fn_004d8dc0(void* self, int unusedEdx);
+extern "C" void __fastcall fn_004d83e0(void* self, int unusedEdx, Local_004daf50_Node* n);
+extern "C" void __fastcall fn_004d8470(void* self, int unusedEdx, Local_004daf50_Node* n);
+extern "C" void __fastcall fn_00563090(void* self, int unusedEdx);
+extern "C" void __fastcall fn_005630e0(void* self, int unusedEdx);
+
+extern "C" void __cdecl fn_004daf50() {
+    fn_00557330(fn_004d9750, &g_0097273c);
+    Local_004daf50_State* s = g_00972724;
+    Local_004daf50_Lock lock(&s->mutex);
+
+    fn_004d8dc0(s, 0);
+    s->capacity = 20;
+    s->count = 0;
+    s->buffer = fn_00508580(80, 16);
+    fn_00508a30(s->buffer, 0, s->capacity * 4);
+
+    Local_004daf50_TreeA* a = &s->first;
+    fn_004d83e0(a, 0, a->head->parent);
+    a->head->parent = a->head;
+    a->size = 0;
+    a->head->left = a->head;
+    a->head->right = a->head;
+
+    Local_004daf50_TreeB* b = &s->second;
+    fn_004d8470(b, 0, b->head->parent);
+    b->head->parent = b->head;
+    b->size = 0;
+    b->head->left = b->head;
+    b->head->right = b->head;
+}
+```
+
+============================== 17:22:21 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: layout from byte-exact analog; all names file-local, real symbols supplied via extern "C" fn_ names.
+struct Local_004daf50_Mutex {
+    unsigned char data[12];
+    // ?lock@GuidRegistryMutex@RBX@@QAEXXZ
+    void lock();
+    // ?unlock@GuidRegistryMutex@RBX@@QAEXXZ
+    void unlock();
+};
+
+struct Local_004daf50_Node {
+    Local_004daf50_Node* left;
+    Local_004daf50_Node* parent;
+    Local_004daf50_Node* right;
+};
+
+struct Local_004daf50_TreeA {
+    unsigned char data[24];
+    Local_004daf50_Node* head;
+    unsigned int size;
+    void erase(Local_004daf50_Node*);
+};
+
+struct Local_004daf50_TreeB {
+    unsigned char data[24];
+    Local_004daf50_Node* head;
+    unsigned int size;
+    void erase(Local_004daf50_Node*);
+};
+
+struct Local_004daf50_State {
+    unsigned int unknown;
+    unsigned int count;
+    void* buffer;
+    unsigned int capacity;
+    Local_004daf50_Mutex mutex;
+    Local_004daf50_TreeA first;
+    Local_004daf50_TreeB second;
+    void reset();
+};
+
+struct Local_004daf50_Lock {
+    Local_004daf50_Mutex* mutex;
+    bool acquired;
+    Local_004daf50_Lock(Local_004daf50_Mutex* p);
+    ~Local_004daf50_Lock();
+};
+
+inline Local_004daf50_Lock::Local_004daf50_Lock(Local_004daf50_Mutex* p) : mutex(p) {
+    mutex->lock();
+    acquired = true;
+}
+
+inline Local_004daf50_Lock::~Local_004daf50_Lock() {
+    if (acquired)
+        mutex->unlock();
+}
+
+extern Local_004daf50_State* g_00972724;
+extern unsigned int g_0097273c;
+extern "C" void __cdecl fn_004d9750();
+extern "C" void __cdecl fn_00557330(void (__cdecl*)(), unsigned int*);
+extern "C" void* __cdecl fn_00508580(unsigned int, unsigned int);
+extern "C" void* __cdecl fn_00508a30(void*, int, unsigned int);
+
+extern "C" int __fastcall fn_004d8dc0(void* self, int unusedEdx);
+extern "C" void __fastcall fn_004d83e0(void* self, int unusedEdx, Local_004daf50_Node* n);
+extern "C" void __fastcall fn_004d8470(void* self, int unusedEdx, Local_004daf50_Node* n);
+
+extern "C" void __cdecl fn_004daf50() {
+    fn_00557330(fn_004d9750, &g_0097273c);
+    Local_004daf50_State* s = g_00972724;
+    Local_004daf50_Lock lock(&s->mutex);
+
+    fn_004d8dc0(s, 0);
+    s->capacity = 20;
+    s->count = 0;
+    s->buffer = fn_00508580(80, 16);
+    fn_00508a30(s->buffer, 0, s->capacity * 4);
+
+    Local_004daf50_TreeA* a = &s->first;
+    fn_004d83e0(a, 0, a->head->parent);
+    a->head->parent = a->head;
+    a->size = 0;
+    a->head->left = a->head;
+    a->head->right = a->head;
+
+    Local_004daf50_TreeB* b = &s->second;
+    fn_004d8470(b, 0, b->head->parent);
+    b->head->parent = b->head;
+    b->size = 0;
+    b->head->left = b->head;
+    b->head->right = b->head;
+}
+```
+
+============================== 17:22:43 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: layout from byte-exact analog; all names file-local, real symbols supplied via extern "C" fn_ names.
+struct Local_004daf50_Mutex {
+    unsigned char data[12];
+    // ?lock@GuidRegistryMutex@RBX@@QAEXXZ
+    void lock();
+    // ?unlock@GuidRegistryMutex@RBX@@QAEXXZ
+    void unlock();
+};
+
+struct Local_004daf50_Node {
+    Local_004daf50_Node* left;
+    Local_004daf50_Node* parent;
+    Local_004daf50_Node* right;
+};
+
+struct Local_004daf50_TreeA {
+    unsigned char data[24];
+    Local_004daf50_Node* head;
+    unsigned int size;
+    void erase(Local_004daf50_Node*);
+};
+
+struct Local_004daf50_TreeB {
+    unsigned char data[24];
+    Local_004daf50_Node* head;
+    unsigned int size;
+    void erase(Local_004daf50_Node*);
+};
+
+struct Local_004daf50_State {
+    unsigned int unknown;
+    unsigned int count;
+    void* buffer;
+    unsigned int capacity;
+    Local_004daf50_Mutex mutex;
+    Local_004daf50_TreeA first;
+    Local_004daf50_TreeB second;
+    void reset();
+};
+
+struct Local_004daf50_Lock {
+    Local_004daf50_Mutex* mutex;
+    bool acquired;
+    __forceinline Local_004daf50_Lock(Local_004daf50_Mutex* p) : mutex(p) {
+        mutex->lock();
+        acquired = true;
+    }
+    __forceinline ~Local_004daf50_Lock() {
+        if (acquired)
+            mutex->unlock();
+    }
+};
+
+extern Local_004daf50_State* g_00972724;
+extern unsigned int g_0097273c;
+extern "C" void __cdecl fn_004d9750();
+extern "C" void __cdecl fn_00557330(void (__cdecl*)(), unsigned int*);
+extern "C" void* __cdecl fn_00508580(unsigned int, unsigned int);
+extern "C" void* __cdecl fn_00508a30(void*, int, unsigned int);
+
+extern "C" int __fastcall fn_004d8dc0(void* self, int unusedEdx);
+extern "C" void __fastcall fn_004d83e0(void* self, int unusedEdx, Local_004daf50_Node* n);
+extern "C" void __fastcall fn_004d8470(void* self, int unusedEdx, Local_004daf50_Node* n);
+
+extern "C" void __cdecl fn_004daf50() {
+    fn_00557330(fn_004d9750, &g_0097273c);
+    Local_004daf50_State* s = g_00972724;
+    Local_004daf50_Lock lock(&s->mutex);
+
+    fn_004d8dc0(s, 0);
+    s->capacity = 20;
+    s->count = 0;
+    s->buffer = fn_00508580(80, 16);
+    fn_00508a30(s->buffer, 0, s->capacity * 4);
+
+    Local_004daf50_TreeA* a = &s->first;
+    fn_004d83e0(a, 0, a->head->parent);
+    a->head->parent = a->head;
+    a->size = 0;
+    a->head->left = a->head;
+    a->head->right = a->head;
+
+    Local_004daf50_TreeB* b = &s->second;
+    fn_004d8470(b, 0, b->head->parent);
+    b->head->parent = b->head;
+    b->size = 0;
+    b->head->left = b->head;
+    b->head->right = b->head;
+}
+```

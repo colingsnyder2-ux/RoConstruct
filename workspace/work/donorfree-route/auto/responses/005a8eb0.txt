@@ -1,0 +1,547 @@
+
+============================== 21:11:03 api:claude-sonnet-5-5
+
+============================== 21:11:03 api:claude-sonnet-5-5
+
+============================== 21:11:03 api:claude-sonnet-5-5
+
+============================== 21:11:03 api:claude-sonnet-5-5
+
+============================== 21:11:03 api:claude-opus-5-5
+
+============================== 21:19:59 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: The target is a compiler-generated adjustor thunk (sub ecx,0x14; jmp the
+// real vector deleting destructor). No headers were available, so I model the class
+// layout that makes MSVC emit it: the destructor is virtual and protected, and it is
+// reached through a secondary base located at offset 20.
+
+namespace RBX {
+
+extern char* sScriptContext;
+char* sScriptContext = 0;
+
+// INFERRED: primary base occupying 20 bytes (vptr + 16 bytes of data)
+struct InstanceBase1 {
+    int pad[4];
+    virtual ~InstanceBase1() {}
+};
+
+// INFERRED: secondary base whose virtual destructor is called through offset 20
+struct InstanceBase2 {
+    virtual ~InstanceBase2() {}
+};
+
+class Instance : public InstanceBase1, public InstanceBase2 {
+public:
+    virtual ~Instance() {}
+};
+
+class ScriptContext;
+
+template<class T, class Base, char*& Name>
+class FactoryProduct : public Base {
+protected:
+    virtual ~FactoryProduct() {}
+};
+
+// Explicit instantiation emits the vtable, the vector deleting destructor, and the
+// adjustor{20} thunk.
+template class FactoryProduct<ScriptContext, Instance, sScriptContext>;
+
+} // namespace RBX
+```
+============================== 21:20:37 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: The target is a compiler-generated adjustor thunk (sub ecx,0x14; jmp the
+// real vector deleting destructor). No headers were available, so I model the class
+// layout that makes MSVC emit it: the destructor is virtual and protected, and it is
+// reached through a secondary base located at offset 20.
+
+namespace RBX {
+
+extern char* sScriptContext;
+char* sScriptContext = 0;
+
+// INFERRED: primary base occupying 20 bytes (vptr + 16 bytes of data)
+struct InstanceBase1 {
+    int pad[4];
+    InstanceBase1() {}
+    virtual ~InstanceBase1() {}
+};
+
+// INFERRED: secondary base whose virtual destructor is called through offset 20
+struct InstanceBase2 {
+    InstanceBase2() {}
+    virtual ~InstanceBase2() {}
+};
+
+class Instance : public InstanceBase1, public InstanceBase2 {
+public:
+    Instance() {}
+    virtual ~Instance() {}
+};
+
+class ScriptContext;
+
+template<class T, class Base, char*& Name>
+class FactoryProduct : public Base {
+public:
+    // INFERRED: an explicit constructor forces the vtable (and with it the
+    // vector deleting destructor and its adjustor{20} thunk) to be emitted.
+    FactoryProduct() {}
+protected:
+    virtual ~FactoryProduct() {}
+};
+
+// Explicit instantiation emits the constructor, the vtable, the vector deleting
+// destructor, and the adjustor{20} thunk.
+template class FactoryProduct<ScriptContext, Instance, sScriptContext>;
+
+} // namespace RBX
+```
+============================== 21:21:19 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: The target is a compiler-generated adjustor thunk (sub ecx,0x14; jmp the
+// real vector deleting destructor). It cannot be written directly in C++, so I model
+// the class layout that makes MSVC emit it: a protected virtual destructor in
+// FactoryProduct that overrides a virtual destructor of a secondary base at offset 20.
+// No headers were available, so the layout is a guess and I have not checked the
+// emitted bytes against the original.
+
+namespace RBX {
+
+extern char* sScriptContext;
+char* sScriptContext = 0;
+
+// INFERRED: primary base occupying 20 bytes (vptr + 16 bytes of data)
+struct InstanceBase1 {
+    int pad[4];
+    InstanceBase1() {}
+    virtual ~InstanceBase1() {}
+};
+
+// INFERRED: secondary base, placed at offset 20, whose virtual destructor
+// is reached through the adjustor thunk
+struct InstanceBase2 {
+    InstanceBase2() {}
+    virtual ~InstanceBase2() {}
+};
+
+class Instance : public InstanceBase1, public InstanceBase2 {
+public:
+    Instance() {}
+    virtual ~Instance() {}
+};
+
+class ScriptContext;
+
+template<class T, class Base, char*& Name>
+class FactoryProduct : public Base {
+public:
+    // INFERRED: an explicit constructor forces the vtable (and with it the
+    // vector deleting destructor and its adjustor{20} thunk) to be emitted.
+    FactoryProduct() {}
+protected:
+    virtual ~FactoryProduct() {}
+};
+
+// Explicit instantiation emits the constructor, the vtable, the vector deleting
+// destructor, and the adjustor{20} thunk.
+template class FactoryProduct<ScriptContext, Instance, sScriptContext>;
+
+} // namespace RBX
+```
+============================== 21:21:52 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: The target is a compiler-generated adjustor thunk (sub ecx,0x14; jmp the
+// real vector deleting destructor). It cannot be written directly in C++, so the
+// class layout below is modelled to make MSVC emit it: FactoryProduct's protected
+// virtual destructor overrides the virtual destructor of a secondary base at offset 20.
+// No headers were available, so the layout is a guess and the emitted bytes were not
+// checked against the original.
+
+namespace RBX {
+
+extern char* sScriptContext;
+char* sScriptContext = 0;
+
+// INFERRED: primary base occupying 20 bytes (vptr + 16 bytes of data)
+class InstanceBase1 {
+public:
+    int pad[4];
+    InstanceBase1() {}
+    virtual ~InstanceBase1() {}
+};
+
+// INFERRED: secondary base placed at offset 20, whose virtual destructor
+// is reached through the adjustor thunk
+class InstanceBase2 {
+public:
+    InstanceBase2() {}
+    virtual ~InstanceBase2() {}
+};
+
+class Instance : public InstanceBase1, public InstanceBase2 {
+public:
+    Instance() {}
+    virtual ~Instance() {}
+};
+
+class ScriptContext;
+
+template<class T, class Base, char*& Name>
+class FactoryProduct : public Base {
+public:
+    // INFERRED: an explicit constructor forces the vtable (and with it the
+    // vector deleting destructor and its adjustor{20} thunk) to be emitted.
+    FactoryProduct() {}
+protected:
+    virtual ~FactoryProduct() {}
+};
+
+// Explicit instantiation emits the constructor, the vtable, the vector deleting
+// destructor, and the adjustor{20} thunk.
+template class FactoryProduct<ScriptContext, Instance, sScriptContext>;
+
+} // namespace RBX
+```
+============================== 21:22:18 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: The target is a compiler-generated adjustor thunk: it subtracts 20 from
+// `this` and jumps to the real vector deleting destructor at 0x5a8e50. C++ cannot
+// define a thunk directly, so this file models a class layout that makes MSVC emit it.
+// The layout needs a protected virtual destructor in FactoryProduct that overrides
+// the virtual destructor of a secondary base placed at offset 20.
+// No headers were available, so the layout below is a guess.
+
+namespace RBX {
+
+extern char* sScriptContext;
+char* sScriptContext = 0;
+
+// INFERRED: primary base occupying 20 bytes (vptr + 16 bytes of data)
+struct InstanceBase1 {
+    int pad[4];
+    InstanceBase1() {}
+    virtual ~InstanceBase1() {}
+};
+
+// INFERRED: secondary base at offset 20, whose virtual destructor
+// is reached through the adjustor thunk
+struct InstanceBase2 {
+    int pad2;
+    InstanceBase2() {}
+    virtual ~InstanceBase2() {}
+};
+
+class Instance : public InstanceBase1, public InstanceBase2 {
+public:
+    Instance() {}
+    virtual ~Instance() {}
+};
+
+class ScriptContext;
+
+// INFERRED: the mangled name encodes the non-type argument as the address of the
+// char* variable sScriptContext ($1?sScriptContext@...), so a pointer parameter is used.
+template<class T, class Base, char** Name>
+class FactoryProduct : public Base {
+public:
+    // INFERRED: an explicit constructor forces the vtable to be emitted, and with it
+    // the vector deleting destructor and its adjustor{20} thunk.
+    FactoryProduct() {}
+protected:
+    virtual ~FactoryProduct() {}
+};
+
+// The explicit instantiation emits the constructor, the vtable, the vector
+// deleting destructor and the adjustor{20} thunk.
+template class FactoryProduct<ScriptContext, Instance, &sScriptContext>;
+
+} // namespace RBX
+```
+============================== 17:50:33 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class header was available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// `FactoryProduct<ScriptContext,Instance,&sScriptContext>::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to the class's own vector deleting destructor.
+
+// INFERRED: primary base is 20 bytes (vfptr + 16 bytes), no virtual destructor.
+class Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: secondary base at offset 20 owns the virtual destructor.
+class Base1 {
+public:
+    virtual ~Base1() {}
+    int x;
+};
+
+class Instance : public Base0, public Base1 {
+public:
+    Instance() : y(0) {}
+    virtual ~Instance() {}
+    int y;
+};
+
+class ScriptContext;
+
+char* sScriptContext;
+
+template<class T, class Base, char** Name>
+class FactoryProduct : public Base {
+public:
+    FactoryProduct() {}
+protected:
+    virtual ~FactoryProduct() {}
+};
+
+// Explicit instantiation emits the vftables and the adjustor{20} thunk.
+template class FactoryProduct<ScriptContext, Instance, &sScriptContext>;
+
+}
+```
+
+============================== 17:50:45 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "creatable-n-params/util/Object.h"
+#include "instance-ancestor-inline/v8tree/Instance.h"
+
+namespace RBX {
+
+// INFERRED: ScriptContext's full header was not available, so it is only forward-declared.
+class ScriptContext;
+
+// The mangled name ?sScriptContext@2@3PADA is a char* in namespace RBX.
+extern char* sScriptContext;
+
+// The target is the compiler-generated thunk
+// FactoryProduct<ScriptContext,Instance,&sScriptContext>::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to the class's own vector deleting destructor.
+// An explicit instantiation of the real template makes the compiler emit it.
+template class FactoryProduct<ScriptContext, Instance, &sScriptContext>;
+
+}
+```
+
+============================== 17:51:01 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8tree/Instance.h"
+// INFERRED: header path for ScriptContext; the full type is needed to instantiate the template.
+#include "v8datamodel/ScriptContext.h"
+
+namespace RBX {
+
+// The target is the compiler-generated thunk
+// FactoryProduct<ScriptContext,Instance,&sScriptContext>::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to the class's own vector deleting destructor.
+// An explicit instantiation of the real template makes the compiler emit it.
+template class FactoryProduct<ScriptContext, Instance, &sScriptContext>;
+
+}
+```
+
+============================== 18:13:03 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class headers were available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// `FactoryProduct<...>::`vector deleting destructor'`adjustor{20}'.
+// It is emitted because a secondary base with a virtual destructor sits at
+// offset 20. The thunk does `sub ecx,14h` and then jumps to the vector
+// deleting destructor of FactoryProduct.
+
+class ScriptContext;
+
+// INFERRED: the primary base is 20 bytes (vfptr + 16 bytes), with no virtual destructor.
+class Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: the secondary base at offset 20 owns the virtual destructor.
+class Base1 {
+public:
+    virtual ~Base1() {}
+    int x;
+};
+
+class Instance : public Base0, public Base1 {
+public:
+    Instance();
+    virtual ~Instance();
+    int y;
+};
+
+Instance::Instance() : y(0) {}
+Instance::~Instance() {}
+
+char* sScriptContext = 0;
+
+// INFERRED: FactoryProduct derives from its Base and has a protected virtual destructor.
+template<class T, class B, char** N>
+class FactoryProduct : public B {
+protected:
+    FactoryProduct();
+    virtual ~FactoryProduct();
+};
+
+template<class T, class B, char** N>
+FactoryProduct<T, B, N>::FactoryProduct() {}
+
+template<class T, class B, char** N>
+FactoryProduct<T, B, N>::~FactoryProduct() {}
+
+// Explicit instantiation emits the vftables and the adjustor{20} vector deleting destructor thunk.
+template class FactoryProduct<ScriptContext, Instance, &sScriptContext>;
+
+}
+```
+
+============================== 18:13:14 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "creatable-n-params/util/Object.h"
+#include "instance-ancestor-inline/v8tree/Instance.h"
+#include "script/ScriptContext.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated adjustor{20} thunk
+// (sub ecx,14h; jmp to the vector deleting destructor). An explicit
+// instantiation of the real FactoryProduct emits it, using the real
+// headers for FactoryProduct, Instance and ScriptContext.
+template class FactoryProduct<ScriptContext, Instance, &sScriptContext>;
+
+}
+```
+
+============================== 18:13:25 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "script/ScriptContext.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated adjustor{20} thunk
+// (sub ecx,14h; jmp to the vector deleting destructor). An explicit
+// instantiation of the real FactoryProduct emits it. Only ScriptContext.h
+// is included, since it pulls in Object.h and Instance.h itself. Including
+// Object.h a second time under another path caused the redefinition errors.
+template class FactoryProduct<ScriptContext, Instance, &sScriptContext>;
+
+}
+```
+
+============================== 18:25:03 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class header was available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// FactoryProduct<...>::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to FactoryProduct's own vector deleting destructor.
+
+class Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+class Base1 {
+public:
+    virtual ~Base1() {}
+    int x;
+};
+
+class Instance : public Base0, public Base1 {
+public:
+    Instance();
+    virtual ~Instance();
+    int y;
+};
+
+Instance::Instance() : y(0) {}
+Instance::~Instance() {}
+
+class ScriptContext;
+
+extern char* sScriptContext;
+char* sScriptContext = 0;
+
+// INFERRED: the factory product derives from its base and overrides the
+// virtual destructor that lives in the secondary base at offset 20.
+template<class T, class B, char** Name>
+class FactoryProduct : public B {
+protected:
+    virtual ~FactoryProduct() {}
+};
+
+template class FactoryProduct<ScriptContext, Instance, &sScriptContext>;
+
+}
+```
+
+============================== 18:25:16 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "creatable-n-params/util/Object.h"
+#include "instance-ancestor-inline/v8tree/Instance.h"
+#include "v8datamodel/ScriptContext.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// FactoryProduct<ScriptContext,Instance,&sScriptContext>::`vector deleting destructor'`adjustor{20}'
+// (sub ecx,14h; jmp to the real vector deleting destructor).
+// Explicitly instantiating the real template from the headers makes the compiler emit it.
+template class FactoryProduct<ScriptContext, Instance, &sScriptContext>;
+
+}
+```
+
+============================== 18:25:29 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/ScriptContext.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// FactoryProduct<ScriptContext,Instance,&sScriptContext>::`vector deleting destructor'`adjustor{20}'
+// (sub ecx,14h; jmp to the real vector deleting destructor).
+// Explicitly instantiating the real template from the headers makes the compiler emit it.
+// The earlier duplicate-definition errors came from including util/Object.h through two different
+// paths, so only ScriptContext.h is included here and it pulls in the rest.
+template class FactoryProduct<ScriptContext, Instance, &sScriptContext>;
+
+}
+```

@@ -1,0 +1,791 @@
+{
+  "candidate": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxQTSweepVT.exe",
+  "gdi32_imports": [
+    {
+      "name": "BitBlt",
+      "iat": 11154324,
+      "name_rva": 7331576,
+      "hint_name_table_rva": 7337718,
+      "code_refs": 30,
+      "sample_sites": [
+        "005ddc69",
+        "005ddd8e",
+        "006bd703",
+        "006cff1d",
+        "006cffb5"
+      ]
+    },
+    {
+      "name": "ChoosePixelFormat",
+      "iat": 11154328,
+      "name_rva": 7331586,
+      "hint_name_table_rva": 7337728,
+      "code_refs": 2,
+      "sample_sites": [
+        "006287b2",
+        "00628ef0"
+      ]
+    },
+    {
+      "name": "CombineRgn",
+      "iat": 11154332,
+      "name_rva": 7331606,
+      "hint_name_table_rva": 7337748,
+      "code_refs": 9,
+      "sample_sites": [
+        "005df1e9",
+        "006bdc1b",
+        "006f9d46",
+        "006fa346",
+        "006fa540"
+      ]
+    },
+    {
+      "name": "CreateBitmap",
+      "iat": 11154336,
+      "name_rva": 7331620,
+      "hint_name_table_rva": 7337762,
+      "code_refs": 7,
+      "sample_sites": [
+        "00627f99",
+        "006bb155",
+        "00716a3f",
+        "00719f58",
+        "00719fe5"
+      ]
+    },
+    {
+      "name": "CreateCompatibleBitmap",
+      "iat": 11154340,
+      "name_rva": 7331636,
+      "hint_name_table_rva": 7337778,
+      "code_refs": 14,
+      "sample_sites": [
+        "005ddc22",
+        "006c7f65",
+        "006d06a2",
+        "006d0c67",
+        "006fb027"
+      ]
+    },
+    {
+      "name": "CreateCompatibleDC",
+      "iat": 11154344,
+      "name_rva": 7331662,
+      "hint_name_table_rva": 7337804,
+      "code_refs": 33,
+      "sample_sites": [
+        "005ddbfc",
+        "005ddd44",
+        "006bb00c",
+        "006bb022",
+        "006cfec9"
+      ]
+    },
+    {
+      "name": "CreateDIBSection",
+      "iat": 11154348,
+      "name_rva": 7331684,
+      "hint_name_table_rva": 7337826,
+      "code_refs": 12,
+      "sample_sites": [
+        "0043c8c8",
+        "006bd11c",
+        "00711f86",
+        "00713122",
+        "007139ec"
+      ]
+    },
+    {
+      "name": "CreateEllipticRgn",
+      "iat": 11154352,
+      "name_rva": 7331704,
+      "hint_name_table_rva": 7337846,
+      "code_refs": 0,
+      "sample_sites": []
+    },
+    {
+      "name": "CreateFontA",
+      "iat": 11154356,
+      "name_rva": 7331724,
+      "hint_name_table_rva": 7337866,
+      "code_refs": 2,
+      "sample_sites": [
+        "0062d2d9",
+        "006e3101"
+      ]
+    },
+    {
+      "name": "CreateFontIndirectA",
+      "iat": 11154360,
+      "name_rva": 7331738,
+      "hint_name_table_rva": 7337880,
+      "code_refs": 24,
+      "sample_sites": [
+        "006c8528",
+        "006fe067",
+        "006fe082",
+        "00706c16",
+        "00706c84"
+      ]
+    },
+    {
+      "name": "CreateHatchBrush",
+      "iat": 11154364,
+      "name_rva": 7331760,
+      "hint_name_table_rva": 7337902,
+      "code_refs": 0,
+      "sample_sites": []
+    },
+    {
+      "name": "CreatePalette",
+      "iat": 11154368,
+      "name_rva": 7331780,
+      "hint_name_table_rva": 7337922,
+      "code_refs": 0,
+      "sample_sites": []
+    },
+    {
+      "name": "CreatePatternBrush",
+      "iat": 11154372,
+      "name_rva": 7331796,
+      "hint_name_table_rva": 7337938,
+      "code_refs": 3,
+      "sample_sites": [
+        "006bb17f",
+        "006ee2af",
+        "0074c42a"
+      ]
+    },
+    {
+      "name": "CreatePen",
+      "iat": 11154376,
+      "name_rva": 7331818,
+      "hint_name_table_rva": 7337960,
+      "code_refs": 0,
+      "sample_sites": []
+    },
+    {
+      "name": "CreatePolygonRgn",
+      "iat": 11154380,
+      "name_rva": 7331830,
+      "hint_name_table_rva": 7337972,
+      "code_refs": 4,
+      "sample_sites": [
+        "005df14c",
+        "005df1b3",
+        "007463d2",
+        "0077b9b0"
+      ]
+    },
+    {
+      "name": "CreateRectRgn",
+      "iat": 11154384,
+      "name_rva": 7331850,
+      "hint_name_table_rva": 7337992,
+      "code_refs": 9,
+      "sample_sites": [
+        "005df1cb",
+        "006b8224",
+        "006fa324",
+        "006fa3c8",
+        "006faa13"
+      ]
+    },
+    {
+      "name": "CreateRectRgnIndirect",
+      "iat": 11154388,
+      "name_rva": 7331866,
+      "hint_name_table_rva": 7338008,
+      "code_refs": 13,
+      "sample_sites": [
+        "006bdbe5",
+        "006d06e1",
+        "006d0cc6",
+        "006e5383",
+        "0074177c"
+      ]
+    },
+    {
+      "name": "CreateSolidBrush",
+      "iat": 11154392,
+      "name_rva": 7331890,
+      "hint_name_table_rva": 7338032,
+      "code_refs": 3,
+      "sample_sites": [
+        "00414328",
+        "00738448",
+        "00738605"
+      ]
+    },
+    {
+      "name": "DPtoLP",
+      "iat": 11154396,
+      "name_rva": 7331910,
+      "hint_name_table_rva": 7338052,
+      "code_refs": 1,
+      "sample_sites": [
+        "00757a8c"
+      ]
+    },
+    {
+      "name": "DeleteDC",
+      "iat": 11154400,
+      "name_rva": 7331920,
+      "hint_name_table_rva": 7338062,
+      "code_refs": 2,
+      "sample_sites": [
+        "0071719c",
+        "00719025"
+      ]
+    },
+    {
+      "name": "DeleteObject",
+      "iat": 11154404,
+      "name_rva": 7331932,
+      "hint_name_table_rva": 7338074,
+      "code_refs": 37,
+      "sample_sites": [
+        "006bd2cd",
+        "006bdc22",
+        "006beafe",
+        "006cffcc",
+        "006d0256"
+      ]
+    },
+    {
+      "name": "DescribePixelFormat",
+      "iat": 11154408,
+      "name_rva": 7331948,
+      "hint_name_table_rva": 7338090,
+      "code_refs": 1,
+      "sample_sites": [
+        "00628679"
+      ]
+    },
+    {
+      "name": "Ellipse",
+      "iat": 11154412,
+      "name_rva": 7331970,
+      "hint_name_table_rva": 7338112,
+      "code_refs": 2,
+      "sample_sites": [
+        "00713007",
+        "0071497e"
+      ]
+    },
+    {
+      "name": "EnumFontFamiliesA",
+      "iat": 11154416,
+      "name_rva": 7331980,
+      "hint_name_table_rva": 7338122,
+      "code_refs": 2,
+      "sample_sites": [
+        "006dd3b2",
+        "006dd43b"
+      ]
+    },
+    {
+      "name": "EnumFontFamiliesExA",
+      "iat": 11154420,
+      "name_rva": 7332000,
+      "hint_name_table_rva": 7338142,
+      "code_refs": 1,
+      "sample_sites": [
+        "006dd426"
+      ]
+    },
+    {
+      "name": "Escape",
+      "iat": 11154424,
+      "name_rva": 7332022,
+      "hint_name_table_rva": 7338164,
+      "code_refs": 1,
+      "sample_sites": [
+        "005dbd98"
+      ]
+    },
+    {
+      "name": "ExtCreateRegion",
+      "iat": 11154428,
+      "name_rva": 7332032,
+      "hint_name_table_rva": 7338174,
+      "code_refs": 1,
+      "sample_sites": [
+        "00768bf2"
+      ]
+    },
+    {
+      "name": "ExtFloodFill",
+      "iat": 11154432,
+      "name_rva": 7332050,
+      "hint_name_table_rva": 7338192,
+      "code_refs": 1,
+      "sample_sites": [
+        "00714fb6"
+      ]
+    },
+    {
+      "name": "ExtTextOutA",
+      "iat": 11154436,
+      "name_rva": 7332066,
+      "hint_name_table_rva": 7338208,
+      "code_refs": 3,
+      "sample_sites": [
+        "00454ada",
+        "00455d76",
+        "007167d7"
+      ]
+    },
+    {
+      "name": "GetBitmapBits",
+      "iat": 11154440,
+      "name_rva": 7332080,
+      "hint_name_table_rva": 7338222,
+      "code_refs": 1,
+      "sample_sites": [
+        "0078444c"
+      ]
+    },
+    {
+      "name": "GetBitmapDimensionEx",
+      "iat": 11154444,
+      "name_rva": 7332096,
+      "hint_name_table_rva": 7338238,
+      "code_refs": 1,
+      "sample_sites": [
+        "006c854b"
+      ]
+    },
+    {
+      "name": "GetBkColor",
+      "iat": 11154448,
+      "name_rva": 7332120,
+      "hint_name_table_rva": 7338262,
+      "code_refs": 2,
+      "sample_sites": [
+        "0074cd35",
+        "0074cf66"
+      ]
+    },
+    {
+      "name": "GetBoundsRect",
+      "iat": 11154452,
+      "name_rva": 7332134,
+      "hint_name_table_rva": 7338276,
+      "code_refs": 1,
+      "sample_sites": [
+        "007493c9"
+      ]
+    },
+    {
+      "name": "GetCurrentObject",
+      "iat": 11154456,
+      "name_rva": 7332150,
+      "hint_name_table_rva": 7338292,
+      "code_refs": 1,
+      "sample_sites": [
+        "00727dc7"
+      ]
+    },
+    {
+      "name": "GetDIBits",
+      "iat": 11154460,
+      "name_rva": 7332170,
+      "hint_name_table_rva": 7338312,
+      "code_refs": 4,
+      "sample_sites": [
+        "00717ced",
+        "007182e4",
+        "007186e2",
+        "0071874c"
+      ]
+    },
+    {
+      "name": "GetDeviceCaps",
+      "iat": 11154464,
+      "name_rva": 7332182,
+      "hint_name_table_rva": 7338324,
+      "code_refs": 11,
+      "sample_sites": [
+        "004548e4",
+        "004548f4",
+        "0045582f",
+        "006dd39b",
+        "006ef775"
+      ]
+    },
+    {
+      "name": "GetMapMode",
+      "iat": 11154468,
+      "name_rva": 7332198,
+      "hint_name_table_rva": 7338340,
+      "code_refs": 0,
+      "sample_sites": []
+    },
+    {
+      "name": "GetObjectA",
+      "iat": 11154472,
+      "name_rva": 7332212,
+      "hint_name_table_rva": 7338354,
+      "code_refs": 21,
+      "sample_sites": [
+        "0043236b",
+        "0043c732",
+        "006d0b27",
+        "006e7ce3",
+        "00716d04"
+      ]
+    },
+    {
+      "name": "GetPaletteEntries",
+      "iat": 11154476,
+      "name_rva": 7332226,
+      "hint_name_table_rva": 7338368,
+      "code_refs": 1,
+      "sample_sites": [
+        "007ef71c"
+      ]
+    },
+    {
+      "name": "GetPixel",
+      "iat": 11154480,
+      "name_rva": 7332246,
+      "hint_name_table_rva": 7338388,
+      "code_refs": 14,
+      "sample_sites": [
+        "006bd8ec",
+        "006bd936",
+        "006bd996",
+        "006bd9fa",
+        "006bda5e"
+      ]
+    },
+    {
+      "name": "GetRgnBox",
+      "iat": 11154484,
+      "name_rva": 7332258,
+      "hint_name_table_rva": 7338400,
+      "code_refs": 1,
+      "sample_sites": [
+        "0077b9d8"
+      ]
+    },
+    {
+      "name": "GetStockObject",
+      "iat": 11154488,
+      "name_rva": 7332270,
+      "hint_name_table_rva": 7338412,
+      "code_refs": 2,
+      "sample_sites": [
+        "00628d66",
+        "007297e7"
+      ]
+    },
+    {
+      "name": "GetTextAlign",
+      "iat": 11154492,
+      "name_rva": 7332288,
+      "hint_name_table_rva": 7338430,
+      "code_refs": 0,
+      "sample_sites": []
+    },
+    {
+      "name": "GetTextColor",
+      "iat": 11154496,
+      "name_rva": 7332304,
+      "hint_name_table_rva": 7338446,
+      "code_refs": 6,
+      "sample_sites": [
+        "006ef9d6",
+        "00727db7",
+        "00727f2e",
+        "00728019",
+        "0072a8c7"
+      ]
+    },
+    {
+      "name": "GetTextExtentPoint32A",
+      "iat": 11154500,
+      "name_rva": 7332320,
+      "hint_name_table_rva": 7338462,
+      "code_refs": 55,
+      "sample_sites": [
+        "00454a6d",
+        "00455d0d",
+        "005de415",
+        "006aaac6",
+        "006b8571"
+      ]
+    },
+    {
+      "name": "GetTextMetricsA",
+      "iat": 11154504,
+      "name_rva": 7332344,
+      "hint_name_table_rva": 7338486,
+      "code_refs": 2,
+      "sample_sites": [
+        "0074f7b2",
+        "0076ed50"
+      ]
+    },
+    {
+      "name": "GetViewportOrgEx",
+      "iat": 11154508,
+      "name_rva": 7332362,
+      "hint_name_table_rva": 7338504,
+      "code_refs": 1,
+      "sample_sites": [
+        "006e5343"
+      ]
+    },
+    {
+      "name": "GetWindowOrgEx",
+      "iat": 11154512,
+      "name_rva": 7332382,
+      "hint_name_table_rva": 7338524,
+      "code_refs": 1,
+      "sample_sites": [
+        "007791eb"
+      ]
+    },
+    {
+      "name": "PatBlt",
+      "iat": 11154516,
+      "name_rva": 7332400,
+      "hint_name_table_rva": 7338542,
+      "code_refs": 8,
+      "sample_sites": [
+        "006bb05d",
+        "006bb1ee",
+        "006cbfec",
+        "006ee325",
+        "006fc254"
+      ]
+    },
+    {
+      "name": "Polygon",
+      "iat": 11154520,
+      "name_rva": 7332410,
+      "hint_name_table_rva": 7338552,
+      "code_refs": 5,
+      "sample_sites": [
+        "00708675",
+        "0072750c",
+        "007519fe",
+        "007706fa",
+        "007755c1"
+      ]
+    },
+    {
+      "name": "Polyline",
+      "iat": 11154524,
+      "name_rva": 7332420,
+      "hint_name_table_rva": 7338562,
+      "code_refs": 0,
+      "sample_sites": []
+    },
+    {
+      "name": "PtInRegion",
+      "iat": 11154528,
+      "name_rva": 7332432,
+      "hint_name_table_rva": 7338574,
+      "code_refs": 1,
+      "sample_sites": [
+        "006cc68b"
+      ]
+    },
+    {
+      "name": "PtVisible",
+      "iat": 11154532,
+      "name_rva": 7332446,
+      "hint_name_table_rva": 7338588,
+      "code_refs": 1,
+      "sample_sites": [
+        "005dbcde"
+      ]
+    },
+    {
+      "name": "RealizePalette",
+      "iat": 11154536,
+      "name_rva": 7332458,
+      "hint_name_table_rva": 7338600,
+      "code_refs": 1,
+      "sample_sites": [
+        "007ef8cd"
+      ]
+    },
+    {
+      "name": "Rectangle",
+      "iat": 11154540,
+      "name_rva": 7332476,
+      "hint_name_table_rva": 7338618,
+      "code_refs": 6,
+      "sample_sites": [
+        "0073e367",
+        "0073e432",
+        "007518e5",
+        "00751a1a",
+        "0077071b"
+      ]
+    },
+    {
+      "name": "RoundRect",
+      "iat": 11154544,
+      "name_rva": 7332488,
+      "hint_name_table_rva": 7338630,
+      "code_refs": 1,
+      "sample_sites": [
+        "0077f9d6"
+      ]
+    },
+    {
+      "name": "SelectObject",
+      "iat": 11154548,
+      "name_rva": 7332500,
+      "hint_name_table_rva": 7338642,
+      "code_refs": 37,
+      "sample_sites": [
+        "006bd1af",
+        "006bd2c3",
+        "006bea98",
+        "006cff89",
+        "006cffc5"
+      ]
+    },
+    {
+      "name": "SetBkColor",
+      "iat": 11154552,
+      "name_rva": 7332516,
+      "hint_name_table_rva": 7338658,
+      "code_refs": 2,
+      "sample_sites": [
+        "00716a92",
+        "00716bd7"
+      ]
+    },
+    {
+      "name": "SetDIBColorTable",
+      "iat": 11154556,
+      "name_rva": 7332530,
+      "hint_name_table_rva": 7338672,
+      "code_refs": 0,
+      "sample_sites": []
+    },
+    {
+      "name": "SetDeviceGammaRamp",
+      "iat": 11154560,
+      "name_rva": 7332550,
+      "hint_name_table_rva": 7338692,
+      "code_refs": 1,
+      "sample_sites": [
+        "00461ee7"
+      ]
+    },
+    {
+      "name": "SetPixel",
+      "iat": 11154564,
+      "name_rva": 7332572,
+      "hint_name_table_rva": 7338714,
+      "code_refs": 58,
+      "sample_sites": [
+        "006bd900",
+        "006bd94a",
+        "006bd9aa",
+        "006bda12",
+        "006bda7a"
+      ]
+    },
+    {
+      "name": "SetPixelFormat",
+      "iat": 11154568,
+      "name_rva": 7332584,
+      "hint_name_table_rva": 7338726,
+      "code_refs": 2,
+      "sample_sites": [
+        "006287d7",
+        "00628efd"
+      ]
+    },
+    {
+      "name": "SetPixelV",
+      "iat": 11154572,
+      "name_rva": 7332602,
+      "hint_name_table_rva": 7338744,
+      "code_refs": 1,
+      "sample_sites": [
+        "0078eee1"
+      ]
+    },
+    {
+      "name": "SetRectRgn",
+      "iat": 11154576,
+      "name_rva": 7332614,
+      "hint_name_table_rva": 7338756,
+      "code_refs": 0,
+      "sample_sites": []
+    },
+    {
+      "name": "SetStretchBltMode",
+      "iat": 11154580,
+      "name_rva": 7332628,
+      "hint_name_table_rva": 7338770,
+      "code_refs": 1,
+      "sample_sites": [
+        "00717096"
+      ]
+    },
+    {
+      "name": "SetTextColor",
+      "iat": 11154584,
+      "name_rva": 7332648,
+      "hint_name_table_rva": 7338790,
+      "code_refs": 5,
+      "sample_sites": [
+        "006e3131",
+        "007169b1",
+        "00716a9e",
+        "00716be3",
+        "00766f27"
+      ]
+    },
+    {
+      "name": "StretchBlt",
+      "iat": 11154588,
+      "name_rva": 7332664,
+      "hint_name_table_rva": 7338806,
+      "code_refs": 10,
+      "sample_sites": [
+        "00716b3e",
+        "00716b6d",
+        "0071ddb9",
+        "0071de60",
+        "0071e03b"
+      ]
+    },
+    {
+      "name": "SwapBuffers",
+      "iat": 11154592,
+      "name_rva": 7332678,
+      "hint_name_table_rva": 7338820,
+      "code_refs": 1,
+      "sample_sites": [
+        "006269b7"
+      ]
+    },
+    {
+      "name": "TextOutA",
+      "iat": 11154596,
+      "name_rva": 7332692,
+      "hint_name_table_rva": 7338834,
+      "code_refs": 2,
+      "sample_sites": [
+        "005dbd08",
+        "006e3182"
+      ]
+    }
+  ],
+  "expected": "gdi32.dll/RectVisible",
+  "candidate_slot": "00aa3198",
+  "candidate_slot_name": "user32.dll/GetMenuItemID"
+}

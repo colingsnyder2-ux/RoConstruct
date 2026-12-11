@@ -1,0 +1,161 @@
+
+============================== 21:10:44 api:claude-sonnet-5-5
+
+============================== 21:10:44 api:claude-sonnet-5-5
+
+============================== 21:10:44 api:claude-sonnet-5-5
+
+============================== 21:10:44 api:claude-sonnet-5-5
+
+============================== 21:10:44 api:claude-opus-5-5
+
+============================== 21:14:42 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: all callees are declared as C-linkage __fastcall externs (this in ecx, dummy edx),
+// with the stack arguments after the dummy int.
+struct RunServiceObj;
+
+extern "C" void __fastcall fn_005559a0(RunServiceObj* self, int unusedEdx);
+extern "C" void __fastcall fn_00554960(void* self, int unusedEdx, float time, float step);
+extern "C" char* __fastcall fn_0056b620(void* self, int unusedEdx, const void* source);
+extern "C" void __fastcall fn_004937f0(void* self, int unusedEdx, const float* arg, float value);
+
+extern "C" void __fastcall fn_00557150(RunServiceObj* self, int unusedEdx, float step)
+{
+    fn_005559a0(self, 0);
+    char* base = reinterpret_cast<char*>(self);
+    double t = *reinterpret_cast<double*>(base + 0x1b8);
+    fn_00554960(base + 0x130, 0, (float)t, step);
+    char* r = fn_0056b620(reinterpret_cast<void*>(0x973b40), 0, base + 0x14);
+    if (r)
+        fn_004937f0(r + 0x10, 0, &step, step);
+}
+```
+============================== 21:14:52 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: all callees are declared as C-linkage __fastcall externs (this in ecx, dummy edx),
+// with the stack arguments after the dummy int.
+struct RunServiceObj;
+
+extern "C" void __fastcall fn_005559a0(RunServiceObj* self, int unusedEdx);
+extern "C" void __fastcall fn_00554960(void* self, int unusedEdx, float time, float step);
+extern "C" char* __fastcall fn_0056b620(void* self, int unusedEdx, const void* source);
+extern "C" void __fastcall fn_004937f0(void* self, int unusedEdx, const float* arg, float value);
+
+// INFERRED: global SignalDescriptor object used as 'this' for findSignalInstance
+extern "C" char g_00973b40[];
+
+extern "C" void __fastcall fn_00557150(RunServiceObj* self, int unusedEdx, float step)
+{
+    fn_005559a0(self, 0);
+    char* base = reinterpret_cast<char*>(self);
+    double t = *reinterpret_cast<double*>(base + 0x1b8);
+    fn_00554960(base + 0x130, 0, (float)t, step);
+    char* r = fn_0056b620(g_00973b40, 0, base + 0x14);
+    if (r)
+        fn_004937f0(r + 0x10, 0, &step, step);
+}
+```
+============================== 21:15:12 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: callees are declared as real __thiscall member functions so the compiler
+// emits plain thiscall sequences (no dummy edx). The member names stand in for the
+// real symbols (drainTasks, Notifier::raise, findSignalInstance, signal1::operator()).
+struct Heartbeat {
+    const float time;
+    const float step;
+    Heartbeat(float t, float s) : time(t), step(s) {}
+};
+
+struct Signal {
+    void raise(Heartbeat); // 0x554960
+};
+
+struct Listener {
+    void emit(const float*, float); // 0x4937f0
+};
+
+struct Result {
+    char pad[0x10];
+    Listener listener;
+};
+
+struct Registry {
+    Result* find(const void*); // 0x56b620
+};
+
+struct Primary { char pad[0x14]; };
+struct Instance { char pad[0x11c]; };
+
+struct RunService : Primary, Instance {
+    char pad[0x88];
+    double time;
+    void tick(); // 0x5559a0 drainTasks
+};
+
+extern "C" void __fastcall fn_00557150(RunService* self, int unusedEdx, float step)
+{
+    self->tick();
+    reinterpret_cast<Signal*>(reinterpret_cast<char*>(self) + 0x130)->raise(Heartbeat((float)self->time, step));
+    Result* r = reinterpret_cast<Registry*>(0x973b40)->find(static_cast<Instance*>(self));
+    if (r)
+        r->listener.emit(&step, step);
+}
+```
+============================== 21:15:20 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: callees are declared as real __thiscall member functions so the compiler
+// emits plain thiscall sequences (no dummy edx). The member names stand in for the
+// real symbols (drainTasks, Notifier::raise, findSignalInstance, signal1::operator()).
+struct Heartbeat {
+    const float time;
+    const float step;
+    Heartbeat(float t, float s) : time(t), step(s) {}
+};
+
+struct Signal {
+    void raise(Heartbeat); // 0x554960
+};
+
+struct Listener {
+    void emit(const float*, float); // 0x4937f0
+};
+
+struct Result {
+    char pad[0x10];
+    Listener listener;
+};
+
+struct Registry {
+    Result* find(const void*); // 0x56b620
+};
+
+struct Primary { char pad[0x14]; };
+struct Instance { char pad[0x11c]; };
+
+struct RunService : Primary, Instance {
+    char pad[0x88];
+    double time;
+    void tick(); // 0x5559a0 drainTasks
+};
+
+// INFERRED: the object at 0x973b40 is the SignalDescriptor global used for findSignalInstance.
+extern "C" Registry g_00973b40;
+
+extern "C" void __fastcall fn_00557150(RunService* self, int unusedEdx, float step)
+{
+    self->tick();
+    reinterpret_cast<Signal*>(reinterpret_cast<char*>(self) + 0x130)->raise(Heartbeat((float)self->time, step));
+    Result* r = g_00973b40.find(static_cast<Instance*>(self));
+    if (r)
+        r->listener.emit(&step, step);
+}
+```

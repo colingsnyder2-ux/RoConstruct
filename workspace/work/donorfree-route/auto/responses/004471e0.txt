@@ -1,0 +1,335 @@
+
+============================== 10:25:17 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were provided, so the layout is reconstructed from the disassembly offsets.
+// Unwind state numbers and exact byte output have not been checked against the original.
+
+struct type_info;
+
+struct GraphicsModeDesc {
+    void* vtbl;          // 0x00 (set after the EnumDescriptor base ctor)
+    char  base[0x2c];    // EnumDescriptor base remainder
+    char  mapA[0x20];    // 0x30 std::map-like tree
+    char  mapB[0x20];    // 0x50 std::map-like tree
+    char  lists[5][0x18];// 0x70, 0x88, 0xa0, 0xb8, 0xd0
+};
+
+extern "C" int fn_006a0920(int a1);
+extern "C" void __fastcall fn_0056c590(void* self, int unusedEdx, const char* name, const type_info* ti);
+extern "C" void __fastcall fn_00446110(void* self, int unusedEdx, char* a, char* b);
+extern "C" void __fastcall fn_0064d530(void* self, int unusedEdx, int value, const char* name);
+
+extern "C" char g_00815ed4[];     // vtable
+extern "C" const type_info g_00931434; // INFERRED: typeid(GraphicsMode)
+
+// INFERRED: 5 small list-like members, each with a 4-byte sentinel node pointing back at the owner
+static inline void initList(char* p)
+{
+    int* node = (int*)fn_006a0920(4);
+    int* head;
+    if (node != 0) {
+        *node = (int)p;
+        head = node;
+    } else {
+        head = 0;
+    }
+    int* L = (int*)p;
+    L[0]  = (int)head;
+    L[3]  = 0;
+    L[4]  = 0;
+    L[5]  = 0;
+}
+
+extern "C" GraphicsModeDesc* __fastcall fn_004471e0(GraphicsModeDesc* self, int unusedEdx)
+{
+    char t1, t2;
+    fn_0056c590(self, 0, "GraphicsMode", &g_00931434);
+    self->vtbl = g_00815ed4;
+    fn_00446110(self->mapA, 0, &t2, &t1);
+    fn_00446110(self->mapB, 0, &t2, &t1);
+    for (int i = 0; i < 5; ++i)
+        initList(self->lists[i]);
+    fn_0064d530(self, 0, 1, "Automatic");
+    fn_0064d530(self, 0, 2, "OpenGL stable");
+    fn_0064d530(self, 0, 3, "Direct3D experimental");
+    fn_0064d530(self, 0, 4, "OpenGL experimental");
+    fn_0064d530(self, 0, 5, "No Graphics");
+    return self;
+}
+```
+============================== 10:26:25 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were provided, so the layout is reconstructed from the disassembly offsets.
+// INFERRED: member types carry (guessed) destructors so the compiler emits the SEH/EH frame and state stores seen in the original.
+// This draft has not been compiled or byte-compared against the original.
+
+struct type_info;
+
+extern "C" int fn_006a0920(int a1);
+extern "C" void __fastcall fn_0056c590(void* self, int unusedEdx, const char* name, const type_info* ti);
+extern "C" void __fastcall fn_00446110(void* self, int unusedEdx, char* a, char* b);
+extern "C" void __fastcall fn_0064d530(void* self, int unusedEdx, int value, const char* name);
+
+extern "C" char g_00815ed4[];          // vtable
+extern "C" const type_info g_00931434; // INFERRED: typeid(GraphicsMode)
+
+// INFERRED: EnumDescriptor base (0x30 bytes) incl. vtable slot
+struct EnumHead {
+    void* vtbl;
+    char  rest[0x2c];
+    EnumHead()
+    {
+        fn_0056c590(this, 0, "GraphicsMode", &g_00931434);
+        vtbl = g_00815ed4;
+    }
+    ~EnumHead() { fn_006a0920((int)this); }
+};
+
+// INFERRED: std::map-like tree, 0x20 bytes
+struct MapT {
+    char d[0x20];
+    MapT()
+    {
+        char t1, t2;
+        fn_00446110(this, 0, &t2, &t1);
+    }
+    ~MapT() { fn_006a0920((int)this); }
+};
+
+// INFERRED: list-like with a 4-byte sentinel node pointing back at the owner
+struct ListBase {
+    int* head;
+    int  pad[2];
+    int  a, b, c;
+    ListBase()
+    {
+        int* node = (int*)fn_006a0920(4);
+        if (node != 0)
+            *node = (int)this;
+        else
+            node = 0;
+        head = node;
+        a = 0;
+        b = 0;
+        c = 0;
+    }
+    ~ListBase() { fn_006a0920((int)this); }
+};
+
+struct ListT : ListBase {
+    ListT() {}
+    ~ListT() { fn_006a0920((int)this + 1); }
+};
+
+struct GraphicsModeDesc {
+    EnumHead h;     // 0x00
+    MapT     mapA;  // 0x30
+    MapT     mapB;  // 0x50
+    ListT    l0;    // 0x70
+    ListT    l1;    // 0x88
+    ListT    l2;    // 0xa0
+    ListT    l3;    // 0xb8
+    ListT    l4;    // 0xd0
+
+    static void* operator new(unsigned int, void* p) throw() { return p; }
+
+    GraphicsModeDesc()
+    {
+        fn_0064d530(this, 0, 1, "Automatic");
+        fn_0064d530(this, 0, 2, "OpenGL stable");
+        fn_0064d530(this, 0, 3, "Direct3D experimental");
+        fn_0064d530(this, 0, 4, "OpenGL experimental");
+        fn_0064d530(this, 0, 5, "No Graphics");
+    }
+    ~GraphicsModeDesc() { fn_006a0920((int)this + 2); }
+};
+
+extern "C" GraphicsModeDesc* __fastcall fn_004471e0(GraphicsModeDesc* self, int unusedEdx)
+{
+    return new (self) GraphicsModeDesc();
+}
+```
+============================== 10:27:32 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were provided, so the layout is reconstructed from the disassembly offsets.
+// INFERRED: member types carry (guessed) destructors so the compiler emits the SEH/EH frame and state stores seen in the original.
+// INFERRED: this draft has not been compiled or byte-compared against the original.
+
+struct type_info;
+
+extern "C" int fn_006a0920(int a1);
+extern "C" void __fastcall fn_0056c590(void* self, int unusedEdx, const char* name, const type_info* ti);
+extern "C" void __fastcall fn_00446110(void* self, int unusedEdx, char* a, char* b);
+extern "C" void __fastcall fn_0064d530(void* self, int unusedEdx, int value, const char* name);
+
+extern "C" const type_info g_00931434; // INFERRED: typeid(GraphicsMode)
+
+// INFERRED: EnumDescriptor base (0x30 bytes incl. vptr). novtable so the base ctor
+// does not store a vptr itself; the derived class stores its own vtable after state 0.
+struct __declspec(novtable) EnumHead {
+    char rest[0x2c];
+    EnumHead()
+    {
+        fn_0056c590(this, 0, "GraphicsMode", &g_00931434);
+    }
+    ~EnumHead() { fn_006a0920((int)this); }
+    virtual void anchor() = 0;
+};
+
+// INFERRED: std::map-like tree, 0x20 bytes
+struct MapT {
+    char d[0x20];
+    MapT()
+    {
+        char t;
+        fn_00446110(this, 0, &t, &t);
+    }
+    ~MapT() { fn_006a0920((int)this); }
+};
+
+// INFERRED: list-like with a 4-byte sentinel node pointing back at the owner
+struct ListBase {
+    int* head;
+    int  pad[2];
+    int  a, b, c;
+    ListBase()
+    {
+        int* node = (int*)fn_006a0920(4);
+        if (node != 0)
+            *node = (int)this;
+        else
+            node = 0;
+        head = node;
+        a = 0;
+        b = 0;
+        c = 0;
+    }
+    ~ListBase() { fn_006a0920((int)this); }
+};
+
+struct ListT : ListBase {
+    ListT() {}
+    ~ListT() { fn_006a0920((int)this + 1); }
+};
+
+struct GraphicsModeDesc : EnumHead {
+    MapT     mapA;  // 0x30
+    MapT     mapB;  // 0x50
+    ListT    l0;    // 0x70
+    ListT    l1;    // 0x88
+    ListT    l2;    // 0xa0
+    ListT    l3;    // 0xb8
+    ListT    l4;    // 0xd0
+
+    // no throw() spec: avoids the null check on placement new
+    static void* operator new(unsigned int, void* p) { return p; }
+
+    virtual void anchor() {}
+
+    GraphicsModeDesc()
+    {
+        fn_0064d530(this, 0, 1, "Automatic");
+        fn_0064d530(this, 0, 2, "OpenGL stable");
+        fn_0064d530(this, 0, 3, "Direct3D experimental");
+        fn_0064d530(this, 0, 4, "OpenGL experimental");
+        fn_0064d530(this, 0, 5, "No Graphics");
+    }
+};
+
+extern "C" GraphicsModeDesc* __fastcall fn_004471e0(GraphicsModeDesc* self, int unusedEdx)
+{
+    return new (self) GraphicsModeDesc();
+}
+```
+============================== 10:28:16 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: layout reconstructed from disassembly offsets (EnumDesc<GraphicsMode> analog).
+#include <typeinfo>
+
+extern "C" int fn_006a0920(int a1);
+extern "C" void __fastcall fn_00446110(void* self, int unusedEdx, char* a, char* b);
+extern "C" void __fastcall fn_0064d530(void* self, int unusedEdx, int value, const char* name);
+
+namespace RBX {
+namespace Reflection {
+class EnumDescriptor {
+protected:
+    EnumDescriptor(const char* name, const type_info& ti);
+public:
+    virtual ~EnumDescriptor();
+private:
+    char pad[0x2c];
+};
+}
+}
+
+namespace RBX { namespace CRenderSettingsNs { enum GraphicsMode { GM_None }; } }
+
+// INFERRED: std::map-like tree, 0x20 bytes
+struct MapT {
+    char d[0x20];
+    MapT()
+    {
+        char t1, t2;
+        fn_00446110(this, 0, &t2, &t1);
+    }
+    ~MapT() { fn_006a0920((int)this); }
+};
+
+// INFERRED: VC9 container base with 4-byte aux node pointing back at the owner
+struct ListBase {
+    int* head;
+    int  pad[2];
+    int  a, b, c;
+    ListBase()
+    {
+        int* node = (int*)fn_006a0920(4);
+        if (node != 0)
+            *node = (int)this;
+        else
+            node = 0;
+        head = node;
+        a = 0;
+        b = 0;
+        c = 0;
+    }
+    ~ListBase() { fn_006a0920((int)this); }
+};
+
+struct ListT : ListBase {
+    ListT() {}
+    ~ListT() { fn_006a0920((int)this + 1); }
+};
+
+class GraphicsModeDesc : public RBX::Reflection::EnumDescriptor {
+public:
+    MapT     mapA;  // 0x30
+    MapT     mapB;  // 0x50
+    ListT    l0;    // 0x70
+    ListT    l1;    // 0x88
+    ListT    l2;    // 0xa0
+    ListT    l3;    // 0xb8
+    ListT    l4;    // 0xd0
+
+    GraphicsModeDesc()
+        : RBX::Reflection::EnumDescriptor("GraphicsMode", typeid(RBX::CRenderSettingsNs::GraphicsMode))
+    {
+        fn_0064d530(this, 0, 1, "Automatic");
+        fn_0064d530(this, 0, 2, "OpenGL stable");
+        fn_0064d530(this, 0, 3, "Direct3D experimental");
+        fn_0064d530(this, 0, 4, "OpenGL experimental");
+        fn_0064d530(this, 0, 5, "No Graphics");
+    }
+};
+
+extern "C" GraphicsModeDesc* __fastcall fn_004471e0(GraphicsModeDesc* self, int unusedEdx)
+{
+    // INFERRED: MSVC extension - explicit in-place constructor call (no null check)
+    self->GraphicsModeDesc::GraphicsModeDesc();
+    return self;
+}
+```

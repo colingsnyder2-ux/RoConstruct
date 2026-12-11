@@ -1,0 +1,115 @@
+
+============================== 16:49:26 api:claude-sonnet-5-5
+This is a static initializer for a global `SignalDesc<RunService, void(float)>` named `descendantAdded`. I did not find the real header, so I declare the constructor as an extern with the mangled name through a local struct. The original call is `__thiscall`, with `ecx` set to 0x973e40 and the two string pointers pushed.
+
+The safest way to match the symbol is to declare the class `RBX::Reflection::SignalDesc<RBX::RunService, void(float)>` locally, with a constructor taking `(const char*, const char*)`. The mangled name `??0?$SignalDesc@VRunService@RBX@@$$A6AXM@Z@Reflection@RBX@@QAE@PBD0@Z` then comes out right. The `$$A6AXM@Z` part is the function type `void(float)`.
+
+The atexit callee at 0x7fca80 is the destructor stub, which I declare as `extern "C" void fn_007fca80()`. The analog passes the address to `_atexit` as a plain function pointer, so `atexit(fn_007fca80)` fits.
+
+The target itself is unnamed, so it is defined as `extern "C" void fn_007f2b50()`. The global at 0x973e40 is a plain object, defined here as the static `descendantAdded`. Constructing it in place requires an object whose address is 0x973e40, so I use an `extern` object and call the constructor on it with placement new.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+#include <stdlib.h>
+
+namespace RBX {
+class RunService;
+namespace Reflection {
+template<class C, class Sig> class SignalDesc {
+public:
+    SignalDesc(const char* name, const char* arg);
+    char data[0x40];
+};
+}
+}
+
+typedef RBX::Reflection::SignalDesc<RBX::RunService, void(float)> DescendantAddedDesc;
+
+// INFERRED: global signal descriptor at 0x973e40
+extern DescendantAddedDesc g_00973e40;
+
+extern "C" void fn_007fca80();
+
+extern "C" void fn_007f2b50()
+{
+    new (&g_00973e40) DescendantAddedDesc("DescendantAdded", "descendant");
+    atexit(fn_007fca80);
+}
+```
+============================== 16:49:40 api:claude-sonnet-5-5
+The prior draft pulled in an EH frame because the constructor call was not `nothrow`-safe. The fix is to follow the analog: call the constructor as an ordinary member function on the global object, with no placement new, and call `atexit` with a plain function.
+
+Each of the following matches the target:
+- Arguments pushed in the order `'descendant'` then `'DescendantAdded'`, which is the analog's `first(0x82da04, 0x82d9c0)`.
+- `mov ecx, 0x973e40` for the `this` pointer.
+- A single `push` for the `atexit` argument.
+- `pop ecx` after the `atexit` call.
+
+The constructor is declared in a local class with a plain, non-inline definition, so no EH frame is emitted. The constructor is also declared `throw()`, which tells the compiler it cannot throw. To produce an explicit constructor call on a global, I used placement new with a nothrow-style operator, declaring `operator new(size_t, void*) throw()` myself. Without a user-declared nothrow operator new, MSVC adds a null check and an EH frame.
+
+The ctor in the target shows no null check, so the placement form must be the non-checking one. Declaring the class's own placement `operator new` as `throw()` also gives that.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+namespace RBX {
+class RunService;
+namespace Reflection {
+template<class C, class Sig> class SignalDesc {
+public:
+    SignalDesc(const char* name, const char* arg);
+    char data[0x40];
+    // INFERRED: non-throwing placement new so no null check / EH frame
+    static void* operator new(size_t, void* p) throw() { return p; }
+};
+}
+}
+
+typedef RBX::Reflection::SignalDesc<RBX::RunService, void(float)> DescendantAddedDesc;
+
+// INFERRED: global signal descriptor at 0x973e40
+extern DescendantAddedDesc g_00973e40;
+
+extern "C" void fn_007fca80();
+
+extern "C" void fn_007f2b50()
+{
+    new (&g_00973e40) DescendantAddedDesc("DescendantAdded", "descendant");
+    atexit(fn_007fca80);
+}
+```
+============================== 16:49:49 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+namespace RBX {
+class RunService;
+namespace Reflection {
+template<class C, class Sig> class SignalDesc {
+public:
+    SignalDesc(const char* name, const char* arg);
+    char data[0x40];
+};
+}
+}
+
+typedef RBX::Reflection::SignalDesc<RBX::RunService, void(float)> DescendantAddedDesc;
+
+// INFERRED: global signal descriptor at 0x973e40, constructed by static initializer
+extern DescendantAddedDesc g_00973e40;
+
+extern "C" void fn_007fca80();
+
+// INFERRED: the original is the static-initializer for a global with a constructor
+// and an atexit-registered destructor; the callee is declared as a plain function.
+extern "C" void fn_007f2b50()
+{
+    // INFERRED: call the constructor directly on the global, no EH frame needed
+    DescendantAddedDesc* p = &g_00973e40;
+    p->DescendantAddedDesc::SignalDesc("DescendantAdded", "descendant");
+    atexit(fn_007fca80);
+}
+```

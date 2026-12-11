@@ -1,0 +1,63 @@
+
+============================== 18:01:03 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "G3D/Array.h"
+#include "G3D/Vector4.h"
+
+// INFERRED: the header path and the explicit member specialization are guesses.
+// The disassembly shows resize(other.num, true) followed by an element-wise copy.
+template<>
+G3D::Array<G3D::Vector4>& G3D::Array<G3D::Vector4>::operator=(const G3D::Array<G3D::Vector4>& other) {
+    resize(other.num, true);
+    for (int i = 0; i < num; ++i) {
+        data[i] = other.data[i];
+    }
+    return *this;
+}
+```
+
+============================== 18:01:24 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "G3D/Array.h"
+#include "G3D/Vector4.h"
+
+// INFERRED: 0x48a7c0 is Array<Vector4>::resize(int n, bool shrink). The disassembly passes
+// `this` in ecx and pops 8 bytes of stack args, so it is declared as a __fastcall helper
+// with the object pointer first and a dummy edx.
+extern "C" int __fastcall fn_0048a7c0(G3D::Array<G3D::Vector4>* self, int unusedEdx, int n, int shrink);
+
+// INFERRED: the explicit member specialization is a guess.
+template<>
+G3D::Array<G3D::Vector4>& G3D::Array<G3D::Vector4>::operator=(const G3D::Array<G3D::Vector4>& other) {
+    fn_0048a7c0(this, 0, other.num, 1);
+    for (int i = 0; i < num; ++i) {
+        data[i] = other.data[i];
+    }
+    return *this;
+}
+```
+
+============================== 18:01:46 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "G3D/Array.h"
+#include "G3D/Vector4.h"
+
+// INFERRED: 0x48a7c0 is Array<Vector4>::resize(int n, bool shrink), thiscall with ecx = this and ret 8.
+extern "C" int __fastcall fn_0048a7c0(G3D::Array<G3D::Vector4>* self, int unusedEdx, int n, int shrink);
+
+// INFERRED: explicit member specialization; the copy is written field by field so the x87 fld/fstp pattern is emitted.
+template<>
+G3D::Array<G3D::Vector4>& G3D::Array<G3D::Vector4>::operator=(const G3D::Array<G3D::Vector4>& other) {
+    fn_0048a7c0(this, 0, other.num, 1);
+    for (int i = 0; i < num; ++i) {
+        data[i].x = other.data[i].x;
+        data[i].y = other.data[i].y;
+        data[i].z = other.data[i].z;
+        data[i].w = other.data[i].w;
+    }
+    return *this;
+}
+```

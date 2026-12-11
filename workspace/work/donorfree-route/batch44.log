@@ -1,0 +1,51 @@
+[    4s] --results: 643 objects replaced, 1888 added
+[    4s]   [qt    4.4s] results swap + draft scan
+defined now: inputs unchanged, outputs current
+[   10s]   [qt    9.6s] draft/gap-fill strip
+[   10s] class-name pointer copies stripped from 2 objects (array definitions win)
+[   10s] Stats::Item bogus AbstractFactoryProduct vtable stripped from 1 object(s)
+[   12s] prefer_converted: 2 native objects stripped of 2 listed symbols, 2 aliased to func_<addr>
+[   12s] native objects stripped of vtables vt_orig.obj supplies: 1434
+[   14s] dropped 23 objects that copy DLL code: vto_s_20261124_015202_c0ad3e45_unit_1718_candidate_obj_85039a50.obj ns_20261124_113150_125ddc1a_unit_107_candidate_obj_7434dd6b.obj ns_20261124_113150_125ddc1a_unit_114_candidate_obj_0cd77336.obj ns_20261124_113150_125ddc1a_unit_115_candidate_obj_ee93bb83.obj ns_20261124_113150_125ddc1a_unit_116_candidate_obj_dfc234fc.obj
+[   24s] pre-link audits: 0 s
+[   27s] base-stub import thunks aliased to their import: 23
+[   27s] base-stub dat_ copies rebuilt by the stub pass: 381
+[   27s] base-stub functions with changed pop size, rebuilt: 152 ['??$?RV?$shared_ptr@VDHTMLWindow@@@boost@@@?$mf1@XVDHTMLWindow@@VFunctionRef@Lua@RBX@@@_mfi@boost@@QBEXABV?$shared_ptr@VDHTMLWindow@@@2@VFunctionRef@Lua@RBX@@@Z', '??$buildFace@$00VTopBottom@@@LevelBuilder@View@RBX@@IAEXVTopBottom@@VRect2D@G3D@@MVVector2@5@2HVVector2int16@5@@Z', '??$buildFace@$01VSide@@@LevelBuilder@View@RBX@@IAEXVSide@@VRect2D@G3D@@MVVector2@5@2HVVector2int16@5@@Z']
+[   27s] base stubs rebuilt for pop size / glue: 238
+[   28s] callfix: 701 converted objects with callee symbols retargeted (plan 1035)
+[   29s] natbody defrename: 90 converted objects gave a misnamed symbol back to its native definition
+[   29s] natdata: objects relinked with native statics made external: 37
+[   30s] natinit targets made external in native objects: 49
+[   30s] natcallfix: 4 native objects with callees retargeted to the original target
+[   31s] hardaddr: 75 objects with dat_ copies renamed to the real data symbol
+[   38s] collidefix: 193 converted objects with colliding data names renamed to dat_<original>
+[   40s] dtorfix: 56 objects with mislabeled destructor references retargeted, 2 wrong definitions renamed
+[   42s] natinit: 117 objects rebound dat_ placeholders to native globals (+member offset)
+[   42s] relocsplit: 137 objects, 263 relocations retargeted
+[   49s] dllexstrip: 197 objects, 8050 rgmain-exported code copies sent to the DLL
+[   59s] spellunify: 4 alias targets moved to the 3PADA spelling
+[   59s] spellunify: 815 objects unified to the 3PADA instantiation (33 variant names)
+[   62s] luarbx: stock Lua archives dropped: 2
+[   62s] luarbx: 561 objects moved to Roblox Lua (247 rbx Lua names, 247 C spellings)
+[   62s] dtorfix (final): wrong destructor definitions renamed in 0 objects
+[   62s]   [qt   62.4s] aliases + base stubs + chain prep
+[   62s] dllshadow_ok: 2 exempt, 1 still in the link
+[   82s] predicted 0 new undefined names (e.g. []): skipping the first link
+[   82s]   [qt   82.0s] first lld link
+[   85s] not stubbed (library-defined C names): 19
+[   85s] C-spelled data names stubbed as data (original data address): 75
+[   85s] analog-named globals given their original bytes: 4541
+[   87s] dat_ placeholders aliased to the real definition at their address (vtables...): 553
+[   93s] import thunks aliased to their import instead of stubbed: 282
+[   93s] folded registry names: converted bodies linked instead of a stub: 0
+[   94s] stubs aliased to the linked converted body at their original address: 588
+[   94s] stubs dropped because their alias reaches real code: 3
+[   94s]   [qt   93.7s] stub classification (qualname, ret bytes, data relocs)
+[   94s] dat_ merge: 9871 placeholders placed inside their neighbour block at the original offset
+[  112s] stubbed 21525 new names; lld exit 0 in 17s (0 conflict rounds); undefined 96
+[  123s] stubbed 93 remaining; lld exit 0 in 10s (0 conflict rounds); undefined 2
+[  123s] draftstrip safety net: 0 stripped names had no other definition (kept next link)
+[  124s] xcudedup: 2196 repeated initializer(s) zeroed
+[  124s] ZERO-ADDRESS names (an alias to a missing symbol resolves to 0): 2 ['func_0055f940', 'func_0061fb20']
+[  125s]   [qt  124.7s] second/third link + copy
+[  125s] linked (no probe)

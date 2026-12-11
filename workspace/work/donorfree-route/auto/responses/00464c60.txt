@@ -1,0 +1,894 @@
+
+============================== 21:10:34 api:claude-sonnet-5-5
+
+============================== 21:10:34 api:claude-sonnet-5-5
+
+============================== 21:10:34 api:claude-sonnet-5-5
+
+============================== 21:10:34 api:claude-sonnet-5-5
+
+============================== 21:10:35 api:claude-opus-5-5
+
+============================== 21:13:31 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the disassembly is truncated after the virtual call (jmp 0x464cc6),
+// so only the visible part of the function is reproduced here.
+
+struct Pair8 {
+    int a;
+    int b;
+};
+
+struct ListenerObj {
+    virtual void slot0();
+    virtual void slot1();
+    // vtable slot at +8: thiscall, args = (int, 8-byte struct by value)
+    virtual void slot2(int arg, Pair8 value);
+};
+
+struct Holder {
+    int         field0;     // +0x00
+    int         field4;     // +0x04
+    int         field8;     // +0x08
+    ListenerObj* listener;  // +0x0c
+    Pair8       pair;       // +0x10
+};
+
+extern "C" void __fastcall fn_004574b0(ListenerObj* listener, int unusedEdx, void* eventData);
+
+extern "C" void __fastcall fn_00464c60(Holder* self, int unusedEdx)
+{
+    if (self->listener) {
+        fn_004574b0(self->listener, 0, self);
+        Pair8 p = self->pair;
+        self->listener->slot2(self->field4, p);
+    }
+}
+```
+============================== 21:14:02 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the original is a try { remove(); virtual call } catch (...) { } followed by
+// clearing the listener pointer at +0xc (the catch funclet is "mov eax, <resume>; ret").
+
+struct Pair8 {
+    int a;
+    int b;
+};
+
+struct ListenerObj {
+    virtual void slot0();
+    virtual void slot1();
+    // vtable slot at +8: thiscall, args = (int, 8-byte struct by value)
+    virtual void slot2(int arg, Pair8 value);
+};
+
+struct Holder {
+    int          field0;    // +0x00
+    int          field4;    // +0x04
+    int          field8;    // +0x08
+    ListenerObj* listener;  // +0x0c
+    Pair8        pair;      // +0x10
+};
+
+// INFERRED: callee is a plain thiscall (ecx = listener, one stack arg), no edx setup.
+extern "C" void __thiscall fn_004574b0(ListenerObj* listener, void* eventData);
+
+extern "C" void __fastcall fn_00464c60(Holder* self, int unusedEdx)
+{
+    if (self->listener) {
+        try {
+            fn_004574b0(self->listener, self);
+            self->listener->slot2(self->field4, self->pair);
+        } catch (...) {
+        }
+        self->listener = 0;
+    }
+}
+```
+============================== 21:14:07 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the original is a try { remove(); virtual call } catch (...) { } followed by
+// clearing the listener pointer at +0xc (the catch funclet is "mov eax, <resume>; ret").
+
+struct Pair8 {
+    int a;
+    int b;
+};
+
+struct ListenerObj {
+    virtual void slot0();
+    virtual void slot1();
+    // vtable slot at +8: thiscall, args = (int, 8-byte struct by value)
+    virtual void slot2(int arg, Pair8 value);
+};
+
+struct Holder {
+    int          field0;    // +0x00
+    int          field4;    // +0x04
+    int          field8;    // +0x08
+    ListenerObj* listener;  // +0x0c
+    Pair8        pair;      // +0x10
+};
+
+// INFERRED: callee is a thiscall member helper (ecx = listener, one stack arg),
+// declared as __fastcall with a dummy edx per the naming convention.
+extern "C" void __fastcall fn_004574b0(ListenerObj* listener, int unusedEdx, void* eventData);
+
+extern "C" void __fastcall fn_00464c60(Holder* self, int unusedEdx)
+{
+    if (self->listener) {
+        try {
+            fn_004574b0(self->listener, 0, self);
+            self->listener->slot2(self->field4, self->pair);
+        } catch (...) {
+        }
+        self->listener = 0;
+    }
+}
+```
+============================== 21:14:33 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the original is a try { remove(); virtual call } catch (...) { } followed by
+// clearing the listener pointer at +0xc (the catch funclet is "mov eax, <resume>; ret").
+
+// INFERRED: the 8-byte by-value argument has a user-provided copy constructor
+// (non-POD), which explains the sub esp,8 / inline copy / saved esp in [ebp-0x18].
+struct Pair8 {
+    int a;
+    int b;
+    Pair8(const Pair8& o) : a(o.a), b(o.b) {}
+};
+
+struct ListenerObj {
+    virtual void slot0();
+    virtual void slot1();
+    // vtable slot at +8: thiscall, args = (int, 8-byte struct by value)
+    virtual void slot2(int arg, Pair8 value);
+};
+
+struct Holder {
+    int          field0;    // +0x00
+    int          field4;    // +0x04
+    int          field8;    // +0x08
+    ListenerObj* listener;  // +0x0c
+    Pair8        pair;      // +0x10
+};
+
+// INFERRED: callee is a thiscall member helper (ecx = listener, one stack arg),
+// declared as __fastcall with a dummy edx per the naming convention.
+extern "C" void __fastcall fn_004574b0(ListenerObj* listener, int unusedEdx, void* eventData);
+
+extern "C" void __fastcall fn_00464c60(Holder* self, int unusedEdx)
+{
+    if (self->listener) {
+        try {
+            fn_004574b0(self->listener, unusedEdx, self);
+            self->listener->slot2(self->field4, self->pair);
+        } catch (...) {
+        }
+        self->listener = 0;
+    }
+}
+```
+============================== 21:14:55 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the original wraps remove() and a virtual call in try { } catch (...) { },
+// then clears the listener pointer at +0xc. The catch funclet is "mov eax, <resume>; ret".
+
+// INFERRED: the 8-byte by-value argument has a user-defined (inline, memberwise) copy
+// constructor. The original copies it in place on the stack and stores the argument
+// address in a frame slot ([ebp-0x18]).
+struct Pair8 {
+    int a;
+    int b;
+    Pair8() {}
+    Pair8(const Pair8& o) : a(o.a), b(o.b) {}
+};
+
+struct ListenerObj {
+    virtual void slot0();
+    virtual void slot1();
+    // vtable slot at +8: thiscall, args = (int, 8-byte struct by value)
+    virtual void slot2(int arg, Pair8 value);
+};
+
+struct Holder {
+    int          field0;    // +0x00
+    int          field4;    // +0x04
+    int          field8;    // +0x08
+    ListenerObj* listener;  // +0x0c
+    Pair8        pair;      // +0x10
+};
+
+// INFERRED: callee is MarshaledListener<...>::remove(EventData*). It is a thiscall
+// member (ecx = listener, one stack arg), declared __fastcall with a dummy edx
+// per the naming convention.
+extern "C" void __fastcall fn_004574b0(ListenerObj* listener, int unusedEdx, void* eventData);
+
+extern "C" void __fastcall fn_00464c60(Holder* self, int unusedEdx)
+{
+    if (self->listener) {
+        try {
+            // INFERRED: forward the incoming edx unchanged so no edx setup is emitted.
+            fn_004574b0(self->listener, unusedEdx, self);
+            self->listener->slot2(self->field4, self->pair);
+        } catch (...) {
+        }
+        self->listener = 0;
+    }
+}
+```
+============================== 21:47:30 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the disassembly is truncated at the jmp to 0x464cc6, so everything after the
+// virtual call (including any catch handler body and further member resets) is a guess.
+
+struct Pair8 {
+    int lo;
+    int hi;
+};
+
+struct ListenerTarget {
+    virtual void slot0();
+    virtual void slot1();
+    // vtable slot 2 (+8): thiscall, one int then an 8-byte struct by value
+    virtual void slot2(int a, Pair8 b);
+};
+
+// INFERRED: layout derived from the member offsets the code touches.
+struct MarshaledSelf {
+    void*           vtbl;       // +0x00
+    int             field4;     // +0x04
+    int             field8;     // +0x08
+    ListenerTarget* listener;   // +0x0c
+    Pair8           pair;       // +0x10
+};
+
+// MarshaledListener<Instance, DescendantAdded, ...>::remove(EventData*)
+extern "C" void __fastcall fn_004574b0(ListenerTarget* listener, int unusedEdx, MarshaledSelf* arg);
+
+extern "C" void __fastcall fn_00464c60(MarshaledSelf* self, int unusedEdx)
+{
+    if (self->listener) {
+        // INFERRED: try/catch(...) from the SEH state set to 0 at 0x464c8e
+        try {
+            fn_004574b0(self->listener, 0, self);
+            Pair8 p = self->pair;
+            self->listener->slot2(self->field4, p);
+        } catch (...) {
+        }
+    }
+}
+```
+============================== 21:48:14 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the 8-byte by-value argument has a (trivial, empty) user destructor. That is what
+// makes MSVC build the copy in a stack temporary and record it in the EH frame
+// ("mov [ebp-0x18], esp").
+struct Pair8 {
+    int lo;
+    int hi;
+    ~Pair8() {}
+};
+
+struct ListenerTarget {
+    virtual void slot0();
+    virtual void slot1();
+    // vtable slot 2 (+8): thiscall, one int then an 8-byte struct by value
+    virtual void slot2(int a, Pair8 b);
+};
+
+// INFERRED: layout derived from the member offsets the code touches.
+struct MarshaledSelf {
+    void*           vtbl;       // +0x00
+    int             field4;     // +0x04
+    int             field8;     // +0x08
+    ListenerTarget* listener;   // +0x0c
+    Pair8           pair;       // +0x10
+};
+
+// MarshaledListener<Instance, DescendantAdded, ...>::remove(EventData*)
+extern "C" void __fastcall fn_004574b0(ListenerTarget* listener, int unusedEdx, MarshaledSelf* arg);
+
+extern "C" void __fastcall fn_00464c60(MarshaledSelf* self, int unusedEdx)
+{
+    if (self->listener) {
+        // INFERRED: try/catch(...) from the SEH state set to 0 at 0x464c8e;
+        // the listener pointer is cleared after the try/catch.
+        // The remove() call is really __thiscall, so edx is deliberately left unset
+        // (uninitialised dummy) to avoid an extra "xor edx, edx".
+        int dummy;
+        try {
+            fn_004574b0(self->listener, dummy, self);
+            self->listener->slot2(self->field4, self->pair);
+        } catch (...) {
+        }
+        self->listener = 0;
+    }
+}
+```
+============================== 21:48:44 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the 8-byte by-value argument has an inline user copy constructor and no
+// destructor. That should make MSVC build the copy in a stack temporary and record
+// its address in the EH frame ("mov [ebp-0x18], esp").
+struct Pair8 {
+    int lo;
+    int hi;
+    Pair8(const Pair8& o) : lo(o.lo), hi(o.hi) {}
+};
+
+struct ListenerTarget {
+    virtual void slot0();
+    virtual void slot1();
+    // vtable slot 2 (+8): thiscall, one int then an 8-byte struct by value
+    virtual void slot2(int a, Pair8 b);
+};
+
+// INFERRED: layout derived from the member offsets the code touches.
+struct MarshaledSelf {
+    void*           vtbl;       // +0x00
+    int             field4;     // +0x04
+    int             field8;     // +0x08
+    ListenerTarget* listener;   // +0x0c
+    Pair8           pair;       // +0x10
+};
+
+// MarshaledListener<Instance, DescendantAdded, ...>::remove(EventData*)
+extern "C" void fn_004574b0();
+
+typedef void (__thiscall *RemoveFn)(ListenerTarget*, MarshaledSelf*);
+
+extern "C" void __fastcall fn_00464c60(MarshaledSelf* self, int unusedEdx)
+{
+    if (self->listener) {
+        // INFERRED: try/catch(...) from the SEH state set to 0 at 0x464c8e.
+        // remove() is a true __thiscall (edx untouched), so it is called through
+        // a thiscall function pointer cast.
+        try {
+            ((RemoveFn)fn_004574b0)(self->listener, self);
+            self->listener->slot2(self->field4, self->pair);
+        } catch (...) {
+        }
+        self->listener = 0;
+    }
+}
+```
+
+I haven't compiled this, so I don't know whether it is byte-exact. Two changes from the previous draft:
+
+- **Copy constructor instead of destructor:** The by-value `Pair8` now has an inline copy constructor and no destructor. The target stores `esp` at `[ebp-0x18]` without moving the EH state, and I'm guessing a copy constructor produces that pattern better than an empty destructor did.
+- **Thiscall call to `remove`:** I now call `fn_004574b0` through a `__thiscall` function-pointer cast instead of a `__fastcall` extern with a dummy `edx` argument. The dummy argument is what produced the extra `mov edx, [ebp-0x14]` in the previous diff.
+
+The code after the `jmp` at `0x464cbb` is not in the disassembly. The `self->listener = 0` store and the catch body are therefore carried over unchanged from the previous draft.
+============================== 21:49:06 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: plain 8-byte POD passed by value (no user copy constructor), so the
+// compiler loads both halves first and then stores them into the stack temporary.
+struct Pair8 {
+    int lo;
+    int hi;
+};
+
+struct ListenerTarget {
+    virtual void slot0();
+    virtual void slot1();
+    // vtable slot 2 (+8): thiscall, one int then an 8-byte struct by value
+    virtual void slot2(int a, Pair8 b);
+};
+
+// INFERRED: layout derived from the member offsets the code touches.
+struct MarshaledSelf {
+    void*           vtbl;       // +0x00
+    int             field4;     // +0x04
+    int             field8;     // +0x08
+    ListenerTarget* listener;   // +0x0c
+    Pair8           pair;       // +0x10
+};
+
+// MarshaledListener<Instance, DescendantAdded, ...>::remove(EventData*)
+extern "C" void fn_004574b0();
+
+typedef void (__thiscall *RemoveFn)(ListenerTarget*, MarshaledSelf*);
+
+extern "C" void __fastcall fn_00464c60(MarshaledSelf* self, int unusedEdx)
+{
+    if (self->listener) {
+        // INFERRED: try/catch(...) from the SEH state set to 0 at 0x464c8e.
+        try {
+            ((RemoveFn)fn_004574b0)(self->listener, self);
+            self->listener->slot2(self->field4, self->pair);
+        } catch (...) {
+        }
+        self->listener = 0;
+    }
+}
+```
+============================== 21:49:30 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: 8-byte value with a user-provided inline copy constructor. This makes
+// MSVC build the by-value argument in a registered stack temporary (saved esp in
+// a local, hence the extra frame slot) instead of a plain POD copy.
+struct Pair8 {
+    int lo;
+    int hi;
+    Pair8(const Pair8& o) : lo(o.lo), hi(o.hi) {}
+};
+
+struct ListenerTarget {
+    virtual void slot0();
+    virtual void slot1();
+    // vtable slot 2 (+8): thiscall, one int then an 8-byte struct by value
+    virtual void slot2(int a, Pair8 b);
+};
+
+// INFERRED: layout derived from the member offsets the code touches.
+struct MarshaledSelf {
+    void*           vtbl;       // +0x00
+    int             field4;     // +0x04
+    int             field8;     // +0x08
+    ListenerTarget* listener;   // +0x0c
+    Pair8           pair;       // +0x10
+};
+
+// MarshaledListener<Instance, DescendantAdded, ...>::remove(EventData*)
+extern "C" void fn_004574b0();
+
+typedef void (__thiscall *RemoveFn)(ListenerTarget*, MarshaledSelf*);
+
+extern "C" void __fastcall fn_00464c60(MarshaledSelf* self, int unusedEdx)
+{
+    if (self->listener) {
+        // INFERRED: try/catch(...) from the SEH state set to 0 at 0x464c8e.
+        try {
+            ((RemoveFn)fn_004574b0)(self->listener, self);
+            self->listener->slot2(self->field4, self->pair);
+        } catch (...) {
+        }
+    }
+}
+```
+============================== 21:49:50 api:claude-opus-5-5
+The original reserves an extra 4 bytes of locals (`sub esp, 0xc`) and saves `esp` right after building the 8-byte argument (`mov [ebp-0x18], esp`). MSVC does this when a by-value argument has a non-trivial copy constructor. It builds that argument on the stack through the inlined copy (`sub esp, 8` / `mov eax, esp` / two stores) before loading the other argument and the vtable entry.
+
+The only change from the previous draft is giving `Pair8` a user-defined inline copy constructor to match that pattern. I haven't compiled this version, so whether it reaches 100% is untested. If a destructor turns out to be needed for the saved-`esp` slot, it would add an extra EH state around the call, and the original keeps the state at 0. So I left the destructor out.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: 8-byte value type with a user-defined (inline) copy constructor;
+// passing it by value makes the compiler build the argument in place on the
+// stack and record esp for unwinding (the extra local at ebp-0x18).
+struct Pair8 {
+    int lo;
+    int hi;
+    Pair8(const Pair8& o) : lo(o.lo), hi(o.hi) {}
+};
+
+struct ListenerTarget {
+    virtual void slot0();
+    virtual void slot1();
+    // vtable slot 2 (+8): thiscall, one int then an 8-byte struct by value
+    virtual void slot2(int a, Pair8 b);
+};
+
+// INFERRED: layout derived from the member offsets the code touches.
+struct MarshaledSelf {
+    void*           vtbl;       // +0x00
+    int             field4;     // +0x04
+    int             field8;     // +0x08
+    ListenerTarget* listener;   // +0x0c
+    Pair8           pair;       // +0x10
+};
+
+// MarshaledListener<Instance, DescendantAdded, ...>::remove(EventData*)
+extern "C" void fn_004574b0();
+
+typedef void (__thiscall *RemoveFn)(ListenerTarget*, MarshaledSelf*);
+
+extern "C" void __fastcall fn_00464c60(MarshaledSelf* self, int unusedEdx)
+{
+    if (self->listener) {
+        // INFERRED: try/catch(...) from the SEH state set to 0 at 0x464c8e.
+        try {
+            ((RemoveFn)fn_004574b0)(self->listener, self);
+            self->listener->slot2(self->field4, self->pair);
+        } catch (...) {
+        }
+        self->listener = 0;
+    }
+}
+```
+============================== 21:53:12 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the disassembly is truncated at 0x464cbb, so everything after the
+// virtual call (the jmp target 0x464cc6 onward) is guessed. Field names and
+// types are also guesses from the access pattern.
+
+struct EventPair {
+    int a;
+    int b;
+};
+
+struct ListenerBase {
+    virtual void slot0();
+    virtual void slot1();
+    // vtable slot +8, called with (self->field4, 8-byte by-value struct)
+    virtual void slot2(void* arg, EventPair p);
+};
+
+struct ListenerHolder {
+    void*         vtbl;      // +0
+    void*         field4;    // +4
+    int           field8;    // +8
+    ListenerBase* listener;  // +0xc
+    EventPair     pair;      // +0x10
+};
+
+// ?remove@?$MarshaledListener@VInstance@RBX@@UDescendantAdded@2@V12@U32@@RBX@@QAEXPAVEventData...
+extern "C" void __fastcall fn_004574b0(ListenerBase* self, int unusedEdx, ListenerHolder* arg);
+
+extern "C" void __fastcall fn_00464c60(ListenerHolder* self, int unusedEdx)
+{
+    if (self->listener) {
+        fn_004574b0(self->listener, 0, self);
+        EventPair p = self->pair;
+        self->listener->slot2(self->field4, p);
+        // INFERRED: clear the listener afterwards
+        self->listener = 0;
+    }
+}
+```
+============================== 21:53:34 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: field names and types are guesses from the access pattern.
+// INFERRED: the try/catch(...) wrapper is deduced from the EH frame (state 0 set
+// before the remove call, catch funclet "mov eax, <label>; ret", then a reload
+// of esi from [ebp-0x14]).
+// INFERRED: EventPair has a user-written copy constructor so that the by-value
+// argument is built in place with "sub esp, 8" and stores, as in the original.
+
+struct EventPair {
+    int a;
+    int b;
+    EventPair(const EventPair& o) { a = o.a; b = o.b; }
+};
+
+struct ListenerBase {
+    virtual void slot0();
+    virtual void slot1();
+    // vtable slot +8, called with (self->field4, 8-byte by-value struct)
+    virtual void slot2(void* arg, EventPair p);
+};
+
+struct ListenerHolder {
+    void*         vtbl;      // +0
+    void*         field4;    // +4
+    int           field8;    // +8
+    ListenerBase* listener;  // +0xc
+    EventPair     pair;      // +0x10
+};
+
+// ?remove@?$MarshaledListener@VInstance@RBX@@UDescendantAdded@2@V12@U32@@RBX@@QAEXPAVEventData...
+extern "C" void __fastcall fn_004574b0(ListenerBase* self, int unusedEdx, ListenerHolder* arg);
+
+extern "C" void __fastcall fn_00464c60(ListenerHolder* self, int unusedEdx)
+{
+    if (self->listener) {
+        try {
+            fn_004574b0(self->listener, 0, self);
+            self->listener->slot2(self->field4, EventPair(self->pair));
+        } catch (...) {
+        }
+        self->listener = 0;
+    }
+}
+```
+============================== 21:54:09 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: field names and types are guesses from the access pattern.
+// INFERRED: the try/catch(...) wrapper is deduced from the EH frame (state 0 set
+// before the remove call, catch funclet "mov eax, <label>; ret", then a reload
+// of esi from [ebp-0x14]).
+// INFERRED: EventPair has a user-written copy constructor so that the by-value
+// argument is built in place with "sub esp, 8" and stores, as in the original.
+
+struct EventPair {
+    int a;
+    int b;
+    EventPair(const EventPair& o) { int y = o.b; int x = o.a; a = x; b = y; }
+};
+
+struct ListenerBase {
+    virtual void slot0();
+    virtual void slot1();
+    // vtable slot +8, called with (self->field4, 8-byte by-value struct)
+    virtual void slot2(void* arg, EventPair p);
+};
+
+struct ListenerHolder {
+    void*         vtbl;      // +0
+    void*         field4;    // +4
+    int           field8;    // +8
+    ListenerBase* listener;  // +0xc
+    EventPair     pair;      // +0x10
+};
+
+// ?remove@?$MarshaledListener@VInstance@RBX@@UDescendantAdded@2@V12@U32@@RBX@@QAEXPAVEventData...
+extern "C" void __fastcall fn_004574b0(ListenerBase* self, int unusedEdx, ListenerHolder* arg);
+
+extern "C" void __fastcall fn_00464c60(ListenerHolder* self, int unusedEdx)
+{
+    if (self->listener) {
+        try {
+            int junk; // INFERRED: edx is not set by the caller before the remove call
+            fn_004574b0(self->listener, junk, self);
+            self->listener->slot2(self->field4, EventPair(self->pair));
+        } catch (...) {
+        }
+        self->listener = 0;
+    }
+}
+```
+============================== 21:54:31 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: field names and types are guesses from the access pattern.
+// INFERRED: the try/catch(...) wrapper is deduced from the EH frame (state 0 set
+// before the remove call, catch funclet "mov eax, <label>; ret", then a reload
+// of esi from [ebp-0x14]).
+// INFERRED: EventPair is a plain 8-byte POD passed by value (implicit copy).
+
+struct EventPair {
+    int a;
+    int b;
+};
+
+struct ListenerBase {
+    virtual void slot0();
+    virtual void slot1();
+    // vtable slot +8, called with (self->field4, 8-byte by-value struct)
+    virtual void slot2(void* arg, EventPair p);
+};
+
+struct ListenerHolder {
+    void*         vtbl;      // +0
+    void*         field4;    // +4
+    int           field8;    // +8
+    ListenerBase* listener;  // +0xc
+    EventPair     pair;      // +0x10
+};
+
+// ?remove@?$MarshaledListener@VInstance@RBX@@UDescendantAdded@2@V12@U32@@RBX@@QAEXPAVEventData...
+extern "C" void __fastcall fn_004574b0(ListenerBase* self, int unusedEdx, ListenerHolder* arg);
+
+extern "C" void __fastcall fn_00464c60(ListenerHolder* self, int unusedEdx)
+{
+    if (self->listener) {
+        try {
+            fn_004574b0(self->listener, unusedEdx, self);
+            self->listener->slot2(self->field4, self->pair);
+        } catch (...) {
+        }
+        self->listener = 0;
+    }
+}
+```
+============================== 22:13:10 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: only the first part of this function was visible (up to the jmp at
+// 0x464cbb), so everything after the virtual call is a guess.
+// INFERRED: field layout comes from the disassembly offsets, and the types are
+// guesses.
+
+struct EightBytes {
+    unsigned int a;
+    unsigned int b;
+};
+
+struct ListenerTarget {
+    // INFERRED: virtual slot 2 (vtable + 8) takes (int, EightBytes) and is
+    // thiscall with callee cleanup.
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2(int arg, EightBytes pair);
+};
+
+struct ListenerOwner {
+    int            field0;
+    int            field4;
+    int            field8;
+    ListenerTarget* listener;   // +0x0c
+    EightBytes     pair;        // +0x10, +0x14
+};
+
+// MarshaledListener<Instance, DescendantAdded, ...>::remove(...)
+extern "C" void __fastcall fn_004574b0(ListenerTarget* self, int unusedEdx, ListenerOwner* arg);
+
+extern "C" void __fastcall fn_00464c60(ListenerOwner* self, int unusedEdx)
+{
+    if (self->listener) {
+        fn_004574b0(self->listener, 0, self);
+        EightBytes p = self->pair;
+        self->listener->slot2(self->field4, p);
+    }
+    // INFERRED: the remainder (post-call cleanup) was not visible.
+}
+```
+============================== 22:13:32 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: field layout comes from the disassembly offsets; the types are guesses.
+// INFERRED: the code after the virtual call is a catch(...) funclet, and the listener
+// pointer at +0xc is cleared after the try/catch.
+
+struct EightBytes {
+    unsigned int a;
+    unsigned int b;
+};
+
+struct EventDataLike;
+
+struct ListenerTarget {
+    // INFERRED: virtual slot 2 (vtable + 8) is thiscall, takes (int, EightBytes by value),
+    // and the callee cleans the stack.
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2(int arg, EightBytes pair);
+};
+
+struct EventDataLike {
+    int             field0;
+    int             field4;
+    int             field8;
+    ListenerTarget* listener;   // +0x0c
+    EightBytes      pair;       // +0x10, +0x14
+};
+
+// MarshaledListener<Instance, DescendantAdded, ...>::remove(EventData*)
+extern "C" void __fastcall fn_004574b0(ListenerTarget* self, int unusedEdx, EventDataLike* arg);
+
+extern "C" void __fastcall fn_00464c60(EventDataLike* self, int unusedEdx)
+{
+    if (self->listener) {
+        try {
+            fn_004574b0(self->listener, 0, self);
+            EightBytes p = self->pair;
+            self->listener->slot2(self->field4, p);
+        } catch (...) {
+        }
+    }
+    self->listener = 0;
+}
+```
+============================== 22:13:59 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: field layout comes from the disassembly offsets; the types are guesses.
+// INFERRED: the by-value 8-byte argument has a user-defined copy constructor
+// (this forces the sub esp,8 / saved-esp pattern seen in the original).
+// INFERRED: the code after the virtual call is a catch(...) funclet, and the listener
+// pointer at +0xc is cleared after the try/catch.
+
+struct EightBytes {
+    unsigned int a;
+    unsigned int b;
+    EightBytes() : a(0), b(0) {}
+    EightBytes(const EightBytes& o) : a(o.a), b(o.b) {}
+};
+
+struct EventDataLike;
+
+struct ListenerTarget {
+    // INFERRED: virtual slot 2 (vtable + 8) is thiscall, takes (int, EightBytes by value).
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2(int arg, EightBytes pair);
+};
+
+struct EventDataLike {
+    int             field0;
+    int             field4;
+    int             field8;
+    ListenerTarget* listener;   // +0x0c
+    EightBytes      pair;       // +0x10, +0x14
+};
+
+// MarshaledListener<Instance, DescendantAdded, ...>::remove(EventData*)
+extern "C" void __fastcall fn_004574b0(ListenerTarget* self, int unusedEdx, EventDataLike* arg);
+
+extern "C" void __fastcall fn_00464c60(EventDataLike* self, int unusedEdx)
+{
+    if (self->listener) {
+        try {
+            fn_004574b0(self->listener, 0, self);
+            self->listener->slot2(self->field4, self->pair);
+        } catch (...) {
+        }
+        self->listener = 0;
+    }
+}
+```
+============================== 22:14:19 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: field layout comes from the disassembly offsets; the types are guesses.
+// INFERRED: the code after the virtual call is a catch(...) funclet, and the listener
+// pointer at +0xc is cleared after the try/catch.
+
+struct EightBytes {
+    unsigned int a;
+    unsigned int b;
+    EightBytes() {}
+    // INFERRED: a user-defined (inline) copy ctor; the original builds the by-value
+    // argument in place on the stack and saves esp to a local.
+    EightBytes(const EightBytes& o) : a(o.a), b(o.b) {}
+};
+
+struct EventDataLike;
+
+struct ListenerTarget {
+    // INFERRED: virtual slot 2 (vtable + 8) takes (int, EightBytes by value).
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2(int arg, EightBytes pair);
+};
+
+// INFERRED: MarshaledListener<Instance, DescendantAdded, ...>::remove(EventData*) is a
+// real __thiscall member; the original does not set edx before the call.
+struct MarshaledListenerStub {
+    void remove(EventDataLike* arg);
+};
+
+struct EventDataLike {
+    int                    field0;
+    int                    field4;
+    int                    field8;
+    ListenerTarget*        listener;   // +0x0c
+    EightBytes             pair;       // +0x10, +0x14
+};
+
+extern "C" void __fastcall fn_00464c60(EventDataLike* self, int unusedEdx)
+{
+    if (self->listener) {
+        try {
+            reinterpret_cast<MarshaledListenerStub*>(self->listener)->remove(self);
+            self->listener->slot2(self->field4, self->pair);
+        } catch (...) {
+        }
+    }
+    self->listener = 0;
+}
+```

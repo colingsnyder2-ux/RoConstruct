@@ -1,0 +1,323 @@
+addr	class	slot	method	evidence	confidence	source_files	stopgap_local_class_file
+004028c0	?$CComAggObject@VCApp@@@ATL	2	Release	ATL IUnknown primary vtable (slot 0-2)	low	AutoRecover_004028c0.cpp	
+00406020	Creator@?$FactoryProduct@VRunService@RBX@@VInstance@2@$1?sRunService@2@3QBDB@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_00406020.cpp	
+00406260	?$CComContainedObject@VCApp@@@ATL	15		no header class	medium	CApp2008.cpp	
+004078a0	?$CComContainedObject@VCApp@@@ATL	7		no header class	medium	IObjectSafetyRobloxImplRecovery_00407690.cpp	
+00407d40	?$CComContainedObject@VCApp@@@ATL	3		no header class	medium	AutoRecover_00407d40.cpp	
+00408150	?$CComContainedObject@VCApp@@@ATL	5		no header class	medium	AutoRecover_00408150.cpp	
+00408ce0	Creator@?$FactoryProduct@VDebugSettings@RBX@@VItem@GlobalSettings@2@$1?sDebugSettings@2@3QBDB@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_00408ce0.cpp	
+00408f50	Creator@?$FactoryProduct@VCRenderSettings@@VItem@GlobalSettings@RBX@@$1?sRenderSettings@@3QBDB@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_00408f50.cpp	
+00409430	Creator@?$FactoryProduct@VPlayer@Network@RBX@@VInstance@3@$1?sPlayer@23@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_00409430.cpp	
+004096a0	Creator@?$FactoryProduct@VSelection@RBX@@VInstance@2@$1?sSelection@2@3QBDB@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_004096a0.cpp	
+0040d690	Creator@?$FactoryProduct@VProperties@Metadata@Reflection@RBX@@VMembers@234@$1?sProperties@234@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_0040d690.cpp	
+0040d740	Creator@?$FactoryProduct@VFunctions@Metadata@Reflection@RBX@@VMembers@234@$1?sFunctions@234@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_0040d740.cpp	
+0040d8a0	Creator@?$FactoryProduct@VAuthoringSettings@@VItem@GlobalSettings@RBX@@$1?sAuthoringSettings@@3QBDB@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_0040d8a0.cpp	
+0040de90	Creator@?$FactoryProduct@VMember@Metadata@Reflection@RBX@@VItem@234@$1?sMember@234@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_0040de90.cpp	
+00412c50	CChildFrame	12		base class not in headers	medium	W4_Simple.cpp	
+00412f20	CRbxChildFrame	12	GetMessageMap	MFC CObject/CCmdTarget vtable order; slot12 GetMessageMap proven by exact check (MFC9 DECLARE_MESSAGE_MAP)	high	Unit_00412f20.cpp	Unit_00412f20.cpp
+004138f0	CopyVerb	1		base class not in headers	high	AutoRecover_004138f0.cpp	
+004149e0	Creator@?$FactoryProduct@VModelInstance@RBX@@VPVInstance@2@$1?sModel@2@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_004149e0.cpp	
+00414c50	Creator@?$FactoryProduct@VScript@RBX@@VInstance@2@$1?sScript@2@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_00414c50.cpp	
+00414ec0	Creator@?$FactoryProduct@VLocalScript@RBX@@VScript@2@$1?sLocalScript@2@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_00414ec0.cpp	
+00415150	Creator@?$FactoryProduct@VChangeHistoryService@RBX@@VInstance@2@$1?sChangeHistoryService@2@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_00415150.cpp	
+004178a0	?$CComContainedObject@VCLuaFunction@@@ATL	5		no header class	high	Inferred_004178a0.cpp	
+00417e20	?$CComContainedObject@VCLuaFunction@@@ATL	3		no header class	medium	AutoRecover_00417e20.cpp	
+0041a890	?$holder@V?$function@$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@ZV?$allocator@X@2@@boost@@@any@boost	2		no header class	high	AutoRecover_0041a890.cpp	
+0041e720	Creator@?$FactoryProduct@VDecal@RBX@@VFaceInstance@2@$1?sDecal@2@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_0041e720.cpp	
+0041ea40	Creator@?$FactoryProduct@VPartInstance@RBX@@VPVInstance@2@$1?sPart@2@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_0041ea40.cpp	
+00420950	CXTPReportRecordItem	62		no header class	low	AutoRecover_00420950.cpp	
+0042adb0	EventHandler	0		base class not in headers	high	Inferred_0042adb0.cpp	
+0042ae20	EventHandler	3		base class not in headers	high	Inferred_0042ae20.cpp	
+0042b080	?$holder@V?$function@$$A6AXPBVPropertyDescriptor@Reflection@RBX@@@ZV?$allocator@X@std@@@boost@@@any@boost	2		no header class	high	AutoRecover_0042b080.cpp	
+0042b870	?$holder@V?$function@$$A6AXPBVPropertyDescriptor@Reflection@RBX@@@ZV?$allocator@X@std@@@boost@@@any@boost	7		no header class	high	AutoRecover_0042b870.cpp	
+0042dde0	Creator@?$FactoryProduct@VScriptContext@RBX@@VInstance@2@$1?sScriptContext@2@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_0042dde0.cpp	
+004325a0	Creator@?$FactoryProduct@VAccoutrement@RBX@@VInstance@2@$1?sAccoutrement@2@3QBDB@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_004325a0.cpp	
+00432810	Creator@?$FactoryProduct@VHat@RBX@@VAccoutrement@2@$1?sHat@2@3QBDB@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_00432810.cpp	
+00433360	CNullDoc	12		base class not in headers	medium	W1_Tiny.cpp	
+00440a00	Creator@?$FactoryProduct@VSoundService@Soundscape@RBX@@VInstance@3@$1?sSoundService@23@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_00440a00.cpp	
+00440c70	Creator@?$FactoryProduct@VSoundChannel@Soundscape@RBX@@VInstance@3@$1?sSoundChannel@23@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_00440c70.cpp	
+00442fc0	RBX::Reflection::Metadata::Classes	2		base class not in headers	high	AutoRecover_00442fc0.cpp	
+00443020	RBX::Reflection::Metadata::Members	2		base class not in headers	low	AutoRecover_00443020.cpp	
+004485b0	?$EnumPropDescriptor@VCRenderSettings@@W4AASamples@1@@Reflection@RBX	4		no header class	low	Inferred_004485b0.cpp|NativeLinkReflectionBodies.cpp	
+00448b10	?$EnumPropDescriptor@VCRenderSettings@@W4AASamples@1@@Reflection@RBX	5		no header class	low	Inferred_00448b10.cpp|NativeLinkReflectionBodies.cpp	
+00448c20	?$EnumPropDescriptor@VCRenderSettings@@W4AASamples@1@@Reflection@RBX	15		no header class	low	Inferred_00448c20.cpp	
+0044d560	Creator@?$FactoryProduct@VGameSettings@RBX@@VItem@GlobalSettings@2@$1?sGameSettings@2@3QBDB@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_0044d560.cpp	
+00452950	Creator@?$FactoryProduct@VVisit@RBX@@VInstance@2@$1?sVisit@2@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_00452950.cpp	
+00458150	CRobloxReportView::CStatsItemRecord	1		no header class	high	AutoRecover_00458150.cpp	
+0045acc0	G3D::GImage	0	~GImage	header vtable order, size matches RTTI vtable (1): rebuild/2008-06/native-headers/g3d-image-2008/G3D/GImage.h	high	AutoRecover_0045acc0.cpp	
+0045c3b0	?$Table@VTextureArgs@TextureManager@G3D@@V?$ReferenceCountedPointer@VTexture@G3D@@@3@@G3D	1		no header class	high	AutoRecover_0045c3b0.cpp	
+0045c410	?$Table@VTextureArgs@TextureManager@G3D@@V?$ReferenceCountedPointer@VTexture@G3D@@@3@@G3D	3		no header class	high	AutoRecover_0045c410.cpp	
+0045d950	Creator@?$FactoryProduct@VControllerService@RBX@@VInstance@2@$1?sControllerService@2@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_0045d950.cpp	
+0045dbc0	Creator@?$FactoryProduct@VCamera@RBX@@VInstance@2@$1?sCamera@2@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_0045dbc0.cpp	
+0045fe10	CRobloxWnd	12	GetMessageMap	MFC CObject/CCmdTarget vtable order; slot12 GetMessageMap proven by exact check (MFC9 DECLARE_MESSAGE_MAP)	high	Stopgap2_00412cf0.cpp|Unit_0045fe10.cpp	Unit_0045fe10.cpp
+00464c60	EventData@?$MarshaledListener@VInstance@RBX@@VPropertyChanged@2@V12@V32@@RBX	0		no header class	high	AutoRecover_00464c60.cpp	
+00469080	DxUserInput	3		header layout size 10 != RTTI vtable 8 (untrusted)	high	AutoRecover_00469080.cpp	
+004690b0	DxUserInput	1		header layout size 10 != RTTI vtable 8 (untrusted)	high	AutoRecover_004690b0.cpp	
+004690c0	DxUserInput	1		header layout size 10 != RTTI vtable 8 (untrusted)	high	AutoRecover_004690c0.cpp	
+00473790	G3D::GImage::Error	0		base class not in headers	high	AutoRecover_00473790.cpp	
+004781c0	CXTPReportRecordItem	63		no header class	low	AutoRecover_004781c0.cpp|Unit_004781c0.cpp	Unit_004781c0.cpp
+0047d410	?$chain_client@V?$chain@Uinput@iostreams@boost@@DU?$char_traits@D@std@@V?$allocator@D@5@@iostreams@boost@@@detail@iostreams@boost	1		no header class	low	AutoRecover_0042b400.cpp|AutoRecover_004d81c0.cpp|AutoRecover_004e8e70.cpp	
+0047edc0	G3D::Win32Window	30		header layout size 32 != RTTI vtable 40 (untrusted)	high	AutoRecover_0047edc0.cpp	
+0047edf0	G3D::Win32Window	28		header layout size 32 != RTTI vtable 40 (untrusted)	high	AutoRecover_0047edf0.cpp	
+0047fa00	G3D::GWindow	37		slot beyond header-declared virtuals (base/unknown)	medium	AutoRecover_0047fa00.cpp	
+0047fbe0	G3D::Win32Window	9		header layout size 32 != RTTI vtable 40 (untrusted)	high	AutoRecover_0047fbe0.cpp	
+00483240	G3D::Win32Window	39		slot beyond header-declared virtuals (base/unknown)	high	AutoRecover_00483240.cpp	
+0048a650	?$DescribedCreatable@VPlayer@Network@RBX@@VInstance@3@$1?sPlayer@23@3PADA@RBX	0		no header class	medium	AutoRecover_0048a650.cpp	
+0048b250	boost::any::placeholder	0		no header class	low	AutoRecover_0048b250.cpp	
+0048dca0	?$holder@V?$function@$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$shared_ptr@VInstance@RBX@@@boost@@@ZV?$allocator@X@2@@boost@@@any@boost	2		no header class	high	AutoRecover_0048dca0.cpp	
+0048e810	Creator@?$FactoryProduct@VHopperBin@RBX@@VBackpackItem@2@$1?sHopperBin@2@3QBDB@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_0048e810.cpp	
+0048ea80	Creator@?$FactoryProduct@VStarterPackService@RBX@@VHopper@2@$1?sStarterPackService@2@3QBDB@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_0048ea80.cpp	
+0048ecf0	Creator@?$FactoryProduct@VLegacyHopperService@RBX@@VHopper@2@$1?sLegacyHopperService@2@3QBDB@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_0048ecf0.cpp	
+0048eda0	Creator@?$FactoryProduct@VBackpack@RBX@@VHopper@2@$1?sBackpack@2@3QBDB@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_0048eda0.cpp	
+0048f2a0	Creator@?$FactoryProduct@VSpawnerService@RBX@@VInstance@2@$1?sSpawnerService@2@3QBDB@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_0048f2a0.cpp	
+0048f510	Creator@?$FactoryProduct@VShirtGraphic@RBX@@VCharacterAppearance@2@$1?sShirtGraphic@2@3QBDB@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_0048f510.cpp	
+0048fff0	Creator@?$FactoryProduct@VBodyColors@RBX@@VCharacterAppearance@2@$1?sBodyColors@2@3QBDB@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_0048fff0.cpp	
+00490260	Creator@?$FactoryProduct@VSkin@RBX@@VCharacterAppearance@2@$1?sSkin@2@3QBDB@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_00490260.cpp	
+004904d0	Creator@?$FactoryProduct@VTeams@RBX@@VInstance@2@$1?sTeams@2@3QBDB@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_004904d0.cpp	
+00490580	Creator@?$FactoryProduct@VTimerService@RBX@@VInstance@2@$1?sTimerService@2@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_00490580.cpp	
+004940d0	RBX::Network::Player	0		base class not in headers	high	AutoRecover_004940d0.cpp	
+0049a260	Creator@?$FactoryProduct@VClient@Network@RBX@@VPeer@23@$1?sClient@23@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_0049a260.cpp	
+0049a4d0	Creator@?$FactoryProduct@VServer@Network@RBX@@VPeer@23@$1?sServer@23@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_0049a4d0.cpp	
+0049b160	?$BoundFuncDesc@VPlayers@Network@RBX@@$$A6A?AV?$shared_ptr@VInstance@RBX@@@boost@@H@Z$00@Reflection@RBX	1		no header class	high	AutoRecover_0049b160.cpp	
+0049b8e0	?$BoundFuncDesc@VPlayers@Network@RBX@@$$A6A?AV?$shared_ptr@VInstance@RBX@@@boost@@V45@@Z$00@Reflection@RBX	1		no header class	high	AutoRecover_0049b8e0.cpp	
+0049ea80	Creator@?$FactoryProduct@VNetworkSettings@RBX@@VItem@GlobalSettings@2@$1?sNetworkSettings@2@3QBDB@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_0049ea80.cpp	
+0049f620	?$holder@V?$function@$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H0@ZV?$allocator@X@2@@boost@@@any@boost	2		no header class	high	AutoRecover_0049f620.cpp	
+004a0780	?$BoundFuncDesc@VClient@Network@RBX@@$$A6AXH@Z$00@Reflection@RBX	1		no header class	high	AutoRecover_004a0780.cpp	
+004a2c20	RBX::Network::Server::ClientProxy	5		base class not in headers	high	ClientProxyOnReceive.cpp	
+004a3290	RBX::Network::Server::ClientProxy	16		base class not in headers	high	ClientProxyRecovery_004a1570.cpp	
+004a38d0	Creator@?$FactoryProduct@VMessage@RBX@@VInstance@2@$1?sMessage@2@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_004a38d0.cpp	
+004a4830	?$BoundFuncDesc@VServer@Network@RBX@@$$A6AXH@Z$00@Reflection@RBX	1		no header class	high	AutoRecover_004a4830.cpp	
+004a4fa0	Creator@?$FactoryProduct@VHint@RBX@@VMessage@2@$1?sHint@2@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_004a4fa0.cpp	
+004ab7f0	FilePacketLogger	0		base class not in headers	high	AutoRecover_004ab7f0.cpp	
+004b19b0	?$holder@V?$function@$$A6AXXZV?$allocator@X@std@@@boost@@@any@boost	2		no header class	high	AutoRecover_004b19b0.cpp	
+004b1e30	?$holder@V?$function@$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@ZV?$allocator@X@2@@boost@@@any@boost	2		no header class	high	AutoRecover_004b1e30.cpp	
+004b21c0	Creator@?$FactoryProduct@VLighting@RBX@@VInstance@2@$1?sLighting@2@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_004b21c0.cpp	
+004b2430	Creator@?$FactoryProduct@VSnap@RBX@@VJointInstance@2@$1?sSnap@2@3QBDB@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_004b2430.cpp	
+004b26a0	Creator@?$FactoryProduct@VWeld@RBX@@VJointInstance@2@$1?sWeld@2@3QBDB@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_004b26a0.cpp	
+004b2df0	Creator@?$FactoryProduct@VRotateP@RBX@@VJointInstance@2@$1?sRotateP@2@3QBDB@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_004b2df0.cpp	
+004b3060	Creator@?$FactoryProduct@VRotateV@RBX@@VJointInstance@2@$1?sRotateV@2@3QBDB@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_004b3060.cpp	
+004b32d0	Creator@?$FactoryProduct@VMotor@RBX@@VJointInstance@2@$1?sMotor@2@3QBDB@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_004b32d0.cpp	
+004b4110	?$BoundFuncDesc@VReplicator@Network@RBX@@$$A6AXXZ$0A@@Reflection@RBX	1		no header class	high	ReplicatorRecovery_004b96b0.cpp	
+004c83b0	RBX::Network::DirectPhysicsReceiver	2		base class not in headers	high	DirectPhysicsReceiverPacket.cpp	
+004d77b0	?$holder@V?$function@$$A6AX_N@ZV?$allocator@X@std@@@boost@@@any@boost	3		no header class	high	AutoRecover_004d77b0.cpp	
+004d7810	?$holder@V?$function@$$A6AX_N@ZV?$allocator@X@std@@@boost@@@any@boost	5		no header class	high	AutoRecover_004d7810.cpp	
+004d7a70	?$holder@V?$function@$$A6AX_N@ZV?$allocator@X@std@@@boost@@@any@boost	1		no header class	high	AutoRecover_004d7a70.cpp	
+004d7a80	?$holder@V?$function@$$A6AX_N@ZV?$allocator@X@std@@@boost@@@any@boost	2		no header class	high	AutoRecover_004d7a80.cpp	
+004d7db0	RBX::RenderBase::SimpleSceneManager	1		header layout size 177 != RTTI vtable 7 (untrusted)	high	AutoRecover_0053f1e0.cpp|AutoRecover_0053fe10.cpp|AutoRecover_00540058.cpp	
+004d8310	RBX::RenderBase::SimpleSceneManager	3		header layout size 177 != RTTI vtable 7 (untrusted)	high	AutoRecover_0053f6a0.cpp	
+004d8d10	Creator@?$FactoryProduct@VSky@RBX@@VInstance@2@$1?sSky@2@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_004d8d10.cpp	
+004dab30	Ogre::MemoryDataStream	0		no header class	high	AutoRecover_004dab30.cpp	
+004e5b40	G3D::_WeakPtr	0	~_WeakPtr	header vtable order, size matches RTTI vtable (2): tools/rbxgs/Client/Rendering/g3d/include/G3D/ReferenceCount.h	high	AutoRecover_004e5b40.cpp	
+004e70c0	RBX::ViewNew::Texture	12		slot beyond header-declared virtuals (base/unknown)	high	AutoRecover_004e70c0.cpp	
+004e7100	?$WeakReferenceCountedPointer@VAggregateChunk@RenderBase@RBX@@@G3D	2		no header class	high	AutoRecover_004e7100.cpp	
+004e7160	?$WeakReferenceCountedPointer@VAggregateChunk@RenderBase@RBX@@@G3D	4		no header class	high	AutoRecover_004e7160.cpp	
+004e71c0	?$WeakReferenceCountedPointer@VAggregateChunk@RenderBase@RBX@@@G3D	6		no header class	high	AutoRecover_004e71c0.cpp	
+004e7220	RBX::ViewNew::Texture	14		slot beyond header-declared virtuals (base/unknown)	high	AutoRecover_004e7220.cpp	
+004e7280	RBX::ViewNew::Texture	16		slot beyond header-declared virtuals (base/unknown)	high	AutoRecover_004e7280.cpp	
+004e72e0	RBX::ViewNew::Texture	18		slot beyond header-declared virtuals (base/unknown)	high	AutoRecover_004e72e0.cpp	
+004e7340	RBX::ViewNew::Texture	20		slot beyond header-declared virtuals (base/unknown)	high	AutoRecover_004e7340.cpp	
+004e9000	RBX::ViewNew::Texture	0		header layout size 7 != RTTI vtable 22 (untrusted)	high	AutoRecover_004e9000.cpp	
+004ec070	RBX::ViewNew::Texture	5		header layout size 7 != RTTI vtable 22 (untrusted)	high	AutoRecover_004ec070.cpp	
+004f0540	RBX::ViewNew::Texture	10		slot beyond header-declared virtuals (base/unknown)	high	AutoRecover_004f0540.cpp	
+00500d30	RBX::ViewNew::LevelBuilder	0	build	header vtable order, size matches RTTI vtable (7): rebuild/2008-06/native-headers/ViewNew/QuadVolume.h	low	AutoRecover_004f4cb0.cpp|AutoRecover_004fcfb0.cpp|AutoRecover_00500180.cpp	
+0053f580	RBX::RenderBase::AggregatingSceneManager	2		header layout size 177 != RTTI vtable 7 (untrusted)	high	AutoRecover_0053f580.cpp	
+0053f6a0	RBX::RenderBase::AggregatingSceneManager	3		header layout size 177 != RTTI vtable 7 (untrusted)	high	AutoRecover_0053f6a0.cpp	
+00540058	CXTPDockingPaneTabbedContainer::CContainerDropTarget	29		no header class	medium	AutoRecover_00540058.cpp	
+00540240	RBX::RenderBase::AggregatingSceneManager	0		header layout size 177 != RTTI vtable 7 (untrusted)	high	AutoRecover_00540240.cpp	
+00540300	RBX::RenderBase::AggregatingSceneManager	6		header layout size 177 != RTTI vtable 7 (untrusted)	high	Inferred_00540300.cpp	
+00541090	?$WeakReferenceCountedPointer@VChunk@RenderBase@RBX@@@G3D	1		no header class	high	AutoRecover_00541090.cpp	
+0054a9c0	RBX::RenderBase::Mesh	0		header layout size 5 != RTTI vtable 1 (untrusted)	high	Inferred_0054a9c0.cpp	
+00551d50	RBX::TextureProxyBase	0		header layout size 7 != RTTI vtable 8 (untrusted)	high	AutoRecover_00551d50.cpp	
+00551d80	RBX::Render::TextureProxy	0		header layout size 8 != RTTI vtable 9 (untrusted)	high	AutoRecover_00551d80.cpp	
+00552690	RBX::RenderBase::AggregateChunk	3		header layout size 8 != RTTI vtable 10 (untrusted)	high	AutoRecover_00552690.cpp	
+005526b0	RBX::RenderBase::AggregateChunk	4		header layout size 8 != RTTI vtable 10 (untrusted)	high	AutoRecover_005526b0.cpp	
+005526e0	RBX::RenderBase::AggregateChunk	5		header layout size 8 != RTTI vtable 10 (untrusted)	high	AutoRecover_005526e0.cpp	
+00552720	RBX::RenderBase::AggregateChunk	6		header layout size 8 != RTTI vtable 10 (untrusted)	high	AutoRecover_00552720.cpp	
+00555f70	?$holder@V?$function@$$A6AXMM@ZV?$allocator@X@std@@@boost@@@any@boost	2		no header class	high	AutoRecover_00555f70.cpp	
+00557490	RBX::Instance	15		base class not in headers	low	Stopgap2_00453000.cpp	
+0055af90	RBX::Instance	1		base class not in headers	low	AutoRecover_005c3ab0.cpp|AutoRecover_005d8740.cpp|AutoRecover_0062ccd0.cpp	
+0055edd0	?$DescribedNonCreatable@VContentProvider@RBX@@VInstance@2@$1?sContentProvider@2@3PADA@RBX	17		no header class	high	AutoRecover_0055edd0.cpp	
+005613b0	?$DescribedNonCreatable@VContentProvider@RBX@@VInstance@2@$1?sContentProvider@2@3PADA@RBX	16		no header class	high	AutoRecover_005613b0.cpp	
+00563bd0	?$DescribedCreatable@VDebugSettings@RBX@@VItem@GlobalSettings@2@$1?sDebugSettings@2@3QBDB@RBX	0		no header class	medium	AutoRecover_00563bd0.cpp	
+00564290	?$TypedPropertyDescriptor@N@Reflection@RBX	5		no header class	medium	Inferred_00564290.cpp	
+00564944	CStandardOutputView	140		base class not in headers	high	AutoRecover_00564944.cpp	
+00568d10	?$DescribedNonCreatable@VDataModel@RBX@@VServiceProvider@2@$1?sDataModel@2@3QBDB@RBX	0		no header class	low	AutoRecover_00568d10.cpp	
+00568d20	?$DescribedNonCreatable@VDataModel@RBX@@VServiceProvider@2@$1?sDataModel@2@3QBDB@RBX	0		no header class	low	AutoRecover_00568d20.cpp	
+00568d30	?$DescribedNonCreatable@VDataModel@RBX@@VServiceProvider@2@$1?sDataModel@2@3QBDB@RBX	0		no header class	low	AutoRecover_00568d30.cpp	
+00568e60	?$DescribedNonCreatable@VDataModel@RBX@@VServiceProvider@2@$1?sDataModel@2@3QBDB@RBX	0		no header class	low	AutoRecover_00568e60.cpp	
+00568e70	?$DescribedNonCreatable@VDataModel@RBX@@VServiceProvider@2@$1?sDataModel@2@3QBDB@RBX	0		no header class	low	AutoRecover_00568e70.cpp	
+00568e80	?$DescribedNonCreatable@VDataModel@RBX@@VServiceProvider@2@$1?sDataModel@2@3QBDB@RBX	0		no header class	low	AutoRecover_00568e80.cpp	
+00568e90	?$DescribedNonCreatable@VDataModel@RBX@@VServiceProvider@2@$1?sDataModel@2@3QBDB@RBX	0		no header class	low	AutoRecover_00568e90.cpp	
+00569060	?$DescribedNonCreatable@VDataModel@RBX@@VServiceProvider@2@$1?sDataModel@2@3QBDB@RBX	0		no header class	low	AutoRecover_00569060.cpp	
+005696d0	RBX::StandardOut	0		base class not in headers	high	AutoRecover_005696d0.cpp	
+0056f7e0	?$TypedPropertyDescriptor@VContentId@RBX@@@Reflection@RBX	11		no header class	medium	TypedPropertyContentIdRead.cpp	
+00572bc0	?$DescribedNonCreatable@VDataModel@RBX@@VServiceProvider@2@$1?sDataModel@2@3QBDB@RBX	1		no header class	low	AppUnit570_2008ServiceProvider.cpp	
+00572ca0	RBX::ServiceProvider	7		base class not in headers	low	AutoRecover_00572ca0.cpp|Stopgap2_00453000.cpp	
+00572e40	RBX::ServiceProvider	13		base class not in headers	low	AutoRecover_00572e40.cpp	
+00573c00	RBX::GuiRoot	24		base class not in headers	high	GuiRootRender.cpp	
+00575750	RBX::DataModel	7		base class not in headers	high	Stopgap2_00453000.cpp	
+00575d90	RBX::DataModel	0		base class not in headers	high	DataModelEvaluate.cpp|DataModelEvaluateFix.cpp	
+00578160	Creator@?$FactoryProduct@VLocalBackpackItem@RBX@@VWidget@2@$1?sLocalBackpackItem@2@3QBDB@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_00578160.cpp	
+00578210	Creator@?$FactoryProduct@VLocalBackpack@RBX@@VRelativePanel@2@$1?sLocalBackpack@2@3QBDB@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_00578210.cpp	
+00579100	?$BoundFuncDesc@VDataModel@RBX@@$$A6A?AV?$shared_ptr@$$CBV?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@@boost@@VContentId@2@@Z$00@Reflection@RBX	1		no header class	high	AutoRecover_00579100.cpp	
+0057a830	?$DescribedNonCreatable@VDataModel@RBX@@VServiceProvider@2@$1?sDataModel@2@3QBDB@RBX	0		no header class	low	AutoRecover_0057a830.cpp	
+0057a840	?$DescribedNonCreatable@VDataModel@RBX@@VServiceProvider@2@$1?sDataModel@2@3QBDB@RBX	0		no header class	low	AutoRecover_0057a840.cpp	
+0057aca0	?$DescribedNonCreatable@VDataModel@RBX@@VServiceProvider@2@$1?sDataModel@2@3QBDB@RBX	0		no header class	low	AutoRecover_0057aca0.cpp	
+0057b140	RBX::DataModel	0		base class not in headers	high	AutoRecover_0057b140.cpp	
+0057b150	RBX::DataModel	0		base class not in headers	high	AutoRecover_0057b150.cpp	
+0057b630	RBX::DataModel	15		base class not in headers	high	Stopgap2_00453000.cpp|Unit_0057b630.cpp	Unit_0057b630.cpp
+00580040	Creator@?$FactoryProduct@VMotorFeature@RBX@@VFeature@2@$1?sMotorFeature@2@3QBDB@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_00580040.cpp	
+005802b0	Creator@?$FactoryProduct@VHole@RBX@@VFeature@2@$1?sHole@2@3QBDB@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_005802b0.cpp	
+00580520	Creator@?$FactoryProduct@VVelocityMotor@RBX@@VJointInstance@2@$1?sVelocityMotor@2@3QBDB@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_00580520.cpp	
+00583850	?$DescribedCreatable@VModelInstance@RBX@@VPVInstance@2@$1?sModel@2@3PADA@RBX	0		no header class	medium	AutoRecover_00583850.cpp	
+00598c20	RBX::PartInstance	1		base class not in headers	low	AppUnit598PartInstance.cpp|PartInstanceSetName.cpp	
+005a2c80	RBX::Workspace	0		base class not in headers	high	AutoRecover_005a2c80.cpp	
+005a3230	Creator@?$FactoryProduct@VFlag@RBX@@VTool@2@$1?sFlag@2@3QBDB@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_005a3230.cpp	
+005ae6d0	RBX::ScriptContext	0		base class not in headers	high	AutoRecover_005ae6d0.cpp	
+005b0f40	RBX::Accoutrement	0		base class not in headers	high	AutoRecover_005b0f40.cpp	
+005b1300	?$DescribedCreatable@VHat@RBX@@VAccoutrement@2@$1?sHat@2@3QBDB@RBX	0		no header class	medium	AutoRecover_005b1300.cpp	
+005b1720	?$FactoryProduct@VHat@RBX@@VAccoutrement@2@$1?sHat@2@3QBDB@RBX	17		no header class	high	AutoRecover_005b1720.cpp|Inferred_005b1720.cpp	
+005b2ce0	?$DescribedCreatable@VHat@RBX@@VAccoutrement@2@$1?sHat@2@3QBDB@RBX	0		no header class	medium	AutoRecover_005b2ce0.cpp	
+005bda60	Creator@?$FactoryProduct@VStockSound@@VSoundChannel@Soundscape@RBX@@$1?sStockSound@@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_005bda60.cpp	
+005c0be0	Creator@?$FactoryProduct@VClickDetector@RBX@@VInstance@2@$1?sClickDetector@2@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_005c0be0.cpp	
+005c0e50	Creator@?$FactoryProduct@VExplosion@RBX@@VInstance@2@$1?sExplosion@2@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_005c0e50.cpp	
+005c10c0	Creator@?$FactoryProduct@VFlagStand@RBX@@VPartInstance@2@$1?sFlagStand@2@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_005c10c0.cpp	
+005c1330	Creator@?$FactoryProduct@VFlagStandService@RBX@@VInstance@2@$1?sFlagStandService@2@3QBDB@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_005c1330.cpp	
+005c15a0	Creator@?$FactoryProduct@VForceField@RBX@@VInstance@2@$1?sForceField@2@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_005c15a0.cpp	
+005c1810	Creator@?$FactoryProduct@VGeometryService@RBX@@VInstance@2@$1?sGeometryService@2@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_005c1810.cpp	
+005c1cf0	Creator@?$FactoryProduct@VBodyForce@RBX@@VBodyMover@2@$1?sBodyForce@2@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_005c1cf0.cpp	
+005c1f60	Creator@?$FactoryProduct@VBodyThrust@RBX@@VBodyMover@2@$1?sBodyThrust@2@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_005c1f60.cpp	
+005c2440	Creator@?$FactoryProduct@VBodyVelocity@RBX@@VBodyMover@2@$1?sBodyVelocity@2@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_005c2440.cpp	
+005c26b0	Creator@?$FactoryProduct@VBodyAngularVelocity@RBX@@VBodyMover@2@$1?sBodyAngularVelocity@2@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_005c26b0.cpp	
+005c2920	Creator@?$FactoryProduct@VRocket@RBX@@VBodyMover@2@$1?sRocket@2@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_005c2920.cpp	
+005c2e90	Creator@?$FactoryProduct@VDebrisService@RBX@@VInstance@2@$1?sDebrisService@2@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_005c2e90.cpp	
+005c3370	Creator@?$FactoryProduct@VSparkles@RBX@@VInstance@2@$1?sSparkles@2@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_005c3370.cpp	
+005c3e20	Creator@?$FactoryProduct@VObjectValue@RBX@@VInstance@2@$1?sObjectValue@2@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_005c3e20.cpp	
+005c72e0	RBX::MouseCommand	1		header layout size 6 != RTTI vtable 16 (untrusted)	low	AutoRecover_00553340.cpp	
+005c99f0	?$BoundFuncDesc@VProfilingItem@@$$A6A?AUTuple@Reflection@RBX@@N@Z$00@Reflection@RBX	1		no header class	high	AutoRecover_005c99f0.cpp	
+005c9fe0	ProfilingItem	16		base class not in headers	high	DebugSettingsProfiler.cpp	
+005d37d0	RBX::SpawnLocation	12		base class not in headers	high	SpawnLocationTouched.cpp	
+005d74b0	Ogre::RbxSceneManager	114		header layout size 171 != RTTI vtable 229 (untrusted)	high	AutoRecover_007f66f0.cpp	
+005d7980	CXTPReportControl	102		no header class	high	AutoRecover_007f63f0.cpp	
+005df840	?$DescribedCreatable@VLighting@RBX@@VInstance@2@$1?sLighting@2@3PADA@RBX	0		no header class	medium	AutoRecover_005df840.cpp	
+005df850	?$DescribedCreatable@VLighting@RBX@@VInstance@2@$1?sLighting@2@3PADA@RBX	0		no header class	medium	AutoRecover_005df850.cpp	
+005df860	?$DescribedCreatable@VLighting@RBX@@VInstance@2@$1?sLighting@2@3PADA@RBX	0		no header class	medium	AutoRecover_005df860.cpp	
+005e1420	?$DescribedCreatable@VLighting@RBX@@VInstance@2@$1?sLighting@2@3PADA@RBX	0		no header class	medium	AutoRecover_005e1420.cpp	
+005e1430	?$DescribedCreatable@VLighting@RBX@@VInstance@2@$1?sLighting@2@3PADA@RBX	0		no header class	medium	AutoRecover_005e1430.cpp	
+005e1440	?$DescribedCreatable@VLighting@RBX@@VInstance@2@$1?sLighting@2@3PADA@RBX	0		no header class	medium	AutoRecover_005e1440.cpp	
+005e1450	?$DescribedCreatable@VLighting@RBX@@VInstance@2@$1?sLighting@2@3PADA@RBX	0		no header class	medium	AutoRecover_005e1450.cpp	
+005e1460	?$DescribedCreatable@VLighting@RBX@@VInstance@2@$1?sLighting@2@3PADA@RBX	0		no header class	medium	AutoRecover_005e1460.cpp	
+005e1ce0	RBX::Lighting	0		base class not in headers	high	AutoRecover_005e1ce0.cpp	
+005e1cf0	RBX::Lighting	0		base class not in headers	high	AutoRecover_005e1cf0.cpp	
+005e1d00	RBX::Lighting	0		base class not in headers	high	AutoRecover_005e1d00.cpp	
+005e1d10	RBX::Lighting	0		base class not in headers	high	AutoRecover_005e1d10.cpp	
+005e1d20	RBX::Lighting	0		base class not in headers	high	AutoRecover_005e1d20.cpp	
+005e1d30	RBX::Lighting	0		base class not in headers	high	AutoRecover_005e1d30.cpp	
+005e1d40	RBX::Lighting	0		base class not in headers	high	AutoRecover_005e1d40.cpp	
+005e1d50	RBX::Lighting	0		base class not in headers	high	AutoRecover_005e1d50.cpp	
+005e28e0	RBX::RotatePJoint	0		header layout size 7 != RTTI vtable 15 (untrusted)	medium	AutoRecover_005e28e0.cpp	
+005ed830	?$SurfaceEnumPropDescriptor@$00W4SurfaceType@RBX@@@RBX	15		no header class	low	Inferred_005ed830.cpp	
+005ee210	?$SurfaceEnumPropDescriptor@$00W4SurfaceType@RBX@@@RBX	7		no header class	low	AutoRecover_005ee210.cpp|Inferred_005ee210.cpp	
+005ee310	?$SurfaceEnumPropDescriptor@$00W4InputType@Controller@RBX@@@RBX	12		no header class	low	AutoRecover_005ee310.cpp	
+005ee860	?$SurfaceEnumPropDescriptor@$00W4SurfaceType@RBX@@@RBX	17		no header class	low	AutoRecover_005ee860.cpp|Inferred_005ee860.cpp	
+005ee970	?$SurfaceEnumPropDescriptor@$00W4InputType@Controller@RBX@@@RBX	17		no header class	low	AutoRecover_005ee970.cpp	
+005eebd0	?$SurfaceEnumPropDescriptor@$00W4InputType@Controller@RBX@@@RBX	7		no header class	low	Inferred_005eebd0.cpp	
+005eecc0	?$SurfaceDescriptor@$00@RBX	11		no header class	high	Inferred_005eecc0.cpp	
+0060a2f0	G3D::GWindow	33		slot beyond header-declared virtuals (base/unknown)	low	AutoRecover_0041c8f0.cpp|AutoRecover_0042b800.cpp|AutoRecover_0045ecc0.cpp	
+0060cb70	RBX::BallBallContact	0		base class not in headers	high	AutoRecover_0060cb70.cpp	
+00618130	RBX::NullTool	12		base class not in headers	high	AutoRecover_00618130.cpp	
+00618cd0	?$FactoryProduct@VTool@RBX@@VBackpackItem@2@$1?sTool@2@3QBDB@RBX	36		no header class	medium	AutoRecover_00618cd0.cpp|Inferred_00618cd0.cpp	
+0062a3d0	?$holder@V?$function@$$A6AXV?$shared_ptr@VInstance@RBX@@@boost@@M@ZV?$allocator@X@std@@@boost@@@any@boost	2		no header class	high	AutoRecover_0062a3d0.cpp	
+00633c10	?$holder@V?$function@$$A6AXN@ZV?$allocator@X@std@@@boost@@@any@boost	2		no header class	high	AutoRecover_00633c10.cpp	
+00634410	?$holder@V?$function@$$A6AXVCoordinateFrame@G3D@@@ZV?$allocator@X@std@@@boost@@@any@boost	2		no header class	high	AutoRecover_00634410.cpp	
+006347a0	TSignalInstance@?$TSignalDesc@$$A6AXH@Z@Reflection@RBX	0		no header class	low	AutoRecover_006347a0.cpp	
+00637a30	?$DescribedCreatable@V?$Value@VBrickColor@RBX@@$1?sBrickColorValue@2@3PADA@RBX@@VInstance@2@$1?sBrickColorValue@2@3PADA@RBX	21		no header class	high	Inferred_00637a30.cpp	
+00637aa0	?$DescribedCreatable@V?$Value@VBrickColor@RBX@@$1?sBrickColorValue@2@3PADA@RBX@@VInstance@2@$1?sBrickColorValue@2@3PADA@RBX	25		no header class	high	Inferred_00637aa0.cpp	
+00639f20	Creator@?$FactoryProduct@V?$Value@H$1?sIntValue@RBX@@3PADA@RBX@@VInstance@2@$1?sIntValue@2@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_00639f20.cpp	
+00639fd0	Creator@?$FactoryProduct@V?$Value@_N$1?sBoolValue@RBX@@3PADA@RBX@@VInstance@2@$1?sBoolValue@2@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_00639fd0.cpp	
+0063a080	Creator@?$FactoryProduct@V?$Value@N$1?sDoubleValue@RBX@@3PADA@RBX@@VInstance@2@$1?sDoubleValue@2@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_0063a080.cpp	
+0063a130	Creator@?$FactoryProduct@V?$Value@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@$1?sStringValue@RBX@@3PADA@RBX@@VInstance@2@$1?sStringValue@2@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_0063a130.cpp	
+0063a1e0	Creator@?$FactoryProduct@V?$Value@VVector3@G3D@@$1?sVector3Value@RBX@@3PADA@RBX@@VInstance@2@$1?sVector3Value@2@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_0063a1e0.cpp	
+0063a290	Creator@?$FactoryProduct@V?$Value@VCoordinateFrame@G3D@@$1?sCFrameValue@RBX@@3PADA@RBX@@VInstance@2@$1?sCFrameValue@2@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_0063a290.cpp	
+0063a340	Creator@?$FactoryProduct@V?$Value@VColor3@G3D@@$1?sColor3Value@RBX@@3PADA@RBX@@VInstance@2@$1?sColor3Value@2@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_0063a340.cpp	
+0063a3f0	Creator@?$FactoryProduct@V?$Value@VBrickColor@RBX@@$1?sBrickColorValue@2@3PADA@RBX@@VInstance@2@$1?sBrickColorValue@2@3PADA@RBX	0	create	ICreator::create is slot 0 (native-headers/util/Object.h); Creator overrides it	high	Inferred_0063a3f0.cpp	
+0063cc30	?$GetSetImpl@P8FlagStand@RBX@@BE?AVBrickColor@2@XZP812@AEXV32@@Z@?$PropDescriptor@VFlagStand@RBX@@VBrickColor@2@@Reflection@RBX	5		no header class	medium	AutoRecover_0063cc30.cpp|Inferred_0063cc30.cpp	
+0063dda0	RBX::AnchorTool	3		base class not in headers	medium	ModelTool.cpp	
+00643070	RBX::ScriptMouseCommand	14		slot beyond header-declared virtuals (base/unknown)	medium	ScriptMouseCommand.cpp	
+0064a510	RBX::CleanStage	5		base class not in headers	high	CleanStageRecovery_0064a420.cpp	
+0064dee0	RBX::ToolMouseCommand	1		base class not in headers	high	Inferred_0064dee0.cpp	
+0064df30	RBX::ToolMouseCommand	8		base class not in headers	high	Inferred_0064df30.cpp	
+00666520	RBX::HUMAN::RunningBase	6		header layout size 8 != RTTI vtable 9 (untrusted)	high	AutoRecover_00666520.cpp	
+00666da0	RBX::HUMAN::Dead	6		base class not in headers	high	AutoRecover_00666da0.cpp|Inferred_00666da0.cpp	
+0066fe30	RBX::AdornRbxGfx	12	drawFont2D	header vtable order, size matches RTTI vtable (25): rebuild/2008-06/native-headers/RbxGraphics/AdornRbxGfx2008.h	high	AutoRecover_0066fe30.cpp	
+006700c0	Ogre::FileStreamDataStream	0		no header class	high	AutoRecover_006700c0.cpp	
+006700e0	RBX::AdornRbxGfx	7	getTextureSize	header vtable order, size matches RTTI vtable (25): rebuild/2008-06/native-headers/RbxGraphics/AdornRbxGfx2008.h	high	AutoRecover_006700e0.cpp	
+00670210	RBX::AdornRbxGfx	8	line2d	header vtable order, size matches RTTI vtable (25): rebuild/2008-06/native-headers/RbxGraphics/AdornRbxGfx2008.h	high	AutoRecover_00670210.cpp	
+00670710	?$SharedPtr@VRbxFont@Ogre@@@Ogre	1		no header class	high	AutoRecover_00670710.cpp	
+00670d50	RBX::AdornRbxGfx	2	finishRenderPass	header vtable order, size matches RTTI vtable (25): rebuild/2008-06/native-headers/RbxGraphics/AdornRbxGfx2008.h	high	AutoRecover_00670d50.cpp	
+006741f0	RBX::AdornRbxGfx	0	~AdornRbxGfx	header vtable order, size matches RTTI vtable (25): rebuild/2008-06/native-headers/RbxGraphics/AdornRbxGfx2008.h	high	AutoRecover_006741f0.cpp	
+00674790	RBX::AdornRbxGfx	19	cylinderAlongX	header vtable order, size matches RTTI vtable (25): rebuild/2008-06/native-headers/RbxGraphics/AdornRbxGfx2008.h	high	AutoRecover_00674790.cpp	
+006764a0	RBX::AdornG3D	5	getHeight	header vtable order, size matches RTTI vtable (25): rebuild/2008-06/native-headers/AppDraw/AdornG3D2008.h	high	AutoRecover_006764a0.cpp	
+006764b0	RBX::AdornG3D	6	setTexture	header vtable order, size matches RTTI vtable (25): rebuild/2008-06/native-headers/AppDraw/AdornG3D2008.h	high	AutoRecover_006764b0.cpp	
+00676570	RBX::AdornG3D	14	setColor	header vtable order, size matches RTTI vtable (25): rebuild/2008-06/native-headers/AppDraw/AdornG3D2008.h	high	AutoRecover_00676570.cpp	
+0067c4b0	Ogre::VisualEngine	0	~VisualEngine	header vtable order, size matches RTTI vtable (1): rebuild/2008-06/native-headers/OgreRbx/VisualEngine2008.h	high	AutoRecover_0067c4b0.cpp	
+0067c6a0	Ogre::RbxEntity	54		slot beyond header-declared virtuals (base/unknown)	high	OgreRbxEntity.cpp|RenderSceneNew2008.cpp	
+0067daf0	Ogre::RbxEntity	53		slot beyond header-declared virtuals (base/unknown)	high	AutoRecover_0067daf0.cpp|OgreRbxEntity.cpp|OgreRbxEntityCamera2008.cpp	
+0068b780	Ogre::RenderQueue	0		no header class	high	AutoRecover_0068b780.cpp	
+0068cb60	Ogre::DefaultAxisAlignedBoxSceneQuery	0		base class not in headers	high	AutoRecover_0068cb60.cpp	
+0068cc10	Ogre::DefaultSphereSceneQuery	0		base class not in headers	high	AutoRecover_0068cc10.cpp	
+0068ccc0	Ogre::DefaultPlaneBoundedVolumeListSceneQuery	0		base class not in headers	high	AutoRecover_0068ccc0.cpp	
+0068cd70	Ogre::DefaultRaySceneQuery	0		base class not in headers	high	AutoRecover_0068cd70.cpp	
+0068ce10	Ogre::DefaultIntersectionSceneQuery	0		base class not in headers	high	AutoRecover_0068ce10.cpp	
+006918c0	Ogre::Rectangle2D	0		no header class	high	AutoRecover_006918c0.cpp	
+006987c0	Ogre::RbxSceneManager	32		header layout size 171 != RTTI vtable 229 (untrusted)	high	AutoRecover_0069e220.cpp	
+00698890	Ogre::RbxSceneManager	80		header layout size 171 != RTTI vtable 229 (untrusted)	high	AutoRecover_0069e220.cpp	
+0069a2e0	Ogre::SceneNode	0		no header class	high	AutoRecover_0069a2e0.cpp	
+0069af30	Ogre::InstancedGeometry	11		no header class	high	AutoRecover_0069af30.cpp	
+0069fc7e	Ogre::MemoryDataStream	1		no header class	high	AutoRecover_0069fc7e.cpp	
+0069fc84	Ogre::MemoryDataStream	2		no header class	high	AutoRecover_0069fc84.cpp	
+0069fc8a	Ogre::FileStreamDataStream	3		no header class	medium	AutoRecover_0069fc8a.cpp	
+0069fc90	Ogre::FileStreamDataStream	4		no header class	medium	AutoRecover_0069fc90.cpp	
+0069fc96	Ogre::MemoryDataStream	5		no header class	high	AutoRecover_0069fc96.cpp	
+0069fc9c	Ogre::MemoryDataStream	6		no header class	high	AutoRecover_0069fc9c.cpp	
+0069fca2	Ogre::MemoryDataStream	7		no header class	high	AutoRecover_0069fca2.cpp	
+0069fca8	Ogre::MemoryDataStream	8		no header class	high	AutoRecover_0069fca8.cpp	
+0069fcae	Ogre::MemoryDataStream	9		no header class	high	AutoRecover_0069fcae.cpp	
+0069fcb4	Ogre::MemoryDataStream	10		no header class	high	AutoRecover_0069fcb4.cpp	
+0069fcf0	Ogre::RbxSubEntity::RbxSubEntityShadowRenderable	2		base class not in headers	low	AutoRecover_0069fcf0.cpp	
+0069ff66	Ogre::RbxSceneManagerFactory	2		header layout size 3 != RTTI vtable 5 (untrusted)	high	AutoRecover_0069ff66.cpp	
+0069ffc0	Ogre::ManualObject	15		no header class	low	AutoRecover_0069ffc0.cpp	
+006a9450	CXTPControlEditCtrl	83		no header class	high	Unit_006a9450.cpp	Unit_006a9450.cpp
+006aad30	CXTPControlComboBoxEditCtrl	12	GetMessageMap	MFC CObject/CCmdTarget vtable order; slot12 GetMessageMap proven by exact check (MFC9 DECLARE_MESSAGE_MAP)	high	Unit_006aad30.cpp	Unit_006aad30.cpp
+006bdea0	CXTPImageManagerIcon	1	~CXTPImageManagerIcon (scalar deleting dtor)	MFC CObject vtable order (slot0 GetRuntimeClass, slot1 dtor)	high	AutoRecover_006bdea0.cpp	
+006bdec0	CXTPImageManagerIconSet	1	~CXTPImageManagerIconSet (scalar deleting dtor)	MFC CObject vtable order (slot0 GetRuntimeClass, slot1 dtor)	high	AutoRecover_006bdec0.cpp	
+006c0bb0	CXTPImageManager	1	~CXTPImageManager (scalar deleting dtor)	MFC CObject vtable order (slot0 GetRuntimeClass, slot1 dtor)	high	AutoRecover_006c0bb0.cpp	
+006c1e90	CXTPToolBar	90		no header class	low	Unit_006c1e90.cpp	Unit_006c1e90.cpp
+006c47c0	CXTPDialogBar	135		no header class	medium	Unit_006c47c0.cpp	Unit_006c47c0.cpp
+006c47d0	CXTPToolBar	12	GetMessageMap	MFC CObject/CCmdTarget vtable order; slot12 GetMessageMap proven by exact check (MFC9 DECLARE_MESSAGE_MAP)	high	Unit_006c47d0.cpp	Unit_006c47d0.cpp
+006e73c0	CXTPDockingPaneManager	12	GetMessageMap	MFC CObject/CCmdTarget vtable order; slot12 GetMessageMap proven by exact check (MFC9 DECLARE_MESSAGE_MAP)	high	Unit_006e73c0.cpp	Unit_006e73c0.cpp
+006f6650	CXTPControlLabel	81		no header class	high	Inferred_006f6650.cpp	
+006fc350	CXTPPropertyGridToolBar	12	GetMessageMap	MFC CObject/CCmdTarget vtable order; slot12 GetMessageMap proven by exact check (MFC9 DECLARE_MESSAGE_MAP)	high	Unit_006fc350.cpp	Unit_006fc350.cpp
+007052e0	CXTPTabClientWnd::CSingleWorkspace	12	GetMessageMap	MFC CObject/CCmdTarget vtable order; slot12 GetMessageMap proven by exact check (MFC9 DECLARE_MESSAGE_MAP)	high	Unit_007052e0.cpp	Unit_007052e0.cpp
+00706480	CXTPTabClientWnd	12	GetMessageMap	MFC CObject/CCmdTarget vtable order; slot12 GetMessageMap proven by exact check (MFC9 DECLARE_MESSAGE_MAP)	high	Unit_00706480.cpp	Unit_00706480.cpp
+00707950	CXTPDockingPane	1	~CXTPDockingPane (scalar deleting dtor)	MFC CObject vtable order (slot0 GetRuntimeClass, slot1 dtor)	high	AutoRecover_00707950.cpp	
+00709a80	CXTSplitterWnd	12	GetMessageMap	MFC CObject/CCmdTarget vtable order; slot12 GetMessageMap proven by exact check (MFC9 DECLARE_MESSAGE_MAP)	high	Unit_00709a80.cpp	Unit_00709a80.cpp
+0070ff10	CXTPStatusBar	12	GetMessageMap	MFC CObject/CCmdTarget vtable order; slot12 GetMessageMap proven by exact check (MFC9 DECLARE_MESSAGE_MAP)	high	Unit_0070ff10.cpp	Unit_0070ff10.cpp
+007119f0	CXTPPropertyGridItem	24		no header class	low	Stopgap5_00440db0.cpp	
+00716fc0	CXTPPropertyGridView	12	GetMessageMap	MFC CObject/CCmdTarget vtable order; slot12 GetMessageMap proven by exact check (MFC9 DECLARE_MESSAGE_MAP)	high	Unit_00716fc0.cpp	Unit_00716fc0.cpp
+007188c0	RBX::Kernel	3		base class not in headers	high	AutoRecover_00540390.cpp	
+0071c290	CXTPDockBar	12	GetMessageMap	MFC CObject/CCmdTarget vtable order; slot12 GetMessageMap proven by exact check (MFC9 DECLARE_MESSAGE_MAP)	high	Unit_0071c290.cpp	Unit_0071c290.cpp
+007215c0	CXTPMenuBar	12	GetMessageMap	MFC CObject/CCmdTarget vtable order; slot12 GetMessageMap proven by exact check (MFC9 DECLARE_MESSAGE_MAP)	high	Unit_007215c0.cpp	Unit_007215c0.cpp
+0072d5e0	CXTPRibbonTheme::CRibbonColorSet	1		no header class	high	Thunk_0072d5e0.cpp	
+007457e0	CXTPControlButton	1	~CXTPControlButton (scalar deleting dtor)	MFC CObject vtable order (slot0 GetRuntimeClass, slot1 dtor)	low	AutoRecover_007457e0.cpp	
+0074b1a0	CXTPReportPaintManager	59		no header class	high	AutoRecover_0074b1a0.cpp	
+0075d4f0	CXTPDockingPane	21		no header class	medium	AutoRecover_0075d4f0.cpp	
+0075d8c0	CXTPDockingPaneAutoHidePanel	21		no header class	medium	AutoRecover_0075d8c0.cpp	
+0075df20	CXTPDockingPaneAutoHidePanel::CPanelDropTarget	1		no header class	low	AutoRecover_0075df20.cpp	
+00760550	CXTPDockingPaneTabbedContainer	12	GetMessageMap	MFC CObject/CCmdTarget vtable order; slot12 GetMessageMap proven by exact check (MFC9 DECLARE_MESSAGE_MAP)	high	Unit_00760550.cpp	Unit_00760550.cpp
+00760990	CXTPDockingPaneSplitterWnd	1	~CXTPDockingPaneSplitterWnd (scalar deleting dtor)	MFC CObject vtable order (slot0 GetRuntimeClass, slot1 dtor)	high	AutoRecover_00760990.cpp	
+00761800	CXTPDockingPaneSplitterContainer	1	~CXTPDockingPaneSplitterContainer (scalar deleting dtor)	MFC CObject vtable order (slot0 GetRuntimeClass, slot1 dtor)	high	AutoRecover_00761800.cpp	
+007622b0	CXTPDockingPaneSplitterWnd	12	GetMessageMap	MFC CObject/CCmdTarget vtable order; slot12 GetMessageMap proven by exact check (MFC9 DECLARE_MESSAGE_MAP)	high	Unit_007622b0.cpp	Unit_007622b0.cpp
+0077a3c0	CXTPPropertyGridPaintManager	0	GetRuntimeClass	MFC CObject vtable order (slot0 GetRuntimeClass, slot1 dtor)	low	AutoRecover_0077a3c0.cpp	
+00793330	CXTButton	12	GetMessageMap	MFC CObject/CCmdTarget vtable order; slot12 GetMessageMap proven by exact check (MFC9 DECLARE_MESSAGE_MAP)	medium	Unit_00793330.cpp	Unit_00793330.cpp
+00798f70	CXTPControls	1	~CXTPControls (scalar deleting dtor)	MFC CObject vtable order (slot0 GetRuntimeClass, slot1 dtor)	medium	AutoRecover_00798f70.cpp	

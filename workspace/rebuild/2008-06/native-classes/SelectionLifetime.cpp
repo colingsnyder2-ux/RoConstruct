@@ -5,6 +5,6 @@ namespace RBX {
 // 00568180
 Selection::Selection() : selection(std::vector<boost::shared_ptr<Instance> >()) { setName("Selection"); }
 // 00566f00
-Selection::~Selection() { RBXASSERT(size() == 0); }
+// dedup: RBX::Selection::~Selection defined in client_app_v8datamodel_Selection.cpp.obj
 // create<Selection> 00409620 is instantiated by its owner unit, AppUnit400_2008Creators.cpp.
 }

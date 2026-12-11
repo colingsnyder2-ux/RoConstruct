@@ -1,0 +1,106 @@
+
+============================== 17:15:13 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: function-local static caching ServiceProvider::newIndex() (guard bit in 0x96de84, value in 0x96de80)
+extern "C" unsigned int __cdecl fn_00572690();
+// callee is RBX::ServiceProvider::newIndex() (static, 0x00572690)
+
+extern "C" unsigned int fn_0045b2b0()
+{
+    static unsigned int value = fn_00572690();
+    return value;
+}
+```
+
+============================== 17:44:03 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: function-local static initialized from ServiceProvider::newIndex()
+namespace RBX {
+class ServiceProvider {
+public:
+    static unsigned int newIndex();
+};
+}
+
+extern "C" unsigned int fn_0045b2b0()
+{
+    static unsigned int value = RBX::ServiceProvider::newIndex();
+    return value;
+}
+```
+
+============================== 17:44:09 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/Service.h"
+
+// INFERRED: function-local static initialized from ServiceProvider::newIndex()
+extern "C" unsigned int fn_0045b2b0()
+{
+    static unsigned int value = RBX::ServiceProvider::newIndex();
+    return value;
+}
+```
+
+============================== 18:08:33 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/ServiceProvider.h"
+
+// INFERRED: function-local static caching the service index from ServiceProvider::newIndex().
+// INFERRED: the header path "v8tree/ServiceProvider.h" is a guess.
+extern "C" unsigned int fn_0045b2b0()
+{
+    static unsigned int value = RBX::ServiceProvider::newIndex();
+    return value;
+}
+```
+
+============================== 18:08:43 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/DataModel.h"
+
+// INFERRED: function-local static caching the service index from ServiceProvider::newIndex().
+// INFERRED: ServiceProvider is assumed to come in through DataModel.h, since the
+// "v8tree/ServiceProvider.h" path does not exist in the native headers.
+extern "C" unsigned int fn_0045b2b0()
+{
+    static unsigned int value = RBX::ServiceProvider::newIndex();
+    return value;
+}
+```
+
+============================== 18:20:16 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: function-local static initialized from ServiceProvider::newIndex()
+namespace RBX {
+class ServiceProvider {
+public:
+    static unsigned int newIndex();
+};
+}
+
+extern "C" unsigned int fn_0045b2b0()
+{
+    static unsigned int value = RBX::ServiceProvider::newIndex();
+    return value;
+}
+```
+
+============================== 18:20:23 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/Service.h"
+
+// INFERRED: function-local static initialized from ServiceProvider::newIndex()
+// (the SEH frame and the guard bit in the disassembly come from the static init)
+extern "C" unsigned int fn_0045b2b0()
+{
+    static unsigned int value = RBX::ServiceProvider::newIndex();
+    return value;
+}
+```

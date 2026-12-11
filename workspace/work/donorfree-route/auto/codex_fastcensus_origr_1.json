@@ -1,0 +1,12 @@
+{
+"tested": 233,
+"secs": 42,
+"relaunches": 1,
+"killers": [
+{
+"id": "0xe103",
+"label": "menu 128: File/Save",
+"exit": "0xc000041d"
+}
+]
+}

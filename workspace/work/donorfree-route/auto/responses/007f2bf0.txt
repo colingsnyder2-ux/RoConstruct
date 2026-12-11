@@ -1,0 +1,20 @@
+
+============================== 16:49:44 api:claude-sonnet-5-5
+This is a static initializer that stores the result of `RBX::Name::declare("Parent", 3001)` into a global at 0x973cd4. I defined the callee as the mangled `?declare@Name@RBX@@SAABV12@PBDH@Z`, which is `static const Name& Name::declare(const char*, int)` in `RBX`. I did not include a header, to avoid depending on header contents I can't see. Instead I declared a minimal `RBX::Name` class locally with that static method, which produces the same mangled symbol. The global is declared as `extern const RBX::Name* g_00973cd4` and the target as `extern "C" void fn_007f2bf0()`.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+namespace RBX {
+class Name {
+public:
+    static const Name& declare(const char* name, int index);
+};
+}
+
+extern const RBX::Name* g_00973cd4;
+
+extern "C" void fn_007f2bf0()
+{
+    g_00973cd4 = &RBX::Name::declare("Parent", 3001);
+}
+```

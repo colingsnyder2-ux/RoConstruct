@@ -15,6 +15,7 @@
 #include "humanoid/Humanoid.h"
 #include "v8world/World.h"
 #include "v8xml/SerializerV2.h"
+#include "v8xml/XmlSerializer.h"
 
 namespace RBX
 {
@@ -338,7 +339,9 @@ namespace RBX
 		setName("Workspace");
 
 		profileWorkspaceStepInner->parent = profileWorkspaceStep.get();
-		world->getProfileWorldStep().parent = profileWorkspaceStepInner.get();
+		// PARKED (donor-free boot): the World profiler member is at a different offset in the exe than this unit's World.h assumes
+		// (members past +0xb8 are off by 0xc); the hookup is profiling-only and dereferenced a null there.
+		// world->getProfileWorldStep().parent = profileWorkspaceStepInner.get();
 		profileWorkspaceAssemble->parent = profileWorkspaceStep.get();
 		profileRunServiceStepped->parent = profileWorkspaceStep.get();
 		profileRunServiceHeartbeat->parent = profileWorkspaceStep.get();
@@ -357,6 +360,71 @@ namespace RBX
 
 		if (instances.size() > 0)
 			insertInstances(instances, this, insertMode, promptMode);
+	}
+
+	// 005a3540 (placeholder func_005a3540, `ret 0x2c`: ContentId by value 0x20 + items + insertMode + promptMode; caller
+	// 005a39d0): ServiceProvider::create<ContentProvider> 00465210, getContent 00561f20, TextXmlParser 00415350 on the
+	// stream's rdbuf, parse 0058f6c0, SerializerV2::loadInstances 00593250, insertInstances 005911d0, ~XmlElement
+	// 00413a70, ~TextXmlParser 004147c0. Statement shape of the 2007 analog, which reads the ContentProvider singleton
+	// instead of the service.
+	void Workspace::insertContent(ContentId contentId, std::vector<boost::shared_ptr<Instance>>& items, InsertMode insertMode, PromptMode promptMode)
+	{
+		std::auto_ptr<std::istream> stream = ServiceProvider::create<ContentProvider>(this)->getContent(contentId);
+
+		TextXmlParser machine(stream->rdbuf());
+		std::auto_ptr<XmlElement> root = machine.parse();
+
+		SerializerV2().loadInstances(root.get(), items);
+		if (items.size() > 0)
+			insertInstances(items, this, insertMode, promptMode);
+	}
+
+	// 005a36e0 (placeholder func_005a36e0): isSimulating +0x3d0, getCamera through the ICameraOwner subobject +0x288,
+	// Camera::alwaysMode 005cc000, scriptContext +0x3f4, pendingScripts +0x3d4 copied into a vector of shared_from
+	// 00618a40 (push_back 00420110), cleared, then std::for_each 005a2800 (placeholder func_005a2800) of
+	// ScriptContext::addScript 005b06c0 over shared_ptr<Script>::get (0071f210). Statement shape of the 2007 analog.
+	void Workspace::start()
+	{
+		isSimulating = true;
+		getCamera()->alwaysMode();
+
+		if (scriptContext)
+		{
+			std::vector<boost::shared_ptr<Script> > startScripts;
+
+			std::set<Script*>::const_iterator iter = pendingScripts.begin();
+			std::set<Script*>::const_iterator end = pendingScripts.end();
+			while (iter != end)
+			{
+				startScripts.push_back(shared_from(*iter));
+				++iter;
+			}
+
+			pendingScripts.clear();
+
+			std::for_each(startScripts.begin(), startScripts.end(),
+				boost::bind(&ScriptContext::addScript, scriptContext, boost::bind(&boost::shared_ptr<Script>::get, _1)));
+		}
+	}
+
+	// 005a36d0 ?append@RBX@@YAXABV?$shared_ptr@VInstance@RBX@@@boost@@PAV?$vector@...@std@@@Z: the donor file helper
+	// (openrbx Workspace.cpp `static void append`). Its body is defined in native-classes/Inferred_005a36d0.cpp
+	// (external linkage there); declared here only, the 2008 insertContent below calls it out of line.
+	void append(const boost::shared_ptr<Instance>& item, std::vector<boost::shared_ptr<Instance> >* values);
+
+	// 005a39d0 (414 B, `ret 0x24`, registry placeholder func_005a39d0): the "InsertContent" reflection target (static
+	// initializer 007f4d73 pushes it into BoundFuncDesc ctor 005a4420). Calls insertContent(contentId, items, 1, 1)
+	// 005a3540, new vector (0x18, 004293d0), shared_ptr ctor 0049a6c0, then append 005a36d0 per item. Statement shape
+	// of the 2007 analog (openrbx Workspace.cpp 0x005b7650).
+	boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > Workspace::insertContent(ContentId contentId)
+	{
+		std::vector<boost::shared_ptr<Instance> > items;
+		insertContent(contentId, items, INSERT_TO_TREE, SUPPRESS_PROMPTS);
+
+		boost::shared_ptr<std::vector<boost::shared_ptr<Instance> > > values(new std::vector<boost::shared_ptr<Instance> >());
+
+		std::for_each(items.begin(), items.end(), boost::bind(&append, _1, values.get()));
+		return values;
 	}
 
 	// @005a0660 ?render2d@Workspace
@@ -378,3 +446,16 @@ namespace RBX
 // @005a3b70 ?classDescriptor@?$Described@VWorkspace@RBX
 // @005a07b0 ??0?$NonFactoryProduct@VRootInstance@RBX
 // @005a17f0 ?getClassName@?$NonFactoryProduct@VRootInstance@RBX
+
+// 005a0e40 (placeholder func_005a0e40, 113 B): G3D::Array<shared_ptr<PartInstance> >::~Array (8-byte elements: each
+// shared_ptr released, System::alignedFree 00507d20, data / num / numAllocated zeroed), emitted after joinAllHack
+// 005a0de0 for the three part Arrays of Workspace::step 005a2580 (005a26cb / 005a26f6 / 005a2707 and its unwind
+// funclets 007d2a40..007d2a58). step itself stays out: the 2008 body takes two arguments (`ret 8`) where the read-only
+// Workspace.h declares step(float).
+template G3D::Array<boost::shared_ptr<RBX::PartInstance> >::~Array();
+
+// 005a31b0 (122 B, placeholder func_005a31b0): Creatable<Instance>::create<Flag>(): malloc 0x298, Flag::Flag 00619820
+// with the most-derived flag (push 1), shared_ptr<Flag>(p, Deleter) 005a3100. Only caller the FactoryProduct<Flag>
+// Creator::create 005a3230 (vtable 00833ac0, RTTI .?AVCreator@?$FactoryProduct@VFlag@RBX@@...), which sits in this
+// unit's range: the original Workspace.cpp emitted the Flag creator COMDATs (it includes v8datamodel/Flag.h).
+template boost::shared_ptr<RBX::Flag> RBX::Creatable<RBX::Instance>::create<RBX::Flag>();

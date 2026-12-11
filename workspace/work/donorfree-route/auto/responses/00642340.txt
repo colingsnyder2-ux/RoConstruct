@@ -1,0 +1,258 @@
+
+============================== 21:11:18 api:claude-sonnet-5-5
+
+============================== 21:11:19 api:claude-sonnet-5-5
+
+============================== 21:11:19 api:claude-sonnet-5-5
+
+============================== 21:11:19 api:claude-sonnet-5-5
+
+============================== 21:11:19 api:claude-opus-5-5
+
+============================== 21:21:25 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was available. The target is the MSVC-generated
+// adjustor thunk (sub ecx,14h; jmp MenuSpacer::`vector deleting destructor').
+// I model it with a primary base of 20 bytes and a second polymorphic base at
+// offset 20, so the compiler emits the {20} thunk when the vtable is built.
+
+namespace RBX {
+
+class PrimaryBase20 {
+public:
+    virtual ~PrimaryBase20() {}
+private:
+    char pad[16]; // vptr (4) + 16 = 20 bytes
+};
+
+class SecondaryBase {
+public:
+    virtual ~SecondaryBase() {}
+};
+
+class MenuSpacer : public PrimaryBase20, public SecondaryBase {
+public:
+    MenuSpacer();
+    virtual ~MenuSpacer();
+private:
+    int dummy;
+};
+
+MenuSpacer::MenuSpacer() : dummy(0) {}
+
+MenuSpacer::~MenuSpacer() {}
+
+} // namespace RBX
+```
+============================== 17:56:26 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class header was available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// MenuSpacer::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to MenuSpacer's own vector deleting destructor.
+
+// INFERRED: the primary base is 20 bytes (vfptr + 16 bytes) with no virtual destructor.
+class Local_00642340_Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: the secondary base at offset 20 owns the virtual destructor that MenuSpacer overrides.
+class Local_00642340_Base1 {
+public:
+    virtual ~Local_00642340_Base1() {}
+    int x;
+};
+
+// INFERRED: the real MenuSpacer hierarchy is unknown; this stand-in only reproduces the thunk.
+class MenuSpacer : public Local_00642340_Base0, public Local_00642340_Base1 {
+public:
+    MenuSpacer();
+    virtual ~MenuSpacer();
+    int y;
+};
+
+// Defining these out of line emits MenuSpacer's vftables and the adjustor{20} thunk.
+MenuSpacer::MenuSpacer() : y(0) {}
+MenuSpacer::~MenuSpacer() {}
+
+}
+```
+
+============================== 17:56:39 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "gui/Gui.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// MenuSpacer::`vector deleting destructor'`adjustor{20}' (sub ecx,14h; jmp real vector deleting dtor).
+// The real MenuSpacer class comes from the header. Constructing and deleting one
+// forces the compiler to emit its vftables and the adjustor thunk.
+// INFERRED: MenuSpacer is default-constructible.
+void* Local_00642340_force(void)
+{
+    MenuSpacer* p = new MenuSpacer();
+    delete p;
+    return p;
+}
+
+}
+```
+
+============================== 17:57:01 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "gui/Gui.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// MenuSpacer::`vector deleting destructor'`adjustor{20}' (sub ecx,14h; jmp real vector deleting dtor).
+// The real MenuSpacer class comes from the header. Creating one through
+// Creatable<MenuSpacer>::create forces the compiler to emit its vftables and the
+// adjustor thunk. A direct new/delete fails because the constructor takes arguments
+// and Creatable's operator delete is private.
+// INFERRED: create() forwards a single null argument to the MenuSpacer constructor.
+void Local_00642340_force(void)
+{
+    Creatable<MenuSpacer>::create(0);
+}
+
+}
+```
+
+============================== 18:17:16 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class header was available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// MenuSpacer::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to MenuSpacer's own vector deleting destructor.
+
+// INFERRED: primary base is 20 bytes (vfptr + 16 bytes) with no virtual destructor.
+class MenuSpacerBase0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: secondary base at offset 20 owns the virtual destructor that
+// MenuSpacer overrides.
+class MenuSpacerBase1 {
+public:
+    virtual ~MenuSpacerBase1() {}
+    int x;
+};
+
+class MenuSpacer : public MenuSpacerBase0, public MenuSpacerBase1 {
+public:
+    MenuSpacer();
+    virtual ~MenuSpacer();
+    int y;
+};
+
+// Out-of-line definitions emit the vftables and the adjustor{20} thunk.
+MenuSpacer::MenuSpacer() : y(0) {}
+MenuSpacer::~MenuSpacer() {}
+
+}
+```
+
+============================== 18:28:34 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class header was available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// `MenuSpacer::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to MenuSpacer's own vector deleting destructor.
+
+// INFERRED: the primary base is 20 bytes (vfptr + 16 bytes), with no virtual destructor.
+class Local_00642340_Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: the secondary base at offset 20 owns the virtual destructor that MenuSpacer overrides.
+class Local_00642340_Base1 {
+public:
+    virtual ~Local_00642340_Base1() {}
+    int x;
+};
+
+class MenuSpacer : public Local_00642340_Base0, public Local_00642340_Base1 {
+public:
+    MenuSpacer();
+    virtual ~MenuSpacer();
+    int y;
+};
+
+// Defining these out of line emits the vftables and the adjustor{20} thunk.
+MenuSpacer::MenuSpacer() : y(0) {}
+MenuSpacer::~MenuSpacer() {}
+
+}
+```
+
+============================== 18:28:43 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "gui/Gui.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// MenuSpacer::`vector deleting destructor'`adjustor{20}': sub ecx,14h; jmp to
+// MenuSpacer's own vector deleting destructor. I could not see the header, so I
+// assume the real MenuSpacer declares its destructor out of line. Defining it
+// here makes the compiler emit the vector deleting destructor and its adjustor
+// thunk.
+MenuSpacer::~MenuSpacer()
+{
+}
+
+}
+```
+
+============================== 18:28:58 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "gui/Gui.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// MenuSpacer::`vector deleting destructor'`adjustor{20}': sub ecx,14h; jmp to
+// MenuSpacer's own vector deleting destructor.
+// MenuSpacer's destructor is implicit in the header, so it cannot be defined
+// here (C2600). Instead I construct and delete a MenuSpacer in a file-local
+// helper. This makes the compiler emit the vftable and with it the vector
+// deleting destructor and its adjustor{20} thunk.
+// INFERRED: MenuSpacer is default-constructible.
+void Local_00642340_force_emit()
+{
+    MenuSpacer* p = new MenuSpacer();
+    delete p;
+}
+
+}
+```

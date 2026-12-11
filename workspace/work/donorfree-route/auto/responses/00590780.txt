@@ -1,0 +1,687 @@
+
+============================== 21:10:59 api:claude-sonnet-5-5
+
+============================== 21:10:59 api:claude-sonnet-5-5
+
+============================== 21:10:59 api:claude-sonnet-5-5
+
+============================== 21:10:59 api:claude-sonnet-5-5
+
+============================== 21:11:00 api:claude-opus-5-5
+
+============================== 21:18:44 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no headers were provided for this class. The target is the MSVC-generated
+// `vector deleting destructor'`adjustor{20}' thunk (sub ecx,0x14 ; jmp real dtor).
+// It is emitted by the compiler for the vtable of NonFactoryProduct<RootInstance,&sWorkspace>
+// when its virtual destructor overrides one in a secondary base at offset 20.
+// The layout below is a minimal stand-in that makes the compiler produce that thunk.
+
+namespace RBX {
+
+extern char* sWorkspace;
+char* sWorkspace = 0;
+
+// INFERRED: primary base occupying vptr + 16 bytes, so the next base sits at offset 20
+struct InstancePrimaryBase {
+    int data[4];
+    virtual void primaryVirtual() {}
+};
+
+// INFERRED: secondary base (at offset 20) with a virtual destructor
+struct InstanceSecondaryBase {
+    int extra;
+    virtual ~InstanceSecondaryBase() {}
+};
+
+// INFERRED: RootInstance layout
+class RootInstance : public InstancePrimaryBase, public InstanceSecondaryBase {
+public:
+    virtual ~RootInstance() {}
+};
+
+template<class T, char** Name>
+class NonFactoryProduct : public T {
+public:
+    virtual ~NonFactoryProduct() {}
+};
+
+// Explicit instantiation emits the vtable, including the adjustor{20} vector deleting
+// destructor thunk at 0x00590780.
+template class NonFactoryProduct<RootInstance, &sWorkspace>;
+
+} // namespace RBX
+```
+============================== 21:19:10 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no headers were provided for this class. The target is the MSVC-generated
+// `vector deleting destructor'`adjustor{20}' thunk (sub ecx,0x14 ; jmp real dtor).
+// It is emitted by the compiler into the secondary vftable (at offset 20) of
+// NonFactoryProduct<RootInstance,&sWorkspace>. The layout below is a minimal stand-in
+// that makes the compiler produce that thunk.
+
+namespace RBX {
+
+extern char* sWorkspace;
+char* sWorkspace = 0;
+
+// INFERRED: primary base: vptr + 16 bytes of data, so the next base sits at offset 20.
+// It has a virtual destructor, so the real vector deleting destructor lives in the primary vftable.
+struct InstancePrimaryBase {
+    int data[4];
+    virtual ~InstancePrimaryBase() {}
+    virtual void primaryVirtual() {}
+};
+
+// INFERRED: secondary base at offset 20 with a virtual destructor
+struct InstanceSecondaryBase {
+    int extra;
+    virtual ~InstanceSecondaryBase() {}
+    virtual void secondaryVirtual() {}
+};
+
+// INFERRED: RootInstance layout
+class RootInstance : public InstancePrimaryBase, public InstanceSecondaryBase {
+public:
+    virtual ~RootInstance() {}
+};
+
+template<class T, char** Name>
+class NonFactoryProduct : public T {
+public:
+    virtual ~NonFactoryProduct() {}
+};
+
+// Explicit instantiation emits the vtables, including the adjustor{20} vector deleting
+// destructor thunk at 0x00590780.
+template class NonFactoryProduct<RootInstance, &sWorkspace>;
+
+} // namespace RBX
+```
+============================== 21:19:35 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no headers were provided for this class. The target is the MSVC-generated
+// `vector deleting destructor'`adjustor{20}' thunk (sub ecx,0x14 ; jmp real vector deleting dtor).
+// It lives in the secondary vftable (this+20) of NonFactoryProduct<RootInstance,&sWorkspace>.
+// The layout below is a minimal stand-in that makes the compiler produce that thunk.
+
+namespace RBX {
+
+extern char* sWorkspace;
+char* sWorkspace = 0;
+
+// INFERRED: primary base: vptr + 16 bytes of data, so the next base sits at offset 20.
+struct InstancePrimaryBase {
+    int data[4];
+    virtual ~InstancePrimaryBase() {}
+    virtual void primaryVirtual() {}
+};
+
+// INFERRED: secondary base at offset 20 with a virtual destructor
+struct InstanceSecondaryBase {
+    int extra;
+    virtual ~InstanceSecondaryBase() {}
+    virtual void secondaryVirtual() {}
+};
+
+// INFERRED: RootInstance layout
+class RootInstance : public InstancePrimaryBase, public InstanceSecondaryBase {
+public:
+    RootInstance() {}
+    virtual ~RootInstance() {}
+};
+
+template<class T, char*& Name>
+class NonFactoryProduct : public T {
+public:
+    // Explicit ctor so that instantiation emits the vftables (and the adjustor thunk).
+    NonFactoryProduct() {}
+    virtual ~NonFactoryProduct() {}
+};
+
+// Explicit instantiation emits the vtables, including the adjustor{20} vector deleting
+// destructor thunk at 0x00590780.
+template class NonFactoryProduct<RootInstance, sWorkspace>;
+
+} // namespace RBX
+```
+============================== 21:20:10 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no headers were provided for this class. The target is the MSVC-generated
+// `vector deleting destructor'`adjustor{20}' thunk (sub ecx,0x14 ; jmp real vector deleting dtor).
+// It lives in the secondary vftable (this+20) of NonFactoryProduct<RootInstance,&sWorkspace>.
+// The layout below is a minimal stand-in that makes the compiler produce that thunk.
+
+namespace RBX {
+
+extern char* sWorkspace;
+char* sWorkspace = 0;
+
+// INFERRED: primary base: vptr + 16 bytes of data, so the next base sits at offset 20.
+struct InstancePrimaryBase {
+    int data[4];
+    virtual ~InstancePrimaryBase() {}
+    virtual void primaryVirtual() {}
+};
+
+// INFERRED: secondary base at offset 20 with a virtual destructor
+struct InstanceSecondaryBase {
+    int extra;
+    virtual ~InstanceSecondaryBase() {}
+    virtual void secondaryVirtual() {}
+};
+
+// INFERRED: RootInstance layout; its destructor is out of line in the original binary.
+class RootInstance : public InstancePrimaryBase, public InstanceSecondaryBase {
+public:
+    RootInstance();
+    virtual ~RootInstance();
+};
+
+template<class T, char*& Name>
+class NonFactoryProduct : public T {
+public:
+    // Explicit ctor so that instantiation emits the vftables (and the adjustor thunk).
+    NonFactoryProduct() {}
+    virtual ~NonFactoryProduct() {}
+};
+
+// Explicit instantiation emits the vtables, including the adjustor{20} vector deleting
+// destructor thunk at 0x00590780.
+template class NonFactoryProduct<RootInstance, sWorkspace>;
+
+} // namespace RBX
+```
+============================== 21:20:37 api:claude-opus-5-5
+The previous draft likely never emitted the `vector deleting destructor` thunk, so nothing matched. MSVC normally puts the `scalar deleting destructor` in a vftable. It uses the `vector deleting` variant mainly when the class is `__declspec(dllexport)` or array-`new` of the type appears in the file.
+
+The fix declares the explicit instantiation `__declspec(dllexport)`, which I expect to make the compiler emit the 8-byte `sub ecx,0x14 / jmp` thunk under the target's name. I have not compiled or diffed this version. The class layout is still a guessed stand-in with a second base at offset 20, and the export side effect is a guess, as marked in the code.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no headers were provided for this class. The target is the MSVC-generated
+// `vector deleting destructor'`adjustor{20}' thunk (sub ecx,0x14 ; jmp real vector deleting dtor).
+// It lives in the secondary vftable (this+20) of NonFactoryProduct<RootInstance,&sWorkspace>.
+
+namespace RBX {
+
+extern char* sWorkspace;
+char* sWorkspace = 0;
+
+// INFERRED: primary base: vptr + 16 bytes of data, so the next base sits at offset 20.
+struct InstancePrimaryBase {
+    int data[4];
+    virtual ~InstancePrimaryBase() {}
+    virtual void primaryVirtual() {}
+};
+
+// INFERRED: secondary base at offset 20 with a virtual destructor
+struct InstanceSecondaryBase {
+    int extra;
+    virtual ~InstanceSecondaryBase() {}
+    virtual void secondaryVirtual() {}
+};
+
+// INFERRED: RootInstance layout
+class RootInstance : public InstancePrimaryBase, public InstanceSecondaryBase {
+public:
+    RootInstance() {}
+    virtual ~RootInstance() {}
+};
+
+template<class T, char*& Name>
+class NonFactoryProduct : public T {
+public:
+    NonFactoryProduct() {}
+    virtual ~NonFactoryProduct() {}
+};
+
+// INFERRED: dllexport forces MSVC to use the vector deleting destructor (??_E) in the
+// vftables, which yields the adjustor{20} thunk at 0x00590780.
+template class __declspec(dllexport) NonFactoryProduct<RootInstance, sWorkspace>;
+
+} // namespace RBX
+```
+============================== 21:57:05 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no headers were provided, so the class layout below is a minimal stand-in.
+// The thunk "sub ecx,0x14; jmp <vector deleting dtor>" is compiler-generated: it is the
+// vtable entry for a secondary base subobject at offset 20 that has a virtual destructor.
+// The class layout is reconstructed so that the compiler emits exactly that adjustor thunk.
+
+namespace RBX {
+
+char* sWorkspace = 0;
+
+// INFERRED: primary base of 20 bytes (vptr + 16 bytes of data) placing the second base at +20
+struct InstanceBase {
+    int data[4];
+    InstanceBase() {}
+    virtual ~InstanceBase() {}
+    virtual void primaryVirtual() {}
+};
+
+// INFERRED: secondary polymorphic base with a virtual destructor
+struct RootInstance {
+    int rootData;
+    RootInstance() : rootData(0) {}
+    virtual ~RootInstance() {}
+};
+
+template<class Product, char** Name>
+class NonFactoryProduct : public InstanceBase, public Product {
+public:
+    NonFactoryProduct() {}
+    virtual ~NonFactoryProduct() {}
+};
+
+// Explicit instantiation emits the vtables, the vector deleting destructor, and the
+// `adjustor{20}' thunk for the RootInstance subobject.
+template class NonFactoryProduct<RootInstance, &sWorkspace>;
+
+}
+```
+============================== 21:57:29 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no headers were provided, so the class layout below is a minimal stand-in.
+// The thunk "sub ecx,0x14; jmp <vector deleting dtor>" is compiler-generated: it is the
+// vtable entry for a secondary base subobject at offset 20 that has a virtual destructor.
+// The class layout is reconstructed so that the compiler emits exactly that adjustor thunk.
+// The mangled name requires RootInstance and NonFactoryProduct to be declared as 'class' (V prefix).
+
+namespace RBX {
+
+char* sWorkspace = 0;
+
+// INFERRED: primary base of 20 bytes (vptr + 16 bytes of data) placing the second base at +20
+class InstanceBase {
+public:
+    int data[4];
+    InstanceBase() {}
+    virtual ~InstanceBase() {}
+    virtual void primaryVirtual() {}
+};
+
+// INFERRED: secondary polymorphic base with a virtual destructor
+class RootInstance {
+public:
+    int rootData;
+    RootInstance() : rootData(0) {}
+    virtual ~RootInstance() {}
+};
+
+template<class Product, char** Name>
+class NonFactoryProduct : public InstanceBase, public Product {
+public:
+    NonFactoryProduct() {}
+    virtual ~NonFactoryProduct() {}
+};
+
+// Explicit instantiation emits the vtables, the vector deleting destructor, and the
+// `adjustor{20}' thunk for the RootInstance subobject.
+template class NonFactoryProduct<RootInstance, &sWorkspace>;
+
+}
+```
+============================== 21:57:55 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no headers were provided, so the class layout below is a minimal stand-in.
+// The thunk "sub ecx,0x14; jmp <vector deleting dtor>" is compiler-generated: it is the
+// vtable entry for a secondary base subobject at offset 20 that has a virtual destructor.
+// The mangled name requires RootInstance and NonFactoryProduct to be declared as 'class'.
+
+namespace RBX {
+
+char* sWorkspace = 0;
+
+// INFERRED: primary base of 20 bytes (vptr + 16 bytes of data) placing the second base at +20
+class InstanceBase {
+public:
+    int data[4];
+    InstanceBase() {}
+    virtual ~InstanceBase() {}
+    virtual void primaryVirtual() {}
+};
+
+// INFERRED: secondary polymorphic base with a virtual destructor
+class RootInstance {
+public:
+    int rootData;
+    RootInstance() : rootData(0) {}
+    virtual ~RootInstance() {}
+};
+
+template<class Product, char*& Name>
+class NonFactoryProduct : public InstanceBase, public Product {
+public:
+    NonFactoryProduct() {}
+    virtual ~NonFactoryProduct() {}
+};
+
+// Explicit instantiation emits the vtables, the vector deleting destructor, and the
+// `adjustor{20}' thunk for the RootInstance subobject.
+template class NonFactoryProduct<RootInstance, sWorkspace>;
+
+}
+```
+============================== 21:58:07 api:claude-opus-5-5
+The previous draft already matches the original: the instruction diff reports the 8-byte thunk as identical once relocations are masked. The source below is unchanged.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no headers were provided, so the class layout below is a minimal stand-in.
+// The thunk "sub ecx,0x14; jmp <vector deleting dtor>" is compiler-generated: it is the
+// vtable entry for a secondary base subobject at offset 20 that has a virtual destructor.
+// The class layout is reconstructed so that the compiler emits exactly that adjustor thunk.
+// The mangled name requires RootInstance and NonFactoryProduct to be declared as 'class' (V prefix).
+
+namespace RBX {
+
+char* sWorkspace = 0;
+
+// INFERRED: primary base of 20 bytes (vptr + 16 bytes of data) placing the second base at +20
+class InstanceBase {
+public:
+    int data[4];
+    InstanceBase() {}
+    virtual ~InstanceBase() {}
+    virtual void primaryVirtual() {}
+};
+
+// INFERRED: secondary polymorphic base with a virtual destructor
+class RootInstance {
+public:
+    int rootData;
+    RootInstance() : rootData(0) {}
+    virtual ~RootInstance() {}
+};
+
+template<class Product, char** Name>
+class NonFactoryProduct : public InstanceBase, public Product {
+public:
+    NonFactoryProduct() {}
+    virtual ~NonFactoryProduct() {}
+};
+
+// Explicit instantiation emits the vtables, the vector deleting destructor, and the
+// `adjustor{20}' thunk for the RootInstance subobject.
+template class NonFactoryProduct<RootInstance, &sWorkspace>;
+
+}
+```
+============================== 17:49:18 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class headers were available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// NonFactoryProduct<RootInstance,&sWorkspace>::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to the class's own vector deleting destructor.
+
+// INFERRED: the primary base is 20 bytes (vfptr + 16 bytes) with no virtual destructor.
+class Local_00590780_Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: the secondary base at offset 20 owns the virtual destructor.
+class Local_00590780_Base1 {
+public:
+    virtual ~Local_00590780_Base1() {}
+    int x;
+};
+
+// INFERRED: stand-in for RootInstance.
+class RootInstance : public Local_00590780_Base0, public Local_00590780_Base1 {
+public:
+    RootInstance() {}
+    virtual ~RootInstance() {}
+};
+
+char* sWorkspace;
+
+template<class T, char*& Name>
+class NonFactoryProduct : public T {
+public:
+    NonFactoryProduct() {}
+    virtual ~NonFactoryProduct() {}
+};
+
+// Explicit instantiation emits the vftables and the adjustor{20} thunk.
+template class NonFactoryProduct<RootInstance, sWorkspace>;
+
+}
+```
+
+============================== 17:49:28 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "creatable-n-params/util/Object.h"
+#include "v8datamodel/RootInstance.h"
+
+namespace RBX {
+
+// INFERRED: sWorkspace is declared by the real headers; this repeats the
+// declaration (type char*, matching the mangled template argument).
+extern char* sWorkspace;
+
+// The explicit instantiation emits the vftables and the compiler-generated
+// `vector deleting destructor'`adjustor{20}' thunk (sub ecx,14h; jmp real dtor).
+template class NonFactoryProduct<RootInstance, sWorkspace>;
+
+}
+```
+
+============================== 17:49:40 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/RootInstance.h"
+
+namespace RBX {
+
+// INFERRED: sWorkspace is declared by the real headers; this repeats the
+// declaration (type char*, matching the mangled template argument).
+extern char* sWorkspace;
+
+// The explicit instantiation emits the vftables and the compiler-generated
+// `vector deleting destructor'`adjustor{20}' thunk (sub ecx,14h; jmp real dtor).
+template class NonFactoryProduct<RootInstance, sWorkspace>;
+
+}
+```
+
+============================== 18:12:14 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class headers were available, so these are minimal stand-ins
+// following the byte-exact twin 00409d40. The target is the compiler-generated
+// `vector deleting destructor'`adjustor{20}' thunk. It does `sub ecx,14h` and
+// then jumps to the class's own vector deleting destructor.
+
+extern char* sWorkspace;
+
+class RootInstance {
+public:
+    int rootPad;
+};
+
+// INFERRED: the primary base is 20 bytes (vfptr + 16 bytes) with no virtual destructor.
+class Local_00590780_Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: the secondary base at offset 20 owns the virtual destructor.
+class Local_00590780_Base1 {
+public:
+    virtual ~Local_00590780_Base1() {}
+    int x;
+};
+
+template<class T, char*& Name>
+class NonFactoryProduct : public Local_00590780_Base0, public Local_00590780_Base1 {
+public:
+    NonFactoryProduct();
+    virtual ~NonFactoryProduct();
+    int y;
+};
+
+template<class T, char*& Name>
+NonFactoryProduct<T, Name>::NonFactoryProduct() : y(0) {}
+
+template<class T, char*& Name>
+NonFactoryProduct<T, Name>::~NonFactoryProduct() {}
+
+// Explicit instantiation emits the vftables and the adjustor{20} thunk.
+template class NonFactoryProduct<RootInstance, sWorkspace>;
+
+}
+```
+
+============================== 18:12:27 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "creatable-n-params/util/Object.h"
+#include "v8datamodel/RootInstance.h"
+
+namespace RBX {
+
+// INFERRED: sWorkspace is declared as `char*` in the mangled name; the redeclaration is
+// compatible with any header declaration of the same type.
+extern char* sWorkspace;
+
+// INFERRED: the target is the compiler-generated
+// `vector deleting destructor'`adjustor{20}' thunk (sub ecx,14h; jmp real dtor).
+// An explicit instantiation of the real template makes the compiler emit it.
+template class NonFactoryProduct<RootInstance, sWorkspace>;
+
+}
+```
+
+============================== 18:12:38 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/RootInstance.h"
+
+namespace RBX {
+
+// INFERRED: sWorkspace is declared as `char*` in the mangled name; the redeclaration is
+// compatible with any header declaration of the same type.
+extern char* sWorkspace;
+
+// INFERRED: the target is the compiler-generated
+// `vector deleting destructor'`adjustor{20}' thunk (sub ecx,14h; jmp real dtor).
+// An explicit instantiation of the real template makes the compiler emit it.
+// RootInstance.h already pulls in util/Object.h, so it is not included twice.
+template class NonFactoryProduct<RootInstance, sWorkspace>;
+
+}
+```
+
+============================== 18:24:00 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class headers were available, so these are minimal stand-ins
+// that follow the twin draft 00409d40.
+// The target is the compiler-generated thunk
+// NonFactoryProduct<...>::`vector deleting destructor'`adjustor{20}'.
+// It is emitted because a secondary base with a virtual destructor sits at
+// offset 20. The thunk does `sub ecx,14h` and jumps to the class's own
+// vector deleting destructor.
+
+class RootInstance;
+
+char* sWorkspace = 0;
+
+class Local_00590780_Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+class Local_00590780_Base1 {
+public:
+    virtual ~Local_00590780_Base1() {}
+    int x;
+};
+
+template<class T, char** Name>
+class NonFactoryProduct : public Local_00590780_Base0, public Local_00590780_Base1 {
+public:
+    NonFactoryProduct() : y(0) {}
+    virtual ~NonFactoryProduct() {}
+    int y;
+};
+
+// Explicit instantiation emits the vftables and with them the adjustor{20} thunk.
+template class NonFactoryProduct<RootInstance, &sWorkspace>;
+
+}
+```
+
+============================== 18:24:12 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "creatable-n-params/util/Object.h"
+#include "v8datamodel/DataModel.h"
+
+namespace RBX {
+
+// INFERRED: sWorkspace is the char* non-type template argument (mangled PADA).
+// If the headers already declare it, this redeclaration is harmless.
+extern char* sWorkspace;
+
+// INFERRED: an explicit instantiation emits the vftables and with them the
+// compiler-generated `vector deleting destructor'`adjustor{20}' thunk
+// (sub ecx,14h; jmp to the real vector deleting destructor).
+template class NonFactoryProduct<RootInstance, &sWorkspace>;
+
+}
+```
+
+============================== 18:24:24 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/DataModel.h"
+
+namespace RBX {
+
+// INFERRED: sWorkspace is the char* non-type template argument (mangled PADA).
+// If the headers already declare it, this redeclaration is harmless.
+extern char* sWorkspace;
+
+// INFERRED: an explicit instantiation emits the vftables and with them the
+// compiler-generated `vector deleting destructor'`adjustor{20}' thunk
+// (sub ecx,14h; jmp to the real vector deleting destructor).
+template class NonFactoryProduct<RootInstance, &sWorkspace>;
+
+}
+```

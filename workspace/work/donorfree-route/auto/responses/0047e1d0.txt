@@ -1,0 +1,1573 @@
+
+============================== 21:10:36 api:claude-sonnet-5-5
+
+============================== 21:10:37 api:claude-sonnet-5-5
+
+============================== 21:10:38 api:claude-sonnet-5-5
+
+============================== 21:10:44 api:claude-sonnet-5-5
+
+============================== 21:10:45 api:claude-opus-5-5
+
+============================== 21:13:52 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <stdlib.h>
+
+namespace G3D {
+
+class Texture;
+
+template <class T>
+class ReferenceCountedPointer {
+public:
+    T* m_p;
+};
+
+namespace _internal {
+    void _releaseInputGrab_();
+    void _restoreInputGrab_();
+    // INFERRED: name of the assertion hook function pointer at 0x0094278c
+    extern bool (*assertionHook)(const char* expression, const std::string& message,
+                                 const char* filename, int lineNumber,
+                                 bool& ignoreAlways, bool useGuiPrompt);
+}
+
+class System {
+public:
+    static void free(void* p);
+};
+
+class TextureManager {
+public:
+    class TextureArgs {
+    public:
+        // INFERRED: the layout follows the offsets used by the disassembly
+        std::string name;
+        int a;
+        int b;
+        int c;
+        int d;
+        double e;
+
+        virtual size_t hashCode() const;
+
+        bool operator==(const TextureArgs& o) const {
+            return a == o.a && b == o.b && c == o.c &&
+                   name == o.name && d == o.d && e == o.e;
+        }
+    };
+};
+
+template <class Key, class Value>
+class Table {
+public:
+    class Entry {
+    public:
+        Key key;
+        Value value;
+        ~Entry();
+    };
+
+    class Node {
+    public:
+        size_t hashCode;
+        Entry entry;
+        Node* next;
+    };
+
+    void* m_pad;
+    size_t _size;
+    Node** bucket;
+    size_t numBuckets;
+
+    void remove(const Key& key);
+};
+
+template <class Key, class Value>
+void Table<Key, Value>::remove(const Key& key) {
+    size_t code = key.hashCode();
+    size_t b = code % numBuckets;
+
+    Node* n = bucket[b];
+
+    {
+        static bool ignoreAlways = false;
+        if (!ignoreAlways && (n == NULL)) {
+            _internal::_releaseInputGrab_();
+            bool doBreak = false;
+            if (_internal::assertionHook != NULL) {
+                std::string m = "Tried to remove a key that was not in the table.";
+                doBreak = _internal::assertionHook("n != NULL", m,
+                    "d:\\Roblox\\Releases\\2008.06.17\\Client\\Rendering\\g3d\\include\\G3D/Table.h",
+                    0x215, ignoreAlways, true);
+            }
+            if (doBreak) {
+                exit(-1);
+            }
+            _internal::_restoreInputGrab_();
+        }
+    }
+
+    Node* previous = NULL;
+
+    while (n != NULL) {
+        if ((code == n->hashCode) && (n->entry.key == key)) {
+            if (previous == NULL) {
+                bucket[b] = n->next;
+            } else {
+                previous->next = n->next;
+            }
+            n->entry.~Entry();
+            System::free(n);
+            --_size;
+            return;
+        }
+        previous = n;
+        n = n->next;
+    }
+
+    {
+        static bool ignoreAlways = false;
+        if (!ignoreAlways) {
+            _internal::_releaseInputGrab_();
+            bool doBreak = false;
+            if (_internal::assertionHook != NULL) {
+                std::string m = "Tried to remove a key that was not in the table.";
+                doBreak = _internal::assertionHook("false", m,
+                    "d:\\Roblox\\Releases\\2008.06.17\\Client\\Rendering\\g3d\\include\\G3D/Table.h",
+                    0x22d, ignoreAlways, true);
+            }
+            if (doBreak) {
+                exit(-1);
+            }
+            _internal::_restoreInputGrab_();
+        }
+    }
+}
+
+template class Table<TextureManager::TextureArgs, ReferenceCountedPointer<Texture> >;
+
+} // namespace G3D
+```
+============================== 21:15:15 api:claude-sonnet-5-5
+
+============================== 21:15:47 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <stdlib.h>
+
+namespace G3D {
+
+class System {
+public:
+    static void free(void* p);
+};
+
+namespace _internal {
+void _releaseInputGrab_();
+void _restoreInputGrab_();
+// INFERRED: signature of the assertion hook, taken from the pushed arguments
+extern bool (*assertionHook)(const char* expr, const std::string& msg,
+                             const char* file, int line,
+                             bool& ignoreAlways, bool useGuiPrompt);
+}
+
+#define G3D_DEBUG_ASSERT_M(exp, msg, LINE)                                        \
+    {                                                                             \
+        static bool __ignoreAlways = false;                                       \
+        if (!__ignoreAlways && !(exp)) {                                          \
+            G3D::_internal::_releaseInputGrab_();                                 \
+            bool __doExit = false;                                                \
+            if (G3D::_internal::assertionHook != 0) {                             \
+                __doExit = G3D::_internal::assertionHook(                         \
+                    #exp, std::string(msg),                                       \
+                    "d:\\Roblox\\Releases\\2008.06.17\\Client\\Rendering\\g3d\\include\\G3D/Table.h", \
+                    LINE, __ignoreAlways, true);                                  \
+            }                                                                     \
+            if (__doExit) { ::exit(-1); }                                         \
+            G3D::_internal::_restoreInputGrab_();                                 \
+        }                                                                         \
+    }
+
+class Texture {
+public:
+    int refCount;
+    virtual ~Texture() {}
+};
+
+template <class T>
+class ReferenceCountedPointer {
+public:
+    T* m_p;
+    ~ReferenceCountedPointer() {
+        if (m_p) {
+            // INFERRED: simplified refcount release
+            if (--m_p->refCount <= 0) { delete m_p; }
+            m_p = 0;
+        }
+    }
+};
+
+class TextureManager {
+public:
+    class TextureArgs {
+    public:
+        std::string name;      // +4
+        int         a;         // +0x20
+        int         b;         // +0x24
+        int         c;         // +0x28
+        int         d;         // +0x2c
+        double      e;         // +0x30
+
+        virtual unsigned int hashCode() const { return 0; }
+
+        bool operator==(const TextureArgs& o) const {
+            return a == o.a && b == o.b && c == o.c &&
+                   name == o.name && d == o.d && e == o.e;
+        }
+    };
+};
+
+template <class Key, class Value>
+class Table {
+public:
+    class Entry {
+    public:
+        Key   key;
+        Value value;
+    };
+
+    class Node {
+    public:
+        unsigned int hashCode;
+        Entry        entry;
+        Node*        next;
+    };
+
+    size_t _size;
+    Node** bucket;
+    size_t numBuckets;
+
+    void remove(const Key& key);
+};
+
+template <class Key, class Value>
+void Table<Key, Value>::remove(const Key& key) {
+    unsigned int code = key.hashCode();
+    size_t b = code % numBuckets;
+
+    Node* n = bucket[b];
+
+    G3D_DEBUG_ASSERT_M(n != 0, "Tried to remove a key that was not in the table.", 533);
+
+    Node* previous = 0;
+
+    while (true) {
+        if ((code == n->hashCode) && (n->entry.key == key)) {
+            if (previous == 0) {
+                bucket[b] = n->next;
+            } else {
+                previous->next = n->next;
+            }
+            n->entry.~Entry();
+            System::free(n);
+            --_size;
+            return;
+        }
+        previous = n;
+        n = n->next;
+
+        G3D_DEBUG_ASSERT_M(false, "Tried to remove a key that was not in the table.", 557);
+        if (n == 0) {
+            return;
+        }
+    }
+}
+
+template class Table<TextureManager::TextureArgs, ReferenceCountedPointer<Texture> >;
+
+} // namespace G3D
+```
+============================== 21:17:14 api:claude-sonnet-5-5
+
+============================== 21:17:24 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// G3D::Table<TextureManager::TextureArgs, TextureRef>::remove(const TextureArgs&)
+// This is the vendor (g3d-6.09) template body from G3D/Table.h. It is emitted
+// here by explicitly instantiating only this member, so the codegen comes from
+// the original header implementation:
+//
+//   void remove(const Key& key) {
+//       size_t code = ::hashCode(key);          // key.hashCode() (virtual, slot 0)
+//       size_t b = code % numBuckets;
+//       Node* n = bucket[b];
+//       debugAssertM(n != NULL, "Tried to remove a key that was not in the table.");
+//       Node* previous = NULL;
+//       do {
+//           if ((code == n->hashCode) && (n->entry.key == key)) {
+//               if (previous == NULL) bucket[b] = n->next;
+//               else previous->next = n->next;
+//               delete n;            // ~Entry + System::free
+//               --_size;
+//               return;
+//           }
+//           previous = n;
+//           n = n->next;
+//       } while (n != NULL);
+//       alwaysAssertM(false, "Tried to remove a key that was not in the table.");
+//   }
+
+#include "G3D/Table.h"
+#include "GLG3D/TextureManager.h"   // INFERRED: header path for G3D::TextureManager::TextureArgs
+
+template void G3D::Table<G3D::TextureManager::TextureArgs,
+                         G3D::ReferenceCountedPointer<G3D::Texture> >::remove(
+    const G3D::TextureManager::TextureArgs& key);
+```
+============================== 21:48:08 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <stdlib.h>
+
+namespace G3D {
+
+class Texture;
+
+template <class T>
+class ReferenceCountedPointer {
+public:
+    T* m_pointer;
+};
+
+namespace _internal {
+    void _releaseInputGrab_();
+    void _restoreInputGrab_();
+}
+
+// INFERRED: assertion hook global at 0x0094278c (cdecl, 6 args)
+typedef bool (*AssertionHook)(const char* expr, const std::string& msg, const char* file,
+                              int line, bool& ignoreAlways, bool useGuiPrompt);
+extern "C" AssertionHook g_0094278c;
+
+class System {
+public:
+    static void free(void* p);
+};
+
+#define G3D_DEBUG_ASSERT_M(exp, message) \
+    do { \
+        static bool __debugAssertIgnoreAlways__ = false; \
+        if (!__debugAssertIgnoreAlways__ && !(exp)) { \
+            G3D::_internal::_releaseInputGrab_(); \
+            bool __doExit = false; \
+            if (g_0094278c != 0) { \
+                std::string __msg(message); \
+                __doExit = g_0094278c(#exp, __msg, \
+                    "d:\\Roblox\\Releases\\2008.06.17\\Client\\Rendering\\g3d\\include\\G3D/Table.h", \
+                    __LINE__, __debugAssertIgnoreAlways__, true); \
+            } \
+            if (__doExit) { exit(-1); } \
+            G3D::_internal::_restoreInputGrab_(); \
+        } \
+    } while (0)
+
+class TextureManager {
+public:
+    // INFERRED: field layout from offsets in disassembly
+    class TextureArgs {
+    public:
+        std::string name;   // +4
+        int a;              // +0x20
+        int b;              // +0x24
+        int c;              // +0x28
+        int d;              // +0x2c
+        double e;           // +0x30
+
+        virtual unsigned int hashCode() const;
+
+        bool operator==(const TextureArgs& o) const {
+            return a == o.a && b == o.b && c == o.c && name == o.name &&
+                   d == o.d && e == o.e;
+        }
+    };
+};
+
+template <class Key, class Value>
+class Table {
+public:
+    struct Entry {
+        Key key;
+        Value value;
+        ~Entry();
+    };
+
+    struct Node {
+        unsigned int code;
+        Entry entry;
+        Node* next;
+    };
+
+private:
+    void* m_reserved;       // +0
+    size_t _size;           // +4
+    Node** bucket;          // +8
+    size_t numBuckets;      // +0xc
+
+public:
+    void remove(const Key& key);
+};
+
+template <class Key, class Value>
+void Table<Key, Value>::remove(const Key& key) {
+    unsigned int code = key.hashCode();
+    unsigned int b = code % numBuckets;
+
+    Node* n = bucket[b];
+
+    G3D_DEBUG_ASSERT_M(n != NULL, "Tried to remove a key that was not in the table.");
+
+    Node* previous = NULL;
+
+    while (true) {
+        if (n->code == code && n->entry.key == key) {
+            Node* next = n->next;
+            if (previous == NULL) {
+                bucket[b] = next;
+            } else {
+                previous->next = next;
+            }
+            n->entry.~Entry();
+            System::free(n);
+            --_size;
+            return;
+        }
+        previous = n;
+        n = n->next;
+        if (n == NULL) {
+            G3D_DEBUG_ASSERT_M(false, "Tried to remove a key that was not in the table.");
+            return;
+        }
+    }
+}
+
+template class Table<TextureManager::TextureArgs, ReferenceCountedPointer<Texture> >;
+
+} // namespace G3D
+```
+============================== 21:49:16 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <stdlib.h>
+
+namespace G3D {
+
+class Texture;
+
+template <class T>
+class ReferenceCountedPointer {
+public:
+    T* m_pointer;
+};
+
+namespace _internal {
+    void _releaseInputGrab_();
+    void _restoreInputGrab_();
+}
+
+// INFERRED: assertion hook global at 0x0094278c (cdecl, 6 args)
+typedef bool (*AssertionHook)(const char* expr, const std::string& msg, const char* file,
+                              int line, bool& ignoreAlways, bool useGuiPrompt);
+extern "C" AssertionHook g_0094278c;
+
+class System {
+public:
+    static void free(void* p);
+};
+
+#define G3D_DEBUG_ASSERT_M(exp, message) \
+    do { \
+        static bool __debugAssertIgnoreAlways__ = false; \
+        if (!__debugAssertIgnoreAlways__ && !(exp)) { \
+            G3D::_internal::_releaseInputGrab
+============================== 21:49:54 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <stdlib.h>
+
+namespace G3D {
+
+namespace _internal {
+void _releaseInputGrab_();
+void _restoreInputGrab_();
+}
+
+// INFERRED: global assertion hook pointer at 0x94278c
+extern bool (*g_0094278c)(const char* expr, const std::string& msg, const char* file,
+                          int line, bool& ignoreAlways, bool useGui);
+
+class System {
+public:
+    static void free(void* p);
+};
+
+class Texture;
+
+template <class T>
+class ReferenceCountedPointer {
+public:
+    T* m_p;
+};
+
+#define G3D_ASSERT_REMOVE(exp, line)                                                   \
+    {                                                                                  \
+        static bool ignoreAlways = false;                                              \
+        if (!ignoreAlways && !(exp)) {                                                 \
+            _internal::_releaseInputGrab_();                                           \
+            bool doExit = false;                                                       \
+            if (g_0094278c != 0) {                                                     \
+                doExit = g_0094278c(#exp, std::string("Tried to remove a key that was not in the table."), \
+                    "d:\\Roblox\\Releases\\2008.06.17\\Client\\Rendering\\g3d\\include\\G3D/Table.h", \
+                    line, ignoreAlways, true);                                         \
+            }                                                                          \
+            if (doExit) { exit(-1); }                                                  \
+            _internal::_restoreInputGrab_();                                           \
+        }                                                                              \
+    }
+
+class TextureManager {
+public:
+    class TextureArgs {
+    public:
+        virtual unsigned int hashCode() const;
+        std::string name;       // +4
+        int a;                  // +0x20
+        int b;                  // +0x24
+        int c;                  // +0x28
+        int d;                  // +0x2c
+        double e;               // +0x30
+
+        bool operator==(const TextureArgs& o) const {
+            return a == o.a && b == o.b && c == o.c && name == o.name &&
+                   d == o.d && e == o.e;
+        }
+    };
+};
+
+template <class Key, class Value>
+class Table {
+public:
+    class Entry {
+    public:
+        Key key;
+        Value value;
+        ~Entry();
+    };
+
+    struct Node {
+        unsigned int hashCode;
+        Entry entry;
+        Node* next;
+    };
+
+    int m_unused;
+    unsigned int _size;
+    Node** bucket;
+    unsigned int numBuckets;
+
+    void remove(const Key& key);
+};
+
+template <class Key, class Value>
+void Table<Key, Value>::remove(const Key& key)
+{
+    unsigned int code = key.hashCode();
+    unsigned int b = code % numBuckets;
+
+    Node* n = bucket[b];
+
+    G3D_ASSERT_REMOVE(n != NULL, 0x215);
+
+    Node* previous = NULL;
+
+    for (;;) {
+        if ((code == n->hashCode) && (n->entry.key == key)) {
+            if (previous == NULL) {
+                bucket[b] = n->next;
+            } else {
+                previous->next = n->next;
+            }
+            n->entry.~Entry();
+            System::free(n);
+            --_size;
+            return;
+        }
+        previous = n;
+        n = n->next;
+        if (n == NULL) {
+            G3D_ASSERT_REMOVE(false, 0x22d);
+            return;
+        }
+    }
+}
+
+template class Table<TextureManager::TextureArgs, ReferenceCountedPointer<Texture> >;
+
+} // namespace G3D
+```
+============================== 21:51:02 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <stdlib.h>
+
+namespace G3D {
+
+namespace _internal {
+void _releaseInputGrab_();
+void _restoreInputGrab_();
+}
+
+// INFERRED: global assertion hook pointer at 0x94278c
+extern bool (*g_0094278c)(const char* expr, const std::string& msg, const char* file,
+                          int line, bool& ignoreAlways, bool useGui);
+
+class System {
+public:
+    static void free(void* p);
+};
+
+class Texture;
+
+template <class T>
+class ReferenceCountedPointer {
+public:
+    T* m_p;
+};
+
+// INFERRED: G3D debugAssertM expansion; the bool is computed with && so the
+// message temporary is conditionally constructed (EH flag bit in the original).
+#define G3D_ASSERT_REMOVE(exp, expstr, line)                                           \
+    {                                                                                  \
+        static bool ignoreAlways = false;                                              \
+        if (!ignoreAlways && !(exp)) {                                                 \
+            _internal::_releaseInputGrab_();                                           \
+            bool doExit = (g_0094278c != 0) &&                                         \
+                g_0094278c(expstr, std::string("Tried to remove a key that was not in the table."), \
+                    "d:\\Roblox\\Releases\\2008.06.17\\Client\\Rendering\\g3d\\include\\G3D/Table.h", \
+                    line, ignoreAlways, true);                                         \
+            if (doExit) { exit(-1); }                                                  \
+            _internal::_restoreInputGrab_();                                           \
+        }                                                                              \
+    }
+
+// INFERRED: pack(4) forces the original layout (name at +4, double at +0x30)
+#pragma pack(push, 4)
+class TextureManager {
+public:
+    class TextureArgs {
+    public:
+        virtual unsigned int hashCode() const;
+        std::string name;       // +4
+        int a;                  // +0x20
+        int b;                  // +0x24
+        int c;                  // +0x28
+        int d;                  // +0x2c
+        double e;               // +0x30
+
+        bool operator==(const TextureArgs& o) const {
+            return a == o.a && b == o.b && c == o.c && name == o.name &&
+                   d == o.d && e == o.e;
+        }
+    };
+};
+#pragma pack(pop)
+
+template <class Key, class Value>
+class Table {
+public:
+    // INFERRED: align(8) so Entry sits at node+8 and next at node+0x48
+    class __declspec(align(8)) Entry {
+    public:
+        Key key;
+        Value value;
+        ~Entry();
+    };
+
+    struct Node {
+        unsigned int hashCode;
+        Entry entry;
+        Node* next;
+    };
+
+    int m_unused;
+    unsigned int _size;
+    Node** bucket;
+    unsigned int numBuckets;
+
+    void remove(const Key& key);
+};
+
+template <class Key, class Value>
+void Table<Key, Value>::remove(const Key& key)
+{
+    unsigned int code = key.hashCode();
+    unsigned int b = code % numBuckets;
+
+    Node* n = bucket[b];
+
+    G3D_ASSERT_REMOVE(n != NULL, "n != NULL", 0x215);
+
+    Node* previous = NULL;
+
+    while (n != NULL) {
+        if ((code == n->hashCode) && (n->entry.key == key)) {
+            if (previous == NULL) {
+                bucket[b] = n->next;
+            } else {
+                previous->next = n->next;
+            }
+            n->entry.~Entry();
+            System::free(n);
+            --_size;
+            return;
+        }
+        previous = n;
+        n = n->next;
+    }
+
+    G3D_ASSERT_REMOVE(false, "false", 0x22d);
+}
+
+template class Table<TextureManager::TextureArgs, ReferenceCountedPointer<Texture> >;
+
+} // namespace G3D
+```
+============================== 21:51:55 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <stdlib.h>
+
+namespace G3D {
+
+namespace _internal {
+void _releaseInputGrab_();
+void _restoreInputGrab_();
+}
+
+// INFERRED: global assertion hook pointer at 0x94278c
+extern bool (*g_0094278c)(const char* expr, const std::string& msg, const char* file,
+                          int line, bool& ignoreAlways, bool useGui);
+
+class System {
+public:
+    static void free(void* p);
+};
+
+class Texture;
+
+template <class T>
+class ReferenceCountedPointer {
+public:
+    T* m_p;
+};
+
+// INFERRED: G3D debugAssertM expansion; the bool is computed with && so the
+// message temporary is conditionally constructed (EH flag bit in the original).
+#define G3D_ASSERT_REMOVE(exp, expstr, line)                                           \
+    {                                                                                  \
+        static bool ignoreAlways = false;                                              \
+        if (!ignoreAlways && !(exp)) {                                                 \
+            _internal::_releaseInputGrab_();                                           \
+            bool doExit = (g_0094278c != 0) &&                                         \
+                g_0094278c(expstr, std::string("Tried to remove a key that was not in the table."), \
+                    "d:\\Roblox\\Releases\\2008.06.17\\Client\\Rendering\\g3d\\include\\G3D/Table.h", \
+                    line, ignoreAlways, true);                                         \
+            if (doExit) { exit(-1); }                                                  \
+            _internal::_restoreInputGrab_();                                           \
+        }                                                                              \
+    }
+
+// INFERRED: pack(4) forces the original layout (name at +4, double at +0x30)
+#pragma pack(push, 4)
+class TextureManager {
+public:
+    class TextureArgs {
+    public:
+        virtual unsigned int hashCode() const;
+        std::string name;       // +4
+        int a;                  // +0x20
+        int b;                  // +0x24
+        int c;                  // +0x28
+        int d;                  // +0x2c
+        double e;               // +0x30
+
+        bool operator==(const TextureArgs& o) const {
+            return a == o.a && b == o.b && c == o.c && name == o.name &&
+                   d == o.d && e == o.e;
+        }
+    };
+};
+#pragma pack(pop)
+
+template <class Key, class Value>
+class Table {
+public:
+    // INFERRED: align(8) so Entry sits at node+8 and next at node+0x48
+    class __declspec(align(8)) Entry {
+    public:
+        Key key;
+        Value value;
+        ~Entry();
+    };
+
+    struct Node {
+        unsigned int hashCode;
+        Entry entry;
+        Node* next;
+    };
+
+    int m_unused;
+    unsigned int _size;
+    Node** bucket;
+    unsigned int numBuckets;
+
+    void remove(const Key& key);
+};
+
+template <class Key, class Value>
+void Table<Key, Value>::remove(const Key& key)
+{
+    unsigned int code = key.hashCode();
+    unsigned int b = code % numBuckets;
+
+    Node* n = bucket[b];
+
+    G3D_ASSERT_REMOVE(n != NULL, "n != NULL", 0x215);
+
+    Node* previous = NULL;
+
+    // INFERRED: original loop has no entry null test (do-while shape)
+    do {
+        if ((code == n->hashCode) && (n->entry.key == key)) {
+            if (previous == NULL) {
+                bucket[b] = n->next;
+            } else {
+                previous->next = n->next;
+            }
+            n->entry.~Entry();
+            System::free(n);
+            --_size;
+            return;
+        }
+        previous = n;
+        n = n->next;
+    } while (n != NULL);
+
+    G3D_ASSERT_REMOVE(false, "false", 0x22d);
+}
+
+template class Table<TextureManager::TextureArgs, ReferenceCountedPointer<Texture> >;
+
+} // namespace G3D
+```
+============================== 21:52:21 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <stdlib.h>
+
+namespace G3D {
+
+namespace _internal {
+void _releaseInputGrab_();
+void _restoreInputGrab_();
+}
+
+// INFERRED: global assertion hook pointer at 0x94278c
+extern bool (*g_0094278c)(const char* expr, const std::string& msg, const char* file,
+                          int line, bool& ignoreAlways, bool useGui);
+
+class System {
+public:
+    static void free(void* p);
+};
+
+class Texture;
+
+template <class T>
+class ReferenceCountedPointer {
+public:
+    T* m_p;
+};
+
+// INFERRED: G3D assert expansion; message passed as const char* and implicitly
+// converted to the std::string parameter.
+#define G3D_ASSERT_REMOVE(exp, expstr, line)                                           \
+    {                                                                                  \
+        static bool ignoreAlways = false;                                              \
+        if (!ignoreAlways && !(exp)) {                                                 \
+            _internal::_releaseInputGrab_();                                           \
+            bool doExit = (g_0094278c != 0) &&                                         \
+                g_0094278c(expstr, "Tried to remove a key that was not in the table.", \
+                    "d:\\Roblox\\Releases\\2008.06.17\\Client\\Rendering\\g3d\\include\\G3D/Table.h", \
+                    line, ignoreAlways, true);                                         \
+            if (doExit) { exit(-1); }                                                  \
+            _internal::_restoreInputGrab_();                                           \
+        }                                                                              \
+    }
+
+// INFERRED: pack(4) forces the original layout (name at +4, double at +0x30)
+#pragma pack(push, 4)
+class TextureManager {
+public:
+    class TextureArgs {
+    public:
+        virtual unsigned int hashCode() const;
+        std::string name;       // +4
+        int a;                  // +0x20
+        int b;                  // +0x24
+        int c;                  // +0x28
+        int d;                  // +0x2c
+        double e;               // +0x30
+
+        bool operator==(const TextureArgs& o) const {
+            return a == o.a && b == o.b && c == o.c && name == o.name &&
+                   d == o.d && e == o.e;
+        }
+    };
+};
+#pragma pack(pop)
+
+template <class Key, class Value>
+class Table {
+public:
+    // INFERRED: align(8) so Entry sits at node+8 and next at node+0x48
+    class __declspec(align(8)) Entry {
+    public:
+        Key key;
+        Value value;
+        ~Entry();
+    };
+
+    struct Node {
+        unsigned int hashCode;
+        Entry entry;
+        Node* next;
+    };
+
+    int m_unused;
+    unsigned int _size;
+    Node** bucket;
+    unsigned int numBuckets;
+
+    void remove(const Key& key);
+};
+
+template <class Key, class Value>
+void Table<Key, Value>::remove(const Key& key)
+{
+    unsigned int code = key.hashCode();
+    unsigned int b = code % numBuckets;
+
+    Node* n = bucket[b];
+
+    G3D_ASSERT_REMOVE(n != NULL, "n != NULL", 0x215);
+
+    Node* previous = NULL;
+
+    do {
+        if ((code == n->hashCode) && (n->entry.key == key)) {
+            Node* next = n->next;
+            if (previous == NULL) {
+                bucket[b] = next;
+            } else {
+                previous->next = next;
+            }
+            n->entry.~Entry();
+            System::free(n);
+            --_size;
+            return;
+        }
+        previous = n;
+        n = n->next;
+    } while (n != NULL);
+
+    G3D_ASSERT_REMOVE(false, "false", 0x22d);
+}
+
+template class Table<TextureManager::TextureArgs, ReferenceCountedPointer<Texture> >;
+
+} // namespace G3D
+```
+============================== 21:54:03 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <stdlib.h>
+
+// INFERRED: the G3D headers were not visible, so the minimal types needed for
+// the layout and mangled names are declared locally.
+
+namespace G3D {
+
+class Texture;
+
+template <class T>
+class ReferenceCountedPointer {
+public:
+    T* m_pointer; // INFERRED: only the pointer member is needed for the layout
+};
+
+class System {
+public:
+    static void free(void* p);
+};
+
+namespace _internal {
+void _releaseInputGrab_();
+void _restoreInputGrab_();
+}
+
+class TextureManager {
+public:
+    class TextureArgs {
+    public:
+        virtual size_t hashCode() const; // INFERRED: vtable slot 0 is the hash function
+        std::string name;                // +4
+        int f20;                         // INFERRED field names
+        int f24;
+        int f28;
+        int f2c;
+        double f30;
+
+        bool operator==(const TextureArgs& b) const {
+            return (f20 == b.f20) && (f24 == b.f24) && (f28 == b.f28) &&
+                   (name == b.name) && (f2c == b.f2c) && (f30 == b.f30);
+        }
+    };
+};
+
+} // namespace G3D
+
+// INFERRED: global assertion hook pointer at 0x94278c
+extern "C" bool (__cdecl *g_0094278c)(const char* expression, const std::string& message,
+                                      const char* filename, int line, bool& ignoreAlways,
+                                      bool useGuiPrompt);
+
+#define RBX_TABLE_ASSERTM(exp, expstr, msg, line) \
+    { \
+        static bool __debugAssertIgnoreAlways = false; \
+        if (!__debugAssertIgnoreAlways && !(exp)) { \
+            G3D::_internal::_releaseInputGrab_(); \
+            bool __doExit = (g_0094278c != NULL) && \
+                g_0094278c(expstr, std::string(msg), \
+                  "d:\\Roblox\\Releases\\2008.06.17\\Client\\Rendering\\g3d\\include\\G3D/Table.h", \
+                  line, __debugAssertIgnoreAlways, true); \
+            if (__doExit) { \
+                exit(-1); \
+            } \
+            G3D::_internal::_restoreInputGrab_(); \
+        } \
+    }
+
+namespace G3D {
+
+template <class Key, class Value>
+class Table {
+public:
+    struct Entry {
+        Key key;
+        Value value;
+        ~Entry(); // defined elsewhere (out of line)
+    };
+
+    struct Node {
+        size_t hashCode;
+        Entry entry;
+        Node* next;
+    };
+
+    void* m_unused;     // INFERRED: +0
+    size_t _size;       // +4
+    Node** bucket;      // +8
+    size_t numBuckets;  // +0xc
+
+    void remove(const Key& key);
+};
+
+template <class Key, class Value>
+void Table<Key, Value>::remove(const Key& key) {
+    size_t code = key.hashCode();
+    size_t b = code % numBuckets;
+
+    Node* n = bucket[b];
+
+    RBX_TABLE_ASSERTM(n != NULL, "n != NULL", "Tried to remove a key that was not in the table.", 0x215);
+
+    Node* previous = NULL;
+
+    while (n != NULL) {
+        if ((code == n->hashCode) && (n->entry.key == key)) {
+            if (previous == NULL) {
+                bucket[b] = n->next;
+            } else {
+                previous->next = n->next;
+            }
+            n->entry.~Entry();
+            System::free(n);
+            --_size;
+            return;
+        }
+        previous = n;
+        n = n->next;
+    }
+
+    RBX_TABLE_ASSERTM(false, "false", "Tried to remove a key that was not in the table.", 0x22d);
+}
+
+template void Table<TextureManager::TextureArgs, ReferenceCountedPointer<Texture> >::remove(const TextureManager::TextureArgs&);
+
+} // namespace G3D
+```
+============================== 21:55:36 api:claude-sonnet-5-5
+
+============================== 21:56:09 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <stdlib.h>
+
+namespace G3D {
+
+class Texture;
+
+namespace _internal {
+    void _releaseInputGrab_();
+    void _restoreInputGrab_();
+    // INFERRED: assertion hook global at 0x94278c
+    typedef bool (*AssertionHook)(const char* expr, const std::string& msg,
+                                  const char* file, int line,
+                                  bool& ignoreAlways, bool useGuiPrompt);
+    extern AssertionHook g_assertionHook;
+}
+
+class System {
+public:
+    static void free(void* p);
+};
+
+template <class T>
+class ReferenceCountedPointer {
+public:
+    T* m_pointer;
+};
+
+class TextureManager {
+public:
+    class TextureArgs {
+    public:
+        std::string filename;
+        int a;
+        int b;
+        int c;
+        int d;
+        double e;
+
+        virtual size_t hashCode() const;
+
+        bool operator==(const TextureArgs& o) const {
+            return a == o.a && b == o.b && c == o.c &&
+                   filename == o.filename &&
+                   d == o.d && e == o.e;
+        }
+    };
+};
+
+#define G3D_LOCAL_ASSERT_M(test, expr, msg, line)                                   \
+    {                                                                               \
+        static bool ignoreAlways = false;                                           \
+        if (!ignoreAlways && !(test)) {                                             \
+            ::G3D::_internal::_releaseInputGrab_();                                 \
+            bool doExit = false;                                                    \
+            if (::G3D::_internal::g_assertionHook != 0) {                           \
+                std::string m_(msg);                                                \
+                doExit = ::G3D::_internal::g_assertionHook(                         \
+                    expr, m_, "d:\\Roblox\\Releases\\2008.06.17\\Client\\Rendering\\g3d\\include\\G3D/Table.h", \
+                    line, ignoreAlways, true);                                      \
+            }                                                                       \
+            if (doExit) { exit(-1); }                                               \
+            ::G3D::_internal::_restoreInputGrab_();                                 \
+        }                                                                           \
+    }
+
+template <class Key, class Value>
+class Table {
+public:
+    struct Entry {
+        Key   key;
+        Value value;
+        ~Entry();
+    };
+
+    struct Node {
+        size_t hashCode;
+        Entry  entry;
+        Node*  next;
+    };
+
+    // INFERRED: unknown 4 bytes at offset 0
+    int    m_unknown;
+    size_t _size;
+    Node** bucket;
+    size_t numBuckets;
+
+    void remove(const Key& key) {
+        size_t hashCode = key.hashCode();
+        size_t index = hashCode % numBuckets;
+
+        Node* node = bucket[index];
+        Node* previous = 0;
+
+        G3D_LOCAL_ASSERT_M(node != 0, "n != NULL",
+                           "Tried to remove a key that was not in the table.", 533);
+
+        while (node != 0) {
+            if ((node->hashCode == hashCode) && (node->entry.key == key)) {
+                if (previous != 0) {
+                    previous->next = node->next;
+                } else {
+                    bucket[index] = node->next;
+                }
+                node->entry.~Entry();
+                System::free(node);
+                --_size;
+                return;
+            }
+            previous = node;
+            node = node->next;
+        }
+
+        G3D_LOCAL_ASSERT_M(false, "false",
+                           "Tried to remove a key that was not in the table.", 557);
+    }
+};
+
+template void Table<TextureManager::TextureArgs, ReferenceCountedPointer<Texture> >::remove(const TextureManager::TextureArgs&);
+
+} // namespace G3D
+```
+============================== 21:56:24 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// G3D::Table<TextureManager::TextureArgs, TextureRef>::remove
+// Vendor code (g3d-6.09). The template body lives in G3D/Table.h, as in the
+// original build. Explicitly instantiating this single member emits exactly
+// that implementation:
+//   - hash lookup via the virtual hashCode() on the key
+//   - debugAssert(n != NULL)
+//   - walk the bucket chain, comparing keys with operator==
+//   - unlink the matching node, destroy its Entry, System::free it, --_size
+//   - debugAssertM(false, "Tried to remove a key that was not in the table.")
+// INFERRED: header locations under native-headers; TextureManager.h pulls in
+// G3D/Table.h and declares TextureArgs (virtual hashCode, operator==).
+#include "G3D/Table.h"
+#include "GLG3D/TextureManager.h"
+
+template void G3D::Table<G3D::TextureManager::TextureArgs, G3D::ReferenceCountedPointer<G3D::Texture> >::remove(
+    const G3D::TextureManager::TextureArgs& key);
+```
+============================== 22:13:37 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <cstdlib>
+
+namespace G3D {
+
+class Texture;
+
+namespace _internal {
+    void _releaseInputGrab_();
+    void _restoreInputGrab_();
+    // INFERRED: assertion hook signature from the call's argument order
+    extern bool (*assertionHook)(const char* expression, const std::string& message,
+                                 const char* filename, int lineNumber,
+                                 bool& ignoreAlways, bool useGuiPrompt);
+}
+
+class System {
+public:
+    static void free(void* p);
+};
+
+// INFERRED: release function for the ref-counted pointer destructor
+void g3dReleaseTexture(Texture* t);
+
+template<class T>
+class ReferenceCountedPointer {
+    T* m_p;
+public:
+    ReferenceCountedPointer() : m_p(0) {}
+    ~ReferenceCountedPointer() { if (m_p) g3dReleaseTexture(m_p); }
+};
+
+class TextureManager {
+public:
+    class TextureArgs {
+    public:
+        // INFERRED: first vtable slot is the hash function
+        virtual unsigned int hashCode() const;
+        std::string name;
+        int a;
+        int b;
+        int c;
+        int d;
+        double e;
+
+        bool operator==(const TextureArgs& o) const {
+            return a == o.a && b == o.b && c == o.c && name == o.name &&
+                   d == o.d && e == o.e;
+        }
+    };
+};
+
+template<class Key, class Value>
+class Table {
+    struct Entry {
+        Key   key;
+        Value value;
+    };
+    struct Node {
+        unsigned int hashCode;
+        Entry        entry;
+        Node*        next;
+    };
+
+    void*        m_reserved;
+    size_t       _size;
+    Node**       bucket;
+    size_t       numBuckets;
+
+public:
+    void remove(const Key& key) {
+        unsigned int code = key.hashCode();
+        unsigned int b = code % numBuckets;
+
+        Node* n = bucket[b];
+
+        static bool ignoreAssert2 = false;
+        static bool ignoreAssert1 = false;
+
+        if (!ignoreAssert1 && (n == NULL)) {
+            _internal::_releaseInputGrab_();
+            bool doExit = false;
+            if (_internal::assertionHook != NULL) {
+                std::string msg("Tried to remove a key that was not in the table.");
+                doExit = _internal::assertionHook("n != NULL", msg,
+                    "d:\\Roblox\\Releases\\2008.06.17\\Client\\Rendering\\g3d\\include\\G3D/Table.h",
+                    0x215, ignoreAssert1, true);
+            }
+            if (doExit) {
+                exit(-1);
+            }
+            _internal::_restoreInputGrab_();
+        }
+
+        Node* previous = NULL;
+
+        while (n != NULL) {
+            if ((code == n->hashCode) && (n->entry.key == key)) {
+                if (previous == NULL) {
+                    bucket[b] = n->next;
+                } else {
+                    previous->next = n->next;
+                }
+                n->entry.~Entry();
+                System::free(n);
+                --_size;
+                return;
+            }
+            previous = n;
+            n = n->next;
+        }
+
+        if (!ignoreAssert2) {
+            _internal::_releaseInputGrab_();
+            bool doExit = false;
+            if (_internal::assertionHook != NULL) {
+                std::string msg("Tried to remove a key that was not in the table.");
+                doExit = _internal::assertionHook("false", msg,
+                    "d:\\Roblox\\Releases\\2008.06.17\\Client\\Rendering\\g3d\\include\\G3D/Table.h",
+                    0x22d, ignoreAssert2, true);
+            }
+            if (doExit) {
+                exit(-1);
+            }
+            _internal::_restoreInputGrab_();
+        }
+    }
+};
+
+template class Table<TextureManager::TextureArgs, ReferenceCountedPointer<Texture> >;
+
+} // namespace G3D
+```
+============================== 22:14:49 api:claude-sonnet-5-5
+
+============================== 22:15:32 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <stdlib.h>
+
+// INFERRED: no class headers were available, so the minimal G3D types needed
+// for this member are reconstructed here, with offsets taken from the disassembly.
+namespace G3D {
+
+class Texture;
+
+namespace _internal {
+    void _releaseInputGrab_();
+    void _restoreInputGrab_();
+}
+
+// INFERRED: assertion handler function pointer at 0x0094278c
+typedef bool (__cdecl *AssertHook)(const char* expr, const std::string& msg,
+                                   const char* file, int line,
+                                   bool& ignoreAlways, bool useGui);
+extern AssertHook g_0094278c;
+
+class System {
+public:
+    static void free(void* p);
+};
+
+template <class T>
+class ReferenceCountedPointer {
+    T* m_p;
+};
+
+class TextureManager {
+public:
+    class TextureArgs {
+    public:
+        virtual unsigned int hashCode() const;
+        std::string filename;   // +4
+        int a;                  // +0x20
+        int b;                  // +0x24
+        int c;                  // +0x28
+        int d;                  // +0x2c
+        double e;               // +0x30
+    };
+};
+
+template <class Key, class Value>
+class Table {
+public:
+    struct Entry {
+        Key key;
+        Value value;
+        ~Entry();   // out of line (0x45b640)
+    };
+
+    struct Node {
+        unsigned int hashCode;
+        Entry entry;
+        Node* next;
+    };
+
+    unsigned int m_unk0;
+    unsigned int _size;
+    Node** bucket;
+    unsigned int numBuckets;
+
+    void remove(const Key& key);
+};
+
+#define G3D_ASSERTM_LOCAL(flag, cond, exprText, msgText, line, exitFlag) \
+    if (!(flag) && !(cond)) { \
+        _internal::_releaseInputGrab_(); \
+        bool doExit = false; \
+        if (g_0094278c != 0) { \
+            std::string m(msgText); \
+            doExit = g_0094278c(exprText, m, \
+                "d:\\Roblox\\Releases\\2008.06.17\\Client\\Rendering\\g3d\\include\\G3D/Table.h", \
+                line, flag, true); \
+        } \
+        if (doExit) { exit(-1); } \
+        _internal::_restoreInputGrab_(); \
+    }
+
+template <class Key, class Value>
+void Table<Key, Value>::remove(const Key& key)
+{
+    unsigned int code = key.hashCode();
+    unsigned int b = code % numBuckets;
+
+    Node* n = bucket[b];
+    Node* previous = 0;
+
+    static bool ignoreFlag1 = false;
+    G3D_ASSERTM_LOCAL(ignoreFlag1, n != 0, "n != NULL",
+                      "Tried to remove a key that was not in the table.", 0x215, 0);
+
+    do {
+        if (code == n->hashCode &&
+            n->entry.key.a == key.a &&
+            n->entry.key.b == key.b &&
+            n->entry.key.c == key.c &&
+            n->entry.key.filename == key.filename &&
+            n->entry.key.d == key.d &&
+            n->entry.key.e == key.e) {
+
+            Node* next = n->next;
+            if (previous == 0) {
+                bucket[b] = next;
+            } else {
+                previous->next = next;
+            }
+            n->entry.~Entry();
+            System::free(n);
+            --_size;
+            return;
+        }
+        previous = n;
+        n = n->next;
+    } while (n != 0);
+
+    static bool ignoreFlag2 = false;
+    G3D_ASSERTM_LOCAL(ignoreFlag2, false, "false",
+                      "Tried to remove a key that was not in the table.", 0x22d, 0);
+}
+
+template void Table<TextureManager::TextureArgs,
+                    ReferenceCountedPointer<Texture> >::remove(const TextureManager::TextureArgs&);
+
+} // namespace G3D
+```
+============================== 22:15:42 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// G3D::Table<TextureManager::TextureArgs, TextureRef>::remove(const TextureArgs&)
+// This is unmodified g3d-6.09 vendor template code from G3D/Table.h.
+// Explicitly instantiating it here emits the out-of-line member, so the
+// body is exactly the vendor implementation:
+//   - hash the key through its virtual hashCode()
+//   - debugAssert(n != NULL) / alwaysAssertM(false, "Tried to remove a key that was not in the table.")
+//   - walk the bucket chain, comparing keys with TextureArgs::operator==
+//   - unlink the matching node, call ~Entry, System::free(node), --_size
+#include "G3D/Table.h"
+#include "GLG3D/TextureManager.h"   // INFERRED: header path for G3D::TextureManager::TextureArgs
+
+template void G3D::Table<G3D::TextureManager::TextureArgs,
+                         G3D::ReferenceCountedPointer<G3D::Texture> >::remove(
+    const G3D::TextureManager::TextureArgs& key);
+```

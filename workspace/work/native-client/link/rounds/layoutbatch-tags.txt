@@ -1,0 +1,7 @@
+ldd
+n8
+n10
+lsc
+l6
+ldf
+lde

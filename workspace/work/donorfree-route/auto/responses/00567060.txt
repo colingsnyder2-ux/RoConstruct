@@ -1,0 +1,429 @@
+
+============================== 21:10:50 api:claude-sonnet-5-5
+
+============================== 21:10:50 api:claude-sonnet-5-5
+
+============================== 21:10:50 api:claude-sonnet-5-5
+
+============================== 21:10:50 api:claude-sonnet-5-5
+
+============================== 21:10:50 api:claude-opus-5-5
+
+============================== 21:17:36 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was available. The thunk is `this -= 0x14; jmp` to the
+// primary vector deleting destructor, which is what the compiler emits for a
+// virtual destructor reached through a secondary base at offset 20. I model that
+// layout with a 20-byte primary base and a secondary base with a virtual destructor.
+// The real members and base classes of Selection are unknown.
+namespace RBX {
+
+struct SelectionPrimaryBase {
+    virtual ~SelectionPrimaryBase() {}
+    char pad[16]; // INFERRED: fills the first 20 bytes (vptr + 16)
+};
+
+struct SelectionSecondaryBase {
+    virtual ~SelectionSecondaryBase() {}
+};
+
+class Selection : public SelectionPrimaryBase, public SelectionSecondaryBase {
+public:
+    virtual ~Selection();
+};
+
+Selection::~Selection() {}
+
+} // namespace RBX
+```
+============================== 21:18:03 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was available. The target is the adjustor thunk
+// `sub ecx,14h; jmp Selection::`vector deleting destructor'`, which the compiler emits
+// into the vftable of a secondary base at offset 20 whose virtual destructor is
+// overridden. I model that with a 20-byte primary base and a secondary base with a
+// virtual destructor. The real members and base classes of Selection are unknown.
+// The out-of-line constructor and the external call in the destructor are meant to
+// force the vftable and the thunk to be emitted.
+extern "C" void fn_00000000_dummy_sel_release(void* p);
+
+namespace RBX {
+
+struct SelectionPrimaryBase {
+    virtual ~SelectionPrimaryBase();
+    char pad[16]; // INFERRED: fills the first 20 bytes (vptr + 16)
+};
+
+struct SelectionSecondaryBase {
+    virtual ~SelectionSecondaryBase();
+    int dummy;
+};
+
+class Selection : public SelectionPrimaryBase, public SelectionSecondaryBase {
+public:
+    Selection();
+    virtual ~Selection();
+    void* member; // INFERRED
+};
+
+Selection::Selection()
+{
+    member = 0;
+}
+
+Selection::~Selection()
+{
+    fn_00000000_dummy_sel_release(member);
+}
+
+} // namespace RBX
+```
+============================== 21:18:10 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was available. The target is the adjustor thunk
+// `sub ecx,14h; jmp Selection::`vector deleting destructor'`, which the compiler emits
+// into the vftable of a secondary base at offset 20 whose virtual destructor is
+// overridden. I model that with a 20-byte primary base and a secondary base with a
+// virtual destructor. The real members and base classes of Selection are unknown.
+// The out-of-line constructor forces the vftable and the thunk to be emitted.
+
+namespace RBX {
+
+struct SelectionPrimaryBase {
+    virtual ~SelectionPrimaryBase() {}
+    char pad[16]; // INFERRED: fills the first 20 bytes (vptr + 16)
+};
+
+struct SelectionSecondaryBase {
+    virtual ~SelectionSecondaryBase() {}
+    int dummy;
+};
+
+class Selection : public SelectionPrimaryBase, public SelectionSecondaryBase {
+public:
+    Selection();
+    virtual ~Selection();
+    void* member; // INFERRED
+};
+
+Selection::Selection()
+{
+    member = 0;
+}
+
+Selection::~Selection()
+{
+}
+
+} // namespace RBX
+```
+============================== 21:18:28 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was available. The target is the adjustor thunk
+// `sub ecx,14h; jmp Selection::`vector deleting destructor'`, which the compiler
+// emits into the vftable of a secondary base at offset 20 whose virtual
+// destructor is overridden. I model that with a 20-byte primary base and a
+// secondary base that has a virtual destructor. The real members and base
+// classes of Selection are unknown.
+// The out-of-line constructor forces the vftable and the thunk to be emitted.
+
+namespace RBX {
+
+struct SelectionPrimaryBase {
+    virtual ~SelectionPrimaryBase() {}
+    char pad[16]; // INFERRED: fills the first 20 bytes (vptr + 16)
+};
+
+struct SelectionSecondaryBase {
+    virtual ~SelectionSecondaryBase() {}
+    int dummy;
+};
+
+class Selection : public SelectionPrimaryBase, public SelectionSecondaryBase {
+public:
+    Selection();
+    virtual ~Selection();
+    void* member; // INFERRED
+};
+
+Selection::Selection()
+{
+    member = 0;
+}
+
+Selection::~Selection()
+{
+}
+
+} // namespace RBX
+
+// INFERRED: forces the constructor and the vftable (with its adjustor thunk) to be emitted.
+RBX::Selection* fn_create_selection_anchor()
+{
+    return new RBX::Selection();
+}
+```
+============================== 21:18:33 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was available. The target is the adjustor thunk
+// `sub ecx,14h; jmp Selection::`vector deleting destructor'`. MSVC emits it into
+// the vftable of a secondary base at offset 20 when the derived class overrides
+// that base's virtual destructor. It is modeled here as a 20-byte primary base
+// plus a secondary base with a virtual destructor. The real members and base
+// classes of Selection are unknown.
+// The out-of-line constructor makes the compiler emit the vftable and the thunk.
+
+namespace RBX {
+
+struct SelectionPrimaryBase {
+    virtual ~SelectionPrimaryBase() {}
+    char pad[16]; // INFERRED: fills the first 20 bytes (vptr + 16)
+};
+
+struct SelectionSecondaryBase {
+    virtual ~SelectionSecondaryBase() {}
+    int dummy;
+};
+
+class Selection : public SelectionPrimaryBase, public SelectionSecondaryBase {
+public:
+    Selection();
+    virtual ~Selection();
+    void* member; // INFERRED
+};
+
+Selection::Selection()
+{
+    member = 0;
+}
+
+Selection::~Selection()
+{
+}
+
+} // namespace RBX
+```
+============================== 17:47:17 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// `Selection::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to Selection's own vector deleting destructor.
+
+// INFERRED: the primary base is 20 bytes (vfptr + 16 bytes) and has no
+// virtual destructor.
+class Local_00567060_Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: the secondary base at offset 20 owns the virtual destructor that
+// Selection overrides.
+class Local_00567060_Base1 {
+public:
+    virtual ~Local_00567060_Base1() {}
+    int x;
+};
+
+namespace RBX {
+
+class Selection : public Local_00567060_Base0, public Local_00567060_Base1 {
+public:
+    Selection();
+    virtual ~Selection();
+    int y;
+};
+
+// Defining these out of line emits Selection's vftables and with them the
+// adjustor{20} vector deleting destructor thunk.
+Selection::Selection() : y(0) {}
+Selection::~Selection() {}
+
+}
+```
+
+============================== 17:47:29 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "selection-iterators/v8datamodel/Selection.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// Selection::`vector deleting destructor'`adjustor{20}'. It does `sub ecx,14h`
+// and jumps to Selection's own vector deleting destructor.
+// Defining the constructor and destructor out of line in this unit makes the
+// compiler emit Selection's vftable and with it that thunk.
+// INFERRED: the constructor is assumed to take no arguments.
+Selection::Selection()
+{
+}
+
+Selection::~Selection()
+{
+}
+
+}
+```
+
+============================== 17:48:07 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "selection-iterators/v8datamodel/Selection.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// Selection::`vector deleting destructor'`adjustor{20}'. It does `sub ecx,14h`
+// and jumps to Selection's own vector deleting destructor.
+// Defining the constructor and destructor out of line in this unit makes the
+// compiler emit Selection's vftable and with it that thunk.
+// INFERRED: the constructor is assumed to take no arguments.
+Selection::Selection()
+{
+}
+
+Selection::~Selection()
+{
+}
+
+}
+```
+
+============================== 18:11:06 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class header was available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// Selection::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and then jumps to Selection's own vector deleting
+// destructor. The compiler emits it when a secondary base with a virtual
+// destructor sits at offset 20 inside Selection.
+
+// INFERRED: the primary base is 20 bytes (vfptr + 16 bytes) and has no
+// virtual destructor.
+class Local_00567060_Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: the secondary base at offset 20 owns the virtual destructor that
+// Selection overrides.
+class Local_00567060_Base1 {
+public:
+    virtual ~Local_00567060_Base1() {}
+    int x;
+};
+
+class Selection : public Local_00567060_Base0, public Local_00567060_Base1 {
+public:
+    Selection();
+    virtual ~Selection();
+    int y;
+};
+
+// Defining these out of line emits Selection's vftables and with them the
+// adjustor{20} vector deleting destructor thunk.
+Selection::Selection() : y(0) {}
+Selection::~Selection() {}
+
+}
+```
+
+============================== 18:11:17 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "selection-iterators/v8datamodel/Selection.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// Selection::`vector deleting destructor'`adjustor{20}' (sub ecx,14h; jmp
+// Selection's own vector deleting destructor). Defining the destructor out of
+// line makes the compiler emit Selection's vftable and with it this thunk.
+// Assumes the real header declares ~Selection() without an inline body.
+Selection::~Selection()
+{
+}
+
+}
+```
+
+============================== 18:22:43 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class header was available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// `Selection::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to Selection's own vector deleting destructor.
+
+// INFERRED: the primary base is 20 bytes (vfptr + 16 bytes) with no virtual destructor.
+class Local_00567060_Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: the secondary base at offset 20 has the virtual destructor that Selection overrides.
+class Local_00567060_Base1 {
+public:
+    virtual ~Local_00567060_Base1() {}
+    int x;
+};
+
+class Selection : public Local_00567060_Base0, public Local_00567060_Base1 {
+public:
+    Selection();
+    virtual ~Selection();
+    int y;
+};
+
+// Defining these out of line emits the vftables and the adjustor{20} thunk.
+Selection::Selection() : y(0) {}
+Selection::~Selection() {}
+
+}
+```
+
+============================== 18:22:53 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "selection-iterators/v8datamodel/Selection.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// Selection::`vector deleting destructor'`adjustor{20}' (sub ecx,14h; jmp).
+// Defining the destructor out of line in this unit makes the compiler emit
+// the vftable and the thunk. This assumes the header declares the destructor
+// without an inline body.
+Selection::~Selection()
+{
+}
+
+}
+```

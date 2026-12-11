@@ -151,6 +151,8 @@ namespace RBX
 			Value& sub_00443590(const std::string& v);   // INFERRED: 00443590, placeholder name (identity tier), body byte-proved (Inferred_00443590.cpp)
 		public:
 			Value& sub_00584750(const G3D::CoordinateFrame& cf);   // INFERRED: 00584750, placeholder name (identity tier), body byte-proved (Inferred_00584750.cpp)
+		public:
+			double sub_005641e0() const;   // INFERRED: 005641e0, placeholder name (identity tier), body byte-proved (Inferred_005641e0.cpp)
 		};
 
 		class SignatureDescriptor

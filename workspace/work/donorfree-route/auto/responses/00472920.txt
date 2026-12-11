@@ -1,0 +1,151 @@
+
+============================== 18:04:20 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a destructor body with local types shaped like the analog; names are file-local.
+extern void (__thiscall *string_destroy)(void *);
+extern void (__thiscall *exception_destroy)(void *);
+
+struct Local_00472920_String {
+    char storage[28];
+    ~Local_00472920_String();
+};
+
+struct Local_00472920_Exception {
+    unsigned vtable;
+    char storage[8];
+    ~Local_00472920_Exception() throw();
+};
+
+struct Local_00472920_Base : Local_00472920_Exception {
+    Local_00472920_String text;
+    ~Local_00472920_Base() throw();
+};
+
+struct Local_00472920 : Local_00472920_Base {
+    Local_00472920_String first;
+    Local_00472920_String second;
+    ~Local_00472920();
+};
+
+__forceinline Local_00472920_String::~Local_00472920_String()
+{
+    string_destroy(this);
+}
+
+__forceinline Local_00472920_Exception::~Local_00472920_Exception() throw()
+{
+    exception_destroy(this);
+}
+
+__forceinline Local_00472920_Base::~Local_00472920_Base() throw()
+{
+    vtable = 0x80b7f8;
+}
+
+Local_00472920::~Local_00472920()
+{
+}
+
+extern "C" void __fastcall fn_00472920(Local_00472920* self, int unusedEdx)
+{
+    self->~Local_00472920();
+}
+```
+
+============================== 18:04:40 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+extern "C" char g_0080b7f8[];   // INFERRED: unnamed global at 0x0080b7f8 in the original
+// INFERRED: the target is a destructor body with local types shaped like the analog; names are file-local.
+extern void (__thiscall *string_destroy)(void *);
+extern void (__thiscall *exception_destroy)(void *);
+
+struct Local_00472920_String {
+    char storage[28];
+    __forceinline ~Local_00472920_String()
+    {
+        string_destroy(this);
+    }
+};
+
+struct Local_00472920_Exception {
+    unsigned vtable;
+    char storage[8];
+    __forceinline ~Local_00472920_Exception() throw()
+    {
+        exception_destroy(this);
+    }
+};
+
+struct Local_00472920_Base : Local_00472920_Exception {
+    Local_00472920_String text;
+    __forceinline ~Local_00472920_Base() throw()
+    {
+        vtable = (unsigned)(int)&g_0080b7f8;
+    }
+};
+
+struct Local_00472920 : Local_00472920_Base {
+    Local_00472920_String first;
+    Local_00472920_String second;
+    __forceinline ~Local_00472920()
+    {
+    }
+};
+
+extern "C" void __fastcall fn_00472920(Local_00472920* self, int unusedEdx)
+{
+    self->~Local_00472920();
+}
+```
+
+============================== 18:05:01 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a destructor body with local types shaped like the server-verified analog; names are file-local.
+extern void (__thiscall *string_destroy)(void *);
+extern void (__thiscall *exception_destroy)(void *);
+
+struct Local_00472920_String {
+    char storage[28];
+    ~Local_00472920_String();
+};
+
+struct Local_00472920_Exception {
+    unsigned vtable;
+    char storage[8];
+    ~Local_00472920_Exception() throw();
+};
+
+struct Local_00472920_Base : Local_00472920_Exception {
+    Local_00472920_String text;
+    ~Local_00472920_Base() throw();
+};
+
+struct Local_00472920 : Local_00472920_Base {
+    Local_00472920_String first;
+    Local_00472920_String second;
+    ~Local_00472920();
+};
+
+__forceinline Local_00472920_String::~Local_00472920_String()
+{
+    string_destroy(this);
+}
+
+__forceinline Local_00472920_Exception::~Local_00472920_Exception() throw()
+{
+    exception_destroy(this);
+}
+
+__forceinline Local_00472920_Base::~Local_00472920_Base() throw()
+{
+    // INFERRED: 0x80b7f8 is the base-class vtable address in the original image
+    vtable = 0x80b7f8;
+}
+
+Local_00472920::~Local_00472920()
+{
+}
+```

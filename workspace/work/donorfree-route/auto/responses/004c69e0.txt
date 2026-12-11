@@ -1,0 +1,683 @@
+
+============================== 16:22:12 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: red-black tree "rebalance for erase" (libstdc++ style) over nodes whose
+// first word packs parent pointer | colour bit (bit0 set = black).
+struct RbNode {
+    unsigned pc;
+    RbNode* left;
+    RbNode* right;
+};
+
+// Declared cdecl: the disassembly shows the caller cleaning two pushed args.
+extern "C" int fn_004c6770(RbNode* node, RbNode* header);   // rotate left
+extern "C" int fn_004c67f0(RbNode* node, RbNode* header);   // rotate right
+
+static inline RbNode* P(RbNode* n) { return (RbNode*)(n->pc & 0xfffffffeu); }
+static inline void SetP(RbNode* n, RbNode* p) { n->pc = (n->pc & 1u) | (unsigned)p; }
+static inline bool Black(RbNode* n) { return (n->pc & 1u) != 0; }
+
+extern "C" RbNode* fn_004c69e0(RbNode* z, RbNode* header, RbNode** leftmost, RbNode** rightmost)
+{
+    RbNode* y = z;
+    RbNode* x;
+    RbNode* xp;
+
+    if (z->left == 0) {
+        x = z->right;
+    } else if (z->right == 0) {
+        x = z->left;
+    } else {
+        y = z->right;
+        while (y->left != 0)
+            y = y->left;
+        x = y->right;
+    }
+
+    if (y == z) {
+        xp = P(y);
+        if (x)
+            x->pc = ((x->pc ^ y->pc) & 1u) ^ y->pc;
+        if (P(header) == z) {
+            header->pc = (header->pc & 1u) | (unsigned)x;
+        } else {
+            RbNode* p = P(z);
+            if (p->left == z)
+                p->left = x;
+            else
+                p->right = x;
+        }
+        if (*leftmost == z) {
+            if (z->right == 0) {
+                *leftmost = P(z);
+            } else {
+                RbNode* m = x;
+                while (m->left != 0)
+                    m = m->left;
+                *leftmost = m;
+            }
+        }
+        if (*rightmost == z) {
+            if (z->left == 0) {
+                *rightmost = P(z);
+            } else {
+                RbNode* m = x;
+                while (m->right != 0)
+                    m = m->right;
+                *rightmost = m;
+            }
+        }
+    } else {
+        SetP(z->left, y);
+        y->left = z->left;
+        if (y != z->right) {
+            xp = P(y);
+            if (x)
+                x->pc = ((x->pc ^ y->pc) & 1u) ^ y->pc;
+            P(y)->left = x;
+            y->right = z->right;
+            SetP(z->right, y);
+        } else {
+            xp = y;
+        }
+        if (P(header) == z) {
+            header->pc = (header->pc & 1u) | (unsigned)y;
+        } else {
+            RbNode* p = P(z);
+            if (p->left == z)
+                p->left = y;
+            else
+                p->right = y;
+        }
+        y->pc = ((y->pc ^ z->pc) & 1u) ^ z->pc;
+        // swap colours of y and z
+        unsigned yc = y->pc;
+        y->pc = (y->pc & 0xfffffffeu) | (z->pc & 1u);
+        z->pc = (z->pc & 0xfffffffeu) | (yc & 1u);
+        y = z;
+    }
+
+    if (Black(y)) {
+        while (x != P(header)) {
+            if (x != 0 && !Black(x))
+                break;
+            if (x == xp->left) {
+                RbNode* w = xp->right;
+                if (!Black(w)) {
+                    w->pc |= 1u;
+                    xp->pc &= 0xfffffffeu;
+                    fn_004c6770(xp, header);
+                    w = xp->right;
+                }
+                if ((w->left == 0 || Black(w->left)) &&
+                    (w->right == 0 || Black(w->right))) {
+                    w->pc &= 0xfffffffeu;
+                    x = xp;
+                    xp = P(xp);
+                } else {
+                    if (w->right == 0 || Black(w->right)) {
+                        if (w->left)
+                            w->left->pc |= 1u;
+                        w->pc &= 0xfffffffeu;
+                        fn_004c67f0(w, header);
+                        w = xp->right;
+                    }
+                    w->pc = (w->pc & 0xfffffffeu) | (xp->pc & 1u);
+                    xp->pc |= 1u;
+                    if (w->right)
+                        w->right->pc |= 1u;
+                    fn_004c6770(xp, header);
+                    break;
+                }
+            } else {
+                RbNode* w = xp->left;
+                if (!Black(w)) {
+                    w->pc |= 1u;
+                    xp->pc &= 0xfffffffeu;
+                    fn_004c67f0(xp, header);
+                    w = xp->left;
+                }
+                if ((w->right == 0 || Black(w->right)) &&
+                    (w->left == 0 || Black(w->left))) {
+                    w->pc &= 0xfffffffeu;
+                    x = xp;
+                    xp = P(xp);
+                } else {
+                    if (w->left == 0 || Black(w->left)) {
+                        if (w->right)
+                            w->right->pc |= 1u;
+                        w->pc &= 0xfffffffeu;
+                        fn_004c6770(w, header);
+                        w = xp->left;
+                    }
+                    w->pc = (w->pc & 0xfffffffeu) | (xp->pc & 1u);
+                    xp->pc |= 1u;
+                    if (w->left)
+                        w->left->pc |= 1u;
+                    fn_004c67f0(xp, header);
+                    break;
+                }
+            }
+        }
+        if (x)
+            x->pc |= 1u;
+    }
+    return y;
+}
+```
+============================== 16:23:59 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: red-black tree "rebalance for erase" (SGI style) over nodes whose
+// first word packs parent pointer | colour bit (bit0 set = black).
+struct RbNode {
+    unsigned pc;
+    RbNode* left;
+    RbNode* right;
+};
+
+// Declared cdecl: the disassembly shows the caller cleaning two pushed args.
+extern "C" int fn_004c6770(RbNode* node, RbNode* header);   // rotate left
+extern "C" int fn_004c67f0(RbNode* node, RbNode* header);   // rotate right
+
+static inline RbNode* P(RbNode* n) { return (RbNode*)(n->pc & 0xfffffffeu); }
+static inline void SetP(RbNode* n, RbNode* p) { n->pc = (n->pc & 1u) | (unsigned)p; }
+static inline bool Black(RbNode* n) { return (n->pc & 1u) != 0; }
+
+extern "C" RbNode* fn_004c69e0(RbNode* z, RbNode* header, RbNode** leftmost, RbNode** rightmost)
+{
+    RbNode* y = z;
+    RbNode* x;
+    RbNode* xp;
+
+    if (y->left == 0) {
+        x = y->right;
+    } else if (y->right == 0) {
+        x = y->left;
+    } else {
+        y = y->right;
+        while (y->left != 0)
+            y = y->left;
+        x = y->right;
+    }
+
+    // INFERRED: branch order follows the SGI original (y != z first).
+    if (y != z) {
+        SetP(z->left, y);
+        y->left = z->left;
+        if (y != z->right) {
+            xp = P(y);
+            if (x)
+                x->pc = ((x->pc ^ y->pc) & 1u) ^ y->pc;
+            P(y)->left = x;
+            y->right = z->right;
+            SetP(z->right, y);
+        } else {
+            xp = y;
+        }
+        if (P(header) == z) {
+            header->pc = (header->pc & 1u) | (unsigned)y;
+        } else {
+            RbNode* p = P(z);
+            if (p->left == z)
+                p->left = y;
+            else
+                p->right = y;
+        }
+        y->pc = ((y->pc ^ z->pc) & 1u) ^ z->pc;
+        // swap colours of y and z
+        unsigned yc = y->pc;
+        y->pc = (y->pc & 0xfffffffeu) | (z->pc & 1u);
+        z->pc = (z->pc & 0xfffffffeu) | (yc & 1u);
+        y = z;
+    } else {
+        xp = P(y);
+        if (x)
+            x->pc = ((x->pc ^ y->pc) & 1u) ^ y->pc;
+        if (P(header) == z) {
+            header->pc = (header->pc & 1u) | (unsigned)x;
+        } else {
+            RbNode* p = P(z);
+            if (p->left == z)
+                p->left = x;
+            else
+                p->right = x;
+        }
+        if (*leftmost == z) {
+            if (z->right == 0) {
+                *leftmost = P(z);
+            } else {
+                RbNode* m = x;
+                while (m->left != 0)
+                    m = m->left;
+                *leftmost = m;
+            }
+        }
+        if (*rightmost == z) {
+            if (z->left == 0) {
+                *rightmost = P(z);
+            } else {
+                RbNode* m = x;
+                while (m->right != 0)
+                    m = m->right;
+                *rightmost = m;
+            }
+        }
+    }
+
+    if (Black(y)) {
+        while (x != P(header)) {
+            if (x != 0 && !Black(x))
+                break;
+            if (x == xp->left) {
+                RbNode* w = xp->right;
+                if (!Black(w)) {
+                    w->pc |= 1u;
+                    xp->pc &= 0xfffffffeu;
+                    fn_004c6770(xp, header);
+                    w = xp->right;
+                }
+                if ((w->left == 0 || Black(w->left)) &&
+                    (w->right == 0 || Black(w->right))) {
+                    w->pc &= 0xfffffffeu;
+                    x = xp;
+                    xp = P(xp);
+                } else {
+                    if (w->right == 0 || Black(w->right)) {
+                        if (w->left)
+                            w->left->pc |= 1u;
+                        w->pc &= 0xfffffffeu;
+                        fn_004c67f0(w, header);
+                        w = xp->right;
+                    }
+                    w->pc = (w->pc & 0xfffffffeu) | (xp->pc & 1u);
+                    xp->pc |= 1u;
+                    if (w->right)
+                        w->right->pc |= 1u;
+                    fn_004c6770(xp, header);
+                    break;
+                }
+            } else {
+                RbNode* w = xp->left;
+                if (!Black(w)) {
+                    w->pc |= 1u;
+                    xp->pc &= 0xfffffffeu;
+                    fn_004c67f0(xp, header);
+                    w = xp->left;
+                }
+                if ((w->right == 0 || Black(w->right)) &&
+                    (w->left == 0 || Black(w->left))) {
+                    w->pc &= 0xfffffffeu;
+                    x = xp;
+                    xp = P(xp);
+                } else {
+                    if (w->left == 0 || Black(w->left)) {
+                        if (w->right)
+                            w->right->pc |= 1u;
+                        w->pc &= 0xfffffffeu;
+                        fn_004c6770(w, header);
+                        w = xp->left;
+                    }
+                    w->pc = (w->pc & 0xfffffffeu) | (xp->pc & 1u);
+                    xp->pc |= 1u;
+                    if (w->left)
+                        w->left->pc |= 1u;
+                    fn_004c67f0(xp, header);
+                    break;
+                }
+            }
+        }
+        if (x)
+            x->pc |= 1u;
+    }
+    return y;
+}
+```
+============================== 16:25:25 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: red-black tree "rebalance for erase" (boost::intrusive compact node style)
+// over nodes whose first word packs parent pointer | colour bit (bit0 set = black).
+struct RbNode {
+    unsigned pc;
+    RbNode* left;
+    RbNode* right;
+};
+
+// Declared cdecl: the disassembly shows the caller cleaning two pushed args.
+extern "C" int fn_004c6770(RbNode* node, RbNode* header);   // rotate left
+extern "C" int fn_004c67f0(RbNode* node, RbNode* header);   // rotate right
+
+static inline RbNode* P(RbNode* n) { return (RbNode*)(n->pc & 0xfffffffeu); }
+static inline void SetP(RbNode* n, RbNode* p) { n->pc = (n->pc & 1u) | (unsigned)p; }
+static inline bool Black(RbNode* n) { return (n->pc & 1u) != 0; }
+
+// INFERRED: the original re-reads the header word for the root test and the root
+// update (no CSE of the load); modelled with volatile accesses to the header only.
+static inline unsigned HRead(RbNode* h) { return *(volatile unsigned*)&h->pc; }
+static inline RbNode* HRoot(RbNode* h) { return (RbNode*)(HRead(h) & 0xfffffffeu); }
+static inline void HSetRoot(RbNode* h, RbNode* r)
+{
+    *(volatile unsigned*)&h->pc = (HRead(h) & 1u) | (unsigned)r;
+}
+
+extern "C" RbNode* fn_004c69e0(RbNode* z, RbNode* header, RbNode** leftmost, RbNode** rightmost)
+{
+    RbNode* y = z;
+    RbNode* x;
+    RbNode* xp;
+
+    if (y->left == 0) {
+        x = y->right;
+    } else if (y->right == 0) {
+        x = y->left;
+    } else {
+        y = y->right;
+        while (y->left != 0)
+            y = y->left;
+        x = y->right;
+    }
+
+    if (y != z) {
+        SetP(z->left, y);
+        y->left = z->left;
+        if (y != z->right) {
+            xp = P(y);
+            if (x)
+                x->pc = ((x->pc ^ y->pc) & 1u) ^ y->pc;
+            P(y)->left = x;
+            y->right = z->right;
+            SetP(z->right, y);
+        } else {
+            xp = y;
+        }
+        if (HRoot(header) == z) {
+            HSetRoot(header, y);
+        } else {
+            RbNode* p = P(z);
+            if (p->left == z)
+                p->left = y;
+            else
+                p->right = y;
+        }
+        y->pc = ((y->pc ^ z->pc) & 1u) ^ z->pc;
+        // swap colours of y and z
+        unsigned yc = y->pc;
+        y->pc = (y->pc & 0xfffffffeu) | (z->pc & 1u);
+        z->pc = (z->pc & 0xfffffffeu) | (yc & 1u);
+        y = z;
+    } else {
+        xp = P(y);
+        if (x)
+            x->pc = ((x->pc ^ y->pc) & 1u) ^ y->pc;
+        if (HRoot(header) == z) {
+            HSetRoot(header, x);
+        } else {
+            RbNode* p = P(z);
+            if (p->left == z)
+                p->left = x;
+            else
+                p->right = x;
+        }
+        if (*leftmost == z) {
+            if (z->right == 0) {
+                *leftmost = P(z);
+            } else {
+                RbNode* m = x;
+                while (m->left != 0)
+                    m = m->left;
+                *leftmost = m;
+            }
+        }
+        if (*rightmost == z) {
+            if (z->left == 0) {
+                *rightmost = P(z);
+            } else {
+                RbNode* m = x;
+                while (m->right != 0)
+                    m = m->right;
+                *rightmost = m;
+            }
+        }
+    }
+
+    if (Black(y)) {
+        while (x != P(header)) {
+            if (x != 0 && !Black(x))
+                break;
+            if (x == xp->left) {
+                RbNode* w = xp->right;
+                if (!Black(w)) {
+                    w->pc |= 1u;
+                    xp->pc &= 0xfffffffeu;
+                    fn_004c6770(xp, header);
+                    w = xp->right;
+                }
+                if ((w->left == 0 || Black(w->left)) &&
+                    (w->right == 0 || Black(w->right))) {
+                    w->pc &= 0xfffffffeu;
+                    x = xp;
+                    xp = P(xp);
+                } else {
+                    if (w->right == 0 || Black(w->right)) {
+                        if (w->left)
+                            w->left->pc |= 1u;
+                        w->pc &= 0xfffffffeu;
+                        fn_004c67f0(w, header);
+                        w = xp->right;
+                    }
+                    w->pc = (w->pc & 0xfffffffeu) | (xp->pc & 1u);
+                    xp->pc |= 1u;
+                    if (w->right)
+                        w->right->pc |= 1u;
+                    fn_004c6770(xp, header);
+                    break;
+                }
+            } else {
+                RbNode* w = xp->left;
+                if (!Black(w)) {
+                    w->pc |= 1u;
+                    xp->pc &= 0xfffffffeu;
+                    fn_004c67f0(xp, header);
+                    w = xp->left;
+                }
+                if ((w->right == 0 || Black(w->right)) &&
+                    (w->left == 0 || Black(w->left))) {
+                    w->pc &= 0xfffffffeu;
+                    x = xp;
+                    xp = P(xp);
+                } else {
+                    if (w->left == 0 || Black(w->left)) {
+                        if (w->right)
+                            w->right->pc |= 1u;
+                        w->pc &= 0xfffffffeu;
+                        fn_004c6770(w, header);
+                        w = xp->left;
+                    }
+                    w->pc = (w->pc & 0xfffffffeu) | (xp->pc & 1u);
+                    xp->pc |= 1u;
+                    if (w->left)
+                        w->left->pc |= 1u;
+                    fn_004c67f0(xp, header);
+                    break;
+                }
+            }
+        }
+        if (x)
+            x->pc |= 1u;
+    }
+    return y;
+}
+```
+============================== 16:26:59 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: red-black tree "rebalance for erase" over compact nodes whose
+// first word packs the parent pointer and a colour bit (bit0 set = black).
+struct RbNode {
+    RbNode* parent_;
+    RbNode* left_;
+    RbNode* right_;
+};
+
+typedef unsigned int uptr_t;
+
+// INFERRED: the disassembly pushes two args and the caller pops them (cdecl).
+extern "C" int fn_004c6770(RbNode* node, RbNode* header);   // rotate left
+extern "C" int fn_004c67f0(RbNode* node, RbNode* header);   // rotate right
+
+static inline RbNode* get_parent(const RbNode* n)
+{ return (RbNode*)((uptr_t)n->parent_ & ~(uptr_t)1); }
+static inline void set_parent(RbNode* n, RbNode* p)
+{ n->parent_ = (RbNode*)((uptr_t)p | ((uptr_t)n->parent_ & (uptr_t)1)); }
+static inline uptr_t get_color(const RbNode* n)
+{ return (uptr_t)n->parent_ & (uptr_t)1; }
+static inline void set_color(RbNode* n, uptr_t c)
+{ n->parent_ = (RbNode*)(((uptr_t)n->parent_ & ~(uptr_t)1) | c); }
+static inline uptr_t black() { return 1; }
+static inline uptr_t red() { return 0; }
+
+extern "C" RbNode* fn_004c69e0(RbNode* z, RbNode* header, RbNode** leftmost, RbNode** rightmost)
+{
+    RbNode* y = z;
+    RbNode* x = 0;
+    RbNode* x_parent = 0;
+
+    if (y->left_ == 0) {
+        x = y->right_;
+    } else if (y->right_ == 0) {
+        x = y->left_;
+    } else {
+        y = y->right_;
+        while (y->left_ != 0)
+            y = y->left_;
+        x = y->right_;
+    }
+
+    if (y != z) {
+        set_parent(z->left_, y);
+        y->left_ = z->left_;
+        if (y != z->right_) {
+            x_parent = get_parent(y);
+            if (x)
+                set_parent(x, get_parent(y));
+            get_parent(y)->left_ = x;
+            y->right_ = z->right_;
+            set_parent(z->right_, y);
+        } else {
+            x_parent = y;
+        }
+        if (get_parent(header) == z)
+            set_parent(header, y);
+        else if (get_parent(z)->left_ == z)
+            get_parent(z)->left_ = y;
+        else
+            get_parent(z)->right_ = y;
+        set_parent(y, get_parent(z));
+        uptr_t tmp = get_color(y);
+        set_color(y, get_color(z));
+        set_color(z, tmp);
+        y = z;
+    } else {
+        x_parent = get_parent(y);
+        if (x)
+            set_parent(x, get_parent(y));
+        if (get_parent(header) == z)
+            set_parent(header, x);
+        else if (get_parent(z)->left_ == z)
+            get_parent(z)->left_ = x;
+        else
+            get_parent(z)->right_ = x;
+        if (*leftmost == z) {
+            if (z->right_ == 0) {
+                *leftmost = get_parent(z);
+            } else {
+                RbNode* m = x;
+                while (m->left_ != 0)
+                    m = m->left_;
+                *leftmost = m;
+            }
+        }
+        if (*rightmost == z) {
+            if (z->left_ == 0) {
+                *rightmost = get_parent(z);
+            } else {
+                RbNode* m = x;
+                while (m->right_ != 0)
+                    m = m->right_;
+                *rightmost = m;
+            }
+        }
+    }
+
+    if (get_color(y) != red()) {
+        while (x != get_parent(header) && (x == 0 || get_color(x) == black())) {
+            if (x == x_parent->left_) {
+                RbNode* w = x_parent->right_;
+                if (get_color(w) == red()) {
+                    set_color(w, black());
+                    set_color(x_parent, red());
+                    fn_004c6770(x_parent, header);
+                    w = x_parent->right_;
+                }
+                if ((w->left_ == 0 || get_color(w->left_) == black()) &&
+                    (w->right_ == 0 || get_color(w->right_) == black())) {
+                    set_color(w, red());
+                    x = x_parent;
+                    x_parent = get_parent(x_parent);
+                } else {
+                    if (w->right_ == 0 || get_color(w->right_) == black()) {
+                        if (w->left_)
+                            set_color(w->left_, black());
+                        set_color(w, red());
+                        fn_004c67f0(w, header);
+                        w = x_parent->right_;
+                    }
+                    set_color(w, get_color(x_parent));
+                    set_color(x_parent, black());
+                    if (w->right_)
+                        set_color(w->right_, black());
+                    fn_004c6770(x_parent, header);
+                    break;
+                }
+            } else {
+                RbNode* w = x_parent->left_;
+                if (get_color(w) == red()) {
+                    set_color(w, black());
+                    set_color(x_parent, red());
+                    fn_004c67f0(x_parent, header);
+                    w = x_parent->left_;
+                }
+                if ((w->right_ == 0 || get_color(w->right_) == black()) &&
+                    (w->left_ == 0 || get_color(w->left_) == black())) {
+                    set_color(w, red());
+                    x = x_parent;
+                    x_parent = get_parent(x_parent);
+                } else {
+                    if (w->left_ == 0 || get_color(w->left_) == black()) {
+                        if (w->right_)
+                            set_color(w->right_, black());
+                        set_color(w, red());
+                        fn_004c6770(w, header);
+                        w = x_parent->left_;
+                    }
+                    set_color(w, get_color(x_parent));
+                    set_color(x_parent, black());
+                    if (w->left_)
+                        set_color(w->left_, black());
+                    fn_004c67f0(x_parent, header);
+                    break;
+                }
+            }
+        }
+        if (x)
+            set_color(x, black());
+    }
+    return y;
+}
+```

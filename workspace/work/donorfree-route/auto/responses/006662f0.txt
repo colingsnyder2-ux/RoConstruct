@@ -1,0 +1,127 @@
+
+============================== 15:05:21 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: this is G3D Vector3 with an inlined fuzzyEq(squaredMagnitude(), 0).
+// Its call to G3D::eps(double, double) matches the mangled name ?eps@G3D@@YANNN@Z.
+namespace G3D {
+    double eps(double a, double b);
+}
+
+// INFERRED: local stand-in for G3D::Vector3, 3 floats at offsets 0, 4 and 8.
+struct FnVec3_006662f0 {
+    float x, y, z;
+};
+
+extern "C" bool __fastcall fn_006662f0(FnVec3_006662f0* self, int unusedEdx)
+{
+    // INFERRED: sum is double-typed to match the x87 codegen.
+    double a = self->x * self->x + self->y * self->y + self->z * self->z;
+    double b = 0.0;
+    if (a == b) {
+        return true;
+    }
+    double d = a - b;
+    if (d < 0) d = -d;
+    return d <= G3D::eps(a, b);
+}
+```
+============================== 15:05:49 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: this is G3D Vector3::isZero(), i.e. fuzzyEq(squaredMagnitude(), 0).
+// Its call to G3D::eps(double, double) matches the mangled name ?eps@G3D@@YANNN@Z.
+namespace G3D {
+    double eps(double a, double b);
+
+    inline double fnAbs(double x) {
+        return x < 0 ? -x : x;
+    }
+
+    // INFERRED: G3D 6.09 fuzzyEq(double, double) shape.
+    inline bool fuzzyEq(double a, double b) {
+        return (a == b) || (fnAbs(a - b) <= eps(a, b));
+    }
+
+    // INFERRED: local stand-in for G3D::Vector3, 3 floats at offsets 0, 4 and 8.
+    struct FnVec3 {
+        float x, y, z;
+
+        float dot(const FnVec3& rhs) const {
+            return x * rhs.x + y * rhs.y + z * rhs.z;
+        }
+
+        float squaredMagnitude() const {
+            return x * x + y * y + z * z;
+        }
+
+        bool isZero() const {
+            return fuzzyEq(squaredMagnitude(), 0.0);
+        }
+    };
+}
+
+extern "C" bool __fastcall fn_006662f0(G3D::FnVec3* self, int unusedEdx)
+{
+    return self->isZero();
+}
+```
+============================== 15:06:08 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include <math.h>
+
+// INFERRED: this is G3D Vector3::isZero(), i.e. fuzzyEq(squaredMagnitude(), 0).
+// Its call to G3D::eps(double, double) matches the mangled name ?eps@G3D@@YANNN@Z.
+namespace G3D {
+    double eps(double a, double b);
+
+    // INFERRED: G3D 6.09 fuzzyEq(double, double) shape.
+    inline bool fuzzyEq(double a, double b) {
+        return (a == b) || (fabs(a - b) <= eps(a, b));
+    }
+
+    // INFERRED: local stand-in for G3D::Vector3, 3 floats at offsets 0, 4 and 8.
+    struct FnVec3 {
+        float x, y, z;
+
+        bool isZero() const {
+            // INFERRED: sum is kept in extended precision (no float rounding) in the original.
+            double s = (double)x * x + (double)y * y + (double)z * z;
+            return fuzzyEq(s, 0.0);
+        }
+    };
+}
+
+extern "C" bool __fastcall fn_006662f0(G3D::FnVec3* self, int unusedEdx)
+{
+    return self->isZero();
+}
+```
+============================== 15:06:28 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <math.h>
+
+// INFERRED: G3D Vector3::isZero() -> fuzzyEq(squaredMagnitude(), 0.0)
+namespace G3D {
+    double eps(double a, double b);
+}
+
+// INFERRED: local stand-in for G3D::Vector3 (x,y,z floats at 0,4,8)
+struct FnVec3 {
+    float x, y, z;
+};
+
+extern "C" int __fastcall fn_006662f0(FnVec3* self, int unusedEdx)
+{
+    // INFERRED: kept in double precision (vendor built with /fp:fast, no float spill)
+    double sq = (double)self->x * self->x + (double)self->y * self->y + (double)self->z * self->z;
+    if (sq == 0.0)
+        return 1;
+    return fabs(sq) <= G3D::eps(sq, 0.0);
+}
+```

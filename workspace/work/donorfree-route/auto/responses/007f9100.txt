@@ -1,0 +1,98 @@
+
+============================== 16:52:17 api:claude-sonnet-5-5
+This is a static initializer for a global `std::string` set to "RbxSceneManager", followed by an `atexit` registration of its destructor.
+
+The disassembly shows `push 0x8015a0` then `call _atexit`, with `pop ecx` for cleanup. The destructor stub at 0x8015a0 is compiler-generated. I define the string as a global and let the compiler emit the initializer and the atexit stub, which should give the same shape. The global's address (0x97dc3c) is fixed by the linker, so the source only needs a plain `std::string` global.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+
+// INFERRED: global string living at 0x97dc3c, initialized from a literal at startup
+std::string g_RbxSceneManagerName("RbxSceneManager");
+```
+============================== 16:52:24 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+
+// INFERRED: global std::string at 0x97dc3c, constructed from a literal in a static initializer.
+// The original is a static-init thunk: construct the string, then register its destructor via atexit.
+// The atexit callee is a compiler-generated destructor thunk at 0x8015a0.
+
+typedef void (__thiscall *StrCtor)(void*, const char*);
+extern "C" int __cdecl fn_006a17af(void (__cdecl *f)(void));
+extern "C" void fn_008015a0(void);
+
+// INFERRED: the string constructor is called through the import slot at 0x802458.
+extern StrCtor g_00802458;
+extern char g_0097dc3c[];
+
+extern "C" void fn_007f9100(void)
+{
+    g_00802458((void*)g_0097dc3c, "RbxSceneManager");
+    fn_006a17af(fn_008015a0);
+}
+```
+============================== 16:53:23 api:claude-sonnet-5-5
+This is a static initializer for a global `std::string` that holds "RbxSceneManager". It constructs the string from the literal and registers its destructor with `atexit`. The destructor thunk at 0x8015a0 is an unknown function, so it is referenced by address.
+
+The real source is `static const std::string name("RbxSceneManager");`. The `call dword ptr [...]` is the import of the string constructor, and the `_atexit` call is the compiler-generated registration. I write it as a global string plus a function, using the `fn_` naming for the function, `fn_007f9100`.
+
+A global `std::string` at 0x97dc3c would normally be a real definition. Because the target function is the dynamic initializer, the function body is just those two calls, so defining the string as a real global would produce a different function. Instead the global is declared extern at the fixed address, and the body is written to match the disassembly.
+
+`atexit` is called with the address of the destructor thunk, `fn_008015a0`. I declare that thunk as `extern "C" void fn_008015a0(void)` and pass it to `atexit`. The `atexit` call at 0x6a17af is `_atexit` from the CRT, so the standard `atexit` declaration fits.
+
+For the extern declaration I use `extern std::string g_0097dc3c;`. Its constructor call is `std::string::string(const char*)` with `ecx` set to the string address and the literal pushed, which is the same pattern as in the analog. The string literal is placed at 0x84e018 by the compiler, and `/GF` merges it into the string pool. Writing `new (&g_0097dc3c) std::string("RbxSceneManager")` through placement new produces the same call.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <new>
+#include <stdlib.h>
+
+// INFERRED: global string at 0x97dc3c, constructed by this dynamic initializer
+extern std::string g_0097dc3c;
+
+// INFERRED: destructor thunk registered with atexit
+extern "C" void fn_008015a0(void);
+
+extern "C" void fn_007f9100(void)
+{
+    new (&g_0097dc3c) std::string("RbxSceneManager");
+    atexit(fn_008015a0);
+}
+```
+============================== 16:53:38 api:claude-sonnet-5-5
+The previous draft emitted an EH frame because `std::string`'s constructor can throw. The fix is to call the constructor through a raw `__thiscall` function pointer, as the verified analog does, so the compiler sees no EH-relevant object.
+
+The target does `push 0x84e018; mov ecx, 0x97dc3c; call [iat]`, so the function is called through a pointer loaded from the IAT. The analog's `extern Ctor ctor` produces `call dword ptr [ctor]`, which matches.
+
+The atexit call is `push 0x8015a0; call 0x6a17af; pop ecx`. The analog declares `extern "C" void final(void*)`, taking the pointer as an argument. For the target, I declare `atexit` with a function-pointer argument and an int return, and use the address of an `fn_008015a0` extern. Calling `_atexit` directly is the same as the CRT's `atexit`. Declaring it as `extern "C" int __cdecl atexit(void (__cdecl*)(void))` avoids a stdlib include. The `fn_` extern symbol is resolved by relocation to the address.
+
+Without EH there is no frame, so the function is just `push; mov; call; push; call; pop ecx; ret`. The `pop ecx` matches the cdecl cleanup of the single argument.
+
+I use a function pointer variable typed `__thiscall` that takes `(void*, const char*)`. The string literal "RbxSceneManager" must be at 0x84e018, but it is relocated in the real image, so I pass a literal and let the linker place it. The `/GF` flag pools the string.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+typedef void (__thiscall *StrCtor)(void*, const char*);
+
+// INFERRED: imported std::string(const char*) constructor, called through the IAT
+extern StrCtor g_strCtorImport;
+
+// INFERRED: global string object at 0x97dc3c
+extern char g_0097dc3c[];
+
+// INFERRED: destructor thunk registered with atexit
+extern "C" void fn_008015a0(void);
+
+extern "C" int __cdecl atexit(void (__cdecl *)(void));
+
+extern "C" void fn_007f9100(void)
+{
+    g_strCtorImport(g_0097dc3c, "RbxSceneManager");
+    atexit(fn_008015a0);
+}
+```

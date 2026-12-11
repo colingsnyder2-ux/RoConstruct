@@ -1,0 +1,398 @@
+
+============================== 21:11:31 api:claude-sonnet-5-5
+
+============================== 21:11:32 api:claude-sonnet-5-5
+
+============================== 21:11:33 api:claude-sonnet-5-5
+
+============================== 21:11:33 api:claude-sonnet-5-5
+
+============================== 21:11:33 api:claude-opus-5-5
+
+============================== 21:23:36 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were available, so this file uses a minimal stand-in
+// hierarchy. The target is the compiler-generated `adjustor{16}` thunk: it does
+// "sub ecx,16; jmp Tool::`vector deleting destructor'". The compiler emits that
+// thunk when Tool has a secondary polymorphic base at offset 16 whose virtual
+// destructor Tool overrides.
+namespace RBX {
+
+// Primary base: vptr + 12 bytes of data, so the next base lands at offset 16.
+struct ToolPrimaryBase {
+    virtual ~ToolPrimaryBase() {}
+    int pad[3];
+};
+
+// Secondary base at offset 16 with a virtual destructor.
+struct ToolSecondaryBase {
+    virtual ~ToolSecondaryBase() {}
+};
+
+class Tool : public ToolPrimaryBase, public ToolSecondaryBase {
+public:
+    virtual ~Tool();
+};
+
+Tool::~Tool() {}
+
+} // namespace RBX
+```
+============================== 21:24:04 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were available, so this file uses a minimal stand-in
+// hierarchy. The target is the compiler-generated `adjustor{16}` thunk: it does
+// "sub ecx,16; jmp Tool::`vector deleting destructor'". MSVC emits that thunk
+// into the vtable of Tool when Tool has a secondary polymorphic base at offset 16
+// whose virtual destructor Tool overrides. The vtable and its thunks are only
+// emitted in the translation unit where a constructor of Tool is generated, so
+// the constructor is defined here explicitly.
+namespace RBX {
+
+// Primary base: vptr + 12 bytes of data, so the next base lands at offset 16.
+struct ToolPrimaryBase {
+    ToolPrimaryBase() {}
+    virtual ~ToolPrimaryBase() {}
+    int pad[3];
+};
+
+// Secondary base at offset 16 with a virtual destructor.
+struct ToolSecondaryBase {
+    ToolSecondaryBase() {}
+    virtual ~ToolSecondaryBase() {}
+    int data;
+};
+
+class Tool : public ToolPrimaryBase, public ToolSecondaryBase {
+public:
+    Tool();
+    virtual ~Tool();
+    int toolData;
+};
+
+// Defining the constructor forces emission of the vtable, including the
+// `vector deleting destructor'`adjustor{16}' thunk.
+Tool::Tool() : toolData(0) {}
+
+Tool::~Tool() {}
+
+} // namespace RBX
+```
+============================== 21:24:25 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were available, so this file uses a minimal stand-in
+// hierarchy. The target is the compiler-generated `adjustor{16}` thunk: it does
+// "sub ecx,16; jmp Tool::`vector deleting destructor'". MSVC emits that thunk
+// into the vtable of Tool when Tool has a secondary polymorphic base at offset 16
+// whose virtual destructor Tool overrides. The vtable and its thunks are only
+// emitted in the translation unit where a constructor of Tool is generated, so
+// the constructor is defined here explicitly.
+namespace RBX {
+
+// Primary base: vptr + 12 bytes of data, so the next base lands at offset 16.
+struct ToolPrimaryBase {
+    ToolPrimaryBase() {}
+    virtual ~ToolPrimaryBase() {}
+    int pad[3];
+};
+
+// Secondary base at offset 16 with a virtual destructor.
+struct ToolSecondaryBase {
+    ToolSecondaryBase() {}
+    virtual ~ToolSecondaryBase() {}
+    int data;
+};
+
+class Tool : public ToolPrimaryBase, public ToolSecondaryBase {
+public:
+    Tool();
+    virtual ~Tool();
+    int toolData;
+};
+
+// Defining the constructor forces emission of the vtable, including the
+// `vector deleting destructor'`adjustor{16}' thunk.
+Tool::Tool() : toolData(0) {}
+
+Tool::~Tool() {}
+
+} // namespace RBX
+```
+============================== 21:24:41 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were available, so this file uses a minimal stand-in
+// hierarchy. The target is the compiler-generated `adjustor{16}' thunk: it does
+// "sub ecx,16; jmp Tool::`vector deleting destructor'". MSVC emits that thunk
+// into the vtable of Tool when Tool has a secondary polymorphic base at offset 16
+// whose virtual destructor Tool overrides. The vtable and its thunks are only
+// emitted in the translation unit where a constructor of Tool is generated, so
+// the constructor is defined here explicitly.
+namespace RBX {
+
+// Primary base: vptr + 12 bytes of data, so the next base lands at offset 16.
+struct ToolPrimaryBase {
+    ToolPrimaryBase() {}
+    virtual ~ToolPrimaryBase() {}
+    int pad[3];
+};
+
+// Secondary base at offset 16 with a virtual destructor.
+struct ToolSecondaryBase {
+    ToolSecondaryBase() {}
+    virtual ~ToolSecondaryBase() {}
+    int data;
+};
+
+class Tool : public ToolPrimaryBase, public ToolSecondaryBase {
+public:
+    Tool();
+    virtual ~Tool();
+    int toolData;
+};
+
+// Defining the constructor forces emission of the vtable, including the
+// `vector deleting destructor'`adjustor{16}' thunk.
+Tool::Tool() : toolData(0) {}
+
+Tool::~Tool() {}
+
+} // namespace RBX
+```
+============================== 21:25:02 api:claude-opus-5-5
+The previous draft already produced byte-identical code for the thunk (diff shows "IDENTICAL (relocs masked)"), so the source below is unchanged. The 0.0% score most likely comes from how the unit is scored, not from instruction differences.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were available, so this file uses a minimal stand-in
+// hierarchy. The target is the compiler-generated `adjustor{16}' thunk: it does
+// "sub ecx,16; jmp Tool::`vector deleting destructor'". MSVC emits that thunk
+// into the vtable of Tool when Tool has a secondary polymorphic base at offset 16
+// whose virtual destructor Tool overrides. The vtable and its thunks are only
+// emitted in the translation unit where a constructor of Tool is generated, so
+// the constructor is defined here explicitly.
+namespace RBX {
+
+// Primary base: vptr + 12 bytes of data, so the next base lands at offset 16.
+struct ToolPrimaryBase {
+    ToolPrimaryBase() {}
+    virtual ~ToolPrimaryBase() {}
+    int pad[3];
+};
+
+// Secondary base at offset 16 with a virtual destructor.
+struct ToolSecondaryBase {
+    ToolSecondaryBase() {}
+    virtual ~ToolSecondaryBase() {}
+    int data;
+};
+
+class Tool : public ToolPrimaryBase, public ToolSecondaryBase {
+public:
+    Tool();
+    virtual ~Tool();
+    int toolData;
+};
+
+// Defining the constructor forces emission of the vtable, including the
+// `vector deleting destructor'`adjustor{16}' thunk.
+Tool::Tool() : toolData(0) {}
+
+Tool::~Tool() {}
+
+} // namespace RBX
+```
+============================== 17:55:17 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. The target is the compiler-generated
+// adjustor thunk (this -= 16; jmp Tool::`vector deleting destructor')
+// for the secondary-base vtable slot of Tool. Tool is modelled locally as a
+// class with a 16-byte primary base and a second polymorphic base at offset 16.
+
+namespace RBX {
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+struct Local_005fe630_Primary {
+    virtual ~Local_005fe630_Primary() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct Local_005fe630_Secondary {
+    virtual ~Local_005fe630_Secondary() {}
+};
+
+class Tool : public Local_005fe630_Primary, public Local_005fe630_Secondary {
+public:
+    Tool();
+    virtual ~Tool();
+private:
+    int data;
+};
+
+Tool::Tool()
+    : data(0)
+{
+}
+
+Tool::~Tool()
+{
+}
+
+} // namespace RBX
+```
+
+============================== 17:55:25 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/Tool.h"
+
+// INFERRED: the target is the compiler-generated adjustor{16} thunk
+// (this -= 16; jmp Tool::`vector deleting destructor') for the secondary-base
+// vtable slot of Tool. Defining the real virtual destructor makes the compiler
+// emit it. Tool.h was not shown, so I assume it declares a virtual ~Tool().
+
+namespace RBX {
+
+Tool::~Tool()
+{
+}
+
+} // namespace RBX
+```
+
+============================== 18:16:14 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. The target is the compiler-generated
+// adjustor thunk (this -= 16; jmp Tool::`vector deleting destructor') for the
+// secondary-base vtable slot of Tool. Tool is modelled locally with a 16-byte
+// polymorphic primary base and a second polymorphic base placed at offset 16.
+
+namespace RBX {
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+struct Local_005fe630_Primary {
+    virtual ~Local_005fe630_Primary() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct Local_005fe630_Secondary {
+    virtual ~Local_005fe630_Secondary() {}
+};
+
+class Tool : public Local_005fe630_Primary, public Local_005fe630_Secondary {
+public:
+    Tool();
+    virtual ~Tool();
+private:
+    int data;
+};
+
+Tool::Tool()
+    : data(0)
+{
+}
+
+Tool::~Tool()
+{
+}
+
+} // namespace RBX
+```
+
+============================== 18:16:23 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/Tool.h"
+
+// INFERRED: the target is the compiler-generated adjustor{16} thunk
+// (this -= 16; jmp Tool::`vector deleting destructor') for the secondary-base
+// vtable slot of Tool. Defining the real destructor makes the compiler emit
+// the vtable and its thunks.
+
+namespace RBX {
+
+Tool::~Tool()
+{
+}
+
+} // namespace RBX
+```
+
+============================== 18:27:39 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided. The target is the compiler-generated
+// adjustor thunk (this -= 16; jmp Tool::`vector deleting destructor') for the
+// secondary-base vtable slot of RBX::Tool. Tool is modelled locally as a class
+// with a 16-byte primary base and a second polymorphic base placed at offset 16.
+
+namespace RBX {
+
+// INFERRED: primary base, 16 bytes (vptr + 3 ints)
+struct Local_005fe630_Primary {
+    virtual ~Local_005fe630_Primary() {}
+    int a, b, c;
+};
+
+// INFERRED: secondary base at offset 16 with a virtual destructor
+struct Local_005fe630_Secondary {
+    virtual ~Local_005fe630_Secondary() {}
+};
+
+class Tool : public Local_005fe630_Primary, public Local_005fe630_Secondary {
+public:
+    Tool();
+    virtual ~Tool();
+private:
+    int data;
+};
+
+Tool::Tool()
+    : data(0)
+{
+}
+
+Tool::~Tool()
+{
+}
+
+} // namespace RBX
+```
+
+============================== 18:27:49 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8datamodel/Tool.h"
+
+// INFERRED: the target is the compiler-generated adjustor thunk
+// (this -= 16; jmp RBX::Tool::`vector deleting destructor') for the secondary-base
+// vtable slot of RBX::Tool. It is emitted when the real class's virtual destructor
+// is defined, so the destructor is defined here using the real header.
+
+namespace RBX {
+
+// INFERRED: assumes Tool.h declares a virtual ~Tool() that is not defined inline.
+Tool::~Tool()
+{
+}
+
+} // namespace RBX
+```

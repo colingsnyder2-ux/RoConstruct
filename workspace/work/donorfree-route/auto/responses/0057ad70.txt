@@ -1,0 +1,290 @@
+
+============================== 16:41:10 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+
+// INFERRED: no class header was available, so this is written against raw offsets.
+// It is only a best-effort reconstruction, not a verified byte-exact match.
+
+struct SpCountedBase {
+    virtual void dispose() = 0;
+    virtual void destroy() = 0;
+    long use_count_;
+    long weak_count_;
+};
+
+extern "C" void __fastcall fn_005e5a80(void* notifier, int unusedEdx, void* listener);
+extern "C" void __fastcall fn_005832e0(void* verbContainer, int unusedEdx);
+extern "C" void __fastcall fn_00568af0(void* serviceProvider, int unusedEdx);
+
+static inline void releaseCount(SpCountedBase* pn)
+{
+    if (pn) {
+        if (_InterlockedDecrement(&pn->use_count_) == 0) {
+            pn->dispose();
+            if (_InterlockedDecrement(&pn->weak_count_) == 0)
+                pn->destroy();
+        }
+    }
+}
+
+extern "C" void __fastcall fn_0057ad70(char* self, int unusedEdx)
+{
+    // INFERRED: vtable stores for the multiple-inheritance bases
+    *(unsigned*)(self + 0x000) = 0x8303cc;
+    *(unsigned*)(self + 0x010) = 0x8303c0;
+    *(unsigned*)(self + 0x014) = 0x8303b8;
+    *(unsigned*)(self + 0x020) = 0x8303b0;
+    *(unsigned*)(self + 0x024) = 0x8303a0;
+    *(unsigned*)(self + 0x044) = 0x830390;
+    *(unsigned*)(self + 0x064) = 0x830380;
+    *(unsigned*)(self + 0x084) = 0x830370;
+    *(unsigned*)(self + 0x0a4) = 0x830360;
+    *(unsigned*)(self + 0x0c4) = 0x830350;
+    *(unsigned*)(self + 0x130) = 0x830340;
+    *(unsigned*)(self + 0x150) = 0x830330;
+    *(unsigned*)(self + 0x170) = 0x830320;
+    *(unsigned*)(self + 0x1c8) = 0x830318;
+    *(unsigned*)(self + 0x1f0) = 0x83030c;
+    *(unsigned*)(self + 0x1f4) = 0x830304;
+    *(unsigned*)(self + 0x1f8) = 0x8302f8;
+
+    char* notifierOwner = *(char**)(self + 0x20c);
+    if (notifierOwner)
+        fn_005e5a80(notifierOwner + 0x170, 0, self + 0x1f8);
+
+    releaseCount(*(SpCountedBase**)(self + 0x260));
+    ((std::string*)(self + 0x234))->~basic_string();
+    releaseCount(*(SpCountedBase**)(self + 0x228));
+    releaseCount(*(SpCountedBase**)(self + 0x220));
+    releaseCount(*(SpCountedBase**)(self + 0x218));
+    releaseCount(*(SpCountedBase**)(self + 0x210));
+    releaseCount(*(SpCountedBase**)(self + 0x208));
+    releaseCount(*(SpCountedBase**)(self + 0x200));
+
+    fn_005832e0(self + 0x1c8, 0);
+    fn_00568af0(self, 0);
+}
+```
+============================== 16:41:21 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <intrin.h>
+
+// INFERRED: no class header was available, so this is written against raw offsets.
+// It is only a best-effort reconstruction, not a verified byte-exact match.
+
+struct SpCountedBase {
+    virtual void dispose() = 0;
+    virtual void destroy() = 0;
+    long use_count_;
+    long weak_count_;
+};
+
+// INFERRED: vtables of the class and its bases, declared as unknown globals.
+extern "C" char g_008303cc[];
+extern "C" char g_008303c0[];
+extern "C" char g_008303b8[];
+extern "C" char g_008303b0[];
+extern "C" char g_008303a0[];
+extern "C" char g_00830390[];
+extern "C" char g_00830380[];
+extern "C" char g_00830370[];
+extern "C" char g_00830360[];
+extern "C" char g_00830350[];
+extern "C" char g_00830340[];
+extern "C" char g_00830330[];
+extern "C" char g_00830320[];
+extern "C" char g_00830318[];
+extern "C" char g_0083030c[];
+extern "C" char g_00830304[];
+extern "C" char g_008302f8[];
+
+extern "C" void __fastcall fn_005e5a80(void* notifier, int unusedEdx, void* listener);
+extern "C" void __fastcall fn_005832e0(void* verbContainer, int unusedEdx);
+extern "C" void __fastcall fn_00568af0(void* serviceProvider, int unusedEdx);
+
+static inline void releaseCount(SpCountedBase* pn)
+{
+    if (pn) {
+        if (_InterlockedDecrement(&pn->use_count_) == 0) {
+            pn->dispose();
+            if (_InterlockedDecrement(&pn->weak_count_) == 0)
+                pn->destroy();
+        }
+    }
+}
+
+extern "C" void __fastcall fn_0057ad70(char* self, int unusedEdx)
+{
+    // INFERRED: vtable stores for the multiple-inheritance bases
+    *(void**)(self + 0x000) = g_008303cc;
+    *(void**)(self + 0x010) = g_008303c0;
+    *(void**)(self + 0x014) = g_008303b8;
+    *(void**)(self + 0x020) = g_008303b0;
+    *(void**)(self + 0x024) = g_008303a0;
+    *(void**)(self + 0x044) = g_00830390;
+    *(void**)(self + 0x064) = g_00830380;
+    *(void**)(self + 0x084) = g_00830370;
+    *(void**)(self + 0x0a4) = g_00830360;
+    *(void**)(self + 0x0c4) = g_00830350;
+    *(void**)(self + 0x130) = g_00830340;
+    *(void**)(self + 0x150) = g_00830330;
+    *(void**)(self + 0x170) = g_00830320;
+    *(void**)(self + 0x1c8) = g_00830318;
+    *(void**)(self + 0x1f0) = g_0083030c;
+    *(void**)(self + 0x1f4) = g_00830304;
+    *(void**)(self + 0x1f8) = g_008302f8;
+
+    char* notifierOwner = *(char**)(self + 0x20c);
+    if (notifierOwner)
+        fn_005e5a80(notifierOwner + 0x170, 0, self + 0x1f8);
+
+    releaseCount(*(SpCountedBase**)(self + 0x260));
+    ((std::string*)(self + 0x234))->~basic_string();
+    releaseCount(*(SpCountedBase**)(self + 0x228));
+    releaseCount(*(SpCountedBase**)(self + 0x220));
+    releaseCount(*(SpCountedBase**)(self + 0x218));
+    releaseCount(*(SpCountedBase**)(self + 0x210));
+    releaseCount(*(SpCountedBase**)(self + 0x208));
+    releaseCount(*(SpCountedBase**)(self + 0x200));
+
+    fn_005832e0(self + 0x1c8, 0);
+    fn_00568af0(self, 0);
+}
+```
+============================== 16:43:58 api:claude-sonnet-5-5
+
+============================== 16:44:23 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <intrin.h>
+
+#pragma intrinsic(_InterlockedDecrement)
+
+namespace RBX {
+
+class ServiceProvider;
+struct ServiceAdded;
+
+template<class Owner, class Event> class Listener;
+
+// INFERRED: minimal declaration of the Notifier template used for removeListener
+template<class Owner, class Event>
+class Notifier
+{
+public:
+    void removeListener(Listener<Owner, Event>* listener) const;
+};
+
+// INFERRED: minimal declarations for the base-class destructors
+class VerbContainer
+{
+public:
+    virtual ~VerbContainer();
+};
+
+class ServiceProvider
+{
+public:
+    virtual ~ServiceProvider();
+};
+
+} // namespace RBX
+
+// INFERRED: boost::detail::sp_counted_base layout (vtbl: dtor, dispose, destroy; use_count, weak_count)
+struct roc_sp_counted_base
+{
+    virtual ~roc_sp_counted_base() {}
+    virtual void dispose() = 0;
+    virtual void destroy() { delete this; }
+    long use_count_;
+    long weak_count_;
+};
+
+static __forceinline void roc_release(roc_sp_counted_base* pi)
+{
+    if (pi != 0)
+    {
+        if (_InterlockedDecrement(&pi->use_count_) == 0)
+        {
+            pi->dispose();
+            if (_InterlockedDecrement(&pi->weak_count_) == 0)
+                pi->destroy();
+        }
+    }
+}
+
+// vtables written during destruction
+extern "C" void* g_008303cc[];
+extern "C" void* g_008303c0[];
+extern "C" void* g_008303b8[];
+extern "C" void* g_008303b0[];
+extern "C" void* g_008303a0[];
+extern "C" void* g_00830390[];
+extern "C" void* g_00830380[];
+extern "C" void* g_00830370[];
+extern "C" void* g_00830360[];
+extern "C" void* g_00830350[];
+extern "C" void* g_00830340[];
+extern "C" void* g_00830330[];
+extern "C" void* g_00830320[];
+extern "C" void* g_00830318[];
+extern "C" void* g_0083030c[];
+extern "C" void* g_00830304[];
+extern "C" void* g_008302f8[];
+
+// INFERRED: DataModel-like object; only offsets used here matter
+struct DataModelObj
+{
+    char raw[0x268];
+};
+
+#define AT(T, off) (*(T*)((char*)self + (off)))
+
+extern "C" void __fastcall fn_0057ad70(DataModelObj* self, int unusedEdx)
+{
+    AT(void*, 0x000) = g_008303cc;
+    AT(void*, 0x010) = g_008303c0;
+    AT(void*, 0x014) = g_008303b8;
+    AT(void*, 0x020) = g_008303b0;
+    AT(void*, 0x024) = g_008303a0;
+    AT(void*, 0x044) = g_00830390;
+    AT(void*, 0x064) = g_00830380;
+    AT(void*, 0x084) = g_00830370;
+    AT(void*, 0x0a4) = g_00830360;
+    AT(void*, 0x0c4) = g_00830350;
+    AT(void*, 0x130) = g_00830340;
+    AT(void*, 0x150) = g_00830330;
+    AT(void*, 0x170) = g_00830320;
+    AT(void*, 0x1c8) = g_00830318;
+    AT(void*, 0x1f0) = g_0083030c;
+    AT(void*, 0x1f4) = g_00830304;
+    AT(void*, 0x1f8) = g_008302f8;
+
+    // Listener<ServiceProvider,ServiceAdded> sub-object at +0x1f8: unregister from provider
+    char* provider = AT(char*, 0x20c);
+    if (provider != 0)
+    {
+        ((RBX::Notifier<RBX::ServiceProvider, RBX::ServiceAdded>*)(provider + 0x170))
+            ->removeListener((RBX::Listener<RBX::ServiceProvider, RBX::ServiceAdded>*)((char*)self + 0x1f8));
+    }
+
+    roc_release(AT(roc_sp_counted_base*, 0x260));
+
+    ((std::string*)((char*)self + 0x234))->~basic_string();
+
+    roc_release(AT(roc_sp_counted_base*, 0x228));
+    roc_release(AT(roc_sp_counted_base*, 0x220));
+    roc_release(AT(roc_sp_counted_base*, 0x218));
+    roc_release(AT(roc_sp_counted_base*, 0x210));
+    roc_release(AT(roc_sp_counted_base*, 0x208));
+    roc_release(AT(roc_sp_counted_base*, 0x200));
+
+    ((RBX::VerbContainer*)((char*)self + 0x1c8))->RBX::VerbContainer::~VerbContainer();
+    ((RBX::ServiceProvider*)self)->RBX::ServiceProvider::~ServiceProvider();
+}
+```

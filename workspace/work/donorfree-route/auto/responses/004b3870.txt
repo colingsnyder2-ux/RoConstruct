@@ -1,0 +1,232 @@
+
+============================== 17:21:36 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8tree/Instance.h"
+
+extern "C" long __cdecl _InterlockedDecrement(volatile long*);
+#pragma intrinsic(_InterlockedDecrement)
+extern "C" void (__cdecl* _invalid_parameter_noinfo)();
+
+struct Local_004b3870Control {
+    virtual void unused();
+    virtual void dispose();
+    virtual void destroy();
+    volatile long strong;
+    volatile long weak;
+    void release();
+};
+
+inline void Local_004b3870Control::release()
+{
+    if (_InterlockedDecrement(&strong) == 0) {
+        dispose();
+        if (_InterlockedDecrement(&weak) == 0)
+            destroy();
+    }
+}
+
+// INFERRED: boost::shared_count analog; operator= is external (0x4025b0)
+struct Local_004b3870Ref {
+    Local_004b3870Control* control;
+    Local_004b3870Ref& operator=(const Local_004b3870Ref&);
+};
+
+struct Local_004b3870Pair {
+    RBX::Instance* object;
+    Local_004b3870Ref reference;
+    ~Local_004b3870Pair()
+    {
+        if (reference.control)
+            reference.control->release();
+    }
+};
+
+struct Local_004b3870Self {
+    unsigned char padding[0x19c];
+    Local_004b3870Pair* begin;
+    Local_004b3870Pair* end;
+};
+
+namespace boost {
+void __cdecl call_once(void (__cdecl*)(), long&);
+}
+
+extern "C" long g_00971490;
+extern "C" void fn_004ac600();
+extern "C" RBX::Instance* __fastcall fn_004b3380(Local_004b3870Self* self, int unusedEdx);
+extern "C" Local_004b3870Pair __cdecl fn_004adb60();
+extern "C" unsigned int __cdecl fn_004ab470();
+
+extern "C" RBX::Instance* __fastcall fn_004b3870(Local_004b3870Self* self, int unusedEdx)
+{
+    RBX::Instance* result = fn_004b3380(self, 0);
+    if (!result) {
+        Local_004b3870Pair value = fn_004adb60();
+        result = value.object;
+        boost::call_once(fn_004ac600, g_00971490);
+        unsigned int index = fn_004ab470();
+        if (index >= static_cast<unsigned int>(self->end - self->begin))
+            _invalid_parameter_noinfo();
+        Local_004b3870Pair* slot = self->begin + index;
+        slot->object = value.object;
+        slot->reference = value.reference;
+        result->setParent(reinterpret_cast<RBX::Instance*>(self));
+    }
+    return result;
+}
+```
+
+============================== 17:21:54 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+#include "v8tree/Instance.h"
+
+extern "C" long __cdecl _InterlockedDecrement(volatile long*);
+#pragma intrinsic(_InterlockedDecrement)
+
+struct Local_004b3870Control {
+    virtual void unused();
+    virtual void dispose();
+    virtual void destroy();
+    volatile long strong;
+    volatile long weak;
+    void release();
+};
+
+inline void Local_004b3870Control::release()
+{
+    if (_InterlockedDecrement(&strong) == 0) {
+        dispose();
+        if (_InterlockedDecrement(&weak) == 0)
+            destroy();
+    }
+}
+
+// INFERRED: boost::shared_count analog; operator= is external (0x4025b0)
+struct Local_004b3870Ref {
+    Local_004b3870Control* control;
+    Local_004b3870Ref& operator=(const Local_004b3870Ref&);
+};
+
+struct Local_004b3870Pair {
+    RBX::Instance* object;
+    Local_004b3870Ref reference;
+    ~Local_004b3870Pair()
+    {
+        if (reference.control)
+            reference.control->release();
+    }
+};
+
+struct Local_004b3870Self {
+    unsigned char padding[0x19c];
+    Local_004b3870Pair* begin;
+    Local_004b3870Pair* end;
+};
+
+namespace boost {
+void __cdecl call_once(void (__cdecl*)(), long&);
+}
+
+extern "C" long g_00971490;
+extern "C" void fn_004ac600();
+extern "C" RBX::Instance* __fastcall fn_004b3380(Local_004b3870Self* self, int unusedEdx);
+extern "C" Local_004b3870Pair __cdecl fn_004adb60();
+extern "C" unsigned int __cdecl fn_004ab470();
+
+extern "C" RBX::Instance* __fastcall fn_004b3870(Local_004b3870Self* self, int unusedEdx)
+{
+    RBX::Instance* result = fn_004b3380(self, 0);
+    if (!result) {
+        Local_004b3870Pair value = fn_004adb60();
+        result = value.object;
+        boost::call_once(fn_004ac600, g_00971490);
+        unsigned int index = fn_004ab470();
+        if (index >= static_cast<unsigned int>(self->end - self->begin))
+            _invalid_parameter_noinfo();
+        Local_004b3870Pair* slot = self->begin + index;
+        slot->object = value.object;
+        slot->reference = value.reference;
+        result->setParent(reinterpret_cast<RBX::Instance*>(self));
+    }
+    return result;
+}
+```
+
+============================== 17:22:21 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+#include "v8tree/Instance.h"
+
+extern "C" long __cdecl _InterlockedDecrement(volatile long*);
+#pragma intrinsic(_InterlockedDecrement)
+
+struct Local_004b3870Control {
+    virtual void unused();
+    virtual void dispose();
+    virtual void destroy();
+    volatile long strong;
+    volatile long weak;
+    __forceinline void release()
+    {
+        if (_InterlockedDecrement(&strong) == 0) {
+            dispose();
+            if (_InterlockedDecrement(&weak) == 0)
+                destroy();
+        }
+    }
+};
+
+// INFERRED: boost::shared_count analog; operator= is external (0x4025b0)
+struct Local_004b3870Ref {
+    Local_004b3870Control* control;
+    Local_004b3870Ref& operator=(const Local_004b3870Ref&);
+};
+
+struct Local_004b3870Pair {
+    RBX::Instance* object;
+    Local_004b3870Ref reference;
+    __forceinline ~Local_004b3870Pair()
+    {
+        if (reference.control)
+            reference.control->release();
+    }
+};
+
+struct Local_004b3870Self {
+    unsigned char padding[0x19c];
+    Local_004b3870Pair* begin;
+    Local_004b3870Pair* end;
+};
+
+namespace boost {
+void __cdecl call_once(void (__cdecl*)(), long&);
+}
+
+extern "C" long g_00971490;
+extern "C" void fn_004ac600();
+extern "C" RBX::Instance* __fastcall fn_004b3380(Local_004b3870Self* self, int unusedEdx);
+extern "C" Local_004b3870Pair __cdecl fn_004adb60();
+extern "C" unsigned int __cdecl fn_004ab470();
+
+extern "C" RBX::Instance* __fastcall fn_004b3870(Local_004b3870Self* self, int unusedEdx)
+{
+    RBX::Instance* result = fn_004b3380(self, 0);
+    if (!result) {
+        Local_004b3870Pair value = fn_004adb60();
+        result = value.object;
+        boost::call_once(fn_004ac600, g_00971490);
+        unsigned int index = fn_004ab470();
+        if (index >= static_cast<unsigned int>(self->end - self->begin))
+            _invalid_parameter_noinfo();
+        Local_004b3870Pair* slot = self->begin + index;
+        slot->object = value.object;
+        slot->reference = value.reference;
+        result->setParent(reinterpret_cast<RBX::Instance*>(self));
+    }
+    return result;
+}
+```

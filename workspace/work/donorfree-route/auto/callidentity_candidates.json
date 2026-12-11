@@ -1,0 +1,26 @@
+{
+ "00436760.obj": {
+  "?d@Dd_00465b20@@QAEXXZ": "??1CSecureHtmlView@@UAE@XZ",
+  "Dtf_006a1112": "??1CSecureHtmlView@@UAE@XZ",
+  "??1CHtmlView@@UAE@XZ": "??1CSecureHtmlView@@UAE@XZ"
+ },
+ "00436800.obj": {
+  "?d@Dd_00465b20@@QAEXXZ": "??1CSecureHtmlView@@UAE@XZ",
+  "Dtf_006a1112": "??1CSecureHtmlView@@UAE@XZ",
+  "??1CHtmlView@@UAE@XZ": "??1CSecureHtmlView@@UAE@XZ"
+ },
+ "00436960.obj": {
+  "?d@Dd_00465b20@@QAEXXZ": "??1CSecureHtmlView@@UAE@XZ",
+  "Dtf_006a1112": "??1CSecureHtmlView@@UAE@XZ",
+  "??1CHtmlView@@UAE@XZ": "??1CSecureHtmlView@@UAE@XZ"
+ },
+ "004369b0.obj": {
+  "?d@Dd_00465b20@@QAEXXZ": "??1CSecureHtmlView@@UAE@XZ",
+  "Dtf_006a1112": "??1CSecureHtmlView@@UAE@XZ",
+  "??1CHtmlView@@UAE@XZ": "??1CSecureHtmlView@@UAE@XZ"
+ },
+ "00754020.obj": {
+  "func_006a0c56": "??1CGdiObject@@UAE@XZ",
+  "?DeleteObject@CGdiObject@@QAEHXZ": "??1CGdiObject@@UAE@XZ"
+ }
+}

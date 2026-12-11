@@ -1,0 +1,4 @@
+value-type members 17633, expressible 17482, with all headers found 7231
+header-found rows 7231 in 256 header-set groups -> 386 chunks
+chunks 386 compiled 132 | value-type std members now defined: 31 of 17633
+done

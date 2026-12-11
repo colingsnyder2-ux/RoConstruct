@@ -6,6 +6,7 @@
 #include <string.h>
 #include <algorithm>
 #include <G3D/System.h>
+#include <utility>
 
 namespace RBX
 {
@@ -22,48 +23,62 @@ namespace RBX
 	}
 
 	// 0065b1b0
-	SpatialHash::~SpatialHash()
+	// dedup: RBX::SpatialHash::~SpatialHash defined in Bdc0_SpatialHashDtor.obj
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	// 00659670 (registry func_00659670, `ret 0xc`; callers newNode 00659f90 and addNode 0065a220): walks the tree-node
+	// chain of levels[level][hash] (.treeNodes +4, next +0x28) for the node whose grid (+0x1c..+0x24) equals grid.
+	SpatialTreeNode* SpatialHash::findTreeNode(int level, int hash, const Vector3int32& grid)
 	{
-		for (int i = 0; i < spatialHashLevels; i++)
+		SpatialTreeNode* node = levels[level][hash].treeNodes;
+		while (node)
 		{
-			if (levels[i].size())
-			{
-				for (unsigned int b = 0; b < (unsigned int)(0x10000 >> i); b++)
-				{
-					while (levels[i][b].nodes)
-					{
-						SpatialNode* node = levels[i][b].nodes;
-						levels[i][b].nodes = levels[i][b].nodes->nextHashLink;
-						delete node;
-						nodesOut--;
-					}
-					while (levels[i][b].treeNodes)
-					{
-						SpatialTreeNode* node = levels[i][b].treeNodes;
-						levels[i][b].treeNodes = levels[i][b].treeNodes->next;
-						delete node;
-					}
-				}
-			}
+			if (node->gridId == grid)
+				return node;
+			node = node->next;
 		}
-		while (freeNodes)
-		{
-			SpatialNode* node = freeNodes;
-			freeNodes = node->nextHashLink;
-			delete node;
-		}
-		while (freeNodes2)
-		{
-			SpatialNode* node = freeNodes2;
-			freeNodes2 = node->nextHashLink;
-			delete node;
-		}
-		while (freeTreeNodes)
-		{
-			SpatialTreeNode* node = freeTreeNodes;
-			freeTreeNodes = node->next;
-			delete node;
-		}
+		return NULL;
 	}
 
 	// 0065a220 (registry func_0065a220, `ret 0xc`): donor SpatialHash::addNode for one grid level, then the same pair search
@@ -76,6 +91,10 @@ namespace RBX
 	// here grid is ebp and the bit goes through dl/cl). Rejected: `childMask & (1 << child)` inline (731 B), the
 	// coarser grid as `Vector3int32(x >> 1, y >> 1, z >> 1)` (699 B, worse shift order), reading childMask into a local
 	// first (no change). Kept: getHash written x, y, z (donor order) halves the diff against the z, y, x spelling.
+	// Batch 37 rejected: getHash as the rbxgs donor two-statement form (`int result = ...; result &= mask;`, unchanged
+	// 698 B), `childMask & (unsigned char)(1 << child)` inline in both uses (732 B), the openrbx insertNodeToPrimitive
+	// helper inlined for the node stores (unchanged 698 B). The hash itself already matches (z, y, x products, same
+	// xor association); the residue is the this / grid / node register permutation (target ebx / edi / ebp).
 	void SpatialHash::addNode(int level, Primitive* p, const Vector3int32& grid)
 	{
 		int hash = getHash(level, grid);
@@ -152,5 +171,150 @@ namespace RBX
 			addTreePairs(static_cast<SpatialLevelNode*>(node)->treeNode, p);
 
 		maxBucket = std::max(maxBucket, numNodes);
+	}
+
+	// 00659f90 (INFERRED name, `ret 0xc`; callers addNode 0065a220): a level-0 node comes from the free list +0x6c or a
+	// fresh 0x24-byte node and is returned as is (a fresh one is not filled in, addNode stores primitive / grid / hash
+	// itself); a higher level takes the second free list +0x70 or a fresh 0x28-byte SpatialLevelNode, stores the hash and
+	// grid, finds (00659670) or builds (006596d0) the tree node of its cell and counts a reference on it.
+	SpatialNode* SpatialHash::newNode(int level, int hash, const Vector3int32& grid)
+	{
+		if (level == 0)
+		{
+			if (freeNodes)
+			{
+				SpatialNode* node = freeNodes;
+				freeNodes = node->nextHashLink;
+				node->hashId = hash;
+				node->gridId = grid;
+				return node;
+			}
+			return new SpatialNode();
+		}
+
+		SpatialLevelNode* node;
+		if (freeNodes2)
+		{
+			node = static_cast<SpatialLevelNode*>(freeNodes2);
+			freeNodes2 = node->nextHashLink;
+			node->level = (unsigned short)level;
+		}
+		else
+		{
+			node = new SpatialLevelNode((unsigned short)level);
+		}
+
+		node->hashId = hash;
+		node->gridId = grid;
+		node->treeNode = findTreeNode(level, hash, grid);
+		if (!node->treeNode)
+			node->treeNode = newTreeNode(level, hash, grid);
+		node->treeNode->refCount++;
+		return node;
+	}
+
+	// 00659a10 (INFERRED name, `ret 8`; callers addNode 0065a220 and itself): for every child cell present in the tree node
+	// (childMask +0x12) the nodes of its hash chain one level down (children[] holds the hash) that sit in the doubled
+	// grid cell and are not yet paired with p start a contact pair (onNewPair 0060d8b0); a child above level 1 is a tree
+	// node of its own (00659670) and is walked the same way.
+	void SpatialHash::addTreePairs(SpatialTreeNode* tree, Primitive* p)
+	{
+		Vector3int32 base(tree->gridId.x * 2, tree->gridId.y * 2, tree->gridId.z * 2);
+		for (int child = 0; child < 8; child++)
+		{
+			if (tree->childMask & (unsigned char)(1 << child))
+			{
+				Vector3int32 grid;
+				grid.x = base.x + (child & 1);
+				grid.y = base.y + ((child >> 1) & 1);
+				grid.z = base.z + ((child >> 2) & 1);
+				for (SpatialNode* node = levels[tree->level - 1][tree->children[child]].nodes; node; node = node->nextHashLink)
+				{
+					Primitive* other = node->primitive;
+					if (other != p && node->gridId == grid)
+					{
+						if (!Primitive::getContact(p, other))
+							contactManager->onNewPair(p, other);
+					}
+				}
+				if (tree->level > 1)
+				{
+					SpatialTreeNode* childTree = findTreeNode(tree->level - 1, tree->children[child], grid);
+					addTreePairs(childTree, p);
+				}
+			}
+		}
+	}
+
+	// 00659370 (placeholder sub_00659370, body in native-classes/Inferred_00659370.cpp): the int box shifted from one
+	// grid level to another. Declared here exactly as that unit defines it.
+	std::pair<Vector3int32, Vector3int32> __cdecl sub_00659370(int fromLevel, int toLevel, const std::pair<Vector3int32, Vector3int32>& source);
+
+	// 00659b60 (registry placeholder func_00659b60; cdecl, `ret`; caller onPrimitiveAdded 0065a4e0): level = 0, the
+	// extents' integer box at that level (00659510); while the box holds more than 100 cells and level < levels - 1
+	// (009625a8) the level grows (with an early stop through 005e5f00 / gridSize 009625ac). INFERRED: placeholder name
+	// and parameter types (the pushes at 0065a50b..0065a51e: &level, p, extents, &min, &max). Body not recovered here.
+	void __cdecl sub_00659b60(int& level, Primitive* p, const Extents& extents, Vector3int32& min, Vector3int32& max);
+}
+
+// 00659330 (cdecl int-box overlap, body in native-classes/DonorCtx_00659330.cpp, declared as it defines it).
+bool __cdecl intersects(const RBX::Vector3int32* a, const RBX::Vector3int32* b);
+
+namespace RBX
+{
+	// 006593d0 (registry placeholder func_006593d0; caller onPrimitiveExtentsChanged / the pair release path): both
+	// primitives need a spatial node (+0x64); equal levels (+0x20) test the two old spatial boxes (+0x68: min, +0x74:
+	// max) directly, otherwise the box of the lower-level primitive is shifted up to the higher level first. INFERRED:
+	// the box view of oldSpatialMin / oldSpatialMax as one pair (the two members are contiguous).
+	// PARKED (batch 46): 142 B, same instructions and control flow, register permutation only (target: me edi, other
+	// eax, high esi; here me esi, other edx, high edi). Rejected: level reads inline in both compares (144 B), named
+	// SpatialNode locals tested one by one (144 B).
+	bool SpatialHash::shareCommonGrid(Primitive* me, Primitive* other)
+	{
+		if (!me->spatialNodes || !other->spatialNodes)
+			return false;
+
+		int meLevel = me->spatialNodes->level;
+		int otherLevel = other->spatialNodes->level;
+
+		if (meLevel == otherLevel)
+			return intersects(&me->oldSpatialMin, &other->oldSpatialMin);
+
+		Primitive* high = meLevel > otherLevel ? me : other;
+		Primitive* low = high == me ? other : me;
+
+		std::pair<Vector3int32, Vector3int32> lowBox = sub_00659370(low->spatialNodes->level, high->spatialNodes->level,
+			*reinterpret_cast<const std::pair<Vector3int32, Vector3int32>*>(&low->oldSpatialMin));
+
+		return intersects(&high->oldSpatialMin, &lowBox.first);
+	}
+
+	// 0065a4e0 (registry func_0065a4e0; `ret 4`; donor SpatialHash::onPrimitiveAdded, reached through the
+	// ContactManager::onPrimitiveAdded forwarder 0060cc30): the primitive's grid level and integer box from its fast fuzzy
+	// extents (getFastFuzzyExtents 005e7a50, then the cdecl level/box helper 00659b60), cached in oldSpatialMin (+0x68)
+	// / oldSpatialMax (+0x74), then one addNode 0065a220 per cell, x outermost and z innermost.
+	// PARKED (batch 56): 205 B vs 233 B, same calls and loop nest. The target keeps `this` in ebp and max.z in ebx (push
+	// ebx, frame 0x2c with its own level slot at +0x14, y counter in the p argument slot, grid x / y stored once per y
+	// iteration); this build spills `this`, puts level in the p slot and stores all three grid words per call. Rejected:
+	// the donor `const Extents& extents` local before the call (getFastFuzzyExtents moves ahead of the pushes, worse);
+	// level declared after newMin / newMax (identical codegen).
+	void SpatialHash::onPrimitiveAdded(Primitive* p)
+	{
+		Vector3int32 newMin;
+		Vector3int32 newMax;
+		int level;
+		sub_00659b60(level, p, p->getFastFuzzyExtents(), newMin, newMax);
+
+		p->oldSpatialMin = newMin;
+		p->oldSpatialMax = newMax;
+
+		for (int i = newMin.x; i <= newMax.x; i++)
+		{
+			for (int j = newMin.y; j <= newMax.y; j++)
+			{
+				for (int k = newMin.z; k <= newMax.z; k++)
+					addNode(level, p, Vector3int32(i, j, k));
+			}
+		}
 	}
 }

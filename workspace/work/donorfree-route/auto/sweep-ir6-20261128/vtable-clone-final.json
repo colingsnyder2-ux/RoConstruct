@@ -1,0 +1,16 @@
+{
+  "candidate_sha256": "aed58ee1596a5e2790a0025e34f388b35e10813aaceac04dec53272d83400e2f",
+  "candidate": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxQTSweepIR2.exe",
+  "safe_patch_count": 0,
+  "reason_counts": {
+    "body_differs": 1833,
+    "expected_not_code": 1025,
+    "thunk_slot": 233,
+    "layout_shifted": 157,
+    "expected_unmapped": 38,
+    "body_unreadable": 9,
+    "external_relative_transfer": 5,
+    "alias_same_target": 2
+  },
+  "patches": []
+}

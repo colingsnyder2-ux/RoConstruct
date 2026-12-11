@@ -1,0 +1,108 @@
+
+============================== 16:51:09 api:claude-sonnet-5-5
+This is a static initializer: it constructs a global `SignalDesc` named "Touched" with argument name "part", then registers its destructor with `atexit`.
+
+The 0x7fdfa0 destructor is an unnamed function, so I declare it as `fn_007fdfa0`. The `SignalDesc` global at 0x976164 has no real name, so I treat it as `g_00976164`. The constructor is a `__thiscall` member, so I define a local struct whose constructor is declared as an `__fastcall` extern (this pointer in ecx, dummy int in edx).
+
+The two string arguments are pushed in the order desc "part" first, then name "Touched". Since the call is `SignalDesc(const char* name, const char* arg)`, the stack order is right-to-left: the name "Touched" is the first parameter (pushed last in source order second to last), and "part" is the second. The analog does the same: `first(0x8331d4, 0x81c960)`.
+
+The cleanup is `atexit(fn)` with an `__cdecl` function, followed by `pop ecx`. The disassembly pushes the address of a function, so I use `extern "C" void fn_007fdfa0()` and `atexit`.
+
+To avoid needing the real header, I declare a local struct and call a C-linkage `__fastcall` function for the constructor. The address passed is 0x976164, which I take as the global's address.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+// INFERRED: the real SignalDesc template instance is not available; use a local stand-in.
+struct SignalDescTouched { char data[64]; };
+
+extern SignalDescTouched g_00976164;
+
+// INFERRED: thiscall constructor SignalDesc(const char* name, const char* arg)
+extern "C" void __fastcall fn_0059ce10(SignalDescTouched* self, int unusedEdx, const char* name, const char* arg);
+// INFERRED: atexit destructor stub at 0x7fdfa0
+extern "C" void fn_007fdfa0();
+
+extern "C" void fn_007f4b70()
+{
+    fn_0059ce10(&g_00976164, 0, "Touched", "part");
+    atexit(fn_007fdfa0);
+}
+```
+============================== 16:52:40 api:claude-sonnet-5-5
+This is a static initializer for a global `SignalDesc` object. It constructs the object at 0x976164 with the name "Touched" and the argument name "part", then registers its destructor with `_atexit` (the destructor function is at 0x7fdfa0).
+
+I did not have the native headers, so the `SignalDesc` template is not included. Instead I declare the constructor as an `extern "C"` `__fastcall` helper named `fn_0059ce10`, per the naming rules. The global is modeled as an opaque struct at the fixed address, declared as `extern char g_00976164[]`. The destructor stub is declared as `extern "C" void fn_007fdfa0()`.
+
+The disassembly pushes `'part'` (0x81c960) last, so it is the first pushed argument in source order. The `'Touched'` pointer (0x8331d4) is pushed second. With `__thiscall`, the stack arguments are pushed right to left, so the constructor signature is `(this, name, arg)` with `name` = "Touched" and `arg` = "part". That matches the analog's `first((void*)0x8331d4,(void*)0x81c960)`.
+
+The string pointers are externs taken from addresses. The analog uses raw casts, so I do the same.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+// INFERRED: SignalDesc<RunService, void(float)> constructor, thiscall -> fastcall shim
+extern "C" void __fastcall fn_0059ce10(void* self, int unusedEdx, const char* name, const char* arg);
+// INFERRED: atexit destructor stub for the global descriptor
+extern "C" void fn_007fdfa0();
+
+// INFERRED: global SignalDesc object at 0x976164
+extern char g_00976164[];
+
+extern "C" void fn_007f4b70()
+{
+    fn_0059ce10(g_00976164, 0, (const char*)0x8331d4, (const char*)0x81c960);
+    atexit(fn_007fdfa0);
+}
+```
+============================== 16:52:43 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+// INFERRED: SignalDesc<RunService, void(float)> constructor, thiscall -> fastcall shim
+extern "C" void __fastcall fn_0059ce10(void* self, int unusedEdx, const char* name, const char* arg);
+// INFERRED: atexit destructor stub for the global descriptor
+extern "C" void __cdecl fn_007fdfa0();
+
+// INFERRED: global SignalDesc object
+extern "C" char g_00976164[];
+
+extern "C" void fn_007f4b70()
+{
+    // INFERRED: string literals "Touched" and "part" (pushed in reverse order)
+    fn_0059ce10(g_00976164, 0, "Touched", "part");
+    atexit(fn_007fdfa0);
+}
+```
+============================== 16:52:53 api:claude-sonnet-5-5
+The extra `xor edx, edx` comes from passing a constant 0 as the dummy edx argument. The original has no edx setup, so the callee must be declared as a plain member-style call with no dummy argument. The analog does this with a struct member function: `obj.first(a, b)` compiles to a thiscall with ecx set to the object and the two arguments pushed.
+
+I'll use a struct with a member function, which MSVC compiles as thiscall. The member takes `const char*` arguments, and the pushes are in reverse order, so "Touched" is the first argument and "part" the second. The callee is declared as a member and not as a fastcall extern, so it keeps the fn_ naming rule only loosely. A member function can't be given an extern "C" name, and the symbol has to link to something. The analog does the same, so I follow it and add a comment marking the guess.
+
+The object address needs to be a global. I'll declare the object as `extern Obj g_00976164`, so ecx is the address of that global. The destructor stub is `extern "C" void fn_007fdfa0()`, which I pass to `atexit`. The analog calls `tail` with a plain pointer, and `atexit` is the real callee here, so I keep the `atexit` call with a function pointer.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+// INFERRED: SignalDesc<RunService, void(float)> modeled as a struct with a thiscall constructor-like member
+struct SignalDescObj {
+    void init(const char* name, const char* arg);
+};
+
+// INFERRED: global SignalDesc object
+extern SignalDescObj g_00976164;
+
+// INFERRED: atexit destructor stub for the global descriptor
+extern "C" void __cdecl fn_007fdfa0();
+
+extern "C" void fn_007f4b70()
+{
+    // INFERRED: string literals "Touched" and "part"
+    g_00976164.init("Touched", "part");
+    atexit(fn_007fdfa0);
+}
+```

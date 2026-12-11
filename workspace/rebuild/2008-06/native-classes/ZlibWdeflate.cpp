@@ -1,4 +1,5 @@
 // native-flags: /O2 /GS- /MD /DZLIB_WINAPI /I{headers}/../../../tools/libs/zlib-1.2.3 /TC
+// native-compiler: 50727
 // 2008-06 native ZlibWdeflate (inactive): upstream tools/libs/zlib-1.2.3/deflate.c, verbatim.
 /* deflate.c -- compress data using the deflation algorithm
  * Copyright (C) 1995-2005 Jean-loup Gailly.

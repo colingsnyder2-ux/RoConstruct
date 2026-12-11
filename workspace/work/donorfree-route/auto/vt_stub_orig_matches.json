@@ -1,0 +1,698 @@
+{
+ "unambig_real": {
+  "?CreateGame@CApp@@UAGJW4WindowType@@PAPAUIWorkspace@@@Z": [
+   "004078a0",
+   "func_004078a0"
+  ],
+  "?OnAutoCSelection@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z": [
+   "0070bdf0",
+   "func_0070bdf0"
+  ],
+  "?OnCallTipClick@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z": [
+   "0070bdf0",
+   "func_0070bdf0"
+  ],
+  "?OnDoubleClick@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z": [
+   "0070bdf0",
+   "func_0070bdf0"
+  ],
+  "?OnHotSpotClick@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z": [
+   "0070bdf0",
+   "func_0070bdf0"
+  ],
+  "?OnHotSpotDoubleClick@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z": [
+   "0070bdf0",
+   "func_0070bdf0"
+  ],
+  "?OnMacroRecord@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z": [
+   "0070bdf0",
+   "func_0070bdf0"
+  ],
+  "?OnModified@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z": [
+   "0070bdf0",
+   "func_0070bdf0"
+  ],
+  "?OnModifyAttemptRO@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z": [
+   "0070bdf0",
+   "func_0070bdf0"
+  ],
+  "?OnNeedShown@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z": [
+   "0070bdf0",
+   "func_0070bdf0"
+  ],
+  "?OnPainted@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z": [
+   "0070bdf0",
+   "func_0070bdf0"
+  ],
+  "?OnSavePointLeft@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z": [
+   "0070bdf0",
+   "func_0070bdf0"
+  ],
+  "?OnSavePointReached@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z": [
+   "0070bdf0",
+   "func_0070bdf0"
+  ],
+  "?OnStyleNeeded@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z": [
+   "0070bdf0",
+   "func_0070bdf0"
+  ],
+  "?OnUpdateUI@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z": [
+   "0070bdf0",
+   "func_0070bdf0"
+  ],
+  "?OnUserListSelection@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z": [
+   "0070bdf0",
+   "func_0070bdf0"
+  ],
+  "?OnZoom@CScintillaView@Scintilla@@MAEXPAUSCNotification@@@Z": [
+   "0070bdf0",
+   "func_0070bdf0"
+  ],
+  "?askSetParent@Explosion@RBX@@EBE_NPBVInstance@2@@Z": [
+   "00565ff0",
+   "?askSetParent@Accoutrement@RBX@@MBE_NPBVInstance@2@@Z"
+  ],
+  "?askSetParent@GuiRoot@RBX@@MBE_NPBVInstance@2@@Z": [
+   "00565ff0",
+   "?askSetParent@Accoutrement@RBX@@MBE_NPBVInstance@2@@Z"
+  ],
+  "?askSetParent@ModelInstance@RBX@@MBE_NPBVInstance@2@@Z": [
+   "005d7640",
+   "func_005d7640"
+  ],
+  "?askSetParent@ObjectValue@RBX@@MBE_NPBVInstance@2@@Z": [
+   "00565ff0",
+   "?askSetParent@Accoutrement@RBX@@MBE_NPBVInstance@2@@Z"
+  ],
+  "?askSetParent@PartInstance@RBX@@UBE_NPBVInstance@2@@Z": [
+   "005d7640",
+   "func_005d7640"
+  ],
+  "?askSetParent@Script@RBX@@UBE_NPBVInstance@2@@Z": [
+   "00565ff0",
+   "?askSetParent@Accoutrement@RBX@@MBE_NPBVInstance@2@@Z"
+  ],
+  "?askSetParent@SoundChannel@Soundscape@RBX@@MBE_NPBVInstance@3@@Z": [
+   "00565ff0",
+   "?askSetParent@Accoutrement@RBX@@MBE_NPBVInstance@2@@Z"
+  ],
+  "?canLoseFocus@UnifiedWidget@RBX@@EAE_NXZ": [
+   "00565950",
+   "func_00565950"
+  ],
+  "?create@Creator@?$FactoryProduct@VServer@Network@RBX@@VPeer@23@$1?sServer@23@3PADA@RBX@@UBE?AV?$shared_ptr@VObject@RBX@@@boost@@XZ": [
+   "0049a4d0",
+   "func_0049a4d0"
+  ],
+  "?equalValues@?$RefPropDescriptor@VCamera@RBX@@VInstance@2@@Reflection@RBX@@UBE_NPBVDescribedBase@23@0@Z": [
+   "005ee1d0",
+   "func_005ee1d0"
+  ],
+  "?equalValues@?$RefPropDescriptor@VHumanoid@RBX@@VPartInstance@2@@Reflection@RBX@@UBE_NPBVDescribedBase@23@0@Z": [
+   "005ee1d0",
+   "func_005ee1d0"
+  ],
+  "?equalValues@?$RefPropDescriptor@VInstance@RBX@@V12@@Reflection@RBX@@UBE_NPBVDescribedBase@23@0@Z": [
+   "005ee1d0",
+   "func_005ee1d0"
+  ],
+  "?equalValues@?$RefPropDescriptor@VModelInstance@RBX@@VPartInstance@2@@Reflection@RBX@@UBE_NPBVDescribedBase@23@0@Z": [
+   "005ee1d0",
+   "func_005ee1d0"
+  ],
+  "?equalValues@?$RefPropDescriptor@VMouse@RBX@@VPartInstance@2@@Reflection@RBX@@UBE_NPBVDescribedBase@23@0@Z": [
+   "005ee1d0",
+   "func_005ee1d0"
+  ],
+  "?equalValues@?$RefPropDescriptor@VObjectValue@RBX@@VInstance@2@@Reflection@RBX@@UBE_NPBVDescribedBase@23@0@Z": [
+   "005ee1d0",
+   "func_005ee1d0"
+  ],
+  "?equalValues@?$RefPropDescriptor@VPlayer@Network@RBX@@VModelInstance@3@@Reflection@RBX@@UBE_NPBVDescribedBase@23@0@Z": [
+   "005ee1d0",
+   "func_005ee1d0"
+  ],
+  "?equalValues@?$RefPropDescriptor@VPlayers@Network@RBX@@VPlayer@23@@Reflection@RBX@@UBE_NPBVDescribedBase@23@0@Z": [
+   "005ee1d0",
+   "func_005ee1d0"
+  ],
+  "?equalValues@?$RefPropDescriptor@VRocket@RBX@@VPartInstance@2@@Reflection@RBX@@UBE_NPBVDescribedBase@23@0@Z": [
+   "005ee1d0",
+   "func_005ee1d0"
+  ],
+  "?equalValues@?$RefPropDescriptor@VVelocityMotor@RBX@@VHole@2@@Reflection@RBX@@UBE_NPBVDescribedBase@23@0@Z": [
+   "005ee1d0",
+   "func_005ee1d0"
+  ],
+  "?equalValues@?$RefPropDescriptor@VWorkspace@RBX@@VCamera@2@@Reflection@RBX@@UBE_NPBVDescribedBase@23@0@Z": [
+   "005ee1d0",
+   "func_005ee1d0"
+  ],
+  "?evaluate@DataModel@RBX@@UBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV34@@Z": [
+   "00575d90",
+   "func_00575d90"
+  ],
+  "?getClassName@?$FactoryProduct@VRotateP@RBX@@VJointInstance@2@$1?sRotateP@2@3QBDB@RBX@@UBEABVName@2@XZ": [
+   "005e3330",
+   "func_005e3330"
+  ],
+  "?getClassName@?$FactoryProduct@VRotateV@RBX@@VJointInstance@2@$1?sRotateV@2@3QBDB@RBX@@UBEABVName@2@XZ": [
+   "005e33f0",
+   "func_005e33f0"
+  ],
+  "?getClassName@?$FactoryProduct@VSnap@RBX@@VJointInstance@2@$1?sSnap@2@3QBDB@RBX@@UBEABVName@2@XZ": [
+   "005e3040",
+   "func_005e3040"
+  ],
+  "?getClassName@?$FactoryProduct@VWeld@RBX@@VJointInstance@2@$1?sWeld@2@3QBDB@RBX@@UBEABVName@2@XZ": [
+   "005e30e0",
+   "func_005e30e0"
+  ],
+  "?getClassName@?$NonFactoryProduct@VInstance@RBX@@$1?sJointInstance@2@3QBDB@RBX@@UBEABVName@2@XZ": [
+   "005e2ad0",
+   "func_005e2ad0"
+  ],
+  "?getClassName@?$NonFactoryProduct@VServiceProvider@RBX@@$1?sDataModel@2@3PADA@RBX@@UBEABVName@2@XZ": [
+   "0057a850",
+   "func_0057a850"
+  ],
+  "?getCursorId@ScriptMouseCommand@RBX@@UBE?AVTextureId@2@XZ": [
+   "00643070",
+   "func_00643070"
+  ],
+  "?getFontSize@UnifiedWidget@RBX@@EBEHXZ": [
+   "006670a0",
+   "func_006670a0"
+  ],
+  "?getMetric@CRobloxWnd@@UBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z": [
+   "0045df10",
+   "func_0045df10"
+  ],
+  "?getName@ScriptMouseCommand@RBX@@UBEABVName@2@XZ": [
+   "005fe260",
+   "func_005fe260"
+  ],
+  "?getVariant@EnumPropertyDescriptor@Reflection@RBX@@UBEXPBVDescribedBase@23@AAVValue@23@@Z": [
+   "004485b0",
+   "func_004485b0"
+  ],
+  "?isReadOnly@?$RefPropDescriptor@VCamera@RBX@@VInstance@2@@Reflection@RBX@@UBE_NXZ": [
+   "0059d490",
+   "?isReadOnly@?$RefPropDescriptor@VInstance@RBX@@V12@@Reflection@RBX@@UBE_NXZ"
+  ],
+  "?isReadOnly@?$RefPropDescriptor@VHumanoid@RBX@@VPartInstance@2@@Reflection@RBX@@UBE_NXZ": [
+   "0059d490",
+   "?isReadOnly@?$RefPropDescriptor@VInstance@RBX@@V12@@Reflection@RBX@@UBE_NXZ"
+  ],
+  "?isReadOnly@?$RefPropDescriptor@VModelInstance@RBX@@VPartInstance@2@@Reflection@RBX@@UBE_NXZ": [
+   "0059d490",
+   "?isReadOnly@?$RefPropDescriptor@VInstance@RBX@@V12@@Reflection@RBX@@UBE_NXZ"
+  ],
+  "?isReadOnly@?$RefPropDescriptor@VMouse@RBX@@VPartInstance@2@@Reflection@RBX@@UBE_NXZ": [
+   "0059d490",
+   "?isReadOnly@?$RefPropDescriptor@VInstance@RBX@@V12@@Reflection@RBX@@UBE_NXZ"
+  ],
+  "?isReadOnly@?$RefPropDescriptor@VObjectValue@RBX@@VInstance@2@@Reflection@RBX@@UBE_NXZ": [
+   "0059d490",
+   "?isReadOnly@?$RefPropDescriptor@VInstance@RBX@@V12@@Reflection@RBX@@UBE_NXZ"
+  ],
+  "?isReadOnly@?$RefPropDescriptor@VPlayer@Network@RBX@@VModelInstance@3@@Reflection@RBX@@UBE_NXZ": [
+   "0059d490",
+   "?isReadOnly@?$RefPropDescriptor@VInstance@RBX@@V12@@Reflection@RBX@@UBE_NXZ"
+  ],
+  "?isReadOnly@?$RefPropDescriptor@VPlayers@Network@RBX@@VPlayer@23@@Reflection@RBX@@UBE_NXZ": [
+   "0059d490",
+   "?isReadOnly@?$RefPropDescriptor@VInstance@RBX@@V12@@Reflection@RBX@@UBE_NXZ"
+  ],
+  "?isReadOnly@?$RefPropDescriptor@VRocket@RBX@@VPartInstance@2@@Reflection@RBX@@UBE_NXZ": [
+   "0059d490",
+   "?isReadOnly@?$RefPropDescriptor@VInstance@RBX@@V12@@Reflection@RBX@@UBE_NXZ"
+  ],
+  "?isReadOnly@?$RefPropDescriptor@VVelocityMotor@RBX@@VHole@2@@Reflection@RBX@@UBE_NXZ": [
+   "0059d490",
+   "?isReadOnly@?$RefPropDescriptor@VInstance@RBX@@V12@@Reflection@RBX@@UBE_NXZ"
+  ],
+  "?isReadOnly@?$RefPropDescriptor@VWorkspace@RBX@@VCamera@2@@Reflection@RBX@@UBE_NXZ": [
+   "0059d490",
+   "?isReadOnly@?$RefPropDescriptor@VInstance@RBX@@V12@@Reflection@RBX@@UBE_NXZ"
+  ],
+  "?isWriteOnly@EnumPropertyDescriptor@Reflection@RBX@@UBE_NXZ": [
+   "00565960",
+   "?isWriteOnly@RefPropertyDescriptor@Reflection@RBX@@UBE_NXZ"
+  ],
+  "?onMenuStateChanged@UnifiedWidget@RBX@@MAEXXZ": [
+   "0047d410",
+   "func_0047d410"
+  ],
+  "?onMouseHover@ScriptMouseCommand@RBX@@UAEXABVUIEvent@2@@Z": [
+   "00643090",
+   "func_00643090"
+  ],
+  "?onMouseIdle@ScriptMouseCommand@RBX@@UAEXABVUIEvent@2@@Z": [
+   "00643090",
+   "func_00643090"
+  ],
+  "?onPeekKeyDown@ScriptMouseCommand@RBX@@UAEPAVMouseCommand@2@ABVUIEvent@2@@Z": [
+   "006430a0",
+   "func_006430a0"
+  ],
+  "?onServiceProvider@Replicator@Network@RBX@@MAEXPBVServiceProvider@3@0@Z": [
+   "004b87f0",
+   "func_004b87f0"
+  ],
+  "?readValue@?$RefPropDescriptor@VCamera@RBX@@VInstance@2@@Reflection@RBX@@UBEXPAVDescribedBase@23@PBVXmlElement@@AAVIReferenceBinder@3@@Z": [
+   "004914b0",
+   "func_004914b0"
+  ],
+  "?readValue@?$RefPropDescriptor@VHumanoid@RBX@@VPartInstance@2@@Reflection@RBX@@UBEXPAVDescribedBase@23@PBVXmlElement@@AAVIReferenceBinder@3@@Z": [
+   "004914b0",
+   "func_004914b0"
+  ],
+  "?readValue@?$RefPropDescriptor@VModelInstance@RBX@@VPartInstance@2@@Reflection@RBX@@UBEXPAVDescribedBase@23@PBVXmlElement@@AAVIReferenceBinder@3@@Z": [
+   "004914b0",
+   "func_004914b0"
+  ],
+  "?readValue@?$RefPropDescriptor@VMouse@RBX@@VPartInstance@2@@Reflection@RBX@@UBEXPAVDescribedBase@23@PBVXmlElement@@AAVIReferenceBinder@3@@Z": [
+   "004914b0",
+   "func_004914b0"
+  ],
+  "?readValue@?$RefPropDescriptor@VObjectValue@RBX@@VInstance@2@@Reflection@RBX@@UBEXPAVDescribedBase@23@PBVXmlElement@@AAVIReferenceBinder@3@@Z": [
+   "004914b0",
+   "func_004914b0"
+  ],
+  "?readValue@?$RefPropDescriptor@VPlayer@Network@RBX@@VModelInstance@3@@Reflection@RBX@@UBEXPAVDescribedBase@23@PBVXmlElement@@AAVIReferenceBinder@3@@Z": [
+   "004914b0",
+   "func_004914b0"
+  ],
+  "?readValue@?$RefPropDescriptor@VPlayers@Network@RBX@@VPlayer@23@@Reflection@RBX@@UBEXPAVDescribedBase@23@PBVXmlElement@@AAVIReferenceBinder@3@@Z": [
+   "004914b0",
+   "func_004914b0"
+  ],
+  "?readValue@?$RefPropDescriptor@VRocket@RBX@@VPartInstance@2@@Reflection@RBX@@UBEXPAVDescribedBase@23@PBVXmlElement@@AAVIReferenceBinder@3@@Z": [
+   "004914b0",
+   "func_004914b0"
+  ],
+  "?readValue@?$RefPropDescriptor@VVelocityMotor@RBX@@VHole@2@@Reflection@RBX@@UBEXPAVDescribedBase@23@PBVXmlElement@@AAVIReferenceBinder@3@@Z": [
+   "004914b0",
+   "func_004914b0"
+  ],
+  "?readValue@?$RefPropDescriptor@VWorkspace@RBX@@VCamera@2@@Reflection@RBX@@UBEXPAVDescribedBase@23@PBVXmlElement@@AAVIReferenceBinder@3@@Z": [
+   "004914b0",
+   "func_004914b0"
+  ],
+  "?replicates@Replicator@Network@RBX@@MBE_NPBVInstance@3@@Z": [
+   "00565ff0",
+   "?askSetParent@Accoutrement@RBX@@MBE_NPBVInstance@2@@Z"
+  ],
+  "?setName@PartInstance@RBX@@UAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": [
+   "00598c20",
+   "func_00598c20"
+  ],
+  "?setRefValue@?$RefPropDescriptor@VObjectValue@RBX@@VInstance@2@@Reflection@RBX@@UBEXPAVDescribedBase@23@0@Z": [
+   "005cd810",
+   "func_005cd810"
+  ],
+  "?setVariant@EnumPropertyDescriptor@Reflection@RBX@@UBEXPAVDescribedBase@23@ABVValue@23@@Z": [
+   "00448b10",
+   "func_00448b10"
+  ],
+  "?write@Client@Network@RBX@@UAEPAVXmlElement@@XZ": [
+   "00416690",
+   "func_00416690"
+  ],
+  "?write@Replicator@Network@RBX@@UAEPAVXmlElement@@XZ": [
+   "00416690",
+   "func_00416690"
+  ],
+  "?write@ScriptContext@RBX@@UAEPAVXmlElement@@XZ": [
+   "00416690",
+   "func_00416690"
+  ],
+  "?write@Server@Network@RBX@@UAEPAVXmlElement@@XZ": [
+   "00416690",
+   "func_00416690"
+  ],
+  "?writeValue@?$RefPropDescriptor@VCamera@RBX@@VInstance@2@@Reflection@RBX@@UBEXPBVDescribedBase@23@PAVXmlElement@@@Z": [
+   "00491760",
+   "?writeValue@?$RefPropDescriptor@VInstance@RBX@@V12@@Reflection@RBX@@UBEXPBVDescribedBase@23@PAVXmlElement@@@Z"
+  ],
+  "?writeValue@?$RefPropDescriptor@VHumanoid@RBX@@VPartInstance@2@@Reflection@RBX@@UBEXPBVDescribedBase@23@PAVXmlElement@@@Z": [
+   "00491760",
+   "?writeValue@?$RefPropDescriptor@VInstance@RBX@@V12@@Reflection@RBX@@UBEXPBVDescribedBase@23@PAVXmlElement@@@Z"
+  ],
+  "?writeValue@?$RefPropDescriptor@VModelInstance@RBX@@VPartInstance@2@@Reflection@RBX@@UBEXPBVDescribedBase@23@PAVXmlElement@@@Z": [
+   "00491760",
+   "?writeValue@?$RefPropDescriptor@VInstance@RBX@@V12@@Reflection@RBX@@UBEXPBVDescribedBase@23@PAVXmlElement@@@Z"
+  ],
+  "?writeValue@?$RefPropDescriptor@VMouse@RBX@@VPartInstance@2@@Reflection@RBX@@UBEXPBVDescribedBase@23@PAVXmlElement@@@Z": [
+   "00491760",
+   "?writeValue@?$RefPropDescriptor@VInstance@RBX@@V12@@Reflection@RBX@@UBEXPBVDescribedBase@23@PAVXmlElement@@@Z"
+  ],
+  "?writeValue@?$RefPropDescriptor@VObjectValue@RBX@@VInstance@2@@Reflection@RBX@@UBEXPBVDescribedBase@23@PAVXmlElement@@@Z": [
+   "00491760",
+   "?writeValue@?$RefPropDescriptor@VInstance@RBX@@V12@@Reflection@RBX@@UBEXPBVDescribedBase@23@PAVXmlElement@@@Z"
+  ],
+  "?writeValue@?$RefPropDescriptor@VPlayer@Network@RBX@@VModelInstance@3@@Reflection@RBX@@UBEXPBVDescribedBase@23@PAVXmlElement@@@Z": [
+   "00491760",
+   "?writeValue@?$RefPropDescriptor@VInstance@RBX@@V12@@Reflection@RBX@@UBEXPBVDescribedBase@23@PAVXmlElement@@@Z"
+  ],
+  "?writeValue@?$RefPropDescriptor@VPlayers@Network@RBX@@VPlayer@23@@Reflection@RBX@@UBEXPBVDescribedBase@23@PAVXmlElement@@@Z": [
+   "00491760",
+   "?writeValue@?$RefPropDescriptor@VInstance@RBX@@V12@@Reflection@RBX@@UBEXPBVDescribedBase@23@PAVXmlElement@@@Z"
+  ],
+  "?writeValue@?$RefPropDescriptor@VRocket@RBX@@VPartInstance@2@@Reflection@RBX@@UBEXPBVDescribedBase@23@PAVXmlElement@@@Z": [
+   "00491760",
+   "?writeValue@?$RefPropDescriptor@VInstance@RBX@@V12@@Reflection@RBX@@UBEXPBVDescribedBase@23@PAVXmlElement@@@Z"
+  ],
+  "?writeValue@?$RefPropDescriptor@VVelocityMotor@RBX@@VHole@2@@Reflection@RBX@@UBEXPBVDescribedBase@23@PAVXmlElement@@@Z": [
+   "00491760",
+   "?writeValue@?$RefPropDescriptor@VInstance@RBX@@V12@@Reflection@RBX@@UBEXPBVDescribedBase@23@PAVXmlElement@@@Z"
+  ],
+  "?writeValue@?$RefPropDescriptor@VWorkspace@RBX@@VCamera@2@@Reflection@RBX@@UBEXPBVDescribedBase@23@PAVXmlElement@@@Z": [
+   "00491760",
+   "?writeValue@?$RefPropDescriptor@VInstance@RBX@@V12@@Reflection@RBX@@UBEXPBVDescribedBase@23@PAVXmlElement@@@Z"
+  ],
+  "?writeValue@?$XItem@HVCXTPPropertyGridItem@@V?$TypedPropertyDescriptor@H@Reflection@RBX@@@@UAEXPAVInstance@RBX@@ABH@Z": [
+   "0043a7d0",
+   "func_0043a7d0"
+  ]
+ },
+ "unambig_missing": {
+  "?getClassName@?$FactoryProduct@VFlagStandService@RBX@@VInstance@2@$1?sFlagStandService@2@3QBDB@RBX@@UBEABVName@2@XZ": "0062c0a0",
+  "?getClassName@?$FactoryProduct@VGlue@RBX@@VJointInstance@2@$1?sGlue@2@3QBDB@RBX@@UBEABVName@2@XZ": "005e31b0",
+  "?getClassName@?$FactoryProduct@VMotor@RBX@@VJointInstance@2@$1?sMotor@2@3QBDB@RBX@@UBEABVName@2@XZ": "005e3490",
+  "?getClassName@?$FactoryProduct@VRotate@RBX@@VJointInstance@2@$1?sRotate@2@3QBDB@RBX@@UBEABVName@2@XZ": "005e3290",
+  "?getName@?$Named@VMouseCommand@RBX@@$1?sBoxSelectCommand@2@3PADA@RBX@@UBEABVName@2@XZ": "00616d80",
+  "?getName@?$Named@VScriptMouseCommand@RBX@@$1?sToolMouseCommand@2@3QBDB@RBX@@UBEABVName@2@XZ": "005fe240",
+  "?getName@?$Named@VSurfaceTool@RBX@@$1?sDecalTool@2@3PADA@RBX@@UBEABVName@2@XZ": "005a1810",
+  "?setRefValue@?$RefPropDescriptor@VRocket@RBX@@VPartInstance@2@@Reflection@RBX@@UBEXPAVDescribedBase@23@0@Z": "005e35f0",
+  "?setRefValue@?$RefPropDescriptor@VVelocityMotor@RBX@@VHole@2@@Reflection@RBX@@UBEXPAVDescribedBase@23@0@Z": "0060b9c0",
+  "?setRefValue@?$RefPropDescriptor@VWorkspace@RBX@@VCamera@2@@Reflection@RBX@@UBEXPAVDescribedBase@23@0@Z": "005a3d00",
+  "?writeValue@?$XItem@VColor3@G3D@@VCXTPPropertyGridItemColor@@V?$TypedPropertyDescriptor@VColor3@G3D@@@Reflection@RBX@@@@UAEXPAVInstance@RBX@@ABVColor3@G3D@@@Z": "0043b030",
+  "func_00403480": "00403480",
+  "func_004039b0": "004039b0",
+  "func_00408850": "00408850",
+  "func_0040fbd0": "0040fbd0",
+  "func_00412c60": "00412c60",
+  "func_00416d00": "00416d00",
+  "func_0041a5d0": "0041a5d0",
+  "func_0041b3d0": "0041b3d0",
+  "func_00421110": "00421110",
+  "func_00429300": "00429300",
+  "func_0042c2b0": "0042c2b0",
+  "func_0042c4e0": "0042c4e0",
+  "func_00446fa0": "00446fa0",
+  "func_00446fc0": "00446fc0",
+  "func_00446fe0": "00446fe0",
+  "func_00447000": "00447000",
+  "func_00447020": "00447020",
+  "func_00447040": "00447040",
+  "func_00456fc0": "00456fc0",
+  "func_00463130": "00463130",
+  "func_00464c60": "00464c60",
+  "func_00464de0": "00464de0",
+  "func_00472820": "00472820",
+  "func_00472880": "00472880",
+  "func_00473ed0": "00473ed0",
+  "func_00476130": "00476130",
+  "func_00480bf0": "00480bf0",
+  "func_004815a0": "004815a0",
+  "func_0049ed90": "0049ed90",
+  "func_004a19a0": "004a19a0",
+  "func_004aa110": "004aa110",
+  "func_004aa130": "004aa130",
+  "func_004c7090": "004c7090",
+  "func_004ccde0": "004ccde0",
+  "func_004d8560": "004d8560",
+  "func_004d8590": "004d8590",
+  "func_004d85c0": "004d85c0",
+  "func_004d85f0": "004d85f0",
+  "func_004d8620": "004d8620",
+  "func_004d8650": "004d8650",
+  "func_004d90d0": "004d90d0",
+  "func_004d9100": "004d9100",
+  "func_004d9130": "004d9130",
+  "func_004d9160": "004d9160",
+  "func_004d9190": "004d9190",
+  "func_004d91c0": "004d91c0",
+  "func_004e9000": "004e9000",
+  "func_005074c0": "005074c0",
+  "func_0050a100": "0050a100",
+  "func_00510750": "00510750",
+  "func_00510b30": "00510b30",
+  "func_00525f20": "00525f20",
+  "func_0053fa50": "0053fa50",
+  "func_00540240": "00540240",
+  "func_00540300": "00540300",
+  "func_00540410": "00540410",
+  "func_0054a9c0": "0054a9c0",
+  "func_00551d50": "00551d50",
+  "func_00564a00": "00564a00",
+  "func_00564a20": "00564a20",
+  "func_00564a40": "00564a40",
+  "func_005696d0": "005696d0",
+  "func_0056c150": "0056c150",
+  "func_0056fdf0": "0056fdf0",
+  "func_0059c380": "0059c380",
+  "func_005cd3d0": "005cd3d0",
+  "func_005d0120": "005d0120",
+  "func_005e2760": "005e2760",
+  "func_005e7280": "005e7280",
+  "func_005ed580": "005ed580",
+  "func_005ed5a0": "005ed5a0",
+  "func_00609380": "00609380",
+  "func_0060b170": "0060b170",
+  "func_0060b190": "0060b190",
+  "func_0060b1b0": "0060b1b0",
+  "func_006347a0": "006347a0",
+  "func_00645680": "00645680",
+  "func_0064bc40": "0064bc40",
+  "func_0064cfb0": "0064cfb0",
+  "func_00668590": "00668590",
+  "func_00669760": "00669760",
+  "func_0066f8b0": "0066f8b0",
+  "func_0066f8e0": "0066f8e0",
+  "func_00674790": "00674790",
+  "func_006a31d0": "006a31d0",
+  "func_006a31f0": "006a31f0",
+  "func_006a3210": "006a3210",
+  "func_006a3260": "006a3260",
+  "func_006a3b90": "006a3b90",
+  "func_006acb10": "006acb10",
+  "func_006acb30": "006acb30",
+  "func_006ad160": "006ad160",
+  "func_006ada40": "006ada40",
+  "func_006add50": "006add50",
+  "func_006b4a50": "006b4a50",
+  "func_006b6be0": "006b6be0",
+  "func_006bc2a0": "006bc2a0",
+  "func_006bc2c0": "006bc2c0",
+  "func_006bc2e0": "006bc2e0",
+  "func_006bc300": "006bc300",
+  "func_006bc320": "006bc320",
+  "func_006bdea0": "006bdea0",
+  "func_006bdec0": "006bdec0",
+  "func_006c0bb0": "006c0bb0",
+  "func_006c4db0": "006c4db0",
+  "func_006c5040": "006c5040",
+  "func_006c67e0": "006c67e0",
+  "func_006c6870": "006c6870",
+  "func_006c7d70": "006c7d70",
+  "func_006c7d90": "006c7d90",
+  "func_006c8de0": "006c8de0",
+  "func_006cb740": "006cb740",
+  "func_006cb760": "006cb760",
+  "func_006cf090": "006cf090",
+  "func_006cf0e0": "006cf0e0",
+  "func_006cf130": "006cf130",
+  "func_006cf810": "006cf810",
+  "func_006d06a0": "006d06a0",
+  "func_006d06f0": "006d06f0",
+  "func_006d0f00": "006d0f00",
+  "func_006d0f50": "006d0f50",
+  "func_006d14e0": "006d14e0",
+  "func_006d1590": "006d1590",
+  "func_006d4480": "006d4480",
+  "func_006d4c30": "006d4c30",
+  "func_006d67f0": "006d67f0",
+  "func_006d7b50": "006d7b50",
+  "func_006d7ec0": "006d7ec0",
+  "func_006d7fb0": "006d7fb0",
+  "func_006d8590": "006d8590",
+  "func_006d9b30": "006d9b30",
+  "func_006da3e0": "006da3e0",
+  "func_006da400": "006da400",
+  "func_006db770": "006db770",
+  "func_006dd940": "006dd940",
+  "func_006dda10": "006dda10",
+  "func_006de5f0": "006de5f0",
+  "func_006e3530": "006e3530",
+  "func_006e6020": "006e6020",
+  "func_006e8e30": "006e8e30",
+  "func_006e8e80": "006e8e80",
+  "func_006eab00": "006eab00",
+  "func_006ec890": "006ec890",
+  "func_006ec8b0": "006ec8b0",
+  "func_006ec940": "006ec940",
+  "func_006ecd30": "006ecd30",
+  "func_006ed040": "006ed040",
+  "func_006ed3c0": "006ed3c0",
+  "func_006f7ea0": "006f7ea0",
+  "func_006f8630": "006f8630",
+  "func_006f8bd0": "006f8bd0",
+  "func_006f98d0": "006f98d0",
+  "func_006f9b30": "006f9b30",
+  "func_006f9b50": "006f9b50",
+  "func_006f9b70": "006f9b70",
+  "func_006f9b90": "006f9b90",
+  "func_006f9bb0": "006f9bb0",
+  "func_006fa5b0": "006fa5b0",
+  "func_006fbb80": "006fbb80",
+  "func_00701220": "00701220",
+  "func_00701cc0": "00701cc0",
+  "func_00701ce0": "00701ce0",
+  "func_00701e00": "00701e00",
+  "func_00702020": "00702020",
+  "func_007033c0": "007033c0",
+  "func_007033e0": "007033e0",
+  "func_0070bc30": "0070bc30",
+  "func_0070bcc0": "0070bcc0",
+  "func_0070c3f0": "0070c3f0",
+  "func_0070db00": "0070db00",
+  "func_0070dbe0": "0070dbe0",
+  "func_0070ea00": "0070ea00",
+  "func_0070ea20": "0070ea20",
+  "func_0070ea40": "0070ea40",
+  "func_0070fef0": "0070fef0",
+  "func_00710ca0": "00710ca0",
+  "func_00712700": "00712700",
+  "func_00712720": "00712720",
+  "func_00713480": "00713480",
+  "func_00713710": "00713710",
+  "func_00716660": "00716660",
+  "func_00716730": "00716730",
+  "func_007189a0": "007189a0",
+  "func_0071af00": "0071af00",
+  "func_0071c310": "0071c310",
+  "func_0071c550": "0071c550",
+  "func_0071c570": "0071c570",
+  "func_0071c590": "0071c590",
+  "func_0071ce70": "0071ce70",
+  "func_0071d150": "0071d150",
+  "func_0071d850": "0071d850",
+  "func_0071e050": "0071e050",
+  "func_0071e400": "0071e400",
+  "func_0071e420": "0071e420",
+  "func_0071edb0": "0071edb0",
+  "func_0071f9d0": "0071f9d0",
+  "func_00720c90": "00720c90",
+  "func_007214c0": "007214c0",
+  "func_0072d5f0": "0072d5f0",
+  "func_0072e810": "0072e810",
+  "func_0072ea40": "0072ea40",
+  "func_00739ca0": "00739ca0",
+  "func_00739f50": "00739f50",
+  "func_0073c920": "0073c920",
+  "func_0073d8c0": "0073d8c0",
+  "func_00744230": "00744230",
+  "func_00744250": "00744250",
+  "func_00745900": "00745900",
+  "func_00746bd0": "00746bd0",
+  "func_0074b1a0": "0074b1a0",
+  "func_0074ef40": "0074ef40",
+  "func_0074ef60": "0074ef60",
+  "func_0074f160": "0074f160",
+  "func_0074f400": "0074f400",
+  "func_0074fbf0": "0074fbf0",
+  "func_007504f0": "007504f0",
+  "func_00750590": "00750590",
+  "func_00752a30": "00752a30",
+  "func_007533d0": "007533d0",
+  "func_00753af0": "00753af0",
+  "func_00754240": "00754240",
+  "func_00754340": "00754340",
+  "func_00755020": "00755020",
+  "func_00755040": "00755040",
+  "func_00755060": "00755060",
+  "func_00757f00": "00757f00",
+  "func_00758da0": "00758da0",
+  "func_00759510": "00759510",
+  "func_00759530": "00759530",
+  "func_00759550": "00759550",
+  "func_0075abe0": "0075abe0",
+  "func_0075bfa0": "0075bfa0",
+  "func_0075d680": "0075d680",
+  "func_0075df20": "0075df20",
+  "func_00760990": "00760990",
+  "func_00761580": "00761580",
+  "func_00768520": "00768520",
+  "func_00768570": "00768570",
+  "func_00768650": "00768650",
+  "func_00768f30": "00768f30",
+  "func_00768ff0": "00768ff0",
+  "func_0076a6f0": "0076a6f0",
+  "func_0076a710": "0076a710",
+  "func_0076e350": "0076e350",
+  "func_0076f8b0": "0076f8b0",
+  "func_00770900": "00770900",
+  "func_00771580": "00771580",
+  "func_00772060": "00772060",
+  "func_00772960": "00772960",
+  "func_00773380": "00773380",
+  "func_00773690": "00773690",
+  "func_00774680": "00774680",
+  "func_00778840": "00778840",
+  "func_0077a470": "0077a470",
+  "func_0077bcb0": "0077bcb0",
+  "func_0077cba0": "0077cba0",
+  "func_0077da70": "0077da70",
+  "func_0077e3f0": "0077e3f0",
+  "func_00787530": "00787530",
+  "func_00787cc0": "00787cc0",
+  "func_00789d70": "00789d70",
+  "func_0078a2a0": "0078a2a0",
+  "func_0078a2f0": "0078a2f0",
+  "func_0078aa60": "0078aa60",
+  "func_0078be10": "0078be10",
+  "func_0078c1a0": "0078c1a0",
+  "func_0078c560": "0078c560",
+  "func_0078c5d0": "0078c5d0",
+  "func_0078ceb0": "0078ceb0",
+  "func_0078ef30": "0078ef30",
+  "func_0078fe40": "0078fe40",
+  "func_0078fe90": "0078fe90",
+  "func_007904d0": "007904d0",
+  "func_00793e80": "00793e80",
+  "func_007940c0": "007940c0",
+  "func_00795740": "00795740",
+  "func_00796410": "00796410",
+  "func_00798f70": "00798f70",
+  "func_00799000": "00799000",
+  "func_00799560": "00799560",
+  "func_0079e700": "0079e700",
+  "func_007a0860": "007a0860",
+  "func_007a1070": "007a1070",
+  "func_007a1180": "007a1180",
+  "func_007a16a0": "007a16a0",
+  "func_007a1f20": "007a1f20",
+  "func_007a2000": "007a2000",
+  "func_007a2d00": "007a2d00",
+  "func_007a3290": "007a3290",
+  "func_007acd00": "007acd00",
+  "func_007b9600": "007b9600",
+  "func_007ba590": "007ba590",
+  "func_007bacc0": "007bacc0"
+ },
+ "ambig": {
+  "func_006741f0": [
+   [
+    "006741f0",
+    null
+   ],
+   [
+    "0070bdf0",
+    "func_0070bdf0"
+   ]
+  ]
+ }
+}

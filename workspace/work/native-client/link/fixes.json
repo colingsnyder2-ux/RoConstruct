@@ -1,0 +1,67 @@
+[
+ {
+  "symbol": "?putInPipeline@IPipelined@RBX@@QAEXPAVIStage@2@@Z",
+  "obj": "IPipelined2008.obj",
+  "why": "stale CleanStage2008 + others call putInPipeline; chained alias vanished (crash CleanStage::onPrimitiveAdded)"
+ },
+ {
+  "symbol": "?rotateY@@YAXAAUFrame@@M@Z",
+  "obj": "V2_pan_005df0c0.obj",
+  "why": "0066f2c0 calls 005df0c0; old alias pointed at rotateAboutYGlobal 005df140"
+ },
+ {
+  "symbol": "?resume@YieldingThreads@Lua@RBX@@QAEXVHeartbeat@3@@Z",
+  "obj": "YieldingThreadsResume2008.obj",
+  "why": "wait() resumes with (elapsed, total)"
+ },
+ {
+  "symbol": "?computeIsColliding@BallBlockContact@RBX@@QAE_NAAHAAVVector3int16@G3D@@AAVVector3@4@M@Z",
+  "obj": "BallBlockContactStep.obj",
+  "why": "walking floor contact; unresolved -> jump to image base"
+ },
+ {
+  "symbol": "?computeIsColliding@BallBlockContact@RBX@@EAE_NM@Z",
+  "obj": "ContactUnit2008Contact.obj",
+  "why": "fresh obj calls QAE overload (header changed after 12-01)"
+ },
+ {
+  "symbol": "_g_009326f8",
+  "obj": "CRobloxWndWindow.obj",
+  "why": "texture limit 1.0f (Case 0057/0061/0062)"
+ },
+ {
+  "symbol": "?g_0081c3b8@@3MA",
+  "obj": "V4_005ca3c0.obj",
+  "why": "-1.0f constant"
+ },
+ {
+  "symbol": "?onLocalPlayerNotIdle@Player@Network@RBX@@SAXPAVServiceProvider@3@@Z",
+  "obj": "dup5_client_network_Player.obj",
+  "why": "fresh Unit_00575ba0 processEvent calls it on mouse input; old toy name notifyInput bound to lib 00492320 analog with unresolved callees (call to 0)"
+ },
+ {
+  "symbol": "?luaD_rawrunprotected@@YAHPAUlua_State@@P6AX0PAX@Z1@Z",
+  "obj": "parity_LuaRobloxLdo.obj",
+  "why": "2008 ldo catches std::exception and pushes what(): 'X is not a valid member of Y' instead of a function object"
+ },
+ {
+  "symbol": "??_7SphereBuilder@ViewNew@RBX@@6B@",
+  "obj": "ViewNewSphereMesh.obj",
+  "why": "DataZero vtable stand-in _g_00827134 aliased to real vtable; needs analog lib without stale OneBuildDataZero member (lib_drop_member.py -> pre5962_pre5872_analog_nodz.lib)"
+ },
+ {
+  "symbol": "??_7SphereMesh@ViewNew@RBX@@6B@",
+  "obj": "ViewNewSphereMesh.obj",
+  "why": "DataZero vtable stand-in _g_00827154 aliased to real vtable; needs analog lib without stale OneBuildDataZero member (lib_drop_member.py -> pre5962_pre5872_analog_nodz.lib)"
+ },
+ {
+  "symbol": "?step@DataModel@RBX@@QAEXM@Z",
+  "obj": "DataModelStep.obj",
+  "why": "n20: caller 004908a0.obj refs float-return form; exe 0x578e50 body is void. n24: 004908a0.obj dropped as redundant dup, so the float-form alias no longer materializes - pin the real body (void form) in DataModelStep.obj"
+ },
+ {
+  "symbol": "??4Matrix3@@QAEAAU0@ABU0@@Z",
+  "obj": "G3DDraw2008.obj",
+  "why": "n20: pre4545 alias obj retargeted func_00513220->G3D form (map first provider G3DDraw2008.obj COMDAT) + rsp alternatename; exe 0x513220 9-float memcpy"
+ }
+]

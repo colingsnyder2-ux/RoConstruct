@@ -1,0 +1,113 @@
+armed 47 call breakpoints in ?setDataModel@CRobloxWnd@@QAEXPAX@Z
+C++ throw #1; code addresses on stack:
+    008cc634 __TI2?AVruntime_error@std@@+0
+    008cc634 __TI2?AVruntime_error@std@@+0
+    0050d42c ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    008cc634 __TI2?AVruntime_error@std@@+0
+    0076006e func_005467e0+10ae
+    00640069 ?SetCaption@CXTPControlAction@@QAEXPBD@Z+89
+    00610069 ?setIndexValue@?$EnumPropDescriptor@VCRenderSettings@@W4AntialiasingMode@1@@Reflection@RBX+29
+    0064005f ?SetCaption@CXTPControlAction@@QAEXPBD@Z+7f
+    00760065 func_005467e0+10a5
+    0057005c ?_Tidy@?$_Tree@V?$_Tmap_traits@PAVRbxSubMesh@Ogre@@V?$basic_string@DU?$char_traits@D@std@@+bc
+    004e0049 ?setTime@LightingParameters@G3D@@QAEXN@Z+ae9
+    004f0044 ?replaceG3DSize@GPUShader@VertexAndPixelShader@G3D@@IAEXAAV?$basic_string@DU?$char_traits@+74
+    00530057 _quantize3_ord_dither+b7
+C++ throw #2; code addresses on stack:
+    008cc634 __TI2?AVruntime_error@std@@+0
+    008cc634 __TI2?AVruntime_error@std@@+0
+    0050d42c ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    008cc634 __TI2?AVruntime_error@std@@+0
+C++ throw #3; code addresses on stack:
+    008cc634 __TI2?AVruntime_error@std@@+0
+    008cc634 __TI2?AVruntime_error@std@@+0
+    0050d42c ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    008cc634 __TI2?AVruntime_error@std@@+0
+    0050c6e3 __catch$?get@Http@RBX@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@+0
+C++ throw #4; code addresses on stack:
+    008cc634 __TI2?AVruntime_error@std@@+0
+    008cc634 __TI2?AVruntime_error@std@@+0
+    0050d42c ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    008cc634 __TI2?AVruntime_error@std@@+0
+C++ throw #5; code addresses on stack:
+    008cc634 __TI2?AVruntime_error@std@@+0
+    008cc634 __TI2?AVruntime_error@std@@+0
+    0050d42c ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    008cc634 __TI2?AVruntime_error@std@@+0
+    0050c6e3 __catch$?get@Http@RBX@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@+0
+POSTCMD to ['0xa70da4']
+POSTCMD to ['0xa70da4']
+POSTCMD to ['0xa70da4']
+call 0x73b3bd -> edx
+call 0x73b3f0 -> 004a5270 @fn_0046a940@12+0
+call 0x73b401 -> 00401680 @fn_004025b0@12+0
+call 0x73b49f -> 0048fe60 ??0Lock@DataModel@RBX@@QAE@V?$shared_ptr@$$CBVDataModel@RBX@@@boost@@@Z+0
+thread 33840 (main) eip 772aa19c ntdll.dll esp 001af2f4
+     main stack mod 772c5461 ntdll.dll
+     main stack mod 77299120 ntdll.dll
+     main stack mod 7726dba0 ntdll.dll
+     main stack mod 772c017c ntdll.dll
+     main stack mod 77282743 ntdll.dll
+     main stack mod 763911cc win32u.dll
+     main stack mod 6cdfd98d mfc90.dll
+     main stack mod 6cdfddf9 mfc90.dll
+     main stack mod 772c5c5e ntdll.dll
+     main stack mod 6cfd6ca0 mfc90.dll
+     main stack mod 77281819 ntdll.dll
+     main stack mod 6cfd30e8 mfc90.dll
+     main stack mod 6cdcbe80 mfc90.dll
+     main stack mod 6cd80e00 mfc90.dll
+     main stack mod 6cd80e30 mfc90.dll
+     main stack mod 6cd2ccc9 msvcr90.dll
+     main stack mod 6cd2ccc9 msvcr90.dll
+     main stack mod 6c7a5d47 msvcp90.dll
+     main stack mod 7726d1fa ntdll.dll
+     main stack mod 772c5c5e ntdll.dll
+     main stack mod 6cfd2288 mfc90.dll
+     main stack mod 77281819 ntdll.dll
+     main stack mod 6cfd226c mfc90.dll
+     main stack mod 6cfd2288 mfc90.dll
+     main stack 00509de2 ?lock@GuidRegistryMutex@RBX@@QAEXXZ+12
+     main stack 0048fd82 ?doLock@Lock@DataModel@RBX@@AAEXPBV23@@Z+62
+     main stack 007cad3b __ehhandler$?setParent@Body@RBX@@QAEXPAV12@@Z+0
+     main stack 0048fea9 ??0Lock@DataModel@RBX@@QAE@V?$shared_ptr@$$CBVDataModel@RBX@@@boost@@@Z+49
+     main stack 007b71b0 __ehhandler$??0Lock@DataModel@RBX@@QAE@V?$shared_ptr@$$CBVDataModel@RBX@@@boost@@@Z+0
+     main stack 0073b4a4 ?setDataModel@CRobloxWnd@@QAEXPAX@Z+274
+     main stack 007b05b8 __ehhandler$??1call_notification@detail@signals@boost@@QAE@XZ+0
+     main stack 0049d6f3 ?detachDataModel@CRobloxView@@QAEXXZ+193
+     main stack 007d4c03 __ehhandler$?setDataModel@CRobloxWnd@@QAEXPAX@Z+0
+     main stack 0049dbe6 ?OnInitialUpdate@CRobloxView@@UAEXXZ+66
+     main stack 007b8377 __ehhandler$?OnInitialUpdate@CRobloxView@@UAEXXZ+0
+     main stack 0040f9f0 ?OnFileNew@CIDEDocManager@@UAEXXZ+50
+     main stack 007b0c40 __ehhandler$?OnFileNew@CIDEDocManager@@UAEXXZ+0
+     main stack 0067b090 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+thread 11792 eip 772aa1cc ntdll.dll esp 010efdb4
+thread 23976 eip 772aa1cc ntdll.dll esp 011efdb4
+thread 11140 eip 772aa1cc ntdll.dll esp 0132fdb4
+thread 41200 eip 772aa1cc ntdll.dll esp 0323fdb4
+thread 39184 eip 772a890c ntdll.dll esp 044cf964
+thread 35708 eip 772a837c ntdll.dll esp 050efd28
+thread 13456 eip 772a890c ntdll.dll esp 0577fdc0
+thread 33824 eip 772aa1cc ntdll.dll esp 0341fdb4
+thread 36380 eip 772a890c ntdll.dll esp 0388fc2c
+thread 20892 eip 772aa1cc ntdll.dll esp 039cfdb4
+thread 1376 eip 772aa1cc ntdll.dll esp 05b8fdb4
+thread 27196 eip 772a869c ntdll.dll esp 0afdfc34
+thread 40168 eip 772aa1cc ntdll.dll esp 0d2ffdb4
+thread 34376 eip 772a837c ntdll.dll esp 0548f700
+thread 9064 eip 0076f905 RobloxDonorFree.exe esp 0624fdb4
+windows:
+  2e11e6 vis=0 class=ListBox title=''
+  712ea vis=0 class=OleDdeWndClass title='DDE Server Window'
+  1012c8 vis=0 class=ATL:00983B78 title=''
+  3a115e vis=0 class=ListBox title=''
+  b40bb6 vis=0 class=Roblox.Marshaller title=''
+  b12d6 vis=0 class=ROBLOX-ATOM title='ROBLOX'
+  1512d8 vis=0 class=ListBox title=''
+  571206 vis=0 class=tooltips_class32 title=''
+  2e80fdc vis=0 class=ListBox title=''
+  a70da4 vis=1 class=Afx:00400000:0:00000000:00000000:1A371239 title='Roblox - [Untitled]'
+  5139c vis=0 class=MSCTFIME UI title='MSCTFIME UI'
+  18c07ac vis=0 class=IME title='Default IME'
+no crash within time; terminating
+Closed 2 Internet Explorer process(es)

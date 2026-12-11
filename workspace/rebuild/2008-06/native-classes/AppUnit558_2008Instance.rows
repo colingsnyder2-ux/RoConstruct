@@ -1,0 +1,3 @@
+00558c50=?write@Instance@RBX@@UAEPAVXmlElement@@XZ
+0055af90=?setName@Instance@RBX@@UAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+0055afd0=?removeAllChildren@Instance@RBX@@QAEXXZ

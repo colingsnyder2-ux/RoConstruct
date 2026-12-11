@@ -1,0 +1,12 @@
+aliases: 524 aliases for 446 helper addresses (447 unresolved helper symbols, 445 had no draft object)
+linked in 386s (2917 objects, 15973 stub symbols)
+same-named pairs: identical 13755, different 430 (File->New-reachable 44; drafts 2), stubbed 114
+reachable functions 2025; reachable stub/unresolved calls 153; stub ABI mismatches 1
+exception c0000005 at 00403646 func_00429b50+16 (tid 19868, main 19868)
+  stack 004c002e ?InterfaceSupportsErrorInfo@?$ISupportErrorInfoImpl@$1?IID_IBrowserViewExternal@@3U_GUID@@+e
+  stack 004037bc func_00429f30+11c
+  stack 005a32d2 ?generateGUID@Guid@RBX@@SAXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@+a2
+  stack 0040397f ??0MainLogManager@@QAE@PBD@Z+8f
+  stack 0074bc02 ??0CRobloxApp@@QAE@XZ+42
+  stack 00844b5c ??_C@_06BJBEHGOF@Roblox?$AA@+0
+gfx: 0 devfail | 17:52:27: Finished parsing scripts for resource group Internal

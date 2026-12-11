@@ -1,0 +1,46 @@
+{
+  "checks": [
+    {
+      "addr": "007a8290",
+      "requested_symbol": "_updatewindow",
+      "status": "exact",
+      "symbol": "_updatewindow",
+      "score": 100.0,
+      "legacy_score": 100,
+      "metrics": {
+        "fuzzy_percent": 100.0,
+        "positional_percent": 100.0,
+        "raw_positional_percent": 94.849785,
+        "target_bytes": 233,
+        "candidate_bytes": 233,
+        "length_delta": 0,
+        "compared_unmasked_bytes": 221,
+        "unmasked_differences": 0,
+        "masked_bytes": 12,
+        "mismatch_offsets": [],
+        "mismatch_offsets_truncated": false,
+        "target_relocations": 0,
+        "candidate_relocations": 3,
+        "missing_relocations": [],
+        "extra_relocations": [
+          102,
+          150,
+          173
+        ],
+        "scope": "Fuzzy: aligned bytes after zeroing relocation fields. Positional: same-offset unmasked bytes, including missing tails. Raw: includes unresolved address fields. None proves reference identity."
+      },
+      "target_size": 233,
+      "object_size": 233,
+      "target_sha256": "9feeb053753c78efd38cde79f4cfd20b6701632243f84f15211b2bef06836dc9",
+      "first_byte_difference": null,
+      "data_matches": [],
+      "data_errors": [],
+      "check_seconds": 0.391,
+      "DEF": null
+    }
+  ],
+  "coverage": [],
+  "layouts": [],
+  "object": "C:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\out\\zlib-winapi\\layer-upstream\\inflate.obj",
+  "object_sha256": "9e58412ea03316f84e061e562cd766c132ce24da4d768db7c92f5ec9fd2b29d8"
+}

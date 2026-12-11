@@ -1,0 +1,275 @@
+
+============================== 16:51:42 api:claude-sonnet-5-5
+This is a static initializer for a global `SignalDesc` (`Strafing`, signal name `active`) that registers its destructor with `atexit`. The code at 0x7ff500 is the destructor wrapper, so it is declared as an extern "C" function and passed to `atexit`.
+
+I have no header for `SignalDesc`, so I declared a minimal stand-in whose constructor takes `(const char*, const char*)` and is called on the global at 0x97a348. The disassembly pushes `'active'` last, so it is the first argument, and `'Strafing'` is the second. The analog's `first(0x83d900, 0x83d8e0)` has the opposite order, which suggests the analog's push order differs. In the disassembly `'Strafing'` is pushed first, so it is the rightmost argument, which makes the call `(name='active', ...)`. The mangled constructor `PBD0` gives `(const char*, const char*)`, so the call is `ctor("active", "Strafing")`.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+// INFERRED: minimal stand-in for RBX::Reflection::SignalDesc<RunService, void(float)>
+struct SignalDescStandIn {
+    SignalDescStandIn(const char* a, const char* b);
+};
+
+extern "C" void fn_007ff500();
+
+// INFERRED: global object at 0x97a348
+extern SignalDescStandIn g_0097a348;
+
+extern "C" void fn_007f6910()
+{
+    new (&g_0097a348) SignalDescStandIn("active", "Strafing");
+    atexit(fn_007ff500);
+}
+```
+
+Placement new needs `<new>`, and the file as written would not compile without it, so here is the corrected version.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+#include <new>
+
+// INFERRED: minimal stand-in for RBX::Reflection::SignalDesc<RunService, void(float)>
+struct SignalDescStandIn {
+    SignalDescStandIn(const char* a, const char* b);
+};
+
+extern "C" void fn_007ff500();
+
+// INFERRED: global object at 0x97a348
+extern SignalDescStandIn g_0097a348;
+
+extern "C" void fn_007f6910()
+{
+    new (&g_0097a348) SignalDescStandIn("active", "Strafing");
+    atexit(fn_007ff500);
+}
+```
+============================== 16:51:55 api:claude-sonnet-5-5
+The original is a static initializer: it calls the constructor on a global (ecx = 0x97a348) with arguments pushed in the order 'active' (0x83d8e0) last-pushed-first, then calls atexit. The earlier draft produced an EH frame because placement new and a constructor that may throw were involved. A plain `extern` constructor-like function avoids that.
+
+Following the analog, I model the constructor as a member function of a struct and call it on the global object. The analog `obj.first(0x83d900, 0x83d8e0)` pushes the second argument first, which gives 'active' pushed first. This matches the disassembly, which pushes 0x83d8e0 and then 0x83d900.
+
+The disassembly pushes `'active'` (0x83d8e0) first and `'Strafing'` (0x83d900) second, so the first parameter is Strafing and the second is active. The source therefore calls `first("Strafing", "active")` with those addresses. The string literals can't be placed at fixed addresses, so I use externs with explicit addresses cast from integers, as in the analog. A plain member function call with no destructor keeps the EH frame out.
+
+The `atexit` target is passed as a cdecl function pointer constant, so I declare `fn_007ff500` extern "C" and call `atexit` on it. The `pop ecx` after the call is the cdecl cleanup of one argument.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+// INFERRED: stand-in for RBX::Reflection::SignalDesc<RunService, void(float)>
+struct SignalDescStandIn {
+    void ctor(const char* a, const char* b);
+};
+
+extern SignalDescStandIn g_0097a348;
+
+extern "C" void fn_007ff500();
+
+extern "C" void fn_007f6910()
+{
+    g_0097a348.ctor((const char*)0x83d900, (const char*)0x83d8e0);
+    atexit(fn_007ff500);
+}
+```
+============================== 16:51:57 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+// INFERRED: stand-in for RBX::Reflection::SignalDesc<RunService, void(float)>
+struct SignalDescStandIn {
+    void ctor(const char* a, const char* b);
+};
+
+extern SignalDescStandIn g_0097a348;
+
+extern "C" void fn_007ff500();
+
+extern "C" void fn_007f6910()
+{
+    // string literals: the linker places them in .rdata (GF pools them)
+    g_0097a348.ctor("Strafing", "active");
+    atexit(fn_007ff500);
+}
+```
+============================== 16:52:37 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+struct SignalDescStrafing {
+    SignalDescStrafing(const char* name, const char* arg);
+    ~SignalDescStrafing();
+};
+
+// INFERRED: global signal descriptor object at 0x97a348, constructed with (name, arg)
+static SignalDescStrafing g_strafing("Strafing", "active");
+
+// INFERRED: the dynamic initializer is the target; its atexit destructor is 0x7ff500
+```
+============================== 16:52:47 api:claude-sonnet-5-5
+The target is a static initializer. It calls the SignalDesc constructor on the global at 0x97a348 with ('Strafing', 'active'), then registers an atexit destructor. I'm using the real class name from the demangled symbol, `RBX::Reflection::SignalDesc<RBX::RunService, void(float)>`, so the constructor links under the right mangled name. I have not compiled this or compared it against the original bytes.
+
+I'm declaring a local template with the same shape instead of including a header, since none was shown. The constructor takes `(const char*, const char*)`. In the original, 'active' is pushed last, so it is the first-listed argument... wait, `push 'active'` is first, then `push 'Strafing'`. Arguments are pushed right to left, so the signature is `(Strafing, active)`, which matches the analog.
+
+The constructor's mangled name is `??0?$SignalDesc@VRunService@RBX@@$$A6AXM@Z@Reflection@RBX@@QAE@PBD0@Z`, so the class is `RBX::Reflection::SignalDesc<RBX::RunService, void(float)>`. The `$$A6AXM@Z` part is the function type `void(float)`.
+
+The destructor at 0x7ff500 is the atexit callback, so the global needs a destructor. I'm leaving it implicit and non-inline-visible. An inline empty destructor would compile to nothing, so I'm declaring it out of line to force the call to the destructor stub. In the original, the atexit argument is the compiler-generated `__dtor` stub at 0x7ff500, which itself calls the destructor. This code produces that stub.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+namespace RBX {
+class RunService;
+namespace Reflection {
+template<class C, class S>
+struct SignalDesc {
+    SignalDesc(const char* name, const char* arg);
+    ~SignalDesc();
+    char pad[64];
+};
+}
+}
+
+// INFERRED: global at 0x97a348, constructed with ("Strafing", "active")
+static RBX::Reflection::SignalDesc<RBX::RunService, void(float)> g_strafing("Strafing", "active");
+```
+============================== 16:53:01 api:claude-sonnet-5-5
+The original is a static initializer: it calls the `SignalDesc` constructor on the global at 0x97a348 and then registers `_atexit` with 0x7ff500, which is presumably the global's destructor stub. The earlier draft had the wrong shape for two reasons. The mangled constructor name differs, since the template parameter is `$$A6AXM@Z` (`void(float)`), which is a function type and not a plain template argument. It also never made the constructor an out-of-line call at a fixed address.
+
+To fix this I went with the analog's pattern: declare the constructor as a member without a definition so it links externally, and let the compiler generate the initializer with the `atexit` call. The destructor at 0x7ff500 is the compiler-generated `atexit` stub, so I declare `~SignalDesc` out of line to get that call. The stub itself isn't emitted in this function's bytes, because it is a separate function.
+
+The signature `SignalDesc<RunService, void(float)>` fits the mangling `V RunService@RBX@@ $$A6AXM@Z`. The constructor is declared but not defined, so the call stays external. Since the original is a function named `func_007f6910`, I define it as `extern "C" void fn_007f6910()` and make it do the work by hand:
+
+- construct the global with `("Strafing", "active")`
+- call `atexit` on an extern stub
+
+That yields the push of the two string pointers, `mov ecx` with the global address, the constructor call, a push of the stub, `atexit`, `pop ecx` and `ret`. The global is declared as extern storage sized by `pad`, with the address coming from the linker, and the stub is declared as an extern cdecl function.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+namespace RBX {
+class RunService;
+namespace Reflection {
+template<class C, class S>
+struct SignalDesc {
+    SignalDesc(const char* name, const char* arg);
+    char pad[64];
+};
+}
+}
+
+typedef RBX::Reflection::SignalDesc<RBX::RunService, void(float)> StrafingDesc;
+
+// INFERRED: global at 0x97a348
+extern StrafingDesc g_00 97a348;
+```
+
+Correction: that identifier is invalid, so here is the final file.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+namespace RBX {
+class RunService;
+namespace Reflection {
+template<class C, class S>
+struct SignalDesc {
+    SignalDesc(const char* name, const char* arg);
+    char pad[64];
+};
+}
+}
+
+typedef RBX::Reflection::SignalDesc<RBX::RunService, void(float)> StrafingDesc;
+
+// INFERRED: global at 0x97a348
+extern StrafingDesc g_0097a348;
+extern "C" void fn_007ff500();
+extern "C" int __cdecl atexit(void (__cdecl *)(void));
+
+extern "C" void fn_007f6910()
+{
+    new (&g_0097a348) StrafingDesc("Strafing", "active");
+    atexit(fn_007ff500);
+}
+```
+
+Note that this needs `<new>` for placement new, which I left out, so it won't compile as written. A safer variant is the plain static global from the analog:
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+namespace RBX {
+class RunService;
+namespace Reflection {
+template<class C, class S>
+struct SignalDesc {
+    SignalDesc(const char* name, const char* arg);
+    char pad[64];
+    ~SignalDesc();
+};
+}
+}
+
+// INFERRED: global at 0x97a348, constructed with ("Strafing", "active")
+RBX::Reflection::SignalDesc<RBX::RunService, void(float)> g_strafing("Strafing", "active");
+```
+
+I'm submitting this second version as the answer. I haven't compiled either version or checked either against the original bytes.
+============================== 16:53:13 api:claude-opus-5-5
+The target is the dynamic initializer for a global `SignalDesc<RunService, void(float)>` at 0x97a348. It constructs the global with `"Strafing"` and `"active"`, then registers its destructor thunk at 0x7ff500 with `atexit`.
+
+The compile error came from the space in `g_00 97a348`; the global is now named `g_0097a348`. I have not compiled this version or checked it byte-for-byte. The one uncertain point is whether placement new adds a null check before the constructor call. Because the target is the address of a global, the compiler should fold that check away.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+#include <stdlib.h>
+
+namespace RBX {
+class RunService;
+namespace Reflection {
+template<class C, class S>
+class SignalDesc {
+public:
+    SignalDesc(const char* name, const char* arg);
+    char pad[64]; // INFERRED: size unknown
+};
+}
+}
+
+typedef RBX::Reflection::SignalDesc<RBX::RunService, void(float)> StrafingDesc;
+
+// INFERRED: global signal descriptor at 0x97a348
+extern StrafingDesc g_0097a348;
+
+// INFERRED: atexit destructor thunk for g_0097a348 at 0x7ff500
+extern "C" void __cdecl fn_007ff500(void);
+
+extern "C" void __cdecl fn_007f6910(void)
+{
+    new (&g_0097a348) StrafingDesc("Strafing", "active");
+    atexit(fn_007ff500);
+}
+```
+============================== 17:36:06 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+// INFERRED: SignalDesc<RunService, void(float)> constructor (thiscall), declared per the fn_ convention
+extern "C" void __fastcall fn_005dad30(void* self, int unusedEdx, const char* name, const char* argName);
+
+// INFERRED: global SignalDesc instance at 0x0097a348
+extern "C" char g_0097a348[];
+
+// INFERRED: atexit destructor stub at 0x007ff500
+extern "C" void fn_007ff500(void);
+
+extern "C" void fn_007f6910(void)
+{
+    fn_005dad30(g_0097a348, 0, "Strafing", "active");
+    atexit(fn_007ff500);
+}
+```

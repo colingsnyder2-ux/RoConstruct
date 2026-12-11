@@ -1,0 +1,165 @@
+
+============================== 21:11:19 api:claude-sonnet-5-5
+
+============================== 21:11:20 api:claude-sonnet-5-5
+
+============================== 21:11:20 api:claude-sonnet-5-5
+
+============================== 21:11:20 api:claude-sonnet-5-5
+
+============================== 21:11:20 api:claude-opus-5-5
+
+============================== 21:22:39 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no Ogre headers were provided, so this is a minimal stand-in for the class.
+// The destructor is imported from rgmain (call through the import thunk at 0x8048bc).
+// The compiler synthesizes the deleting destructor (??_E) around the imported destructor:
+// call ~DefaultIntersectionSceneQuery(), then if (flags & 1) operator delete(this), return this.
+namespace Ogre {
+
+class DefaultIntersectionSceneQuery {
+public:
+    // INFERRED: constructor defined inline so the vtable and deleting destructor are emitted here.
+    DefaultIntersectionSceneQuery() : mDummy(0) {}
+    __declspec(dllimport) virtual ~DefaultIntersectionSceneQuery();
+    int mDummy; // INFERRED: placeholder member
+};
+
+} // namespace Ogre
+
+// INFERRED: forces instantiation of the vtable, and with it the deleting destructor.
+Ogre::DefaultIntersectionSceneQuery* fn_make_DefaultIntersectionSceneQuery_stub()
+{
+    return new Ogre::DefaultIntersectionSceneQuery();
+}
+```
+============================== 21:22:50 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no Ogre headers were provided, so this is a minimal stand-in for the class.
+// The destructor is imported from rgmain (call through the import thunk at 0x8048bc).
+// The compiler synthesizes the deleting destructor (??_E) around the imported destructor:
+// call ~DefaultIntersectionSceneQuery(), then if (flags & 1) operator delete(this), return this.
+namespace Ogre {
+
+class DefaultIntersectionSceneQuery {
+public:
+    // INFERRED: constructor defined inline so the vtable and deleting destructor are emitted here.
+    DefaultIntersectionSceneQuery() : mDummy(0) {}
+    __declspec(dllimport) virtual ~DefaultIntersectionSceneQuery();
+    int mDummy; // INFERRED: placeholder member
+};
+
+} // namespace Ogre
+
+// INFERRED: a global instance forces the vtable, and with it the deleting
+// destructor, to be instantiated without introducing any extra named function.
+Ogre::DefaultIntersectionSceneQuery* g_instantiateDefaultIntersectionSceneQuery =
+    new Ogre::DefaultIntersectionSceneQuery();
+```
+============================== 21:23:42 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no Ogre headers were provided, so this is a minimal stand-in for the class.
+// INFERRED: the whole class is imported (dllimport), so the destructor is called through
+// the import table (call dword ptr [__imp_...]). The compiler still emits the
+// vector deleting destructor locally: call ~X(); if (flags & 1) operator delete(this); return this.
+namespace Ogre {
+
+class __declspec(dllimport) DefaultIntersectionSceneQuery {
+public:
+    // INFERRED: constructor defined inline so the local deleting destructor is instantiated.
+    __forceinline DefaultIntersectionSceneQuery() : mDummy(0) {}
+    virtual ~DefaultIntersectionSceneQuery();
+    int mDummy; // INFERRED: placeholder member
+};
+
+} // namespace Ogre
+
+// INFERRED: a global instance forces the vtable, and with it the deleting
+// destructor, to be instantiated.
+Ogre::DefaultIntersectionSceneQuery* g_instantiateDefaultIntersectionSceneQuery =
+    new Ogre::DefaultIntersectionSceneQuery();
+```
+============================== 21:24:10 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no Ogre headers were provided, so this is a minimal stand-in for the class.
+// INFERRED: the class itself is NOT dllimport (otherwise the vtable and the deleting
+// destructor would be imported and not emitted locally). Only the destructor is imported,
+// so the locally emitted vector deleting destructor calls ~X() via the import table
+// (call dword ptr [__imp_??1DefaultIntersectionSceneQuery@Ogre@@UAE@XZ]),
+// then does: if (flags & 1) operator delete(this); return this.
+namespace Ogre {
+
+class DefaultIntersectionSceneQuery {
+public:
+    // INFERRED: constructor defined inline so the vtable and local deleting destructor are instantiated.
+    DefaultIntersectionSceneQuery() : mDummy(0) {}
+    __declspec(dllimport) virtual ~DefaultIntersectionSceneQuery();
+    int mDummy; // INFERRED: placeholder member
+};
+
+} // namespace Ogre
+
+// INFERRED: a global heap instance forces the vtable, and with it the deleting
+// destructor, to be instantiated.
+Ogre::DefaultIntersectionSceneQuery* g_instantiateDefaultIntersectionSceneQuery =
+    new Ogre::DefaultIntersectionSceneQuery();
+```
+============================== 21:24:25 api:claude-opus-5-5
+The previous draft emitted no local `??_E` at all. Marking the whole class `dllimport` makes the inline constructor load the vtable pointer from the import table. That means no local vtable and no local vector deleting destructor get generated.
+
+The original has a local `??_E` that calls the destructor through `[__imp_...]`. That pattern fits a class whose vtable is local and where only the destructor is imported. So this version applies `__declspec(dllimport)` to the destructor alone, and keeps an inline constructor. Using that constructor should make the compiler emit the vtable and the vector deleting destructor locally. I haven't compiled this version yet, so the byte match still needs checking.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no Ogre headers were provided, so this is a minimal stand-in for the class.
+// INFERRED: only the destructor is imported (member-level dllimport); the vtable is
+// emitted locally (COMDAT), so the vector deleting destructor is generated here and
+// calls the imported destructor through the import table.
+namespace Ogre {
+
+class DefaultIntersectionSceneQuery {
+public:
+    // INFERRED: inline constructor forces the local vtable / deleting destructor.
+    DefaultIntersectionSceneQuery() : mDummy(0) {}
+    __declspec(dllimport) virtual ~DefaultIntersectionSceneQuery();
+    int mDummy; // INFERRED: placeholder member
+};
+
+} // namespace Ogre
+
+// INFERRED: an instantiation of the constructor makes the vtable (and ??_E) be emitted.
+Ogre::DefaultIntersectionSceneQuery* g_instantiateDefaultIntersectionSceneQuery =
+    new Ogre::DefaultIntersectionSceneQuery();
+```
+============================== 22:00:52 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+namespace Ogre {
+    // INFERRED: minimal stand-in for the real class; the destructor is imported from rgmain.
+    class __declspec(dllimport) DefaultIntersectionSceneQuery {
+    public:
+        virtual ~DefaultIntersectionSceneQuery();
+    };
+}
+
+// INFERRED: the compiler-generated deleting destructor cannot be written by name in C++,
+// so it is emitted as an extern "C" __fastcall function (ecx = this, edx unused).
+extern "C" void* __fastcall fn_0068ce10(Ogre::DefaultIntersectionSceneQuery* self, int unusedEdx, unsigned int flags)
+{
+    self->Ogre::DefaultIntersectionSceneQuery::~DefaultIntersectionSceneQuery();
+    if (flags & 1)
+        ::operator delete(self);
+    return self;
+}
+```

@@ -1,0 +1,151 @@
+
+============================== 17:15:29 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#pragma optimize("y", off)
+
+extern "C" int fn_006a0920(int a1);
+extern "C" void __cdecl _CxxThrowException(void*, void*);
+
+// INFERRED: control block vtable at 0x819854, from `mov [eax], 0x819854`
+extern void* g_00819854[];
+
+// INFERRED: file-local types; real names unknown
+struct Local_0045b790_Deleter {
+    void operator()(void*) const;
+};
+
+struct Local_0045b790_Control {
+    void** vtable;
+    int strong;
+    int weak;
+    void* object;
+};
+
+struct Local_0045b790_Holder {
+    Local_0045b790_Control* control;
+};
+
+void* __cdecl operator new(unsigned int);
+
+extern "C" Local_0045b790_Holder* __fastcall fn_0045b790(Local_0045b790_Holder* self, int unusedEdx, void* p)
+{
+    self->control = 0;
+    try {
+        Local_0045b790_Control* c = (Local_0045b790_Control*)operator new(0x14);
+        if (c) {
+            c->strong = 1;
+            c->weak = 1;
+            c->vtable = g_00819854;
+            c->object = p;
+        }
+        self->control = c;
+    }
+    catch (...) {
+        Local_0045b790_Deleter d;
+        d(p);
+        throw;
+    }
+    return self;
+}
+```
+
+============================== 17:15:43 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#pragma optimize("y", off)
+
+extern "C" int fn_006a0920(int a1);
+
+// INFERRED: control block vtable at 0x819854, from `mov [eax], 0x819854`
+extern void* g_00819854[];
+
+// INFERRED: file-local types; real names unknown
+struct Local_0045b790_Deleter {
+    void operator()(void*) const;
+};
+
+struct Local_0045b790_Control {
+    void** vtable;
+    int strong;
+    int weak;
+    void* object;
+};
+
+struct Local_0045b790_Holder {
+    Local_0045b790_Control* control;
+};
+
+void* __cdecl operator new(unsigned int);
+
+// INFERRED: Deleter passed by value as second stack dword (ret 8, [ebp+0xc] used as `this` for deleter call)
+extern "C" Local_0045b790_Holder* __fastcall fn_0045b790(Local_0045b790_Holder* self, int unusedEdx, void* p, Local_0045b790_Deleter d)
+{
+    self->control = 0;
+    try {
+        Local_0045b790_Control* c = (Local_0045b790_Control*)operator new(0x14);
+        if (c) {
+            c->strong = 1;
+            c->weak = 1;
+            c->vtable = g_00819854;
+            c->object = p;
+        }
+        self->control = c;
+    }
+    catch (...) {
+        d(p);
+        throw;
+    }
+    return self;
+}
+```
+
+============================== 17:16:01 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#pragma optimize("y", off)
+
+void* __cdecl operator new(unsigned int);
+
+// INFERRED: control block vtable at 0x819854, from `mov [eax], 0x819854`
+extern void* g_00819854[];
+
+// INFERRED: file-local types; real names unknown
+struct Local_0045b790_Deleter {
+    void operator()(void*) const;
+};
+
+struct Local_0045b790_Control {
+    void** vtable;
+    int strong;
+    int weak;
+    void* object;
+    Local_0045b790_Deleter deleter;
+
+    Local_0045b790_Control(void*, const Local_0045b790_Deleter&);
+};
+
+inline Local_0045b790_Control::Local_0045b790_Control(void* p, const Local_0045b790_Deleter& d)
+    : strong(1), weak(1), deleter(d)
+{
+    vtable = g_00819854;
+    object = p;
+}
+
+struct Local_0045b790_Holder {
+    Local_0045b790_Control* control;
+};
+
+extern "C" Local_0045b790_Holder* __fastcall fn_0045b790(Local_0045b790_Holder* self, int unusedEdx, void* p, Local_0045b790_Deleter d)
+{
+    self->control = 0;
+    try {
+        self->control = new Local_0045b790_Control(p, d);
+    }
+    catch (...) {
+        d(p);
+        throw;
+    }
+    return self;
+}
+```

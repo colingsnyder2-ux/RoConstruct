@@ -1,0 +1,435 @@
+
+============================== 21:11:36 api:claude-sonnet-5-5
+
+============================== 21:11:36 api:claude-sonnet-5-5
+
+============================== 21:11:36 api:claude-sonnet-5-5
+
+============================== 21:11:36 api:claude-sonnet-5-5
+
+============================== 21:11:36 api:claude-opus-5-5
+
+============================== 21:22:21 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the code stores a base-class vtable (0x83d1f4) and then conditionally
+// calls operator delete(this), so ContactConnector has a trivial destructor over a
+// base with a trivial virtual destructor. No headers were provided, so the class
+// layout below is minimal and guessed.
+namespace RBX {
+
+class Connector {
+public:
+    virtual ~Connector() {}
+};
+
+class ContactConnector : public Connector {
+public:
+    virtual ~ContactConnector();
+};
+
+// Defining the destructor out of line makes it the key function, so the compiler
+// emits the vtable and the deleting destructor (??_EContactConnector@RBX@@UAEPAXI@Z).
+ContactConnector::~ContactConnector() {}
+
+} // namespace RBX
+```
+============================== 21:22:59 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no headers were provided, so the layout below is minimal and guessed.
+// Connector has an inline trivial virtual destructor, and ContactConnector has an
+// implicit one. Inlining both into the compiler-generated deleting destructor
+// leaves only the base vtable store and the conditional operator delete.
+namespace RBX {
+
+class Connector {
+public:
+    virtual ~Connector() {}
+    int pad;
+};
+
+class ContactConnector : public Connector {
+public:
+    ContactConnector() {}
+    // INFERRED: no user-declared destructor; the compiler synthesizes the
+    // virtual deleting destructor (??_E) wherever the vtable is emitted.
+};
+
+// INFERRED: this helper only forces the compiler to emit ContactConnector's
+// vtable and its implicit deleting destructor.
+ContactConnector* rbx_force_vtable_ContactConnector()
+{
+    return new ContactConnector;
+}
+
+} // namespace RBX
+```
+============================== 21:23:29 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no headers were provided, so the layout below is minimal and guessed.
+// The original deleting destructor stores only the base-class vtable pointer
+// and then does the conditional operator delete. That means ContactConnector has
+// an implicit, trivial destructor, and Connector has an inline trivial virtual
+// destructor.
+namespace RBX {
+
+class Connector {
+public:
+    Connector() : pad(0) {}
+    virtual ~Connector() {}
+    // INFERRED: a pure virtual, so the vtables of the two classes differ.
+    virtual void update() = 0;
+    int pad;
+};
+
+class ContactConnector : public Connector {
+public:
+    ContactConnector() : extra(0) {}
+    // INFERRED: no user-declared destructor. The compiler synthesizes the
+    // vector deleting destructor (??_E) because the vtable is emitted.
+    virtual void update() {}
+    int extra;
+};
+
+// INFERRED: this helper only forces the compiler to emit ContactConnector's
+// vtable and its implicit deleting destructor.
+ContactConnector* rbx_force_vtable_ContactConnector()
+{
+    return new ContactConnector;
+}
+
+} // namespace RBX
+```
+============================== 21:23:56 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no headers were provided, so the layout below is minimal and guessed.
+// The target only stores the base-class vtable pointer and then does a
+// conditional global operator delete. That implies ContactConnector has a
+// trivial inline destructor and the base has an inline virtual destructor.
+// I cannot confirm that this source reproduces the original bytes; I did not compile it.
+namespace RBX {
+
+class Connector {
+public:
+    Connector() : pad(0) {}
+    virtual ~Connector() {}
+    virtual void update();
+    int pad;
+};
+
+// INFERRED: out-of-line base virtual so the base vtable is emitted elsewhere.
+void Connector::update() {}
+
+class ContactConnector : public Connector {
+public:
+    ContactConnector() : extra(0) {}
+    // INFERRED: an explicit empty destructor. The compiler emits the
+    // deleting destructor (??_E) from it.
+    virtual ~ContactConnector() {}
+    virtual void update() {}
+    int extra;
+};
+
+// INFERRED: forces emission of ContactConnector's vtable and deleting destructor.
+ContactConnector* rbx_force_vtable_ContactConnector()
+{
+    return new ContactConnector;
+}
+
+} // namespace RBX
+```
+============================== 21:24:24 api:claude-opus-5-5
+The previous draft compiled but matched 0% of the bytes. This version is a guess at the cause and has not been checked against the original.
+
+- **What the original code shows:** it stores only one vtable pointer (`0x83d1f4`) and then calls `operator delete` only when bit 1 is set. There is no `delete[]` branch.
+- **Inferred class shape:** that pattern fits a `ContactConnector` destructor that inlines away to nothing, sitting under an inline virtual `Connector` destructor. The optimiser keeps only the last vtable store.
+- **Change made:** I added an explicit inline virtual `~ContactConnector() {}`. The aim is for the compiler to emit this class's deleting destructor rather than one attributed to `Connector` (the diff labelled the unit `RBX::Connector`).
+- **Unresolved risk:** the target's symbol is `??_E` (vector deleting destructor), but the compiler normally names this body `??_G` (scalar deleting destructor). Defining `??_E` by name isn't possible. Forcing it with `delete[]` or `dllexport` would add a vector branch that the original doesn't have, so I didn't do that. If the symbol still doesn't match, this naming difference is the likely reason.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no headers were provided, so the layout below is minimal and guessed.
+// The original deleting destructor stores only one vtable pointer (the base
+// Connector vtable after the inlined ContactConnector dtor is optimized away)
+// and then conditionally calls operator delete.
+namespace RBX {
+
+class Connector {
+public:
+    Connector() : pad(0) {}
+    virtual ~Connector() {}
+    // INFERRED: a pure virtual, so the vtables of the two classes differ.
+    virtual void update() = 0;
+    int pad;
+};
+
+class ContactConnector : public Connector {
+public:
+    ContactConnector() : extra(0) {}
+    // INFERRED: trivial inline virtual destructor.
+    virtual ~ContactConnector() {}
+    virtual void update() {}
+    int extra;
+};
+
+// INFERRED: this helper only forces the compiler to emit ContactConnector's
+// vtable and its deleting destructor.
+ContactConnector* rbx_force_vtable_ContactConnector()
+{
+    return new ContactConnector;
+}
+
+} // namespace RBX
+```
+============================== 21:59:35 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header is available. The target is a compiler-generated
+// deleting destructor whose body is trivial: it stores the class vtable
+// (0x83d1f4) and then conditionally calls operator delete. I model it as a
+// class with an empty virtual destructor, so the compiler emits the same
+// function. The members and base classes are unknown and left out.
+namespace RBX {
+
+class ContactConnector {
+public:
+    ContactConnector() {}
+    virtual ~ContactConnector() {}
+};
+
+// INFERRED: this file-local factory only forces the vtable and the deleting
+// destructor to be emitted.
+ContactConnector* rbx_make_contact_connector_for_vtable()
+{
+    return new ContactConnector();
+}
+
+} // namespace RBX
+```
+============================== 22:00:08 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers are available. The store of 0x83d1f4 in the original
+// belongs to the unit RBX::Connector, so I take it to be the base class vtable.
+// ContactConnector therefore derives from Connector, and both have trivial
+// virtual destructors. The compiler folds the derived destructor into a single
+// vtable store (the base one) followed by the conditional operator delete.
+namespace RBX {
+
+class Connector {
+public:
+    Connector() {}
+    virtual ~Connector() {}
+    // INFERRED: extra virtual so the class is polymorphic with a non-trivial vtable.
+    virtual void connectorPlaceholder() {}
+};
+
+class ContactConnector : public Connector {
+public:
+    ContactConnector() {}
+    virtual ~ContactConnector() {}
+};
+
+// INFERRED: this factory only forces the vtable and the deleting destructor to be emitted.
+ContactConnector* rbx_make_contact_connector_for_vtable()
+{
+    return new ContactConnector();
+}
+
+} // namespace RBX
+```
+============================== 22:00:31 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers are available. The store of 0x83d1f4 belongs to the
+// unit RBX::Connector, so I take it to be the base class vtable.
+// ContactConnector derives from Connector. Both destructors are trivial, so the
+// derived vector deleting destructor reduces to one vtable store (the base one)
+// followed by the conditional operator delete.
+namespace RBX {
+
+class Connector {
+public:
+    Connector() {}
+    virtual ~Connector() {}
+};
+
+// INFERRED: ContactConnector has an implicit virtual destructor inherited from Connector.
+class ContactConnector : public Connector {
+public:
+    ContactConnector() {}
+};
+
+// INFERRED: this factory only forces the vtable and the deleting destructor to be emitted.
+ContactConnector* rbx_make_contact_connector_for_vtable()
+{
+    return new ContactConnector();
+}
+
+} // namespace RBX
+```
+============================== 22:00:51 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers are available. The original stores one vtable
+// pointer (0x83d1f4) and then conditionally calls operator delete. That is the
+// shape of a scalar deleting destructor for a class with a trivial virtual
+// destructor. The linker's identical-COMDAT folding gives it the ??_E symbol.
+// Only one vtable store survives in the original. To get the same single store,
+// the polymorphic class here has no virtual base whose destructor would add a
+// second vtable store.
+namespace RBX {
+
+class Connector {
+public:
+    // INFERRED: in this unit the base is non-polymorphic. The vtable store belongs
+    // to the most-derived class.
+};
+
+class ContactConnector : public Connector {
+public:
+    ContactConnector() {}
+    virtual ~ContactConnector();
+    // INFERRED: placeholder virtual slot.
+    virtual void step() {}
+};
+
+ContactConnector::~ContactConnector()
+{
+}
+
+// INFERRED: this factory only forces the vtable and the deleting destructor to be emitted.
+ContactConnector* rbx_make_contact_connector_for_vtable()
+{
+    return new ContactConnector();
+}
+
+} // namespace RBX
+```
+============================== 22:17:52 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header was available. ContactConnector's destructor is trivial
+// (the target only stores the vtable pointer and conditionally calls operator delete),
+// so the compiler-generated vector deleting destructor is forced out by
+// defining the class with an inline virtual destructor and constructing it once.
+namespace RBX {
+
+class ContactConnector {
+public:
+    ContactConnector() {}
+    virtual ~ContactConnector() {}
+};
+
+// Forces emission of the vtable and the compiler-generated
+// ??_EContactConnector@RBX@@UAEPAXI@Z.
+ContactConnector* rbx_force_contact_connector_vtable()
+{
+    return new ContactConnector();
+}
+
+} // namespace RBX
+```
+============================== 22:18:14 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header was available. The target stores a single vtable pointer
+// (0x83d1f4, which looks like the Connector base vtable, so ContactConnector's own
+// vtable store was probably folded away) and then conditionally calls operator delete.
+// That points to ContactConnector deriving from RBX::Connector (the unit name) with
+// trivial destructors. The compiler-generated vector deleting destructor is forced
+// out by constructing the class once.
+namespace RBX {
+
+class Connector {
+public:
+    Connector() {}
+    virtual ~Connector() {}
+};
+
+class ContactConnector : public Connector {
+public:
+    ContactConnector() {}
+    virtual ~ContactConnector() {}
+};
+
+// Forces emission of the vtable and the compiler-generated
+// ??_EContactConnector@RBX@@UAEPAXI@Z.
+ContactConnector* rbx_force_contact_connector_vtable()
+{
+    return new ContactConnector();
+}
+
+} // namespace RBX
+```
+============================== 22:18:37 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header was available. The target stores a single vtable pointer
+// (0x83d1f4) and then conditionally calls the global operator delete, with no array
+// loop. That points to ContactConnector deriving from a Connector base with a trivial
+// virtual destructor and no members that need destruction. The derived class declares
+// no destructor of its own, so the compiler-generated one is implicit and the dead
+// vtable stores fold away. Constructing the class once forces the compiler to emit
+// the vtable and the vector deleting destructor.
+namespace RBX {
+
+class Connector {
+public:
+    Connector() {}
+    virtual ~Connector() {}
+};
+
+class ContactConnector : public Connector {
+public:
+    ContactConnector() {}
+};
+
+// Forces emission of the vtable and ??_EContactConnector@RBX@@UAEPAXI@Z.
+ContactConnector* rbx_force_contact_connector_vtable()
+{
+    return new ContactConnector();
+}
+
+} // namespace RBX
+```
+============================== 22:18:59 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class header was available, so both classes below are guesses.
+// The target stores one vtable pointer (0x83d1f4) and then calls operator delete
+// only if bit 0 of the flags is set. It has no array-delete loop, so it is the
+// usual MSVC vtable-slot `vector deleting destructor` for a class whose
+// destructors are trivial apart from the vptr reset.
+namespace RBX {
+
+class Connector {
+public:
+    Connector() {}
+    virtual ~Connector() {}
+    virtual void step() {}
+};
+
+class ContactConnector : public Connector {
+public:
+    ContactConnector();
+    // INFERRED: implicit destructor (virtual via base); the vptr reset folds
+    // down to the single store of the base vtable.
+    virtual void step();
+};
+
+// INFERRED: out-of-line constructor anchors emission of the vtable and of
+// ??_EContactConnector@RBX@@UAEPAXI@Z in this unit.
+ContactConnector::ContactConnector() {}
+
+void ContactConnector::step() {}
+
+} // namespace RBX
+```

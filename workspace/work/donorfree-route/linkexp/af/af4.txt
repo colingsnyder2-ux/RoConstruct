@@ -1,0 +1,116 @@
+armed import breakpoint _invalid_parameter_noinfo 0x72f3ccc9
+armed import breakpoint _purecall 0x72f419d7
+armed import breakpoint abort 0x72f4256b
+C++ throw #1; code addresses on stack:
+    0052b9cc ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    0076006e ?AdjustClientRect@CAppearanceSet@CXTPTabPaintManager@@UAEXPAVCXTPTabManager@@AAVCRect@@@Z+8e
+    00640069 ?makeSWSubMesh@Level@Mesh@RenderBase@RBX@@QAEXPAVVisualEngine@Ogre@@AAVAxisAlignedBox@6@@Z+e89
+    00610069 ?_Insert@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@+49
+    0064005f ?makeSWSubMesh@Level@Mesh@RenderBase@RBX@@QAEXPAVVisualEngine@Ogre@@AAVAxisAlignedBox@6@@Z+e7f
+    00760065 ?AdjustClientRect@CAppearanceSet@CXTPTabPaintManager@@UAEXPAVCXTPTabManager@@AAVCRect@@@Z+85
+    0057005c _alloc_small+c
+    004e0049 ??0?$list2@V?$value@V?$shared_ptr@VRunService@RBX@@@boost@@@_bi@boost@@V?$value@V?$shared_+b9
+    004f0044 ?resetState@RenderDevice@G3D@@QAEXXZ+374
+    00530057 ?buildJoints@Humanoid@RBX@@QAEXXZ+47
+C++ throw #2; code addresses on stack:
+    0052b9cc ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+C++ throw #3; code addresses on stack:
+    0052b9cc ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    00523183 __catch$?get@Http@RBX@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@+0
+C++ throw #4; code addresses on stack:
+    0052b9cc ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+C++ throw #5; code addresses on stack:
+    0052b9cc ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    00523183 __catch$?get@Http@RBX@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@+0
+POSTCMD to ['0xb40c80']
+DEBUGSTR: 
+exception c0000374 at 773317bf $R00017A+7653d4bf (tid 9308, main 9308)
+crash after 9.52s
+fault rva 001017bf
+fault module \Device\HarddiskVolume3\Windows\SysWOW64\ntdll.dll access 0 addr 00000000
+eax 001af1dc ecx 001af20c edx 0000fffd esp 001af1b4 ebp 001af1ec
+seh chain (teb32 29f000):
+   rec 001af1dc next 001af270 handler 772b0d40 $R00017A+764bca40
+   rec 001af270 next 001af2ac handler 772b0d40 $R00017A+764bca40
+   rec 001af2ac next 001af350 handler 772b0d40 $R00017A+764bca40
+   rec 001af350 next 001af39c handler 772b0d40 $R00017A+764bca40
+   rec 001af39c next 001af3e4 handler 72f3cf5e $R00017A+72148c5e
+   rec 001af3e4 next 001af3fc handler 00843218 __ehhandler$??1IRenderableBucket@RBX@@QAE@XZ+0
+   rec 001af3fc next 001af4e4 handler 0083be58 __ehhandler$??1PhysicsService@RBX@@UAE@XZ+0
+   rec 001af4e4 next 001af50c handler 008450bf __ehhandler$?setParent@Instance@RBX@@QAEXPAV12@@Z+0
+   rec 001af50c next 001af538 handler 00830b68 __ehhandler$?write@MarkerItem@Replicator@Network@RBX@@UAEXAAVBitStream@RakNet@@@Z+0
+   rec 001af538 next 001af568 handler 00848428 __ehhandler$?onChildAdded@Players@Network@RBX@@MAEXPAVInstance@3@@Z+0
+   rec 001af568 next 001af5a4 handler 00836ed1 __ehhandler$?function@@YA?AUShared@@PAX@Z+0
+   rec 001af5a4 next 001af5d0 handler 008328d8 __ehhandler$?initialize@Object@@QAEJXZ+0
+   rec 001af5d0 next 001af65c handler 00831ba0 __ehhandler$?func_00450370@@YGJPAPAUObject@@@Z+0
+   rec 001af65c next 001af680 handler 00832039 __ehhandler$?initializeCommands@CRobloxDocNativeView@@QAEXXZ+0
+   rec 001af680 next 001af6a8 handler 00832050 __ehhandler$?func_00452f60@S@@QAEHXZ+0
+   rec 001af6a8 next 001af6dc handler 6d48f945 $R00017A+6c69b645
+   rec 001af6dc next 001af744 handler 008319b0 __ehhandler$?run@Manager@@QAEXXZ+0
+   rec 001af744 next 001af85c handler 6d48e26b $R00017A+6c699f6b
+   rec 001af85c next 001af8e8 handler 6d48b11a $R00017A+6c696e1a
+   rec 001af8e8 next 001af9bc handler 6d48912d $R00017A+6c694e2d
+   rec 001af9bc next 001afa6c handler 6d48b11a $R00017A+6c696e1a
+   rec 001afa6c next 001afad4 handler 6d48912d $R00017A+6c694e2d
+   rec 001afad4 next 001afbf8 handler 6d48b1c1 $R00017A+6c696ec1
+   rec 001afbf8 next 001afcc8 handler 7574cf10 $R00017A+74958c10
+  stack 004fa32f ?free@BufferPool@G3D@@QAEXPAX@Z+ef
+  stack 00952c34 ??_R4JointsService@RBX@@6B?$Listener@VWorld@RBX@@UAutoJoin@2@@1@@+10
+  stack 00952c34 ??_R4JointsService@RBX@@6B?$Listener@VWorld@RBX@@UAutoJoin@2@@1@@+10
+  stack 00952c34 ??_R4JointsService@RBX@@6B?$Listener@VWorld@RBX@@UAutoJoin@2@@1@@+10
+  stack 00952c34 ??_R4JointsService@RBX@@6B?$Listener@VWorld@RBX@@UAutoJoin@2@@1@@+10
+  stack 00952c34 ??_R4JointsService@RBX@@6B?$Listener@VWorld@RBX@@UAutoJoin@2@@1@@+10
+  stack 0078fa6a ?call_once@boost@@YAXP6AXXZAAJ@Z+3a
+  stack 00952a28 ??_R3JointsService@RBX@@8+0
+  stack 00952c34 ??_R4JointsService@RBX@@6B?$Listener@VWorld@RBX@@UAutoJoin@2@@1@@+10
+  stack 00952c34 ??_R4JointsService@RBX@@6B?$Listener@VWorld@RBX@@UAutoJoin@2@@1@@+10
+  stack 00952a28 ??_R3JointsService@RBX@@8+0
+  stack 00952a28 ??_R3JointsService@RBX@@8+0
+  stack 00952c38 ??_R4JointsService@RBX@@6B?$Listener@VWorld@RBX@@UAutoDestroy@2@@1@@+0
+  stack 004fa32f ?free@BufferPool@G3D@@QAEXPAX@Z+ef
+  stack 00952c34 ??_R4JointsService@RBX@@6B?$Listener@VWorld@RBX@@UAutoJoin@2@@1@@+10
+  stack 004fa377 func_00507d20+17
+  stack 00952c34 ??_R4JointsService@RBX@@6B?$Listener@VWorld@RBX@@UAutoJoin@2@@1@@+10
+  stack 00537dad ??1IRenderableBucket@RBX@@QAE@XZ+2d
+  stack 008fb8c4 ??_7JointsService@RBX@@6B?$Listener@VWorld@RBX@@UAutoDestroy@2@@1@@+0
+  stack 00843218 __ehhandler$??1IRenderableBucket@RBX@@QAE@XZ+0
+  stack 007bcc40 ??1JointsService@RBX@@UAE@XZ+30
+  stack 0083be58 __ehhandler$??1PhysicsService@RBX@@UAE@XZ+0
+  stack 007bcc68 ??_GJointsService@RBX@@UAEPAXI@Z+8
+  stack 00558663 @fn_0055a8f0@12+383
+  stack 007bbcb5 ??$?0PAVJointsService@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@1@@shared_count@detail@boo+35
+  stack 0085c650 __ehhandler$??$?0PAVJointsService@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@1@@shared_coun+0
+  stack 007bc956 ??$?0VJointsService@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@1@@?$shared_ptr@VJointsServi+36
+  stack 0083092b __ehhandler$??$?0VWeld@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@1@@?$shared_ptr@VWeld@RBX+0
+  stack 007bcce6 ??$create@VJointsService@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VJointsS+66
+  stack 0085949c __ehhandler$?call_once@boost@@YAXP6AXXZAAJ@Z+0
+  stack 008450bf __ehhandler$?setParent@Instance@RBX@@QAEXPAV12@@Z+0
+  stack 006aa596 ??$create@VJointsService@RBX@@@ServiceProvider@RBX@@QBEPAVJointsService@1@XZ+96
+  stack 00830b68 __ehhandler$?write@MarkerItem@Replicator@Network@RBX@@UAEXAAVBitStream@RakNet@@@Z+0
+  stack 007bcedb ?initializeContents@DataModel@RBX@@QAEX_N@Z+1db
+  stack 00848428 __ehhandler$?onChildAdded@Players@Network@RBX@@MAEXPAVInstance@3@@Z+0
+  stack 004627d8 ?createDataModel@DataModel@RBX@@SA?AV?$shared_ptr@VDataModel@RBX@@@boost@@_N@Z+78
+  stack 00836ed1 __ehhandler$?function@@YA?AUShared@@PAX@Z+0
+  stack 004191c8 ?FinalConstruct@CWorkspace@@QAEJXZ+28
+  stack 00643a8a ?Lock@CAtlModule@ATL@@UAEJXZ+a
+  stack 008328d8 __ehhandler$?initialize@Object@@QAEJXZ+0
+  stack 0040fba3 ?CreateInstance@?$CComObject@VCWorkspace@@@ATL@@SGJPAPAV12@@Z+83
+  stack 00831ba0 __ehhandler$?func_00450370@@YGJPAPAUObject@@@Z+0
+  stack 004102da ?initializeCommands@CRobloxDoc@@QAEXXZ+2a
+  stack 00830c58 __ehhandler$??1WaitScriptSlot@@QAE@XZ+0
+  stack 0041028e ?DeleteContents@CRobloxDoc@@UAEXXZ+1ae
+  stack 00830b68 __ehhandler$?write@MarkerItem@Replicator@Network@RBX@@UAEXAAVBitStream@RakNet@@@Z+0
+  stack 00832039 __ehhandler$?initializeCommands@CRobloxDocNativeView@@QAEXXZ+0
+  stack 0041141a ?OnNewDocument@CRobloxDoc@@UAEHXZ+3a
+  stack 00832050 __ehhandler$?func_00452f60@S@@QAEHXZ+0
+  stack 0040e3b0 ?OnFileNew@CIDEDocManager@@UAEXXZ+50
+  stack 008319b0 __ehhandler$?run@Manager@@QAEXXZ+0
+  stack 006f5300 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 006b5ae4 ?OnFrameWndMsg@CXTPCommandBars@@QAEHIIJPAJ@Z+104
+  stack 006f41a8 ?OnWndMsg@?$CXTPCommandBarsSiteBase@VCMDIFrameWnd@@@@MAEHIIJPAJ@Z+48
+  stack 006f53de ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+de
+  stack 006f5300 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 008544d8 __ehhandler$?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 006f5300 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 006f5300 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 006f5300 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0

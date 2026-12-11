@@ -1,0 +1,15 @@
+armed 38079 stub breakpoints
+SKIPAV #1 0041b5cc ??$?0H@shared_count@detail@boost@@QAE@PAH@Z+c  [add byte ptr [eax], al]  <- 0041c1dd ??0?$thread_specific_ptr@VContext@Security@RBX@@@boost@@QAE@XZ+5d <- 0041c1a5 ??0?$thread_specific_ptr@VContext@Security@RBX@@@boost@@QAE@XZ+25 <- 008cfd7b __ehhandler$?write@Instance@RBX@@UAEPAVXmlElement@@XZ+0
+SKIPAV #2 0041b5ce ??$?0H@shared_count@detail@boost@@QAE@PAH@Z+e  [add byte ptr [eax], al]  <- 0041c1dd ??0?$thread_specific_ptr@VContext@Security@RBX@@@boost@@QAE@XZ+5d <- 0041c1a5 ??0?$thread_specific_ptr@VContext@Security@RBX@@@boost@@QAE@XZ+25 <- 008cfd7b __ehhandler$?write@Instance@RBX@@UAEPAVXmlElement@@XZ+0
+SKIPAV #3 0041b5e3 ??$?0H@shared_count@detail@boost@@QAE@PAH@Z+23  [mov dword ptr [esi], 0]  <- 0041b5cc ??$?0H@shared_count@detail@boost@@QAE@PAH@Z+c <- 0041c1dd ??0?$thread_specific_ptr@VContext@Security@RBX@@@boost@@QAE@XZ+5d <- 0041c1a5 ??0?$thread_specific_ptr@VContext@Security@RBX@@@boost@@QAE@XZ+25
+SKIPAV #4 0041b61a ??$?0H@shared_count@detail@boost@@QAE@PAH@Z+5a  [mov dword ptr [esi], eax]  <- 0041b5cc ??$?0H@shared_count@detail@boost@@QAE@PAH@Z+c <- 0041c1dd ??0?$thread_specific_ptr@VContext@Security@RBX@@@boost@@QAE@XZ+5d <- 0041c1a5 ??0?$thread_specific_ptr@VContext@Security@RBX@@@boost@@QAE@XZ+25
+first-chance AV (left to the app) at 00000000 __except_list+0
+exception c0000005 at 00000000 __except_list+0 (tid 43524, main 43524)
+crash after 1.08s
+fault rva 00000000
+fault module  access 0 addr 00000000
+eax 00000020 ecx 00000000 edx 40000060 esp 0246824c ebp 000000cc ebx 05a2e0e8 esi 001afdc4 edi 001afdcc
+  [ebx] baadf00d baadf00d $R00017A+b80d2d0d baadf00d baadf00d $R00017A+b80d2d0d baadf00d baadf00d $R00017A+b80d2d0d baadf00d baadf00d $R00017A+b80d2d0d
+  [esi] 00000000 00000000 __except_list+0 6d2c0ba4 6d2c0ba4 $R00017A+6a8b48a4 00000020 00000020 __except_list+20 00000000 00000000 __except_list+0
+  [edi] 00000020 00000020 __except_list+20 00000000 00000000 __except_list+0 05a2df00 05a2df00 $R00017A+3021c00 05a2df28 05a2df28 $R00017A+3021c28
+seh chain (teb32 3ed000):

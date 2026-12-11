@@ -1,0 +1,4 @@
+{"compiler_build":21022,"jobs":[{"source":"native-classes/TypedPropertyStringMembersB2008.cpp","checks":[
+{"addr":"0056e7e0","symbol":"?readValue@?$TypedPropertyDescriptor@H@Reflection@RBX@@EBEXPAVDescribedBase@23@PBVXmlElement@@AAVIReferenceBinder@3@@Z"},
+{"addr":"0056e6e0","symbol":"?readValue@?$TypedPropertyDescriptor@_N@Reflection@RBX@@EBEXPAVDescribedBase@23@PBVXmlElement@@AAVIReferenceBinder@3@@Z"},
+{"addr":"0056e1c0","symbol":"?setStringValue@?$TypedPropertyDescriptor@M@Reflection@RBX@@UBE_NPAVDescribedBase@23@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"}]}]}

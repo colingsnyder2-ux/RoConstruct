@@ -1,3 +1,4 @@
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc
 // 2008-06 native rows of the util/Sound.cpp unit inside the application range 005b4000..005bc000 (inactive).
 // Verified by tests/record_native_app_unit5b4.py. All headers are read-only here: util/Sound.h (SoundChannel,
 // SoundService, StockSound, SoundServiceStatsItem, the SoundType / ReverbType enums), reflection/*.h, v8datamodel/Stats.h.
@@ -32,16 +33,6 @@ namespace RBX
 		int SoundChannel::getPlayCount() const                     // 005b65a0
 		{
 			return playCount;
-		}
-
-		bool SoundChannel::isPaused() const                        // 005b6960
-		{
-			if (!fmod_channel)
-				return true;
-			bool paused;
-			if (fmod_channel->getPaused(&paused) == FMOD_ERR_INVALID_HANDLE)
-				return true;
-			return paused;
 		}
 
 		bool SoundChannel::isPlaying() const                       // 005b6990
@@ -155,3 +146,24 @@ template const R::EnumDesc<RBX::SoundType>& R::EnumDesc<RBX::SoundType>::singlet
 // any_cast<SoundId>(any*) 005b6ca0, holder<SoundId>(const SoundId&) 005b6d50, holder<SoundId>::type() 005b6db0
 template class boost::any::holder<S::SoundId>;
 template S::SoundId* boost::any_cast<S::SoundId>(boost::any*);
+
+// 005bbeb0 (15 B, registry placeholder func_005bbeb0): RBX::registerSound(), declared by util/Sound.h; donor openrbx
+// util/Sound.cpp: the three Described<>::classDescriptor() accessors SoundChannel 005bb860, StockSound 005bb8d0 and
+// SoundService 005bb7f0 (the last one a tail jump). Its only caller is NativeClassRegistration() 005c3ca0 (005c3d89).
+// 005bd250 ??0StockSound@@QAE@XZ: DescribedCreatable<StockSound, SoundChannel, sStockSound>() 005bd0f0, the
+// StockSound vtables 00838180..00838248, then Instance::propArchivable (00973e8c, GetSet slot 3) setValue false.
+// Shape: openrbx 2007 util/Sound.cpp StockSound::StockSound.
+StockSound::StockSound()
+{
+	propArchivable.setValue(this, false);
+}
+
+namespace RBX
+{
+	void registerSound()
+	{
+		Soundscape::SoundChannel::classDescriptor();
+		StockSound::classDescriptor();
+		Soundscape::SoundService::classDescriptor();
+	}
+}

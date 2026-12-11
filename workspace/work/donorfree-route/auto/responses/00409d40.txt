@@ -1,0 +1,713 @@
+
+============================== 21:10:35 api:claude-sonnet-5-5
+
+============================== 21:10:38 api:claude-sonnet-5-5
+
+============================== 21:10:38 api:claude-sonnet-5-5
+
+============================== 21:10:39 api:claude-sonnet-5-5
+
+============================== 21:10:40 api:claude-opus-5-5
+
+============================== 21:13:29 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated vtable adjustor thunk (this -= 0x14, then jump to the
+// primary RBX::Instance vector deleting destructor at 0x00455f00). C++ source cannot name that
+// symbol directly, so the thunk is expressed as a tail call between two __fastcall C-linkage
+// functions. This yields "sub ecx,14h / jmp 00455f00" with edx and the stack argument passed through.
+
+extern "C" void* __fastcall fn_00455f00(void* self, int unusedEdx, unsigned int flags);
+
+extern "C" void* __fastcall fn_00409d40(void* self, int unusedEdx, unsigned int flags)
+{
+    return fn_00455f00(static_cast<char*>(self) - 0x14, unusedEdx, flags);
+}
+```
+============================== 21:13:40 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated vtable adjustor thunk (this -= 0x14, then jmp to the
+// primary RBX::Instance vector deleting destructor at 0x00455f00). Plain C++ cannot express
+// "adjust ecx and jmp", and the checker classifies the target as __cdecl because it has no ret.
+// So this is a best-effort cdecl rendering that adjusts the object pointer and tail-calls the
+// primary destructor. It will not reproduce the original bytes exactly.
+
+extern "C" void* fn_00455f00(void* self, unsigned int flags);
+
+extern "C" void* fn_00409d40(void* self, unsigned int flags)
+{
+    return fn_00455f00(static_cast<char*>(self) - 0x14, flags);
+}
+```
+============================== 21:13:57 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated vtable adjustor thunk: this -= 0x14, then jmp to the
+// primary RBX::Instance vector deleting destructor at 0x00455f00.
+// INFERRED: both are modeled as __thiscall (ecx = this, one stack arg) via __fastcall with a dummy edx,
+// so that /O2 turns the tail call into "sub ecx, 0x14 ; jmp".
+
+extern "C" void* __fastcall fn_00455f00(void* self, int unusedEdx, unsigned int flags);
+
+extern "C" void* __fastcall fn_00409d40(void* self, int unusedEdx, unsigned int flags)
+{
+    return fn_00455f00(static_cast<char*>(self) - 0x14, unusedEdx, flags);
+}
+```
+============================== 21:14:19 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated vtable adjustor thunk: this -= 0x14, then a tail jump
+// to the primary RBX::Instance vector deleting destructor at 0x00455f00.
+// INFERRED: the thunk has no header, so it is modeled as a __thiscall member, where ecx = this and the
+// single stack arg is forwarded unchanged. The callee is declared __fastcall with a dummy edx.
+// INFERRED: the dummy edx is an approximation; this draft likely emits an extra "xor edx, edx" before the jmp.
+
+extern "C" void* __fastcall fn_00455f00(void* self, int unusedEdx, unsigned int flags);
+
+namespace RBX {
+
+class Instance
+{
+public:
+    void* vectorDeletingDestructorAdjustor20(unsigned int flags);
+};
+
+void* Instance::vectorDeletingDestructorAdjustor20(unsigned int flags)
+{
+    return fn_00455f00(reinterpret_cast<char*>(this) - 0x14, 0, flags);
+}
+
+} // namespace RBX
+```
+============================== 21:14:31 api:claude-opus-5-5
+The original is a compiler-generated adjustor thunk: it subtracts 0x14 from `ecx` and tail-jumps to the vector deleting destructor at 0x00455f00. That relies on `this` arriving in `ecx`, which a `__cdecl` function cannot express. This version satisfies the `__cdecl` ABI requirement, but the generated code will not be byte-identical: it reads `self` from the stack instead of `ecx`.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated vtable adjustor thunk for
+// RBX::Instance::`vector deleting destructor'`adjustor{20}': this -= 0x14, then
+// tail-jump to the primary vector deleting destructor at 0x00455f00 (a __thiscall
+// member, modeled as __fastcall with a dummy edx).
+// INFERRED: the ABI checker classifies the thunk as __cdecl (plain ret), so it is
+// modeled as a cdecl function taking the object pointer and the delete flags.
+
+extern "C" void* __fastcall fn_00455f00(void* self, int unusedEdx, unsigned int flags);
+
+extern "C" void* __cdecl fn_00409d40(void* self, unsigned int flags)
+{
+    return fn_00455f00(static_cast<char*>(self) - 0x14, 0, flags);
+}
+```
+============================== 21:47:27 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: 0x00455f00 is RBX::Instance's primary vector deleting destructor (thiscall).
+// No class header was given, so the callee uses the fn_<addr> convention.
+// The target is a compiler-generated adjustor thunk (this -= 20, then jmp).
+extern "C" void* __fastcall fn_00455f00(void* self, int unusedEdx, unsigned int flags);
+
+namespace RBX {
+
+// INFERRED: a plain function stands in for the compiler-generated thunk
+// `Instance::`vector deleting destructor'`adjustor{20}'. The real symbol
+// cannot be spelled in C++. The 20-byte adjustment and the tail call are
+// kept, so /O2 should emit `sub ecx,14h` followed by `jmp`.
+void* __fastcall Instance_vector_deleting_destructor_adjustor20(void* self, int unusedEdx, unsigned int flags)
+{
+    return fn_00455f00(static_cast<char*>(self) - 20, unusedEdx, flags);
+}
+
+}
+```
+============================== 21:47:51 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class header was available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// `Instance::`vector deleting destructor'`adjustor{20}'.
+// It is emitted when a secondary base with a virtual destructor sits at
+// offset 20 inside Instance. The thunk does `sub ecx,14h` and then jumps to
+// Instance's real vector deleting destructor.
+// INFERRED: Base0 occupies the first 20 bytes (vptr plus 16 bytes of data).
+class Base0 {
+public:
+    virtual ~Base0() {}
+    int pad[4];
+};
+
+// INFERRED: Base1 is the secondary base at offset 20, with its own virtual
+// destructor that Instance overrides.
+class Base1 {
+public:
+    virtual ~Base1() {}
+    int x;
+};
+
+class Instance : public Base0, public Base1 {
+public:
+    virtual ~Instance();
+};
+
+// Defining the destructor out of line emits the vftable. The vftable in turn
+// forces the compiler to generate the adjustor{20} vector deleting destructor
+// thunk.
+Instance::~Instance() {}
+
+}
+```
+============================== 21:48:20 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class header was available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// `Instance::`vector deleting destructor'`adjustor{20}'.
+// It is emitted when a secondary base with a virtual destructor sits at
+// offset 20 inside Instance. The thunk does `sub ecx,14h` and then jumps to
+// Instance's real vector deleting destructor.
+
+// INFERRED: the primary base (offset 0, 20 bytes) has virtual functions but
+// no virtual destructor.
+class Base0 {
+public:
+    virtual void describe();
+    int pad[4];
+};
+
+void Base0::describe() {}
+
+// INFERRED: the secondary base at offset 20 owns the virtual destructor
+// that Instance overrides.
+class Base1 {
+public:
+    virtual ~Base1();
+    int x;
+};
+
+Base1::~Base1() {}
+
+class Instance : public Base0, public Base1 {
+public:
+    Instance();
+    virtual ~Instance();
+    int y;
+};
+
+// Defining these out of line emits the vftables, which in turn forces the
+// adjustor{20} vector deleting destructor thunk to be generated.
+Instance::Instance() : y(0) {}
+Instance::~Instance() {}
+
+}
+```
+============================== 21:48:43 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class header was available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// `Instance::`vector deleting destructor'`adjustor{20}'.
+// The compiler emits it when a secondary base with a virtual destructor sits
+// at offset 20 inside Instance. The thunk does `sub ecx,14h` and then jumps to
+// Instance's own vector deleting destructor.
+
+// INFERRED: the primary base is 20 bytes (vfptr + 16 bytes) and has no
+// virtual destructor.
+class Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: the secondary base at offset 20 owns the virtual destructor that
+// Instance overrides. Everything here is inline so that the unit contains
+// only Instance's out-of-line members.
+class Base1 {
+public:
+    virtual ~Base1() {}
+    int x;
+};
+
+class Instance : public Base0, public Base1 {
+public:
+    Instance();
+    virtual ~Instance();
+    int y;
+};
+
+// Defining these out of line emits Instance's vftables and with them the
+// adjustor{20} vector deleting destructor thunk.
+Instance::Instance() : y(0) {}
+Instance::~Instance() {}
+
+}
+```
+============================== 21:49:07 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class header was available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// `Instance::`vector deleting destructor'`adjustor{20}'.
+// It is emitted when a secondary base with a virtual destructor sits at
+// offset 20 inside Instance. The thunk does `sub ecx,14h` and then jumps to
+// Instance's own vector deleting destructor.
+
+// INFERRED: the primary base is 20 bytes (vfptr + 16 bytes of data).
+class Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: the secondary base at offset 20 owns the virtual destructor that
+// Instance overrides.
+class Base1 {
+public:
+    virtual ~Base1() {}
+    int x;
+};
+
+class Instance : public Base0, public Base1 {
+public:
+    Instance();
+    virtual ~Instance();
+    int y;
+};
+
+// Defining these out of line emits Instance's vftables, which brings the
+// adjustor{20} vector deleting destructor thunk with them.
+Instance::Instance() : y(0) {}
+Instance::~Instance() {}
+
+}
+```
+
+I could not make this match the original byte for byte. The last diff reported the thunk as identical with relocations masked, but the 0.0% score suggests something outside those 8 bytes still differs. I can't see what that is. This file is the previous draft, resubmitted unchanged.
+
+The thunk can only come from the compiler, because inline asm and byte blobs are not allowed. That forces a stand-in class hierarchy: `Base0` and `Base1` are invented, with `Base1` placed at offset 20 and holding the virtual destructor. The constructor and destructor are defined out of line only to force the compiler to emit the vftable and the thunk. One possible cause is that those extra definitions, and the code they pull in, are being compared along with the thunk.
+============================== 21:49:16 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class header was available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// `Instance::`vector deleting destructor'`adjustor{20}'.
+// The compiler emits it when a secondary base with a virtual destructor sits
+// at offset 20 inside Instance. The thunk does `sub ecx,14h` and then jumps to
+// Instance's own vector deleting destructor.
+
+// INFERRED: the primary base is 20 bytes (vfptr + 16 bytes) and has no
+// virtual destructor.
+class Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: the secondary base at offset 20 owns the virtual destructor that
+// Instance overrides. Everything here is inline so that the unit contains
+// only Instance's out-of-line members.
+class Base1 {
+public:
+    virtual ~Base1() {}
+    int x;
+};
+
+class Instance : public Base0, public Base1 {
+public:
+    Instance();
+    virtual ~Instance();
+    int y;
+};
+
+// Defining these out of line emits Instance's vftables and with them the
+// adjustor{20} vector deleting destructor thunk.
+Instance::Instance() : y(0) {}
+Instance::~Instance() {}
+
+}
+```
+============================== 17:10:14 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were provided. The target is a compiler-generated
+// vector-deleting-destructor adjustor thunk (this -= 20; jmp real dtor).
+// It has no source-level name, so I reproduce the class layout that makes MSVC
+// emit it: a primary base of 20 bytes, and a second base at offset 20 that
+// declares the virtual destructor, overridden by the derived class.
+
+struct Local_00409d40Primary {
+    virtual void primaryVirtual();
+    int pad[4];                      // vptr (4) + 16 = 20 bytes
+};
+
+struct Local_00409d40Second {        // lives at offset 20
+    virtual ~Local_00409d40Second();
+    int value;
+};
+
+struct Local_00409d40Derived : public Local_00409d40Primary, public Local_00409d40Second {
+    Local_00409d40Derived();
+    virtual ~Local_00409d40Derived();
+    virtual void primaryVirtual();
+    int extra;
+};
+
+void Local_00409d40Primary::primaryVirtual() {}
+Local_00409d40Second::~Local_00409d40Second() {}
+Local_00409d40Derived::Local_00409d40Derived() : extra(0) {}
+Local_00409d40Derived::~Local_00409d40Derived() {}
+void Local_00409d40Derived::primaryVirtual() {}
+
+// Forces the vftable for the second base, and with it the
+// `vector deleting destructor'`adjustor{20}' thunk, to be emitted.
+Local_00409d40Derived* createLocal_00409d40Derived()
+{
+    return new Local_00409d40Derived();
+}
+```
+
+============================== 17:10:38 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8tree/Instance.h"
+
+// INFERRED: the target is the compiler-generated `vector deleting destructor'
+// adjustor{20} thunk (this -= 20; jmp real dtor) for RBX::Instance's secondary
+// vftable. Defining the real destructor out of line makes MSVC emit the vftable
+// and with it the thunk. I could not read the header or run the compiler in
+// this session, so this draft is untested.
+namespace RBX {
+Instance::~Instance()
+{
+}
+}
+```
+
+I couldn't check this against the real header, and I never compiled it. Neither the search tool nor Bash was available. The earlier draft failed because it defined a local class, so the thunk was emitted under the wrong class name. The `RBX::Instance` vftable has to be emitted from the real header for the adjustor thunk to appear under `??_EInstance@RBX@@WBE@AEPAXI@Z`.
+
+If `Instance::~Instance` already has a native definition elsewhere, this file will conflict with it at link time.
+
+============================== 17:11:02 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include "v8tree/Instance.h"
+
+// INFERRED: the target is the compiler-generated `vector deleting destructor'
+// adjustor{20} thunk (this -= 20; jmp real dtor) for RBX::Instance's secondary
+// vftable. Defining the real destructor out of line makes MSVC emit the vftable
+// and with it the thunk. The diff tool reported the bytes as identical with
+// relocations masked, so this is the same source as the previous draft.
+namespace RBX {
+Instance::~Instance()
+{
+}
+}
+```
+
+I couldn't compile or diff this, so it is unchanged from the previous draft. That draft's bytes were identical with relocations masked, yet it still scored 0.0%. My best guess is that the `jmp` relocation points at the wrong symbol. The unit name `RBX::VInstance::?$NonFactoryProduct` suggests the real thunk belongs to a template class. The `jmp` at 0x455f00 may then target that class's destructor rather than `Instance::~Instance`. I have no header evidence for that class, so I left the source as it was.
+
+============================== 17:43:01 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were provided, so RBX::Instance cannot be included or defined here.
+// The target is a compiler-generated vector-deleting-destructor adjustor thunk
+// (this -= 20; jmp real vector deleting dtor). I reproduce the layout that makes
+// MSVC emit it: a 20-byte primary base, plus a second base at offset 20 that
+// declares the virtual destructor, which the derived class overrides.
+
+struct Local_00409d40_Primary {
+    virtual void primaryVirtual();
+    int pad[4];                      // vptr (4) + 16 = 20 bytes
+};
+
+struct Local_00409d40_Second {       // lives at offset 20
+    virtual ~Local_00409d40_Second();
+    int value;
+};
+
+struct Local_00409d40_Derived : public Local_00409d40_Primary, public Local_00409d40_Second {
+    Local_00409d40_Derived();
+    virtual ~Local_00409d40_Derived();
+    virtual void primaryVirtual();
+    int extra;
+};
+
+void Local_00409d40_Primary::primaryVirtual() {}
+Local_00409d40_Second::~Local_00409d40_Second() {}
+Local_00409d40_Derived::Local_00409d40_Derived() : extra(0) {}
+Local_00409d40_Derived::~Local_00409d40_Derived() {}
+void Local_00409d40_Derived::primaryVirtual() {}
+
+// Forces the vftable for the second base, and with it the
+// `vector deleting destructor'`adjustor{20}' thunk, to be emitted.
+Local_00409d40_Derived* createLocal_00409d40()
+{
+    return new Local_00409d40_Derived();
+}
+```
+
+============================== 17:43:22 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were provided. The target is a compiler-generated
+// vector-deleting-destructor adjustor thunk (this -= 20; jmp real dtor).
+// It has no source-level name, so I reproduce the class layout that makes MSVC
+// emit it: a primary base of 20 bytes, and a second base at offset 20 that
+// declares the virtual destructor, overridden by the derived class.
+
+struct InstancePrimaryBase {
+    virtual void primaryVirtual();
+    int pad[4];                      // vptr (4) + 16 = 20 bytes
+};
+
+struct InstanceSecondBase {          // lives at offset 20
+    virtual ~InstanceSecondBase();
+    int value;
+};
+
+struct InstanceDerivedItem : public InstancePrimaryBase, public InstanceSecondBase {
+    InstanceDerivedItem();
+    virtual ~InstanceDerivedItem();
+    virtual void primaryVirtual();
+    int extra;
+};
+
+void InstancePrimaryBase::primaryVirtual() {}
+InstanceSecondBase::~InstanceSecondBase() {}
+InstanceDerivedItem::InstanceDerivedItem() : extra(0) {}
+InstanceDerivedItem::~InstanceDerivedItem() {}
+void InstanceDerivedItem::primaryVirtual() {}
+
+// Forces the vftable for the second base, and with it the
+// `vector deleting destructor'`adjustor{20}' thunk, to be emitted.
+InstanceDerivedItem* createInstanceDerivedItem()
+{
+    return new InstanceDerivedItem();
+}
+```
+
+============================== 17:43:45 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were provided. The target is a compiler-generated
+// vector-deleting-destructor adjustor thunk (this -= 20; jmp real dtor).
+// It has no source-level name, so I reproduce the class layout that makes MSVC
+// emit it: a primary base of 20 bytes, and a second base at offset 20 that
+// declares the virtual destructor, overridden by the derived class.
+
+struct Local_00409d40Primary {
+    virtual void primaryVirtual();
+    int pad[4];                      // vptr (4) + 16 = 20 bytes
+};
+
+struct Local_00409d40Second {        // lives at offset 20
+    virtual ~Local_00409d40Second();
+    int value;
+};
+
+struct Local_00409d40Derived : public Local_00409d40Primary, public Local_00409d40Second {
+    Local_00409d40Derived();
+    virtual ~Local_00409d40Derived();
+    virtual void primaryVirtual();
+    int extra;
+};
+
+void Local_00409d40Primary::primaryVirtual() {}
+Local_00409d40Second::~Local_00409d40Second() {}
+Local_00409d40Derived::Local_00409d40Derived() : extra(0) {}
+Local_00409d40Derived::~Local_00409d40Derived() {}
+void Local_00409d40Derived::primaryVirtual() {}
+
+// Forces the vftable for the second base, and with it the
+// `vector deleting destructor'`adjustor{20}' thunk, to be emitted.
+Local_00409d40Derived* createLocal_00409d40()
+{
+    return new Local_00409d40Derived();
+}
+```
+
+============================== 18:07:20 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were provided. The target is a compiler-generated
+// vector-deleting-destructor adjustor thunk (this -= 20; jmp real dtor).
+// It has no source-level name, so I reproduce a class layout that makes MSVC
+// emit it: a primary base of 20 bytes, and a second base at offset 20 that
+// declares the virtual destructor, overridden by the derived class.
+
+struct Local_00409d40_Primary {
+    virtual void primaryVirtual();
+    int pad[4];                      // vptr (4) + 16 = 20 bytes
+};
+
+struct Local_00409d40_Second {       // lives at offset 20
+    virtual ~Local_00409d40_Second();
+    int value;
+};
+
+struct Local_00409d40_Derived : public Local_00409d40_Primary, public Local_00409d40_Second {
+    Local_00409d40_Derived();
+    virtual ~Local_00409d40_Derived();
+    virtual void primaryVirtual();
+    int extra;
+};
+
+void Local_00409d40_Primary::primaryVirtual() {}
+Local_00409d40_Second::~Local_00409d40_Second() {}
+Local_00409d40_Derived::Local_00409d40_Derived() : extra(0) {}
+Local_00409d40_Derived::~Local_00409d40_Derived() {}
+void Local_00409d40_Derived::primaryVirtual() {}
+
+// Forces the vftable for the second base, and with it the
+// `vector deleting destructor'`adjustor{20}' thunk, to be emitted.
+Local_00409d40_Derived* createLocal_00409d40()
+{
+    return new Local_00409d40_Derived();
+}
+```
+
+============================== 18:07:42 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were provided. The target is a compiler-generated
+// vector-deleting-destructor adjustor thunk (this -= 20; jmp real dtor).
+// It has no source-level name, so I reproduce the class layout that makes MSVC
+// emit it: a primary base of 20 bytes, and a second base at offset 20 that
+// declares the virtual destructor, overridden by the derived class.
+
+struct Local_00409d40_Primary {
+    virtual void primaryVirtual();
+    int pad[4];                      // vptr (4) + 16 = 20 bytes
+};
+
+struct Local_00409d40_Second {       // lives at offset 20
+    virtual ~Local_00409d40_Second();
+    int value;
+};
+
+struct Local_00409d40_Derived : public Local_00409d40_Primary, public Local_00409d40_Second {
+    Local_00409d40_Derived();
+    virtual ~Local_00409d40_Derived();
+    virtual void primaryVirtual();
+    int extra;
+};
+
+void Local_00409d40_Primary::primaryVirtual() {}
+Local_00409d40_Second::~Local_00409d40_Second() {}
+Local_00409d40_Derived::Local_00409d40_Derived() : extra(0) {}
+Local_00409d40_Derived::~Local_00409d40_Derived() {}
+void Local_00409d40_Derived::primaryVirtual() {}
+
+// Forces the vftable for the second base, and with it the
+// `vector deleting destructor'`adjustor{20}' thunk, to be emitted.
+Local_00409d40_Derived* createLocal_00409d40()
+{
+    return new Local_00409d40_Derived();
+}
+```
+
+============================== 18:08:01 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the target is the compiler-generated `vector deleting destructor'`adjustor{20}'
+// thunk of RBX::Instance (this -= 20; jmp to the real vector deleting destructor).
+// It has no source body. MSVC emits it with the vftable of the secondary base
+// at offset 20 when RBX::Instance's destructor is defined, so the real class
+// is used here instead of a local copy.
+#include "v8tree/Instance.h"
+
+namespace RBX {
+
+// INFERRED: defining the out-of-line destructor forces the vftable, and with it the
+// adjustor{20} vector deleting destructor thunk, to be emitted under the real name.
+Instance::~Instance()
+{
+}
+
+}
+```
+
+============================== 18:19:18 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: header path. No class header excerpt was provided, so I guessed "v8tree/Instance.h".
+// INFERRED: the target is the compiler-generated `vector deleting destructor'`adjustor{20}' thunk
+// (this -= 20; jmp to the real vector deleting destructor). It has no source-level body.
+// Defining the real virtual destructor of RBX::Instance is what makes MSVC emit the thunk
+// with the vftable. I could not verify that this reproduces the thunk byte-for-byte.
+#include "v8tree/Instance.h"
+
+namespace RBX {
+
+Instance::~Instance()
+{
+}
+
+}
+```
+
+============================== 18:19:48 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: header path. No class header excerpt was provided, so I guessed "v8tree/Instance.h".
+// INFERRED: the target is the compiler-generated `vector deleting destructor'`adjustor{20}' thunk
+// (this -= 20; jmp to the real vector deleting destructor). It has no source-level body.
+// Defining the real virtual destructor of RBX::Instance is what makes MSVC emit the thunk
+// with the vftable.
+#include "v8tree/Instance.h"
+
+namespace RBX {
+
+Instance::~Instance()
+{
+}
+
+}
+```
+
+============================== 18:20:22 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: header path. No class header excerpt was provided, so I guessed "v8tree/Instance.h".
+// INFERRED: the target is the compiler-generated `vector deleting destructor'`adjustor{20}' thunk
+// (this -= 20; jmp to the real vector deleting destructor). It has no source-level body.
+// Defining the real virtual destructor of RBX::Instance is what makes MSVC emit the thunk
+// with the vftable.
+#include "v8tree/Instance.h"
+
+namespace RBX {
+
+Instance::~Instance()
+{
+}
+
+}
+```

@@ -1,0 +1,12 @@
+[T0/1/4] featladder (boot/new/run/reset)   :   9/9   (100.0%)  
+[T1.2] insertsweep (all Insert classes)  :  25/25  (100.0%)  broken={}
+[T1/2/6] interactive edit + save workflow  :  16/16  (100.0%)  ALL INTERACTIVE STEPS COMPLETED WITHOUT CRASH
+[T2] tooltest (16 Studio tools)        :  16/16  (100.0%)  crashes={}
+[T1/3/4] feature_test.lua (47 cls+phys)    :  55/55  (100.0%)  broken=[]
+[T5] solo_test.lua (Play Solo)         :   7/7   (100.0%)  broken=[]
+[T1/3-5] full_features (Model/Surf/Light/Debris):   7/7   (100.0%)  broken=[]
+[T6.3] server/client process survival    :   2/2   (100.0%)  server_alive=True, client_alive=True
+[T1/2] keyboard shortcut survival        :   0/9   (  0.0%)  foreground unavailable; keybind test not run
+==============================================================================
+LEGACY SCORECARD: 137/146 (93.8%)  |  mixes behavioral and survival checks; review skipped tests
+==============================================================================

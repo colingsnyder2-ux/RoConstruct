@@ -1,0 +1,32 @@
+{
+ "name": "LuaCpp512xrbxgs",
+ "description": "Stage 5 trial: LuaCpp from lua-5.1.2 (2008 Lua predates 5.1.3/5.1.4: no freopen in luaL_loadfile, no size guard in lua_checkstack) NDEBUG: original imports no _wassert (boost shared_ptr asserts from luaconf.h).",
+ "force_verified": true,
+ "force_owned": true,
+ "layers": [
+  {
+   "name": "math",
+   "mode": "direct",
+   "dir": "tools/rbxgs/Client/App/lua-5.1.1/src",
+   "files": "lmathlib.c",
+   "flags": "/O2 /GS- /MD /EHsc /TP /fp:fast /DNDEBUG",
+   "extra_includes": [
+    "tools/libs/boost_1_34_1"
+   ]
+  },
+  {
+   "name": "rbxgs",
+   "mode": "direct",
+   "dir": "tools/rbxgs/Client/App/lua-5.1.1/src",
+   "files": "lapi.c lauxlib.c lbaselib.c lcode.c ldblib.c ldebug.c ldo.c ldump.c lfunc.c lgc.c linit.c liolib.c llex.c lmem.c loadlib.c lobject.c lopcodes.c loslib.c lparser.c lstate.c lstring.c lstrlib.c ltable.c ltablib.c ltm.c lundump.c lvm.c lzio.c",
+   "flags": "/O2 /GS- /MD /EHsc /TP /DNDEBUG",
+   "extra_includes": [
+    "tools/libs/boost_1_34_1"
+   ]
+  }
+ ],
+ "test": "lua_cpp_script",
+ "test_includes": [
+  "tools/rbxgs/Client/App/lua-5.1.1/src"
+ ]
+}

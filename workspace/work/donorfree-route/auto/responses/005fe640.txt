@@ -1,0 +1,343 @@
+
+============================== 21:11:17 api:claude-sonnet-5-5
+
+============================== 21:11:17 api:claude-sonnet-5-5
+
+============================== 21:11:17 api:claude-sonnet-5-5
+
+============================== 21:11:17 api:claude-sonnet-5-5
+
+============================== 21:11:17 api:claude-opus-5-5
+
+============================== 21:20:40 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: The target is a compiler-generated adjustor thunk (sub ecx,14h; jmp vector-deleting-dtor).
+// No class headers were available, so I reproduce it with a local mock of RBX::Tool whose
+// second polymorphic base sits at offset 20. The compiler then emits
+// ??_ETool@RBX@@WBE@AEPAXI@Z when it builds Tool's vtable.
+
+namespace RBX {
+
+// INFERRED: primary base, 4-byte vptr plus 16 bytes of data, so the next base lands at offset 20.
+struct ToolPrimaryBaseMock {
+    virtual ~ToolPrimaryBaseMock() {}
+    int pad[4];
+};
+
+// INFERRED: secondary polymorphic base at offset 20 with a virtual destructor.
+struct ToolSecondaryBaseMock {
+    virtual ~ToolSecondaryBaseMock() {}
+};
+
+class Tool : public ToolPrimaryBaseMock, public ToolSecondaryBaseMock {
+public:
+    Tool();
+    virtual ~Tool();
+};
+
+// Out-of-line so the vtables and the thunk are emitted in this translation unit.
+Tool::Tool() {}
+Tool::~Tool() {}
+
+} // namespace RBX
+```
+============================== 21:21:00 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: The target is a compiler-generated adjustor thunk (sub ecx,14h; jmp vector-deleting-dtor).
+// No class headers were available, so I reproduce it with a local mock of RBX::Tool whose
+// second polymorphic base sits at offset 20. The compiler then emits
+// ??_ETool@RBX@@WBE@AEPAXI@Z when it builds Tool's vtable.
+
+namespace RBX {
+
+// INFERRED: primary base, 4-byte vptr plus 16 bytes of data, so the next base lands at offset 20.
+struct ToolPrimaryBaseMock {
+    virtual ~ToolPrimaryBaseMock() {}
+    int pad[4];
+};
+
+// INFERRED: secondary polymorphic base at offset 20 with a virtual destructor.
+struct ToolSecondaryBaseMock {
+    virtual ~ToolSecondaryBaseMock() {}
+};
+
+class Tool : public ToolPrimaryBaseMock, public ToolSecondaryBaseMock {
+public:
+    Tool();
+    virtual ~Tool();
+};
+
+// Out-of-line so the vtables and the thunk are emitted in this translation unit.
+Tool::Tool() {}
+Tool::~Tool() {}
+
+} // namespace RBX
+```
+============================== 21:21:14 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: The target is a compiler-generated adjustor thunk (sub ecx,14h; jmp vector-deleting-dtor).
+// No class headers were available, so I reproduce it with a local mock of RBX::Tool whose
+// second polymorphic base sits at offset 20. The compiler then emits
+// ??_ETool@RBX@@WBE@AEPAXI@Z when it builds Tool's vtable.
+
+namespace RBX {
+
+// INFERRED: primary base, 4-byte vptr plus 16 bytes of data, so the next base lands at offset 20.
+struct ToolPrimaryBaseMock {
+    virtual ~ToolPrimaryBaseMock() {}
+    int pad[4];
+};
+
+// INFERRED: secondary polymorphic base at offset 20 with a virtual destructor.
+struct ToolSecondaryBaseMock {
+    virtual ~ToolSecondaryBaseMock() {}
+};
+
+class Tool : public ToolPrimaryBaseMock, public ToolSecondaryBaseMock {
+public:
+    Tool();
+    virtual ~Tool();
+};
+
+// Out-of-line so the vtables and the thunk are emitted in this translation unit.
+Tool::Tool() {}
+Tool::~Tool() {}
+
+} // namespace RBX
+```
+============================== 21:21:33 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: The target is a compiler-generated adjustor thunk (sub ecx,14h; jmp vector-deleting-dtor).
+// No class headers were available, so I reproduce it with a local mock of RBX::Tool whose
+// second polymorphic base sits at offset 20. The compiler then emits
+// ??_ETool@RBX@@WBE@AEPAXI@Z when it builds Tool's vtable.
+
+namespace RBX {
+
+// INFERRED: primary base, 4-byte vptr plus 16 bytes of data, so the next base lands at offset 20.
+struct ToolPrimaryBaseMock {
+    virtual ~ToolPrimaryBaseMock() {}
+    int pad[4];
+};
+
+// INFERRED: secondary polymorphic base at offset 20 with a virtual destructor.
+struct ToolSecondaryBaseMock {
+    virtual ~ToolSecondaryBaseMock() {}
+};
+
+class Tool : public ToolPrimaryBaseMock, public ToolSecondaryBaseMock {
+public:
+    Tool();
+    virtual ~Tool();
+};
+
+// Out-of-line so the vtables and the thunk are emitted in this translation unit.
+Tool::Tool() {}
+Tool::~Tool() {}
+
+} // namespace RBX
+```
+============================== 21:21:46 api:claude-opus-5-5
+The diff already reports this thunk as IDENTICAL with relocations masked. The 0.0% score could not be traced to any byte difference in the function itself. I have not found a source change that would raise it, so the file below is unchanged.
+
+The target is a compiler-generated adjustor thunk: it subtracts 0x14 from `this` and jumps to Tool's vector deleting destructor. It cannot be written directly in C++. Instead, the file gives `RBX::Tool` a second polymorphic base at offset 20 (0x14). The compiler then emits `??_ETool@RBX@@WBE@AEPAXI@Z` when it builds Tool's vtable. No class header was available, so both base classes are local mock-ups marked as inferred.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: The target is a compiler-generated adjustor thunk (sub ecx,14h; jmp vector-deleting-dtor).
+// No class headers were available, so it is reproduced with a local mock of RBX::Tool whose
+// second polymorphic base sits at offset 20. The compiler then emits
+// ??_ETool@RBX@@WBE@AEPAXI@Z when it builds Tool's vtable.
+
+namespace RBX {
+
+// INFERRED: primary base, 4-byte vptr plus 16 bytes of data, so the next base lands at offset 20.
+struct ToolPrimaryBaseMock {
+    virtual ~ToolPrimaryBaseMock() {}
+    int pad[4];
+};
+
+// INFERRED: secondary polymorphic base at offset 20 with a virtual destructor.
+struct ToolSecondaryBaseMock {
+    virtual ~ToolSecondaryBaseMock() {}
+};
+
+class Tool : public ToolPrimaryBaseMock, public ToolSecondaryBaseMock {
+public:
+    Tool();
+    virtual ~Tool();
+};
+
+// Out-of-line so the vtables and the thunk are emitted in this translation unit.
+Tool::Tool() {}
+Tool::~Tool() {}
+
+} // namespace RBX
+```
+============================== 17:55:40 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class header was available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// `Tool::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to Tool's own vector deleting destructor.
+
+// INFERRED: the primary base is 20 bytes (vfptr + 16 bytes).
+class Local_005fe640_Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: the secondary base at offset 20 has the virtual destructor
+// that Tool overrides.
+class Local_005fe640_Base1 {
+public:
+    virtual ~Local_005fe640_Base1() {}
+    int x;
+};
+
+class Tool : public Local_005fe640_Base0, public Local_005fe640_Base1 {
+public:
+    Tool();
+    virtual ~Tool();
+    int y;
+};
+
+// Defining these out of line emits Tool's vftables and with them the
+// adjustor{20} vector deleting destructor thunk.
+Tool::Tool() : y(0) {}
+Tool::~Tool() {}
+
+}
+```
+
+============================== 17:55:50 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/Tool.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// `Tool::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to Tool's own vector deleting destructor.
+// Defining Tool's destructor out of line makes the compiler emit the
+// vftable and with it that adjustor thunk. This assumes the real header
+// declares ~Tool() without an inline body.
+Tool::~Tool()
+{
+}
+
+}
+```
+
+============================== 18:16:25 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+namespace RBX {
+
+// INFERRED: no class header was available, so these are minimal stand-ins.
+// The target is the compiler-generated thunk
+// Tool::`vector deleting destructor'`adjustor{20}'.
+// It is emitted because a secondary base with a virtual destructor sits at
+// offset 20 inside Tool. The thunk does `sub ecx,14h` and jumps to Tool's
+// own vector deleting destructor.
+
+// INFERRED: the primary base is 20 bytes (vfptr + 16 bytes) and has no
+// virtual destructor.
+class Local_005fe640_Base0 {
+public:
+    virtual void describe() {}
+    int pad[4];
+};
+
+// INFERRED: the secondary base at offset 20 owns the virtual destructor that
+// Tool overrides.
+class Local_005fe640_Base1 {
+public:
+    virtual ~Local_005fe640_Base1() {}
+    int x;
+};
+
+class Tool : public Local_005fe640_Base0, public Local_005fe640_Base1 {
+public:
+    Tool();
+    virtual ~Tool();
+    int y;
+};
+
+// Defining these out of line emits Tool's vftables and with them the
+// adjustor{20} vector deleting destructor thunk.
+Tool::Tool() : y(0) {}
+Tool::~Tool() {}
+
+}
+```
+
+============================== 18:16:34 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/Tool.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// Tool::`vector deleting destructor'`adjustor{20}' (sub ecx,14h; jmp to the
+// primary vector deleting destructor). It is emitted together with Tool's
+// vftables when the destructor is defined out of line. The real Tool header
+// supplies the class layout. The destructor body is assumed empty.
+Tool::~Tool()
+{
+}
+
+}
+```
+
+============================== 18:16:57 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/Tool.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// Tool::`vector deleting destructor'`adjustor{20}' (sub ecx,14h; jmp to the
+// primary vector deleting destructor). It is emitted together with Tool's
+// vftables when the destructor is defined out of line. The real Tool header
+// supplies the class layout. The destructor body is assumed empty.
+Tool::~Tool()
+{
+}
+
+}
+```
+
+============================== 18:27:54 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: header path guessed; no class header excerpt was provided.
+#include "v8datamodel/Tool.h"
+
+namespace RBX {
+
+// The target is the compiler-generated thunk
+// Tool::`vector deleting destructor'`adjustor{20}': sub ecx,14h; jmp to
+// Tool's own vector deleting destructor. Defining the destructor out of
+// line makes the compiler emit the vftable and this thunk.
+// INFERRED: empty body; the real member cleanup is generated by the compiler.
+Tool::~Tool()
+{
+}
+
+}
+```

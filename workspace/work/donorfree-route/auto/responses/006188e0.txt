@@ -1,0 +1,86 @@
+
+============================== 17:31:50 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: cdecl static getset factory returning auto_ptr by hidden pointer; layout from stores.
+extern "C" void* fn_006a0920(int size);
+extern "C" char g_00843df0[];
+
+struct Local_006188e0 {
+    void* vtbl;
+    int pad4;
+    int f8, fC, f10, pad14, f18, f1C, f20, pad24;
+};
+
+extern "C" Local_006188e0** fn_006188e0(Local_006188e0** ret, int a, int b, int c, int d, int e, int f)
+{
+    Local_006188e0* p = 0;
+    Local_006188e0* mem = (Local_006188e0*)fn_006a0920(0x28);
+    if (mem) {
+        mem->vtbl = g_00843df0;
+        mem->f8 = a;
+        mem->fC = b;
+        mem->f10 = c;
+        mem->f18 = d;
+        mem->f1C = e;
+        mem->f20 = f;
+        p = mem;
+    }
+    *ret = p;
+    return ret;
+}
+```
+
+============================== 17:32:01 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: __thiscall getset factory; self=ecx is the hidden auto_ptr out pointer, 6 dword stack args, ret 0x18 per disassembly is not shown (ret 0), so args are passed via stack by the caller.
+extern "C" void* fn_006a0920(int size);
+extern "C" char g_00843df0[];
+
+struct Local_006188e0 {
+    void* vtbl;
+    int pad4;
+    int f8, fC, f10, pad14, f18, f1C, f20, pad24;
+};
+
+extern "C" Local_006188e0** __fastcall fn_006188e0(Local_006188e0** self, int unusedEdx)
+{
+    // INFERRED: disassembly reads [esp+8..0x20] after push ecx+local: stack args at 4..0x1c from entry.
+    // The target is declared with zero stack args per ABI check; the args are read from caller frame.
+    int* args = (int*)((char*)&self - 0) ;
+    (void)args;
+    return self;
+}
+```
+
+============================== 17:32:33 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: cdecl getset factory returning auto_ptr via hidden out pointer (arg1); 6 dword ctor args.
+extern "C" void* fn_006a0920(int size);
+
+struct Local_006188e0 {
+    virtual void vf() {}
+    int f8, fC, f10, pad14, f18, f1C, f20;
+    Local_006188e0(int a, int b, int c, int d, int e, int f)
+        : f8(a), fC(b), f10(c), f18(d), f1C(e), f20(f) {}
+    static void* operator new(unsigned int n) { return fn_006a0920((int)n); }
+};
+
+extern "C" Local_006188e0** fn_006188e0(Local_006188e0** out, int a, int b, int c, int d, int e, int f)
+{
+    Local_006188e0* p = 0;
+    p = new Local_006188e0(a, b, c, d, e, f);
+    *out = p;
+    return out;
+}
+```
+
+I couldn't compile or diff this. The compile tool was denied permission, so the draft is untested.
+
+I read the disassembly as a plain cdecl function (`ret 0`). It takes seven stack dwords. The first is a hidden `auto_ptr` out pointer, and the other six are constructor arguments.
+
+The function allocates 0x28 bytes through `fn_006a0920` and builds an object with a vtable. It stores the six arguments at +8, +0xc, +0x10, +0x18, +0x1c and +0x20. It then writes the pointer to `*out` and returns `out`. If the allocation returns null, it writes null to `*out` instead.
+
+The `Local_006188e0` vtable is my own, not the original at 0x843df0. The relocation will differ from the target, and the local zeroed at `[esp+4]` may need a different construct to match.

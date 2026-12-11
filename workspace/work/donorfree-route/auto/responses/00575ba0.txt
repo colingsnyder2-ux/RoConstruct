@@ -1,0 +1,345 @@
+
+============================== 17:49:06 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: layouts are file-local because no class headers were provided.
+
+namespace RBX { double getRealTime(); }
+
+struct Local_00575ba0_Event {
+    int type;
+    int a;
+    int b;
+    int c;
+    short x;
+    short y;
+    void* extra;
+};
+
+struct Local_00575ba0_Response {
+    int handled;
+    int next;
+};
+
+struct Local_00575ba0_Handler {
+    virtual Local_00575ba0_Response process(const Local_00575ba0_Event& ev);
+};
+
+extern "C" int __fastcall fn_00492320(void* self, int unusedEdx, int a1);
+extern "C" Local_00575ba0_Response __fastcall fn_00575890(void* self, int unusedEdx, const Local_00575ba0_Event* ev);
+
+extern float g_00974d78;
+extern float g_00974d7c;
+
+#define L_AT(T, p, off) (*(T*)((char*)(p) + (off)))
+
+extern "C" void __fastcall fn_00575ba0(void* self, int unusedEdx, Local_00575ba0_Event* arg)
+{
+    double start = RBX::getRealTime();
+
+    if (arg->type >= 1 && arg->type <= 7) {
+        g_00974d78 = (float)(int)arg->x;
+        g_00974d7c = (float)(int)arg->y;
+    }
+
+    Local_00575ba0_Event ev;
+    ev.type = arg->type;
+    ev.a = arg->a;
+    ev.b = arg->b;
+    ev.c = arg->c;
+    ev.x = arg->x;
+    ev.y = arg->y;
+    ev.extra = self ? (void*)((char*)self + 0x1f0) : 0;
+
+    Local_00575ba0_Handler* cur = L_AT(Local_00575ba0_Handler*, self, 0x22c);
+    Local_00575ba0_Response r;
+    if (cur) {
+        r = cur->process(ev);
+    } else {
+        r.handled = 0;
+        r.next = 0;
+    }
+    int handled = r.handled;
+    int next = r.next;
+
+    if (handled == 0) {
+        Local_00575ba0_Handler* h = (Local_00575ba0_Handler*)((char*)L_AT(void*, self, 0x224) + 0x130);
+        r = h->process(ev);
+        handled = r.handled; next = r.next;
+        if (handled == 0) {
+            h = (Local_00575ba0_Handler*)((char*)L_AT(void*, self, 0x21c) + 0x130);
+            r = h->process(ev);
+            handled = r.handled; next = r.next;
+            if (handled == 0) {
+                h = (Local_00575ba0_Handler*)((char*)L_AT(void*, self, 0x1fc) + 0x130);
+                r = h->process(ev);
+                handled = r.handled; next = r.next;
+                if (handled == 0) {
+                    r = fn_00575890(self, 0, &ev);
+                    handled = r.handled; next = r.next;
+                }
+            }
+        }
+    }
+
+    if (handled != 0) {
+        void* o = L_AT(void*, self, 0x204);
+        void* target = o ? (void*)((char*)o + 0x2e8) : 0;
+        L_AT(char, self, 0x230) = (L_AT(void*, self, 0x22c) != target) ? 1 : 0;
+    } else {
+        L_AT(char, self, 0x230) = 0;
+    }
+
+    if (handled == 0) {
+        void* o = L_AT(void*, self, 0x204);
+        Local_00575ba0_Handler* h = (Local_00575ba0_Handler*)((char*)o + 0x2e8);
+        r = h->process(ev);
+        handled = r.handled; next = r.next;
+    }
+
+    if ((arg->type >= 1 && arg->type <= 7) || arg->type == 10) {
+        fn_00492320(self, 0, (int)self);
+    }
+
+    L_AT(int, self, 0x22c) = next;
+    void* timer = L_AT(void*, self, 0x20c);
+    L_AT(double, timer, 0x1e0) += RBX::getRealTime() - start;
+}
+```
+
+============================== 17:49:50 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: layouts are file-local because no class headers were provided.
+
+namespace RBX { double getRealTime(); }
+
+struct Local_00575ba0_Event {
+    int type;
+    int a;
+    int b;
+    int c;
+    union {
+        struct { short x; short y; };
+        int xy;
+    };
+    void* extra;
+};
+
+struct Local_00575ba0_Response {
+    int handled;
+    int next;
+};
+
+struct Local_00575ba0_Handler {
+    virtual Local_00575ba0_Response process(const Local_00575ba0_Event& ev);
+};
+
+// INFERRED: hidden return pointer passed on the stack, returned in eax; ecx = this.
+extern "C" Local_00575ba0_Response* __fastcall fn_00575890(void* self, int unusedEdx, Local_00575ba0_Response* out, const Local_00575ba0_Event* ev);
+// INFERRED: the call site pushes one arg and cleans up itself without setting ecx (cdecl).
+extern "C" void fn_00492320(void* a1);
+
+extern float g_00974d78;
+extern float g_00974d7c;
+
+#define L_AT(T, p, off) (*(T*)((char*)(p) + (off)))
+
+extern "C" void __fastcall fn_00575ba0(void* self, int unusedEdx, Local_00575ba0_Event* arg)
+{
+    double start = RBX::getRealTime();
+
+    if (arg->type >= 1 && arg->type <= 7) {
+        float fx = (float)(int)arg->x;
+        float fy = (float)(int)arg->y;
+        g_00974d78 = fx;
+        g_00974d7c = fy;
+    }
+
+    Local_00575ba0_Event ev;
+    ev.type = arg->type;
+    ev.a = arg->a;
+    ev.b = arg->b;
+    ev.c = arg->c;
+    ev.xy = arg->xy;
+    ev.extra = self ? (void*)((char*)self + 0x1f0) : 0;
+
+    Local_00575ba0_Handler* cur = L_AT(Local_00575ba0_Handler*, self, 0x22c);
+    Local_00575ba0_Response tmp;
+    Local_00575ba0_Response* p;
+    if (cur) {
+        tmp = cur->process(ev);
+        p = &tmp;
+    } else {
+        tmp.handled = 0;
+        tmp.next = 0;
+        p = &tmp;
+    }
+    int handled = p->handled;
+    int next = p->next;
+
+    if (handled == 0) {
+        Local_00575ba0_Handler* h = (Local_00575ba0_Handler*)((char*)L_AT(void*, self, 0x224) + 0x130);
+        tmp = h->process(ev);
+        handled = tmp.handled; next = tmp.next;
+        if (handled == 0) {
+            h = (Local_00575ba0_Handler*)((char*)L_AT(void*, self, 0x21c) + 0x130);
+            tmp = h->process(ev);
+            handled = tmp.handled; next = tmp.next;
+            if (handled == 0) {
+                h = (Local_00575ba0_Handler*)((char*)L_AT(void*, self, 0x1fc) + 0x130);
+                tmp = h->process(ev);
+                handled = tmp.handled; next = tmp.next;
+                if (handled == 0) {
+                    Local_00575ba0_Response* q = fn_00575890(self, 0, &tmp, &ev);
+                    handled = q->handled; next = q->next;
+                }
+            }
+        }
+    }
+
+    if (handled != 0) {
+        void* o = L_AT(void*, self, 0x204);
+        void* target = o ? (void*)((char*)o + 0x2e8) : 0;
+        L_AT(char, self, 0x230) = (L_AT(void*, self, 0x22c) != target) ? 1 : 0;
+    } else {
+        L_AT(char, self, 0x230) = 0;
+    }
+
+    if (handled == 0) {
+        void* o = L_AT(void*, self, 0x204);
+        Local_00575ba0_Handler* h = (Local_00575ba0_Handler*)((char*)o + 0x2e8);
+        tmp = h->process(ev);
+        handled = tmp.handled; next = tmp.next;
+    }
+
+    if ((arg->type >= 1 && arg->type <= 7) || arg->type == 10) {
+        fn_00492320(self);
+    }
+
+    L_AT(int, self, 0x22c) = next;
+    void* timer = L_AT(void*, self, 0x20c);
+    L_AT(double, timer, 0x1e0) += RBX::getRealTime() - start;
+}
+```
+
+============================== 17:50:27 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: layouts are file-local because no class headers were provided.
+
+namespace RBX { double getRealTime(); }
+
+struct Local_00575ba0_Event {
+    int type;
+    int a;
+    int b;
+    int c;
+    union {
+        struct { short x; short y; };
+        int xy;
+    };
+    void* extra;
+};
+
+struct Local_00575ba0_Response {
+    int handled;
+    int next;
+};
+
+struct Local_00575ba0_Handler {
+    // INFERRED: hidden return pointer passed explicitly, returned in eax.
+    virtual Local_00575ba0_Response* process(Local_00575ba0_Response* out, const Local_00575ba0_Event* ev);
+};
+
+extern "C" Local_00575ba0_Response* __fastcall fn_00575890(void* self, int unusedEdx, Local_00575ba0_Response* out, const Local_00575ba0_Event* ev);
+extern "C" int __fastcall fn_00492320(void* self, int unusedEdx, int a1);
+
+extern float g_00974d78;
+extern float g_00974d7c;
+
+#define L_AT(T, p, off) (*(T*)((char*)(p) + (off)))
+
+extern "C" void __fastcall fn_00575ba0(void* self, int unusedEdx, Local_00575ba0_Event* arg)
+{
+    double start = RBX::getRealTime();
+
+    if (arg->type >= 1 && arg->type <= 7) {
+        g_00974d78 = (float)(int)arg->x;
+        g_00974d7c = (float)(int)arg->y;
+    }
+
+    void* ex;
+    if (self)
+        ex = (char*)self + 0x1f0;
+    else
+        ex = 0;
+
+    Local_00575ba0_Event ev;
+    ev.type = arg->type;
+    ev.a = arg->a;
+    ev.b = arg->b;
+    ev.c = arg->c;
+    ev.xy = arg->xy;
+    ev.extra = ex;
+
+    Local_00575ba0_Response tmp;
+    Local_00575ba0_Response* p;
+    Local_00575ba0_Handler* cur = L_AT(Local_00575ba0_Handler*, self, 0x22c);
+    if (cur) {
+        p = cur->process(&tmp, &ev);
+    } else {
+        tmp.handled = 0;
+        tmp.next = 0;
+        p = &tmp;
+    }
+    int handled = p->handled;
+    int next = p->next;
+
+    if (handled == 0) {
+        p = ((Local_00575ba0_Handler*)((char*)L_AT(void*, self, 0x224) + 0x130))->process(&tmp, &ev);
+        handled = p->handled; next = p->next;
+        if (handled == 0) {
+            p = ((Local_00575ba0_Handler*)((char*)L_AT(void*, self, 0x21c) + 0x130))->process(&tmp, &ev);
+            handled = p->handled; next = p->next;
+            if (handled == 0) {
+                p = ((Local_00575ba0_Handler*)((char*)L_AT(void*, self, 0x1fc) + 0x130))->process(&tmp, &ev);
+                handled = p->handled; next = p->next;
+                if (handled == 0) {
+                    p = fn_00575890(self, 0, &tmp, &ev);
+                    handled = p->handled; next = p->next;
+                }
+            }
+        }
+    }
+
+    if (handled != 0) {
+        void* o = L_AT(void*, self, 0x204);
+        void* target;
+        if (o)
+            target = (char*)o + 0x2e8;
+        else
+            target = 0;
+        if (L_AT(void*, self, 0x22c) != target)
+            L_AT(char, self, 0x230) = 1;
+        else
+            L_AT(char, self, 0x230) = 0;
+    } else {
+        L_AT(char, self, 0x230) = 0;
+    }
+
+    if (handled == 0) {
+        void* o = L_AT(void*, self, 0x204);
+        p = ((Local_00575ba0_Handler*)((char*)o + 0x2e8))->process(&tmp, &ev);
+        handled = p->handled; next = p->next;
+    }
+
+    if ((arg->type >= 1 && arg->type <= 7) || arg->type == 10) {
+        fn_00492320(self, 0, 0);
+    }
+
+    L_AT(int, self, 0x22c) = next;
+    void* timer = L_AT(void*, self, 0x20c);
+    L_AT(double, timer, 0x1e0) += RBX::getRealTime() - start;
+}
+```

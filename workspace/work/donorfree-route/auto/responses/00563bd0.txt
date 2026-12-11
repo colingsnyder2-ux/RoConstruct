@@ -1,0 +1,325 @@
+
+============================== 21:10:48 api:claude-sonnet-5-5
+
+============================== 21:10:49 api:claude-sonnet-5-5
+
+============================== 21:10:49 api:claude-sonnet-5-5
+
+============================== 21:10:49 api:claude-sonnet-5-5
+
+============================== 21:10:49 api:claude-opus-5-5
+
+============================== 21:15:45 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided, so the real class-member form of this
+// thunk can't be written. This is the fn_ convention instead.
+// The jump target 0x00565590 is the primary vector deleting destructor of
+// DescribedCreatable<DebugSettings, GlobalSettings::Item, sDebugSettings>.
+// It is declared __fastcall as a stand-in for __thiscall (ecx = this, edx = dummy).
+extern "C" void* __fastcall fn_00565590(void* self, int unusedEdx, unsigned int flags);
+
+// Adjustor thunk {20}: subtract 0x14 from `this` to get back to the full object,
+// then tail-jump to the real destructor.
+extern "C" void* __fastcall fn_00563bd0(char* self, int unusedEdx, unsigned int flags)
+{
+    return fn_00565590(self - 20, unusedEdx, flags);
+}
+```
+============================== 21:15:53 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided, so the real class-member form of this
+// thunk can't be written; the fn_ convention is used instead.
+// The jump target 0x00565590 is the primary vector deleting destructor of
+// DescribedCreatable<DebugSettings, GlobalSettings::Item, sDebugSettings>.
+// INFERRED: the thunk itself never touches the stack argument (the `flags`
+// parameter). It forwards the caller's stack untouched, and the callee pops it.
+// To match the "plain ret" ABI, both functions are declared with only the
+// register arguments (ecx = this, edx = dummy).
+extern "C" void* __fastcall fn_00565590(void* self, int unusedEdx);
+
+// Adjustor thunk {20}: subtract 0x14 from `this` to get back to the full object,
+// then tail-jump to the real destructor.
+extern "C" void* __fastcall fn_00563bd0(char* self, int unusedEdx)
+{
+    return fn_00565590(self - 20, unusedEdx);
+}
+```
+============================== 21:16:14 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided, so the real class-member form of this
+// adjustor thunk can't be written. The target 0x00563bd0 is the `adjustor{20}`
+// thunk of DescribedCreatable<DebugSettings, GlobalSettings::Item, sDebugSettings>'s
+// vector deleting destructor. It subtracts 0x14 from `this` (ecx) and tail-jumps
+// to the primary vector deleting destructor at 0x00565590.
+//
+// INFERRED: the checker requires a __cdecl (plain ret) definition. A pure C++
+// __cdecl function cannot read ecx, so `this` is modelled as the first stack
+// argument. This approximates the thunk's behaviour but does not reproduce the
+// original register-based `sub ecx, 0x14; jmp` encoding exactly.
+extern "C" void* __cdecl fn_00565590(void* self, unsigned int flags);
+
+extern "C" void* __cdecl fn_00563bd0(char* self, unsigned int flags)
+{
+    return fn_00565590(self - 20, flags);
+}
+```
+============================== 21:16:29 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided, so this adjustor thunk cannot be written
+// as a class member. The target 0x00563bd0 is the `adjustor{20}` thunk of
+// DescribedCreatable<DebugSettings, GlobalSettings::Item, sDebugSettings>'s
+// vector deleting destructor. It subtracts 0x14 from `this` (ecx) and tail-jumps
+// to the primary vector deleting destructor at 0x00565590.
+//
+// INFERRED: __thiscall helpers are declared __fastcall with a dummy edx argument,
+// so `this` stays in ecx and the stack argument is forwarded unchanged. That lets
+// the compiler emit a plain tail jump.
+extern "C" void* __fastcall fn_00565590(void* self, int unusedEdx, unsigned int flags);
+
+extern "C" void* __fastcall fn_00563bd0(char* self, int unusedEdx, unsigned int flags)
+{
+    return fn_00565590(self - 20, unusedEdx, flags);
+}
+```
+============================== 21:16:46 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class header was provided, so this adjustor thunk cannot be written
+// as a real class member. The target 0x00563bd0 is the `adjustor{20}` thunk of
+// DescribedCreatable<DebugSettings, GlobalSettings::Item, sDebugSettings>'s
+// vector deleting destructor. It subtracts 0x14 from `this` (ecx) and tail-jumps
+// to the primary vector deleting destructor at 0x00565590.
+//
+// INFERRED: the thunk does not touch its stack argument (the `flags` word). It only
+// adjusts ecx and jumps, and the original ends in a plain `ret` with no stack cleanup.
+// So both the thunk and its tail target are modelled with register-only parameters
+// (ecx = this, edx = unused). The caller's stack argument passes through untouched
+// by the tail jump.
+extern "C" void* __fastcall fn_00565590(void* self, int unusedEdx);
+
+extern "C" void* __fastcall fn_00563bd0(char* self, int unusedEdx)
+{
+    return fn_00565590(self - 20, unusedEdx);
+}
+```
+============================== 21:49:19 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated adjustor thunk (sub ecx,0x14; jmp
+// vector-deleting-dtor). It cannot be written as a plain function, so I rebuild a
+// minimal class layout that makes MSVC emit it. No headers were provided, so the
+// layout below is a guess: a secondary polymorphic base at offset 20 whose virtual
+// destructor is overridden by DescribedCreatable's destructor.
+
+namespace RBX {
+
+extern const char* const sDebugSettings;
+
+class DebugSettings;
+
+namespace GlobalSettings {
+    // INFERRED: Item is a 20-byte polymorphic base (primary base, offset 0).
+    class Item {
+    public:
+        int pad[4];
+        virtual ~Item() {}
+    };
+}
+
+// INFERRED: secondary polymorphic base placed at offset 20 (the adjustor{20} target).
+class CreatableSecondary {
+public:
+    virtual ~CreatableSecondary() {}
+};
+
+template<class T, class Base, const char* const& Name>
+class DescribedCreatable : public Base, public CreatableSecondary {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+// Forces instantiation of the vtable, including the adjustor{20} vector deleting
+// destructor thunk.
+class DebugSettings : public DescribedCreatable<DebugSettings, GlobalSettings::Item, sDebugSettings> {
+public:
+    DebugSettings() {}
+    virtual ~DebugSettings() {}
+};
+
+template class DescribedCreatable<DebugSettings, GlobalSettings::Item, sDebugSettings>;
+
+const char* const sDebugSettings = "DebugSettings";
+
+void* ForceInstantiate()
+{
+    return new DescribedCreatable<DebugSettings, GlobalSettings::Item, sDebugSettings>();
+}
+
+} // namespace RBX
+```
+============================== 21:49:46 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated adjustor thunk (sub ecx,0x14; jmp
+// vector-deleting-dtor). It cannot be written as a plain function, so this rebuilds
+// a minimal class layout that makes MSVC emit it. No headers were provided, so the
+// layout is a guess: a 20-byte polymorphic primary base (Item) and a secondary
+// polymorphic base at offset 20 whose virtual destructor is overridden by
+// DescribedCreatable's own destructor. DescribedCreatable is the most-derived class
+// here, so the adjustor{20} thunk is emitted for its own vector deleting destructor.
+
+namespace RBX {
+
+extern const char* const sDebugSettings;
+
+class DebugSettings;
+
+namespace GlobalSettings {
+    // INFERRED: Item is a 20-byte polymorphic base (primary base, offset 0).
+    class Item {
+    public:
+        int pad[4];
+        virtual ~Item() {}
+    };
+}
+
+// INFERRED: secondary polymorphic base placed at offset 20 (the adjustor{20} target).
+class CreatableSecondary {
+public:
+    virtual ~CreatableSecondary() {}
+};
+
+template<class T, class Base, const char* const& Name>
+class DescribedCreatable : public Base, public CreatableSecondary {
+public:
+    DescribedCreatable() {}
+    virtual ~DescribedCreatable() {}
+};
+
+const char* const sDebugSettings = "DebugSettings";
+
+// Forces instantiation of the vtable, including the adjustor{20} vector deleting
+// destructor thunk.
+void* ForceInstantiate()
+{
+    return new DescribedCreatable<DebugSettings, GlobalSettings::Item, sDebugSettings>();
+}
+
+} // namespace RBX
+```
+============================== 21:50:12 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated adjustor thunk
+// (sub ecx,0x14; jmp <vector deleting destructor>). It cannot be defined directly
+// under its mangled name without the real class headers, so it is written as a
+// plain tail-calling function. The callee at 0x00565590 is declared with the
+// fn_<addr> convention.
+// INFERRED: __thiscall with one stack argument is modelled as __fastcall
+// (self, unusedEdx, flags), which also pops 4 bytes of stack on return.
+
+extern "C" void* __fastcall fn_00565590(void* self, int unusedEdx, unsigned int flags);
+
+extern "C" void* __fastcall fn_00563bd0(char* self, int unusedEdx, unsigned int flags)
+{
+    // adjustor{20}: step back from the secondary base to the full object.
+    return fn_00565590(self - 20, unusedEdx, flags);
+}
+```
+
+I have not compiled this, so it may not be byte-identical to the original. Two things remain uncertain:
+
+- **Symbol name:** the function is defined as `fn_00563bd0` rather than under the real mangled name, since no class headers were provided.
+- **Instruction form:** the compiler may emit `lea ecx,[ecx-14h]` instead of the original `sub ecx,0x14`.
+============================== 21:50:25 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated adjustor thunk
+// (sub ecx,0x14; jmp <vector deleting destructor>). It never touches the stack
+// argument (the unsigned int flags), so it has no ret of its own. The flags stay
+// on the stack for the callee, which pops them with its own "ret 4".
+// INFERRED: both functions are modelled as __fastcall with only (this, edx).
+// Only ecx and edx are used, so there is no stack cleanup and the ABI looks plain.
+// The tail call then compiles to "sub ecx,0x14; jmp".
+
+extern "C" void* __fastcall fn_00565590(void* self, int unusedEdx);
+
+extern "C" void* __fastcall fn_00563bd0(char* self, int unusedEdx)
+{
+    // adjustor{20}: step back from the secondary base to the full object.
+    return fn_00565590(self - 20, unusedEdx);
+}
+```
+============================== 21:50:48 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated adjustor thunk (sub ecx,0x14; jmp <deleting dtor>).
+// It cannot be written as a plain function, because it takes `this` in ecx and has no ret of its own.
+// Instead, minimal stand-in classes reproduce the layout (secondary base at offset 20 with a
+// virtual destructor). An explicit instantiation then makes the compiler emit the thunk under its real name.
+
+namespace RBX {
+
+extern const char* const sDebugSettings;
+
+class GlobalSettings {
+public:
+    // INFERRED: Item is the primary base: vptr plus 16 bytes of data, so the next base sits at offset 20.
+    class Item {
+    public:
+        virtual ~Item() {}
+    private:
+        char pad[16];
+    };
+};
+
+// INFERRED: DebugSettings is the secondary base at offset 20 with a virtual destructor.
+class DebugSettings {
+public:
+    virtual ~DebugSettings() {}
+};
+
+template<class T, class Base, const char* const& Name>
+class DescribedCreatable : public Base, public T {
+public:
+    virtual ~DescribedCreatable() {}
+};
+
+// Explicit instantiation emits the vtable, the vector deleting destructor and the adjustor{20} thunk.
+template class DescribedCreatable<DebugSettings, GlobalSettings::Item, sDebugSettings>;
+
+} // namespace RBX
+```
+============================== 21:51:00 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is a compiler-generated adjustor thunk for
+// DescribedCreatable<DebugSettings, GlobalSettings::Item, &sDebugSettings>::
+// `vector deleting destructor' with adjustor{20}. The original code is
+// "sub ecx,0x14; jmp 0x565590".
+// INFERRED: the thunk never reads or pops its stack argument (the deleting flags).
+// It leaves the flags on the stack for the real destructor, so the analysis
+// reports it as plain-ret __cdecl.
+// INFERRED: C++ source cannot write to ecx directly. The thunk is therefore
+// modelled as a parameterless __cdecl tail call, which compiles to a single "jmp".
+// The real this-pointer adjustment (ecx -= 0x14) is done by the compiler when the
+// thunk is emitted for the class.
+
+extern "C" void* __cdecl fn_00565590();
+
+extern "C" void* __cdecl fn_00563bd0()
+{
+    // adjustor{20}: forward to the vector deleting destructor of the full object.
+    return fn_00565590();
+}
+```

@@ -23,10 +23,10 @@ namespace RBX
 		enum RenderSurfaceType
 		{
 			FLAT,
-			STUDS,
-			INLET,
+			GLUE,
 			WELD,
-			GLUE
+			STUDS,
+			INLET
 		};
 
 		class RenderSurfaceTypes
@@ -89,20 +89,21 @@ namespace RBX
 				buildFace<id>(builder, G3D::Vector2int16(x, y), purpose);
 			}
 
-			// 004f1ff0: one out-of-line copy (jump table 004f2018: STUDS 0, INLET 0.5, WELD 1, GLUE 1.5, default 0),
+			// 004f1ff0: one out-of-line copy (jump table 004f2018, index type-1: GLUE 0 (default), WELD 0.5, STUDS 1, INLET 1.5),
 			// called by every per-face grid instance of every builder unit, so a header-inline static (COMDAT).
+			// Case order WELD, STUDS, INLET follows the code layout 004f2001/004f2008/004f200b.
 			static float offset(RenderSurfaceType surfaceType)
 			{
 				switch (surfaceType)
 				{
-				case STUDS:
-					return 0.0f;
-				case INLET:
-					return 0.5f;
 				case WELD:
+					return 0.5f;
+				case STUDS:
 					return 1.0f;
-				case GLUE:
+				case INLET:
 					return 1.5f;
+				case GLUE:
+					return 0.0f;
 				default:
 					return 0.0f;
 				}

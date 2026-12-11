@@ -1,0 +1,41 @@
+
+============================== 22:55:35 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: The target uses ECX as an input, but its type and the callee's
+// signature are unknown. A cdecl wrapper cannot reproduce the shown thunk
+// from this evidence alone.
+extern "C" void __fastcall fn_004ab8c0(void* self, int unusedEdx);
+
+extern "C" void __cdecl fn_004ab950(void* self)
+{
+    fn_004ab8c0(static_cast<char*>(self) + 4, 0);
+}
+```
+============================== 22:56:07 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: ECX carries the object pointer; EDX passes through unchanged.
+extern "C" void __fastcall fn_004ab8c0(void* self, int unusedEdx);
+
+extern "C" void __fastcall fn_004ab950(void* self, int unusedEdx)
+{
+    fn_004ab8c0(static_cast<char*>(self) + 4, unusedEdx);
+}
+```
+============================== 22:56:27 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: The destination receives the adjusted object pointer in ECX.
+extern "C" void __fastcall fn_004ab8c0(void* self, int unusedEdx);
+
+// INFERRED: A cdecl parameter supplies the object pointer; this cannot reproduce
+// the original thunk's direct use of the incoming ECX register.
+extern "C" void __cdecl fn_004ab950(void* self)
+{
+    fn_004ab8c0(static_cast<char*>(self) + 4, 0);
+}
+```

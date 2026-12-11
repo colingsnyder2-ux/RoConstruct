@@ -81,6 +81,11 @@ namespace RBX
 		                      const Ogre::Quaternion& rotation);                                  // 0066faf0
 		void getObjectToWorld(Ogre::Matrix4& transform);                                          // 0066fba0
 		std::string uniqueName();                                                                 // 0066fc00
+		// INFERRED: name and the int's meaning (registry placeholder func_00670400). thiscall, ret 8; callers
+		// cylinderAlongX 006726a0, sphere 00672ba0, quad 00672f50, ray 006735a0: material "adrnClr%.3f..%d" into +0x24.
+		void setColorMaterial(const G3D::Color4& color, int variant);                             // 00670400
+		// INFERRED: 00671b60 registers a cached mesh in meshes (+0x78) and per-submesh bounds on renderNode. Name is a naming choice.
+		void registerMesh(const std::string& name, const Ogre::MeshPtr& mesh);
 		// 00671d60: pops +0x48 (back / pop_back) or news a RbxSubEntity(entity +0x98), pushes it on +0x60, returns it.
 		Ogre::RbxSubEntity* allocateSubEntity();                                                  // 00671d60
 		// 00671f00 (ret 0xc, called by the 3D primitives): one sub-entity per Mesh::getSubMesh, transform copied to
@@ -88,6 +93,10 @@ namespace RBX
 		void addMesh(const Ogre::MeshPtr& mesh, const Ogre::Matrix4& transform,
 		             const Ogre::MaterialPtr& material);                                          // 00671f00
 		void releaseSubEntities();                                                                // 00671e20
+		// 006712e0 (thiscall, ret 0x20 = hidden MeshPtr result + std::string by value; callers box 00671fd0, sphere
+		// 00672ba0, ray 006735a0): meshes (+0x78) lookup by name, a MeshPtr copy of the hit or a null MeshPtr.
+		// INFERRED: the name (registry placeholder func_006712e0). Body: native-classes/AdornRbxGfxMeshLookup.cpp.
+		Ogre::MeshPtr getMesh(std::string name);                                                  // 006712e0
 
 	public:
 		AdornRbxGfx(Ogre::VisualEngine* visualEngine);                      // 00674210

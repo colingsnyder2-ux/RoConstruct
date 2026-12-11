@@ -1,0 +1,137 @@
+You are recovering ONE function of the 2008 Roblox client (MSVC 2008, /O2) as native C++ source, matching the original machine code.
+Target: func_0069fbd0 at 0x0069fbd0   (demangled: ?)
+Rules: output ONE C++ source file in a single ```cpp fenced block, nothing else. First line exactly: // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+Define ONLY this function (plus file-local helpers it needs). Use only the native headers shown / under rebuild/2008-06/native-headers (include paths relative to native-headers, e.g. "v8datamodel/DataModel.h"); do NOT include tools/rbxgs or native-donor-2007 headers. Never use __emit, byte blobs or inline asm. Mark guesses with a comment starting "// INFERRED:". Match the disassembly's call order, member accesses and control flow; callees are named in the disassembly comments after ';'. Unknown callees (func_XXXXXXXX) and, when the target itself is unnamed (func_XXXXXXXX), the target: use ONE fixed naming convention so separately drafted files link: extern "C" linkage and the name fn_<8 hex digit address> (for example extern "C" void fn_0045b3a0(CRobloxWnd* self);). C linkage makes the symbol independent of the parameter list. For a __thiscall member helper declare it __fastcall with the object pointer first and a dummy int second (ecx, edx): extern "C" int __fastcall fn_0045b3a0(CRobloxWnd* self, int unusedEdx, int arg);. Plain cdecl/stdcall helpers keep their own convention. Never invent other names for unknown callees. A named target (mangled name given above) is defined with its real class-member name instead.
+## Annotated 2008 disassembly of the target
+0069fbd0 jmp    dword ptr [0x802068]         ; DINPUT8!DirectInput8Create
+0069fbd6 jmp    dword ptr [0x802f70]         ; fmodex!FMOD_System_Create
+0069fbdc jmp    dword ptr [0x802f74]         ; fmodex!?getPaused@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PA_N@Z
+0069fbe2 jmp    dword ptr [0x802f6c]         ; fmodex!?isPlaying@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PA_N@Z
+0069fbe8 jmp    dword ptr [0x802f68]         ; fmodex!?setReverbProperties@System@FMOD@@QAG?AW4FMOD_RESULT@@PBUFMOD_REVERB_PROPERTIES@@@Z
+0069fbee jmp    dword ptr [0x802f64]         ; fmodex!?set3DSettings@System@FMOD@@QAG?AW4FMOD_RESULT@@MMM@Z
+0069fbf4 jmp    dword ptr [0x802f60]         ; fmodex!?setUserData@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PAX@Z
+0069fbfa jmp    dword ptr [0x802f5c]         ; fmodex!?setLoopCount@Channel@FMOD@@QAG?AW4FMOD_RESULT@@H@Z
+0069fc00 jmp    dword ptr [0x802f58]         ; fmodex!?setMode@Channel@FMOD@@QAG?AW4FMOD_RESULT@@I@Z
+0069fc06 jmp    dword ptr [0x802f54]         ; fmodex!?getMode@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PAI@Z
+0069fc0c jmp    dword ptr [0x802f50]         ; fmodex!?set3DAttributes@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PBUFMOD_VECTOR@@0@Z
+0069fc12 jmp    dword ptr [0x802f4c]         ; fmodex!?release@Sound@FMOD@@QAG?AW4FMOD_RESULT@@XZ
+0069fc18 jmp    dword ptr [0x802f48]         ; fmodex!?release@System@FMOD@@QAG?AW4FMOD_RESULT@@XZ
+0069fc1e jmp    dword ptr [0x802f44]         ; fmodex!?init@System@FMOD@@QAG?AW4FMOD_RESULT@@HIPAX@Z
+0069fc24 jmp    dword ptr [0x802f40]         ; fmodex!?setDSPBufferSize@System@FMOD@@QAG?AW4FMOD_RESULT@@IH@Z
+0069fc2a jmp    dword ptr [0x802f3c]         ; fmodex!?setSpeakerMode@System@FMOD@@QAG?AW4FMOD_RESULT@@W4FMOD_SPEAKERMODE@@@Z
+0069fc30 jmp    dword ptr [0x802f38]         ; fmodex!?getDriverCaps@System@FMOD@@QAG?AW4FMOD_RESULT@@HPAIPAH1PAW4FMOD_SPEAKERMODE@@@Z
+0069fc36 jmp    dword ptr [0x802f34]         ; fmodex!?getDriver@System@FMOD@@QAG?AW4FMOD_RESULT@@PAH@Z
+0069fc3c jmp    dword ptr [0x802f30]         ; fmodex!?getVersion@System@FMOD@@QAG?AW4FMOD_RESULT@@PAI@Z
+0069fc42 jmp    dword ptr [0x802f2c]         ; fmodex!?update@System@FMOD@@QAG?AW4FMOD_RESULT@@XZ
+0069fc48 jmp    dword ptr [0x802f28]         ; fmodex!?set3DListenerAttributes@System@FMOD@@QAG?AW4FMOD_RESULT@@HPBUFMOD_VECTOR@@000@Z
+0069fc4e jmp    dword ptr [0x802f24]         ; fmodex!FMOD_Channel_GetUserData
+0069fc54 jmp    dword ptr [0x802f20]         ; fmodex!?createSound@System@FMOD@@QAG?AW4FMOD_RESULT@@PBDIPAUFMOD_CREATESOUNDEXINFO@@PAPAVSound@2@@Z
+0069fc5a jmp    dword ptr [0x802f1c]         ; fmodex!FMOD_Memory_GetStats
+0069fc60 jmp    dword ptr [0x802f18]         ; fmodex!?setCallback@Channel@FMOD@@QAG?AW4FMOD_RESULT@@W4FMOD_CHANNEL_CALLBACKTYPE@@P6G?AW43@PAUFMOD_CHANNEL@@0HII@ZH@Z
+0069fc66 jmp    dword ptr [0x802f14]         ; fmodex!?setVolume@Channel@FMOD@@QAG?AW4FMOD_RESULT@@M@Z
+0069fc6c jmp    dword ptr [0x802f10]         ; fmodex!?playSound@System@FMOD@@QAG?AW4FMOD_RESULT@@W4FMOD_CHANNELINDEX@@PAVSound@2@_NPAPAVChannel@2@@Z
+0069fc72 jmp    dword ptr [0x802f0c]         ; fmodex!?setPaused@Channel@FMOD@@QAG?AW4FMOD_RESULT@@_N@Z
+0069fc78 jmp    dword ptr [0x802f08]         ; fmodex!?stop@Channel@FMOD@@QAG?AW4FMOD_RESULT@@XZ
+0069fc7e jmp    dword ptr [0x804e54]         ; rgmain!?read@MemoryDataStream@Ogre@@UAEIPAXI@Z
+0069fc84 jmp    dword ptr [0x804e50]         ; rgmain!?readLine@MemoryDataStream@Ogre@@UAEIPADIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+0069fc8a jmp    dword ptr [0x804e4c]         ; rgmain!?getLine@DataStream@Ogre@@UAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_N@Z
+0069fc90 jmp    dword ptr [0x804e48]         ; rgmain!?getAsString@DataStream@Ogre@@UAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+0069fc96 jmp    dword ptr [0x804cd8]         ; rgmain!?skipLine@MemoryDataStream@Ogre@@UAEIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+0069fc9c jmp    dword ptr [0x804cd4]         ; rgmain!?skip@MemoryDataStream@Ogre@@UAEXJ@Z
+0069fca2 jmp    dword ptr [0x804cd0]         ; rgmain!?seek@MemoryDataStream@Ogre@@UAEXI@Z
+0069fca8 jmp    dword ptr [0x804ccc]         ; rgmain!?tell@MemoryDataStream@Ogre@@UBEIXZ
+0069fcae jmp    dword ptr [0x804cc8]         ; rgmain!?eof@MemoryDataStream@Ogre@@UBE_NXZ
+0069fcb4 jmp    dword ptr [0x804cc4]         ; rgmain!?close@MemoryDataStream@Ogre@@UAEXXZ
+0069fcba jmp    dword ptr [0x804c40]         ; rgmain!?read@FileStreamDataStream@Ogre@@UAEIPAXI@Z
+0069fcc0 jmp    dword ptr [0x804c3c]         ; rgmain!?readLine@FileStreamDataStream@Ogre@@UAEIPADIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+0069fcc6 jmp    dword ptr [0x804c38]         ; rgmain!?skipLine@DataStream@Ogre@@UAEIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+0069fccc jmp    dword ptr [0x804c34]         ; rgmain!?skip@FileStreamDataStream@Ogre@@UAEXJ@Z
+0069fcd2 jmp    dword ptr [0x804c30]         ; rgmain!?seek@FileStreamDataStream@Ogre@@UAEXI@Z
+0069fcd8 jmp    dword ptr [0x804c2c]         ; rgmain!?tell@FileStreamDataStream@Ogre@@UBEIXZ
+0069fcde jmp    dword ptr [0x804c28]         ; rgmain!?eof@FileStreamDataStream@Ogre@@UBE_NXZ
+0069fce4 jmp    dword ptr [0x804c24]         ; rgmain!?close@FileStreamDataStream@Ogre@@UAEXXZ
+0069fcea jmp    dword ptr [0x804478]         ; rgmain!?getMaterial@Node@Ogre@@UBEABVMaterialPtr@2@XZ
+0069fcf0 jmp    dword ptr [0x804474]         ; rgmain!?getTechnique@Renderable@Ogre@@UBEPAVTechnique@2@XZ
+0069fcf6 jmp    dword ptr [0x804470]         ; rgmain!?getRenderOperation@Node@Ogre@@UAEXAAVRenderOperation@2@@Z
+0069fcfc jmp    dword ptr [0x80446c]         ; rgmain!?getWorldTransforms@Node@Ogre@@UBEXPAVMatrix4@2@@Z
+0069fd02 jmp    dword ptr [0x804468]         ; rgmain!?getWorldOrientation@Node@Ogre@@UBEABVQuaternion@2@XZ
+0069fd08 jmp    dword ptr [0x804464]         ; rgmain!?getWorldPosition@Node@Ogre@@UBEABVVector3@2@XZ
+0069fd0e jmp    dword ptr [0x804140]         ; rgmain!?getNumWorldTransforms@Renderable@Ogre@@UBEGXZ
+0069fd14 jmp    dword ptr [0x804144]         ; rgmain!?getSquaredViewDepth@Node@Ogre@@UBEMPBVCamera@2@@Z
+0069fd1a jmp    dword ptr [0x804148]         ; rgmain!?getNormaliseNormals@Renderable@Ogre@@UBE_NXZ
+0069fd20 jmp    dword ptr [0x80414c]         ; rgmain!?getLights@Node@Ogre@@UBEABV?$vector@PAVLight@Ogre@@V?$allocator@PAVLight@Ogre@@@std@@@std@@XZ
+0069fd26 jmp    dword ptr [0x804150]         ; rgmain!?getClipPlanes@Renderable@Ogre@@UBEABV?$vector@VPlane@Ogre@@V?$allocator@VPlane@Ogre@@@std@@@std@@XZ
+0069fd2c jmp    dword ptr [0x804154]         ; rgmain!?getCastsShadows@Renderable@Ogre@@UBE_NXZ
+0069fd32 jmp    dword ptr [0x804158]         ; rgmain!?_updateCustomGpuParameter@Renderable@Ogre@@UBEXABVAutoConstantEntry@GpuProgramParameters@2@PAV42@@Z
+0069fd38 jmp    dword ptr [0x80415c]         ; rgmain!?setPolygonModeOverrideable@Renderable@Ogre@@UAEX_N@Z
+0069fd3e jmp    dword ptr [0x804160]         ; rgmain!?getPolygonModeOverrideable@Renderable@Ogre@@UBE_NXZ
+0069fd44 jmp    dword ptr [0x804164]         ; rgmain!?setParent@SceneNode@Ogre@@MAEXPAVNode@2@@Z
+0069fd4a jmp    dword ptr [0x804168]         ; rgmain!?_updateFromParent@Node@Ogre@@MBEXXZ
+0069fd50 jmp    dword ptr [0x80416c]         ; rgmain!?updateFromParentImpl@SceneNode@Ogre@@MBEXXZ
+0069fd56 jmp    dword ptr [0x804170]         ; rgmain!?createChildImpl@SceneNode@Ogre@@MAEPAVNode@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+0069fd5c jmp    dword ptr [0x804174]         ; rgmain!?createChildImpl@SceneNode@Ogre@@MAEPAVNode@2@XZ
+0069fd62 jmp    dword ptr [0x804178]         ; rgmain!?getParent@Node@Ogre@@UBEPAV12@XZ
+0069fd68 jmp    dword ptr [0x80417c]         ; rgmain!?getOrientation@Node@Ogre@@UBEABVQuaternion@2@XZ
+0069fd6e jmp    dword ptr [0x804180]         ; rgmain!?setOrientation@Node@Ogre@@UAEXMMMM@Z
+0069fd74 jmp    dword ptr [0x804184]         ; rgmain!?setOrientation@Node@Ogre@@UAEXABVQuaternion@2@@Z
+0069fd7a jmp    dword ptr [0x804188]         ; rgmain!?resetOrientation@Node@Ogre@@UAEXXZ
+0069fd80 jmp    dword ptr [0x80418c]         ; rgmain!?setPosition@Node@Ogre@@UAEXMMM@Z
+0069fd86 jmp    dword ptr [0x804190]         ; rgmain!?setPosition@Node@Ogre@@UAEXABVVector3@2@@Z
+0069fd8c jmp    dword ptr [0x804194]         ; rgmain!?getPosition@Node@Ogre@@UBEABVVector3@2@XZ
+0069fd92 jmp    dword ptr [0x804198]         ; rgmain!?setScale@Node@Ogre@@UAEXMMM@Z
+0069fd98 jmp    dword ptr [0x80419c]         ; rgmain!?setScale@Node@Ogre@@UAEXABVVector3@2@@Z
+0069fd9e jmp    dword ptr [0x8041a0]         ; rgmain!?getScale@Node@Ogre@@UBEABVVector3@2@XZ
+0069fda4 jmp    dword ptr [0x8041a4]         ; rgmain!?setInheritOrientation@Node@Ogre@@UAEX_N@Z
+0069fdaa jmp    dword ptr [0x8041a8]         ; rgmain!?getInheritOrientation@Node@Ogre@@UBE_NXZ
+0069fdb0 jmp    dword ptr [0x8041ac]         ; rgmain!?setInheritScale@Node@Ogre@@UAEX_N@Z
+0069fdb6 jmp    dword ptr [0x8041b0]         ; rgmain!?getInheritScale@Node@Ogre@@UBE_NXZ
+0069fdbc jmp    dword ptr [0x8041b4]         ; rgmain!?scale@Node@Ogre@@UAEXMMM@Z
+0069fdc2 jmp    dword ptr [0x8041b8]         ; rgmain!?scale@Node@Ogre@@UAEXABVVector3@2@@Z
+0069fdc8 jmp    dword ptr [0x8041bc]         ; rgmain!?translate@Node@Ogre@@UAEXABVMatrix3@2@MMMW4TransformSpace@12@@Z
+0069fdce jmp    dword ptr [0x8041c0]         ; rgmain!?translate@Node@Ogre@@UAEXABVMatrix3@2@ABVVector3@2@W4TransformSpace@12@@Z
+0069fdd4 jmp    dword ptr [0x8041c4]         ; rgmain!?translate@Node@Ogre@@UAEXMMMW4TransformSpace@12@@Z
+0069fdda jmp    dword ptr [0x8041c8]         ; rgmain!?translate@Node@Ogre@@UAEXABVVector3@2@W4TransformSpace@12@@Z
+0069fde0 jmp    dword ptr [0x8041cc]         ; rgmain!?roll@Node@Ogre@@UAEXABVRadian@2@W4TransformSpace@12@@Z
+0069fde6 jmp    dword ptr [0x8041d0]         ; rgmain!?pitch@Node@Ogre@@UAEXABVRadian@2@W4TransformSpace@12@@Z
+0069fdec jmp    dword ptr [0x8041d4]         ; rgmain!?yaw@SceneNode@Ogre@@UAEXABVRadian@2@W4TransformSpace@Node@2@@Z
+0069fdf2 jmp    dword ptr [0x8041d8]         ; rgmain!?rotate@Node@Ogre@@UAEXABVQuaternion@2@W4TransformSpace@12@@Z
+0069fdf8 jmp    dword ptr [0x8041dc]         ; rgmain!?rotate@Node@Ogre@@UAEXABVVector3@2@ABVRadian@2@W4TransformSpace@12@@Z
+0069fdfe jmp    dword ptr [0x8041e0]         ; rgmain!?getLocalAxes@Node@Ogre@@UBE?AVMatrix3@2@XZ
+0069fe04 jmp    dword ptr [0x8041e4]         ; rgmain!?createChild@Node@Ogre@@UAEPAV12@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVVector3@2@ABVQuaternion@2@@Z
+0069fe0a jmp    dword ptr [0x8041e8]         ; rgmain!?createChild@Node@Ogre@@UAEPAV12@ABVVector3@2@ABVQuaternion@2@@Z
+0069fe10 jmp    dword ptr [0x8041ec]         ; rgmain!?addChild@Node@Ogre@@UAEXPAV12@@Z
+0069fe16 jmp    dword ptr [0x8041f0]         ; rgmain!?numChildren@Node@Ogre@@UBEGXZ
+0069fe1c jmp    dword ptr [0x8041f4]         ; rgmain!?getChild@Node@Ogre@@UBEPAV12@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+0069fe22 jmp    dword ptr [0x8041f8]         ; rgmain!?getChild@Node@Ogre@@UBEPAV12@G@Z
+0069fe28 jmp    dword ptr [0x8041fc]         ; rgmain!?getChildIterator@Node@Ogre@@UBE?AV?$ConstMapIterator@V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVNode@Ogre@@V?$hash_compare@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@stdext@@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVNode@Ogre@@@std@@@2@@stdext@@@2@XZ
+0069fe2e jmp    dword ptr [0x804200]         ; rgmain!?getChildIterator@Node@Ogre@@UAE?AV?$MapIterator@V?$hash_map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVNode@Ogre@@V?$hash_compare@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@stdext@@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVNode@Ogre@@@std@@@2@@stdext@@@2@XZ
+0069fe34 jmp    dword ptr [0x804204]         ; rgmain!?removeChild@Node@Ogre@@UAEPAV12@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+0069fe3a jmp    dword ptr [0x804208]         ; rgmain!?removeChild@Node@Ogre@@UAEPAV12@PAV12@@Z
+0069fe40 jmp    dword ptr [0x80420c]         ; rgmain!?removeChild@Node@Ogre@@UAEPAV12@G@Z
+0069fe46 jmp    dword ptr [0x804210]         ; rgmain!?removeAllChildren@Node@Ogre@@UAEXXZ
+0069fe4c jmp    dword ptr [0x804214]         ; rgmain!?_getDerivedOrientation@Node@Ogre@@UBEABVQuaternion@2@XZ
+0069fe52 jmp    dword ptr [0x804218]         ; rgmain!?_getDerivedPosition@Node@Ogre@@UBEABVVector3@2@XZ
+0069fe58 jmp    dword ptr [0x80421c]         ; rgmain!?_getDerivedScale@Node@Ogre@@UBEABVVector3@2@XZ
+0069fe5e jmp    dword ptr [0x804220]         ; rgmain!?_getFullTransform@Node@Ogre@@UBEABVMatrix4@2@XZ
+0069fe64 jmp    dword ptr [0x804224]         ; rgmain!?setListener@Node@Ogre@@UAEXPAVListener@12@@Z
+0069fe6a jmp    dword ptr [0x804228]         ; rgmain!?getListener@Node@Ogre@@UBEPAVListener@12@XZ
+0069fe70 jmp    dword ptr [0x80422c]         ; rgmain!?setInitialState@Node@Ogre@@UAEXXZ
+0069fe76 jmp    dword ptr [0x804230]         ; rgmain!?resetToInitialState@Node@Ogre@@UAEXXZ
+0069fe7c jmp    dword ptr [0x804234]         ; rgmain!?getInitialPosition@Node@Ogre@@UBEABVVector3@2@XZ
+0069fe82 jmp    dword ptr [0x804238]         ; rgmain!?getInitialOrientation@Node@Ogre@@UBEABVQuaternion@2@XZ
+0069fe88 jmp    dword ptr [0x80423c]         ; rgmain!?getInitialScale@Node@Ogre@@UBEABVVector3@2@XZ
+0069fe8e jmp    dword ptr [0x804240]         ; rgmain!?needUpdate@Node@Ogre@@UAEX_N@Z
+0069fe94 jmp    dword ptr [0x804244]         ; rgmain!?requestUpdate@Node@Ogre@@UAEXPAV12@_N@Z
+0069fe9a jmp    dword ptr [0x804248]         ; rgmain!?cancelUpdate@Node@Ogre@@UAEXPAV12@@Z
+0069fea0 jmp    dword ptr [0x80424c]         ; rgmain!?setInSceneGraph@SceneNode@Ogre@@MAEX_N@Z
+0069fea6 jmp    dword ptr [0x804250]         ; rgmain!?attachObject@SceneNode@Ogre@@UAEXPAVMovableObject@2@@Z
+0069feac jmp    dword ptr [0x804278]         ; rgmain!?numAtt
+## Callee conventions inferred from the disassembly (use these declarations verbatim; change the return/arg types to what the code needs, never the convention or name)
+none (all callees are named)
+## Class header excerpt (none found)
+
+## Analog source from the 2007 client/donor (evidence only; the 2008 code differs)
+none found
+## A sibling native source (style example)
+// none
+

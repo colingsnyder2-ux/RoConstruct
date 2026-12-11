@@ -1,0 +1,1745 @@
+{
+ "picked": [
+  "rebuild/2008-06/native-classes/AppUnit57C_2008ModelInstance.cpp",
+  "rebuild/2008-06/native-classes/AppUnit5DC_2008Math.cpp",
+  "rebuild/2008-06/native-classes/AppUnit668IWorldStage.cpp",
+  "rebuild/2008-06/native-classes/Camera.cpp",
+  "rebuild/2008-06/native-classes/GuiItem.cpp",
+  "rebuild/2008-06/native-classes/HumanoidCamera.cpp",
+  "rebuild/2008-06/native-classes/LuaRobloxLapi.cpp",
+  "rebuild/2008-06/native-classes/Rocket.cpp",
+  "rebuild/2008-06/native-classes/SurfacePropDescriptor.cpp",
+  "rebuild/2008-06/native-classes/TextureProxyRender.cpp",
+  "rebuild/2008-06/native-classes/XmlNameValuePair.cpp"
+ ],
+ "inferred": [
+  "rebuild/2008-06/native-classes/AdornRbxGfx2d.cpp",
+  "rebuild/2008-06/native-classes/AppUnit500Profiler.cpp",
+  "rebuild/2008-06/native-classes/CDeclarationView.cpp",
+  "rebuild/2008-06/native-classes/CWorkspace.cpp",
+  "rebuild/2008-06/native-classes/Conv2008_ToggleFullscreenVerb_isChecked_00459100.cpp",
+  "rebuild/2008-06/native-classes/ErrorUploaderUpload.cpp",
+  "rebuild/2008-06/native-classes/FlagClone.cpp",
+  "rebuild/2008-06/native-classes/FlagStandService.cpp",
+  "rebuild/2008-06/native-classes/HttpWinHttp.cpp",
+  "rebuild/2008-06/native-classes/Inferred_0056f0b0.cpp",
+  "rebuild/2008-06/native-classes/JointFaces.cpp",
+  "rebuild/2008-06/native-classes/Leaves2008Log.cpp",
+  "rebuild/2008-06/native-classes/LuaRobloxLauxlib.cpp",
+  "rebuild/2008-06/native-classes/PVInstanceTopParent.cpp",
+  "rebuild/2008-06/native-classes/PartTool.cpp",
+  "rebuild/2008-06/native-classes/Png5png.cpp",
+  "rebuild/2008-06/native-classes/Png5pngerror.cpp",
+  "rebuild/2008-06/native-classes/Png5pngget.cpp",
+  "rebuild/2008-06/native-classes/Png5pngread.cpp",
+  "rebuild/2008-06/native-classes/Png5pngset.cpp",
+  "rebuild/2008-06/native-classes/RenderBaseMeshConstruction2008.cpp",
+  "rebuild/2008-06/native-classes/SerializerRoot.cpp"
+ ],
+ "held_rows": {
+  "rebuild/2008-06/native-classes/SurfaceToolSiblings.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/SelectionVerbStates.cpp": {
+   "target_path": "rebuild/2008-06/client/app/v8datamodel/Commands.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/v8datamodel/commands.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/LDrawMapTags.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/PartInstanceProperties.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/ReflectionTypedProperties2008.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/AppUnit564_2008GenericConvert.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/AppUnit5B0_2008Accoutrement.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/AppUnit438PropGrid.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/Clump.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/DebugSettingsProfiler.cpp": {
+   "target_path": "rebuild/2008-06/client/app/v8datamodel/DebugSettings.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/v8datamodel/debugsettings.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/LDrawMapOperations.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/SoundTypedProperties.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/AppUnit588_2008RootInstance.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/Humanoid2008.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/LuaBridge2008Enum.cpp": {
+   "target_path": "rebuild/2008-06/client/app/util/name.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/util/name.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/LuaBridge2008Instance.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/NetworkPlayers.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/PrimitiveLifetime.cpp": {
+   "target_path": "rebuild/2008-06/client/app/v8world/Primitive.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/v8world/primitive.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/Boostsignal_base.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/FactoryProductCreators2008.cpp": {
+   "target_path": "rebuild/2008-06/client/app/unclassified/FactoryProduct.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/unclassified/factoryproduct.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/InstanceBaseCallbacks.cpp": {
+   "target_path": "rebuild/2008-06/client/app/v8tree/Instance.cpp",
+   "reason": "",
+   "merge_group": "rebuild/2008-06/client/app/v8tree/instance.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/HammerTool.cpp": {
+   "target_path": "rebuild/2008-06/client/app/tool/ToolsSurface.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/tool/toolssurface.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/LuaThreadRef.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/TextureProxyBase2008.cpp": {
+   "target_path": "rebuild/2008-06/client/Rendering/g3d/g3dcpp/ReferenceCount.cpp",
+   "reason": "",
+   "merge_group": "rebuild/2008-06/client/rendering/g3d/g3dcpp/referencecount.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/AppUnit588_2008ChangeHistory.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/Boosttss.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/GlueRotateCtors.cpp": {
+   "target_path": "rebuild/2008-06/client/app/v8datamodel/JointInstance.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/v8datamodel/jointinstance.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/LaserTool.cpp": {
+   "target_path": "rebuild/2008-06/client/app/tool/ToolsSurface.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/tool/toolssurface.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/Png6pngwrite.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/ReflectionDescriptors.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/AppUnit66CAssemblyStage.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/Boostmutex.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/Boostrecursive_mutex.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/CPropertyGridItemBrickColor.cpp": {
+   "target_path": "rebuild/2008-06/client/win/PropGrid.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/win/propgrid.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/FlatTool.cpp": {
+   "target_path": "rebuild/2008-06/client/App/v8datamodel/Workspace.cpp",
+   "reason": "",
+   "merge_group": "rebuild/2008-06/client/app/v8datamodel/workspace.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/LDrawEntityLifetime.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/Png5pngrtran.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/RakPeerSend2008.cpp": {
+   "target_path": "rebuild/2008-06/client/network/raknet30/source/RakPeer.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/network/raknet30/source/rakpeer.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/SelectionMutations.cpp": {
+   "target_path": "rebuild/2008-06/client/app/v8datamodel/Selection.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/v8datamodel/selection.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/ViewNewQuadVolume.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/ZlibDeflateOb1.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/AdornRbxGfxBounds_0066fe30.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/AppUnit440Metadata.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/AppUnit480_2008Player.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/AppUnit49C_2008IdSerializerTemplates.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/AppUnit5DC_2008Quaternion.cpp": {
+   "target_path": "rebuild/2008-06/client/app/util/quaternion.cpp",
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/AppUnit5E8_2008FaceInstance.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/BoostThreadStartup2008.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/CClassTreeView.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/CRobloxDoc.cpp": {
+   "target_path": null,
+   "reason": "census function evidence contradicts itself",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/CSelectionPropGrid.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/ClumpStage2008.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/Contact.cpp": {
+   "target_path": "rebuild/2008-06/client/app/v8world/Contact.cpp",
+   "reason": null,
+   "merge_group": "rebuild/2008-06/client/app/v8world/contact.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/DebugSettingsSpecData.cpp": {
+   "target_path": "rebuild/2008-06/client/app/v8datamodel/DebugSettings.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/v8datamodel/debugsettings.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/DrawSelectionBox.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/InstanceSignalDescriptors.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/Leaves2008RevoluteLink.cpp": {
+   "target_path": "rebuild/2008-06/client/app/v8kernel/Link.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/v8kernel/link.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/LogManagerCrash.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/LuaHtmlBinder2008.cpp": {
+   "target_path": "rebuild/2008-06/client/win/DhtmlWindow.cpp",
+   "reason": "",
+   "merge_group": "rebuild/2008-06/client/win/dhtmlwindow.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/LuaRobloxLfunc.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/LuaThreadRefNode.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/NativeClassNames.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/NativeWorkspaceClassNames.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/RBXWorldRecovery_005e9170.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/RakPeer.cpp": {
+   "target_path": "rebuild/2008-06/client/network/raknet30/source/RakPeer.cpp",
+   "reason": null,
+   "merge_group": "rebuild/2008-06/client/network/raknet30/source/rakpeer.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/RefPropDescriptorTemplates2008.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/ReliabilityLayerLifetime.cpp": {
+   "target_path": "rebuild/2008-06/client/network/raknet30/source/ReliabilityLayer.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/network/raknet30/source/reliabilitylayer.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/ScriptApp2008Equipable.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/ScriptContext2008State.cpp": {
+   "target_path": "rebuild/2008-06/client/app/script/ScriptContext.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/script/scriptcontext.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/SnapWeldCtors.cpp": {
+   "target_path": "rebuild/2008-06/client/app/v8datamodel/jointinstance.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/v8datamodel/jointinstance.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/SoundServiceFmod.cpp": {
+   "target_path": "rebuild/2008-06/client/app/util/Sound.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/util/sound.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/Thunk_0044f1a0.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/VerbQueries.cpp": {
+   "target_path": "rebuild/2008-06/client/app/v8datamodel/Commands.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/v8datamodel/commands.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/ViewNewCylinderMesh.cpp": {
+   "target_path": "rebuild/2008-06/client/Rendering/g3d/g3dcpp/ReferenceCount.cpp",
+   "reason": "",
+   "merge_group": "rebuild/2008-06/client/rendering/g3d/g3dcpp/referencecount.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/ViewNewSphereMesh.cpp": {
+   "target_path": "rebuild/2008-06/client/app/unclassified/SphereBuilder.cpp",
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/ViewNewWedgeMesh.cpp": {
+   "target_path": "rebuild/2008-06/client/app/unclassified/Builder.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/unclassified/builder.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/ActiveDocumentData.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/AdornRbxGfxRecovery_0066fe30.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/AppLeaves2008PlayDocument.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/AppUnit448_2008Services.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/AppUnit5ACScriptContext.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/AppUnit5B4SoundReflection.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/AppUnit5E4PrimitiveParts.cpp": {
+   "target_path": "rebuild/2008-06/client/app/v8world/Primitive.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/v8world/primitive.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/AutoJointFrames.cpp": {
+   "target_path": "rebuild/2008-06/client/app/v8datamodel/JointInstance.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/v8datamodel/jointinstance.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/Backpack.cpp": {
+   "target_path": "rebuild/2008-06/client/app/v8datamodel/Backpack.cpp",
+   "reason": null,
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/BoolPropertyVerb.cpp": {
+   "target_path": "rebuild/2008-06/client/app/v8datamodel/Commands.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/v8datamodel/commands.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/Boostnamed_slot_map.cpp": {
+   "target_path": null,
+   "reason": "census function evidence contradicts itself",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/CAppGuids.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/CChatPromptWindow.cpp": {
+   "target_path": "rebuild/2008-06/client/app/unclassified/CBrush.cpp",
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/CContentGuids.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/CInsertObjectDialog.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/CInstanceExplorer.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/CRenderSettings.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/CWorkspaceSelection.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/CleanStage2008.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/DragPrimitiveBounds.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/DrawPartAdorn.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/GeometryService.cpp": {
+   "target_path": "rebuild/2008-06/client/app/v8datamodel/GeometryService.cpp",
+   "reason": null,
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/GuiDrawImageSize.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/GuiPanels.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/HttpTrustState.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/HumanoidState.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/ImageContentRegistration.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/Inferred_004674a0.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/Leaves2008BlockBlockContact.cpp": {
+   "target_path": "rebuild/2008-06/client/app/v8world/Contact.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/v8world/contact.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/Lighting2008.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/LogManagerCOM.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/LuaRobloxLdebug.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/LuaRobloxLmem.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/MarshalWindowRegistry.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/MetadataClassNames.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/ModelToolNames.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/NotifierRaiseTemplates2008.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/NotifierRaiseTemplatesB2008.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/Recovery_0064a740_SleepStageRecovery_0064a740.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/ResizeToolRender.cpp": {
+   "target_path": null,
+   "reason": "census function evidence contradicts itself",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/SelectionRemove.cpp": {
+   "target_path": "rebuild/2008-06/client/app/v8datamodel/Selection.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/v8datamodel/selection.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/SlingshotToolCore.cpp": {
+   "target_path": "rebuild/2008-06/client/app/tool/ToolsSurface.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/tool/toolssurface.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/StandardVerbs.cpp": {
+   "target_path": "rebuild/2008-06/client/App/v8datamodel/Commands.cpp",
+   "reason": "",
+   "merge_group": "rebuild/2008-06/client/app/v8datamodel/commands.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/StatsCommands.cpp": {
+   "target_path": "rebuild/2008-06/client/app/v8datamodel/Commands.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/v8datamodel/commands.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/SurfaceEnumPropDescriptor_setIndexValue.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/TPD_double.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/ViewVerbs.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/WorkspaceSiteError.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/00669f60_stringhash.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/AppFramework.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/AppLeaves2008Marshaller.cpp": {
+   "target_path": "rebuild/2008-06/client/win/DHTMLWindow.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/win/dhtmlwindow.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/AppUnit404Templates.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/AppUnit40C_2008Creators.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/AppUnit424_2008ScriptContextTemplates.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/AppUnit454_2008ReportStats.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/AppUnit578_2008Creators.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/AppUnit5ACStatsItem.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/AppUnit5E4Primitive.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/AppUnit614BoxSelect.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/ApplicationBaseUrl.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/ArrowToolFactory.cpp": {
+   "target_path": "rebuild/2008-06/client/App/v8datamodel/Workspace.cpp",
+   "reason": "",
+   "merge_group": "rebuild/2008-06/client/app/v8datamodel/workspace.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/AuthoringSettings.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/BallBlockContactStep.cpp": {
+   "target_path": "rebuild/2008-06/client/app/v8world/Contact.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/v8world/contact.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/BlockBallShape.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/BlockBlockContactRecovery_00607f90.cpp": {
+   "target_path": "rebuild/2008-06/client/app/v8world/contact.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/v8world/contact.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/BodyBranch.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/Boostonce.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/Boostslot.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/BoundFuncDescDHTMLBind2008.cpp": {
+   "target_path": "rebuild/2008-06/client/app/unclassified/BoundFuncDesc.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/unclassified/boundfuncdesc.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/BrowserViewExternalFactory.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/CBrowserDoc.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/CPropGrid.cpp": {
+   "target_path": "rebuild/2008-06/client/win/PropGrid.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/win/propgrid.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/CPropGridRecovery_00439d70.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/CRobloxAppInstance.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/CRobloxReportViewChildAdded.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/CRobloxReportViewTime.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/CRobloxView.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/CSelectionPropGridSelection.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/CSettingsPropGridProperties.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/CWorkspaceInsert.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/CWorkspaceSiteCheck.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/CameraCenterCommand.cpp": {
+   "target_path": "rebuild/2008-06/client/app/v8datamodel/Commands.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/v8datamodel/commands.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/CameraConstants.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/CameraZoomExtentsAction.cpp": {
+   "target_path": "rebuild/2008-06/client/app/v8datamodel/Commands.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/v8datamodel/commands.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/ChatEnter.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/CloneTool.cpp": {
+   "target_path": "rebuild/2008-06/client/app/tool/ToolsSurface.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/tool/toolssurface.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/CollectDragParts.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/ContentProviderCreateContext.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/ContentProviderLoadContent.cpp": {
+   "target_path": "rebuild/2008-06/client/app/util/ContentProvider.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/util/contentprovider.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/ContentProviderServiceCreate.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/ContentProviderSub00562730.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/ContentProviderWorkerBinding.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/ContentRead.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/DocumentException.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/DonorCtx_006329e0.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/DragUtilitiesJoin.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/DuplicateSelectionVerb.cpp": {
+   "target_path": "rebuild/2008-06/client/app/v8datamodel/Commands.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/v8datamodel/commands.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/EngineStats.cpp": {
+   "target_path": "rebuild/2008-06/client/app/v8datamodel/Commands.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/v8datamodel/commands.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/EnumDescriptorLifetime.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/EnumDescriptorRegistry.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/ExitCommand.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/FaceInstanceLifetime.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/FillToolColor.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/FilteredSelectionFactory.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/FilteredSelectionService.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/FlagStandServiceClosest.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/GameTool.cpp": {
+   "target_path": "rebuild/2008-06/client/app/tool/ToolsSurface.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/tool/toolssurface.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/GlueJointKernel.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/GrabTool.cpp": {
+   "target_path": "rebuild/2008-06/client/app/tool/ToolsSurface.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/tool/toolssurface.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/GroupSelectionVerb.cpp": {
+   "target_path": "rebuild/2008-06/client/app/v8datamodel/Commands.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/v8datamodel/commands.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/GuidItem.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/HttpTransportState.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/HttpTrustInitialize.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/IWorldStage2008.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/ImageMimeType.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/Inferred_004692f0.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/Inferred_0056e200.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/Inferred_0056e240.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/Inferred_00597bd0.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/Inferred_005fdbc0.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/Inferred_00600f10.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/Inferred_00643eb0.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/InstanceArchivableDescriptor.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/InstanceChildPermission.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/InstanceNameDescriptor.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/InstanceParentDescriptor.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/InstanceSerialization.cpp": {
+   "target_path": "rebuild/2008-06/client/app/v8tree/Instance.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/v8tree/instance.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/LDrawAssetState.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/LDrawModelWrite.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/LDrawPath.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/Leaves2008Point.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/LocalBackpack2008.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/LogArchive.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/LogManagerState.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/LuaRobloxLgc.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/LuaRobloxLiolib.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/LuaRobloxLparser.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/LuaRobloxLstring.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/LuaRobloxLtm.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/LuaRobloxLundump.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/LuaRobloxLvm.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/LuaRobloxLzio.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/MD5Hasher.cpp": {
+   "target_path": "rebuild/2008-06/client/app/util/ContentProvider.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/util/contentprovider.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/MegaTextureProxyResolve2008.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/MergeBinder.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/MeshIdValueGenericConvert.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/MetadataItemLifetime.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/MetadataReflectionSingleton.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/MotorDefaultCtor.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/MouseGetSurface.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/MoveDownSelectionVerb.cpp": {
+   "target_path": "rebuild/2008-06/client/app/v8datamodel/Commands.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/v8datamodel/commands.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/MoveHandleHit.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/NetworkClientServer2008Client.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/NetworkPhysicsSenders2008.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/NewInstanceItemRecovery_004afc70.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/PartInstanceCoordinate.cpp": {
+   "target_path": "rebuild/2008-06/client/app/v8datamodel/PartInstance.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/v8datamodel/partinstance.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/PartInstanceLifetime.cpp": {
+   "target_path": "rebuild/2008-06/client/app/v8datamodel/PartInstance.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/v8datamodel/partinstance.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/PartOutfitChanged2008.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/PeerRecovery_004b5700.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/PhysicsServiceProvider.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/PlayersServiceCreate.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/PrimitiveEdges.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/Quaternion_maxComponent_006689b0.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/RaiseRange.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/RakPeerLifecycle2008.cpp": {
+   "target_path": "rebuild/2008-06/client/network/raknet30/source/RakPeer.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/network/raknet30/source/rakpeer.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/RakPeerSendImmediate2008.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/RelativePanelLayoutCtor.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/ReliabilityLayerPacket2008.cpp": {
+   "target_path": "rebuild/2008-06/client/network/raknet30/source/ReliabilityLayer.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/network/raknet30/source/reliabilitylayer.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/ReliabilityLayerStats2008.cpp": {
+   "target_path": "rebuild/2008-06/client/network/raknet30/source/ReliabilityLayer.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/network/raknet30/source/reliabilitylayer.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/RenderBaseMeshLevelLifetime2008.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/RenderBaseMeshLifetime2008.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/ResizeToolCore.cpp": {
+   "target_path": "rebuild/2008-06/client/App/v8datamodel/Workspace.cpp",
+   "reason": "",
+   "merge_group": "rebuild/2008-06/client/app/v8datamodel/workspace.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/ResizeToolDrag.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/ResizeToolFind.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/RunServiceClassName.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/ScriptContextRecovery_005aefa0.cpp": {
+   "target_path": "rebuild/2008-06/client/app/script/scriptcontext.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/script/scriptcontext.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/SecureHtmlAdSyndicator.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/SelectionBase.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/SelectionIsSelected.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/ShootToolShoot.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/SimBodyStep.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/SlingshotBallistic.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/SlingshotToolProjectile.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/SocketLayerLifetime2008.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/SoundChannelSessionExtra.cpp": {
+   "target_path": "rebuild/2008-06/client/app/util/Sound.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/util/sound.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/SoundClassName.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/SoundServiceOpen.cpp": {
+   "target_path": "rebuild/2008-06/client/app/util/Sound.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/util/sound.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/SoundServicePlay.cpp": {
+   "target_path": "rebuild/2008-06/client/app/util/Sound.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/util/sound.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/SoundServiceProvider.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/SoundServiceStatsItemCtor.cpp": {
+   "target_path": "rebuild/2008-06/client/app/util/sound.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/util/sound.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/SoundValueConvertSoundId.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/SpatialHashRecovery_0065abd0.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/StringConverterRecovery_005be040.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/StringConverterRecovery_005beaf0.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/TPD_cframe_string.cpp": {
+   "target_path": "rebuild/2008-06/client/app/unclassified/TypedPropertyDescriptor.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/unclassified/typedpropertydescriptor.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/TextureShadePixel2008.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/TopMenuBarLifetime.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/ValueDouble2008.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/ViewNewBevelMesh.cpp": {
+   "target_path": "rebuild/2008-06/client/app/unclassified/Builder.cpp",
+   "reason": "no original path evidence",
+   "merge_group": "rebuild/2008-06/client/app/unclassified/builder.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/ViewNewPartMesh2008PBB.cpp": {
+   "target_path": "rebuild/2008-06/client/Rendering/g3d/g3dcpp/ReferenceCount.cpp",
+   "reason": "",
+   "merge_group": "rebuild/2008-06/client/rendering/g3d/g3dcpp/referencecount.cpp",
+   "conflict": "multiple sources; definition overlap and TU evidence require review"
+  },
+  "rebuild/2008-06/native-classes/WF_range_00455d70_00455d70_00455d70.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/WorkspaceGuids.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/WorkspaceHResult.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/WorkspaceRaiseError.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/WorkspaceSiteTrust.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/WorkspaceXmlWriter.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/ZlibCrc32.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  },
+  "rebuild/2008-06/native-classes/ZlibWuncompr.cpp": {
+   "target_path": null,
+   "reason": "no original path evidence",
+   "merge_group": null,
+   "conflict": null
+  }
+ }
+}

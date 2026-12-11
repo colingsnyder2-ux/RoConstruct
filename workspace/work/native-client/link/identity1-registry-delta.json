@@ -1,0 +1,482 @@
+{
+ "00407820": {
+  "name": "??$create@VDebugSettings@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VDebugSettings@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<RBX::DebugSettings> RBX::Creatable<RBX::Instance>::create<RBX::DebugSettings>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "RBX::DebugSettings",
+  "old": "??$create@VTeams@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VTeams@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "00565ac0",
+  "size": "0x138"
+ },
+ "00414e40": {
+  "name": "??$create@VLocalScript@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VLocalScript@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<RBX::LocalScript> RBX::Creatable<RBX::Instance>::create<RBX::LocalScript>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "RBX::LocalScript",
+  "old": "??$create@VScript@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VScript@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "00586d70",
+  "size": "0x160"
+ },
+ "0041ec30": {
+  "name": "??$create@VSpecialShape@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VSpecialShape@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<RBX::SpecialShape> RBX::Creatable<RBX::Instance>::create<RBX::SpecialShape>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "RBX::SpecialShape",
+  "old": "??$create@VRocket@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VRocket@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "0059fbb0",
+  "size": "0x18c"
+ },
+ "00440bf0": {
+  "name": "??$create@VSoundChannel@Soundscape@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VSoundChannel@Soundscape@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<RBX::Soundscape::SoundChannel> RBX::Creatable<RBX::Instance>::create<RBX::Soundscape::SoundChannel>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "RBX::Soundscape::SoundChannel",
+  "old": "??$create@VBodyPosition@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VBodyPosition@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "005bc480",
+  "size": "0x170"
+ },
+ "0044bdc0": {
+  "name": "??$create@VGameSettings@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VGameSettings@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<RBX::GameSettings> RBX::Creatable<RBX::Instance>::create<RBX::GameSettings>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "RBX::GameSettings",
+  "old": "??$create@VTeam@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VTeam@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "005bf680",
+  "size": "0x13c"
+ },
+ "004528d0": {
+  "name": "??$create@VVisit@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VVisit@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<RBX::Visit> RBX::Creatable<RBX::Instance>::create<RBX::Visit>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "RBX::Visit",
+  "old": "??$create@VHole@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VHole@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "005c5220",
+  "size": "0x150"
+ },
+ "0045c580": {
+  "name": "??$create@VControllerService@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VControllerService@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<RBX::ControllerService> RBX::Creatable<RBX::Instance>::create<RBX::ControllerService>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "RBX::ControllerService",
+  "old": "??$create@VForceField@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VForceField@RBX@@@boost@@XZ",
+  "basis": "CONFLICT resolved",
+  "ctor": "005cb9e0",
+  "size": "0x144"
+ },
+ "0048bc20": {
+  "name": "??$create@VBackpack@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VBackpack@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<RBX::Backpack> RBX::Creatable<RBX::Instance>::create<RBX::Backpack>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "RBX::Backpack",
+  "old": "??$create@VBodyVelocity@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VBodyVelocity@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "005d1a80",
+  "size": "0x16c"
+ },
+ "0048f220": {
+  "name": "??$create@VSpawnerService@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VSpawnerService@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<RBX::SpawnerService> RBX::Creatable<RBX::Instance>::create<RBX::SpawnerService>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "RBX::SpawnerService",
+  "old": "??$create@VDebrisService@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VDebrisService@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "005d30c0",
+  "size": "0x14c"
+ },
+ "0048f490": {
+  "name": "??$create@VShirtGraphic@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VShirtGraphic@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<RBX::ShirtGraphic> RBX::Creatable<RBX::Instance>::create<RBX::ShirtGraphic>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "RBX::ShirtGraphic",
+  "old": "??$create@VGlue@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VGlue@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "005d5510",
+  "size": "0x154"
+ },
+ "0048f700": {
+  "name": "??$create@VClothing@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VClothing@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<RBX::Clothing> RBX::Creatable<RBX::Instance>::create<RBX::Clothing>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "RBX::Clothing",
+  "old": "??$create@VSelection@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VSelection@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "005d5700",
+  "size": "0x174"
+ },
+ "0048ff70": {
+  "name": "??$create@VBodyColors@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VBodyColors@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<RBX::BodyColors> RBX::Creatable<RBX::Instance>::create<RBX::BodyColors>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "RBX::BodyColors",
+  "old": "??$create@VDebrisService@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VDebrisService@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "005d59c0",
+  "size": "0x14c"
+ },
+ "004901e0": {
+  "name": "??$create@VSkin@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VSkin@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<RBX::Skin> RBX::Creatable<RBX::Instance>::create<RBX::Skin>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "RBX::Skin",
+  "old": "??$create@VTeams@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VTeams@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "005d58c0",
+  "size": "0x138"
+ },
+ "004941d0": {
+  "name": "??$create@VPants@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VPants@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<RBX::Pants> RBX::Creatable<RBX::Instance>::create<RBX::Pants>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "RBX::Pants",
+  "old": "??$create@VSelection@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VSelection@RBX@@@boost@@XZ",
+  "basis": "CONFLICT resolved",
+  "ctor": "00493920",
+  "size": "0x174"
+ },
+ "00494250": {
+  "name": "??$create@VShirt@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VShirt@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<RBX::Shirt> RBX::Creatable<RBX::Instance>::create<RBX::Shirt>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "RBX::Shirt",
+  "old": "??$create@VSelection@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VSelection@RBX@@@boost@@XZ",
+  "basis": "CONFLICT resolved",
+  "ctor": "004939b0",
+  "size": "0x174"
+ },
+ "0049a1e0": {
+  "name": "??$create@VClient@Network@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VClient@Network@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<RBX::Network::Client> RBX::Creatable<RBX::Instance>::create<RBX::Network::Client>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "RBX::Network::Client",
+  "old": "??$create@VHole@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VHole@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "004a0990",
+  "size": "0x150"
+ },
+ "0049e810": {
+  "name": "??$create@VNetworkSettings@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VNetworkSettings@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<RBX::NetworkSettings> RBX::Creatable<RBX::Instance>::create<RBX::NetworkSettings>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "RBX::NetworkSettings",
+  "old": "??$create@VScript@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VScript@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "004aabc0",
+  "size": "0x160"
+ },
+ "004a3850": {
+  "name": "??$create@VMessage@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VMessage@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<RBX::Message> RBX::Creatable<RBX::Instance>::create<RBX::Message>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "RBX::Message",
+  "old": "??$create@VShirt@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VShirt@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "005dd120",
+  "size": "0x15c"
+ },
+ "004a4d40": {
+  "name": "??$create@VHint@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VHint@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<RBX::Hint> RBX::Creatable<RBX::Instance>::create<RBX::Hint>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "RBX::Hint",
+  "old": "??$create@VShirt@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VShirt@RBX@@@boost@@XZ",
+  "basis": "CONFLICT resolved",
+  "ctor": "004a4c80",
+  "size": "0x15c"
+ },
+ "004b2b00": {
+  "name": "??$create@VRotate@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VRotate@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<RBX::Rotate> RBX::Creatable<RBX::Instance>::create<RBX::Rotate>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "RBX::Rotate",
+  "old": "??$create@VGlue@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VGlue@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "005e4ad0",
+  "size": "0x154"
+ },
+ "004b2d70": {
+  "name": "??$create@VRotateP@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VRotateP@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<RBX::RotateP> RBX::Creatable<RBX::Instance>::create<RBX::RotateP>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "RBX::RotateP",
+  "old": "??$create@VGlue@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VGlue@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "005e4c60",
+  "size": "0x154"
+ },
+ "004b2fe0": {
+  "name": "??$create@VRotateV@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VRotateV@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<RBX::RotateV> RBX::Creatable<RBX::Instance>::create<RBX::RotateV>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "RBX::RotateV",
+  "old": "??$create@VGlue@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VGlue@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "005e4dd0",
+  "size": "0x154"
+ },
+ "00577090": {
+  "name": "??$create@VGuiRoot@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VGuiRoot@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<RBX::GuiRoot> RBX::Creatable<RBX::Instance>::create<RBX::GuiRoot>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "RBX::GuiRoot",
+  "old": "??$create@VForceField@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VForceField@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "00573b10",
+  "size": "0x144"
+ },
+ "005780e0": {
+  "name": "??$create@VLocalBackpackItem@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VLocalBackpackItem@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<RBX::LocalBackpackItem> RBX::Creatable<RBX::Instance>::create<RBX::LocalBackpackItem>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "RBX::LocalBackpackItem",
+  "old": "??$create@VBodyGyro@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VBodyGyro@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "005fccd0",
+  "size": "0x188"
+ },
+ "0057ffc0": {
+  "name": "??$create@VMotorFeature@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VMotorFeature@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<RBX::MotorFeature> RBX::Creatable<RBX::Instance>::create<RBX::MotorFeature>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "RBX::MotorFeature",
+  "old": "??$create@VHole@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VHole@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "0060c910",
+  "size": "0x150"
+ },
+ "005804a0": {
+  "name": "??$create@VVelocityMotor@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VVelocityMotor@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<RBX::VelocityMotor> RBX::Creatable<RBX::Instance>::create<RBX::VelocityMotor>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "RBX::VelocityMotor",
+  "old": "??$create@VVelocityMotor@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VVelocityMotor@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "0060bbb0",
+  "size": "0x170"
+ },
+ "005bd600": {
+  "name": "??$create@VStockSound@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VStockSound@@@boost@@XZ",
+  "signature": "boost::shared_ptr<StockSound> RBX::Creatable<RBX::Instance>::create<StockSound>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "StockSound",
+  "old": "??$create@VBodyPosition@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VBodyPosition@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "005bd250",
+  "size": "0x170"
+ },
+ "005c0b60": {
+  "name": "??$create@VClickDetector@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VClickDetector@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<RBX::ClickDetector> RBX::Creatable<RBX::Instance>::create<RBX::ClickDetector>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "RBX::ClickDetector",
+  "old": "??$create@VDebrisService@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VDebrisService@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "006297e0",
+  "size": "0x14c"
+ },
+ "005c12b0": {
+  "name": "??$create@VFlagStandService@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VFlagStandService@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<RBX::FlagStandService> RBX::Creatable<RBX::Instance>::create<RBX::FlagStandService>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "RBX::FlagStandService",
+  "old": "??$create@VDebrisService@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VDebrisService@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "0062ccd0",
+  "size": "0x14c"
+ },
+ "005c1520": {
+  "name": "??$create@VForceField@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VForceField@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<RBX::ForceField> RBX::Creatable<RBX::Instance>::create<RBX::ForceField>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "RBX::ForceField",
+  "old": "??$create@VBodyColors@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VBodyColors@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "0062d6b0",
+  "size": "0x148"
+ },
+ "005c1a00": {
+  "name": "??$create@VBodyGyro@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VBodyGyro@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<RBX::BodyGyro> RBX::Creatable<RBX::Instance>::create<RBX::BodyGyro>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "RBX::BodyGyro",
+  "old": "??$create@VRocket@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VRocket@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "00632070",
+  "size": "0x18c"
+ },
+ "005c1c70": {
+  "name": "??$create@VBodyForce@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VBodyForce@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<RBX::BodyForce> RBX::Creatable<RBX::Instance>::create<RBX::BodyForce>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "RBX::BodyForce",
+  "old": "??$create@VGlue@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VGlue@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "006324f0",
+  "size": "0x154"
+ },
+ "005c1ee0": {
+  "name": "??$create@VBodyThrust@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VBodyThrust@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<RBX::BodyThrust> RBX::Creatable<RBX::Instance>::create<RBX::BodyThrust>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "RBX::BodyThrust",
+  "old": "??$create@VScript@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VScript@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "006325e0",
+  "size": "0x160"
+ },
+ "005c2150": {
+  "name": "??$create@VBodyPosition@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VBodyPosition@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<RBX::BodyPosition> RBX::Creatable<RBX::Instance>::create<RBX::BodyPosition>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "RBX::BodyPosition",
+  "old": "??$create@VSelection@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VSelection@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "00632190",
+  "size": "0x174"
+ },
+ "005c23c0": {
+  "name": "??$create@VBodyVelocity@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VBodyVelocity@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<RBX::BodyVelocity> RBX::Creatable<RBX::Instance>::create<RBX::BodyVelocity>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "RBX::BodyVelocity",
+  "old": "??$create@VBodyPosition@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VBodyPosition@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "00632290",
+  "size": "0x170"
+ },
+ "005c2630": {
+  "name": "??$create@VBodyAngularVelocity@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VBodyAngularVelocity@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<RBX::BodyAngularVelocity> RBX::Creatable<RBX::Instance>::create<RBX::BodyAngularVelocity>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "RBX::BodyAngularVelocity",
+  "old": "??$create@VBodyPosition@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VBodyPosition@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "00632400",
+  "size": "0x170"
+ },
+ "005c32f0": {
+  "name": "??$create@VSparkles@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VSparkles@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<RBX::Sparkles> RBX::Creatable<RBX::Instance>::create<RBX::Sparkles>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "RBX::Sparkles",
+  "old": "??$create@VBodyColors@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VBodyColors@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "0063da90",
+  "size": "0x148"
+ },
+ "005c3da0": {
+  "name": "??$create@VObjectValue@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VObjectValue@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<RBX::ObjectValue> RBX::Creatable<RBX::Instance>::create<RBX::ObjectValue>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "RBX::ObjectValue",
+  "old": "??$create@VTeams@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VTeams@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "005c3ab0",
+  "size": "0x138"
+ },
+ "005d9280": {
+  "name": "??$create@V?$FilteredSelection@VPartInstance@RBX@@@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@V?$FilteredSelection@VPartInstance@RBX@@@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<?$FilteredSelection@VPartInstance@RBX@@@RBX> RBX::Creatable<RBX::Instance>::create<?$FilteredSelection@VPartInstance@RBX@@@RBX>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "?$FilteredSelection@VPartInstance@RBX@@@RBX",
+  "old": "??$create@VGlue@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VGlue@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "005d8740",
+  "size": "0x154"
+ },
+ "00616ee0": {
+  "name": "??$create@V?$FilteredSelection@VInstance@RBX@@@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@V?$FilteredSelection@VInstance@RBX@@@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<?$FilteredSelection@VInstance@RBX@@@RBX> RBX::Creatable<RBX::Instance>::create<?$FilteredSelection@VInstance@RBX@@@RBX>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "?$FilteredSelection@VInstance@RBX@@@RBX",
+  "old": "??$create@VGlue@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VGlue@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "00616b00",
+  "size": "0x154"
+ },
+ "00639700": {
+  "name": "??$create@V?$Value@H$1?sIntValue@RBX@@3PADA@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@V?$Value@H$1?sIntValue@RBX@@3PADA@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<?$Value@H$1?sIntValue@RBX@@3PADA@RBX> RBX::Creatable<RBX::Instance>::create<?$Value@H$1?sIntValue@RBX@@3PADA@RBX>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "?$Value@H$1?sIntValue@RBX@@3PADA@RBX",
+  "old": "??$create@VSkin@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VSkin@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "00638170",
+  "size": "0x134"
+ },
+ "00639780": {
+  "name": "??$create@V?$Value@_N$1?sBoolValue@RBX@@3PADA@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@V?$Value@_N$1?sBoolValue@RBX@@3PADA@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<?$Value@_N$1?sBoolValue@RBX@@3PADA@RBX> RBX::Creatable<RBX::Instance>::create<?$Value@_N$1?sBoolValue@RBX@@3PADA@RBX>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "?$Value@_N$1?sBoolValue@RBX@@3PADA@RBX",
+  "old": "??$create@VSkin@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VSkin@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "00638260",
+  "size": "0x134"
+ },
+ "00639800": {
+  "name": "??$create@V?$Value@N$1?sDoubleValue@RBX@@3PADA@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@V?$Value@N$1?sDoubleValue@RBX@@3PADA@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<?$Value@N$1?sDoubleValue@RBX@@3PADA@RBX> RBX::Creatable<RBX::Instance>::create<?$Value@N$1?sDoubleValue@RBX@@3PADA@RBX>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "?$Value@N$1?sDoubleValue@RBX@@3PADA@RBX",
+  "old": "??$create@VTeams@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VTeams@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "00638380",
+  "size": "0x138"
+ },
+ "00639880": {
+  "name": "??$create@V?$Value@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@$1?sStringValue@RBX@@3PADA@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@V?$Value@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@$1?sStringValue@RBX@@3PADA@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<?$Value@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@$1?sStringValue@RBX@@3PADA@RBX> RBX::Creatable<RBX::Instance>::create<?$Value@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@$1?sStringValue@RBX@@3PADA@RBX>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "?$Value@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@$1?sStringValue@RBX@@3PADA@RBX",
+  "old": "??$create@VDebrisService@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VDebrisService@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "00638490",
+  "size": "0x14c"
+ },
+ "00639900": {
+  "name": "??$create@V?$Value@VVector3@G3D@@$1?sVector3Value@RBX@@3PADA@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@V?$Value@VVector3@G3D@@$1?sVector3Value@RBX@@3PADA@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<?$Value@VVector3@G3D@@$1?sVector3Value@RBX@@3PADA@RBX> RBX::Creatable<RBX::Instance>::create<?$Value@VVector3@G3D@@$1?sVector3Value@RBX@@3PADA@RBX>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "?$Value@VVector3@G3D@@$1?sVector3Value@RBX@@3PADA@RBX",
+  "old": "??$create@VTeam@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VTeam@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "00638660",
+  "size": "0x13c"
+ },
+ "00639980": {
+  "name": "??$create@V?$Value@VCoordinateFrame@G3D@@$1?sCFrameValue@RBX@@3PADA@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@V?$Value@VCoordinateFrame@G3D@@$1?sCFrameValue@RBX@@3PADA@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<?$Value@VCoordinateFrame@G3D@@$1?sCFrameValue@RBX@@3PADA@RBX> RBX::Creatable<RBX::Instance>::create<?$Value@VCoordinateFrame@G3D@@$1?sCFrameValue@RBX@@3PADA@RBX>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "?$Value@VCoordinateFrame@G3D@@$1?sCFrameValue@RBX@@3PADA@RBX",
+  "old": "??$create@VScript@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VScript@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "006387b0",
+  "size": "0x160"
+ },
+ "00639a00": {
+  "name": "??$create@V?$Value@VColor3@G3D@@$1?sColor3Value@RBX@@3PADA@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@V?$Value@VColor3@G3D@@$1?sColor3Value@RBX@@3PADA@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<?$Value@VColor3@G3D@@$1?sColor3Value@RBX@@3PADA@RBX> RBX::Creatable<RBX::Instance>::create<?$Value@VColor3@G3D@@$1?sColor3Value@RBX@@3PADA@RBX>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "?$Value@VColor3@G3D@@$1?sColor3Value@RBX@@3PADA@RBX",
+  "old": "??$create@VTeam@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VTeam@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "006388b0",
+  "size": "0x13c"
+ },
+ "00639a80": {
+  "name": "??$create@V?$Value@VBrickColor@RBX@@$1?sBrickColorValue@2@3PADA@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@V?$Value@VBrickColor@RBX@@$1?sBrickColorValue@2@3PADA@RBX@@@boost@@XZ",
+  "signature": "boost::shared_ptr<?$Value@VBrickColor@RBX@@$1?sBrickColorValue@2@3PADA@RBX> RBX::Creatable<RBX::Instance>::create<?$Value@VBrickColor@RBX@@$1?sBrickColorValue@2@3PADA@RBX>()",
+  "owner_class": "RBX::Creatable<RBX::Instance>",
+  "product_class": "?$Value@VBrickColor@RBX@@$1?sBrickColorValue@2@3PADA@RBX",
+  "old": "??$create@VSkin@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VSkin@RBX@@@boost@@XZ",
+  "basis": "strong",
+  "ctor": "006389f0",
+  "size": "0x134"
+ }
+}

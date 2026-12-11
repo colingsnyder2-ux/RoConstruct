@@ -1,0 +1,1 @@
+{"compiler_build": 21022, "jobs": [{"source": "native-classes/AutoRecover_004c0420.cpp", "checks": [{"addr": "0071f210", "symbol": "?GetWriteOffset@BitStream@RakNet@@QBEHXZ"}, {"addr": "004c0420", "symbol": "?SendImmediate@ProfiledRakPeer@@IAE_NPADHW4PacketPriority@@W4PacketReliability@@DUSystemAddress@@_N4_J@Z"}]}]}

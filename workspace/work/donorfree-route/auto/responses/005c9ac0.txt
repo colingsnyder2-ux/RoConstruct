@@ -1,0 +1,41 @@
+
+============================== 17:52:24 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the header path and the explicit-instantiation approach are guesses. No class header excerpt was available.
+#include "script/Script.h"
+
+// Explicitly instantiate the protected FactoryProduct constructor for Script/Instance/sScript.
+template RBX::FactoryProduct<RBX::Script, RBX::Instance, &RBX::sScript>::FactoryProduct();
+```
+
+============================== 17:52:44 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the mangled name (3PADA) says the template argument is a `char*` variable, but the
+// header's own sScript is an array (`char (*)[]`). I rename the header's declaration while
+// including it, then declare the real `char* RBX::sScript`.
+// INFERRED: the header path and the explicit-instantiation approach are guesses.
+#define sScript sScript_hdr_array
+#include "script/Script.h"
+#undef sScript
+
+namespace RBX {
+    extern char* sScript;
+}
+
+// Explicitly instantiate the protected FactoryProduct constructor for Script/Instance/sScript.
+template RBX::FactoryProduct<RBX::Script, RBX::Instance, RBX::sScript>::FactoryProduct();
+```
+
+============================== 17:53:02 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the earlier attempt redeclared RBX::sScript, which gave C2975.
+// This version uses the header's own RBX::sScript declaration unchanged.
+// INFERRED: the header path and the explicit-instantiation approach are guesses.
+#include "script/Script.h"
+
+// Explicitly instantiate the protected FactoryProduct constructor for Script/Instance/sScript.
+template RBX::FactoryProduct<RBX::Script, RBX::Instance, RBX::sScript>::FactoryProduct();
+```

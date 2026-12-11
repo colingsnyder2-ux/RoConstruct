@@ -1,0 +1,182 @@
+
+============================== 21:10:36 api:claude-sonnet-5-5
+
+============================== 21:10:38 api:claude-sonnet-5-5
+
+============================== 21:10:38 api:claude-sonnet-5-5
+
+============================== 21:10:38 api:claude-sonnet-5-5
+
+============================== 21:10:38 api:claude-opus-5-5
+
+============================== 21:13:31 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: No GImage header was provided, so GImage is declared locally with only a virtual
+// destructor. The compiler generates the vector deleting destructor (??_E) as vtable slot 0
+// once the vtable is emitted, which happens when the constructor is used below. It calls the
+// external ~GImage (0x50e230), tests the delete flag, calls operator delete and returns this.
+namespace G3D {
+
+class GImage {
+public:
+    GImage() {}
+    virtual ~GImage();   // defined elsewhere (0x0050e230)
+private:
+    // INFERRED: real members omitted; they are not needed for the deleting destructor.
+    int _pad[8];
+};
+
+}
+
+// INFERRED: this helper only forces the vtable and the deleting destructor to be emitted.
+extern "C" G3D::GImage* fn_force_gimage_vtable()
+{
+    return new G3D::GImage();
+}
+```
+============================== 21:13:40 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: No GImage header was provided, so GImage is declared locally with only a virtual
+// destructor. The compiler generates the vector deleting destructor (??_E) as vtable slot 0
+// once the vtable is emitted. It calls the external ~GImage (0x50e230), tests the delete flag,
+// calls operator delete and returns this.
+namespace G3D {
+
+class GImage {
+public:
+    GImage();
+    virtual ~GImage();   // defined elsewhere (0x0050e230), not defined here
+private:
+    // INFERRED: real members omitted; they are not needed for the deleting destructor.
+    int _pad[8];
+};
+
+// INFERRED: an out-of-line constructor, using a real class-member name, only forces the vtable
+// and the compiler-generated vector deleting destructor to be emitted in this translation unit.
+GImage::GImage()
+{
+}
+
+}
+```
+============================== 21:14:03 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: No GImage header was provided, so GImage is declared locally with a virtual
+// destructor that is defined elsewhere (0x0050e230). The compiler emits the ??_E
+// deleting destructor as vtable slot 0 once the vtable is emitted.
+// INFERRED: the original body tests only bit 0 of the delete flag and has no array-destroy
+// path. I guessed this happens when the class has no default constructor, so the only
+// constructor takes an argument. I could not check this against the compiler.
+namespace G3D {
+
+class GImage {
+public:
+    GImage(int channels);
+    virtual ~GImage();   // defined elsewhere (0x0050e230), not defined here
+private:
+    // INFERRED: real members omitted; they are not needed for the deleting destructor.
+    int _pad[8];
+};
+
+// INFERRED: an out-of-line constructor, using a real class-member name, only forces the vtable
+// and the compiler-generated deleting destructor to be emitted in this translation unit.
+GImage::GImage(int channels)
+{
+    _pad[0] = channels;
+}
+
+}
+```
+============================== 21:14:48 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: No GImage header was provided, so GImage is declared locally. Its virtual
+// destructor is defined elsewhere (0x0050e230), so ~GImage is only declared here.
+// INFERRED: The original body tests only bit 0 of the delete flag and has no array-destroy
+// path. I assume that happens when the class has no default constructor. I could not
+// check this against the compiler.
+// INFERRED: Defining a constructor out of line forces the compiler to emit the vtable
+// and the deleting destructor in this translation unit.
+// INFERRED: This draft is not verified. The original symbol is ??_E, but the scalar-only
+// body suggests the compiler may emit ??_G here, which would not match by name.
+namespace G3D {
+
+class GImage {
+public:
+    GImage(int channels, int width);
+    virtual ~GImage();   // defined elsewhere (0x0050e230)
+private:
+    // INFERRED: real members omitted; the deleting destructor does not need them.
+    int _pad[8];
+};
+
+GImage::GImage(int channels, int width)
+{
+    _pad[0] = channels;
+    _pad[1] = width;
+}
+
+}
+```
+============================== 21:15:10 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: No GImage header was available, so GImage is declared here.
+// The virtual destructor is defined elsewhere (0x0050e230) and is not defined in this file.
+//
+// INFERRED: The original body is a plain scalar deleting destructor:
+//   call ~GImage, then if (flags & 1) operator delete(this), then return this.
+// It has no array-destroy path. That suggests the linker's identical-code folding
+// merged ??_G into the ??_E symbol. The compiler normally names this thunk ??_G.
+// C++ source cannot define either ??_E or ??_G directly. This file therefore only
+// emits the vtable, which makes the compiler generate the deleting destructor here.
+// It may still come out under the ??_G name rather than ??_E.
+namespace G3D {
+
+class GImage {
+public:
+    GImage(int channels);
+    virtual ~GImage();   // defined elsewhere (0x0050e230)
+private:
+    // INFERRED: real members omitted; they are not needed for the deleting destructor.
+    int _pad[8];
+};
+
+// INFERRED: This out-of-line constructor is a stand-in. Its only job is to make the
+// compiler emit the vtable and the generated deleting destructor in this translation unit.
+GImage::GImage(int channels)
+{
+    _pad[0] = channels;
+}
+
+}
+```
+============================== 21:47:29 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+
+namespace G3D {
+class GImage {
+public:
+    // Defined elsewhere (0x0050e230, ??1GImage@G3D@@UAE@XZ).
+    virtual ~GImage();
+};
+}
+
+// INFERRED: no class header was available, so the compiler-generated deleting
+// destructor cannot be emitted from a class definition. This is written
+// explicitly as a __thiscall-compatible __fastcall helper that follows the
+// disassembly: destroy the object, then delete it if bit 0 of the flag is set.
+extern "C" G3D::GImage* __fastcall fn_0045acc0(G3D::GImage* self, int unusedEdx, unsigned int flags)
+{
+    self->G3D::GImage::~GImage();
+    if (flags & 1) {
+        ::operator delete(self);
+    }
+    return self;
+}
+```

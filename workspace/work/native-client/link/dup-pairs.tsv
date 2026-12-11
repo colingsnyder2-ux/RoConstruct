@@ -1,0 +1,685 @@
+count	kept	ignored	class	sample
+765	OneBuildDataZero.obj	pre5962_pre5872_analog.lib(OneBuildDataZero.obj)	conflict-analog-analog	_g_00849760
+173	OneBuildDataZero.obj	OneBuildDataGaps.obj	conflict-analog-analog	_g_00972734
+56	G3DGLCaps.obj	Unit_004711a0.obj	conflict-native-native	"public: static bool __cdecl G3D::GLCaps::hasBug_glMultiTexCoord3fvARB(void)" (?hasBug_glMultiTexCoord3fvARB@GLCaps@G3D@
+50	pre5962_pre5872_analog.lib(0058f230.obj)	MSVCPRT.LIB(MSVCP90.dll)	conflict-analog-analog	"public: __thiscall std::basic_stringstream<char,struct std::char_traits<char>,class std::allocator<char> >::basic_strin
+45	Humanoid2008.obj	client_app_humanoid_Humanoid.cpp.obj	drop-candidate	"private: virtual bool __thiscall RBX::Humanoid::askSetParent(class RBX::Instance const *)const " (?askSetParent@Humanoi
+43	BodyMovers.obj	client_app_v8datamodel_BodyMovers.cpp.obj	drop-candidate	"public: virtual bool __thiscall RBX::BodyMover::askSetParent(class RBX::Instance const *)const " (?askSetParent@BodyMov
+42	PropertyGridItems2008.obj	client_win_PropGrid.cpp.obj	drop-candidate	"public: virtual void __thiscall Vector3Item::update(class RBX::SelectionGroup *)" (?update@Vector3Item@@UAEXPAVSelectio
+42	client_network_raknet30_source_RakPeer.cpp.obj	RakNet.lib(RakPeer.obj)	conflict-analog-analog	"struct Packet * __cdecl AllocPacket(unsigned int)" (?AllocPacket@@YAPAUPacket@@I@Z)
+40	PropertyGridItems2008.obj	PropertyGridItems2008.obj	conflict-native-native	"public: virtual void __thiscall Vector3Item::update(class RBX::SelectionGroup *)" (?update@Vector3Item@@UAEXPAVSelectio
+39	AppUnit588_2008ChangeHistory.obj	client_app_v8datamodel_V8datamodelMiscA.cpp.obj	drop-candidate	"public: static class RBX::ChangeHistoryService * __cdecl RBX::ServiceProvider::find<class RBX::ChangeHistoryService>(cl
+38	PartInstanceProperties.obj	client_app_v8datamodel_PartInstance.cpp.obj	drop-candidate	"public: bool __thiscall RBX::PartInstance::getCanCollide(void)const " (?getCanCollide@PartInstance@RBX@@QBE_NXZ)
+38	Camera.obj	client_app_v8datamodel_V8datamodelMiscAE.cpp.obj	drop-candidate	"private: void __thiscall RBX::Camera::setGCameraCoordinateFrame(class G3D::CoordinateFrame const &)" (?setGCameraCoordi
+38	DocumentInitialize.obj	client_app_unclassified_DocumentInitialize.cpp.obj	drop-candidate	"public: virtual void __thiscall ReportAbuseVerb::doIt(class RBX::IDataState *)" (?doIt@ReportAbuseVerb@@UAEXPAVIDataSta
+36	OneBuildGuardHeap.fixed.obj	OneBuildGuardHeap.obj	conflict-analog-analog	"void __cdecl `anonymous namespace'::fillBytes(void *,unsigned long,unsigned char)" (?fillBytes@?A0x3562d6d1@@YAXPAXKE@Z
+35	fresh_AppUnit5A0_2008Workspace.obj	client_app_v8datamodel_V8datamodelMiscCZ.cpp.obj	conflict-analog-analog	"private: virtual bool __thiscall RBX::Workspace::askAddChild(class RBX::Instance const *)const " (?askAddChild@Workspac
+34	SleepStage2008.obj	SleepStage2008.obj	conflict-native-native	"private: enum RBX::Sim::AssemblyState __thiscall RBX::SleepStage::getState(class RBX::Assembly *)" (?getState@SleepStag
+34	SleepStage2008.obj	client_app_v8world_sleepstage2.cpp.obj	drop-candidate	"private: enum RBX::Sim::AssemblyState __thiscall RBX::SleepStage::getState(class RBX::Assembly *)" (?getState@SleepStag
+32	G3DTexture.obj	Unit_00472f10.obj	conflict-native-native	"public: __thiscall G3D::Texture::Settings::Settings(void)" (??0Settings@Texture@G3D@@QAE@XZ)
+32	Clump.obj	client_app_v8world_V8worldMiscM.cpp.obj	drop-candidate	"public: class RBX::SimJob * __thiscall RBX::Clump::getSimJob(void)" (?getSimJob@Clump@RBX@@QAEPAVSimJob@2@XZ)
+31	client_app_v8tree_Instance.cpp.obj	OneBuildLayoutInstance.obj	conflict-analog-analog	"unsigned int __cdecl nativeSeatInstanceSize(void)" (?nativeSeatInstanceSize@@YAIXZ)
+30	DxUserInput.obj	client_win_DxUserInput.cpp.obj	drop-candidate	"public: __thiscall DxCriticalSection::DxCriticalSection(void)" (??0DxCriticalSection@@QAE@XZ)
+29	LocalBackpack2008.obj	client_app_v8datamodel_LocakBackpack.cpp.obj	drop-candidate	"public: static int __cdecl RBX::GuiRoot::normalizedFontSize(int)" (?normalizedFontSize@GuiRoot@RBX@@SAHH@Z)
+29	client_app_v8datamodel_workspace.cpp.obj	client_app_v8datamodel_ToolVerbFactories.cpp.obj	conflict-analog-analog	"public: virtual class RBX::MouseCommand * __thiscall RBX::TToolVerb<class RBX::AxisMoveTool,class RBX::RunStateVerb>::n
+29	AppUnit49C_2008Streaming.obj	client_network_Streaming.cpp.obj	drop-candidate	"void __cdecl RBX::Network::serializeEnum(class RBX::Reflection::ConstProperty const &,class RakNet::BitStream &)" (?ser
+29	client_app_v8datamodel_V8datamodelMiscBY.cpp.obj	client_app_v8datamodel_V8datamodelMiscER.cpp.obj	conflict-analog-analog	"public: virtual class RBX::Primitive const * __thiscall RBX::ModelInstance::getBiggestPrimitive(void)const " (?getBigge
+27	AdornG3D.obj	client_rendering_appdraw_AdornG3D.cpp.obj	drop-candidate	"public: virtual class G3D::Rect2D __thiscall RBX::AdornG3D::getViewport(void)const " (?getViewport@AdornG3D@RBX@@UBE?AV
+26	NetworkPlayers.obj	client_network_Players.cpp.obj	drop-candidate	"public: static bool __cdecl RBX::Network::Players::clientIsPresent(class RBX::Instance const *,bool)" (?clientIsPresent
+25	Humanoid2008Parts.obj	Humanoid2008Parts.obj	conflict-native-native	"private: virtual class RBX::ContactManager * __thiscall RBX::Humanoid::getContactManager(void)" (?getContactManager@Hum
+25	AppUnit66CRunDragger.obj	client_app_tool_RunDragger.cpp.obj	drop-candidate	"public: void __thiscall RBX::RunDragger::SnapInfo::updateSurfaceFromHit(void)" (?updateSurfaceFromHit@SnapInfo@RunDragg
+25	Humanoid2008Parts.obj	client_app_humanoid_HumanoidMiscD.cpp.obj	drop-candidate	"private: virtual class RBX::ContactManager * __thiscall RBX::Humanoid::getContactManager(void)" (?getContactManager@Hum
+25	client_app_v8xml_XmlElement.cpp.obj	00495d60.obj	conflict-analog-analog	"public: bool __thiscall XmlNameValuePair::isValueEqual(class RBX::Name const *)const " (?isValueEqual@XmlNameValuePair@
+24	AppUnit5E8_2008World.obj	client_app_v8world_V8worldMiscL.cpp.obj	drop-candidate	"public: class RBX::Kernel & __thiscall RBX::World::getKernel(void)" (?getKernel@World@RBX@@QAEAAVKernel@2@XZ)
+23	TypedPropertyStringMembersB2008.obj	client_app_v8tree_enumproperty.cpp.obj	drop-candidate	"private: virtual void __thiscall RBX::Reflection::TypedPropertyDescriptor<int>::readValue(class RBX::Reflection::Descri
+23	AppUnit5E8_2008World.obj	005e9940.obj	drop-candidate	"public: class RBX::Kernel & __thiscall RBX::World::getKernel(void)" (?getKernel@World@RBX@@QAEAAVKernel@2@XZ)
+22	NetworkPlayer.obj	client_network_Player.cpp.obj	drop-candidate	"public: void __thiscall RBX::Network::Player::setTeamColor(class RBX::BrickColor)" (?setTeamColor@Player@Network@RBX@@Q
+21	client_app_v8datamodel_debugsettings__debugsettings.cpp.obj	member_rebuild_2008_06_native_classes_debugsettings.cpp.obj	conflict-analog-analog	"public: bool __thiscall RBX::DebugSettings::getValidatingDebug(void)const " (?getValidatingDebug@DebugSettings@RBX@@QBE
+21	AppUnit668TreeStage2.obj	AppUnit668TreeStage2.obj	conflict-native-native	"public: class RBX::Assembly * __thiscall RBX::TreeStage::createAssembly(class RBX::Primitive *)" (?createAssembly@TreeS
+21	StatsService.obj	W2_StatsCreate_005ca1c0.obj	conflict-native-native	"public: double __thiscall RBX::Stats::Item::getValue(void)" (?getValue@Item@Stats@RBX@@QAENXZ)
+21	client_app_v8datamodel_debugsettings__debugsettings.cpp.obj	client_app_v8datamodel_DebugSettings.cpp.obj	conflict-analog-analog	"public: bool __thiscall RBX::DebugSettings::getValidatingDebug(void)const " (?getValidatingDebug@DebugSettings@RBX@@QBE
+21	StatsService.obj	client_app_v8datamodel_Stats.cpp.obj	drop-candidate	"public: double __thiscall RBX::Stats::Item::getValue(void)" (?getValue@Item@Stats@RBX@@QAENXZ)
+21	OneBuildXmlSerializer.obj	client_app_v8xml_xmlserializer.cpp.obj	conflict-analog-analog	"private: void __thiscall TextXmlParser::skipWhitespace(void)" (?skipWhitespace@TextXmlParser@@AAEXXZ)
+21	AppUnit668TreeStage2.obj	client_app_v8world_SpatialFilter.cpp.obj	drop-candidate	"public: class RBX::Assembly * __thiscall RBX::TreeStage::createAssembly(class RBX::Primitive *)" (?createAssembly@TreeS
+21	OneBuildXmlSerializer.obj	pre5962_pre5872_analog.lib(0058f230.obj)	conflict-analog-analog	"private: void __thiscall TextXmlParser::skipWhitespace(void)" (?skipWhitespace@TextXmlParser@@AAEXXZ)
+20	AppUnit588_2008RootInstance.obj	client_app_v8datamodel_rootinstance.cpp.obj	drop-candidate	"public: void __thiscall RBX::RootInstance::setInsertPoint(class G3D::Vector3 const &)" (?setInsertPoint@RootInstance@RB
+19	PrimitiveLifetime.obj	fresh_PrimitiveLifetime.obj	drop-candidate	"public: class G3D::CoordinateFrame const & __thiscall RBX::Primitive::getCoordinateFrame(void)const " (?getCoordinateFr
+19	Hopper.obj	client_app_v8datamodel_Hopper.cpp.obj	drop-candidate	"public: class RBX::TextureId const __thiscall RBX::BackpackItem::getTextureId(void)const " (?getTextureId@BackpackItem@
+19	PrimitiveLifetime.obj	client_app_v8world_V8worldMiscK.cpp.obj	drop-candidate	"public: class G3D::CoordinateFrame const & __thiscall RBX::Primitive::getCoordinateFrame(void)const " (?getCoordinateFr
+19	OneBuildXmlTags.obj	00495d60.obj	conflict-analog-analog	"class RBX::Name const & const tag_hash" (?tag_hash@@3ABVName@RBX@@B)
+19	client_app_v8datamodel_PVInstance.cpp.obj	pre5961_pre5871_unplaced.lib(006089a0.obj)	conflict-analog-analog	"public: void __thiscall RBX::PVInstance::moveToPoint(class G3D::Vector3)" (?moveToPoint@PVInstance@RBX@@QAEXVVector3@G3
+19	PrimitiveLifetime.obj	pre5961_pre5871_unplaced.lib(005e7d80.obj)	drop-candidate	"protected: float __thiscall RBX::Primitive::computeJointK(void)const " (?computeJointK@Primitive@RBX@@IBEMXZ)
+18	NetworkReplicator2008Items.obj	client_network_Replicator.cpp.obj	drop-candidate	"private: virtual bool __thiscall RBX::Network::Replicator::remoteDeleteOnDisconnect(class RBX::Instance const *)const "
+17	pre2036_SoundChannel.obj	pre2127_SoundChannel.obj	conflict-analog-analog	"private: void __thiscall RBX::Soundscape::SoundChannel::updateLooped(void)" (?updateLooped@SoundChannel@Soundscape@RBX@
+17	AppUnit558_2008Instance.obj	client_app_v8tree_Instance.cpp.obj	drop-candidate	"public: virtual void __thiscall RBX::Instance::setName(class std::basic_string<char,struct std::char_traits<char>,class
+17	AppUnit558_2008Instance.obj	OneBuildLayoutInstance.obj	drop-candidate	"public: virtual void __thiscall RBX::Instance::setName(class std::basic_string<char,struct std::char_traits<char>,class
+17	HumanoidCamera.obj	client_app_humanoid_HumanoidCamera.cpp.obj	drop-candidate	"private: virtual class RBX::Body * __thiscall RBX::Humanoid::getBody(int)" (?getBody@Humanoid@RBX@@EAEPAVBody@2@H@Z)
+17	PrimitiveState.obj	client_app_v8world_Primitive.cpp.obj	drop-candidate	"public: void __thiscall RBX::Primitive::setDragging(bool)" (?setDragging@Primitive@RBX@@QAEX_N@Z)
+16	client_app_v8kernel_kernel.cpp.obj	KernelStep.obj	drop-candidate	"public: float __thiscall RBX::Kernel::bodyKineticEnergy(void)const " (?bodyKineticEnergy@Kernel@RBX@@QBEMXZ)
+16	AppUnit610_2008NullTool.obj	client_app_tool_NullTool.cpp.obj	drop-candidate	"public: virtual __thiscall RBX::NewNullTool::~NewNullTool(void)" (??1NewNullTool@RBX@@UAE@XZ)
+16	CRobloxWndWindow.obj	client_app_util_CRobloxWnd.cpp.obj	drop-candidate	"public: void __thiscall CRobloxWnd::OnSize(unsigned int,int,int)" (?OnSize@CRobloxWnd@@QAEXIHH@Z)
+16	GuiItem.obj	00618a40.obj	drop-candidate	"public: static class G3D::Color4 const & __cdecl RBX::GuiItem::disabledFill(void)" (?disabledFill@GuiItem@RBX@@SAABVCol
+16	AppUnit49C_2008Streaming.obj	004a6ea0.obj	drop-candidate	"class RakNet::BitStream & __cdecl RBX::Network::operator<<(class RakNet::BitStream &,bool)" (??6Network@RBX@@YAAAVBitSt
+15	pre2036_SoundChannel.obj	client_app_util_Sound.cpp.obj	conflict-analog-analog	"private: void __thiscall RBX::Soundscape::SoundChannel::updateLooped(void)" (?updateLooped@SoundChannel@Soundscape@RBX@
+15	AppUnit564_2008Type.obj	client_app_reflection_reflection_property.cpp.obj	drop-candidate	"public: static class RBX::Reflection::Type const & __cdecl RBX::Reflection::Type::singleton<class boost::shared_ptr<cla
+15	NetworkIDManager2008.obj	client_network_raknet30_source_NetworkIDManager.cpp.obj	drop-candidate	"public: bool __thiscall NetworkIDNode::operator==(struct NetworkIDNode const &)const " (??8NetworkIDNode@@QBE_NABU0@@Z)
+15	004908a0.obj	MSVCPRT.LIB(MSVCP90.dll)	conflict-analog-analog	"public: __thiscall std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >::~basic_string<cha
+14	fresh_AppUnit438PropGrid.obj	client_win_WinMiscN.cpp.obj	conflict-analog-analog	"public: int __thiscall CPropGrid::OnCreate(struct tagCREATESTRUCTA *)" (?OnCreate@CPropGrid@@QAEHPAUtagCREATESTRUCTA@@@
+14	AppUnit564_2008Type.obj	client_app_v8datamodel_Selection.cpp.obj	drop-candidate	"public: static class RBX::Reflection::Type const & __cdecl RBX::Reflection::Type::singleton<class boost::shared_ptr<cla
+14	Camera.obj	client_app_v8datamodel_Camera.cpp.obj	drop-candidate	"private: void __thiscall RBX::Camera::tellCameraMoved(void)" (?tellCameraMoved@Camera@RBX@@AAEXXZ)
+14	GuiItem.obj	client_app_gui_GUI.cpp.obj	drop-candidate	"public: static class G3D::Color4 const & __cdecl RBX::GuiItem::disabledFill(void)" (?disabledFill@GuiItem@RBX@@SAABVCol
+14	pre2660_client_app_script_Script.cpp.obj	00407450.obj	conflict-analog-analog	"public: virtual __thiscall RBX::Script::~Script(void)" (??1Script@RBX@@UAE@XZ)
+13	MouseCommand.obj	client_app_v8datamodel_V8datamodelMiscB.cpp.obj	drop-candidate	"protected: __thiscall RBX::MouseCommand::MouseCommand(class RBX::Workspace *)" (??0MouseCommand@RBX@@IAE@PAVWorkspace@1
+13	Profiling.obj	client_app_util_Profiling.cpp.obj	drop-candidate	"void __cdecl RBX::Profiling::init(bool)" (?init@Profiling@RBX@@YAX_N@Z)
+13	PrimitiveState.obj	pre5961_pre5871_unplaced.lib(005e7d80.obj)	drop-candidate	"public: class G3D::CoordinateFrame __thiscall RBX::Primitive::getGridCorner(void)const " (?getGridCorner@Primitive@RBX@
+12	ViewNewPartChunkRecovery2008.obj	ViewNewPartChunkRecovery2008.obj	conflict-native-native	"private: void __thiscall RBX::ViewNew::PartChunk::onAncestorChanged(class boost::shared_ptr<class RBX::Instance>)" (?on
+12	AppUnit54C_2008RunService.obj	AppUnit54C_2008RunService.obj	conflict-native-native	"public: virtual void __thiscall RBX::RunService::onAncestorChanged(struct RBX::AncestorChanged const &)" (?onAncestorCh
+12	AppUnit54C_2008RunService.obj	client_app_util_UtilMiscH.cpp.obj	drop-candidate	"public: virtual void __thiscall RBX::RunService::onAncestorChanged(struct RBX::AncestorChanged const &)" (?onAncestorCh
+12	PartInstanceCoordinate.obj	client_app_v8datamodel_PartInstance.cpp.obj	drop-candidate	"public: float __thiscall RBX::PartInstance::getMass(void)" (?getMass@PartInstance@RBX@@QAEMXZ)
+12	AppUnit49C_2008IdSerializerTemplates.obj	client_network_NetworkMiscD.cpp.obj	drop-candidate	"public: void __thiscall RBX::Network::StringReceiver::receive(class RakNet::BitStream &,class std::basic_string<char,st
+12	GuiHudBuilder2008.obj	client_app_v8datamodel_GuiBuilder.cpp.obj	drop-candidate	"private: void __thiscall RBX::GuiBuilder::buildRightPaletteItems(class RBX::Adorn *,class boost::shared_ptr<class RBX::
+12	ContactUnit2008Contact.obj	client_app_v8world_Primitive.cpp.obj	drop-candidate	"private: virtual bool __thiscall RBX::BallBlockContact::computeIsColliding(float)" (?computeIsColliding@BallBlockContac
+12	AppUnit49C_2008IdSerializerTemplates.obj	004a6ea0.obj	drop-candidate	"protected: static void __cdecl RBX::Network::IdSerializer::setRefValue(struct RBX::Network::IdSerializer::WaitItem &,cl
+11	RBXWorldRecovery_005e9170.obj	RBXWorldRecovery_005e9170.obj	conflict-native-native	"public: void __thiscall RBX::World::onAssemblyExtentsChanged(class RBX::Assembly *)" (?onAssemblyExtentsChanged@World@R
+11	NetworkClientServer2008Server.obj	client_network_NetworkMiscS.cpp.obj	drop-candidate	"public: static bool __cdecl RBX::Network::Server::serverIsPresent(class RBX::Instance const *,bool)" (?serverIsPresent@
+11	ViewNewPartChunkRecovery2008.obj	client_rbxview_RbxviewMiscB.cpp.obj	drop-candidate	"private: void __thiscall RBX::ViewNew::PartChunk::onAncestorChanged(class boost::shared_ptr<class RBX::Instance>)" (?on
+11	DocumentInitialize.obj	client_app_v8datamodel_Commands.cpp.obj	drop-candidate	"public: virtual void __thiscall RBX::CameraVerb::doIt(class RBX::IDataState *)" (?doIt@CameraVerb@RBX@@UAEXPAVIDataStat
+11	RBXWorldRecovery_005e9170.obj	client_app_v8world_World.cpp.obj	drop-candidate	"public: void __thiscall RBX::World::onAssemblyExtentsChanged(class RBX::Assembly *)" (?onAssemblyExtentsChanged@World@R
+11	GUI_UnifiedWidgetLayout_exact.obj	client_app_gui_UnifiedWidgetLayout.cpp.obj	conflict-analog-analog	"public: static class G3D::Color4 const & __cdecl RBX::GuiItem::menuSelect(void)" (?menuSelect@GuiItem@RBX@@SAABVColor4@
+11	CChatPromptWindow.obj	client_app_unclassified_CChatPrompt.cpp.obj	drop-candidate	"public: virtual int __thiscall CChatPrompt::PreCreateWindow(struct tagCREATESTRUCTA &)" (?PreCreateWindow@CChatPrompt@@
+10	BasicVerbConstructors.obj	client_app_v8datamodel_Commands.cpp.obj	drop-candidate	"public: __thiscall RBX::FirstPersonCommand::FirstPersonCommand(class RBX::DataModel *)" (??0FirstPersonCommand@RBX@@QAE
+10	SoundServiceFmod.obj	client_app_util_SoundServiceFmod.cpp.obj	drop-candidate	"void __cdecl RBX::Soundscape::logFmodResult(enum FMOD_RESULT)" (?logFmodResult@Soundscape@RBX@@YAXW4FMOD_RESULT@@@Z)
+10	ContactUnit2008Manager.obj	client_app_v8world_ContactManager.cpp.obj	drop-candidate	"public: void __thiscall RBX::ContactManager::onPrimitiveExtentsChanged(class RBX::Primitive *)" (?onPrimitiveExtentsCha
+10	SimJobStage2008.obj	client_app_v8world_SimJobStage.cpp.obj	drop-candidate	"public: virtual enum RBX::IStage::StageType __thiscall RBX::SimJobStage::getStageType(void)" (?getStageType@SimJobStage
+10	OgreRbxNodeTwoDManager.obj	client_rendering_rbxogre_TwoDManager.cpp.obj	drop-candidate	"public: void __thiscall Ogre::TwoDManager::setup(class Ogre::SceneManager *,class Ogre::RenderTarget *,unsigned char,bo
+10	AppUnit54C_2008RunService.obj	004908a0.obj	drop-candidate	"public: virtual void __thiscall RBX::RunService::onAncestorChanged(struct RBX::AncestorChanged const &)" (?onAncestorCh
+10	004ad8b0.obj	005e5200.obj	conflict-analog-analog	"public: virtual void __thiscall RBX::Assembly::putInKernel(class RBX::Kernel *)" (?putInKernel@Assembly@RBX@@UAEXPAVKer
+10	GUI_UnifiedWidgetLayout_exact.obj	00618a40.obj	conflict-analog-analog	"public: static class G3D::Color4 const & __cdecl RBX::GuiItem::menuSelect(void)" (?menuSelect@GuiItem@RBX@@SAABVColor4@
+10	NetworkClientServer2008Server.obj	client_network_NetworkMiscAF.cpp.obj	drop-candidate	"public: static bool __cdecl RBX::Network::Server::serverIsPresent(class RBX::Instance const *,bool)" (?serverIsPresent@
+10	ContactUnit2008Manager.obj	005e8c40.obj	drop-candidate	"public: void __thiscall RBX::ContactManager::onReleasePair(class RBX::Primitive *,class RBX::Primitive *)" (?onReleaseP
+9	ViewNewSphereMesh.obj	ViewNewSphereMesh.obj	conflict-native-native	"protected: virtual void __thiscall RBX::ViewNew::SphereBuilder::buildRight(enum RBX::ViewNew::LevelBuilder::Purpose)" (
+9	Unit_007ff320.obj	Unit_007ff340.obj	conflict-native-native	"char * RBX::sSky" (?sSky@RBX@@3PADA)
+9	Unit_007ff320.obj	Unit_007ff3a0.obj	conflict-native-native	"char * RBX::sSky" (?sSky@RBX@@3PADA)
+9	Unit_007ff320.obj	Unit_007ff3c0.obj	conflict-native-native	"char * RBX::sSky" (?sSky@RBX@@3PADA)
+9	Unit_007ff320.obj	Unit_007ff3e0.obj	conflict-native-native	"char * RBX::sSky" (?sSky@RBX@@3PADA)
+9	Unit_007ff320.obj	Unit_007ff400.obj	conflict-native-native	"char * RBX::sSky" (?sSky@RBX@@3PADA)
+9	Unit_007ff320.obj	Unit_007ff420.obj	conflict-native-native	"char * RBX::sSky" (?sSky@RBX@@3PADA)
+9	Unit_007ff320.obj	client_rendering_g3d_glg3dcpp_Sky.cpp.obj	drop-candidate	"char * RBX::sSky" (?sSky@RBX@@3PADA)
+9	PrimIterator.obj	client_app_v8world_Clump2.cpp.obj	drop-candidate	"private: static class RBX::Edge * __cdecl RBX::EdgeIterator::getNextExternalUtil(class RBX::Primitive *,class RBX::Edge
+9	NameConstants2008.obj	client_app_unclassified_NameConstants.cpp.obj	drop-candidate	"char const * const RBX::sGlobalSettings" (?sGlobalSettings@RBX@@3QBDB)
+9	005a83b0.obj	MSVCPRT.LIB(MSVCP90.dll)	conflict-analog-analog	"public: class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > & __thiscall std::basic
+9	004a6ea0.obj	MSVCPRT.LIB(MSVCP90.dll)	conflict-analog-analog	"bool __cdecl std::operator==<char,struct std::char_traits<char>,class std::allocator<char> >(class std::basic_string<ch
+8	RenderSceneViewRbxGfx2008.obj	client_rendering_g3d_g3dcpp_Vector3.cpp.obj	drop-candidate	"private: virtual void __thiscall RBX::ViewNew::ViewRbxGfx::updateLighting(void)" (?updateLighting@ViewRbxGfx@ViewNew@RB
+8	pre2057_LuaBridge2008Instance.obj	pre2592_client_app_script_ScriptContext.cpp.obj	conflict-analog-analog	"void __cdecl RBX::Lua::newweaktable(struct lua_State *,char const *)" (?newweaktable@Lua@RBX@@YAXPAUlua_State@@PBD@Z)
+8	AppUnit588_2008ChangeHistory.obj	client_app_v8datamodel_ChangeHistoryService.cpp.obj	drop-candidate	"public: virtual void __thiscall RBX::ChangeHistoryService::onServiceProvider(class RBX::ServiceProvider const *,class R
+8	client_app_tool_PartDragTool.cpp.obj	client_app_tool_ToolMiscB.cpp.obj	conflict-analog-analog	"public: virtual class RBX::MouseCommand * __thiscall RBX::PartDragTool::onMouseDown(class RBX::UIEvent const &)" (?onMo
+8	AppUnit66CAssemblyStage.obj	client_app_v8world_assemblystage2.cpp.obj	drop-candidate	"public: virtual enum RBX::IStage::StageType __thiscall RBX::AssemblyStage::getStageType(void)" (?getStageType@AssemblyS
+8	SpatialHash2008.obj	client_app_v8world_SpatialHash.cpp.obj	drop-candidate	"public: bool __thiscall RBX::SpatialHash::shareCommonGrid(class RBX::Primitive *,class RBX::Primitive *)" (?shareCommon
+8	IRenderable.obj	client_app_util_irenderable.cpp.obj	drop-candidate	"public: __thiscall RBX::IRenderable::~IRenderable(void)" (??1IRenderable@RBX@@QAE@XZ)
+8	RBXWorldRecovery_005e9170.obj	005e9940.obj	drop-candidate	"public: void __thiscall RBX::World::onAssemblyExtentsChanged(class RBX::Assembly *)" (?onAssemblyExtentsChanged@World@R
+7	OneBuildDataGaps.obj	DataInit_Typed.obj	drop-candidate	_g_00944430
+7	ViewNewQuadVolume.obj	ViewNewQuadVolume.obj	conflict-native-native	"public: void __thiscall RBX::ViewNew::LevelBuilder::buildFace(enum RBX::NormalId,enum RBX::ViewNew::LevelBuilder::Purpo
+7	ICharacterSubject.obj	Q2ICharacterSubjectHB.obj	conflict-native-native	"private: class G3D::CoordinateFrame __thiscall RBX::ICharacterSubject::getFocusLookingAtGoal(class G3D::CoordinateFrame
+7	NetworkClientServer2008Client.obj	NetworkClientServer2008Client.obj	conflict-native-native	"public: void __thiscall RBX::Network::Client::disconnect(int)" (?disconnect@Client@Network@RBX@@QAEXH@Z)
+7	member_rebuild_2008_06_native_classes_debugsettings.cpp.obj	client_app_v8datamodel_DebugSettings.cpp.obj	conflict-analog-analog	"public: bool __thiscall RBX::DebugSettings::getShowModelCoordinateFrames(void)const " (?getShowModelCoordinateFrames@De
+7	pre2134_AppUnit5B4SoundReflection.obj	pre2585_client_app_util_UtilMiscL.cpp.obj	conflict-analog-analog	"public: int __thiscall RBX::Soundscape::SoundChannel::getPlayCount(void)const " (?getPlayCount@SoundChannel@Soundscape@
+7	ViewNewBrickMeshBuild2008.obj	client_rbxview_RbxviewMiscA.cpp.obj	drop-candidate	"public: void __thiscall RBX::ViewNew::BrickMesh::appendBevelQuad(class G3D::ReferenceCountedPointer<class RBX::RenderBa
+7	NetworkClientServer2008Client.obj	client_network_NetworkMiscA.cpp.obj	drop-candidate	"public: void __thiscall RBX::Network::Client::disconnect(int)" (?disconnect@Client@Network@RBX@@QAEXH@Z)
+7	pre2057_LuaBridge2008Instance.obj	client_app_unclassified_LuaArguments.cpp.obj	conflict-analog-analog	"public: virtual unsigned int __thiscall RBX::Lua::LuaArguments2008::size(void)const " (?size@LuaArguments2008@Lua@RBX@@
+7	AxisVerbConstructors.obj	client_app_v8datamodel_Commands.cpp.obj	drop-candidate	"protected: virtual class G3D::Matrix3 __thiscall RBX::RotateSelectionVerb::getRotationAxis(void)" (?getRotationAxis@Rot
+7	AppUnit568Signal.obj	client_app_reflection_signal.cpp.obj	drop-candidate	"public: virtual __thiscall RBX::Reflection::SignalInstance::~SignalInstance(void)" (??1SignalInstance@Reflection@RBX@@U
+7	ICharacterSubject.obj	client_app_v8datamodel_ICharacterSubject.cpp.obj	drop-candidate	"private: class G3D::CoordinateFrame __thiscall RBX::ICharacterSubject::getFocusLookingAtGoal(class G3D::CoordinateFrame
+7	IMovingManager.obj	client_app_v8world_IMoving.cpp.obj	drop-candidate	"protected: void __thiscall RBX::IMovingManager::moved(class RBX::IMoving *)" (?moved@IMovingManager@RBX@@IAEXPAVIMoving
+7	WorldJoint.obj	client_app_v8world_V8worldMiscG.cpp.obj	drop-candidate	"public: virtual __thiscall RBX::Joint::~Joint(void)" (??1Joint@RBX@@UAE@XZ)
+7	CleanStage2008.obj	client_app_v8world_cleanstage.cpp.obj	drop-candidate	"public: __thiscall RBX::CleanStage::CleanStage(class RBX::IStage *,class RBX::World *)" (??0CleanStage@RBX@@QAE@PAVISta
+7	AppUnit5E4Primitive.obj	client_app_v8world_V8worldMiscH.cpp.obj	drop-candidate	"void __cdecl RBX::newTouch(class RBX::Primitive *,class RBX::Primitive *)" (?newTouch@RBX@@YAXPAVPrimitive@1@0@Z)
+7	NetworkReplicator2008StatsItem.obj	client_network_NetworkMiscK.cpp.obj	drop-candidate	"public: virtual void __thiscall RBX::Network::Replicator::ReplicatorStatsItem::update(void)" (?update@ReplicatorStatsIt
+7	client_app_gui_ChatOutput.cpp.obj	client_app_util_Color.cpp.obj	conflict-analog-analog	"public: static class G3D::Color3 const & __cdecl RBX::Color::red(void)" (?red@Color@RBX@@SAABVColor3@G3D@@XZ)
+7	client_app_gui_GUI.cpp.obj	00618a40.obj	conflict-analog-analog	"private: void __thiscall RBX::TextDisplay::init(void)" (?init@TextDisplay@RBX@@AAEXXZ)
+7	client_app_tool_ToolMiscA.cpp.obj	005e92b0.obj	conflict-analog-analog	"public: virtual void __thiscall RBX::BoxSelectCommand::render2d(class RBX::Adorn *)" (?render2d@BoxSelectCommand@RBX@@U
+7	V2_bevelFull.obj	004e3720.obj	drop-candidate	"public: void __thiscall BrickMeshRecovery::cloneMeshQuad(class G3D::ReferenceCountedPointer<class RBX::Render::Mesh::Le
+6	PropertyGridItems2008.obj	fresh_AppUnit438PropGrid.obj	drop-candidate	"private: void __thiscall RBX::DataModel::Lock::doLock(class RBX::DataModel const *)" (?doLock@Lock@DataModel@RBX@@AAEXP
+6	FamA_NameDeclare_00553f90.obj	client_app_util_Name.cpp.obj	drop-candidate	"void __cdecl initMoo(void)" (?initMoo@@YAXXZ)
+6	PropertyGridItems2008.obj	client_win_WinMiscN.cpp.obj	drop-candidate	"private: void __thiscall RBX::DataModel::Lock::doLock(class RBX::DataModel const *)" (?doLock@Lock@DataModel@RBX@@AAEXP
+6	ViewG3D2008.obj	client_rbxview_RbxviewMiscA.cpp.obj	drop-candidate	"private: virtual void __thiscall RBX::ViewNew::ViewG3D::invalidateLighting(bool)" (?invalidateLighting@ViewG3D@ViewNew@
+6	LightingRecovery_005e22c0.obj	client_app_v8datamodel_Lighting.cpp.obj	drop-candidate	"public: void __thiscall RBX::Lighting::setColorShiftTop(class G3D::Color3)" (?setColorShiftTop@Lighting@RBX@@QAEXVColor
+6	AppUnit540_2008AggregatingSceneManager.obj	client_app_v8kernel_V8kernelMiscD.cpp.obj	drop-candidate	"public: bool __thiscall RBX::RenderBase::AggregatingSceneManager::BucketKey::operator<(struct RBX::RenderBase::Aggregat
+6	WorkspaceUpdate.obj	OneBuildWorkspaceOnServiceProvider.obj	drop-candidate	"public: void __thiscall RBX::Workspace::setInMouselookMode(bool)" (?setInMouselookMode@Workspace@RBX@@QAEX_N@Z)
+6	IPipelined2008.obj	client_app_v8world_IPipelined.cpp.obj	drop-candidate	"private: class RBX::IStage * __thiscall RBX::IPipelined::getStage(enum RBX::IStage::StageType)const " (?getStage@IPipel
+6	BodyMovers.obj	NameConstants2008.obj	conflict-native-native	"char * RBX::sBodyPosition" (?sBodyPosition@RBX@@3PADA)
+6	NetworkClientServer2008Peer.obj	client_network_NetworkMiscQ.cpp.obj	drop-candidate	"protected: class RakPeerInterface * __thiscall RBX::Network::Peer::peerInterface(void)" (?peerInterface@Peer@Network@RB
+6	PrimitiveLifetime.obj	client_app_v8world_V8worldMiscI.cpp.obj	drop-candidate	"public: void __thiscall RBX::Primitive::setGuid(class RBX::Guid const &)" (?setGuid@Primitive@RBX@@QAEXABVGuid@2@@Z)
+6	BodyMovers.obj	client_app_unclassified_NameConstants.cpp.obj	drop-candidate	"char * RBX::sBodyPosition" (?sBodyPosition@RBX@@3PADA)
+6	Clump.obj	005e5200.obj	drop-candidate	"public: class RBX::PrimIterator __thiscall RBX::Assembly::assemblyPrimBegin(void)const " (?assemblyPrimBegin@Assembly@R
+6	client_app_util_ReflectionDescriptors.cpp.obj	0049f710.obj	conflict-analog-analog	"public: __thiscall RBX::worker_thread::~worker_thread(void)" (??1worker_thread@RBX@@QAE@XZ)
+5	V2_bevelFull.obj	V2_bevelPlain.obj	conflict-native-native	"public: static void __cdecl RBX::View::BrickMesh::flushCache(void)" (?flushCache@BrickMesh@View@RBX@@SAXXZ)
+5	CWorkspace.obj	CWorkspace.obj	conflict-native-native	"public: class RBX::Workspace * __thiscall CWorkspace::getWorkspace(void)" (?getWorkspace@CWorkspace@@QAEPAVWorkspace@RB
+5	PrimitiveLifetime.obj	AppUnit5E4Primitive.obj	conflict-native-native	"public: static void __cdecl RBX::Primitive::onNewTouch(class RBX::Primitive *,class RBX::Primitive *)" (?onNewTouch@Pri
+5	NetworkPhysicsSenders2008.obj	client_app_v8datamodel_V8datamodelMiscBT.cpp.obj	drop-candidate	"unsigned int __cdecl RBX::hash_value(class boost::shared_ptr<class RBX::PartInstance> const &)" (?hash_value@RBX@@YAIAB
+5	SurfacePropDescriptor.obj	client_app_v8datamodel_SurfacePropDescriptor.cpp.obj	drop-candidate	"public: enum RBX::SurfaceType & __thiscall RBX::Reflection::Value::convert<enum RBX::SurfaceType>(void)" (??$convert@W4
+5	CPropGrid.obj	client_win_CPropGrid.cpp.obj	drop-candidate	"protected: static struct CRuntimeClass * __stdcall CPropGrid::_GetBaseClass(void)" (?_GetBaseClass@CPropGrid@@KGPAUCRun
+5	CWorkspace.obj	Thunk_0046b740.obj	conflict-native-native	"public: class RBX::Workspace * __thiscall CWorkspace::getWorkspace(void)" (?getWorkspace@CWorkspace@@QAEPAVWorkspace@RB
+5	GuiPanels.obj	client_app_gui_GUI.cpp.obj	drop-candidate	"public: static void __cdecl RBX::GuiRoot::render2dItem(class RBX::Adorn *,class RBX::GuiItem *)" (?render2dItem@GuiRoot
+5	client_app_v8datamodel_debugsettings__debugsettings.cpp.obj	client_app_v8datamodel_V8datamodelMiscV.cpp.obj	conflict-analog-analog	"public: int __thiscall RBX::DebugSettings::cpuSpeed(void)const " (?cpuSpeed@DebugSettings@RBX@@QBEHXZ)
+5	PrimitiveLifetime.obj	client_app_v8world_V8worldMiscH.cpp.obj	drop-candidate	"public: static void __cdecl RBX::Primitive::onNewTouch(class RBX::Primitive *,class RBX::Primitive *)" (?onNewTouch@Pri
+5	L2_SpatialHashNodes.obj	client_app_v8world_Edge.cpp.obj	drop-candidate	"public: __thiscall RBX::Edge::Edge(class RBX::Primitive *,class RBX::Primitive *)" (??0Edge@RBX@@QAE@PAVPrimitive@1@0@Z
+5	YieldingThreadsResume2008.obj	00620b10.obj	drop-candidate	"public: __thiscall RBX::Lua::YieldingThreads::WaitingThread::WaitingThread(struct lua_State *,double)" (??0WaitingThrea
+5	client_app_v8xml_XmlNameValuePair.cpp.obj	00495d60.obj	conflict-analog-analog	"public: bool __thiscall XmlNameValuePair::getValue(class RBX::ContentId &)const " (?getValue@XmlNameValuePair@@QBE_NAAV
+5	V2_bevelFull.obj	004e2c80.obj	drop-candidate	"public: static void __cdecl RBX::View::BrickMesh::flushCache(void)" (?flushCache@BrickMesh@View@RBX@@SAXXZ)
+5	client_app_util_Guid.cpp.obj	pre5961_pre5871_unplaced.lib(004aadd0.obj)	conflict-analog-analog	"public: static void __cdecl RBX::Guid::generateGUID(class std::basic_string<char,struct std::char_traits<char>,class st
+5	AppUnit5E4Primitive.obj	pre5961_pre5871_unplaced.lib(005e7d80.obj)	drop-candidate	"public: void __thiscall RBX::Primitive::setSurfaceType(enum RBX::NormalId,enum RBX::SurfaceType)" (?setSurfaceType@Prim
+4	ServiceProviderChildHandlers.obj	client_app_v8tree_ServiceProvider.cpp.obj	drop-candidate	"protected: virtual void __thiscall RBX::ServiceProvider::onDescendentAdded(class RBX::Instance *)" (?onDescendentAdded@
+4	ServiceProviderChildHandlers.obj	OneBuildServiceProviderOverrides.obj	drop-candidate	"protected: virtual void __thiscall RBX::ServiceProvider::onDescendentAdded(class RBX::Instance *)" (?onDescendentAdded@
+4	NameConstants2008B.obj	Hopper.obj	conflict-native-native	"char const * const RBX::sBackpackItem" (?sBackpackItem@RBX@@3QBDB)
+4	InstanceLifetime.obj	InstanceLifetime.obj	conflict-native-native	"public: virtual __thiscall RBX::Instance::~Instance(void)" (??1Instance@RBX@@UAE@XZ)
+4	PropertyGridItems2008.obj	XItemBoolColor3.obj	conflict-native-native	"private: void __thiscall RBX::DataModel::Lock::doLock(class RBX::DataModel const *)" (?doLock@Lock@DataModel@RBX@@AAEXP
+4	InstanceLifetime.obj	client_app_v8tree_Instance.cpp.obj	drop-candidate	"public: virtual __thiscall RBX::Instance::~Instance(void)" (??1Instance@RBX@@UAE@XZ)
+4	InstanceLifetime.obj	OneBuildLayoutInstance.obj	drop-candidate	"public: virtual __thiscall RBX::Instance::~Instance(void)" (??1Instance@RBX@@UAE@XZ)
+4	NameConstants2008B.obj	client_app_v8datamodel_Hopper.cpp.obj	drop-candidate	"char const * const RBX::sBackpackItem" (?sBackpackItem@RBX@@3QBDB)
+4	PropertyGridItems2008.obj	client_app_v8datamodel_DataModel.cpp.obj	drop-candidate	"private: void __thiscall RBX::DataModel::Lock::doLock(class RBX::DataModel const *)" (?doLock@Lock@DataModel@RBX@@AAEXP
+4	AppUnit568GlobalSettings.obj	client_app_v8datamodel_GlobalSettings.cpp.obj	drop-candidate	"public: void __thiscall RBX::GlobalSettings::eraseSettingsStore(void)" (?eraseSettingsStore@GlobalSettings@RBX@@QAEXXZ)
+4	ServiceProviderMembers.obj	client_app_v8tree_Service.cpp.obj	drop-candidate	"public: static class RBX::Instance * __cdecl RBX::ServiceProvider::create(class RBX::Instance *,class RBX::Name const &
+4	PropertyGridItems2008.obj	client_app_script_CPropGrid.cpp.obj	drop-candidate	"private: void __thiscall RBX::DataModel::Lock::doLock(class RBX::DataModel const *)" (?doLock@Lock@DataModel@RBX@@AAEXP
+4	PartInstanceLifetime.obj	client_app_v8datamodel_PartInstanceLifetime.cpp.obj	drop-candidate	"public: static class RBX::PartInstance * __cdecl RBX::PartInstance::fromPrimitive(class RBX::Primitive *)" (?fromPrimit
+4	client_app_v8datamodel_unsplit.cpp.obj	client_app_v8datamodel_V8datamodelMiscCW.cpp.obj	conflict-analog-analog	"public: static enum RBX::worker_thread::work_result __cdecl RBX::Visit::ping(class std::basic_string<char,struct std::c
+4	client_app_v8datamodel_workspace.cpp.obj	client_app_tool_ToolsSurface.cpp.obj	conflict-analog-analog	"public: __thiscall RBX::AxisMoveTool::AxisMoveTool(class RBX::Workspace *)" (??0AxisMoveTool@RBX@@QAE@PAVWorkspace@1@@Z
+4	RefPropertyDescriptorVirtuals.obj	client_app_v8tree_enumproperty.cpp.obj	drop-candidate	"public: virtual bool __thiscall RBX::Reflection::RefPropertyDescriptor::isWriteOnly(void)const " (?isWriteOnly@RefPrope
+4	AdornRbxGfxShapes.obj	client_rendering_appdraw_AdornRbxGfx.cpp.obj	drop-candidate	"public: virtual void __thiscall RBX::AdornRbxGfx::box(class G3D::AABox const &,class G3D::Color4 const &,class G3D::Col
+4	LuaBridge2008Yield.obj	client_app_script_ThreadRef.cpp.obj	drop-candidate	"public: __thiscall RBX::Lua::YieldingThreads2008::YieldingThreads2008(class RBX::ScriptContext *)" (??0YieldingThreads2
+4	GuiWidgets2008Chat.obj	client_app_gui_ChatWidget.cpp.obj	drop-candidate	"public: virtual class RBX::GuiResponse __thiscall RBX::UnifiedWidget::process(class RBX::GuiEvent const &)" (?process@U
+4	AutoJointFrames.obj	client_app_v8datamodel_AutoJoint.cpp.obj	drop-candidate	"public: void __thiscall RBX::AutoJoint::setC0(class G3D::CoordinateFrame const &)" (?setC0@AutoJoint@RBX@@QAEXABVCoordi
+4	PropertyGridItems2008.obj	client_win_WinMiscC.cpp.obj	drop-candidate	"private: void __thiscall RBX::DataModel::Lock::doLock(class RBX::DataModel const *)" (?doLock@Lock@DataModel@RBX@@AAEXP
+4	GUI_TopMenuBar_exact.obj	client_app_gui_TopMenuBar.cpp.obj	conflict-analog-analog	"private: void __thiscall RBX::TopMenuBar::init(void)" (?init@TopMenuBar@RBX@@AAEXXZ)
+4	WorldJointMotor.obj	client_app_v8world_MotorJoint.cpp.obj	drop-candidate	"public: __thiscall RBX::MotorJoint::MotorJoint(void)" (??0MotorJoint@RBX@@QAE@XZ)
+4	Leaves2008RevoluteLink.obj	client_app_v8kernel_Link.cpp.obj	drop-candidate	"public: class G3D::CoordinateFrame const & __thiscall RBX::Link::getChildInParent(void)const " (?getChildInParent@Link@
+4	ContactManagerLifetime.obj	client_app_v8world_ContactManagerLifetime.cpp.obj	drop-candidate	"public: void __thiscall RBX::ContactManager::onPrimitiveAdded(class RBX::Primitive *)" (?onPrimitiveAdded@ContactManage
+4	V4_005ca3c0.obj	005ca3c0.obj	drop-candidate	"public: float __thiscall S::f(void)" (?f@S@@QAEMXZ)
+4	client_app_util_Guid.cpp.obj	005a83b0.obj	conflict-analog-analog	"public: static int __cdecl RBX::Guid::compare(class RBX::Guid const *,class RBX::Guid const *)" (?compare@Guid@RBX@@SAH
+4	GuiPanels.obj	00618a40.obj	drop-candidate	"public: static void __cdecl RBX::GuiRoot::render2dItem(class RBX::Adorn *,class RBX::GuiItem *)" (?render2dItem@GuiRoot
+4	GUI_TopMenuBar_exact.obj	00618a40.obj	conflict-analog-analog	"private: void __thiscall RBX::TopMenuBar::init(void)" (?init@TopMenuBar@RBX@@AAEXXZ)
+4	client_app_tool_ToolsArrow.cpp.obj	005e92b0.obj	conflict-analog-analog	"protected: virtual class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const __this
+4	0065a5d0.obj	0065a5d0.obj	conflict-analog-analog	"public: void __thiscall SpatialHash::addNode(int,struct Primitive *,struct Vector3int32 const &)" (?addNode@SpatialHash
+4	ContactManagerLifetime.obj	005e8c40.obj	drop-candidate	"public: __thiscall RBX::ContactManager::ContactManager(class RBX::World *)" (??0ContactManager@RBX@@QAE@PAVWorld@1@@Z)
+4	client_network_raknet30_source_SourceMiscA.cpp.obj	RakNet.lib(RakPeer.obj)	conflict-analog-analog	"public: virtual void __thiscall RakPeer::AddToBanList(char const *,unsigned int)" (?AddToBanList@RakPeer@@UAEXPBDI@Z)
+4	OneBuildGuardHeap.fixed.obj	MSVCRT.LIB(MSVCR90.dll)	conflict-analog-analog	_free
+3	ScriptContextLifetime.obj	ScriptContextLifetime.obj	conflict-native-native	"public: __thiscall RBX::ScriptContext::ScriptContext(void)" (??0ScriptContext@RBX@@QAE@XZ)
+3	pre2059_DataModelRecovery_00578ef0.obj	pre2009_datamodelrecovery_00578ef0.obj	conflict-analog-analog	"public: void __thiscall RBX::DataModel::clearContents(void)" (?clearContents@DataModel@RBX@@QAEXXZ)
+3	CRobloxWndPaint.obj	fresh_CRobloxWndPaint.obj	drop-candidate	"public: bool __thiscall CRobloxWnd::repaintIfResized(void)" (?repaintIfResized@CRobloxWnd@@QAE_NXZ)
+3	ViewNewBrickCacheRecovery2008.obj	ViewNewBrickCacheRecovery2008.obj	conflict-native-native	"public: bool __thiscall Lookup::operator<(struct Lookup const &)const " (??MLookup@@QBE_NABU0@@Z)
+3	G3DGImage_bmp.obj	Unit_0050aef0.obj	conflict-native-native	"private: void __thiscall G3D::GImage::encodeBMP(class G3D::BinaryOutput &)const " (?encodeBMP@GImage@G3D@@ABEXAAVBinary
+3	FamA_NameDeclare_00553f90.obj	R1_NameMutex.obj	conflict-native-native	"void __cdecl initMoo(void)" (?initMoo@@YAXXZ)
+3	ContentProvider.obj	client_app_util_ContentProvider.cpp.obj	drop-candidate	"public: virtual __thiscall RBX::ContentProvider::~ContentProvider(void)" (??1ContentProvider@RBX@@UAE@XZ)
+3	OgreAuto_RBX_Soundscape_SoundService.obj	pre2585_client_app_util_UtilMiscL.cpp.obj	drop-candidate	"protected: virtual void __thiscall RBX::Soundscape::SoundService::onServiceProvider(class RBX::ServiceProvider const *,
+3	ScriptContextLifetime.obj	pre2592_client_app_script_ScriptContext.cpp.obj	drop-candidate	"public: __thiscall RBX::ScriptContext::ScriptContext(void)" (??0ScriptContext@RBX@@QAE@XZ)
+3	SerializerV2Load.obj	client_app_v8xml_SerializerV2.cpp.obj	drop-candidate	"public: void __thiscall SerializerV2::load(class std::basic_istream<char,struct std::char_traits<char> > &,class RBX::D
+3	ArchiveBinder.obj	client_app_v8xml_SerializerV2.cpp.obj	drop-candidate	"public: bool __thiscall ArchiveBinder::resolveIDREF(struct ArchiveBinder::IDREFBinding)" (?resolveIDREF@ArchiveBinder@@
+3	DataModelRecovery_0057b630.obj	client_app_v8datamodel_DataModel.cpp.obj	drop-candidate	"protected: virtual void __thiscall RBX::DataModel::onDescendentAdded(class RBX::Instance *)" (?onDescendentAdded@DataMo
+3	AppUnit588_2008ChangeHistory.obj	client_app_v8datamodel_V8datamodelMiscC.cpp.obj	drop-candidate	"public: void __thiscall RBX::HistoryItem::applyProperty(struct std::pair<class RBX::Reflection::PropertyDescriptor cons
+3	PartInstancePropCtors.obj	client_app_v8datamodel_PartInstancePropCtors.cpp.obj	drop-candidate	"class RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,enum RBX::Part::PartType> * __cdecl RBX::forcePartTyp
+3	EnumDescriptorRegistry.obj	client_app_reflection_reflection_property.cpp.obj	drop-candidate	"private: static class std::vector<class RBX::Reflection::EnumDescriptor const *,class std::allocator<class RBX::Reflect
+3	client_app_v8datamodel_ToolVerbFactories.cpp.obj	client_app_v8datamodel_ToolsPart.cpp.obj	conflict-analog-analog	"public: virtual class RBX::Name const & __thiscall RBX::Named<class RBX::PartTool,&char * RBX::sFillTool>::getName(void
+3	ContentProviderAssetFolder2008.obj	client_app_util_ContentProviderAssetFolder.cpp.obj	drop-candidate	"public: class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > __thiscall RBX::Content
+3	PlayerCharacter.obj	client_network_PlayerCharacter.cpp.obj	drop-candidate	"public: void __thiscall RBX::Network::Player::rebuildBackpack(void)" (?rebuildBackpack@Player@Network@RBX@@QAEXXZ)
+3	HumanoidPropCtors.obj	client_app_humanoid_HumanoidPropCtors.cpp.obj	drop-candidate	"class RBX::Reflection::PropDescriptor<class RBX::Humanoid,class G3D::Vector3> * __cdecl RBX::forcePropVector3RefCtor(vo
+3	client_app_v8datamodel_V8datamodelMiscBY.cpp.obj	client_app_v8datamodel_ModelInstance.cpp.obj	conflict-analog-analog	"protected: virtual void __thiscall RBX::ModelInstance::onDescendentAdded(class RBX::Instance *)" (?onDescendentAdded@Mo
+3	client_app_tool_DragPrimitiveBounds.cpp.obj	client_app_tool_NativeDragProviders.cpp.obj	conflict-analog-analog	"public: static class RBX::Extents __cdecl RBX::Dragger::computeExtents(class std::vector<class RBX::Primitive *,class s
+3	client_app_v8tree_V8treeMiscF.cpp.obj	client_app_unclassified_TPD_ids.cpp.obj	conflict-analog-analog	"public: virtual void __thiscall RBX::Reflection::TypedPropertyDescriptor<class RBX::ContentId>::setVariant(class RBX::R
+3	SpatialHashRecovery_0065abd0.obj	client_app_v8world_SpatialHash.cpp.obj	drop-candidate	"public: void __thiscall RBX::SpatialHash::destroyNode(struct RBX::SpatialNode *)" (?destroyNode@SpatialHash@RBX@@QAEXPA
+3	SurfaceGetInput.obj	client_app_v8datamodel_SurfaceGetInput.cpp.obj	drop-candidate	"public: enum RBX::Controller::InputType __thiscall RBX::Surface::getInput(void)const " (?getInput@Surface@RBX@@QBE?AW4I
+3	ContentIdCompare.obj	client_app_util_ContentIdCompare.cpp.obj	drop-candidate	"bool __cdecl RBX::operator<(class RBX::ContentId const &,class RBX::ContentId const &)" (??MRBX@@YA_NABVContentId@0@0@Z
+3	CRobloxWndPaint.obj	client_app_v8datamodel_CRobloxWnd.cpp.obj	drop-candidate	"public: bool __thiscall CRobloxWnd::tryPaint(void)" (?tryPaint@CRobloxWnd@@QAE_NXZ)
+3	SpatialHashHelpers_00659510.obj	client_app_v8world_V8worldMiscC.cpp.obj	drop-candidate	"class RBX::Vector3int32 __cdecl RBX::floorCells(class G3D::Vector3 const &)" (?floorCells@RBX@@YA?AVVector3int32@1@ABVV
+3	client_app_unclassified_XBoolItem.cpp.obj	client_win_sound.cpp.obj	conflict-analog-analog	"public: virtual int __thiscall XBoolItem::OnDrawItemValue(class CDC &,class CRect)" (?OnDrawItemValue@XBoolItem@@UAEHAA
+3	FamA_TreeSignals.obj	client_app_v8tree_V8treeMiscD.cpp.obj	drop-candidate	"public: bool __thiscall RBX::Instance::isAncestorOf(class RBX::Instance const *)const " (?isAncestorOf@Instance@RBX@@QB
+3	client_app_v8xml_XmlElement.cpp.obj	client_app_v8xml_XmlNameValuePair.cpp.obj	conflict-analog-analog	"public: bool __thiscall XmlNameValuePair::isValueEqual(class RBX::Name const *)const " (?isValueEqual@XmlNameValuePair@
+3	Clump.obj	004ad8b0.obj	drop-candidate	"public: bool __thiscall RBX::Clump::getAnchored(void)const " (?getAnchored@Clump@RBX@@QBE_NXZ)
+3	client_app_util_boost.cpp.obj	0049f710.obj	conflict-analog-analog	"void __cdecl RBX::boost_detail::init_foo(void)" (?init_foo@boost_detail@RBX@@YAXXZ)
+3	AppUnit588_2008RootInstance.obj	pre5961_pre5871_unplaced.lib(006089a0.obj)	drop-candidate	"protected: virtual unsigned int __thiscall RBX::PVInstance::topHashCode(void)const " (?topHashCode@PVInstance@RBX@@MBEI
+2	DataModelInitialize.obj	client_app_unclassified_UnclassifiedMiscJ.cpp.obj	drop-candidate	"public: virtual __thiscall RBX::JointsService::~JointsService(void)" (??1JointsService@RBX@@UAE@XZ)
+2	ServiceProviderMembers.obj	OneBuildServiceProviderOverrides.obj	drop-candidate	"protected: virtual void __thiscall RBX::ServiceProvider::onAddListener(class RBX::Listener<class RBX::ServiceProvider,s
+2	V4_005ca3c0.obj	Stopgap10_WrongAnalogs.obj	stopgap	"public: float __thiscall S::f(void)" (?f@S@@QAEMXZ)
+2	OneBuildServiceFuncDescs.obj	ServiceFunctionDescriptors.obj	drop-candidate	"private: static class RBX::Reflection::BoundFuncDesc<class RBX::ServiceProvider,class boost::shared_ptr<class RBX::Inst
+2	client_app_v8kernel_kernel.cpp.obj	KernelSecondPass.obj	drop-candidate	"public: void __thiscall RBX::Kernel::insertConnector2ndPass(class RBX::Connector *)" (?insertConnector2ndPass@Kernel@RB
+2	ViewNewSphereMesh.obj	ViewNewSphereMeshCtors.obj	conflict-native-native	"public: __thiscall RBX::ViewNew::SphereMesh::SphereMesh(class G3D::Vector3 const &,enum RBX::NormalId)" (??0SphereMesh@
+2	Stopgap10_WrongAnalogs.obj	SpatialHashSub00659b60.obj	stopgap	"void __cdecl RBX::sub_00659b60(int &,class RBX::Primitive *,class RBX::Extents const &,class RBX::Vector3int32 &,class 
+2	GUI_UnifiedWidgetLayout_exact.obj	GuiItem.obj	drop-candidate	"protected: class RBX::Rect __thiscall RBX::GuiItem::getMyRect(void)const " (?getMyRect@GuiItem@RBX@@IBE?AVRect@2@XZ)
+2	Exact_PrimitiveEdgeMembership.obj	PrimitiveState.obj	conflict-native-native	"public: static void __cdecl RBX::Primitive::removeEdge(class RBX::Edge *)" (?removeEdge@Primitive@RBX@@SAXPAVEdge@2@@Z)
+2	NetworkPlayers.obj	PlayersLifetime.obj	conflict-native-native	"public: virtual __thiscall RBX::Network::Players::~Players(void)" (??1Players@Network@RBX@@UAE@XZ)
+2	PropertyGridItems2008.obj	WF_ContentItem_Vector3Item_0043e840.obj	conflict-native-native	"protected: virtual int __thiscall Vector3Item::OnAfterEdit(class ATL::CStringT<char,class StrTraitMFC_DLL<char,class AT
+2	HumanoidStatics2008.obj	Humanoid2008.obj	conflict-native-native	"public: static class RBX::Humanoid * __cdecl RBX::Humanoid::modelIsCharacter(class RBX::Instance const *)" (?modelIsCha
+2	FamA_TreeSignals.obj	client_app_v8tree_Instance.cpp.obj	drop-candidate	"public: static void __cdecl RBX::Instance::signalDescendentAdded(class RBX::Instance *,class RBX::Instance *,class RBX:
+2	FamA_TreeSignals.obj	OneBuildLayoutInstance.obj	drop-candidate	"public: static void __cdecl RBX::Instance::signalDescendentAdded(class RBX::Instance *,class RBX::Instance *,class RBX:
+2	NetworkPlayersAbuseReporter.obj	client_network_Player.cpp.obj	drop-candidate	"public: void __thiscall RBX::Network::AbuseReport::addMessage(class RBX::Network::ChatMessage const &)" (?addMessage@Ab
+2	OneBuildXmlSerializer.obj	client_app_util_ContentProvider.cpp.obj	conflict-analog-analog	"public: bool __thiscall RBX::ContentId::isAsset(void)const " (?isAsset@ContentId@RBX@@QBE_NXZ)
+2	DataModelDoHttp.obj	client_app_v8datamodel_V8datamodelMiscA.cpp.obj	drop-candidate	"public: static class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > __cdecl RBX::Dat
+2	FamA_NameLookup_00554290.obj	client_app_util_Name.cpp.obj	drop-candidate	"public: static class RBX::Name const & __cdecl RBX::Name::getNullName(void)" (?getNullName@Name@RBX@@SAABV12@XZ)
+2	HumanoidStatics2008.obj	client_app_humanoid_Humanoid.cpp.obj	drop-candidate	"public: static class RBX::Humanoid * __cdecl RBX::Humanoid::modelIsCharacter(class RBX::Instance const *)" (?modelIsCha
+2	DataModelEvents2008.obj	client_app_v8datamodel_DataModel.cpp.obj	drop-candidate	"public: virtual void __thiscall RBX::DataModel::onChildAdded(class RBX::Instance *)" (?onChildAdded@DataModel@RBX@@UAEX
+2	DataModelHttp.obj	client_app_v8datamodel_DataModel.cpp.obj	drop-candidate	"public: class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > __thiscall RBX::DataMod
+2	OneBuildDataZero.obj	AppLeaves2008DHTMLWindow.obj	drop-candidate	"class Marshaller * htmlMarshaller" (?htmlMarshaller@@3PAVMarshaller@@A)
+2	pre2592_client_app_script_ScriptContext.cpp.obj	client_app_script_ScriptMiscE.cpp.obj	conflict-analog-analog	"public: static class RBX::ScriptContext & __cdecl RBX::ScriptContext::getContext(struct lua_State *)" (?getContext@Scri
+2	G3DMatrix3.obj	client_rendering_g3d_g3dcpp_G3dcppMiscA.cpp.obj	drop-candidate	"public: void __thiscall G3D::Matrix3::setColumn(int,class G3D::Vector3 const &)" (?setColumn@Matrix3@G3D@@QAEXHABVVecto
+2	Unit_0050eef0.obj	client_rendering_g3d_g3dcpp_G3dcppMiscA.cpp.obj	drop-candidate	"public: static void __cdecl G3D::GImage::flipRGBAVertical(unsigned char const *,unsigned char *,int,int)" (?flipRGBAVer
+2	ServiceLookup.obj	client_app_v8tree_Service.cpp.obj	drop-candidate	"public: class boost::shared_ptr<class RBX::Instance> __thiscall RBX::ServiceProvider::findServiceByClassName(class RBX:
+2	fresh_NotifierRaiseTemplates2008.obj	client_app_v8tree_V8treeMiscB.cpp.obj	conflict-analog-analog	"public: __thiscall RBX::ChildAdded::ChildAdded(struct RBX::ChildAdded const &)" (??0ChildAdded@RBX@@QAE@ABU01@@Z)
+2	ServiceProviderMembers.obj	OneBuildLayoutService.obj	drop-candidate	"public: static class RBX::Instance * __cdecl RBX::ServiceProvider::create(class RBX::Instance *,class RBX::Name const &
+2	ServiceLookup.obj	OneBuildLayoutService.obj	drop-candidate	"public: class boost::shared_ptr<class RBX::Instance> __thiscall RBX::ServiceProvider::findServiceByClassName(class RBX:
+2	ViewRbxGfxConstructor2008.obj	client_rendering_g3d_g3dcpp_G3dcppMiscC.cpp.obj	drop-candidate	"public: __thiscall RBX::ViewNew::MaterialFactory::MaterialFactory(class G3D::TextureManager *)" (??0MaterialFactory@Vie
+2	OneBuildServiceFuncDescs.obj	client_app_script_LuaAtomicClasses.cpp.obj	conflict-analog-analog	"private: static class RBX::Reflection::BoundFuncDesc<class RBX::ServiceProvider,class boost::shared_ptr<class RBX::Inst
+2	GUI_UnifiedWidgetLayout_exact.obj	client_app_gui_GUI.cpp.obj	conflict-analog-analog	"protected: class RBX::Rect __thiscall RBX::GuiItem::getMyRect(void)const " (?getMyRect@GuiItem@RBX@@IBE?AVRect@2@XZ)
+2	VerbContainer.obj	client_app_v8tree_Verb.cpp.obj	drop-candidate	"public: void __thiscall RBX::VerbContainer::setVerbParent(class RBX::VerbContainer *)" (?setVerbParent@VerbContainer@RB
+2	SelectionLifetime.obj	client_app_v8datamodel_SelectionLifetime.cpp.obj	drop-candidate	"public: virtual __thiscall RBX::Selection::~Selection(void)" (??1Selection@RBX@@UAE@XZ)
+2	client_app_v8datamodel_mousecommand.cpp.obj	client_app_v8datamodel_V8datamodelMiscB.cpp.obj	conflict-analog-analog	"protected: bool __thiscall RBX::MouseCommand::characterCanReach(class G3D::Vector3 const &)const " (?characterCanReach@
+2	client_app_tool_MegaDragger.cpp.obj	client_app_tool_NativeDragProviders.cpp.obj	conflict-analog-analog	"public: bool __thiscall RBX::MegaDragger::anyDragPartAlive(void)" (?anyDragPartAlive@MegaDragger@RBX@@QAE_NXZ)
+2	DocumentInitialize.obj	client_win_InstanceExplorer.cpp.obj	drop-candidate	"public: __thiscall InsertDecal::InsertDecal(class RBX::DataModel *,char const *)" (??0InsertDecal@@QAE@PAVDataModel@RBX
+2	client_app_v8datamodel_ToolVerbFactories.cpp.obj	client_app_v8datamodel_ModelSetFrontTool.cpp.obj	conflict-analog-analog	"public: virtual class RBX::Name const & __thiscall RBX::Named<class RBX::SurfaceTool,&char * RBX::sModelSetFrontTool>::
+2	client_app_v8datamodel_ToolVerbFactories.cpp.obj	client_app_v8datamodel_V8datamodelMiscAA.cpp.obj	conflict-analog-analog	"public: virtual class RBX::MouseCommand * __thiscall RBX::TToolVerb<class RBX::ResizeTool,class RBX::RunStateVerb>::new
+2	client_app_v8datamodel_ToolVerbFactories.cpp.obj	client_app_tool_ShootTool.cpp.obj	conflict-analog-analog	"public: virtual class RBX::Name const & __thiscall RBX::Named<class RBX::ShootTool,&char * RBX::sSlingshotTool>::getNam
+2	ViewNewBrickCacheRecovery2008.obj	client_rbxview_BrickMesh.cpp.obj	drop-candidate	"class G3D::ReferenceCountedPointer<class RBX::RenderBase::Mesh> __cdecl RBX::ViewNew::createSpecialBrick(class G3D::Vec
+2	client_app_v8datamodel_ToolVerbFactories.cpp.obj	client_app_v8datamodel_RocketToolCore.cpp.obj	conflict-analog-analog	"public: virtual class RBX::Name const & __thiscall RBX::Named<class RBX::ShootTool,&char * RBX::sRocketTool>::getName(v
+2	client_app_v8datamodel_ToolVerbFactories.cpp.obj	client_app_v8datamodel_ArrowToolFactory.cpp.obj	conflict-analog-analog	"public: virtual class RBX::MouseCommand * __thiscall RBX::TToolVerb<class RBX::ArrowTool,class RBX::RunStateVerb>::newM
+2	DxUserInput.obj	client_app_util_dxuserinput.cpp.obj	drop-candidate	"public: class G3D::Vector2 __thiscall RBX::DxUserInput::getCenteredPosition(void)" (?getCenteredPosition@DxUserInput@RB
+2	client_app_v8datamodel_V8datamodelMiscN.cpp.obj	client_app_v8datamodel_V8datamodelMiscY.cpp.obj	conflict-analog-analog	"public: class G3D::Vector3 const & __thiscall RBX::PartInstance::getPartSizeXml(void)const " (?getPartSizeXml@PartInsta
+2	pre2059_DataModelRecovery_00578ef0.obj	pre3781_client_app_v8datamodel_V8datamodelMiscU.cpp.obj	conflict-analog-analog	"public: void __thiscall RBX::DataModel::clearContents(void)" (?clearContents@DataModel@RBX@@QAEXXZ)
+2	BallBlockContactStep.obj	client_app_v8world_Contact.cpp.obj	drop-candidate	"public: bool __thiscall RBX::BallBlockContact::computeIsColliding(int &,class G3D::Vector3int16 &,class G3D::Vector3 &,
+2	client_app_v8world_BlockBlockContact.cpp.obj	client_app_v8world_Contact.cpp.obj	conflict-analog-analog	"private: void __thiscall RBX::BlockBlockContact::loadGeoPairEdgeEdge(int,int,int,int)" (?loadGeoPairEdgeEdge@BlockBlock
+2	CMainFrameMemoryLabels.obj	client_win_CMainFrameMemoryLabels.cpp.obj	drop-candidate	"public: void __thiscall CMainFrame::handle_42ed20(class CCmdUI *)" (?handle_42ed20@CMainFrame@@QAEXPAVCCmdUI@@@Z)
+2	client_win_MainFrm.cpp.obj	client_app_unclassified_CMainFrame.cpp.obj	conflict-analog-analog	"public: virtual int __thiscall CMainFrame::PreCreateWindow(struct tagCREATESTRUCTA &)" (?PreCreateWindow@CMainFrame@@UA
+2	client_rbxview_RbxviewMiscC.cpp.obj	client_rendering_renderlib_Chunk.cpp.obj	conflict-analog-analog	"public: virtual void __thiscall RBX::RenderBase::Chunk::setSortValue(float)" (?setSortValue@Chunk@RenderBase@RBX@@UAEXM
+2	ViewRbxGfxConstructor2008.obj	client_rendering_renderlib_Chunk.cpp.obj	drop-candidate	"protected: __thiscall RBX::RenderBase::SceneManager::SceneManager(class RBX::RenderBase::RenderSceneBase *)" (??0SceneM
+2	EdgeListInsert.obj	client_app_v8world_Primitive.cpp.obj	drop-candidate	"public: void __thiscall RBX::EdgeList::insertEdge(class RBX::Edge *)" (?insertEdge@EdgeList@RBX@@QAEXPAVEdge@2@@Z)
+2	Exact_PrimitiveEdgeMembership.obj	client_app_v8world_Primitive.cpp.obj	drop-candidate	"public: static void __cdecl RBX::Primitive::removeEdge(class RBX::Edge *)" (?removeEdge@Primitive@RBX@@SAXPAVEdge@2@@Z)
+2	InstanceLifetime.obj	client_app_unclassified_rendersettings.cpp.obj	drop-candidate	"public: virtual __thiscall RBX::Instance::~Instance(void)" (??1Instance@RBX@@UAE@XZ)
+2	client_rbxview_ShadowSurface.cpp.obj	client_rendering_renderlib_RenderlibMiscI.cpp.obj	conflict-analog-analog	"public: __thiscall RBX::RenderBase::Mesh::ShadowSurface::ShadowSurface(void)" (??0ShadowSurface@Mesh@RenderBase@RBX@@QA
+2	LocalBackpack2008.obj	NameConstants2008.obj	conflict-native-native	"char const * const RBX::sLocalBackpack" (?sLocalBackpack@RBX@@3QBDB)
+2	InstanceLifetime.obj	client_app_unclassified_UnclassifiedMiscE.cpp.obj	drop-candidate	"public: __thiscall RBX::Instance::Instance(void)" (??0Instance@RBX@@QAE@XZ)
+2	ScriptContextLifetime.obj	client_app_unclassified_UnclassifiedMiscE.cpp.obj	drop-candidate	"public: __thiscall RBX::ScriptContext::ScriptContext(void)" (??0ScriptContext@RBX@@QAE@XZ)
+2	client_app_v8world_BlockBlockContact.cpp.obj	client_app_v8world_V8worldMiscB.cpp.obj	conflict-analog-analog	"private: void __thiscall RBX::BlockBlockContact::loadGeoPairEdgeEdge(int,int,int,int)" (?loadGeoPairEdgeEdge@BlockBlock
+2	SpatialHashGridQueries.obj	client_app_v8world_V8worldMiscB.cpp.obj	drop-candidate	"public: void __thiscall RBX::SpatialHash::getPrimitivesAtGrid(int,class RBX::Vector3int32 const &,class G3D::Array<clas
+2	client_win_WinMiscD.cpp.obj	client_app_unclassified_CBrowserViewExternal.cpp.obj	conflict-analog-analog	"public: virtual long __stdcall CBrowserViewExternal::get_IsIDE(short *)" (?get_IsIDE@CBrowserViewExternal@@UAGJPAF@Z)
+2	InstanceLifetime.obj	client_app_unclassified_UnclassifiedMiscD.cpp.obj	drop-candidate	"public: __thiscall RBX::Instance::Instance(void)" (??0Instance@RBX@@QAE@XZ)
+2	client_app_v8datamodel_V8datamodelMiscBY.cpp.obj	client_app_unclassified_UnclassifiedMiscD.cpp.obj	conflict-analog-analog	"public: __thiscall RBX::ModelInstance::ModelInstance(void)" (??0ModelInstance@RBX@@QAE@XZ)
+2	ReplicatorRecovery_004b96b0.obj	client_network_NetworkMiscN.cpp.obj	drop-candidate	"public: virtual __thiscall RBX::Network::Replicator::~Replicator(void)" (??1Replicator@Network@RBX@@UAE@XZ)
+2	NetworkReplicator2008AskAddChild.obj	client_network_NetworkReplicatorAskAddChild.cpp.obj	drop-candidate	"protected: virtual bool __thiscall RBX::Network::Peer::askAddChild(class RBX::Instance const *)const " (?askAddChild@Pe
+2	LocalBackpack2008.obj	client_app_unclassified_NameConstants.cpp.obj	drop-candidate	"char const * const RBX::sLocalBackpack" (?sLocalBackpack@RBX@@3QBDB)
+2	0045f020.obj	0045f020.obj	conflict-analog-analog	"struct Shared __cdecl create(int)" (?create@@YA?AUShared@@H@Z)
+2	00678510.obj	00678510.obj	conflict-analog-analog	"unsigned long __cdecl getValue(void)" (?getValue@@YAKXZ)
+2	005ca3e0.obj	005ca400.obj	conflict-analog-analog	"float g_value" (?g_value@@3MA)
+2	client_app_v8datamodel_FilteredSelectionFactory.cpp.obj	005e92b0.obj	conflict-analog-analog	"public: static class RBX::Name const & __cdecl RBX::NonFactoryProduct<class RBX::Instance,0>::className(void)" (?classN
+2	005ca3e0.obj	005ca3e0.obj	conflict-analog-analog	"public: float __thiscall StatsItem::get(void)const " (?get@StatsItem@@QBEMXZ)
+2	client_app_v8world_WorldLifetime.cpp.obj	005e9940.obj	conflict-analog-analog	"public: virtual __thiscall RBX::World::~World(void)" (??1World@RBX@@UAE@XZ)
+2	0044a3d0.obj	0044a3d0.obj	conflict-analog-analog	"public: __thiscall SentryBase::~SentryBase(void)" (??1SentryBase@@QAE@XZ)
+2	004ab8c0.obj	004ab8c0.obj	conflict-analog-analog	"public: __thiscall Connection::~Connection(void)" (??1Connection@@QAE@XZ)
+2	005a83b0.obj	pre5961_pre5871_unplaced.lib(004aadd0.obj)	conflict-analog-analog	"public: void __thiscall RBX::Guid::assign(struct RBX::Guid::Data)" (?assign@Guid@RBX@@QAEXUData@12@@Z)
+2	client_app_v8world_V8worldMiscI.cpp.obj	pre5961_pre5871_unplaced.lib(005e7d80.obj)	conflict-analog-analog	"public: class RBX::Face __thiscall RBX::Primitive::getFaceInObject(enum RBX::NormalId)" (?getFaceInObject@Primitive@RBX
+2	Exact_PrimitiveEdgeMembership.obj	pre5961_pre5871_unplaced.lib(005e7d80.obj)	drop-candidate	"public: static void __cdecl RBX::Primitive::insertEdge(class RBX::Edge *)" (?insertEdge@Primitive@RBX@@SAXPAVEdge@2@@Z)
+2	GuiHudBuilder2008.obj	pre5961_pre5871_unplaced.lib(00602cb0.obj)	drop-candidate	"private: void __thiscall RBX::GuiBuilder::buildRightPaletteItems(class RBX::Adorn *,class boost::shared_ptr<class RBX::
+2	client_rendering_renderlib_DepthBlur.cpp.obj	pre5961_pre5871_unplaced.lib(00507740.obj)	conflict-analog-analog	"private: void __thiscall RBX::Render::DepthBlur::allocateTextures(class G3D::Rect2D const &)" (?allocateTextures@DepthB
+2	client_rendering_renderlib_DepthBlur.cpp.obj	pre5961_pre5871_unplaced.lib(007fc5b0.obj)	conflict-analog-analog	"public: static class G3D::ToneMap * __cdecl RBX::Render::EffectSettings::getToneMap(void)" (?getToneMap@EffectSettings@
+2	client_app_util_FileSystem.cpp.obj	mfc90.lib(mfc90.dll)	conflict-analog-analog	"public: int __thiscall ATL::CSimpleStringT<char,1>::GetLength(void)const " (?GetLength@?$CSimpleStringT@D$00@ATL@@QBEHX
+2	00407450.obj	MSVCPRT.LIB(MSVCP90.dll)	conflict-analog-analog	"bool __cdecl std::operator==<char,struct std::char_traits<char>,class std::allocator<char> >(class std::basic_string<ch
+1	CRobloxWndWindow.obj	OneBuildDataZero.obj	drop-candidate	_g_009326f8
+1	DataModelInitialize.obj	client_app_v8datamodel_DataModelInitialize.cpp.obj	drop-candidate	"public: void __thiscall RBX::DataModel::initializeContents(bool)" (?initializeContents@DataModel@RBX@@QAEX_N@Z)
+1	CRobloxWndWindow.obj	OneBuildDataGaps.obj	drop-candidate	_g_009326f8
+1	pre2036_SoundChannel.obj	pre2134_AppUnit5B4SoundReflection.obj	conflict-analog-analog	"public: bool __thiscall RBX::Soundscape::SoundChannel::isPaused(void)const " (?isPaused@SoundChannel@Soundscape@RBX@@QB
+1	client_app_unclassified_UnclassifiedMiscJ.cpp.obj	CRobloxWndAttachG3DAdorn.obj	drop-candidate	"public: void __thiscall CRobloxWnd::attachG3DAdorn(void)" (?attachG3DAdorn@CRobloxWnd@@QAEXXZ)
+1	OneBuildServiceProviderOverrides.obj	ServiceLookup.obj	drop-candidate	"public: static unsigned int __cdecl RBX::ServiceProvider::newIndex(void)" (?newIndex@ServiceProvider@RBX@@SAIXZ)
+1	ServiceProviderMembers.obj	ServiceLookup.obj	conflict-native-native	"protected: void __thiscall RBX::ServiceProvider::clearServices(void)" (?clearServices@ServiceProvider@RBX@@IAEXXZ)
+1	OneBuildAskAddChild.obj	ServiceProviderAskAddChild.obj	drop-candidate	"public: virtual bool __thiscall RBX::ServiceProvider::askAddChild(class RBX::Instance const *)const " (?askAddChild@Ser
+1	client_app_util_UtilMiscB.cpp.obj	SoundServiceReverb.obj	drop-candidate	"private: void __thiscall RBX::Soundscape::SoundService::updateAmbientReverb(void)" (?updateAmbientReverb@SoundService@S
+1	client_app_v8datamodel_debugsettings__debugsettings.cpp.obj	NameConstants2008B.obj	drop-candidate	"char const * const RBX::sDebugSettings" (?sDebugSettings@RBX@@3QBDB)
+1	OneBuildDataZero.obj	NameConstants2008B.obj	drop-candidate	"char * RBX::sScriptContext" (?sScriptContext@RBX@@3PADA)
+1	ContentIdCompare.obj	ContentProviderLoadContent.obj	conflict-native-native	"bool __cdecl RBX::operator<(class RBX::ContentId const &,class RBX::ContentId const &)" (??MRBX@@YA_NABVContentId@0@0@Z
+1	CWorkspace.obj	WorkspaceGetWorkspace.obj	conflict-native-native	"public: class RBX::Workspace * __thiscall CWorkspace::getWorkspace(void)" (?getWorkspace@CWorkspace@@QAEPAVWorkspace@RB
+1	DocumentInitialize.obj	AnalogConv_0041f2e0.obj	conflict-native-native	"public: __thiscall InsertObject::InsertObject(class RBX::DataModel *)" (??0InsertObject@@QAE@PAVDataModel@RBX@@@Z)
+1	FamA_NameLookup_00554290.obj	FamA_NameDeclare_00553f90.obj	conflict-native-native	"public: static class RBX::Name const & __cdecl RBX::Name::getNullName(void)" (?getNullName@Name@RBX@@SAABV12@XZ)
+1	FamD_Moo2.obj	FamA_NameDeclare_00553f90.obj	conflict-native-native	"class boost::mutex & __cdecl moo2(void)" (?moo2@@YAAAVmutex@boost@@XZ)
+1	SpatialHashGridQueries.obj	ContactManagerBatch.obj	conflict-native-native	"public: void __thiscall RBX::SpatialHash::onPrimitivesExtentsChanged(class G3D::Array<class RBX::Primitive *> const &)"
+1	client_app_v8datamodel_mousecommand.cpp.obj	MouseCommand.obj	drop-candidate	"protected: virtual void __thiscall RBX::MouseCommand::capture(void)" (?capture@MouseCommand@RBX@@MAEXXZ)
+1	GetFolderPath.obj	NMX_GetFolderPath.obj	conflict-native-native	"class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > __cdecl getFolderPath(int)" (?g
+1	AppUnit454_2008WndServices.obj	Q3_FindController.obj	conflict-native-native	"void __cdecl RBX::setCharacterRenderImportance(class RBX::Instance *)" (?setCharacterRenderImportance@RBX@@YAXPAVInstan
+1	AppUnit48C_2008Services.obj	Q3_FindPlayers.obj	conflict-native-native	"public: class RBX::Backpack * __thiscall RBX::Network::Player::getPlayerBackpack(void)const " (?getPlayerBackpack@Playe
+1	OneBuildFrameMultiply.obj	Q3_FrameMultiply.obj	drop-candidate	"void __cdecl RBX::recoveredFrameMultiply(class G3D::CoordinateFrame const &,class G3D::CoordinateFrame const &,class G3
+1	NetworkPlayers.obj	Q5_AbuseReporterDtor.obj	conflict-native-native	"public: __thiscall RBX::Network::AbuseReporter::~AbuseReporter(void)" (??1AbuseReporter@Network@RBX@@QAE@XZ)
+1	DataModelInitialize.obj	Q5_FindJoints.obj	conflict-native-native	"public: class RBX::JointsService * __thiscall RBX::ServiceProvider::find<class RBX::JointsService>(void)const " (??$fin
+1	AppUnit48C_2008Services.obj	Q5_FindPlayers.obj	conflict-native-native	"public: class RBX::Network::Players * __thiscall RBX::ServiceProvider::find<class RBX::Network::Players>(void)const " (
+1	StatsItemMethods2.obj	StatsService.obj	conflict-native-native	"public: class RBX::Stats::Item * __thiscall RBX::Stats::Item::createChildItem(char const *)" (?createChildItem@Item@Sta
+1	CRobloxWndRenderMembers.obj	CRobloxWndRender_0045bc80.obj	conflict-native-native	"public: void __thiscall CRobloxWnd::render(bool)" (?render@CRobloxWnd@@QAEX_N@Z)
+1	Q5_RaiseStepped.obj	RunServiceRaiseStepped_005571b0.obj	conflict-native-native	"public: void __thiscall RBX::RunService::raiseStepped(float)" (?raiseStepped@RunService@RBX@@QAEXM@Z)
+1	PrimitiveState.obj	AppUnit5E4Primitive.obj	conflict-native-native	"public: class RBX::RigidJoint * __thiscall RBX::Primitive::getFirstRigidAt(class RBX::Edge *)" (?getFirstRigidAt@Primit
+1	client_app_unclassified_UnclassifiedMiscJ.cpp.obj	CleanStage2008.obj	drop-candidate	"public: virtual void __thiscall RBX::CleanStage::onEdgeAdded(class RBX::Edge *)" (?onEdgeAdded@CleanStage@RBX@@UAEXPAVE
+1	AppUnit5E8_2008World.obj	L2_Tiny_Forwarders.obj	conflict-native-native	"public: class RBX::Kernel & __thiscall RBX::World::getKernel(void)" (?getKernel@World@RBX@@QAEAAVKernel@2@XZ)
+1	StatsService.obj	L1_ProfilingItemCtor.obj	conflict-native-native	"char const * const sProfilingItem" (?sProfilingItem@@3QBDB)
+1	L2_SpatialHashRemoveTreeChild.obj	L2_SpatialHashRemoveTreeChild.obj	conflict-native-native	"public: void __thiscall RBX::SpatialHash::removeTreeChild(int,class RBX::Vector3int32 const &)" (?removeTreeChild@Spati
+1	fresh_AppUnit5A0_2008Workspace.obj	Unit_005a36e0.obj	drop-candidate	"public: void __thiscall RBX::Workspace::start(void)" (?start@Workspace@RBX@@QAEXXZ)
+1	ViewNewBrickCacheRecovery2008.obj	Unit_004e58b0.obj	conflict-native-native	"public: static class G3D::ReferenceCountedPointer<class RBX::RenderBase::Mesh> __cdecl RBX::ViewNew::BrickMesh::create(
+1	SurfacePropDescriptor.obj	fresh_SurfacePropDescriptor.obj	drop-candidate	"public: class RBX::Surface & __thiscall RBX::Surfaces::operator[](enum RBX::NormalId)" (??ASurfaces@RBX@@QAEAAVSurface@
+1	StatsItemMethods2.obj	W2_StatsCreate_005ca1c0.obj	conflict-native-native	"public: class RBX::Stats::Item * __thiscall RBX::Stats::Item::createChildItem(char const *)" (?createChildItem@Item@Sta
+1	ViewNewBrickCacheRecovery2008.obj	ViewNewBrickMeshBuild2008.obj	conflict-native-native	"public: bool __thiscall Lookup::operator<(struct Lookup const &)const " (??MLookup@@QBE_NABU0@@Z)
+1	FamD_Moo2.obj	R1_NameMutex.obj	conflict-native-native	"class boost::mutex & __cdecl moo2(void)" (?moo2@@YAAAVmutex@boost@@XZ)
+1	R2_RunServiceDescriptor_HB.obj	fresh_R2_RunServiceDescriptor.obj	conflict-analog-analog	"public: static class RBX::Reflection::SignalDesc<class RBX::RunService,void __cdecl(float,float)> RBX::RunService::even
+1	AppUnit5E4Primitive.obj	ContactUnit2008Contact.obj	conflict-native-native	"public: void __thiscall RBX::Primitive::setSurfaceType(enum RBX::NormalId,enum RBX::SurfaceType)" (?setSurfaceType@Prim
+1	AppUnit424_2008ScriptContextTemplates.obj	client_app_v8datamodel_Value.cpp.obj	drop-candidate	"public: virtual long __stdcall CLuaFunction::Call(struct tagVARIANT,struct tagVARIANT,struct tagVARIANT,struct tagVARIA
+1	InstanceFullName.obj	client_app_v8tree_Instance.cpp.obj	drop-candidate	"public: class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > __thiscall RBX::Instanc
+1	fresh_AppUnit438PropGrid.obj	client_app_v8tree_Instance.cpp.obj	conflict-analog-analog	"public: void __thiscall RBX::SelectionGroup::remove(class RBX::Instance *)" (?remove@SelectionGroup@RBX@@QAEXPAVInstanc
+1	AppUnit588_2008ChangeHistory.obj	client_app_v8tree_Instance.cpp.obj	drop-candidate	"public: void __thiscall RBX::ChangeHistoryService::start(void)" (?start@ChangeHistoryService@RBX@@QAEXXZ)
+1	InstancePredelete.obj	client_app_v8tree_Instance.cpp.obj	drop-candidate	"private: void __thiscall RBX::Instance::predelete(void)" (?predelete@Instance@RBX@@AAEXXZ)
+1	InstanceFullName.obj	OneBuildLayoutInstance.obj	drop-candidate	"public: class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > __thiscall RBX::Instanc
+1	fresh_AppUnit438PropGrid.obj	OneBuildLayoutInstance.obj	conflict-analog-analog	"public: void __thiscall RBX::SelectionGroup::remove(class RBX::Instance *)" (?remove@SelectionGroup@RBX@@QAEXPAVInstanc
+1	AppUnit588_2008ChangeHistory.obj	OneBuildLayoutInstance.obj	drop-candidate	"public: void __thiscall RBX::ChangeHistoryService::start(void)" (?start@ChangeHistoryService@RBX@@QAEXXZ)
+1	AppUnit48C_2008Services.obj	client_network_Player.cpp.obj	drop-candidate	"public: class RBX::Backpack * __thiscall RBX::Network::Player::getPlayerBackpack(void)const " (?getPlayerBackpack@Playe
+1	Inferred_005624b0.obj	client_app_util_ContentProvider.cpp.obj	drop-candidate	"public: bool __thiscall RBX::ContentProvider::hasContent(class RBX::ContentId)" (?hasContent@ContentProvider@RBX@@QAE_N
+1	ContentIdAssets.obj	client_app_util_ContentProvider.cpp.obj	drop-candidate	"public: static class RBX::ContentId __cdecl RBX::ContentId::fromAssets(char const *)" (?fromAssets@ContentId@RBX@@SA?AV
+1	ContentProviderRequestContentString.obj	client_app_util_ContentProvider.cpp.obj	drop-candidate	"public: class boost::shared_ptr<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >
+1	pre2036_SoundChannel.obj	pre2585_client_app_util_UtilMiscL.cpp.obj	conflict-analog-analog	"public: bool __thiscall RBX::Soundscape::SoundChannel::isPaused(void)const " (?isPaused@SoundChannel@Soundscape@RBX@@QB
+1	Q2ServicesCreateJoints.obj	client_app_util_Name.cpp.obj	drop-candidate	"private: static void __cdecl RBX::Name::callDoDeclare<&char * RBX::sRunService>(void)" (??$callDoDeclare@$1?sRunService
+1	FamD_Moo2.obj	client_app_util_Name.cpp.obj	drop-candidate	"class boost::mutex & __cdecl moo2(void)" (?moo2@@YAAAVmutex@boost@@XZ)
+1	client_app_v8tree_PhysicsServiceFind.cpp.obj	client_app_util_Name.cpp.obj	conflict-analog-analog	"public: class RBX::PhysicsService * __thiscall RBX::ServiceProvider::find<class RBX::PhysicsService>(void)const " (??$f
+1	PVFrameOps.obj	client_app_v8datamodel_PartInstance.cpp.obj	drop-candidate	"void __cdecl RBX::recoveredPVLocalFrame(class RBX::PV const &,class G3D::CoordinateFrame const &,class RBX::PV &)" (?re
+1	ContentIdCompare.obj	client_app_util_UtilMiscG.cpp.obj	drop-candidate	"bool __cdecl RBX::operator<(class RBX::ContentId const &,class RBX::ContentId const &)" (??MRBX@@YA_NABVContentId@0@0@Z
+1	client_app_v8datamodel_V8datamodelMiscG.cpp.obj	client_app_util_UtilMiscG.cpp.obj	conflict-analog-analog	"public: static class boost::shared_ptr<class RBX::Reflection::Metadata::Properties> __cdecl RBX::Creatable<class RBX::I
+1	AppUnit5ACScriptContext.obj	client_app_util_UtilMiscG.cpp.obj	drop-candidate	"private: void __thiscall RBX::ScriptContext::onHook(struct lua_State *,struct lua_Debug *)" (?onHook@ScriptContext@RBX@
+1	OneBuildAskAddChild.obj	client_app_v8datamodel_DataModel.cpp.obj	conflict-analog-analog	"public: virtual bool __thiscall RBX::ServiceProvider::askAddChild(class RBX::Instance const *)const " (?askAddChild@Ser
+1	DataModelCreate.obj	client_app_v8datamodel_DataModel.cpp.obj	drop-candidate	"public: static class boost::shared_ptr<class RBX::DataModel> __cdecl RBX::DataModel::createDataModel(bool)" (?createDat
+1	Unit_00584100.obj	client_app_v8datamodel_V8datamodelMiscBY.cpp.obj	drop-candidate	"public: class RBX::PartInstance * __thiscall RBX::ModelInstance::getPrimaryPartInternal(void)const " (?getPrimaryPartIn
+1	ViewNewBrickCacheRecovery2008.obj	client_rbxview_RbxviewMiscA.cpp.obj	drop-candidate	"public: bool __thiscall Lookup::operator<(struct Lookup const &)const " (??MLookup@@QBE_NABU0@@Z)
+1	Inferred_004d6ff0.obj	client_app_v8datamodel_Lighting.cpp.obj	drop-candidate	"public: class G3D::Color3 __thiscall RBX::Lighting::getAmbient(void)const " (?getAmbient@Lighting@RBX@@QBE?AVColor3@G3D
+1	InitStatics_NetworkServer.obj	client_app_gui_ProfanityFilter.cpp.obj	drop-candidate	"public: static class RBX::Reflection::SignalDesc<class RBX::Network::Server,void __cdecl(class std::basic_string<char,s
+1	SelectionLifetime.obj	client_app_v8datamodel_Selection.cpp.obj	drop-candidate	"public: virtual __thiscall RBX::Selection::~Selection(void)" (??1Selection@RBX@@UAE@XZ)
+1	W5_od.obj	client_templates_WmlConvexClipper.cpp.obj	drop-candidate	"public: int __thiscall Wml::MTVertex::GetLabel(void)const " (?GetLabel@MTVertex@Wml@@QBEHXZ)
+1	NetworkPhysicsSenders2008.obj	client_network_raknet30_source_SourceMiscA.cpp.obj	drop-candidate	"public: __thiscall RBX::Network::InterpolatingPhysicsReceiver::InterpolatingPhysicsReceiver(class RBX::Network::Replica
+1	ContentIdCompare.obj	client_app_unclassified_UnclassifiedMiscMR.cpp.obj	drop-candidate	"bool __cdecl RBX::operator<(class RBX::ContentId const &,class RBX::ContentId const &)" (??MRBX@@YA_NABVContentId@0@0@Z
+1	AppUnit424_2008ScriptContextTemplates.obj	client_app_script_ScriptMiscB.cpp.obj	drop-candidate	"public: static class boost::shared_ptr<class RBX::ScriptContext> __cdecl RBX::Creatable<class RBX::Instance>::create<cl
+1	ServiceLookup.obj	client_app_v8datamodel_GlobalSettings.cpp.obj	drop-candidate	"public: __thiscall RBX::ServiceProvider::ServiceProvider(void)" (??0ServiceProvider@RBX@@QAE@XZ)
+1	fresh_AppUnit5A0_2008Workspace.obj	client_app_v8datamodel_workspace.cpp.obj	conflict-analog-analog	"public: void __thiscall RBX::Workspace::joinAllHack(void)" (?joinAllHack@Workspace@RBX@@QAEXXZ)
+1	LuaArguments2008Recovery_005ad380.obj	client_app_unclassified_LuaArguments.cpp.obj	drop-candidate	"public: static bool __cdecl RBX::Lua::LuaArguments2008::get(struct lua_State *,int,class RBX::Reflection::Value &,bool)
+1	StatsItemMethods2.obj	client_app_v8datamodel_Stats.cpp.obj	drop-candidate	"public: class RBX::Stats::Item * __thiscall RBX::Stats::Item::createChildItem(char const *)" (?createChildItem@Item@Sta
+1	DocumentLoadFromString.obj	client_app_v8datamodel_CRobloxDoc.cpp.obj	drop-candidate	"public: int __thiscall CRobloxDoc::loadFromString(class std::basic_string<char,struct std::char_traits<char>,class std:
+1	SurfacePropDescriptor.obj	client_app_v8datamodel_Surfaces.cpp.obj	drop-candidate	"public: class RBX::Surface & __thiscall RBX::Surfaces::operator[](enum RBX::NormalId)" (??ASurfaces@RBX@@QAEAAVSurface@
+1	DocumentInitialize.obj	client_win_ClipboardVerbs.cpp.obj	drop-candidate	"public: __thiscall CopyVerb::CopyVerb(class RBX::DataModel *)" (??0CopyVerb@@QAE@PAVDataModel@RBX@@@Z)
+1	BodyBranch.obj	client_app_v8kernel_Body.cpp.obj	drop-candidate	"private: void __thiscall RBX::Body::updatePV(void)const " (?updatePV@Body@RBX@@ABEXXZ)
+1	PartInstanceLifetime.obj	client_app_v8datamodel_V8datamodelMiscN.cpp.obj	drop-candidate	"public: virtual __thiscall RBX::PartInstance::~PartInstance(void)" (??1PartInstance@RBX@@UAE@XZ)
+1	client_app_v8datamodel_V8datamodelMiscA.cpp.obj	client_app_util_UtilMiscK.cpp.obj	conflict-analog-analog	"public: static class boost::shared_ptr<class DHTMLWindowService> __cdecl RBX::Creatable<class RBX::Instance>::create<cl
+1	OneBuildServiceProviderOverrides.obj	client_app_v8tree_Service.cpp.obj	conflict-analog-analog	"public: static unsigned int __cdecl RBX::ServiceProvider::newIndex(void)" (?newIndex@ServiceProvider@RBX@@SAIXZ)
+1	fresh_AppUnit438PropGrid.obj	client_app_script_CPropGrid.cpp.obj	conflict-analog-analog	"public: long __thiscall CPropGrid::OnUpdate(unsigned int,long)" (?OnUpdate@CPropGrid@@QAEJIJ@Z)
+1	EditSelectionVerbConstructor.obj	client_app_v8datamodel_Commands.cpp.obj	drop-candidate	"protected: __thiscall RBX::EditSelectionVerb::EditSelectionVerb(class std::basic_string<char,struct std::char_traits<ch
+1	RunStateVerbConstructor.obj	client_app_v8datamodel_Commands.cpp.obj	drop-candidate	"protected: __thiscall RBX::RunStateVerb::RunStateVerb(class std::basic_string<char,struct std::char_traits<char>,class 
+1	Conv2008_StandardVerbs_StandardVerbs_00450450.obj	client_app_v8datamodel_Commands.cpp.obj	drop-candidate	"public: __thiscall RBX::StandardVerbs::~StandardVerbs(void)" (??1StandardVerbs@RBX@@QAE@XZ)
+1	client_app_v8datamodel_Accoutrement.cpp.obj	client_app_v8datamodel_V8datamodelMiscC.cpp.obj	conflict-analog-analog	"public: void __thiscall RBX::Accoutrement::setAttachmentPoint(class G3D::CoordinateFrame const &)" (?setAttachmentPoint
+1	ViewNewBrickCacheRecovery2008.obj	client_app_unclassified_Lookup.cpp.obj	drop-candidate	"public: bool __thiscall Lookup::operator<(struct Lookup const &)const " (??MLookup@@QBE_NABU0@@Z)
+1	OneBuildServiceProviderOverrides.obj	OneBuildLayoutService.obj	conflict-analog-analog	"public: static unsigned int __cdecl RBX::ServiceProvider::newIndex(void)" (?newIndex@ServiceProvider@RBX@@SAIXZ)
+1	ReplicatorUpdate2008.obj	client_app_unclassified_NewInstanceItem.cpp.obj	drop-candidate	"public: virtual void __thiscall RBX::Network::Replicator::NewInstanceItem::write(class RakNet::BitStream &)" (?write@Ne
+1	AppUnit454_2008WndServices.obj	client_app_v8datamodel_ForceField.cpp.obj	drop-candidate	"void __cdecl RBX::setCharacterRenderImportance(class RBX::Instance *)" (?setCharacterRenderImportance@RBX@@YAXPAVInstan
+1	DataModelRecovery_0057b630.obj	client_app_v8datamodel_V8datamodelMiscE.cpp.obj	drop-candidate	"protected: virtual void __thiscall RBX::DataModel::onDescendentAdded(class RBX::Instance *)" (?onDescendentAdded@DataMo
+1	Unit_007ff320.obj	client_app_v8datamodel_V8datamodelMiscE.cpp.obj	drop-candidate	"public: static class RBX::Reflection::BoundProp<class RBX::TextureId,1> RBX::Sky::prop_SkyRt" (?prop_SkyRt@Sky@RBX@@2V?
+1	DataModelCtor2008.obj	client_app_v8datamodel_V8datamodelMiscAP.cpp.obj	drop-candidate	"public: __thiscall RBX::DataModel::DataModel(void)" (??0DataModel@RBX@@QAE@XZ)
+1	EnumDescriptorDtor.obj	client_app_reflection_reflection_property.cpp.obj	drop-candidate	"protected: virtual __thiscall RBX::Reflection::EnumDescriptor::~EnumDescriptor(void)" (??1EnumDescriptor@Reflection@RBX
+1	PropertyDescriptorCtor.obj	client_app_reflection_reflection_property.cpp.obj	drop-candidate	"protected: __thiscall RBX::Reflection::PropertyDescriptor::PropertyDescriptor(class RBX::Reflection::ClassDescriptor &,
+1	client_app_v8tree_Instance.cpp.obj	client_win_Roblox.cpp.obj	conflict-analog-analog	"public: int __thiscall CRobloxApp::openFileFailed(class std::basic_string<char,struct std::char_traits<char>,class std:
+1	client_app_v8datamodel_GlueRotateCtors.cpp.obj	client_app_v8datamodel_JointInstance.cpp.obj	conflict-analog-analog	"public: __thiscall RBX::Glue::Glue(void)" (??0Glue@RBX@@QAE@XZ)
+1	CRobloxWndAttachRbxGfxAdorn.obj	client_rendering_appdraw_AdornRbxGfx.cpp.obj	drop-candidate	"public: void __thiscall CRobloxWnd::attachRbxGfxAdorn(void)" (?attachRbxGfxAdorn@CRobloxWnd@@QAEXXZ)
+1	DataModelInitialize.obj	client_app_v8datamodel_JointsService.cpp.obj	drop-candidate	"public: class RBX::JointsService * __thiscall RBX::ServiceProvider::find<class RBX::JointsService>(void)const " (??$fin
+1	ContentIdCompare.obj	client_app_util_ContentProviderLoadContent.cpp.obj	drop-candidate	"bool __cdecl RBX::operator<(class RBX::ContentId const &,class RBX::ContentId const &)" (??MRBX@@YA_NABVContentId@0@0@Z
+1	ContentProviderLoadContent.obj	client_app_util_ContentProviderLoadContent.cpp.obj	drop-candidate	"public: struct RBX::ContentProvider::CachedContent * __thiscall RBX::ContentProvider::loadContent(class RBX::ContentId,
+1	Conv2008_StandardVerbs_StandardVerbs_00450450.obj	client_app_v8datamodel_StandardVerbs.cpp.obj	drop-candidate	"public: __thiscall RBX::StandardVerbs::~StandardVerbs(void)" (??1StandardVerbs@RBX@@QAE@XZ)
+1	StandardVerbsConstructor.obj	client_app_v8datamodel_StandardVerbs.cpp.obj	drop-candidate	"public: __thiscall RBX::StandardVerbs::StandardVerbs(class RBX::DataModel *)" (??0StandardVerbs@RBX@@QAE@PAVDataModel@1
+1	ContactManagerTouching.obj	client_app_v8world_ContactManager.cpp.obj	drop-candidate	"public: void __thiscall RBX::ContactManager::getPrimitivesTouchingExtents(class RBX::Extents const &,class RBX::Primiti
+1	Unit_007ff320.obj	client_app_v8datamodel_V8datamodelMiscL.cpp.obj	drop-candidate	"public: static class RBX::Reflection::BoundProp<class RBX::TextureId,1> RBX::Sky::prop_SkyRt" (?prop_SkyRt@Sky@RBX@@2V?
+1	InitStatics_NetworkClient.obj	client_network_InitStatics_NetworkClient.cpp.obj	drop-candidate	"public: static class RBX::Reflection::SignalDesc<class RBX::Network::Client,void __cdecl(class std::basic_string<char,s
+1	WorkspaceFinalConstruct.obj	client_win_WinMiscA.cpp.obj	drop-candidate	"public: long __thiscall CWorkspace::FinalConstruct(void)" (?FinalConstruct@CWorkspace@@QAEJXZ)
+1	client_app_v8datamodel_workspace.cpp.obj	client_app_tool_ToolMiscA.cpp.obj	conflict-analog-analog	"public: virtual class RBX::MouseCommand * __thiscall RBX::TToolVerb<class RBX::GameTool,class RBX::RunStateVerb>::newMo
+1	client_app_v8datamodel_ToolVerbFactories.cpp.obj	client_app_tool_ToolMiscA.cpp.obj	conflict-analog-analog	"public: virtual class RBX::Name const & __thiscall RBX::Named<class RBX::MouseCommand,&char * RBX::sGameTool>::getName(
+1	client_app_v8datamodel_Rocket.cpp.obj	client_app_v8datamodel_Gyro.cpp.obj	conflict-analog-analog	"public: void __thiscall RBX::Rocket::abort(void)" (?abort@Rocket@RBX@@QAEXXZ)
+1	client_network_Player.cpp.obj	client_network_NetworkMiscB.cpp.obj	conflict-analog-analog	"class RBX::Network::Player * __cdecl boost::polymorphic_cast<class RBX::Network::Player *,class RBX::Reflection::Descri
+1	client_win_LDraw2RobloxMapRoot.cpp.obj	client_win_LDrawMapOperations.cpp.obj	conflict-analog-analog	"public: int __thiscall RBX::LDraw2Lua::LDraw2RobloxMapRoot::mapColor(int)" (?mapColor@LDraw2RobloxMapRoot@LDraw2Lua@RBX
+1	Unit_005df140.obj	client_app_util_UtilMiscF.cpp.obj	drop-candidate	"void __cdecl rotate(struct Matrix3 &,float)" (?rotate@@YAXAAUMatrix3@@M@Z)
+1	LuaBridgeCallMember.obj	client_app_v8datamodel_LuaBridgeCallMember.cpp.obj	drop-candidate	"public: static int __cdecl RBX::Lua::ObjectBridge::callMemberFunction(struct lua_State *)" (?callMemberFunction@ObjectB
+1	VerbBaseLifetime.obj	client_app_v8tree_Verb.cpp.obj	drop-candidate	"public: virtual __thiscall RBX::Verb::~Verb(void)" (??1Verb@RBX@@UAE@XZ)
+1	fresh_AppUnit438PropGrid.obj	client_app_v8tree_CPropGrid.cpp.obj	conflict-analog-analog	"public: void __thiscall CPropGrid::removeInstance(class boost::shared_ptr<class RBX::Instance>)" (?removeInstance@CProp
+1	client_app_v8datamodel_V8datamodelMiscG.cpp.obj	client_boost_1_34_1_libs_python_src_object_class.cpp.obj	conflict-analog-analog	"public: virtual class RBX::Name const & __thiscall RBX::FactoryProduct<class RBX::Reflection::Metadata::Class,class RBX
+1	client_app_v8datamodel_workspace.cpp.obj	client_app_tool_GrabTool.cpp.obj	conflict-analog-analog	"public: virtual class RBX::MouseCommand * __thiscall RBX::TToolVerb<class RBX::GrabTool,class RBX::RunStateVerb>::newMo
+1	client_app_v8datamodel_ToolVerbFactories.cpp.obj	client_app_tool_GrabTool.cpp.obj	conflict-analog-analog	"public: virtual class RBX::Name const & __thiscall RBX::Named<class RBX::MouseCommand,&char * RBX::sGrabTool>::getName(
+1	PartInstanceSetName.obj	client_app_v8datamodel_V8datamodelMiscB.cpp.obj	drop-candidate	"public: virtual void __thiscall RBX::PartInstance::setName(class std::basic_string<char,struct std::char_traits<char>,c
+1	client_app_v8datamodel_ToolVerbFactories.cpp.obj	client_app_tool_CloneTool.cpp.obj	conflict-analog-analog	"public: virtual class RBX::Name const & __thiscall RBX::Named<class RBX::MouseCommand,&char * RBX::sCloneTool>::getName
+1	client_app_v8datamodel_workspace.cpp.obj	client_app_tool_CloneTool.cpp.obj	conflict-analog-analog	"public: virtual class RBX::MouseCommand * __thiscall RBX::TToolVerb<class RBX::CloneTool,class RBX::RunStateVerb>::newM
+1	client_app_v8datamodel_PhysicsService.cpp.obj	client_app_unclassified_PhysicsService.cpp.obj	conflict-analog-analog	"protected: virtual void __thiscall RBX::PhysicsService::onServiceProvider(class RBX::ServiceProvider const *,class RBX:
+1	client_app_v8datamodel_ToolVerbFactories.cpp.obj	client_app_tool_HammerTool.cpp.obj	conflict-analog-analog	"public: virtual class RBX::Name const & __thiscall RBX::Named<class RBX::MouseCommand,&char * RBX::sHammerTool>::getNam
+1	client_app_v8datamodel_workspace.cpp.obj	client_app_tool_HammerTool.cpp.obj	conflict-analog-analog	"public: virtual class RBX::MouseCommand * __thiscall RBX::TToolVerb<class RBX::HammerTool,class RBX::RunStateVerb>::new
+1	StatsCreateChildItems.obj	client_app_v8datamodel_ModelInstance.cpp.obj	drop-candidate	"public: class RBX::Stats::Item * __thiscall RBX::Stats::Item::createChildItem<int>(char const *,class boost::function0<
+1	OgreAuto_RBX_Soundscape_SoundService.obj	client_rendering_renderlib_RenderScene.cpp.obj	drop-candidate	"protected: virtual void __thiscall RBX::Soundscape::SoundService::onServiceProvider(class RBX::ServiceProvider const *,
+1	ProfiledRakPeer.obj	client_app_util_Profiling.cpp.obj	drop-candidate	"public: virtual bool __thiscall ProfiledRakPeer::RunUpdateCycle(void)" (?RunUpdateCycle@ProfiledRakPeer@@UAE_NXZ)
+1	HumanoidRefPropCtor.obj	client_app_util_HumanoidRefPropCtor.cpp.obj	drop-candidate	"class RBX::Reflection::RefPropDescriptor<class RBX::Humanoid,class RBX::PartInstance> * __cdecl RBX::forceRefPropDescri
+1	SoundChannelLoopedProperty.obj	client_app_util_SoundChannelLoopedProperty.cpp.obj	drop-candidate	"class RBX::Reflection::PropDescriptor<class RBX::Soundscape::SoundChannel,bool> RBX::Soundscape::loopedProperty" (?loop
+1	SoundChannelPlayCountProperty.obj	client_app_util_SoundChannelPlayCountProperty.cpp.obj	drop-candidate	"class RBX::Reflection::PropDescriptor<class RBX::Soundscape::SoundChannel,int> RBX::Soundscape::playCountProperty" (?pl
+1	HumanoidMaxHealthProp.obj	client_app_humanoid_HumanoidMaxHealthProp.cpp.obj	drop-candidate	"class RBX::Reflection::PropDescriptor<class RBX::Humanoid,float> * __cdecl RBX::forcePropDescriptorCtor(void)" (?forceP
+1	ContentProviderReadContent.obj	client_app_util_UtilMiscO.cpp.obj	drop-candidate	"public: class RBX::ContentId __thiscall RBX::ContentProvider::readContent(char const *,class std::basic_istream<char,st
+1	NetworkClientServer2008Server.obj	client_network_server.cpp.obj	drop-candidate	"public: static bool __cdecl RBX::Network::Server::serverIsPresent(class RBX::Instance const *,bool)" (?serverIsPresent@
+1	PhysicsSenderPartItemCtor.obj	client_network_PartItem.cpp.obj	drop-candidate	"public: __thiscall RBX::Network::PhysicsSender::PartItem::PartItem(class boost::shared_ptr<class RBX::PartInstance>)" (
+1	Inferred_00562530.obj	client_app_util_UtilMiscN.cpp.obj	drop-candidate	"public: void __thiscall RBX::ContentProvider::sub_00562530(class RBX::ContentId const &,class boost::function<void __cd
+1	AppUnit48C_2008Services.obj	client_app_v8datamodel_WorkspaceServiceFind.cpp.obj	drop-candidate	"public: class RBX::Workspace * __thiscall RBX::ServiceProvider::find<class RBX::Workspace>(void)const " (??$find@VWorks
+1	RakPeerNetworkLoop.obj	client_network_raknet30_source_RakPeer.cpp.obj	drop-candidate	"unsigned int __stdcall UpdateNetworkLoop(void *)" (?UpdateNetworkLoop@@YGIPAX@Z)
+1	WorldTicklePrimitive.obj	client_app_v8world_World.cpp.obj	drop-candidate	"public: void __thiscall RBX::World::ticklePrimitive(class RBX::Primitive *,bool)" (?ticklePrimitive@World@RBX@@QAEXPAVP
+1	client_app_v8datamodel_workspace.cpp.obj	client_app_tool_LaserTool.cpp.obj	conflict-analog-analog	"public: virtual class RBX::MouseCommand * __thiscall RBX::TToolVerb<class RBX::LaserTool,class RBX::RunStateVerb>::newM
+1	client_app_v8datamodel_ToolVerbFactories.cpp.obj	client_app_tool_LaserTool.cpp.obj	conflict-analog-analog	"public: virtual class RBX::Name const & __thiscall RBX::Named<class RBX::MouseCommand,&char * RBX::sLaserTool>::getName
+1	OneBuildServiceProviderOverrides.obj	client_app_v8tree_ServiceProviderCreateChildStopgap.cpp.obj	stopgap	"protected: virtual class boost::shared_ptr<class RBX::Instance> __thiscall RBX::ServiceProvider::createChild(class RBX:
+1	HumanoidLocalHead.obj	client_app_humanoid_HumanoidMiscA.cpp.obj	drop-candidate	"public: static class RBX::PartInstance * __cdecl RBX::Humanoid::getLocalHeadFromContext(class RBX::Instance const *)" (
+1	client_app_v8datamodel_ToolVerbFactories.cpp.obj	client_app_tool_NullTool.cpp.obj	conflict-analog-analog	"public: virtual class RBX::MouseCommand * __thiscall RBX::TToolVerb<class RBX::NullTool,class RBX::RunStateVerb>::newMo
+1	client_app_v8kernel_KernelData.cpp.obj	client_app_v8kernel_V8kernelMiscA.cpp.obj	conflict-analog-analog	"public: __thiscall RBX::KernelData::~KernelData(void)" (??1KernelData@RBX@@QAE@XZ)
+1	client_app_v8kernel_V8kernelMiscB.cpp.obj	client_app_v8kernel_V8kernelMiscA.cpp.obj	conflict-analog-analog	"public: __thiscall RBX::Kernel::Kernel(class RBX::IStage *)" (??0Kernel@RBX@@QAE@PAVIStage@1@@Z)
+1	Q2ServicesCreateJoints.obj	client_app_util_ServiceChangeHistory.cpp.obj	drop-candidate	"private: static class RBX::Name const & __cdecl RBX::Name::doDeclare<&char * RBX::sChangeHistoryService>(void)" (??$doD
+1	Q2ServicesCreateJoints.obj	client_app_v8datamodel_VisitServiceLookup.cpp.obj	drop-candidate	"private: static class RBX::Name const & __cdecl RBX::Name::doDeclare<&char * RBX::sVisit>(void)" (??$doDeclare@$1?sVisi
+1	TextureIdValueGenericConvert.obj	client_app_util_TextureIdValueGenericConvert.cpp.obj	drop-candidate	"public: class RBX::TextureId & __thiscall RBX::Reflection::Value::genericConvert<class RBX::TextureId>(void)" (??$gener
+1	client_app_v8datamodel_ToolVerbFactories.cpp.obj	client_app_v8datamodel_FlatTool.cpp.obj	conflict-analog-analog	"public: virtual class RBX::Name const & __thiscall RBX::Named<class RBX::SurfaceTool,&char * RBX::sFlatTool>::getName(v
+1	client_app_v8datamodel_workspace.cpp.obj	client_app_v8datamodel_FlatTool.cpp.obj	conflict-analog-analog	"public: virtual class RBX::MouseCommand * __thiscall RBX::TToolVerb<class RBX::FlatTool,class RBX::RunStateVerb>::newMo
+1	TextureIdValueConvert.obj	client_app_util_TextureIdValueConvert.cpp.obj	drop-candidate	"public: class RBX::TextureId & __thiscall RBX::Reflection::Value::convert<class RBX::TextureId>(void)" (??$convert@VTex
+1	ViewNewBrickMeshCtor.obj	client_rbxview_BrickMesh.cpp.obj	drop-candidate	"public: __thiscall RBX::ViewNew::BrickMesh::BrickMesh(class G3D::Vector3 const &,class RBX::ViewNew::RenderSurfaceTypes
+1	WorkspaceFactory.obj	client_app_unclassified_WorkspaceFactory.cpp.obj	drop-candidate	"long (__stdcall* nativeWorkspaceFactory)(class ATL::CComObject<class CWorkspace> * *)" (?nativeWorkspaceFactory@@3P6GJP
+1	BasicVerbConstructors.obj	client_app_v8datamodel_ClearBackpack.cpp.obj	drop-candidate	"public: __thiscall RBX::ClearBackpack::ClearBackpack(class RBX::DataModel *)" (??0ClearBackpack@RBX@@QAE@PAVDataModel@1
+1	BasicVerbConstructors.obj	client_app_v8datamodel_ClearStarterpack.cpp.obj	drop-candidate	"public: __thiscall RBX::ClearStarterpack::ClearStarterpack(class RBX::DataModel *)" (??0ClearStarterpack@RBX@@QAE@PAVDa
+1	SpatialHashExtentsChanged.obj	client_app_v8world_SpatialHash.cpp.obj	drop-candidate	"public: void __thiscall RBX::SpatialHash::onPrimitiveExtentsChanged(class RBX::Primitive *,class RBX::Extents const &)"
+1	SpatialHashGridQueries.obj	client_app_v8world_SpatialHash.cpp.obj	drop-candidate	"public: void __thiscall RBX::SpatialHash::onPrimitivesExtentsChanged(class G3D::Array<class RBX::Primitive *> const &)"
+1	ContactManagerBatch.obj	client_app_v8world_SpatialHash.cpp.obj	drop-candidate	"public: void __thiscall RBX::ContactManager::onPrimitivesExtentsChanged(class G3D::Array<class RBX::Primitive *> const 
+1	CWorkspace.obj	client_app_v8datamodel_CWorkspace.cpp.obj	drop-candidate	"public: class RBX::Workspace * __thiscall CWorkspace::getWorkspace(void)" (?getWorkspace@CWorkspace@@QAEPAVWorkspace@RB
+1	W2_UnifiedWidgetInit.obj	client_app_gui_GuiMiscA.cpp.obj	drop-candidate	"private: void __thiscall RBX::UnifiedWidget::init(void)" (?init@UnifiedWidget@RBX@@AAEXXZ)
+1	GUI_UnifiedWidgetLayout_exact.obj	client_app_gui_GuiMiscA.cpp.obj	conflict-analog-analog	"private: void __thiscall RBX::UnifiedWidget::render2dChildren(class RBX::Adorn *)" (?render2dChildren@UnifiedWidget@RBX
+1	AppLeaves2008IDEDocManagerCtor.obj	client_win_CIDEDocManager.cpp.obj	drop-candidate	"public: __thiscall CIDEDocManager::CIDEDocManager(bool)" (??0CIDEDocManager@@QAE@_N@Z)
+1	client_app_v8tree_enumproperty.cpp.obj	inst_TmplInst_0056e080.obj	conflict-analog-analog	"class boost::shared_ptr<class RBX::Reflection::DescribedBase> __cdecl boost::static_pointer_cast<class RBX::Reflection:
+1	pre2241_ServiceProviderStaticFind2008.obj	client_app_v8datamodel_ContentProviderCreateContext.cpp.obj	conflict-analog-analog	"public: static class RBX::ContentProvider * __cdecl RBX::ServiceProvider::create<class RBX::ContentProvider>(class RBX:
+1	client_app_v8tree_V8treeMiscF.cpp.obj	client_app_unclassified_UnclassifiedMiscIA.cpp.obj	conflict-analog-analog	"public: virtual void __thiscall RBX::Reflection::TypedPropertyDescriptor<class RBX::TextureId>::setVariant(class RBX::R
+1	SpecialShapeGetAlpha.obj	client_app_v8datamodel_SpecialShape.cpp.obj	drop-candidate	"public: float const __thiscall RBX::SpecialShape::getAlpha(void)const " (?getAlpha@SpecialShape@RBX@@QBE?BMXZ)
+1	WorkspaceSetThrottleEnabled.obj	client_app_v8datamodel_WorkspaceSetThrottleEnabled.cpp.obj	drop-candidate	"public: void __thiscall RBX::Workspace::setThrottleEnabled(bool)" (?setThrottleEnabled@Workspace@RBX@@QAEX_N@Z)
+1	client_app_util_UtilMiscB.cpp.obj	client_app_util_math.cpp.obj	conflict-analog-analog	"public: static class G3D::Matrix3 const __cdecl RBX::Math::matrixTiltQuadrant(int)" (?matrixTiltQuadrant@Math@RBX@@SA?B
+1	OneBuildLayoutInstance.obj	client_app_v8tree_InstanceSerialization.cpp.obj	conflict-analog-analog	"public: void __thiscall RBX::Instance::writeChildren(class XmlElement *)" (?writeChildren@Instance@RBX@@QAEXPAVXmlEleme
+1	AppUnit558_2008Instance.obj	client_app_v8tree_InstanceSerialization.cpp.obj	drop-candidate	"public: virtual class XmlElement * __thiscall RBX::Instance::write(void)" (?write@Instance@RBX@@UAEPAVXmlElement@@XZ)
+1	Inferred_005550a0.obj	client_app_util_RunService.cpp.obj	drop-candidate	"public: void __thiscall RBX::RunService::sub_005550a0(double)" (?sub_005550a0@RunService@RBX@@QAEXN@Z)
+1	CRobloxWndDraw.obj	client_app_v8datamodel_CRobloxWnd.cpp.obj	drop-candidate	"public: void __thiscall CRobloxWnd::draw(int)" (?draw@CRobloxWnd@@QAEXH@Z)
+1	AppUnit5E4Primitive.obj	client_app_v8world_V8worldMiscC.cpp.obj	drop-candidate	"public: static class RBX::Joint * __cdecl RBX::Primitive::getJoint(class RBX::Primitive *,class RBX::Primitive *)" (?ge
+1	client_app_v8datamodel_V8datamodelMiscC.cpp.obj	client_app_util_brickcolor.cpp.obj	conflict-analog-analog	"public: static class boost::shared_ptr<class RBX::Hat> __cdecl RBX::Creatable<class RBX::Instance>::create<class RBX::H
+1	client_app_v8datamodel_V8datamodelMiscC.cpp.obj	client_app_v8datamodel_V8datamodelMiscAD.cpp.obj	conflict-analog-analog	"public: static class boost::shared_ptr<class RBX::Hat> __cdecl RBX::Creatable<class RBX::Instance>::create<class RBX::H
+1	client_app_v8datamodel_Value.cpp.obj	client_app_unclassified_PropertyLookup_combined.cpp.obj	conflict-analog-analog	"public: class RBX::Reflection::Metadata::Class * __thiscall RBX::Metadata::Reflection::lookup(class RBX::Reflection::Cl
+1	client_app_unclassified_PropertyLookup_combined.cpp.obj	client_app_unclassified_UnclassifiedMiscAS.cpp.obj	conflict-analog-analog	"public: class RBX::Reflection::Metadata::Member * __thiscall RBX::Metadata::Reflection::lookup(class RBX::Reflection::P
+1	LuaArguments2008Recovery_005ad380.obj	client_app_v8datamodel_LuaBridgeGetValue.cpp.obj	drop-candidate	"public: static bool __cdecl RBX::Lua::Bridge<class G3D::CoordinateFrame,1>::getValue<class RBX::Reflection::Value>(stru
+1	AppUnit5E4Primitive.obj	client_app_v8world_Primitive.cpp.obj	drop-candidate	"public: void __thiscall RBX::Primitive::setSurfaceType(enum RBX::NormalId,enum RBX::SurfaceType)" (?setSurfaceType@Prim
+1	L2_Tiny_Forwarders.obj	client_app_v8world_Primitive.cpp.obj	drop-candidate	"public: class RBX::Assembly * __thiscall RBX::Primitive::getAssemblyNoCheck(void)const " (?getAssemblyNoCheck@Primitive
+1	StopgapServiceLookups2008.obj	client_app_unclassified_UnclassifiedMiscP.cpp.obj	stopgap	@fn_0045de20@8
+1	client_rendering_renderlib_RenderlibMiscA.cpp.obj	client_app_unclassified_SpecData.cpp.obj	conflict-analog-analog	"public: __thiscall RBX::Render::SpecData::SpecData(void)" (??0SpecData@Render@RBX@@QAE@XZ)
+1	StatsService.obj	client_app_v8datamodel_StatsClassName.cpp.obj	drop-candidate	"public: virtual class RBX::Name const & __thiscall RBX::NonFactoryProduct<class RBX::Instance,&char * RBX::Stats::sStat
+1	Inferred_005ca3e0.obj	client_app_v8datamodel_V8datamodelMiscCR.cpp.obj	drop-candidate	"float __fastcall RBX::sub_005ca3e0(void const *)" (?sub_005ca3e0@RBX@@YIMPBX@Z)
+1	CSelectionPropGrid.obj	client_app_v8datamodel_CSelectionPropGrid.cpp.obj	drop-candidate	"public: virtual void __thiscall CSelectionPropGrid::onEvent(class RBX::Selection const *,class RBX::SelectionChanged)" 
+1	GenericSlotWrapperDtor.obj	client_app_unclassified_GenericSlotWrapperDtor.cpp.obj	drop-candidate	"public: virtual __thiscall RBX::Reflection::GenericSlotWrapper::~GenericSlotWrapper(void)" (??1GenericSlotWrapper@Refle
+1	BoostThrowException2008.obj	client_app_unclassified_BoostThrowException.cpp.obj	drop-candidate	"void __cdecl boost::throw_exception(class std::exception const &)" (?throw_exception@boost@@YAXABVexception@std@@@Z)
+1	client_app_v8datamodel_unsplit.cpp.obj	client_app_unclassified_debrisservice.cpp.obj	conflict-analog-analog	"public: static class boost::shared_ptr<class RBX::DebrisService> __cdecl RBX::Creatable<class RBX::Instance>::create<cl
+1	AutoRecover_00575820.obj	client_app_unclassified_UnclassifiedMiscR.cpp.obj	drop-candidate	@fn_00575820@8
+1	client_app_util_Name.cpp.obj	NameConstants2008.obj	drop-candidate	"char * RBX::sDataModel" (?sDataModel@RBX@@3PADA)
+1	Hopper.obj	client_app_unclassified_UnclassifiedMiscE.cpp.obj	drop-candidate	"public: virtual __thiscall RBX::BackpackItem::~BackpackItem(void)" (??1BackpackItem@RBX@@UAE@XZ)
+1	G3DSkySetNumStars.obj	client_app_unclassified_G3DSkySetNumStars.cpp.obj	drop-candidate	"public: void __thiscall G3D::Sky::setNumStars(int)" (?setNumStars@Sky@G3D@@QAEXH@Z)
+1	L2_SpatialHashRemoveTreeChild.obj	client_app_v8world_V8worldMiscB.cpp.obj	drop-candidate	"public: void __thiscall RBX::SpatialHash::removeTreeChild(int,class RBX::Vector3int32 const &)" (?removeTreeChild@Spati
+1	DonorCtx_00659330.obj	client_app_v8world_V8worldMiscB.cpp.obj	drop-candidate	"bool __cdecl intersects(class RBX::Vector3int32 const *,class RBX::Vector3int32 const *)" (?intersects@@YA_NPBVVector3i
+1	Q2SmallThunks.obj	client_app_unclassified_UnclassifiedMiscAA.cpp.obj	drop-candidate	_fn_00471060
+1	InstanceLifetime.obj	client_app_unclassified_UnclassifiedMiscAH.cpp.obj	drop-candidate	"public: virtual __thiscall RBX::Instance::~Instance(void)" (??1Instance@RBX@@UAE@XZ)
+1	client_app_unclassified_UnclassifiedMiscJ.cpp.obj	client_app_v8world_cleanstage.cpp.obj	conflict-analog-analog	"public: virtual void __thiscall RBX::CleanStage::onEdgeAdded(class RBX::Edge *)" (?onEdgeAdded@CleanStage@RBX@@UAEXPAVE
+1	ViewNewPartChunkRecovery2008.obj	client_boost_1_34_1_libs_signals_src_connection.cpp.obj	drop-candidate	"private: void __thiscall RBX::ViewNew::PartChunk::onChildRemoved(class boost::shared_ptr<class RBX::Instance>)" (?onChi
+1	NetworkServiceHooks.obj	client_network_Client.cpp.obj	drop-candidate	"protected: virtual void __thiscall RBX::Network::Client::onServiceProvider(class RBX::ServiceProvider const *,class RBX
+1	client_app_v8datamodel_PVInstance.cpp.obj	client_app_unclassified_UnclassifiedMiscD.cpp.obj	conflict-analog-analog	"public: virtual __thiscall RBX::PVInstance::~PVInstance(void)" (??1PVInstance@RBX@@UAE@XZ)
+1	client_app_v8kernel_Connector.cpp.obj	client_app_v8kernel_KernelConnector.cpp.obj	conflict-analog-analog	"public: virtual bool __thiscall RBX::ContactConnector::canThrottle(void)const " (?canThrottle@ContactConnector@RBX@@UBE
+1	NetworkAPI2008.obj	client_network_NetworkAPI.cpp.obj	drop-candidate	"public: static class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > RBX::Network::AP
+1	NetworkApiInit2008.obj	client_network_NetworkApiInit.cpp.obj	drop-candidate	"public: static void __cdecl RBX::Network::API::init(char const *)" (?init@API@Network@RBX@@SAXPBD@Z)
+1	PrimitiveState.obj	client_app_v8world_V8worldMiscH.cpp.obj	drop-candidate	"public: class RBX::RigidJoint * __thiscall RBX::Primitive::getFirstRigidAt(class RBX::Edge *)" (?getFirstRigidAt@Primit
+1	client_rendering_renderlib_RenderlibMiscG.cpp.obj	client_app_unclassified_UnclassifiedMiscB.cpp.obj	conflict-analog-analog	"public: virtual __thiscall RBX::RenderBase::Mesh::Level::~Level(void)" (??1Level@Mesh@RenderBase@RBX@@UAE@XZ)
+1	Unit_007ff320.obj	client_app_unclassified_UnclassifiedMiscAZ.cpp.obj	drop-candidate	"public: static class RBX::Reflection::BoundProp<class RBX::TextureId,1> RBX::Sky::prop_SkyRt" (?prop_SkyRt@Sky@RBX@@2V?
+1	DebugableDump.obj	client_app_util_Debug.cpp.obj	drop-candidate	"public: virtual void __thiscall RBX::Debugable::dump(class std::basic_ostream<char,struct std::char_traits<char> > &)" 
+1	ContactUnit2008Contact.obj	client_app_v8world_V8worldMiscI.cpp.obj	drop-candidate	"public: void __thiscall RBX::Primitive::setCanSleep(bool)" (?setCanSleep@Primitive@RBX@@QAEX_N@Z)
+1	GuidRegistryCriticalSection.obj	client_app_unclassified_GuidRegistryCriticalSection.cpp.obj	drop-candidate	"void * __cdecl RBX::newGuidRegistryCriticalSection(void)" (?newGuidRegistryCriticalSection@RBX@@YAPAXXZ)
+1	client_rendering_appdraw_HitTest.cpp.obj	client_rendering_appdraw_DrawPartAdorn.cpp.obj	conflict-analog-analog	"public: static bool __cdecl RBX::HitTest::hitTest(class RBX::Part const &,class G3D::Ray &,class G3D::Vector3 &,float)"
+1	client_app_unclassified_UnclassifiedMiscAV.cpp.obj	client_app_unclassified_UnclassifiedMiscAT.cpp.obj	conflict-analog-analog	"public: __thiscall Wml::ConvexHull2<float>::SortedVertex::SortedVertex(void)" (??0SortedVertex@?$ConvexHull2@M@Wml@@QAE
+1	client_app_v8datamodel_Team.cpp.obj	client_app_unclassified_UnclassifiedMiscC.cpp.obj	conflict-analog-analog	"public: virtual __thiscall RBX::Team::~Team(void)" (??1Team@RBX@@UAE@XZ)
+1	client_app_script_ScriptMiscH.cpp.obj	client_app_unclassified_RBX_Lua_FunctionRef.cpp.obj	conflict-analog-analog	"public: __thiscall RBX::Lua::FunctionRef::FunctionRef(void)" (??0FunctionRef@Lua@RBX@@QAE@XZ)
+1	ContactUnit2008Manager.obj	client_app_unclassified_UnclassifiedMiscG.cpp.obj	drop-candidate	"public: virtual __thiscall RBX::BallBlockContact::~BallBlockContact(void)" (??1BallBlockContact@RBX@@UAE@XZ)
+1	client_app_v8kernel_LeavesPoint.cpp.obj	client_app_unclassified_UnclassifiedMiscG.cpp.obj	conflict-analog-analog	"public: virtual __thiscall RBX::Point::~Point(void)" (??1Point@RBX@@UAE@XZ)
+1	client_app_unclassified_UnclassifiedMiscAV.cpp.obj	client_app_unclassified_UnclassifiedMiscAK.cpp.obj	conflict-analog-analog	"public: __thiscall Wml::ConvexHull2<float>::SortedVertex::SortedVertex(void)" (??0SortedVertex@?$ConvexHull2@M@Wml@@QAE
+1	ApplicationExceptionLog.obj	client_app_util_LogManager.cpp.obj	drop-candidate	"public: static void __cdecl LogManager::ReportException(class std::exception const &)" (?ReportException@LogManager@@SA
+1	NetworkClientServer2008Server.obj	client_app_unclassified_server.cpp.obj	drop-candidate	"protected: __thiscall RBX::DescribedCreatable<class RBX::Network::Server,class RBX::Network::Peer,&char * RBX::Network:
+1	SpatialHashNewTreeNode.obj	client_app_v8world_SpatialHashNewTreeNode.cpp.obj	drop-candidate	"public: struct RBX::SpatialTreeNode * __thiscall RBX::SpatialHash::newTreeNode(int,int,class RBX::Vector3int32 const &)
+1	TextureProxyResolve2008.obj	client_rendering_renderlib_TextureProxy.cpp.obj	drop-candidate	"public: virtual class G3D::ReferenceCountedPointer<class G3D::Texture> __thiscall RBX::RenderNew::TextureProxy::resolve
+1	AppUnit49C_2008Streaming.obj	client_app_unclassified_RakBitStreamNormQuat.cpp.obj	drop-candidate	"public: bool __thiscall RakNet::BitStream::ReadNormQuat<float>(float &,float &,float &,float &)" (??$ReadNormQuat@M@Bit
+1	OneBuildGuardHeap.fixed.obj	00601f00.obj	conflict-analog-analog	"void * __cdecl operator new(unsigned int)" (??2@YAPAXI@Z)
+1	OneBuildGuardHeap.fixed.obj	00601fd0.obj	conflict-analog-analog	"void * __cdecl operator new(unsigned int)" (??2@YAPAXI@Z)
+1	Stopgap6_004622e0.obj	004622e0.obj	stopgap	"void __stdcall drawPage(struct DC *,struct Page *,struct PrintInfo *)" (?drawPage@@YGXPAUDC@@PAUPage@@PAUPrintInfo@@@Z)
+1	client_app_util_Name.cpp.obj	client_app_unclassified_NameConstants.cpp.obj	conflict-analog-analog	"char * RBX::sDataModel" (?sDataModel@RBX@@3PADA)
+1	client_win_Roblox.cpp.obj	client_win_CRbxDocTemplate.cpp.obj	conflict-analog-analog	"public: virtual void __thiscall CRbxPlayDocTemplate::RemoveDocument(class CDocument *)" (?RemoveDocument@CRbxPlayDocTem
+1	G3DGetCurrentBuffer.obj	client_app_unclassified_G3DGetCurrentBuffer.cpp.obj	drop-candidate	"unsigned int __cdecl G3D::getCurrentBuffer(bool)" (?getCurrentBuffer@G3D@@YAI_N@Z)
+1	client_win_SettingsDialog.cpp.obj	client_app_unclassified_vector2.cpp.obj	conflict-analog-analog	"public: class G3D::Vector2 __thiscall G3D::Vector2::clamp(class G3D::Vector2 const &,class G3D::Vector2 const &)const "
+1	client_network_Player.cpp.obj	classlane_NetworkPlayerRecovery_00492320.obj	conflict-analog-analog	"public: static void __cdecl RBX::Network::Player::onLocalPlayerNotIdle(class RBX::ServiceProvider *)" (?onLocalPlayerNo
+1	StopgapServiceLookups2008.obj	client_app_unclassified_flag.cpp.obj	stopgap	_fn_005a3330
+1	ConstantsKernelDt.obj	client_app_unclassified_ConstantsKernelDt.cpp.obj	drop-candidate	"public: static float const __cdecl RBX::Constants::kernelDt(void)" (?kernelDt@Constants@RBX@@SA?BMXZ)
+1	ConstantsUiDt.obj	client_app_unclassified_ConstantsUiDt.cpp.obj	drop-candidate	"public: static float const __cdecl RBX::Constants::uiDt(void)" (?uiDt@Constants@RBX@@SA?BMXZ)
+1	00456410.obj	004ac620.obj	conflict-analog-analog	"public: __thiscall S::S(void *,struct Deleter)" (??0S@@QAE@PAXUDeleter@@@Z)
+1	00456410.obj	00576630.obj	conflict-analog-analog	"public: __thiscall S::S(void *,struct Deleter)" (??0S@@QAE@PAXUDeleter@@@Z)
+1	00456410.obj	005766c0.obj	conflict-analog-analog	"public: __thiscall S::S(void *,struct Deleter)" (??0S@@QAE@PAXUDeleter@@@Z)
+1	00456410.obj	00576750.obj	conflict-analog-analog	"public: __thiscall S::S(void *,struct Deleter)" (??0S@@QAE@PAXUDeleter@@@Z)
+1	00456410.obj	005b7480.obj	conflict-analog-analog	"public: __thiscall S::S(void *,struct Deleter)" (??0S@@QAE@PAXUDeleter@@@Z)
+1	AppUnit5F0_2008Timer.obj	client_app_util_Timer.cpp.obj	drop-candidate	"double __cdecl RBX::getRealTime(void)" (?getRealTime@RBX@@YANXZ)
+1	client_app_v8datamodel_Decal.cpp.obj	client_app_unclassified_NativeClassNames.cpp.obj	conflict-analog-analog	"char * RBX::sTexture" (?sTexture@RBX@@3PADA)
+1	StatsService.obj	client_app_unclassified_SoundClassNames.cpp.obj	drop-candidate	"char * RBX::Stats::sStatsItem" (?sStatsItem@Stats@RBX@@3PADA)
+1	client_app_unclassified_CRobloxApp.cpp.obj	client_app_unclassified_roblox.cpp.obj	conflict-analog-analog	"public: void __thiscall CRobloxApp::initializeEmptyDocument(void)" (?initializeEmptyDocument@CRobloxApp@@QAEXXZ)
+1	client_app_v8datamodel_V8datamodelMiscBY.cpp.obj	client_app_unclassified_NativeWorkspaceClassNames.cpp.obj	conflict-analog-analog	"char * RBX::sModel" (?sModel@RBX@@3PADA)
+1	client_app_v8datamodel_V8datamodelMiscN.cpp.obj	0059b4d0.obj	conflict-analog-analog	"public: virtual void __thiscall RBX::PartInstance::onCanAggregateChanged(bool)" (?onCanAggregateChanged@PartInstance@RB
+1	005a0400.obj	005aa290.obj	conflict-analog-analog	"void __cdecl manage(struct Buffer const *,struct Buffer *,int)" (?manage@@YAXPBUBuffer@@PAU1@H@Z)
+1	MeshRecovery_0054c120.obj	client_app_unclassified_ElementVector.cpp.obj	drop-candidate	"public: struct Element & __thiscall ElementVector::sub_0054c120(unsigned int)" (?sub_0054c120@ElementVector@@QAEAAUElem
+1	005a1220.obj	005a1260.obj	conflict-analog-analog	"void __cdecl sub_4CB170(int,int,int)" (?sub_4CB170@@YAXHHH@Z)
+1	005a1220.obj	005a12a0.obj	conflict-analog-analog	"void __cdecl sub_4CB170(int,int,int)" (?sub_4CB170@@YAXHHH@Z)
+1	FamA_CreatableDeleter_00405e30.obj	004908a0.obj	drop-candidate	"public: void __thiscall RBX::Creatable<class RBX::Instance>::Deleter::operator()(class RBX::Instance *)" (??RDeleter@?$
+1	PropertyGridItems2008.obj	004908a0.obj	drop-candidate	"public: __thiscall RBX::DataModel::Lock::Lock(class boost::shared_ptr<class RBX::DataModel const >)" (??0Lock@DataModel
+1	R2_RunServiceDescriptor_HB.obj	004908a0.obj	conflict-analog-analog	"public: static class RBX::Reflection::SignalDesc<class RBX::RunService,void __cdecl(float,float)> RBX::RunService::even
+1	client_app_gui_GuiMiscA.cpp.obj	00574cb0.obj	conflict-analog-analog	"private: class RBX::GuiResponse __thiscall RBX::UnifiedWidget::processShown_OutOfTitle(class RBX::GuiEvent const &)" (?
+1	client_app_unclassified_guid.cpp.obj	005a83b0.obj	conflict-analog-analog	"public: bool __thiscall RBX::Guid::Data::operator<(struct RBX::Guid::Data const &)const " (??MData@Guid@RBX@@QBE_NABU01
+1	client_app_v8world_Assembly2.cpp.obj	005e5200.obj	conflict-analog-analog	"public: __thiscall RBX::SleepInfo::SleepInfo(void)" (??0SleepInfo@RBX@@QAE@XZ)
+1	member_rebuild_2008_06_native_classes_debugsettings.cpp.obj	client_app_v8datamodel_DebugSettingsCoordinateGetters.cpp.obj	conflict-analog-analog	"public: bool __thiscall RBX::DebugSettings::getShowModelCoordinateFrames(void)const " (?getShowModelCoordinateFrames@De
+1	client_app_v8datamodel_DebugSettings.cpp.obj	client_app_v8datamodel_DebugSettingsCoordinateGetters.cpp.obj	conflict-analog-analog	"public: bool __thiscall RBX::DebugSettings::getShowWorldCoordinateFrames(void)const " (?getShowWorldCoordinateFrames@De
+1	client_network_CrashReporter.cpp.obj	0049f710.obj	conflict-analog-analog	"void __cdecl RBX::SetThreadName(unsigned long,char const *)" (?SetThreadName@RBX@@YAXKPBD@Z)
+1	FamA_CreatableDeleter_00405e30.obj	00407450.obj	drop-candidate	"public: void __thiscall RBX::Creatable<class RBX::Instance>::Deleter::operator()(class RBX::Instance *)" (??RDeleter@?$
+1	client_app_script_stats.cpp.obj	00407450.obj	conflict-analog-analog	"protected: __thiscall RBX::DescribedCreatable<class RBX::Script,class RBX::Instance,&char * RBX::sScript>::DescribedCre
+1	NMX_FamA_RaisePropertyChanged_0040db00.obj	00407450.obj	drop-candidate	"public: void __thiscall RBX::Instance::raisePropertyChanged(class RBX::Reflection::PropertyDescriptor const &)" (?raise
+1	W2_UnifiedWidgetInit.obj	00618a40.obj	drop-candidate	"private: void __thiscall RBX::UnifiedWidget::init(void)" (?init@UnifiedWidget@RBX@@AAEXXZ)
+1	LocalBackpack2008.obj	00618a40.obj	drop-candidate	"public: static int __cdecl RBX::GuiRoot::normalizedFontSize(int)" (?normalizedFontSize@GuiRoot@RBX@@SAHH@Z)
+1	client_app_gui_GuiRoot.cpp.obj	00618a40.obj	conflict-analog-analog	"public: virtual void __thiscall RBX::GuiRoot::render2d(class RBX::Adorn *)" (?render2d@GuiRoot@RBX@@UAEXPAVAdorn@2@@Z)
+1	client_app_v8datamodel_GuiBuilder.cpp.obj	00618a40.obj	conflict-analog-analog	"public: __thiscall RBX::TopMenuBar::TopMenuBar(class std::basic_string<char,struct std::char_traits<char>,class std::al
+1	client_app_gui_GuiMiscA.cpp.obj	00618a40.obj	conflict-analog-analog	"private: class RBX::GuiResponse __thiscall RBX::UnifiedWidget::processShown_OutOfTitle(class RBX::GuiEvent const &)" (?
+1	GuiWidgets2008Chat.obj	00618a40.obj	drop-candidate	"public: virtual class RBX::GuiResponse __thiscall RBX::UnifiedWidget::process(class RBX::GuiEvent const &)" (?process@U
+1	client_app_gui_ClassStaticsGui.cpp.obj	00618a40.obj	conflict-analog-analog	"private: static class G3D::Vector2 RBX::GuiRoot::canvasSize" (?canvasSize@GuiRoot@RBX@@0VVector2@G3D@@A)
+1	FamA_CreatableDeleter_00405e30.obj	005e92b0.obj	drop-candidate	"public: void __thiscall RBX::Creatable<class RBX::Instance>::Deleter::operator()(class RBX::Instance *)" (??RDeleter@?$
+1	client_app_v8datamodel_Selection.cpp.obj	005e92b0.obj	conflict-analog-analog	"public: bool __thiscall RBX::Selection::isSelected(class RBX::Instance const *)const " (?isSelected@Selection@RBX@@QBE_
+1	OneBuildServiceCreate.obj	005e92b0.obj	conflict-analog-analog	"public: static class RBX::FilteredSelection<class RBX::Instance> * __cdecl RBX::ServiceProvider::create<class RBX::Filt
+1	client_app_v8datamodel_ArrowToolFactory.cpp.obj	005e92b0.obj	conflict-analog-analog	"char * RBX::sArrowTool" (?sArrowTool@RBX@@3PADA)
+1	OneBuildStatics.obj	005e92b0.obj	conflict-analog-analog	"char * RBX::sBoxSelectCommand" (?sBoxSelectCommand@RBX@@3PADA)
+1	0054c610.obj	0054c610.obj	conflict-analog-analog	"void * __cdecl f(struct VChunk *)" (?f@@YAPAXPAUVChunk@@@Z)
+1	00498610.obj	00498610.obj	conflict-analog-analog	"public: __thiscall S::S(int,int,struct Argument)" (??0S@@QAE@HHUArgument@@@Z)
+1	005a0610.obj	0045bf90.obj	conflict-analog-analog	"public: void __thiscall S::f(void)" (?f@S@@QAEXXZ)
+1	005a4cb0.obj	005a4cb0.obj	conflict-analog-analog	"struct Result __cdecl create(struct Function)" (?create@@YA?AUResult@@UFunction@@@Z)
+1	0071f210.obj	0071f210.obj	conflict-analog-analog	"public: int __thiscall S_func_0071f210::f(void)" (?f@S_func_0071f210@@QAEHXZ)
+1	0049fc50.obj	00443780.obj	conflict-analog-analog	"public: void * __thiscall S::f(void)" (?f@S@@QAEPAXXZ)
+1	005450f0.obj	005450f0.obj	conflict-analog-analog	"struct VChunk * __cdecl f(struct VChunk *)" (?f@@YAPAUVChunk@@PAU1@@Z)
+1	00540660.obj	00540660.obj	conflict-analog-analog	"public: struct Iterator __thiscall Bucket::f(void)" (?f@Bucket@@QAE?AUIterator@@XZ)
+1	00629ac0.obj	00629ac0.obj	conflict-analog-analog	"public: void __thiscall S::f(int,float)" (?f@S@@QAEXHM@Z)
+1	006434f0.obj	006434f0.obj	conflict-analog-analog	"void * __cdecl func_006434f0(void)" (?func_006434f0@@YAPAXXZ)
+1	005e7760.obj	005e7760.obj	conflict-analog-analog	"public: void __thiscall S_func_005e7760::f(void)" (?f@S_func_005e7760@@QAEXXZ)
+1	005a0160.obj	005a0160.obj	conflict-analog-analog	"public: int __thiscall S::f(void)const " (?f@S@@QBEHXZ)
+1	0066eb30.obj	0066eb30.obj	conflict-analog-analog	"public: struct S * __thiscall S::init(float const *)" (?init@S@@QAEPAU1@PBM@Z)
+1	00468050.obj	00468050.obj	conflict-analog-analog	"public: void __thiscall S::f(bool)" (?f@S@@QAEX_N@Z)
+1	0059dd50.obj	0059dd50.obj	conflict-analog-analog	"public: void __thiscall PartInstance::setRenderImportance(float)" (?setRenderImportance@PartInstance@@QAEXM@Z)
+1	0047d410.obj	0047d410.obj	conflict-analog-analog	"void __cdecl func_0047d410(void)" (?func_0047d410@@YAXXZ)
+1	00574fe0.obj	00574fe0.obj	conflict-analog-analog	"int __cdecl f(int)" (?f@@YAHH@Z)
+1	00577690.obj	00577690.obj	conflict-analog-analog	"struct S * __cdecl get_instance(void)" (?get_instance@@YAPAUS@@XZ)
+1	00495e60.obj	00495e60.obj	conflict-analog-analog	"void __cdecl func_00495e60(void)" (?func_00495e60@@YAXXZ)
+1	00495e70.obj	00495e70.obj	conflict-analog-analog	"void __cdecl func_00495e70(void)" (?func_00495e70@@YAXXZ)
+1	0049fe20.obj	0049fe20.obj	conflict-analog-analog	"bool __cdecl func_0049fe20(void *)" (?func_0049fe20@@YA_NPAX@Z)
+1	004a40d0.obj	004a40d0.obj	conflict-analog-analog	"bool __cdecl check(void *)" (?check@@YA_NPAX@Z)
+1	0042d090.obj	0042d090.obj	conflict-analog-analog	"void __cdecl func_0042d090(void)" (?func_0042d090@@YAXXZ)
+1	0042d180.obj	0042d180.obj	conflict-analog-analog	"void __cdecl func_0042d180(void)" (?func_0042d180@@YAXXZ)
+1	0045b820.obj	0045b820.obj	conflict-analog-analog	"void __cdecl func_0045b820(void)" (?func_0045b820@@YAXXZ)
+1	WorldTicklePrimitive.obj	005e9940.obj	drop-candidate	"public: void __thiscall RBX::World::ticklePrimitive(class RBX::Primitive *,bool)" (?ticklePrimitive@World@RBX@@QAEXPAVP
+1	client_app_v8world_World.cpp.obj	005e9940.obj	conflict-analog-analog	"public: void __thiscall RBX::World::removeJoint(class RBX::Joint *)" (?removeJoint@World@RBX@@QAEXPAVJoint@2@@Z)
+1	004a6380.obj	004a6380.obj	conflict-analog-analog	"struct Stream & __cdecl readByte(struct Stream &,unsigned char &)" (?readByte@@YAAAUStream@@AAU1@AAE@Z)
+1	004a6610.obj	004a6610.obj	conflict-analog-analog	"struct Stream & __cdecl readString(struct Stream &,struct String &)" (?readString@@YAAAUStream@@AAU1@AAUString@@@Z)
+1	004b3dd0.obj	004b3dd0.obj	conflict-analog-analog	"public: void __thiscall S::f(struct Key const &)" (?f@S@@QAEXABUKey@@@Z)
+1	004a6560.obj	004a6560.obj	conflict-analog-analog	"struct Stream * __cdecl writeString(struct Stream *,class std::basic_string<char,struct std::char_traits<char>,class st
+1	00659920.obj	00659920.obj	conflict-analog-analog	"public: void __thiscall S::f(int,struct Key const &)" (?f@S@@QAEXHABUKey@@@Z)
+1	00467720.obj	00467720.obj	conflict-analog-analog	"public: void __thiscall DxUserInput::configure(void)" (?configure@DxUserInput@@QAEXXZ)
+1	0042de90.obj	0042de90.obj	conflict-analog-analog	"public: void * __thiscall S::get(void)" (?get@S@@QAEPAXXZ)
+1	00574fc0.obj	00574fc0.obj	conflict-analog-analog	"public: int __thiscall S_func_00574fc0::f(void)" (?f@S_func_00574fc0@@QAEHXZ)
+1	0060cc60.obj	0060cc60.obj	conflict-analog-analog	"public: void __thiscall S_func_0060cc60::f(void)" (?f@S_func_0060cc60@@QAEXXZ)
+1	0065abf0.obj	0065abf0.obj	conflict-analog-analog	"public: void __thiscall S::f(struct ItemList *)" (?f@S@@QAEXPAUItemList@@@Z)
+1	0065a870.obj	0065a870.obj	conflict-analog-analog	"public: void __thiscall Contact::process(struct Geometry *)" (?process@Contact@@QAEXPAUGeometry@@@Z)
+1	006595d0.obj	006595d0.obj	conflict-analog-analog	"struct Bounds __cdecl intersect(struct Bounds const &,struct Bounds const &)" (?intersect@@YA?AUBounds@@ABU1@0@Z)
+1	006593d0.obj	006593d0.obj	conflict-analog-analog	"bool __stdcall overlaps(struct Node *,struct Node *)" (?overlaps@@YG_NPAUNode@@0@Z)
+1	00659370.obj	00659370.obj	conflict-analog-analog	"struct Bounds __cdecl shiftBounds(int,int,struct Bounds const &)" (?shiftBounds@@YA?AUBounds@@HHABU1@@Z)
+1	004aeac0.obj	004aeac0.obj	conflict-analog-analog	"public: bool __thiscall S::f(unsigned int)" (?f@S@@QAE_NI@Z)
+1	005fdfa0.obj	005fdfa0.obj	conflict-analog-analog	"void __cdecl func_005fdfa0(struct Source *)" (?func_005fdfa0@@YAXPAUSource@@@Z)
+1	00563090.obj	00563090.obj	conflict-analog-analog	"public: void __thiscall S::lock(void)" (?lock@S@@QAEXXZ)
+1	005a8dd0.obj	005a8dd0.obj	conflict-analog-analog	"public: struct S * __thiscall S::ctor(int)" (?ctor@S@@QAEPAU1@H@Z)
+1	client_app_unclassified_UnclassifiedMiscJK.cpp.obj	004d91f0.obj	conflict-analog-analog	"public: __thiscall Table::Table(void)" (??0Table@@QAE@XZ)
+1	Unit_00584100.obj	client_app_v8datamodel_V8datamodelMiscER.cpp.obj	drop-candidate	"public: class RBX::PartInstance * __thiscall RBX::ModelInstance::getPrimaryPartInternal(void)const " (?getPrimaryPartIn
+1	0054ae90.obj	0054ae90.obj	conflict-analog-analog	"public: int * __thiscall Mesh::element(int)" (?element@Mesh@@QAEPAHH@Z)
+1	0054aca0.obj	0054aca0.obj	conflict-analog-analog	"public: int __thiscall Mesh::index(double)" (?index@Mesh@@QAEHN@Z)
+1	0044a320.obj	0044a320.obj	conflict-analog-analog	"public: __thiscall Sentry::Sentry(struct Stream &)" (??0Sentry@@QAE@AAUStream@@@Z)
+1	004b4d80.obj	004b4d80.obj	conflict-analog-analog	"public: __thiscall S::S(struct Argument const &)" (??0S@@QAE@ABUArgument@@@Z)
+1	ContactManagerTouching.obj	005e8c40.obj	drop-candidate	"public: void __thiscall RBX::ContactManager::getPrimitivesTouchingExtents(class RBX::Extents const &,class RBX::Primiti
+1	client_app_v8world_ContactManagerHitLegacy.cpp.obj	005e8c40.obj	conflict-analog-analog	"public: class RBX::Primitive * __thiscall RBX::ContactManager::getHitLegacy(class G3D::Ray const &,class RBX::Primitive
+1	client_app_v8world_V8worldMiscA.cpp.obj	005e8c40.obj	conflict-analog-analog	"public: __thiscall RBX::BlockBlockContact::BlockBlockContact(class RBX::Primitive *,class RBX::Primitive *)" (??0BlockB
+1	client_app_v8world_ClassStaticsWorld.cpp.obj	005e8c40.obj	conflict-analog-analog	"private: static bool RBX::ContactManager::ignoreBool" (?ignoreBool@ContactManager@RBX@@0_NA)
+1	OneBuildXmlSerializer.obj	00495d60.obj	conflict-analog-analog	"public: __thiscall XmlNameValuePair::XmlNameValuePair(class RBX::Name const &,char const *)" (??0XmlNameValuePair@@QAE@
+1	StopgapLuaPush2008.obj	00495d60.obj	stopgap	"public: bool __thiscall XmlNameValuePair::isValueType<class std::basic_string<char,struct std::char_traits<char>,class 
+1	V2_bevelPlain.obj	004e2c80.obj	drop-candidate	"public: void __thiscall BrickMeshPlainRecovery::populate(class G3D::Vector3 const &,class RBX::View::RenderSurfaceTypes
+1	FamA_CreatableDeleter_00405e30.obj	004a6ea0.obj	drop-candidate	"public: void __thiscall RBX::Creatable<class RBX::Instance>::Deleter::operator()(class RBX::Instance *)" (??RDeleter@?$
+1	client_network_Streaming.cpp.obj	004a6ea0.obj	conflict-analog-analog	"public: void __thiscall RBX::Network::StringReceiver::deserializeString(class RBX::Reflection::Property &,class RakNet:
+1	client_network_IdSerializer.cpp.obj	004a6ea0.obj	conflict-analog-analog	"public: bool __thiscall RBX::Network::IdSerializer::trySerializeId(class RakNet::BitStream &,class RBX::Instance const 
+1	client_rendering_g3d_g3dcpp_Vector3.cpp.obj	G3D.lib(Vector3.obj)	conflict-analog-analog	"public: class G3D::Vector2 __thiscall G3D::Vector3::xy(void)const " (?xy@Vector3@G3D@@QBE?AVVector2@2@XZ)
+1	W5_luapush.obj	LuaCpp.lib(lapi.obj)	drop-candidate	"void __cdecl lua_pushinteger(struct lua_State *,int)" (?lua_pushinteger@@YAXPAUlua_State@@H@Z)
+1	Q2SmallThunks.obj	RakNet.lib(PluginInterface.obj)	drop-candidate	"public: __thiscall PluginInterface::PluginInterface(void)" (??0PluginInterface@@QAE@XZ)
+1	RakPeerNetworkLoop.obj	RakNet.lib(RakPeer.obj)	drop-candidate	"unsigned int __stdcall UpdateNetworkLoop(void *)" (?UpdateNetworkLoop@@YGIPAX@Z)
+1	client_app_unclassified_UnclassifiedMiscJ.cpp.obj	XTP.lib(XTPDockingPaneTabbedContainer.obj)	conflict-analog-analog	"public: int __thiscall CXTPDockingPaneTabbedContainer::IsTitleVisible(void)const " (?IsTitleVisible@CXTPDockingPaneTabb
+1	FamA_CreatableDeleter_00405e30.obj	pre5961_pre5871_unplaced.lib(006089a0.obj)	drop-candidate	"public: void __thiscall RBX::Creatable<class RBX::Instance>::Deleter::operator()(class RBX::Instance *)" (??RDeleter@?$
+1	client_app_v8datamodel_PVInstanceTopParent.cpp.obj	pre5961_pre5871_unplaced.lib(006089a0.obj)	conflict-analog-analog	"public: class RBX::PVInstance * __thiscall RBX::PVInstance::getTopLevelPVParent(void)" (?getTopLevelPVParent@PVInstance
+1	client_app_util_PropertyDescriptor.cpp.obj	pre5961_pre5871_unplaced.lib(006089a0.obj)	conflict-analog-analog	"public: virtual class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > __thiscall RBX:
+1	client_app_unclassified_TypedPropertyNoStringB.cpp.obj	pre5961_pre5871_unplaced.lib(006089a0.obj)	conflict-analog-analog	"public: virtual class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > __thiscall RBX:
+1	client_app_unclassified_TPD_cframe_string.cpp.obj	pre5961_pre5871_unplaced.lib(006089a0.obj)	conflict-analog-analog	"public: virtual bool __thiscall RBX::Reflection::TypedPropertyDescriptor<class G3D::CoordinateFrame>::setStringValue(cl
+1	PartInstanceProperties.obj	pre5961_pre5871_unplaced.lib(006089a0.obj)	drop-candidate	"public: class RBX::Controller * __thiscall RBX::PVInstance::getTopPVController(void)const " (?getTopPVController@PVInst
+1	NMX_FamA_RaisePropertyChanged_0040db00.obj	pre5961_pre5871_unplaced.lib(006089a0.obj)	drop-candidate	"public: void __thiscall RBX::Instance::raisePropertyChanged(class RBX::Reflection::PropertyDescriptor const &)" (?raise
+1	client_app_unclassified_guid.cpp.obj	pre5961_pre5871_unplaced.lib(004aadd0.obj)	conflict-analog-analog	"public: bool __thiscall RBX::Guid::Data::operator<(struct RBX::Guid::Data const &)const " (??MData@Guid@RBX@@QBE_NABU01
+1	Clump.obj	pre5961_pre5871_unplaced.lib(005e7d80.obj)	drop-candidate	"public: bool __thiscall RBX::Clump::getAnchored(void)const " (?getAnchored@Clump@RBX@@QBE_NXZ)
+1	client_app_v8kernel_Body.cpp.obj	pre5961_pre5871_unplaced.lib(005e7d80.obj)	conflict-analog-analog	"public: void __thiscall RBX::Body::setMoment(class G3D::Matrix3 const &)" (?setMoment@Body@RBX@@QAEXABVMatrix3@G3D@@@Z)
+1	client_app_v8world_Ball.cpp.obj	pre5961_pre5871_unplaced.lib(005e7d80.obj)	conflict-analog-analog	"public: virtual class G3D::Matrix3 __thiscall RBX::Ball::getMoment(float)const " (?getMoment@Ball@RBX@@UBE?AVMatrix3@G3
+1	ContactUnit2008Contact.obj	pre5961_pre5871_unplaced.lib(005e7d80.obj)	drop-candidate	"public: void __thiscall RBX::Primitive::setCanSleep(bool)" (?setCanSleep@Primitive@RBX@@QAEX_N@Z)
+1	client_app_v8world_Primitive.cpp.obj	pre5961_pre5871_unplaced.lib(005e7d80.obj)	conflict-analog-analog	"public: class RBX::Edge * __thiscall RBX::Primitive::getNextEdge(class RBX::Edge *)const " (?getNextEdge@Primitive@RBX@
+1	client_app_v8world_PrimitiveSurfaceData.cpp.obj	pre5961_pre5871_unplaced.lib(005e7d80.obj)	conflict-analog-analog	"public: void __thiscall RBX::Primitive::setSurfaceData(enum RBX::NormalId,class RBX::SurfaceData const &)" (?setSurface
+1	BallBlockContactStep.obj	pre5961_pre5871_unplaced.lib(005e7d80.obj)	drop-candidate	"public: static bool __cdecl RBX::Primitive::aaBoxCollide(class RBX::Primitive const &,class RBX::Primitive const &)" (?
+1	client_app_v8tree_Instance.cpp.obj	pre5961_pre5871_unplaced.lib(00594d60.obj)	conflict-analog-analog	"public: class boost::shared_ptr<class RBX::Instance> __thiscall RBX::InstanceHandle::getTarget(void)const " (?getTarget
+1	client_rendering_renderlib_RenderScene.cpp.obj	pre5961_pre5871_unplaced.lib(00594d60.obj)	conflict-analog-analog	"public: bool __thiscall RBX::InstanceHandle::empty(void)const " (?empty@InstanceHandle@RBX@@QBE_NXZ)
+1	00496480.obj	pre5961_pre5871_unplaced.lib(0055d0b0.obj)	conflict-analog-analog	"public: __thiscall S::S(struct S const &)" (??0S@@QAE@ABU0@@Z)
+1	client_app_v8xml_XmlElement.cpp.obj	pre5962_pre5872_analog.lib(0058f230.obj)	conflict-analog-analog	"public: int __thiscall XmlWriter::getHandleIndex(class RBX::InstanceHandle)" (?getHandleIndex@XmlWriter@@QAEHVInstanceH
+1	CRobloxWndWindow.obj	pre5962_pre5872_analog.lib(OneBuildDataZero.obj)	drop-candidate	_g_009326f8
+1	004a6560.obj	MSVCPRT.LIB(MSVCP90.dll)	conflict-analog-analog	"public: __thiscall std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >::basic_string<char
+1	client_app_unclassified_UnclassifiedMiscGJ.cpp.obj	MSVCRT.LIB(MSVCR90.dll)	conflict-analog-analog	"public: __thiscall std::bad_cast::bad_cast(char const *)" (??0bad_cast@std@@QAE@PBD@Z)
+1	00461350.obj	Scintilla.lib(ScintillaCtrl.obj)	conflict-analog-analog	"public: void __thiscall CScintillaCtrl::SetupDirectAccess(void)" (?SetupDirectAccess@CScintillaCtrl@@QAEXXZ)
+1	Unit_005df140.obj	pre5961_pre5871_unplaced.lib(00644a30.obj)	drop-candidate	"public: __thiscall Vector3::Vector3(float,float,float)" (??0Vector3@@QAE@MMM@Z)
+1	pre5962_pre5872_analog.lib(StopgapFmodSet3D.obj)	fmodex.lib(fmodex.dll)	stopgap	"public: enum FMOD_RESULT __stdcall FMOD::System::set3DSettings(float,float,float)" (?set3DSettings@System@FMOD@@QAG?AW4

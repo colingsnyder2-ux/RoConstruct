@@ -1,0 +1,5 @@
+LIBRARY fmodex.dll
+EXPORTS
+    FMOD_Channel_GetUserData
+    FMOD_Memory_GetStats
+    FMOD_System_Create

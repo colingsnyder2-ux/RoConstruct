@@ -1,0 +1,68 @@
+{
+  "name": "direct-clone-sweep-20261128",
+  "source": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxQTSweep.exe",
+  "source_sha256": "a68c187322bb31068f983acb6ea05695942bf87c4047e62a5a128a9113939abd",
+  "target": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxQTSweepMax.exe",
+  "output_sha256": "a29214e46cf21070783060c7d00d1495f690fd3d7d341878f231fc35ace1a886",
+  "criteria": "direct groups with identical target bytes and all callers masked-equal",
+  "patched_sites": 303,
+  "groups": [
+    {
+      "original_target": "006a17f0",
+      "expected": "005db510",
+      "actual": "0087e1b0",
+      "sites": 199,
+      "target_bytes_equal": true
+    },
+    {
+      "original_target": "006f7b30",
+      "expected": "005dd2e0",
+      "actual": "0085aa40",
+      "sites": 95,
+      "target_bytes_equal": true
+    },
+    {
+      "original_target": "00563090",
+      "expected": "004ded40",
+      "actual": "007a1d20",
+      "sites": 2,
+      "target_bytes_equal": true
+    },
+    {
+      "original_target": "005630e0",
+      "expected": "004ded90",
+      "actual": "007a1d70",
+      "sites": 2,
+      "target_bytes_equal": true
+    },
+    {
+      "original_target": "005dd7d0",
+      "expected": "0053a200",
+      "actual": "0053a2e0",
+      "sites": 2,
+      "target_bytes_equal": true
+    },
+    {
+      "original_target": "004789e0",
+      "expected": "0060e120",
+      "actual": "0060e140",
+      "sites": 1,
+      "target_bytes_equal": true
+    },
+    {
+      "original_target": "006f6a30",
+      "expected": "005dd1f0",
+      "actual": "0085adb0",
+      "sites": 1,
+      "target_bytes_equal": true
+    },
+    {
+      "original_target": "0074d190",
+      "expected": "005deed0",
+      "actual": "00749b80",
+      "sites": 1,
+      "target_bytes_equal": true
+    }
+  ],
+  "warning": "Identical target bytes do not prove identical global-state or address-sensitive behavior; runtime verification required."
+}

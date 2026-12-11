@@ -1,0 +1,15 @@
+#define NOMINMAX
+#include <winsock2.h>
+#include <map>
+#include <vector>
+#include <list>
+#include <set>
+#include <string>
+#include <boost/shared_ptr.hpp>
+#include "util/ContentProvider.h"
+#include "reflection/type.h"
+namespace RBX { namespace Reflection {} using namespace Reflection; }
+namespace RBX {
+
+}
+template class std::_Tree<std::_Tmap_traits<RBX::ContentId,boost::shared_ptr<Value>,std::less<RBX::ContentId>,std::allocator<std::pair<RBX::ContentId const ,boost::shared_ptr<Value> > >,0> >::const_iterator;

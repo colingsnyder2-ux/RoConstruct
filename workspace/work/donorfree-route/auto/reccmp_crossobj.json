@@ -1,0 +1,324 @@
+[
+{
+"orig": "00473600",
+"name": "?getCurrentBuffer@G3D@@YAI_N@Z",
+"obj": "ca_004739f0.obj",
+"ratio": 0.717,
+"effective": false
+},
+{
+"orig": "005d7560",
+"name": "?renderMultiplayer@Humanoid@RBX@@AAEXPAVAdorn@2@ABVGCamera@G3D@@@Z",
+"obj": "005db680.obj",
+"ratio": 0.008,
+"effective": false
+},
+{
+"orig": "006426f0",
+"name": "?silentGetTextureProxyBase@RBX@@YA?AV?$ReferenceCountedPointer@VTextureProxyBase@RBX@@@G3D@@PAVAdorn@1@ABVContentId@1@@Z",
+"obj": "00642750.obj",
+"ratio": 0.475,
+"effective": false
+},
+{
+"orig": "007bcbb3",
+"name": "__ehhandler$?LoadNameCache@CComTypeInfoHolder@ATL@@QAEJPAUITypeInfo@@@Z",
+"obj": "00402d30.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007bcd28",
+"name": "__ehhandler$?GetTI@CComTypeInfoHolder@ATL@@QAEJK@Z",
+"obj": "00404a80.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007bcd59",
+"name": "__ehhandler$??0logic_error@std@@QAE@ABV01@@Z",
+"obj": "00404f30.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007bcd98",
+"name": "__ehhandler$?ResourceRegister@CRegObject@ATL@@UAGJPB_WI0@Z",
+"obj": "004055f0.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007bd44b",
+"name": "__ehhandler$??1CBrowserView@@QAE@XZ",
+"obj": "0040e990.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007bd460",
+"name": "__ehhandler$?Init@?$CComEnumImpl@UIEnumConnections@@$1?IID_IEnumConnections@@3U_GUID@@BUtagCONNECTDATA@@V?$_Copy@UtagCONNECTDATA@@@ATL@@@ATL@@QAEJPAUtagCONNECTDATA@@0PAUIUnknown@@W4CComEnumFlags@2@@Z",
+"obj": "0040ef00.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007bd5d1",
+"name": "__ehhandler$??0CBrowserView@@QAE@XZ",
+"obj": "00410c40.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007bd5f6",
+"name": "__ehhandler$??1CBrowserView@@UAE@XZ",
+"obj": "0040e230.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007bd672",
+"name": "__ehhandler$?OnNavigateComplete2@CBrowserView@@UAEXPBD@Z",
+"obj": "00410ea0.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007bd6e8",
+"name": "__ehhandler$??0PVInstance@RBX@@IAE@PBD@Z",
+"obj": "006098d0.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007bd7e2",
+"name": "__ehhandler$??1CChatPrompt@@UAE@XZ",
+"obj": "004129c0.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007bd824",
+"name": "__ehhandler$??0CClassImages@@QAE@XZ",
+"obj": "00413230.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007bd8db",
+"name": "__ehhandler$??1XmlElement@@QAE@XZ",
+"obj": "00413a70.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007bdc10",
+"name": "__ehhandler$?_Buynode@?$list@UItem@SignatureDescriptor@Reflection@RBX@@V?$allocator@UItem@SignatureDescriptor@Reflection@RBX@@@std@@@std@@IAEPAU_Node@?$_List_nod@UItem@SignatureDescriptor@Reflection@RBX@@V?$allocator@UItem@SignatureDescriptor@Reflection@RBX@@@std@@@2@PAU342@0ABUItem@SignatureDescriptor@Reflection@RBX@@@Z",
+"obj": "00417f00.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007bdcd8",
+"name": "__ehhandler$??$AtlModuleRegisterWndClassInfoT@VAtlModuleRegisterWndClassInfoParamA@ATL@@@ATL@@YAGPAU_ATL_BASE_MODULE70@0@PAU_ATL_WIN_MODULE70@0@PAU_ATL_WNDCLASSINFOA@0@PAP6GJPAUHWND__@@IIJ@ZVAtlModuleRegisterWndClassInfoParamA@0@@Z",
+"obj": "00418ab0.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007bdf58",
+"name": "__ehhandler$?invoke@?$function_obj_invoker2@V?$group_bridge_compare@U?$less@H@std@@H@detail@signals@boost@@_NVstored_group@234@V5234@@function@detail@boost@@SA_NAATfunction_buffer@234@Vstored_group@3signals@4@1@Z",
+"obj": "0041a700.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007bdf78",
+"name": "__ehhandler$??1data_t@slot_base@detail@signals@boost@@QAE@XZ",
+"obj": "0041a9e0.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007bdfa1",
+"name": "__ehhandler$??$_Uninit_fill_n@PAVany@boost@@IV12@V?$allocator@Vany@boost@@@std@@@std@@YAXPAVany@boost@@IABV12@AAV?$allocator@Vany@boost@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z",
+"obj": "0041aa50.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007bdfc0",
+"name": "__ehhandler$?_Construct_n@?$vector@Vany@boost@@V?$allocator@Vany@boost@@@std@@@std@@QAEXIABVany@boost@@@Z",
+"obj": "0041af90.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007bdfe0",
+"name": "__ehhandler$??0?$vector@Vany@boost@@V?$allocator@Vany@boost@@@std@@@std@@QAE@I@Z",
+"obj": "0041b170.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007be43e",
+"name": "__ehhandler$??$doDeclare@$1?sDecal@RBX@@3PADA@Name@RBX@@CAABV01@XZ",
+"obj": "00401a00.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007be769",
+"name": "__ehhandler$??1CInsertObjectDialog@@UAE@XZ",
+"obj": "0041ff40.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007be7a1",
+"name": "__ehhandler$?create@?$AbstractFactoryProduct@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VInstance@RBX@@@boost@@ABVName@2@@Z",
+"obj": "00420190.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007be932",
+"name": "__ehhandler$??1CInstanceExplorer@@UAE@XZ",
+"obj": "00421bc0.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007beae4",
+"name": "__ehhandler$??1CRobloxTreeCtrlNode@@UAE@XZ",
+"obj": "00424900.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007beb00",
+"name": "__ehhandler$?insertItem@CRobloxTreeCtrlNode@@UAEPAU_TREEITEM@@XZ",
+"obj": "00424c00.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007becdc",
+"name": "__ehhandler$??0CRobloxTreeCtrlNode@@QAE@PAV0@V?$shared_ptr@VInstance@RBX@@@boost@@PAVCRobloxTreeCtrl@@@Z",
+"obj": "00425de0.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007bf1d7",
+"name": "__ehhandler$??1LogManager@@UAE@XZ",
+"obj": "00428d10.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007bf20a",
+"name": "__ehhandler$??$_Uninit_move@PAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV12@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@YAPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PAV10@00AAV?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@0@U_Swap_move_tag@0@U_Range_checked_iterator_tag@0@@Z",
+"obj": "00428a20.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007bf281",
+"name": "__ehhandler$??$_Uninit_fill_n@PAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IV12@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@YAXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@IABV10@AAV?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z",
+"obj": "00428fb0.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007bf298",
+"name": "__ehhandler$?convertAndProcess@@YGHPAUObject@@PB_WPAX@Z",
+"obj": "00403f40.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007bf2b0",
+"name": "__ehhandler$??0tss@detail@boost@@QAE@PAV?$function1@XPAXV?$allocator@Vfunction_base@boost@@@std@@@2@@Z",
+"obj": "00429200.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007bf2d2",
+"name": "__ehhandler$?_Insert_n@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXV?$_Vector_const_iterator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@IABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z",
+"obj": "00429480.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007bf2e8",
+"name": "__ehhandler$??0?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@ABV01@@Z",
+"obj": "004299c0.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007bf43b",
+"name": "__ehhandler$?clone@?$holder@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@any@boost@@UBEPAVplaceholder@23@XZ",
+"obj": "00417060.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007bf7fa",
+"name": "__ehhandler$??R?$signal1@XV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$last_value@X@boost@@HU?$less@H@2@V?$function@$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@ZV?$allocator@X@2@@4@@boost@@QAE?AUunusable@?$last_value@X@1@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+"obj": "0042ccd0.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007bf860",
+"name": "__ehhandler$??$_Uninit_fill_n@PAVValue@Reflection@RBX@@IV123@V?$allocator@VValue@Reflection@RBX@@@std@@@std@@YAXPAVValue@Reflection@RBX@@IABV123@AAV?$allocator@VValue@Reflection@RBX@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z",
+"obj": "0042d470.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007bf880",
+"name": "__ehhandler$?_Insert_n@?$vector@VValue@Reflection@RBX@@V?$allocator@VValue@Reflection@RBX@@@std@@@std@@IAEXV?$_Vector_const_iterator@VValue@Reflection@RBX@@V?$allocator@VValue@Reflection@RBX@@@std@@@2@IABVValue@Reflection@RBX@@@Z",
+"obj": "0042d6a0.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007bfb78",
+"name": "__ehhandler$??1CDataModelPropGrid@@UAE@XZ",
+"obj": "00442a30.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007bfd80",
+"name": "__ehhandler$??0CMainFrame@@QAE@XZ",
+"obj": "00431040.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007bfdab",
+"name": "__ehhandler$??$?0VScript@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@1@@?$shared_ptr@VScript@RBX@@@boost@@QAE@PAVScript@RBX@@VDeleter@?$Creatable@VInstance@RBX@@@3@@Z",
+"obj": "00452820.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007bfe63",
+"name": "__ehhandler$??0CObjectBrowser@@QAE@XZ",
+"obj": "00433420.obj",
+"ratio": 0.5,
+"effective": false
+},
+{
+"orig": "007bfe78",
+"name": "__ehhandler$??0CMemberTreeView@@QAE@XZ",
+"obj": "00433670.obj",
+"ratio": 0.5,
+"effective": false
+}
+]

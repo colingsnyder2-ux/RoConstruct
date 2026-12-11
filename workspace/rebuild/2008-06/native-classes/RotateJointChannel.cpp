@@ -73,12 +73,16 @@ namespace RBX
 		}
 	}
 
+	// ROTATE is 6 (cmp eax, 6 at 00645f84 / 00645fa0; donor util/SurfaceType.h order). The core native
+	// util/SurfaceType.h currently stops at GLUE (proposal filed), so the unit names the value locally.
+	static const SurfaceType kRotateSurface = static_cast<SurfaceType>(6); // INFERRED: 00645f84 cmp eax, 6
+
 	// 00645f60: surfaceTypeToJoint 00645e40.
 	RotateJoint* RotateJoint::canBuildJoint(Primitive* p0, Primitive* p1, NormalId nId0, NormalId nId1)
 	{
 		SurfaceType s0 = p0->getSurfaceType(nId0);
 		SurfaceType s1 = p1->getSurfaceType(nId1);
-		if (!(s0 >= ROTATE || s1 >= ROTATE))
+		if (!(s0 >= kRotateSurface || s1 >= kRotateSurface))
 			return NULL;
 
 		const G3D::CoordinateFrame& c0 = p0->getCoordinateFrame();
@@ -102,8 +106,8 @@ namespace RBX
 			// face must lie in the extrusion of the other face.
 			bool inExtrusion0 = f1.fuzzyContainsInExtrusion(center0, 0.05f);
 			bool inExtrusion1 = f0.fuzzyContainsInExtrusion(center1, 0.05f);
-			bool cond0 = s0 >= ROTATE && inExtrusion0;
-			bool cond1 = s1 >= ROTATE && inExtrusion1;
+			bool cond0 = s0 >= kRotateSurface && inExtrusion0;
+			bool cond1 = s1 >= kRotateSurface && inExtrusion1;
 
 			if (!cond0 && !cond1)
 				return NULL;
@@ -141,6 +145,29 @@ namespace RBX
 		}
 
 		return NULL;
+	}
+
+	// 00646460 (placeholder func_00646460; only caller putInKernel 00646550 at its RotateConnector construction):
+	// openrbx v8world/RotateJoint.cpp RotateJoint::getTorqueArmLength. Both grid sizes are copied from the
+	// geometry (+0x9c, gridSize +4), getAxleId is Matrix3ToNormalId 005ec310 on jointCoord0 (+0x28) and the donor
+	// getHoleId inline is normalIdOpposite 005ec180 of Matrix3ToNormalId on jointCoord1 (+0x58); the result is
+	// scaled by 0.1f (0081e704).
+	float RotateJoint::getTorqueArmLength()
+	{
+		G3D::Vector3 ownerSize = getAxlePrim()->getGeometry()->getGridSize();
+		G3D::Vector3 otherSize = getHolePrim()->getGeometry()->getGridSize();
+
+		NormalId axleId = getAxleId();
+		// INFERRED: donor RotateJoint.h getHoleId inline (Joints2008.h does not declare it): 006464b8 / 006464be.
+		NormalId holeId = normalIdOpposite(Matrix3ToNormalId(getJointCoord(1).rotation));
+
+		int holeIndex0 = (holeId + 1) % 3;
+		int holeIndex1 = (holeId + 2) % 3;
+
+		float ownerMax = std::max(ownerSize[(axleId + 1) % 3], ownerSize[(axleId + 2) % 3]);
+		float otherMax = std::max(otherSize[holeIndex0], otherSize[holeIndex1]);
+
+		return std::min(ownerMax, otherMax) * 0.1f;
 	}
 
 	// 00646550: MultiJoint::putInKernel 00646970, Body::updatePV 00599360 (getCoordinateFrame inline, pv +0x94),

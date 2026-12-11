@@ -1,0 +1,44 @@
+
+============================== 21:11:21 api:claude-sonnet-5-5
+
+============================== 21:11:21 api:claude-sonnet-5-5
+
+============================== 21:11:21 api:claude-sonnet-5-5
+
+============================== 21:11:21 api:claude-sonnet-5-5
+
+============================== 21:11:21 api:claude-opus-5-5
+
+============================== 21:24:10 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// The target is a single import thunk: jmp dword ptr [IAT] -> fmodex!FMOD_Memory_GetStats.
+// INFERRED: FMOD Ex 4.x signature, FMOD_RESULT F_API FMOD_Memory_GetStats(int*, int*), where F_API is __stdcall.
+extern "C" __declspec(dllimport) int __stdcall FMOD_Memory_GetStats(int* currentalloced, int* maxalloced);
+
+// INFERRED: This forwards to the import. The original is a bare jmp, and this version may compile to a call instead.
+extern "C" int fn_0069fc5a(int* currentalloced, int* maxalloced)
+{
+    return FMOD_Memory_GetStats(currentalloced, maxalloced);
+}
+```
+============================== 21:24:36 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// The target is a bare import thunk: jmp dword ptr [IAT] -> fmodex!FMOD_Memory_GetStats.
+// INFERRED: The import is declared with no parameters so that /O2 turns the forwarding
+// call into a tail-call jmp through the IAT slot. Any real arguments are already on the
+// stack when the thunk is entered, so they pass through untouched.
+// INFERRED: The import is declared __cdecl, so the decorated name here is not the real
+// stdcall "@8" form. Only the emitted bytes are matched.
+extern "C" __declspec(dllimport) int FMOD_Memory_GetStats(void);
+
+extern "C" int fn_0069fc5a(void)
+{
+    return FMOD_Memory_GetStats();
+}
+```
+
+I haven't compiled this, so the tail-call `jmp` is expected rather than confirmed.

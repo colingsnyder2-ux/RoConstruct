@@ -1,0 +1,33 @@
+<roblox version="4">
+  <Item class="Workspace">
+    <Properties><string name="Name">Workspace</string></Properties>
+    <Item class="Part">
+      <Properties>
+        <string name="Name">Base</string>
+        <bool name="Anchored">true</bool>
+        <Vector3 name="size"><X>50</X><Y>2</Y><Z>50</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Script">
+      <Properties>
+        <string name="Name">SpawnLocal</string>
+        <ProtectedString name="Source">
+local p = game.Players:CreateLocalPlayer(0)
+p:LoadCharacter()
+local hb = Instance.new("HopperBin")
+hb.Name = "MyBin"
+hb.Parent = p.Backpack
+local t = Instance.new("Tool")
+t.Name = "MyTool"
+t.Parent = p.Backpack
+        </ProtectedString>
+      </Properties>
+    </Item>
+  </Item>
+  <Item class="StarterPack">
+    <Properties><string name="Name">StarterPack</string></Properties>
+    <Item class="HopperBin">
+      <Properties><string name="Name">StarterBin</string></Properties>
+    </Item>
+  </Item>
+</roblox>

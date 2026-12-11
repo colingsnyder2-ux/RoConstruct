@@ -1,0 +1,810 @@
+{
+ "AutoRecover_004029f0.cpp": [
+  "Name"
+ ],
+ "AutoRecover_00406ed0.cpp": [
+  "Deleter"
+ ],
+ "AutoRecover_00409d40.cpp": [
+  "Instance"
+ ],
+ "AutoRecover_00409dc0.cpp": [
+  "BadConversion"
+ ],
+ "AutoRecover_0040a1c0.cpp": [
+  "StandardOut"
+ ],
+ "AutoRecover_0040db00.cpp": [
+  "PropertyChanged"
+ ],
+ "AutoRecover_00412d50.cpp": [
+  "CRenderSettings",
+  "Creatable",
+  "GlobalSettings",
+  "GlobalSettingsItem",
+  "Instance"
+ ],
+ "AutoRecover_004138f0.cpp": [
+  "CopyVerb",
+  "EditSelectionVerb"
+ ],
+ "AutoRecover_004454d0.cpp": [
+  "FactoryProduct",
+  "GlobalSettings",
+  "Instance",
+  "Item",
+  "Script"
+ ],
+ "AutoRecover_0044f3c0.cpp": [
+  "ServiceProvider"
+ ],
+ "AutoRecover_00450860.cpp": [
+  "ServiceProvider"
+ ],
+ "AutoRecover_004530f0.cpp": [
+  "Creatable",
+  "Instance",
+  "RunService",
+  "ServiceProvider"
+ ],
+ "AutoRecover_00455ea0.cpp": [
+  "ServiceProvider"
+ ],
+ "AutoRecover_00455f30.cpp": [
+  "StatsService"
+ ],
+ "AutoRecover_004563f0.cpp": [
+  "Name"
+ ],
+ "AutoRecover_00456f10.cpp": [
+  "Script"
+ ],
+ "AutoRecover_00458610.cpp": [
+  "Instance"
+ ],
+ "AutoRecover_0045b160.cpp": [
+  "Name"
+ ],
+ "AutoRecover_0045b2b0.cpp": [
+  "ServiceProvider"
+ ],
+ "AutoRecover_0045b6d0.cpp": [
+  "Name"
+ ],
+ "AutoRecover_0045b790.cpp": [
+  "Deleter"
+ ],
+ "AutoRecover_0045eda0.cpp": [
+  "TypedMemItem"
+ ],
+ "AutoRecover_0048bc20.cpp": [
+  "BodyVelocity",
+  "Deleter",
+  "Instance"
+ ],
+ "AutoRecover_0048f220.cpp": [
+  "Creatable",
+  "DebrisService",
+  "Deleter",
+  "Instance"
+ ],
+ "AutoRecover_00492320.cpp": [
+  "ServiceProvider",
+  "System"
+ ],
+ "AutoRecover_00492850.cpp": [
+  "FactoryProduct",
+  "Instance",
+  "Player"
+ ],
+ "AutoRecover_004930d0.cpp": [
+  "Humanoid",
+  "PartInstance",
+  "Vector3"
+ ],
+ "AutoRecover_00494040.cpp": [
+  "Player"
+ ],
+ "AutoRecover_0049acd0.cpp": [
+  "ServiceProvider"
+ ],
+ "AutoRecover_0049b810.cpp": [
+  "Type",
+  "Value"
+ ],
+ "AutoRecover_0049e9a0.cpp": [
+  "ClassDescriptor",
+  "Described"
+ ],
+ "AutoRecover_0049eef0.cpp": [
+  "Peer",
+  "ScriptContext"
+ ],
+ "AutoRecover_004a0780.cpp": [
+  "Instance",
+  "Value"
+ ],
+ "AutoRecover_004a42c0.cpp": [
+  "Described",
+  "DescribedCreatable",
+  "FactoryProduct"
+ ],
+ "AutoRecover_004aa150.cpp": [
+  "EnumDescriptor"
+ ],
+ "AutoRecover_004ab470.cpp": [
+  "ServiceProvider"
+ ],
+ "AutoRecover_004afb60.cpp": [
+  "JointsService"
+ ],
+ "AutoRecover_004afbf0.cpp": [
+  "JointsService"
+ ],
+ "AutoRecover_004b3870.cpp": [
+  "Instance"
+ ],
+ "AutoRecover_004daf50.cpp": [
+  "System"
+ ],
+ "AutoRecover_004db040.cpp": [
+  "System"
+ ],
+ "AutoRecover_004db310.cpp": [
+  "System"
+ ],
+ "AutoRecover_004db400.cpp": [
+  "System"
+ ],
+ "AutoRecover_004db4f0.cpp": [
+  "ViewBase"
+ ],
+ "AutoRecover_004dd340.cpp": [
+  "Mesh"
+ ],
+ "AutoRecover_004edd50.cpp": [
+  "PBBMesh"
+ ],
+ "AutoRecover_004eea30.cpp": [
+  "ReferenceCountedObject"
+ ],
+ "AutoRecover_004eef30.cpp": [
+  "CylinderAlongXMesh",
+  "System"
+ ],
+ "AutoRecover_004ef150.cpp": [
+  "CylinderAlongXMesh"
+ ],
+ "AutoRecover_004ef430.cpp": [
+  "ReferenceCountedObject",
+  "System",
+  "Texture"
+ ],
+ "AutoRecover_004f0540.cpp": [
+  "PartInstance",
+  "Vector3"
+ ],
+ "AutoRecover_004f0920.cpp": [
+  "Material"
+ ],
+ "AutoRecover_00503fc0.cpp": [
+  "RenderScene"
+ ],
+ "AutoRecover_00551d50.cpp": [
+  "TextureProxyBase"
+ ],
+ "AutoRecover_00551f00.cpp": [
+  "TextureProxy"
+ ],
+ "AutoRecover_00554160.cpp": [
+  "Name"
+ ],
+ "AutoRecover_005545d0.cpp": [
+  "StandardOut"
+ ],
+ "AutoRecover_00564140.cpp": [
+  "DebugSettings"
+ ],
+ "AutoRecover_00565550.cpp": [
+  "DescribedCreatable",
+  "FactoryProduct",
+  "Item"
+ ],
+ "AutoRecover_00565bc0.cpp": [
+  "DebugSettings",
+  "GlobalSettingsItem"
+ ],
+ "AutoRecover_00565f20.cpp": [
+  "DescribedCreatable",
+  "Instance"
+ ],
+ "AutoRecover_00565f70.cpp": [
+  "DescribedCreatable",
+  "Instance"
+ ],
+ "AutoRecover_00566060.cpp": [
+  "Team"
+ ],
+ "AutoRecover_00566070.cpp": [
+  "Team"
+ ],
+ "AutoRecover_00567050.cpp": [
+  "Selection"
+ ],
+ "AutoRecover_00567060.cpp": [
+  "Selection"
+ ],
+ "AutoRecover_00568d70.cpp": [
+  "NonFactoryProduct"
+ ],
+ "AutoRecover_00568ed0.cpp": [
+  "Described",
+  "DescribedNonCreatable",
+  "NonFactoryProduct",
+  "ServiceProvider"
+ ],
+ "AutoRecover_005696d0.cpp": [
+  "StandardOut"
+ ],
+ "AutoRecover_0056c170.cpp": [
+  "Descriptor",
+  "Name"
+ ],
+ "AutoRecover_0056d020.cpp": [
+  "Type"
+ ],
+ "AutoRecover_00574130.cpp": [
+  "RelativePanel"
+ ],
+ "AutoRecover_005745e0.cpp": [
+  "TextDisplay"
+ ],
+ "AutoRecover_005745f0.cpp": [
+  "TextDisplay"
+ ],
+ "AutoRecover_00574fe0.cpp": [
+  "Client",
+  "Players",
+  "Server"
+ ],
+ "AutoRecover_00575ba0.cpp": [
+  "GuiEvent",
+  "GuiResponse"
+ ],
+ "AutoRecover_00578e50.cpp": [
+  "Camera",
+  "Mark"
+ ],
+ "AutoRecover_0057ad70.cpp": [
+  "Notifier",
+  "ServiceProvider",
+  "VerbContainer"
+ ],
+ "AutoRecover_00583840.cpp": [
+  "FactoryProduct",
+  "Instance",
+  "ModelInstance",
+  "PVInstance"
+ ],
+ "AutoRecover_00584a00.cpp": [
+  "ModelInstance"
+ ],
+ "AutoRecover_00584a10.cpp": [
+  "ModelInstance"
+ ],
+ "AutoRecover_00590780.cpp": [
+  "NonFactoryProduct",
+  "RootInstance"
+ ],
+ "AutoRecover_005a08f0.cpp": [
+  "DescribedNonCreatable",
+  "RootInstance"
+ ],
+ "AutoRecover_005a2ca0.cpp": [
+  "Workspace"
+ ],
+ "AutoRecover_005a2cd0.cpp": [
+  "Workspace"
+ ],
+ "AutoRecover_005a2d20.cpp": [
+  "Workspace"
+ ],
+ "AutoRecover_005a4150.cpp": [
+  "TypedMemItem"
+ ],
+ "AutoRecover_005a7770.cpp": [
+  "VistaAPIs"
+ ],
+ "AutoRecover_005a8210.cpp": [
+  "Guid"
+ ],
+ "AutoRecover_005a8ea0.cpp": [
+  "FactoryProduct",
+  "Instance",
+  "ScriptContext"
+ ],
+ "AutoRecover_005a8eb0.cpp": [
+  "FactoryProduct",
+  "Instance"
+ ],
+ "AutoRecover_005ae6e0.cpp": [
+  "ScriptContext"
+ ],
+ "AutoRecover_005b0f00.cpp": [
+  "Accoutrement"
+ ],
+ "AutoRecover_005b0f10.cpp": [
+  "Accoutrement"
+ ],
+ "AutoRecover_005b0f50.cpp": [
+  "Accoutrement"
+ ],
+ "AutoRecover_005b0f60.cpp": [
+  "Accoutrement"
+ ],
+ "AutoRecover_005b0f70.cpp": [
+  "Accoutrement"
+ ],
+ "AutoRecover_005b0f80.cpp": [
+  "Accoutrement"
+ ],
+ "AutoRecover_005b17c0.cpp": [
+  "Accoutrement"
+ ],
+ "AutoRecover_005b2bb0.cpp": [
+  "Described",
+  "DescribedCreatable",
+  "FactoryProduct"
+ ],
+ "AutoRecover_005b2cd0.cpp": [
+  "Accoutrement",
+  "FactoryProduct"
+ ],
+ "AutoRecover_005b2cf0.cpp": [
+  "Accoutrement",
+  "DescribedCreatable",
+  "Hat"
+ ],
+ "AutoRecover_005b2d00.cpp": [
+  "Accoutrement",
+  "FactoryProduct",
+  "Hat"
+ ],
+ "AutoRecover_005b2e60.cpp": [
+  "Hat"
+ ],
+ "AutoRecover_005b2e80.cpp": [
+  "Hat"
+ ],
+ "AutoRecover_005b2e90.cpp": [
+  "Accoutrement",
+  "DescribedCreatable"
+ ],
+ "AutoRecover_005c9ac0.cpp": [
+  "FactoryProduct",
+  "Item"
+ ],
+ "AutoRecover_005c9ed0.cpp": [
+  "DescribedCreatable",
+  "FactoryProduct"
+ ],
+ "AutoRecover_005ca240.cpp": [
+  "Instance"
+ ],
+ "AutoRecover_005caa70.cpp": [
+  "FactoryProduct",
+  "Instance"
+ ],
+ "AutoRecover_005cb960.cpp": [
+  "ControllerService"
+ ],
+ "AutoRecover_005cbb90.cpp": [
+  "ControllerService"
+ ],
+ "AutoRecover_005cbba0.cpp": [
+  "ControllerService"
+ ],
+ "AutoRecover_005cc0c0.cpp": [
+  "Math"
+ ],
+ "AutoRecover_005cc690.cpp": [
+  "Math",
+  "Matrix3",
+  "Vector3"
+ ],
+ "AutoRecover_005d0ce0.cpp": [
+  "BackpackItem"
+ ],
+ "AutoRecover_005d0cf0.cpp": [
+  "BackpackItem"
+ ],
+ "AutoRecover_005d2670.cpp": [
+  "Instance"
+ ],
+ "AutoRecover_005d7a90.cpp": [
+  "Instance"
+ ],
+ "AutoRecover_005df5c0.cpp": [
+  "FactoryProduct",
+  "Instance"
+ ],
+ "AutoRecover_005e22c0.cpp": [
+  "RunService"
+ ],
+ "AutoRecover_005e3870.cpp": [
+  "JointInstance",
+  "PartInstance"
+ ],
+ "AutoRecover_005e49a0.cpp": [
+  "GlueJoint"
+ ],
+ "AutoRecover_005e4dd0.cpp": [
+  "Connector",
+  "RotateJoint"
+ ],
+ "AutoRecover_005e95c0.cpp": [
+  "Listener",
+  "Notifier",
+  "StandardOut"
+ ],
+ "AutoRecover_005ef650.cpp": [
+  "FaceInstance"
+ ],
+ "AutoRecover_005ef660.cpp": [
+  "FaceInstance"
+ ],
+ "AutoRecover_005fe630.cpp": [
+  "Tool"
+ ],
+ "AutoRecover_005fe640.cpp": [
+  "Tool"
+ ],
+ "AutoRecover_005ff4c0.cpp": [
+  "Mouse"
+ ],
+ "AutoRecover_005ff4d0.cpp": [
+  "Mouse"
+ ],
+ "AutoRecover_00600180.cpp": [
+  "BackpackItem",
+  "DescribedCreatable",
+  "Instance"
+ ],
+ "AutoRecover_00600190.cpp": [
+  "DescribedCreatable"
+ ],
+ "AutoRecover_00603c60.cpp": [
+  "ArrowPanel",
+  "Controller"
+ ],
+ "AutoRecover_006062c0.cpp": [
+  "Connector",
+  "ContactConnector"
+ ],
+ "AutoRecover_0060cb70.cpp": [
+  "BallBallContact",
+  "Contact"
+ ],
+ "AutoRecover_0060cbd0.cpp": [
+  "BallBlockContact"
+ ],
+ "AutoRecover_00629ac0.cpp": [
+  "Instance",
+  "Players",
+  "SignalDescriptor"
+ ],
+ "AutoRecover_0062d7e0.cpp": [
+  "ForceField"
+ ],
+ "AutoRecover_00642340.cpp": [
+  "MenuSpacer"
+ ],
+ "AutoRecover_0064dc50.cpp": [
+  "Point"
+ ],
+ "AutoRecover_00666520.cpp": [
+  "HumanoidState",
+  "RunningBase"
+ ],
+ "AutoRecover_00668470.cpp": [
+  "ClumpStage"
+ ],
+ "AutoRecover_0066fc00.cpp": [
+  "AdornRbxGfx"
+ ],
+ "AutoRecover_00674790.cpp": [
+  "Quaternion",
+  "StringConverter",
+  "Vector3"
+ ],
+ "AutoRecover_007efb40.cpp": [
+  "Name"
+ ],
+ "AutoRecover_007efb60.cpp": [
+  "Name"
+ ],
+ "AutoRecover_007efb80.cpp": [
+  "Name"
+ ],
+ "AutoRecover_007efba0.cpp": [
+  "Name"
+ ],
+ "AutoRecover_007efbc0.cpp": [
+  "Name"
+ ],
+ "AutoRecover_007efbe0.cpp": [
+  "Name"
+ ],
+ "AutoRecover_007efc20.cpp": [
+  "Name"
+ ],
+ "AutoRecover_007efc40.cpp": [
+  "Name"
+ ],
+ "AutoRecover_007efc60.cpp": [
+  "Name"
+ ],
+ "AutoRecover_007efc80.cpp": [
+  "Name"
+ ],
+ "AutoRecover_007efca0.cpp": [
+  "Name"
+ ],
+ "AutoRecover_007efcc0.cpp": [
+  "Name"
+ ],
+ "AutoRecover_007efce0.cpp": [
+  "Name"
+ ],
+ "AutoRecover_007efd00.cpp": [
+  "Name"
+ ],
+ "AutoRecover_007efd20.cpp": [
+  "Name"
+ ],
+ "AutoRecover_007efd40.cpp": [
+  "Name"
+ ],
+ "AutoRecover_007f1a10.cpp": [
+  "SignalDesc"
+ ],
+ "AutoRecover_007f1a30.cpp": [
+  "SignalDesc"
+ ],
+ "AutoRecover_007f1c00.cpp": [
+  "SignalDesc"
+ ],
+ "AutoRecover_007f2830.cpp": [
+  "SignalDesc"
+ ],
+ "AutoRecover_007f2b10.cpp": [
+  "Instance",
+  "SignalDesc"
+ ],
+ "AutoRecover_007f2b30.cpp": [
+  "Instance"
+ ],
+ "AutoRecover_007f2b90.cpp": [
+  "Instance"
+ ],
+ "AutoRecover_007f2bb0.cpp": [
+  "Instance",
+  "SignalDesc"
+ ],
+ "AutoRecover_007f2bd0.cpp": [
+  "Name"
+ ],
+ "AutoRecover_007f2bf0.cpp": [
+  "Name"
+ ],
+ "AutoRecover_007f42d0.cpp": [
+  "Name"
+ ],
+ "AutoRecover_007f42f0.cpp": [
+  "Name"
+ ],
+ "AutoRecover_007f4310.cpp": [
+  "Name"
+ ],
+ "AutoRecover_007f4630.cpp": [
+  "PartInstance"
+ ],
+ "AutoRecover_007f5e70.cpp": [
+  "SignalDesc"
+ ],
+ "AutoRecover_007f6390.cpp": [
+  "PropDescriptor"
+ ],
+ "AutoRecover_007f6870.cpp": [
+  "Humanoid",
+  "SignalDesc"
+ ],
+ "AutoRecover_007f6890.cpp": [
+  "Humanoid",
+  "SignalDesc"
+ ],
+ "AutoRecover_007f6910.cpp": [
+  "SignalDesc"
+ ],
+ "AutoRecover_007f8dc0.cpp": [
+  "SignalDesc"
+ ],
+ "AutoRecover_007f8f70.cpp": [
+  "Name"
+ ],
+ "AutoRecover_007fccd0.cpp": [
+  "BoundProp",
+  "PropertyDescriptor",
+  "Sky",
+  "TextureId"
+ ],
+ "AutoRecover_007fcd70.cpp": [
+  "BoundProp",
+  "PropertyDescriptor",
+  "Sky",
+  "TextureId"
+ ],
+ "AutoRecover_007fce10.cpp": [
+  "BoundProp",
+  "Sky",
+  "TextureId"
+ ],
+ "AutoRecover_007fcf10.cpp": [
+  "BoundProp",
+  "Descriptor",
+  "Sky",
+  "TextureId"
+ ],
+ "AutoRecover_007fcff0.cpp": [
+  "BoundProp",
+  "Sky",
+  "TextureId"
+ ],
+ "AutoRecover_007fd030.cpp": [
+  "BoundProp",
+  "Sky",
+  "TextureId"
+ ],
+ "AutoRecover_007fdb60.cpp": [
+  "BoundProp",
+  "Sky"
+ ],
+ "AutoRecover_007fdc90.cpp": [
+  "BoundProp",
+  "Sky",
+  "TextureId"
+ ],
+ "AutoRecover_007fdcb0.cpp": [
+  "BoundProp",
+  "PropertyDescriptor",
+  "Sky",
+  "TextureId"
+ ],
+ "AutoRecover_007fddb0.cpp": [
+  "BoundProp",
+  "Sky",
+  "TextureId"
+ ],
+ "AutoRecover_007fde30.cpp": [
+  "BoundProp",
+  "Sky",
+  "TextureId"
+ ],
+ "AutoRecover_007fe390.cpp": [
+  "BoundProp",
+  "PropDescriptor",
+  "Sky",
+  "TextureId"
+ ],
+ "AutoRecover_007fe410.cpp": [
+  "BoundProp",
+  "Descriptor",
+  "Sky",
+  "TextureId"
+ ],
+ "AutoRecover_007ff1c0.cpp": [
+  "BoundProp",
+  "Sky",
+  "TextureId"
+ ],
+ "AutoRecover_007ff340.cpp": [
+  "BoundProp",
+  "Sky",
+  "TextureId"
+ ],
+ "AutoRecover_007ff380.cpp": [
+  "BoundProp",
+  "Sky",
+  "TextureId"
+ ],
+ "AutoRecover_007ff900.cpp": [
+  "BoundProp",
+  "PropDescriptor",
+  "Sky",
+  "TextureId"
+ ],
+ "AutoRecover_007ff940.cpp": [
+  "BoundProp",
+  "Descriptor",
+  "Sky"
+ ],
+ "AutoRecover_007ffad0.cpp": [
+  "BoundProp",
+  "Descriptor",
+  "Sky",
+  "Slot",
+  "TextureId"
+ ],
+ "AutoRecover_007ffb50.cpp": [
+  "BoundProp",
+  "Sky"
+ ],
+ "AutoRecover_007ffc70.cpp": [
+  "BoundProp",
+  "Sky",
+  "TextureId"
+ ],
+ "AutoRecover_007ffd50.cpp": [
+  "BoundProp",
+  "PropDescriptor",
+  "Sky",
+  "TextureId"
+ ],
+ "AutoRecover_007ffd90.cpp": [
+  "BoundProp",
+  "Descriptor",
+  "Sky",
+  "TextureId"
+ ],
+ "AutoRecover_007ffeb0.cpp": [
+  "BoundProp",
+  "Sky",
+  "TextureId"
+ ],
+ "AutoRecover_007fff40.cpp": [
+  "BoundProp",
+  "Descriptor",
+  "Sky",
+  "TextureId"
+ ],
+ "AutoRecover_007fffa0.cpp": [
+  "BoundProp",
+  "Sky",
+  "TextureId"
+ ],
+ "AutoRecover_00800150.cpp": [
+  "BoundProp",
+  "Sky",
+  "TextureId"
+ ],
+ "AutoRecover_008001d0.cpp": [
+  "BoundProp",
+  "PropDescriptor",
+  "Sky",
+  "TextureId"
+ ],
+ "AutoRecover_00800450.cpp": [
+  "BoundProp",
+  "Sky",
+  "TextureId"
+ ],
+ "AutoRecover_00800530.cpp": [
+  "BoundProp",
+  "Rocket"
+ ],
+ "AutoRecover_008006b0.cpp": [
+  "BoundProp",
+  "Sky"
+ ],
+ "AutoRecover_008006d0.cpp": [
+  "BoundProp",
+  "Sky",
+  "TextureId"
+ ],
+ "AutoRecover_00801090.cpp": [
+  "BoundProp",
+  "Descriptor",
+  "Sky",
+  "TextureId"
+ ]
+}

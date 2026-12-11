@@ -1,0 +1,166 @@
+addr	proposed_name	evidence_kind	confidence	evidence	donor_addr	donor_file
+004043f0	RBX::DeleteSelectionVerb::DeleteSelectionVerb	string-shared	medium	1 lit e.g. 'Delete'	00427de8	RBX/DeleteSelectionVerb.c
+004471e0	RBX::Reflection::EnumDesc::EnumDesc	string-unique	high	1 lit e.g. 'GraphicsMode'	00009ab0	RBX/EnumDesc_1.c
+004501c0	RBX::Network::LogError	string-unique	high	1 lit e.g. 'Server'	00b796e4	RBX/LogError.c
+0045f340	RBX::RenderStats::RenderStats	string-unique	high	1 lit e.g. '3D CPU Total'	00f2e96c	RBX/RenderStats_1.c
+00472f10	Ogre::GLES2RenderSystem::createRenderSystemCapabilities	string-unique	high	1 lit e.g. 'GL_EXT_texture_filter_anisotropic'	00ef5198	Ogre/createRenderSystemCapabilities.c
+0048c3e0	RBX::Network::Player::removeCharacterAppearance	string-unique	high	1 lit e.g. 'RemoveCharacterAppearance can only be called by th'	00b0574c	RBX/removeCharacterAppearance.c
+0049bf90	RBX::Network::AbuseReporter::processRequests	string-unique	high	5 lit e.g. 'comment'	00a8393c	RBX/processRequests_1.c
+0049c7b0	RBX::Network::Players::reportAbuse	string-unique	high	2 lit e.g. 'Sending abuse report to game server via Raknet'	00a85004	RBX/reportAbuse.c
+0049cb30	RBX::Network::Players::checkChat	string-unique	high	1 lit e.g. 'No local Player to chat from'	00a85dd4	RBX/checkChat.c
+0049d480	RBX::Network::Players::createLocalPlayer	string-unique	high	1 lit e.g. 'Local player already exists'	00a7dc9c	RBX/createLocalPlayer.c
+0049d770	RBX::Network::Players::OnReceiveChat	string-unique	high	1 lit e.g. 'Chat message from unknown Player %s %s'	00a87c14	RBX/OnReceiveChat.c
+0049e040	RBX::Network::AbuseReporter::AbuseReporter	string-unique	high	1 lit e.g. 'rbx_abusereporter'	00a831a4	RBX/AbuseReporter.c
+004a0a70	RBX::Network::Client::playerConnect	string-unique	high	2 lit e.g. 'Failed to start network client'	009d0908	RBX/playerConnect.c
+004a1d80	RBX::Network::Server::start	string-unique	high	1 lit e.g. 'Started network server %s'	00a3c578	RBX/start_3.c
+004a2c20	RBX::Network::ServerReplicator::processRequestCharacter	string-unique	high	2 lit e.g. 'Received remotePlayer %s from %s'	00a542e4	RBX/processRequestCharacter.c
+004a5a70	RBX::Network::deserializeEnumIndex	string-unique	high	1 lit e.g. 'deserializeEnum failed'	009c7208	RBX/deserializeEnumIndex.c
+004a67c0	RBX::Network::readBrickVector	string-unique	high	3 lit e.g. 'readBrickVector y failed'	009c8e78	RBX/readBrickVector.c
+004a6b80	RBX::operator>>	string-unique	high	1 lit e.g. 'BitStream >> CoordinateFrame orientId failed'	009c957c	RBX/operator___102.c
+004a7000	RBX::operator>>	string-unique	high	1 lit e.g. 'BitStream >> BrickColor failed'	009c9820	RBX/operator___108.c
+004aa150	RBX::Reflection::EnumDesc::EnumDesc	string-unique	high	3 lit e.g. 'PhysicsSendMethod'	00a269d4	RBX/EnumDesc_154.c
+004aa2c0	RBX::Reflection::EnumDesc::EnumDesc	string-unique	high	3 lit e.g. 'PhysicsReceiveMethod'	00a26c24	RBX/EnumDesc_156.c
+004aae00	RBX::Reflection::EnumDesc::EnumDesc	string-shared	medium	1 lit e.g. 'Unknown'	0086bf98	RBX/EnumDesc_122.c
+004ae9a0	RBX::Network::Replicator::MarkerItem::write	string-unique	high	1 lit e.g. 'Replication: Sending marker %d to %s'	00bd67e0	RBX/write_9.c
+004b0800	RBX::Network::Replicator::readInstanceDelete	string-unique	high	2 lit e.g. 'Replication ~??? << %s'	00b7e288	RBX/readInstanceDelete.c
+004b47b0	RBX::Network::Replicator::DeleteInstanceItem::write	string-unique	high	2 lit e.g. 'Replication: ~%s:%s >> %s'	00bd3ec0	RBX/write_7.c
+004b49e0	RBX::Network::ClientReplicator::RequestCharacterItem::write	string-unique	high	1 lit e.g. 'Attempting to send a Character request without a l'	009fce80	RBX/write_2.c
+004b62c0	RBX::Network::Replicator::StatsItem::StatsItem	string-unique	high	1 lit e.g. 'Waiting Refs'	00a60eb4	RBX/StatsItem.c
+004b6530	RBX::Network::Replicator::StatsItem::update	string-unique	high	1 lit e.g. '%d avg:%d best:%d'	00a62a00	RBX/update_17.c
+004b6f00	RBX::Network::Replicator::readPropertiesInternal	string-unique	high	3 lit e.g. '   read %s %s, 1 bit'	00b7be30	RBX/readPropertiesInternal.c
+004b7250	RBX::Network::Replicator::readInstanceNew	string-unique	high	2 lit e.g. 'Replication: Bad re-binding %s-%s << %s, %s-%s'	00b7c3b8	RBX/readInstanceNew.c
+004b7f20	RBX::Network::Replicator::writePropertiesInternal	string-unique	high	3 lit e.g. '   write %s %s, %d bits'	00b5dd0c	RBX/writePropertiesInternal.c
+004b8490	RBX::Network::Replicator::readMarker	string-unique	high	1 lit e.g. 'Received marker %d from %s'	00b7f504	RBX/readMarker.c
+004b8c20	RBX::Network::Replicator::OnReceive	string-unique	high	1 lit e.g. 'Disconnect from %s'	00b81ea0	RBX/OnReceive_8.c
+004b9210	RBX::Network::Replicator::sendMarker	string-unique	high	1 lit e.g. 'Replicator: Requesting Marker %d of %s'	00b5c918	RBX/sendMarker.c
+004c83b0	RBX::Network::PhysicsReceiver::receivePart	string-shared	high	2 lit e.g. 'Physics-in of part not in workspace %s'	00a30750	RBX/receivePart.c
+004c9120	RBX::Network::PhysicsReceiver::receivePart	string-shared	high	2 lit e.g. 'Physics-in of unidentified %s'	00a30750	RBX/receivePart.c
+00509f30	G3D::Log::printHeader	string-unique	high	1 lit e.g. '[Error getting time]'	00cb9540	G3D/printHeader.c
+00509fd0	G3D::Log::~Log	string-unique	high	2 lit e.g. 'Closing log file'	00cb9284	G3D/_Log_2.c
+0050ddc0	G3D::GImage::resolveFormat	string-shared	medium	1 lit e.g. 'TRUEVISION-XFILE'	00cb8570	G3D/resolveFormat.c
+0051bf70	boost::iostreams::zlib_error::check	string-shared	medium	1 lit e.g. 'zlib error'	0024248c	boost/check.c
+0055af90	std::string::_Rep::_M_destroy	callgraph	medium	1 callers agree e.g. 00600240	00e09870	std/_M_destroy.c
+00560590	RBX::ContentProvider::setAssetFolder	string-unique	high	1 lit e.g. 'setAssetFolder %s'	0081bb08	RBX/setAssetFolder.c
+00564a60	RBX::Reflection::EnumDesc::EnumDesc	string-unique	high	4 lit e.g. 'DontReport'	00492590	RBX/EnumDesc_39.c
+00575750	RBX::Network::Client::Client	string-shared	medium	1 lit e.g. 'NetworkClient'	009d12dc	RBX/Client_1.c
+00575890	RBX::DataModel::processAccelerators	string-shared	high	6 lit e.g. 'CameraZoomOut'	00439b10	RBX/processAccelerators.c
+00575d90	RBX::DataModel::getUpdatedMessageBoxText	string-shared	high	2 lit e.g. 'numJoints'	00437494	RBX/getUpdatedMessageBoxText.c
+00579db0	RBX::DataModel::loadContent	string-unique	high	1 lit e.g. 'DataModel Loading %s'	0042cb98	RBX/loadContent.c
+0057a1b0	RBX::DataModel::getUpdatedMessageBoxText	string-shared	high	2 lit e.g. 'numJoints'	00437494	RBX/getUpdatedMessageBoxText.c
+0057bc00	RBX::DataModel::httpGet	string-unique	high	1 lit e.g. 'rbx_httpGet'	0042d3e8	RBX/httpGet.c
+0057be10	RBX::DataModel::httpPost	string-unique	high	1 lit e.g. 'rbx_httpPost'	0042d758	RBX/httpPost.c
+0058caf0	TextXmlParser::readFirstTag	string-unique	high	1 lit e.g. 'tag expected after Byte-Order-Mark'	007c4ac4	TextXmlParser/readFirstTag.c
+0058cd50	decodeString	string-unique	high	2 lit e.g. 'bad XML. No character code following #'	007c51b4	_global/decodeString.c
+0058e4a0	TextXmlWriter::encodedWrite	string-unique	high	2 lit e.g. '&quot;'	007c59cc	TextXmlWriter/encodedWrite.c
+00593570	SerializerV2::loadXML	string-unique	high	3 lit e.g. 'SerializerV2::loadXML ill-formed XML. No Roblox ta'	007b39bc	SerializerV2/loadXML.c
+005a1ac0	RBX::DecalTool::getCursorName	string-unique	high	1 lit e.g. 'ArrowCursorDecalDrag'	006fe97c	RBX/getCursorName_31.c
+005a4d90	RBX::Workspace::Workspace	string-unique	high	3 lit e.g. 'Workspace Assemble'	006f3544	RBX/Workspace.c
+005a85b0	RBX::Lua::Bridge::on_tostring	string-unique	high	1 lit e.g. 'Enum.%s.%s'	002825f0	RBX/on_tostring_41.c
+005a8f70	RBX::Lua::Bridge::on_tostring	string-unique	high	1 lit e.g. 'Signal '	00292334	RBX/on_tostring_43.c
+005a9140	RBX::ScriptContext::delay	string-unique	high	1 lit e.g. 'delay function requires 2 arguments'	002a2310	RBX/delay.c
+005adbf0	RBX::ScriptContext::onHook	string-shared	medium	1 lit e.g. 'Game script timout'	002a0ad0	RBX/onHook.c
+005add30	RBX::ScriptContext::printidentity	string-unique	high	1 lit e.g. 'Current identity is %d'	002a3398	RBX/printidentity.c
+005ae0d0	RBX::ScriptContext::onHook	string-shared	medium	1 lit e.g. 'Game script timout'	002a0ad0	RBX/onHook.c
+005ae280	RBX::ScriptContext::closeStates	string-unique	high	1 lit e.g. 'Script memory leaks: %d bytes, %d blocks'	002a4b98	RBX/closeStates.c
+005ae490	RBX::ScriptContext::ScriptContext	string-unique	high	1 lit e.g. 'Script Context'	002a54f4	RBX/ScriptContext.c
+005ae8f0	RBX::ScriptContext::setTimeout	string-unique	high	1 lit e.g. 'ScriptContext Timeout'	0029f98c	RBX/setTimeout.c
+005aeaf0	RBX::ScriptContext::openState	string-unique	high	1 lit e.g. 'settings'	002a0c3c	RBX/openState.c
+005aefa0	RBX::ScriptContext::openState	string-unique	high	6 lit e.g. 'printidentity'	002a0c3c	RBX/openState.c
+005affa0	RBX::ScriptContext::startScript	string-unique	high	1 lit e.g. 'Unable to create a new thread for %s'	002ab9d8	RBX/startScript.c
+005b1830	RBX::Accoutrement::upTo_Equipped	string-unique	high	1 lit e.g. 'HeadWeld'	0039cd38	RBX/upTo_Equipped.c
+005ba060	RBX::Soundscape::SoundService::openFmod	string-unique	high	2 lit e.g. 'Incorrect FMODEX DLL version'	0037f4f4	RBX/openFmod.c
+005bb330	RBX::Reflection::EnumDesc::EnumDesc	string-unique	high	19 lit e.g. 'StoneCorridor'	0037eb24	RBX/EnumDesc_14.c
+005becf0	RBX::StringConverter::convertToString	string-unique	high	1 lit e.g. '%g, %g, %g'	0073e160	RBX/convertToString_195.c
+005c4bb0	RBX::Visit::setPing	string-unique	high	1 lit e.g. 'rbx_visit'	006efd3c	RBX/setPing.c
+005c9fe0	ProfilingItem::update	string-shared	medium	1 lit e.g. '%.3g%%'	00676798	ProfilingItem/update.c
+005cd3f0	RBX::Reflection::EnumDesc::EnumDesc	string-unique	high	3 lit e.g. 'Follow'	003d3e54	RBX/EnumDesc_17.c
+005d9340	RBX::Humanoid::buildJoints	string-unique	high	4 lit e.g. 'Left Shoulder'	007e4cdc	RBX/buildJoints.c
+005eccf0	RBX::Reflection::Type::getSingleton	string-unique	high	2 lit e.g. 'Complex'	00680bc4	RBX/getSingleton_RBX__Surface_.c
+005fdb70	RBX::Network::Players::backendProcessing	callgraph	medium	1 callers agree e.g. 005ffa10	00a80bfc	RBX/backendProcessing.c
+005fe6d0	RBX::Tool::upTo_Equipped	string-unique	high	1 lit e.g. 'RightGrip'	006a92bc	RBX/upTo_Equipped_1.c
+00610bf0	luaL_where	string-unique	high	1 lit e.g. '%s:%d: '	0084ff88	_global/luaL_where.c
+00610cf0	luaL_checkstack	string-unique	high	1 lit e.g. 'stack overflow (%s)'	00850188	_global/luaL_checkstack.c
+00611230	errfile	string-shared	medium	1 lit e.g. 'cannot %s %s: %s'	008508d0	_global/errfile.c
+006115b0	luaL_typerror	string-shared	medium	1 lit e.g. '%s expected, got %s'	0084ff50	_global/luaL_typerror.c
+00611640	luaL_typerror	string-shared	medium	1 lit e.g. '%s expected, got %s'	0084ff50	_global/luaL_typerror.c
+00611690	luaL_checkany	string-unique	high	1 lit e.g. 'value expected'	008501dc	_global/luaL_checkany.c
+006116c0	luaL_typerror	string-shared	medium	1 lit e.g. '%s expected, got %s'	0084ff50	_global/luaL_typerror.c
+00611780	luaL_typerror	string-shared	medium	1 lit e.g. '%s expected, got %s'	0084ff50	_global/luaL_typerror.c
+00611800	luaL_typerror	string-shared	medium	1 lit e.g. '%s expected, got %s'	0084ff50	_global/luaL_typerror.c
+006118a0	luaI_openlib	string-unique	high	1 lit e.g. '_LOADED'	0085033c	_global/luaI_openlib.c
+00611e20	lua_typename	string-unique	high	1 lit e.g. 'no value'	0084eb44	_global/lua_typename.c
+0061abe0	RBX::Lua::Bridge::on_index	string-unique	high	1 lit e.g. 'Unable to get property %s, type %s'	00282ad0	RBX/on_index_19.c
+0061b190	RBX::Lua::Bridge::on_newindex	string-unique	high	4 lit e.g. 'Invalid type %s for enum %s'	002863b8	RBX/on_newindex_19.c
+0061d990	RBX::Lua::CoordinateFrameBridge::newCoordinateFrame	string-unique	high	1 lit e.g. 'Invalid number of arguments: %d'	0027a1e8	RBX/newCoordinateFrame.c
+0061edb0	RBX::Lua::Bridge::on_newindex	string-unique	high	1 lit e.g. 'Enums cannot be modified'	00282010	RBX/on_newindex_16.c
+0061ee00	RBX::Lua::Bridge::on_newindex	string-unique	high	1 lit e.g. 'Enum cannot be modified'	002822c4	RBX/on_newindex_17.c
+0061ef70	RBX::Lua::Bridge::on_newindex	string-unique	high	1 lit e.g. 'EnumItem cannot be modified'	002824ac	RBX/on_newindex_18.c
+00621ec0	lua_yield	string-unique	high	1 lit e.g. 'attempt to yield across metamethod/C-call boundary'	00854ccc	_global/lua_yield.c
+00622100	growCI	string-unique	high	1 lit e.g. 'stack overflow'	00854a2c	_global/growCI.c
+00622400	lua_resume	string-unique	high	1 lit e.g. 'cannot resume non-suspended coroutine'	00854b9c	_global/lua_resume.c
+006227d0	luaO_pushvfstring	string-unique	high	1 lit e.g. '(null)'	0085af44	_global/luaO_pushvfstring.c
+00623800	lua_getinfo	string-unique	high	1 lit e.g. '=(tail call)'	008535f4	_global/lua_getinfo.c
+00623a00	luaG_typeerror	string-unique	high	1 lit e.g. 'attempt to %s a %s value'	00853e44	_global/luaG_typeerror.c
+00623a90	luaG_concaterror	string-unique	high	1 lit e.g. 'concatenate'	008540dc	_global/luaG_concaterror.c
+00623af0	luaG_ordererror	string-unique	high	2 lit e.g. 'attempt to compare two %s values'	00854128	_global/luaG_ordererror.c
+00624080	RBX::Http::ThrowIfFailure	string-shared	medium	1 lit e.g. '%s: %s'	00323960	RBX/ThrowIfFailure.c
+006243b0	RBX::Http::ThrowIfFailure	string-shared	medium	1 lit e.g. '%s: %s'	00323960	RBX/ThrowIfFailure.c
+00624480	RBX::Http::ThrowIfFailure	string-shared	medium	1 lit e.g. '%s: %s'	00323960	RBX/ThrowIfFailure.c
+00625190	RBX::Http::ThrowIfFailure	string-shared	medium	1 lit e.g. '%s: %s'	00323960	RBX/ThrowIfFailure.c
+006256b0	auxsort	string-unique	high	1 lit e.g. 'invalid order function for sorting'	008604ac	_global/auxsort.c
+00626150	math_random	string-unique	high	2 lit e.g. 'wrong number of arguments'	008577a0	_global/math_random.c
+00626610	str_byte	string-unique	high	1 lit e.g. 'string slice too long'	0085def4	_global/str_byte.c
+006267a0	str_dump	string-unique	high	1 lit e.g. 'unable to dump given function'	0085e0a4	_global/str_dump.c
+006270a0	push_onecapture	string-shared	high	2 lit e.g. 'invalid capture index'	0085f014	_global/push_onecapture.c
+00627170	str_find_aux	string-unique	high	1 lit e.g. '^$*+?.([%-'	0085eb3c	_global/str_find_aux.c
+00627340	push_onecapture	string-shared	high	2 lit e.g. 'unfinished capture'	0085f014	_global/push_onecapture.c
+006275f0	str_gsub	string-unique	high	2 lit e.g. 'invalid replacement value (a %s)'	0085e5ac	_global/str_gsub.c
+006279d0	str_format	string-unique	high	2 lit e.g. 'invalid format (width or precision too long)'	0085e124	_global/str_format.c
+00627f00	luaB_tonumber	string-unique	high	1 lit e.g. 'base out of range'	00851cf0	_global/luaB_tonumber.c
+006280d0	luaB_setmetatable	string-unique	high	2 lit e.g. 'cannot change a protected metatable'	00851c84	_global/luaB_setmetatable.c
+00628150	getfunc	string-unique	high	3 lit e.g. 'level must be non-negative'	00851f98	_global/getfunc.c
+006283a0	luaB_collectgarbage	string-unique	high	1 lit e.g. 'collect'	008515d0	_global/luaB_collectgarbage.c
+00628620	generic_reader	string-unique	high	2 lit e.g. 'reader function must return a string'	00852078	_global/generic_reader.c
+006286a0	luaB_load	string-unique	high	1 lit e.g. '=(load)'	008517ac	_global/luaB_load.c
+00628750	luaB_assert	string-unique	high	1 lit e.g. 'assertion failed!'	00851584	_global/luaB_assert.c
+00628820	luaB_select	string-unique	high	1 lit e.g. 'index out of range'	00851b8c	_global/luaB_select.c
+00628940	luaB_tostring	string-unique	high	1 lit e.g. '%s: %p'	00851dcc	_global/luaB_tostring.c
+00628b20	auxresume	string-unique	high	2 lit e.g. 'too many results to resume'	008512f4	_global/auxresume.c
+00628cb0	luaB_cocreate	string-unique	high	1 lit e.g. 'Lua function expected'	00851154	_global/luaB_cocreate.c
+00628e50	luaopen_base	string-unique	high	5 lit e.g. 'newproxy'	00851028	_global/luaopen_base.c
+0062ccd0	RBX::FlagStandService::FlagStandService	string-shared	medium	1 lit e.g. 'FlagStandService'	0050a20c	RBX/FlagStandService.c
+0065c9d0	luaV_settable	string-unique	high	1 lit e.g. 'loop in settable'	00861290	_global/luaV_settable.c
+0065ce70	luaV_concat	string-unique	high	1 lit e.g. 'string length overflow'	0086162c	_global/luaV_concat.c
+0065d2c0	luaV_execute	string-unique	high	1 lit e.g. 'get length of'	008617ec	_global/luaV_execute.c
+0065e850	setnodevector	string-unique	high	1 lit e.g. 'table overflow'	0085f8cc	_global/setnodevector.c
+0065eb50	luaH_set	string-shared	high	2 lit e.g. 'table index is nil'	0085fb88	_global/luaH_set.c
+0065ed10	luaH_set	string-shared	high	2 lit e.g. 'table index is nil'	0085fb88	_global/luaH_set.c
+00660910	new_localvar	string-unique	high	1 lit e.g. 'too many local variables'	0085c7d8	_global/new_localvar.c
+00660a30	errorlimit	string-shared	high	2 lit e.g. 'function at line %d has more than %d %s'	0085c0d0	_global/errorlimit.c
+00661280	errorlimit	string-shared	high	2 lit e.g. 'function at line %d has more than %d %s'	0085c0d0	_global/errorlimit.c
+006614f0	errorlimit	string-shared	high	2 lit e.g. 'function at line %d has more than %d %s'	0085c0d0	_global/errorlimit.c
+00661630	new_localvar	string-shared	medium	1 lit e.g. 'local variables'	0085c7d8	_global/new_localvar.c
+00661900	primaryexp	string-unique	high	1 lit e.g. 'unexpected symbol'	0085bea4	_global/primaryexp.c
+00661ff0	enterlevel	string-shared	medium	1 lit e.g. 'chunk has too many syntax levels'	0085bd7c	_global/enterlevel.c
+00662790	chunk	string-unique	high	3 lit e.g. '(for index)'	0085b4e4	_global/chunk.c
+006629c0	chunk	string-unique	high	3 lit e.g. '(for state)'	0085b4e4	_global/chunk.c
+00662e90	new_localvar	string-shared	medium	1 lit e.g. 'local variables'	0085c7d8	_global/new_localvar.c
+00662f90	errorlimit	string-shared	high	2 lit e.g. 'function at line %d has more than %d %s'	0085c0d0	_global/errorlimit.c
+006634b0	enterlevel	string-shared	medium	1 lit e.g. 'chunk has too many syntax levels'	0085bd7c	_global/enterlevel.c
+00663690	LoadBlock	string-shared	medium	1 lit e.g. '%s: %s in precompiled chunk'	00860f98	_global/LoadBlock.c
+00663740	LoadBlock	string-shared	medium	1 lit e.g. '%s: %s in precompiled chunk'	00860f98	_global/LoadBlock.c
+00664110	luaX_token2str	string-unique	high	1 lit e.g. 'char(%d)'	008566b0	_global/luaX_token2str.c
+00664870	read_long_string	string-unique	high	2 lit e.g. 'unfinished long string'	00856f44	_global/read_long_string.c
+00664ac0	llex	string-unique	high	2 lit e.g. 'escape sequence too large'	00856888	_global/llex.c
+0066b830	luaK_checkstack	string-shared	medium	1 lit e.g. 'function or expression too complex'	008523e4	_global/luaK_checkstack.c
+0066bb10	luaK_checkstack	string-shared	medium	1 lit e.g. 'function or expression too complex'	008523e4	_global/luaK_checkstack.c
+00675360	RBX::RbxParticleEmitter::updateEntity	string-unique	high	1 lit e.g. 'RBX Error creating psys'	00c453ac	RBX/updateEntity_3.c
+0067a7e0	Ogre::VisualEngine::initializeBase	string-unique	high	5 lit e.g. 'colourDepth'	00c346d8	Ogre/initializeBase.c
+0067f230	Ogre::RbxSky::drawMoonAndStars	string-unique	high	1 lit e.g. 'starsMesh'	00c59158	Ogre/drawMoonAndStars.c
+007ef310	RBX::MaterialGenerator::registerDefaultMaterials	string-shared	medium	1 lit e.g. 'Reflection'	00c0de18	RBX/registerDefaultMaterials.c
+007ef340	RBX::MaterialGenerator::registerDefaultMaterials	string-shared	medium	1 lit e.g. 'Reflection'	00c0de18	RBX/registerDefaultMaterials.c
+007ef370	RBX::MaterialGenerator::registerDefaultMaterials	string-shared	medium	1 lit e.g. 'Reflection'	00c0de18	RBX/registerDefaultMaterials.c
+007ef3a0	RBX::MaterialGenerator::registerDefaultMaterials	string-shared	medium	1 lit e.g. 'Reflection'	00c0de18	RBX/registerDefaultMaterials.c
+007ef3d0	RBX::MaterialGenerator::registerDefaultMaterials	string-shared	medium	1 lit e.g. 'Reflection'	00c0de18	RBX/registerDefaultMaterials.c
+007ef400	RBX::MaterialGenerator::registerDefaultMaterials	string-shared	medium	1 lit e.g. 'Reflection'	00c0de18	RBX/registerDefaultMaterials.c
+007f2ea0	RBX::ScriptContext::getScriptStatsNew	string-shared	medium	1 lit e.g. 'Scripts'	0029fdf0	RBX/getScriptStatsNew.c

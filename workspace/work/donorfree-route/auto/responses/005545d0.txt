@@ -1,0 +1,636 @@
+
+============================== 21:10:48 api:claude-sonnet-5-5
+
+============================== 21:10:48 api:claude-sonnet-5-5
+
+============================== 21:10:48 api:claude-sonnet-5-5
+
+============================== 21:10:48 api:claude-sonnet-5-5
+
+============================== 21:10:48 api:claude-opus-5-5
+
+============================== 21:16:06 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: this is a thunk that adjusts a secondary-base 'this' by -0x150
+// (null stays null) and invokes virtual slot 0 of the third argument with
+// (adjusted this, arg1, arg2). The return value is whatever that call returns.
+// The types here are guesses.
+
+struct Visitor {
+    virtual int visit(void* adjustedSelf, int arg1, int arg2) = 0;
+};
+
+extern "C" int __fastcall fn_005545d0(void* self, int unusedEdx, int arg1, int arg2, Visitor* visitor)
+{
+    void* adjusted = self ? (void*)((char*)self - 0x150) : 0;
+    return visitor->visit(adjusted, arg1, arg2);
+}
+```
+============================== 21:16:51 api:claude-sonnet-5-5
+This is a best-effort reconstruction and is unlikely to be byte-exact. I could not verify it against the original bytes, and the catch-block callee is a guess.
+
+The main path is a null-preserving `this - 0x150` adjustment, then a virtual call on the third argument. The call passes the adjusted `this`, `arg1` and `arg2`, with `ecx` left holding the visitor. The 2008 prologue pushes a real SEH handler (`push 0x7cdca1`) and the unwind funclet that follows it is a `catch (std::exception&)`. My previous draft had no try/catch, which is why its frame differed from the start. The catch body:
+- builds a `std::string` from `e.what()`;
+- calls an unknown helper that fills a temporary, then makes a virtual-looking call through its result with `(2, 0, c_str())`;
+- destroys both temporaries.
+
+I could not identify the helper (`<out>` in the diff), so I declared it as `fn_00000000` in a local `OutTmp`. That name is a placeholder, not a real address. The `(2, 0, c_str())` argument order is read off the push sequence in the diff.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <exception>
+
+// INFERRED: thunk adjusting a secondary-base 'this' by -0x150 (null stays null),
+// calling virtual slot 0 of the third argument with (adjusted this, arg1, arg2),
+// wrapped in try/catch(std::exception&) that logs e.what().
+
+struct Visitor {
+    virtual void visit(void* adjustedSelf, int arg1, int arg2) = 0;
+};
+
+// INFERRED: logging sink returned by an unknown helper
+struct LogSink {
+    virtual void print(int type, int unused, const char* msg) = 0;
+};
+
+// INFERRED: temporary object produced by the unknown helper
+struct OutTmp {
+    OutTmp() {}
+    ~OutTmp();
+};
+
+extern "C" LogSink** fn_00000000(OutTmp* tmp);
+
+extern "C" void __fastcall fn_005545d0(void* self, int unusedEdx, int arg1, int arg2, Visitor* visitor)
+{
+    void* adjusted = self ? (void*)((char*)self - 0x150) : 0;
+    try {
+        visitor->visit(adjusted, arg1, arg2);
+    }
+    catch (std::exception& e) {
+        std::string msg(e.what());
+        OutTmp tmp;
+        LogSink** sink = fn_00000000(&tmp);
+        (*sink)->print(2, 0, msg.c_str());
+    }
+}
+```
+============================== 21:18:04 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <exception>
+
+// INFERRED: thunk adjusting a secondary-base 'this' by -0x150 (null stays null),
+// calling virtual slot 0 of the third argument with (adjusted this, arg1, arg2),
+// wrapped in try/catch(std::exception&) that logs e.what().
+
+struct Visitor {
+    virtual void visit(void* adjustedSelf, int arg1, int arg2) = 0;
+};
+
+// INFERRED: 12-byte temporary returned by value from an unknown helper,
+// destroyed with an out-of-line thiscall destructor.
+struct Tmp {
+    int a;
+    int b;
+    int c;
+    ~Tmp();
+};
+
+// INFERRED: unknown callee addresses are masked in the diff; placeholder names used.
+extern "C" Tmp fn_00000000();
+extern "C" void fn_00000001(int sink, int type, int unused, const char* msg);
+
+extern "C" void __fastcall fn_005545d0(void* self, int unusedEdx, int arg1, int arg2, Visitor* visitor)
+{
+    try {
+        void* adjusted = self ? (void*)((char*)self - 0x150) : 0;
+        visitor->visit(adjusted, arg1, arg2);
+    }
+    catch (std::exception& e) {
+        std::string msg(e.what());
+        fn_00000001(fn_00000000().a, 2, 0, msg.c_str());
+    }
+}
+```
+============================== 21:19:00 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <exception>
+
+// INFERRED: thunk adjusting a secondary-base 'this' by -0x150 (null stays null),
+// calling virtual slot 0 of the third argument with (adjusted this, arg1, arg2),
+// wrapped in try/catch(std::exception&) that logs e.what().
+
+struct Visitor {
+    virtual void visit(void* adjustedSelf, int arg1, int arg2) = 0;
+};
+
+// INFERRED: 8-byte temporary (pointer + control block, shared_ptr-like) returned by value
+// from an unknown helper, destroyed with an out-of-line thiscall destructor.
+struct Tmp {
+    int a;
+    int b;
+    ~Tmp();
+};
+
+// INFERRED: unknown callee addresses are masked in the diff; placeholder names used.
+extern "C" Tmp fn_00000000();
+extern "C" void fn_00000001(int sink, int type, int unused, const char* msg);
+
+extern "C" void __fastcall fn_005545d0(void* self, int unusedEdx, int arg1, int arg2, Visitor* visitor)
+{
+    try {
+        void* adjusted = self ? (void*)((char*)self - 0x150) : 0;
+        visitor->visit(adjusted, arg1, arg2);
+    }
+    catch (std::exception& e) {
+        std::string msg(e.what());
+        fn_00000001(fn_00000000().a, 2, 0, msg.c_str());
+    }
+}
+```
+============================== 21:19:23 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <exception>
+
+// INFERRED: thunk adjusting a secondary-base 'this' by -0x150 (null stays null),
+// calling virtual slot 0 of the third argument with (adjusted this, arg1, arg2),
+// wrapped in try/catch(std::exception&) that logs e.what().
+
+struct Visitor {
+    virtual void visit(void* adjustedSelf, int arg1, int arg2) = 0;
+};
+
+// INFERRED: 8-byte temporary (shared_ptr-like: px, pn) returned by value from an
+// unknown helper, destroyed with an out-of-line thiscall destructor.
+struct Tmp {
+    int* px;
+    int pn;
+    ~Tmp();
+    int* operator->() const { return px; }
+};
+
+// INFERRED: unknown callee addresses are masked in the diff; placeholder names used.
+extern "C" Tmp fn_00000000();
+extern "C" void fn_00000001(int sink, int type, int unused, const char* msg);
+
+extern "C" void __fastcall fn_005545d0(void* self, int unusedEdx, int arg1, int arg2, Visitor* visitor)
+{
+    try {
+        void* adjusted = self ? (void*)((char*)self - 0x150) : 0;
+        visitor->visit(adjusted, arg1, arg2);
+    }
+    catch (std::exception& e) {
+        std::string msg(e.what());
+        fn_00000001(*fn_00000000().px, 2, 0, msg.c_str());
+    }
+}
+```
+============================== 21:50:10 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the class layout is unknown. `this` points at a secondary base
+// subobject 0x150 bytes into the full object, so it is adjusted back (null stays null).
+// INFERRED: arg3 is an object whose first virtual slot is called as
+// thiscall(adjustedThis, arg1, arg2). The return value is passed through.
+struct FullObject;
+
+struct Callback {
+    virtual int invoke(FullObject* obj, int a, int b);
+};
+
+struct SecondaryBase {
+    int dummy;
+};
+
+extern "C" int __fastcall fn_005545d0(SecondaryBase* self, int unusedEdx, int arg1, int arg2, Callback* cb)
+{
+    FullObject* full = 0;
+    if (self)
+        full = reinterpret_cast<FullObject*>(reinterpret_cast<char*>(self) - 0x150);
+    return cb->invoke(full, arg1, arg2);
+}
+```
+============================== 21:50:52 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <exception>
+
+// INFERRED: the class layout is unknown. `this` points at a secondary base
+// subobject 0x150 bytes into the full object, so it is adjusted back (null stays null).
+// INFERRED: arg3 is an object whose first virtual slot is called as
+// thiscall(adjustedThis, arg1, arg2). The call is wrapped in a
+// try/catch(std::exception&) whose handler builds a std::string from what()
+// and logs it through a helper.
+
+struct FullObject;
+
+struct Callback {
+    virtual void invoke(FullObject* obj, int a, int b) = 0;
+};
+
+struct SecondaryBase {
+    int dummy;
+};
+
+// INFERRED: the original callees in the handler are unnamed; these stand in for
+// the logger lookup (with a temporary that has a destructor) and the print call.
+struct LogTemp {
+    int v;
+    ~LogTemp();
+};
+extern "C" int** __cdecl fn_logger_get(LogTemp* out);
+extern "C" void __cdecl fn_logger_print(int* logger, int type, int zero, const char* msg);
+
+extern "C" void __fastcall fn_005545d0(SecondaryBase* self, int unusedEdx, int arg1, int arg2, Callback* cb)
+{
+    FullObject* full = 0;
+    if (self)
+        full = reinterpret_cast<FullObject*>(reinterpret_cast<char*>(self) - 0x150);
+    try {
+        cb->invoke(full, arg1, arg2);
+    }
+    catch (std::exception& e) {
+        std::string s(e.what());
+        LogTemp t;
+        int** lg = fn_logger_get(&t);
+        fn_logger_print(*lg, 2, 0, s.c_str());
+    }
+}
+```
+============================== 21:51:04 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the class layout is unknown. `this` points at a secondary base
+// subobject 0x150 bytes into the full object, so it is adjusted back (null stays null).
+// INFERRED: arg3 is an object whose first virtual slot is called as
+// thiscall(arg3; adjustedThis, arg1, arg2).
+// INFERRED: the disassembly sets a try level of 0 for the call, so it is wrapped in a
+// try block. The handler is not in the listing, so catch(...) {} is a guess.
+
+struct FullObject;
+
+struct Callback {
+    virtual void invoke(FullObject* obj, int a, int b) = 0;
+};
+
+struct SecondaryBase {
+    int dummy;
+};
+
+extern "C" void __fastcall fn_005545d0(SecondaryBase* self, int unusedEdx, int arg1, int arg2, Callback* cb)
+{
+    FullObject* full = 0;
+    if (self)
+        full = reinterpret_cast<FullObject*>(reinterpret_cast<char*>(self) - 0x150);
+    try {
+        cb->invoke(full, arg1, arg2);
+    }
+    catch (...) {
+    }
+}
+```
+============================== 21:51:42 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+#include <exception>
+#include <string>
+
+// INFERRED: the class layout is unknown. `this` points at a secondary base
+// subobject 0x150 bytes into the full object, so it is adjusted back (null stays null).
+// INFERRED: arg3 is an object whose first virtual slot is called as
+// thiscall(arg3; adjustedThis, arg1, arg2).
+// INFERRED: the handler after the `ret 0xc` calls what() (vtable slot 1) on the
+// caught exception, builds std::string temporaries from it and logs them.
+// The exact handler body is a guess.
+
+struct FullObject;
+
+struct Callback {
+    virtual void invoke(FullObject* obj, int a, int b) = 0;
+};
+
+struct SecondaryBase {
+    int dummy;
+};
+
+// INFERRED: logging sink used by the catch handler.
+extern "C" void fn_00554700(const std::string& msg);
+
+extern "C" void __fastcall fn_005545d0(SecondaryBase* self, int unusedEdx, int arg1, int arg2, Callback* cb)
+{
+    FullObject* full = 0;
+    if (self)
+        full = reinterpret_cast<FullObject*>(reinterpret_cast<char*>(self) - 0x150);
+    try {
+        cb->invoke(full, arg1, arg2);
+    }
+    catch (std::exception& e) {
+        std::string msg(e.what());
+        fn_00554700(msg);
+    }
+}
+```
+============================== 21:53:06 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: arg3 is an object whose first virtual slot takes (adjusted this, arg1, arg2) as thiscall.
+struct FnVisitor005545d0 {
+    virtual int visit(void* obj, int a, int b) = 0;
+};
+
+// INFERRED: this is a secondary-base thunk; the primary object lies 0x150 bytes before self (null-preserving).
+extern "C" int __fastcall fn_005545d0(char* self, int unusedEdx, int a, int b, FnVisitor005545d0* visitor)
+{
+    char* adjusted = 0;
+    if (self != 0)
+        adjusted = self - 0x150;
+    return visitor->visit(adjusted, a, b);
+}
+```
+============================== 21:53:45 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <exception>
+#include <string>
+
+// INFERRED: arg3 is an object whose first virtual slot takes (adjusted this, arg1, arg2).
+struct FnVisitor005545d0 {
+    virtual void visit(void* obj, int a, int b) = 0;
+};
+
+// INFERRED: this is a secondary-base thunk; the primary object lies 0x150 bytes before self (null-preserving).
+// INFERRED: the original's catch handler builds a std::string from e.what() and logs it via a
+// singleton output object (cdecl call with args 2, 0, c_str()); I could not recover the callee
+// addresses, so this draft keeps only the string construction in the catch.
+extern "C" void __fastcall fn_005545d0(char* self, int unusedEdx, int a, int b, FnVisitor005545d0* visitor)
+{
+    char* adjusted = 0;
+    if (self != 0)
+        adjusted = self - 0x150;
+    try {
+        visitor->visit(adjusted, a, b);
+    }
+    catch (std::exception& e) {
+        std::string msg(e.what());
+        (void)msg;
+    }
+}
+```
+
+This will not be byte-exact; the main call path should match, but the catch handler is guessed. I did not compile it or diff it against the target.
+
+- **Main path:** the function is a null-preserving `this - 0x150` adjustment followed by a virtual call through `arg3`'s first slot. The call sits inside a `try`, which is why the original has the full SEH prolog with handler `0x7cdca1`.
+- **Catch handler:** the unwind code in your diff points to a `catch (std::exception&)`. It builds a `std::string` from `e.what()`, fetches a smart-pointer-held singleton, and makes a four-argument cdecl call with `2`, `0` and the string's `c_str()`. I could not identify those callees. Rather than invent `fn_` names for them, I kept only the string construction in the catch.
+- **Return type:** I changed it to `void`. The catch path jumps to the epilogue with `eax` unset, so the original most likely returns nothing.
+============================== 21:54:37 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <exception>
+#include <string>
+
+// INFERRED: arg3 is an object whose first virtual slot takes (adjusted this, arg1, arg2).
+struct FnVisitor005545d0 {
+    virtual void visit(void* obj, int a, int b) = 0;
+};
+
+// INFERRED: the catch handler's callee addresses are not in the supplied disassembly, so the
+// addresses below are placeholders and the types are guesses from the instruction diff.
+struct LogScope005545d0 {
+    char pad[0x18];
+    ~LogScope005545d0();   // INFERRED: out-of-line thiscall destructor on the object at [ebp-0x1c]
+};
+struct LogSink005545d0;
+// INFERRED: cdecl, takes a pointer to the scope object, returns a pointer to the sink pointer.
+extern "C" LogSink005545d0** fn_00000001(LogScope005545d0* scope);
+// INFERRED: cdecl log call: (sink, 2, 0, c_str)
+extern "C" void fn_00000002(LogSink005545d0* sink, int type, int flags, const char* msg);
+
+// INFERRED: this is a secondary-base thunk; the primary object lies 0x150 bytes before self (null-preserving).
+extern "C" void __fastcall fn_005545d0(char* self, int unusedEdx, int a, int b, FnVisitor005545d0* visitor)
+{
+    char* adjusted = 0;
+    if (self != 0)
+        adjusted = self - 0x150;
+    try {
+        visitor->visit(adjusted, a, b);
+    }
+    catch (std::exception& e) {
+        std::string msg(e.what());
+        LogScope005545d0 scope;
+        LogSink005545d0** pp = fn_00000001(&scope);
+        fn_00000002(*pp, 2, 0, msg.c_str());
+    }
+}
+```
+
+This is not byte-exact. The disassembly I was given stops at the function's normal return, so the catch handler is reconstructed from the instruction diff only. The two callees there are placeholders, `fn_00000001` and `fn_00000002`, with guessed signatures. The scope object's destructor is also a guess. I also did not find where the original sets try-state 3, so the catch body probably still differs there.
+
+The catch handler now builds a `std::string` from `e.what()`, calls the placeholder callees, and then destroys both objects. This should fix the larger stack frame (`sub esp, 0x2c`) and the register-push order. It may also fix the early `[ebp-4]` store. I did not confirm any of this by compiling.
+============================== 21:55:11 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <exception>
+#include <string>
+
+// INFERRED: arg3 is an object whose first virtual slot takes (adjusted this, arg1, arg2).
+struct FnVisitor005545d0 {
+    virtual void visit(void* obj, int a, int b) = 0;
+};
+
+// INFERRED: smart-pointer-like holder (8 bytes) returned by a singleton getter; out-of-line dtor.
+struct FnHolder005545d0 {
+    void* px;
+    void* pn;
+    ~FnHolder005545d0();
+};
+
+// INFERRED: out-of-line holder destructor (thiscall, ecx only).
+extern "C" void __fastcall fn_00401000(FnHolder005545d0* self);
+
+inline FnHolder005545d0::~FnHolder005545d0()
+{
+    fn_00401000(this);
+}
+
+// INFERRED: singleton getter returning the holder by value (hidden return pointer, cdecl).
+extern "C" FnHolder005545d0 __cdecl fn_00401010();
+// INFERRED: output/print function (cdecl, object pointer first, then type 2, 0, message).
+extern "C" void __cdecl fn_00401020(void* out, int type, int flags, const char* msg);
+
+// INFERRED: this is a secondary-base thunk; the primary object lies 0x150 bytes before self (null-preserving).
+extern "C" void __fastcall fn_005545d0(char* self, int unusedEdx, int a, int b, FnVisitor005545d0* visitor)
+{
+    try {
+        char* adjusted = self ? self - 0x150 : 0;
+        visitor->visit(adjusted, a, b);
+    }
+    catch (std::exception& e) {
+        std::string msg(e.what());
+        fn_00401020(fn_00401010().px, 2, 0, msg.c_str());
+    }
+}
+```
+============================== 22:15:16 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the third stack argument is an object whose first vtable slot is a
+// __thiscall function taking (adjusted this, arg1, arg2). The adjusted this is
+// "this - 0x150", kept null when this is null (a null-preserving upcast thunk).
+struct VisitorIface {
+    virtual int Visit(void* adjustedThis, int arg1, int arg2) = 0;
+};
+
+struct Derived150;
+
+extern "C" int __fastcall fn_005545d0(Derived150* self, int unusedEdx, int arg1, int arg2, VisitorIface* visitor)
+{
+    void* adjusted = 0;
+    if (self)
+        adjusted = reinterpret_cast<char*>(self) - 0x150;
+    return visitor->Visit(adjusted, arg1, arg2);
+}
+```
+============================== 22:16:15 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <exception>
+#include <string>
+#include <cstdio>
+
+// INFERRED: the third stack argument is an object whose first vtable slot is a
+// __thiscall function taking (adjusted this, arg1, arg2).
+struct VisitorIface {
+    virtual void Visit(void* adjustedThis, int arg1, int arg2) = 0;
+};
+
+struct Derived150;
+
+// INFERRED: the original wraps the virtual call in try/catch(std::exception&).
+// The handler builds a std::string from e.what() and logs it; the exact
+// logging callees are unknown, so printf stands in for them. The 0x150
+// null-preserving upcast is unchanged.
+extern "C" void __fastcall fn_005545d0(Derived150* self, int unusedEdx, int arg1, int arg2, VisitorIface* visitor)
+{
+    void* adjusted = 0;
+    if (self)
+        adjusted = reinterpret_cast<char*>(self) - 0x150;
+    try {
+        visitor->Visit(adjusted, arg1, arg2);
+    }
+    catch (std::exception& e) {
+        std::string s(e.what());
+        printf("%s", s.c_str());
+    }
+}
+```
+============================== 22:17:01 api:claude-sonnet-5-5
+This is a best-effort reconstruction and I have not compiled it or compared bytes. Only the first part of the disassembly was visible, so the catch handler is rebuilt from the instruction diff alone.
+
+- **Unknown callees:** the handler calls two functions whose addresses are masked as `<out>` in the diff. I gave them placeholder `fn_` names, `fn_005d0001`, `fn_005d0002` and `fn_005d0003`, which will not link until the real addresses are filled in.
+- **Entry sequence:** I moved the `-0x150` adjustment inside the `try` block. This should make the compiler set the try-state to 0 before the null test and reuse the zeroed `eax`, as in the target prologue.
+- **Handler shape:** the diff shows a `std::string` built from `e.what()`, then a call taking the address of a 12-byte temporary and returning a pointer. A cdecl call then takes the first field of that temporary, `2`, `0` and the string's C string. I modelled the temporary as `Holder`, with its destructor calling the third unknown function. The extra temporary should account for the larger frame (`sub esp, 0x2c`) and the extra try-states in the target.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <exception>
+#include <string>
+
+struct VisitorIface {
+    virtual void Visit(void* adjustedThis, int arg1, int arg2) = 0;
+};
+
+struct Derived150;
+
+// INFERRED: temporary object (12 bytes) constructed by an out-param helper and
+// destroyed through a thiscall helper.
+struct Holder;
+extern "C" void __fastcall fn_005d0001(Holder* self, int unusedEdx);
+struct Holder {
+    void* p;
+    int a;
+    int b;
+    ~Holder() { fn_005d0001(this, 0); }
+};
+
+// INFERRED: unknown callees (addresses masked in the diff).
+extern "C" Holder* fn_005d0002(Holder* out);
+extern "C" void fn_005d0003(void* target, int level, int flags, const char* text);
+
+extern "C" void __fastcall fn_005545d0(Derived150* self, int unusedEdx, int arg1, int arg2, VisitorIface* visitor)
+{
+    try {
+        void* adjusted = 0;
+        if (self != 0)
+            adjusted = reinterpret_cast<char*>(self) - 0x150;
+        visitor->Visit(adjusted, arg1, arg2);
+    }
+    catch (std::exception& e) {
+        std::string s(e.what());
+        Holder h;
+        Holder* r = fn_005d0002(&h);
+        fn_005d0003(r->p, 2, 0, s.c_str());
+    }
+}
+```
+============================== 22:17:28 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <exception>
+#include <string>
+
+// INFERRED: the third stack argument is an object whose first vtable slot is a
+// __thiscall function taking (adjusted this, arg1, arg2).
+struct VisitorIface {
+    virtual void Visit(void* adjustedThis, int arg1, int arg2) = 0;
+};
+
+struct Derived150;
+
+namespace RBX {
+    class StandardOut;
+
+    // INFERRED: smart pointer returned by value (8 bytes) with out-of-line dtor
+    struct StandardOutPtr {
+        StandardOut* p;
+        void* cnt;
+        ~StandardOutPtr();
+        StandardOut* operator->() const { return p; }
+    };
+
+    // INFERRED: logging singleton with a variadic (cdecl) print member
+    class StandardOut {
+    public:
+        static StandardOutPtr singleton();
+        void print(int type, int flags, const char* fmt, ...);
+    };
+}
+
+extern "C" void __fastcall fn_005545d0(Derived150* self, int unusedEdx, int arg1, int arg2, VisitorIface* visitor)
+{
+    try {
+        void* adjusted = 0;
+        if (self)
+            adjusted = reinterpret_cast<char*>(self) - 0x150;
+        visitor->Visit(adjusted, arg1, arg2);
+    }
+    catch (std::exception& e) {
+        std::string s(e.what());
+        RBX::StandardOut::singleton()->print(2, 0, s.c_str());
+    }
+}
+```

@@ -3,15 +3,18 @@
 
 namespace RBX
 {
+	// INFERRED: name from DebugSettingsProfiler.cpp / NativeGlobalData2008.cpp (double at 0094f638, initial 0.01).
+	extern double profilerBucketTimeSpan;
+
 	namespace Profiling
 	{
 		DWORD Mark::markTlsIndex = NULL;
 
-		void init(bool enabled)
-		{
-			if (enabled)
-				Mark::markTlsIndex = TlsAlloc();
-		}
+		// dedup: RBX::Profiling::init defined in client_app_util_Profiling.cpp.obj
+
+
+
+
 
 		Bucket::Bucket()
 			: sampleTimeSpan(0),
@@ -29,8 +32,11 @@ namespace RBX
 			return *this;
 		}
 
+		// 005c4340: the bucket span is read from the process-wide setting at 0094f638 (.data, initial 0.01; defined in
+		// NativeGlobalData2008.cpp, set by DebugSettings::setProfilerBucketTimeSpan), not a literal: the target loads
+		// fld qword ptr [0094f638].
 		Profiler::Profiler(const char* name)
-			: bucketTimeSpan(0.01),
+			: bucketTimeSpan(profilerBucketTimeSpan),
 			  currentBucket(0),
 			  lastSampleTime(G3D::System::getTick()),
 			  name(name)
@@ -48,25 +54,7 @@ namespace RBX
 		{
 		}
 
-		void CountProfiler::sample(unsigned int count)
-		{
-			double time = G3D::System::getTick();
-			double elapsed = time - lastSampleTime;
-			if (elapsed >= bucketTimeSpan)
-			{
-				currentBucket = (currentBucket + 1) & 2047;
-				buckets[currentBucket].wallTimeSpan = count - lastCount;
-				buckets[currentBucket].sampleTimeSpan = elapsed;
-			}
-			else
-			{
-				buckets[currentBucket].wallTimeSpan += count - lastCount;
-				buckets[currentBucket].sampleTimeSpan += elapsed;
-			}
-			lastCount = count;
-			lastSampleTime = time;
-		}
-
+// dedup: CountProfiler::sample defined in Fn_005c3fd0.obj
 		void CodeProfiler::log(bool frameTick, double wallTimeElapsed)
 		{
 			double time = G3D::System::getTick();

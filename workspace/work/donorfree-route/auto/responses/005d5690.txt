@@ -1,0 +1,122 @@
+
+============================== 17:28:14 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+
+extern "C" void __fastcall fn_005d3bc0(void* self, int unusedEdx);
+
+// INFERRED: base dtor is fn_005d3bc0 (FactoryProduct<Hole,Feature,...>), string member at +0x134
+struct Local_005d5690_Base {
+    char pad[0x134];
+    ~Local_005d5690_Base() { fn_005d3bc0(this, 0); }
+};
+
+struct Local_005d5690 : Local_005d5690_Base {
+    std::string s;
+    ~Local_005d5690() {}
+};
+
+extern "C" void __fastcall fn_005d5690(Local_005d5690* self, int unusedEdx)
+{
+    self->~Local_005d5690();
+}
+```
+
+============================== 17:28:36 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+
+extern "C" void __fastcall fn_005d3bc0(void* self, int unusedEdx);
+
+// INFERRED: base dtor is fn_005d3bc0 (FactoryProduct<Hole,Feature,...>), string member at +0x134
+struct Local_005d5690_Base {
+    char pad[0x134];
+    __forceinline ~Local_005d5690_Base() { fn_005d3bc0(this, 0); }
+};
+
+struct Local_005d5690 : Local_005d5690_Base {
+    std::string s;
+    __forceinline ~Local_005d5690() {}
+};
+
+extern "C" void __fastcall fn_005d5690(Local_005d5690* self, int unusedEdx)
+{
+    self->~Local_005d5690();
+}
+```
+
+============================== 18:03:29 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+
+extern "C" void __fastcall fn_005d3bc0(void* self, int unusedEdx);
+
+// INFERRED: no class header available; local layout stand-in (string member at 0x134).
+struct Local_005d5690_Base {
+    char pad[0x134];
+    ~Local_005d5690_Base() { fn_005d3bc0(this, 0); }
+};
+
+struct Local_005d5690 : Local_005d5690_Base {
+    std::string name; // at 0x134
+    ~Local_005d5690() {}
+};
+
+extern "C" void __fastcall fn_005d5690(Local_005d5690* self, int unusedEdx)
+{
+    self->~Local_005d5690();
+}
+```
+
+============================== 18:03:53 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+
+// INFERRED: no class header available; local layout stand-in (string member at 0x134).
+// The base destructor is declared but not defined here, so the compiler must emit a real
+// call to it (the original calls 0x5d3bc0, FactoryProduct<Hole,Feature,...>::~FactoryProduct).
+// Link caveat: this call uses the base destructor's mangled name, not fn_005d3bc0.
+struct Local_005d5690_Base {
+    char pad[0x134];
+    ~Local_005d5690_Base();
+};
+
+struct Local_005d5690 : Local_005d5690_Base {
+    std::string name; // at 0x134
+    ~Local_005d5690() {}
+};
+
+extern "C" void __fastcall fn_005d5690(Local_005d5690* self, int unusedEdx)
+{
+    self->~Local_005d5690();
+}
+```
+
+============================== 18:04:13 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+
+// INFERRED: no class header available; local layout stand-ins (string member at 0x134).
+// The base destructor is the FactoryProduct<Hole,Feature,...> dtor at 0x5d3bc0.
+extern "C" void __fastcall fn_005d3bc0(void* self, int unusedEdx);
+
+struct Local_005d5690_Base {
+    char pad[0x134];
+    ~Local_005d5690_Base() { fn_005d3bc0(this, 0); }
+};
+
+struct Local_005d5690 : Local_005d5690_Base {
+    std::string name; // at 0x134
+    ~Local_005d5690() {}
+};
+
+extern "C" void __fastcall fn_005d5690(Local_005d5690* self, int unusedEdx)
+{
+    self->~Local_005d5690();
+}
+```

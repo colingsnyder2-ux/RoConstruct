@@ -1,0 +1,83 @@
+image base 00400000 (delta +0)
+SKIPAV: invalid CRT parameters return EINVAL instead of ending the process ['0x7396ccc9', '0x7396cc9e']
+armed 36767 stub breakpoints
+LIVE_STUBFIX: 7 stubs redirected to real DLL exports (auto/live_stubfix.txt)
+STUB ??_Eplaceholder@any@boost@@UAEPAXI@Z <- 004f9ada ?addArgument@SignatureDescriptor@Reflection@RBX@@QAEXABVName@3@ABVType@23@ABVValu
+exception c0000005 at 004f354d ?removeTag@TextXmlParser@@AAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@st+2d (tid 33296, main 33296)
+crash after 1.83s
+fault rva 000f354d
+fault module \Device\HarddiskVolume3\Users\colin\RoConstruct\work\donorfree-route\run\RobloxQT.exe access 114 addr 00000000
+eax 00000072 ecx 001afce4 edx 001af994 esp 001af934 ebp 001afd3c ebx 00000000 esi 001af994 edi 001afce4
+  [ecx] 0090ebf4 0090ebf4 ??_7TextXmlParser@@6B@+0 001afc60 001afc60 __ldused+1a63ea 05607490 05607490 $R00017A+2f9b190 00000014 00000014 func_008010c0+14
+  [edx] 001af9b8 001af9b8 __ldused+1a6142 05608548 05608548 $R00017A+2f9c248 001afa08 001afa08 __ldused+1a6192 00000000 00000000 func_008010c0+0
+  [esi] 001af9b8 001af9b8 __ldused+1a6142 05608548 05608548 $R00017A+2f9c248 001afa08 001afa08 __ldused+1a6192 00000000 00000000 func_008010c0+0
+  [edi] 0090ebf4 0090ebf4 ??_7TextXmlParser@@6B@+0 001afc60 001afc60 __ldused+1a63ea 05607490 05607490 $R00017A+2f9b190 00000014 00000014 func_008010c0+14
+seh chain (teb32 3e0000):
+   rec 001afa20 next 001afc38 handler 008a03e6 __ehhandler$?parseAttributes@TextXmlParser@@AAEPAVXmlElement@@ABV?$basic_string@DU?$char_t+0
+   rec 001afc38 next 001afd30 handler 008a053a __ehhandler$?parse@TextXmlParser@@UAE?AV?$auto_ptr@VXmlElement@@@std@@XZ+0
+   rec 001afd30 next 001afe28 handler 0088eb5d __ehhandler$?load@S@@QAEXXZ+0
+   rec 001afe28 next 001afec4 handler 008858ce __ehhandler$?loadAppSettings@CRobloxModuleProbe@@QAEXXZ+0
+   rec 001afec4 next 001aff64 handler 00885a94 __ehhandler$?InitInstance@CRobloxAppNative@@UAEHXZ+0
+   rec 001aff64 next 001affcc handler 0087b4df __except_handler4+0
+   rec 001affcc next 001affe4 handler 76f40d40 $R00017A+748d4a40
+   rec 001affe4 next ffffffff handler 76f7a41b $R00017A+7490e11b
+  stack 0062ab6f ?parseAttributes@TextXmlParser@@AAEPAVXmlElement@@ABV?$basic_string@DU?$char_traits@D@std@+5f
+  stack 004f338f ?isCloseTag@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z+5f
+  stack 008a03e6 __ehhandler$?parseAttributes@TextXmlParser@@AAEPAVXmlElement@@ABV?$basic_string@DU?$char_t+0
+  stack 0062b254 ?parse@TextXmlParser@@UAE?AV?$auto_ptr@VXmlElement@@@std@@XZ+264
+  stack 00460000 func_0048e170+c0
+  stack 00783a73 func_0077eba0+833
+  stack 0040f497 ?_Buynode@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@+7
+  stack 0040fd82 func_00414490+42
+  stack 00881688 __ehhandler$?_Erase@?$_Tree@V?$_Tmap_traits@PAVTeam@RBX@@V?$vector@V?$basic_string@DU?$cha+0
+  stack 00410c17 ??0TextXmlParser@@QAE@PAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z+47
+  stack 008a053a __ehhandler$?parse@TextXmlParser@@UAE?AV?$auto_ptr@VXmlElement@@@std@@XZ+0
+  stack 004d46ff ?loadState@GlobalSettings@RBX@@QAEXXZ+8f
+  stack 0088eb5d __ehhandler$?load@S@@QAEXXZ+0
+  stack 004d1c25 func_005630e0+15
+  stack 004d4ec4 _fn_005690f0+a4
+  stack 0088ecaf __ehhandler$?singleton@GlobalSettings@RBX@@SA?AV?$shared_ptr@VGlobalSettings@RBX@@@boost@@+0
+  stack 0043bf4a ?initializeSettings@CRobloxApp@@QAEXXZ+35a
+  stack 008858ce __ehhandler$?loadAppSettings@CRobloxModuleProbe@@QAEXXZ+0
+  stack 0043cef3 ?InitInstance@CRobloxApp@@UAEHXZ+343
+  stack 00885a94 __ehhandler$?InitInstance@CRobloxAppNative@@UAEHXZ+0
+  stack 0087aa11 ___tmainCRTStartup+140
+  stack 0087ab91 _WinMainCRTStartup+0
+  stack 0087ab91 _WinMainCRTStartup+0
+  stack 0087b4df __except_handler4+0
+  stack 0087ab91 _WinMainCRTStartup+0
+  stack 0057005c ?buildWeld@IEquipable@RBX@@IAEXPAVPartInstance@2@0ABVCoordinateFrame@G3D@@1ABV?$basic_stri+1c
+  stack 004e0049 func_00574de0+9
+  stack 004f0044 func_00588f00+34
+  stack 00530057 ?render3dAdorn@JointInstance@RBX@@MAEXPAVAdorn@2@@Z+137
+  stack 0057005c ?buildWeld@IEquipable@RBX@@IAEXPAVPartInstance@2@0ABVCoordinateFrame@G3D@@1ABV?$basic_stri+1c
+  stack 006e0069 ?GetKeyboardTip@CXTPControl@@QBE?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@+29
+  stack 00780053 ?DrawEntry@CNavigateButtonClose@CXTPTabManager@@MAEXPAVCDC@@VCRect@@@Z+93
+  stack 005c0073 ?initShadowVolumeMaterials@RbxSceneManager@Ogre@@UAEXXZ+c23
+  stack 0069004d ??4MovableObject@Ogre@@QAEAAV01@ABV01@@Z+4d
+  stack 00720063 ?FixAlphaLayer@CXTPImageEditorPicture@@QAEXPAVCAlphaBitmap@1@0@Z+43
+  stack 0073006f ?LoadImageA@CXTPOffice2007Images@@IAEPAVCXTPOffice2007Image@@V?$CStringT@DV?$StrTraitMFC_D+6f
+  stack 0066006f ?luaK_self@@YAXPAUFuncState@@PAUexpdesc@@1@Z+3f
+  stack 00690057 ??4MovableObject@Ogre@@QAEAAV01@ABV01@@Z+57
+  stack 0064006e _jpeg_calc_output_dimensions+e
+  stack 0077006f ?FillRibbonBar@CXTPRibbonTheme@@UAEXPAVCDC@@PAVCXTPRibbonBar@@@Z+9f
+  stack 00790053 ?FilterToolTipMessageHelper@CXTPToolTipContext@@QAEXPAVCWnd@@PAUtagMSG@@H@Z+393
+  stack 00740073 ?GetProfileNode@CXTPPropExchangeXMLNode@@IAE?AV?$_com_ptr_t@V?$_com_IIID@UIXMLDOMNode@XTPX+83
+  stack 006d0065 ?OnSize@CXTShadowWnd@@IAEXIHH@Z+295
+  stack 006f0043 ?CreateObject@CXTPControlCheckBox@@SGPAVCObject@@XZ+43
+  stack 0070006d ?Track@CXTPDockContext@@MAEXXZ+6d
+  stack 00740061 ?GetProfileNode@CXTPPropExchangeXMLNode@@IAE?AV?$_com_ptr_t@V?$_com_IIID@UIXMLDOMNode@XTPX+71
+  stack 00620069 ?buildGui@GuiBuilder@RBX@@QAEXPAVAdorn@2@PAVDataModel@2@PAVWorkspace@2@@Z+19
+  stack 0065006c _luaF_freeproto+4c
+  stack 0069004d ??4MovableObject@Ogre@@QAEAAV01@ABV01@@Z+4d
+  stack 00720063 ?FixAlphaLayer@CXTPImageEditorPicture@@QAEXPAVCAlphaBitmap@1@0@Z+43
+  stack 0073006f ?LoadImageA@CXTPOffice2007Images@@IAEPAVCXTPOffice2007Image@@V?$CStringT@DV?$StrTraitMFC_D+6f
+  stack 0066006f ?luaK_self@@YAXPAUFuncState@@PAUexpdesc@@1@Z+3f
+  stack 00690057 ??4MovableObject@Ogre@@QAEAAV01@ABV01@@Z+57
+  stack 0064006e _jpeg_calc_output_dimensions+e
+  stack 0077006f ?FillRibbonBar@CXTPRibbonTheme@@UAEXPAVCDC@@PAVCXTPRibbonBar@@@Z+9f
+  stack 00790053 ?FilterToolTipMessageHelper@CXTPToolTipContext@@QAEXPAVCWnd@@PAUtagMSG@@H@Z+393
+  stack 00740073 ?GetProfileNode@CXTPPropExchangeXMLNode@@IAE?AV?$_com_ptr_t@V?$_com_IIID@UIXMLDOMNode@XTPX+83
+  stack 006d0065 ?OnSize@CXTShadowWnd@@IAEXIHH@Z+295
+  stack 006f0043 ?CreateObject@CXTPControlCheckBox@@SGPAVCObject@@XZ+43
+  stack 0070006d ?Track@CXTPDockContext@@MAEXXZ+6d

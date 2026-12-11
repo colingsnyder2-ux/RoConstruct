@@ -1,0 +1,258 @@
+[
+{
+"ev": "RaiseException",
+"code": "0xe06d7363",
+"type": ".?AVruntime_error@std@@",
+"what": "str:singleton NetworkSettings already exists",
+"bt": [
+"7395df60",
+"75add3e0",
+"??0?$GlobalSettingsItem@VNetworkSettings@RBX@@$1?sNetworkSettings@2@3QBDB@RBX@@IAE@XZ+e7",
+"76efdc49",
+"??0NetworkSettings@RBX@@QAE@XZ+25",
+"73963db8",
+"func_0049e810+49",
+"func_0049ea80+2a"
+],
+"raw": []
+},
+{
+"ev": "FAULT system",
+"code": "0x0",
+"text": "pc 0x75add444 addr ? eax 0x1afa50 ecx 0x3 esi 0x51bb7e0",
+"pc": 1974326340,
+"bt": [
+"75add444",
+"e06d7363",
+"75add444",
+"7395df60",
+"??0?$GlobalSettingsItem@VNetworkSettings@RBX@@$1?sNetworkSettings@2@3QBDB@RBX@@IAE@XZ+e7",
+"76efdc49",
+"??0NetworkSettings@RBX@@QAE@XZ+25",
+"73963db8",
+"func_0049e810+49",
+"func_0049ea80+2a"
+],
+"raw": []
+},
+{
+"ev": "RaiseException",
+"code": "0xe06d7363",
+"type": ".PAVCOleException@@",
+"what": "str:",
+"bt": [
+"7395df60",
+"75add3e0",
+"6cc974c2",
+"6cc8d8ff",
+"6ccab9d0",
+"6ccaba61",
+"6ccaba80",
+"6ccabb44",
+"6cca482e",
+"6cc2beb3",
+"6cc2ba49",
+"6cc2a63d",
+"6cc2a8c9",
+"6cc285b3"
+],
+"raw": []
+},
+{
+"ev": "FAULT system",
+"code": "0x0",
+"text": "pc 0x75add444 addr ? eax 0x1ae098 ecx 0x3 esi 0x1ae160",
+"pc": 1974326340,
+"bt": [
+"75add444",
+"e06d7363",
+"75add444",
+"7395df60",
+"6cc974c2",
+"6cc8d8ff",
+"6ccab9d0",
+"6ccaba61",
+"6ccaba80",
+"6ccabb44",
+"6cca482e",
+"6cc2beb3",
+"6cc2ba49",
+"6cc2a63d",
+"6cc2a8c9"
+],
+"raw": []
+},
+{
+"ev": "RaiseException",
+"code": "0xe06d7363",
+"type": ".PAVCOleException@@",
+"what": "str:",
+"bt": [
+"7395df60",
+"75add3e0",
+"6cc974c2",
+"6cc8d8ff",
+"6ccab9d0",
+"6ccaba61",
+"6ccaba80",
+"6ccabb87",
+"6cca482e",
+"6cc2beb3",
+"6cc2ba49",
+"6cc2a63d",
+"6cc2a8c9",
+"6cc285b3"
+],
+"raw": []
+},
+{
+"ev": "FAULT system",
+"code": "0x0",
+"text": "pc 0x75add444 addr ? eax 0x1ae098 ecx 0x3 esi 0x1ae160",
+"pc": 1974326340,
+"bt": [
+"75add444",
+"e06d7363",
+"75add444",
+"7395df60",
+"6cc974c2",
+"6cc8d8ff",
+"6ccab9d0",
+"6ccaba61",
+"6ccaba80",
+"6ccabb87",
+"6cca482e",
+"6cc2beb3",
+"6cc2ba49",
+"6cc2a63d",
+"6cc2a8c9"
+],
+"raw": []
+},
+{
+"ev": "RaiseException",
+"code": "0xe06d7363",
+"type": ".PAVCOleException@@",
+"what": "str:",
+"bt": [
+"7395df60",
+"75add3e0",
+"6cc974c2",
+"6cc8d8ff",
+"6ccab9d0",
+"6ccaba61",
+"6ccaba80",
+"6ccabb44",
+"6cca482e",
+"6cc2beb3",
+"6cc2ba49",
+"6cc2a63d",
+"6cc2a8c9",
+"6cc285b3"
+],
+"raw": []
+},
+{
+"ev": "FAULT system",
+"code": "0x0",
+"text": "pc 0x75add444 addr ? eax 0x1ad628 ecx 0x3 esi 0x1ad6f0",
+"pc": 1974326340,
+"bt": [
+"75add444",
+"e06d7363",
+"75add444",
+"7395df60",
+"6cc974c2",
+"6cc8d8ff",
+"6ccab9d0",
+"6ccaba61",
+"6ccaba80",
+"6ccabb44",
+"6cca482e",
+"6cc2beb3",
+"6cc2ba49",
+"6cc2a63d",
+"6cc2a8c9"
+],
+"raw": []
+},
+{
+"ev": "RaiseException",
+"code": "0xe06d7363",
+"type": ".PAVCOleException@@",
+"what": "str:",
+"bt": [
+"7395df60",
+"75add3e0",
+"6cc974c2",
+"6cc8d8ff",
+"6ccab9d0",
+"6ccaba61",
+"6ccaba80",
+"6ccabb87",
+"6cca482e",
+"6cc2beb3",
+"6cc2ba49",
+"6cc2a63d",
+"6cc2a8c9",
+"6cc285b3"
+],
+"raw": []
+},
+{
+"ev": "FAULT system",
+"code": "0x0",
+"text": "pc 0x75add444 addr ? eax 0x1ad628 ecx 0x3 esi 0x1ad6f0",
+"pc": 1974326340,
+"bt": [
+"75add444",
+"e06d7363",
+"75add444",
+"7395df60",
+"6cc974c2",
+"6cc8d8ff",
+"6ccab9d0",
+"6ccaba61",
+"6ccaba80",
+"6ccabb87",
+"6cca482e",
+"6cc2beb3",
+"6cc2ba49",
+"6cc2a63d",
+"6cc2a8c9"
+],
+"raw": []
+},
+{
+"ev": "RaiseException",
+"code": "0xe06d7363",
+"type": ".?AVruntime_error@std@@",
+"what": "str:bsphere map error",
+"bt": [
+"7395df60",
+"75add3e0",
+"?getSphere@RbxSceneNode@Ogre@@UBEABVSphere@2@PBX@Z+88",
+"001ae0b4",
+"7395e40a",
+"func_0067daf0+1f1"
+],
+"raw": []
+},
+{
+"ev": "FAULT system",
+"code": "0x0",
+"text": "pc 0x75add444 addr ? eax 0x1ae958 ecx 0x3 esi 0x15061e10",
+"pc": 1974326340,
+"bt": [
+"75add444",
+"e06d7363",
+"75add444",
+"7395df60",
+"?getSphere@RbxSceneNode@Ogre@@UBEABVSphere@2@PBX@Z+88",
+"00000000",
+"7395e40a",
+"func_0067daf0+1f1"
+],
+"raw": []
+}
+]

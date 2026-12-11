@@ -1,0 +1,18 @@
+[
+ {
+  "name": "??$assign_to@V?$bind_t@XV?$mf1@XVTool@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@boost@@V?$list2@V?$value@PAVTool@RBX@@@_bi@boost@@V?$arg@$00@3@@_bi@3@@_bi@boost@@@?$function1@XV?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@X@std@@@boost@@AAEXV?$bind_t@XV?$mf1@XVTool@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@boost@@V?$list2@V?$value@PAVTool@RBX@@@_bi@boost@@V?$arg@$00@3@@_bi@3@@_bi@1@@Z",
+  "orig": "005fe440",
+  "ours": "00553160",
+  "obj": "candidate.obj",
+  "orig_ret": 4,
+  "our_ret": 24
+ },
+ {
+  "name": "??0Hat@RBX@@QAE@XZ",
+  "orig": "005b2d10",
+  "ours": "008028e0",
+  "obj": "ns_20261124_015202_c0ad3e45_unit_318_candidate_obj_63f54207.obj",
+  "orig_ret": 4,
+  "our_ret": 0
+ }
+]

@@ -1,0 +1,2 @@
+inst_TmplInst_004528d0.obj=C:\Users\colin\RoConstruct\out\one-build\native-sources\TmplInst_004528d0.obj
+inst_TmplInst_0057ffc0.obj=C:\Users\colin\RoConstruct\out\one-build\native-sources\TmplInst_0057ffc0.obj

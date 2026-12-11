@@ -1,0 +1,51 @@
+
+============================== 22:55:17 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: callee is a __thiscall member helper whose return type is unknown; int is assumed.
+extern "C" int __fastcall fn_00422c60(void* self, int unusedEdx);
+
+// INFERRED: the target adds 4 to ecx and tail-jumps, so it is a __thiscall thunk to a subobject at this+4.
+extern "C" int __fastcall fn_0048d0a0(char* self, int unusedEdx)
+{
+    return fn_00422c60(self + 4, unusedEdx);
+}
+```
+
+============================== 22:55:33 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: callee is a __thiscall member helper whose return type is unknown; int is assumed.
+extern "C" int __fastcall fn_00422c60(void* self, int unusedEdx);
+
+// INFERRED: the target takes ecx implicitly (__thiscall, no stack args, so a plain ret
+// looks like cdecl). It is modelled as a member of a file-local type and exported as
+// fn_0048d0a0 through an alternatename alias.
+struct Local_0048d0a0
+{
+    int run();
+};
+
+int Local_0048d0a0::run()
+{
+    return fn_00422c60((char*)this + 4, 0);
+}
+
+#pragma comment(linker, "/alternatename:_fn_0048d0a0=?run@Local_0048d0a0@@QAEHXZ")
+```
+
+============================== 22:55:50 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: callee is a __thiscall member helper taking only ecx; return type unknown, int assumed.
+extern "C" int __fastcall fn_00422c60(void* self);
+
+// INFERRED: the target is a __thiscall thunk that adjusts this by +4 and tail-calls the helper.
+extern "C" int __fastcall fn_0048d0a0(char* self)
+{
+    return fn_00422c60(self + 4);
+}
+```

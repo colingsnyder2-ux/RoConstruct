@@ -1,0 +1,41 @@
+
+============================== 16:51:36 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: static initializer for a Name global; Name::declare returns const Name&.
+extern "C" const void* __cdecl fn_00553f90(const char* name, int flag);
+
+extern "C" const void* g_009761b4;
+
+extern "C" void fn_007f4310()
+{
+    g_009761b4 = fn_00553f90((const char*)0x0083311c, 0x3ea);
+}
+```
+============================== 16:51:41 api:claude-sonnet-5-5
+The callee is named `RBX::Name::declare(const char*, int)`, so I call it as a static member. Its header isn't shown, so I declare a minimal `RBX::Name` locally. Rather than the hardcoded address 0x0083311c, I use the string literal "Position", which matches the `'Position'` comment in the disassembly. The result is stored in a global that I declare as `g_009761b4`.
+
+The mangled name `?declare@Name@RBX@@SAABV12@PBDH@Z` decodes as a static function returning `const Name&`, taking `const char*` and `int`. The mangling matches a local declaration of `class Name` in namespace `RBX` with `static const Name& declare(const char*, int);`. A reference-to-const-Name return value stores the address into the global, so the global must be a `const Name*`.
+
+The reference analog has `/GF-`, but the required flags here use `/GF`. I keep the string literal so that it gets pooled. The real global name is unknown, so I use the `g_009761b4` form with the type `const RBX::Name*`.
+
+The target is unnamed, so it gets the `fn_007f4310` extern "C" name.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+namespace RBX {
+class Name {
+public:
+    // INFERRED: minimal declaration; real header not available.
+    static const Name& declare(const char* name, int index);
+};
+}
+
+// INFERRED: unknown global holding the declared 'Position' name.
+extern "C" const RBX::Name* g_009761b4;
+
+extern "C" void fn_007f4310()
+{
+    g_009761b4 = &RBX::Name::declare("Position", 0x3ea);
+}
+```

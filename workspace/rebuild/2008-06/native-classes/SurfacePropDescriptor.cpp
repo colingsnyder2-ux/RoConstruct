@@ -19,6 +19,18 @@ namespace RBX {
 		{
 			return EnumDesc<Controller::InputType>::singleton();
 		}
+
+		template<>
+		SurfaceType& Value::convert<SurfaceType>()
+		{
+			return genericConvert<SurfaceType>();
+		}
+
+		template<>
+		Controller::InputType& Value::convert<Controller::InputType>()
+		{
+			return genericConvert<Controller::InputType>();
+		}
 	}
 
 	// 005ecc00. The templates below sit in the same translation unit and inline it (getValue 005ecd90 adds the face
@@ -167,17 +179,138 @@ namespace RBX {
 			value = getset->getValue(instance);
 		}
 		virtual void setVariant(Reflection::DescribedBase*, const Reflection::Value&) const;
-		virtual bool equalValues(const Reflection::DescribedBase*, const Reflection::DescribedBase*) const;
-		virtual bool hasStringValue() const;
-		virtual std::string getStringValue(const Reflection::DescribedBase*) const;
-		virtual bool setStringValue(Reflection::DescribedBase*, const std::string&) const;
-		virtual void writeValue(const Reflection::DescribedBase*, XmlElement*) const;
-		virtual void readValue(Reflection::DescribedBase*, const XmlElement*, IReferenceBinder&) const;
-		virtual unsigned getIndexValue(const Reflection::DescribedBase*) const;
-		virtual bool setIndexValue(Reflection::DescribedBase*, unsigned) const;
-		virtual int getEnumValue(const Reflection::DescribedBase*) const;
-		virtual bool setEnumValue(Reflection::DescribedBase*, int) const;
+		// The remaining overrides mirror Reflection::EnumPropDescriptor (reflection/reflection.h) on this class's own getset
+		// (+0x1c): vtable 0083fe94 (<NORM_Y, SurfaceType>) slot 3 equalValues is identical-code folded with
+		// EnumPropDescriptor::equalValues 005ee1d0, slot 6 hasStringValue with the shared `return true` 00565950 and slot 10
+		// writeValue with EnumPropDescriptor::writeValue 0059d4a0; slot 11 readValue 005ed900 and slot 12 getIndexValue
+		// 005ede90 have the EnumPropDescriptor statement shapes.
+		Enum getValue(const Reflection::DescribedBase* object) const
+		{
+			return getset->getValue(object);
+		}
+		void setValue(Reflection::DescribedBase* object, Enum value) const
+		{
+			getset->setValue(object, value);
+		}
+		virtual bool equalValues(const Reflection::DescribedBase* a, const Reflection::DescribedBase* b) const
+		{
+			return getValue(a) == getValue(b);
+		}
+		virtual bool hasStringValue() const
+		{
+			return true;
+		}
+		virtual std::string getStringValue(const Reflection::DescribedBase* instance) const
+		{
+			return Reflection::EnumDesc<Enum>::singleton().convertToString(getValue(instance));
+		}
+		virtual bool setStringValue(Reflection::DescribedBase* instance, const std::string& text) const
+		{
+			Enum val;
+			if (Reflection::EnumDesc<Enum>::singleton().convertToValue(Name::lookup(text.c_str()), val))
+			{
+				getset->setValue(instance, val);
+				return true;
+			}
+			return false;
+		}
+		virtual void writeValue(const Reflection::DescribedBase* instance, XmlElement* element) const
+		{
+			element->setValue(getValue(instance));
+		}
+		virtual void readValue(Reflection::DescribedBase* instance, const XmlElement* element, IReferenceBinder&) const
+		{
+			if (!element->isXsiNil())
+			{
+				if (element->isValueType<std::string>())
+				{
+					std::string text;
+					if (element->getValue(text))
+					{
+						Enum val;
+						if (Reflection::EnumDesc<Enum>::singleton().convertToValue(Name::lookup(text.c_str()), val))
+						{
+							getset->setValue(instance, val);
+							return;
+						}
+					}
+				}
+				int value;
+				if (element->getValue(value))
+					getset->setValue(instance, (Enum) value);
+			}
+		}
+		virtual unsigned getIndexValue(const Reflection::DescribedBase* instance) const
+		{
+			return Reflection::EnumDesc<Enum>::singleton().convertToIndex(getValue(instance));
+		}
+		virtual bool setIndexValue(Reflection::DescribedBase* instance, unsigned index) const
+		{
+			Enum val;
+			if (Reflection::EnumDesc<Enum>::singleton().convertToValue(index, val))
+			{
+				getset->setValue(instance, val);
+				return true;
+			}
+			return false;
+		}
+		// INFERRED: slots 16/17 (original 18-slot vtable; same pair as EnumPropDescriptor): 005edb80/005ee550 getEnumItem, 005ee970/005ee860 setStringValue(Name)
+		virtual const Reflection::EnumDescriptor::Item* getEnumItem(const Reflection::DescribedBase* instance) const
+		{
+			return Reflection::EnumDesc<Enum>::singleton().convertToItem(getValue(instance));
+		}
+		virtual bool setStringValue(Reflection::DescribedBase* instance, const Name& name) const
+		{
+			Enum val;
+			if (Reflection::EnumDesc<Enum>::singleton().convertToValue(name, val))
+			{
+				getset->setValue(instance, val);
+				return true;
+			}
+			return false;
+		}
+		virtual int getEnumValue(const Reflection::DescribedBase* instance) const
+		{
+			return getValue(instance);
+		}
+		virtual bool setEnumValue(Reflection::DescribedBase* instance, int intValue) const
+		{
+			if (Reflection::EnumDesc<Enum>::singleton().isValue(intValue))
+			{
+				setValue(instance, (Enum) intValue);
+				return true;
+			}
+			return false;
+		}
 	};
+
+	// 005ef240 / 005ef2f0: Value::get<SurfaceType> / get<Controller::InputType> (same shape as the generic get<T> of
+	// Inferred_0056f0b0.cpp: the stored value when the type matches, else convert<T>() on a copy), emitted here because
+	// setVariant below calls them out of line. INFERRED which address is which (unit labels).
+	namespace Reflection
+	{
+		template<> SurfaceType Value::get<SurfaceType>() const
+		{
+			if (isType<SurfaceType>())
+				return boost::any_cast<const SurfaceType&>(value);
+			Value copy(*this);
+			return copy.convert<SurfaceType>();
+		}
+		template<> Controller::InputType Value::get<Controller::InputType>() const
+		{
+			if (isType<Controller::InputType>())
+				return boost::any_cast<const Controller::InputType&>(value);
+			Value copy(*this);
+			return copy.convert<Controller::InputType>();
+		}
+	}
+
+	// 005ef3a0 (SurfaceType) / 005ef3d0 (InputType): Value::get<Enum> 005ef240 / 005ef2f0, then the getset's setValue (slot 3).
+	template<NormalId id, typename Enum>
+	void SurfaceEnumPropDescriptor<id, Enum>::setVariant(Reflection::DescribedBase* instance, const Reflection::Value& value) const
+	{
+		getset->setValue(instance, value.get<Enum>());
+	}
 
 	// Dynamic initializers 007f7000..007f7140 (in this order). INFERRED: object names from the donor Surfaces.cpp
 	// (desc_Legacy<face>); the name strings ("Top", "Bottom", "Back", "Front", "Right", "Left") are the target's.

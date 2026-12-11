@@ -1,0 +1,1246 @@
+{
+  "counts": {
+    "functions_compared": 200,
+    "displacement_candidate_sites": 69,
+    "skipped_complex": 3,
+    "skipped_extent": 1
+  },
+  "groups": [
+    {
+      "owner_class": "unknown",
+      "original_displacement": 8557804,
+      "rebuilt_displacement": 9947908,
+      "sites": 6
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": 8557832,
+      "rebuilt_displacement": 9947936,
+      "sites": 5
+    },
+    {
+      "owner_class": "G3D::Vector3",
+      "original_displacement": 0,
+      "rebuilt_displacement": 4,
+      "sites": 2
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": 8567476,
+      "rebuilt_displacement": 9948124,
+      "sites": 2
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": 4,
+      "rebuilt_displacement": 8,
+      "sites": 2
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": 8852852,
+      "rebuilt_displacement": 10059172,
+      "sites": 2
+    },
+    {
+      "owner_class": "RBX::Decal",
+      "original_displacement": 308,
+      "rebuilt_displacement": 324,
+      "sites": 1
+    },
+    {
+      "owner_class": "CRobloxWnd",
+      "original_displacement": 0,
+      "rebuilt_displacement": 84,
+      "sites": 1
+    },
+    {
+      "owner_class": "CRobloxWnd",
+      "original_displacement": 84,
+      "rebuilt_displacement": 0,
+      "sites": 1
+    },
+    {
+      "owner_class": "CRobloxWnd",
+      "original_displacement": 88,
+      "rebuilt_displacement": 84,
+      "sites": 1
+    },
+    {
+      "owner_class": "CRobloxWnd",
+      "original_displacement": 104,
+      "rebuilt_displacement": 100,
+      "sites": 1
+    },
+    {
+      "owner_class": "CRobloxWnd",
+      "original_displacement": 108,
+      "rebuilt_displacement": 104,
+      "sites": 1
+    },
+    {
+      "owner_class": "CRobloxWnd",
+      "original_displacement": 112,
+      "rebuilt_displacement": 108,
+      "sites": 1
+    },
+    {
+      "owner_class": "G3D::Vector2",
+      "original_displacement": 4,
+      "rebuilt_displacement": 0,
+      "sites": 1
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": 32,
+      "rebuilt_displacement": 4,
+      "sites": 1
+    },
+    {
+      "owner_class": "RakPeer",
+      "original_displacement": 560,
+      "rebuilt_displacement": 12,
+      "sites": 1
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": 12,
+      "rebuilt_displacement": 8,
+      "sites": 1
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": 24,
+      "rebuilt_displacement": 26,
+      "sites": 1
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": 28,
+      "rebuilt_displacement": 27,
+      "sites": 1
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": 204,
+      "rebuilt_displacement": 200,
+      "sites": 1
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": -1,
+      "rebuilt_displacement": 0,
+      "sites": 1
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": -4,
+      "rebuilt_displacement": -5,
+      "sites": 1
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": -2,
+      "rebuilt_displacement": -3,
+      "sites": 1
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": 0,
+      "rebuilt_displacement": -1,
+      "sites": 1
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": 5405172,
+      "rebuilt_displacement": 6844796,
+      "sites": 1
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": 5405196,
+      "rebuilt_displacement": 6844820,
+      "sites": 1
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": 192,
+      "rebuilt_displacement": 196,
+      "sites": 1
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": 188,
+      "rebuilt_displacement": 192,
+      "sites": 1
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": 180,
+      "rebuilt_displacement": 184,
+      "sites": 1
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": 176,
+      "rebuilt_displacement": 172,
+      "sites": 1
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": 132,
+      "rebuilt_displacement": 128,
+      "sites": 1
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": 8557860,
+      "rebuilt_displacement": 9947964,
+      "sites": 1
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": 8557888,
+      "rebuilt_displacement": 9947992,
+      "sites": 1
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": -65,
+      "rebuilt_displacement": -41,
+      "sites": 1
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": 220,
+      "rebuilt_displacement": 208,
+      "sites": 1
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": 200,
+      "rebuilt_displacement": 204,
+      "sites": 1
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": 295,
+      "rebuilt_displacement": 294,
+      "sites": 1
+    },
+    {
+      "owner_class": "RBX::StarterPackService",
+      "original_displacement": 0,
+      "rebuilt_displacement": 52,
+      "sites": 1
+    },
+    {
+      "owner_class": "RBX::GuiBuilder",
+      "original_displacement": 8,
+      "rebuilt_displacement": 4,
+      "sites": 1
+    },
+    {
+      "owner_class": "RBX::GuiBuilder",
+      "original_displacement": 4,
+      "rebuilt_displacement": 12,
+      "sites": 1
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": 156,
+      "rebuilt_displacement": 112,
+      "sites": 1
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": 132,
+      "rebuilt_displacement": 64,
+      "sites": 1
+    },
+    {
+      "owner_class": "CXTPReportControl",
+      "original_displacement": 448,
+      "rebuilt_displacement": 172,
+      "sites": 1
+    },
+    {
+      "owner_class": "CXTPSyntaxEditColorComboBox",
+      "original_displacement": 336,
+      "rebuilt_displacement": 344,
+      "sites": 1
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": 8854856,
+      "rebuilt_displacement": 10061176,
+      "sites": 1
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": 8854600,
+      "rebuilt_displacement": 10060920,
+      "sites": 1
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": 8,
+      "rebuilt_displacement": 20,
+      "sites": 1
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": 20,
+      "rebuilt_displacement": 8,
+      "sites": 1
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": 2848,
+      "rebuilt_displacement": 2860,
+      "sites": 1
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": 2860,
+      "rebuilt_displacement": 2872,
+      "sites": 1
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": 2864,
+      "rebuilt_displacement": 5820,
+      "sites": 1
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": 2872,
+      "rebuilt_displacement": 5812,
+      "sites": 1
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": 8852851,
+      "rebuilt_displacement": 10059171,
+      "sites": 1
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": 8852850,
+      "rebuilt_displacement": 10059170,
+      "sites": 1
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": 8852849,
+      "rebuilt_displacement": 10059169,
+      "sites": 1
+    },
+    {
+      "owner_class": "unknown",
+      "original_displacement": 9879376,
+      "rebuilt_displacement": 13344164,
+      "sites": 1
+    }
+  ],
+  "findings": [
+    {
+      "function": "0040b8a0",
+      "linked": "0063e7d0",
+      "owner_class": "RBX::Decal",
+      "name": "??1Decal@RBX@@UAE@XZ",
+      "original_instruction": "0040b8bd",
+      "linked_instruction": "0063e7ed",
+      "original": "lea ecx, [esi + 0x134]",
+      "rebuilt": "lea ecx, [esi + 0x144]",
+      "base_register": "esi",
+      "original_displacement": 308,
+      "rebuilt_displacement": 324
+    },
+    {
+      "function": "0045c730",
+      "linked": "007a6d80",
+      "owner_class": "CRobloxWnd",
+      "name": "??0CRobloxWnd@@QAE@H@Z",
+      "original_instruction": "0045c755",
+      "linked_instruction": "007a6da7",
+      "original": "mov dword ptr [esi], 0x8199f4",
+      "rebuilt": "mov dword ptr [esi + 0x54], 0x99d980",
+      "base_register": "esi",
+      "original_displacement": 0,
+      "rebuilt_displacement": 84
+    },
+    {
+      "function": "0045c730",
+      "linked": "007a6d80",
+      "owner_class": "CRobloxWnd",
+      "name": "??0CRobloxWnd@@QAE@H@Z",
+      "original_instruction": "0045c75b",
+      "linked_instruction": "007a6dbc",
+      "original": "mov dword ptr [esi + 0x54], 0x8199e8",
+      "rebuilt": "mov dword ptr [esi], 0x99d9a4",
+      "base_register": "esi",
+      "original_displacement": 84,
+      "rebuilt_displacement": 0
+    },
+    {
+      "function": "0045c730",
+      "linked": "007a6d80",
+      "owner_class": "CRobloxWnd",
+      "name": "??0CRobloxWnd@@QAE@H@Z",
+      "original_instruction": "0045c762",
+      "linked_instruction": "007a6dc2",
+      "original": "mov dword ptr [esi + 0x58], 0x8199dc",
+      "rebuilt": "mov dword ptr [esi + 0x54], 0x99d998",
+      "base_register": "esi",
+      "original_displacement": 88,
+      "rebuilt_displacement": 84
+    },
+    {
+      "function": "0045c730",
+      "linked": "007a6d80",
+      "owner_class": "CRobloxWnd",
+      "name": "??0CRobloxWnd@@QAE@H@Z",
+      "original_instruction": "0045c770",
+      "linked_instruction": "007a6dda",
+      "original": "mov dword ptr [esi + 0x68], ebx",
+      "rebuilt": "mov dword ptr [esi + 0x64], ebx",
+      "base_register": "esi",
+      "original_displacement": 104,
+      "rebuilt_displacement": 100
+    },
+    {
+      "function": "0045c730",
+      "linked": "007a6d80",
+      "owner_class": "CRobloxWnd",
+      "name": "??0CRobloxWnd@@QAE@H@Z",
+      "original_instruction": "0045c773",
+      "linked_instruction": "007a6ddd",
+      "original": "mov dword ptr [esi + 0x6c], ebx",
+      "rebuilt": "mov dword ptr [esi + 0x68], ebx",
+      "base_register": "esi",
+      "original_displacement": 108,
+      "rebuilt_displacement": 104
+    },
+    {
+      "function": "0045c730",
+      "linked": "007a6d80",
+      "owner_class": "CRobloxWnd",
+      "name": "??0CRobloxWnd@@QAE@H@Z",
+      "original_instruction": "0045c776",
+      "linked_instruction": "007a6de0",
+      "original": "mov dword ptr [esi + 0x70], ebx",
+      "rebuilt": "mov dword ptr [esi + 0x6c], ebx",
+      "base_register": "esi",
+      "original_displacement": 112,
+      "rebuilt_displacement": 108
+    },
+    {
+      "function": "00467260",
+      "linked": "00604bd0",
+      "owner_class": "G3D::Vector2",
+      "name": "??0Vector2@G3D@@QAE@XZ",
+      "original_instruction": "00467266",
+      "linked_instruction": "00604bdc",
+      "original": "fstp dword ptr [eax + 4]",
+      "rebuilt": "fstp dword ptr [eax]",
+      "base_register": "eax",
+      "original_displacement": 4,
+      "rebuilt_displacement": 0
+    },
+    {
+      "function": "00485360",
+      "linked": "005f20a0",
+      "owner_class": "G3D::Vector3",
+      "name": "??DVector3@G3D@@QBE?AV01@M@Z",
+      "original_instruction": "00485360",
+      "linked_instruction": "005f20bf",
+      "original": "fld dword ptr [ecx]",
+      "rebuilt": "fld dword ptr [ecx + 4]",
+      "base_register": "ecx",
+      "original_displacement": 0,
+      "rebuilt_displacement": 4
+    },
+    {
+      "function": "004b58f0",
+      "linked": "007b7710",
+      "owner_class": null,
+      "name": "??1Attachment@Framebuffer@G3D@@QAE@XZ",
+      "original_instruction": "004b5923",
+      "linked_instruction": "007b776b",
+      "original": "mov eax, dword ptr [esi + 0x20]",
+      "rebuilt": "mov eax, dword ptr [esi + 4]",
+      "base_register": "esi",
+      "original_displacement": 32,
+      "rebuilt_displacement": 4
+    },
+    {
+      "function": "004c4d50",
+      "linked": "00695a50",
+      "owner_class": "RakPeer",
+      "name": "??1RakPeer@@UAE@XZ",
+      "original_instruction": "004c4e7e",
+      "linked_instruction": "00695ba7",
+      "original": "lea ecx, [esi + 0x230]",
+      "rebuilt": "lea ecx, [esi + 0xc]",
+      "base_register": "esi",
+      "original_displacement": 560,
+      "rebuilt_displacement": 12
+    },
+    {
+      "function": "004fab70",
+      "linked": "005f2140",
+      "owner_class": "G3D::Vector3",
+      "name": "?direction@Vector3@G3D@@QBE?AV12@XZ",
+      "original_instruction": "004fab90",
+      "linked_instruction": "005f2180",
+      "original": "fld dword ptr [ecx]",
+      "rebuilt": "fld dword ptr [ecx + 4]",
+      "base_register": "ecx",
+      "original_displacement": 0,
+      "rebuilt_displacement": 4
+    },
+    {
+      "function": "0050e8a0",
+      "linked": "007bbcf0",
+      "owner_class": null,
+      "name": "?encodeJPEG@GImage@G3D@@ABEXAAVBinaryOutput@2@@Z",
+      "original_instruction": "0050e9cb",
+      "linked_instruction": "007bbe08",
+      "original": "mov eax, dword ptr [esi + 0xc]",
+      "rebuilt": "mov eax, dword ptr [esi + 8]",
+      "base_register": "esi",
+      "original_displacement": 12,
+      "rebuilt_displacement": 8
+    },
+    {
+      "function": "0051ce80",
+      "linked": "00684a70",
+      "owner_class": null,
+      "name": "_png_set_IHDR",
+      "original_instruction": "0051d042",
+      "linked_instruction": "00684bfb",
+      "original": "mov byte ptr [esi + 0x18], dl",
+      "rebuilt": "mov byte ptr [esi + 0x1a], dl",
+      "base_register": "esi",
+      "original_displacement": 24,
+      "rebuilt_displacement": 26
+    },
+    {
+      "function": "0051ce80",
+      "linked": "00684a70",
+      "owner_class": null,
+      "name": "_png_set_IHDR",
+      "original_instruction": "0051d048",
+      "linked_instruction": "00684c0a",
+      "original": "mov byte ptr [esi + 0x1c], al",
+      "rebuilt": "mov byte ptr [esi + 0x1b], al",
+      "base_register": "esi",
+      "original_displacement": 28,
+      "rebuilt_displacement": 27
+    },
+    {
+      "function": "0051d490",
+      "linked": "00685060",
+      "owner_class": null,
+      "name": "_png_set_iCCP",
+      "original_instruction": "0051d572",
+      "linked_instruction": "00685107",
+      "original": "mov dword ptr [esi + 0xcc], ebx",
+      "rebuilt": "mov dword ptr [esi + 0xc8], ebx",
+      "base_register": "esi",
+      "original_displacement": 204,
+      "rebuilt_displacement": 200
+    },
+    {
+      "function": "00520930",
+      "linked": "0067cda0",
+      "owner_class": null,
+      "name": "_png_do_read_filler",
+      "original_instruction": "00520a05",
+      "linked_instruction": "0067ce76",
+      "original": "mov byte ptr [eax - 1], bl",
+      "rebuilt": "mov byte ptr [eax], bl",
+      "base_register": "eax",
+      "original_displacement": -1,
+      "rebuilt_displacement": 0
+    },
+    {
+      "function": "00522b60",
+      "linked": "0067ef70",
+      "owner_class": null,
+      "name": "_png_do_expand",
+      "original_instruction": "00522e54",
+      "linked_instruction": "0067f260",
+      "original": "movzx ebx, byte ptr [ecx - 4]",
+      "rebuilt": "movzx ebx, byte ptr [ecx - 5]",
+      "base_register": "ecx",
+      "original_displacement": -4,
+      "rebuilt_displacement": -5
+    },
+    {
+      "function": "00522b60",
+      "linked": "0067ef70",
+      "owner_class": null,
+      "name": "_png_do_expand",
+      "original_instruction": "00522e69",
+      "linked_instruction": "0067f279",
+      "original": "movzx ebx, byte ptr [ecx - 2]",
+      "rebuilt": "movzx ebx, byte ptr [ecx - 3]",
+      "base_register": "ecx",
+      "original_displacement": -2,
+      "rebuilt_displacement": -3
+    },
+    {
+      "function": "00522b60",
+      "linked": "0067ef70",
+      "owner_class": null,
+      "name": "_png_do_expand",
+      "original_instruction": "00522e7e",
+      "linked_instruction": "0067f292",
+      "original": "movzx ebx, byte ptr [ecx]",
+      "rebuilt": "movzx ebx, byte ptr [ecx - 1]",
+      "base_register": "ecx",
+      "original_displacement": 0,
+      "rebuilt_displacement": -1
+    },
+    {
+      "function": "00527380",
+      "linked": "00686b30",
+      "owner_class": null,
+      "name": "_png_do_write_interlace",
+      "original_instruction": "005273c0",
+      "linked_instruction": "00686b70",
+      "original": "mov edi, dword ptr [esi + 0x8294ec]",
+      "rebuilt": "mov edi, dword ptr [esi + 0x97cb04]",
+      "base_register": "esi",
+      "original_displacement": 8557804,
+      "rebuilt_displacement": 9947908
+    },
+    {
+      "function": "00527380",
+      "linked": "00686b30",
+      "owner_class": null,
+      "name": "_png_do_write_interlace",
+      "original_instruction": "00527400",
+      "linked_instruction": "00686bb0",
+      "original": "add edi, dword ptr [esi + 0x829508]",
+      "rebuilt": "add edi, dword ptr [esi + 0x97cb20]",
+      "base_register": "esi",
+      "original_displacement": 8557832,
+      "rebuilt_displacement": 9947936
+    },
+    {
+      "function": "00527380",
+      "linked": "00686b30",
+      "owner_class": null,
+      "name": "_png_do_write_interlace",
+      "original_instruction": "00527413",
+      "linked_instruction": "00686bc3",
+      "original": "mov eax, dword ptr [esi + 0x8294ec]",
+      "rebuilt": "mov eax, dword ptr [esi + 0x97cb04]",
+      "base_register": "esi",
+      "original_displacement": 8557804,
+      "rebuilt_displacement": 9947908
+    },
+    {
+      "function": "00527380",
+      "linked": "00686b30",
+      "owner_class": null,
+      "name": "_png_do_write_interlace",
+      "original_instruction": "0052746c",
+      "linked_instruction": "00686c1c",
+      "original": "add eax, dword ptr [esi + 0x829508]",
+      "rebuilt": "add eax, dword ptr [esi + 0x97cb20]",
+      "base_register": "esi",
+      "original_displacement": 8557832,
+      "rebuilt_displacement": 9947936
+    },
+    {
+      "function": "00527380",
+      "linked": "00686b30",
+      "owner_class": null,
+      "name": "_png_do_write_interlace",
+      "original_instruction": "00527482",
+      "linked_instruction": "00686c32",
+      "original": "mov eax, dword ptr [esi + 0x8294ec]",
+      "rebuilt": "mov eax, dword ptr [esi + 0x97cb04]",
+      "base_register": "esi",
+      "original_displacement": 8557804,
+      "rebuilt_displacement": 9947908
+    },
+    {
+      "function": "00527380",
+      "linked": "00686b30",
+      "owner_class": null,
+      "name": "_png_do_write_interlace",
+      "original_instruction": "005274db",
+      "linked_instruction": "00686c8b",
+      "original": "add eax, dword ptr [esi + 0x829508]",
+      "rebuilt": "add eax, dword ptr [esi + 0x97cb20]",
+      "base_register": "esi",
+      "original_displacement": 8557832,
+      "rebuilt_displacement": 9947936
+    },
+    {
+      "function": "00527380",
+      "linked": "00686b30",
+      "owner_class": null,
+      "name": "_png_do_write_interlace",
+      "original_instruction": "005274fe",
+      "linked_instruction": "00686cae",
+      "original": "mov eax, dword ptr [esi + 0x8294ec]",
+      "rebuilt": "mov eax, dword ptr [esi + 0x97cb04]",
+      "base_register": "esi",
+      "original_displacement": 8557804,
+      "rebuilt_displacement": 9947908
+    },
+    {
+      "function": "00527380",
+      "linked": "00686b30",
+      "owner_class": null,
+      "name": "_png_do_write_interlace",
+      "original_instruction": "0052754c",
+      "linked_instruction": "00686cfc",
+      "original": "add eax, dword ptr [esi + 0x829508]",
+      "rebuilt": "add eax, dword ptr [esi + 0x97cb20]",
+      "base_register": "esi",
+      "original_displacement": 8557832,
+      "rebuilt_displacement": 9947936
+    },
+    {
+      "function": "00527380",
+      "linked": "00686b30",
+      "owner_class": null,
+      "name": "_png_do_write_interlace",
+      "original_instruction": "00527567",
+      "linked_instruction": "00686d17",
+      "original": "mov ecx, dword ptr [esi + 0x829508]",
+      "rebuilt": "mov ecx, dword ptr [esi + 0x97cb20]",
+      "base_register": "esi",
+      "original_displacement": 8557832,
+      "rebuilt_displacement": 9947936
+    },
+    {
+      "function": "00527380",
+      "linked": "00686b30",
+      "owner_class": null,
+      "name": "_png_do_write_interlace",
+      "original_instruction": "00527571",
+      "linked_instruction": "00686d1f",
+      "original": "sub edx, dword ptr [esi + 0x8294ec]",
+      "rebuilt": "sub edx, dword ptr [esi + 0x97cb04]",
+      "base_register": "esi",
+      "original_displacement": 8557804,
+      "rebuilt_displacement": 9947908
+    },
+    {
+      "function": "00527630",
+      "linked": "00686dd0",
+      "owner_class": null,
+      "name": "_png_write_IHDR",
+      "original_instruction": "00527655",
+      "linked_instruction": "00686df5",
+      "original": "movzx eax, byte ptr [eax + 0x5279f4]",
+      "rebuilt": "movzx eax, byte ptr [eax + 0x68717c]",
+      "base_register": "eax",
+      "original_displacement": 5405172,
+      "rebuilt_displacement": 6844796
+    },
+    {
+      "function": "00527630",
+      "linked": "00686dd0",
+      "owner_class": null,
+      "name": "_png_write_IHDR",
+      "original_instruction": "005276aa",
+      "linked_instruction": "00686e4a",
+      "original": "movzx ecx, byte ptr [eax + 0x527a0c]",
+      "rebuilt": "movzx ecx, byte ptr [eax + 0x687194]",
+      "base_register": "eax",
+      "original_displacement": 5405196,
+      "rebuilt_displacement": 6844820
+    },
+    {
+      "function": "00527630",
+      "linked": "00686dd0",
+      "owner_class": null,
+      "name": "_png_write_IHDR",
+      "original_instruction": "0052797c",
+      "linked_instruction": "006870fa",
+      "original": "mov eax, dword ptr [esi + 0xc0]",
+      "rebuilt": "mov eax, dword ptr [esi + 0xc4]",
+      "base_register": "esi",
+      "original_displacement": 192,
+      "rebuilt_displacement": 196
+    },
+    {
+      "function": "00527630",
+      "linked": "00686dd0",
+      "owner_class": null,
+      "name": "_png_write_IHDR",
+      "original_instruction": "00527982",
+      "linked_instruction": "00687100",
+      "original": "mov ecx, dword ptr [esi + 0xbc]",
+      "rebuilt": "mov ecx, dword ptr [esi + 0xc0]",
+      "base_register": "esi",
+      "original_displacement": 188,
+      "rebuilt_displacement": 192
+    },
+    {
+      "function": "00527630",
+      "linked": "00686dd0",
+      "owner_class": null,
+      "name": "_png_write_IHDR",
+      "original_instruction": "00527997",
+      "linked_instruction": "00687114",
+      "original": "mov eax, dword ptr [esi + 0xb4]",
+      "rebuilt": "mov eax, dword ptr [esi + 0xb8]",
+      "base_register": "esi",
+      "original_displacement": 180,
+      "rebuilt_displacement": 184
+    },
+    {
+      "function": "00527630",
+      "linked": "00686dd0",
+      "owner_class": null,
+      "name": "_png_write_IHDR",
+      "original_instruction": "005279af",
+      "linked_instruction": "0068712d",
+      "original": "mov eax, dword ptr [esi + 0xb0]",
+      "rebuilt": "mov eax, dword ptr [esi + 0xac]",
+      "base_register": "esi",
+      "original_displacement": 176,
+      "rebuilt_displacement": 172
+    },
+    {
+      "function": "00527630",
+      "linked": "00686dd0",
+      "owner_class": null,
+      "name": "_png_write_IHDR",
+      "original_instruction": "005279bb",
+      "linked_instruction": "0068713c",
+      "original": "mov dword ptr [esi + 0x84], eax",
+      "rebuilt": "mov dword ptr [esi + 0x80], eax",
+      "base_register": "esi",
+      "original_displacement": 132,
+      "rebuilt_displacement": 128
+    },
+    {
+      "function": "00528900",
+      "linked": "00687fa0",
+      "owner_class": null,
+      "name": "_png_write_finish_row",
+      "original_instruction": "00528994",
+      "linked_instruction": "00688034",
+      "original": "sub edx, dword ptr [ecx + 0x829524]",
+      "rebuilt": "sub edx, dword ptr [ecx + 0x97cb3c]",
+      "base_register": "ecx",
+      "original_displacement": 8557860,
+      "rebuilt_displacement": 9947964
+    },
+    {
+      "function": "00528900",
+      "linked": "00687fa0",
+      "owner_class": null,
+      "name": "_png_write_finish_row",
+      "original_instruction": "0052899a",
+      "linked_instruction": "0068803a",
+      "original": "mov edi, dword ptr [ecx + 0x829540]",
+      "rebuilt": "mov edi, dword ptr [ecx + 0x97cb58]",
+      "base_register": "ecx",
+      "original_displacement": 8557888,
+      "rebuilt_displacement": 9947992
+    },
+    {
+      "function": "005296d0",
+      "linked": "0067ab40",
+      "owner_class": null,
+      "name": "_png_format_buffer",
+      "original_instruction": "005296e8",
+      "linked_instruction": "0067ab58",
+      "original": "lea ebx, [ecx - 0x41]",
+      "rebuilt": "lea ebx, [ecx - 0x29]",
+      "base_register": "ecx",
+      "original_displacement": -65,
+      "rebuilt_displacement": -41
+    },
+    {
+      "function": "005296d0",
+      "linked": "0067ab40",
+      "owner_class": null,
+      "name": "_png_format_buffer",
+      "original_instruction": "0052970c",
+      "linked_instruction": "0067ab7c",
+      "original": "mov bl, byte ptr [ebx + 0x82bab4]",
+      "rebuilt": "mov bl, byte ptr [ebx + 0x97cbdc]",
+      "base_register": "ebx",
+      "original_displacement": 8567476,
+      "rebuilt_displacement": 9948124
+    },
+    {
+      "function": "005296d0",
+      "linked": "0067ab40",
+      "owner_class": null,
+      "name": "_png_format_buffer",
+      "original_instruction": "00529719",
+      "linked_instruction": "0067ab89",
+      "original": "mov cl, byte ptr [ecx + 0x82bab4]",
+      "rebuilt": "mov cl, byte ptr [ecx + 0x97cbdc]",
+      "base_register": "ecx",
+      "original_displacement": 8567476,
+      "rebuilt_displacement": 9948124
+    },
+    {
+      "function": "0052cbe0",
+      "linked": "00681a10",
+      "owner_class": null,
+      "name": "_png_read_start_row",
+      "original_instruction": "0052cc51",
+      "linked_instruction": "00681a7d",
+      "original": "sub edx, dword ptr [eax + 0x8294ec]",
+      "rebuilt": "sub edx, dword ptr [eax + 0x97cb04]",
+      "base_register": "eax",
+      "original_displacement": 8557804,
+      "rebuilt_displacement": 9947908
+    },
+    {
+      "function": "0052cbe0",
+      "linked": "00681a10",
+      "owner_class": null,
+      "name": "_png_read_start_row",
+      "original_instruction": "0052cc90",
+      "linked_instruction": "00681ab5",
+      "original": "mov dword ptr [esi + 0xdc], eax",
+      "rebuilt": "mov dword ptr [esi + 0xd0], eax",
+      "base_register": "esi",
+      "original_displacement": 220,
+      "rebuilt_displacement": 208
+    },
+    {
+      "function": "0052cfb0",
+      "linked": "00681d50",
+      "owner_class": null,
+      "name": "_png_handle_IHDR",
+      "original_instruction": "0052d0b3",
+      "linked_instruction": "00681e29",
+      "original": "mov dword ptr [esi + 0xc8], edi",
+      "rebuilt": "mov dword ptr [esi + 0xcc], edi",
+      "base_register": "esi",
+      "original_displacement": 200,
+      "rebuilt_displacement": 204
+    },
+    {
+      "function": "0052cfb0",
+      "linked": "00681d50",
+      "owner_class": null,
+      "name": "_png_handle_IHDR",
+      "original_instruction": "0052d0bf",
+      "linked_instruction": "00681e35",
+      "original": "mov byte ptr [esi + 0x127], dl",
+      "rebuilt": "mov byte ptr [esi + 0x126], dl",
+      "base_register": "esi",
+      "original_displacement": 295,
+      "rebuilt_displacement": 294
+    },
+    {
+      "function": "005cfcd0",
+      "linked": "00634100",
+      "owner_class": "RBX::StarterPackService",
+      "name": "?render2d@StarterPackService@RBX@@UAEXPAVAdorn@2@@Z",
+      "original_instruction": "005cfd9b",
+      "linked_instruction": "006341c8",
+      "original": "mov edx, dword ptr [edi]",
+      "rebuilt": "mov edx, dword ptr [edi + 0x34]",
+      "base_register": "edi",
+      "original_displacement": 0,
+      "rebuilt_displacement": 52
+    },
+    {
+      "function": "00603c60",
+      "linked": "007e70e0",
+      "owner_class": "RBX::GuiBuilder",
+      "name": "?buildControlHud@GuiBuilder@RBX@@AAE?AV?$shared_ptr@VTopMenuBar@RBX@@@boost@@PAVAdorn@2@H@Z",
+      "original_instruction": "00603c9a",
+      "linked_instruction": "007e711b",
+      "original": "fld dword ptr [eax + 8]",
+      "rebuilt": "fld dword ptr [eax + 4]",
+      "base_register": "eax",
+      "original_displacement": 8,
+      "rebuilt_displacement": 4
+    },
+    {
+      "function": "00603c60",
+      "linked": "007e70e0",
+      "owner_class": "RBX::GuiBuilder",
+      "name": "?buildControlHud@GuiBuilder@RBX@@AAE?AV?$shared_ptr@VTopMenuBar@RBX@@@boost@@PAVAdorn@2@H@Z",
+      "original_instruction": "00603cad",
+      "linked_instruction": "007e7153",
+      "original": "mov dword ptr [eax + 4], edi",
+      "rebuilt": "mov dword ptr [eax + 0xc], edi",
+      "base_register": "eax",
+      "original_displacement": 4,
+      "rebuilt_displacement": 12
+    },
+    {
+      "function": "006448f0",
+      "linked": "00826350",
+      "owner_class": null,
+      "name": "??$create@VGeometryService@RBX@@@ServiceProvider@RBX@@QBEPAVGeometryService@1@XZ",
+      "original_instruction": "00644996",
+      "linked_instruction": "0082643f",
+      "original": "lea eax, [esi + 4]",
+      "rebuilt": "lea eax, [esi + 8]",
+      "base_register": "esi",
+      "original_displacement": 4,
+      "rebuilt_displacement": 8
+    },
+    {
+      "function": "006448f0",
+      "linked": "00826350",
+      "owner_class": null,
+      "name": "??$create@VGeometryService@RBX@@@ServiceProvider@RBX@@QBEPAVGeometryService@1@XZ",
+      "original_instruction": "006449a4",
+      "linked_instruction": "0082644d",
+      "original": "mov eax, dword ptr [edx + 4]",
+      "rebuilt": "mov eax, dword ptr [edx + 8]",
+      "base_register": "edx",
+      "original_displacement": 4,
+      "rebuilt_displacement": 8
+    },
+    {
+      "function": "0066c640",
+      "linked": "0066d5c0",
+      "owner_class": null,
+      "name": "?updateHitFromSurface@SnapInfo@RunDragger@RBX@@QAEXABVRay@G3D@@@Z",
+      "original_instruction": "0066c65d",
+      "linked_instruction": "0066d5dd",
+      "original": "mov eax, dword ptr [ecx + 0x9c]",
+      "rebuilt": "mov eax, dword ptr [ecx + 0x70]",
+      "base_register": "ecx",
+      "original_displacement": 156,
+      "rebuilt_displacement": 112
+    },
+    {
+      "function": "0066d0d0",
+      "linked": "0066d7e0",
+      "owner_class": null,
+      "name": "?rayHitsPart@RunDragger@RBX@@AAE?AVSnapInfo@12@ABV?$Array@PAVPrimitive@RBX@@@G3D@@_N@Z",
+      "original_instruction": "0066d14a",
+      "linked_instruction": "0066d85a",
+      "original": "mov eax, dword ptr [eax + 0x84]",
+      "rebuilt": "mov eax, dword ptr [eax + 0x40]",
+      "base_register": "eax",
+      "original_displacement": 132,
+      "rebuilt_displacement": 64
+    },
+    {
+      "function": "006cda30",
+      "linked": "0076b4a0",
+      "owner_class": "CXTPReportControl",
+      "name": "?OnMouseMove@CXTPReportControl@@IAEXIVCPoint@@@Z",
+      "original_instruction": "006cda5c",
+      "linked_instruction": "0076b4d4",
+      "original": "cmp dword ptr [esi + 0x1c0], 0",
+      "rebuilt": "cmp dword ptr [esi + 0xac], 0",
+      "base_register": "esi",
+      "original_displacement": 448,
+      "rebuilt_displacement": 172
+    },
+    {
+      "function": "0078a310",
+      "linked": "00770130",
+      "owner_class": "CXTPSyntaxEditColorComboBox",
+      "name": "?OnCreate@CXTPSyntaxEditColorComboBox@@IAEHPAUtagCREATESTRUCTA@@@Z",
+      "original_instruction": "0078a325",
+      "linked_instruction": "00770145",
+      "original": "mov edx, dword ptr [eax + 0x150]",
+      "rebuilt": "mov edx, dword ptr [eax + 0x158]",
+      "base_register": "eax",
+      "original_displacement": 336,
+      "rebuilt_displacement": 344
+    },
+    {
+      "function": "007a4af0",
+      "linked": "0079ef40",
+      "owner_class": null,
+      "name": "_send_all_trees",
+      "original_instruction": "007a4c99",
+      "linked_instruction": "0079f0e9",
+      "original": "movzx edx, byte ptr [edi + 0x871574]",
+      "rebuilt": "movzx edx, byte ptr [edi + 0x997da4]",
+      "base_register": "edi",
+      "original_displacement": 8852852,
+      "rebuilt_displacement": 10059172
+    },
+    {
+      "function": "007a4d50",
+      "linked": "0079f1a0",
+      "owner_class": null,
+      "name": "_compress_block",
+      "original_instruction": "007a4e12",
+      "linked_instruction": "0079f26a",
+      "original": "movzx edx, byte ptr [esi + 0x871d48]",
+      "rebuilt": "movzx edx, byte ptr [esi + 0x998578]",
+      "base_register": "esi",
+      "original_displacement": 8854856,
+      "rebuilt_displacement": 10061176
+    },
+    {
+      "function": "007a4d50",
+      "linked": "0079f1a0",
+      "owner_class": null,
+      "name": "_compress_block",
+      "original_instruction": "007a4f55",
+      "linked_instruction": "0079f3b3",
+      "original": "movzx edi, byte ptr [edx + 0x871c48]",
+      "rebuilt": "movzx edi, byte ptr [edx + 0x998478]",
+      "base_register": "edx",
+      "original_displacement": 8854600,
+      "rebuilt_displacement": 10060920
+    },
+    {
+      "function": "007a5240",
+      "linked": "0079f680",
+      "owner_class": null,
+      "name": "_bi_flush",
+      "original_instruction": "007a5288",
+      "linked_instruction": "0079f714",
+      "original": "mov edx, dword ptr [eax + 8]",
+      "rebuilt": "mov edx, dword ptr [eax + 0x14]",
+      "base_register": "eax",
+      "original_displacement": 8,
+      "rebuilt_displacement": 20
+    },
+    {
+      "function": "007a5240",
+      "linked": "0079f680",
+      "owner_class": null,
+      "name": "_bi_flush",
+      "original_instruction": "007a528b",
+      "linked_instruction": "0079f717",
+      "original": "mov ecx, dword ptr [eax + 0x14]",
+      "rebuilt": "mov ecx, dword ptr [eax + 8]",
+      "base_register": "eax",
+      "original_displacement": 20,
+      "rebuilt_displacement": 8
+    },
+    {
+      "function": "007a53b0",
+      "linked": "0079f810",
+      "owner_class": null,
+      "name": "__tr_init",
+      "original_instruction": "007a53d4",
+      "linked_instruction": "0079f844",
+      "original": "mov dword ptr [edx + 0xb20], 0x96bdb8",
+      "rebuilt": "mov dword ptr [edx + 0xb2c], 0xce9648",
+      "base_register": "edx",
+      "original_displacement": 2848,
+      "rebuilt_displacement": 2860
+    },
+    {
+      "function": "007a53b0",
+      "linked": "0079f810",
+      "owner_class": null,
+      "name": "__tr_init",
+      "original_instruction": "007a53de",
+      "linked_instruction": "0079f84e",
+      "original": "mov dword ptr [edx + 0xb2c], 0x96bdcc",
+      "rebuilt": "mov dword ptr [edx + 0xb38], 0xce965c",
+      "base_register": "edx",
+      "original_displacement": 2860,
+      "rebuilt_displacement": 2872
+    },
+    {
+      "function": "007a53b0",
+      "linked": "0079f810",
+      "owner_class": null,
+      "name": "__tr_init",
+      "original_instruction": "007a53e8",
+      "linked_instruction": "0079f85f",
+      "original": "mov dword ptr [edx + 0xb30], eax",
+      "rebuilt": "mov dword ptr [edx + 0x16bc], eax",
+      "base_register": "edx",
+      "original_displacement": 2864,
+      "rebuilt_displacement": 5820
+    },
+    {
+      "function": "007a53b0",
+      "linked": "0079f810",
+      "owner_class": null,
+      "name": "__tr_init",
+      "original_instruction": "007a53ee",
+      "linked_instruction": "0079f865",
+      "original": "mov dword ptr [edx + 0xb38], 0x96bde0",
+      "rebuilt": "mov dword ptr [edx + 0x16b4], 8",
+      "base_register": "edx",
+      "original_displacement": 2872,
+      "rebuilt_displacement": 5812
+    },
+    {
+      "function": "007a56a0",
+      "linked": "0079fb00",
+      "owner_class": null,
+      "name": "_build_bl_tree",
+      "original_instruction": "007a56e0",
+      "linked_instruction": "0079fb40",
+      "original": "movzx ecx, byte ptr [eax + 0x871574]",
+      "rebuilt": "movzx ecx, byte ptr [eax + 0x997da4]",
+      "base_register": "eax",
+      "original_displacement": 8852852,
+      "rebuilt_displacement": 10059172
+    },
+    {
+      "function": "007a56a0",
+      "linked": "0079fb00",
+      "owner_class": null,
+      "name": "_build_bl_tree",
+      "original_instruction": "007a56f2",
+      "linked_instruction": "0079fb52",
+      "original": "movzx edx, byte ptr [eax + 0x871573]",
+      "rebuilt": "movzx edx, byte ptr [eax + 0x997da3]",
+      "base_register": "eax",
+      "original_displacement": 8852851,
+      "rebuilt_displacement": 10059171
+    },
+    {
+      "function": "007a56a0",
+      "linked": "0079fb00",
+      "owner_class": null,
+      "name": "_build_bl_tree",
+      "original_instruction": "007a5704",
+      "linked_instruction": "0079fb64",
+      "original": "movzx ecx, byte ptr [eax + 0x871572]",
+      "rebuilt": "movzx ecx, byte ptr [eax + 0x997da2]",
+      "base_register": "eax",
+      "original_displacement": 8852850,
+      "rebuilt_displacement": 10059170
+    },
+    {
+      "function": "007a56a0",
+      "linked": "0079fb00",
+      "owner_class": null,
+      "name": "_build_bl_tree",
+      "original_instruction": "007a5716",
+      "linked_instruction": "0079fb76",
+      "original": "movzx edx, byte ptr [eax + 0x871571]",
+      "rebuilt": "movzx edx, byte ptr [eax + 0x997da1]",
+      "base_register": "eax",
+      "original_displacement": 8852849,
+      "rebuilt_displacement": 10059169
+    },
+    {
+      "function": "007b5120",
+      "linked": "00618c30",
+      "owner_class": null,
+      "name": "?fromFile@Sky@G3D@@SA?AV?$ReferenceCountedPointer@VSky@G3D@@@2@PAVRenderDevice@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBV56@_NNH@Z",
+      "original_instruction": "007b5545",
+      "linked_instruction": "00619060",
+      "original": "mov ecx, dword ptr [edi + 0x96bf50]",
+      "rebuilt": "mov ecx, dword ptr [edi + 0xcb9da4]",
+      "base_register": "edi",
+      "original_displacement": 9879376,
+      "rebuilt_displacement": 13344164
+    }
+  ],
+  "limits": "Only paired ordinary functions previously classified as non-matching, aligned by instruction and operand shape. Registers may point to another class or temporary rather than this; changed offsets can be intentional. Function identity and extent are inferred. Not a size, inheritance, RTTI, or complete layout proof."
+}

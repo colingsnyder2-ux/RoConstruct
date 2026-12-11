@@ -1,0 +1,3 @@
+"/alternatename:_dz3t_00433240=??_GCBrowserFrameWnd@@UAEPAXI@Z"
+"/alternatename:?setPointer@MeshRef@RBX@@QAEXPAUMesh@RenderBase@@@Z=?setPointer@?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@AAEXPAVMesh@RenderBase@RBX@@@Z"
+"/alternatename:?dropAll@Hat@RBX@@SAXPAVPlayer@Network@2@@Z=?dropAll@Hat@RBX@@SAXPAVModelInstance@2@@Z"

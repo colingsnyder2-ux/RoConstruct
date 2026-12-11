@@ -1,0 +1,116 @@
+
+============================== 17:34:05 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the mangled name uses "struct EventHandler" and "struct Triple", and the disassembly
+// does not match the real EventHandler class layout. This file therefore uses a file-local
+// struct layout matching the verified analog and does not include the real header.
+struct Triple {
+    unsigned int a, b, c;
+};
+
+// 0060a2f0: RBX::StringConverter<G3D::CoordinateFrame>::convertToValue (named in the disassembly comment).
+// INFERRED: the call takes one stack pointer argument and returns bool.
+extern "C" bool __cdecl fn_0060a2f0(Triple* value);
+
+struct EventHandler {
+    void* state;
+    unsigned int reserved;
+    Triple payload;
+
+    EventHandler* attach(Triple value, unsigned int unused);
+};
+
+EventHandler* EventHandler::attach(Triple value, unsigned int unused)
+{
+    Triple local = value;
+    state = 0;
+
+    if (!fn_0060a2f0(&local)) {
+        Triple* destination = &payload;
+        if (destination)
+            *destination = local;
+        state = reinterpret_cast<void*>(0x810618);
+        return this;
+    }
+
+    state = 0;
+    return this;
+}
+```
+
+============================== 17:34:21 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "AppLeaves2008/EventHandler2008.h"
+
+// INFERRED: the real EventHandler header has no attach() member and its layout (vtable, boost::function0 at +8)
+// does not match this code, so the target is defined as an extern "C" __fastcall function over the real class
+// with char* offset accesses, as instructed for unknown members.
+struct Local_0042b800 {
+    unsigned int a, b, c;
+};
+
+// 0060a2f0: RBX::StringConverter<G3D::CoordinateFrame>::convertToValue
+// INFERRED: takes one stack pointer argument and returns bool.
+extern "C" bool __cdecl fn_0060a2f0(Local_0042b800* value);
+
+extern "C" EventHandler* __fastcall fn_0042b800(EventHandler* self, int unusedEdx, Local_0042b800 value, unsigned int unused)
+{
+    Local_0042b800 local = value;
+    char* base = reinterpret_cast<char*>(self);
+    *reinterpret_cast<unsigned int*>(base) = 0;
+
+    if (!fn_0060a2f0(&local)) {
+        Local_0042b800* destination = reinterpret_cast<Local_0042b800*>(base + 8);
+        if (destination)
+            *destination = local;
+        *reinterpret_cast<unsigned int*>(base) = 0x810618;
+        return self;
+    }
+
+    *reinterpret_cast<unsigned int*>(base) = 0;
+    return self;
+}
+```
+
+============================== 17:34:36 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the mangled target name (?attach@EventHandler@@QAEPAU1@UTriple@@I@Z) names a struct EventHandler
+// and a struct Triple, and the real EventHandler header has no attach() member. So both types are declared
+// locally, mirroring the verified analog, to produce the exact __thiscall member symbol.
+struct Triple {
+    unsigned int a, b, c;
+};
+
+// 0060a2f0: RBX::StringConverter<G3D::CoordinateFrame>::convertToValue
+// INFERRED: takes one stack pointer argument and returns bool.
+extern "C" bool __cdecl fn_0060a2f0(Triple* value);
+
+struct EventHandler {
+    void* state;
+    unsigned int reserved;
+    Triple payload;
+
+    EventHandler* attach(Triple value, unsigned int unused);
+};
+
+EventHandler* EventHandler::attach(Triple value, unsigned int unused)
+{
+    Triple local = value;
+    state = 0;
+
+    if (!fn_0060a2f0(&local)) {
+        Triple* destination = &payload;
+        if (destination)
+            *destination = local;
+        state = reinterpret_cast<void*>(0x810618);
+        return this;
+    }
+
+    state = 0;
+    return this;
+}
+```

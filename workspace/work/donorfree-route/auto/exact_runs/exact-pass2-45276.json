@@ -1,0 +1,1 @@
+{"compiler_build": 21022, "jobs": [{"source": "native-classes/Inferred_00618cd0.cpp", "checks": [{"addr": "00402570", "symbol": "??1shared_count@detail@boost@@QAE@XZ"}]}]}

@@ -13,11 +13,14 @@
 
 namespace RBX {
 extern char sContentProvider[];
+#ifndef RBX_CONTENT_REQUEST_DEFINED   // INFERRED: util/ContentProvider.h (included above) defines ContentRequest under this guard, as native-headers/util/NativeContentProvider.h does
+#define RBX_CONTENT_REQUEST_DEFINED
 struct ContentRequest {
     ContentId id;
     std::vector<RequestCallback> callbacks;
     bool operator==(const ContentId& other) const { return id.toString() == other.toString(); }
 };
+#endif
 class ContentProvider : public DescribedNonCreatable<ContentProvider, Instance, sContentProvider> {
 public:
     struct FailedUrl {

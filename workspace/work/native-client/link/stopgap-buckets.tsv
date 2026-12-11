@@ -1,0 +1,325 @@
+other	AdornRbxGfxShapes.cpp	2	// STOPGAP, NOT BYTE-EXACT (never census): RBX::AdornRbxGfx::box 00671fd0, cylinderAlongX 006726a0, quad 00672f50 and
+other	AppUnit428BinderTemplates.cpp	40	// STOPGAP: VC9 rejects an explicit instantiation of this SFINAE constructor (C2770/C3190 in every spelling), so the
+other	AppUnit428BinderTemplates.cpp	43	// (UpdateCall constructor: see the STOPGAP helper below.)
+other	AppUnit428BinderTemplates.cpp	55	// STOPGAP (not in the 2008 binary): implicit instantiation of the function0<bool>(OnChangeCall) and
+proven-not-exact	AppUnit438PropGrid.cpp	261	// STOPGAP: recovered SoundId update body; native check proves the original 884 bytes.
+other	AppUnit5A0_2008Workspace.cpp	433	// STOPGAP: target body reads currentCommand directly; accessor adds an assert absent from original code.
+proven-not-exact	Boost_005c91b0.cpp	1	// STOPGAP: functional rewrite from disassembly, not exact
+other	CMainFrameIcons.cpp	2	// STOPGAP, NOT byte-exact, never counted exact/organized (owner donor-stopgap approval): the 2008 exe's static helpers loadIcon
+other	CRobloxWndInitG3DRenderer.cpp	2	// STOPGAP, NOT byte-exact (owner donor-stopgap lane; never census-exact): 0045d280 CRobloxWnd::initG3DRenderer (INFERRED name), member form of
+other	CRobloxWndInitRbxGfxRenderer.cpp	2	// STOPGAP, NOT byte-exact (owner donor-stopgap lane; never census-exact): 0045cbf0 CRobloxWnd::initRbxGfxRenderer (INFERRED name) as a member
+guard	CRobloxWndPaint.cpp	49	// STOPGAP: guard g_0096d510 (OneBuildDataZero=0) against WM_PAINT 0xC000041D null deref
+other	CleanStage2008.cpp	69	// STOPGAP: the downstream pointer is an IWorldStage from this pipeline's constructor.
+proven-not-exact	ClrMisc_005183a0.cpp	1	// STOPGAP: Color3::hashCode (005183a0), Wml::MTVertex::GetLabel (0054bf70), lua_pushnumber (00612200); not exact
+other	DataGaps_Objects.cpp	1	// STOPGAP: storage for exe global objects whose constructors/destructors already exist as dynamic initializers
+other	DataGaps_Scalars.cpp	1	// STOPGAP: data definitions from exe bytes
+other	DataInit_Typed.cpp	1	// STOPGAP: typed data definitions with original values, from exe .data/.rdata
+abi-shim	DataModelRecovery_00578ef0.cpp	1	// STOPGAP: typed DataModel::clearContents + ~DataModel (replaces broken anonymous shims)
+proven-not-exact	Fmod_0069fbee.cpp	1	// STOPGAP: functional rewrite from disassembly, not exact
+layout	G3DGLight.cpp	76	// STOPGAP: original 2008 call site uses Vector3::operator== at Color3's packed 3-float layout.
+proven-not-exact	GeneratedInit_Creators.cpp	1	// STOPGAP: FactoryProduct<C, D, N>::creator dynamic initializers for family 2 (14 classes), not exact
+other	GeneratedInit_LuaPools.cpp	1	// STOPGAP: dynamic initializers 007f5c30 / 007f5c40 = boost::details::pool::singleton_default<pool_type>::create_object (its body is `jmp instance()`)
+data	GeneratedInit_Reflection.cpp	1	// STOPGAP: namespace-scope static initializers (family 1) so .CRT$XCU carries the original reflection/Name registrations, not exact
+data	GeneratedInit_Reflection3.cpp	1	// STOPGAP: 007f1c20 static signal descriptor Instance 'ConnectionFailed'(code, reason, peer) so .CRT$XCU carries it, not exact
+proven-not-exact	GeneratedUnfold.cpp	2	// STOPGAP: functional rewrites of class-name accessors (literals/bases decoded from the original exe bytes), not exact
+other	HumanoidGetPrimitives.cpp	2	// RBX::Humanoid::getPrimitives 005d9db0 (thiscall, one vector reference, ret 4). STOPGAP, NOT BYTE-EXACT (never census).
+other	L1_004930d0_unit.cpp	2	// STOPGAP: server-exact mined unit roc_codex_june2_5db4bc5ce93303a6 copied for 004930d0 (inactive)
+other	L1_0057a1b0_unit.cpp	3	// STOPGAP: server-exact mined unit (roc_unit_b7e4c02ad8531df9), preprocessed copy for 0057a1b0 (inactive)
+other	L1_005e53a0_unit.cpp	2	// STOPGAP: server-exact mined unit roc_espeon_transferlocalsbcf5270f5c28e1ee copied for 005e53a0 (inactive)
+other	L1_005e7980_unit.cpp	2	// STOPGAP: server-exact mined unit roc_espeon_fuzzyextents91875ffaee99b9e0 copied for 005e7980 (inactive)
+other	L1_005ea920_unit.cpp	2	// STOPGAP: server-exact mined unit roc_espclaude_94b78efce9cfa189 copied for 005ea920 (inactive)
+other	L1_0064b5e0_unit.cpp	3	// STOPGAP: server-exact mined unit roc_unit_66cef798498ea6c7, preprocessed copy for 0064b5e0 (inactive)
+other	L2_GuiRect_00489910.cpp	2	// STOPGAP: server-exact mined unit roc_king_originala_gui_rect_a2492bc6f5a7c7b1 copied for L2 queue; unit-local class stubs
+other	L2_MemberDeclare_0056c170.cpp	2	// STOPGAP: server-exact mined unit roc_member_registry_native_family_2f6c824474218c1a copied for L2 queue
+other	L2_Render2dItem_00573430.cpp	2	// STOPGAP: server-exact mined unit roc_unit_39635652f58f6bf1 copied for L2 queue; unit-local class stubs
+other	L2_WorkspaceCtor_005a4d90.cpp	2	// STOPGAP: server-exact mined unit roc_espclaude_164c05053810c4f5
+other	L2_WorldStep_005e9fd0.cpp	2	// STOPGAP: server-exact mined unit roc_espclaude_26d965918fecb544 copied for L2 queue
+other	L4_KernelStopgap.cpp	2	// STOPGAP: server-exact mined unit copy (roc_espeon_kernelarraysb60d020aaa946c57)
+other	L4_MemberRegistryStopgap.cpp	2	// STOPGAP: server-exact mined unit copy (roc_member_registry_native_family_2f6c824474218c1a)
+other	L4_MovingPrimStopgap.cpp	2	// STOPGAP: server-exact mined unit copy (roc_espeon_movingprimitivesnativeset1fba8159194f33b8)
+other	L4_SpatialAnalogs.cpp	2	// STOPGAP: server-exact mined analogs (unit-local stand-in names) of 006595d0 (SpatialBox union/intersect, cdecl sret) and 0065a5d0 (SpatialHash::changeMinMax)
+abi-shim	LuaBridge2008Instance.cpp	498	// STOPGAP: setParent2(shared_ptr) -> setParent(raw) so Lua obj.Parent = x actually parents!
+other	Native_0045f730_create_StatsItem.cpp	2	// 0045f730 Creatable<Instance>::create<Stats::Item,const char*> (125 B). STOPGAP: unit-local Item/Result stubs from the server-exact mined analog;
+layout	Native_LocalRefIOHandle.cpp	2	// STOPGAP (2026-12-01): the layout object client_app_util_ContentProvider.cpp.obj binds Local_RefIO_Handle::Local_RefIO_Handle(Instance*) to boost's
+other	OgreCmdRenderer_00541d70.cpp	1	// STOPGAP: Ogre::ParticleSystem::CmdRenderer::doSet (00541d70) from ogre-1.4.5 source, rbxgs build flags; not verified exact
+other	PartInstanceProperties.cpp	27	// STOPGAP: preserve target's right-to-left getValue evaluation in Vector3 property equality.
+layout	PrimitiveLifetime.cpp	133	// STOPGAP: 2008-layout Primitive setters beating 2007-layout client_app_v8world_V8worldMiscI.cpp.obj
+other	PropertyGridItems2008.cpp	13	// STOPGAP: preserve original right-to-left BrickColor getter evaluation in equality.
+other	Q1Easy_B.cpp	22	// STOPGAP: bind the address-named caller to the real 2008 service hierarchy.
+other	Q1Stop_ClassDescriptor.cpp	2	// STOPGAP: server-exact mined unit roc_class_registry_native_family_dca4fea35dc48f15.cpp copied for 005708f0 (unit-local class stubs).
+other	Q1Stop_FuzzyExtents.cpp	2	// STOPGAP: server-exact mined unit roc_espeon_fuzzyextents91875ffaee99b9e0.cpp for 005e7980.
+other	Q2StopgapConfiguration.cpp	2	// STOPGAP q2: server mined unit src/2008-06/0044bee0.cpp copied for compile.
+other	Q2StopgapLookup.cpp	2	// STOPGAP q2: server mined unit (openrbx roc_espclaude_f9f79afeaf76f4f4.cpp) for Name::lookup(const std::string&) 00554180.
+other	Q2StopgapRenderPass2d.cpp	2	// STOPGAP q2: server-exact mined unit copy for DataModel::renderPass2d 0057a1b0.
+other	Q3_Step005e9fd0.cpp	2	// STOPGAP: server-exact mined unit roc_espclaude_26d965918fecb544.cpp copied verbatim (unit-local class stubs).
+other	Q3_Unit0040a1c0.cpp	2	// STOPGAP: server-exact mined unit roc_unit_1747c59ef36cda34.cpp copied verbatim (unit-local class stubs).
+other	Q3_Unit00573430.cpp	2	// STOPGAP: server-exact mined unit roc_unit_39635652f58f6bf1.cpp copied verbatim (unit-local class stubs).
+other	R1_XTPToolTipHelper.cpp	2	// R1 STOPGAP: 0070c410 CXTPToolTipContext::FilterToolTipMessageHelper via the server-exact unit (_mbscmp prelude + verbatim upstream Common/XTPToolTipContext.cpp).
+other	R2_BucketAlloc_00543610.cpp	3	// INFERRED: BucketKey/Bucket/ReferenceCountedPointer are unit-local stubs, only their mangled names matter (STOPGAP stubs).
+abi-shim	R2_FunctionManager_005a1220.cpp	2	// R2 STOPGAP: boost::function small-functor manager 005a1220 (manage) -> 005a09d0 (manager body), typeid 0094b7c8. Same shape as Z3_FunctionManagerSmall.cpp.
+proven-not-exact	R2_Stopgap_007fbae0.cpp	1	// STOPGAP: functional rewrite from disassembly, not exact
+other	R3_StlSetIntOd.cpp	2	// R3 STOPGAP: std::set<int> _Tree COMDATs (server-exact unit templates-boost-1_34_1/roc_large_tree_c038c7cd2fa8574a.cpp), 00541f70.
+other	R4_StdStopgaps.cpp	2	// R4 STOPGAP: std template leaf instances (ICF names): _Allocate<int> 00546070, vector<40-byte Cluster>::size 00546400,
+abi-shim	R4_XtpCmdBarThunk.cpp	2	// R4 STOPGAP: 006b5290 CXTPCommandBar vtable-slot thunk (jmp [vtbl+0x1f4] = slot 125). INFERRED: stand-in class, real XTP virtual name unknown.
+other	RefPropertyDescriptorVirtuals.cpp	22	// STOPGAP: 2008 body forwards through the typed descriptor's GetSet interface.
+other	RegionRendererRect2D_00608890.cpp	2	// STOPGAP-derived from server-exact unit roc_espclaude_4bb330cc49725021.cpp: regions are G3D::Rect2D (not Vector4), local Adorn stub so symbol is ?render@RegionRenderer@@QAEXPAVAdorn@@@Z.
+proven-not-exact	ServiceProviderCreateChildStopgap.cpp	2	// 2008-06 native RBX::ServiceProvider::ServiceProvider::createChild 00572e40 (STOPGAP, not exact, never census-exact). Bodies moved out of the NATIVE_APPUNIT570_PENDING block of AppUnit570_2008Servic
+other	ServiceProviderCreateChildStopgap.cpp	11	// STOPGAP, NOT byte-exact: 224 B vs 191 B (the target shares one release of `instance` between both returns; ternary 263 B,
+other	SkyGetG3DSky.cpp	2	// STOPGAP, NOT BYTE-EXACT (never census): RBX::Sky::getG3DSky 005ebbb0 (1460 B). Same behaviour as the exe:
+other	SpatialHashGetNextGrid.cpp	2	// STOPGAP, NOT BYTE-EXACT (never census): RBX::SpatialHash::getNextGrid 00659c20 (829 B). Body after the donor
+other	SpatialHashGetNextGrid.cpp	51	// STOPGAP NO-OP: donor SpatialHash::onAllPrimitivesMoved re-notifies every awake primitive's extents; the 2008 exe has no such
+other	SpatialHashGridHelpers.cpp	2	// STOPGAP, NOT BYTE-EXACT (never census): the level-free SpatialHash::realToHashGrid / hashGridToRealExtents statics the
+other	StaticInitX5.cpp	3	// STOPGAP static initializers (X5): 007f27c0 (RakNet huffman list global), 007f5c30 (jmp 005c8aa0 initializer),
+other	StaticInitX6.cpp	2	// STOPGAP 007f27c0 static initializer for RakNet CircularLinkedList<HuffmanEncodingTreeNode*> global (X6).
+proven-not-exact	StdInst_005424e0.cpp	1	// STOPGAP: odr-uses of std::less<int>::operator() (005424e0), map<ushort,uchar>::begin (0054f140), map<uchar,string>::const_iterator::_Inc (0068d1a0), list const_iterator!= (004969c0); not exact
+proven-not-exact	StlPair_0065ac20.cpp	1	// STOPGAP: functional rewrite from disassembly, not exact
+proven-not-exact	Stopgap10_WrongAnalogs.cpp	1	// STOPGAP: functional rewrites of two wrong-analog functions (analog code right, constant data wrong), not exact
+proven-not-exact	Stopgap11_ModelInstanceMove.cpp	1	// STOPGAP: ModelInstance::getMass (00598cc0) body so the 007f4530 reflection initializer can bind; not exact.
+proven-not-exact	Stopgap2_004117b0.cpp	1	// STOPGAP: functional rewrite from disassembly, not exact
+proven-not-exact	Stopgap2_00412cf0.cpp	1	// STOPGAP: functional rewrite from disassembly, not exact
+proven-not-exact	Stopgap2_0042d0f0.cpp	1	// STOPGAP: functional rewrite from disassembly, not exact
+proven-not-exact	Stopgap2_00453000.cpp	1	// STOPGAP: functional rewrite from disassembly, not exact
+proven-not-exact	Stopgap3_006a0920.cpp	1	// STOPGAP: functional rewrite, not exact. 006a0920 = jmp [IAT 0x803f24] = mfc90 ordinal 798 = ??2@YAPAXI@Z (operator new);
+other	Stopgap4_005a2ef0.cpp	2	// STOPGAP: 005a2ef0 boost::function0<int>(bind(cmf0<int,StatsWorldView>)) -- pmf size must match the exact WorkspaceStatsNativeUnit prelude
+other	Stopgap4_005a2ef0.cpp	4	// WorkspaceStatsNative ctor 005a5c90: server-exact mined unit (tools/rbxgs/Client/App/roc_espclaude_a0963462eb77d728.cpp, local struct decls) = exe WorkspaceStatsItem ctor ?0WorkspaceStatsItem@..PBVW
+data	Stopgap5_0042e450.cpp	1	// STOPGAP: getter returning &g_00856018 (orig: jmp 006e1950 = mov eax,0x856018; ret), not exact
+proven-not-exact	Stopgap5_0042edd0.cpp	1	// STOPGAP: functional rewrite from disassembly, not exact
+proven-not-exact	Stopgap5_00438630.cpp	1	// STOPGAP: functional rewrite from disassembly, not exact
+proven-not-exact	Stopgap5_00439ba0.cpp	1	// STOPGAP: functional rewrite from disassembly, not exact
+proven-not-exact	Stopgap5_0043cfa0.cpp	1	// STOPGAP: functional rewrite from disassembly, not exact
+proven-not-exact	Stopgap5_0043d7d0.cpp	1	// STOPGAP: functional rewrite from disassembly, not exact
+proven-not-exact	Stopgap5_00440db0.cpp	1	// STOPGAP: functional rewrite from disassembly, not exact
+proven-not-exact	Stopgap6_004622e0.cpp	1	// STOPGAP: 004622e0 PrintFooter/drawPage analog with direct GDI imports; not exact
+proven-not-exact	Stopgap7_ClassNames.cpp	1	// STOPGAP: functional rewrites of 8 class-name accessors (originals' exact class literals), not exact
+data	Stopgap8_RootDescriptor.cpp	1	// STOPGAP: root class-descriptor accessor 0040ad20 (Instance's base): `static ClassDescriptor d; return d;` (no name literal), not exact
+proven-not-exact	Stopgap9_FactoryDtors.cpp	1	// STOPGAP: functional rewrites of 7 FactoryProduct<X,...> destructor bodies (registry folded them all to one name), not exact
+guard	StopgapCreateRenderDevice2008.cpp	1	// STOPGAP: CRobloxWnd::createRenderDevice (fn_0045ba90) with defined state globals (fixes cmp [0], edi crash)
+other	StopgapCrtAllrem.cpp	2	// STOPGAP CRT _allrem (006a1e90, signed 64-bit remainder): the CRT routine is hand-written assembly, so inline asm is authentic. STOPGAP marker: only fills undefined names.
+other	StopgapCrtArrayUnwind.cpp	2	// STOPGAP 006a15fd: CRT __ArrayUnwind (static CRT of the exe; source is the stock CRT ehvecdtr.cpp). STOPGAP marker: only fills undefined names, real CRT wins if the link has it.
+other	StopgapCrtEhvec.cpp	2	// STOPGAP CRT helpers of the exe's static CRT (stock ehvecctr.cpp): 006a1598 `eh vector constructor iterator` (__ehvec_ctor) and 006a1bb6 `eh vector copy constructor iterator`.
+abi-shim	StopgapCrtEhvec.cpp	3	// STOPGAP marker: only fills undefined names (real CRT lib wins if present). Names ??_L / ??__C are compiler special names: aliased in one-build-native-aliases.json.
+other	StopgapCrtSeh.cpp	2	// STOPGAP CRT helpers of the exe's static CRT (VC8 _SEH_prolog4 / _SEH_epilog4: originally hand-written assembly, so inline asm is authentic here).
+other	StopgapCrtSeh.cpp	3	// 006a1fbc _SEH_prolog4, 006a2001 _SEH_epilog4. STOPGAP marker: natives marked STOPGAP only fill undefined names, so the real CRT lib wins if the link supplies it.
+abi-shim	StopgapFmodFallback.cpp	2	// STOPGAP: fallback IAT slots for the FMOD import thunks (StopgapFmodSet3D.cpp 0069fbee, Y1_FmodChannelSetUserData.cpp 0069fbf4). If the link has no fmodex import library the thunks'
+abi-shim	StopgapFmodSet3D.cpp	2	// STOPGAP 0069fbee: FMOD::System::set3DSettings import thunk (original: `jmp dword ptr [IAT 0x802f64]`, i.e. the fmodex import-lib thunk). Reproduced as a naked jmp through a
+other	StopgapFmodSet3D.cpp	3	// dllimport slot mapped onto the real import name with /alternatename. STOPGAP marker: only fills the name if the import lib does not provide it.
+other	StopgapLuaAllocator2008.cpp	1	// STOPGAP: LuaAllocator::LuaAllocator() and static LuaAllocator::alloc(ud, ptr, osize, nsize)
+other	StopgapLuaPush2008.cpp	1	// STOPGAP: 3 API-parity class fixes:
+other	StopgapLuaPush2008.cpp	120	// STOPGAP: Value.cpp omitted DoubleValue ("NumberValue") desc_Value static initializer
+other	StopgapLuaPush2008.cpp	134	// STOPGAP: replaces toy-named 00559350.obj whose convertRoot was 0x0
+other	StopgapLuaPush2008.cpp	148	// STOPGAP: provides RefPropDescriptorRefIO's Local_RefIO_NameValue::setValue(Local_RefIO_Handle)
+other	StopgapLuaPush2008.cpp	166	// STOPGAP: cdecl sret helper for uncompiled BrickMesh::create (createBrick0/createBrick/createClothed);
+other	StopgapLuaPush2008.cpp	184	// STOPGAP: flat face UV origin in 32-column brick palette texture (used by V2_bevelPlain / V2_bevelFull)
+other	StopgapLuaPush2008.cpp	187	// STOPGAP: beats mis-folded 005a0610.obj for @fn_0054ad30@8 (G3D::Array::resize(0) in 004e8250/004e8550)
+guard	StopgapLuaPush2008.cpp	192	// STOPGAP: fixes main-cycle startup crash in EnumPropDescriptor<NetworkSettings, PhysicsReceiveMethod>::readValue+0x3a
+other	StopgapLuaPush2008.cpp	204	// STOPGAP: missing getClassName() vtable slots (0x0 in dev-lua161v)
+other	StopgapLuaPush2008.cpp	216	// STOPGAP: uncompiled DragUtilities::unJoinFromOutsiders + World::ticklePrimitive (solo_test LoadCharacter)
+abi-shim	StopgapLuaPush2008.cpp	225	// STOPGAP: beats mis-aliased 00449440.obj returning garbage 0xa8112936 in PlayerController::onEvent
+guard	StopgapLuaPush2008.cpp	237	// STOPGAP: beats mis-aliased 0049fc50.obj (ServiceProvider::find<Client>) called by 00629b20.obj on NewNullTool::onMouseHover
+other	StopgapMsvcp90Inf.cpp	2	// STOPGAP 2008-06: data symbol __Inf (MSVCP90's exported `_Inf`, xmath.h _Dconst). Objs compiled without dllimport
+other	StopgapServiceLookups2008.cpp	1	// STOPGAP: typed ServiceProvider lookups replacing folded ?get@S@@QAEPAXXZ and stale AutoRecover_0045de20
+other	StopgapStatsAdd_0045f120.cpp	9	// STOPGAP: 0045f120 addTime + 0045f230 addCount from server-exact mined analog (src/2008-06/0045f120.cpp); local stubs. X6
+other	StopgapStatsCreateCount_0045f0a0.cpp	2	// STOPGAP 0045f0a0 createCount helper (125 B): server-exact mined analog src/2008-06/0045f0a0.cpp with unit-local stubs. X7
+other	StopgapStatsCreateTime_0045f020.cpp	2	// STOPGAP 0045f020 createTime helper (125 B): server-exact mined analog src/2008-06/0045f020.cpp with unit-local stubs. X7
+other	StopgapStatsItem_0045f340.cpp	4	// STOPGAP: server-exact mined unit roc_manual_renderstats_83d111017938a6a8 (StatsItem(char*) ctor, 0045f340)
+abi-shim	StopgapVtblThunk_006b5290.cpp	2	// STOPGAP 006b5290: 8-byte virtual-call thunk of an XTP command-bar class (`mov eax,[ecx]; jmp [eax+0x1f4]`, vtable slot 125). INFERRED: the real method name is unknown (registry has none);
+proven-not-exact	Stopgap_0055f3b0.cpp	1	// STOPGAP: functional rewrite from disassembly, not exact (mined 0055f3b0 source, renamed to the link name bindCallback)
+proven-not-exact	Stopgap_0057bbe0.cpp	1	// STOPGAP: functional rewrite from disassembly, not exact
+proven-not-exact	Stopgap_005a1030.cpp	1	// STOPGAP: functional rewrite from disassembly, not exact
+proven-not-exact	Stopgap_006a15fd.cpp	1	// STOPGAP: functional rewrite from disassembly, not exact
+proven-not-exact	Stopgap_007fca80.cpp	1	// STOPGAP: functional rewrite from disassembly, not exact
+other	StringConverterEnumPtrs.cpp	2	// STOPGAP, NOT BYTE-EXACT (never census): StringConverter<const Lua::AllEnumDescriptors*>, <const EnumDescriptor*> and
+other	Stub_006a2001.cpp	1	// EXACT 006a2001 nc_build 100.00 (was STOPGAP label)
+other	TypedPropertyDescriptorBool2008.cpp	5	// STOPGAP: match original bool comparison evaluation order at 0040a5c0.
+other	TypedPropertyDescriptorValueOrder2008.cpp	6	// STOPGAP: match target value-comparison evaluation order.
+other	TypedPropertyDescriptorValueOrder2008.cpp	14	// STOPGAP: match target value-comparison evaluation order.
+other	TypedPropertyDescriptorValueOrderForced2008.cpp	6	// STOPGAP: reproduce target argument order for bool.
+other	TypedPropertyDescriptorValueOrderForced2008.cpp	17	// STOPGAP: reproduce target argument order for float.
+other	TypedPropertyDescriptorValueOrderForced2008.cpp	28	// STOPGAP: reproduce target argument order for BrickColor.
+other	TypedPropertyDescriptorValueOrderForced2008.cpp	39	// STOPGAP: reproduce target argument order for G3D::CoordinateFrame.
+other	TypedPropertyDescriptorValueOrderForcedExport2008.cpp	6	// STOPGAP: reproduce target argument order for bool.
+other	TypedPropertyDescriptorValueOrderForcedExport2008.cpp	17	// STOPGAP: reproduce target argument order for float.
+other	TypedPropertyDescriptorValueOrderForcedExport2008.cpp	28	// STOPGAP: reproduce target argument order for BrickColor.
+other	TypedPropertyDescriptorValueOrderForcedExport2008.cpp	39	// STOPGAP: reproduce target argument order for G3D::CoordinateFrame.
+other	TypedPropertyDescriptorValueOrderMember2008.cpp	6	// STOPGAP: reproduce original getValue argument order for bool.
+other	TypedPropertyDescriptorValueOrderMember2008.cpp	14	// STOPGAP: reproduce original getValue argument order for float.
+other	TypedPropertyDescriptorValueOrderMember2008.cpp	22	// STOPGAP: reproduce original getValue argument order for BrickColor.
+other	TypedPropertyDescriptorValueOrderMember2008.cpp	30	// STOPGAP: reproduce original getValue argument order for G3D::CoordinateFrame.
+other	Unit_004117b0.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/004117b0.cpp for 004117b0
+other	Unit_00412cf0.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/00412cf0.cpp for 00412cf0
+other	Unit_00412f20.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/00412f20.cpp for 00412f20
+other	Unit_0042d0f0.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/0042d0f0.cpp for 0042d0f0
+other	Unit_0042de90.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/0042de90.cpp for 0042de90
+other	Unit_0042dfd0.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/0042dfd0.cpp for 0042dfd0
+other	Unit_0042e450.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/0042e450.cpp for 0042e450
+abi-shim	Unit_0042edd0.cpp	2	// STOPGAP local-class-name server-exact unit copy of tools/openrbx/Client/roc_espeon_wrappercleanup_feb62d084056a8f7.cpp for 0042edd0
+other	Unit_00439ba0.cpp	2	// STOPGAP local-class-name server-exact unit copy of tools/rbxgs/Client/App/roc_claudeA_selgridbd1b79475b721655.cpp for 00439ba0
+other	Unit_00440db0.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/00440db0.cpp for 00440db0
+other	Unit_0044a320.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/0044a320.cpp for 0044a320
+other	Unit_0044a3d0.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/0044a3d0.cpp for 0044a3d0
+other	Unit_00453000.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/00453000.cpp for 00453000
+other	Unit_0045aef0.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/0045aef0.cpp for 0045aef0
+other	Unit_0045b4a0.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/0045b4a0.cpp for 0045b4a0
+other	Unit_0045b8c0.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/0045b8c0.cpp for 0045b8c0
+other	Unit_0045f0a0.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/0045f0a0.cpp for 0045f0a0
+other	Unit_0045fe10.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/0045fe10.cpp for 0045fe10
+other	Unit_004781c0.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/004781c0.cpp for 004781c0
+other	Unit_00492320.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/00492320.cpp for 00492320
+other	Unit_00495e50.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/00495e50.cpp for 00495e50
+other	Unit_004adec0.cpp	2	// STOPGAP local-class-name server-exact unit copy of tools/openrbx/Client/roc_espclaude_f07ad658386bfc8c.cpp for 004adec0
+other	Unit_004b1710.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/004b1710.cpp for 004b1710
+other	Unit_004b17f0.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/004b17f0.cpp for 004b17f0
+other	Unit_004b3380.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/004b3380.cpp for 004b3380
+other	Unit_004d6f80.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/004d6f80.cpp for 004d6f80
+other	Unit_004d6fe0.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/004d6fe0.cpp for 004d6fe0
+other	Unit_004d9870.cpp	5	// STOPGAP local-class-name server-exact unit copy of src/2008-06/004d9870.cpp for 004d9870
+other	Unit_004d98d0.cpp	5	// STOPGAP local-class-name server-exact unit copy of src/2008-06/004d98d0.cpp for 004d98d0
+other	Unit_004d9930.cpp	5	// STOPGAP local-class-name server-exact unit copy of src/2008-06/004d9930.cpp for 004d9930
+other	Unit_004e9550.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/004e9550.cpp for 004e9550
+other	Unit_004edb20.cpp	2	// STOPGAP local-class-name server-exact unit copy of tools/rbxgs/Client/App/roc_espclaude_11ccee7d629bca29.cpp for 004edb20
+other	Unit_00551600.cpp	3	// STOPGAP local-class-name server-exact unit copy of src/2008-06/00551600.cpp for 00551600
+other	Unit_00562530.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/00562530.cpp for 00562530
+other	Unit_00576c80.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/00576c80.cpp for 00576c80
+other	Unit_0057b630.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/0057b630.cpp for 0057b630
+other	Unit_005834b0.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/005834b0.cpp for 005834b0
+other	Unit_00595370.cpp	6	// STOPGAP local-class-name unit for 00595370 (boost signals connection dtor: if(controlling) disconnect(); then weak/shared count release)
+other	Unit_005a09d0.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/005a09d0.cpp for 005a09d0
+other	Unit_005a0a90.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/005a0a90.cpp for 005a0a90
+other	Unit_005a0be0.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/005a0be0.cpp for 005a0be0
+other	Unit_005a0c70.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/005a0c70.cpp for 005a0c70
+other	Unit_005a2e30.cpp	4	// STOPGAP local-class-name server-exact unit copy of src/2008-06/005a2e30.cpp for 005a2e30
+other	Unit_005a2e90.cpp	4	// STOPGAP local-class-name server-exact unit copy of src/2008-06/005a2e90.cpp for 005a2e90
+other	Unit_005a4af0.cpp	7	// STOPGAP local-class-name server-exact unit copy of src/2008-06/005a4af0.cpp for 005a4af0
+other	Unit_005a4bd0.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/005a4bd0.cpp for 005a4bd0
+other	Unit_005a4cb0.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/005a4cb0.cpp for 005a4cb0
+other	Unit_005aa290.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/005aa290.cpp for 005aa290
+other	Unit_005abf90.cpp	2	// STOPGAP local-class-name server-exact unit copy of tools/rbxgs/Client/App/roc_espeon_vectorprocessrange009998d621c1fa19.cpp for 005abf90
+other	Unit_005acbf0.cpp	4	// STOPGAP local-class-name server-exact unit copy of src/2008-06/005acbf0.cpp for 005acbf0
+other	Unit_005b6590.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/005b6590.cpp for 005b6590
+other	Unit_005bb320.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/005bb320.cpp for 005bb320
+other	Unit_005cc410.cpp	4	// STOPGAP local-class-name server-exact unit copy of src/2008-06/005cc410.cpp for 005cc410
+other	Unit_005ccaa0.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/005ccaa0.cpp for 005ccaa0
+other	Unit_005e7440.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/005e7440.cpp for 005e7440
+other	Unit_00608950.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/00608950.cpp for 00608950
+other	Unit_00644a30.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/00644a30.cpp for 00644a30
+other	Unit_006492c0.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/006492c0.cpp for 006492c0
+other	Unit_006492d0.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/006492d0.cpp for 006492d0
+other	Unit_006a3080.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/006a3080.cpp for 006a3080
+other	Unit_006a9450.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/006a9450.cpp for 006a9450
+other	Unit_006aad30.cpp	3	// Evidence: work/native-client/link/rtti-method-names.tsv; was STOPGAP local-class-name func_006aad30.
+other	Unit_006b4cf0.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/006b4cf0.cpp for 006b4cf0
+other	Unit_006b4de0.cpp	3	// STOPGAP local-class-name server-exact unit copy of src/2008-06/006b4de0.cpp for 006b4de0
+other	Unit_006b5ba0.cpp	4	// STOPGAP local-class-name server-exact unit copy of src/2008-06/006b5ba0.cpp for 006b5ba0
+other	Unit_006b8f00.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/006b8f00.cpp for 006b8f00
+other	Unit_006c1e90.cpp	4	// STOPGAP local-class-name server-exact unit copy of src/2008-06/006c1e90.cpp for 006c1e90
+other	Unit_006c47c0.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/006c47c0.cpp for 006c47c0
+other	Unit_006c47d0.cpp	3	// Evidence: work/native-client/link/rtti-method-names.tsv; was STOPGAP local-class-name func_006c47d0.
+other	Unit_006dbde0.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/006dbde0.cpp for 006dbde0
+other	Unit_006e1940.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/006e1940.cpp for 006e1940
+other	Unit_006e73c0.cpp	3	// Evidence: work/native-client/link/rtti-method-names.tsv; was STOPGAP local-class-name func_006e73c0.
+other	Unit_006fc350.cpp	3	// Evidence: work/native-client/link/rtti-method-names.tsv; was STOPGAP local-class-name func_006fc350.
+other	Unit_007052e0.cpp	3	// Evidence: work/native-client/link/rtti-method-names.tsv; was STOPGAP local-class-name func_007052e0.
+other	Unit_00706480.cpp	3	// Evidence: work/native-client/link/rtti-method-names.tsv; was STOPGAP local-class-name func_00706480.
+other	Unit_00709a80.cpp	3	// Evidence: work/native-client/link/rtti-method-names.tsv; was STOPGAP local-class-name func_00709a80.
+other	Unit_0070dee0.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/0070dee0.cpp for 0070dee0
+other	Unit_0070ff10.cpp	3	// Evidence: work/native-client/link/rtti-method-names.tsv; was STOPGAP local-class-name func_0070ff10.
+other	Unit_007110c0.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/007110c0.cpp for 007110c0
+other	Unit_007120e0.cpp	3	// STOPGAP local-class-name server-exact unit copy of src/2008-06/007120e0.cpp for 007120e0
+other	Unit_00712680.cpp	3	// STOPGAP local-class-name server-exact unit copy of src/2008-06/00712680.cpp for 00712680
+other	Unit_007126c0.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/007126c0.cpp for 007126c0
+other	Unit_00714140.cpp	2	// STOPGAP local-class-name server-exact unit copy of src/2008-06/00714140.cpp for 00714140
+other	Unit_00716fc0.cpp	3	// Evidence: work/native-client/link/rtti-method-names.tsv; was STOPGAP local-class-name func_00716fc0.
+other	Unit_0071aa50.cpp	3	// STOPGAP local-class-name server-exact unit copy of src/2008-06/0071aa50.cpp for 0071aa50
+other	Unit_0071c290.cpp	3	// Evidence: work/native-client/link/rtti-method-names.tsv; was STOPGAP local-class-name func_0071c290.
+other	Unit_0071c740.cpp	2	// STOPGAP local-class-name server-exact unit copy of tools/libs/g3d-6.09/source/GLG3Dcpp/Shape.cpp for 0071c740
+other	Unit_007215c0.cpp	3	// Evidence: work/native-client/link/rtti-method-names.tsv; was STOPGAP local-class-name func_007215c0.
+other	Unit_00760550.cpp	3	// Evidence: work/native-client/link/rtti-method-names.tsv; was STOPGAP local-class-name func_00760550.
+other	Unit_007622b0.cpp	3	// Evidence: work/native-client/link/rtti-method-names.tsv; was STOPGAP local-class-name func_007622b0.
+other	Unit_00793330.cpp	3	// Evidence: work/native-client/link/rtti-method-names.tsv; was STOPGAP local-class-name func_00793330.
+other	V1SignalDescThreeFire.cpp	2	// STOPGAP: V1 copy of server-exact unit roc_espeon_signalthreefire45ec9c1fc2b73290.cpp (unit-local SignalDescThree::fire, 004a0f00)
+other	V2_bevelFull.cpp	2	// STOPGAP: copy of server-exact unit roc_espclaude_2b8ffc226453802c (004e3720 BrickMesh::buildBevel)
+other	V2_bevelPlain.cpp	2	// STOPGAP: copy of server-exact unit roc_espclaude_f7a520dca9a7cb3a (004e2c80 BrickMesh::buildBevel)
+other	V2_headmesh_004ef430.cpp	2	// STOPGAP: copy of server-exact unit roc_espclaude_a0eb6c457c238b40 (MeshFactory<HeadMesh,1>::create 004ef430)
+other	V2_pan_005df0c0.cpp	2	// EXACT 005df0c0 nc_build 100.00 (was STOPGAP label; server-exact unit roc_mutsearch_005df0c0)
+other	V2_rcpMesh_004dc4e0.cpp	2	// STOPGAP: G3D::ReferenceCountedPointer<RBX::RenderBase::Mesh>::operator=(Mesh*) 004dc4e0 (19 B; calls setPointer 00598fa0)
+other	V4_004930d0.cpp	2	// STOPGAP V4 copy of server unit roc_codex_june2_5db4bc5ce93303a6 (87%)
+other	V4_004addb0.cpp	2	// STOPGAP V4: mined server-exact unit roc_espclaude_f07ad658386bfc8c (004addb0 S::f(Stream&), unit-local names)
+other	V4_004b6f00.cpp	2	// STOPGAP V4 analog copy of src/2008-06/004b6f00.cpp (server 100% by coldek; unit-local stubs; Replicator::readProperties)
+other	V4_004b8970.cpp	2	// STOPGAP V4 copy of server unit roc_espeon_replicationnativecontexte97b90c623137883
+other	V4_00575890.cpp	2	// STOPGAP V4 analog copy of src/2008-06/00575890.cpp (mined exact; unit-local class stubs; DataModel::processAccelerators)
+other	V4_005ca3c0.cpp	2	// EXACT 005ca3c0 nc_build 100.00 (was STOPGAP label)
+other	V4_0066eb90.cpp	2	// STOPGAP V4 copy of server unit roc_espeon_gettingupbodylookup53409540cd39bd7e
+other	V7_factory_004ee030.cpp	2	// STOPGAP server-exact unit copy for 004ee030 (MeshFactory<WedgeMesh_004ee030,1>::create); unit lane exact was false positive
+other	V7_factory_004ee530.cpp	2	// STOPGAP server-exact unit copy for 004ee530 (MeshFactory<TorsoMesh_004ee530,1>::create), class renamed from WedgeMesh
+other	V7_factory_004eea30.cpp	2	// STOPGAP server-exact unit copy for 004eea30 (MeshFactory<SphereMesh_004eea30,1>::create); unit lane exact was false positive
+other	V7_factory_004eef30.cpp	2	// STOPGAP server-exact unit copy for 004eef30 (MeshFactory<CylinderMesh_004eef30,1>::create), class renamed from WedgeMesh
+other	V7_node_004e8880.cpp	2	// STOPGAP unit copy for 004e8880 / 004e8b80 (hash Node ctor)
+layout	V7_shadowbox_004e3570.cpp	2	// STOPGAP unit copy for 004e3570 (buildShadowBox)
+other	ViewNewWedgeMesh.cpp	13	// STOPGAP: Wedge strip targets 004f66d0/004f6a80 match this scalar-local order; other functors keep the shared template.
+other	W1_Construct00491290.cpp	2	// STOPGAP server-exact unit copy for 00491290 (std::_Construct<token_finderF<is_any_of>>) from tools/rbxgs
+abi-shim	W1_Tiny.cpp	2	// STOPGAP local-class-name tiny functions (W1 queue); owner adds aliases.
+abi-shim	W1_Tiny2.cpp	2	// STOPGAP local-class-name scalar-deleting destructors / thunks (W1 queue); owner adds aliases.
+abi-shim	W1_Tiny3.cpp	2	// STOPGAP local-class-name W1 queue rows; owner adds aliases.
+other	W1_Unit00429480.cpp	2	// STOPGAP server-exact unit copy of src/2008-06/00429480.cpp (local class names)
+other	W1_Unit004b17f0.cpp	2	// STOPGAP server-exact unit copy of src/2008-06/004b17f0.cpp (local class names)
+other	W1_Unit004e9550.cpp	2	// STOPGAP server-exact unit copy of src/2008-06/004e9550.cpp (local class names)
+other	W1_Unit004eea30.cpp	2	// STOPGAP server-exact unit copy for 004eea30 from tools/rbxgs
+other	W1_Unit005c91b0.cpp	2	// STOPGAP server-exact unit copy of src/2008-06/005c91b0.cpp (local class names)
+other	W1_Unit0065b430.cpp	2	// STOPGAP server-exact unit copy of src/2008-06/0065b430.cpp (local class names)
+abi-shim	W2_Fn0_005a2ef0_b135.cpp	2	// STOPGAP: 005a2ef0 variant with boost135 aliases
+other	W2_MfcTemplates.cpp	2	// STOPGAP W2: MFC template instances (explicit instantiation of the whole class).
+other	W2_Unit_004eef30.cpp	2	// STOPGAP W2: server-exact mined unit copy for 004eef30 (local class stubs).
+other	W2_Unit_00541f70.cpp	2	// STOPGAP W2: mined server-exact unit (templates-boost-1_34_1/roc_large_tree_c038c7cd2fa8574a.cpp) for 00541f70, std::set<int> instance at /Od.
+other	W3_WmlClodMesh_0054fb80.cpp	3	// 2008-06 native-vendor (inactive) STOPGAP-exact candidate: authentic wildmagic-2-core Graphics/WmlClodMesh.cpp unit,
+other	W4_FnResult.cpp	2	// STOPGAP W4: mined server-exact unit copy (src/2008-06/0055f3b0.cpp), unit-local stubs; real fn is the DescribedNonCreatable<ContentProvider> ctor chain.
+other	W4_MeshNode.cpp	2	// STOPGAP W4: server-exact unit copy (004e8880 Node<SurfaceTypes,Table> ctor).
+other	W4_Name.cpp	2	// STOPGAP W4: server-exact unit copy (Name::mutex 005cd220).
+other	W4_Simple.cpp	2	// STOPGAP W4: trivial free-function analogs (CChildFrame data-pointer getter).
+other	W4_StaticInit.cpp	2	// STOPGAP W4: atexit destructors 007fcb00 / 007ff8c0 (member dtor 004199e0, then vptr store 0x80b730).
+other	W4_Texture.cpp	2	// STOPGAP W4: server-exact unit copy (004ee030).
+layout	W4_Tiny.cpp	2	// STOPGAP W4: tiny functions with unit-local class stubs (layouts INFERRED from the asm only).
+other	W4_VecIter.cpp	2	// STOPGAP W4: Ogre-dll std::_Vector_iterator<T> ctor instance (flags per roc recipe ogre-1.4.5-dll, no /O2).
+other	W5_MeshCacheNode.cpp	2	// W5 STOPGAP: server-exact unit copy of tools/rbxgs/Client/App/roc_espeon_meshcachetemplatenodeadb12afc2a180987.cpp (G3D Table node ctor 004e8b80).
+other	W5_MeshFactory.cpp	2	// W5 STOPGAP: server-exact unit copy of tools/rbxgs/Client/App/roc_espclaude_1d61d29842ff4973.cpp (MeshFactory instance, 004ee530).
+other	W5_XTPDrawHelpers.cpp	2	// W5 STOPGAP: 006f7b30 CXTPClientRect/CXTPWindowRect ctor via the verbatim upstream Common/XTPDrawHelpers.cpp unit.
+other	W5_sdd.cpp	2	// W5 STOPGAP probe: scalar deleting dtor 005b15c0 (Accoutrement). The vtable (so ??_G) only appears in a TU that defines a ctor;
+other	W5_sddDM.cpp	2	// W5 STOPGAP probe: scalar deleting dtor 0057bbe0 (DataModel). ??_G only appears in a TU that defines a ctor; the inline COMDAT ctor
+other	WorkspaceStatsNativeUnit.cpp	2	// WorkspaceStatsNative ctor 005a5c90: server-exact mined unit (tools/rbxgs/Client/App/roc_espclaude_a0963462eb77d728.cpp, local struct decls) = exe WorkspaceStatsItem ctor ?0WorkspaceStatsItem@..PBVW
+other	X10_SetIntInsert.cpp	2	// STOPGAP: server-exact roc-lib unit tools/libs/templates-boost-1_34_1/roc_large_tree_c038c7cd2fa8574a.cpp (std::set<int>::_Insert 00541f70)
+abi-shim	X10_SignalAtexit.cpp	2	// STOPGAP: atexit (??__F) dtor thunks of reflection SignalDesc statics, 63 B each, built on unit-local stub classes
+other	X2_OstreamSentry.cpp	3	// STOPGAP X2: 0044a320 std::basic_ostream<char>::sentry::sentry(basic_ostream&) (MSVC8 <ostream> inline, forced out of line by /Ob0).
+other	X2_StdTrivial.cpp	2	// STOPGAP X2: /Od std instances (wildmagic-style flags): numeric_limits<float>::infinity, std::less<T> (T with out-of-line operator<), map::begin.
+other	X2_StdTrivial2.cpp	2	// STOPGAP X2: explicit instantiations of MSVC8 _Uninit_fill_n / _Uninit_copy with inlining on.
+other	X3_OperatorNewThunk.cpp	2	// STOPGAP X3: 006a0920 `jmp [0x803f24]` (operator new import) as a tail call through a dllimport pointer.
+other	X3_OstreamSentry.cpp	2	// STOPGAP X3: 0044a320 std::basic_ostream<char>::sentry::sentry(basic_ostream&). Scratch headers make rdbuf/good/tie/_Lock/flush
+abi-shim	X3_StaticInitThunks.cpp	3	// STOPGAP X3: 007fb770 007fcac0 007fdfa0 007ff500 static-init thunks: Inner ctor (004199e0) on a global member, then the owner's vptr store (0x80b730).
+other	X3_Unit_0045b4a0.cpp	2	// STOPGAP X3: 0045b4a0 server-exact mined unit copy of src/2008-06/0045b4a0.cpp (local stub CWnd/G3D classes)
+other	X3_Unit_004995d0.cpp	2	// STOPGAP X3: server-exact mined unit copy of src/2008-06/004995d0.cpp
+other	X3_Unit_0049fc50.cpp	2	// STOPGAP X3: server-exact mined unit copy of src/2008-06/0049fc50.cpp
+other	X4_buynode_vc9.cpp	2	// STOPGAP X4: 0054fb80 is the VC9-style std::_Tree::_Buynode (exe STL = 21022 xtree); rc.py's STL is VC8-style,
+abi-shim	X4_staticinit.cpp	2	// STOPGAP X4: static-init thunks 007fb770 007fcac0 007fdfa0 007ff500 (shape probe, not yet byte-exact)
+other	X4_tree_set.cpp	2	// STOPGAP X4 std tree instantiations, tag X4
+other	X4_vec12.cpp	2	// STOPGAP X4 vector<12-byte> instantiations, tag X4
+other	X8_StaticInit.cpp	2	// STOPGAP X8 NOT BYTE-EXACT 74 vs 63: always adds atexit(dtor); ~35 shape variants tried (EHa, /EHs, throw(), init_seg, inline dtors, /O1, /GS)
+abi-shim	Y1_FmodChannelSetUserData.cpp	2	// STOPGAP: import thunk, not a source function. 0069fbf4 is `jmp [0x802f60]`, the import-library stub of fmodex.dll
+other	YieldingThreadsResume2008.cpp	1	// STOPGAP: reconstructed 2008-06 YieldingThreads body; original func_00621590 identity remains unresolved.
+abi-shim	Z1_tiny2_stopgap.cpp	2	// STOPGAP Z1: tiny accessors, unit-local names (owner adds aliases to the real classes).
+abi-shim	Z1_tiny_stopgap.cpp	2	// STOPGAP Z1: tiny accessors with unit-local class names (ICF aliases of real functions; owner adds alias).
+other	Z2Stopgap_00412cf0.cpp	2	// STOPGAP Z2: server-exact mined unit src/2008-06/00412cf0.cpp for 00412cf0 (unit-local names)
+other	Z2Stopgap_0042d0f0.cpp	2	// STOPGAP Z2: server-exact mined unit src/2008-06/0042d0f0.cpp for 0042d0f0 (unit-local names)
+other	Z2Stopgap_0044a3d0.cpp	2	// STOPGAP Z2: server-exact mined unit src/2008-06/0044a3d0.cpp for 0044a3d0 (unit-local names)
+other	Z2Stopgap_005a0a30.cpp	2	// STOPGAP Z2: server-exact mined unit src/2008-06/005a0a30.cpp for 005a0a30 (unit-local names)
+other	Z2Stopgap_005a12a0.cpp	2	// STOPGAP Z2: server-exact mined unit src/2008-06/005a12a0.cpp for 005a12a0 (unit-local names)
+other	Z3_FunctionManagerSmall.cpp	2	// Z3 STOPGAP: boost::function small-functor manager body 005a0a90 (clone = 16-byte copy, destroy = nop, else type_info compare), called
+other	Z3_StdAllocate.cpp	2	// Z3 STOPGAP: std::_Allocate<T>(size_t, T*) for the 28-byte pair<const TextureKey, ReferenceCountedPointer<Mesh>> map nodes (0041d500, ICF over
+other	Z3_Vector3ItemStopgap.cpp	2	// Z3 STOPGAP: server-exact mined unit (unit-local class stubs) copied for 0043d7d0 Vector3ComponentItem ctor.
+other	Z3_XtpLeafStopgaps.cpp	2	// Z3 STOPGAP: XTP toolkit leaf functions with unit-local stand-in classes (no XTP headers in the tree). Shapes from the asm:
+other	ZN_OriginalAssetFolder.cpp	2	// STOPGAP/native: LDraw2Lua::originalAssetFolder 0055c4c0 (cdecl, sret std::string) = call_once(initializeAssetFolder) + copy of the
+abi-shim	ZN_Replicator_004abaf0.cpp	2	// STOPGAP: server-exact mined analog src/2008-06/004abaf0.cpp (unit-local stand-in names) so Replicator natives stop calling abs-0 externs; alias the real name to the defined symbol (out/report-ZN.tx
+abi-shim	ZN_Replicator_004aff70.cpp	2	// STOPGAP: server-exact mined analog src/2008-06/004aff70.cpp (unit-local stand-in names) so Replicator natives stop calling abs-0 externs; alias the real name to the defined symbol (out/report-ZN.tx
+abi-shim	ZN_Replicator_004b52b0.cpp	2	// STOPGAP: server-exact mined analog src/2008-06/004b52b0.cpp (unit-local stand-in names) so Replicator natives stop calling abs-0 externs; alias the real name to the defined symbol (out/report-ZN.tx
+other	ZN_SkyGetG3DSky.cpp	3	// STOPGAP, NOT BYTE-EXACT (never census): RBX::Sky::getG3DSky 005ebbb0 (1460 B). Same behaviour as the exe:
+abi-shim	ZN_SpatialChangeMinMax.cpp	2	// STOPGAP: copy of L4_SpatialAnalogs 0065a5d0 changeMinMax WITHOUT the toy addNode/findNode/destroyNode wrapper bodies (those called abs-0 onAddNode/onFindNode/onDestroyNode).
+other	ZN_ValueConvertEnums.cpp	2	// STOPGAP: Value::convert<SurfaceType> / convert<Controller::InputType> as plain any_cast refs. The exe calls boost::any_cast<Enum&>(any&)
+other	_tmp_exactness_equalvalues_bool_trial_20261204.cpp	27	// STOPGAP: preserve target's right-to-left getValue evaluation in Vector3 property equality.
+other	_tmp_exactness_equalvalues_bool_trial_20261204.cpp	36	// STOPGAP: isolated native codegen trial based on the adjacent exact Vector3 specialization.

@@ -1,0 +1,291 @@
+
+============================== 21:27:27 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/JointInstance.h"
+#include "v8world/Joints2008.h"
+
+namespace RBX
+{
+	// 005e49a0: vendor JointInstance.cpp default constructor.
+	// INFERRED: `new GlueJoint()` is operator new(0x120) (func_006a0920) followed by GlueJoint::GlueJoint (00646b60).
+	// INFERRED: the base ctor call (005e4010) is the DescribedCreatable<Glue, JointInstance, sGlue>(Joint*) constructor.
+	// The vtable stores (+0x00, +0x10, ..., +0x130) are the inlined base-class vptr fixups.
+	Glue::Glue()
+		: DescribedCreatable<Glue, JointInstance, sGlue>(new GlueJoint())
+	{
+	}
+}
+```
+============================== 21:28:25 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/JointInstance.h"
+
+// INFERRED: Joints2008.h redefines RBX::Joint, which JointInstance.h already declares, so it is
+// not included. The allocator and the GlueJoint constructor are reached through fixed-name externs.
+extern "C" void* fn_006a0920(int size);                       // operator new (called with 0x120)
+extern "C" void* __fastcall fn_00646b60(void* self, int unusedEdx); // RBX::GlueJoint::GlueJoint()
+
+namespace RBX
+{
+	// 005e49a0: vendor JointInstance.cpp default constructor.
+	// INFERRED: `new GlueJoint()` is operator new(0x120) followed by GlueJoint::GlueJoint (00646b60),
+	// with a null check on the allocation result.
+	// INFERRED: the base ctor call (005e4010) is DescribedCreatable<Glue, JointInstance, sGlue>(Joint*).
+	// The vtable stores (+0x00 ... +0x130) are the inlined vptr fixups of the Glue hierarchy.
+	static inline Joint* newGlueJoint()
+	{
+		void* mem = fn_006a0920(0x120);
+		void* obj = 0;
+		if (mem)
+			obj = fn_00646b60(mem, 0);
+		return reinterpret_cast<Joint*>(obj);
+	}
+
+	Glue::Glue()
+		: DescribedCreatable<Glue, JointInstance, sGlue>(newGlueJoint())
+	{
+	}
+}
+```
+============================== 21:31:34 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/JointInstance.h"
+
+// INFERRED: allocator (called with 0x120) reached through a fixed-name extern.
+extern "C" void* fn_006a0920(int size);
+
+namespace RBX
+{
+	// INFERRED: Joints2008.h redefines RBX::Joint, so it is not included. GlueJoint is declared
+	// locally with its real constructor symbol (??0GlueJoint@RBX@@QAE@XZ, 00646b60), left external.
+	// The constructor is a real C++ function that may throw, so `new GlueJoint()` gets the
+	// state -1 -> 0 -> -1 EH frame seen in the original.
+	class GlueJoint
+	{
+	public:
+		GlueJoint();
+		static void* operator new(size_t)
+		{
+			return fn_006a0920(0x120);
+		}
+		static void operator delete(void*)
+		{
+		}
+	};
+
+	// 005e49a0: vendor JointInstance.cpp default constructor.
+	// INFERRED: base ctor (005e4010) is DescribedCreatable<Glue, JointInstance, sGlue>(Joint*).
+	Glue::Glue()
+		: DescribedCreatable<Glue, JointInstance, sGlue>(reinterpret_cast<Joint*>(new GlueJoint()))
+	{
+	}
+}
+```
+============================== 17:54:28 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/JointInstance.h"
+#include "v8world/Joints2008.h"
+
+namespace RBX
+{
+	// INFERRED: vendor default constructor; allocates a GlueJoint (0x120 bytes) and passes it to the base.
+	Glue::Glue()
+		: DescribedCreatable<Glue, JointInstance, sGlue>(new GlueJoint())
+	{
+	}
+}
+```
+
+============================== 17:54:51 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/JointInstance.h"
+
+// INFERRED: Joints2008.h clashes with the other headers (Joint is redefined), so the
+// GlueJoint construction goes through a file-local stand-in that calls the real constructor.
+extern "C" void* fn_006a0920(unsigned int size);
+extern "C" void __fastcall fn_00646b60(void* self, int unusedEdx);
+extern "C" void fn_006a0920_free(void* p);
+
+struct Local_00646b60
+{
+	char pad[0x120];
+	Local_00646b60() { fn_00646b60(this, 0); }
+	static void* operator new(unsigned int size) { return fn_006a0920(size); }
+	// INFERRED: placement delete used only on the exception path
+	static void operator delete(void* p) { fn_006a0920_free(p); }
+};
+
+namespace RBX
+{
+	// INFERRED: vendor default constructor; allocates a GlueJoint (0x120 bytes) and passes it to the base.
+	Glue::Glue()
+		: DescribedCreatable<Glue, JointInstance, sGlue>(reinterpret_cast<Joint*>(new Local_00646b60()))
+	{
+	}
+}
+```
+
+============================== 17:55:03 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/JointInstance.h"
+
+// INFERRED: Joints2008.h clashes with the other headers (Joint is redefined), so the
+// GlueJoint construction goes through a file-local stand-in that calls the real constructor.
+extern "C" void* fn_006a0920(unsigned int size);
+extern "C" void __fastcall fn_00646b60(void* self, int unusedEdx);
+
+struct Local_00646b60
+{
+	char pad[0x120];
+	Local_00646b60() { fn_00646b60(this, 0); }
+	static void* operator new(unsigned int size) { return fn_006a0920(size); }
+	// INFERRED: placement delete used only on the exception path
+	static void operator delete(void* p) { ::operator delete(p); }
+};
+
+namespace RBX
+{
+	// INFERRED: vendor default constructor; allocates a GlueJoint (0x120 bytes) and passes it to the base.
+	Glue::Glue()
+		: DescribedCreatable<Glue, JointInstance, sGlue>(reinterpret_cast<Joint*>(new Local_00646b60()))
+	{
+	}
+}
+```
+
+============================== 18:16:02 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/JointInstance.h"
+#include "v8world/Joints2008.h"
+
+namespace RBX
+{
+	// INFERRED: vendor ctor creates the GlueJoint (operator new 0x120 + GlueJoint::GlueJoint())
+	// and forwards it to the DescribedCreatable base constructor.
+	Glue::Glue()
+		: DescribedCreatable<Glue, JointInstance, sGlue>(new GlueJoint())
+	{
+	}
+}
+```
+
+============================== 18:16:20 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/JointInstance.h"
+
+// INFERRED: Joints2008.h clashes with other headers (redefinition errors), so the GlueJoint
+// allocation and constructor are reached through fixed-name externs instead of that header.
+extern "C" void* fn_006a0920(int size);
+extern "C" void* __fastcall fn_00646b60(void* self, int unusedEdx);
+
+namespace RBX
+{
+	// INFERRED: vendor ctor creates the GlueJoint (operator new 0x120 + GlueJoint::GlueJoint())
+	// and forwards it to the DescribedCreatable base constructor.
+	Glue::Glue()
+		: DescribedCreatable<Glue, JointInstance, sGlue>(
+			[]() -> Joint* {
+				void* p = fn_006a0920(0x120);
+				return p ? static_cast<Joint*>(fn_00646b60(p, 0)) : 0;
+			}())
+	{
+	}
+}
+```
+
+============================== 18:16:34 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/JointInstance.h"
+
+// INFERRED: Joints2008.h clashes with other headers (redefinition errors), so the GlueJoint
+// allocation and constructor are reached through fixed-name externs instead of that header.
+extern "C" void* fn_006a0920(int size);
+extern "C" void* __fastcall fn_00646b60(void* self, int unusedEdx);
+
+namespace RBX
+{
+	// INFERRED: file-local helper replacing a lambda (not available in MSVC 2008).
+	// It performs operator new 0x120 plus GlueJoint::GlueJoint().
+	static Joint* Local_005e49a0_newGlueJoint()
+	{
+		void* p = fn_006a0920(0x120);
+		return p ? static_cast<Joint*>(fn_00646b60(p, 0)) : 0;
+	}
+
+	// INFERRED: vendor ctor forwards the new GlueJoint to the DescribedCreatable base constructor.
+	Glue::Glue()
+		: DescribedCreatable<Glue, JointInstance, sGlue>(Local_005e49a0_newGlueJoint())
+	{
+	}
+}
+```
+
+============================== 18:27:20 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/JointInstance.h"
+#include "v8world/Joints2008.h"
+
+namespace RBX
+{
+	// INFERRED: 2008 build derives from JointInstance (not AutoJoint); the default ctor
+	// allocates a GlueJoint (0x120 bytes) and passes it to the Joint* constructor.
+	Glue::Glue()
+		: DescribedCreatable<Glue, JointInstance, sGlue>(new GlueJoint())
+	{
+	}
+}
+```
+
+============================== 18:27:44 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/JointInstance.h"
+
+namespace RBX
+{
+	// INFERRED: Joints2008.h conflicts with the other headers, so GlueJoint is only declared
+	// here. Its constructor (??0GlueJoint@RBX@@QAE@XZ, 0x00646b60) is defined elsewhere, and the
+	// padding gives sizeof == 0x120 to match the original allocation.
+	class GlueJoint
+	{
+	public:
+		GlueJoint();
+	private:
+		char Local_005e49a0_pad[0x120];
+	};
+
+	// INFERRED: the 2008 build derives from JointInstance (not AutoJoint); the default
+	// ctor allocates a GlueJoint and passes it to the Joint* constructor.
+	Glue::Glue()
+		: DescribedCreatable<Glue, JointInstance, sGlue>(reinterpret_cast<Joint*>(new GlueJoint()))
+	{
+	}
+}
+```
+
+============================== 18:27:53 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8world/Joints2008.h"
+#include "v8datamodel/JointInstance.h"
+
+namespace RBX
+{
+	// INFERRED: the 2008 build derives from JointInstance (not AutoJoint); the default
+	// ctor allocates a GlueJoint (0x120 bytes) and passes it to the Joint* constructor.
+	Glue::Glue()
+		: DescribedCreatable<Glue, JointInstance, sGlue>(new GlueJoint())
+	{
+	}
+}
+```

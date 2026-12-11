@@ -1,0 +1,28 @@
+
+============================== 16:53:46 api:claude-sonnet-5-5
+This is a compiler-generated dynamic atexit destructor for the static `Sky::prop_SkyRt`. The disassembly shows it loading a pointer from a global at 0x974610, calling `operator delete` on it if non-null, and then storing the constant 0x80b730 into a global at 0x9745f8 (a vtable pointer reset).
+
+That pattern matches a `BoundProp<TextureId,1>` destructor in which a heap-allocated member (probably a descriptor or string) is deleted, followed by the base destructor writing its vtable. Since the static's members live at fixed addresses, I modeled the object as a struct with a vtable pointer at 0x9745f8 and the deleted pointer at 0x974610, a 0x18 offset from the vtable pointer.
+
+I could not see the real `BoundProp` header, so the struct layout and the object definition are guesses. Defining `prop_SkyRt` as an `Obj` with a vtable slot and a pointer at offset 0x18 should produce the same code. The member is deleted with `operator delete`, which is the `??3@YAXPAX@Z` callee. A named target would normally be defined as the real mangled symbol, which can't be written in source, so this is the closest approximation.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: layout of the static; only the vtable slot and the deleted pointer matter.
+struct FakeProp {
+    void* vtbl;
+    char pad[0x14];
+    void* owned;
+};
+
+extern FakeProp g_prop_SkyRt;
+extern char g_vtbl_80b730[];
+
+// INFERRED: stands in for the compiler-generated atexit destructor.
+extern "C" void fn_007fcc90()
+{
+    if (g_prop_SkyRt.owned)
+        operator delete(g_prop_SkyRt.owned);
+    g_prop_SkyRt.vtbl = g_vtbl_80b730;
+}
+```

@@ -1,0 +1,96 @@
+
+============================== 16:52:13 api:claude-sonnet-5-5
+This is a static initializer for a global `std::string` set to "Entity", followed by an `atexit` registration of its destructor. I defined it as a file-scope global string at 0x97dba8, which I can't place at a fixed address in source. Instead I keep the analog's shape: call the constructor through an imported pointer and register the destructor stub with `atexit`.
+
+The `call dword ptr [0x802458]` is an import call to the `std::string` constructor from `const char*`, with ecx as `this`. The simplest way to reproduce it is a real `std::string` global with a constructor and a destructor, which gives the same pattern: construct, then `atexit` of a stub that destroys it. The stub address 0x801570 is a separate function, and `atexit` is called through `0x6a17af`, which the compiler emits for a global's dynamic initializer.
+
+I use `std::string g_entity("Entity");` as the global. Its initializer function matches the target body, and the compiler would generate the dtor stub itself. The function must be named `fn_007f90e0` with C linkage, so I define it as the initializer by hand. To keep the stub external I declare `extern "C" void fn_00801570(void)` and pass it to `atexit`, and I declare the global as `extern std::string g_0097dba8`. For the constructor, I call placement `new` on it, which compiles to the `basic_string(const char*)` call with ecx set.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <new>
+#include <stdlib.h>
+
+// INFERRED: global std::string at 0x97dba8 and its atexit destructor stub at 0x801570
+extern std::string g_0097dba8;
+extern "C" void fn_00801570(void);
+
+extern "C" void fn_007f90e0(void)
+{
+    new (&g_0097dba8) std::string("Entity");
+    atexit(fn_00801570);
+}
+```
+============================== 16:52:28 api:claude-sonnet-5-5
+The previous draft emitted an EH frame because the `std::string` constructor can throw and the code needs unwinding. The original has none, so the constructor must be treated as non-throwing. The analog uses a raw `__thiscall` function pointer and a plain extern "C" `final`, which compiles without EH state. I copy that shape.
+
+The original calls `[0x802458]`, an import through the IAT, so the constructor pointer is an imported function pointer. A function-pointer global declared `extern` would be called as `call dword ptr [addr]`, which matches. The `mov ecx, 0x97dba8` shows the object address is a constant, and `push 0x84e53c` is the string literal pointer. I use a literal address cast for the string, since the `'Entity'` literal is in the rdata at 0x84e53c.
+
+The atexit call goes to 0x6a17af and is followed by `pop ecx`, which means the `atexit` argument is pushed and the callee is `_atexit` as `int __cdecl`. I declare the callee as an extern "C" function, `fn_006a17af`, taking a function pointer. The destructor stub is `fn_00801570`.
+
+To avoid the mismatch in the string pointer, I use a `const char*` extern for the literal (a placeholder name), though a literal in the source would also be placed in .rdata. The original address is a link-time constant, so an extern array declaration at the right address is the usual approach. I declare `extern const char g_0084e53c[]`.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: string constructor imported from MSVCP90 via IAT slot, called thiscall
+typedef void (__thiscall *StringCtorFn)(void* self, const char* s);
+extern StringCtorFn g_00802458;
+
+// INFERRED: global std::string storage at 0x97dba8 and its atexit destructor stub at 0x801570
+extern char g_0097dba8[];
+extern const char g_0084e53c[];
+
+extern "C" void fn_00801570(void);
+extern "C" int fn_006a17af(void (*f)(void));
+
+extern "C" void fn_007f90e0(void)
+{
+    g_00802458(g_0097dba8, g_0084e53c);
+    fn_006a17af(fn_00801570);
+}
+```
+============================== 16:53:20 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <new>
+#include <cstdlib>
+
+extern std::string g_0097dba8;
+extern "C" void __cdecl fn_00801570();
+
+extern "C" void __cdecl fn_007f90e0()
+{
+    new (&g_0097dba8) std::string("Entity");
+    atexit(fn_00801570);
+}
+```
+============================== 16:53:51 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+#include <cstdlib>
+
+// INFERRED: Minimal declarations for the imported string constructor.
+namespace std {
+    template<class T> struct char_traits;
+    template<class T> class allocator;
+
+    template<class T, class Traits, class Allocator>
+    class basic_string {
+    public:
+        __declspec(dllimport) basic_string(const T*);
+    };
+}
+
+extern char g_0097dba8;
+extern "C" void __cdecl fn_00801570();
+
+extern "C" void __cdecl fn_007f90e0()
+{
+    new (&g_0097dba8) std::basic_string<char, std::char_traits<char>, std::allocator<char> >("Entity");
+    atexit(fn_00801570);
+}
+```

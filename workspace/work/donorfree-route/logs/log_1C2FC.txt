@@ -1,0 +1,96 @@
+26.11.2026 15:38.543 Log "Roblox"
+15:38:19.543           ROBLOX InitInstance
+15:38:19.547           C:\Users\colin\RoConstruct\work\donorfree-route\run\RobloxQT.exe -script C:\Users\colin\RoConstruct\work\donorfree-route\feature_test.lua
+15:38:19.564           setAssetFolder C:\Users\colin\ROCONS~1\work\DONORF~1\run\content
+15:38:19.731           Exception thrown in loadState singleton NetworkSettings already exists
+15:38:19.731           GlobalSettings ---------------------------------------
+15:38:19.731           	Network
+15:38:19.731           		Simulator.ExtraPingVariance: 0
+15:38:19.731           		Simulator.MaxSendBPS: 0
+15:38:19.731           		Replication.MaxSendBuffer: 1
+15:38:19.731           		Simulator.MinExtraPing: 0
+15:38:19.731           		Data.Name: Network
+15:38:19.731           		Replication.PhysicsMtuAdjust: -80
+15:38:19.731           		Replication.PhysicsReceive: Interpolation
+15:38:19.731           		Replication.PhysicsReplicationUpdateRate: 3000
+15:38:19.731           		Replication.PhysicsSend: ErrorComputation
+15:38:19.731           		Diagnostics.PrintInstances: false
+15:38:19.731           		Diagnostics.PrintPacketBuffer: false
+15:38:19.731           		Diagnostics.PrintPhysicsErrors: false
+15:38:19.731           		Diagnostics.PrintProperties: false
+15:38:19.731           		Replication.ReplicationMtuAdjust: -200
+15:38:19.731           		Replication.SendRate: 90
+15:38:19.731           		Diagnostics.Test1: false
+15:38:19.731           		Diagnostics.Test2: false
+15:38:19.731           		Diagnostics.Test3: false
+15:38:19.731           		Diagnostics.Test4: false
+15:38:19.731           		Behavior.archivable: true
+15:38:19.731           		Data.className: NetworkSettings
+15:38:19.731           	Rendering
+15:38:19.731           		Qaulity.AASamples: None
+15:38:19.731           		General.Antialiasing: Off
+15:38:19.731           		General.Bevels: Automatic
+15:38:19.731           		Screen.FullscreenSize: 800, 600
+15:38:19.731           		Data.Name: Rendering
+15:38:19.731           		General.Shadow: Automatic
+15:38:19.731           		Screen.WindowSize: 800, 600
+15:38:19.731           		Performance._AggregateSize: 1
+15:38:19.731           		Behavior.archivable: true
+15:38:19.731           		Data.className: RenderSettings
+15:38:19.731           		Performance.delaySwapBuffer: true
+15:38:19.731           		General.frameRateManager: Automatic
+15:38:19.731           		General.graphicsMode: Automatic
+15:38:19.731           		Qaulity.maxMeshDetail: 50
+15:38:19.731           		Qaulity.maxShadingQuality: 20
+15:38:19.731           		Qaulity.minMeshDetail: 50
+15:38:19.731           		Qaulity.minShadingQuality: 20
+15:38:19.731           		Qaulity.profileName: 
+15:38:19.731           	Authoring
+15:38:19.731           		Data.Name: Authoring
+15:38:19.732           		Browsing.ShowPreliminaryObjects: true
+15:38:19.732           		Behavior.archivable: true
+15:38:19.732           		Data.className: Authoring
+15:38:19.732           	Diagnostics
+15:38:19.732           		Throttle.30FpsThrottle: true
+15:38:19.732           		Errors.AssertAction: CrashOnAssert
+15:38:19.832           		Profile.CPU: ?
+15:38:19.932           		Profile.CpuCount: 0
+15:38:20.032           		Profile.CpuSpeed: 3609
+15:38:20.032           		Throttle.DistributedPhysics: false
+15:38:20.147           		Profile.GfxCard: NVIDIA GeForce RTX 3070 Ti drv=?
+15:38:20.248           		Profile.GlVendor: ?
+15:38:20.248           		Data.Name: Diagnostics
+15:38:20.248           		Profile.OsPlatformId: 2
+15:38:20.248           		Profile.OsVer: 148.6.2.9200
+15:38:20.248           		Throttle.PhysicsEnviromentalThrottle: DefaultAuto
+15:38:20.248           		Profiling.ProfilerBucketTimeSpan: 0
+15:38:20.248           		Profiling.ProfilerWindow: 0
+15:38:20.348           		Profile.RAM: 2047
+15:38:20.448           		Profile.Resolution: 1920x1080
+15:38:20.549           		Profile.ShaderModel: 0
+15:38:20.549           		Display.ShowAnchors: false
+15:38:20.549           		Display.ShowModelCoords: false
+15:38:20.549           		Display.ShowPartCoords: false
+15:38:20.549           		Display.ShowUnalignedParts: false
+15:38:20.549           		Display.ShowWorldCoords: false
+15:38:20.549           		Errors.SoundWarnings: false
+15:38:20.549           		Profile.SystemProductName: ?
+15:38:20.549           		Errors.ValidatingDebug: false
+15:38:20.649           		Profile.VideoMemory: 0
+15:38:20.649           		Behavior.archivable: true
+15:38:20.649           		Data.className: DebugSettings
+15:38:20.649           		Errors.errorReporting: Prompt
+15:38:20.649           		Scripts.ioEnabled: false
+15:38:20.649           		Scripts.stackTracingEnabled: true
+15:38:20.649           	Game Options
+15:38:20.649           		Online.ChatHistory: 50
+15:38:20.649           		Online.ChatScrollLength: 5
+15:38:20.649           		Debug.FunnyPhysics: false
+15:38:20.649           		Data.Name: Game Options
+15:38:20.649           		Sound.SoftwareSound: false
+15:38:20.649           		Sound.SoundEnabled: true
+15:38:20.649           		Behavior.archivable: true
+15:38:20.649           		Data.className: GameSettings
+15:38:20.649           End GlobalSettings -----------------------------------
+15:38:22.176  Warning: Direct3D error: "Cannot open window.". Trying OpenGL stable.
+15:38:22.489  Error:   Doc script:1: '<name>' expected near '\'

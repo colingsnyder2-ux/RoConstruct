@@ -1,0 +1,128 @@
+
+============================== 17:17:44 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: whole body is a guess from the disassembly. Compile check was denied, so it is untested.
+extern "C" char* fn_00492e00(void* self);
+extern "C" int __fastcall fn_00489910(void* self, int unusedEdx, float* rect);
+extern "C" int __fastcall fn_0048b8a0(void* self, int unusedEdx, float* rect, void* a2, void* a3);
+extern "C" void* __fastcall fn_0048ae50(void* self, int unusedEdx, float* v);
+extern "C" void* fn_004930d0_get_head(const void* model);
+extern "C" const float* fn_00598cb0_cf(void* part);
+extern "C" void fn_005185f0_xz(const float* v, float* out);
+extern "C" char g_0096fcf0[];
+extern "C" char g_0096fdd0[];
+extern "C" const double g_00821e00;
+extern "C" const float g_00819bac;
+
+extern "C" void __fastcall fn_004930d0(char* self, int unusedEdx, void* arg)
+{
+    char* cam = fn_00492e00(self);
+    if (!cam) return;
+    void* chr = *(void**)(self + 0x170);
+    if (!chr) return;
+    void* head = fn_004930d0_get_head(chr);
+    if (!head) return;
+    float r[4];
+    fn_00489910(self, 0, r);
+    float w = r[2] - r[0];
+    float h = r[3] - r[1];
+    float xz[2];
+    fn_005185f0_xz(fn_00598cb0_cf(head) + 9, xz);
+    float s = (float)((1.0f / *(float*)(cam + 0x1c0)) * *(double*)(cam + 0x1c8));
+    float sx, sy;
+    if (g_00821e00 > s) { sx = w * g_00819bac; sy = h * g_00819bac; }
+    else { sx = w; sy = h; }
+    float out[4];
+    out[0] = xz[0] - sx; out[1] = xz[1] - sy; out[2] = xz[0] + sx; out[3] = xz[1] + sy;
+    fn_0048b8a0(self, 0, out, g_0096fcf0, g_0096fdd0);
+    fn_0048ae50(arg, 0, xz);
+}
+```
+
+============================== 17:18:01 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: whole body is a guess from the disassembly. Untested against the compiler.
+extern "C" char* fn_00492e00(void* self);
+extern "C" int __fastcall fn_00489910(void* self, int unusedEdx, float* rect);
+extern "C" int __fastcall fn_0048b8a0(void* self, int unusedEdx, float* rect, void* a2, void* a3);
+extern "C" void* __fastcall fn_0048ae50(void* self, int unusedEdx, float* v);
+extern "C" void* fn_005d75a0(const void* model);
+extern "C" const float* __fastcall fn_00598cb0(void* part);
+extern "C" void __fastcall fn_005185f0(const float* v, int unusedEdx, float* out);
+extern "C" char g_0096fcf0[];
+extern "C" char g_0096fdd0[];
+extern "C" const double g_00821e00;
+extern "C" const float g_00819bac;
+
+extern "C" void __fastcall fn_004930d0(char* self, int unusedEdx, void* arg)
+{
+    char* cam = fn_00492e00(self);
+    if (!cam) return;
+    void* chr = *(void**)(self + 0x170);
+    if (!chr) return;
+    void* head = fn_005d75a0(chr);
+    if (!head) return;
+    float r[4];
+    fn_00489910(self, 0, r);
+    float w = r[2] - r[0];
+    float h = r[3] - r[1];
+    float xz[2];
+    fn_005185f0(fn_00598cb0(head) + 9, 0, xz);
+    float s = (float)((1.0f / *(float*)(cam + 0x1c0)) * *(double*)(cam + 0x1c8));
+    float sx, sy;
+    if (g_00821e00 > s) { sx = w * g_00819bac; sy = h * g_00819bac; }
+    else { sx = w; sy = h; }
+    float out[4];
+    out[0] = xz[0] - sx; out[1] = xz[1] - sy; out[2] = xz[0] + sx; out[3] = xz[1] + sy;
+    fn_0048b8a0(self, 0, out, g_0096fcf0, g_0096fdd0);
+    fn_0048ae50(arg, 0, xz);
+}
+```
+
+============================== 17:18:37 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: whole body is a guess from the disassembly. Untested against the compiler.
+// INFERRED: callees are real __thiscall; the uninitialized dummy edx arg keeps the compiler from emitting "xor edx,edx".
+extern "C" char* fn_00492e00(void* self);
+extern "C" int __fastcall fn_00489910(void* self, int unusedEdx, float* rect);
+extern "C" int __fastcall fn_0048b8a0(void* self, int unusedEdx, float* rect, void* a2, void* a3);
+extern "C" void* __fastcall fn_0048ae50(void* self, int unusedEdx, float* v);
+extern "C" void* fn_005d75a0(const void* model);
+extern "C" const float* __fastcall fn_00598cb0(void* part, int unusedEdx);
+extern "C" void __fastcall fn_005185f0(const float* v, int unusedEdx, float* out);
+extern "C" char g_0096fcf0[];
+extern "C" char g_0096fdd0[];
+extern "C" const double g_00821e00;
+extern "C" const double g_00821df8;
+extern "C" const float g_00819bac;
+extern "C" const float g_0081c434;
+
+extern "C" void __fastcall fn_004930d0(char* self, int unusedEdx, float* arg)
+{
+    int u;
+    char* cam = fn_00492e00(self);
+    if (!cam) return;
+    void* chr = *(void**)(self + 0x170);
+    if (!chr) return;
+    void* head = fn_005d75a0(chr);
+    if (!head) return;
+    float r[4];
+    fn_00489910(self, u, r);
+    float w = r[2] - r[0];
+    float h = r[3] - r[1];
+    float xz[2];
+    fn_005185f0(fn_00598cb0(head, u) + 9, u, xz);
+    double s = (1.0f / *(float*)(cam + 0x1c0)) * *(double*)(cam + 0x1c8);
+    float sx, sy;
+    if (g_00821e00 < s) { sx = w * g_00819bac; sy = h * g_00819bac; }
+    else if (g_00821df8 > s) { sx = w + g_0081c434; sy = g_0081c434 + h; }
+    else { sx = w; sy = h; }
+    float out[4];
+    out[0] = xz[0] - sx; out[1] = xz[1] - sy; out[2] = xz[0] + sx; out[3] = xz[1] + sy;
+    fn_0048b8a0(self, u, out, g_0096fcf0, g_0096fdd0);
+    fn_0048ae50(arg, u, xz);
+}
+```

@@ -1,0 +1,13 @@
+_fn_004d9870=?initializeTable_004d9870@@YAXXZ
+??0Table_004d9870@@QAE@XZ=func_004d9400
+?table_004d9870@@3PAUTable_004d9870@@A=dat_00972730
+_fn_004d98d0=?initializeTable_004d98d0@@YAXXZ
+??0Table_004d98d0@@QAE@XZ=func_004d94b0
+?table_004d98d0@@3PAUTable_004d98d0@@A=dat_00972734
+_fn_004d9930=?initializeTable_004d9930@@YAXXZ
+??0Table_004d9930@@QAE@XZ=func_004d9560
+?table_004d9930@@3PAUTable_004d9930@@A=dat_00972738
+?disconnect@Connection_00595370@@QAEXXZ=func_00595230
+_sub_495E60=?func_00495e60@@YAXXZ
+_sub_495E70=?func_00495e70@@YAXXZ
+_fn_0051e380=?func_0051e380@@YAXXZ

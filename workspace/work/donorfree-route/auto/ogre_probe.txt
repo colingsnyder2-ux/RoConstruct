@@ -1,0 +1,287 @@
+image base 00400000 (delta +0)
+POSTCMD to ['0x52060a']
+C++ throw #1 (type .?AVItemIdentityException@Ogre@@, thread 16228 main); code addresses on stack:
+    005393d7 ?createContact@ContactManager@RBX@@AAEPAVContact@2@PAVPrimitive@2@0@Z+c7
+    0058d214 __catch$?initialize@RbxOgreView@@QAEXHPAUHWND__@@HHHV?$basic_string@DU?$char_traits@D@std@+370
+    0090d498 __ehhandler$?initialize@RbxOgreView@@QAEXHPAUHWND__@@HHHV?$basic_string@DU?$char_traits@D@+0
+    00726567 ?Reposition@CXTPControlGallery@@IAEXXZ+7
+    00446542 func_0045cbf0+4b2
+    008f6948 __ehhandler$?sub_412d50@@YAPAUObject@@XZ+0
+    00420e22 func_00429b50+2
+    00420e22 func_00429b50+2
+    00420e22 func_00429b50+2
+    008fc045 __ehhandler$?initialize@CRobloxWndRenderer@@QAEXHH@Z+0
+    007ecf8f ?createRenderer@CRobloxWnd@@QAEXHH@Z+2f
+    007ed0ee ?OnCreate@CRobloxWnd@@QAEHPAUtagCREATESTRUCTA@@@Z+6e
+    007ed080 ?OnCreate@CRobloxWnd@@QAEHPAUtagCREATESTRUCTA@@@Z+0
+    009247b0 __ehhandler$?OnCreate@CRobloxWnd@@QAEHPAUtagCREATESTRUCTA@@@Z+0
+    esp+00c 76c3d444 KernelBase.dll
+    esp+01c 1037a9ac rgmain.dll
+    esp+024 1006f73d rgmain.dll
+    esp+040 10279978 rgmain.dll
+    esp+048 10003a20 rgmain.dll
+    esp+05c 72f2df60 msvcr90.dll
+    esp+08c 1037a9ac rgmain.dll
+    esp+094 10144bdb rgmain.dll
+    esp+09c 1037a9ac rgmain.dll
+    esp+0bc 00e56400 RobloxShot.exe
+    esp+0cc 00ffff00 RobloxShot.exe
+    esp+0d8 72f2324b msvcr90.dll
+    esp+0e0 772b0d40 ntdll.dll
+    esp+100 772b0d40 ntdll.dll
+    esp+110 772c3812 ntdll.dll
+    esp+118 772c3820 ntdll.dll
+    esp+160 7726d1fa ntdll.dll
+    esp+184 772b0d40 ntdll.dll
+    esp+194 72f33c1b msvcr90.dll
+    esp+1a0 72f33c3a msvcr90.dll
+    esp+1bc 72f069ed msvcr90.dll
+    esp+1d8 72e44f2a msvcp90.dll
+    esp+1f0 72e45242 msvcp90.dll
+    esp+204 1029090c rgmain.dll
+    esp+220 72e44f2a msvcp90.dll
+    esp+244 00a7b214 RobloxShot.exe
+    esp+250 72e459d5 msvcp90.dll
+    esp+25c 00a7b214 RobloxShot.exe
+    esp+27c 72e4642f msvcp90.dll
+    esp+290 72e46458 msvcp90.dll
+    esp+294 00a7b214 RobloxShot.exe
+    esp+2a8 10286370 rgmain.dll
+    esp+2d0 00020000 C_1252.NLS
+    esp+304 0001ecc5 C_1252.NLS
+    esp+308 03030700 RobloxShot.exe
+    esp+30c 03030300 RobloxShot.exe
+    esp+310 03030300 RobloxShot.exe
+    esp+37c 00ffffff RobloxShot.exe
+    esp+380 00ffffff RobloxShot.exe
+    esp+3bc 03000300 RobloxShot.exe
+    esp+3e4 03030700 RobloxShot.exe
+    esp+3fc 76ce76eb KernelBase.dll
+    esp+400 76ce770e KernelBase.dll
+    esp+41c 772b0d40 ntdll.dll
+    esp+43c 772c2339 ntdll.dll
+    esp+448 7726dba0 ntdll.dll
+    esp+490 772b0d40 ntdll.dll
+    esp+49c 772b0d40 ntdll.dll
+    esp+4ac 772c3812 ntdll.dll
+    esp+4b4 772c3820 ntdll.dll
+    esp+530 72f33c1b msvcr90.dll
+    esp+53c 72f33c3a msvcr90.dll
+    esp+54c 656c6900 d3d9.dll
+    esp+550 74737953 windows.storage.dll
+    esp+578 74006d00 iertutil.dll
+    esp+5a4 656e6563 d3d9.dll
+    esp+5a8 616e614d nvd3dum.dll
+    esp+5c8 00ffffff RobloxShot.exe
+    esp+600 7573931d user32.dll
+    esp+610 75739427 user32.dll
+    esp+614 757393b7 user32.dll
+    esp+61c 772e96c0 ntdll.dll
+    esp+650 00010001 C_1252.NLS
+    esp+654 772c5c5e ntdll.dll
+    esp+664 00010100 C_1252.NLS
+    esp+66c 65646f6e nvd3dum.dll
+    esp+670 6c756166 msxml3.dll
+    esp+674 757d0074 user32.dll
+    esp+688 6cfe0364 mfc90.dll
+    esp+6a0 64615200 nvd3dum.dll
+    esp+6a8 757dd400 user32.dll
+    esp+6b8 772693ec ntdll.dll
+    esp+72c 75738863 user32.dll
+    esp+730 746e4900 windows.storage.dll
+    esp+7b4 6d02bd09 mfc90.dll
+    esp+7d4 00a0a758 RobloxShot.exe
+    esp+7d8 00a0a750 RobloxShot.exe
+    esp+7e8 6cfe06b0 mfc90.dll
+    esp+7fc 7574cf10 user32.dll
+    esp+80c 75793a57 user32.dll
+    esp+818 75793a57 user32.dll
+    esp+81c 772e96c0 ntdll.dll
+    esp+848 772c5c5e ntdll.dll
+    esp+850 6d1eb11a mfc90.dll
+    esp+87c 6d02ba49 mfc90.dll
+    esp+89c 6d02a63d mfc90.dll
+    esp+8b0 6d02855d mfc90.dll
+    esp+8bc 00b90c34 RobloxShot.exe
+    esp+8d8 6d029166 mfc90.dll
+    esp+8dc 6d02869a mfc90.dll
+    esp+8e0 6d02871f mfc90.dll
+    esp+8e4 6d02a784 mfc90.dll
+    esp+8ec 6d02855d mfc90.dll
+    esp+8f8 6d1e912d mfc90.dll
+    esp+904 6d02a8c9 mfc90.dll
+    esp+928 6d0285b3 mfc90.dll
+C++ throw #2 (type .?AVruntime_error@std@@, thread 16228 main); code addresses on stack:
+    0058d482 __catch$?initialize@RbxOgreView@@QAEXHPAUHWND__@@HHHV?$basic_string@DU?$char_traits@D@std@+4f
+    0058d433 __catch$?initialize@RbxOgreView@@QAEXHPAUHWND__@@HHHV?$basic_string@DU?$char_traits@D@std@+0
+    0058d433 __catch$?initialize@RbxOgreView@@QAEXHPAUHWND__@@HHHV?$basic_string@DU?$char_traits@D@std@+0
+    0058d433 __catch$?initialize@RbxOgreView@@QAEXHPAUHWND__@@HHHV?$basic_string@DU?$char_traits@D@std@+0
+    0058d433 __catch$?initialize@RbxOgreView@@QAEXHPAUHWND__@@HHHV?$basic_string@DU?$char_traits@D@std@+0
+    0090d498 __ehhandler$?initialize@RbxOgreView@@QAEXHPAUHWND__@@HHHV?$basic_string@DU?$char_traits@D@+0
+    0090d498 __ehhandler$?initialize@RbxOgreView@@QAEXHPAUHWND__@@HHHV?$basic_string@DU?$char_traits@D@+0
+    005393d7 ?createContact@ContactManager@RBX@@AAEPAVContact@2@PAVPrimitive@2@0@Z+c7
+    0058d214 __catch$?initialize@RbxOgreView@@QAEXHPAUHWND__@@HHHV?$basic_string@DU?$char_traits@D@std@+370
+    0090d498 __ehhandler$?initialize@RbxOgreView@@QAEXHPAUHWND__@@HHHV?$basic_string@DU?$char_traits@D@+0
+    00726567 ?Reposition@CXTPControlGallery@@IAEXXZ+7
+    00446542 func_0045cbf0+4b2
+    008f6948 __ehhandler$?sub_412d50@@YAPAUObject@@XZ+0
+    00420e22 func_00429b50+2
+    esp+00c 76c3d444 KernelBase.dll
+    esp+01c 00b84a50 RobloxShot.exe
+    esp+020 72e459d5 msvcp90.dll
+    esp+040 72e463aa msvcp90.dll
+    esp+04c 72e463b5 msvcp90.dll
+    esp+05c 72f2df60 msvcr90.dll
+    esp+08c 00b84a50 RobloxShot.exe
+    esp+09c 00b84a50 RobloxShot.exe
+    esp+0a0 72f2dfb7 msvcr90.dll
+    esp+0c0 72f2df04 msvcr90.dll
+    esp+0d4 72f2dbcd msvcr90.dll
+    esp+0dc 00b808fc RobloxShot.exe
+    esp+0ec 72f2cfa6 msvcr90.dll
+    esp+0f4 00b808fc RobloxShot.exe
+    esp+108 00b80998 RobloxShot.exe
+    esp+110 00b8088c RobloxShot.exe
+    esp+130 72f2c98c msvcr90.dll
+    esp+13c 00b80998 RobloxShot.exe
+    esp+144 72f3cf5e msvcr90.dll
+    esp+154 72f2d486 msvcr90.dll
+    esp+164 00b808fc RobloxShot.exe
+    esp+178 00b808fc RobloxShot.exe
+    esp+184 72f2d7e7 msvcr90.dll
+    esp+194 00b808fc RobloxShot.exe
+    esp+198 1037a82c rgmain.dll
+    esp+1b4 7727e2fe ntdll.dll
+    esp+1bc 1037a82c rgmain.dll
+    esp+1d0 00b8088c RobloxShot.exe
+    esp+1d8 011ac488 RobloxShot.exe
+    esp+1e0 72f2d9dd msvcr90.dll
+    esp+1f4 00b808fc RobloxShot.exe
+    esp+214 72f2db94 msvcr90.dll
+    esp+228 00b808fc RobloxShot.exe
+    esp+248 00b808fc RobloxShot.exe
+    esp+250 772ea292 ntdll.dll
+    esp+268 772ea2b0 ntdll.dll
+    esp+274 772ea264 ntdll.dll
+    esp+298 7729dd83 ntdll.dll
+    esp+2bc 7727f646 ntdll.dll
+    esp+324 7727f646 ntdll.dll
+    esp+33c 772aa73f ntdll.dll
+    esp+35c 76c3d444 KernelBase.dll
+    esp+36c 1037a9ac rgmain.dll
+    esp+374 1006f73d rgmain.dll
+    esp+390 10279978 rgmain.dll
+    esp+398 10003a20 rgmain.dll
+    esp+3a0 0001007f C_1252.NLS
+    esp+3c8 100c5524 rgmain.dll
+    esp+42c 772c002b ntdll.dll
+    esp+458 76c3d444 KernelBase.dll
+    esp+474 100c5524 rgmain.dll
+    esp+5a8 772c2205 ntdll.dll
+    esp+5b8 772c002b ntdll.dll
+    esp+5e4 76c3d444 KernelBase.dll
+    esp+600 72e52098 msvcp90.dll
+    esp+610 72e54dbb msvcp90.dll
+    esp+620 72e5637c msvcp90.dll
+    esp+62c 10001700 rgmain.dll
+    esp+644 72e5eaff msvcp90.dll
+    esp+650 10001700 rgmain.dll
+    esp+660 72e45e43 msvcp90.dll
+    esp+7dc 72f00048 msvcr90.dll
+    esp+7e4 72e4ac4d msvcp90.dll
+    esp+7f8 76c3d437 KernelBase.dll
+    esp+800 76c3d444 KernelBase.dll
+    esp+814 76c3d444 KernelBase.dll
+    esp+824 1037a9ac rgmain.dll
+    esp+82c 1006f73d rgmain.dll
+    esp+848 10279978 rgmain.dll
+    esp+850 10003a20 rgmain.dll
+    esp+864 72f2df60 msvcr90.dll
+    esp+894 1037a9ac rgmain.dll
+    esp+89c 10144bdb rgmain.dll
+    esp+8a4 1037a9ac rgmain.dll
+    esp+8c4 00e56400 RobloxShot.exe
+    esp+8d4 00ffff00 RobloxShot.exe
+    esp+8e0 72f2324b msvcr90.dll
+    esp+8e8 772b0d40 ntdll.dll
+    esp+908 772b0d40 ntdll.dll
+    esp+918 772c3812 ntdll.dll
+    esp+920 772c3820 ntdll.dll
+thread 16228 (main) eip 763911ac win32u.dll esp 001ab664
+     main stack mod 757433cb user32.dll
+     main stack mod 75738028 user32.dll
+     main stack mod 733770c0 uxtheme.dll
+     main stack mod 757432c1 user32.dll
+     main stack mod 7579f94c user32.dll
+     main stack mod 733770c0 uxtheme.dll
+     main stack mod 7579fe84 user32.dll
+     main stack mod 7726dc49 ntdll.dll
+     main stack mod 757418ba user32.dll
+     main stack mod 757973f7 user32.dll
+     main stack mod 757973ab user32.dll
+     main stack mod 72f33eb8 msvcr90.dll
+     main stack mod 6c616369 ddraw.dll
+     main stack mod 72e459d5 msvcp90.dll
+     main stack mod 72e463b5 msvcp90.dll
+     main stack mod 72e473c3 msvcp90.dll
+     main stack mod 772c5c5e ntdll.dll
+     main stack mod 77281819 ntdll.dll
+     main stack mod 65726944 d3d9.dll
+     main stack mod 74636166 windows.storage.dll
+     main stack mod 7726d1fa ntdll.dll
+     main stack mod 65646f6e nvd3dum.dll
+     main stack mod 6c756166 msxml3.dll
+     main stack mod 72e45e43 msvcp90.dll
+     main stack 0060a830 ?PromptDlgProc@_internal@G3D@@YGHPAUHWND__@@IIJ@Z+0
+     main stack 0060a830 ?PromptDlgProc@_internal@G3D@@YGHPAUHWND__@@IIJ@Z+0
+     main stack 0060ae3d ?guiPrompt@G3D@@YAHPBD0PAPBDH@Z+12d
+     main stack 0060a830 ?PromptDlgProc@_internal@G3D@@YGHPAUHWND__@@IIJ@Z+0
+     main stack 0060ae7f ?prompt@G3D@@YAHPBD0PAPBDH_N@Z+1f
+     main stack 00607bc4 ?_handleErrorCheck_@_internal@G3D@@YA_NPBDABV?$basic_string@DU?$char_traits@D@std@@V?$allo+204
+     main stack 00747874 ??0CAppearanceSetFlat@CXTPTabPaintManager@@QAE@XZ+14
+     main stack 009016a3 __ehhandler$?_handleErrorCheck_@_internal@G3D@@YA_NPBDABV?$basic_string@DU?$char_traits@D@+0
+     main stack 00605cc0 ?init@Win32Window@G3D@@AAEXPAUHWND__@@_N@Z+3a0
+     main stack 009144b3 __ehhandler$?init@Win32Window@G3D@@AAEXPAUHWND__@@_N@Z+0
+     main stack 00606e4a ??0Win32Window@G3D@@AAE@ABVSettings@GWindow@1@PAUHWND__@@@Z+fa
+     main stack 0044666a __catch$?initialize@CRobloxWndRenderer@@QAEXHH@Z$0+0
+     main stack 0091462e __ehhandler$??1Win32Window@G3D@@UAE@XZ+0
+     main stack 00606ed3 ?create@Win32Window@G3D@@SAPAV12@ABVSettings@GWindow@2@PAUHWND__@@@Z+43
+thread 27028 eip 772aa1cc ntdll.dll esp 03c2fdb4
+thread 47952 eip 772aa1cc ntdll.dll esp 03d2fdb4
+thread 16656 eip 772aa1cc ntdll.dll esp 03e2fdb4
+thread 11244 eip 772aa1cc ntdll.dll esp 05a5fdb4
+thread 38092 eip 772a890c ntdll.dll esp 0712f964
+thread 38360 eip 772a837c ntdll.dll esp 07d4fd28
+thread 43368 eip 772a890c ntdll.dll esp 088afdc0
+thread 45888 eip 772aa1cc ntdll.dll esp 08aafdb4
+thread 12076 eip 772a890c ntdll.dll esp 0f33fc2c
+thread 26288 eip 772aa1cc ntdll.dll esp 0f43fdb4
+thread 15028 eip 772aa1cc ntdll.dll esp 0f53fdb4
+thread 34436 eip 772a869c ntdll.dll esp 0f63fc34
+thread 44260 eip 772aa1cc ntdll.dll esp 0fe0fdb4
+thread 36436 eip 772a837c ntdll.dll esp 05cef700
+thread 47856 eip 772a837c ntdll.dll esp 0b6cfe78
+thread 48608 eip 772a890c ntdll.dll esp 0b7cfd80
+thread 47704 eip 76395fdc win32u.dll esp 0c34fea8
+windows:
+  9108a4 vis=0 class=NVOpenGLPbuffer title='__wglDummyWindowFodder'
+  1110a0 vis=0 class=NVOpenGLPbuffer title='NVOGLDC invisible'
+  26e0b82 vis=0 class=ListBox title=''
+  980e2e vis=0 class=OleDdeWndClass title='DDE Server Window'
+  30d0b5e vis=0 class=ATL:00D47F50 title=''
+  210cc0 vis=0 class=ListBox title=''
+  104039e vis=0 class=ATL:00D35868 title=''
+  740c90 vis=0 class=ROBLOX-ATOM title='ROBLOX'
+  b90ca8 vis=0 class=window title=''
+  6d1034 vis=0 class=G3DWindow title=''
+  150fa6 vis=1 class=#32770 title='Error'
+  ba0ec8 vis=0 class=ListBox title=''
+  11d0ca4 vis=0 class=tooltips_class32 title=''
+  530a5e vis=0 class=ListBox title=''
+  52060a vis=1 class=Afx:00400000:0:00000000:00000000:493B03F1 title='Roblox - [Untitled]'
+  5c0f3a vis=0 class=IME title='Default IME'
+  fd0ca6 vis=0 class=IME title='Default IME'
+  da0b46 vis=0 class=MSCTFIME UI title='MSCTFIME UI'
+  270c3c vis=0 class=IME title='Default IME'
+no crash within time; terminating
+Closed 3 Internet Explorer process(es)

@@ -1,0 +1,49 @@
+
+============================== 21:11:39 api:claude-sonnet-5-5
+
+============================== 21:11:39 api:claude-sonnet-5-5
+
+============================== 21:11:39 api:claude-sonnet-5-5
+
+============================== 21:11:39 api:claude-sonnet-5-5
+
+============================== 21:11:39 api:claude-opus-5-5
+
+============================== 21:21:39 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: this address is an import thunk (jmp through the IAT slot at 0x802f70)
+// for fmodex!FMOD_System_Create. I declare the import myself (stdcall, one pointer
+// argument, as in the FMOD Ex API) and tail-call it, so the compiler emits the same
+// single jmp through the import slot.
+
+struct FMOD_SYSTEM;
+
+extern "C" __declspec(dllimport) int __stdcall FMOD_System_Create(FMOD_SYSTEM** system);
+
+// INFERRED: the wrapper is stdcall so the call to the stdcall import can be a tail
+// call (a plain jmp) instead of call + ret.
+extern "C" int __stdcall fn_0069fbd6(FMOD_SYSTEM** system)
+{
+    return FMOD_System_Create(system);
+}
+```
+============================== 21:21:45 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: this address is an import thunk (jmp through the IAT slot at 0x802f70)
+// for fmodex!FMOD_System_Create. The target ABI is cdecl, so the import is declared
+// cdecl too, with one pointer argument. The wrapper's tail call then compiles to a
+// single jmp through the import slot.
+
+struct FMOD_SYSTEM;
+
+extern "C" __declspec(dllimport) int __cdecl FMOD_System_Create(FMOD_SYSTEM** system);
+
+extern "C" int __cdecl fn_0069fbd6(FMOD_SYSTEM** system)
+{
+    return FMOD_System_Create(system);
+}
+```

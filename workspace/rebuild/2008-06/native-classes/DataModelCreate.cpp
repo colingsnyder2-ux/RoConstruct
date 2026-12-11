@@ -3,11 +3,11 @@
 namespace RBX {
 extern template boost::shared_ptr<DataModel> Creatable<Instance>::create<DataModel>();
 
-boost::shared_ptr<DataModel> DataModel::createDataModel(bool start) {
-    boost::shared_ptr<DataModel> result = Creatable<Instance>::create<DataModel>();
-    Lock lock(result);
-    result->initializeContents(start);
-    result->renderEnabled = true;
-    return result;
-}
+// dedup: RBX::DataModel::createDataModel defined in client_app_v8datamodel_DataModel.cpp.obj
+
+
+
+
+
+
 }

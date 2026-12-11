@@ -1,0 +1,9 @@
+part_parent    ok 
+part_props     ok 
+model_seat     ok 
+spawn_decal    ok 
+sound          ok 
+explosion      ok 
+remove_clone   ok 
+changed_event  ok 
+humanoid       ok 

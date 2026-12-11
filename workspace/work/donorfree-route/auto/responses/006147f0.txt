@@ -1,0 +1,748 @@
+
+============================== 21:25:02 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8kernel/Body.h"
+
+namespace RBX
+{
+	// INFERRED: makeCofmDirty (0x613f70) is inlined for the `this` call and called out-of-line for the parent,
+	// as in the disassembly. The statements follow the vendor analog.
+	// INFERRED: fastAppend stores the child's index (+0x18) = children.size(), then calls G3D::Array::append (0x5fabc0).
+	// INFERRED: operator new (0x6a0920) is reached through `new Cofm(this)`, and the Cofm constructor is 0x65fef0.
+	void Body::onChildAdded(Body* child)
+	{
+		makeCofmDirty();
+
+		children.fastAppend(child);
+
+		if (cofm == NULL) {
+			cofm = new Cofm(this);
+		}
+	}
+}
+```
+============================== 21:25:56 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: Body.h in the headers shown has the 2007 layout, which does not match the 2008 offsets in the
+// disassembly (parent +0x14, children +0x1c, cofm +0x28, simBody +0x2c). This file therefore declares a
+// minimal file-local layout that reproduces those offsets.
+
+namespace G3D
+{
+	// INFERRED: G3D::Array<T> layout is data +0, num +4, allocated +8 (size is read at array+4 = Body+0x20).
+	// append() is only declared; it resolves to 0x5fabc0.
+	template <class T>
+	class Array
+	{
+	public:
+		T* data;
+		int num;
+		int numAllocated;
+		void append(const T& x);
+	};
+}
+
+namespace RBX
+{
+	class Body;
+
+	// INFERRED: only the dirty flag at +8 is touched here.
+	class SimBody
+	{
+	public:
+		char pad[8];
+		bool dirty;
+	};
+
+	// INFERRED: 0x3c bytes (operator new argument); dirty flag at +4. Constructor is 0x65fef0.
+	class Cofm
+	{
+	public:
+		Cofm(Body* body);
+		char pad0[4];
+		bool dirty;
+		char rest[0x3c - 5];
+	};
+
+	class Body
+	{
+	public:
+		char pad0[0x10];
+		Body* root;                         // +0x10
+		Body* parent;                       // +0x14
+		int index;                          // +0x18
+		G3D::Array<Body*> children;         // +0x1c (num at +0x20)
+		Cofm* cofm;                         // +0x28
+		SimBody* simBody;                   // +0x2c
+
+		void makeCofmDirty()
+		{
+			if (cofm == 0 || !cofm->dirty) {
+				if (parent) {
+					parent->makeCofmDirty();
+				}
+				else if (simBody) {
+					simBody->dirty = true;
+				}
+				if (cofm) {
+					cofm->dirty = true;
+				}
+			}
+		}
+
+		void onChildAdded(Body* child);
+	};
+
+	void Body::onChildAdded(Body* child)
+	{
+		makeCofmDirty();
+
+		// fastAppend inlined
+		child->index = children.num;
+		children.append(child);
+
+		if (cofm == 0) {
+			cofm = new Cofm(this);
+		}
+	}
+}
+```
+============================== 21:26:41 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: Body.h in the headers shown has the 2007 layout, which does not match the 2008 offsets in the
+// disassembly (parent +0x14, children +0x1c, cofm +0x28, simBody +0x2c). This file therefore declares a
+// minimal file-local layout that reproduces those offsets.
+
+extern "C" int fn_006a0920(int a1);
+
+namespace G3D
+{
+	// INFERRED: G3D::Array<T> layout is data +0, num +4, allocated +8.
+	// append() is only declared; it resolves to 0x5fabc0.
+	template <class T>
+	class Array
+	{
+	public:
+		T* data;
+		int num;
+		int numAllocated;
+		void append(const T& x);
+	};
+}
+
+namespace RBX
+{
+	class Body;
+
+	// INFERRED: only the dirty flag at +8 is touched here.
+	class SimBody
+	{
+	public:
+		char pad[8];
+		bool dirty;
+	};
+
+	// INFERRED: 0x3c bytes (allocation size); dirty flag at +4. Constructor is 0x65fef0.
+	// INFERRED: allocation goes through fn_006a0920 via a class-specific operator new.
+	class Cofm
+	{
+	public:
+		Cofm(Body* body);
+		static void* operator new(unsigned int)
+		{
+			return (void*)fn_006a0920(0x3c);
+		}
+		static void operator delete(void*) {}
+		char pad0[4];
+		bool dirty;
+		char rest[0x3c - 5];
+	};
+
+	class Body
+	{
+	public:
+		char pad0[0x10];
+		Body* root;                         // +0x10
+		Body* parent;                       // +0x14
+		int index;                          // +0x18
+		G3D::Array<Body*> children;         // +0x1c (num at +0x20)
+		Cofm* cofm;                         // +0x28
+		SimBody* simBody;                   // +0x2c
+
+	private:
+		void makeCofmDirty();               // out-of-line at 0x613f70
+		void onChildAdded(Body* child);
+	};
+
+	void Body::onChildAdded(Body* child)
+	{
+		// makeCofmDirty body inlined once; its recursive call goes out of line (0x613f70)
+		if (cofm == 0 || !cofm->dirty) {
+			if (parent) {
+				parent->makeCofmDirty();
+			}
+			else if (simBody) {
+				simBody->dirty = true;
+			}
+			if (cofm) {
+				cofm->dirty = true;
+			}
+		}
+
+		// fastAppend inlined
+		child->index = children.num;
+		children.append(child);
+
+		if (cofm == 0) {
+			cofm = new Cofm(this);
+		}
+	}
+}
+```
+============================== 21:27:23 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: Body.h in the headers shown has the 2007 layout, which does not match the 2008 offsets in the
+// disassembly (parent +0x14, children +0x1c, cofm +0x28, simBody +0x2c). This file therefore declares a
+// minimal file-local layout that reproduces those offsets.
+
+extern "C" int fn_006a0920(int a1);
+
+namespace G3D
+{
+	// INFERRED: G3D::Array<T> layout is data +0, num +4, allocated +8.
+	// append() is only declared; it resolves to 0x5fabc0.
+	template <class T>
+	class Array
+	{
+	public:
+		T* data;
+		int num;
+		int numAllocated;
+		void append(const T& x);
+		// INFERRED: fastAppend takes the element by value (copy lives in the argument slot)
+		void fastAppend(T x);
+	};
+}
+
+namespace RBX
+{
+	class Body;
+
+	// INFERRED: only the dirty flag at +8 is touched here.
+	class SimBody
+	{
+	public:
+		char pad[8];
+		bool dirty;
+	};
+
+	// INFERRED: 0x3c bytes (allocation size); dirty flag at +4. Constructor is 0x65fef0.
+	// INFERRED: allocation goes through fn_006a0920 via a class-specific operator new.
+	class Cofm
+	{
+	public:
+		Cofm(Body* body);
+		static void* operator new(unsigned int)
+		{
+			return (void*)fn_006a0920(0x3c);
+		}
+		static void operator delete(void*) {}
+		char pad0[4];
+		bool dirty;
+		char rest[0x3c - 5];
+	};
+
+	class Body
+	{
+	public:
+		char pad0[0x10];
+		Body* root;                         // +0x10
+		Body* parent;                       // +0x14
+		int index;                          // +0x18
+		G3D::Array<Body*> children;         // +0x1c (num at +0x20)
+		Cofm* cofm;                         // +0x28
+		SimBody* simBody;                   // +0x2c
+
+	private:
+		void makeCofmDirty();               // out-of-line at 0x613f70
+		void onChildAdded(Body* child);
+	};
+
+	template <class T>
+	inline void G3D::Array<T>::fastAppend(T x)
+	{
+		x->index = num;
+		append(x);
+	}
+
+	void Body::onChildAdded(Body* child)
+	{
+		// makeCofmDirty body inlined once; its recursive call goes out of line (0x613f70)
+		if (cofm == 0 || !cofm->dirty) {
+			if (parent) {
+				parent->makeCofmDirty();
+			}
+			else if (simBody) {
+				simBody->dirty = true;
+			}
+			if (cofm) {
+				cofm->dirty = true;
+			}
+		}
+
+		children.fastAppend(child);
+
+		if (cofm == 0) {
+			cofm = new Cofm(this);
+		}
+	}
+}
+```
+============================== 21:27:38 api:claude-opus-5-5
+The compile error came from defining `G3D::Array<T>::fastAppend` inside `namespace RBX`. The definition now sits in `namespace G3D`, after `RBX::Body` is complete, so `x->index` resolves. Everything else is unchanged from the previous attempt.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: Body.h in the headers shown has the 2007 layout, which does not match the 2008 offsets in the
+// disassembly (parent +0x14, children +0x1c, cofm +0x28, simBody +0x2c). This file therefore declares a
+// minimal file-local layout that reproduces those offsets.
+
+extern "C" int fn_006a0920(int a1);
+
+namespace G3D
+{
+	// INFERRED: G3D::Array<T> layout is data +0, num +4, allocated +8.
+	// append() is only declared; it resolves to 0x5fabc0.
+	template <class T>
+	class Array
+	{
+	public:
+		T* data;
+		int num;
+		int numAllocated;
+		void append(const T& x);
+		// INFERRED: fastAppend takes the element by value (copy lives in the argument slot)
+		void fastAppend(T x);
+	};
+}
+
+namespace RBX
+{
+	class Body;
+
+	// INFERRED: only the dirty flag at +8 is touched here.
+	class SimBody
+	{
+	public:
+		char pad[8];
+		bool dirty;
+	};
+
+	// INFERRED: 0x3c bytes (allocation size); dirty flag at +4. Constructor is 0x65fef0.
+	// INFERRED: allocation goes through fn_006a0920 via a class-specific operator new.
+	class Cofm
+	{
+	public:
+		Cofm(Body* body);
+		static void* operator new(unsigned int)
+		{
+			return (void*)fn_006a0920(0x3c);
+		}
+		static void operator delete(void*) {}
+		char pad0[4];
+		bool dirty;
+		char rest[0x3c - 5];
+	};
+
+	class Body
+	{
+	public:
+		char pad0[0x10];
+		Body* root;                         // +0x10
+		Body* parent;                       // +0x14
+		int index;                          // +0x18
+		G3D::Array<Body*> children;         // +0x1c (num at +0x20)
+		Cofm* cofm;                         // +0x28
+		SimBody* simBody;                   // +0x2c
+
+	private:
+		void makeCofmDirty();               // out-of-line at 0x613f70
+		void onChildAdded(Body* child);
+	};
+}
+
+namespace G3D
+{
+	template <class T>
+	inline void Array<T>::fastAppend(T x)
+	{
+		x->index = num;
+		append(x);
+	}
+}
+
+namespace RBX
+{
+	void Body::onChildAdded(Body* child)
+	{
+		// makeCofmDirty body inlined once; its recursive call goes out of line (0x613f70)
+		if (cofm == 0 || !cofm->dirty) {
+			if (parent) {
+				parent->makeCofmDirty();
+			}
+			else if (simBody) {
+				simBody->dirty = true;
+			}
+			if (cofm) {
+				cofm->dirty = true;
+			}
+		}
+
+		children.fastAppend(child);
+
+		if (cofm == 0) {
+			cofm = new Cofm(this);
+		}
+	}
+}
+```
+============================== 22:01:00 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8kernel/Body.h"
+#include <new>
+
+// Callee at 0x006a0920 (operator new in the original).
+extern "C" int fn_006a0920(int a1);
+
+namespace {
+	struct RawNewTag {};
+}
+// INFERRED: fn_006a0920 is the allocator used by the `new Cofm(this)` expression.
+inline void* operator new(size_t size, RawNewTag)
+{
+	return (void*)fn_006a0920((int)size);
+}
+inline void operator delete(void*, RawNewTag)
+{
+}
+
+namespace RBX {
+
+void Body::onChildAdded(Body* child)
+{
+	// INFERRED: makeCofmDirty() inlined one level (member offsets: Cofm +4 dirty byte, SimBody +8 dirty byte);
+	// the recursive call on the parent stays out-of-line.
+	if (!cofm || !*((char*)cofm + 4))
+	{
+		if (parent)
+			parent->makeCofmDirty();
+		else if (simBody)
+			*((char*)simBody + 8) = 1;
+		if (cofm)
+			*((char*)cofm + 4) = 1;
+	}
+
+	children.fastAppend(child);
+
+	if (cofm == NULL)
+	{
+		cofm = new (RawNewTag()) Cofm(this);
+	}
+}
+
+}
+```
+============================== 22:01:11 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8kernel/Body.h"
+#include <new>
+
+// Callee at 0x006a0920 (operator new in the original).
+extern "C" int fn_006a0920(int a1);
+
+namespace {
+	struct RawNewTag {};
+}
+// INFERRED: fn_006a0920 is the allocator used by the `new Cofm(this)` expression.
+inline void* operator new(size_t size, const RawNewTag&)
+{
+	return (void*)fn_006a0920((int)size);
+}
+inline void operator delete(void*, const RawNewTag&)
+{
+}
+
+namespace RBX {
+
+void Body::onChildAdded(Body* child)
+{
+	// INFERRED: makeCofmDirty() inlined one level (member offsets: Cofm +4 dirty byte, SimBody +8 dirty byte);
+	// the recursive call on the parent stays out-of-line.
+	if (!cofm || !*((char*)cofm + 4))
+	{
+		if (parent)
+			parent->makeCofmDirty();
+		else if (simBody)
+			*((char*)simBody + 8) = 1;
+		if (cofm)
+			*((char*)cofm + 4) = 1;
+	}
+
+	children.fastAppend(child);
+
+	if (cofm == NULL)
+	{
+		RawNewTag tag;
+		cofm = new (tag) Cofm(this);
+	}
+}
+
+}
+```
+============================== 22:01:34 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8kernel/Body2008.h"
+#include <new>
+
+// Callee at 0x006a0920 (operator new in the original).
+extern "C" int fn_006a0920(int a1);
+
+namespace {
+	struct RawNewTag {};
+}
+// INFERRED: fn_006a0920 is the allocator used by the `new Cofm(this)` expression.
+inline void* operator new(size_t size, const RawNewTag&)
+{
+	return (void*)fn_006a0920((int)size);
+}
+inline void operator delete(void*, const RawNewTag&)
+{
+}
+
+namespace RBX {
+
+void Body::onChildAdded(Body* child)
+{
+	// INFERRED: makeCofmDirty() inlined one level (Cofm +4 dirty byte, SimBody +8 dirty byte);
+	// the recursive call on the parent stays out-of-line.
+	// INFERRED: this uses the 2008 layout (parent +0x14, children +0x1c, cofm +0x28, simBody +0x2c)
+	// from Body2008.h; the members are assumed to carry these names there.
+	if (!cofm || !*((char*)cofm + 4))
+	{
+		if (parent)
+			parent->makeCofmDirty();
+		else if (simBody)
+			*((char*)simBody + 8) = 1;
+		if (cofm)
+			*((char*)cofm + 4) = 1;
+	}
+
+	// INFERRED: sets child index (+0x18) from the array size (+0x20), then appends.
+	children.fastAppend(child);
+
+	if (cofm == NULL)
+	{
+		RawNewTag tag;
+		cofm = new (tag) Cofm(this);
+	}
+}
+
+}
+```
+============================== 22:02:00 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8kernel/Body2008.h"
+#include <new>
+
+// Callee at 0x006a0920 (operator new in the original).
+extern "C" int fn_006a0920(int a1);
+
+namespace {
+	struct RawNewTag {};
+}
+// INFERRED: fn_006a0920 is the allocator used by the `new Cofm(this)` expression.
+inline void* operator new(size_t size, const RawNewTag&)
+{
+	return (void*)fn_006a0920((int)size);
+}
+inline void operator delete(void*, const RawNewTag&)
+{
+}
+
+namespace {
+	// INFERRED: 2008 IndexArray::fastAppend without debug checks: index = size, then G3D::Array::append.
+	inline void recoveredFastAppend(G3D::Array<RBX::Body*>& a, int& idx, RBX::Body* b)
+	{
+		idx = a.size();
+		a.append(b);
+	}
+}
+
+namespace RBX {
+
+void Body::onChildAdded(Body* child)
+{
+	// INFERRED: makeCofmDirty() inlined one level (Cofm +4 dirty byte, SimBody +8 dirty byte);
+	// the recursive call on the parent stays out-of-line.
+	if (!cofm || !*((char*)cofm + 4))
+	{
+		if (parent)
+			parent->makeCofmDirty();
+		else if (simBody)
+			*((char*)simBody + 8) = 1;
+		if (cofm)
+			*((char*)cofm + 4) = 1;
+	}
+
+	// INFERRED: children (+0x1c) is laid out as a G3D::Array<Body*> (data, num, ...).
+	recoveredFastAppend(*reinterpret_cast<G3D::Array<Body*>*>(&children), child->index, child);
+
+	if (cofm == NULL)
+	{
+		RawNewTag tag;
+		cofm = new (tag) Cofm(this);
+	}
+}
+
+}
+```
+============================== 22:19:10 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8kernel/Body.h"
+
+namespace RBX
+{
+	void Body::onChildAdded(Body* child)
+	{
+		// makeCofmDirty() inlined (as in the disassembly); only the recursive parent call stays a call.
+		// INFERRED: Cofm dirty flag is the byte at +4, SimBody dirty flag is the byte at +8
+		// (the headers for these were not shown, so raw byte offsets are used).
+		if (!cofm || !((char*)cofm)[4])
+		{
+			if (parent)
+				parent->makeCofmDirty();
+			else if (simBody)
+				((char*)simBody)[8] = 1;
+			if (cofm)
+				((char*)cofm)[4] = 1;
+		}
+
+		children.fastAppend(child);
+
+		if (cofm == NULL)
+		{
+			cofm = new Cofm(this);
+		}
+	}
+}
+```
+============================== 22:19:49 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8kernel/Body2008.h"
+
+namespace RBX
+{
+	void Body::onChildAdded(Body* child)
+	{
+		// makeCofmDirty() inlined once; only the recursive parent call stays a call.
+		// INFERRED: Cofm dirty flag is the byte at +4, SimBody dirty flag is the byte at +8
+		// (raw byte offsets, since those members were not visible).
+		if (!cofm || !((char*)cofm)[4])
+		{
+			if (parent)
+				parent->makeCofmDirty();
+			else if (simBody)
+				((char*)simBody)[8] = 1;
+			if (cofm)
+				((char*)cofm)[4] = 1;
+		}
+
+		// INFERRED: 2008 layout uses a plain G3D::Array<Body*> with the index stored in the child (+0x18).
+		child->index = children.size();
+		children.append(child);
+
+		if (cofm == NULL)
+		{
+			cofm = new Cofm(this);
+		}
+	}
+}
+```
+============================== 22:20:07 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8kernel/Body.h"
+
+namespace RBX
+{
+	void Body::onChildAdded(Body* child)
+	{
+		// makeCofmDirty() inlined once; only the recursive parent call stays a call.
+		// INFERRED: Cofm dirty flag is the byte at +4, SimBody dirty flag is the byte at +8
+		// (raw byte offsets, since those members are not accessible here).
+		if (!cofm || !((char*)cofm)[4])
+		{
+			if (parent)
+				parent->makeCofmDirty();
+			else if (simBody)
+				((char*)simBody)[8] = 1;
+			if (cofm)
+				((char*)cofm)[4] = 1;
+		}
+
+		// INFERRED: fastAppend stores the index in the child (+0x18) then appends.
+		children.fastAppend(child);
+
+		if (cofm == NULL)
+		{
+			cofm = new Cofm(this);
+		}
+	}
+}
+```
+============================== 22:20:26 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8kernel/Body.h"
+
+namespace RBX
+{
+	void Body::onChildAdded(Body* child)
+	{
+		// makeCofmDirty() inlined once; only the recursive parent call stays a call.
+		// INFERRED: Cofm dirty flag is the byte at +4, SimBody dirty flag is the byte at +8
+		// (raw byte offsets, since those members are not visible in the headers).
+		if (!cofm || !((char*)cofm)[4])
+		{
+			if (parent)
+				parent->makeCofmDirty();
+			else if (simBody)
+				((char*)simBody)[8] = 1;
+			if (cofm)
+				((char*)cofm)[4] = 1;
+		}
+
+		// INFERRED: IndexArray::fastAppend stores the index in the child (+0x18) then appends to the G3D::Array.
+		children.fastAppend(child);
+
+		if (cofm == NULL)
+		{
+			cofm = new Cofm(this);
+		}
+	}
+}
+```

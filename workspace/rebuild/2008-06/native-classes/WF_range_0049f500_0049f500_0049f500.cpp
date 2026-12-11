@@ -2,15 +2,16 @@
 extern "C" void* (__cdecl *malloc)(unsigned int);
 void __cdecl operator delete(void*);
 
-namespace RBX {
-class Script;
-template<class T> class Creatable;
-namespace Network {
+// INFERRED: exe ??0Replicator@Network@RBX@@QAE@USystemAddress@@PAVRakPeerInterface@@@Z: both types are global (RakNet), not RBX::Network
 class RakPeerInterface;
 struct SystemAddress {
     unsigned int address;
     unsigned short port;
 };
+namespace RBX {
+class Script;
+template<class T> class Creatable;
+namespace Network {
 class Replicator {
     char storage[0x2d68];
 public:
@@ -30,8 +31,8 @@ public:
 };
 }
 
-// NEEDS-DECL: boost::shared_ptr<RBX::Script> sub_0049f500(RBX::Network::SystemAddress, RBX::Network::RakPeerInterface*)
-boost::shared_ptr<RBX::Script> sub_0049f500(RBX::Network::SystemAddress addr, RBX::Network::RakPeerInterface* peer)
+// NEEDS-DECL: boost::shared_ptr<RBX::Script> sub_0049f500(SystemAddress, RakPeerInterface*)
+boost::shared_ptr<RBX::Script> sub_0049f500(SystemAddress addr, RakPeerInterface* peer)
 {
     int tag = 0;
     *reinterpret_cast<volatile char*>(&tag) = 0;

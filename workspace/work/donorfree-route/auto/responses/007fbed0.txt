@@ -1,0 +1,44 @@
+
+============================== 16:52:27 api:claude-sonnet-5-5
+The disassembly is a static-destructor stub. It loads a global pointer, calls `operator delete` on it if the pointer is non-null, then stores a constant into another global. That constant, 0x80b730, is most likely a vtable address, which would make this the reset of the vtable pointer in the `BoundProp` destructor.
+
+I could not recover the real types from the provided material, so the code uses placeholder globals and raw addresses:
+
+- `g_00971350` stands in for a heap pointer, probably a string or descriptor buffer owned by the static `prop_SkyRt`.
+- `g_00971338` is the first member of `prop_SkyRt`, the vtable pointer.
+- `0x80b730` is stored as an integer value, since the real base-class vtable symbol is unknown.
+
+The target's own symbol is a compiler-generated atexit destructor and cannot be named in source. I used `extern "C"` with the `fn_007fbed0` convention instead.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: globals at fixed addresses modeled as externs
+extern "C" void* g_00971350;
+extern "C" void* g_00971338;
+
+extern "C" void fn_007fbed0(void)
+{
+    if (g_00971350)
+        operator delete(g_00971350);
+    // INFERRED: vtable pointer reset to base vtable at 0x80b730
+    g_00971338 = (void*)0x80b730;
+}
+```
+============================== 16:52:30 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: unknown globals declared as externs
+extern "C" void* g_00971350;
+extern "C" void* g_00971338;
+// INFERRED: base vtable symbol stored at 0x80b730
+extern "C" char g_0080b730;
+
+extern "C" void fn_007fbed0(void)
+{
+    if (g_00971350)
+        operator delete(g_00971350);
+    g_00971338 = &g_0080b730;
+}
+```

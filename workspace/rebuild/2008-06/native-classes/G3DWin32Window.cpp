@@ -580,10 +580,20 @@ bool Win32Window::pollEvent(GEvent& e) {
         TranslateMessage(&message);
 		DispatchMessage(&message);
 
+        // Native481b8f handles Alt system menu even for another hwnd.
+        if (message.message == WM_SYSCOMMAND) {
+            e.key.type = SDL_KEYDOWN;
+            e.key.state = SDL_PRESSED;
+            if ((message.wParam & 0xfff0) == SC_KEYMENU) {
+                makeKeyEvent(VK_MENU, message.lParam, e);
+                return true;
+            }
+        }
+
         if (message.hwnd == window) {
             switch (message.message) {
             case WM_KEYDOWN:
-            case WM_SYSKEYDOWN:
+
 
 				e.key.type = SDL_KEYDOWN;
 				e.key.state = SDL_PRESSED;
@@ -605,7 +615,7 @@ bool Win32Window::pollEvent(GEvent& e) {
 
 
 			case WM_KEYUP:
-            case WM_SYSKEYUP:
+
 				e.key.type = SDL_KEYUP;
 				e.key.state = SDL_RELEASED;
 
@@ -614,6 +624,35 @@ bool Win32Window::pollEvent(GEvent& e) {
 				return true;
 				break;
 
+
+            case WM_SYSKEYDOWN:
+                e.key.type = SDL_KEYDOWN;
+                e.key.state = SDL_PRESSED;
+                if (message.wParam == VK_F10 && !((message.lParam >> 30) & 1)) {
+                    makeKeyEvent(message.wParam, message.lParam, e);
+                    _keyboardButtons[message.wParam] = true;
+                    return true;
+                }
+                break;
+
+            case WM_SYSKEYUP:
+                e.key.type = SDL_KEYUP;
+                e.key.state = SDL_RELEASED;
+                if (message.wParam == VK_F10) {
+                    makeKeyEvent(message.wParam, message.lParam, e);
+                    _keyboardButtons[message.wParam] = false;
+                    return true;
+                }
+                break;
+
+            case WM_SYSCOMMAND:
+                e.key.type = SDL_KEYDOWN;
+                e.key.state = SDL_PRESSED;
+                if ((message.wParam & 0xfff0) == SC_KEYMENU) {
+                    makeKeyEvent(VK_MENU, message.lParam, e);
+                    return true;
+                }
+                break;
 
             case WM_LBUTTONDOWN:
 				mouseButton(true, SDL_LEFT_MOUSE_KEY, message.wParam, e); 

@@ -1,0 +1,263 @@
+
+============================== 21:11:06 api:claude-sonnet-5-5
+
+============================== 21:11:07 api:claude-sonnet-5-5
+
+============================== 21:11:07 api:claude-sonnet-5-5
+
+============================== 21:11:07 api:claude-sonnet-5-5
+
+============================== 21:11:07 api:claude-opus-5-5
+
+============================== 21:18:16 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were provided. The target is a compiler-generated
+// vtable adjustor thunk (this -= 20; jmp ModelInstance's vector deleting
+// destructor). I could not write it directly, so I model a two-base layout in
+// which the second polymorphic base sits at offset 20. The compiler then emits
+// ??_EModelInstance@RBX@@WBE@AEPAXI@Z for the secondary base's virtual destructor.
+namespace RBX {
+
+// INFERRED: primary polymorphic base, 20 bytes (vptr + 16 bytes of data)
+struct PrimaryBase {
+    int pad[4];
+    virtual ~PrimaryBase() {}
+    virtual void primaryFn();
+};
+
+// INFERRED: secondary polymorphic base placed at offset 20
+struct SecondaryBase {
+    int data;
+    virtual ~SecondaryBase() {}
+    virtual void secondaryFn();
+};
+
+class ModelInstance : public PrimaryBase, public SecondaryBase {
+public:
+    ModelInstance();
+    virtual ~ModelInstance();
+    int extra;
+};
+
+void PrimaryBase::primaryFn() {}
+void SecondaryBase::secondaryFn() {}
+
+// Defining the constructor and destructor forces the vtable and the
+// adjustor{20} deleting-destructor thunk to be emitted.
+ModelInstance::ModelInstance() : extra(0) {}
+ModelInstance::~ModelInstance() {}
+
+}
+```
+============================== 21:18:34 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were provided. The target is a compiler-generated
+// vtable adjustor thunk (this -= 20; jmp ModelInstance's vector deleting
+// destructor). It is modelled with a two-base layout whose second polymorphic
+// base sits at offset 20, so the compiler emits
+// ??_EModelInstance@RBX@@WBE@AEPAXI@Z for the secondary base's virtual destructor.
+namespace RBX {
+
+// INFERRED: primary polymorphic base, 20 bytes (vptr + 16 bytes of data)
+struct PrimaryBase {
+    int pad[4];
+    virtual ~PrimaryBase() {}
+    virtual void primaryFn() {}
+};
+
+// INFERRED: secondary polymorphic base placed at offset 20
+struct SecondaryBase {
+    int data;
+    virtual ~SecondaryBase() {}
+    virtual void secondaryFn() {}
+};
+
+class ModelInstance : public PrimaryBase, public SecondaryBase {
+public:
+    ModelInstance();
+    virtual ~ModelInstance();
+    int extra;
+};
+
+// Defining the constructor and destructor forces the vtable and the
+// adjustor{20} deleting-destructor thunk to be emitted.
+ModelInstance::ModelInstance() : extra(0) {}
+ModelInstance::~ModelInstance() {}
+
+}
+```
+============================== 21:19:03 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were provided. The target is a compiler-generated
+// vtable adjustor thunk (this -= 20; jmp ModelInstance's vector deleting
+// destructor). It is modelled with a two-base layout whose second polymorphic
+// base sits at offset 20, so the compiler emits
+// ??_EModelInstance@RBX@@WBE@AEPAXI@Z for the secondary base's virtual destructor.
+namespace RBX {
+
+// INFERRED: primary polymorphic base, 20 bytes (vptr + 16 bytes of data)
+struct PrimaryBase {
+    int pad[4];
+    virtual ~PrimaryBase() {}
+    virtual void primaryFn() {}
+};
+
+// INFERRED: secondary polymorphic base placed at offset 20
+struct SecondaryBase {
+    int data;
+    virtual ~SecondaryBase() {}
+    virtual void secondaryFn() {}
+};
+
+class ModelInstance : public PrimaryBase, public SecondaryBase {
+public:
+    ModelInstance();
+    virtual ~ModelInstance();
+    int extra;
+};
+
+// Defining the constructor and destructor forces the vtable and the
+// adjustor{20} deleting-destructor thunk to be emitted.
+ModelInstance::ModelInstance() : extra(0) {}
+ModelInstance::~ModelInstance() {}
+
+}
+```
+============================== 21:19:25 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were provided. The target is a compiler-generated
+// vtable adjustor thunk (this -= 20; jmp ModelInstance's vector deleting
+// destructor). It is modelled with a two-base layout whose second polymorphic
+// base sits at offset 20, so the compiler emits
+// ??_EModelInstance@RBX@@WBE@AEPAXI@Z for the secondary base's virtual destructor.
+namespace RBX {
+
+// INFERRED: primary polymorphic base, 20 bytes (vptr + 16 bytes of data)
+struct PrimaryBase {
+    PrimaryBase() {}
+    virtual ~PrimaryBase() {}
+    virtual void primaryFn() {}
+    int pad[4];
+};
+
+// INFERRED: secondary polymorphic base placed at offset 20
+struct SecondaryBase {
+    SecondaryBase() : data(0) {}
+    virtual ~SecondaryBase() {}
+    virtual void secondaryFn() {}
+    int data;
+};
+
+class ModelInstance : public PrimaryBase, public SecondaryBase {
+public:
+    ModelInstance();
+    virtual ~ModelInstance();
+    int extra;
+};
+
+// Defining the constructor and destructor forces the vtable and the
+// adjustor{20} deleting-destructor thunk to be emitted.
+ModelInstance::ModelInstance() : extra(0) {}
+ModelInstance::~ModelInstance() {}
+
+}
+```
+============================== 21:19:35 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no class headers were provided. The target is a compiler-generated
+// vtable adjustor thunk (this -= 20; jmp ModelInstance's vector deleting
+// destructor). It is modelled with a two-base layout whose second polymorphic
+// base sits at offset 20, so the compiler emits
+// ??_EModelInstance@RBX@@WBE@AEPAXI@Z for the secondary base's virtual destructor.
+namespace RBX {
+
+// INFERRED: primary polymorphic base, 20 bytes (vptr + 16 bytes of data)
+struct PrimaryBase {
+    int pad[4];
+    virtual ~PrimaryBase() {}
+    virtual void primaryFn() {}
+};
+
+// INFERRED: secondary polymorphic base placed at offset 20
+struct SecondaryBase {
+    int data;
+    virtual ~SecondaryBase() {}
+    virtual void secondaryFn() {}
+};
+
+class ModelInstance : public PrimaryBase, public SecondaryBase {
+public:
+    ModelInstance();
+    virtual ~ModelInstance();
+    int extra;
+};
+
+// Defining the constructor and destructor forces the vtable and the
+// adjustor{20} deleting-destructor thunk to be emitted.
+ModelInstance::ModelInstance() : extra(0) {}
+ModelInstance::~ModelInstance() {}
+
+}
+```
+============================== 17:49:09 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/ModelInstance.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// ModelInstance::`vector deleting destructor'`adjustor{20}'.
+// It is emitted automatically from ModelInstance's virtual destructor, which a
+// secondary base at offset 20 reaches through the thunk (sub ecx,14h; jmp).
+// The header path above is a guess, since no class header excerpt was provided.
+// Defining the destructor out of line makes the compiler emit the vftable and
+// the thunk.
+ModelInstance::~ModelInstance()
+{
+}
+
+}
+```
+
+============================== 18:12:07 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/ModelInstance.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated thunk
+// ModelInstance::`vector deleting destructor'`adjustor{20}'.
+// It does `sub ecx,14h` and jumps to ModelInstance's own vector deleting
+// destructor. Defining the destructor out of line makes the compiler emit
+// the vftable entries and this thunk.
+ModelInstance::~ModelInstance()
+{
+}
+
+}
+```
+
+============================== 18:23:49 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/ModelInstance.h"
+
+namespace RBX {
+
+// INFERRED: the target is the compiler-generated adjustor{20} thunk for
+// ModelInstance's `vector deleting destructor' (sub ecx,14h; jmp real dtor).
+// Defining the destructor out of line makes the compiler emit the vftable
+// and this thunk. The header path above is a guess.
+ModelInstance::~ModelInstance()
+{
+}
+
+}
+```

@@ -1,0 +1,167 @@
+
+============================== 17:15:08 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "util/Name.h"
+
+namespace RBX {
+
+// INFERRED: template arg is the global `char* sControllerService` (mangled PADA)
+extern char* sControllerService;
+
+// INFERRED: doDeclare is a private static template member of Name, declared in the header
+template<>
+const Name& Name::doDeclare<&sControllerService>()
+{
+    static const Name& n = Name::declare("ControllerService", -1);
+    return n;
+}
+
+}
+```
+
+I couldn't search the headers (the search tool was denied and no shell was available), and I haven't compiled this. Two things are guesses. Both could fail the compile or the byte match:
+
+- **Header:** I assumed `util/Name.h` declares `doDeclare` as a private static template member that takes a `char*&` template argument.
+- **Template argument:** the disassembly pushes the string literal `"ControllerService"` directly, so `sControllerService` is only the template argument, not the string passed to `declare`.
+
+============================== 17:44:02 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "util/Name.h"
+
+namespace RBX {
+    // INFERRED: declared in a header as a char* global; redeclared here for the template argument
+    extern const char* const sControllerService;
+
+    // INFERRED: explicit instantiation of the private static template from Name.h
+    template const Name& Name::doDeclare<sControllerService>();
+}
+```
+
+============================== 17:44:14 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "util/Name.h"
+
+namespace RBX {
+    // INFERRED: the mangled name ($1?sControllerService@RBX@@3PADA) shows a non-const char* global
+    // with external linkage, used as a template argument by address
+    extern char* sControllerService;
+
+    // INFERRED: explicit instantiation of the private static template from Name.h
+    template const Name& Name::doDeclare<sControllerService>();
+}
+```
+
+============================== 17:44:33 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "util/Name.h"
+
+namespace RBX {
+    // INFERRED: the mangled name ($1?sControllerService@RBX@@3PADA) is the address of an
+    // external char array (MSVC mangles unbounded char arrays as PAD), passed as a
+    // const char* non-type template argument. The previous attempt declared a char*
+    // pointer, which is not a valid constant argument.
+    extern char sControllerService[];
+
+    // INFERRED: explicit instantiation of the private static template from Name.h
+    template const Name& Name::doDeclare<sControllerService>();
+}
+```
+
+============================== 18:08:36 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "util/Name.h"
+
+namespace RBX {
+
+// INFERRED: header path and the sControllerService declaration; the mangled name gives its type as char*.
+extern char* sControllerService;
+
+// INFERRED: the original is a template member of Name; the disassembly shows a function-local
+// static reference initialised with declare(sControllerService, -1).
+template<>
+const Name& Name::doDeclare<&sControllerService>()
+{
+    static const Name& n = Name::declare(sControllerService, -1);
+    return n;
+}
+
+}
+```
+
+============================== 18:08:57 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "util/Name.h"
+
+namespace RBX {
+
+// INFERRED: the symbol is an unbounded char array (it mangles as char*, 3PADA); the original pushes its address as an immediate.
+extern char sControllerService[];
+
+// INFERRED: the original is a template member of Name; the disassembly shows a function-local
+// static reference initialised with declare(sControllerService, -1).
+template<>
+const Name& Name::doDeclare<&sControllerService>()
+{
+    static const Name& n = Name::declare(sControllerService, -1);
+    return n;
+}
+
+}
+```
+
+============================== 18:20:11 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "util/Name.h"
+
+namespace RBX {
+// INFERRED: the header path and the declaration of sControllerService are guesses.
+// The mangled template argument (PADA) says it is a non-const char* global.
+extern char* sControllerService;
+
+// Explicit instantiation of the private static member template.
+// Its body in the header is:
+//   static const Name& n = declare(name, -1); return n;
+template const Name& Name::doDeclare<sControllerService>();
+}
+```
+
+============================== 18:20:44 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "util/Name.h"
+
+namespace RBX {
+// INFERRED: the header path and the declaration of sControllerService are guesses.
+// The mangled template argument (PADA) says it is a non-const char* global.
+extern char* sControllerService;
+
+// INFERRED: the demangled name shows the argument as "&char * RBX::sControllerService",
+// so the template parameter is a pointer-to-object (char**) and takes the address.
+// Explicit instantiation of the private static member template.
+template const Name& Name::doDeclare<&sControllerService>();
+}
+```
+
+============================== 18:21:02 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "util/Name.h"
+
+namespace RBX {
+// INFERRED: the header path and the declaration of sControllerService are guesses.
+// The compiler error shows doDeclare takes a 'const char *const' template parameter.
+// That is probably a reference parameter, so the global is passed directly without '&'.
+// The mangled name (PADA) suggests a non-const char*, but I could not satisfy both.
+extern const char* const sControllerService;
+
+// INFERRED: explicit instantiation of the private static member template.
+template const Name& Name::doDeclare<sControllerService>();
+}
+```

@@ -1,0 +1,62 @@
+image base 00400000 (delta +0)
+armed import breakpoint _crt_debugger_hook 0x72f41661
+armed 39818 stub breakpoints
+STUB ?getLogFileName@MainLogManager@@UAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ <- 00646b9d ?getLog@LogManager@@QAEPAVLog@RBX@@XZ+6d
+STUB ?getCPUSpeed@Render@RBX@@YAHXZ <- 004aa12d ??0SpecData@Render@RBX@@QAE@XZ+4d
+STUB ?getCPUMake@Render@RBX@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ <- 004aa1e0 ??0SpecData@Render@RBX@@QAE@XZ+100
+STUB ?getMaxRes@Render@RBX@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ <- 004aa20f ??0SpecData@Render@RBX@@QAE@XZ+12f
+STUB ?Create@CImage@ATL@@QAEHHHHK@Z <- 004247b4 ?loadIcon@@YA_NPAVCXTPImageManager@@IPBDW4XTPImageState@@@Z+104
+STUB func_006dba00 <- 6d02beb3 $R00017A+69dc6bb3
+POSTCMD to ['0x1920e2c']
+SKIPAV #1 72e4616c [msvcp90.dll]  -> fake return 0 to 0041f63b func_00428050+5b
+ENTRY hit (eip 72f41661) eax 00000000 ecx 00000000 edx 581800bb esi 00000022 edi 00000000 ebp 0019f058
+crash after 10.23s
+   [Ebp] 0019f07c 72f06a4e 00000000 00000000 00000000 00000000 | [[Ebp]] 0019f094 72e44f70 0019f118 00000000
+    esp+000 72f3ccbd msvcr90.dll+6ccbd
+    esp+00c 72f06a4e msvcr90.dll+36a4e
+    esp+030 72e44f70 msvcp90.dll+4f70
+    esp+048 72e45262 msvcp90.dll+5262
+    esp+060 72e459f9 msvcp90.dll+59f9
+    esp+080 72e45a5a msvcp90.dll+5a5a
+    esp+0b8 1015da50 rgmain.dll+15da50
+    esp+0c4 031ce000 RobloxStable.exe+2dce000
+    esp+0cc 031ce000 RobloxStable.exe+2dce000
+    esp+0d0 031ce000 RobloxStable.exe+2dce000
+    esp+0f4 00a75d90 RobloxStable.exe+675d90
+    esp+0fc 1015da50 rgmain.dll+15da50
+    esp+120 7573931d user32.dll+2931d
+    esp+130 75739427 user32.dll+29427
+    esp+134 757393b7 user32.dll+293b7
+    esp+13c 772e96c0 ntdll.dll+b96c0
+    esp+170 00010001 C_1252.NLS+1
+    esp+174 772c5c5e ntdll.dll+95c5e
+    esp+184 00010100 C_1252.NLS+100
+    esp+190 6c756166 ddraw.dll+c6166
+    esp+194 757d0074 user32.dll+c0074
+    esp+1a8 6cfe0364 mfc90.dll+10364
+    esp+1c8 757dd400 user32.dll+cd400
+    esp+1d8 772693ec ntdll.dll+393ec
+    esp+24c 75738863 user32.dll+28863
+    esp+250 746e4900 windows.storage.dll+344900
+    esp+2d4 6d02bd09 mfc90.dll+5bd09
+    esp+2f4 00a0a758 RobloxStable.exe+60a758
+    esp+2f8 00a0a750 RobloxStable.exe+60a750
+    esp+308 6cfe06b0 mfc90.dll+106b0
+    esp+31c 7574cf10 user32.dll+3cf10
+code addresses on stack:
+    0041f65e func_00428050+7e
+    008f8c8a __ehhandler$?func_00428050@MainLogManager@@QAE?AUString@@PBD@Z+0
+    00446513 func_0045cbf0+483
+    008f6948 __ehhandler$?sub_412d50@@YAPAUObject@@XZ+0
+    004464fe func_0045cbf0+46e
+    00870fba ??$unchecked_uninitialized_fill_n@PAV?$Vector2@N@Wml@@IV12@V?$allocator@V?$Vector2@N@Wml@@+1a
+    00870fba ??$unchecked_uninitialized_fill_n@PAV?$Vector2@N@Wml@@IV12@V?$allocator@V?$Vector2@N@Wml@@+1a
+    00870fba ??$unchecked_uninitialized_fill_n@PAV?$Vector2@N@Wml@@IV12@V?$allocator@V?$Vector2@N@Wml@@+1a
+    008fc045 __ehhandler$?initialize@CRobloxWndRenderer@@QAEXHH@Z+0
+    007ecf8f ?createRenderer@CRobloxWnd@@QAEXHH@Z+2f
+    007ed0ee ?OnCreate@CRobloxWnd@@QAEHPAUtagCREATESTRUCTA@@@Z+6e
+    007ed080 ?OnCreate@CRobloxWnd@@QAEHPAUtagCREATESTRUCTA@@@Z+0
+    009247b0 __ehhandler$?OnCreate@CRobloxWnd@@QAEHPAUtagCREATESTRUCTA@@@Z+0
+    007ed17d ?OnWndMsg@CRobloxWnd@@UAEHIIJPAJ@Z+4d
+    00870fba ??$unchecked_uninitialized_fill_n@PAV?$Vector2@N@Wml@@IV12@V?$allocator@V?$Vector2@N@Wml@@+1a
+    00670cfa ?luaV_execute@@YAXPAUlua_State@@H@Z+baa

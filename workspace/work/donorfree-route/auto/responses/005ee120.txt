@@ -1,0 +1,204 @@
+
+============================== 17:35:35 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: layout and helper roles taken from the byte-exact analog; types are guesses.
+
+extern "C" void fn_00557330(void (*fn)(), long* flag);
+extern "C" void* fn_005ed5c0();
+extern "C" void* fn_0059c7f0();
+extern "C" int fn_006a0920(int a1);
+
+struct Local_005ee120;
+extern "C" Local_005ee120* __fastcall fn_0056c650(Local_005ee120* self, int unusedEdx,
+                                                   void* classDesc, void* type,
+                                                   unsigned int a, unsigned int b,
+                                                   unsigned int flags);
+
+extern "C" void fn_005ed620();
+
+struct Local_Binding_005ee120 {
+    unsigned int vtable;
+    unsigned int getter;
+    unsigned int setter;
+};
+
+struct Local_005ee120 {
+    unsigned int vtable;
+    unsigned int data[5];
+    void* descriptor;
+    Local_Binding_005ee120* binding;
+};
+
+extern "C" Local_005ee120* __fastcall fn_005ee120(Local_005ee120* self, int unusedEdx,
+                                                   unsigned int a, unsigned int b,
+                                                   unsigned int getter, unsigned int setter,
+                                                   unsigned int flags)
+{
+    fn_00557330(fn_005ed620, reinterpret_cast<long*>(0x97b11c));
+    void* type = fn_005ed5c0();
+    void* cls = fn_0059c7f0();
+    fn_0056c650(self, 0, cls, type, a, b, flags);
+    self->descriptor = type;
+    self->vtable = 0x840034;
+    Local_Binding_005ee120* bind =
+        reinterpret_cast<Local_Binding_005ee120*>(fn_006a0920(12));
+    if (bind) {
+        bind->vtable = 0x83fd8c;
+        bind->getter = getter;
+        bind->setter = setter;
+    }
+    self->binding = bind;
+    return self;
+}
+```
+
+============================== 17:36:03 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: layout and helper roles taken from the byte-exact analog; types are guesses.
+
+typedef unsigned int size_t;
+
+extern "C" void fn_00557330(void (*fn)(), long* flag);
+extern "C" void* fn_005ed5c0();
+extern "C" void* fn_0059c7f0();
+extern "C" int fn_006a0920(int a1);
+extern "C" void fn_005ed620();
+
+struct Base;
+extern "C" Base* __fastcall fn_0056c650(Base* self, int unusedEdx,
+                                        void* classDesc, void* type,
+                                        unsigned int a, unsigned int b,
+                                        unsigned int flags);
+
+inline void* __cdecl operator new(size_t n)
+{
+    return reinterpret_cast<void*>(fn_006a0920((int)n));
+}
+
+struct Base {
+    unsigned int vtable;
+    unsigned int data[5];
+
+    Base(void* owner, void* type, unsigned int a, unsigned int b, unsigned int flags)
+    {
+        fn_0056c650(this, 0, owner, type, a, b, flags);
+    }
+    ~Base();
+};
+
+struct EnumBase : Base {
+    void* descriptor;
+
+    EnumBase(void* owner, void* type, unsigned int a, unsigned int b, unsigned int flags)
+        : Base(owner, type, a, b, flags), descriptor(type)
+    {
+    }
+};
+
+struct Binding {
+    unsigned int vtable;
+    unsigned int getter;
+    unsigned int setter;
+
+    Binding(unsigned int g, unsigned int s)
+        : vtable(0x83fd8c), getter(g), setter(s)
+    {
+    }
+};
+
+struct Local_005ee120 : EnumBase {
+    Binding* binding;
+
+    Local_005ee120(unsigned int a, unsigned int b, unsigned int getter,
+                   unsigned int setter, unsigned int flags);
+};
+
+Local_005ee120::Local_005ee120(unsigned int a, unsigned int b, unsigned int getter,
+                               unsigned int setter, unsigned int flags)
+    : EnumBase(fn_0059c7f0(),
+               (fn_00557330(fn_005ed620, reinterpret_cast<long*>(0x97b11c)),
+                fn_005ed5c0()),
+               a, b, flags)
+{
+    vtable = 0x840034;
+    binding = new Binding(getter, setter);
+}
+```
+
+============================== 17:36:30 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: layout and helper roles taken from the byte-exact analog; types are guesses.
+
+typedef unsigned int size_t;
+
+extern "C" void fn_00557330(void (*fn)(), long* flag);
+extern "C" void* fn_005ed5c0();
+extern "C" void* fn_0059c7f0();
+extern "C" int fn_006a0920(int a1);
+extern "C" void fn_005ed620();
+
+struct Base;
+extern "C" Base* __fastcall fn_0056c650(Base* self, int unusedEdx,
+                                        void* classDesc, void* type,
+                                        unsigned int a, unsigned int b,
+                                        unsigned int flags);
+
+inline void* __cdecl operator new(size_t n)
+{
+    return reinterpret_cast<void*>(fn_006a0920((int)n));
+}
+
+struct Base {
+    unsigned int vtable;
+    unsigned int data[5];
+
+    Base(void* owner, void* type, unsigned int a, unsigned int b, unsigned int flags)
+    {
+        // INFERRED: original is a plain __thiscall (ecx only); edx is left untouched.
+        int unusedEdx;
+        fn_0056c650(this, unusedEdx, owner, type, a, b, flags);
+    }
+    ~Base();
+};
+
+struct EnumBase : Base {
+    void* descriptor;
+
+    EnumBase(void* owner, void* type, unsigned int a, unsigned int b, unsigned int flags)
+        : Base(owner, type, a, b, flags), descriptor(type)
+    {
+    }
+};
+
+struct Binding {
+    unsigned int vtable;
+    unsigned int getter;
+    unsigned int setter;
+
+    Binding(unsigned int g, unsigned int s)
+        : vtable(0x83fd8c), getter(g), setter(s)
+    {
+    }
+};
+
+struct Local_005ee120 : EnumBase {
+    Binding* binding;
+
+    Local_005ee120(unsigned int a, unsigned int b, unsigned int getter,
+                   unsigned int setter, unsigned int flags);
+};
+
+Local_005ee120::Local_005ee120(unsigned int a, unsigned int b, unsigned int getter,
+                               unsigned int setter, unsigned int flags)
+    : EnumBase(fn_0059c7f0(),
+               (fn_00557330(fn_005ed620, reinterpret_cast<long*>(0x97b11c)),
+                fn_005ed5c0()),
+               a, b, flags)
+{
+    vtable = 0x840034;
+    binding = new Binding(getter, setter);
+}
+```

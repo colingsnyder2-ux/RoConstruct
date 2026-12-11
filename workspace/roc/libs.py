@@ -829,6 +829,9 @@ RECIPES["rbxgs-atl90-dll"] = dict(RECIPES["rbxgs-dll"], builds=[21022],
 # 2016 luaconf.h/llex.c dropped it too).
 RECIPES["lua-5.1.4-dll-nolstr"] = dict(RECIPES["lua-5.1.4-dll"],
                                        patches={"luaconf.h": [("#define LUA_COMPAT_LSTR\t\t1", "")]})
+# The openrbx tree now keeps Lua under Client/App (3rdparty/lua-5.1.1 is gone): the static openrbx-client recipe still
+# works only from cached .i units; the _DLL twin preprocesses fresh and needs the moved path (Script.cpp, LuaBridge.h).
+RECIPES["openrbx-client-dll"]["include"] = RECIPES["openrbx-client"]["include"] + [_OPENRBX + "Client/App/lua-5.1.1/src"]
 
 # 2008-06 was built with VS2008 RTM (cl 21022), whose ATL/MFC headers predate SP1 (e.g.
 # CSimpleStringT::SetString, AFX_IMPORT_DATA). tools/libs/mfc-9.0-rtm/atlmfc holds the

@@ -52,6 +52,7 @@ namespace RBX
 		mutable boost::shared_ptr<Camera> currentCamera;
 		boost::shared_ptr<Camera> cameraTemplate;
 		double unknown0x410, unknown0x418, unknown0x420;
+		friend class DataModel;   // INFERRED: DataModel::loadContent 00579db0 stores the load/parse/join times into these three fields (donor: public exeLoadTime/exeParseTime/exeJoinTime)
 		// INFERRED: 005a00f0/005a0100/005a0110 read these three fields at +0x410/+0x418/+0x420;
 		// 005a0120 adds all three in the same order. Placeholder names (identity tier), bodies byte-proved.
 		double getUnknown0x410() const;                 // 005a00f0
@@ -154,7 +155,7 @@ namespace RBX
 		void start();
 		void stop();
 		void reset();
-		float step(float timeInterval);
+		float step(float timeInterval, int n);   // INFERRED: exe signature step(float dt, int) = ?step@Workspace@RBX@@QAEMMH@Z (005a2580; int forwarded to World::step); was step(float)
 		void setThrottleEnabled(bool value);
 		void joinAllHack();
 		void insertItems(XmlElement* root, std::vector<boost::shared_ptr<Instance>>& instances, InsertMode insertMode, PromptMode promptMode);
@@ -175,6 +176,8 @@ namespace RBX
 		static Workspace* getWorkspaceIfInWorkspace(const Instance* context);
 		static bool contextInWorkspace(const Instance* context);
 		static World* getMyWorldFast(const Instance* context);
+	public:
+		void sub_005a0e30();   // INFERRED: 005a0e30, placeholder name (identity tier), body byte-proved (Inferred_005a0e30.cpp)
 	};
 	
 	class WorkspaceStatsItem : public Stats::Item

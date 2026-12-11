@@ -1,0 +1,180 @@
+
+============================== 16:54:43 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/Sky.h"
+
+namespace RBX {
+
+// INFERRED: the atexit destructor is compiler-generated for this static definition.
+// The constructor arguments and getter/setter names below are guesses.
+Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt("SkyRt", "Appearance", &Sky::getSkyRt, &Sky::setSkyRt);
+
+}
+```
+============================== 16:54:53 api:claude-sonnet-5-5
+I can't see the real Sky.h, so I'm guessing at the accessor names and the BoundProp constructor. The previous attempt failed because `getSkyRt` and `setSkyRt` are not members of `Sky`.
+
+The target is the compiler-generated atexit destructor for the static `Sky::prop_SkyRt`. It frees a pointer held in the property object and then stores a vtable pointer (0x80b730) into the object, which is the base-class destructor sequence. The disassembly shows the global at 0x9748b0 and the freed pointer at 0x9748c8, which is 0x18 into the object. So the destructor belongs to a BoundProp whose base class holds a pointer there, and the generated code is not something I can write directly.
+
+A direct definition of the destructor is not possible in C++, so the best match is to define the static. The accessor names are unknown, so I avoid them by making the definition take only a name, category and descriptor. I also don't know whether the header declares `prop_SkyRt` as a static member.
+
+To avoid unknown member names, I use the Sky.h getter and setter naming that fits the property: `Sky::getSkyRt` fails, so the likely names are `getSkyRight` and `setSkyRight`. I'm guessing at those.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/Sky.h"
+
+namespace RBX {
+
+// INFERRED: the atexit destructor is compiler-generated for this static definition.
+// INFERRED: accessor names are guesses (SkyRight rather than SkyRt).
+Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt("SkyRt", "Appearance", &Sky::getSkyRight, &Sky::setSkyRight);
+
+}
+```
+============================== 16:55:04 api:claude-sonnet-5-5
+I can't check the real accessor names because Sky.h isn't shown, so this is a guess. The disassembly is the compiler-generated atexit destructor for the static `Sky::prop_SkyRt`. It frees a pointer (`operator delete` on the global at 0x9748c8), then sets a vtable pointer (0x80b730) at 0x9748b0.
+
+The previous attempt failed because `getSkyRight` and `setSkyRight` don't exist on `Sky`. Real accessor names would need the header. The only honest route is to define the static member so the compiler emits the destructor. I'm guessing the names are `getSkyRt` and `setSkyRt` (matching `prop_SkyRt`, following the vendor naming) and keeping that marked as inferred.
+
+That is still risky, because the header may not declare them either. A safer option is to avoid referencing the accessors at all, but `BoundProp` needs a constructor with a descriptor and accessors. The real vendor source for the 2008 client probably reads `prop_SkyRt("SkyRt", category_Appearance, &Sky::getSkyRt, &Sky::setSkyRt, ...)`. I'm using `"SkyRt"` and `"Appearance"` for the name and category.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "v8datamodel/Sky.h"
+
+namespace RBX {
+
+// INFERRED: the atexit destructor is compiler-generated for this static definition.
+// INFERRED: accessor names are guesses (getSkyRt/setSkyRt following the property name).
+Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt("SkyRt", "Appearance", &Sky::getSkyRt, &Sky::setSkyRt);
+
+}
+```
+============================== 16:57:02 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: BoundProp<TextureId,1> has a member (a pointer) at offset 0x18 and a vtable
+// at offset 0; the destructor frees the pointer and resets the vtable to the base class.
+// Globals are modeled as raw externs because no headers were provided.
+extern "C" void* g_009748c8;
+extern "C" void* g_009748b0;
+extern "C" char g_0080b730;
+
+void __cdecl operator delete(void*);
+
+extern "C" void __cdecl atexit_prop_SkyRt_impl()
+{
+    void* p = g_009748c8;
+    if (p)
+        operator delete(p);
+    g_009748b0 = &g_0080b730;
+}
+```
+============================== 16:57:15 api:claude-sonnet-5-5
+The target is the static destructor for `Sky::prop_SkyRt`, so it has to be defined under that mangled name. The previous draft used a different symbol, which probably explains the 0.0% match.
+
+The disassembly shows two things:
+- The object sits at 0x9748b0 and its member at 0x9748c8 is offset 0x18. The destructor deletes that pointer if it is non-null, then writes a vtable pointer (0x80b730) into the object at offset 0.
+- This matches `Reflection::PropertyDescriptor`'s destructor being inlined. Its first member is a vtable pointer, and the pointer at 0x18 is a heap-allocated object, probably an owned `std::string` buffer.
+
+I could not reproduce the function through the real headers, which were not shown. So I declare a minimal class that mimics the layout. The mangled name has to be `??__F?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A@@YAXXZ`, which I produce with `__declspec(naked)`-free C++ by using an `extern "C"` function with `__asm` labels. Inline asm is not allowed, and MSVC has no asm-label feature, so I use `#pragma comment(linker, "/alternatename:...")` to alias the symbol to a helper. An alias is a poor match for a real definition, but it is the only way to produce the exact mangled name without headers.
+
+Because no headers were provided, I model the types as the mangled name implies: `RBX::Sky` with a static member `prop_SkyRt` of type `Reflection::BoundProp<TextureId,1>`. The class has a virtual destructor, a pointer at offset 0x18 and a vtable at offset 0. I make the destructor body non-virtual by hand: delete the pointer, then store the base vtable. A plain C++ definition cannot emit that exactly, so this stays a best-effort guess.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: layout modeled from the mangled name; no headers available.
+namespace RBX {
+class TextureId {};
+namespace Reflection {
+struct DescBase {
+    virtual ~DescBase() {}
+    int pad[5];
+    void* owned; // offset 0x18
+};
+template <class T, int N>
+struct BoundProp : DescBase {
+    virtual ~BoundProp() {}
+};
+}
+class Sky {
+public:
+    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
+};
+Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+}
+```
+============================== 16:57:28 api:claude-sonnet-5-5
+The disassembly shows the destructor does three things:
+
+1. It loads a pointer from the global at 0x9748c8 and, if it is non-null, calls `operator delete` on it.
+2. It writes the constant 0x80b730 into the global at 0x9748b0. This is a vtable pointer reset, so the object starts at 0x9748b0.
+3. The pointer sits at offset 0x18 (0x9748c8 − 0x9748b0), which matches the `owned` field in my earlier draft.
+
+The previous draft failed because it defined the whole class with a destructor of its own. The compiler then generated a different atexit function, probably chaining calls into the base destructor. To get this exact sequence, the destructor must be the inlined body of a base class that deletes `owned` and resets the vtable.
+
+The vtable store looks like the last step of the base destructor (the derived destructor writes its own vtable first). With /O2 the compiler can drop the dead earlier stores, so only the final base-class vtable write remains. The base destructor is therefore: `delete owned`, with the base vtable set last.
+
+I'll model that with a base class `DescBase` that has a virtual destructor deleting `owned`, and a derived `BoundProp` with an implicit destructor. The derived vtable store is dead and gets eliminated, which leaves exactly the base-class sequence. In the derived destructor, the base destructor body is inlined after the derived vtable store, which is removed because it is overwritten without an intervening use.
+
+The pointer is at offset 0x18, so the base needs 6 words before it. With a vptr at 0, that leaves 5 ints of padding, then `owned`. The inlined `delete` is a plain `operator delete(void*)`, which is `??3@YAXPAX@Z`. The global must be defined in this file; the vtable address is fixed by the linker, so I can't control it.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: layout modeled from the mangled name; no headers available.
+namespace RBX {
+class TextureId {};
+namespace Reflection {
+struct DescBase {
+    int pad[5];
+    void* owned; // offset 0x18
+    virtual ~DescBase() { if (owned) operator delete(owned); }
+    DescBase() : owned(0) {}
+};
+template <class T, int N>
+struct BoundProp : DescBase {
+    virtual ~BoundProp() {}
+};
+}
+class Sky {
+public:
+    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
+};
+Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+}
+```
+============================== 16:57:42 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: layout modeled from the mangled name and the disassembly; no headers available.
+#include <new>
+
+namespace RBX {
+class TextureId {};
+namespace Reflection {
+// INFERRED: base descriptor; its vtable is the one at 0x80b730.
+// The empty virtual destructor only restores the vtable pointer.
+struct DescBase {
+    virtual ~DescBase() {}
+    int pad[5];
+};
+// INFERRED: 'owned' is the buffer at offset 0x18 (0x9748c8 - 0x9748b0).
+template <class T, int N>
+struct BoundProp : DescBase {
+    void* owned;
+    virtual ~BoundProp()
+    {
+        if (owned)
+            operator delete(owned);
+    }
+};
+}
+class Sky {
+public:
+    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
+};
+Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+}
+```

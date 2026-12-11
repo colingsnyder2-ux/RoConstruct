@@ -1,0 +1,57 @@
+{
+  "name": "minimal nine-slot ret-8 vtable repair",
+  "input": "run\\RobloxQTSweepIR6.exe",
+  "input_sha256": "c491568be4cea0f0693d02d335d72eea1996643eb826895d3f2d8938d7602e7c",
+  "target_sha256": "f332636b304347a1c74488c404d2d309e7704e5ed8af8f99b3a478a67e0fa96e",
+  "old": "005dd850",
+  "new": "0044cc10",
+  "new_opcode": "c20800",
+  "patch_count": 9,
+  "patches": [
+    {
+      "file_off": 5138660,
+      "old": "005dd850",
+      "new": "0044cc10"
+    },
+    {
+      "file_off": 5138684,
+      "old": "005dd850",
+      "new": "0044cc10"
+    },
+    {
+      "file_off": 5138988,
+      "old": "005dd850",
+      "new": "0044cc10"
+    },
+    {
+      "file_off": 5139568,
+      "old": "005dd850",
+      "new": "0044cc10"
+    },
+    {
+      "file_off": 5139584,
+      "old": "005dd850",
+      "new": "0044cc10"
+    },
+    {
+      "file_off": 5139808,
+      "old": "005dd850",
+      "new": "0044cc10"
+    },
+    {
+      "file_off": 5139880,
+      "old": "005dd850",
+      "new": "0044cc10"
+    },
+    {
+      "file_off": 5687864,
+      "old": "005dd850",
+      "new": "0044cc10"
+    },
+    {
+      "file_off": 5726472,
+      "old": "005dd850",
+      "new": "0044cc10"
+    }
+  ]
+}

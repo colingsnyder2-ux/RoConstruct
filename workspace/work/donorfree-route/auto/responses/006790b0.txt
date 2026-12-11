@@ -1,0 +1,149 @@
+
+============================== 21:07:37 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: this is std::vector<float>::_Construct_n(size_type, const float&)
+// embedded in a larger object; the vector's three pointers sit at +0xc/+0x10/+0x14.
+struct FloatVecHolder {
+    int pad[3];
+    float* first;
+    float* last;
+    float* end;
+};
+
+extern "C" void fn_004c6d40(void);                        // vector::_Xlen
+extern "C" void* fn_00420b50(unsigned count, void* hint); // std::_Allocate<...>
+
+extern "C" void __fastcall fn_006790b0(FloatVecHolder* self, int unusedEdx, unsigned n, const float* val)
+{
+    self->first = 0;
+    self->last = 0;
+    self->end = 0;
+    if (n != 0) {
+        if (n > 0x3fffffff)
+            fn_004c6d40();
+        float* p = (float*)fn_00420b50(n, 0);
+        self->end = p + n;
+        self->first = p;
+        self->last = p;
+        float* q = p;
+        unsigned c = n;
+        do {
+            *q = *val;
+            --c;
+            ++q;
+        } while (c > 0);
+        self->last = p + n;
+    }
+}
+```
+============================== 21:07:59 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: this is std::vector<float>::_Construct_n(size_type, const float&)
+// embedded in a larger object; the vector's three pointers sit at +0xc/+0x10/+0x14.
+struct FloatVecHolder {
+    int pad[3];
+    float* first;
+    float* last;
+    float* end;
+};
+
+extern "C" void fn_004c6d40(void);                        // vector::_Xlen
+extern "C" void* fn_00420b50(unsigned count, void* hint); // std::_Allocate<...>
+
+extern "C" void __fastcall fn_006790b0(FloatVecHolder* self, int unusedEdx, unsigned n, const float* val)
+{
+    self->first = 0;
+    self->last = 0;
+    self->end = 0;
+    if (n != 0) {
+        if (n > 0x3fffffff)
+            fn_004c6d40();
+        float* p = (float*)fn_00420b50(n, 0);
+        self->end = p + n;
+        self->first = p;
+        self->last = p;
+        // _Ufill -> _Uninit_fill_n: top-tested loop, returns _Ptr + _Count
+        float* d = p;
+        for (unsigned c = n; 0 < c; --c, ++d)
+            *d = *val;
+        self->last = p + n;
+    }
+}
+```
+============================== 21:08:35 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the target is std::vector<float>::_Construct_n(size_type, const float&)
+// instantiated as a standalone member. It is rebuilt through the real STL
+// template so the inlined _Allocate/_Ufill/_Xlen codegen comes from the same
+// source as the original.
+// INFERRED: _Construct_n is not public, so the access specifiers are opened
+// for the <vector> include only.
+#define private public
+#define protected public
+#include <vector>
+#undef private
+#undef protected
+
+extern "C" void __fastcall fn_006790b0(std::vector<float>* self, int unusedEdx, unsigned n, const float* val)
+{
+    self->_Construct_n(n, *val);
+}
+```
+============================== 21:08:57 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: this is std::vector<float>::_Construct_n(size_type, const float&)
+// (VC9 layout: _Myfirst/_Mylast/_Myend at +0xc/+0x10/+0x14).
+struct FloatVecHolder {
+    int pad[3];
+    float* first;
+    float* last;
+    float* end;
+};
+
+extern "C" void fn_004c6d40(void);                        // vector::_Xlen
+extern "C" void* fn_00420b50(unsigned count, void* hint); // std::_Allocate<...>
+
+// INFERRED: mirrors std::_Fill_n (scalar path of _Uninit_fill_n)
+static inline void Fill_n(float* _First, unsigned _Count, const float& _Val)
+{
+    for (; 0 < _Count; --_Count, ++_First)
+        *_First = _Val;
+}
+
+// INFERRED: mirrors vector::_Ufill
+static inline float* Ufill(float* _Ptr, unsigned _Count, const float& _Val)
+{
+    Fill_n(_Ptr, _Count, _Val);
+    return _Ptr + _Count;
+}
+
+// INFERRED: mirrors vector::_Buy
+static inline bool Buy(FloatVecHolder* self, unsigned _Capacity)
+{
+    self->first = 0;
+    self->last = 0;
+    self->end = 0;
+    if (_Capacity == 0)
+        return false;
+    if (0x3fffffff < _Capacity)
+        fn_004c6d40();
+    self->first = (float*)fn_00420b50(_Capacity, 0);
+    self->last = self->first;
+    self->end = self->first + _Capacity;
+    return true;
+}
+
+extern "C" void __fastcall fn_006790b0(FloatVecHolder* self, int unusedEdx, unsigned _Count, const float& _Val)
+{
+    if (Buy(self, _Count))
+        self->last = Ufill(self->first, _Count, _Val);
+}
+```

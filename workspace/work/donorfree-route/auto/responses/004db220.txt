@@ -1,0 +1,297 @@
+
+============================== 18:06:05 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: layout reconstructed from the disassembly offsets; types are local.
+
+extern "C" int __fastcall fn_004d8f10(void* self, int unusedEdx);
+
+namespace RBX {
+class GuidRegistryMutex {
+public:
+    void lock();
+    void unlock();
+};
+}
+
+namespace G3D {
+class System {
+public:
+    static void* alignedMalloc(unsigned int bytes, unsigned int alignment);
+    static void memset(void* dst, unsigned char value, unsigned int n);
+};
+}
+
+namespace boost {
+void call_once(void (__cdecl* f)(), long& flag);
+}
+
+struct Local_004db220_Node {
+    Local_004db220_Node* left;
+    Local_004db220_Node* parent;
+    Local_004db220_Node* right;
+};
+
+struct Local_004db220_TreeA {
+    unsigned char data[24];
+    Local_004db220_Node* head;
+    unsigned int size;
+    void _Erase(Local_004db220_Node*);
+};
+
+struct Local_004db220_TreeB {
+    unsigned char data[24];
+    Local_004db220_Node* head;
+    unsigned int size;
+    void _Erase(Local_004db220_Node*);
+};
+
+struct Local_004db220_State {
+    unsigned int field0;
+    unsigned int size;
+    void* buffer;
+    unsigned int capacity;
+    RBX::GuidRegistryMutex mutex;
+    unsigned char padding[11];
+    Local_004db220_TreeA first;
+    Local_004db220_TreeB second;
+};
+
+struct Local_004db220_Lock {
+    RBX::GuidRegistryMutex* m;
+    bool held;
+    Local_004db220_Lock(RBX::GuidRegistryMutex& mm) : m(&mm) {
+        m->lock();
+        held = true;
+    }
+    ~Local_004db220_Lock() {
+        if (held)
+            m->unlock();
+    }
+};
+
+extern void __cdecl fn_004d9870_cb();
+extern long g_00972748;
+extern Local_004db220_State* g_00972730;
+
+extern "C" void fn_004db220()
+{
+    boost::call_once(fn_004d9870_cb, g_00972748);
+
+    Local_004db220_State* state = g_00972730;
+    Local_004db220_Lock lock(state->mutex);
+
+    fn_004d8f10(state, 0);
+    state->capacity = 20;
+    state->size = 0;
+    state->buffer = G3D::System::alignedMalloc(80, 16);
+    G3D::System::memset(state->buffer, 0, state->capacity * 4);
+
+    Local_004db220_TreeA* first = &state->first;
+    first->_Erase(first->head->parent);
+    first->head->parent = first->head;
+    first->size = 0;
+    first->head->left = first->head;
+    first->head->right = first->head;
+
+    Local_004db220_TreeB* second = &state->second;
+    second->_Erase(second->head->parent);
+    second->head->parent = second->head;
+    second->size = 0;
+    second->head->left = second->head;
+    second->head->right = second->head;
+}
+```
+
+============================== 18:06:15 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: layout reconstructed from the disassembly offsets; types are local.
+
+extern "C" int __fastcall fn_004d8f10(void* self, int unusedEdx);
+extern "C" void fn_004d9870();
+
+namespace RBX {
+class GuidRegistryMutex {
+public:
+    void lock();
+    void unlock();
+};
+}
+
+namespace G3D {
+class System {
+public:
+    static void* alignedMalloc(unsigned int bytes, unsigned int alignment);
+    static void memset(void* dst, unsigned char value, unsigned int n);
+};
+}
+
+namespace boost {
+void __cdecl call_once(void (__cdecl* f)(), long& flag);
+}
+
+struct Local_004db220_Node {
+    Local_004db220_Node* left;
+    Local_004db220_Node* parent;
+    Local_004db220_Node* right;
+};
+
+struct Local_004db220_TreeA {
+    unsigned char data[24];
+    Local_004db220_Node* head;
+    unsigned int size;
+    void _Erase(Local_004db220_Node*);
+};
+
+struct Local_004db220_TreeB {
+    unsigned char data[24];
+    Local_004db220_Node* head;
+    unsigned int size;
+    void _Erase(Local_004db220_Node*);
+};
+
+struct Local_004db220_State {
+    unsigned int field0;
+    unsigned int size;
+    void* buffer;
+    unsigned int capacity;
+    RBX::GuidRegistryMutex mutex;
+    unsigned char padding[11];
+    Local_004db220_TreeA first;
+    Local_004db220_TreeB second;
+};
+
+struct Local_004db220_Lock {
+    RBX::GuidRegistryMutex* m;
+    bool held;
+    Local_004db220_Lock(RBX::GuidRegistryMutex& mm) : m(&mm) {
+        m->lock();
+        held = true;
+    }
+    ~Local_004db220_Lock() {
+        if (held)
+            m->unlock();
+    }
+};
+
+extern long g_00972748;
+extern Local_004db220_State* g_00972730;
+
+extern "C" void fn_004db220()
+{
+    boost::call_once(fn_004d9870, g_00972748);
+
+    Local_004db220_State* state = g_00972730;
+    Local_004db220_Lock lock(state->mutex);
+
+    fn_004d8f10(state, 0);
+    state->capacity = 20;
+    state->size = 0;
+    state->buffer = G3D::System::alignedMalloc(80, 16);
+    G3D::System::memset(state->buffer, 0, state->capacity * 4);
+
+    Local_004db220_TreeA* first = &state->first;
+    first->_Erase(first->head->parent);
+    first->head->parent = first->head;
+    first->size = 0;
+    first->head->left = first->head;
+    first->head->right = first->head;
+
+    Local_004db220_TreeB* second = &state->second;
+    second->_Erase(second->head->parent);
+    second->head->parent = second->head;
+    second->size = 0;
+    second->head->left = second->head;
+    second->head->right = second->head;
+}
+```
+
+============================== 18:06:29 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: layout reconstructed from the disassembly offsets; types are local.
+#include "util/GuidRegistry.h"
+#include "G3D/System.h"
+
+extern "C" int __fastcall fn_004d8f10(void* self, int unusedEdx);
+extern "C" void fn_004d9870();
+
+namespace boost {
+void __cdecl call_once(void (__cdecl* f)(), long& flag);
+}
+
+struct Local_004db220_Node {
+    Local_004db220_Node* left;
+    Local_004db220_Node* parent;
+    Local_004db220_Node* right;
+};
+
+struct Local_004db220_TreeA {
+    unsigned char data[24];
+    Local_004db220_Node* head;
+    unsigned int size;
+    void _Erase(Local_004db220_Node*);
+};
+
+struct Local_004db220_TreeB {
+    unsigned char data[24];
+    Local_004db220_Node* head;
+    unsigned int size;
+    void _Erase(Local_004db220_Node*);
+};
+
+struct Local_004db220_State {
+    unsigned int field0;
+    unsigned int size;
+    void* buffer;
+    unsigned int capacity;
+    unsigned char mutexStorage[12]; // INFERRED: RBX::GuidRegistryMutex at +0x10
+    Local_004db220_TreeA first;
+    Local_004db220_TreeB second;
+};
+
+struct Local_004db220_Lock {
+    RBX::GuidRegistryMutex* m;
+    bool held;
+    Local_004db220_Lock(RBX::GuidRegistryMutex* mm) : m(mm) {
+        m->lock();
+        held = true;
+    }
+    ~Local_004db220_Lock() {
+        if (held)
+            m->unlock();
+    }
+};
+
+extern long g_00972748;
+extern Local_004db220_State* g_00972730;
+
+extern "C" void fn_004db220()
+{
+    boost::call_once(fn_004d9870, g_00972748);
+
+    Local_004db220_State* state = g_00972730;
+    Local_004db220_Lock lock(reinterpret_cast<RBX::GuidRegistryMutex*>(state->mutexStorage));
+
+    fn_004d8f10(state, 0);
+    state->capacity = 20;
+    state->size = 0;
+    state->buffer = G3D::System::alignedMalloc(80, 16);
+    G3D::System::memset(state->buffer, 0, state->capacity * 4);
+
+    Local_004db220_TreeA* first = &state->first;
+    first->_Erase(first->head->parent);
+    first->head->parent = first->head;
+    first->size = 0;
+    first->head->left = first->head;
+    first->head->right = first->head;
+
+    Local_004db220_TreeB* second = &state->second;
+    second->_Erase(second->head->parent);
+    second->head->parent = second->head;
+    second->size = 0;
+    second->head->left = second->head;
+    second->head->right = second->head;
+}
+```

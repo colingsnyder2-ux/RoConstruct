@@ -1,0 +1,2 @@
+16:43:34 round 1: bindcheck 195 actionable, reconverted 195 in 69s, 146 still wrong (need a rule)
+16:50:31 round 1: crash ? | 0 SKIPAV sites (auto/skipav.txt) |  | fixloop 417s | timing: stub_exact-pre 15s, link 201s, qt-link 126s, stub_exact 16s, classscan 1s, startcheck 15s, probe 23s

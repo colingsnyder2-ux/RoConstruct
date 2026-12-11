@@ -1,0 +1,243 @@
+
+============================== 18:05:53 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the handle type is built by fn_00540fb0 and destroyed by fn_00541030;
+// the insert helper fn_00540b10 takes a result pointer and the handle pointer.
+
+extern "C" int __fastcall fn_00540fb0(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_00540b10(void* self, int unusedEdx, int a1, int a2);
+extern "C" void __fastcall fn_00541030(void* self);
+
+struct Local_00540240
+{
+    unsigned char padding[0x28];
+    unsigned char first[0x20];
+    unsigned char second[0x20];
+};
+
+struct Local_00540240_Handle
+{
+    unsigned char data[8];
+};
+
+extern "C" void __fastcall fn_00540240(Local_00540240* self, int unusedEdx, int arg1, unsigned char flag)
+{
+    if (flag)
+    {
+        Local_00540240_Handle value;
+        int result[3];
+        fn_00540fb0(&value, 0, arg1);
+        fn_00540b10(self->first, 0, (int)result, (int)&value);
+        fn_00541030(&value);
+    }
+    else
+    {
+        Local_00540240_Handle value;
+        int result[3];
+        fn_00540fb0(&value, 0, arg1);
+        fn_00540b10(self->second, 0, (int)result, (int)&value);
+        fn_00541030(&value);
+    }
+}
+```
+
+============================== 18:06:23 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: handle built by fn_00540fb0, destroyed by fn_00541030; insert helper fn_00540b10(result*, handle*).
+#pragma optimize("g", off)
+#pragma strict_gs_check(on)
+
+extern "C" int __fastcall fn_00540fb0(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_00540b10(void* self, int unusedEdx, int a1, int a2);
+extern "C" void __fastcall fn_00541030(void* self, int unusedEdx);
+
+struct Local_00540240_Handle
+{
+    unsigned char data[8];
+    Local_00540240_Handle(int a)
+    {
+        fn_00540fb0(this, 0, a);
+    }
+    ~Local_00540240_Handle()
+    {
+        fn_00541030(this, 0);
+    }
+};
+
+struct Local_00540240
+{
+    unsigned char padding[0x20 + 8];
+    unsigned char first[0x20];
+    unsigned char second[0x20];
+};
+
+extern "C" void __fastcall fn_00540240(Local_00540240* self, int unusedEdx, int arg1, unsigned char flag)
+{
+    if (flag)
+    {
+        {
+            Local_00540240_Handle value(arg1);
+            int result[3];
+            fn_00540b10(self->first, 0, (int)result, (int)&value);
+        }
+        do {} while (0);
+        do {} while (0);
+    }
+    else
+    {
+        {
+            Local_00540240_Handle value(arg1);
+            int result[3];
+            fn_00540b10(self->second, 0, (int)result, (int)&value);
+        }
+        do {} while (0);
+        do {} while (0);
+    }
+}
+```
+
+============================== 18:06:52 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: handle built by fn_00540fb0, destroyed by fn_00541030; insert helper fn_00540b10(result*, handle*).
+#pragma optimize("g", off)
+#pragma strict_gs_check(on)
+
+extern "C" int __fastcall fn_00540fb0(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_00540b10(void* self, int unusedEdx, int a1, int a2);
+extern "C" void __fastcall fn_00541030(void* self, int unusedEdx);
+
+struct Local_00540240_Handle
+{
+    unsigned char data[8];
+    __forceinline Local_00540240_Handle(int a)
+    {
+        fn_00540fb0(this, 0, a);
+    }
+    __forceinline ~Local_00540240_Handle()
+    {
+        fn_00541030(this, 0);
+    }
+};
+
+struct Local_00540240
+{
+    unsigned char padding[0x20 + 8];
+    unsigned char first[0x20];
+    unsigned char second[0x20];
+};
+
+extern "C" void __fastcall fn_00540240(Local_00540240* self, int unusedEdx, int arg1, unsigned char flag)
+{
+    if (flag)
+    {
+        {
+            Local_00540240_Handle value(arg1);
+            int result[3];
+            fn_00540b10(self->first, 0, (int)result, (int)&value);
+        }
+        do {} while (0);
+        do {} while (0);
+    }
+    else
+    {
+        {
+            Local_00540240_Handle value(arg1);
+            int result[3];
+            fn_00540b10(self->second, 0, (int)result, (int)&value);
+        }
+        do {} while (0);
+        do {} while (0);
+    }
+}
+```
+
+============================== 22:11:05 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <locale>
+
+#pragma optimize("g", off)
+#pragma strict_gs_check(on)
+
+// INFERRED: Local layouts follow the supplied codegen analog.
+struct Local_00540240_Node;
+
+extern "C" int __fastcall fn_00540fb0(void* self, int unusedEdx, Local_00540240_Node* node);
+extern "C" int __fastcall fn_00540b10(void* self, int unusedEdx, void* result, void* value);
+
+struct Local_00540240_Ctype : std::ctype<char>
+{
+    static __forceinline void destroy(void* value)
+    {
+        static_cast<Local_00540240_Ctype*>(value)->std::ctype<char>::~ctype();
+    }
+};
+
+struct Local_00540240_Handle
+{
+    Local_00540240_Node* pointer;
+    void* control;
+
+    __forceinline Local_00540240_Handle(Local_00540240_Node* node)
+    {
+        fn_00540fb0(this, 0, node);
+    }
+
+    __forceinline ~Local_00540240_Handle()
+    {
+        Local_00540240_Ctype::destroy(this);
+    }
+};
+
+struct Local_00540240_Iterator
+{
+    Local_00540240_Node* node;
+    void* owner;
+};
+
+struct Local_00540240_InsertResult
+{
+    Local_00540240_Iterator position;
+    bool inserted;
+};
+
+struct Local_00540240_Bucket
+{
+    unsigned char storage[32];
+};
+
+struct Local_00540240
+{
+    unsigned char padding[40];
+    Local_00540240_Bucket first;
+    Local_00540240_Bucket second;
+};
+
+extern "C" void __fastcall fn_00540240(
+    Local_00540240* self, int unusedEdx, Local_00540240_Node* node, bool flag)
+{
+    if (flag)
+    {
+        {
+            Local_00540240_Handle value(node);
+            Local_00540240_InsertResult result;
+            fn_00540b10(&self->first, 0, &result, &value);
+        }
+        do {} while (0);
+        do {} while (0);
+    }
+    else
+    {
+        {
+            Local_00540240_Handle value(node);
+            Local_00540240_InsertResult result;
+            fn_00540b10(&self->second, 0, &result, &value);
+        }
+        do {} while (0);
+        do {} while (0);
+    }
+}
+```

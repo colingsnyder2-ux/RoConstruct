@@ -1,0 +1,69 @@
+
+============================== 17:00:40 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: the target is the compiler-generated atexit destructor for Sky::prop_SkyRt.
+// I modelled it as ~BoundProp: delete the owned pointer at +0x18, then reset the vptr to the base descriptor vtable.
+// The layout is not from the real headers. The base vtable address 0x80b730 is a relocation to the base class vtable.
+struct PropDescriptorBase {
+    virtual ~PropDescriptorBase() {}
+    int pad[5];
+};
+
+struct BoundPropTextureId : PropDescriptorBase {
+    void* owned; // INFERRED: offset 0x18, deleted before the base vptr reset
+    virtual ~BoundPropTextureId() { delete (char*)owned; }
+};
+
+BoundPropTextureId prop_SkyRt;
+
+extern "C" void __cdecl fn_007ffe50(void)
+{
+    prop_SkyRt.~BoundPropTextureId();
+}
+```
+
+============================== 17:01:05 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: single class with a virtual dtor, so no base-dtor unwind state is needed.
+// The dtor deletes the owned pointer at +0x18. The vptr store is the class's own vtable (0x80b730).
+// The real BoundProp layout is not available.
+struct BoundPropTextureId {
+    int pad[5];
+    void* owned; // INFERRED: offset 0x18 (global 0x97b240 minus 0x97b228)
+    virtual ~BoundPropTextureId() { delete (char*)owned; }
+};
+
+BoundPropTextureId prop_SkyRt;
+
+extern "C" void __cdecl fn_007ffe50(void)
+{
+    prop_SkyRt.~BoundPropTextureId();
+}
+```
+
+============================== 17:01:39 sonnet
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: base with virtual dtor (vtable 0x80b730), derived owns a pointer at +0x18.
+// Real BoundProp layout is not available.
+struct PropBase {
+    int pad[5];
+    virtual ~PropBase() {}
+};
+
+struct BoundPropTextureId : PropBase {
+    int* owned; // INFERRED: offset 0x18 (global 0x97b240 minus 0x97b228)
+    ~BoundPropTextureId() { if (owned) delete owned; }
+};
+
+BoundPropTextureId prop_SkyRt;
+
+extern "C" void __cdecl fn_007ffe50(void)
+{
+    prop_SkyRt.~BoundPropTextureId();
+}
+```
+
+I haven't compiled this, so the match is untested. The previous draft stored the vtable pointer before the `delete` call and had no null test. This version splits the class into a base and a derived class so the base's vtable store comes after the member `delete`. It also tests the pointer for null explicitly before deleting.

@@ -1,0 +1,651 @@
+addr	source	class	score	note
+00402000	AutoRecover_00402000.cpp	analog-toy	56.4	
+00402220	AutoRecover_00402220.cpp	analog-toy	70.5	
+0040a1c0	AutoRecover_0040a1c0.cpp	analog-toy	71.2	
+0040a530	AutoRecover_0040a530.cpp	analog-toy	70.3	
+0040e130	CBrowserView.cpp	genuinely-different	45.1	missing/extra instruction
+00412fc0		no-object		
+00414510	AutoRecover_00414510.cpp	analog-toy	38.3	
+00419dd0	ReflectionDescriptors.cpp	wrong-identity	21.5	00596430=?invoke@?$void_function_obj_invoker0@V?$bind_t@XP6AXV?$shared_ptr@Udata@worker_thread@RBX@@@boost@@ABV?$function0@W4work_result@worker_thread@RBX@@V?$allocator@Vfunction_base@boost@@@std@@@2@@ZV?$list2@V?$value@V?$shared_ptr@Udata@worker_thread@RBX@@@boost@@@_bi@boost@@V?$value@V?$function0@W4work_result@worker_thread@RBX@@V?$allocator@Vfunction_base@boost@@@std@@@boost@@@23@@_bi@2@@_bi@boost@@X@function@detail@boost@@SAXAATfunction_buffer@234@@Z
+0041a820	AutoRecover_0041a820.cpp	analog-toy	20.2	
+0041a890	AutoRecover_0041a890.cpp	analog-toy	46.2	
+0041ae30	AutoRecover_0041ae30.cpp	analog-toy	47.8	
+0041dcd0	WorkspaceSiteTrust.cpp	genuinely-different	86.9	missing/extra instruction
+00423e30	SceneManagerAggregating2008.cpp	wrong-identity-ambiguous	13.8	00541f70,00543100,0054e6b0,0054f3f0
+00425320	CRobloxTreeCtrl.cpp	genuinely-different	85.9	missing/extra instruction
+00426900	CSelectionTreeCtrl.cpp	genuinely-different	51.0	missing/extra instruction
+00428050	AutoRecover_00428050.cpp	analog-toy	51.0	
+004299c0	AutoRecover_004299c0.cpp	analog-toy	81.2	
+0042a1c0	MainLogManagerRecovery.cpp	genuinely-different	76.6	missing/extra instruction
+0042b010	AutoRecover_0042b010.cpp	analog-toy	73.6	
+0042b080	AutoRecover_0042b080.cpp	analog-toy	46.2	
+0042b400	AutoRecover_0042b400.cpp	analog-toy	37.3	
+0042b680	AutoRecover_0042b680.cpp	analog-toy	47.2	
+0042db20	LuaArgs.cpp	genuinely-different	36.1	missing/extra instruction
+0042f380	CMainFrameIcons.cpp	analog-toy	30.4	
+0042f490	CMainFrameIcons.cpp	analog-toy	16.2	
+004335d0	CClassTreeView.cpp	genuinely-different	70.2	missing/extra instruction
+00433d00	CClassTreeView.cpp	genuinely-different	86.0	missing/extra instruction
+00434ff0	CClassTreeView.cpp	genuinely-different	83.6	missing/extra instruction
+00435eb0	CClassTreeView.cpp	genuinely-different	60.4	missing/extra instruction
+00437a20	CPropertyGridItemBrickColor.cpp	genuinely-different	83.2	missing/extra instruction
+00437b90	CPropertyGridItemBrickColor.cpp	genuinely-different	74.8	missing/extra instruction
+00438630	Stopgap5_00438630.cpp	analog-toy	35.3	
+00439ba0	Stopgap5_00439ba0.cpp	analog-toy	26.8	
+0043cfa0	Stopgap5_0043cfa0.cpp	analog-toy	51.2	
+0043d3a0		no-object		
+0043d7d0	Stopgap5_0043d7d0.cpp	analog-toy	42.0	
+00440db0	Stopgap5_00440db0.cpp	analog-toy	58.0	
+004471e0	AutoRecover_004471e0.cpp	analog-toy	28.9	
+00448f40	AutoRecover_00448f40.cpp	analog-toy	71.9	
+00448fd0	AutoRecover_00448fd0.cpp	analog-toy	52.0	
+004490c0	AutoRecover_004490c0.cpp	analog-toy	71.6	
+004492d0	AutoRecover_004492d0.cpp	analog-toy	76.1	
+0044a320	AutoRecover_0044a320.cpp	analog-toy	35.2	
+0044a3d0	AutoRecover_0044a3d0.cpp	wrong-identity-ambiguous	6.3	00401030,004019d0,004029f0,00406e80
+0044a450	AutoRecover_00557330.cpp	analog-toy	40.8	
+00451210	CScriptEditor.cpp	genuinely-different	75.4	missing/extra instruction
+00452c80	AutoRecover_00452c80.cpp	wrong-identity-ambiguous	48.9	00401030,004019d0,004029f0,00406e80
+00453000	Stopgap2_00453000.cpp	analog-toy	57.6	
+00457b60	AutoRecover_00457b60.cpp	analog-toy	42.6	
+00458590	AutoRecover_00458590.cpp	analog-toy	33.2	
+00458610	AutoRecover_00458610.cpp	analog-toy	64.8	
+00458700	CRobloxReportView.cpp	genuinely-different	80.1	missing/extra instruction
+00459420	CRobloxView.cpp	wrong-identity-ambiguous	2.0	0070bdf0
+00459d60	CRobloxViewRecovery.cpp	genuinely-different	67.4	missing/extra instruction
+0045a030	CRobloxView.cpp	wrong-identity	28.3	00651210=?onEvent@CRobloxView@@UAEXPBVServiceProvider@RBX@@UServiceAdded@3@@Z
+0045b700	AutoRecover_0045b700.cpp	analog-toy	53.1	
+0045b830	AutoRecover_0045b830.cpp	analog-toy	45.6	
+0045ba90	AutoRecover_0045ba90.cpp	analog-toy	82.6	
+0045c3b0	AutoRecover_0045c3b0.cpp	analog-toy	62.4	
+0045c410	AutoRecover_0045c410.cpp	analog-toy	62.4	
+0045cbf0	AutoRecover_0045cbf0.cpp	analog-toy	35.0	
+0045d280	AutoRecover_0045d280.cpp	analog-toy	55.0	
+0045d650	AutoRecover_0045d650.cpp	analog-toy	56.5	
+0045d850	AutoRecover_0045d850.cpp	analog-toy	70.2	
+0045dce0	AutoRecover_0045dce0.cpp	analog-toy	43.1	
+0045e7a0	AutoRecover_0045e7a0.cpp	analog-toy	52.4	
+0045e910	AutoRecover_0045e910.cpp	analog-toy	78.0	
+0045ecc0	AutoRecover_0045ecc0.cpp	analog-toy	69.9	
+0045eef0	AutoRecover_0045eef0.cpp	analog-toy	85.9	
+0045f230	AutoRecover_0045f230.cpp	analog-toy	45.7	
+0045f7b0	CRobloxWndSetDataModel.cpp	genuinely-different	84.9	missing/extra instruction
+0045fd80	AutoRecover_0045fd80.cpp	analog-toy	86.4	
+004649f0	AppUnit460_2008MarshaledEventData.cpp	genuinely-different	68.8	missing/extra instruction
+00464c60	AutoRecover_00464c60.cpp	analog-toy	85.8	
+00464ea0	AppUnit460_2008MarshaledEventData.cpp	genuinely-different	89.1	register allocation difference
+00465110	CScriptEditor.cpp	genuinely-different	55.0	missing/extra instruction
+00468b20	Stopgap2_00453000.cpp	analog-toy	24.6	
+004690f0	AutoRecover_004690f0.cpp	analog-toy	54.3	
+0046a010	Inferred_0046a010.cpp	analog-toy	66.5	
+0046b0e0	CWorkspace.cpp	genuinely-different	69.2	missing/extra instruction
+0046cf40	G3Dstringutils.cpp	genuinely-different	40.5	missing/extra instruction
+0046f940	AutoRecover_0046f940.cpp	analog-toy	77.5	
+0046f980	AutoRecover_0046f980.cpp	wrong-identity	81.8	0048a330=@fn_0046f980@8
+004711a0	AutoRecover_004711a0.cpp	analog-toy	55.1	
+00471590	AutoRecover_00471590.cpp	analog-toy	48.2	
+004739f0	AutoRecover_004739f0.cpp	analog-toy	30.1	
+00475510	AutoRecover_00475510.cpp	analog-toy	27.3	
+00476a70	AutoRecover_00476a70.cpp	analog-toy	78.6	
+00478690	AutoRecover_00478690.cpp	analog-toy	50.5	
+00478a00	AutoRecover_00478a00.cpp	analog-toy	84.1	
+0047db20	G3DTextureManager.cpp	genuinely-different	86.6	stack-frame/layout mismatch
+0047fa00	AutoRecover_0047fa00.cpp	analog-toy	55.4	
+00483a00	AutoRecover_00483a00.cpp	analog-toy	37.1	
+00489910	AutoRecover_00489910.cpp	analog-toy	58.4	
+00489aa0	AutoRecover_00489aa0.cpp	wrong-identity-ambiguous	2.7	00401030,004019d0,004029f0,00406e80
+0048a7c0	AutoRecover_0048a7c0.cpp	analog-toy	60.2	
+0048ae50	AutoRecover_0048ae50.cpp	analog-toy	79.2	
+0048b8a0	AutoRecover_0048b8a0.cpp	analog-toy	47.6	
+0048dc30	AutoRecover_0048dc30.cpp	analog-toy	49.1	
+0048dca0	AutoRecover_0048dca0.cpp	analog-toy	63.3	
+0048dfb0	AutoRecover_0048dfb0.cpp	analog-toy	48.3	
+0048e170	AutoRecover_0048e170.cpp	analog-toy	18.4	
+0048e4c0	Boostoptions_description.cpp	size-mismatch-inline	66.7	ours=19 target=29
+0048e620	AutoRecover_0048e620.cpp	analog-toy	48.1	
+0048ee50	CreatableGuiTemplates2008.cpp	size-mismatch-inline	36.4	ours=13 target=31
+00490a60	AutoRecover_00490a60.cpp	analog-toy	93.0	
+00490af0	ServiceProviderMembersBoot2008.cpp	wrong-identity-ambiguous	2.5	00401030,004019d0,004029f0,00406e80
+004930d0	AutoRecover_004930d0.cpp	analog-toy	43.3	
+004952f0	RbxSceneManager__AutoRecover_004952f0.cpp	analog-toy	46.1	
+00495e60	NetworkClientServer2008Client.cpp	wrong-identity-ambiguous	7.8	0049fe20,004a40d0
+00495e70	Inferred_004a40d0.cpp	wrong-identity-ambiguous	7.8	0049fe20,004a40d0
+00496480	AutoRecover_00496480.cpp	analog-toy	78.3	
+004974f0	AutoRecover_004974f0.cpp	analog-toy	67.0	
+004984d0	AutoRecover_004984d0.cpp	analog-toy	25.7	
+00498610	AutoRecover_00498610.cpp	analog-toy	60.6	
+00498e80	AutoRecover_00498e80.cpp	analog-toy	59.1	
+00499430	Vec4Result.cpp	ICF-fold	38.0	twins= names=5
+0049d480	AutoRecover_0049d480.cpp	wrong-identity-ambiguous	51.6	0071f210
+0049f500	WF_range_0049f500_0049f500_0049f500.cpp	size-mismatch-inline	34.1	ours=94 target=135
+0049f5b0	AutoRecover_0049f5b0.cpp	analog-toy	20.2	
+0049f620	AutoRecover_0049f620.cpp	analog-toy	46.2	
+004a0780	AutoRecover_004a0780.cpp	analog-toy	68.4	
+004a15f0	ScriptContextLifetime.cpp	wrong-identity	27.4	005ae490=??0ScriptContext@RBX@@QAE@XZ
+004a18c0	AutoRecover_004a18c0.cpp	analog-toy	60.3	
+004a7da0	ProfanityFilter.cpp	wrong-identity	52.6	004077d0=?_Tidy@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ
+004aa150	AutoRecover_004aa150.cpp	analog-toy	59.4	
+004aa2c0	AutoRecover_004aa2c0.cpp	analog-toy	31.6	
+004aa9a0	AutoRecover_004aa9a0.cpp	wrong-identity-ambiguous	56.2	00445280
+004ab470	AutoRecover_004ab470.cpp	analog-toy	37.8	
+004adb60	AutoRecover_004adb60.cpp	analog-toy	25.9	
+004af270	AutoRecover_004af270.cpp	analog-toy	66.7	
+004b1940	AutoRecover_004b1940.cpp	analog-toy	73.6	
+004b19b0	AutoRecover_004b19b0.cpp	analog-toy	46.2	
+004b1b00	AutoRecover_004b1b00.cpp	analog-toy	8.5	
+004b1dc0	AutoRecover_004b1dc0.cpp	analog-toy	49.1	
+004b1e30	AutoRecover_004b1e30.cpp	analog-toy	46.2	
+004b3380	AutoRecover_004b3380.cpp	wrong-identity-ambiguous	53.5	00401030,004019d0,004029f0,00406e80
+004b34c0	Q5_FindJoints.cpp	ICF-fold	68.7	twins=0057fd20,0057fdd0,005da370 names=1
+004b3870	AutoRecover_004b3870.cpp	analog-toy	65.7	
+004ba400	RakPeerLifetime.cpp	size-mismatch-inline	60.0	ours=67 target=123
+004c4d50	RakPeerLifetime.cpp	genuinely-different	62.4	missing/extra instruction
+004c7a90	AutoRecover_004c7a90.cpp	analog-toy	54.1	
+004c7d20	AutoRecover_004c7d20.cpp	analog-toy	80.2	
+004d2020	ReliabilityLayerPacket2008.cpp	genuinely-different	72.8	missing/extra instruction
+004d2c70	ReliabilityLayerLifetime.cpp	genuinely-different	78.2	missing/extra instruction
+004d77b0	AutoRecover_004d77b0.cpp	analog-toy	62.4	
+004d7810	AutoRecover_004d7810.cpp	analog-toy	62.4	
+004d7a80	AutoRecover_004d7a80.cpp	analog-toy	27.3	
+004d7c00	AutoRecover_004d7c00.cpp	analog-toy	21.6	
+004d81c0	AutoRecover_004d81c0.cpp	analog-toy	26.1	
+004d8390	AutoRecover_004d8390.cpp	analog-toy	47.2	
+004d9610	AutoRecover_004d9610.cpp	analog-toy	43.2	
+004d96b0	AutoRecover_004d96b0.cpp	analog-toy	44.1	
+004d9990	AutoRecover_004d9990.cpp	analog-toy	46.6	
+004d9e00	AutoRecover_004d9e00.cpp	analog-toy	11.0	
+004daf50	AutoRecover_004daf50.cpp	analog-toy	84.7	
+004db040	AutoRecover_004db040.cpp	analog-toy	84.7	
+004db130	AutoRecover_004db130.cpp	analog-toy	81.1	
+004db220	AutoRecover_004db220.cpp	analog-toy	86.9	
+004db310	AutoRecover_004db310.cpp	analog-toy	67.8	
+004db400	AutoRecover_004db400.cpp	analog-toy	79.3	
+004db4f0	AutoRecover_004db4f0.cpp	analog-toy	5.5	
+004db700	AutoRecover_004db700.cpp	analog-toy	62.4	
+004db760	AutoRecover_004db760.cpp	analog-toy	62.4	
+004db7c0	ViewRbxGfxDescendant2008.cpp	genuinely-different	77.4	code-size mismatch
+004dbaa0	AutoRecover_004dbaa0.cpp	analog-toy	43.2	
+004dbb40	AutoRecover_004dbb40.cpp	analog-toy	46.4	
+004dc360	AutoRecover_004dc360.cpp	analog-toy	62.1	
+004dc590	AutoRecover_004dc590.cpp	analog-toy	31.6	
+004dcd60	AutoRecover_004dcd60.cpp	analog-toy	45.1	
+004dcd90	AutoRecover_004dcd90.cpp	analog-toy	64.0	
+004dd7a0	AutoRecover_004dd7a0.cpp	analog-toy	55.0	
+004dd7d0	BrickMesh__AutoRecover_004dd7d0.cpp	wrong-identity-ambiguous	2.9	00401030,004019d0,004029f0,00406e80
+004dd9a0	AutoRecover_004dd9a0.cpp	analog-toy	24.9	
+004de100	AutoRecover_004de100.cpp	analog-toy	28.1	
+004de250	AutoRecover_004de250.cpp	analog-toy	66.0	
+004de360	AutoRecover_004de360.cpp	analog-toy	11.3	
+004def80	AutoRecover_004def80.cpp	analog-toy	5.2	
+004dfbb0	AutoRecover_004dfbb0.cpp	analog-toy	21.0	
+004e07e0	AutoRecover_004e07e0.cpp	analog-toy	29.5	
+004e1410	AutoRecover_004e1410.cpp	analog-toy	7.1	
+004e2040	AutoRecover_004e2040.cpp	analog-toy	7.5	
+004e3570	AutoRecover_004e3570.cpp	analog-toy	32.6	
+004e54e0	AutoRecover_004e54e0.cpp	analog-toy	39.8	
+004e5c10	AutoRecover_004e5c10.cpp	analog-toy	84.8	
+004e5c70	AutoRecover_004e5c70.cpp	analog-toy	82.8	
+004e5cd0	AutoRecover_004e5cd0.cpp	analog-toy	85.7	
+004e5d30	AutoRecover_004e5d30.cpp	analog-toy	84.8	
+004e5d90	AutoRecover_004e5d90.cpp	analog-toy	65.1	
+004e61e0	AutoRecover_004e61e0.cpp	analog-toy	59.5	
+004e6220	AutoRecover_004e6220.cpp	analog-toy	62.4	
+004e6c30	AutoRecover_004e6c30.cpp	analog-toy	78.9	
+004e6c90	AutoRecover_004e6c90.cpp	analog-toy	78.9	
+004e6d50	AutoRecover_004e6d50.cpp	analog-toy	40.0	
+004e7100	AutoRecover_004e7100.cpp	analog-toy	42.1	
+004e7160	AutoRecover_004e7160.cpp	analog-toy	62.4	
+004e71c0	AutoRecover_004e71c0.cpp	analog-toy	62.4	
+004e7220	AutoRecover_004e7220.cpp	analog-toy	42.1	
+004e7280	AutoRecover_004e7280.cpp	analog-toy	62.4	
+004e72e0	AutoRecover_004e72e0.cpp	analog-toy	62.4	
+004e7340	AutoRecover_004e7340.cpp	analog-toy	62.4	
+004e7630	AutoRecover_004e7630.cpp	analog-toy	37.3	
+004e7ff0	AutoRecover_004e7ff0.cpp	analog-toy	56.6	
+004e8550	AutoRecover_004e8550.cpp	analog-toy	7.1	
+004e85f0	AutoRecover_004e85f0.cpp	analog-toy	48.8	
+004e8940	AutoRecover_004e8940.cpp	analog-toy	49.8	
+004e8a00	AutoRecover_004e8a00.cpp	analog-toy	55.8	
+004e8ac0	AutoRecover_004e8ac0.cpp	analog-toy	63.4	
+004e8e70	AutoRecover_004e8e70.cpp	analog-toy	45.7	
+004e9020	AutoRecover_004e9020.cpp	analog-toy	26.7	
+004e9070	AutoRecover_004e9070.cpp	wrong-identity-ambiguous	2.0	00401030,004019d0,004029f0,00406e80
+004e9210	AutoRecover_004e9210.cpp	analog-toy	40.5	
+004e93b0	AutoRecover_004e93b0.cpp	analog-toy	27.6	
+004e9890	AutoRecover_004e9890.cpp	analog-toy	52.4	
+004e9a30	AutoRecover_004e9a30.cpp	analog-toy	24.1	
+004e9c50	AutoRecover_004e9c50.cpp	analog-toy	44.2	
+004e9fa0	AutoRecover_004e9fa0.cpp	analog-toy	51.7	
+004ea490	AutoRecover_004ea490.cpp	analog-toy	31.0	
+004ea720	AutoRecover_004ea720.cpp	analog-toy	44.1	
+004ea7c0	AutoRecover_004ea7c0.cpp	analog-toy	35.1	
+004ea860	AutoRecover_004ea860.cpp	analog-toy	44.1	
+004ea900	AutoRecover_004ea900.cpp	analog-toy	34.0	
+004ea9a0	AutoRecover_004ea9a0.cpp	analog-toy	34.0	
+004eaa40	AutoRecover_004eaa40.cpp	analog-toy	44.1	
+004eaae0	AutoRecover_004eaae0.cpp	analog-toy	37.5	
+004ec070	AutoRecover_004ec070.cpp	analog-toy	29.5	
+004ec220	AutoRecover_004ec220.cpp	analog-toy	16.7	
+004ec630	AutoRecover_004ec630.cpp	analog-toy	11.5	
+004eca60	AutoRecover_004eca60.cpp	analog-toy	30.9	
+004ece90	AutoRecover_004ece90.cpp	analog-toy	28.1	
+004ed2c0	AutoRecover_004ed2c0.cpp	analog-toy	17.8	
+004ed6f0	AutoRecover_004ed6f0.cpp	analog-toy	12.9	
+004edb20	AutoRecover_004edb20.cpp	analog-toy	34.8	
+004edeb0	AutoRecover_004edeb0.cpp	analog-toy	30.6	
+004ee250	AutoRecover_004ee250.cpp	analog-toy	28.7	
+004ee3b0	AutoRecover_004ee3b0.cpp	analog-toy	41.1	
+004ee750	AutoRecover_004ee750.cpp	analog-toy	30.1	
+004ee8b0	AutoRecover_004ee8b0.cpp	analog-toy	41.1	
+004eedb0	AutoRecover_004eedb0.cpp	analog-toy	32.3	
+004ef150	AutoRecover_004ef150.cpp	analog-toy	33.8	
+004ef2b0	AutoRecover_004ef2b0.cpp	analog-toy	38.1	
+004ef430	AutoRecover_004ef430.cpp	analog-toy	69.5	
+004ef650	AutoRecover_004ef650.cpp	analog-toy	31.5	
+004ef7b0	AutoRecover_004ef7b0.cpp	analog-toy	50.5	
+004f0540	AutoRecover_004f0540.cpp	analog-toy	26.7	
+004f0920	Decal__AutoRecover_004f0920.cpp	analog-toy	42.6	
+004f1a60	AutoRecover_004f1a60.cpp	analog-toy	32.2	
+004f1c60	AutoRecover_004f1c60.cpp	analog-toy	19.4	
+004fcfb0	AutoRecover_004fcfb0.cpp	analog-toy	40.1	
+004fd270	AutoRecover_004fd270.cpp	analog-toy	37.3	
+004fd960	AutoRecover_004fd960.cpp	analog-toy	41.6	
+004fdaf0	AutoRecover_004fdaf0.cpp	analog-toy	66.5	
+00500180	AutoRecover_00500180.cpp	analog-toy	31.5	
+00500350	AutoRecover_00500350.cpp	analog-toy	26.8	
+005004d0	AutoRecover_005004d0.cpp	analog-toy	20.4	
+00502100	AutoRecover_00502100.cpp	analog-toy	62.0	
+00502b90	AutoRecover_00502b90.cpp	analog-toy	77.8	
+00503540	AutoRecover_00503540.cpp	analog-toy	49.1	
+00508110	AutoRecover_00508110.cpp	analog-toy	57.2	
+00509cc0	AutoRecover_00509cc0.cpp	analog-toy	44.6	
+0050ad90	AutoRecover_0050ad90.cpp	analog-toy	16.0	
+0050cb40	AutoRecover_0050cb40.cpp	analog-toy	57.2	
+0050d3c0	AutoRecover_0050d3c0.cpp	analog-toy	49.5	
+0050ddc0	AutoRecover_0050ddc0.cpp	analog-toy	60.8	
+00510490	AutoRecover_00510490.cpp	wrong-identity-ambiguous	2.8	00401030,004019d0,004029f0,00406e80
+0053f0d0	AutoRecover_0053f0d0.cpp	analog-toy	31.7	
+0053f160	AutoRecover_0053f160.cpp	analog-toy	31.0	
+0053f1e0	AutoRecover_005411a0.cpp	analog-toy	25.0	
+0053f340	AutoRecover_0053f340.cpp	analog-toy	28.0	
+0053f470	AutoRecover_0053f470.cpp	analog-toy	31.5	
+0053f580	AutoRecover_0053f580.cpp	analog-toy	22.1	
+0053f6a0	AutoRecover_0053f6a0.cpp	analog-toy	27.9	
+0053f920	AutoRecover_0053f920.cpp	analog-toy	38.2	
+0053f970	AutoRecover_0053f970.cpp	analog-toy	31.5	
+0053f9e0	AutoRecover_0053f9e0.cpp	analog-toy	27.1	
+0053fe10	AutoRecover_0053fe10.cpp	analog-toy	28.2	
+005400f0	AutoRecover_005400f0.cpp	analog-toy	34.7	
+00540240	AutoRecover_00540240.cpp	analog-toy	55.5	
+00540390	AutoRecover_00540390.cpp	analog-toy	28.2	
+00540440	AutoRecover_00540440.cpp	analog-toy	27.7	
+00540530	AutoRecover_00540530.cpp	analog-toy	52.5	
+00540560	AutoRecover_00540560.cpp	analog-toy	34.2	
+00540630	AutoRecover_00540630.cpp	analog-toy	36.7	
+00540660	AutoRecover_00540660.cpp	analog-toy	36.7	
+00540690	AutoRecover_00540690.cpp	analog-toy	35.0	
+00540710	AutoRecover_00540710.cpp	analog-toy	30.9	
+00540780	AutoRecover_00540780.cpp	analog-toy	34.6	
+005407e0	AutoRecover_005407e0.cpp	analog-toy	25.0	
+00540830	AutoRecover_00540830.cpp	analog-toy	27.7	
+00540950	AutoRecover_00540950.cpp	analog-toy	43.8	
+005409b0	AutoRecover_005409b0.cpp	analog-toy	35.6	
+00540a80	AutoRecover_00540a80.cpp	analog-toy	47.2	
+00540ce0	AutoRecover_00540ce0.cpp	analog-toy	27.6	
+00540d60	AutoRecover_00540d60.cpp	analog-toy	26.1	
+00540e40	AutoRecover_00540e40.cpp	analog-toy	50.9	
+00540ed0	AutoRecover_00540ed0.cpp	analog-toy	46.6	
+00540f70	AutoRecover_00540f70.cpp	analog-toy	27.4	
+00540fb0	AutoRecover_00540fb0.cpp	analog-toy	39.1	
+00541090	AutoRecover_00541090.cpp	wrong-identity-ambiguous	48.5	004f08b0
+005410d0	AutoRecover_005410d0.cpp	wrong-identity	50.0	004f0820=@fn_005410d0@12
+00541120	AutoRecover_00541120.cpp	analog-toy	25.0	
+005411a0	AutoRecover_005411a0.cpp	analog-toy	25.0	
+005411e0	AutoRecover_005411e0.cpp	analog-toy	22.0	
+005412b0	AutoRecover_005412b0.cpp	analog-toy	28.2	
+00541360	AutoRecover_00541360.cpp	analog-toy	37.9	
+00541380	AutoRecover_00541380.cpp	analog-toy	21.2	
+00541400	AutoRecover_00541400.cpp	analog-toy	16.1	
+005414a0	AutoRecover_005414a0.cpp	analog-toy	49.2	
+00541540	AutoRecover_00541540.cpp	analog-toy	34.9	
+00541c70	AutoRecover_00541c70.cpp	analog-toy	42.7	
+00541ca0	AutoRecover_00541ca0.cpp	analog-toy	28.6	
+00541d70	OgreCmdRenderer_00541d70.cpp	analog-toy	46.5	
+00541e20	AutoRecover_00541e20.cpp	analog-toy	27.8	
+00541ed0	OgreMainOgreAlignedAllocator.cpp	wrong-identity	40.7	005187a0=??DMatrix4@Ogre@@QBE?AV01@ABV01@@Z
+00541ef0	AutoRecover_00541ef0.cpp	analog-toy	37.8	
+005423f0	AutoRecover_005423f0.cpp	analog-toy	51.3	
+005424e0	OgreCmdRenderer_00541d70.cpp	analog-toy	46.5	
+00542500	AutoRecover_00542500.cpp	analog-toy	37.2	
+00542580	AutoRecover_00542580.cpp	analog-toy	26.7	
+005425f0	AutoRecover_005425f0.cpp	analog-toy	28.8	
+00542680	AutoRecover_00542680.cpp	analog-toy	34.5	
+005426f0	OgreMainOgreAlignedAllocator.cpp	ICF-fold	44.8	twins=0054e320 names=1
+00542710	AutoRecover_00542710.cpp	analog-toy	43.3	
+00542820	AutoRecover_00542820.cpp	analog-toy	38.2	
+00542930	AutoRecover_00542930.cpp	analog-toy	43.3	
+00542990	AutoRecover_00542990.cpp	analog-toy	48.4	
+005429e0	AutoRecover_005429e0.cpp	analog-toy	27.0	
+00542a50	AutoRecover_00542a50.cpp	analog-toy	15.1	
+00543100	AutoRecover_00543100.cpp	analog-toy	23.4	
+00543670	AutoRecover_00543670.cpp	analog-toy	11.9	
+00543e50	AutoRecover_00543e50.cpp	analog-toy	19.9	
+00544070	AutoRecover_00544070.cpp	analog-toy	38.7	
+005441a0	AutoRecover_005441a0.cpp	analog-toy	17.4	
+005442d0	AutoRecover_005442d0.cpp	wrong-identity-ambiguous	41.0	00401110,0077d650
+00544320	AutoRecover_00544320.cpp	analog-toy	51.4	
+005443c0	AutoRecover_005443c0.cpp	analog-toy	37.0	
+005444a0	AutoRecover_005444a0.cpp	analog-toy	31.0	
+00544500	AutoRecover_00544500.cpp	analog-toy	43.9	
+00544570	AutoRecover_00544570.cpp	analog-toy	29.3	
+005445d0	AutoRecover_005445d0.cpp	analog-toy	29.3	
+00544780	AutoRecover_00544780.cpp	analog-toy	69.2	
+005450f0	AutoRecover_005450f0.cpp	analog-toy	39.0	
+00545550	AutoRecover_00545550.cpp	analog-toy	31.8	
+005458a0	AutoRecover_005458a0.cpp	analog-toy	21.3	
+00545a10	AutoRecover_00545a10.cpp	analog-toy	29.7	
+00545d40	AutoRecover_00545d40.cpp	analog-toy	39.7	
+00545da0	AutoRecover_00545da0.cpp	analog-toy	29.2	
+00545e30	AutoRecover_00545e30.cpp	analog-toy	53.8	
+00546290	AutoRecover_00546290.cpp	analog-toy	39.1	
+00546880	AutoRecover_00546880.cpp	analog-toy	23.8	
+00546d60	OgreMainOgreAlignedAllocator.cpp	wrong-identity-ambiguous	37.5	00645830
+00547200	AutoRecover_00690460.cpp	wrong-identity	41.9	00459670=??$_Copy_backward_opt@PAPAVLight@Ogre@@PAPAV12@Urandom_access_iterator_tag@std@@@std@@YAPAPAVLight@Ogre@@PAPAV12@00Urandom_access_iterator_tag@0@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+005473f0	OgreRbxSceneManager.cpp	size-mismatch-inline	41.6	ours=51 target=74
+00547440	AutoRecover_00547440.cpp	analog-toy	29.7	
+00547610	AutoRecover_00547610.cpp	analog-toy	5.6	
+00547f60	AutoRecover_00547f60.cpp	analog-toy	49.2	
+00548cb0	AutoRecover_00548cb0.cpp	analog-toy	39.1	
+00548ec0	AutoRecover_00548ec0.cpp	analog-toy	59.6	
+00548f80	AutoRecover_00548f80.cpp	analog-toy	34.5	
+00548fe0	RenderDevice__AutoRecover_00548fe0.cpp	analog-toy	23.3	
+0054a9f0	AutoRecover_0054a9f0.cpp	analog-toy	28.0	
+0054aca0	AutoRecover_0054aca0.cpp	analog-toy	41.9	
+0054ad30	StopgapLuaPush2008.cpp	wrong-identity-ambiguous	9.1	0047d410,007fd3b0,00800a70
+0054ae30	AutoRecover_005411a0.cpp	analog-toy	25.0	
+0054ae90	AutoRecover_0054ae90.cpp	wrong-identity-ambiguous	36.4	0047f7e0
+0054aed0	AutoRecover_0054aed0.cpp	analog-toy	89.7	
+0054b520	AutoRecover_0054b520.cpp	analog-toy	66.4	
+0054bec0	AutoRecover_0054bec0.cpp	analog-toy	45.5	
+0054bf90	AutoRecover_0054bf90.cpp	analog-toy	33.3	
+0054bfc0	AutoRecover_0054bfc0.cpp	analog-toy	36.4	
+0054c000	AutoRecover_0054c000.cpp	analog-toy	33.3	
+0054c030	AutoRecover_0054c030.cpp	analog-toy	21.3	
+0054c1d0	AutoRecover_0054c1d0.cpp	analog-toy	36.7	
+0054cec0	AutoRecover_0054cec0.cpp	analog-toy	46.2	
+0054e320	OgreMainOgreAlignedAllocator.cpp	ICF-fold	44.8	twins=005426f0 names=1
+0054e3a0	AutoRecover_0054e3a0.cpp	analog-toy	28.6	
+0054f940	ControllerEnums.cpp	size-mismatch-inline	33.0	ours=42 target=61
+005500a0	AutoRecover_005500a0.cpp	analog-toy	42.9	
+00550de0	AutoRecover_00550de0.cpp	analog-toy	20.0	
+00551400	AutoRecover_00551400.cpp	analog-toy	39.1	
+00551920	AutoRecover_00551920.cpp	analog-toy	29.1	
+00551a30	AutoRecover_00551a30.cpp	analog-toy	25.9	
+00551d50	AutoRecover_00551d50.cpp	analog-toy	45.9	
+00551d80	AutoRecover_00551d80.cpp	analog-toy	44.7	
+00551f30	AutoRecover_00551f30.cpp	analog-toy	15.0	
+00552160	AutoRecover_00552160.cpp	analog-toy	24.7	
+00552690	AutoRecover_00552690.cpp	analog-toy	28.6	
+005526b0	AutoRecover_005526b0.cpp	analog-toy	28.6	
+005526e0	AutoRecover_005526e0.cpp	analog-toy	27.4	
+00552720	AutoRecover_00552720.cpp	analog-toy	27.4	
+00552760	AutoRecover_00552760.cpp	wrong-identity-ambiguous	19.0	006b9a70
+005527f0	AutoRecover_005527f0.cpp	analog-toy	33.3	
+00552830	AutoRecover_00552830.cpp	analog-toy	40.4	
+005528a0	AutoRecover_005528a0.cpp	analog-toy	24.4	
+005528e0	AutoRecover_005528e0.cpp	analog-toy	13.8	
+005529b0	AutoRecover_005529b0.cpp	analog-toy	40.0	
+00552a60	AutoRecover_00552a60.cpp	analog-toy	17.6	
+00552e60	AutoRecover_00552e60.cpp	analog-toy	45.2	
+00552ec0	AutoRecover_00552ec0.cpp	analog-toy	31.1	
+00552f10	AutoRecover_00552f10.cpp	analog-toy	33.3	
+00552fa0	AutoRecover_00552fa0.cpp	analog-toy	40.0	
+00552ff0	AutoRecover_00552ff0.cpp	analog-toy	44.8	
+005530e0	AutoRecover_005530e0.cpp	analog-toy	25.6	
+00553380	AutoRecover_00553380.cpp	analog-toy	24.8	
+00553480	AutoRecover_00553480.cpp	analog-toy	40.0	
+005534a0	AutoRecover_005534a0.cpp	wrong-identity-ambiguous	40.0	006f6a20
+005534e0	AutoRecover_005534e0.cpp	analog-toy	28.4	
+00553520	WmlConvexClipper.cpp	boundary	71.6	target is prefix of ours
+00553710	Boostcregex.cpp	wrong-identity	35.0	004a8010=??0?$vector@U?$sub_match@PBD@boost@@V?$allocator@U?$sub_match@PBD@boost@@@std@@@std@@QAE@ABV01@@Z
+00553850	AutoRecover_00553850.cpp	analog-toy	36.7	
+00554180	AutoRecover_00554180.cpp	analog-toy	69.5	
+00554510	AutoRecover_00554510.cpp	wrong-identity-ambiguous	63.3	00401040,004012c0,0040a350,0040a390
+00555190	AutoRecover_00555190.cpp	analog-toy	72.8	
+00555f70	AutoRecover_00555f70.cpp	analog-toy	46.2	
+005571b0	AutoRecover_005571b0.cpp	analog-toy	75.0	
+00559350	StopgapLuaPush2008.cpp	analog-toy	40.6	
+005594c0	AutoRecover_005594c0.cpp	analog-toy	8.5	
+0055a8f0	InstanceSetParent2008.cpp	genuinely-different	85.2	missing/extra instruction
+0055d950	AutoRecover_0055d950.cpp	analog-toy	52.1	
+0055edd0	AutoRecover_0055edd0.cpp	analog-toy	45.8	
+0055f6a0	AutoRecover_0055f6a0.cpp	analog-toy	71.3	
+00561850	ContentProvider.cpp	wrong-identity-ambiguous	47.1	0041ab00,00498a60
+00564a60	AutoRecover_00564a60.cpp	analog-toy	57.3	
+00564be0	AutoRecover_00564be0.cpp	analog-toy	58.5	
+00564d70	AutoRecover_00564d70.cpp	analog-toy	31.6	
+00568ed0	AutoRecover_00568ed0.cpp	analog-toy	54.4	
+00569590	Leaves2008StandardOut.cpp	genuinely-different	84.4	missing/extra instruction
+0056ab90	AutoRecover_0056ab90.cpp	analog-toy	26.9	
+0056ac60	AutoRecover_0056ac60.cpp	analog-toy	50.0	
+0056b700	AutoRecover_0056b700.cpp	wrong-identity-ambiguous	34.6	007be2b0,007be2d0,007be2f0,007be310
+0056c170	AutoRecover_0056c170.cpp	analog-toy	41.0	
+0056fff0	AutoRecover_0056fff0.cpp	analog-toy	35.2	
+00571540	AutoRecover_00571540.cpp	analog-toy	53.6	
+005715a0	AutoRecover_005715a0.cpp	analog-toy	71.0	
+00572230	AutoRecover_00572230.cpp	analog-toy	24.7	
+00572e40	AutoRecover_00572e40.cpp	analog-toy	48.0	
+00575750	Stopgap2_00453000.cpp	analog-toy	75.0	
+00575ba0	AutoRecover_00575ba0.cpp	analog-toy	74.2	
+00578ca0	DataModelRecovery_00578ca0.cpp	wrong-identity-ambiguous	70.9	005b3d20,0071f200
+00578e50	DataModelRecovery_00578e50.cpp	ICF-fold	86.6	twins= names=6
+0057abf0	AutoRecover_00568ed0.cpp	analog-toy	54.4	
+0057ad70	AutoRecover_0057ad70.cpp	analog-toy	68.4	
+0057ea40	SelectionVerbStates.cpp	genuinely-different	83.5	missing/extra instruction
+00585420	RefPropertyDescriptorVirtuals.cpp	analog-toy	17.5	
+00586b10	AppUnit57C_2008Script.cpp	size-mismatch-inline	39.8	ours=373 target=124
+00587710	AutoRecover_00587710.cpp	analog-toy	75.5	
+00588240	AutoRecover_00588240.cpp	analog-toy	11.2	
+005882f0	AppUnit588_2008ChangeHistory.cpp	genuinely-different	74.2	missing/extra instruction
+00590500	ProfanityFilter.cpp	wrong-identity	52.6	004077d0=?_Tidy@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ
+00592350	AutoRecover_00592350.cpp	analog-toy	37.5	
+00594ae0	AutoRecover_00594ae0.cpp	analog-toy	53.6	
+00594ec0	AutoRecover_00594ec0.cpp	analog-toy	63.7	
+00595840	AutoRecover_00595840.cpp	analog-toy	14.5	
+00596400	AutoRecover_00596400.cpp	analog-toy	72.7	
+00596700	AutoRecover_00596700.cpp	analog-toy	83.1	
+005968d0	AutoRecover_005968d0.cpp	analog-toy	37.0	
+00596a50	AutoRecover_00596a50.cpp	analog-toy	19.5	
+00596f90	AutoRecover_00596f90.cpp	analog-toy	39.1	
+00597080	AutoRecover_00597080.cpp	analog-toy	37.1	
+00598710	AutoRecover_00598710.cpp	analog-toy	83.3	
+00598750	AutoRecover_00598750.cpp	analog-toy	83.3	
+005989d0	Q3_FrameMultiply.cpp	genuinely-different	51.0	missing/extra instruction
+0059a350	AutoRecover_0059a350.cpp	analog-toy	54.2	
+0059a7c0	AutoRecover_0059a7c0.cpp	analog-toy	44.9	
+0059c4a0	AutoRecover_0059c4a0.cpp	analog-toy	58.8	
+0059d390	AutoRecover_0059d390.cpp	analog-toy	51.7	
+0059eca0	AutoRecover_0059eca0.cpp	analog-toy	68.7	
+005a20e0	WorkspaceUpdate.cpp	genuinely-different	84.9	missing/extra instruction
+005a2de0	ProfanityFilter.cpp	wrong-identity	52.6	004077d0=?_Tidy@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ
+005a2ef0	Stopgap4_005a2ef0.cpp	analog-toy	41.7	
+005a8210	AutoRecover_005a8210.cpp	analog-toy	85.7	
+005acb00	AutoRecover_005acb00.cpp	analog-toy	29.1	
+005ace90	ProfanityFilter.cpp	wrong-identity	52.6	004077d0=?_Tidy@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ
+005b13d0	AutoRecover_005b13d0.cpp	analog-toy	65.9	
+005b3860	OgreGeometryContext2008.cpp	wrong-identity-ambiguous	27.2	00541ef0,00545a60,00550b50,00550d60
+005b4410	BrickColorMapPopulation.cpp	genuinely-different	71.3	missing/extra instruction
+005bb940	AutoRecover_005bb940.cpp	analog-toy	52.8	
+005be120	AutoRecover_005be120.cpp	analog-toy	84.1	
+005c3ab0	AutoRecover_005c3ab0.cpp	analog-toy	80.9	
+005c91b0	AutoRecover_005c91b0.cpp	analog-toy	47.8	
+005ca1c0	AutoRecover_005ca1c0.cpp	analog-toy	30.0	
+005ca240	AutoRecover_005ca240.cpp	analog-toy	76.2	
+005cc0c0	AutoRecover_005cc0c0.cpp	analog-toy	70.8	
+005cdbf0	AutoRecover_005cdbf0.cpp	analog-toy	62.5	
+005d0140	AutoRecover_005d0140.cpp	analog-toy	49.8	
+005d05d0	BackpackItemRender.cpp	genuinely-different	82.1	missing/extra instruction
+005d2670	AutoRecover_005d2670.cpp	analog-toy	64.8	
+005d4ec0	AutoRecover_005d4ec0.cpp	analog-toy	48.3	
+005d8540	AutoRecover_005d8540.cpp	analog-toy	63.6	
+005d8740	AutoRecover_005d8740.cpp	analog-toy	74.6	
+005d9010	Humanoid2008Parts.cpp	genuinely-different	75.3	missing/extra instruction
+005e0020	AutoRecover_005e0020.cpp	analog-toy	71.2	
+005e01b0	AutoRecover_005e01b0.cpp	wrong-identity-ambiguous	2.8	00401030,004019d0,004029f0,00406e80
+005e0c20	AutoRecover_005e0c20.cpp	analog-toy	56.6	
+005e2030	AutoRecover_005e2030.cpp	analog-toy	73.2	
+005e2420	AutoRecover_005e2420.cpp	analog-toy	70.8	
+005e2570	AutoRecover_005e2570.cpp	analog-toy	78.4	
+005e3870	AutoRecover_005e3870.cpp	analog-toy	69.9	
+005e7400	Ball.cpp	wrong-identity	28.9	00649130=?getMoment@Ball@RBX@@UBE?AVMatrix3@G3D@@M@Z
+005e9550	RBXWorldRecovery_005e9170.cpp	genuinely-different	88.7	missing/extra instruction
+005e9bb0	RBXWorldRecovery_005e9170.cpp	genuinely-different	83.5	missing/extra instruction
+005eaef0	AutoRecover_005eaef0.cpp	analog-toy	54.9	
+005ee120	AutoRecover_005ee120.cpp	analog-toy	54.3	
+005eea70	AutoRecover_005eea70.cpp	analog-toy	49.3	
+005ef840	AutoRecover_005ef840.cpp	analog-toy	3.0	
+005f7340	AutoRecover_005f7340.cpp	analog-toy	89.8	
+005f7510	AutoRecover_005f7510.cpp	analog-toy	80.1	
+005fbd80	AutoRecover_005fbd80.cpp	analog-toy	42.3	
+005fbff0	AutoRecover_005fbff0.cpp	analog-toy	68.5	
+005fc0a0	AutoRecover_005fc0a0.cpp	analog-toy	72.0	
+005fdf00	AutoRecover_005fdf00.cpp	analog-toy	69.5	
+00608890	AutoRecover_00608890.cpp	analog-toy	40.0	
+0060c180	AutoRecover_0060c180.cpp	analog-toy	87.2	
+0060d6e0	ContactUnit2008Manager.cpp	genuinely-different	85.7	missing/extra instruction
+00614e00	AutoRecover_00614e00.cpp	analog-toy	57.3	
+0061abe0	AutoRecover_0061abe0.cpp	analog-toy	11.0	
+0061b190	AutoRecover_0061b190.cpp	analog-toy	14.7	
+0061ba10	AppLeaves2008DHTMLWindow.cpp	genuinely-different	73.7	missing/extra instruction
+0061c2c0	AutoRecover_0061c2c0.cpp	analog-toy	44.9	
+0061f730	AutoRecover_0061f730.cpp	analog-toy	70.0	
+0062a3d0	AutoRecover_0062a3d0.cpp	analog-toy	46.2	
+0062ccd0	AutoRecover_0062ccd0.cpp	analog-toy	75.6	
+00630610	RocketControl.cpp	genuinely-different	79.9	missing/extra instruction
+00631280	AutoRecover_00631280.cpp	analog-toy	62.7	
+00633c10	AutoRecover_00633c10.cpp	wrong-identity-ambiguous	63.3	00401030,004019d0,004029f0,00406e80
+00634410	AutoRecover_00634410.cpp	analog-toy	26.2	
+006372d0	AutoRecover_006372d0.cpp	analog-toy	46.1	
+006373a0	AutoRecover_006373a0.cpp	analog-toy	40.3	
+00637470	AutoRecover_00637470.cpp	analog-toy	46.6	
+00637540	AutoRecover_00637540.cpp	analog-toy	40.7	
+00637610	AutoRecover_00637610.cpp	analog-toy	47.1	
+006376e0	AutoRecover_006376e0.cpp	analog-toy	40.7	
+006377b0	AutoRecover_006377b0.cpp	analog-toy	39.1	
+00637880	AutoRecover_00637880.cpp	analog-toy	44.6	
+0063bb70	DebrisService.cpp	size-mismatch-inline	27.8	ours=175 target=77
+0063c870	AutoRecover_0063c870.cpp	analog-toy	69.6	
+00641800	ICharacterSubject.cpp	genuinely-different	81.2	missing/extra instruction
+006447b0	StopgapServiceLookups2008.cpp	wrong-identity-ambiguous	2.5	00401030,004019d0,004029f0,00406e80
+0064a380	AutoRecover_00668470.cpp	analog-toy	35.6	
+0064a3d0	IWorldStage2008.cpp	size-mismatch-inline	15.4	ours=68 target=10
+0064dc00	Leaves2008Point.cpp	size-mismatch-inline	62.2	ours=122 target=74
+0064fa80	AutoRecover_0064fa80.cpp	analog-toy	66.2	
+0064fd00	AutoRecover_0064fd00.cpp	analog-toy	37.7	
+00656c30	AutoRecover_00656c30.cpp	analog-toy	62.2	
+006592b0	Inferred_00659460.cpp	genuinely-different	22.9	missing/extra instruction
+00659b60	SpatialHashSub00659b60.cpp	genuinely-different	77.0	missing/extra instruction
+0065a830	AutoRecover_0065a830.cpp	analog-toy	87.8	
+0065ac20	AutoRecover_0065ac20.cpp	analog-toy	86.5	
+0065aee0	AutoRecover_0065aee0.cpp	analog-toy	48.5	
+0065b1b0	SpatialHash2008.cpp	genuinely-different	55.1	missing/extra instruction
+0065b430	AutoRecover_0065b430.cpp	analog-toy	26.5	
+0065f530	Lua54lfunc.cpp	genuinely-different	81.5	missing/extra instruction
+0065f600	Lua54lfunc.cpp	genuinely-different	88.1	missing/extra instruction
+0065ff20	BodyPrimitive2008Cofm.cpp	genuinely-different	82.7	missing/extra instruction
+00660260	Filters.cpp	size-mismatch-inline	63.8	ours=115 target=73
+006602b0	Filters.cpp	size-mismatch-inline	50.3	ours=46 target=97
+006685b0	JointStageEvents.cpp	genuinely-different	80.7	missing/extra instruction
+0066b320	Lua54lcode.cpp	genuinely-different	39.7	missing/extra instruction
+006700e0	AutoRecover_006700e0.cpp	analog-toy	84.7	
+00670210	AutoRecover_00670210.cpp	analog-toy	47.9	
+00670710	AutoRecover_00670710.cpp	analog-toy	88.4	
+00670d50	AutoRecover_00670d50.cpp	analog-toy	73.3	
+00671830	AutoRecover_00671830.cpp	analog-toy	47.0	
+00671b60	AutoRecover_00671b60.cpp	analog-toy	41.3	
+00671c90	AutoRecover_00671c90.cpp	analog-toy	34.0	
+00674790	AutoRecover_00674790.cpp	analog-toy	34.2	
+00678830	AutoRecover_00678830.cpp	analog-toy	85.7	
+006789e0	AutoRecover_006789e0.cpp	analog-toy	86.1	
+00678d70	AutoRecover_00678d70.cpp	analog-toy	32.3	
+00679120	AutoRecover_00679120.cpp	analog-toy	49.7	
+006791e0	AutoRecover_006791e0.cpp	analog-toy	63.2	
+006798b0	AutoRecover_006798b0.cpp	analog-toy	47.0	
+00679920	AutoRecover_00679920.cpp	analog-toy	51.4	
+0067c800	AutoRecover_0067c800.cpp	analog-toy	88.7	
+0067cae0	AutoRecover_0067cae0.cpp	analog-toy	71.9	
+0067cb30	AutoRecover_0067cb30.cpp	analog-toy	51.0	
+0067cc00	AutoRecover_0067cc00.cpp	analog-toy	25.9	
+0067f230	AutoRecover_0067f230.cpp	analog-toy	58.1	
+0067f550	AutoRecover_0067f550.cpp	analog-toy	26.2	
+0067f850	AutoRecover_0067f850.cpp	analog-toy	56.2	
+0067fc70	AutoRecover_0067fc70.cpp	analog-toy	32.4	
+0067fd60	AutoRecover_0067fd60.cpp	analog-toy	2.6	
+006825b0	AutoRecover_006825b0.cpp	analog-toy	30.0	
+006829a0	AutoRecover_006829a0.cpp	analog-toy	80.3	
+006832b0	OgreRbxNodeTwoDManager.cpp	genuinely-different	71.1	missing/extra instruction
+006843f0	AutoRecover_006843f0.cpp	analog-toy	45.7	
+00684640	AutoRecover_00684640.cpp	analog-toy	75.3	
+00684730	AutoRecover_00684730.cpp	analog-toy	10.0	
+00684b10	AutoRecover_00684b10.cpp	analog-toy	35.0	
+00684eb0	AutoRecover_00684eb0.cpp	analog-toy	29.1	
+00685e30	AutoRecover_00685e30.cpp	analog-toy	55.1	
+00685ea0	AutoRecover_00685ea0.cpp	analog-toy	5.5	
+00687860	AutoRecover_00687860.cpp	analog-toy	2.8	
+006892d0	AutoRecover_006892d0.cpp	wrong-identity-ambiguous	0.0	0047d410,007fd3b0,00800a70
+0068b5c0	AutoRecover_0068b5c0.cpp	analog-toy	83.7	
+0068bfe0	AutoRecover_0068bfe0.cpp	analog-toy	83.1	
+0068c410	AutoRecover_0068c410.cpp	analog-toy	86.0	
+0068d210	AutoRecover_0068d210.cpp	analog-toy	83.2	
+0068e0b0	AutoRecover_0068e0b0.cpp	analog-toy	63.2	
+0068e7c0	AutoRecover_0068e7c0.cpp	analog-toy	36.1	
+0068f360	AutoRecover_0068f360.cpp	analog-toy	31.3	
+0068fff0	AutoRecover_0068fff0.cpp	analog-toy	67.9	
+006939b0	AutoRecover_006939b0.cpp	analog-toy	42.7	
+006976f0	AutoRecover_006976f0.cpp	analog-toy	35.5	
+00697c10	AutoRecover_00697c10.cpp	analog-toy	57.3	
+006999f0	AutoRecover_006999f0.cpp	analog-toy	19.2	
+0069b070	AutoRecover_0069b070.cpp	analog-toy	75.4	
+0069e220	AutoRecover_0069e220.cpp	analog-toy	48.8	
+006a74a0	AutoRecover_0056be10.cpp	wrong-identity-ambiguous	58.0	0040ad20,0042bbb0,00433860,00438060
+006b98c0		no-object		
+006b9970		no-object		
+006ba510	006ba510.cpp	genuinely-different	74.6	missing/extra instruction
+006badf0		no-object		
+006bbb80		no-object		
+006bcd20		no-object		
+006dbfa0	AppUnit48C_2008Services.cpp	size-mismatch-inline	4.6	ours=1593 target=196
+006e4da0		no-object		
+006e5200		no-object		
+006e5490		no-object		
+006e5a30		no-object		
+006e5d10		no-object		
+006e61a0		no-object		
+006e6620		no-object		
+006e6950		no-object		
+006e6b80		no-object		
+006e6f20		no-object		
+006e7180		no-object		
+006e8030	G3DShape.cpp	ICF-fold	53.6	twins=00718890 names=1
+006f4e60	AutoRecover_006f4e60.cpp	analog-toy	75.7	
+006f5200		no-object		
+006f5970		no-object		
+006f5c80		no-object		
+006f63c0		no-object		
+006f65d0		no-object		
+006f70a0	G3DGLCaps.cpp	size-mismatch-inline	26.0	ours=254 target=115
+0070dc60		no-object		
+00710cc0	AutoRecover_0056be10.cpp	wrong-identity-ambiguous	58.0	0040ad20,0042bbb0,00433860,00438060
+00718890	G3DShape.cpp	ICF-fold	53.6	twins=006e8030 names=1
+0076d2e0	AutoRecover_0056be10.cpp	wrong-identity-ambiguous	58.0	0040ad20,0042bbb0,00433860,00438060
+0078e670	AutoRecover_0056be10.cpp	wrong-identity-ambiguous	58.0	0040ad20,0042bbb0,00433860,00438060
+007a64f0	ZlibWdeflate.cpp	genuinely-different	85.1	missing/extra instruction
+007a6da0	ZlibDeflateOb1.cpp	genuinely-different	69.6	missing/extra instruction
+007a6e30	ZlibDeflateOb1.cpp	wrong-identity	84.8	0079fbc0=_longest_match
+007a6fb0	ZlibDeflateOb1.cpp	wrong-identity	69.1	0079fd20=_longest_match_fast
+007a73b0	ZlibWdeflate.cpp	wrong-identity	89.4	0079ffd0=_deflate_fast
+007a7e70	ZlibCrc32.cpp	wrong-identity	48.9	007a3e90=_crc32_little
+007a8380	ZlibWinflate.cpp	genuinely-different	77.6	missing/extra instruction
+007ab0a0	RenderSceneNew2008.cpp	genuinely-different	70.0	missing/extra instruction
+007b7590	WmlConvexClipper.cpp	size-mismatch-inline	52.6	ours=25 target=13
+007f4e60	AppUnit57C_2008ModelInstance.cpp	wrong-identity-ambiguous	64.2	007f3e30,007f3e70,007f44b0,007f44f0

@@ -106,12 +106,6 @@ namespace RBX
 			destroyJoints(primitives[i], &ignore);
 	}
 
-	void World::joinAll()
-	{
-		for (int i = 0; i < primitives.size(); i++)
-			createJoints(primitives[i]);
-	}
-
 	template void Notifier<World, AutoJoin>::raise(AutoJoin) const;
 	template void Notifier<World, AutoDestroy>::raise(AutoDestroy) const;
 	template void Notifier<World, AssemblyPhysicsOn>::raise(AssemblyPhysicsOn) const;
@@ -136,6 +130,23 @@ namespace RBX
 		jointStage->onJointPrimitiveSet(j, p);
 	}
 
+	// 005e9260 (donor World::insertContact): the first stage (+0x88) gets the contact as a new edge (slot 4,
+	// vtable +0x10), then numContacts (+0xe8) is incremented. Callers ContactManager::onNewPair 0060d8c8 / getHit.
+	void World::insertContact(Contact* c)
+	{
+		jointStage->onEdgeAdded(c);
+		numContacts++;
+	}
+
+	// 005e9280 (donor World::destroyContact): onEdgeRemoving (slot 5, vtable +0x14), the virtual deleting destructor
+	// of the contact, then --numContacts. Caller ContactManager::onPrimitiveGeometryTypeChanged 0060d995.
+	void World::destroyContact(Contact* c)
+	{
+		jointStage->onEdgeRemoving(c);
+		delete c;
+		numContacts--;
+	}
+
 	// 005e93b0: IStage::findStage walk (getStageType slot 1) for SIMJOB_STAGE 6
 	SimJobStage& World::getSimJobStage()
 	{
@@ -148,8 +159,8 @@ namespace RBX
 		return rbx_static_cast<SleepStage*>(jointStage->findStage(IStage::SLEEP_STAGE));
 	}
 
-	// 005e9460: findStage(CLUMP_STAGE 2) walk, then ClumpStage 0064cda0 (donor World.cpp order: onPrimitiveCanSleepChanged)
-	void World::onPrimitiveCanSleepChanged(Primitive* p)
+	// 005e9460: findStage(CLUMP_STAGE 2) walk, then ClumpStage 0064cda0 (donor World.cpp order: onPrimitiveCanCollideChanged; Primitive::setCanCollide 005e75b0 tail-calls it)
+	void World::onPrimitiveCanCollideChanged(Primitive* p)
 	{
 		rbx_static_cast<ClumpStage*>(jointStage->findStage(IStage::CLUMP_STAGE))->onPrimitiveCanSleepChanged(p);
 	}
@@ -170,5 +181,16 @@ namespace RBX
 	void World::update()
 	{
 		rbx_static_cast<ClumpStage*>(jointStage->findStage(IStage::CLUMP_STAGE))->process();
+	}
+
+	// 005e9dd0 (registry placeholder func_005e9dd0; `ret 4`, only caller World::insertJoint 005ea320 at 005ea34e, after
+	// Primitive::getJoint(p0, p1) 005e7ce0 found an existing joint): the private World::destroyJoint(Joint*) that the
+	// engine-world World.h declares (no body elsewhere). Sets inJointNotification (+0xa5), raises AutoDestroy through
+	// the +0x20 Notifier base (005e99d0), clears the flag: the donor insertJoint inline block, out of line in 2008.
+	void World::destroyJoint(Joint* j)
+	{
+		inJointNotification = true;
+		Notifier<World, AutoDestroy>::raise(AutoDestroy(j));
+		inJointNotification = false;
 	}
 }

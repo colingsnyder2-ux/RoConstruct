@@ -1,0 +1,23 @@
+{
+"per": {
+"fmodex.dll": [
+"FMOD_Channel_GetUserData",
+"FMOD_Memory_GetStats",
+"FMOD_System_Create"
+],
+"gdiplus.dll": [
+"GdipCreateBitmapFromFile",
+"GdipCreateBitmapFromFileICM",
+"GdipCreateBitmapFromStreamICM"
+]
+},
+"aliases": [
+"_FMOD_Channel_GetUserData@8=_FMOD_Channel_GetUserData",
+"_FMOD_Memory_GetStats@8=_FMOD_Memory_GetStats",
+"_FMOD_System_Create@4=_FMOD_System_Create",
+"_GdipCreateBitmapFromFile@8=_GdipCreateBitmapFromFile",
+"_GdipCreateBitmapFromFileICM@8=_GdipCreateBitmapFromFileICM",
+"_GdipCreateBitmapFromStreamICM@8=_GdipCreateBitmapFromStreamICM",
+"_invalid_parameter_noinfo=__invalid_parameter_noinfo"
+]
+}

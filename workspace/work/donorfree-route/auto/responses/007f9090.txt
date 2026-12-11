@@ -1,0 +1,206 @@
+
+============================== 16:52:08 api:claude-sonnet-5-5
+This is a static initializer for a global `std::string` constructed from a string literal at 0x84daf8, with its destructor registered through `atexit` (0x8014c0). I modeled it as a global `std::string` initialized from a `const char*`.
+
+The target is `fn_007f9090`, an unnamed function with C linkage. Its address, 0x97daa0, is a fixed global, so I declared it `extern std::string g_0097daa0` and wrote the initializer to construct it in place with placement new. The string literal's address is 0x84daf8, so I declared it as `extern const char g_0084daf8[]`. The destructor stub at 0x8014c0 is `void __cdecl` and is registered with `atexit`. I declared it as `extern "C" void fn_008014c0()` and passed it to `atexit`. The disassembly calls 0x6a17af, which is `_atexit`, and I'm using the standard `atexit`, which should link to the same thing.
+
+Placement new on the global address constructs the string without running a second constructor, so the call sequence matches the disassembly: the constructor call, then `atexit`.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+#include <string>
+#include <stdlib.h>
+
+extern std::string g_0097daa0;
+extern const char g_0084daf8[];
+extern "C" void fn_008014c0();
+
+extern "C" void fn_007f9090()
+{
+    // INFERRED: static initializer constructing a global std::string from a literal
+    new (&g_0097daa0) std::string(g_0084daf8);
+    atexit(fn_008014c0);
+}
+```
+============================== 16:52:20 api:claude-sonnet-5-5
+The previous draft failed because placement new of a `std::string` brought in an EH frame. The original needs no EH frame, so the string constructor call is made through a function pointer, as in the analog. `atexit` is called with the `fn_008014c0` address, and the `pop ecx` after the call is the cdecl cleanup.
+
+The call through `dword ptr [addr]` is an imported `__thiscall` function. I declare it as a `__thiscall` function pointer variable and call it with the fixed address, which gives `mov ecx, imm; call [mem]`. The pointer variable itself is extern, so the call goes through memory. The target is `fn_007f9090` and takes no arguments.
+
+The analog's `final` is `fn_008014c0`, taking a `void*` argument, which is passed as a constant. Because the target shows `push 0x8014c0; call 0x6a17af; pop ecx`, I call `atexit` with the function pointer. The `_atexit` at 0x6a17af is a CRT function, and `atexit` from `stdlib.h` is fine for it.
+
+The `push 0x84daf8` literal is a constant address, so I use a cast from the integer, and `ecx` is the constant `0x97daa0`.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+typedef void (__thiscall *StringCtorFn)(void*, const char*);
+// INFERRED: imported MSVCP90 basic_string(const char*) constructor, called through the import slot
+extern StringCtorFn g_string_ctor_import;
+extern "C" void fn_008014c0(void);
+
+extern "C" void fn_007f9090(void)
+{
+    // INFERRED: static initializer constructing a global std::string from a literal
+    g_string_ctor_import((void*)0x97daa0, (const char*)0x84daf8);
+    atexit(fn_008014c0);
+}
+```
+============================== 16:52:25 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <stdlib.h>
+
+// INFERRED: global std::string at 0x97daa0 constructed from a string literal at 0x84daf8
+extern std::string g_0097daa0;
+
+extern "C" void fn_008014c0(void);
+
+extern "C" void fn_007f9090(void)
+{
+    // INFERRED: static initializer; the literal's content is unknown
+    new (&g_0097daa0) std::string("");
+    atexit(fn_008014c0);
+}
+```
+
+Wait: placement new needs `<new>`. Corrected file:
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+#include <string>
+#include <stdlib.h>
+
+// INFERRED: global std::string at 0x97daa0 constructed from a string literal at 0x84daf8
+extern std::string g_0097daa0;
+
+extern "C" void fn_008014c0(void);
+
+extern "C" void fn_007f9090(void)
+{
+    // INFERRED: static initializer; the literal's content is unknown
+    new (&g_0097daa0) std::string("");
+    atexit(fn_008014c0);
+}
+```
+============================== 16:52:39 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+#include <new>
+#include <string>
+
+// INFERRED: global std::string being dynamically initialized (at 0x0097daa0)
+extern "C" std::string g_0097daa0;
+// INFERRED: string literal used as initializer (at 0x0084daf8)
+extern "C" const char g_0084daf8[];
+// INFERRED: atexit destructor thunk for g_0097daa0
+extern "C" void __cdecl fn_008014c0(void);
+
+extern "C" void fn_007f9090(void)
+{
+    // INFERRED: static initializer constructing a global std::string from a literal
+    new (&g_0097daa0) std::string(g_0084daf8);
+    atexit(fn_008014c0);
+}
+```
+============================== 16:53:09 api:claude-sonnet-5-5
+This is a static initializer: it constructs a global `std::string` at 0x97daa0 from the string literal at 0x84daf8, then registers its destructor with `atexit`. The destructor is the function at 0x8014c0.
+
+I model the global as `extern std::string g_0097daa0` and the literal as `extern const char g_0084daf8[]`. That keeps the constructor call and the `atexit` registration in the same order as the disassembly. The `atexit` callee is the `_atexit` at 0x6a17af, called through the standard `atexit` declaration. The destructor helper at 0x8014c0 is declared as `fn_008014c0` with `extern "C"`.
+
+Placement-constructing the string at the fixed address is the approach most likely to produce the same `push literal; mov ecx, addr; call` sequence. The `atexit` argument has to be the function at 0x8014c0, so I declare it as `extern "C" void fn_008014c0(void)` and pass it directly.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <new>
+#include <stdlib.h>
+
+// INFERRED: global std::string at 0x97daa0, initialised from a literal at 0x84daf8
+extern std::string g_0097daa0;
+extern const char g_0084daf8[];
+
+// INFERRED: compiler-generated atexit destructor stub for the global string
+extern "C" void fn_008014c0(void);
+
+extern "C" void fn_007f9090(void)
+{
+    new (&g_0097daa0) std::string(g_0084daf8);
+    atexit(fn_008014c0);
+}
+```
+============================== 16:53:21 api:claude-sonnet-5-5
+The earlier draft emitted an EH frame because the `std::string` constructor can throw and the code had an unwind path. The original has no EH frame, so I avoid the real constructor and call it through a function pointer. That matches the analog, whose pointer-based `__thiscall` call needs no unwinding.
+
+In the target, the string constructor is called through an import slot (`call dword ptr [0x802458]`) with `ecx` set to the object and the literal pushed. A function-pointer variable called as `__thiscall` produces exactly that: `push arg; mov ecx, obj; call [ptr]`. The analog also uses an extern variable for the pointer, so I follow it.
+
+`atexit` is called as `push 0x8014c0; call _atexit; pop ecx`, which `atexit(fn)` produces directly. I declare it as `extern "C" int __cdecl atexit(void (__cdecl*)(void))` through `<stdlib.h>` and pass `fn_008014c0`, so the call is a plain cdecl call with no EH.
+
+The `/EHsc` flag adds no frame here because a call through a function pointer can throw only if the compiler assumes it may, and the analog compiled to the target bytes under the same flag. I declare the pointer as `extern`, with no `noexcept` and no `throw()`.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+// INFERRED: std::string constructor from const char*, imported from MSVCP90 (slot 0x802458)
+typedef void (__thiscall *StrCtor)(void*, const char*);
+extern StrCtor g_str_ctor_imp;
+
+// INFERRED: compiler-generated atexit destructor stub for the global string
+extern "C" void fn_008014c0(void);
+
+extern "C" void fn_007f9090(void)
+{
+    g_str_ctor_imp((void*)0x97daa0, (const char*)0x84daf8);
+    atexit(fn_008014c0);
+}
+```
+============================== 16:53:26 api:claude-sonnet-5-5
+This is a static initializer for a global `std::string` constructed from a string literal, followed by an `atexit` registration of its destructor. I replaced the hardcoded addresses with a real `std::string` global and a string literal, and with an extern `g_` placeholder for the unknown literal's address.
+
+The string literal at 0x84daf8 has unknown contents, so I used a placeholder literal. The global at 0x97daa0 becomes a `std::string` named `g_0097daa0`. The compiler would then emit the `basic_string(const char*)` constructor call through the import, the `atexit` call and the destructor stub.
+
+The destructor stub at 0x8014c0 is generated by the compiler, so I declare no function for it. `atexit` is called with the generated stub, and `pop ecx` is the cdecl cleanup.
+
+The function itself is named `fn_007f9090`, with C linkage.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+
+// INFERRED: global std::string at 0x97daa0 initialised from a literal at 0x84daf8
+extern std::string g_0097daa0;
+std::string g_0097daa0("");
+
+// INFERRED: the original is the compiler-generated dynamic initializer; the
+// function body is that initializer, with the atexit destructor registration.
+```
+============================== 16:53:37 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+#include <new>
+#include <string>
+
+// INFERRED: global std::string object being dynamically initialized (0x0097daa0)
+extern "C" std::string g_0097daa0;
+
+// INFERRED: string literal used as the initializer (0x0084daf8); contents unknown
+extern "C" const char g_0084daf8[];
+
+// INFERRED: compiler-generated atexit destructor stub for g_0097daa0
+extern "C" void __cdecl fn_008014c0(void);
+
+// INFERRED: dynamic initializer for a file-scope std::string global
+extern "C" void __cdecl fn_007f9090(void)
+{
+    // Calls MSVCP90 basic_string<char>::basic_string(const char*) via import thunk
+    new (&g_0097daa0) std::string(g_0084daf8);
+    atexit(fn_008014c0);
+}
+```

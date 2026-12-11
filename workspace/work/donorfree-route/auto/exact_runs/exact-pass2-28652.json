@@ -1,0 +1,1 @@
+{"compiler_build": 21022, "jobs": [{"source": "native-classes/AutoRecover_0054a9c0.cpp", "checks": [{"addr": "00540330", "symbol": "??1Triangle@?$ConvexHull3@M@Wml@@UAE@XZ"}, {"addr": "00541260", "symbol": "??_GTriangle@?$ConvexHull3@M@Wml@@UAEPAXI@Z"}]}]}

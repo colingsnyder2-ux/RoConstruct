@@ -1,0 +1,1 @@
+{"compiler_build": 21022, "jobs": [{"source": "native-classes/AutoRecover_007ff100.cpp", "checks": [{"addr": "007f61b0", "symbol": "??__E?prop_RightArmColor@BodyColors@RBX@@2V?$BoundProp@VBrickColor@RBX@@$00@Reflection@2@A@@YAXXZ"}, {"addr": "007ff100", "symbol": "??__F?prop_RightArmColor@BodyColors@RBX@@2V?$BoundProp@VBrickColor@RBX@@$00@Reflection@2@A@@YAXXZ"}]}]}

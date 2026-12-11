@@ -1,0 +1,247 @@
+
+============================== 21:10:59 api:claude-sonnet-5-5
+
+============================== 21:10:59 api:claude-sonnet-5-5
+
+============================== 21:10:59 api:claude-sonnet-5-5
+
+============================== 21:10:59 api:claude-sonnet-5-5
+
+============================== 21:11:00 api:claude-opus-5-5
+
+============================== 21:16:26 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: this is a this-adjusting thunk (multiple-inheritance style). It subtracts
+// 0x14 from ecx (the this pointer) and tail-jumps to func_0057bbe0. The disassembly
+// shows no stack arguments, so only the this pointer and the dummy edx are passed.
+extern "C" void __fastcall fn_0057bbe0(void* self, int unusedEdx);
+
+extern "C" void __fastcall fn_0057b150(char* self, int unusedEdx)
+{
+    fn_0057bbe0(self - 0x14, unusedEdx);
+}
+```
+============================== 21:16:34 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: this is a this-adjusting thunk (multiple-inheritance style). The original
+// subtracts 0x14 from ecx (the this pointer) and tail-jumps to func_0057bbe0.
+// The checker requires a __cdecl definition. Plain C++ cannot read ecx in a __cdecl
+// function, so this version takes the pointer as a stack argument. The bytes will
+// therefore differ from the original, which uses ecx.
+extern "C" void __fastcall fn_0057bbe0(void* self, int unusedEdx);
+
+extern "C" void fn_0057b150(char* self)
+{
+    fn_0057bbe0(self - 0x14, 0);
+}
+```
+============================== 21:17:01 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the original is a compiler-generated this-adjusting vtable thunk
+// ("sub ecx, 14h; jmp target"), the kind MSVC emits for a virtual override in a
+// secondary base of a multiple-inheritance class. A hand-written function cannot
+// produce `sub ecx, imm` with a tail jmp, so the layout below makes the compiler
+// emit that thunk itself.
+// INFERRED: the secondary base sits at offset 0x14 (primary base: vptr + 16 bytes).
+// The real class names are unknown; these are placeholders.
+// The thunk gets a mangled name rather than fn_0057b150, and the real jump target
+// fn_0057bbe0 is modelled as the undefined member D::Run.
+
+namespace RBX {
+
+struct PrimaryBase {
+    int pad[4];
+    virtual void primaryFn() {}
+};
+
+struct SecondaryBase {
+    virtual void Run() = 0;
+};
+
+struct DataModelLike : PrimaryBase, SecondaryBase {
+    // Defined elsewhere (func_0057bbe0). Declared only, so the thunk becomes
+    // "sub ecx, 14h; jmp DataModelLike::Run".
+    virtual void Run();
+};
+
+} // namespace RBX
+
+// Forces the vtable, and with it the thunk, to be emitted.
+extern "C" void* fn_make_datamodel_like()
+{
+    return new RBX::DataModelLike;
+}
+```
+============================== 21:17:09 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the original is a this-adjusting thunk ("sub ecx, 14h; jmp 0x0057bbe0").
+// The thiscall object pointer is modelled as a __fastcall first argument with a
+// dummy edx argument. A same-signature tail call should compile to the jmp.
+// INFERRED: the callee takes no stack arguments, since the thunk ends in a plain jmp.
+extern "C" void __fastcall fn_0057bbe0(void* self, int unusedEdx);
+
+extern "C" void __fastcall fn_0057b150(void* self, int unusedEdx)
+{
+    // INFERRED: the secondary base sits at offset 0x14 in the full object.
+    fn_0057bbe0(reinterpret_cast<char*>(self) - 0x14, unusedEdx);
+}
+```
+============================== 21:17:19 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the original is a compiler-style this-adjusting thunk:
+//     sub ecx, 14h
+//     jmp 0x0057bbe0
+// Plain C++ cannot read ecx from a __cdecl function, and inline asm is not
+// allowed. The required __cdecl ABI is therefore kept, and the object pointer
+// is passed as an explicit argument instead. The adjust-and-forward behaviour
+// is the same, but the bytes will not match the original exactly.
+
+// INFERRED: the callee receives the adjusted object pointer and nothing else.
+extern "C" void __cdecl fn_0057bbe0(void* self);
+
+extern "C" void __cdecl fn_0057b150(void* self)
+{
+    // INFERRED: the secondary base sits at offset 0x14 in the full object.
+    fn_0057bbe0(reinterpret_cast<char*>(self) - 0x14);
+}
+```
+============================== 21:55:58 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: this is a this-adjustor thunk (ecx -= 0x14, then tail-jump to the real
+// implementation). The argument list and return type of the callee are unknown,
+// so it is declared with just the object pointer and the dummy edx.
+extern "C" void __fastcall fn_0057bbe0(void* self, int unusedEdx);
+
+extern "C" void __fastcall fn_0057b150(void* self, int unusedEdx)
+{
+    fn_0057bbe0(reinterpret_cast<char*>(self) - 0x14, unusedEdx);
+}
+```
+============================== 21:56:06 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: this is a this-adjustor thunk (this -= 0x14, then tail-jump to the real
+// implementation). The checker requires __cdecl, so the adjusted object pointer is
+// modelled as a plain first argument. The callee's real argument list and return
+// type are unknown.
+extern "C" void fn_0057bbe0(void* self);
+
+extern "C" void fn_0057b150(void* self)
+{
+    fn_0057bbe0(reinterpret_cast<char*>(self) - 0x14);
+}
+```
+============================== 21:56:19 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: this-adjustor thunk (ecx -= 0x14, then tail-jump to the real implementation).
+// The object pointer is passed in ecx, so both functions use __fastcall with the
+// object pointer first and a dummy int second (edx), as in the naming convention.
+// The callee's real argument list and return type are unknown.
+extern "C" int __fastcall fn_0057bbe0(void* self, int unusedEdx);
+
+extern "C" int __fastcall fn_0057b150(void* self, int unusedEdx)
+{
+    return fn_0057bbe0(reinterpret_cast<char*>(self) - 0x14, unusedEdx);
+}
+```
+============================== 21:56:31 api:claude-opus-5-5
+The original is a this-adjustor thunk: it subtracts 0x14 from `ecx` and tail-jumps to 0x0057bbe0. A `__cdecl` definition cannot read `ecx` directly. As an approximation, this version takes the object pointer as a stack argument, adjusts it, and forwards it in `ecx`. The emitted code will therefore differ slightly from the original: it loads the pointer from the stack and zeroes `edx` before the jump.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: the real implementation at 0x0057bbe0 is a __thiscall member taking the
+// adjusted object pointer in ecx; declared __fastcall with a dummy edx per convention.
+// Its return type and any further arguments are unknown.
+extern "C" int __fastcall fn_0057bbe0(void* self, int unusedEdx);
+
+// INFERRED: original is a this-adjustor thunk (sub ecx,0x14; jmp 0x57bbe0) that ends in
+// a plain ret. Since a __cdecl function cannot read ecx in C++, the object pointer is
+// taken as a parameter here and forwarded, adjusted by -0x14, to the real implementation.
+extern "C" int __cdecl fn_0057b150(void* self)
+{
+    return fn_0057bbe0(reinterpret_cast<char*>(self) - 0x14, 0);
+}
+```
+============================== 22:16:26 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: this is a this-adjusting thunk. It subtracts 0x14 from ecx (the
+// secondary-base subobject pointer) and tail-jumps to func_0057bbe0, which is
+// a __thiscall member. The return type and the edx pass-through are guesses.
+extern "C" int __fastcall fn_0057bbe0(void* self, int unusedEdx);
+
+extern "C" int __fastcall fn_0057b150(char* self, int unusedEdx)
+{
+    return fn_0057bbe0(self - 0x14, unusedEdx);
+}
+```
+============================== 22:16:34 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: this is a this-adjusting thunk. It subtracts 0x14 from ecx (the
+// secondary-base subobject pointer) and tail-jumps to func_0057bbe0, which is
+// a __thiscall member taking only ecx. The return type is a guess.
+// Only ecx is consumed, so a single __fastcall parameter gives the same
+// register use with a plain ret (no stack arguments to pop).
+extern "C" int __fastcall fn_0057bbe0(char* self);
+
+extern "C" int __fastcall fn_0057b150(char* self)
+{
+    return fn_0057bbe0(self - 0x14);
+}
+```
+============================== 22:16:42 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: this-adjusting thunk. It subtracts 0x14 from ecx (the
+// secondary-base subobject pointer) and tail-jumps to func_0057bbe0, a
+// __thiscall member that takes only ecx. The return type is a guess.
+// Both functions use the __fastcall (ecx, edx) form for __thiscall members.
+// edx is passed through unchanged, so no extra instruction is emitted.
+extern "C" int __fastcall fn_0057bbe0(char* self, int unusedEdx);
+
+extern "C" int __fastcall fn_0057b150(char* self, int unusedEdx)
+{
+    return fn_0057bbe0(self - 0x14, unusedEdx);
+}
+```
+============================== 22:16:53 api:claude-opus-5-5
+The original is a two-instruction this-adjusting thunk: it subtracts 0x14 from `ecx` and tail-jumps to `0x57bbe0`. Plain C++ cannot read `ecx` inside a `__cdecl` function. So this version takes the object pointer as an ordinary stack argument and makes the adjusted tail call. The callee is declared `__fastcall` with a single parameter, so the pointer goes in `ecx` alone.
+
+**Expected mismatch:** the generated code will likely have one extra load, `mov ecx,[esp+4]`, before the `sub ecx,0x14` and `jmp`. That is the closest a `__cdecl` definition can get to the original bytes.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: this-adjusting thunk. It subtracts 0x14 from the secondary-base
+// subobject pointer and tail-jumps to func_0057bbe0, a member that takes only
+// the object pointer in ecx. A single-parameter __fastcall passes that pointer
+// in ecx. The return type is a guess.
+extern "C" int __fastcall fn_0057bbe0(char* self);
+
+// INFERRED: the target is declared __cdecl as the ABI check requires. The
+// object pointer is taken as a plain argument.
+extern "C" int __cdecl fn_0057b150(char* self)
+{
+    return fn_0057bbe0(self - 0x14);
+}
+```

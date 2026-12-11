@@ -1,0 +1,77 @@
+{
+  "compiler_build": 21022,
+  "jobs": [
+    {
+      "source": "../../work/donorfree-route/auto/manual/gemini/best_00540240_codex_member.cpp",
+      "checks": [
+        {
+          "addr": "00540240",
+          "symbol": "?set@Local_00540240_S@@QAEXHE@Z"
+        }
+      ]
+    },
+    {
+      "source": "../../work/donorfree-route/auto/manual/gemini/codex_trial_005c3ab0_7cgilg9g/ObjectValue_EHsc.cpp",
+      "checks": [
+        {
+          "addr": "005c3ab0",
+          "symbol": "??0ObjectValue@RBX@@QAE@XZ"
+        }
+      ]
+    },
+    {
+      "source": "../../work/donorfree-route/auto/manual/gemini/codex_trial_0061f730_ct5mf74u/native_symbol.cpp",
+      "checks": [
+        {
+          "addr": "0061f730",
+          "symbol": "??$any_cast@V?$shared_ptr@VInstance@RBX@@@boost@@@boost@@YA?AV?$shared_ptr@VInstance@RBX@@@0@ABVany@0@@Z"
+        }
+      ]
+    },
+    {
+      "source": "../../work/donorfree-route/auto/manual/gemini/codex_trial_005e0c20_5s2vodwb/native_symbol.cpp",
+      "checks": [
+        {
+          "addr": "005e0c20",
+          "symbol": "??$str_from_delimited_time_duration@Vtime_duration@posix_time@boost@@D@date_time@boost@@YA?AVtime_duration@posix_time@1@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "../../work/donorfree-route/auto/manual/gemini/codex_trial_00595840_6ei2iyaz/native_symbol.cpp",
+      "checks": [
+        {
+          "addr": "00595840",
+          "symbol": "?create_connection@slot_base@detail@signals@boost@@IAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "native-classes/AutoRecover_004f0b60.cpp",
+      "checks": [
+        {
+          "addr": "004f0b60",
+          "symbol": "@fn_004f0b60@12"
+        }
+      ]
+    },
+    {
+      "source": "../../work/donorfree-route/auto/manual/gemini/codex_trial_0057ad70_nuhjyl0p/native_symbol.cpp",
+      "checks": [
+        {
+          "addr": "0057ad70",
+          "symbol": "??1DataModel@RBX@@UAE@XZ"
+        }
+      ]
+    },
+    {
+      "source": "../../work/donorfree-route/auto/manual/gemini/visit_descendents_005d8540.cpp",
+      "checks": [
+        {
+          "addr": "005d8540",
+          "symbol": "??$visitDescendents@"
+        }
+      ]
+    }
+  ]
+}

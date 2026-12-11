@@ -4,6 +4,11 @@
 #include <stdexcept>
 #include <algorithm>
 namespace RBX {
+// INFERRED: ChildRemoved is only forward-declared in the shared headers; unit-local definition mirroring ChildAdded.
+struct ChildRemoved {
+    boost::shared_ptr<Instance> child;
+    ChildRemoved(Instance* value) : child(shared_from(value)) {}
+};
 __declspec(noinline) bool Instance::contains(const Instance* child) const { while (child) { if (child == this) return true; child = child->getParent(); } return false; }
 void Instance::setParent(Instance*newParent){
  Instance*previousParent=parent;

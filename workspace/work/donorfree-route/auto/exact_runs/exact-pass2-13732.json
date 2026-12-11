@@ -1,0 +1,1 @@
+{"compiler_build": 21022, "jobs": [{"source": "native-classes/AutoRecover_0047e1d0.cpp", "checks": [{"addr": "0047e1d0", "symbol": "?remove@?$Table@VTextureArgs@TextureManager@G3D@@V?$ReferenceCountedPointer@VTexture@G3D@@@3@@G3D@@QAEXABVTextureArgs@TextureManager@2@@Z"}]}]}

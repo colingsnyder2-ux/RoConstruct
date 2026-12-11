@@ -1,0 +1,23 @@
+{
+  "exe": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxQT.exe",
+  "label": "baseline",
+  "initial": {
+    "buildGui": 0,
+    "buildRightPalette": 0,
+    "buildRightPaletteItems": 0,
+    "buildControlHud": 0
+  },
+  "after_file_new": {
+    "buildGui": 1,
+    "buildRightPalette": 1,
+    "buildRightPaletteItems": 1,
+    "buildControlHud": 1
+  },
+  "after_run": {
+    "buildGui": 1,
+    "buildRightPalette": 1,
+    "buildRightPaletteItems": 1,
+    "buildControlHud": 1
+  },
+  "alive": true
+}

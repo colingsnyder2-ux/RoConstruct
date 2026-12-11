@@ -11,4 +11,10 @@
 #include "reflection/signal.h"
 #include "G3D/CoordinateFrame.h"
 typedef RBX::Reflection::SignalDescImpl<1,void (G3D::CoordinateFrame)>::GenericSlotAdapter F;
-template boost::function1<void, G3D::CoordinateFrame, std::allocator<void> >::function1(F, boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);
+// STOPGAP: explicit instantiation of boost::function1<void, G3D::CoordinateFrame, std::allocator< ctor removed (VC9 C2770/C3190); see helper at end of unit.
+
+// STOPGAP (not in the 2008 binary): implicit instantiation of the function ctor(s) above (VC9 C2770/C3190).
+void Func_00638ef0_instantiateCtors(const void* p0)
+{
+    boost::function1<void, G3D::CoordinateFrame, std::allocator<void> > a0(*static_cast<const F*>(p0));
+}

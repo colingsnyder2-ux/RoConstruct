@@ -14184,6 +14184,462 @@
    "address": "00575820",
    "votes": 1,
    "identity_evidence": "INFERRED: RBX::DataModel owner from graph unit=RBX::DataModel, abi_evidence.key=RBX::DataModel, link-order neighbours on both sides are DataModel; sole caller 0045e910 (CRobloxWnd::OnPaint) loads ecx=[wnd+0x70] (DataModel) and gates rendering on the returned bool. Method name is an INFERRED placeholder from the sibling RunService query API (util/RunStateOwner.h isEditState/isRunState/isPauseState). Body byte-exact (agent_prove REJECTED = bytes equal, identity unproven): return this->runService->runState == RS_RUNNING (ecx+0x20c shared_ptr px -> RunService*, +0x1b4 RunState, compare to 1)."
+  },
+  {
+   "symbol": "??0?$WeakReferenceCountedPointer@VChunk@RenderBase@RBX@@@G3D@@QAE@ABV01@@Z",
+   "address": "00545bd0",
+   "votes": 1,
+   "identity_evidence": "INFERRED: G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk> copy constructor. The registry names this symbol; the body is byte-equal to the instantiation emitted by TmplMachinery_SceneTrees.cpp; AggregatingSceneManager (native header RenderLib/SceneManager2008.h) holds std::set<WeakReferenceCountedPointer<Chunk>> at +0x28/+0x48 and this 0054xxxx template run is its tree/pointer machinery."
+  },
+  {
+   "symbol": "??0_Node@?$_Tree_nod@V?$_Tmap_traits@UBucketKey@AggregatingSceneManager@RenderBase@RBX@@V?$ReferenceCountedPointer@VBucket@AggregatingSceneManager@RenderBase@RBX@@@G3D@@U?$less@UBucketKey@AggregatingSceneManager@RenderBase@RBX@@@std@@V?$allocator@U?$pair@$$CBUBucketKey@AggregatingSceneManager@RenderBase@RBX@@V?$ReferenceCountedPointer@VBucket@AggregatingSceneManager@RenderBase@RBX@@@G3D@@@std@@@8@$0A@@std@@@std@@QAE@PAU012@00ABU?$pair@$$CBUBucketKey@AggregatingSceneManager@RenderBase@RBX@@V?$ReferenceCountedPointer@VBucket@AggregatingSceneManager@RenderBase@RBX@@@G3D@@@2@D@Z",
+   "address": "00545c50",
+   "votes": 1,
+   "identity_evidence": "INFERRED: _Tree_nod<_Tmap_traits<BucketKey,RCP<Bucket>>>::_Node constructor. Registry names this symbol; byte-equal to the instantiation in TmplMachinery_SceneTrees.cpp; AggregatingSceneManager::buckets (+0x08) is std::map<BucketKey, RCP<Bucket>> in the native header, and 00545c50 sits inside the AggregatingSceneManager unit link range 0053f0d0..005473ff."
+  },
+  {
+   "symbol": "??0?$ReferenceCountedPointer@VAggregateChunk@RenderBase@RBX@@@G3D@@QAE@ABV01@@Z",
+   "address": "005410d0",
+   "votes": 1,
+   "identity_evidence": "INFERRED: G3D::ReferenceCountedPointer<RBX::RenderBase::AggregateChunk> copy constructor. Registry names this symbol; body is byte-equal (twin with RCP<Bucket>/RCP<MaterialBase> copy constructors, all identical code); it sits next to the AggregatingSceneManager::Bucket/BucketKey members in the unit 0053f0d0..005473ff, and deconstructAggregate (005400f0) copies an RCP<AggregateChunk>."
+  },
+  {
+   "symbol": "??A?$map@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@@std@@QAEAAHABH@Z",
+   "address": "0054c2d0",
+   "votes": 1,
+   "identity_evidence": "INFERRED: std::map<int,int>::operator[]. Registry names this symbol; unique byte-equal candidate (only a map has operator[]); WmlConvexHull3 kTerminator is map<int,int> (tools/libs/wildmagic-2/Containment/WmlConvexHull3.cpp:404)."
+  },
+  {
+   "symbol": "?insert@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@Vconst_iterator@12@ABU?$pair@$$CBHH@2@@Z",
+   "address": "0054dbf0",
+   "votes": 1,
+   "identity_evidence": "INFERRED: std::_Tree<_Tmap_traits<int,int,...>>::insert(const_iterator, const pair&). Registry names this symbol with a relocation proof (repair-00549a50 link); byte-equal to the instantiation in TmplMachinery_IntTrees.cpp / WmlConvexHull3.cpp. Twin of the set<int> and set<Triangle*> hint insert (identical code); the map<int,int> identity is the registry one."
+  },
+  {
+   "symbol": "?clear@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@QAEXXZ",
+   "address": "00550880",
+   "votes": 1,
+   "identity_evidence": "INFERRED: std::set<int>::clear (_Tree<_Tset_traits<int>>::clear). Registry names this symbol; the server-verified analog src/2008-06/00550880.cpp is built from wildmagic-2-core Geometry/WmlConvexClipper.cpp whose only tree is std::set<int> (Face::m_akEdge). Twin of the other trees clear (identical code)."
+  },
+  {
+   "symbol": "??0?$pair@$$CBUBucketKey@AggregatingSceneManager@RenderBase@RBX@@V?$ReferenceCountedPointer@VBucket@AggregatingSceneManager@RenderBase@RBX@@@G3D@@@std@@QAE@ABU01@@Z",
+   "address": "00545ca0",
+   "identity_evidence": "machinery lane alias for 00545c50 (byte-equal Node constructor): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "??0const_iterator@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QAE@XZ",
+   "address": "0054f920",
+   "identity_evidence": "machinery lane alias for 0054dbf0 (byte-equal body): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "??8const_iterator@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QBE_NABV012@@Z",
+   "address": "00540ed0",
+   "identity_evidence": "machinery lane alias for 0054dbf0 (byte-equal body): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "??Econst_iterator@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QAEAAV012@XZ",
+   "address": "005428f0",
+   "identity_evidence": "machinery lane alias for 0054dbf0 (byte-equal body): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "??Fconst_iterator@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QAEAAV012@XZ",
+   "address": "005445b0",
+   "identity_evidence": "machinery lane alias for 0054dbf0 (byte-equal body): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "??R?$less@H@std@@QBE_NABH0@Z",
+   "address": "0044f2b0",
+   "identity_evidence": "machinery lane alias for 0054dbf0 (byte-equal body): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?_Insert@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@IAE?AViterator@12@_NPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@2@ABU?$pair@$$CBHH@2@@Z",
+   "address": "0054f3f0",
+   "identity_evidence": "machinery lane alias for 0054dbf0 (byte-equal body): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?_Isnil@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@KAAADPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@2@@Z",
+   "address": "00541d90",
+   "identity_evidence": "machinery lane alias for 0054dbf0 (byte-equal body): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?_Key@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@KAABHPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@2@@Z",
+   "address": "0054c610",
+   "identity_evidence": "machinery lane alias for 0054dbf0 (byte-equal body): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?_Kfn@?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@SAABHABU?$pair@$$CBHH@2@@Z",
+   "address": "0054c630",
+   "identity_evidence": "machinery lane alias for 0054dbf0 (byte-equal body): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?_Mynode@const_iterator@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QBEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@3@XZ",
+   "address": "0054bf70",
+   "identity_evidence": "machinery lane alias for 0054dbf0 (byte-equal body): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?_Right@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@2@PAU342@@Z",
+   "address": "00541da0",
+   "identity_evidence": "machinery lane alias for 0054dbf0 (byte-equal body): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?_Rmost@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@IBEAAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@2@XZ",
+   "address": "0054cec0",
+   "identity_evidence": "machinery lane alias for 0054dbf0 (byte-equal body): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?begin@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@XZ",
+   "address": "0054f140",
+   "identity_evidence": "machinery lane alias for 0054dbf0 (byte-equal body): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?end@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@XZ",
+   "address": "005409b0",
+   "identity_evidence": "machinery lane alias for 0054dbf0 (byte-equal body): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?insert@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBHH@2@@Z",
+   "address": "0054f170",
+   "identity_evidence": "machinery lane alias for 0054dbf0 (byte-equal body): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?size@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QBEIXZ",
+   "address": "0054e3a0",
+   "identity_evidence": "machinery lane alias for 0054dbf0 (byte-equal body): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "??0iterator@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QAE@PAU_Node@?$_Tree_nod@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@2@PBV12@@Z",
+   "address": "0054e320",
+   "identity_evidence": "machinery lane alias for 0054f3f0 (byte-equal body): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "??0length_error@std@@QAE@ABV01@@Z",
+   "address": "00405040",
+   "identity_evidence": "machinery lane alias for 0054f3f0 (byte-equal body): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "??0length_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z",
+   "address": "00402480",
+   "identity_evidence": "machinery lane alias for 0054f3f0 (byte-equal body): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "??0logic_error@std@@QAE@ABV01@@Z",
+   "address": "00404f30",
+   "identity_evidence": "machinery lane alias for 0054f3f0 (byte-equal body): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "??1length_error@std@@UAE@XZ",
+   "address": "004024c0",
+   "identity_evidence": "machinery lane alias for 0054f3f0 (byte-equal body): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?_Buynode@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@2@PAU342@00ABU?$pair@$$CBHH@2@D@Z",
+   "address": "00550a30",
+   "identity_evidence": "machinery lane alias for 0054f3f0 (byte-equal body): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?_Color@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@KAAADPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@2@@Z",
+   "address": "00543630",
+   "identity_evidence": "machinery lane alias for 0054f3f0 (byte-equal body): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?_Left@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@2@PAU342@@Z",
+   "address": "0054c630",
+   "identity_evidence": "machinery lane alias for 0054f3f0 (byte-equal body): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?_Lmost@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@IBEAAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@2@XZ",
+   "address": "005508e0",
+   "identity_evidence": "machinery lane alias for 0054f3f0 (byte-equal body): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?_Lrotate@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@2@@Z",
+   "address": "00550900",
+   "identity_evidence": "machinery lane alias for 0054f3f0 (byte-equal body): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?_Parent@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@2@PAU342@@Z",
+   "address": "0054c640",
+   "identity_evidence": "machinery lane alias for 0054f3f0 (byte-equal body): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?_Root@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@IBEAAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@2@XZ",
+   "address": "005423f0",
+   "identity_evidence": "machinery lane alias for 0054f3f0 (byte-equal body): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?_Rrotate@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@2@@Z",
+   "address": "00544070",
+   "identity_evidence": "machinery lane alias for 0054f3f0 (byte-equal body): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?max_size@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QBEIXZ",
+   "address": "00543650",
+   "identity_evidence": "machinery lane alias for 0054f3f0 (byte-equal body): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "__ehhandler$?_Insert@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@IAE?AViterator@12@_NPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@2@ABU?$pair@$$CBHH@2@@Z",
+   "address": "007cd589",
+   "identity_evidence": "machinery lane alias for 0054f3f0 (byte-equal body): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "??0?$pair@$$CBHH@std@@QAE@ABH0@Z",
+   "address": "0054e370",
+   "identity_evidence": "machinery lane alias for 0054c2d0 (byte-equal body): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "??Diterator@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QBEAAU?$pair@$$CBHH@2@XZ",
+   "address": "00542640",
+   "identity_evidence": "machinery lane alias for 0054c2d0 (byte-equal body): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?lower_bound@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z",
+   "address": "0054e210",
+   "identity_evidence": "machinery lane alias for 0054c2d0 (byte-equal body): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?_Erase@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@@Z",
+   "address": "00550d60",
+   "identity_evidence": "machinery lane alias via 00550880 (byte-equal owner): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?_Lmost@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@IBEAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@XZ",
+   "address": "005508e0",
+   "identity_evidence": "machinery lane alias via 00550880 (byte-equal owner): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?_Rmost@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@IBEAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@XZ",
+   "address": "0054cec0",
+   "identity_evidence": "machinery lane alias via 00550880 (byte-equal owner): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?_Root@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@IBEAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@XZ",
+   "address": "005423f0",
+   "identity_evidence": "machinery lane alias via 00550880 (byte-equal owner): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "??0?$_Bidit@U?$pair@$$CBHH@std@@HPBU12@ABU12@@std@@QAE@XZ",
+   "address": "005446b0",
+   "identity_evidence": "machinery lane alias via 0054f920 (byte-equal owner): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?_Has_container@_Iterator_base_aux@std@@QBE_NXZ",
+   "address": "00402410",
+   "identity_evidence": "machinery lane alias via 00540ed0 (byte-equal owner): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QAEXXZ",
+   "address": "005445d0",
+   "identity_evidence": "machinery lane alias via 005428f0 (byte-equal owner): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QAEXXZ",
+   "address": "005458a0",
+   "identity_evidence": "machinery lane alias via 005445b0 (byte-equal owner): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?_Myval@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@KAAAU?$pair@$$CBHH@2@PAU_Node@?$_Tree_nod@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@2@@Z",
+   "address": "00543640",
+   "identity_evidence": "machinery lane alias via 0054c610 (byte-equal owner): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "??0?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@_N@std@@QAE@ABViterator@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@1@AB_N@Z",
+   "address": "00550b20",
+   "identity_evidence": "machinery lane alias via 0054f170 (byte-equal owner): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "??Fiterator@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QAEAAV012@XZ",
+   "address": "00542910",
+   "identity_evidence": "machinery lane alias via 0054f170 (byte-equal owner): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "??0const_iterator@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QAE@PAU_Node@?$_Tree_nod@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@2@PBV12@@Z",
+   "address": "0054f940",
+   "identity_evidence": "machinery lane alias via 0054e320 (byte-equal owner): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?max_size@?$allocator@U?$pair@$$CBHH@std@@@std@@QBEIXZ",
+   "address": "00550de0",
+   "identity_evidence": "machinery lane alias via 00543650 (byte-equal owner): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "??Dconst_iterator@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QBEABU?$pair@$$CBHH@2@XZ",
+   "address": "00544350",
+   "identity_evidence": "machinery lane alias via 00542640 (byte-equal owner): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?_Lbound@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@IBEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@2@ABH@Z",
+   "address": "0054f870",
+   "identity_evidence": "machinery lane alias via 0054e210 (byte-equal owner): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?_Isnil@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAADPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@@Z",
+   "address": "00541d90",
+   "identity_evidence": "machinery lane alias via 00550d60 (byte-equal owner): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?_Left@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z",
+   "address": "0054c630",
+   "identity_evidence": "machinery lane alias via 00550d60 (byte-equal owner): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?_Right@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z",
+   "address": "00541da0",
+   "identity_evidence": "machinery lane alias via 00550d60 (byte-equal owner): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?deallocate@?$allocator@U_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@@std@@QAEXPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@I@Z",
+   "address": "00543610",
+   "identity_evidence": "machinery lane alias via 00550d60 (byte-equal owner): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?destroy@?$allocator@U_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@@std@@QAEXPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@@Z",
+   "address": "0054f900",
+   "identity_evidence": "machinery lane alias via 00550d60 (byte-equal owner): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?_Parent@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@KAAAPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@2@PAU342@@Z",
+   "address": "0054c640",
+   "identity_evidence": "machinery lane alias via 005423f0 (byte-equal owner): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "??0?$_Iterator_with_base@Ubidirectional_iterator_tag@std@@U?$pair@$$CBHH@2@HPBU32@ABU32@V_Iterator_base_aux@2@@std@@QAE@XZ",
+   "address": "005446d0",
+   "identity_evidence": "machinery lane alias via 005446b0 (byte-equal owner): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?_Min@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@KAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@2@PAU342@@Z",
+   "address": "00545510",
+   "identity_evidence": "machinery lane alias via 005445d0 (byte-equal owner): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?_Max@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@KAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@2@PAU342@@Z",
+   "address": "005454d0",
+   "identity_evidence": "machinery lane alias via 005458a0 (byte-equal owner): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?_Set_container@_Iterator_base_aux@std@@QAEXQBV_Container_base_aux@2@@Z",
+   "address": "004023f0",
+   "identity_evidence": "machinery lane alias via 0054f940 (byte-equal owner): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?_Getmycont@_Iterator_base_aux@std@@QBEPBV_Container_base_aux@2@XZ",
+   "address": "00402400",
+   "identity_evidence": "machinery lane alias via 00544350 (byte-equal owner): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "??$_Destroy@U_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@@std@@YAXPAU_Node@?$_Tree_nod@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@0@@Z",
+   "address": "00551560",
+   "identity_evidence": "machinery lane alias via 0054f900 (byte-equal owner): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "??0_Iterator_base_aux@std@@QAE@XZ",
+   "address": "004f0810",
+   "identity_evidence": "machinery lane alias via 005446d0 (byte-equal owner): exact-target-coff-reference-alias",
+   "votes": 1
+  },
+  {
+   "symbol": "?after@zlib_base@detail@iostreams@boost@@IAEXAAPBDAAPAD_N@Z",
+   "address": "0064dac0",
+   "votes": 1,
+   "identity_evidence": "INFERRED: byte-exact vs boost 1.34.1 iostreams zlib.cpp under donor headers"
+  },
+  {
+   "symbol": "?deflate@zlib_base@detail@iostreams@boost@@IAEHH@Z",
+   "address": "0064db20",
+   "votes": 1,
+   "identity_evidence": "INFERRED: byte-exact vs boost 1.34.1 iostreams zlib.cpp under donor headers"
+  },
+  {
+   "symbol": "?inflate@zlib_base@detail@iostreams@boost@@IAEHH@Z",
+   "address": "0064db30",
+   "votes": 1,
+   "identity_evidence": "INFERRED: byte-exact vs boost 1.34.1 iostreams zlib.cpp under donor headers"
+  },
+  {
+   "symbol": "?do_init@zlib_base@detail@iostreams@boost@@AAEXABUzlib_params@34@_NP6APAXPAXII@ZP6AX22@Z2@Z",
+   "address": "0064db80",
+   "votes": 1,
+   "identity_evidence": "INFERRED: byte-exact vs boost 1.34.1 iostreams zlib.cpp under donor headers"
+  },
+  {
+   "symbol": "?Free@CAtlStringMgr@ATL@@UAEXPAUCStringData@2@@Z",
+   "address": "007a5e04",
+   "votes": 1,
+   "identity_evidence": "INFERRED: byte-exact via mfc-8.0 atlstr.h /O1"
+  },
+  {
+   "symbol": "?GetNilString@CAtlStringMgr@ATL@@UAEPAUCStringData@2@XZ",
+   "address": "007a5e12",
+   "votes": 1,
+   "identity_evidence": "INFERRED: byte-exact via mfc-8.0 atlstr.h /O1"
+  },
+  {
+   "symbol": "?Allocate@CAtlStringMgr@ATL@@UAEPAUCStringData@2@HH@Z",
+   "address": "007a5e6b",
+   "votes": 1,
+   "identity_evidence": "INFERRED: byte-exact via mfc-8.0 atlstr.h /O1"
   }
  ]
 }

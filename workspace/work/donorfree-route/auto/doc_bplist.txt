@@ -1,0 +1,12 @@
+0042b200 CIDEDocManager::OnFileNew
+0042f740 CRobloxDoc::ctor
+004308f0 CRobloxDoc::OnNewDocument
+0042a920 CRbxDocTemplate::CreateNewFrame
+00433cb0 CRobloxView::OnCreate
+007d3150 CRobloxWnd::OnCreate
+00920b46 CDocTemplate::CreateNewDocument
+00920b4c CDocTemplate::CreateNewFrame
+0092145e CFrameWnd::LoadFrame
+009217ca CDocument::OnNewDocument
+00921962 CMultiDocTemplate::OpenDocumentFile
+009213b6 CDocTemplate::InitialUpdateFrame

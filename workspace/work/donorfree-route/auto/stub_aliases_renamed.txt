@@ -1,0 +1,6 @@
+func_00403610=?StrFromMap@CRegObject@ATL@@QAEPB_WPAD@Z
+@fn_004b4640@4=??0Peer@Network@RBX@@IAE@XZ
+func_007a64f0=_deflate@8
+func_007a6380=_IsNetworkAlive@4
+func_0061f900=??_G?$TGenericSlotWrapper@VWaitScriptSlot@@@Reflection@RBX@@UAEPAXI@Z
+func_0061fac0=??_G?$TGenericSlotWrapper@VFunctionScriptSlot@@@Reflection@RBX@@UAEPAXI@Z

@@ -1,4 +1,5 @@
 #pragma once
+#define REPLICATOR_HEADER_DECLARES_STATS_AND_MARKER
 // 2008-06 native RBX::Network::Replicator and Replicator::ReplicatorStatsItem (inactive). A new, non-colliding
 // header: the donor-path native-headers/Replicator.h (provisional donor layout) is neither used nor shadowed. Shape
 // after the donor tools/rbxgs Client/Network/Replicator.h; every base, field and size below is read from the 2008-06
@@ -82,9 +83,11 @@
 // (NetworkPhysics.cpp: RoundRobinPhysicsSender::sendPackets 004cd420 reads Workspace::getWorld).
 #ifndef NATIVE_REPLICATOR_NO_STATS_ITEM
 #include "stats/Stats.h"
+#include "reflection/signal.h"
 #endif
 #include <G3D/System.h>
 #include <boost/scoped_ptr.hpp>
+#include <boost/noncopyable.hpp>
 #include <boost/signals/connection.hpp>
 #include <boost/shared_ptr.hpp>
 #include <list>
@@ -102,6 +105,7 @@ struct NativeNetworkReplicator2008Layout;
 namespace RBX
 {
 	class Name;
+	namespace Stats { class StatsService; }
 	namespace Reflection
 	{
 		class ClassDescriptor;
@@ -140,7 +144,7 @@ namespace RBX
 			DescriptorDictionary();
 			// 004aeba0 (thiscall (BitStream&, const Descriptor&), ret 8; ChangePropertyItem::write 004b6d10 calls it on
 			// propNames +0x2bf4 with the property descriptor). INFERRED name after the donor SharedStringDictionary::send.
-			void send(RakNet::BitStream& bitStream, const Descriptor& descriptor);
+			void send(RakNet::BitStream& bitStream, const Descriptor* descriptor);
 			// INFERRED: inline receive (no standalone body in the client; readChangedProperty 004b7a30 expands it:
 			// ReadBits 004a5210 of receiveBits (+0x3c) into a zeroed index, then the checked descriptors[index]).
 			void receive(RakNet::BitStream& bitStream, const Descriptor*& descriptor)
@@ -167,13 +171,17 @@ namespace RBX
 			// INFERRED: InterpolatingPhysicsReceiver::receivePacket 004c9120 calls the protected findTargetPlayer (slot 17,
 			// `call [eax+0x44]` on its replicator +0x4).
 			friend class InterpolatingPhysicsReceiver;
+			// INFERRED: RoundRobinPhysicsSender::sendPhysicsData 004caaf0 calls the protected findTargetPlayer (slot 17,
+			// `call [edx+0x44]` on its replicator +0x4); measured byte-identical with this friendship (batch 37 nw01).
+			friend class RoundRobinPhysicsSender;
+			friend class NewInstanceItem;
 
 		public:
 			class ReplicatorStatsItem;
 		protected:
 			// Donor Replicator::Item (pendingItems element). Layout +0 vtable (novtable base: slot 0 destructor, slot 1
 			// write), +4 replicator reference (read by MarkerItem::write 004ae9a0, ItemSender dtor 004aba60).
-			class __declspec(novtable) Item
+			class __declspec(novtable) Item : private boost::noncopyable   // RTTI R1 attributes 0x4d (private base; layout replicator.h:93 also private). INFERRED: RTTI base array (Change/New/DeleteInstanceItem list boost::noncopyable_::noncopyable at +4)
 			{
 			public:
 				enum ItemType
@@ -350,11 +358,20 @@ namespace RBX
 			Replicator(SystemAddress remotePlayerId, RakPeerInterface* peer);      // 004b9bd0 (open)
 			virtual ~Replicator();                                                  // 004b96b0 (open)
 
+			// INFERRED: static data member (009717d0, dynamic initializer 007f2170); the 2008 exe has one object, referenced by 004b8c20.
+			static Reflection::SignalDesc<Replicator, void(std::string, bool)> event_Disconnection;
+
 			// Reflected functions (static initializers 007f21d0 "RequestCharacter", 007f2200 "CloseConnection" and 007f2230
 			// "GetPlayer" pass these addresses to BoundFuncDesc constructors 004b40a0 / 004b4170; donor Replicator.h).
 			boost::shared_ptr<Instance> getPlayer();                                // 004ae860 (donor: inline in the class)
 			void requestCharacter();                                                // 004b49e0
 			void closeConnection();                                                 // 004aafd0
+			// 004b9210 (donor Replicator::sendMarker; reflected "SendMarker", static initializer 007f21a0 passes 004b9210 to
+			// the BoundFuncDesc constructor 004b3f30; thiscall, ret 4: hidden shared_ptr<DescribedBase> result). Body in
+			// ReplicatorSendMarker.cpp.
+			boost::shared_ptr<Reflection::DescribedBase> sendMarker();
+			// 004b0540 (donor Replicator::onPropertyChanged; public: bound to Instance::event_propertyChanged). Body in ReplicatorOnPropertyChanged_004b0540.cpp.
+			void onPropertyChanged(boost::shared_ptr<Instance> instance, const Reflection::PropertyDescriptor* descriptor);
 			// 004aeac0 (donor Replicator::isSerializePending, public: RoundRobinPhysicsSender::sendPhysicsData 004caaf0
 			// and PhysicsSender rows 004ca980 call it; thiscall, ret 4, reads pendingNewInstances +0x2c90 / head +0x2ca8
 			// through the set find 004ae060). Body in ReplicatorIsSerializePending_004aeac0.cpp.
@@ -366,6 +383,11 @@ namespace RBX
 		public:
 			// Instance slot 14 override: identical-code-folded `return NULL` (as Client / Server write).
 			virtual XmlElement* write();                                            // 00416690 (ICF)
+			// PluginInterface slot 5 override (vtable 00825450 slot 5 = 004b8c20; donor Replicator::OnReceive). Body not
+			// recovered (it times Profiling::Mark, out of line in the binary). Declared so that Server::ClientProxy::OnReceive
+			// 004a2c20 calls it non-virtually (`call 0x4b8c20`) and the Replicator vtables name the real override.
+			virtual void Update(RakPeerInterface* peer);                            // 004b1240
+			virtual PluginReceiveResult OnReceive(RakPeerInterface* peer, Packet* packet); // 004b8c20
 
 		protected:
 			// Virtual slots 16..21 (see the vtable notes above). Slot 16 has no donor counterpart: INFERRED name from its
@@ -423,6 +445,19 @@ namespace RBX
 			// 004b0800 (donor Replicator::readInstanceDelete; thiscall (BitStream&), ret 4). Body in
 			// NetworkReplicator2008Items.cpp behind NATIVE_REPLICATOR_DESERIALIZE_REF (a 623/627-byte near miss).
 			void readInstanceDelete(RakNet::BitStream& stream);
+			// 004b8490 (donor Replicator::readMarker; thiscall (BitStream&), ret 4). Body in ReplicatorReadMarker_004b8490.cpp.
+			void readMarker(RakNet::BitStream& stream);
+			// INFERRED names (donor Replicator.cpp shapes): 004b7250 reads a new-instance item, 004b8970 (ret 4) reads items until the
+			// end marker, dispatching on the type word (1 delete 004b0800, 2 new 004b7250, 3 change 004b7a30, 4 marker 004b8490).
+			void readInstanceNew(RakNet::BitStream& stream);
+			void readItems(RakNet::BitStream& stream);
+			bool sendItems();                                                       // 004b0a80
+			// 004b82d0 (donor Replicator::createStatsItems; body in NetworkReplicator2008StatsItem.cpp behind its proposal ifdef).
+			void createStatsItems(Stats::StatsService* stats);
+			// 004b5ed0 (thiscall (Instance*, bool), ret 8). INFERRED name/shape from the disassembly: for a non-null container it
+			// appends to replicationContainers (+0x2c58), calls 004b52b0 with shared_from(container) and the bool, then visits the
+			// descendents with the bound onDescendentAdded 004aff70 (visitDescendents 004ae570). Body not recovered.
+			void addReplicationContainer(Instance* container, bool flag);
 		};
 
 #ifndef NATIVE_REPLICATOR_NO_STATS_ITEM

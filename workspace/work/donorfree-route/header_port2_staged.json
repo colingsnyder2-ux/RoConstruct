@@ -1,0 +1,22 @@
+[
+ [
+  "RbxGraphics/TextureProxyBase.h",
+  574,
+  "native-headers/partchunk-profile/RbxGraphics/TextureProxyBase.h"
+ ],
+ [
+  "v8kernel/IStage.h",
+  417,
+  "native-headers/kernel-stages/v8kernel/IStage.h"
+ ],
+ [
+  "util/UIEvent.h",
+  289,
+  "native-headers/uievent-native/util/UIEvent.h"
+ ],
+ [
+  "gui/GuiEvent.h",
+  255,
+  "native-headers/datamodel-2008/gui/GuiEvent.h"
+ ]
+]

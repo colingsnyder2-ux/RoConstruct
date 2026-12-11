@@ -1,0 +1,90 @@
+
+============================== 14:56:37 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob
+============================== 14:56:53 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <boost/signal.hpp>
+#include <boost/function.hpp>
+#include <boost/shared_ptr.hpp>
+
+namespace RBX { class Instance; }
+
+// INFERRED: this is the boost::signal1<void, shared_ptr<Instance>>::connect(slot, at)
+// instantiation (the 3 stack dwords are: hidden connection return slot, slot, at).
+// The body is the vendor implementation, which is inlined by /Ob2:
+//   if (!in_slot.is_active()) return connection();
+//   return impl->connect_slot(in_slot.get_slot_function(), group, in_slot.get_data(), at);
+typedef boost::signal1<void, boost::shared_ptr<RBX::Instance> > InstanceSignal;
+
+extern "C" boost::signals::connection __fastcall fn_005594c0(
+    InstanceSignal* self,
+    int unusedEdx,
+    const InstanceSignal::slot_type& inSlot,
+    boost::signals::connect_position at)
+{
+    return self->connect(inSlot, at);
+}
+```
+============================== 14:57:13 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <boost/signal.hpp>
+#include <boost/function.hpp>
+#include <boost/shared_ptr.hpp>
+#include <new>
+
+namespace RBX { class Instance; }
+
+// INFERRED: this is boost::signal1<void, shared_ptr<Instance>>::connect(slot, at).
+// The vendor body is inlined by /Ob2:
+//   if (!in_slot.is_active()) return connection();
+//   return impl->connect_slot(in_slot.get_slot_function(), group, in_slot.get_data(), at);
+// INFERRED: __thiscall returning a class by value passes the hidden return pointer as the
+// first stack dword. The three stack dwords are therefore (hidden connection*, slot*, at),
+// and the function returns the hidden pointer in eax. This is written out explicitly so the
+// ABI is thiscall with ret 12.
+typedef boost::signal1<void, boost::shared_ptr<RBX::Instance> > InstanceSignal;
+
+extern "C" boost::signals::connection* __fastcall fn_005594c0(
+    InstanceSignal* self,
+    int unusedEdx,
+    boost::signals::connection* result,
+    const InstanceSignal::slot_type* inSlot,
+    boost::signals::connect_position at)
+{
+    new (result) boost::signals::connection(self->connect(*inSlot, at));
+    return result;
+}
+```
+============================== 14:57:26 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <new>
+#include <boost/signal.hpp>
+#include <boost/function.hpp>
+#include <boost/shared_ptr.hpp>
+
+namespace RBX { class Instance; }
+
+// INFERRED: this is the boost::signal1<void, shared_ptr<Instance>>::connect(slot, at)
+// instantiation. The 3 stack dwords are: hidden connection return slot, slot, at.
+// The hidden return pointer is made explicit so the ABI matches (ret 12, eax = result).
+// Vendor body (inlined by /Ob2):
+//   if (!in_slot.is_active()) return connection();
+//   return impl->connect_slot(in_slot.get_slot_function(), group, in_slot.get_data(), at);
+typedef boost::signal1<void, boost::shared_ptr<RBX::Instance> > InstanceSignal;
+
+extern "C" boost::signals::connection* __fastcall fn_005594c0(
+    InstanceSignal* self,
+    int unusedEdx,
+    boost::signals::connection* result,
+    const InstanceSignal::slot_type& inSlot,
+    boost::signals::connect_position at)
+{
+    (void)unusedEdx;
+    new (result) boost::signals::connection(self->connect(inSlot, at));
+    return result;
+}
+```

@@ -24,6 +24,16 @@
 
 namespace RBX
 {
+	// STOPGAP: preserve target's right-to-left getValue evaluation in Vector3 property equality.
+	namespace Reflection
+	{
+		template <>
+		bool TypedPropertyDescriptor<G3D::Vector3>::equalValues(const DescribedBase* a, const DescribedBase* b) const
+		{
+			return getValue(a) == getValue(b);
+		}
+	}
+
 	// Unit-local redeclaration (pattern of BlockBlockContactStep.cpp): Sim::AssemblyState copied from the donor
 	// tools/rbxgs v8world/Assembly.h. That header reaches the donor IPipelined -> Kernel -> Body.h, which cannot sit
 	// next to the 2008 Body2008.h this unit takes through NATIVE_PRIMITIVE_NATIVE_BODY (C2011); the 2008 values are the
@@ -51,29 +61,41 @@ namespace RBX
 	// strings 0082f710 / 008329ac, flags 5 = the default STANDARD; donor v8datamodel/PartInstance.cpp prop_BrickColor).
 	const Reflection::PropDescriptor<PartInstance, BrickColor> PartInstance::prop_BrickColor(
 		"BrickColor", "Appearance", &PartInstance::getColor, &PartInstance::setColor, Reflection::PropertyDescriptor::STANDARD);
-	// 00976250: file-local UI "Size" descriptor raised by setPartSizeXml (donor prop_SizeUi).
-	static Reflection::PropDescriptor<PartInstance, G3D::Vector3> prop_SizeUi(
-		"Size", "Part", &PartInstance::getPartSizeUi, &PartInstance::setPartSizeUi, Reflection::PropertyDescriptor::UI);
+	// 0094a248: donor `const char* category_Part = "Part";` (a writable pointer in .data, value 008329ec "Part"): the
+	// initializers 007f45d0 / 007f4930 / 007f49f0 / 007f4a50 / 007f4ab0 load the category from it instead of pushing a
+	// literal.
+	const char* category_Part = "Part";
+	// 0097603c: file-local UI "Shape" descriptor (initializer 007f45d0: getter getPartType 005cc410, setter
+	// setPartTypeUi 0059ebe0, EnumPropDescriptor ctor 0059d130, "Shape" 00833148, UI; donor prop_shapeUi).
+	Reflection::EnumPropDescriptor<PartInstance, Part::PartType> prop_shapeUi(
+		"Shape", category_Part, &PartInstance::getPartType, &PartInstance::setPartTypeUi, Reflection::PropertyDescriptor::UI);
+	// 00976250: file-local UI "Size" descriptor raised by setPartSizeXml (initializer 007f4930; donor prop_SizeUi).
+	Reflection::PropDescriptor<PartInstance, G3D::Vector3> prop_SizeUi(
+		"Size", category_Part, &PartInstance::getPartSizeUi, &PartInstance::setPartSizeUi, Reflection::PropertyDescriptor::UI);
 	// 009761b8: file-local "Friction" descriptor raised by setFriction (donor prop_Friction).
-	static Reflection::PropDescriptor<PartInstance, float> prop_Friction(
-		"Friction", "Part", &PartInstance::getFriction, &PartInstance::setFriction, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::PropDescriptor<PartInstance, float> prop_Friction(
+		"Friction", category_Part, &PartInstance::getFriction, &PartInstance::setFriction, Reflection::PropertyDescriptor::STANDARD);
+	// 009760e8: file-local UI "formFactor" descriptor (initializer 007f49f0: getter 00598bd0, setter setFormFactorUi
+	// 0059dfa0, "formFactor" 008331b0, UI; donor prop_formFactorUi).
+	Reflection::EnumPropDescriptor<PartInstance, PartInstance::FormFactor> prop_formFactorUi(
+		"formFactor", category_Part, &PartInstance::getFormFactor, &PartInstance::setFormFactorUi, Reflection::PropertyDescriptor::UI);
 	// 009762ec: file-local "FormFactor" descriptor (initializer 007f4a50, setter 0059df70, getter 00598bd0, STREAMING).
-	static Reflection::PropDescriptor<PartInstance, PartInstance::FormFactor> prop_formFactor(
-		"FormFactor", "Part", &PartInstance::getFormFactor, &PartInstance::setFormFactorXml, Reflection::PropertyDescriptor::STREAMING);
+	Reflection::EnumPropDescriptor<PartInstance, PartInstance::FormFactor> prop_formFactor(
+		"FormFactor", category_Part, &PartInstance::getFormFactor, &PartInstance::setFormFactorXml, Reflection::PropertyDescriptor::STREAMING);
 	// 00975f90: file-local "Elasticity" descriptor (initializer 007f4ab0, setter 0059e0f0).
-	static Reflection::PropDescriptor<PartInstance, float> prop_Elasticity(
-		"Elasticity", "Part", &PartInstance::getElasticity, &PartInstance::setElasticity, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::PropDescriptor<PartInstance, float> prop_Elasticity(
+		"Elasticity", category_Part, &PartInstance::getElasticity, &PartInstance::setElasticity, Reflection::PropertyDescriptor::STANDARD);
 	// 00975fc8: file-local "DraggingV1" descriptor (initializer 007f4bc0, setter 0059dd20).
-	static Reflection::PropDescriptor<PartInstance, bool> prop_Dragging(
+	Reflection::PropDescriptor<PartInstance, bool> prop_Dragging(
 		"DraggingV1", "Behavior", &PartInstance::getDragging, &PartInstance::setDragging, Reflection::PropertyDescriptor::STREAMING);
 
 	// 00598d20: getter of the "CanCollide" descriptor (initializer 007f4892). Reads Primitive +0xa8 (dragging) and
 	// +0xab; the 2008 +0xab flag is the inverted collide flag (setter 0059dd80 stores !value there), which the shared
 	// Primitive header currently names canSleep.
-	bool PartInstance::getCanCollide() const
-	{
-		return !primitive.getDragging() && !primitive.getCanSleep();
-	}
+	// dedup: RBX::PartInstance::getCanCollide defined in Fn_00598d20.obj
+
+
+
 
 	// 0059dd80: setter of the "CanCollide" descriptor (initializer 007f487b); Primitive 005e75e0, prop 00976000.
 	void PartInstance::setCanCollide(bool value)
@@ -86,38 +108,16 @@ namespace RBX
 		}
 	}
 
-	// 00598d70: out-of-line Primitive::getExtentsWorld 00598b60
-	Extents PartInstance::getExtentsWorld() const
-	{
-		return primitive.getExtentsWorld();
-	}
-
 	// 00598d90
-	Extents PartInstance::getExtentsLocal() const
-	{
-		return primitive.getExtentsLocal();
-	}
+	// dedup: RBX::PartInstance::getExtentsLocal defined in Fn_00598d90.obj
+
+
+
 
 	// 00975f89: debug flag (rbxgs patch name showContactPoints), the byte before highlightSleepParts 00975f8a in the
 	// 0x975f89..8f run of PartInstance debug bools; tested first by shouldRender3dAdorn 00599fa0 (00599ff6) and by the
 	// contact loop of render3dAdorn 0059e4d0 (0059e99e). Zero-initialized like its neighbours.
 	bool PartInstance::showContactPoints = false;
-
-	// 00599fa0: IRenderable override (this = PartInstance + 0x1cc). Tests the static bools in the order 00975f89
-	// (showContactPoints), 8a highlightSleepParts, 8b highlightAwakeParts, 8d showPartCoord, 8c showAnchoredParts,
-	// 8e showUnalignedParts, 8f showSpanningTree (render3dAdorn 0059e4d0 reads 8a/8b at 0059e581/0059e633).
-	bool PartInstance::shouldRender3dAdorn() const
-	{
-		return partType == Part::CYLINDER_PART ||
-			   SurfacesNeedAdorn ||
-			   showContactPoints ||
-			   highlightSleepParts ||
-			   highlightAwakeParts ||
-			   showPartCoord ||
-			   showAnchoredParts ||
-			   showUnalignedParts ||
-			   showSpanningTree;
-	}
 
 	// 0059b4f0: Workspace::getWorldIfInWorkspace 005a3390, Array append 0059a190,
 	// Dragger::safeMoveNoDrop 00610930 with World contact manager (+0x84 in the 2008 World: native-headers/engine-world,
@@ -148,11 +148,11 @@ namespace RBX
 	}
 
 	// 0059d370: GuidItem<Instance>::registerGuid 0049bba0, Primitive::setGuid 005e7450 (guid at +0x8)
-	void PartInstance::onGuidChanged()
-	{
-		registerGuid();
-		primitive.setGuid(guid);
-	}
+	// dedup: RBX::PartInstance::onGuidChanged defined in Fn_0059d370.obj
+
+
+
+
 
 	// 0059db90: Vector3::xxx 00518630, getGridCorner 005e82e0 / setGridSize 005e8470 / setGridCorner 005e8500,
 	// prop_Size 00976148 then prop_SizeUi 00976250, PersistentPart (+0x398) dirty, onExtentsChanged (vtable +0x50).
@@ -176,6 +176,35 @@ namespace RBX
 			PersistentPart.setDirty();
 			onExtentsChanged();
 		}
+	}
+
+	// 0059dc70 (registry placeholder func_0059dc70): setter of the UI "Size" descriptor prop_SizeUi (initializer 007f4930).
+	// Donor PartInstance::setPartSizeUi; BRICK y * 5/6 (00826e60), PLATE y * 2.5 (008288c0), uiToXmlSize 00599eb0,
+	// setPartSizeXml 0059db90, safeMove 0059b4f0. INFERRED: destroyJoints 00598c70 / join 00598c90 (AppUnit598PartInstance.cpp)
+	// are expanded inline (getWorldIfInWorkspace 005a3390, World::destroyJoints 005ea4c0 / createJoints 005ea5d0 on the
+	// embedded primitive +0x228), as the original unit inlines its own definitions.
+	void PartInstance::setPartSizeUi(const G3D::Vector3& uiSize)
+	{
+		if (World* world = Workspace::getWorldIfInWorkspace(this))
+			world->destroyJoints(&primitive);
+
+		G3D::Vector3 adjustedUiSize = uiSize;
+
+		switch (formFactor)
+		{
+		case BRICK:
+			adjustedUiSize.y = uiSize.y * 5.0f/6.0f;
+			break;
+		case PLATE:
+			adjustedUiSize.y = uiSize.y * 2.5f;
+			break;
+		}
+
+		setPartSizeXml(uiToXmlSize(adjustedUiSize));
+		safeMove();
+
+		if (World* world = Workspace::getWorldIfInWorkspace(this))
+			world->createJoints(&primitive);
 	}
 
 	// 0059dd20: setter of prop_Dragging (00975fc8); Primitive::setDragging 005e8050, dragging at Primitive +0xa8 (+0x2d0).
@@ -209,29 +238,6 @@ namespace RBX
 		}
 	}
 
-	// 0059ddc0: Primitive::setAnchor 005e80d0, prop_Anchored 00975fe4
-	void PartInstance::setAnchored(bool value)
-	{
-		if (value != primitive.getAnchor())
-		{
-			primitive.setAnchor(value);
-			raisePropertyChanged(prop_Anchored);
-		}
-	}
-
-	// 0059deb0: setter of the "Transparency" descriptor (initializer 007f46fb, getter 00598be0 reads +0x1e8).
-	// The identity registry (library-replay) labels this row setAlphaModifier; the descriptor and the +0x1e8 store
-	// prove it is setTransparency (transparency +0x1e8, prop_Transparency 00976128). The real setAlphaModifier is the
-	// next row 0059dee0 (+0x328, the field onCameraNear 0059e430 writes).
-	void PartInstance::setTransparency(float value)
-	{
-		if (value != transparency)
-		{
-			transparency = value;
-			raisePropertyChanged(prop_Transparency);
-		}
-	}
-
 	// 0059dee0 (registry placeholder func_0059dee0): alphaModifier +0x328, raises prop_Transparency 00976128. Also
 	// inlined into onCameraNear 0059e430, render3dAdorn 0059e80d and 0062d241.
 	void PartInstance::setAlphaModifier(float value)
@@ -256,15 +262,15 @@ namespace RBX
 	}
 
 	// 0059df40: color +0x1e4, prop_BrickColor 009762d0 then prop_Color 0097610c
-	void PartInstance::setColor(BrickColor value)
-	{
-		if (value != color)
-		{
-			color = value;
-			raisePropertyChanged(prop_BrickColor);
-			raisePropertyChanged(prop_Color);
-		}
-	}
+	// dedup: RBX::PartInstance::setColor defined in Fn_0059df40.obj
+
+
+
+
+
+
+
+
 
 	// 0059df10: setter of the "Reflectance" descriptor (initializer 007f4750); reflectance +0x1ec, prop_Reflectance 0097601c.
 	void PartInstance::setReflectance(float value)
@@ -283,6 +289,34 @@ namespace RBX
 		{
 			formFactor = value;
 			raisePropertyChanged(prop_formFactor);
+		}
+	}
+
+	// 0059dfa0 (registry placeholder func_0059dfa0): setter of the UI "formFactor" descriptor prop_formFactorUi
+	// (initializer 007f49f0). Donor PartInstance::setFormFactorUi: setFormFactorXml 0059df70 inlined, the grid size
+	// (+0x2c4 geometry +4: getPartSizeUi 00598ce0 inlined), G3D::max(1.0, iRound(y)) through fistp/fild, uiToXmlSize
+	// 00599eb0, setPartSizeXml 0059db90, safeMove 0059b4f0. INFERRED: destroyJoints / join expanded inline (see above).
+	void PartInstance::setFormFactorUi(FormFactor value)
+	{
+		if (partType != Part::BLOCK_PART)
+			value = SYMETRIC;
+
+		if (value != getFormFactor())
+		{
+			if (World* world = Workspace::getWorldIfInWorkspace(this))
+				world->destroyJoints(&primitive);
+
+			setFormFactorXml(value);
+
+			G3D::Vector3 uiSize = primitive.getGeometry()->getGridSize();
+			uiSize.y = G3D::max<float>(1.0, G3D::iRound(uiSize.y));
+
+			G3D::Vector3 xmlSize = uiToXmlSize(uiSize);
+			setPartSizeXml(xmlSize);
+			safeMove();
+
+			if (World* world = Workspace::getWorldIfInWorkspace(this))
+				world->createJoints(&primitive);
 		}
 	}
 
@@ -439,6 +473,72 @@ namespace RBX
 				}
 			}
 		}
+	}
+
+	// 0059eb50 (registry placeholder func_0059eb50): setter of prop_shapeXml (009760a8, "shape", initializer 007f4570,
+	// STREAMING); also called by setPartTypeUi 0059ebe0. Donor PartInstance::setPartTypeXml: partType +0x1dc,
+	// Primitive::setPrimitiveType 005e86f0 (BLOCK_PART -> GEOMETRY_BLOCK 2, else GEOMETRY_BALL 1), the inlined
+	// setFormFactorXml(SYMETRIC) (formFactor +0x1e0, prop_formFactor 009762ec), prop_shapeXml then prop_shapeUi
+	// (0097603c), PersistentPart (+0x398) dirty, IRenderable::shouldRenderSetDirty 005dd540 (+0x1cc), onExtentsChanged
+	// (vtable +0x50).
+	void PartInstance::setPartTypeXml(Part::PartType _type)
+	{
+		if (getPartType() != _type)
+		{
+			partType = _type;
+			primitive.setPrimitiveType(_type == Part::BLOCK_PART ? Geometry::GEOMETRY_BLOCK : Geometry::GEOMETRY_BALL);
+
+			if (partType != Part::BLOCK_PART)
+				setFormFactorXml(SYMETRIC);
+
+			raisePropertyChanged(prop_shapeXml);
+			raisePropertyChanged(prop_shapeUi);
+
+			PersistentPart.setDirty();
+			shouldRenderSetDirty();
+			onExtentsChanged();
+		}
+	}
+
+	// 0059ebe0 (registry placeholder func_0059ebe0): setter of the UI "Shape" descriptor prop_shapeUi (initializer
+	// 007f45d0). Donor PartInstance::setPartTypeUi: setPartTypeXml 0059eb50, then for a non-block part the grid size
+	// (getPartSizeUi 00598ce0 inlined) through uiToXmlSize 00599eb0 into setPartSizeXml 0059db90 and safeMove 0059b4f0;
+	// safeMove again. INFERRED: destroyJoints / join expanded inline (see setPartSizeUi).
+	void PartInstance::setPartTypeUi(Part::PartType _type)
+	{
+		if (getPartType() != _type)
+		{
+			if (World* world = Workspace::getWorldIfInWorkspace(this))
+				world->destroyJoints(&primitive);
+
+			setPartTypeXml(_type);
+
+			if (_type != Part::BLOCK_PART)
+			{
+				G3D::Vector3 uiSize = primitive.getGeometry()->getGridSize();
+				G3D::Vector3 xmlSize = uiToXmlSize(uiSize);
+				setPartSizeXml(xmlSize);
+				safeMove();
+			}
+
+			safeMove();
+
+			if (World* world = Workspace::getWorldIfInWorkspace(this))
+				world->createJoints(&primitive);
+		}
+	}
+
+	// 0059c4a0 (registry placeholder func_0059c4a0): EnumDesc<PartInstance::FormFactor> constructor, called by its
+	// doSingleton 0059c780 (local static 00976490, guard 00976578). EnumDescriptor("FormFactor" 00832df0, typeid
+	// 0094ab60) 0056c590, vtable 00832db8, addPair 0064d530 "Symmetric" 00832de4 / "Brick" 00832ddc / "Plate"
+	// 00832dd4, then the inline addLegacyName("Block" 00832dcc, BRICK): Name::declare 00553f90, map operator[] 005644a0.
+	Reflection::EnumDesc<PartInstance::FormFactor>::EnumDesc()
+		: EnumDescriptor("FormFactor", typeid(PartInstance::FormFactor))
+	{
+		addPair(PartInstance::SYMETRIC, "Symmetric");
+		addPair(PartInstance::BRICK, "Brick");
+		addPair(PartInstance::PLATE, "Plate");
+		addLegacyName("Block", PartInstance::BRICK);
 	}
 }
 

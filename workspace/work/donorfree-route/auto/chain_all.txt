@@ -1,0 +1,25 @@
+== convert all exacts 11:42
+Counter({'renamed': 6068, 'compile': 599, 'nomatch': 324, 'error': 44})
+11666 stubbed addresses with exact analogs (228 known failures skipped)
+converted 6068 / 11666; newly active 11501
+== tmplinst: instantiated 1231 / 2758 classes, covering 4470 of 17816 stubbed template members -> tmplinst.lib
+== fixloop link-all exact-first 12:06
+  13189 converted analogs ready; 12 draft objects replaced
+  stubbed 14661 new names; lld exit 0 in 40s (1 conflict rounds); undefined 69
+  stubbed 69 remaining; lld exit 0 in 41s (1 conflict rounds); undefined 0
+  0 stubbed addresses with exact analogs (422 known failures skipped)
+  converted 0 / 0; newly active 0
+  exception c0000005 at 004cc458 ?insert@?$_Tree@V?$_Tmap_traits@W4Number@BrickColor@RBX@@VColor4@G3D@@U?$less@W4Number@Bri+78 (tid 28200, main 28200)
+    stack 004cca3a ?insert@BrickMap@BrickColor@RBX@@AAEXW4Number@23@EEEV?$basic_string@DU?$char_traits@D@std@+ba
+    stack 008b24c8 __ehhandler$?f@S@@QAEXHEEEUString@@@Z+0
+    stack 004ccbdc ??0BrickMap@BrickColor@RBX@@AAE@XZ+fc
+    stack 008a0065 ?LoadSysFonts@CXTAuxData@@QAEHPBD0@Z+25
+    stack 004ccbab ??0BrickMap@BrickColor@RBX@@AAE@XZ+cb
+    stack 008b2532 __ehhandler$??0BrickMap@BrickColor@RBX@@AAE@XZ+0
+    stack 004ce10a ?singleton@BrickMap@BrickColor@RBX@@SAAAV123@XZ+3a
+    stack 008b254e __ehhandler$?axes@Shape@G3D@@UAEAAVCoordinateFrame@2@XZ+0
+  28 of 1963 shared classes have a different subobject layout
+  8 data symbols defined with different sizes by different native objects
+timing: link 686s, qt-link 668s, stub_exact 13s, probe 1s
+UNKNOWN crash class at 004cc458 ?insert@?$_Tree@V?$_Tmap_traits@W4Number@BrickColor@RBX@@VColor4@G3D@@U?$less@W4Number@Bri
+== done 12:29

@@ -1,0 +1,102 @@
+armed import breakpoint _invalid_parameter_noinfo 0x72f3ccc9
+armed import breakpoint _purecall 0x72f419d7
+armed import breakpoint abort 0x72f4256b
+C++ throw #1; code addresses on stack:
+    005a87bc ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    0076006e ?OnPrint@CXTPReportView@@MAEXPAVCDC@@PAUCPrintInfo@@@Z+18e
+    00640069 ??0RbxSky@Ogre@@QAE@PAVSceneManager@1@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocato+d59
+    00610069 ??0InvalidStateException@Ogre@@QAE@HABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@+29
+    0064005f ??0RbxSky@Ogre@@QAE@PAVSceneManager@1@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocato+d4f
+    00760065 ?OnPrint@CXTPReportView@@MAEXPAVCDC@@PAUCPrintInfo@@@Z+185
+    0057005c ?convertToRGB@GImage@G3D@@QAEXXZ+13c
+    004e0049 ??0RootInstance@RBX@@IAE@XZ+149
+    004f0044 ??$close@V?$non_blocking_adapter@V?$linked_streambuf@DU?$char_traits@D@std@@@detail@iostre+124
+    00530057 ?handle_453670@CRobloxDoc@@QAEXXZ+37
+C++ throw #2; code addresses on stack:
+    005a87bc ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+C++ throw #3; code addresses on stack:
+    005a87bc ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    005a7a73 __catch$?get@Http@RBX@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@+0
+C++ throw #4; code addresses on stack:
+    005a87bc ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+C++ throw #5; code addresses on stack:
+    005a87bc ?httpRequest@Http@RBX@@AAEX_NAAV?$basic_istream@DU?$char_traits@D@std@@@std@@0PBDAAV?$basi+cc
+    005a7a73 __catch$?get@Http@RBX@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@+0
+POSTCMD to ['0x182037a']
+first-chance AV (left to the app) at 007d1907 ??1Workspace@RBX@@UAE@XZ+d7
+exception c0000005 at 007d1907 ??1Workspace@RBX@@UAE@XZ+d7 (tid 25744, main 25744)
+crash after 11.01s
+fault rva 003d1907
+fault module \Device\HarddiskVolume3\Users\colin\RoConstruct\work\donorfree-route\run\RobloxQT.exe access 13 addr 00000000
+eax 00000009 ecx 03edb5e0 edx 007d1bd0 esp 001a14d0 ebp 03edb340
+seh chain (teb32 25a000):
+   rec 001a14e0 next 001a15c8 handler 0085826a __ehhandler$??1Workspace@RBX@@UAE@XZ+0
+   rec 001a15c8 next 001a15f8 handler 0085759f __ehhandler$?setParent@Instance@RBX@@QAEXPAV12@@Z+0
+   rec 001a15f8 next 001a1628 handler 0083ec08 __ehhandler$?onChildAdded@Players@Network@RBX@@MAEXPAVInstance@3@@Z+0
+   rec 001a1628 next 001a1664 handler 00830ce1 __ehhandler$?function@@YA?AUShared@@PAX@Z+0
+   rec 001a1664 next 001a1690 handler 0082ccb8 __ehhandler$?initialize@Object@@QAEJXZ+0
+   rec 001a1690 next 001a171c handler 0082c000 __ehhandler$?func_00450370@@YGJPAPAUObject@@@Z+0
+   rec 001a171c next 001a1740 handler 00857729 __ehhandler$?initializeCommands@CRobloxDoc@@QAEXXZ+0
+   rec 001a1740 next 001a1768 handler 0082c390 __ehhandler$?func_00452f60@S@@QAEHXZ+0
+   rec 001a1768 next 001a179c handler 6d48f945 $R00017A+6c680645
+   rec 001a179c next 001a1804 handler 0082bf00 __ehhandler$?run@Manager@@QAEXXZ+0
+   rec 001a1804 next 001a1844 handler 6d48e26b $R00017A+6c67ef6b
+   rec 001a1844 next 001a199c handler 6d48e26b $R00017A+6c67ef6b
+   rec 001a199c next 001a1a4c handler 6d48b11a $R00017A+6c67be1a
+   rec 001a1a4c next 001a1ab4 handler 6d48912d $R00017A+6c679e2d
+   rec 001a1ab4 next 001a1bd8 handler 6d48b1c1 $R00017A+6c67bec1
+   rec 001a1bd8 next 001a1ca8 handler 7574cf10 $R00017A+7493dc10
+   rec 001a1ca8 next 001a1dc8 handler 00850ec8 __ehhandler$?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+   rec 001a1dc8 next 001a1e48 handler 7574cf10 $R00017A+7493dc10
+   rec 001a1e48 next 001a2478 handler 7574cf10 $R00017A+7493dc10
+   rec 001a2478 next 001a2558 handler 6d4923c3 $R00017A+6c6830c3
+   rec 001a2558 next 001a2e28 handler 74dfabc0 $R00017A+73feb8c0
+   rec 001a2e28 next 001a816c handler 75686550 $R00017A+74877250
+   rec 001a816c next 001a82dc handler 6d48a707 $R00017A+6c67b407
+   rec 001a82dc next 001a8350 handler 0083aed4 __ehhandler$?OnBeforeNavigate2@CBrowserView@@UAEXPBDK0AAVCByteArray@@0PAH@Z+0
+  stack 0085826a __ehhandler$??1Workspace@RBX@@UAE@XZ+0
+  stack 007d1d18 ??_GWorkspace@RBX@@UAEPAXI@Z+8
+  stack 007c6b23 @fn_0055a8f0@12+383
+  stack 0051b2a2 ?lock@GuidRegistryMutex@RBX@@QAEXXZ+12
+  stack 0085759f __ehhandler$?setParent@Instance@RBX@@QAEXPAV12@@Z+0
+  stack 00553979 ?initializeContents@DataModel@RBX@@QAEX_N@Z+29
+  stack 0083ec08 __ehhandler$?onChildAdded@Players@Network@RBX@@MAEXPAVInstance@3@@Z+0
+  stack 00458218 ?createDataModel@DataModel@RBX@@SA?AV?$shared_ptr@VDataModel@RBX@@@boost@@_N@Z+78
+  stack 00830ce1 __ehhandler$?function@@YA?AUShared@@PAX@Z+0
+  stack 00415e28 ?FinalConstruct@CWorkspace@@QAEJXZ+28
+  stack 0050afaa ?Lock@CAtlModule@ATL@@UAEJXZ+a
+  stack 0082ccb8 __ehhandler$?initialize@Object@@QAEJXZ+0
+  stack 0040cd93 ?CreateInstance@?$CComObject@VCWorkspace@@@ATL@@SGJPAPAV12@@Z+83
+  stack 0082c000 __ehhandler$?func_00450370@@YGJPAPAUObject@@@Z+0
+  stack 007c757a ?initializeCommands@CRobloxDoc@@QAEXXZ+2a
+  stack 0082b338 __ehhandler$??1call_notification@detail@signals@boost@@QAE@XZ+0
+  stack 0040d47e ?DeleteContents@CRobloxDoc@@UAEXXZ+1ae
+  stack 0082b928 __ehhandler$?write@MarkerItem@Replicator@Network@RBX@@UAEXAAVBitStream@RakNet@@@Z+0
+  stack 00857729 __ehhandler$?initializeCommands@CRobloxDoc@@QAEXXZ+0
+  stack 0040d61a ?OnNewDocument@CRobloxDoc@@UAEHXZ+3a
+  stack 0082c390 __ehhandler$?func_00452f60@S@@QAEHXZ+0
+  stack 0040bf40 ?OnFileNew@CIDEDocManager@@UAEXXZ+50
+  stack 0082bf00 __ehhandler$?run@Manager@@QAEXXZ+0
+  stack 0052660d ?OnCmdMsg@CXTPMDIFrameWnd@@UAEHIHPAXPAUAFX_CMDHANDLERINFO@@@Z+5d
+  stack 006dd2db ?OnFrameWndMsg@CXTPCommandBars@@QAEHIIJPAJ@Z+11b
+  stack 008d85fc ?classCXTPEdit@CXTPEdit@@2UCRuntimeClass@@B+0
+  stack 00408818 ?OnWndMsg@?$CXTPCommandBarsSiteBase@VCMDIFrameWnd@@@@MAEHIIJPAJ@Z+48
+  stack 008bc1d0 ?_messageEntries@?1??GetThisMessageMap@CSelectionTreeCtrl@@KGPBUAFX_MSGMAP@@XZ@4QBUAFX_MSG+c0
+  stack 008bc104 ?messageMap@?1??GetThisMessageMap@CSelectionTreeCtrl@@KGPBUAFX_MSGMAP@@XZ@4U3@B+0
+  stack 0071bc4e ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+de
+  stack 0071bb70 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 004f0d4c ??$read@V?$linked_streambuf@DU?$char_traits@D@std@@@detail@iostreams@boost@@@?$symmetric_f+17c
+  stack 00850ec8 __ehhandler$?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 0071bb70 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 0071bb70 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 0071bb70 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 0071bb70 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 0071bb70 ?HookWndProc@CXTPHookManager@@CGJPAUHWND__@@IIJ@Z+0
+  stack 006c0000 ??$buildFace@$04VSide@ViewNew@RBX@@@LevelBuilder@ViewNew@RBX@@IAEXVSide@12@VVector2int16@G+210
+  stack 004a0040 ?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@Vstored_group@detail@signals@boost@@V?$list@U+0
+  stack 00440032 func_004f1a00+42
+  stack 0062a300 ??$_Unguarded_partition@PAURankedSubIndex@Ogre@@@std@@YA?AU?$pair@PAURankedSubIndex@Ogre@@+130
+  stack 005e5da7 ?on_toEulerAnglesXYZ@CoordinateFrameBridge@Lua@RBX@@CAHPAUlua_State@@@Z+27
+  stack 00490053 ??0SceneManager@Ogre@@QAE@ABV01@@Z+83
+  stack 005c0044 _start_pass+134
+Closed 1 Internet Explorer process(es)

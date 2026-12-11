@@ -49,11 +49,11 @@ namespace RBX
 
 	// PropDescriptor ctor 00585170 (getModelInPrimary 005834b0 / setModelInPrimary 005834c0 out of line),
 	// RefPropDescriptor ctor 00585240 (primaryPartProp is the raisePropertyChanged argument of setPrimaryPart).
-	static Reflection::PropDescriptor<ModelInstance, G3D::CoordinateFrame> desc_ModelInPrimary("ModelInPrimary", "Data", &ModelInstance::getModelInPrimary, &ModelInstance::setModelInPrimary, Reflection::PropertyDescriptor::STREAMING);
-	static Reflection::RefPropDescriptor<ModelInstance, PartInstance> primaryPartProp("PrimaryPart", "Data", &ModelInstance::getPrimaryPartInternal, &ModelInstance::setPrimaryPart, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::PropDescriptor<ModelInstance, G3D::CoordinateFrame> desc_ModelInPrimary("ModelInPrimary", "Data", &ModelInstance::getModelInPrimary, &ModelInstance::setModelInPrimary, Reflection::PropertyDescriptor::STREAMING);
+	Reflection::RefPropDescriptor<ModelInstance, PartInstance> primaryPartProp("PrimaryPart", "Data", &ModelInstance::getPrimaryPartInternal, &ModelInstance::setPrimaryPart, Reflection::PropertyDescriptor::STANDARD);
 	// BoundFuncDesc<void()> ctor 00585890 / execute 00585910; BoundFuncDesc<void(Vector3)> ctor 00585980 / execute 00585a30.
-	static Reflection::BoundFuncDesc<ModelInstance, void(), 0> desc_breakJoints(&ModelInstance::breakJoints, "BreakJoints", Reflection::FunctionDescriptor::AnyCaller);
-	static Reflection::BoundFuncDesc<ModelInstance, void(), 0> desc_makeJoints(&ModelInstance::makeJoints, "MakeJoints", Reflection::FunctionDescriptor::AnyCaller);
+	static Reflection::BoundFuncDesc<ModelInstance, void(), 0> desc_breakJoints(&ModelInstance::breakJoints, "BreakJoints", Reflection::FunctionDescriptor::NeedTrustedCaller);
+	static Reflection::BoundFuncDesc<ModelInstance, void(), 0> desc_makeJoints(&ModelInstance::makeJoints, "MakeJoints", Reflection::FunctionDescriptor::NeedTrustedCaller);
 	static Reflection::BoundFuncDesc<ModelInstance, void(G3D::Vector3), 1> model_moveFunctionOld(&PVInstance::moveToPoint, "move", "location", Reflection::FunctionDescriptor::AnyCaller);
 	static Reflection::BoundFuncDesc<ModelInstance, void(G3D::Vector3), 1> model_moveFunction(&PVInstance::moveToPoint, "MoveTo", "location", Reflection::FunctionDescriptor::AnyCaller);
 
@@ -87,6 +87,23 @@ namespace RBX
 		LocalGridExtents.setDirty();
 		WorldGridExtents.setDirty();
 		FlagHeight.setDirty();
+	}
+
+	// 00583860 (placeholder func_00583860) ?zero@Extents@RBX@@SAABV12@XZ and 00583920
+	// ?negativeInfiniteExtents@Extents@RBX@@SAABV12@XZ: function-local statics (guards 00975568 / 00975584) emitted in
+	// this unit; util/Extents.h declares both without a body and no native file defines them. zero() inlines
+	// G3D::Vector3::zero (guard 0096f050); negativeInfiniteExtents() calls Vector3::inf 00510960 twice (the default
+	// Extents ctor: low = inf, high = -inf).
+	const Extents& Extents::zero()
+	{
+		static Extents e(G3D::Vector3::zero(), G3D::Vector3::zero());
+		return e;
+	}
+
+	const Extents& Extents::negativeInfiniteExtents()
+	{
+		static Extents e;
+		return e;
 	}
 
 	void ModelInstance::onExtentsChanged() const   // 00583a20
@@ -248,7 +265,19 @@ namespace RBX
 		for_eachChild(breakJ);
 	}
 
-	// 00584100: exact only with an inline Extents::areaXZ (generated util/Extents.h copy; proposal).
+	// INFERRED: Extents::areaXZ is inline in the 2008 header (no out-of-line copy; 00584192..0058419d computes
+	// the x extent then the z extent in place). The read-only util/Extents.h only declares it, so this unit gives the
+	// declared member that inline body (same pattern as the unit-local Property copy constructor of
+	// AppUnit460_2008MarshaledEventData.cpp); proposal: make it inline in util/Extents.h.
+	inline float Extents::areaXZ() const
+	{
+		// Rejected: (high.x - low.x) * (high.z - low.z) and the swapped product (both load the z extent first).
+		G3D::Vector3 size = high - low;
+		return size.x * size.z;
+	}
+
+	// 00584100 (placeholder func_00584100; primaryPartProp getter of the initializer 007f3dd0, IPrimaryPart thunk
+	// 00584b10 jumps here).
 	PartInstance* ModelInstance::getPrimaryPartInternal() const
 	{
 		if (primaryPart)
@@ -397,7 +426,7 @@ namespace RBX
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template class RBX::Reflection::TypedPropertyDescriptor<RBX::PartInstance *>;
+// 12-07: no `template class TypedPropertyDescriptor<PartInstance *>`: the original has only its GetSet RTTI (pointer props are RefPropDescriptor), no vtable or members.
 template class Vector6<enum RBX::SurfaceType>;
 template class boost::scoped_ptr<G3D::CoordinateFrame>;
 template class boost::scoped_ptr<RBX::Primitive>;
@@ -414,3 +443,18 @@ template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Name const *
 template class std::allocator<std::pair<RBX::Name const * const,RBX::ICreator const *> >;
 template class std::vector<RBX::IModelModifier *,std::allocator<RBX::IModelModifier *> >;
 template class std::vector<RBX::Primitive const *,std::allocator<RBX::Primitive const *> >;
+
+// 00584c90 (placeholder func_00584c90, 236 B, `ret 4`): Reflection::Value::get<G3D::CoordinateFrame>() const, the only
+// callee of TypedPropertyDescriptor<CoordinateFrame>::setVariant 00584f70 in this unit's range. The stored value when
+// the type matches (typeid 00946380, any_cast<const CoordinateFrame&> 00584590), else convert<CoordinateFrame>
+// 0056efb0 on a copy; reflection/type.h declares get<T>() only. Same template body as Inferred_0056f0b0.cpp.
+namespace RBX { namespace Reflection {
+	template<class T> T Value::get() const
+	{
+		if (isType<T>())
+			return boost::any_cast<const T&>(value);
+		Value copy(*this);
+		return copy.convert<T>();
+	}
+	template G3D::CoordinateFrame Value::get<G3D::CoordinateFrame>() const;
+} }

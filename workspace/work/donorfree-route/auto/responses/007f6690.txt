@@ -1,0 +1,223 @@
+
+============================== 16:26:38 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+extern "C" int __fastcall fn_005da8b0(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
+extern "C" void fn_007ff340(void);
+
+// INFERRED: global object at 0x97a5c0 (type unknown)
+extern "C" char g_0097a5c0[];
+
+// INFERRED: static initializer registering a "Strafe"/"Control" entry and its atexit destructor
+extern "C" void fn_007f6690(void)
+{
+    // INFERRED: two three-dword delegate/member-pointer-like structs passed by value
+    fn_005da8b0(g_0097a5c0, 0,
+                (int)"Strafe", (int)"Control",
+                0x5d7540, -332, 0,
+                0x5dc230, -332, 0,
+                4);
+    atexit((void (__cdecl*)(void))fn_007ff340);
+}
+```
+============================== 16:26:48 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+extern "C" int __fastcall fn_005da8b0(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
+extern "C" void fn_007ff340(void);
+
+// INFERRED: code addresses used as the first dword of two member-pointer-like triples
+extern "C" void fn_005d7540(void);
+extern "C" void fn_005dc230(void);
+
+// INFERRED: global object at 0x97a5c0 (type unknown)
+extern "C" char g_0097a5c0[];
+
+// INFERRED: static initializer registering a "Strafe"/"Control" entry and its atexit destructor
+extern "C" void fn_007f6690(void)
+{
+    // INFERRED: two three-dword delegate/member-pointer-like structs passed by value
+    fn_005da8b0(g_0097a5c0, 0,
+                (int)"Strafe", (int)"Control",
+                (int)&fn_005d7540, -332, 0,
+                (int)&fn_005dc230, -332, 0,
+                4);
+    atexit((void (__cdecl*)(void))fn_007ff340);
+}
+```
+============================== 16:27:26 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+// INFERRED: 12-byte member-pointer-like triple passed by value (fn, adjustor, vbindex)
+struct FnTriple {
+    void* fn;
+    int   adj;
+    int   idx;
+};
+
+extern "C" int __fastcall fn_005da8b0(void* self, int unusedEdx,
+                                      const char* a1, const char* a2,
+                                      FnTriple t1, FnTriple t2, int a9);
+extern "C" void fn_007ff340(void);
+
+extern "C" void fn_005d7540(void);
+extern "C" void fn_005dc230(void);
+
+// INFERRED: global object at 0x97a5c0 (type unknown)
+extern "C" char g_0097a5c0[];
+
+// INFERRED: static initializer registering a "Strafe"/"Control" entry and its atexit destructor
+extern "C" void fn_007f6690(void)
+{
+    FnTriple t1 = { (void*)&fn_005d7540, -332, 0 };
+    FnTriple t2 = { (void*)&fn_005dc230, -332, 0 };
+    fn_005da8b0(g_0097a5c0, 0, "Strafe", "Control", t1, t2, 4);
+    atexit((void (__cdecl*)(void))fn_007ff340);
+}
+```
+============================== 16:27:57 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+// INFERRED: 12-byte member-function-pointer-like triple {code, this-adjust, vbindex}
+struct MemberPtr3
+{
+    void* fn;
+    int adjust;
+    int vbindex;
+    MemberPtr3(void* f, int a, int v) : fn(f), adjust(a), vbindex(v) {}
+};
+
+extern "C" int __fastcall fn_005da8b0(void* self, int unusedEdx,
+                                      const char* name, const char* category,
+                                      MemberPtr3 getter, MemberPtr3 setter,
+                                      int flags);
+extern "C" void fn_007ff340(void);
+
+// INFERRED: code addresses used as getter/setter
+extern "C" void fn_005d7540(void);
+extern "C" void fn_005dc230(void);
+
+// INFERRED: global property descriptor object at 0x97a5c0
+extern "C" char g_0097a5c0[];
+
+// INFERRED: static initializer for the "Strafe" property in category "Control"
+extern "C" void fn_007f6690(void)
+{
+    fn_005da8b0(g_0097a5c0, 0,
+                "Strafe", "Control",
+                MemberPtr3((void*)&fn_005d7540, -332, 0),
+                MemberPtr3((void*)&fn_005dc230, -332, 0),
+                4);
+    atexit((void (__cdecl*)(void))fn_007ff340);
+}
+```
+============================== 16:34:49 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+extern "C" int __fastcall fn_005da8b0(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
+
+// INFERRED: 0x5dc230 / 0x5d7540 are accessor function addresses (getter/setter-style member pointers)
+extern "C" void fn_005dc230();
+extern "C" void fn_005d7540();
+// INFERRED: global object constructed in place at 0x97a5c0
+extern "C" char g_0097a5c0[];
+// atexit destructor stub
+extern "C" void fn_007ff340();
+
+// INFERRED: static initializer; the by-value 12-byte structs are passed as three ints each
+extern "C" void fn_007f6690()
+{
+    fn_005da8b0(g_0097a5c0, 0,
+                (int)"Strafe", (int)"Control",
+                (int)&fn_005d7540, -332, 0,
+                (int)&fn_005dc230, -332, 0,
+                4);
+    atexit((void (__cdecl *)(void))fn_007ff340);
+}
+```
+============================== 16:35:07 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+// INFERRED: 12-byte by-value member-function-pointer-like struct {fn, this-adjust, vbtable-offset}
+struct MemFnPtr12 {
+    void* fn;
+    int adj;
+    int vb;
+};
+
+extern "C" int __fastcall fn_005da8b0(void* self, int unusedEdx,
+                                      const char* a1, const char* a2,
+                                      MemFnPtr12 a3, MemFnPtr12 a4, int a5);
+
+extern "C" void fn_005dc230();
+extern "C" void fn_005d7540();
+// INFERRED: global object constructed in place at 0x97a5c0
+extern "C" char g_0097a5c0[];
+// atexit destructor stub
+extern "C" void fn_007ff340();
+
+extern "C" void fn_007f6690()
+{
+    MemFnPtr12 setter;
+    setter.fn = (void*)&fn_005dc230;
+    setter.adj = -332;
+    setter.vb = 0;
+    MemFnPtr12 getter;
+    getter.fn = (void*)&fn_005d7540;
+    getter.adj = -332;
+    getter.vb = 0;
+    fn_005da8b0(g_0097a5c0, 0, "Strafe", "Control", getter, setter, 4);
+    atexit((void (__cdecl *)(void))fn_007ff340);
+}
+```
+============================== 16:35:27 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <stdlib.h>
+
+// INFERRED: 12-byte by-value member-function-pointer-like struct {fn, this-adjust, vbtable-offset}
+struct MemFnPtr12 {
+    void* fn;
+    int adj;
+    int vb;
+};
+
+extern "C" int __fastcall fn_005da8b0(void* self, int unusedEdx,
+                                      const char* a1, const char* a2,
+                                      MemFnPtr12 a3, MemFnPtr12 a4, int a5);
+
+extern "C" void fn_005dc230();
+extern "C" void fn_005d7540();
+// INFERRED: global object constructed in place at 0x97a5c0
+extern "C" char g_0097a5c0[];
+// atexit destructor stub
+extern "C" void fn_007ff340();
+
+extern "C" void fn_007f6690()
+{
+    // INFERRED: edx is not set up for the call in the original; the adjust value is already in edx
+    int adj = -332;
+    MemFnPtr12 setter;
+    setter.fn = (void*)&fn_005dc230;
+    setter.adj = adj;
+    setter.vb = 0;
+    MemFnPtr12 getter;
+    getter.fn = (void*)&fn_005d7540;
+    getter.adj = adj;
+    getter.vb = 0;
+    fn_005da8b0(g_0097a5c0, adj, "Strafe", "Control", getter, setter, 4);
+    atexit((void (__cdecl *)(void))fn_007ff340);
+}
+```

@@ -1,0 +1,93 @@
+
+============================== 16:49:04 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#pragma optimize("g", off)
+// INFERRED: static initializer for a global G3D::VAR at 0x973908, registering an atexit destructor at 0x7fc6b0
+struct VAR_t { void ctor(); };
+extern "C" int __fastcall fn_00489470(void* self, int unusedEdx);
+extern "C" int __cdecl fn_006a17af(void* fn);
+extern "C" char g_00973908[];
+extern "C" void fn_007f2780()
+{
+    fn_00489470(g_00973908, 0);
+    fn_006a17af((void*)0x7fc6b0);
+}
+```
+============================== 16:49:10 api:claude-sonnet-5-5
+The error was the hardcoded address 0x7fc6b0. I replaced it with an extern function symbol, `fn_007fc6b0`, which is the atexit destructor stub. I also dropped the unused struct.
+
+The callees are named in the disassembly (`G3D::VAR::VAR` and `_atexit`), but no native headers declare them. So I use the `fn_` convention for the constructor and a `g_00973908` extern for the global. I kept `atexit` as `fn_006a17af` rather than calling the CRT `atexit`, to keep the call and its argument identical to the disassembly. The `fn_007fc6b0` declaration is a guess at the type, marked INFERRED.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#pragma optimize("g", off)
+// INFERRED: static initializer for global G3D::VAR at 0x973908, registering an atexit destructor stub
+extern "C" int __fastcall fn_00489470(void* self, int unusedEdx);
+extern "C" int __cdecl fn_006a17af(void (__cdecl *fn)());
+extern "C" char g_00973908[];
+extern "C" void __cdecl fn_007fc6b0();
+
+extern "C" void fn_007f2780()
+{
+    fn_00489470(g_00973908, 0);
+    fn_006a17af(fn_007fc6b0);
+}
+```
+============================== 16:49:22 api:claude-sonnet-5-5
+The extra `xor edx, edx` came from passing the dummy edx argument to the `__fastcall` declaration. The original only loads `ecx`, so the call should look like a plain `__thiscall` member call, with no second argument.
+
+I used a struct with a member function `m()`, as in the analog. MSVC compiles that as `__thiscall`, so `ecx` is set and nothing touches `edx`. The mangled name does not matter here, because the callee is declared with `extern "C"` and the name `fn_00489470`. A member function can't take a C-linkage name directly, so I used `__asm` naming in the declaration. The rules forbid inline asm, so I instead declared `fn_00489470` as a `__fastcall` function taking only the `self` pointer. With one argument, `ecx` is set and `edx` is not touched.
+
+The original passes the immediate `0x973908` in `ecx`, which a global at a fixed address would also produce. The `_atexit` argument is `0x7fc6b0` and the stack is cleaned up with `add esp, 4`, which matches `__cdecl`.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#pragma optimize("g", off)
+// INFERRED: static initializer for global G3D::VAR at 0x973908, registering an atexit destructor stub
+extern "C" void __fastcall fn_00489470(void* self);
+extern "C" int __cdecl fn_006a17af(void (__cdecl *fn)());
+extern "C" char g_00973908[];
+extern "C" void __cdecl fn_007fc6b0();
+
+extern "C" void fn_007f2780()
+{
+    fn_00489470(g_00973908);
+    fn_006a17af(fn_007fc6b0);
+}
+```
+============================== 16:50:32 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "G3D/VAR.h"
+#include <new>
+#include <stdlib.h>
+
+#pragma optimize("g", off)
+
+extern G3D::VAR g_00973908;
+
+extern "C" void __cdecl fn_007f2780()
+{
+    new (&g_00973908) G3D::VAR();
+    atexit((void (__cdecl *)())0x7fc6b0);
+}
+```
+============================== 16:50:48 codex
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include "G3D/VAR.h"
+#include <new>
+#include <stdlib.h>
+
+#pragma optimize("g", off)
+
+extern "C" G3D::VAR g_00973908;
+extern "C" void __cdecl fn_007fc6b0();
+
+extern "C" void __cdecl fn_007f2780()
+{
+    new (&g_00973908) G3D::VAR();
+    atexit(fn_007fc6b0);
+}
+```

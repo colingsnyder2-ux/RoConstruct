@@ -1,0 +1,59 @@
+
+============================== 16:50:45 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no headers were provided, so the types are declared locally.
+// The SignalDesc constructor call is the (COMDAT-folded) one at 0x559b10.
+// The atexit callback at 0x7fcb90 is the destructor stub.
+
+namespace boost { template<class T> class shared_ptr; }
+
+namespace RBX {
+class Instance;
+namespace Reflection {
+template<class C, class Sig>
+class SignalDesc {
+public:
+    SignalDesc(const char* name, const char* arg);
+};
+}
+
+class Instance {
+public:
+    static Reflection::SignalDesc<Instance, void(boost::shared_ptr<Instance>)> event_childAdded;
+};
+
+Reflection::SignalDesc<Instance, void(boost::shared_ptr<Instance>)> Instance::event_childAdded("ChildAdded", "child");
+}
+```
+============================== 16:50:57 api:claude-sonnet-5-5
+The previous draft lacked the `atexit` registration because the local `SignalDesc` had no non-trivial destructor, so the compiler emitted no exit-time cleanup. Giving the class a declared (out-of-line) destructor makes the compiler emit `atexit(&`dynamic atexit destructor`)`, which should produce the missing `push`, `call`, `pop ecx`. I have not compiled this against the original bytes.
+
+The destructor is left undefined, so it needs a body or an external definition at link time. The `SignalDesc` constructor takes `(name, arg)`, matching the `push` order of `'child'` first and `'ChildAdded'` second.
+
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: no headers were provided, so the types are declared locally.
+// INFERRED: the destructor is declared out-of-line so the compiler registers it via atexit.
+
+namespace boost { template<class T> class shared_ptr; }
+
+namespace RBX {
+class Instance;
+namespace Reflection {
+template<class C, class Sig>
+class SignalDesc {
+public:
+    SignalDesc(const char* name, const char* arg);
+    ~SignalDesc();
+};
+}
+
+class Instance {
+public:
+    static Reflection::SignalDesc<Instance, void(boost::shared_ptr<Instance>)> event_childAdded;
+};
+
+Reflection::SignalDesc<Instance, void(boost::shared_ptr<Instance>)> Instance::event_childAdded("ChildAdded", "child");
+}
+```

@@ -1,0 +1,9006 @@
+[
+{
+"stub": "func_00576f90",
+"addrs": [
+"00576f90"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "00576f90",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00576f90.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "00576f90",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00576f90.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-182821-a6cbcff3\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-182821-a6cbcff3\\unit-006\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": []
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "00576f90",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00576f90.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-182821-a6cbcff3\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-182821-a6cbcff3\\unit-006\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "?OnDestroy@CScintillaView@@IAEXXZ",
+"addrs": [
+"00462040"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "00462040",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/00462040.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"?OnDestroy@CScintillaView@@IAEXXZ"
+]
+},
+{
+"kind": "src",
+"addr": "00462040",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00462040.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "00462040",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00462040.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-182628-0cffb20b\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-182628-0cffb20b\\unit-001\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"?DoDestroy@Local_00462040@@QAEXXZ",
+"@fn_00462040@8"
+]
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "00462040",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/00462040.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"?OnDestroy@CScintillaView@@IAEXXZ"
+]
+}
+},
+{
+"stub": "?OnUpdateNeedFind@CScintillaView@@IAEXPAVCCmdUI@@@Z",
+"addrs": [
+"004614e0"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "004614e0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/004614e0.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"?OnUpdateNeedFind@CScintillaView@@IAEXPAVCCmdUI@@@Z"
+]
+},
+{
+"kind": "src",
+"addr": "004614e0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\004614e0.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "004614e0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_004614e0.cpp",
+"result": null,
+"obj": null
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "004614e0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/004614e0.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"?OnUpdateNeedFind@CScintillaView@@IAEXPAVCCmdUI@@@Z"
+]
+}
+},
+{
+"stub": "@fn_00568d40@4",
+"addrs": [
+"00568d40"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "@fn_00568d40@8",
+"addrs": [
+"00568d40"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "@fn_0057bbe0@8",
+"addrs": [
+"0057bbe0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "@fn_005aed20@12",
+"addrs": [
+"005aed20"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "@fn_005b15c0@12",
+"addrs": [
+"005b15c0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "@fn_005b2ea0@12",
+"addrs": [
+"005b2ea0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "@fn_005e1470@8",
+"addrs": [
+"005e1470"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "@fn_005e1de0@8",
+"addrs": [
+"005e1de0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "_desc_setPing",
+"addrs": [
+"0096cd28"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "_nullName",
+"addrs": [
+"009739d0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "_prop_BackendAccoutrementState",
+"addrs": [
+"00976ccc"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "_prop_BackendToolState",
+"addrs": [
+"0097b7e0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00401110",
+"addrs": [
+"00401110"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "00401110",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00401110.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "00401110",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00401110.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180342-b15ddd94\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180342-b15ddd94\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_00401110@4"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "00401110",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00401110.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180342-b15ddd94\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180342-b15ddd94\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_00401110@4"
+]
+}
+},
+{
+"stub": "func_00408850",
+"addrs": [
+"00408850"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00412c60",
+"addrs": [
+"00412c60"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00413460",
+"addrs": [
+"00413460"
+],
+"cands": [
+{
+"kind": "autorecover",
+"addr": "00413460",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00413460.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-230839-5da4337e\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-230839-5da4337e\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00413460@8"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "00413460",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00413460.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-230839-5da4337e\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-230839-5da4337e\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00413460@8"
+]
+}
+},
+{
+"stub": "func_00416870",
+"addrs": [
+"00416870"
+],
+"cands": [
+{
+"kind": "autorecover",
+"addr": "00416870",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00416870.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-230846-baafc6f9\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-230846-baafc6f9\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00416870@8"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "00416870",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00416870.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-230846-baafc6f9\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-230846-baafc6f9\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00416870@8"
+]
+}
+},
+{
+"stub": "func_00416d00",
+"addrs": [
+"00416d00"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00418950",
+"addrs": [
+"00418950"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0041a5d0",
+"addrs": [
+"0041a5d0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0041b3d0",
+"addrs": [
+"0041b3d0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0041c780",
+"addrs": [
+"0041c780"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00427620",
+"addrs": [
+"00427620"
+],
+"cands": [
+{
+"kind": "autorecover",
+"addr": "00427620",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00427620.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-230648-0b981e38\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-230648-0b981e38\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00427620@8"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "00427620",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00427620.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-230648-0b981e38\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-230648-0b981e38\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00427620@8"
+]
+}
+},
+{
+"stub": "func_00429300",
+"addrs": [
+"00429300"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0042c2b0",
+"addrs": [
+"0042c2b0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0042c4e0",
+"addrs": [
+"0042c4e0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00434470",
+"addrs": [
+"00434470"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "00434470",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00434470.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "00434470",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00434470.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180342-b15ddd94\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180342-b15ddd94\\unit-034\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_00434470"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "00434470",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00434470.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180342-b15ddd94\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180342-b15ddd94\\unit-034\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_00434470"
+]
+}
+},
+{
+"stub": "func_00438290",
+"addrs": [
+"00438290"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0043d0c0",
+"addrs": [
+"0043d0c0"
+],
+"cands": [
+{
+"kind": "autorecover",
+"addr": "0043d0c0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0043d0c0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-230853-84775d70\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-230853-84775d70\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_0043d0c0@8"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "0043d0c0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0043d0c0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-230853-84775d70\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-230853-84775d70\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_0043d0c0@8"
+]
+}
+},
+{
+"stub": "func_004471e0",
+"addrs": [
+"004471e0"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "004471e0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/004471e0.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"func_004471e0"
+]
+},
+{
+"kind": "src",
+"addr": "004471e0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\004471e0.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "004471e0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_004471e0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-185538-a6c95b02\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-185538-a6c95b02\\unit-008\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_004471e0@8"
+]
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "004471e0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/004471e0.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"func_004471e0"
+]
+}
+},
+{
+"stub": "func_00458150",
+"addrs": [
+"00458150"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "00458150",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/00458150.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "00458150",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00458150.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "00458150",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00458150.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180342-b15ddd94\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180342-b15ddd94\\unit-058\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00458150@12"
+]
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "00458150",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/00458150.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "func_0045fdf0",
+"addrs": [
+"0045fdf0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00469fa0",
+"addrs": [
+"00469fa0"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "00469fa0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00469fa0.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "00469fa0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00469fa0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180401-2c6a0fa9\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180401-2c6a0fa9\\unit-027\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"??0Vector2@G3D@@QAE@MM@Z",
+"?clamp@Vector2@G3D@@QBE?AV12@ABV12@0@Z"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "00469fa0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00469fa0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180401-2c6a0fa9\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180401-2c6a0fa9\\unit-027\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"??0Vector2@G3D@@QAE@MM@Z",
+"?clamp@Vector2@G3D@@QBE?AV12@ABV12@0@Z"
+]
+}
+},
+{
+"stub": "func_0048b690",
+"addrs": [
+"0048b690"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "0048b690",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\0048b690.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "0048b690",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0048b690.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180401-2c6a0fa9\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180401-2c6a0fa9\\unit-044\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_0048b690"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "0048b690",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0048b690.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180401-2c6a0fa9\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180401-2c6a0fa9\\unit-044\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_0048b690"
+]
+}
+},
+{
+"stub": "func_00491690",
+"addrs": [
+"00491690"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "00491690",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00491690.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "00491690",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00491690.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-181238-d49555ef\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-181238-d49555ef\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_00491690"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "00491690",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00491690.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-181238-d49555ef\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-181238-d49555ef\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_00491690"
+]
+}
+},
+{
+"stub": "func_0049ed90",
+"addrs": [
+"0049ed90"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_004a0690",
+"addrs": [
+"004a0690"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_004a0780",
+"addrs": [
+"004a0780"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "004a0780",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/004a0780.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"func_004a0780"
+]
+},
+{
+"kind": "src",
+"addr": "004a0780",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\004a0780.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "004a0780",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_004a0780.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-182628-0cffb20b\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-182628-0cffb20b\\unit-014\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_004a0780@16"
+]
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "004a0780",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/004a0780.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"func_004a0780"
+]
+}
+},
+{
+"stub": "func_004aa150",
+"addrs": [
+"004aa150"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "004aa150",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/004aa150.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"func_004aa150"
+]
+},
+{
+"kind": "src",
+"addr": "004aa150",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\004aa150.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "004aa150",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_004aa150.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-185538-a6c95b02\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-185538-a6c95b02\\unit-029\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_004aa150@8"
+]
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "004aa150",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/004aa150.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"func_004aa150"
+]
+}
+},
+{
+"stub": "func_004aa2c0",
+"addrs": [
+"004aa2c0"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "004aa2c0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/004aa2c0.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"func_004aa2c0"
+]
+},
+{
+"kind": "src",
+"addr": "004aa2c0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\004aa2c0.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "004aa2c0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_004aa2c0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-182628-0cffb20b\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-182628-0cffb20b\\unit-019\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_004aa2c0@8"
+]
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "004aa2c0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/004aa2c0.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"func_004aa2c0"
+]
+}
+},
+{
+"stub": "func_004ccde0",
+"addrs": [
+"004ccde0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_004d8560",
+"addrs": [
+"004d8560"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_004d8590",
+"addrs": [
+"004d8590"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_004d85c0",
+"addrs": [
+"004d85c0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_004d85f0",
+"addrs": [
+"004d85f0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_004d8620",
+"addrs": [
+"004d8620"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_004d8650",
+"addrs": [
+"004d8650"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_004d90d0",
+"addrs": [
+"004d90d0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_004d9100",
+"addrs": [
+"004d9100"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_004d9130",
+"addrs": [
+"004d9130"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_004d9160",
+"addrs": [
+"004d9160"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_004d9190",
+"addrs": [
+"004d9190"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_004d91c0",
+"addrs": [
+"004d91c0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_004e9000",
+"addrs": [
+"004e9000"
+],
+"cands": [
+{
+"kind": "autorecover",
+"addr": "004e9000",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_004e9000.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261123-140252-fedd283e\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261123-140252-fedd283e\\unit-103\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_004e9000@12"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "004e9000",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_004e9000.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261123-140252-fedd283e\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261123-140252-fedd283e\\unit-103\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_004e9000@12"
+]
+}
+},
+{
+"stub": "func_0053fa50",
+"addrs": [
+"0053fa50"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "0053fa50",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\0053fa50.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "0053fa50",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0053fa50.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-221130-1364632a\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-221130-1364632a\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": []
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "0053fa50",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0053fa50.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-221130-1364632a\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-221130-1364632a\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "func_00540240",
+"addrs": [
+"00540240"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "00540240",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00540240.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "00540240",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00540240.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-221110-cf6e05c1\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-221110-cf6e05c1\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"?destroy@Local_00540240_Ctype@@SAXPAX@Z",
+"??0Local_00540240_Handle@@QAE@PAULocal_00540240_Node@@@Z",
+"??1Local_00540240_Handle@@QAE@XZ",
+"@fn_00540240@16"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "00540240",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00540240.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-221110-cf6e05c1\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-221110-cf6e05c1\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"?destroy@Local_00540240_Ctype@@SAXPAX@Z",
+"??0Local_00540240_Handle@@QAE@PAULocal_00540240_Node@@@Z",
+"??1Local_00540240_Handle@@QAE@XZ",
+"@fn_00540240@16"
+]
+}
+},
+{
+"stub": "func_00540300",
+"addrs": [
+"00540300"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "00540300",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/00540300.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "00540300",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00540300.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "00540300",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00540300.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180518-6358e3a1\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180518-6358e3a1\\unit-041\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"??2@YAPAXIPAX@Z",
+"??3@YAXPAX0@Z",
+"??0TextureProxy@RenderNew@RBX@@QAE@XZ",
+"??_GTextureProxy@RenderNew@RBX@@UAEPAXI@Z"
+]
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "00540300",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/00540300.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "func_00540410",
+"addrs": [
+"00540410"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "00540410",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/00540410.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "00540410",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00540410.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "00540410",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00540410.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180518-6358e3a1\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180518-6358e3a1\\unit-042\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"??2@YAPAXIPAX@Z",
+"??3@YAXPAX0@Z",
+"??0TextureProxy@RenderNew@RBX@@QAE@XZ",
+"??_GTextureProxy@RenderNew@RBX@@UAEPAXI@Z"
+]
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "00540410",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/00540410.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "func_00540830",
+"addrs": [
+"00540830"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "00540830",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00540830.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "00540830",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00540830.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-182628-0cffb20b\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-182628-0cffb20b\\unit-039\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00540830@12"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "00540830",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00540830.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-182628-0cffb20b\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-182628-0cffb20b\\unit-039\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00540830@12"
+]
+}
+},
+{
+"stub": "func_00541260",
+"addrs": [
+"00541260"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "00541260",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/00541260.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "00541260",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00541260.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "00541260",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/00541260.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "func_00546170",
+"addrs": [
+"00546170"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "00546170",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/00546170.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "00546170",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00546170.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "00546170",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/00546170.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "func_005461a0",
+"addrs": [
+"005461a0"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "005461a0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/005461a0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "005461a0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\005461a0.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "005461a0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/005461a0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "func_00546ff0",
+"addrs": [
+"00546ff0"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "00546ff0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/00546ff0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "00546ff0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00546ff0.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "00546ff0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/00546ff0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "func_0054a9c0",
+"addrs": [
+"0054a9c0"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "0054a9c0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/0054a9c0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "0054a9c0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\0054a9c0.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "0054a9c0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0054a9c0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180554-572ac940\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180554-572ac940\\unit-002\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"??2@YAPAXIPAX@Z",
+"??3@YAXPAX0@Z",
+"??0TextureProxy@RenderNew@RBX@@QAE@XZ",
+"??_GTextureProxy@RenderNew@RBX@@UAEPAXI@Z"
+]
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "0054a9c0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/0054a9c0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "func_0054ac70",
+"addrs": [
+"0054ac70"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "0054ac70",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/0054ac70.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "0054ac70",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\0054ac70.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "0054ac70",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0054ac70.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180554-572ac940\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180554-572ac940\\unit-004\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"??0Triangle@?$ConvexHull3@M@Wml@@QAE@XZ",
+"??1Triangle@?$ConvexHull3@M@Wml@@UAE@XZ",
+"??_GTriangle@?$ConvexHull3@M@Wml@@UAEPAXI@Z"
+]
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "0054ac70",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/0054ac70.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "func_0054aed0",
+"addrs": [
+"0054aed0"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "0054aed0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\0054aed0.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "0054aed0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0054aed0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-193918-e3f7a2c2\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-193918-e3f7a2c2\\unit-002\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_0054aed0@16"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "0054aed0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0054aed0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-193918-e3f7a2c2\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-193918-e3f7a2c2\\unit-002\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_0054aed0@16"
+]
+}
+},
+{
+"stub": "func_005515b0",
+"addrs": [
+"005515b0"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "005515b0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/005515b0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "005515b0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\005515b0.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "005515b0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/005515b0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "func_00552780",
+"addrs": [
+"00552780"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "00552780",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/00552780.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "00552780",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00552780.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "00552780",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/00552780.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "func_00564a60",
+"addrs": [
+"00564a60"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "00564a60",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/00564a60.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"func_00564a60"
+]
+},
+{
+"kind": "src",
+"addr": "00564a60",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00564a60.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "00564a60",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00564a60.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-182628-0cffb20b\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-182628-0cffb20b\\unit-046\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00564a60@8"
+]
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "00564a60",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/00564a60.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"func_00564a60"
+]
+}
+},
+{
+"stub": "func_00564be0",
+"addrs": [
+"00564be0"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "00564be0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00564be0.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "00564be0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00564be0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-182628-0cffb20b\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-182628-0cffb20b\\unit-047\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00564be0@8"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "00564be0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00564be0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-182628-0cffb20b\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-182628-0cffb20b\\unit-047\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00564be0@8"
+]
+}
+},
+{
+"stub": "func_00564d70",
+"addrs": [
+"00564d70"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "00564d70",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/00564d70.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"func_00564d70"
+]
+},
+{
+"kind": "src",
+"addr": "00564d70",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00564d70.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "00564d70",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00564d70.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-182628-0cffb20b\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-182628-0cffb20b\\unit-048\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00564d70@8"
+]
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "00564d70",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/00564d70.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"func_00564d70"
+]
+}
+},
+{
+"stub": "func_005696d0",
+"addrs": [
+"005696d0"
+],
+"cands": [
+{
+"kind": "autorecover",
+"addr": "005696d0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_005696d0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-174818-3a8bfc0e\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-174818-3a8bfc0e\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"??0Local_005696d0@@QAE@XZ",
+"??1Local_005696d0@@UAE@XZ",
+"??_GLocal_005696d0@@UAEPAXI@Z"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "005696d0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_005696d0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-174818-3a8bfc0e\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-174818-3a8bfc0e\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"??0Local_005696d0@@QAE@XZ",
+"??1Local_005696d0@@UAE@XZ",
+"??_GLocal_005696d0@@UAEPAXI@Z"
+]
+}
+},
+{
+"stub": "func_0056c150",
+"addrs": [
+"0056c150"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0056fdf0",
+"addrs": [
+"0056fdf0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00584590",
+"addrs": [
+"00584590"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "00584590",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00584590.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "00584590",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00584590.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180633-b1b3b57a\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180633-b1b3b57a\\unit-006\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_00584590"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "00584590",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00584590.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180633-b1b3b57a\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180633-b1b3b57a\\unit-006\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_00584590"
+]
+}
+},
+{
+"stub": "func_005946e0",
+"addrs": [
+"005946e0"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "005946e0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/005946e0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "005946e0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\005946e0.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "005946e0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/005946e0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "func_00597a00",
+"addrs": [
+"00597a00"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "00597a00",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00597a00.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "00597a00",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00597a00.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-181857-5db572cc\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-181857-5db572cc\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"??0Local_00597a00_BadCast@@QAE@XZ",
+"_fn_00597a00"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "00597a00",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00597a00.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-181857-5db572cc\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-181857-5db572cc\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"??0Local_00597a00_BadCast@@QAE@XZ",
+"_fn_00597a00"
+]
+}
+},
+{
+"stub": "func_0059a880",
+"addrs": [
+"0059a880"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "0059a880",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\0059a880.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "0059a880",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0059a880.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180633-b1b3b57a\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180633-b1b3b57a\\unit-015\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_0059a880"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "0059a880",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0059a880.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180633-b1b3b57a\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180633-b1b3b57a\\unit-015\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_0059a880"
+]
+}
+},
+{
+"stub": "func_0059a910",
+"addrs": [
+"0059a910"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "0059a910",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\0059a910.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "0059a910",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0059a910.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180633-b1b3b57a\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180633-b1b3b57a\\unit-016\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_0059a910"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "0059a910",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0059a910.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180633-b1b3b57a\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180633-b1b3b57a\\unit-016\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_0059a910"
+]
+}
+},
+{
+"stub": "func_0059c4a0",
+"addrs": [
+"0059c4a0"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "0059c4a0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/0059c4a0.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"func_0059c4a0"
+]
+},
+{
+"kind": "src",
+"addr": "0059c4a0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\0059c4a0.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "0059c4a0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0059c4a0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180633-b1b3b57a\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180633-b1b3b57a\\unit-017\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_0059c4a0@8"
+]
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "0059c4a0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/0059c4a0.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"func_0059c4a0"
+]
+}
+},
+{
+"stub": "func_005ab090",
+"addrs": [
+"005ab090"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "005ab090",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\005ab090.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "005ab090",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_005ab090.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-181858-24870cdf\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-181858-24870cdf\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_005ab090"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "005ab090",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_005ab090.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-181858-24870cdf\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-181858-24870cdf\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_005ab090"
+]
+}
+},
+{
+"stub": "func_005ab120",
+"addrs": [
+"005ab120"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "005ab120",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\005ab120.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "005ab120",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_005ab120.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180633-b1b3b57a\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180633-b1b3b57a\\unit-038\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_005ab120"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "005ab120",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_005ab120.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180633-b1b3b57a\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180633-b1b3b57a\\unit-038\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_005ab120"
+]
+}
+},
+{
+"stub": "func_005acfa0",
+"addrs": [
+"005acfa0"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "005acfa0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/005acfa0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "005acfa0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\005acfa0.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "005acfa0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/005acfa0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "func_005b87a0",
+"addrs": [
+"005b87a0"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "005b87a0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\005b87a0.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "005b87a0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_005b87a0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-181322-6438977b\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-181322-6438977b\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_005b87a0"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "005b87a0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_005b87a0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-181322-6438977b\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-181322-6438977b\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_005b87a0"
+]
+}
+},
+{
+"stub": "func_005bae20",
+"addrs": [
+"005bae20"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_005cd3d0",
+"addrs": [
+"005cd3d0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_005d0140",
+"addrs": [
+"005d0140"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "005d0140",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/005d0140.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"func_005d0140"
+]
+},
+{
+"kind": "src",
+"addr": "005d0140",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\005d0140.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "005d0140",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_005d0140.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180722-88ef7750\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180722-88ef7750\\unit-024\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_005d0140@8"
+]
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "005d0140",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/005d0140.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"func_005d0140"
+]
+}
+},
+{
+"stub": "func_005d7a90",
+"addrs": [
+"005d7a90"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "005d7a90",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/005d7a90.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"func_005d7a90"
+]
+},
+{
+"kind": "src",
+"addr": "005d7a90",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\005d7a90.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "005d7a90",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_005d7a90.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-181343-441b89c0\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-181343-441b89c0\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_005d7a90@8"
+]
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "005d7a90",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/005d7a90.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"func_005d7a90"
+]
+}
+},
+{
+"stub": "func_005ead10",
+"addrs": [
+"005ead10"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_005f3d80",
+"addrs": [
+"005f3d80"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "005f3d80",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\005f3d80.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "005f3d80",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_005f3d80.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-172507-461e70c1\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-172507-461e70c1\\unit-076\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_005f3d80@8"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "005f3d80",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_005f3d80.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-172507-461e70c1\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-172507-461e70c1\\unit-076\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_005f3d80@8"
+]
+}
+},
+{
+"stub": "func_00614e00",
+"addrs": [
+"00614e00"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "00614e00",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/00614e00.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"func_00614e00"
+]
+},
+{
+"kind": "src",
+"addr": "00614e00",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00614e00.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "00614e00",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00614e00.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180800-da9ea5d7\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180800-da9ea5d7\\unit-030\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00614e00@8"
+]
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "00614e00",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/00614e00.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"func_00614e00"
+]
+}
+},
+{
+"stub": "func_00621920",
+"addrs": [
+"00621920"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "00621920",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/00621920.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"func_00621920"
+]
+},
+{
+"kind": "src",
+"addr": "00621920",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00621920.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "00621920",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00621920.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180800-da9ea5d7\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180800-da9ea5d7\\unit-043\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_00621920"
+]
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "00621920",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/00621920.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"func_00621920"
+]
+}
+},
+{
+"stub": "func_006347a0",
+"addrs": [
+"006347a0"
+],
+"cands": [
+{
+"kind": "autorecover",
+"addr": "006347a0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_006347a0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-231025-b76a736e\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-231025-b76a736e\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_006347a0@12"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "006347a0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_006347a0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-231025-b76a736e\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-231025-b76a736e\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_006347a0@12"
+]
+}
+},
+{
+"stub": "func_0063d570",
+"addrs": [
+"0063d570"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0063d5b0",
+"addrs": [
+"0063d5b0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0063d5f0",
+"addrs": [
+"0063d5f0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0063d610",
+"addrs": [
+"0063d610"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0063d700",
+"addrs": [
+"0063d700"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006430c0",
+"addrs": [
+"006430c0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00643580",
+"addrs": [
+"00643580"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006448f0",
+"addrs": [
+"006448f0"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "006448f0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\006448f0.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "006448f0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_006448f0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-185712-a09505a0\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-185712-a09505a0\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_006448f0@8"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "006448f0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_006448f0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-185712-a09505a0\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-185712-a09505a0\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_006448f0@8"
+]
+}
+},
+{
+"stub": "func_00645680",
+"addrs": [
+"00645680"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00657c00",
+"addrs": [
+"00657c00"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006662f0",
+"addrs": [
+"006662f0"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "006662f0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\006662f0.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "006662f0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_006662f0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-191230-3186527d\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-191230-3186527d\\unit-005\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_006662f0@8"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "006662f0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_006662f0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-191230-3186527d\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-191230-3186527d\\unit-005\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_006662f0@8"
+]
+}
+},
+{
+"stub": "func_00668590",
+"addrs": [
+"00668590"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00669760",
+"addrs": [
+"00669760"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0066f8b0",
+"addrs": [
+"0066f8b0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0066f8e0",
+"addrs": [
+"0066f8e0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006a2550",
+"addrs": [
+"006a2550"
+],
+"cands": [
+{
+"kind": "autorecover",
+"addr": "006a2550",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_006a2550.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-230207-a4ace295\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-230207-a4ace295\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_006a2550@4"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "006a2550",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_006a2550.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-230207-a4ace295\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-230207-a4ace295\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_006a2550@4"
+]
+}
+},
+{
+"stub": "func_0070db00",
+"addrs": [
+"0070db00"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0070dbe0",
+"addrs": [
+"0070dbe0"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "0070dbe0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/0070dbe0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": [
+"?CommonConstruct@CDllIsolationWrapperBase@@QAEXXZ_roc0070dbe0",
+"?CreateActivationContext@AFX_MODULE_STATE@@QAEXXZ_roc0070dbe0",
+"??_G_AFX_THREAD_STATE@@UAEPAXI@Z_roc0070dbe0",
+"??_GAFX_MODULE_THREAD_STATE@@UAEPAXI@Z_roc0070dbe0",
+"??_GCDllIsolationWrapperBase@@UAEPAXI@Z_roc0070dbe0",
+"??_GAFX_MODULE_STATE@@UAEPAXI@Z_roc0070dbe0"
+]
+},
+{
+"kind": "src",
+"addr": "0070dbe0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\0070dbe0.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "0070dbe0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/0070dbe0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": [
+"?CommonConstruct@CDllIsolationWrapperBase@@QAEXXZ_roc0070dbe0",
+"?CreateActivationContext@AFX_MODULE_STATE@@QAEXXZ_roc0070dbe0",
+"??_G_AFX_THREAD_STATE@@UAEPAXI@Z_roc0070dbe0",
+"??_GAFX_MODULE_THREAD_STATE@@UAEPAXI@Z_roc0070dbe0",
+"??_GCDllIsolationWrapperBase@@UAEPAXI@Z_roc0070dbe0",
+"??_GAFX_MODULE_STATE@@UAEPAXI@Z_roc0070dbe0"
+]
+}
+},
+{
+"stub": "func_0070ea00",
+"addrs": [
+"0070ea00"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0070ea20",
+"addrs": [
+"0070ea20"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0070ea40",
+"addrs": [
+"0070ea40"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0070fef0",
+"addrs": [
+"0070fef0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00710ca0",
+"addrs": [
+"00710ca0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00712700",
+"addrs": [
+"00712700"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00712720",
+"addrs": [
+"00712720"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00713480",
+"addrs": [
+"00713480"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00713710",
+"addrs": [
+"00713710"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00713730",
+"addrs": [
+"00713730"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00716660",
+"addrs": [
+"00716660"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00716730",
+"addrs": [
+"00716730"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00716760",
+"addrs": [
+"00716760"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00717110",
+"addrs": [
+"00717110"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00717bd0",
+"addrs": [
+"00717bd0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0078c560",
+"addrs": [
+"0078c560"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0078c5d0",
+"addrs": [
+"0078c5d0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0078ceb0",
+"addrs": [
+"0078ceb0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0078ef30",
+"addrs": [
+"0078ef30"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0078f450",
+"addrs": [
+"0078f450"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0078fe40",
+"addrs": [
+"0078fe40"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0078fe90",
+"addrs": [
+"0078fe90"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_007904d0",
+"addrs": [
+"007904d0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_007a1070",
+"addrs": [
+"007a1070"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_007a1180",
+"addrs": [
+"007a1180"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_007a16a0",
+"addrs": [
+"007a16a0"
+],
+"cands": [
+{
+"kind": "autorecover",
+"addr": "007a16a0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_007a16a0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-225748-b497098a\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-225748-b497098a\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"??0Thank_you@Define_the_symbol__ATL_MIXED@@QAE@XZ",
+"?one@Thank_you@Define_the_symbol__ATL_MIXED@@UAEXXZ",
+"?_AfxInitManaged@@YAHXZ",
+"??0CXTMemDC@@QAE@XZ"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "007a16a0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_007a16a0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-225748-b497098a\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-225748-b497098a\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"??0Thank_you@Define_the_symbol__ATL_MIXED@@QAE@XZ",
+"?one@Thank_you@Define_the_symbol__ATL_MIXED@@UAEXXZ",
+"?_AfxInitManaged@@YAHXZ",
+"??0CXTMemDC@@QAE@XZ"
+]
+}
+},
+{
+"stub": "func_007a1f20",
+"addrs": [
+"007a1f20"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_007a2000",
+"addrs": [
+"007a2000"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_007a2d00",
+"addrs": [
+"007a2d00"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "??1Accoutrement@RBX@@UAE@XZ",
+"addrs": [
+"005b0da0"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "005b0da0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/005b0da0.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"??1Accoutrement@RBX@@UAE@XZ"
+]
+},
+{
+"kind": "src",
+"addr": "005b0da0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\005b0da0.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "005b0da0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/005b0da0.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"??1Accoutrement@RBX@@UAE@XZ"
+]
+}
+},
+{
+"stub": "func_00551d50",
+"addrs": [
+"00551d50"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "00551d50",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/00551d50.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "00551d50",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00551d50.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "00551d50",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00551d50.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261125-120040-ceb870ec\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261125-120040-ceb870ec\\unit-016\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00551d50@12"
+]
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "00551d50",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/00551d50.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "??__F?_shareWindow@Win32Window@G3D@@0V?$auto_ptr@VWin32Window@G3D@@@std@@A@@YAXXZ",
+"addrs": [
+"007fb0c0"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "007fb0c0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/007fb0c0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "007fb0c0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\007fb0c0.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "007fb0c0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/007fb0c0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "??__F?prop_TurnP@Rocket@RBX@@2V?$BoundProp@M$00@Reflection@2@A@@YAXXZ",
+"addrs": [
+"00800530"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "00800530",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/00800530.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"??__F?prop_TurnP@Rocket@RBX@@2V?$BoundProp@M$00@Reflection@2@A@@YAXXZ"
+]
+},
+{
+"kind": "src",
+"addr": "00800530",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00800530.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "00800530",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00800530.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261125-115232-0dfbe0e2\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261125-115232-0dfbe0e2\\unit-142\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"??1PropDescriptorBase@Reflection@RBX@@UAE@XZ",
+"??_GPropDescriptorBase@Reflection@RBX@@UAEPAXI@Z",
+"??0PropDescriptorBase@Reflection@RBX@@QAE@XZ",
+"??1?$BoundProp@M$00@Reflection@RBX@@UAE@XZ"
+]
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "00800530",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/00800530.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"??__F?prop_TurnP@Rocket@RBX@@2V?$BoundProp@M$00@Reflection@2@A@@YAXXZ"
+]
+}
+},
+{
+"stub": "??__FnullTexPtr@?9??_getTexturePtr@TextureUnitState@Ogre@@QBEABVTexturePtr@2@I@Z@YAXXZ",
+"addrs": [
+"008014e0"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "008014e0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/008014e0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "008014e0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\008014e0.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "008014e0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/008014e0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "??__Fprop_SoundEnabled@RBX@@YAXXZ",
+"addrs": [
+"007fe5c0"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "007fe5c0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/007fe5c0.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"??__Fprop_SoundEnabled@RBX@@YAXXZ"
+]
+},
+{
+"kind": "src",
+"addr": "007fe5c0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\007fe5c0.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "007fe5c0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_007fe5c0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261125-115232-0dfbe0e2\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261125-115232-0dfbe0e2\\unit-110\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_007fe5c0"
+]
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "007fe5c0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/007fe5c0.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"??__Fprop_SoundEnabled@RBX@@YAXXZ"
+]
+}
+},
+{
+"stub": "??__Fprop_Test3@RBX@@YAXXZ",
+"addrs": [
+"007fbdd0"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "007fbdd0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/007fbdd0.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"??__Fprop_Test3@RBX@@YAXXZ"
+]
+},
+{
+"kind": "src",
+"addr": "007fbdd0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\007fbdd0.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "007fbdd0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_007fbdd0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261125-115232-0dfbe0e2\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261125-115232-0dfbe0e2\\unit-084\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"??1PropBase@RBX@@UAE@XZ",
+"?f@PropBase@RBX@@UAEXXZ",
+"??_GPropBase@RBX@@UAEPAXI@Z",
+"??1PropTest3@RBX@@UAE@XZ"
+]
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "007fbdd0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/007fbdd0.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"??__Fprop_Test3@RBX@@YAXXZ"
+]
+}
+},
+{
+"stub": "?cleanup@@YAXV?$weak_ptr@VInstance@RBX@@@boost@@@Z",
+"addrs": [
+"0063b5c0"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "0063b5c0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/0063b5c0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "0063b5c0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\0063b5c0.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "0063b5c0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/0063b5c0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "func_0063b5c0",
+"addrs": [
+"0063b5c0"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "0063b5c0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/0063b5c0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "0063b5c0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\0063b5c0.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "0063b5c0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/0063b5c0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "?getShaderModel@Render@RBX@@YAMXZ",
+"addrs": [
+"005011d0"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "005011d0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\005011d0.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "005011d0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_005011d0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180518-6358e3a1\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180518-6358e3a1\\unit-023\\candidate.obj",
+"defines_stub_name": true,
+"code_symbols": [
+"?getShaderModel@Render@RBX@@YAMXZ"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "005011d0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_005011d0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180518-6358e3a1\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180518-6358e3a1\\unit-023\\candidate.obj",
+"defines_stub_name": true,
+"code_symbols": [
+"?getShaderModel@Render@RBX@@YAMXZ"
+]
+}
+},
+{
+"stub": "func_00403480",
+"addrs": [
+"00403480"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_004035f0",
+"addrs": [
+"004035f0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00403610",
+"addrs": [
+"00403610"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "00403610",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/00403610.obj",
+"linked": false,
+"defines_stub_name": false,
+"code_symbols": [
+"?StrFromMap@CRegObject@ATL@@QAEPB_WPAD@Z"
+]
+},
+{
+"kind": "src",
+"addr": "00403610",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00403610.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "00403610",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/00403610.obj",
+"linked": false,
+"defines_stub_name": false,
+"code_symbols": [
+"?StrFromMap@CRegObject@ATL@@QAEPB_WPAD@Z"
+]
+}
+},
+{
+"stub": "func_004039b0",
+"addrs": [
+"004039b0"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "004039b0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/004039b0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "004039b0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\004039b0.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "004039b0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/004039b0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "func_0040fbd0",
+"addrs": [
+"0040fbd0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_004114f0",
+"addrs": [
+"004114f0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00420900",
+"addrs": [
+"00420900"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00420910",
+"addrs": [
+"00420910"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00421110",
+"addrs": [
+"00421110"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00432f70",
+"addrs": [
+"00432f70"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_004459f0",
+"addrs": [
+"004459f0"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "004459f0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\004459f0.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "004459f0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_004459f0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180535-d930a2fe\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180535-d930a2fe\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"??0Local_004459f0_BadCast@@QAE@XZ",
+"_fn_004459f0"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "004459f0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_004459f0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180535-d930a2fe\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180535-d930a2fe\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"??0Local_004459f0_BadCast@@QAE@XZ",
+"_fn_004459f0"
+]
+}
+},
+{
+"stub": "func_00446fa0",
+"addrs": [
+"00446fa0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00446fc0",
+"addrs": [
+"00446fc0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00446fe0",
+"addrs": [
+"00446fe0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00447000",
+"addrs": [
+"00447000"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00447020",
+"addrs": [
+"00447020"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00447040",
+"addrs": [
+"00447040"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00449460",
+"addrs": [
+"00449460"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "00449460",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00449460.cpp"
+}
+],
+"best": null
+},
+{
+"stub": "func_00456fc0",
+"addrs": [
+"00456fc0"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "00456fc0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/00456fc0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "00456fc0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00456fc0.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "00456fc0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/00456fc0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "func_00460050",
+"addrs": [
+"00460050"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00463130",
+"addrs": [
+"00463130"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_004631c0",
+"addrs": [
+"004631c0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00464c60",
+"addrs": [
+"00464c60"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "00464c60",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00464c60.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "00464c60",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00464c60.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-172322-c2f595b4\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-172322-c2f595b4\\unit-040\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00464c60@8"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "00464c60",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00464c60.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-172322-c2f595b4\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-172322-c2f595b4\\unit-040\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00464c60@8"
+]
+}
+},
+{
+"stub": "func_00464de0",
+"addrs": [
+"00464de0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00472820",
+"addrs": [
+"00472820"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00472880",
+"addrs": [
+"00472880"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "00472880",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/00472880.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "00472880",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00472880.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "00472880",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/00472880.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "func_00473350",
+"addrs": [
+"00473350"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "00473350",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00473350.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "00473350",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00473350.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-192656-b99c90e9\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-192656-b99c90e9\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_00473350"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "00473350",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00473350.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-192656-b99c90e9\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-192656-b99c90e9\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_00473350"
+]
+}
+},
+{
+"stub": "func_00473790",
+"addrs": [
+"00473790"
+],
+"cands": [
+{
+"kind": "autorecover",
+"addr": "00473790",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00473790.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261123-140002-b196d461\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261123-140002-b196d461\\unit-117\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00473790@12"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "00473790",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00473790.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261123-140002-b196d461\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261123-140002-b196d461\\unit-117\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00473790@12"
+]
+}
+},
+{
+"stub": "func_004737b0",
+"addrs": [
+"004737b0"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "004737b0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\004737b0.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "004737b0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_004737b0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-192718-cf219266\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-192718-cf219266\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_004737b0@44"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "004737b0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_004737b0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-192718-cf219266\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-192718-cf219266\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_004737b0@44"
+]
+}
+},
+{
+"stub": "func_00473ed0",
+"addrs": [
+"00473ed0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00474c60",
+"addrs": [
+"00474c60"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "00474c60",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00474c60.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "00474c60",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00474c60.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-192701-39fd5650\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-192701-39fd5650\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_00474c60"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "00474c60",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00474c60.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-192701-39fd5650\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-192701-39fd5650\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_00474c60"
+]
+}
+},
+{
+"stub": "func_00476130",
+"addrs": [
+"00476130"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00480bf0",
+"addrs": [
+"00480bf0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_004815a0",
+"addrs": [
+"004815a0"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "004815a0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/004815a0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "004815a0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\004815a0.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "004815a0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/004815a0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "func_00483240",
+"addrs": [
+"00483240"
+],
+"cands": [
+{
+"kind": "autorecover",
+"addr": "00483240",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00483240.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261123-140002-b196d461\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261123-140002-b196d461\\unit-132\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00483240@12"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "00483240",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00483240.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261123-140002-b196d461\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261123-140002-b196d461\\unit-132\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00483240@12"
+]
+}
+},
+{
+"stub": "func_00485340",
+"addrs": [
+"00485340"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00485420",
+"addrs": [
+"00485420"
+],
+"cands": [
+{
+"kind": "autorecover",
+"addr": "00485420",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00485420.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-231044-b1aec2db\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-231044-b1aec2db\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00485420@8"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "00485420",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00485420.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-231044-b1aec2db\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-231044-b1aec2db\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00485420@8"
+]
+}
+},
+{
+"stub": "func_00488190",
+"addrs": [
+"00488190"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0048e5d0",
+"addrs": [
+"0048e5d0"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "0048e5d0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\0048e5d0.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "0048e5d0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0048e5d0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180401-2c6a0fa9\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180401-2c6a0fa9\\unit-048\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_0048e5d0@28"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "0048e5d0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0048e5d0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180401-2c6a0fa9\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180401-2c6a0fa9\\unit-048\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_0048e5d0@28"
+]
+}
+},
+{
+"stub": "func_0049b0b0",
+"addrs": [
+"0049b0b0"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "0049b0b0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\0049b0b0.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "0049b0b0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0049b0b0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-181219-104bc693\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-181219-104bc693\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_0049b0b0@20"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "0049b0b0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0049b0b0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-181219-104bc693\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-181219-104bc693\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_0049b0b0@20"
+]
+}
+},
+{
+"stub": "func_0049b810",
+"addrs": [
+"0049b810"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "0049b810",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\0049b810.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "0049b810",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0049b810.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180449-86e1b0c4\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180449-86e1b0c4\\unit-003\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_0049b810@20"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "0049b810",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0049b810.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180449-86e1b0c4\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180449-86e1b0c4\\unit-003\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_0049b810@20"
+]
+}
+},
+{
+"stub": "func_0049d480",
+"addrs": [
+"0049d480"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "0049d480",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\0049d480.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "0049d480",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0049d480.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-221036-5185c04d\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-221036-5185c04d\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"??0Local_0049d480_Ptr@@QAE@XZ",
+"??1Local_0049d480_Ptr@@QAE@XZ",
+"??0Local_0049d480_Imp@@QAE@XZ",
+"??1Local_0049d480_Imp@@QAE@XZ",
+"@fn_0049d480@16"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "0049d480",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0049d480.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-221036-5185c04d\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-221036-5185c04d\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"??0Local_0049d480_Ptr@@QAE@XZ",
+"??1Local_0049d480_Ptr@@QAE@XZ",
+"??0Local_0049d480_Imp@@QAE@XZ",
+"??1Local_0049d480_Imp@@QAE@XZ",
+"@fn_0049d480@16"
+]
+}
+},
+{
+"stub": "func_004a4830",
+"addrs": [
+"004a4830"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "004a4830",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/004a4830.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"func_004a4830"
+]
+},
+{
+"kind": "src",
+"addr": "004a4830",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\004a4830.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "004a4830",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_004a4830.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-185712-a09505a0\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-185712-a09505a0\\unit-008\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_004a4830@16"
+]
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "004a4830",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/004a4830.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"func_004a4830"
+]
+}
+},
+{
+"stub": "func_004aa110",
+"addrs": [
+"004aa110"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_004aa130",
+"addrs": [
+"004aa130"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_004b6890",
+"addrs": [
+"004b6890"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "004b6890",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\004b6890.cpp"
+}
+],
+"best": null
+},
+{
+"stub": "func_004b6ab0",
+"addrs": [
+"004b6ab0"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "004b6ab0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\004b6ab0.cpp"
+}
+],
+"best": null
+},
+{
+"stub": "func_004c7090",
+"addrs": [
+"004c7090"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_004e7810",
+"addrs": [
+"004e7810"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "004e7810",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\004e7810.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "004e7810",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_004e7810.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180518-6358e3a1\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180518-6358e3a1\\unit-007\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_004e7810@12"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "004e7810",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_004e7810.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180518-6358e3a1\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180518-6358e3a1\\unit-007\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_004e7810@12"
+]
+}
+},
+{
+"stub": "func_004e7880",
+"addrs": [
+"004e7880"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "004e7880",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\004e7880.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "004e7880",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_004e7880.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180518-6358e3a1\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180518-6358e3a1\\unit-008\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_004e7880@12"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "004e7880",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_004e7880.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180518-6358e3a1\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180518-6358e3a1\\unit-008\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_004e7880@12"
+]
+}
+},
+{
+"stub": "func_00502f40",
+"addrs": [
+"00502f40"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "00502f40",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00502f40.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "00502f40",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00502f40.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-184759-f71a48c9\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-184759-f71a48c9\\unit-008\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00502f40@8"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "00502f40",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00502f40.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-184759-f71a48c9\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-184759-f71a48c9\\unit-008\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00502f40@8"
+]
+}
+},
+{
+"stub": "func_005074c0",
+"addrs": [
+"005074c0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00507720",
+"addrs": [
+"00507720"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0050a100",
+"addrs": [
+"0050a100"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00510750",
+"addrs": [
+"00510750"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00510b30",
+"addrs": [
+"00510b30"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00515cf0",
+"addrs": [
+"00515cf0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00516890",
+"addrs": [
+"00516890"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_005169f0",
+"addrs": [
+"005169f0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00518650",
+"addrs": [
+"00518650"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "00518650",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00518650.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "00518650",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00518650.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180518-6358e3a1\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180518-6358e3a1\\unit-034\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_00518650"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "00518650",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00518650.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180518-6358e3a1\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180518-6358e3a1\\unit-034\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_00518650"
+]
+}
+},
+{
+"stub": "func_00525f20",
+"addrs": [
+"00525f20"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0054c4b0",
+"addrs": [
+"0054c4b0"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "0054c4b0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/0054c4b0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "0054c4b0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\0054c4b0.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "0054c4b0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/0054c4b0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "func_00564a00",
+"addrs": [
+"00564a00"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00564a20",
+"addrs": [
+"00564a20"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00564a40",
+"addrs": [
+"00564a40"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "_fn_00568d40",
+"addrs": [
+"00568d40"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00568d40",
+"addrs": [
+"00568d40"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00583860",
+"addrs": [
+"00583860"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "00583860",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00583860.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "00583860",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00583860.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180633-b1b3b57a\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180633-b1b3b57a\\unit-005\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_00583860"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "00583860",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00583860.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180633-b1b3b57a\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180633-b1b3b57a\\unit-005\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_00583860"
+]
+}
+},
+{
+"stub": "func_0059a350",
+"addrs": [
+"0059a350"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "0059a350",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\0059a350.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "0059a350",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0059a350.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-172350-a3355010\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-172350-a3355010\\unit-085\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_0059a350@8"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "0059a350",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0059a350.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-172350-a3355010\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-172350-a3355010\\unit-085\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_0059a350@8"
+]
+}
+},
+{
+"stub": "func_0059c0f0",
+"addrs": [
+"0059c0f0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0059c380",
+"addrs": [
+"0059c380"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_005a1b70",
+"addrs": [
+"005a1b70"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_005ab070",
+"addrs": [
+"005ab070"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_005ad2b0",
+"addrs": [
+"005ad2b0"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "005ad2b0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\005ad2b0.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "005ad2b0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_005ad2b0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-185712-a09505a0\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-185712-a09505a0\\unit-006\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"??0Local_005ad2b0_GetSet@@QAE@PAXHULocal_005ad2b0_Mfp@@@Z",
+"??0Local_005ad2b0_Ref@@QAE@PAULocal_005ad2b0_GetSet@@@Z",
+"??0Local_005ad2b0_AutoPtr@@QAE@PAULocal_005ad2b0_GetSet@@@Z",
+"??0Local_005ad2b0_AutoPtr@@QAE@ULocal_005ad2b0_Ref@@@Z",
+"??BLocal_005ad2b0_AutoPtr@@QAE?AULocal_005ad2b0_Ref@@XZ",
+"??1Local_005ad2b0_AutoPtr@@QAE@XZ"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "005ad2b0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_005ad2b0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-185712-a09505a0\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-185712-a09505a0\\unit-006\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"??0Local_005ad2b0_GetSet@@QAE@PAXHULocal_005ad2b0_Mfp@@@Z",
+"??0Local_005ad2b0_Ref@@QAE@PAULocal_005ad2b0_GetSet@@@Z",
+"??0Local_005ad2b0_AutoPtr@@QAE@PAULocal_005ad2b0_GetSet@@@Z",
+"??0Local_005ad2b0_AutoPtr@@QAE@ULocal_005ad2b0_Ref@@@Z",
+"??BLocal_005ad2b0_AutoPtr@@QAE?AULocal_005ad2b0_Ref@@XZ",
+"??1Local_005ad2b0_AutoPtr@@QAE@XZ"
+]
+}
+},
+{
+"stub": "func_005aefa0",
+"addrs": [
+"005aefa0"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "005aefa0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\005aefa0.cpp"
+}
+],
+"best": null
+},
+{
+"stub": "func_005b6ed0",
+"addrs": [
+"005b6ed0"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "005b6ed0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\005b6ed0.cpp"
+}
+],
+"best": null
+},
+{
+"stub": "func_005b8880",
+"addrs": [
+"005b8880"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "005b8880",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\005b8880.cpp"
+}
+],
+"best": null
+},
+{
+"stub": "func_005bb940",
+"addrs": [
+"005bb940"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "005bb940",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\005bb940.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "005bb940",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_005bb940.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-190417-3081399a\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-190417-3081399a\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_005bb940@32"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "005bb940",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_005bb940.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-190417-3081399a\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-190417-3081399a\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_005bb940@32"
+]
+}
+},
+{
+"stub": "func_005ce480",
+"addrs": [
+"005ce480"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "005ce480",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/005ce480.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"func_005ce480"
+]
+},
+{
+"kind": "src",
+"addr": "005ce480",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\005ce480.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "005ce480",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_005ce480.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-193918-e3f7a2c2\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-193918-e3f7a2c2\\unit-001\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_005ce480@16"
+]
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "005ce480",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/005ce480.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"func_005ce480"
+]
+}
+},
+{
+"stub": "func_005d0120",
+"addrs": [
+"005d0120"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_005d2670",
+"addrs": [
+"005d2670"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "005d2670",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\005d2670.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "005d2670",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_005d2670.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-182726-7d3de921\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-182726-7d3de921\\unit-010\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_005d2670@8"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "005d2670",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_005d2670.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-182726-7d3de921\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-182726-7d3de921\\unit-010\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_005d2670@8"
+]
+}
+},
+{
+"stub": "func_005d36b0",
+"addrs": [
+"005d36b0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_005d36d0",
+"addrs": [
+"005d36d0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_005d3710",
+"addrs": [
+"005d3710"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_005d3720",
+"addrs": [
+"005d3720"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_005d37a0",
+"addrs": [
+"005d37a0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_005d4d20",
+"addrs": [
+"005d4d20"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "005d4d20",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\005d4d20.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "005d4d20",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_005d4d20.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-185712-a09505a0\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-185712-a09505a0\\unit-007\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"??0Local_005d4d20_GetSet@@QAE@PAXHULocal_005d4d20_Mfp@@@Z",
+"??0Local_005d4d20_Ref@@QAE@PAULocal_005d4d20_GetSet@@@Z",
+"??0Local_005d4d20_AutoPtr@@QAE@PAULocal_005d4d20_GetSet@@@Z",
+"??0Local_005d4d20_AutoPtr@@QAE@ULocal_005d4d20_Ref@@@Z",
+"??BLocal_005d4d20_AutoPtr@@QAE?AULocal_005d4d20_Ref@@XZ",
+"??1Local_005d4d20_AutoPtr@@QAE@XZ"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "005d4d20",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_005d4d20.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-185712-a09505a0\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-185712-a09505a0\\unit-007\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"??0Local_005d4d20_GetSet@@QAE@PAXHULocal_005d4d20_Mfp@@@Z",
+"??0Local_005d4d20_Ref@@QAE@PAULocal_005d4d20_GetSet@@@Z",
+"??0Local_005d4d20_AutoPtr@@QAE@PAULocal_005d4d20_GetSet@@@Z",
+"??0Local_005d4d20_AutoPtr@@QAE@ULocal_005d4d20_Ref@@@Z",
+"??BLocal_005d4d20_AutoPtr@@QAE?AULocal_005d4d20_Ref@@XZ",
+"??1Local_005d4d20_AutoPtr@@QAE@XZ"
+]
+}
+},
+{
+"stub": "func_005d4ec0",
+"addrs": [
+"005d4ec0"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "005d4ec0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\005d4ec0.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "005d4ec0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_005d4ec0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180722-88ef7750\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180722-88ef7750\\unit-033\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_005d4ec0@32"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "005d4ec0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_005d4ec0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180722-88ef7750\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180722-88ef7750\\unit-033\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_005d4ec0@32"
+]
+}
+},
+{
+"stub": "func_005d8540",
+"addrs": [
+"005d8540"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "005d8540",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/005d8540.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"func_005d8540"
+]
+},
+{
+"kind": "src",
+"addr": "005d8540",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\005d8540.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "005d8540",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_005d8540.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-221104-4bfec000\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-221104-4bfec000\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_005d8540@16"
+]
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "005d8540",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/005d8540.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"func_005d8540"
+]
+}
+},
+{
+"stub": "@fn_005d8540@16",
+"addrs": [
+"005d8540"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "005d8540",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/005d8540.obj",
+"linked": false,
+"defines_stub_name": false,
+"code_symbols": [
+"func_005d8540"
+]
+},
+{
+"kind": "src",
+"addr": "005d8540",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\005d8540.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "005d8540",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_005d8540.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-221104-4bfec000\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-221104-4bfec000\\unit-000\\candidate.obj",
+"defines_stub_name": true,
+"code_symbols": [
+"@fn_005d8540@16"
+]
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "005d8540",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/005d8540.obj",
+"linked": false,
+"defines_stub_name": false,
+"code_symbols": [
+"func_005d8540"
+]
+}
+},
+{
+"stub": "func_005e0c20",
+"addrs": [
+"005e0c20"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "005e0c20",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\005e0c20.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "005e0c20",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_005e0c20.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-211812-fbaaa70b\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-211812-fbaaa70b\\unit-011\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_005e0c20"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "005e0c20",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_005e0c20.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-211812-fbaaa70b\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-211812-fbaaa70b\\unit-011\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_005e0c20"
+]
+}
+},
+{
+"stub": "_fn_005e1470",
+"addrs": [
+"005e1470"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_005e1470",
+"addrs": [
+"005e1470"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_005e22c0",
+"addrs": [
+"005e22c0"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "005e22c0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\005e22c0.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "005e22c0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_005e22c0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-234610-6f571c8b\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-234610-6f571c8b\\unit-012\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"??4Color3@G3D@@QAEAAV01@ABV01@@Z",
+"??9Color3@G3D@@QBE_NABV01@@Z",
+"?find@SignalDescAccess@?A0xb626b1cc@RBX@@SAP8SignalDescriptor@Reflection@3@BEPAVSignalInstance@53@PBVSignalSource@53@@ZXZ",
+"?setAmbientTop@Lighting@RBX@@QAEXVColor3@G3D@@@Z"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "005e22c0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_005e22c0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-234610-6f571c8b\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-234610-6f571c8b\\unit-012\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"??4Color3@G3D@@QAEAAV01@ABV01@@Z",
+"??9Color3@G3D@@QBE_NABV01@@Z",
+"?find@SignalDescAccess@?A0xb626b1cc@RBX@@SAP8SignalDescriptor@Reflection@3@BEPAVSignalInstance@53@PBVSignalSource@53@@ZXZ",
+"?setAmbientTop@Lighting@RBX@@QAEXVColor3@G3D@@@Z"
+]
+}
+},
+{
+"stub": "func_005e2370",
+"addrs": [
+"005e2370"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "005e2370",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\005e2370.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "005e2370",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_005e2370.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-234610-6f571c8b\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-234610-6f571c8b\\unit-011\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"?_Getcont@_Aux_cont@std@@QBEPBV_Container_base_aux@2@XZ",
+"??0_Iterator_base_aux@std@@QAE@XZ",
+"?_Set_container@_Iterator_base_aux@std@@QAEXQBV_Container_base_aux@2@@Z",
+"?_Getmycont@_Iterator_base_aux@std@@QBEPBV_Container_base_aux@2@XZ"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "005e2370",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_005e2370.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-234610-6f571c8b\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-234610-6f571c8b\\unit-011\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"?_Getcont@_Aux_cont@std@@QBEPBV_Container_base_aux@2@XZ",
+"??0_Iterator_base_aux@std@@QAE@XZ",
+"?_Set_container@_Iterator_base_aux@std@@QAEXQBV_Container_base_aux@2@@Z",
+"?_Getmycont@_Iterator_base_aux@std@@QBEPBV_Container_base_aux@2@XZ"
+]
+}
+},
+{
+"stub": "func_005e2490",
+"addrs": [
+"005e2490"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "005e2490",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\005e2490.cpp"
+}
+],
+"best": null
+},
+{
+"stub": "func_005e2570",
+"addrs": [
+"005e2570"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "005e2570",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\005e2570.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "005e2570",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_005e2570.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180722-88ef7750\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180722-88ef7750\\unit-050\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_005e2570@12"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "005e2570",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_005e2570.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180722-88ef7750\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180722-88ef7750\\unit-050\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_005e2570@12"
+]
+}
+},
+{
+"stub": "func_005e2760",
+"addrs": [
+"005e2760"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_005e3870",
+"addrs": [
+"005e3870"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "005e3870",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/005e3870.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"func_005e3870"
+]
+},
+{
+"kind": "src",
+"addr": "005e3870",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\005e3870.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "005e3870",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_005e3870.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180722-88ef7750\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180722-88ef7750\\unit-052\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_005e3870@12"
+]
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "005e3870",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/005e3870.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"func_005e3870"
+]
+}
+},
+{
+"stub": "func_005e7280",
+"addrs": [
+"005e7280"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_005ed580",
+"addrs": [
+"005ed580"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_005ed5a0",
+"addrs": [
+"005ed5a0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_005fe380",
+"addrs": [
+"005fe380"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00609380",
+"addrs": [
+"00609380"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0060b170",
+"addrs": [
+"0060b170"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0060b190",
+"addrs": [
+"0060b190"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0060b1b0",
+"addrs": [
+"0060b1b0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00617270",
+"addrs": [
+"00617270"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0061c2c0",
+"addrs": [
+"0061c2c0"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "0061c2c0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/0061c2c0.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"func_0061c2c0"
+]
+},
+{
+"kind": "src",
+"addr": "0061c2c0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\0061c2c0.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "0061c2c0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0061c2c0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180800-da9ea5d7\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180800-da9ea5d7\\unit-039\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_0061c2c0"
+]
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "0061c2c0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/0061c2c0.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"func_0061c2c0"
+]
+}
+},
+{
+"stub": "func_0061f900",
+"addrs": [
+"0061f900"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "0061f900",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/0061f900.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "0061f900",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\0061f900.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "0061f900",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/0061f900.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "func_0061fac0",
+"addrs": [
+"0061fac0"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "0061fac0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/0061fac0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "0061fac0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\0061fac0.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "0061fac0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/0061fac0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "func_00621900",
+"addrs": [
+"00621900"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0062b5c0",
+"addrs": [
+"0062b5c0"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "0062b5c0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/0062b5c0.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"func_0062b5c0"
+]
+},
+{
+"kind": "src",
+"addr": "0062b5c0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\0062b5c0.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "0062b5c0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0062b5c0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-182726-7d3de921\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-182726-7d3de921\\unit-032\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_0062b5c0@12"
+]
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "0062b5c0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/0062b5c0.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"func_0062b5c0"
+]
+}
+},
+{
+"stub": "func_0062cb70",
+"addrs": [
+"0062cb70"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0062cb90",
+"addrs": [
+"0062cb90"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0062cba0",
+"addrs": [
+"0062cba0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0062cbd0",
+"addrs": [
+"0062cbd0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0062ccc0",
+"addrs": [
+"0062ccc0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00631280",
+"addrs": [
+"00631280"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "00631280",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00631280.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "00631280",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00631280.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-190417-3081399a\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-190417-3081399a\\unit-001\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00631280@32"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "00631280",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00631280.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-190417-3081399a\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-190417-3081399a\\unit-001\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00631280@32"
+]
+}
+},
+{
+"stub": "func_006372d0",
+"addrs": [
+"006372d0"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "006372d0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\006372d0.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "006372d0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_006372d0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-190417-3081399a\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-190417-3081399a\\unit-002\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_006372d0@32"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "006372d0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_006372d0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-190417-3081399a\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-190417-3081399a\\unit-002\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_006372d0@32"
+]
+}
+},
+{
+"stub": "func_006373a0",
+"addrs": [
+"006373a0"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "006373a0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\006373a0.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "006373a0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_006373a0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-190417-3081399a\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-190417-3081399a\\unit-003\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_006373a0@32"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "006373a0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_006373a0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-190417-3081399a\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-190417-3081399a\\unit-003\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_006373a0@32"
+]
+}
+},
+{
+"stub": "func_00637470",
+"addrs": [
+"00637470"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "00637470",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00637470.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "00637470",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00637470.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-190417-3081399a\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-190417-3081399a\\unit-004\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00637470@32"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "00637470",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00637470.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-190417-3081399a\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-190417-3081399a\\unit-004\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00637470@32"
+]
+}
+},
+{
+"stub": "func_00637540",
+"addrs": [
+"00637540"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "00637540",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00637540.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "00637540",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00637540.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-163516-6a1f4c0a\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-163516-6a1f4c0a\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00637540@32"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "00637540",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00637540.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-163516-6a1f4c0a\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-163516-6a1f4c0a\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00637540@32"
+]
+}
+},
+{
+"stub": "func_00637610",
+"addrs": [
+"00637610"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "00637610",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00637610.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "00637610",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00637610.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-163452-a930f8cd\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-163452-a930f8cd\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00637610@32"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "00637610",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00637610.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-163452-a930f8cd\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-163452-a930f8cd\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00637610@32"
+]
+}
+},
+{
+"stub": "func_006376e0",
+"addrs": [
+"006376e0"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "006376e0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\006376e0.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "006376e0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_006376e0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-163536-d906c0e5\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-163536-d906c0e5\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_006376e0@32"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "006376e0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_006376e0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-163536-d906c0e5\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-163536-d906c0e5\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_006376e0@32"
+]
+}
+},
+{
+"stub": "func_006377b0",
+"addrs": [
+"006377b0"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "006377b0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\006377b0.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "006377b0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_006377b0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-163517-75579d66\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-163517-75579d66\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_006377b0@32"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "006377b0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_006377b0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-163517-75579d66\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-163517-75579d66\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_006377b0@32"
+]
+}
+},
+{
+"stub": "func_00637880",
+"addrs": [
+"00637880"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "00637880",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00637880.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "00637880",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00637880.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-163506-37a386f2\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-163506-37a386f2\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00637880@32"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "00637880",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00637880.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-163506-37a386f2\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-163506-37a386f2\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00637880@32"
+]
+}
+},
+{
+"stub": "func_00639880",
+"addrs": [
+"00639880"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "00639880",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00639880.cpp"
+}
+],
+"best": null
+},
+{
+"stub": "func_0063c870",
+"addrs": [
+"0063c870"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "0063c870",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/0063c870.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"func_0063c870"
+]
+},
+{
+"kind": "src",
+"addr": "0063c870",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\0063c870.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "0063c870",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0063c870.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180831-d15f36d2\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180831-d15f36d2\\unit-007\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_0063c870"
+]
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "0063c870",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/0063c870.obj",
+"linked": false,
+"defines_stub_name": true,
+"code_symbols": [
+"func_0063c870"
+]
+}
+},
+{
+"stub": "func_0064bc40",
+"addrs": [
+"0064bc40"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0064caa0",
+"addrs": [
+"0064caa0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0064cfb0",
+"addrs": [
+"0064cfb0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0066fc00",
+"addrs": [
+"0066fc00"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "0066fc00",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\0066fc00.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "0066fc00",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0066fc00.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-182901-9b9008e3\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-182901-9b9008e3\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"??_H@YGXPAXIHP6EPAX0@Z@Z",
+"?uniqueName@AdornRbxGfx@RBX@@AAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "0066fc00",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0066fc00.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-182901-9b9008e3\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-182901-9b9008e3\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"??_H@YGXPAXIHP6EPAX0@Z@Z",
+"?uniqueName@AdornRbxGfx@RBX@@AAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ"
+]
+}
+},
+{
+"stub": "func_006741f0",
+"addrs": [
+"006741f0"
+],
+"cands": [
+{
+"kind": "autorecover",
+"addr": "006741f0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_006741f0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261123-140716-106a0430\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261123-140716-106a0430\\unit-078\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_006741f0@12"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "006741f0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_006741f0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261123-140716-106a0430\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261123-140716-106a0430\\unit-078\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_006741f0@12"
+]
+}
+},
+{
+"stub": "func_00674790",
+"addrs": [
+"00674790"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "00674790",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00674790.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "00674790",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00674790.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180831-d15f36d2\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180831-d15f36d2\\unit-022\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00674790@8"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "00674790",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00674790.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180831-d15f36d2\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180831-d15f36d2\\unit-022\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00674790@8"
+]
+}
+},
+{
+"stub": "func_0067c4b0",
+"addrs": [
+"0067c4b0"
+],
+"cands": [
+{
+"kind": "autorecover",
+"addr": "0067c4b0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0067c4b0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-192825-12913b9d\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-192825-12913b9d\\unit-003\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_0067c4b0@12"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "0067c4b0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0067c4b0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-192825-12913b9d\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-192825-12913b9d\\unit-003\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_0067c4b0@12"
+]
+}
+},
+{
+"stub": "func_006a14c6",
+"addrs": [
+"006a14c6"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006a17af",
+"addrs": [
+"006a17af"
+],
+"cands": [
+{
+"kind": "autorecover",
+"addr": "006a17af",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_006a17af.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-221230-d93fb6ec\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-221230-d93fb6ec\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_atexit"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "006a17af",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_006a17af.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-221230-d93fb6ec\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-221230-d93fb6ec\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_atexit"
+]
+}
+},
+{
+"stub": "func_006a1f8a",
+"addrs": [
+"006a1f8a"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "006a1f8a",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\006a1f8a.cpp"
+}
+],
+"best": null
+},
+{
+"stub": "func_006a31d0",
+"addrs": [
+"006a31d0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006a31f0",
+"addrs": [
+"006a31f0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006a3210",
+"addrs": [
+"006a3210"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006a3260",
+"addrs": [
+"006a3260"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006a3b90",
+"addrs": [
+"006a3b90"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006a7380",
+"addrs": [
+"006a7380"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006aad40",
+"addrs": [
+"006aad40"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006acb10",
+"addrs": [
+"006acb10"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006acb30",
+"addrs": [
+"006acb30"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006ad160",
+"addrs": [
+"006ad160"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006ada40",
+"addrs": [
+"006ada40"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006add50",
+"addrs": [
+"006add50"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006b4a50",
+"addrs": [
+"006b4a50"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006b6be0",
+"addrs": [
+"006b6be0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006b8ee0",
+"addrs": [
+"006b8ee0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006bc2a0",
+"addrs": [
+"006bc2a0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006bc2c0",
+"addrs": [
+"006bc2c0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006bc2e0",
+"addrs": [
+"006bc2e0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006bc300",
+"addrs": [
+"006bc300"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006bc320",
+"addrs": [
+"006bc320"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006bdea0",
+"addrs": [
+"006bdea0"
+],
+"cands": [
+{
+"kind": "autorecover",
+"addr": "006bdea0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_006bdea0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-221234-4d10996d\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-221234-4d10996d\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_006bdea0@12"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "006bdea0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_006bdea0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-221234-4d10996d\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-221234-4d10996d\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_006bdea0@12"
+]
+}
+},
+{
+"stub": "func_006bdec0",
+"addrs": [
+"006bdec0"
+],
+"cands": [
+{
+"kind": "autorecover",
+"addr": "006bdec0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_006bdec0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-221340-02164cc4\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-221340-02164cc4\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_006bdec0@12"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "006bdec0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_006bdec0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-221340-02164cc4\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-221340-02164cc4\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_006bdec0@12"
+]
+}
+},
+{
+"stub": "func_006c0bb0",
+"addrs": [
+"006c0bb0"
+],
+"cands": [
+{
+"kind": "autorecover",
+"addr": "006c0bb0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_006c0bb0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-221304-f73aa05e\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-221304-f73aa05e\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_006c0bb0@12"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "006c0bb0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_006c0bb0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-221304-f73aa05e\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-221304-f73aa05e\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_006c0bb0@12"
+]
+}
+},
+{
+"stub": "func_006c2230",
+"addrs": [
+"006c2230"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006c2420",
+"addrs": [
+"006c2420"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006c4db0",
+"addrs": [
+"006c4db0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006c5020",
+"addrs": [
+"006c5020"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006c5040",
+"addrs": [
+"006c5040"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006c67e0",
+"addrs": [
+"006c67e0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006c6870",
+"addrs": [
+"006c6870"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006c7d70",
+"addrs": [
+"006c7d70"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006c7d90",
+"addrs": [
+"006c7d90"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006c8de0",
+"addrs": [
+"006c8de0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006c8e00",
+"addrs": [
+"006c8e00"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006cb740",
+"addrs": [
+"006cb740"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006cb760",
+"addrs": [
+"006cb760"
+],
+"cands": [
+{
+"kind": "autorecover",
+"addr": "006cb760",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_006cb760.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-225756-eff6cc80\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-225756-eff6cc80\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"??0Local_006cb760@@QAE@XZ",
+"??1Local_006cb760@@UAE@XZ",
+"??_GLocal_006cb760@@UAEPAXI@Z"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "006cb760",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_006cb760.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-225756-eff6cc80\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-225756-eff6cc80\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"??0Local_006cb760@@QAE@XZ",
+"??1Local_006cb760@@UAE@XZ",
+"??_GLocal_006cb760@@UAEPAXI@Z"
+]
+}
+},
+{
+"stub": "func_006cf090",
+"addrs": [
+"006cf090"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "006cf090",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/006cf090.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "006cf090",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\006cf090.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "006cf090",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/006cf090.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "func_006cf0e0",
+"addrs": [
+"006cf0e0"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "006cf0e0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/006cf0e0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "006cf0e0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\006cf0e0.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "006cf0e0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/006cf0e0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "func_006cf130",
+"addrs": [
+"006cf130"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006cf810",
+"addrs": [
+"006cf810"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "006cf810",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/006cf810.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "006cf810",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\006cf810.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "006cf810",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/006cf810.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "func_006d06a0",
+"addrs": [
+"006d06a0"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "006d06a0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/006d06a0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "006d06a0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\006d06a0.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "006d06a0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/006d06a0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "func_006d06f0",
+"addrs": [
+"006d06f0"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "006d06f0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/006d06f0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "006d06f0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\006d06f0.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "006d06f0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/006d06f0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "func_006d0e90",
+"addrs": [
+"006d0e90"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006d0f00",
+"addrs": [
+"006d0f00"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "006d0f00",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/006d0f00.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "006d0f00",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\006d0f00.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "006d0f00",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/006d0f00.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "func_006d0f50",
+"addrs": [
+"006d0f50"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "006d0f50",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/006d0f50.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "006d0f50",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\006d0f50.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "006d0f50",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/006d0f50.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "func_006d14e0",
+"addrs": [
+"006d14e0"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "006d14e0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/006d14e0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": [
+"?CommonConstruct@CDllIsolationWrapperBase@@QAEXXZ_roc006d14e0",
+"?CreateActivationContext@AFX_MODULE_STATE@@QAEXXZ_roc006d14e0",
+"??_G_AFX_THREAD_STATE@@UAEPAXI@Z_roc006d14e0",
+"??_GAFX_MODULE_THREAD_STATE@@UAEPAXI@Z_roc006d14e0",
+"??_GCDllIsolationWrapperBase@@UAEPAXI@Z_roc006d14e0",
+"??_GAFX_MODULE_STATE@@UAEPAXI@Z_roc006d14e0"
+]
+},
+{
+"kind": "src",
+"addr": "006d14e0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\006d14e0.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "006d14e0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/006d14e0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": [
+"?CommonConstruct@CDllIsolationWrapperBase@@QAEXXZ_roc006d14e0",
+"?CreateActivationContext@AFX_MODULE_STATE@@QAEXXZ_roc006d14e0",
+"??_G_AFX_THREAD_STATE@@UAEPAXI@Z_roc006d14e0",
+"??_GAFX_MODULE_THREAD_STATE@@UAEPAXI@Z_roc006d14e0",
+"??_GCDllIsolationWrapperBase@@UAEPAXI@Z_roc006d14e0",
+"??_GAFX_MODULE_STATE@@UAEPAXI@Z_roc006d14e0"
+]
+}
+},
+{
+"stub": "func_006d1590",
+"addrs": [
+"006d1590"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "006d1590",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/006d1590.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "006d1590",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\006d1590.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "006d1590",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/006d1590.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "func_006d4480",
+"addrs": [
+"006d4480"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006d4c30",
+"addrs": [
+"006d4c30"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006d67f0",
+"addrs": [
+"006d67f0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006d7b50",
+"addrs": [
+"006d7b50"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006d7ec0",
+"addrs": [
+"006d7ec0"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "006d7ec0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/006d7ec0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "006d7ec0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\006d7ec0.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "006d7ec0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/006d7ec0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "func_006d7fb0",
+"addrs": [
+"006d7fb0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006d8590",
+"addrs": [
+"006d8590"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "006d8590",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/006d8590.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "006d8590",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\006d8590.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "006d8590",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/006d8590.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "func_006d9b30",
+"addrs": [
+"006d9b30"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "006d9b30",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/006d9b30.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "006d9b30",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\006d9b30.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "006d9b30",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/006d9b30.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "func_006da3e0",
+"addrs": [
+"006da3e0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006da400",
+"addrs": [
+"006da400"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006db770",
+"addrs": [
+"006db770"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "006db770",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/006db770.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "006db770",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\006db770.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "006db770",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/006db770.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "func_006db7c0",
+"addrs": [
+"006db7c0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006dbb10",
+"addrs": [
+"006dbb10"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006dbcb0",
+"addrs": [
+"006dbcb0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006dbdc0",
+"addrs": [
+"006dbdc0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006dbdf0",
+"addrs": [
+"006dbdf0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006dbe10",
+"addrs": [
+"006dbe10"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006dbe30",
+"addrs": [
+"006dbe30"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006dd940",
+"addrs": [
+"006dd940"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006dda10",
+"addrs": [
+"006dda10"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006de5f0",
+"addrs": [
+"006de5f0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006dfd20",
+"addrs": [
+"006dfd20"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006e3530",
+"addrs": [
+"006e3530"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006e52b0",
+"addrs": [
+"006e52b0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006e6020",
+"addrs": [
+"006e6020"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006e8e30",
+"addrs": [
+"006e8e30"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006e8e80",
+"addrs": [
+"006e8e80"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006e9360",
+"addrs": [
+"006e9360"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006e95b0",
+"addrs": [
+"006e95b0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006eab00",
+"addrs": [
+"006eab00"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006ec890",
+"addrs": [
+"006ec890"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006ec8b0",
+"addrs": [
+"006ec8b0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006ec940",
+"addrs": [
+"006ec940"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006ecd30",
+"addrs": [
+"006ecd30"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006ed040",
+"addrs": [
+"006ed040"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006ed3c0",
+"addrs": [
+"006ed3c0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006edd00",
+"addrs": [
+"006edd00"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006f7ea0",
+"addrs": [
+"006f7ea0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006f8630",
+"addrs": [
+"006f8630"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006f8bd0",
+"addrs": [
+"006f8bd0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006f98d0",
+"addrs": [
+"006f98d0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006f9b30",
+"addrs": [
+"006f9b30"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006f9b50",
+"addrs": [
+"006f9b50"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006f9b70",
+"addrs": [
+"006f9b70"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006f9b90",
+"addrs": [
+"006f9b90"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006f9bb0",
+"addrs": [
+"006f9bb0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006fa5b0",
+"addrs": [
+"006fa5b0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006fa790",
+"addrs": [
+"006fa790"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006fbb80",
+"addrs": [
+"006fbb80"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006fc2c0",
+"addrs": [
+"006fc2c0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006fc2e0",
+"addrs": [
+"006fc2e0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006fda70",
+"addrs": [
+"006fda70"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006fdb00",
+"addrs": [
+"006fdb00"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00701220",
+"addrs": [
+"00701220"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00701cc0",
+"addrs": [
+"00701cc0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00701ce0",
+"addrs": [
+"00701ce0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00701fd0",
+"addrs": [
+"00701fd0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00702020",
+"addrs": [
+"00702020"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_007021f0",
+"addrs": [
+"007021f0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00702550",
+"addrs": [
+"00702550"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_007033c0",
+"addrs": [
+"007033c0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_007033e0",
+"addrs": [
+"007033e0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00706190",
+"addrs": [
+"00706190"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00707070",
+"addrs": [
+"00707070"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00707950",
+"addrs": [
+"00707950"
+],
+"cands": [
+{
+"kind": "autorecover",
+"addr": "00707950",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00707950.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-221327-369fc9a1\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-221327-369fc9a1\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00707950@12"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "00707950",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00707950.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-221327-369fc9a1\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-221327-369fc9a1\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00707950@12"
+]
+}
+},
+{
+"stub": "func_00708d30",
+"addrs": [
+"00708d30"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0070bc30",
+"addrs": [
+"0070bc30"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0070bcc0",
+"addrs": [
+"0070bcc0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0070c3f0",
+"addrs": [
+"0070c3f0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0070d5b0",
+"addrs": [
+"0070d5b0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0070d5d0",
+"addrs": [
+"0070d5d0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0070d5f0",
+"addrs": [
+"0070d5f0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00710ed0",
+"addrs": [
+"00710ed0"
+],
+"cands": [
+{
+"kind": "autorecover",
+"addr": "00710ed0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00710ed0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-230655-f235bdd1\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-230655-f235bdd1\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00710ed0@8"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "00710ed0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00710ed0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-230655-f235bdd1\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-230655-f235bdd1\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00710ed0@8"
+]
+}
+},
+{
+"stub": "func_00717eb0",
+"addrs": [
+"00717eb0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_007189a0",
+"addrs": [
+"007189a0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00718f10",
+"addrs": [
+"00718f10"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0071af00",
+"addrs": [
+"0071af00"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0071b1e0",
+"addrs": [
+"0071b1e0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0071c310",
+"addrs": [
+"0071c310"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0071c550",
+"addrs": [
+"0071c550"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0071c570",
+"addrs": [
+"0071c570"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0071c590",
+"addrs": [
+"0071c590"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0071c700",
+"addrs": [
+"0071c700"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0071ce70",
+"addrs": [
+"0071ce70"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "0071ce70",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/0071ce70.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": [
+"?CommonConstruct@CDllIsolationWrapperBase@@QAEXXZ_roc0071ce70",
+"?CreateActivationContext@AFX_MODULE_STATE@@QAEXXZ_roc0071ce70",
+"??_G_AFX_THREAD_STATE@@UAEPAXI@Z_roc0071ce70",
+"??_GAFX_MODULE_THREAD_STATE@@UAEPAXI@Z_roc0071ce70",
+"??_GCDllIsolationWrapperBase@@UAEPAXI@Z_roc0071ce70",
+"??_GAFX_MODULE_STATE@@UAEPAXI@Z_roc0071ce70"
+]
+},
+{
+"kind": "src",
+"addr": "0071ce70",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\0071ce70.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "0071ce70",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/0071ce70.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": [
+"?CommonConstruct@CDllIsolationWrapperBase@@QAEXXZ_roc0071ce70",
+"?CreateActivationContext@AFX_MODULE_STATE@@QAEXXZ_roc0071ce70",
+"??_G_AFX_THREAD_STATE@@UAEPAXI@Z_roc0071ce70",
+"??_GAFX_MODULE_THREAD_STATE@@UAEPAXI@Z_roc0071ce70",
+"??_GCDllIsolationWrapperBase@@UAEPAXI@Z_roc0071ce70",
+"??_GAFX_MODULE_STATE@@UAEPAXI@Z_roc0071ce70"
+]
+}
+},
+{
+"stub": "func_0071d150",
+"addrs": [
+"0071d150"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0071d850",
+"addrs": [
+"0071d850"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "0071d850",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/0071d850.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": [
+"?CommonConstruct@CDllIsolationWrapperBase@@QAEXXZ_roc0071d850",
+"?CreateActivationContext@AFX_MODULE_STATE@@QAEXXZ_roc0071d850",
+"??_G_AFX_THREAD_STATE@@UAEPAXI@Z_roc0071d850",
+"??_GAFX_MODULE_THREAD_STATE@@UAEPAXI@Z_roc0071d850",
+"??_GCDllIsolationWrapperBase@@UAEPAXI@Z_roc0071d850",
+"??_GAFX_MODULE_STATE@@UAEPAXI@Z_roc0071d850"
+]
+},
+{
+"kind": "src",
+"addr": "0071d850",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\0071d850.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "0071d850",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/0071d850.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": [
+"?CommonConstruct@CDllIsolationWrapperBase@@QAEXXZ_roc0071d850",
+"?CreateActivationContext@AFX_MODULE_STATE@@QAEXXZ_roc0071d850",
+"??_G_AFX_THREAD_STATE@@UAEPAXI@Z_roc0071d850",
+"??_GAFX_MODULE_THREAD_STATE@@UAEPAXI@Z_roc0071d850",
+"??_GCDllIsolationWrapperBase@@UAEPAXI@Z_roc0071d850",
+"??_GAFX_MODULE_STATE@@UAEPAXI@Z_roc0071d850"
+]
+}
+},
+{
+"stub": "func_0071e050",
+"addrs": [
+"0071e050"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0071e400",
+"addrs": [
+"0071e400"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0071e420",
+"addrs": [
+"0071e420"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0071edb0",
+"addrs": [
+"0071edb0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0071f1e0",
+"addrs": [
+"0071f1e0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0071f9d0",
+"addrs": [
+"0071f9d0"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "0071f9d0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/0071f9d0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": [
+"?CommonConstruct@CDllIsolationWrapperBase@@QAEXXZ_roc0071f9d0",
+"?CreateActivationContext@AFX_MODULE_STATE@@QAEXXZ_roc0071f9d0",
+"??_G_AFX_THREAD_STATE@@UAEPAXI@Z_roc0071f9d0",
+"??_GAFX_MODULE_THREAD_STATE@@UAEPAXI@Z_roc0071f9d0",
+"??_GCDllIsolationWrapperBase@@UAEPAXI@Z_roc0071f9d0",
+"??_GAFX_MODULE_STATE@@UAEPAXI@Z_roc0071f9d0"
+]
+},
+{
+"kind": "src",
+"addr": "0071f9d0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\0071f9d0.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "0071f9d0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/0071f9d0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": [
+"?CommonConstruct@CDllIsolationWrapperBase@@QAEXXZ_roc0071f9d0",
+"?CreateActivationContext@AFX_MODULE_STATE@@QAEXXZ_roc0071f9d0",
+"??_G_AFX_THREAD_STATE@@UAEPAXI@Z_roc0071f9d0",
+"??_GAFX_MODULE_THREAD_STATE@@UAEPAXI@Z_roc0071f9d0",
+"??_GCDllIsolationWrapperBase@@UAEPAXI@Z_roc0071f9d0",
+"??_GAFX_MODULE_STATE@@UAEPAXI@Z_roc0071f9d0"
+]
+}
+},
+{
+"stub": "func_007201d0",
+"addrs": [
+"007201d0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00720c90",
+"addrs": [
+"00720c90"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_007214c0",
+"addrs": [
+"007214c0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_007215a0",
+"addrs": [
+"007215a0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_007257a0",
+"addrs": [
+"007257a0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0072d5c0",
+"addrs": [
+"0072d5c0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0072d5f0",
+"addrs": [
+"0072d5f0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0072e810",
+"addrs": [
+"0072e810"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00730dd0",
+"addrs": [
+"00730dd0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00739ca0",
+"addrs": [
+"00739ca0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00739f50",
+"addrs": [
+"00739f50"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0073c920",
+"addrs": [
+"0073c920"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0073d8c0",
+"addrs": [
+"0073d8c0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00742020",
+"addrs": [
+"00742020"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00744230",
+"addrs": [
+"00744230"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00744250",
+"addrs": [
+"00744250"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_007457e0",
+"addrs": [
+"007457e0"
+],
+"cands": [
+{
+"kind": "autorecover",
+"addr": "007457e0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_007457e0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-221330-5b55f862\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-221330-5b55f862\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_007457e0@12"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "007457e0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_007457e0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-221330-5b55f862\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-221330-5b55f862\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_007457e0@12"
+]
+}
+},
+{
+"stub": "func_00745900",
+"addrs": [
+"00745900"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00746bd0",
+"addrs": [
+"00746bd0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0074b1a0",
+"addrs": [
+"0074b1a0"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "0074b1a0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\0074b1a0.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "0074b1a0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0074b1a0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180902-afb32439\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180902-afb32439\\unit-025\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_0074b1a0@44"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "0074b1a0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0074b1a0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180902-afb32439\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180902-afb32439\\unit-025\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_0074b1a0@44"
+]
+}
+},
+{
+"stub": "func_0074bf50",
+"addrs": [
+"0074bf50"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0074e670",
+"addrs": [
+"0074e670"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0074e690",
+"addrs": [
+"0074e690"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0074e990",
+"addrs": [
+"0074e990"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0074ef40",
+"addrs": [
+"0074ef40"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0074ef60",
+"addrs": [
+"0074ef60"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0074f160",
+"addrs": [
+"0074f160"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "0074f160",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/0074f160.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "0074f160",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\0074f160.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "0074f160",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/0074f160.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "func_0074f400",
+"addrs": [
+"0074f400"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "0074f400",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/0074f400.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "0074f400",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\0074f400.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "0074f400",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/0074f400.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "func_0074fbf0",
+"addrs": [
+"0074fbf0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_007504f0",
+"addrs": [
+"007504f0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00750590",
+"addrs": [
+"00750590"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00752a30",
+"addrs": [
+"00752a30"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "00752a30",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/00752a30.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "00752a30",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\00752a30.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "00752a30",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/00752a30.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "func_00752f80",
+"addrs": [
+"00752f80"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_007533d0",
+"addrs": [
+"007533d0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00753af0",
+"addrs": [
+"00753af0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00754240",
+"addrs": [
+"00754240"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00754340",
+"addrs": [
+"00754340"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00755020",
+"addrs": [
+"00755020"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00755040",
+"addrs": [
+"00755040"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00755060",
+"addrs": [
+"00755060"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00755710",
+"addrs": [
+"00755710"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00757f00",
+"addrs": [
+"00757f00"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00758280",
+"addrs": [
+"00758280"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00758da0",
+"addrs": [
+"00758da0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00758eb0",
+"addrs": [
+"00758eb0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00759510",
+"addrs": [
+"00759510"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00759530",
+"addrs": [
+"00759530"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00759550",
+"addrs": [
+"00759550"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0075abb0",
+"addrs": [
+"0075abb0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0075abe0",
+"addrs": [
+"0075abe0"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "0075abe0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/0075abe0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": [
+"?CommonConstruct@CDllIsolationWrapperBase@@QAEXXZ_roc0075abe0",
+"?CreateActivationContext@AFX_MODULE_STATE@@QAEXXZ_roc0075abe0",
+"??_G_AFX_THREAD_STATE@@UAEPAXI@Z_roc0075abe0",
+"??_GAFX_MODULE_THREAD_STATE@@UAEPAXI@Z_roc0075abe0",
+"??_GCDllIsolationWrapperBase@@UAEPAXI@Z_roc0075abe0",
+"??_GAFX_MODULE_STATE@@UAEPAXI@Z_roc0075abe0"
+]
+},
+{
+"kind": "src",
+"addr": "0075abe0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\0075abe0.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "0075abe0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/0075abe0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": [
+"?CommonConstruct@CDllIsolationWrapperBase@@QAEXXZ_roc0075abe0",
+"?CreateActivationContext@AFX_MODULE_STATE@@QAEXXZ_roc0075abe0",
+"??_G_AFX_THREAD_STATE@@UAEPAXI@Z_roc0075abe0",
+"??_GAFX_MODULE_THREAD_STATE@@UAEPAXI@Z_roc0075abe0",
+"??_GCDllIsolationWrapperBase@@UAEPAXI@Z_roc0075abe0",
+"??_GAFX_MODULE_STATE@@UAEPAXI@Z_roc0075abe0"
+]
+}
+},
+{
+"stub": "func_0075b430",
+"addrs": [
+"0075b430"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0075bfa0",
+"addrs": [
+"0075bfa0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0075d680",
+"addrs": [
+"0075d680"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0075d800",
+"addrs": [
+"0075d800"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0075df20",
+"addrs": [
+"0075df20"
+],
+"cands": [
+{
+"kind": "autorecover",
+"addr": "0075df20",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0075df20.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-221409-dc786bb2\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-221409-dc786bb2\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_0075df20@12"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "0075df20",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0075df20.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-221409-dc786bb2\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-221409-dc786bb2\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_0075df20@12"
+]
+}
+},
+{
+"stub": "func_0075fcd0",
+"addrs": [
+"0075fcd0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00760990",
+"addrs": [
+"00760990"
+],
+"cands": [
+{
+"kind": "autorecover",
+"addr": "00760990",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00760990.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-221453-c6a8cb72\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-221453-c6a8cb72\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00760990@12"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "00760990",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00760990.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-221453-c6a8cb72\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-221453-c6a8cb72\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00760990@12"
+]
+}
+},
+{
+"stub": "func_00761580",
+"addrs": [
+"00761580"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00761800",
+"addrs": [
+"00761800"
+],
+"cands": [
+{
+"kind": "autorecover",
+"addr": "00761800",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00761800.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-221404-212b6c10\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-221404-212b6c10\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00761800@12"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "00761800",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00761800.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-221404-212b6c10\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-221404-212b6c10\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00761800@12"
+]
+}
+},
+{
+"stub": "func_00767e40",
+"addrs": [
+"00767e40"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00768520",
+"addrs": [
+"00768520"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00768570",
+"addrs": [
+"00768570"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00768650",
+"addrs": [
+"00768650"
+],
+"cands": [
+{
+"kind": "autorecover",
+"addr": "00768650",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00768650.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-221520-dc76ef88\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-221520-dc76ef88\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"??0Local_00768650@@QAE@XZ",
+"??1Local_00768650@@UAE@XZ",
+"??_GLocal_00768650@@UAEPAXI@Z"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "00768650",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00768650.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-221520-dc76ef88\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-221520-dc76ef88\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"??0Local_00768650@@QAE@XZ",
+"??1Local_00768650@@UAE@XZ",
+"??_GLocal_00768650@@UAEPAXI@Z"
+]
+}
+},
+{
+"stub": "func_00768f30",
+"addrs": [
+"00768f30"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00768ff0",
+"addrs": [
+"00768ff0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0076a6f0",
+"addrs": [
+"0076a6f0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0076a710",
+"addrs": [
+"0076a710"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0076bb10",
+"addrs": [
+"0076bb10"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0076cef0",
+"addrs": [
+"0076cef0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0076d100",
+"addrs": [
+"0076d100"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0076e350",
+"addrs": [
+"0076e350"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0076f8b0",
+"addrs": [
+"0076f8b0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00770900",
+"addrs": [
+"00770900"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00771580",
+"addrs": [
+"00771580"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00772060",
+"addrs": [
+"00772060"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00772100",
+"addrs": [
+"00772100"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00772a30",
+"addrs": [
+"00772a30"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00773110",
+"addrs": [
+"00773110"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00773380",
+"addrs": [
+"00773380"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00773690",
+"addrs": [
+"00773690"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00774680",
+"addrs": [
+"00774680"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00774710",
+"addrs": [
+"00774710"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00778840",
+"addrs": [
+"00778840"
+],
+"cands": [
+{
+"kind": "autorecover",
+"addr": "00778840",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00778840.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-221521-8392b1ca\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-221521-8392b1ca\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"??0Local_00778840@@QAE@XZ",
+"??1Local_00778840@@UAE@XZ",
+"??_GLocal_00778840@@UAEPAXI@Z"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "00778840",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00778840.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-221521-8392b1ca\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-221521-8392b1ca\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"??0Local_00778840@@QAE@XZ",
+"??1Local_00778840@@UAE@XZ",
+"??_GLocal_00778840@@UAEPAXI@Z"
+]
+}
+},
+{
+"stub": "func_0077a3c0",
+"addrs": [
+"0077a3c0"
+],
+"cands": [
+{
+"kind": "autorecover",
+"addr": "0077a3c0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0077a3c0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-221453-3ae4f5e1\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-221453-3ae4f5e1\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_0077a3c0@12"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "0077a3c0",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0077a3c0.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-221453-3ae4f5e1\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-221453-3ae4f5e1\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_0077a3c0@12"
+]
+}
+},
+{
+"stub": "func_0077a470",
+"addrs": [
+"0077a470"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0077bcb0",
+"addrs": [
+"0077bcb0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0077cba0",
+"addrs": [
+"0077cba0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0077cee0",
+"addrs": [
+"0077cee0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0077d650",
+"addrs": [
+"0077d650"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "0077d650",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\0077d650.cpp"
+},
+{
+"kind": "autorecover",
+"addr": "0077d650",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0077d650.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180902-afb32439\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180902-afb32439\\unit-027\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_0077d650@4"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "0077d650",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_0077d650.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-180902-afb32439\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-180902-afb32439\\unit-027\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"_fn_0077d650@4"
+]
+}
+},
+{
+"stub": "func_0077da20",
+"addrs": [
+"0077da20"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0077da70",
+"addrs": [
+"0077da70"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0077e3f0",
+"addrs": [
+"0077e3f0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_007800d0",
+"addrs": [
+"007800d0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00787530",
+"addrs": [
+"00787530"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00787cc0",
+"addrs": [
+"00787cc0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00789d70",
+"addrs": [
+"00789d70"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0078a2a0",
+"addrs": [
+"0078a2a0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0078a2f0",
+"addrs": [
+"0078a2f0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0078aa60",
+"addrs": [
+"0078aa60"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0078be10",
+"addrs": [
+"0078be10"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0078c1a0",
+"addrs": [
+"0078c1a0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_007931a0",
+"addrs": [
+"007931a0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00793460",
+"addrs": [
+"00793460"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00793e80",
+"addrs": [
+"00793e80"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_007940c0",
+"addrs": [
+"007940c0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00795740",
+"addrs": [
+"00795740"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00796410",
+"addrs": [
+"00796410"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00796de0",
+"addrs": [
+"00796de0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00797550",
+"addrs": [
+"00797550"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00798d50",
+"addrs": [
+"00798d50"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00798f70",
+"addrs": [
+"00798f70"
+],
+"cands": [
+{
+"kind": "autorecover",
+"addr": "00798f70",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00798f70.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-221517-ec2e0b9a\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-221517-ec2e0b9a\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00798f70@12"
+]
+}
+],
+"best": {
+"kind": "autorecover",
+"addr": "00798f70",
+"path": "C:/Users/colin/RoConstruct/rebuild/2008-06/native-classes\\AutoRecover_00798f70.cpp",
+"result": "C:/Users/colin/RoConstruct/work/2008-06/native-check-runs\\20261124-221517-ec2e0b9a\\results.json",
+"obj": "C:\\Users\\colin\\RoConstruct\\work\\2008-06\\native-check-runs\\20261124-221517-ec2e0b9a\\unit-000\\candidate.obj",
+"defines_stub_name": false,
+"code_symbols": [
+"@fn_00798f70@12"
+]
+}
+},
+{
+"stub": "func_00799000",
+"addrs": [
+"00799000"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_00799610",
+"addrs": [
+"00799610"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0079b7d0",
+"addrs": [
+"0079b7d0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0079e700",
+"addrs": [
+"0079e700"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_0079f250",
+"addrs": [
+"0079f250"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_007a0860",
+"addrs": [
+"007a0860"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_007a3290",
+"addrs": [
+"007a3290"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_007a6380",
+"addrs": [
+"007a6380"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_007a64f0",
+"addrs": [
+"007a64f0"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "007a64f0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\007a64f0.cpp"
+}
+],
+"best": null
+},
+{
+"stub": "func_007a7c40",
+"addrs": [
+"007a7c40"
+],
+"cands": [
+{
+"kind": "src",
+"addr": "007a7c40",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\007a7c40.cpp"
+}
+],
+"best": null
+},
+{
+"stub": "func_007acd00",
+"addrs": [
+"007acd00"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_007ad640",
+"addrs": [
+"007ad640"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_007aea40",
+"addrs": [
+"007aea40"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_007b45c0",
+"addrs": [
+"007b45c0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_007b9600",
+"addrs": [
+"007b9600"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_007ba590",
+"addrs": [
+"007ba590"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_007bacc0",
+"addrs": [
+"007bacc0"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "007bacc0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/007bacc0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "007bacc0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\007bacc0.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "007bacc0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/007bacc0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+},
+{
+"stub": "@fn_004b4640@4",
+"addrs": [
+"004b4640"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "004b4640",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/004b4640.obj",
+"linked": false,
+"defines_stub_name": false,
+"code_symbols": [
+"??0Peer@Network@RBX@@IAE@XZ"
+]
+},
+{
+"kind": "src",
+"addr": "004b4640",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\004b4640.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "004b4640",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/004b4640.obj",
+"linked": false,
+"defines_stub_name": false,
+"code_symbols": [
+"??0Peer@Network@RBX@@IAE@XZ"
+]
+}
+},
+{
+"stub": "@fn_005f7000@4",
+"addrs": [
+"005f7000"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "_fn_00492870",
+"addrs": [
+"00492870"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "_fn_005837e0",
+"addrs": [
+"005837e0"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "_fn_005a3050",
+"addrs": [
+"005a3050"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "_fn_008042e8",
+"addrs": [
+"008042e8"
+],
+"cands": [],
+"best": null
+},
+{
+"stub": "func_006426f0",
+"addrs": [
+"006426f0"
+],
+"cands": [
+{
+"kind": "renamed_obj",
+"addr": "006426f0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/006426f0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+},
+{
+"kind": "src",
+"addr": "006426f0",
+"path": "C:/Users/colin/RoConstruct/src/2008-06\\006426f0.cpp"
+}
+],
+"best": {
+"kind": "renamed_obj",
+"addr": "006426f0",
+"obj": "C:/Users/colin/RoConstruct/work/donorfree-route/renamed/obj/006426f0.obj",
+"linked": true,
+"defines_stub_name": false,
+"code_symbols": []
+}
+}
+]

@@ -1,0 +1,7 @@
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: The target is an MSVC-generated dynamic atexit destructor.
+// Its compiler-generated name cannot be defined directly as a C++ member.
+// The supplied analog contains no implementation, so an exact source cannot
+// be recovered from this evidence alone.
+```

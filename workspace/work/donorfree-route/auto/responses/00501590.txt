@@ -1,0 +1,94 @@
+
+============================== 16:29:21 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <G3D/RegistryUtil.h>
+
+namespace RBX { namespace Render {
+
+std::string getCPUMake()
+{
+	std::string cpuName;
+	bool ok = G3D::RegistryUtil::readString(
+		"HKEY_LOCAL_MACHINE\\HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\0\\ProcessorNameString",
+		cpuName);
+	if (ok) {
+		return cpuName;
+	}
+	// INFERRED: fallback literal at 0x819e10 is not shown in the disassembly; "Unknown" is a guess.
+	return "Unknown";
+}
+
+} }
+```
+============================== 16:31:41 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <G3D/RegistryUtil.h>
+
+namespace RBX { namespace Render {
+
+std::string getCPUMake()
+{
+	std::string cpuName;
+	bool ok = G3D::RegistryUtil::readString(
+		"HKEY_LOCAL_MACHINE\\HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\0\\ProcessorNameString",
+		cpuName);
+	// INFERRED: fallback literal at 0x819e10 is not shown in the disassembly; "Unknown" is a guess.
+	// INFERRED: the single-join ternary form matches the shared tail in the disassembly.
+	return ok ? std::string(cpuName) : std::string("Unknown");
+}
+
+} }
+```
+============================== 16:32:45 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <G3D/RegistryUtil.h>
+
+namespace RBX { namespace Render {
+
+std::string getCPUMake()
+{
+	std::string cpuName;
+	bool ok = G3D::RegistryUtil::readString(
+		"HKEY_LOCAL_MACHINE\\HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\0\\ProcessorNameString",
+		cpuName);
+	if (ok) {
+		return cpuName;
+	}
+	// INFERRED: fallback literal at 0x819e10 is not shown in the disassembly; "Unknown" is a guess.
+	return "Unknown";
+}
+
+} }
+```
+============================== 16:33:01 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+#include <string>
+#include <G3D/RegistryUtil.h>
+
+namespace RBX { namespace Render {
+
+std::string getCPUMake()
+{
+	std::string cpuName;
+	if (G3D::RegistryUtil::readString(
+		"HKEY_LOCAL_MACHINE\\HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\0\\ProcessorNameString",
+		cpuName))
+	{
+		return cpuName;
+	}
+	else
+	{
+		// INFERRED: fallback literal at 0x819e10 is not shown in the disassembly; "Unknown" is a guess.
+		return "Unknown";
+	}
+}
+
+} }
+```

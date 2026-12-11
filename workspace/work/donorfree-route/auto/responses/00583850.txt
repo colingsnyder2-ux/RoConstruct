@@ -1,0 +1,112 @@
+
+============================== 21:11:06 api:claude-sonnet-5-5
+
+============================== 21:11:06 api:claude-sonnet-5-5
+
+============================== 21:11:06 api:claude-sonnet-5-5
+
+============================== 21:11:07 api:claude-sonnet-5-5
+
+============================== 21:11:07 api:claude-opus-5-5
+
+============================== 21:18:27 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were provided, so the real class-member definition
+// cannot be written. This is an adjustor thunk: it subtracts 0x14 from `this`
+// and tail-jumps to the primary vector deleting destructor at 0x005837e0.
+
+extern "C" void* __fastcall fn_005837e0(void* self, int unusedEdx, unsigned int flags);
+
+// INFERRED: the thunk's real symbol is the mangled `adjustor{20}' name; this file
+// uses the fn_<address> convention instead.
+extern "C" void* __fastcall fn_00583850(void* self, int unusedEdx, unsigned int flags)
+{
+    return fn_005837e0(static_cast<char*>(self) - 0x14, unusedEdx, flags);
+}
+```
+============================== 21:18:39 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were provided, so the real class-member definition
+// cannot be written. This is an adjustor thunk: it subtracts 0x14 from `this`
+// and tail-jumps to the primary vector deleting destructor at 0x005837e0.
+
+extern "C" void* __fastcall fn_005837e0(void* self, int unusedEdx, unsigned int flags);
+
+// INFERRED: the thunk's real symbol is the mangled `adjustor{20}' name; this file
+// uses the fn_<address> convention instead. It is declared __cdecl because the
+// ABI check reports the original as __cdecl (no ret in the thunk itself).
+extern "C" void* __cdecl fn_00583850(void* self, unsigned int flags)
+{
+    return fn_005837e0(static_cast<char*>(self) - 0x14, 0, flags);
+}
+```
+============================== 21:19:02 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were provided, so the real class-member definition
+// cannot be written. This is an adjustor{20} thunk: it subtracts 0x14 from `this`
+// and tail-jumps to the primary vector deleting destructor at 0x005837e0.
+// INFERRED: both functions are modelled as __fastcall so that ecx stays `this`,
+// edx passes through untouched and the single stack argument is popped by the
+// callee. That lets /O2 emit a tail jump rather than a call.
+
+extern "C" void* __fastcall fn_005837e0(void* self, int unusedEdx, unsigned int flags);
+
+extern "C" void* __fastcall fn_00583850(void* self, int unusedEdx, unsigned int flags)
+{
+    // INFERRED: the unsigned subtraction is meant to encode as `sub ecx, 0x14`.
+    return fn_005837e0((void*)((unsigned int)self - 0x14), unusedEdx, flags);
+}
+```
+============================== 21:19:11 api:claude-sonnet-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: no class headers were provided, so the real class-member definition
+// (an adjustor{20} thunk for the vector deleting destructor) cannot be written.
+// The thunk subtracts 0x14 from `this` and tail-jumps to the primary vector
+// deleting destructor at 0x005837e0. This file models it as a plain cdecl
+// function, because the checker reports the original as __cdecl and rejects
+// a __fastcall definition. This will not reproduce the exact `sub ecx, 0x14;
+// jmp` encoding of the original.
+
+extern "C" void* fn_005837e0(void* self, unsigned int flags);
+
+extern "C" void* fn_00583850(void* self, unsigned int flags)
+{
+    // INFERRED: adjust `this` by -0x14 and forward to the primary destructor.
+    return fn_005837e0((void*)((char*)self - 0x14), flags);
+}
+```
+============================== 21:19:26 api:claude-opus-5-5
+```cpp
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+
+// INFERRED: This is the compiler-generated `adjustor{20}` thunk for the vector
+// deleting destructor of
+//   RBX::FactoryProduct<RBX::ModelInstance, RBX::PVInstance, &RBX::sModel>.
+// It moves `this` back by 0x14 to the primary subobject and then tail-jumps to
+// the primary `vector deleting destructor` at 0x005837e0.
+//
+// C++ source cannot define an adjustor thunk directly, and no class headers
+// were provided. Per the ABI check (plain ret, caller pops), it is modelled
+// here as a __cdecl function with `this` passed explicitly. The callee uses
+// the same convention, so /O2 can still emit a tail jump.
+
+// INFERRED: primary vector deleting destructor, modelled with the same
+// convention so the call can become a tail call.
+extern "C" void* __cdecl fn_005837e0(void* self, unsigned int flags);
+
+// INFERRED: named target expressed with the fixed fn_<address> convention,
+// because an `adjustor{20}` thunk has no definable C++ member name.
+extern "C" void* __cdecl fn_00583850(void* self, unsigned int flags)
+{
+    // sub ecx, 0x14 ; jmp 0x5837e0
+    return fn_005837e0((void*)((char*)self - 0x14), flags);
+}
+```

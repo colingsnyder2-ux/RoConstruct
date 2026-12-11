@@ -1,0 +1,40 @@
+{
+  "name": "whole-sweep-20261128",
+  "target": "C:\\Users\\colin\\RoConstruct\\work\\donorfree-route\\run\\RobloxQTSweep.exe",
+  "baseline_sha256": "2f52de7b6f9e3e13d3237b40f7d94257a90eab2f16b5da55f2b139d0809e3fa4",
+  "candidate_sha256": "a68c187322bb31068f983acb6ea05695942bf87c4047e62a5a128a9113939abd",
+  "chain": [
+    {
+      "step": "import_calls",
+      "patched": 23,
+      "skipped": [
+        {
+          "original_function": "0x6ba6b0",
+          "offset": "0x9",
+          "expected": [
+            "gdi32.dll",
+            "RectVisible"
+          ],
+          "linked_slot": "0xaa3198",
+          "actual": [
+            "user32.dll",
+            "GetMenuItemID"
+          ]
+        }
+      ],
+      "sha256": "2e1d44cd7c615eb7cb1d503c746a4b5ce59ae9069ee4ccef55161c14dfb997dd"
+    },
+    {
+      "step": "direct_handlers",
+      "patched": 9,
+      "sha256": "922cc69a09a522f09fb6160097784c20680badc3f6239d08b5cdef3235aeac37"
+    },
+    {
+      "step": "tokenizer_data_ref",
+      "patched": 1,
+      "sha256": "a68c187322bb31068f983acb6ea05695942bf87c4047e62a5a128a9113939abd"
+    }
+  ],
+  "total_patched_sites": 33,
+  "warning": "Static candidate sites inherited from the frozen audit. Runtime and feature verification is separate."
+}
