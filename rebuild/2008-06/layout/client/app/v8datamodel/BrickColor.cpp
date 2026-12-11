@@ -51,21 +51,7 @@ BrickColor BrickColor::closest(G3D::Color4uint8 color)
 }
 
 namespace RBX {
-void BrickColor::BrickMap::insert(Number number, unsigned char r, unsigned char g, unsigned char b, std::string name)
-	{
-		G3D::Color4uint8 c;
-		c.r = r;
-		c.g = g;
-		c.b = b;
-
-		allColors.push_back(BrickColor(number));
-
-		map1.insert(std::pair<Number, G3D::Color4uint8>(number, c));
-
-		map2.insert(std::pair<Number, G3D::Color4>(number, G3D::Color4(c)));
-
-		map3.insert(std::pair<Number, std::string>(number, name));
-	}
+	// BrickMap::insert body removed: exact copy provided by BrickMapFix2008.obj (server src/2008-06/005b4410.cpp)
 
 	void BrickColor::BrickMap::insertPaletteItem(Number number)
 	{
