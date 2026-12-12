@@ -232,7 +232,14 @@ namespace RBX
 #include "v8datamodel/DataModel.h"
 #include "RenderLib/ViewNew2008.h"
 
-// removed: dead (OPT:REF), no original identity: CRobloxWnd::attachRbxGfxAdorn
+void CRobloxWnd::attachRbxGfxAdorn()
+{
+    RBX::ViewBase* view = new RBX::ViewNew::ViewRbxGfx(dataModelPtr);
+    slot_b0.reset(view);
+
+    RBX::AdornRbxGfx* adorn = new RBX::AdornRbxGfx(visualEngine);
+    slot_b4.reset(adorn);
+}
 #include "OgreRbxNode/TwoDManager2008.h"
 
 namespace RBX
