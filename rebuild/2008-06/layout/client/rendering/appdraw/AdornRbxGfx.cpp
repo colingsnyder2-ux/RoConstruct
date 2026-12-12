@@ -224,29 +224,7 @@ namespace RBX
 
 namespace RBX
 {
-    void AdornRbxGfx::sphere(const G3D::Sphere& sphere, const G3D::Color4& solidColor, const G3D::Color4& wireColor)
-    {
-        Ogre::RbxAdornState state;
-        setColorMaterial(solidColor * 0.8f, 0);
-        std::string name("sph0001");
-        Ogre::MeshPtr mesh = getMesh(name);
-        if (mesh.isNull())
-        {
-            Ogre::ManualObject* object = state.sphere(visualEngine->sceneManager, "sph" + uniqueName(), NULL, 1.0f, 17, 17);
-            for (int i = 0; i < (int)object->getNumSections(); ++i)
-                object->setMaterialName(i, textureMaterial->getName());
-            mesh = object->convertToMesh(visualEngine->sceneManager->getName() + "smsh" + Ogre::StringConverter::toString(meshes.size()),
-                                         Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
-            meshes[name] = mesh;
-            Ogre::Sphere bounds(mesh->getBounds().getCenter(), mesh->getBoundingSphereRadius());
-            for (int i = 0; i < mesh->getNumSubMeshes(); ++i)
-                renderNode->setSphere(mesh->getSubMesh(i), bounds);
-        }
-        Ogre::Matrix4 transform;
-        getObjectToWorld(transform, Ogre::Vector3(sphere.center.x, sphere.center.y, sphere.center.z),
-                         Ogre::Vector3(sphere.radius, sphere.radius, sphere.radius), Ogre::Quaternion(1, 0, 0, 0));
-        addMesh(mesh, transform, textureMaterial);
-    }
+    // sphere body removed: exact copy provided by SphereFix2008.obj (2008-06 00672ba0)
 }
 
 // INFERRED: name attachRbxGfxAdorn (CRobloxView.h); member form of AutoRecover_0045b3a0.cpp (was extern "C" fn_0045b3a0).
@@ -390,30 +368,7 @@ namespace RBX
     }
 
 // removed: dead (OPT:REF), no original identity: AdornRbxGfx::quad
-    void AdornRbxGfx::ray(const G3D::Ray& ray, const G3D::Color4& color, float scale)
-    {
-        setColorMaterial(color, 0);
-        std::string name("ray0001");
-        Ogre::MeshPtr mesh = getMesh(name);
-        if (mesh.isNull())
-        {
-            Ogre::RbxAdornState state;
-            Ogre::SceneManager* manager = visualEngine->sceneManager;
-            Ogre::ManualObject* object = state.cylinder(manager, "ray" + uniqueName(), NULL, 0.05f, 0.05f, 1.0f, 12, 1);
-            for (int i = 0; i < (int)object->getNumSections(); ++i)
-                object->setMaterialName(i, textureMaterial->getName());
-            mesh = object->convertToMesh(manager->getName() + "amsh" + Ogre::StringConverter::toString(meshes.size()),
-                                         Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
-            meshes[name] = mesh;
-            registerBounds(mesh, renderNode);
-        }
-        float length = ray.direction.magnitude() / 1.3f;
-        Ogre::Quaternion rotation = Ogre::Vector3(0, 0, 1).getRotationTo(Ogre::Vector3(ray.direction.x, ray.direction.y, ray.direction.z));
-        Ogre::Matrix4 transform;
-        getObjectToWorld(transform, Ogre::Vector3(ray.origin.x, ray.origin.y, ray.origin.z),
-                         Ogre::Vector3(length * 0.5f, length * 0.5f, length), rotation);
-        addMesh(mesh, transform, textureMaterial);
-    }
+    // ray body removed: exact copy provided by RayFix2008.obj (2008-06 006735a0)
 }
 
 #include <new>
