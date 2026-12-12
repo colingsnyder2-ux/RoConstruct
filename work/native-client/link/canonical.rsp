@@ -2745,7 +2745,7 @@
 "C:\Users\colin\RoConstruct\out\one-build\link\stage\a65d5020\client_app_unclassified_LogArchive.cpp.obj"
 "C:\Users\colin\RoConstruct\out\one-build\link\stage\a65d5020\client_app_unclassified_LogManagerState.cpp.obj"
 "C:\Users\colin\RoConstruct\out\one-build\link\stage\a65d5020\client_app_unclassified_LogPropertyLine.cpp.obj"
-"C:\Users\colin\RoConstruct\out\one-build\link\stage\a65d5020\client_app_unclassified_LoginRenewalUrl.cpp.obj"
+"C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/n51/LoginRenewalUrl.obj"
 "C:\Users\colin\RoConstruct\out\one-build\link\stage\a65d5020\client_app_unclassified_MainLogManager.cpp.obj"
 "C:\Users\colin\RoConstruct\out\one-build\link\stage\a65d5020\client_app_unclassified_MaterialFactory.cpp.obj"
 "C:\Users\colin\RoConstruct\work\native-client\layout\gates\compile-layout\obj\client_app_unclassified_MenuSpacer.cpp.obj"
@@ -5815,3 +5815,10 @@
 "C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/n50/DisposeFix.obj"
 "C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/n50/BindTFix.obj"
 "C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/n50/AllocateFix.obj"
+/alternatename:?loginRenewalUrl@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ=?func_00427310@@YA?AUString@@XZ
+/alternatename:??1String@@QAE@XZ=__imp_??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+/alternatename:?constructString@@3P6EXPAUString@@PBD@ZA=__imp_??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z
+/alternatename:?destroyTemporary@@3P6EXPAUTemporary@@@ZA=__imp_??1?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@QAE@XZ
+/alternatename:?make_exception@@YA?AUTemporary@@XZ=?applicationBaseUrl@@YA?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ
+/include:?func_00427310@@YA?AUString@@XZ
+"C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/n51/LoginMimic.obj"
