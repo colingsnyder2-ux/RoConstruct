@@ -82,20 +82,7 @@ namespace RBX
 	{
 	}
 
-	void SimBody::update()
-	{
-		{
-			const G3D::Vector3 cofmOffset = body->getCofmOffset();
-			pv = body->getPV().pvAtLocalOffset(cofmOffset);
-		}
-		qOrientation = Quaternion(pv.position.rotation);
-		qOrientation *= 1.0f / qOrientation.magnitude();
-		angMomentum = pv.velocity.rotational * body->getBranchIWorld();
-		massRecip = 1.0f / body->getBranchMass();
-		momentRecip = reciprocal(Math::toDiagonal(body->getBranchIBody()));
-		constantForceY = body->getBranchMass() * Units::kmsAccelerationToRbx(Constants::getKmsGravity()).y;
-		dirty = false;
-	}
+	// update body removed: exact copy provided by SimBodyUpdateFix2008.obj (2008-06 00658d20)
 
 	PV SimBody::getOwnerPV()
 	{
