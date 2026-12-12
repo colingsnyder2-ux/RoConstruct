@@ -123,32 +123,7 @@ void RunningBase::onComputeForce(float dt)
 		floorPrimitive->getBody()->accumulateForce(-force, floorTouchInWorld);
 }
 
-void Jumping::onComputeForce(float dt)
-{
-	Flying::onComputeForce(dt);
-	if (flag11)
-		return;
-	Body* body = getHumanoid()->getRootBody();
-	if (!body) {
-		flag11 = true;
-		return;
-	}
-	float jumpForce = (50.0f - body->getVelocity().linear.y) * 5000.0f;
-	if (jumpForce <= 0.0f) {
-		flag11 = true;
-		return;
-	}
-	if (getFloorPrimitive()) {
-		Body* floorRoot = getFloorPrimitive()->getBody()->getRoot();
-		float lift = std::min(body->getBranchMass(), floorRoot->getBranchMass()) * jumpForce;
-		const float& currentY = body->getBranchForce().y;
-		if (lift > currentY) {
-			float delta = lift - currentY;
-			body->accumulateForceAtBranchCofm(G3D::Vector3(0.0f, delta, 0.0f));
-			floorRoot->accumulateForce(G3D::Vector3(0.0f, -delta, 0.0f), floorTouchInWorld);
-		}
-	}
-}
+// Jumping::onComputeForce body removed: exact copy provided by JumpingFix2008.obj (2008-06 00667a40)
 
 }
 }
