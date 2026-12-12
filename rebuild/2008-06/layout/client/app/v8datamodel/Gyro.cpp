@@ -134,17 +134,7 @@ namespace RBX
 	// (396 B; the -kD products and the new +0x20 slot match, first divergence insn 75 0063022b: target `fld st(1); fmul
 	// accel.y` mass-first, candidate `fld accel.y; fmul st(2)`); `mass * accel` gives the same; `pAccel = vel * -kD +
 	// pAccel` is as the donor (insn 53).
-	void BodyPosition::computeForce(const float dt, bool throttling)
-	{
-		Body* body = part.lock()->getPrimitive()->getBody();
-
-		G3D::Vector3 pAccel = (position - body->getCoordinateFrame().translation) * kP;
-		pAccel = pAccel + (body->getVelocity().linear * -kD);
-		lastForce = pAccel * body->getRoot()->getBranchMass();
-		lastForce = lastForce.clamp(-maxForce, maxForce);
-
-		body->getRoot()->accumulateForceAtBranchCofm(lastForce);
-	}
+	// BodyPosition::computeForce body removed: exact copy provided by BodyPosFix2008.obj (server src/2008-06/00630140.cpp)
 
 	// 006302d0: Body::updatePV 00599360 (getVelocity), Cofm::getMass 0065ff10, Vector3::clamp 004a6100 into lastForce
 	// +0x164.
