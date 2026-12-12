@@ -95,96 +95,10 @@ namespace HUMAN {
 // Accepted steps: a separate `up` local (getColumn before the unitY guard; frame 0x90 -> 0x9c) and an explicit
 // Math::toDiagonal(getBranchIBody()) (the out-of-line getBranchIBodyV3 0062e100 is inlined in the target). Rejected:
 // reusing `axis` for the object-space result (1009 B); a const `axis` (no change).
-void Balancing::onComputeForce(float dt)
-{
-    Body* torsoBody = getHumanoid()->getTorsoBody();
-    if (!torsoBody)
-        return;
-    Body* rootBody = getHumanoid()->getRootBody();
-    if (!rootBody)
-        return;
-
-    G3D::Vector3 up = torsoBody->getCoordinateFrame().rotation.getColumn(1);
-    G3D::Vector3 axis = G3D::Vector3::unitY().cross(up);
-    G3D::Vector3 angVel = torsoBody->getVelocity().rotational;
-    G3D::Vector3 oldTorque = rootBody->getBranchTorque();
-
-    const G3D::CoordinateFrame& frame = rootBody->getCoordinateFrame();
-    G3D::Vector3 axisBody = frame.vectorToObjectSpace(axis);
-    G3D::Vector3 angVelBody = frame.vectorToObjectSpace(angVel);
-    G3D::Vector3 torqueBody = frame.vectorToObjectSpace(oldTorque);
-
-    G3D::Vector3 desiredTorque = (-kP * rootBody->getBranchIBody()) * axisBody;
-    G3D::Vector3 newTorque = torqueBody + desiredTorque;
-    G3D::Vector3 iBody = Math::toDiagonal(rootBody->getBranchIBody());
-    for (int i = 0; i < 3; i += 2) {
-        if (fabs(desiredTorque[i] - torqueBody[i]) < iBody[i] * 4000.0f)
-            newTorque[i] = desiredTorque[i];
-    }
-    newTorque -= (iBody * kD) * angVelBody;
-
-    rootBody->accumulateTorque(frame.vectorToWorldSpace(newTorque) - oldTorque);
-}
+// Balancing::onComputeForce body removed: exact copy provided by BalancingFix2008.obj (server src/2008-06/0066e6a0.cpp)
 
 // 00666550
-void RunningBase::onComputeForce(float dt)
-{
-    Balancing::onComputeForce(dt);
-
-    Body* torsoBody = getHumanoid()->getTorsoBody();
-    if (!torsoBody)
-        return;
-    Body* rootBody = getHumanoid()->getRootBody();
-    if (!rootBody)
-        return;
-
-    const Velocity& velocity = rootBody->getVelocity();
-    float torqueY = (getHumanoid()->getWalkRotationalVelocity() * 4.0f + desiredYRotation + floorRotationalVelocity - velocity.rotational.y)
-        * rootBody->getBranchIBodyV3().y * 7500.0f;
-    torqueY -= rootBody->getBranchTorque().y;
-    float maxTorqueY = rootBody->getBranchIBodyV3().y * 160000.0f;
-    torqueY = G3D::clamp(torqueY, -maxTorqueY, maxTorqueY);
-    rootBody->accumulateTorque(G3D::Vector3(0.0f, torqueY, 0.0f));
-
-    Primitive* floorPrimitive = getFloorPrimitive();
-    float mass;
-    if (!floorPrimitive) {
-        mass = rootBody->getBranchMass();
-    } else {
-        mass = std::min(rootBody->getBranchMass(), floorPrimitive->getBody()->getRoot()->getBranchMass());
-        if (desiredAltitude != 0.0f) {
-            float altitudeAccel = (desiredAltitude - torsoBody->getPos().y) * 10000.0f - rootBody->getVelocity().linear.y * 1250.0f;
-            if (altitudeAccel > 0.0f) {
-                float currentAccel = rootBody->getBranchForce().y / rootBody->getBranchMass();
-                if (currentAccel < altitudeAccel) {
-                    float upForce = std::min(altitudeAccel - currentAccel, maxMoveForce().y) * mass;
-                    rootBody->accumulateForceAtBranchCofm(G3D::Vector3(0.0f, upForce, 0.0f));
-                    floorPrimitive->getBody()->accumulateForce(G3D::Vector3(0.0f, -upForce, 0.0f), floorTouchInWorld);
-                }
-            }
-        }
-    }
-
-    G3D::Vector3 targetVelocity = floorVelocity + desiredVelocity;
-    const Velocity& branchVelocity = rootBody->getBranchVelocity();
-    G3D::Vector3 currentAccel = rootBody->getBranchForce() / rootBody->getBranchMass();
-    G3D::Vector3 desiredAccel = (targetVelocity - branchVelocity.linear) * 1250.0f;
-    desiredAccel.y = desiredVelocity.y > 0.0f ? (desiredVelocity.y - branchVelocity.linear.y) * 1250.0f : currentAccel.y;
-    G3D::Vector3 deltaAccel = desiredAccel - currentAccel;
-    G3D::Vector3 clampedAccel = deltaAccel.clamp(minMoveForce(), maxMoveForce());
-    G3D::Vector3 force = clampedAccel * mass;
-    if (floorPrimitive) {
-        float friction = floorPrimitive->getFriction();
-        if (friction < 0.3f) {
-            float scale = friction * friction;
-            force.x *= scale;
-            force.z *= scale;
-        }
-    }
-    rootBody->accumulateForceAtBranchCofm(force);
-    if (floorPrimitive)
-        floorPrimitive->getBody()->accumulateForce(-force, floorTouchInWorld);
-}
+// RunningBase::onComputeForce body removed: exact copy provided by RunBaseFix2008.obj (2008-06 00666550)
 
 // Freefall::onComputeForce 006675d0 moved back to HumanoidStates2.cpp in batch 15 (that unit now reaches Body2008.h
 // through NATIVE_PRIMITIVE_NATIVE_BODY). Jumping::onComputeForce 00667a40 stays here: it calls Flying::onComputeForce
@@ -203,32 +117,7 @@ void RunningBase::onComputeForce(float dt)
 // accumulateForce tests and calls `root->simBody` without the local (identical, simBody load still after the stores).
 // RunningBase 00666550 batch 36: file-local inline maxMoveForce/minMoveForce with their static locals (not inlined,
 // clamp argument pushes unchanged).
-void Jumping::onComputeForce(float dt)
-{
-    Flying::onComputeForce(dt);
-    if (flag11)
-        return;
-    Body* body = getHumanoid()->getRootBody();
-    if (!body) {
-        flag11 = true;
-        return;
-    }
-    float jumpForce = (50.0f - body->getVelocity().linear.y) * 5000.0f;
-    if (jumpForce <= 0.0f) {
-        flag11 = true;
-        return;
-    }
-    if (getFloorPrimitive()) {
-        Body* floorRoot = getFloorPrimitive()->getBody()->getRoot();
-        float lift = std::min(body->getBranchMass(), floorRoot->getBranchMass()) * jumpForce;
-        const float& currentY = body->getBranchForce().y;
-        if (lift > currentY) {
-            float delta = lift - currentY;
-            body->accumulateForceAtBranchCofm(G3D::Vector3(0.0f, delta, 0.0f));
-            floorRoot->accumulateForce(G3D::Vector3(0.0f, -delta, 0.0f), floorTouchInWorld);
-        }
-    }
-}
+// Jumping::onComputeForce body removed: exact copy provided by JumpingFix2008.obj (2008-06 00667a40)
 
 }
 }

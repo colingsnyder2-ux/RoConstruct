@@ -8,27 +8,8 @@
 
 // 00430bf0 (96%: the original loads the return-slot pointer into ebx at entry): the display mode closest to the requested pixel count with the current mode's
 // aspect ratio (within 10%), colour depth and refresh rate.
-DEVMODEA findDisplayMode(LPCSTR deviceName, int pixels)
-{
-    DEVMODEA best;
-    DEVMODEA mode;
-    memset(&mode, 0, sizeof(mode));
-    mode.dmSize = sizeof(DEVMODEA);
-    if (!EnumDisplaySettingsExA(deviceName, ENUM_CURRENT_SETTINGS, &mode, 0))
-        RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, "EnumDisplaySettings failed. GetLastError() == %d", GetLastError());
-    double aspect = (double)mode.dmPelsWidth / (double)mode.dmPelsHeight;
-    best = mode;
-    DWORD i = 0;
-    while (EnumDisplaySettingsExA(deviceName, i, &mode, 0)) {
-        ++i;
-        if (fabs(aspect - (double)mode.dmPelsWidth / (double)mode.dmPelsHeight) * (1.0 / aspect) <= 0.1
-            && best.dmBitsPerPel == mode.dmBitsPerPel && best.dmDisplayFrequency == mode.dmDisplayFrequency
-            && abs(pixels - (int)(mode.dmPelsWidth * mode.dmPelsHeight)) < abs(pixels - (int)(best.dmPelsWidth * best.dmPelsHeight)))
-            best = mode;
-    }
-    best.dmFields = DM_PELSWIDTH | DM_PELSHEIGHT;
-    return best;
-}
+// findDisplayMode body removed: exact copy provided by FindDisplayFix2008.obj (2008-06 00430bf0)
+DEVMODEA findDisplayMode(LPCSTR deviceName, int pixels);
 
 // 004318b0: switch the frame's monitor to the configured fullscreen resolution.
 void CMainFrame::configureFullscreen()

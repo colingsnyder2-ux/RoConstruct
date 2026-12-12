@@ -67,50 +67,21 @@ void CRobloxReportView::OnInitialUpdate()
 // PARKED (batch 29, measured with the MarshaledListener.h fix in a scratch copy): rejected the whole body inside
 // `if (dataModel != this->dataModel)` and the /Oi /Ot flag set (both still 669 B, same first divergence 0045872f).
 // The duplicate definition formerly in CRobloxReportViewDataModel.cpp was removed (same body, same result).
-void CRobloxReportView::setDataModel(boost::shared_ptr<RBX::DataModel> dataModel)
-{
-    if (dataModel == this->dataModel)
-        return;
-    if (this->dataModel) {
-        RBX::DataModel::Lock lock(this->dataModel);
-        // ServiceProvider::find<RunService>(provider) inline form (null test, member find 00452c80; result unused).
-        if (const RBX::ServiceProvider* provider = this->dataModel.get())
-            provider->find<RBX::RunService>();
-        RBX::Notifier<RBX::Instance, RBX::ChildAdded>::disconnect(stats, static_cast<RBX::Listener<RBX::Instance, RBX::ChildAdded>*>(this));
-        RBX::Notifier<RBX::Instance, RBX::ChildRemoved>::disconnect(stats, static_cast<RBX::Listener<RBX::Instance, RBX::ChildRemoved>*>(this));
-        RBX::MarshaledListener<RBX::Instance, RBX::ChildAdded>::detach();
-        RBX::MarshaledListener<RBX::Instance, RBX::ChildRemoved>::detach();
-        GetReportCtrl().GetRecords()->RemoveAll();
-    }
-    GetReportCtrl().Populate();
-    stats.reset();
-    this->dataModel = dataModel;
-    if (this->dataModel) {
-        RBX::DataModel::Lock lock(dataModel);
-        stats = RBX::shared_from<RBX::Instance>(RBX::ServiceProvider::create<RBX::Stats::StatsService>(this->dataModel.get()));
-        timer = ::SetTimer(m_hWnd, 1, 333, NULL);
-        RBX::Notifier<RBX::Instance, RBX::ChildRemoved>::connect(stats, static_cast<RBX::Listener<RBX::Instance, RBX::ChildRemoved>*>(this));
-        RBX::Notifier<RBX::Instance, RBX::ChildAdded>::connect(stats, static_cast<RBX::Listener<RBX::Instance, RBX::ChildAdded>*>(this));
-        RBX::ServiceProvider::create<RBX::RunService>(this->dataModel.get());
-    } else if (m_hWnd) {
-        ::KillTimer(m_hWnd, timer);
-    }
-}
+// setDataModel body removed: exact copy provided by ReportViewFix2008.obj (server src/2008-06/00458700.cpp)
 
 // Original 00456250 (183 B, registry placeholder; vtable of the ChildRemoved listener base, slot 2). Byte-identical
 // (relocs masked) once util/MarshaledListener.h compiles (measured against a scratch copy without its stray '}').
 // The record's item (+0xa8) is read through the inline const accessor CStatsItemRecord::getItem().
 // (The ChildAdded handler 004582f0 is in CRobloxReportViewChildAdded.cpp.)
-void CRobloxReportView::onMarshaledEvent(const RBX::Instance* source, RBX::ChildRemoved event)
+void CRobloxReportView::onMarshaledEvent(const RBX::Instance* source, RBX::ChildAdded event)
 {
-    CXTPReportRecords* records = GetReportCtrl().GetRecords();
-    for (int i = records->GetCount() - 1; i >= 0; --i) {
-        RBX::Instance* recordValue = static_cast<CStatsItemRecord*>(records->GetAt(i))->getItem();
-        if (recordValue == event.child.get()) {
-            records->RemoveAt(i);
-            break;
-        }
-    }
+    CXTPReportControl& control = GetReportCtrl();
+    boost::shared_ptr<RBX::Stats::Item> item = boost::dynamic_pointer_cast<RBX::Stats::Item>(event.child);
+    if (!item)
+        return;
+    CStatsItemRecord* record = new CStatsItemRecord(item, dataModel);
+    record->SetExpanded(TRUE);
+    control.AddRecord(record);
 }
 
 // updateStats 00456c30 and logRecords 00456820 (declared in CRobloxReportView.h since batch 30). Measured in
