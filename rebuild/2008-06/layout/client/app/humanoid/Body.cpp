@@ -64,64 +64,7 @@ namespace HUMAN
 
 // Balancing::onComputeForce body removed: exact copy provided by BalancingFix2008.obj (server src/2008-06/0066e6a0.cpp)
 
-void RunningBase::onComputeForce(float dt)
-{
-	Balancing::onComputeForce(dt);
-
-	Body* torsoBody = getHumanoid()->getTorsoBody();
-	if (!torsoBody)
-		return;
-	Body* rootBody = getHumanoid()->getRootBody();
-	if (!rootBody)
-		return;
-
-	const Velocity& velocity = rootBody->getVelocity();
-	float torqueY = (getHumanoid()->getWalkRotationalVelocity() * 4.0f + desiredYRotation + floorRotationalVelocity - velocity.rotational.y)
-		* rootBody->getBranchIBodyV3().y * 7500.0f;
-	torqueY -= rootBody->getBranchTorque().y;
-	float maxTorqueY = rootBody->getBranchIBodyV3().y * 160000.0f;
-	torqueY = G3D::clamp(torqueY, -maxTorqueY, maxTorqueY);
-	rootBody->accumulateTorque(G3D::Vector3(0.0f, torqueY, 0.0f));
-
-	Primitive* floorPrimitive = getFloorPrimitive();
-	float mass;
-	if (!floorPrimitive) {
-		mass = rootBody->getBranchMass();
-	} else {
-		mass = std::min(rootBody->getBranchMass(), floorPrimitive->getBody()->getRoot()->getBranchMass());
-		if (desiredAltitude != 0.0f) {
-			float altitudeAccel = (desiredAltitude - torsoBody->getPos().y) * 10000.0f - rootBody->getVelocity().linear.y * 1250.0f;
-			if (altitudeAccel > 0.0f) {
-				float currentAccel = rootBody->getBranchForce().y / rootBody->getBranchMass();
-				if (currentAccel < altitudeAccel) {
-					float upForce = std::min(altitudeAccel - currentAccel, maxMoveForce().y) * mass;
-					rootBody->accumulateForceAtBranchCofm(G3D::Vector3(0.0f, upForce, 0.0f));
-					floorPrimitive->getBody()->accumulateForce(G3D::Vector3(0.0f, -upForce, 0.0f), floorTouchInWorld);
-				}
-			}
-		}
-	}
-
-	G3D::Vector3 targetVelocity = floorVelocity + desiredVelocity;
-	const Velocity& branchVelocity = rootBody->getBranchVelocity();
-	G3D::Vector3 currentAccel = rootBody->getBranchForce() / rootBody->getBranchMass();
-	G3D::Vector3 desiredAccel = (targetVelocity - branchVelocity.linear) * 1250.0f;
-	desiredAccel.y = desiredVelocity.y > 0.0f ? (desiredVelocity.y - branchVelocity.linear.y) * 1250.0f : currentAccel.y;
-	G3D::Vector3 deltaAccel = desiredAccel - currentAccel;
-	G3D::Vector3 clampedAccel = deltaAccel.clamp(minMoveForce(), maxMoveForce());
-	G3D::Vector3 force = clampedAccel * mass;
-	if (floorPrimitive) {
-		float friction = floorPrimitive->getFriction();
-		if (friction < 0.3f) {
-			float scale = friction * friction;
-			force.x *= scale;
-			force.z *= scale;
-		}
-	}
-	rootBody->accumulateForceAtBranchCofm(force);
-	if (floorPrimitive)
-		floorPrimitive->getBody()->accumulateForce(-force, floorTouchInWorld);
-}
+// RunningBase::onComputeForce body removed: exact copy provided by RunBaseFix2008.obj (2008-06 00666550)
 
 // Jumping::onComputeForce body removed: exact copy provided by JumpingFix2008.obj (2008-06 00667a40)
 
