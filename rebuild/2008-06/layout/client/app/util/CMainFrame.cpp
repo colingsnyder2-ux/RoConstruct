@@ -24,6 +24,7 @@
 #include "CRenderSettings.h"
 
 // findDisplayMode body removed: exact copy provided by FindDisplayFix2008.obj (2008-06 00430bf0)
+DEVMODEA findDisplayMode(LPCSTR deviceName, int pixels);
 
 void CMainFrame::configureFullscreen()
 {
