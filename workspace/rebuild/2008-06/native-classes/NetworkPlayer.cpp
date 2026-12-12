@@ -90,6 +90,13 @@ namespace RBX
 {
 	namespace Network
 	{
+		struct PlayerIdleBox
+		{
+			G3D::Vector2 low;
+			G3D::Vector2 high;
+			PlayerIdleBox(const G3D::Vector2& l, const G3D::Vector2& h) : low(l), high(h) {}
+		};
+
 		Player::Player()
 			: teamColor(BrickColor::lego_1),
 			  neutral(true),
@@ -103,19 +110,16 @@ namespace RBX
 
 			// 00493da0 converts Vector2::zero() +/- 0.5 to the six DPHYS regions (Vector2int16(const Vector2&)
 			// 005122d0, each through its own stack temporary). Open: the x87 order of the four sums differs.
-			const G3D::Vector2& center = G3D::Vector2::zero();
-			float x1 = center.x + 0.5f;
-			float y1 = center.y + 0.5f;
-			float x0 = center.x - 0.5f;
-			float y0 = center.y - 0.5f;
-			G3D::Vector2 low(x0, y0);
-			G3D::Vector2 high(x1, y1);
-			{ G3D::Vector2int16 region(low); serverRequestLow = region; }
-			{ G3D::Vector2int16 region(high); serverRequestHigh = region; }
-			{ G3D::Vector2int16 region(low); serverDemandLow = region; }
-			{ G3D::Vector2int16 region(high); serverDemandHigh = region; }
-			{ G3D::Vector2int16 region(low); clientSimulateLow = region; }
-			{ G3D::Vector2int16 region(high); clientSimulateHigh = region; }
+const G3D::Vector2& center = G3D::Vector2::zero();
+			PlayerIdleBox box(G3D::Vector2(center.x - 0.5f, center.y - 0.5f), G3D::Vector2(center.x + 0.5f, center.y + 0.5f));
+			G3D::Vector2& low = box.low;
+			G3D::Vector2& high = box.high;
+			{ G3D::Vector2int16 packed(low); serverRequestLow = packed; }
+			{ G3D::Vector2int16 packed(high); serverRequestHigh = packed; }
+			{ G3D::Vector2int16 packed(low); serverDemandLow = packed; }
+			{ G3D::Vector2int16 packed(high); serverDemandHigh = packed; }
+			{ G3D::Vector2int16 packed(low); clientSimulateLow = packed; }
+			{ G3D::Vector2int16 packed(high); clientSimulateHigh = packed; }
 		}
 
 		Player::~Player()
