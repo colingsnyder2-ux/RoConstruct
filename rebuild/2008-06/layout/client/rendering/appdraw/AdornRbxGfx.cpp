@@ -342,30 +342,7 @@ namespace RBX
         addMesh(mesh, transform, textureMaterial);
     }
 
-    void AdornRbxGfx::cylinderAlongX(float radius, float length, const G3D::Color4& solidColor, const G3D::Color4& wireColor)
-    {
-        setColorMaterial(solidColor, 0);
-        std::string name("cyl0001");
-        Ogre::MeshPtr mesh = getMesh(name);
-        if (mesh.isNull())
-        {
-            Ogre::RbxAdornState state;
-            Ogre::SceneManager* manager = visualEngine->sceneManager;
-            Ogre::ManualObject* object = state.cylinder(manager, "cyl" + uniqueName(), NULL, 1.0f, 1.0f, 1.0f, 12, 1);
-            for (int i = 0; i < (int)object->getNumSections(); ++i)
-                object->setMaterialName(i, textureMaterial->getName());
-            mesh = object->convertToMesh(manager->getName() + "cmsh" + Ogre::StringConverter::toString(meshes.size()),
-                                         Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
-            meshes[name] = mesh;
-            registerBounds(mesh, renderNode);
-        }
-        Ogre::Matrix4 world;
-        getObjectToWorld(world);
-        Ogre::Matrix4 local;
-        local.makeTransform(Ogre::Vector3(-length * 0.5f, 0, 0), Ogre::Vector3(radius, radius, length),
-                            Ogre::Quaternion(Ogre::Degree(90.0f), Ogre::Vector3(0, 1, 0)));
-        addMesh(mesh, world.concatenate(local), textureMaterial);
-    }
+    // cylinderAlongX body removed: exact copy provided by CylFix2008.obj (2008-06 006726a0)
 
 // removed: dead (OPT:REF), no original identity: AdornRbxGfx::quad
     // ray body removed: exact copy provided by RayFix2008.obj (2008-06 006735a0)
