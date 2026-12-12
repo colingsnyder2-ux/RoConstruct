@@ -214,14 +214,8 @@ namespace RBX {
         return Name::declare<sJointInstance>();
     }
 
-    // STOPGAP: uncompiled DragUtilities::unJoinFromOutsiders + World::ticklePrimitive (solo_test LoadCharacter)
-    class DragUtilities {
-    public:
-        static void unJoinFromOutsiders(const std::vector<boost::weak_ptr<PartInstance> >&);
-    };
-    void DragUtilities::unJoinFromOutsiders(const std::vector<boost::weak_ptr<PartInstance> >&)
-    {
-    }
+    // DragUtilities::unJoinFromOutsiders real body lives in Inferred_0060ecd0.cpp (0060ec60);
+    // the empty stopgap definition that used to be here is removed.
 
     // STOPGAP: beats mis-aliased 00449440.obj returning garbage 0xa8112936 in PlayerController::onEvent
     struct UserInputBase;

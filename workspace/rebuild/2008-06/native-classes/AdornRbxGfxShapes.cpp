@@ -120,72 +120,8 @@ namespace RBX
     // the old stopgap here built only the open tube, so cylinder caps (e.g. drag handles) did not draw.
 
     // 00672f50 quad: donor-shaped culling/throw/static-mesh body rebuilt from the 2008 exe (see lane notes).
-    void AdornRbxGfx::quad(const G3D::Vector3& v0, const G3D::Vector3& v1, const G3D::Vector3& v2,
-                           const G3D::Vector3& v3, const G3D::Color4& color)
-    {
-        setColorMaterial(color, 0);
-        std::string name("quad0001");
-        Ogre::MeshPtr mesh = getMesh(name);
-        if (mesh.isNull())
-        {
-            Ogre::ManualObject* object = visualEngine->sceneManager->createManualObject("ln" + uniqueName());
-            object->begin("", Ogre::RenderOperation::OT_TRIANGLE_LIST);
-            static const float pos[6][2] = { {0.5f, 0.5f}, {-0.5f, 0.5f}, {-0.5f, -0.5f}, {0.5f, 0.5f}, {-0.5f, -0.5f}, {0.5f, -0.5f} };
-            for (int i = 0; i < 6; ++i)
-            {
-                object->position(0.0f, pos[i][0], pos[i][1]);
-                object->normal(1.0f, 0.0f, 0.0f);
-                object->index(i);
-            }
-            object->end();
-            object->setMaterialName(0, textureMaterial->getName());
-            mesh = object->convertToMesh(visualEngine->sceneManager->getName() + "qmsh" + Ogre::StringConverter::toString(meshes.size()),
-                                         Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
-            meshes[name] = mesh;
-            registerBounds(mesh, renderNode);
-        }
-        G3D::Vector3 center(v0.x, (v0.y + v1.y + v2.y + v3.y) * 0.25f, (v0.z + v1.z + v2.z + v3.z) * 0.25f);
-        Ogre::Matrix4 transform;
-        getObjectToWorld(transform);
-        Ogre::Matrix4 local;
-        local.makeTransform(Ogre::Vector3(center.x, center.y, center.z), Ogre::Vector3(1.0f, v2.y - v0.y, v2.z - v0.z),
-                            Ogre::Quaternion(1, 0, 0, 0));
-        addMesh(mesh, transform.concatenate(local), textureMaterial);
-    }
+    // quad body removed: exact copy provided by QuadFix2008.obj (2008-06 00672f50)
 
     // 006735a0: NOT BYTE-EXACT 1251 B (same size; only sceneManager load scheduling after the 2nd uniqueName differs). Body = RbxAdornState cylinder/cone/disk/disk per tools/rbxgs roc_adorn_ray_native_orientation4aeecbaf163133f1.cpp
-    void AdornRbxGfx::ray(const G3D::Ray& ray, const G3D::Color4& color, float scale)
-    {
-        setColorMaterial(color, 0);
-        Ogre::RbxAdornState unusedState; // exe constructs one before the lookup (00685e30), never used
-        std::string name("ray0001");
-        Ogre::MeshPtr mesh = getMesh(name);
-        if (mesh.isNull())
-        {
-            Ogre::RbxAdornState state;
-            Ogre::ManualObject* object = state.cylinder(visualEngine->sceneManager, uniqueName(), NULL, 0.05f, 0.05f, 1.0f, 12, 1);
-            state.setOffset(Ogre::Vector3(0, 0, 1));
-            state.cylinder(visualEngine->sceneManager, uniqueName(), object, 0.15f, 0.0f, 0.3f, 12, 1);
-            state.orientation = Ogre::RbxAdornState::Inside;
-            state.disk(visualEngine->sceneManager, uniqueName(), object, 0.0f, 0.15f, 12, 1);
-            state.setOffset(Ogre::Vector3(0, 0, 0));
-            state.disk(visualEngine->sceneManager, uniqueName(), object, 0.0f, 0.05f, 12, 1);
-            for (int i = 0; i < 4; ++i)
-                object->setMaterialName(i, textureMaterial->getName());
-            mesh = object->convertToMesh(visualEngine->sceneManager->getName() + "amsh" + Ogre::StringConverter::toString(meshes.size()),
-                                         Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
-            meshes[name] = mesh;
-            Ogre::Mesh* rawMesh = mesh.getPointer();
-            float radius = rawMesh->getBoundingSphereRadius();
-            Ogre::Sphere parameter(rawMesh->getBounds().getCenter(), radius);
-            for (int i = 0; i < mesh->getNumSubMeshes(); ++i)
-                renderNode->setSphere(mesh->getSubMesh((unsigned short)i), parameter);
-        }
-        float length = ray.direction.magnitude() * 0.7692307829856873f;
-        Ogre::Quaternion rotation = Ogre::Vector3(0, 0, 1).getRotationTo(Ogre::Vector3(ray.direction.x, ray.direction.y, ray.direction.z), Ogre::Vector3::ZERO);
-        Ogre::Matrix4 transform;
-        getObjectToWorld(transform, Ogre::Vector3(ray.origin.x, ray.origin.y, ray.origin.z),
-                         Ogre::Vector3(length * 0.5f, length * 0.5f, length), rotation);
-        addMesh(mesh, transform, textureMaterial);
-    }
+    // ray body removed: exact copy provided by RayFix2008.obj (2008-06 006735a0)
 }

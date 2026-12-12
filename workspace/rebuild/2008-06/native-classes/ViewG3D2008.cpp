@@ -98,39 +98,7 @@ namespace RBX
 		// a named RCP local for the getG3DSky result (562 B); `sky = G3D::ReferenceCountedPointer<G3D::Sky>()` in the
 		// !hasSky branch (532 B: it does create the zeroed -0x1c temporary and the ebx zero register, but setPointer
 		// stays out of line). Parked after 3 hypotheses.
-		void ViewG3D::updateLighting()
-		{
-			if (!lightingValid)
-			{
-				Lighting* lighting = ServiceProvider::create<Lighting>(static_cast<ServiceProvider*>(dataModel.get()));
-
-				if (!lighting->hasSky)
-				{
-					sky = NULL;
-				}
-				else if (sky.isNull())
-				{
-					try
-					{
-						sky = Sky::getG3DSky(lighting->sky.get());
-					}
-					catch (const G3D::GImage::Error& e)
-					{
-						StandardOut::singleton()->print(MESSAGE_ERROR, "Failed to load sky box. %s", e.reason.c_str());
-					}
-					catch (...)
-					{
-						StandardOut::singleton()->print(MESSAGE_ERROR, "Failed to load sky box");
-					}
-				}
-
-				renderLibScene->presetLighting(sky, lighting->getSkyParameters(), lighting->getAmbientTop(),
-				                               lighting->getAmbientBottom());
-				renderLibScene->colorClearValue = lighting->getClearColor();
-
-				lightingValid = true;
-			}
-		}
+		// updateLighting body removed: exact copy provided by UpdateLightFix2008.obj (2008-06 004dc040)
 
 		void ViewG3D::invalidateLighting(bool updateSkybox)
 		{
