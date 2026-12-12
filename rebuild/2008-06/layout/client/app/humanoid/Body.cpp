@@ -62,36 +62,7 @@ namespace RBX
 namespace HUMAN
 {
 
-void Balancing::onComputeForce(float dt)
-{
-	Body* torsoBody = getHumanoid()->getTorsoBody();
-	if (!torsoBody)
-		return;
-	Body* rootBody = getHumanoid()->getRootBody();
-	if (!rootBody)
-		return;
-
-	G3D::Vector3 up = torsoBody->getCoordinateFrame().rotation.getColumn(1);
-	G3D::Vector3 axis = G3D::Vector3::unitY().cross(up);
-	G3D::Vector3 angVel = torsoBody->getVelocity().rotational;
-	G3D::Vector3 oldTorque = rootBody->getBranchTorque();
-
-	const G3D::CoordinateFrame& frame = rootBody->getCoordinateFrame();
-	G3D::Vector3 axisBody = frame.vectorToObjectSpace(axis);
-	G3D::Vector3 angVelBody = frame.vectorToObjectSpace(angVel);
-	G3D::Vector3 torqueBody = frame.vectorToObjectSpace(oldTorque);
-
-	G3D::Vector3 desiredTorque = (-kP * rootBody->getBranchIBody()) * axisBody;
-	G3D::Vector3 newTorque = torqueBody + desiredTorque;
-	G3D::Vector3 iBody = Math::toDiagonal(rootBody->getBranchIBody());
-	for (int i = 0; i < 3; i += 2) {
-		if (fabs(desiredTorque[i] - torqueBody[i]) < iBody[i] * 4000.0f)
-			newTorque[i] = desiredTorque[i];
-	}
-	newTorque -= (iBody * kD) * angVelBody;
-
-	rootBody->accumulateTorque(frame.vectorToWorldSpace(newTorque) - oldTorque);
-}
+// Balancing::onComputeForce body removed: exact copy provided by BalancingFix2008.obj (server src/2008-06/0066e6a0.cpp)
 
 void RunningBase::onComputeForce(float dt)
 {
