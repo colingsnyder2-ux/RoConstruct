@@ -76,49 +76,48 @@ namespace RBX
 	// the x87 operand order of the x component of `translation + pointOnMan * x` (target `fxch st(1); fadd [t.x]`,
 	// here `fld [t.x]; faddp st(2); fxch st(1)`), y/z identical. Rejected: `pointOnMan * x + translation` (no change),
 	// `r = translation; r += pointOnMan * x` (702 B, frame 0xa4).
-	bool ICharacterSubject::testOcclusion(const G3D::CoordinateFrame& cameraFocus, const G3D::CoordinateFrame& cameraGoal, float& distance)
+bool ICharacterSubject::testOcclusion(const G3D::CoordinateFrame& cameraFocus, const G3D::CoordinateFrame& cameraGoal, float& distance)
 	{
 		ContactManager* contactManager = getContactManager();
-		if (!contactManager)
-			return false;
-
-		std::vector<const Primitive*> ignorePrims;
-		getIgnorePrims(ignorePrims);
-
-		G3D::CoordinateFrame manLookCamera = getFocusLookingAtGoal(cameraFocus, cameraGoal);
-		G3D::Vector3 pointOnMan = manLookCamera.leftVector();
-
-		int hits = 0;
-		float originalDistance = (cameraGoal.translation - cameraFocus.translation).magnitude();
-		distance = originalDistance;
-
-		FilterCharacterOcclusion filter(0);
-
-		for (int x = -2; x <= 2; x += 2)
+		if (!contactManager) return false;
 		{
-			G3D::Vector3 r = manLookCamera.translation + pointOnMan * (float)x;
-			G3D::Ray manToCamera = G3D::Ray::fromOriginAndDirection(r, cameraGoal.translation - r);
+			std::vector<const Primitive*> ignorePrims;
+			getIgnorePrims(ignorePrims);
 
-			G3D::Vector3 hitPoint;
-			if (contactManager->getHit(manToCamera, &ignorePrims, &filter, hitPoint))
-			{
-				hits++;
-				float thisDistance = (hitPoint - r).magnitude();
-				distance = G3D::min(distance, thisDistance);
-			}
-		}
+			G3D::CoordinateFrame manLookCamera = getFocusLookingAtGoal(cameraFocus, cameraGoal);
+			G3D::Vector3 pointOnMan = manLookCamera.leftVector();
 
-		if (hits > 1)
-		{
-			distance -= 1.0f;
-			distance = G3D::max(distance, 0.5f);
-			distance = G3D::min(distance, 1000.0f);
-			return true;
-		}
-		else
-		{
+			int hits = 0;
+			float originalDistance = (cameraGoal.translation - cameraFocus.translation).magnitude();
 			distance = originalDistance;
-			return false;
+
+			FilterCharacterOcclusion filter(0);
+			for (int x = -2; x <= 2; x += 2)
+			{
+				G3D::Vector3 r = manLookCamera.translation + (float)x * pointOnMan;
+				G3D::Ray manToCamera = G3D::Ray::fromOriginAndDirection(r, cameraGoal.translation - r);
+
+				G3D::Vector3 hitPoint;
+				if (contactManager->getHit(manToCamera, &ignorePrims, &filter, hitPoint))
+				{
+					hits++;
+					float thisDistance = (hitPoint - r).magnitude();
+					distance = G3D::min(distance, thisDistance);
+				}
+			}
+
+			if (hits > 1)
+			{
+				distance -= 1.0f;
+				distance = G3D::max(distance, 0.5f);
+				distance = G3D::min(distance, 1000.0f);
+				return true;
+			}
+			else
+			{
+				distance = originalDistance;
+				return false;
+			}
 		}
 	}
 
@@ -159,65 +158,5 @@ namespace RBX
 	// (005cbe70, placeholder COMDAT) where this unit inlines it, and the getLocation return slots (0xbc / 0x8c) are
 	// swapped. Rejected alone: Camera::updateGoal forms (`goal += focus - old`, `.direction() * distance`): frame unchanged;
 	// `.fastDirection()`: still inlined.
-	void ICharacterSubject::stepGoalAndFocus(G3D::CoordinateFrame& cameraGoal, G3D::CoordinateFrame& cameraFocus, bool cameraExternallyAdjusted)
-	{
-		float distance = 0.0f;
-		G3D::Vector3 offset = cameraFocus.translation - cameraGoal.translation;
-
-		if ((cameraGoal.translation - cameraFocus.translation).magnitude() < 2.75f)
-		{
-			G3D::Vector3 oldFocus = cameraFocus.translation;
-			cameraFocus = getLocation();
-			cameraGoal.translation += cameraFocus.translation - oldFocus;
-		}
-		else
-		{
-			cameraFocus = getLocation();
-
-			G3D::Vector3 movement = getIntendedMovementVector() * 16.0f;
-			movement /= 30.0f;
-
-			G3D::Vector3 focusDelta = cameraFocus.translation - focusERA.getAverage() - movement;
-			focusDelta.y = 0.0f;
-			G3D::Vector3 focusOffset; // assigned, not initialised: the target copies the returned average into its own slot
-			focusOffset = focusOffsetERA.pushAndGetAverage(focusDelta);
-			focusERA.pushAndGetAverage(cameraFocus.translation);
-
-			float rotation = getIntendedRotationAboutYAxis(); // INFERRED: result unused by the target
-			G3D::CoordinateFrame location = getLocation();
-			float heading = location.getHeading();
-			float oldHeading = rotationERA.getAverage();       // INFERRED: result unused by the target
-			rotationERA.pushAndGetAverage(heading);
-
-			G3D::CoordinateFrame focusSpace = Math::getFocusSpace(cameraFocus);
-
-			cameraGoal.translation += focusOffset;
-
-			distance = offset.xz().length();
-			G3D::Vector2 direction = (cameraFocus.translation.xz() - cameraGoal.translation.xz()).direction() * distance;
-			cameraGoal.translation = cameraFocus.translation - G3D::Vector3(direction.x, offset.y, direction.y);
-
-			goalInFocus = focusSpace.pointToObjectSpace(cameraGoal.translation);
-			hasGoalInFocus = true;
-		}
-
-		G3D::CoordinateFrame unoccludedGoal = wasOccluded ? goalFromDistance(cameraFocus, cameraGoal, unoccludedDistance) : cameraGoal;
-
-		float occludedDistance;
-		bool occluded = testOcclusion(cameraFocus, unoccludedGoal, occludedDistance);
-		if (occluded)
-		{
-			if (!wasOccluded)
-				unoccludedDistance = offset.magnitude();
-
-			cameraGoal = goalFromDistance(cameraFocus, cameraGoal, occludedDistance);
-		}
-		else if (wasOccluded)
-		{
-			cameraGoal = unoccludedGoal;
-		}
-
-		wasOccluded = occluded;
-		tellCameraNear(occludedDistance);
-	}
+// stepGoalAndFocus body removed: exact copy provided by StepGoalFix2008.obj (server src/2008-06/00641800.cpp)
 }
