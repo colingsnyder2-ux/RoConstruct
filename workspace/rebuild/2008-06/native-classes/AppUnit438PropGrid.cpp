@@ -17,7 +17,7 @@
 #include "v8tree/Instance.h"
 #include "v8tree/PropertyChanged.h"
 #include "v8datamodel/DataModel.h"
-#include "DataModelLock.cpp"
+#include "DataModelLockInline.h" // out-of-line Lock bodies come from Fn_0043f1c0.obj
 #include <G3D/Color3.h>
 #include <G3D/Vector3.h>
 #include <algorithm>

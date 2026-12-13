@@ -26,7 +26,7 @@ namespace RBX
 		virtual ~Effect();             // 00665680 (deleting 00665690)
 	};
 
-	extern const char sSparkles[];
+	extern char sSparkles[]; // 2008 RTTI names mangle the template arg as 3PADA (char[], .data), see ??_R0 Described<...>
 
 	class Sparkles : public DescribedCreatable<Sparkles, Instance, sSparkles>,
 					 public IRenderable,

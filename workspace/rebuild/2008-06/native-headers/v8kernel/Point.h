@@ -3,7 +3,9 @@
 #include "v8kernel/Body.h"
 
 namespace RBX {
-	class Point : RBX::KernelIndex
+	// public base (2008): the original Point RTTI base array points to the KernelIndex R1 at 008a8c98 with attributes 0x40;
+	// the private base emitted a second R1 (attributes 0x4D) for Point (datascan conflicting-mapping, 12-13).
+	class Point : public RBX::KernelIndex
 	{
 	public: // this is meant to be private
 		int numOwners;

@@ -46,6 +46,9 @@ namespace Ogre
 		// engine argument. INFERRED: the name (registry placeholder func_0054acf0; the 2007 analog FUN_00533160 reads
 		// VisualEngine +0x7f4 directly) and const.
 		bool getUseLargeVertexBuffer() const { return useLargeVertexBuffer; }
+		// openrbx appdraw/VisualEngine.h:94 getSceneManager() returns +0x04; sparkle 00674790 exact only through this
+		// accessor (evaluation order of the createParticleSystem receiver vs its argument temporaries).
+		SceneManager* getSceneManager() const { return sceneManager; }
 		SceneManager* sceneManager;             // +0x04 dynamic_cast<RbxSceneManager*> 0067ba33, Root::destroySceneManager
 		Camera* camera;                         // +0x08 sceneManager->createCamera("Camera") 0067ba68
 		RenderTarget* renderTarget;             // +0x0c Root::createRenderWindow 0067b279, Root::detachRenderTarget 0067a17e

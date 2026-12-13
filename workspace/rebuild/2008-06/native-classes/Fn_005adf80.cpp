@@ -21,7 +21,8 @@ const char* safe_lua_tostring(lua_State* thread, int index)
 }
 }
 
-ScriptContext& ScriptContext::getContext(lua_State* thread)
+// dsw 12-13: inline (select-any COMDAT) like the other ScriptContext units' copies; 005a86e0 is a single folded copy.
+inline ScriptContext& ScriptContext::getContext(lua_State* thread)
 {
     lua_pushlightuserdata(thread, RBX_LUA_GLOBAL_SCRIPTCONTEXT);
     lua_gettable(thread, LUA_GLOBALSINDEX);

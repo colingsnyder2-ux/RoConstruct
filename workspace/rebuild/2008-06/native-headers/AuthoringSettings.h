@@ -7,7 +7,7 @@
 // "ShowDepricatedObjects" (+0x130, spelled so in the binary) and "ShowPreliminaryObjects" (+0x131),
 // category "Browsing", from dynamic initializers 007ee980/007ee950. The binary's ClassName
 // parameter is const char* const*; the shared donor templates take const char** (mangling only).
-extern char sAuthoringSettings[];
+extern const char sAuthoringSettings[]; // 2008 RTTI names mangle the template arg as 3QBDB (const char[], .rdata), see ??_R0 GlobalSettingsItem<...>
 class AuthoringSettings : public RBX::GlobalSettingsItem<AuthoringSettings, sAuthoringSettings> {
 public:
     bool showDepricatedObjects;
