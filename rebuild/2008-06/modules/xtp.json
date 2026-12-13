@@ -4,6 +4,16 @@
  "mfc_import": true,
  "layers": [
   {
+   "name": "variants",
+   "mode": "recipe",
+   "recipe": "xtp-11.2.2-lib-strlen-rv",
+   "files": "Source/Common/XTPDrawHelpers.cpp Source/Ribbon/XTPRibbonSystemButton.cpp",
+   "direct": true,
+   "flags": "/O2 /MD /GS /EHsc /Ob1",
+   "extra_defines": "_MBCS",
+   "note": "rv: the two members the gated XTP.lib carries as variants (see libs.py xtp-11.2.2-lib-strlen-rv): XTPDrawHelpers without the XTPEnumFontFamExProc body (layout owns it), XTPRibbonSystemButton without PopupBarButton CreateObject/ctor (CreateObjFix2008.cpp owns them). Earlier layer wins over upstream."
+  },
+  {
    "name": "upstream",
    "mode": "recipe",
    "recipe": "xtp-11.2.2-lib-strlen",
@@ -11,7 +21,12 @@
    "direct": true,
    "flags": "/O2 /MD /GS /EHsc /Ob1",
    "extra_defines": "_MBCS",
-   "note": "_MBCS: original imports _mbschr/_ismbc*/_mbstok_s from XTP code (CXTPControl::SetPrompt 006ab030 calls _mbschr; ours strchr) - import agent 12-06"
+   "exclude": [
+    "Source/Common/XTPDrawHelpers_n23.cpp",
+    "Source/Ribbon/XTPRibbonSystemButton_n23.cpp",
+    "Source/Ribbon/XTPRibbonSystemButton_n23b.cpp"
+   ],
+   "note": "exclude: stray experiment copies left in the upstream tree by lane n23 (they would add xtpdrawhelpers_n23/xtpribbonsystembutton_n23*.obj members). _MBCS: original imports _mbschr/_ismbc*/_mbstok_s from XTP code (CXTPControl::SetPrompt 006ab030 calls _mbschr; ours strchr) - import agent 12-06"
   },
   {
    "name": "internals",

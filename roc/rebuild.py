@@ -747,10 +747,33 @@ def _twin(path, overlay):
         return Path(ov) / "-outside-"
 
 
+def _origtree_mount(spec):
+    """origtree layers: make the build tree visible at its original build path (e.g. d:\\Roblox\\...\\g3d) through
+    `subst` + a directory junction, so __FILE__ / assert strings carry the 2008 build paths. Returns the mounted dir."""
+    drive, tree = spec["drive"], Path(spec["tree"]).resolve()
+    base = ROOT / "out" / "origroot"
+    mounted = Path(drive + "\\" + spec["dir"])
+    link = base / spec["dir"]
+    if not mounted.exists() or not os.path.samefile(mounted, tree):
+        found = subprocess.run(["subst"], capture_output=True, text=True).stdout.upper()
+        if drive.upper() + "\\" not in found:
+            if Path(drive + "\\").exists():
+                raise RuntimeError("origtree: %s exists and is not a subst drive" % drive)
+            base.mkdir(parents=True, exist_ok=True)
+            subprocess.run(["subst", drive, str(base)], check=True)
+        link.parent.mkdir(parents=True, exist_ok=True)
+        if link.exists() or os.path.lexists(link):
+            subprocess.run(["cmd", "/c", "rmdir", str(link)], check=True)
+        subprocess.run(["cmd", "/c", "mklink", "/J", str(link), str(tree)], check=True, capture_output=True)
+    return mounted
+
+
 def compile_direct(client, sources, out_dir, includes, defines, flags="/O2 /GS- /EHsc /MD", cl=BUILD, append=None,
-                   overlay=None, cl_variant=None):
+                   overlay=None, cl_variant=None, origtree=None):
     """Plain whole-file cl /c build (no mining wrapper): header search order is the ABI choice.
-    append: a header included after each source, e.g. template bodies a tree declares but never defines."""
+    append: a header included after each source, e.g. template bodies a tree declares but never defines.
+    origtree: {drive, dir, tree, cwd: "tree"|"root", subdir: {dir: spelling}, source: optional fixed relative source arg}:
+    compile as the original build did, from the original path (relative source argument, /I via the original dir)."""
     tc = toolchain(cl, variant=cl_variant)
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -817,7 +840,7 @@ def compile_direct(client, sources, out_dir, includes, defines, flags="/O2 /GS- 
     config = [client, cl, flags, defines, cache_path(append) if append else None,
               {k: cache_path(v) if isinstance(v, Path) else v for k, v in tc.items()},
               [(cache_path(p), content(p)) for p in compiler_files],
-              [os.environ.get(k, "") for k in ("CL", "_CL_")]]
+              [os.environ.get(k, "") for k in ("CL", "_CL_")], origtree]
 
     def signature(orig, src, deps):
         files = sorted(set(([Path(orig)] if Path(orig).exists() else []) + [src]
@@ -876,7 +899,16 @@ def compile_direct(client, sources, out_dir, includes, defines, flags="/O2 /GS- 
         siblings = [src.parent, Path(orig).parent] if src != Path(orig) else []
         args = ["/nologo", "/c"] + flags.split() + ["/D" + d for d in defines.split()] + \
                ["/I" + str(i) for i in siblings + list(includes)] + ["/showIncludes", "/Fo" + src.stem + ".obj", str(unit)]
-        code, text = run(tc, "cl", args, out)
+        cwd = out
+        if origtree:
+            mounted = _origtree_mount(origtree)
+            tree = str(Path(origtree["tree"]))
+            rel = Path(unit).relative_to(tree)
+            sub = origtree.get("subdir", {}).get(rel.parts[0], rel.parts[0])
+            cwd = mounted if origtree.get("cwd", "tree") == "tree" else ROOT
+            arg = origtree.get("source") or ".\\" + "\\".join((sub,) + rel.parts[1:])
+            args = [a.replace(tree, str(mounted)) for a in args[:-3]] + ["/showIncludes", "/Fo" + str(out / (src.stem + ".obj")), arg]
+        code, text = run(tc, "cl", args, cwd)
         included = [_host_include(p) for p in re.findall(r"^Note: including file:\s*(.+?)\s*$", text, re.M)]
         command_file.write_text(json.dumps({"compiler": str(tc.get("cl")), "args": args,
             "cwd": str(out), "source": str(src), "source_sha256": content(src),

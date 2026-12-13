@@ -5,6 +5,15 @@
  "force_owned": true,
  "layers": [
   {
+   "name": "llex",
+   "mode": "recipe",
+   "recipe": "lua-5.1.4-dll-nolstr",
+   "files": "llex.c",
+   "direct": true,
+   "flags": "/O2 /GS- /MD /TP /DNDEBUG /DWIN32 /D_WINDOWS",
+   "note": "rv: the gated lib's llex member (n23): Lua 5.1.4 llex.c compiled as C, luaconf.h without LUA_COMPAT_LSTR (the 2008 exe has no 'nesting of [[...]] is deprecated' string), no boost header. Earlier layer wins over the rbxgs 5.1.1 llex.c."
+  },
+  {
    "name": "math",
    "mode": "direct",
    "dir": "tools/rbxgs/Client/App/lua-5.1.1/src",
@@ -20,6 +29,7 @@
    "dir": "tools/rbxgs/Client/App/lua-5.1.1/src",
    "files": "lapi.c lauxlib.c lbaselib.c lcode.c ldblib.c ldebug.c ldo.c ldump.c lfunc.c lgc.c linit.c liolib.c llex.c lmem.c loadlib.c lobject.c lopcodes.c loslib.c lparser.c lstate.c lstring.c lstrlib.c ltable.c ltablib.c ltm.c lundump.c lvm.c lzio.c",
    "flags": "/O2 /GS- /MD /EHsc /TP /DNDEBUG",
+   "exclude": ["llex.c"],
    "extra_includes": [
     "tools/libs/boost_1_34_1"
    ]
