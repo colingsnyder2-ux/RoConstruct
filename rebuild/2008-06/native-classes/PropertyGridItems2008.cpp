@@ -39,14 +39,25 @@ XBrickColorItem::XBrickColorItem(const RBX::Reflection::TypedPropertyDescriptor<
 {
 }
 
-// dedup: XBrickColorItem::OnDrawItemValue defined in Fn_0043d5b0.obj
+BOOL XBrickColorItem::OnDrawItemValue(CDC& dc, CRect rcValue)
+{
+    if (GetValue() == "")
+        return FALSE;
+    return CXTPPropertyGridItemColor::OnDrawItemValue(dc, rcValue);
+}
 Vector3Item::Vector3Item(const RBX::Reflection::TypedPropertyDescriptor<G3D::Vector3>* property, CPropGrid* grid)
     : Vector3ItemBase(property, grid)
 {
     components[0] = components[1] = components[2] = NULL;
 }
 
-// dedup: Vector3Item::update defined in Fn_0043d790.obj
+void Vector3Item::update(RBX::SelectionGroup* group)
+{
+    Vector3ItemBase::update(group);
+    for (int i = 0; i < 3; ++i)
+        if (components[i])
+            components[i]->update(group);
+}
 BOOL Vector3Item::OnAfterEdit(CString& strValue)
 {
     G3D::Vector3 value(0.0f, 0.0f, 0.0f);
@@ -54,7 +65,14 @@ BOOL Vector3Item::OnAfterEdit(CString& strValue)
     return RBX::StringConverter<G3D::Vector3>::convertToValue(text, value);
 }
 
-// dedup: Vector3Item::OnAddChildItem defined in Fn_0043dae0.obj
+void Vector3Item::OnAddChildItem()
+{
+    CXTPPropertyGridItem::OnAddChildItem();
+    for (int i = 0; i < 3; ++i) {
+        components[i] = new Vector3ComponentItem(descriptor, grid, i);
+        AddChildItem(components[i]);
+    }
+}
 Vector3ComponentItem::Vector3ComponentItem(const RBX::Reflection::TypedPropertyDescriptor<G3D::Vector3>* property, CPropGrid* grid, int component)
     : Vector3ItemBase(property, grid), component(component), value(0.0f, 0.0f, 0.0f)
 {
