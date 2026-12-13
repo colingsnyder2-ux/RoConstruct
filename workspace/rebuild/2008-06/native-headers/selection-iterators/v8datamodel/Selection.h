@@ -18,7 +18,7 @@ class __declspec(novtable) ISelectionBase {
 // The original RTTI (.?AV?$FactoryProduct@VSelection@RBX@@VInstance@2@$1?sSelection@2@3QBDB@RBX@@, string 0082ec58)
 // says const char array, but the identity registry binds every Selection template row to the 3PADA (char array)
 // names, so the declaration stays non-const until those rows are rebound (proposal; const loses 19 proven rows).
-extern char sSelection[];
+extern const char sSelection[]; // 2008 RTTI names mangle the template arg as 3QBDB (const char[], .rdata), see ??_R0 Described<...>
 
 // Original RTTI: notifier at 0x130, ancestor listener at 0x150;
 // factory 00409620 allocates 0x174 and calls the constructor 00568180.

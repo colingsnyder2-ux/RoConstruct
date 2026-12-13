@@ -1,0 +1,2 @@
+EnumDescriptorRegistry.obj=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/ox/EnumDescriptorRegistry.obj
+client_win_CClassTreeView.cpp.obj=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/ox/ctv/client_win_CClassTreeView.cpp.obj

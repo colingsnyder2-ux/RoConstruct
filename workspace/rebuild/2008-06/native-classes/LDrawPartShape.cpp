@@ -2,7 +2,7 @@
 #include "util/LDrawEntities.h"
 
 namespace RBX { namespace LDraw2Lua {
-bool LDrawPart::writeShape(std::ostream& out, const NativeRobloxPart* part) const
+bool LDrawCommand::writeShape(std::ostream& out, const NativeRobloxPart* part) const
 {
     out << "-- " << "Part Description -------------------------------------" << "\n";
     out << "part = Instance.new(\"Part\")" << "\n";

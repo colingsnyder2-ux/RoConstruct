@@ -1,0 +1,5 @@
+"/alternatename:?send@?$DescriptorDictionary@VClassDescriptor@Reflection@RBX@@@Network@RBX@@QAEXAAVBitStream@RakNet@@@Z=?send@ClassDictionarySender@Network@RBX@@QAEXAAVBitStream@RakNet@@@Z"
+"/alternatename:?send@?$DescriptorDictionary@VPropertyDescriptor@Reflection@RBX@@@Network@RBX@@QAEXAAVBitStream@RakNet@@@Z=?send@PropDictionarySender@Network@RBX@@QAEXAAVBitStream@RakNet@@@Z"
+"/alternatename:?receive@Receiver@?$DescriptorDictionary@VClassDescriptor@Reflection@RBX@@@Network@RBX@@QAEXAAVBitStream@RakNet@@@Z=?receive@ClassDictionaryReceiver@Network@RBX@@QAEXAAVBitStream@RakNet@@@Z"
+"/alternatename:?receive@Receiver@?$DescriptorDictionary@VPropertyDescriptor@Reflection@RBX@@@Network@RBX@@QAEXAAVBitStream@RakNet@@@Z=?receive@PropDictionaryReceiver@Network@RBX@@QAEXAAVBitStream@RakNet@@@Z"
+"/alternatename:?sub_004b3dd0@?$GuidItem@VInstance@RBX@@@RBX@@QAEXABUData@Guid@2@@Z=?f@S@@QAEXABUKey@@@Z"

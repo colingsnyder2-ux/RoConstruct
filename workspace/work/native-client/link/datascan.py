@@ -18,8 +18,10 @@ names = collections.defaultdict(list); starts = set(); objof = {}
 for l in open(mp, errors='ignore'):
     m = re.match(r'\s*000[1-4]:[0-9a-f]{8}\s+(\S+)\s+([0-9a-f]{8})\s+(f?)\s*i?\s*(\S*)', l)
     if m:
-        va = int(m[2], 16); names[va].append(m[1]); objof[va] = m[4]
+        va = int(m[2], 16); names[va].append((m[1], m[4]))
         if m[3] == 'f': starts.add(va)
+for va, es in names.items():  # 12-13 (owner B): a vtable/vbtable name beats an alias at the same VA; name and obj come from the same map entry
+    es.sort(key=lambda e: not e[0].startswith(('??_7', '??_8'))); objof[va] = es[0][1]; names[va] = [e[0] for e in es]
 st = sorted(starts); allva = sorted(names)
 BIG = bytes.fromhex('c7a1bad1dbaa1b4ba53ad05e9e3a1c45')
 def coffsizes(d):  # {symbol: size} for symbols in data sections: COMDAT sole symbol = raw size, else gap to next symbol in the section / section end (12-07)

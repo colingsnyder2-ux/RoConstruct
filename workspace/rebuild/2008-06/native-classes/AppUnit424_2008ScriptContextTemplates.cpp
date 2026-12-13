@@ -104,33 +104,33 @@ extern void __cdecl valueToVariant(RBX::Reflection::Value*, VARIANT*);          
 extern HRESULT __cdecl reportWorkspaceSiteError(REFCLSID, const std::exception&);   // 00429360
 
 // 0042e0c0 (ILuaFunction slot 7 of CComObject<CLuaFunction>, ret 0x48; catch funclet 0042e350).
-STDMETHODIMP CLuaFunction::Call(VARIANT arg1, VARIANT arg2, VARIANT arg3, VARIANT arg4, VARIANT* result)
-{
-	AFX_MANAGE_STATE(AfxGetAppModuleState());
-	try
-	{
-		LuaArgs args;
-		args.push(arg1);
-		args.push(arg2);
-		args.push(arg3);
-		args.push(arg4);
-		std::auto_ptr<RBX::Reflection::ValueCollection> values;
-		{
-			RBX::DataModel::Lock lock(dataModel);
-			RBX::ScriptContext* scriptContext = RBX::ServiceProvider::create<RBX::ScriptContext>(dataModel.get());
-			RBX::Security::Impersonator impersonate(identity);
-			values = scriptContext->call(function, args.values);
-		}
-		if (!values->empty())
-			valueToVariant(&values->front(), result);
-		return S_OK;
-	}
-	catch (std::exception& e)
-	{
-		RBX::StandardOut::singleton()->print(RBX::MESSAGE_WARNING, "CLuaFunction::Call failed, %s", e.what());
-		return reportWorkspaceSiteError(CLSID_LuaFunction, e);
-	}
-}
+// dedup (ss): CLuaFunction::Call defined in client_app_v8datamodel_Value.cpp.obj (layout Value.cpp, byte-identical)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class boost::shared_ptr<RBX::ScriptContext>;

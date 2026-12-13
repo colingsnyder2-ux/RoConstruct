@@ -1,0 +1,9 @@
+dup5_client_app_v8datamodel_PartInstance.obj=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/rw2/pi/pi1.obj
+pre5962_pre5872_analog_nodz.lib=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/rw2/xtp/pre5962_pre5872_analog_nodz.lib
+Fn_00401390.obj=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/rw2/ab/ab1.obj
+Fn_00432e30.obj=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/rw2/mp/mp0.obj
+Fn_00411be0.obj=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/rw2/cp/cp0.obj
+PropertyGridItems2008.obj=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/rw2/pg1/PropertyGridItems2008.obj
+PrimitiveLifetime.obj=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/rw2/pl2/PrimitiveLifetime.obj
+G3DRenderDevice.obj=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/rw2/gd2/G3DRenderDevice.obj
+rw3.obj=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/rw2/rv/rv2.obj

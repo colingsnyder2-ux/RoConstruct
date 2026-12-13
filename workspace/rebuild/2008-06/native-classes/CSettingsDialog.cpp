@@ -1,8 +1,13 @@
 #include "CSettingsDialog.h"
+#include "CSettingsExplorer.h"
 #include "v8datamodel/GlobalSettings.h"
 #include "v8datamodel/Selection.h"
 
 IMPLEMENT_DYNCREATE(CSettingsDialog, CDialog)
+// CSettingsExplorer's runtime class is in this unit: GetRuntimeClass 00466b80 and CreateObject 00466b90 follow
+// CSettingsDialog::GetRuntimeClass 00466b60, and its base getter 00466b70 is `jmp` to CInstanceExplorer's
+// GetThisClass (CInstanceExplorer is another TU). Its vtables 0081bdcc..0081bdf4 sit in this unit's .rdata.
+IMPLEMENT_DYNCREATE(CSettingsExplorer, CInstanceExplorer)
 
 BEGIN_MESSAGE_MAP(CSettingsDialog, CDialog)
     ON_BN_CLICKED(1002, &CSettingsDialog::OnResetSettings)

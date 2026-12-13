@@ -222,7 +222,7 @@ void CRobloxView::OnInsertFromFile() {
 }
 
 void CRobloxView::OnInsertFromFileAt() {
-    insertFromFile(1);
+    insertFromFile(2);   // 00459550: push 2
 }
 
 LRESULT CRobloxView::updateReflector(WPARAM, LPARAM) {
@@ -233,5 +233,4 @@ void CRobloxView::OnUpdateAlwaysEnable(CCmdUI* pCmdUI) {
     pCmdUI->Enable(TRUE);
 }
 
-void CRobloxView::insertFromFile(int mode) {
-}
+// insertFromFile(int) 00459420 is Fn_00459420.cpp (the empty stub here duplicated it).

@@ -1,0 +1,2 @@
+pre5961_pre5871_unplaced.lib=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/dla/1/pre5961_pre5871_unplaced.lib
+pre5962_pre5872_analog_nodz.lib=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/dla/4/pre5962_pre5872_analog_nodz.lib

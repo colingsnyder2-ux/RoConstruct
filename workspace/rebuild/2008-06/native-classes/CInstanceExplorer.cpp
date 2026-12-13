@@ -123,7 +123,7 @@ CString CInstanceRecord::CNameItem::GetCaption(CXTPReportColumn*)
     return instance->getName().c_str();
 }
 
-IMPLEMENT_DYNCREATE(CSettingsExplorer, CInstanceExplorer)
+// IMPLEMENT_DYNCREATE(CSettingsExplorer, CInstanceExplorer) is in CSettingsDialog.cpp (original 00466b70..00466b90).
 
 // Original 00466d40 (both listener slots): only GlobalSettings items are explored.
 void CSettingsExplorer::onEvent(const RBX::Instance* source, RBX::DescendantAdded event)

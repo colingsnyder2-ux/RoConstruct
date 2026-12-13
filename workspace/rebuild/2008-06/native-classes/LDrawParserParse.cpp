@@ -7,14 +7,14 @@
 
 namespace RBX { namespace LDraw2Lua {
 extern std::auto_ptr<LDraw2RobloxMapRoot> currentMap;
-typedef char LDrawPartSize[sizeof(LDrawPart) == 0x90 ? 1 : -1];
+typedef char LDrawPartSize[sizeof(LDrawCommand) == 0x90 ? 1 : -1];
 
 void LDrawParser::parse(std::ostream& out)
 {
     out << "-- " << "Roblox LDraw2Lua Conversion" << "\n";
     out << "-- " << "FileName: " << fileName.c_str() << "\n";
     out << "\n";
-    LDrawModel model("LDrawModel");
+    LuaWriter model("LDrawModel");
     {
         std::ifstream file(fileName.c_str());
         char buffer[2048];
@@ -22,7 +22,7 @@ void LDrawParser::parse(std::ostream& out)
             int type;
             file >> type;
             if (type == 1) {
-                LDrawPart* part = new LDrawPart(currentMap.get());
+                LDrawCommand* part = new LDrawCommand(currentMap.get());
                 part->type = 1;
                 int color = -1;
                 file >> color;

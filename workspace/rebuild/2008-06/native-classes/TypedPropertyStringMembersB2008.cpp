@@ -115,11 +115,11 @@ bool TypedPropertyDescriptor<MeshId>::setStringValue(DescribedBase* instance, co
 }
 
 // 0056e0c0 (vtable 008158d4 slot 7)
-template<>
-std::string TypedPropertyDescriptor<std::string>::getStringValue(const DescribedBase* instance) const
-{
-	return getValue(instance);
-}
+// dedup (ss): getStringValue<std::string> defined in dup5_client_app_v8tree_enumproperty.obj (layout enumproperty.cpp, byte-identical)
+template<> std::string TypedPropertyDescriptor<std::string>::getStringValue(const DescribedBase* instance) const;
+
+
+
 
 // 0056e310 (vtable 00832c28 slot 7)
 template<>

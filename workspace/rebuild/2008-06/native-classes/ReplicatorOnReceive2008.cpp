@@ -1,11 +1,11 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_onrecv /I{headers}/mark-outofline /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/mark-outofline /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
 // 2008-06 native RBX::Network::Replicator::OnReceive 004b8c20 (inactive). Replaces the mined analog src/2008-06/004b8c20.cpp
 // (stand-in classes) so the pending marker item is the real Replicator::MarkerItem. Shape after the donor tools/rbxgs
 // Client/Network/Replicator.cpp OnReceive. Branches (jump table 004b90f8/004b90d4, ids 0x0d..0x4f): 0x18 ID_TIMESTAMP 004abc00,
 // 0x0d/0x10 connection accepted/new incoming -> send dictionaries (ID 0x4d), 0x4d ID_DICTIONARIES receive, 0x13 lost, 0x12
 // disconnect notification, 0x4e ID_DATA 004b8b60, 0x4f ID_REQUEST_MARKER, 0x4b ID_SET_GLOBALS.
-// Needs the scratch header _scratch_onrecv/Network/Replicator2008.h (OnReceive_ID_TIMESTAMP 004abc00, receiveData 004b8b60,
-// DescriptorDictionary::send / ::Receiver::receive).
+// Uses Network/Replicator2008.h (OnReceive_ID_TIMESTAMP 004abc00, receiveData 004b8b60, DescriptorDictionary::send /
+// ::Receiver::receive) and reflection/signal.h (arity-3 fire), folded in from _scratch_onrecv (lane dr, 2026-12-13).
 #include "Network/Replicator2008.h"
 #include "Network/Players.h"
 #include "util/standardout.h"

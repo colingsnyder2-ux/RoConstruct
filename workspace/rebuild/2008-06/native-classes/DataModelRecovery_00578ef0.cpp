@@ -11,7 +11,26 @@
 #include "v8datamodel/ChangeHistoryService.h"
 
 namespace RBX {
-// dedup: DataModel::clearContents defined in Fn_00578ef0.obj
+void DataModel::clearContents()
+{
+    workspace->setMouseCommand(NULL);
+    workspace->removeAllChildren();
+    workspace->setCamera(NULL);
+    starterPackService->removeAllChildren();
+    if (Teams* teams = find<Teams>())
+        teams->removeAllChildren();
+    if (SpawnerService* spawners = find<SpawnerService>())
+        spawners->ClearSpawners();
+    if (ChangeHistoryService* history = find<ChangeHistoryService>())
+        history->reset();
+    if (Lighting* lighting = find<Lighting>())
+        lighting->removeAllChildren();
+    if (ScriptContext* script = find<ScriptContext>())
+    {
+        script->closeState();
+        ScriptContext::propScriptsDisabled.setValue(script, false);
+    }
+}
 DataModel::~DataModel()
 {
     if (runService)

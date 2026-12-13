@@ -1142,35 +1142,35 @@ void RenderDevice::setShininess(float s) {
 }
 
 
-// dsx: RenderDevice::setRenderMode defined out of line elsewhere (LNK4006 dup cut)
+void RenderDevice::setRenderMode(RenderMode m) {
+    minStateChange();
 
+    if (m == RENDER_CURRENT) {
+        return;
+    }
 
+    if (state.renderMode != m) {
+        minGLStateChange();
+        state.renderMode = m;
+        switch (m) {
+        case RENDER_SOLID:
+            glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+            break;
 
+        case RENDER_WIREFRAME:
+            glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+            break;
 
+        case RENDER_POINTS:
+            glPolygonMode(GL_FRONT_AND_BACK, GL_POINT);
+            break;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+        case RENDER_CURRENT:
+            return;
+            break;
+        }
+    }
+}
 
 
 RenderDevice::RenderMode RenderDevice::renderMode() const {
@@ -1710,62 +1710,62 @@ double RenderDevice::alphaTestReference() const {
 }
 
 
-// dsx: RenderDevice::setAlphaTest defined out of line elsewhere (LNK4006 dup cut)
+void RenderDevice::setAlphaTest(AlphaTest test, double reference) {
+    debugAssert(! inPrimitive);
 
+    minStateChange();
 
+	if (test == ALPHA_CURRENT) {
+		return;
+	}
 
+    if ((state.alphaTest != test) || (state.alphaReference != reference)) {
+        minGLStateChange();
+        if (test == ALPHA_ALWAYS_PASS) {
+            
+            glDisable(GL_ALPHA_TEST);
 
+        } else {
 
+            glEnable(GL_ALPHA_TEST);
+            switch (test) {
+            case ALPHA_LESS:
+                glAlphaFunc(GL_LESS, reference);
+                break;
 
+            case ALPHA_LEQUAL:
+                glAlphaFunc(GL_LEQUAL, reference);
+                break;
 
+            case ALPHA_GREATER:
+                glAlphaFunc(GL_GREATER, reference);
+                break;
 
+            case ALPHA_GEQUAL:
+                glAlphaFunc(GL_GEQUAL, reference);
+                break;
 
+            case ALPHA_EQUAL:
+                glAlphaFunc(GL_EQUAL, reference);
+                break;
 
+            case ALPHA_NOTEQUAL:
+                glAlphaFunc(GL_NOTEQUAL, reference);
+                break;
 
+            case ALPHA_NEVER_PASS:
+                glAlphaFunc(GL_NEVER, reference);
+                break;
 
+            default:
+                debugAssertM(false, "Fell through switch");
+            }
+        }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+        state.alphaTest = test;
+        state.alphaReference = reference;
+    }
+}
 
 
 
@@ -2654,38 +2654,38 @@ void RenderDevice::endPrimitive() {
 }
 
 
-// dsx: RenderDevice::countTriangles defined out of line elsewhere (LNK4006 dup cut)
+void RenderDevice::countTriangles(RenderDevice::Primitive primitive, int numVertices) {
+	switch (primitive) {
+    case LINES:
+        triangleCount += (numVertices / 2);
+        break;
 
+    case LINE_STRIP:
+        triangleCount += (numVertices - 1);
+        break;
 
+    case TRIANGLES:
+        triangleCount += (numVertices / 3);
+        break;
 
+    case TRIANGLE_STRIP:
+    case TRIANGLE_FAN:
+        triangleCount += (numVertices - 2);
+        break;
 
+    case QUADS:
+        triangleCount += ((numVertices / 4) * 2);
+        break;
 
+    case QUAD_STRIP:
+        triangleCount += (((numVertices / 2) - 1) * 2);
+        break;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    case POINTS:
+        triangleCount += numVertices;
+        break;
+    }
+}
 
 
 void RenderDevice::setTexture(

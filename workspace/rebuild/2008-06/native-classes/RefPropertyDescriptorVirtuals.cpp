@@ -34,11 +34,11 @@ void RefPropertyDescriptor::getVariant(const DescribedBase* instance, Value& val
     value = getRefValue(instance);
 }
 
-// dedup: RBX::Reflection::RefPropertyDescriptor::setVariant defined in Fn_005da5b0.obj
-
-
-
-
+void RefPropertyDescriptor::setVariant(RBX::Reflection::DescribedBase* instance, const RBX::Reflection::Value& value) const
+{
+	boost::shared_ptr<RBX::Reflection::DescribedBase> ref = value.get<boost::shared_ptr<RBX::Reflection::DescribedBase> >();
+	setRefValue(instance, ref.get());
+}
 
 // 005defb0 FOLDED (openrbx reflection/property.h inline body).
 std::string RefPropertyDescriptor::getStringValue(const DescribedBase* instance) const

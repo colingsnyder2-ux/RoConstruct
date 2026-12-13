@@ -311,20 +311,20 @@ namespace RBX
 			return stream;
 		}
 
-		template<>
-		void serialize<std::string>(const Reflection::ConstProperty& property, RakNet::BitStream& bitStream) // 004a6d00
-		{
-			bitStream << property.getStringValue();
-		}
+		// dedup (ss): serialize/deserialize<std::string> defined in dup5_client_network_Streaming.obj (layout Streaming.cpp, byte-identical)
+		template<> void serialize<std::string>(const Reflection::ConstProperty& property, RakNet::BitStream& bitStream); // 004a6d00
+		template<> void deserialize<std::string>(Reflection::Property& property, RakNet::BitStream& bitStream); // 004a6d60
 
-		template<>
-		void deserialize<std::string>(Reflection::Property& property, RakNet::BitStream& bitStream) // 004a6d60
-		{
-			std::string value;
-			bitStream >> value;
-			if (property.getInstance())
-				property.getDescriptor().setStringValue(property.getInstance(), value);
-		}
+
+
+
+
+
+
+
+
+
+
 
 		RakNet::BitStream& operator>>(RakNet::BitStream& stream, BrickColor& value)             // 004a7000
 		{

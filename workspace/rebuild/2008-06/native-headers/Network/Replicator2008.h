@@ -135,10 +135,19 @@ namespace RBX
 		{
 			std::map<const Descriptor*, int> dictionary;                            // +0x00
 			int bits;                                                               // +0x20
-			std::vector<const Descriptor*> descriptors;                             // +0x24
-			int receiveBits;                                                        // +0x3c INFERRED name
-			int reserved;                                                           // +0x40 INFERRED: required by the 0x44 stride
 		public:
+			// Receive half at +0x24: OnReceive 004b8c20 calls 004b1710 (class) / 004b17f0 (prop) with this = dictionary+0x24
+			// (thiscall (BitStream&), ret 4). Struct name INFERRED.
+			struct Receiver
+			{
+				std::vector<const Descriptor*> descriptors;                         // +0x24
+				int receiveBits;                                                    // +0x3c INFERRED name
+				int reserved;                                                       // +0x40 INFERRED: required by the 0x44 stride
+				void receive(RakNet::BitStream& bitStream);
+			};
+			Receiver receiver;
+			// 004addb0 (class) / 004adec0 (prop): thiscall (BitStream&), ret 4, writes the whole dictionary (OnReceive 004b8c20).
+			void send(RakNet::BitStream& bitStream);
 			// 004b1570 (classNames) / 004b1620 (propNames): fill the dictionary from every registered descriptor (body not
 			// recovered; the Replicator constructor 004b9bd0 calls them).
 			DescriptorDictionary();
@@ -150,8 +159,8 @@ namespace RBX
 			void receive(RakNet::BitStream& bitStream, const Descriptor*& descriptor)
 			{
 				unsigned int index = 0;
-				bitStream.ReadBits((unsigned char*)&index, receiveBits, true);
-				descriptor = descriptors[index];
+				bitStream.ReadBits((unsigned char*)&index, receiver.receiveBits, true);
+				descriptor = receiver.descriptors[index];
 			}
 		};
 	}
@@ -388,6 +397,12 @@ namespace RBX
 			// 004a2c20 calls it non-virtually (`call 0x4b8c20`) and the Replicator vtables name the real override.
 			virtual void Update(RakPeerInterface* peer);                            // 004b1240
 			virtual PluginReceiveResult OnReceive(RakPeerInterface* peer, Packet* packet); // 004b8c20
+		private:
+			// 004abc00 (thiscall (Packet*), ret 4) INFERRED name: OnReceive's ID_TIMESTAMP branch, returns a PluginReceiveResult.
+			PluginReceiveResult OnReceive_ID_TIMESTAMP(Packet* packet);
+			// 004b8b60 (thiscall (Packet*), ret 4) INFERRED name after the donor ID_DATA branch: Mark + BitStream + readItems.
+			void receiveData(Packet* packet);
+		public:
 
 		protected:
 			// Virtual slots 16..21 (see the vtable notes above). Slot 16 has no donor counterpart: INFERRED name from its

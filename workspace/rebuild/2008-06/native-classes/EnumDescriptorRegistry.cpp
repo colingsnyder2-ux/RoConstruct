@@ -20,6 +20,17 @@ namespace RBX
 			return enums;
 		}
 
+		// 0056bff0 / 0056c020: out-of-line begin/end of allEnums() (checked const_iterator, called by CClassTreeView::OnInitialUpdate 00435eb0).
+		std::vector<const EnumDescriptor*>::const_iterator EnumDescriptor::enumsBegin()
+		{
+			return allEnums().begin();
+		}
+
+		std::vector<const EnumDescriptor*>::const_iterator EnumDescriptor::enumsEnd()
+		{
+			return allEnums().end();
+		}
+
 		// 0056c520: function-local static map 00974b34 (guard 00974b54, _Tree ctor 00446110, atexit 007fd200).
 		std::map<const Name*, const EnumDescriptor*>& EnumDescriptor::allEnumsByName()
 		{

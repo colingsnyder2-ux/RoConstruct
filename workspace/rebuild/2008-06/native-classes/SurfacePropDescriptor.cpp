@@ -343,3 +343,17 @@ namespace RBX {
 	template SurfaceEnumPropDescriptor<NORM_Z, Controller::InputType>::SurfaceEnumPropDescriptor(const char*, const char*, Controller::InputType (Surface::*)() const, void (Surface::*)(Controller::InputType), Reflection::PropertyDescriptor::Functionality);
 	template SurfacePropDescriptor<NORM_Z, float>::SurfacePropDescriptor(const char*, const char*, float (Surface::*)() const, void (Surface::*)(float), Reflection::PropertyDescriptor::Functionality);
 }
+
+// lm 2026-12-13: base RBX::Reflection::PropertyDescriptor::setStringValue, which SurfaceDescriptor<id>::setStringValue
+// calls explicitly. It was supplied only by the n55 LocalMimic.obj extract (the rbxgs property.h inline `= 0 { ... }`
+// body); without that extract no linked unit defines it. Body per NativeLinkReflectionBodies.cpp:83-92 and the folded
+// exe slot 005eedf0 (mov eax,[ecx]; call [eax+0x18] hasStringValue; xor al,al; ret 8).
+// INFERRED: home. The 2008 header kept the body inline, so the original emitted it in the TUs that call it explicitly;
+// the native property.h declares it out of line, so this referencing unit carries the one definition.
+namespace RBX { namespace Reflection {
+	bool PropertyDescriptor::setStringValue(DescribedBase* instance, const std::string& text) const
+	{
+		hasStringValue();
+		return false;
+	}
+} }

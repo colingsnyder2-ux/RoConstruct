@@ -234,6 +234,19 @@ namespace RBX
 								typename boost::function_traits<CallbackSignature>::arg2_type arg2,
 								typename boost::function_traits<CallbackSignature>::arg3_type arg3);
 			};
+
+		public:
+			// INFERRED: 004a0f00 (out-of-line fire of the arity-3 signal, thiscall ret 0x40); body provided by LiveASignalFire.cpp.
+			void fire(SignalSource* source, typename boost::function_traits<CallbackSignature>::arg1_type arg1,
+					  typename boost::function_traits<CallbackSignature>::arg2_type arg2,
+					  typename boost::function_traits<CallbackSignature>::arg3_type arg3);
+
+		protected:
+			SignalDescImpl(ClassDescriptor& classDescriptor, const char* name)
+				: TSignalDesc(classDescriptor, name)
+			{
+			}
+			virtual boost::signals::connection connectGeneric(SignalInstance*, GenericSlotWrapper*, boost::signals::connect_position) const;
 		};
 
 		// Specialised implementations for different argument counts. Keeping it up to two since Roblox signals ever only had up to two arguments in 2007.

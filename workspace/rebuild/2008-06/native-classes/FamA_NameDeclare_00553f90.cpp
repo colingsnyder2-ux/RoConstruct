@@ -36,7 +36,7 @@ namespace RBX
 		return n;
 	}
 
-	const Name& Name::getNullName()
+	inline const Name& Name::getNullName() // ss: inline (select-any) so this copy and layout Name.cpp's fold (dup row)
 	{
 		static boost::once_flag nullNameFlag = BOOST_ONCE_INIT;
 		boost::call_once(initNullName, nullNameFlag);

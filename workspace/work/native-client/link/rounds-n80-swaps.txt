@@ -1,0 +1,14 @@
+RBXWorldRecovery_005e9170.obj=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/ss/r1/RBXWorldRecovery_005e9170.obj
+AppUnit49C_2008Streaming.obj=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/ss/r1/AppUnit49C_2008Streaming.obj
+CRobloxWndWindow.obj=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/ss/r1/CRobloxWndWindow.obj
+TypedPropertyStringMembersB2008.obj=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/ss/r1/TypedPropertyStringMembersB2008.obj
+AppUnit424_2008ScriptContextTemplates.obj=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/ss/r1/AppUnit424_2008ScriptContextTemplates.obj
+Leaves2008StandardOutImplicit.obj=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/ss/r1/Leaves2008StandardOutImplicit.obj
+Fn_005ade40.obj=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/ss/r1/Fn_005ade40.obj
+DataInit_Typed.obj=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/ss/r1/DataInit_Typed.obj
+G3DCoordinateFrame.obj=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/ss/base/G3DCoordinateFrame.obj
+FamA_NameDeclare_00553f90.obj=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/ss/r2/FamA_NameDeclare_00553f90.obj
+client_app_util_ContentProvider.cpp.obj=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/ss/link/client_app_util_ContentProvider.cpp.obj
+client_win_ScintillaDocView.cpp.obj=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/ss/link/client_win_ScintillaDocView.cpp.obj
+client_app_script_ScriptMiscE.cpp.obj=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/ss/link/client_app_script_ScriptMiscE.cpp.obj
+client_app_v8tree_V8treeMiscB.cpp.obj=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/ss/link/client_app_v8tree_V8treeMiscB.cpp.obj
