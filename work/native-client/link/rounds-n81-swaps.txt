@@ -1,0 +1,2 @@
+XTP.lib=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/lb/xtp/XTP.lib
+pi1.obj=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/lb/pi/pi2.obj
