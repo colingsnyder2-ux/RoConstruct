@@ -151,6 +151,12 @@ public:
     CRobloxView();
     virtual ~CRobloxView(); // 00459ba0, scalar deleting wrapper 00459fb0
     virtual void OnInitialUpdate(); // 0045a4a0
+    // Vtable 0081933c slot 23 (+0x5c) is 00760640 `jmp CWnd::Create`, the ICF-folded forwarder shared with the
+    // XTP Create overrides; the VerbBinder<CRobloxView,CView> vtable 00819174 has the plain CWnd::Create thunk there,
+    // so the override is CRobloxView's own. Body = the forwarder.
+    virtual BOOL Create(LPCTSTR className, LPCTSTR windowName, DWORD style, const RECT& rect, CWnd* parent, UINT id,
+                        CCreateContext* context = NULL)
+    { return CView::Create(className, windowName, style, rect, parent, id, context); }
     void bindExisting(UINT, RBX::Verb*);
     void bindName(UINT, const RBX::Name&);
     class CRobloxDoc* RobloxDocument() const { return reinterpret_cast<class CRobloxDoc*>(m_pDocument); }
