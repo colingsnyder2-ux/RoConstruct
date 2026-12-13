@@ -18,6 +18,7 @@
 
 // INFERRED: no native headers were available for this class, so every type
 
+#include <G3D/ReferenceCountedObject.h>
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 
@@ -67,13 +68,12 @@ extern "C" Level* __fastcall fn_004dd2e0(Level* self, int unusedEdx, int primiti
 extern "C" void __fastcall fn_004dcbb0(LevelArray* self, int unusedEdx, LevelPtr* item);    // Array<RCP<Level>>::append
 extern "C" void __fastcall fn_00500d80(LevelBuilderObj* self, int unusedEdx, LevelPtr* level, Vec3 size, int arg); // LevelBuilder ctor
 extern "C" void __fastcall fn_00500d30(void* self, int unusedEdx, int purpose);             // LevelBuilder::build
-extern "C" void __fastcall fn_0045ad90(Level* self, int unusedEdx);                         // zeroWeakPointers
 
 static inline void releaseLevel(Level* l)
 {
     if (l) {
         if (InterlockedDecrement(&l->refCount) == 0) {
-            fn_0045ad90(l, 0);
+            ((G3D::ReferenceCountedObject*)l)->ReferenceCountedObject_zeroWeakPointers();
             typedef void (__fastcall *DtorFn)(Level*, int, int);
             ((DtorFn)l->vtbl[0])(l, 0, 1);
         }

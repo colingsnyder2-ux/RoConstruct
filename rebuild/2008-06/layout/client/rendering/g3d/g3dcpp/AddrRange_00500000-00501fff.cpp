@@ -16,6 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+#include <G3D/ReferenceCountedObject.h>
 #include <windows.h>
 
 // INFERRED: no class headers were provided, so the types below are
@@ -26,7 +27,6 @@
 extern "C" void __fastcall fn_00548570(void* self);                 // Mesh::Mesh()
 extern "C" void __fastcall fn_004dd2e0(void* self, int unusedEdx, int primitive); // Level::Level(Primitive)
 extern "C" void __fastcall fn_004dcbb0(void* arr, int unusedEdx, void* ref);      // Array<RCP<Level>>::append
-extern "C" void __fastcall fn_0045ad90(void* self);                 // zeroWeakPointers
 extern "C" int  __fastcall fn_004fdaf0(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6, int a7);
 extern "C" void __fastcall fn_00500d30(void* self, int unusedEdx, int purpose);   // LevelBuilder::build
 
@@ -42,7 +42,7 @@ static void releaseRef(RCObj* p)
 {
     if (p) {
         if (InterlockedDecrement(&p->refs) == 0) {
-            fn_0045ad90(p);
+            ((G3D::ReferenceCountedObject*)p)->ReferenceCountedObject_zeroWeakPointers();
             typedef void (__thiscall *Dtor)(RCObj*, int);
             ((Dtor)p->vtbl[0])(p, 1);
         }

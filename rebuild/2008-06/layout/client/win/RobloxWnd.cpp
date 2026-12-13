@@ -93,7 +93,6 @@ extern "C" void __fastcall fn_0047cea0(void* self, int unusedEdx);   // RenderDe
 extern "C" void __fastcall fn_0045e6c0(void* self, int unusedEdx, void* arg); // CRobloxWnd::draw
 extern "C" void __fastcall fn_005c3f80(void* mark, int unusedEdx, void* profiler, bool b); // Profiling::Mark ctor
 extern "C" void __fastcall fn_005c42d0(void* mark, int unusedEdx);   // Profiling::Mark dtor
-extern "C" char* fn_00412d50(void);                                  // GlobalSettingsItem<CRenderSettings>::singleton
 
 // INFERRED: unknown global object with a vtable; slot 2 takes one pointer and returns bool.
 struct UnkIface {
@@ -127,7 +126,7 @@ extern "C" bool __fastcall fn_0045e910(char* self, int unusedEdx)
             fn_0047cea0(*(void**)(self + 0xac), 0);
             self[0x8a] = 1;
             if (self[0x8b] == 0) {
-                char* s = fn_00412d50();
+                char* s = (char*)&CRenderSettings::singleton();
                 void* arg = s ? s + 0x14 : 0;
                 if (!g_0096d510->slot2(arg) || !fn_00575820(*(void**)(self + 0x70), 0)) {
                     fn_0045beb0(self, 0);

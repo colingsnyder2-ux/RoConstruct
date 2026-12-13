@@ -1,5 +1,6 @@
 // Inactive 2008-06 native recovery: RBX::Lua signal bridge and script slots.
 // Body shapes follow the donor reconstruction; counted rows are proven by tests/record_native_lua_bridge2008.py.
+#include <boost/signals/connection.hpp>
 #include "LuaBridge2008/LuaSignalBridge2008.h"
 #include "G3D/format.h"
 #include "util/standardout.h"
@@ -266,7 +267,6 @@ extern "C" void* __fastcall fn_00595140(void* list, int unusedEdx, void* a, void
 extern "C" void __fastcall fn_00595190(void* list, int unusedEdx, int n);
 extern "C" void __fastcall fn_00595500(void* sc, int unusedEdx, void* out);
 extern "C" void __fastcall fn_00595370(void* conn, int unusedEdx);
-extern "C" void __fastcall fn_005954b0(void* sc, int unusedEdx);
 
 // INFERRED: unknown global at 0x47d410 (binder vtable)
 extern "C" char g_0047d410[];
@@ -322,5 +322,5 @@ extern "C" void __fastcall fn_00595840(Owner* self, int unusedEdx)
     fn_00595500(sc, 0, out);
     fn_00595370(out, 0);
     *((char*)self->slots + 0x24) = 1;
-    fn_005954b0(sc, 0);
+    ((boost::signals::scoped_connection*)sc)->~scoped_connection();
 }

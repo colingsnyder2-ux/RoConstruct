@@ -15,6 +15,7 @@
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
+#include "util/GuidRegistry.h"
 #include <boost/thread/once.hpp>   // 00557330 boost::call_once (Boostonce.cpp exact)
 
 // INFERRED: all types below are reconstructed from the disassembly only; no class headers were available.
@@ -31,8 +32,6 @@ struct MapIter {
 };
 
 extern "C" {
-    void __fastcall fn_00563090(void* mutex, int unusedEdx);                     // GuidRegistryMutex::lock
-    void __fastcall fn_005630e0(void* mutex, int unusedEdx);                     // GuidRegistryMutex::unlock
     int  __fastcall fn_004e8720(void* self, int unusedEdx, int a1, int a2);      // map find(out, key)
     int  __fastcall fn_004fd960(void* self, int unusedEdx, int a1, int a2, int a3); // object ctor
     int  __fastcall fn_004ea000(void* self, int unusedEdx, int a1);              // map operator[]
@@ -47,8 +46,8 @@ extern char* g_registry_0097272c;
 
 struct MutexGuard {
     void* m;
-    explicit MutexGuard(void* mm) : m(mm) { fn_00563090(m, 0); }
-    ~MutexGuard() { fn_005630e0(m, 0); }
+    explicit MutexGuard(void* mm) : m(mm) { ((RBX::GuidRegistryMutex*)m)->lock(); }
+    ~MutexGuard() { ((RBX::GuidRegistryMutex*)m)->unlock(); }
 };
 
 extern "C" int fn_004ef2b0(const float* vec3, int arg1, const float* vec2)

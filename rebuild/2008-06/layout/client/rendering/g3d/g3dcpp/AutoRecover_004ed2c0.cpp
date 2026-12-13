@@ -15,13 +15,12 @@
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
+#include "util/GuidRegistry.h"
 #include <boost/thread/once.hpp>   // 00557330 boost::call_once (Boostonce.cpp exact)
 
 // INFERRED: structure is a loose analog; the real types are nested hash tables of
 #include <windows.h>
 
-extern "C" void __fastcall fn_00563090(void* mutex, int unusedEdx);
-extern "C" void __fastcall fn_005630e0(void* mutex, int unusedEdx);
 extern "C" void fn_004d9810();
 extern "C" long g_00972744;
 extern "C" void* g_0097272c;
@@ -73,7 +72,7 @@ extern "C" void fn_004ed2c0()
     boost::call_once(fn_004d9810, g_00972744);
     Registry* reg = (Registry*)g_0097272c;
     void* mutex = (char*)reg + 0x10;
-    fn_00563090(mutex, 0);
+    ((RBX::GuidRegistryMutex*)mutex)->lock();
 
     // INFERRED: walk outer hash buckets, then each entry's inner buckets, releasing slots
     for (int i = 0; i < reg->bucketCount; ++i) {
@@ -98,5 +97,5 @@ extern "C" void fn_004ed2c0()
          n = *(char**)n)
         releaseSlot((RefCounted**)(n + 0x24));
 
-    fn_005630e0(mutex, 0);
+    ((RBX::GuidRegistryMutex*)mutex)->unlock();
 }

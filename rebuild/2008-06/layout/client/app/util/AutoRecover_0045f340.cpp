@@ -17,11 +17,10 @@
 // =============================================================================
 
 // INFERRED: raw-offset constructor; sub-object vtables written directly (types unknown)
+#include "v8datamodel/Stats.h"
+#include <G3D/Stopwatch.h>
 extern "C" {
 void* __fastcall fn_0045ebe0(void* self, int unusedEdx);
-void* __fastcall fn_0045f120(void* self, int unusedEdx, const char* name, void* val);
-void* __fastcall fn_0045f230(void* self, int unusedEdx, const char* name, void* val);
-void* __fastcall fn_005c9c70(void* self, int unusedEdx, const char* name);
 void* __fastcall fn_0045f340(void* self, int unusedEdx, char* arg);
 }
 
@@ -43,31 +42,31 @@ void* __fastcall fn_0045f340(void* self, int unusedEdx, char* arg)
     VT(0xc4, 0x81a2ac);
     F(0x170) = arg;
 
-    fn_0045f120(self, 0, "2D CPU Render", arg);
-    void* t = fn_0045f120(self, 0, "3D CPU Total", arg + 0x108);
-    t = fn_0045f120(t, 0, "CPU Shadow", arg + 0x160);
-    fn_0045f120(t, 0, "computeProxyArrays", arg + 0x1b8);
-    fn_0045f120(t, 0, "Sort", arg + 0xb0);
-    fn_0045f230(t, 0, "Proxy count", arg + 0x220);
-    t = fn_0045f230(t, 0, "Total Triangles", arg + 0x228);
-    fn_0045f230(t, 0, "Ambient + Unshadowed", arg + 0x234);
-    fn_0045f230(t, 0, "Mark Shadows", arg + 0x22c);
-    fn_0045f230(t, 0, "Shadowed Light", arg + 0x230);
-    fn_0045f120(self, 0, "SwapBuffer", arg + 0x58);
+    ((RBX::Stats::Item*)self)->createBoundChildItem("2D CPU Render", *(const G3D::Stopwatch*)(arg));
+    void* t = ((RBX::Stats::Item*)self)->createBoundChildItem("3D CPU Total", *(const G3D::Stopwatch*)(arg + 0x108));
+    t = ((RBX::Stats::Item*)t)->createBoundChildItem("CPU Shadow", *(const G3D::Stopwatch*)(arg + 0x160));
+    ((RBX::Stats::Item*)t)->createBoundChildItem("computeProxyArrays", *(const G3D::Stopwatch*)(arg + 0x1b8));
+    ((RBX::Stats::Item*)t)->createBoundChildItem("Sort", *(const G3D::Stopwatch*)(arg + 0xb0));
+    ((RBX::Stats::Item*)t)->createBoundChildItem("Proxy count", *(const int*)(arg + 0x220));
+    t = ((RBX::Stats::Item*)t)->createBoundChildItem("Total Triangles", *(const int*)(arg + 0x228));
+    ((RBX::Stats::Item*)t)->createBoundChildItem("Ambient + Unshadowed", *(const int*)(arg + 0x234));
+    ((RBX::Stats::Item*)t)->createBoundChildItem("Mark Shadows", *(const int*)(arg + 0x22c));
+    ((RBX::Stats::Item*)t)->createBoundChildItem("Shadowed Light", *(const int*)(arg + 0x230));
+    ((RBX::Stats::Item*)self)->createBoundChildItem("SwapBuffer", *(const G3D::Stopwatch*)(arg + 0x58));
 
-    void* agg = fn_005c9c70(self, 0, "Aggregation");
+    void* agg = ((RBX::Stats::Item*)self)->createChildItem("Aggregation");
     F(0x158) = agg;
-    fn_0045f230(agg, 0, "Total Chunks", (void*)0x97288c);
-    fn_0045f230(F(0x158), 0, "Aggregated Chunks", (void*)0x972890);
-    fn_0045f230(F(0x158), 0, "AggregateChunks", (void*)0x972894);
+    ((RBX::Stats::Item*)agg)->createBoundChildItem("Total Chunks", *(const int*)((void*)0x97288c));
+    ((RBX::Stats::Item*)(F(0x158)))->createBoundChildItem("Aggregated Chunks", *(const int*)((void*)0x972890));
+    ((RBX::Stats::Item*)(F(0x158)))->createBoundChildItem("AggregateChunks", *(const int*)((void*)0x972894));
 
-    void* mem = fn_005c9c70(self, 0, "Memory");
-    F(0x15c) = fn_005c9c70(mem, 0, "Tex");
-    F(0x160) = fn_005c9c70(mem, 0, "VAR");
-    F(0x164) = fn_005c9c70(mem, 0, "Video");
+    void* mem = ((RBX::Stats::Item*)self)->createChildItem("Memory");
+    F(0x15c) = ((RBX::Stats::Item*)mem)->createChildItem("Tex");
+    F(0x160) = ((RBX::Stats::Item*)mem)->createChildItem("VAR");
+    F(0x164) = ((RBX::Stats::Item*)mem)->createChildItem("Video");
 
-    void* sc = fn_005c9c70(self, 0, "State Changes");
-    F(0x168) = fn_005c9c70(sc, 0, "Major");
-    F(0x16c) = fn_005c9c70(sc, 0, "Minor");
+    void* sc = ((RBX::Stats::Item*)self)->createChildItem("State Changes");
+    F(0x168) = ((RBX::Stats::Item*)sc)->createChildItem("Major");
+    F(0x16c) = ((RBX::Stats::Item*)sc)->createChildItem("Minor");
     return self;
 }

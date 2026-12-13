@@ -16,6 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+#include <boost/shared_ptr.hpp>
 #include <intrin.h>
 #include <stdlib.h>
 
@@ -81,7 +82,6 @@ long g_onceFlag;
 }
 
 // boost::detail::shared_count::operator=
-extern "C" SharedCount* __fastcall fn_004025b0(SharedCount* self, int unusedEdx, const SharedCount* o);
 
 extern "C" RBX::Instance* __fastcall fn_00458610(char* self, int unusedEdx)
 {
@@ -104,7 +104,7 @@ extern "C" RBX::Instance* __fastcall fn_00458610(char* self, int unusedEdx)
 
     Elem* e = *(Elem**)(self + 0x19c) + idx;
     e->px = h.px;
-    fn_004025b0(&e->pn, 0, &h.pn);
+    ((boost::detail::shared_count*)(&e->pn))->operator=(*(const boost::detail::shared_count*)(&h.pn));
 
     inst->setParent((RBX::Instance*)self);
     return inst;

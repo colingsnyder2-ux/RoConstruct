@@ -1,5 +1,7 @@
 // INFERRED: the disassembly pushes 9 dwords (a1,a2,a3,a4f,a5f,a6,a7,0.0f,G),
 // so the callee is declared with 9 parameters rather than the 5 in the hint.
+#include "ViewNew/RenderBaseMesh.h"
+#include <G3D/Array.h>
 extern "C" int fn_00687860(int a1, int a2, int a3, float a4, float a5,
                            int a6, int a7, float a8, float a9);
 
@@ -22,8 +24,6 @@ struct Rect2D { Vec2 lo, hi; };
 struct UIntArray;
 
 extern "C" Vec3* __cdecl fn_005ec220(Vec3* out, const Vec3* uvw);
-extern "C" unsigned __cdecl fn_00548000(const Vec3* pos, const Vec3* normal, const Vec2* uv, bool flag);
-extern "C" void __fastcall fn_004dc6a0(UIntArray* self, int unusedEdx, const unsigned* a, const unsigned* b, const unsigned* c, const unsigned* d);
 
 struct MeshOut { UIntArray* indexArrayBase() { return 0; } };
 
@@ -43,11 +43,11 @@ extern "C" void __cdecl fn_004e2040(const Vec3* uvw, float extent, unsigned pack
     Vec3 n = { 0, 0, 1 };
     Vec3 p = { 0, 0, 0 };
     Vec2 uv = { 0, 0 };
-    unsigned v0 = fn_00548000(&p, &n, &uv, true);
-    unsigned v1 = fn_00548000(&p, &n, &uv, true);
-    unsigned v2 = fn_00548000(&p, &n, &uv, true);
-    unsigned v3 = fn_00548000(&p, &n, &uv, true);
-    fn_004dc6a0((UIntArray*)(*mesh + 0xc), 0, &v0, &v1, &v2, &v3);
+    unsigned v0 = RBX::RenderBase::Mesh::allocVertex(*(const G3D::Vector3*)(&p), *(const G3D::Vector3*)(&n), *(const G3D::Vector2*)(&uv), true);
+    unsigned v1 = RBX::RenderBase::Mesh::allocVertex(*(const G3D::Vector3*)(&p), *(const G3D::Vector3*)(&n), *(const G3D::Vector2*)(&uv), true);
+    unsigned v2 = RBX::RenderBase::Mesh::allocVertex(*(const G3D::Vector3*)(&p), *(const G3D::Vector3*)(&n), *(const G3D::Vector2*)(&uv), true);
+    unsigned v3 = RBX::RenderBase::Mesh::allocVertex(*(const G3D::Vector3*)(&p), *(const G3D::Vector3*)(&n), *(const G3D::Vector2*)(&uv), true);
+    ((G3D::Array<unsigned int>*)((UIntArray*)(*mesh + 0xc)))->append(*(const unsigned int*)(&v0), *(const unsigned int*)(&v1), *(const unsigned int*)(&v2), *(const unsigned int*)(&v3));
     out[0] = v0; out[1] = v1; out[2] = v2; out[3] = v3;
 }
 

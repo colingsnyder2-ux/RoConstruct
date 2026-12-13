@@ -1,3 +1,4 @@
+#include "humanoid/HumanoidState.h"
 #include <stdlib.h>
 #include <memory>
 #include "v8tree/Instance.h"
@@ -175,7 +176,6 @@ extern "C" void fn_007fbed0(void)
 // with two vtable pointers (offsets 0 and 4); operator delete is ??3@YAXPAX@Z.
 // The base destructor takes only ecx (this), so it is declared with a single
 // __fastcall parameter. This keeps the compiler from zeroing edx before the call.
-extern "C" void __fastcall fn_006435c0(void* self);
 
 // INFERRED: unknown vtable globals, referenced by address only
 extern "C" char g_0084cc38[];
@@ -191,7 +191,7 @@ extern "C" Obj666da0* __fastcall fn_00666520(Obj666da0* self, int unusedEdx, uns
 {
     self->table0 = g_0084cc38;
     self->table1 = g_0084cc30;
-    fn_006435c0(self);
+    ((RBX::HUMAN::HumanoidState*)self)->RBX::HUMAN::HumanoidState::~HumanoidState();
     if (flags & 1)
         ::operator delete(self);
     return self;

@@ -15,6 +15,7 @@
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
+#include <boost/shared_ptr.hpp>
 #include <boost/thread/once.hpp>   // 00557330 boost::call_once (Boostonce.cpp exact)
 
 // INFERRED: self-contained layout; ServiceProvider service vector at +0x190 (checked-iterator build).
@@ -46,7 +47,6 @@ extern "C" void __cdecl fn_004029f0(void);
 extern "C" const Name* __cdecl fn_00401a00(void);
 extern "C" void __fastcall fn_004124c0(ServiceVector* v, int unusedEdx, unsigned n, SharedInstance val);
 extern "C" SharedInstance* __fastcall fn_00572a90(ServiceProvider* self, int unusedEdx, SharedInstance* ret, const Name* name);
-extern "C" void __fastcall fn_004025b0(SharedCount* dst, int unusedEdx, const SharedCount* src);
 
 extern long g_flag_96dd70;
 extern long g_flag_96c2b0;
@@ -73,6 +73,6 @@ extern "C" void* __fastcall fn_00452c80(ServiceProvider* self, int unusedEdx)
     void* p = found.px;
     SharedInstance& slot = v.first[index];
     slot.px = found.px;
-    fn_004025b0(&slot.pn, 0, &found.pn);
+    ((boost::detail::shared_count*)(&slot.pn))->operator=(*(const boost::detail::shared_count*)(&found.pn));
     return p;
 }

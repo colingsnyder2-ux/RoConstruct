@@ -18,11 +18,12 @@
 
 // INFERRED: the symbol names in the disassembly comments do not match what the
 
+#include <new>
+#include <G3D/CoordinateFrame.h>
 extern "C" {
 void* __fastcall fn_0071f210(void* self, int unusedEdx);
 void* __fastcall fn_004e8160(void* self, int unusedEdx, float a1);
 void* __fastcall fn_004f0810(void* self, int unusedEdx);
-void* __fastcall fn_004782d0(void* self, int unusedEdx);
 void* __fastcall fn_00514390(void* self, int unusedEdx);
 void* __fastcall fn_00489470(void* self, int unusedEdx);
 void* __fastcall fn_00481520(void* self, int unusedEdx);
@@ -61,7 +62,7 @@ extern "C" void* __fastcall fn_00551f30(void* self, int unusedEdx, void* arg1)
 
     fn_004f0810(p + 0x28, 0);
     fn_004f0810(p + 0x2c, 0);
-    fn_004782d0(p + 0x30, 0);
+    ::new (p + 0x30) G3D::CoordinateFrame;
 
     void* o = fn_0071f210(arg1, 0);
     p[0x60] = (char)((VFn0)vtbl(o)[3])(o, 0);

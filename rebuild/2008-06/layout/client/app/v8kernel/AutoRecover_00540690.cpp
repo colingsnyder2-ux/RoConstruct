@@ -1,6 +1,7 @@
 // INFERRED: the object is a std::vector<int>-like container (size()/capacity() helpers
 // are mis-named in the symbol comments); the field at +0x10 is the "last" iterator used
 // by the in-place fill path.
+#include "util/GuidRegistry.h"
 #include <boost/thread/once.hpp>   // 00557330 boost::call_once (Boostonce.cpp exact)
 struct IntVecLike {
     int pad0[4];
@@ -104,8 +105,6 @@ extern float     g_const0;                 // [0x941d5c]
 extern float     g_const1;                 // [0x941d60]
 
 extern "C" {
-void  __fastcall fn_00563090(RegistryMutex* m, int);              // lock
-void  __fastcall fn_005630e0(RegistryMutex* m, int);              // unlock
 void  __fastcall fn_004f0d40(void* map, int, MapNode** itOut, MaterialKey* key);        // find
 RcPtr* __fastcall fn_004e6c00(WeakRcPtr* w, int, RcPtr* out);                           // createStrongPtr
 void  __fastcall fn_00598fa0(RcPtr* self, int, void* p);                                // setPointer
@@ -118,8 +117,8 @@ void  fn_004f1a00();                                                            
 
 struct GuidLock {
     RegistryMutex* m;
-    explicit GuidLock(RegistryMutex* mm) : m(mm) { fn_00563090(m, 0); }
-    ~GuidLock() { fn_005630e0(m, 0); }
+    explicit GuidLock(RegistryMutex* mm) : m(mm) { ((RBX::GuidRegistryMutex*)m)->lock(); }
+    ~GuidLock() { ((RBX::GuidRegistryMutex*)m)->unlock(); }
 };
 
 extern "C" RcPtr* __fastcall fn_004f1a60(void* self, int unusedEdx, RcPtr* out, float arg2, float a, float b)

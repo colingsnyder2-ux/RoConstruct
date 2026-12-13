@@ -19,6 +19,7 @@
 // INFERRED: no native headers were visible, so all types and callees are declared locally.
 // INFERRED: this is a Mesh-derived constructor that builds one Level via a LevelBuilder.
 // INFERRED: the exact LevelBuilder layout and the mapToUvw_Legacy signature are guesses.
+#include <G3D/ReferenceCountedObject.h>
 #include <windows.h>
 
 struct Vec3 { float x, y, z; };
@@ -33,7 +34,6 @@ extern "C" {
     void __fastcall fn_00548570(void* self, int unusedEdx);            // Mesh::Mesh()
     void* __fastcall fn_004dd2e0(void* self, int unusedEdx, int prim); // Level::Level(Primitive)
     void __fastcall fn_004dcbb0(void* arr, int unusedEdx, void* rcpLevel); // Array<RCP<Level>>::append
-    void __fastcall fn_0045ad90(void* self, int unusedEdx);            // zeroWeakPointers
     void __fastcall fn_00598fa0(void* slot, int unusedEdx, void* p);   // RCP::setPointer
     int  __fastcall fn_004fdaf0(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6, int a7);
     // INFERRED: 3 visible args (hidden return, vector, face).
@@ -59,7 +59,7 @@ static void releaseRc(RcObj* p)
 {
     if (p) {
         if (InterlockedDecrement(&p->refCount) == 0) {
-            fn_0045ad90(p, 0);
+            ((G3D::ReferenceCountedObject*)p)->ReferenceCountedObject_zeroWeakPointers();
             ((void (__thiscall*)(void*, int))p->vtbl[0])(p, 1);
         }
     }

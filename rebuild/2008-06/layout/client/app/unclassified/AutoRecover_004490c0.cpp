@@ -17,6 +17,7 @@
 // =============================================================================
 
 // INFERRED: object layout; only the two floats at +0x14c (lower bound) and +0x150 (value) are used.
+#include "v8tree/Instance.h"
 struct ClampedFloatObject {
     char  pad[0x14c];
     float minValue;   // +0x14c
@@ -29,7 +30,6 @@ extern "C" float g_float_008163a4;
 extern "C" char g_desc_0096d49c[];
 
 // INFERRED: tail-called thiscall helper (property-changed raise) taking a descriptor pointer
-extern "C" void __fastcall fn_0040db00(ClampedFloatObject* self, int unusedEdx, const void* desc);
 
 extern "C" void __fastcall fn_004490c0(ClampedFloatObject* self, int unusedEdx, float v)
 {
@@ -40,6 +40,6 @@ extern "C" void __fastcall fn_004490c0(ClampedFloatObject* self, int unusedEdx, 
     float result = *p;
     if (self->value != result) {
         self->value = result;
-        fn_0040db00(self, 0, g_desc_0096d49c);
+        ((RBX::Instance*)self)->raisePropertyChanged(*(const RBX::Reflection::PropertyDescriptor*)(g_desc_0096d49c));
     }
 }

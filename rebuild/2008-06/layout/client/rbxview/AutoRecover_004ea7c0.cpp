@@ -1,5 +1,7 @@
 // INFERRED: object layout is a boost::shared_ptr<slot_base::data_t> at +0/+4
 // followed by a sub-object constructed at +8; the class name is unknown.
+#include <new>
+#include <boost/signals/slot.hpp>
 struct fn_004ea7c0_Obj {
     void* px;
     void* pn;
@@ -8,9 +10,7 @@ struct fn_004ea7c0_Obj {
 extern "C" int __fastcall fn_004e9ee0(void* self, int unusedEdx, int a1, int a2, int a3);
 extern "C" int __fastcall fn_00595840(void* self, int unusedEdx);
 // slot_base::data_t::data_t()
-extern "C" void* __fastcall fn_0041ad40(void* self, int unusedEdx);
 // shared_ptr<data_t>::reset(data_t*)
-extern "C" void __fastcall fn_0041b0f0(void* self, int unusedEdx, void* p);
 
 extern "C" fn_004ea7c0_Obj* __fastcall fn_004ea7c0(fn_004ea7c0_Obj* self, int unusedEdx, int* arg1)
 {
@@ -21,8 +21,8 @@ extern "C" fn_004ea7c0_Obj* __fastcall fn_004ea7c0(fn_004ea7c0_Obj* self, int un
     void* mem = (void*)::operator new(0x28);
     void* data = 0;
     if (mem)
-        data = fn_0041ad40(mem, 0);
-    fn_0041b0f0(self, 0, data);
+        data = ::new (mem) boost::signals::detail::slot_base::data_t;
+    ((boost::shared_ptr<boost::signals::detail::slot_base::data_t>*)self)->reset((boost::signals::detail::slot_base::data_t*)(data));
     fn_00595840(self, 0);
     return self;
 }
@@ -30,8 +30,6 @@ extern "C" fn_004ea7c0_Obj* __fastcall fn_004ea7c0(fn_004ea7c0_Obj* self, int un
 extern "C" int __fastcall fn_004ea2c0(void* self, int unusedEdx, int a1, int a2, int a3);
 extern "C" int __fastcall fn_00595840(void* self, int unusedEdx);
 // INFERRED: data_t ctor (0x41ad40) and shared_ptr<data_t>::reset (0x41b0f0) named by their mangled symbols
-extern "C" void* __fastcall fn_0041ad40(void* self, int unusedEdx);
-extern "C" void __fastcall fn_0041b0f0(void* self, int unusedEdx, void* p);
 
 struct Pair2 { int a; int b; };
 
@@ -44,8 +42,8 @@ extern "C" SlotObj* __fastcall fn_004ea900(SlotObj* self, int unusedEdx, Pair2* 
     self->pn = 0;
     fn_004ea2c0((char*)self + 8, 0, arg->a, arg->b, 0);
     void* mem = (void*)::operator new(0x28);
-    void* d = mem ? fn_0041ad40(mem, 0) : 0;
-    fn_0041b0f0(self, 0, d);
+    void* d = mem ? ::new (mem) boost::signals::detail::slot_base::data_t : 0;
+    ((boost::shared_ptr<boost::signals::detail::slot_base::data_t>*)self)->reset((boost::signals::detail::slot_base::data_t*)(d));
     fn_00595840(self, 0);
     return self;
 }
@@ -59,9 +57,7 @@ struct SlotBase {
 extern "C" int __fastcall fn_004ea320(void* self, int unusedEdx, int a1, int a2, int a3);
 extern "C" int __fastcall fn_00595840(void* self, int unusedEdx);
 // boost::signals::detail::slot_base::data_t::data_t()
-extern "C" void* __fastcall fn_0041ad40(void* self, int unusedEdx);
 // boost::shared_ptr<data_t>::reset(data_t*)
-extern "C" void __fastcall fn_0041b0f0(void* self, int unusedEdx, void* p);
 
 // INFERRED: __thiscall ctor taking a pointer to a 2-dword argument; returns this
 extern "C" SlotBase* __fastcall fn_004ea9a0(SlotBase* self, int unusedEdx, const int* arg)
@@ -72,8 +68,8 @@ extern "C" SlotBase* __fastcall fn_004ea9a0(SlotBase* self, int unusedEdx, const
     fn_004ea320(self->member, 0, arg[0], arg[1], 0);
 
     void* mem = (void*)::operator new(0x28);
-    void* data = mem ? fn_0041ad40(mem, 0) : 0;
-    fn_0041b0f0(self, 0, data);
+    void* data = mem ? ::new (mem) boost::signals::detail::slot_base::data_t : 0;
+    ((boost::shared_ptr<boost::signals::detail::slot_base::data_t>*)self)->reset((boost::signals::detail::slot_base::data_t*)(data));
     fn_00595840(self, 0);
     return self;
 }

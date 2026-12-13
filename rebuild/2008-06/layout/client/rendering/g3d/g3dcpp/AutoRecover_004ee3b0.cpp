@@ -15,6 +15,7 @@
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
+#include "util/GuidRegistry.h"
 #include <boost/thread/once.hpp>   // 00557330 boost::call_once (Boostonce.cpp exact)
 
 // INFERRED: header-free sketch; types are opaque, layouts taken from the disassembly.
@@ -32,8 +33,6 @@ struct Registry {
 extern "C" void __cdecl fn_004d9930();
 extern "C" Registry* g_00972738;
 extern long g_00972750;
-extern "C" void __fastcall fn_00563090(void* self, int unusedEdx);   // GuidRegistryMutex::lock
-extern "C" void __fastcall fn_005630e0(void* self, int unusedEdx);   // unlock
 extern "C" int __fastcall fn_004e8720(void* self, int unusedEdx, int a1, int a2);
 extern "C" void* __fastcall fn_004ea000(void* self, int unusedEdx, int a1);
 extern "C" void __fastcall fn_00598fa0(void* self, int unusedEdx, void* p);  // setPointer
@@ -41,8 +40,8 @@ extern "C" void* __fastcall fn_004f7a30(void* self, int unusedEdx, const Vec3* a
 
 struct Lock {
     void* m;
-    explicit Lock(void* mm) : m(mm) { fn_00563090(m, 0); }
-    ~Lock() { fn_005630e0(m, 0); }
+    explicit Lock(void* mm) : m(mm) { ((RBX::GuidRegistryMutex*)m)->lock(); }
+    ~Lock() { ((RBX::GuidRegistryMutex*)m)->unlock(); }
 };
 
 extern "C" void* fn_004ee3b0(const Vec3* pos, int face, const Vec2* uv)

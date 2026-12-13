@@ -19,6 +19,7 @@
 // INFERRED: no class header available; types are opaque stand-ins and the layout is guessed from the disassembly.
 // INFERRED: most helpers keep their fn_ names with opaque arguments. This is a codegen analog, not a verified match.
 
+#include <G3D/ReferenceCountedObject.h>
 extern "C" {
     void __fastcall fn_00548570(void* self, int unusedEdx);                 // Mesh::Mesh()
     void* __fastcall fn_004dd2e0(void* self, int unusedEdx, int primitive); // Level::Level(Primitive)
@@ -26,7 +27,6 @@ extern "C" {
     void __fastcall fn_00598fa0(void* self, int unusedEdx, void* tex);      // RCP<Texture>::setPointer
     int __fastcall fn_004fdaf0(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6, int a7);
     void __fastcall fn_00500ca0(void* self, int unusedEdx, int face, int purpose); // LevelBuilder::buildFace
-    void __fastcall fn_0045ad90(void* self, int unusedEdx);                 // zeroWeakPointers
     long __stdcall InterlockedIncrement(long volatile*);
     long __stdcall InterlockedDecrement(long volatile*);
 
@@ -60,7 +60,7 @@ extern "C" BoxMesh* __fastcall fn_00500350(BoxMesh* self, int unusedEdx, const f
         InterlockedIncrement(&level->refCount);
     fn_004dcbb0((char*)self + 0xc, 0, &level);
     if (level && InterlockedDecrement(&level->refCount) == 0) {
-        fn_0045ad90(level, 0);
+        ((G3D::ReferenceCountedObject*)level)->ReferenceCountedObject_zeroWeakPointers();
         ((void (__thiscall*)(Level*, int))level->vtbl[0])(level, 1);
     }
 

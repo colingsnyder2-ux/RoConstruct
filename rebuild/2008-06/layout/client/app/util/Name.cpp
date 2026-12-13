@@ -158,7 +158,7 @@ namespace RBX
 		return d;
 	}
 
-	Name::NamMap& Name::namMap()
+	std::map<std::string, Name*>& Name::namMap()   // owner 12-13 option A: header returns the base (?namMap@Name@RBX@@CAAAV?$map@...)
 	{
 		static NamMap n;
 		return n;

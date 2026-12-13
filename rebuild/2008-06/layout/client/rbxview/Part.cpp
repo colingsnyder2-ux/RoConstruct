@@ -19,6 +19,8 @@
 //              (ViewBase +0xc textureManager, name, false); the texture's float property (slot 3) = [009326f8].
 //   fallback   usesMegaTexture 004e5f80 -> getMegaMaterial 004f1a60; FILE_MESH (+0x130 == 5) special shape ->
 //              getTextureId 004e5f50 / getVertColor (+0x180) / getAlpha 0059eca0; otherwise getMaterial 004f1c60.
+#include <new>
+#include <boost/signals/slot.hpp>
 #undef OGRE_NONCLIENT_BUILD
 #define NOMINMAX
 #define NATIVE_HUMANOID2008_DONOR_CONNECTOR
@@ -189,8 +191,6 @@ struct fn_004ea860_Arg {
 };
 
 extern "C" int  __fastcall fn_004ea260(void* self, int unusedEdx, int a1, int a2, int a3);
-extern "C" int  __fastcall fn_0041ad40(void* self, int unusedEdx);               // data_t::data_t()
-extern "C" int  __fastcall fn_0041b0f0(void* self, int unusedEdx, void* p);      // shared_ptr::reset(data_t*)
 extern "C" int  __fastcall fn_00595840(void* self, int unusedEdx);
 
 extern "C" fn_004ea860_Self* __fastcall fn_004ea860(fn_004ea860_Self* self, int unusedEdx, fn_004ea860_Arg* arg)
@@ -202,10 +202,10 @@ extern "C" fn_004ea860_Self* __fastcall fn_004ea860(fn_004ea860_Self* self, int 
     void* mem = (void*)::operator new(0x28);
     void* data = 0;
     if (mem) {
-        fn_0041ad40(mem, 0);
+        ::new (mem) boost::signals::detail::slot_base::data_t;
         data = mem;
     }
-    fn_0041b0f0(self, 0, data);
+    ((boost::shared_ptr<boost::signals::detail::slot_base::data_t>*)self)->reset((boost::signals::detail::slot_base::data_t*)(data));
     fn_00595840(self, 0);
     return self;
 }

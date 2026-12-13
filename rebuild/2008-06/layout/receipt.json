@@ -12723,18 +12723,6 @@
    "path": "inferred",
    "status": "merged (per-symbol identical; link order unproven; pieces absorbed)"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/AddrRange_0048a000-0048bfff.cpp": {
-   "sources": [
-    "rebuild/2008-06/native-classes/AppUnit598PartInstance.cpp",
-    "rebuild/2008-06/native-classes/Thunk_0048ad70.cpp",
-    "rebuild/2008-06/native-classes/Thunk_004ac320.cpp",
-    "rebuild/2008-06/native-classes/TwinInst_0058b0f0.cpp",
-    "rebuild/2008-06/native-classes/TmplInst_005c0be0.cpp"
-   ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded",
-   "path": "inferred",
-   "status": "merged (per-symbol identical; link order unproven; pieces absorbed)"
-  },
   "rebuild/2008-06/layout/client/app/v8datamodel/AddrRange_00490000-00491fff__surfaces_8.cpp": {
    "sources": [
     "rebuild/2008-06/native-classes/AutoRecover_005ee970.cpp",
@@ -12843,15 +12831,6 @@
     "rebuild/2008-06/native-classes/TmplInst_00498270.cpp"
    ],
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
-   "path": "inferred",
-   "status": "merged (per-symbol identical; link order unproven; pieces absorbed)"
-  },
-  "rebuild/2008-06/layout/client/rbxview/AddrRange_004e6000-004e7fff.cpp": {
-   "sources": [
-    "rebuild/2008-06/native-classes/ViewNewPartChunkRecovery2008.cpp",
-    "rebuild/2008-06/native-classes/Conv2008_PartChunk_getMesh_004e6b50.cpp"
-   ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/partchunk-profile /I{headers}/part-embedded /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
    "path": "inferred",
    "status": "merged (per-symbol identical; link order unproven; pieces absorbed)"
   },
@@ -13432,43 +13411,6 @@
     "unresolved_sources": []
    }
   },
-  "rebuild/2008-06/layout/client/app/util/AddrRange_007a4000-007a5fff.cpp": {
-   "sources": [
-    "rebuild/2008-06/native-classes/007a5d44_ATL_CWin32Heap_Free.cpp",
-    "rebuild/2008-06/native-classes/WF_ATL_CWin32Heap_007a5d12.cpp"
-   ],
-   "flags": "/O2 /GS- /MD /hotpatch",
-   "path": "inferred",
-   "status": "merged (per-symbol identical; link order unproven; pieces absorbed)",
-   "path_basis": {
-    "basis": "merged constituent provenance",
-    "sources": [
-     {
-      "source": "rebuild/2008-06/native-classes/007a5d44_ATL_CWin32Heap_Free.cpp",
-      "path_basis": {
-       "evidence": null,
-       "inferred_path": true,
-       "target_path": null,
-       "approved": false,
-       "reason": "no original path evidence",
-       "basis": "source-layout-map"
-      }
-     },
-     {
-      "source": "rebuild/2008-06/native-classes/WF_ATL_CWin32Heap_007a5d12.cpp",
-      "path_basis": {
-       "evidence": null,
-       "inferred_path": true,
-       "target_path": null,
-       "approved": false,
-       "reason": "no original path evidence",
-       "basis": "source-layout-map"
-      }
-     }
-    ],
-    "unresolved_sources": []
-   }
-  },
   "rebuild/2008-06/layout/client/app/v8datamodel/AddrRange_00448000-00449fff.cpp": {
    "sources": [
     "rebuild/2008-06/native-classes/AutoRecover_00448f40.cpp",
@@ -13567,43 +13509,6 @@
      },
      {
       "source": "rebuild/2008-06/native-classes/AutoRecover_0045dce0.cpp",
-      "path_basis": {
-       "evidence": null,
-       "inferred_path": true,
-       "target_path": null,
-       "approved": false,
-       "reason": "no original path evidence",
-       "basis": "source-layout-map"
-      }
-     }
-    ],
-    "unresolved_sources": []
-   }
-  },
-  "rebuild/2008-06/layout/client/app/v8datamodel/AddrRange_00576000-00577fff.cpp": {
-   "sources": [
-    "rebuild/2008-06/native-classes/BoostStringBindInvoker_00577630.cpp",
-    "rebuild/2008-06/native-classes/DataModelRecovery_00577460.cpp"
-   ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable",
-   "path": "inferred",
-   "status": "merged (per-symbol identical; link order unproven; pieces absorbed)",
-   "path_basis": {
-    "basis": "merged constituent provenance",
-    "sources": [
-     {
-      "source": "rebuild/2008-06/native-classes/BoostStringBindInvoker_00577630.cpp",
-      "path_basis": {
-       "evidence": null,
-       "inferred_path": true,
-       "target_path": null,
-       "approved": false,
-       "reason": "no original path evidence",
-       "basis": "source-layout-map"
-      }
-     },
-     {
-      "source": "rebuild/2008-06/native-classes/DataModelRecovery_00577460.cpp",
       "path_basis": {
        "evidence": null,
        "inferred_path": true,
@@ -14819,55 +14724,6 @@
      },
      {
       "source": "rebuild/2008-06/native-classes/AutoRecover_00685ea0.cpp",
-      "path_basis": {
-       "evidence": null,
-       "inferred_path": true,
-       "target_path": null,
-       "approved": false,
-       "reason": "no original path evidence",
-       "basis": "source-layout-map"
-      }
-     }
-    ],
-    "unresolved_sources": []
-   }
-  },
-  "rebuild/2008-06/layout/client/rendering/rbxogre/AddrRange_007f8000-007f9fff.cpp": {
-   "sources": [
-    "rebuild/2008-06/native-classes/AutoRecover_007f8ff0.cpp",
-    "rebuild/2008-06/native-classes/AutoRecover_007f9090.cpp",
-    "rebuild/2008-06/native-classes/AutoRecover_007f9070.cpp"
-   ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-   "path": "inferred",
-   "status": "merged (per-symbol identical; link order unproven; pieces absorbed)",
-   "path_basis": {
-    "basis": "merged constituent provenance",
-    "sources": [
-     {
-      "source": "rebuild/2008-06/native-classes/AutoRecover_007f8ff0.cpp",
-      "path_basis": {
-       "evidence": null,
-       "inferred_path": true,
-       "target_path": null,
-       "approved": false,
-       "reason": "no original path evidence",
-       "basis": "source-layout-map"
-      }
-     },
-     {
-      "source": "rebuild/2008-06/native-classes/AutoRecover_007f9090.cpp",
-      "path_basis": {
-       "evidence": null,
-       "inferred_path": true,
-       "target_path": null,
-       "approved": false,
-       "reason": "no original path evidence",
-       "basis": "source-layout-map"
-      }
-     },
-     {
-      "source": "rebuild/2008-06/native-classes/AutoRecover_007f9070.cpp",
       "path_basis": {
        "evidence": null,
        "inferred_path": true,
@@ -19863,6 +19719,150 @@
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
        "basis": "census-openrbx"
+      }
+     }
+    ],
+    "unresolved_sources": []
+   }
+  },
+  "rebuild/2008-06/layout/client/app/util/Http__AddrRange_007a4000-007a5fff.cpp": {
+   "sources": [
+    "rebuild/2008-06/native-classes/007a5d44_ATL_CWin32Heap_Free.cpp",
+    "rebuild/2008-06/native-classes/WF_ATL_CWin32Heap_007a5d12.cpp"
+   ],
+   "flags": "/O2 /GS- /MD /hotpatch",
+   "path": "inferred",
+   "status": "merged (per-symbol identical; link order unproven; pieces absorbed)",
+   "path_basis": {
+    "basis": "merged constituent provenance",
+    "sources": [
+     {
+      "source": "rebuild/2008-06/native-classes/007a5d44_ATL_CWin32Heap_Free.cpp",
+      "path_basis": {
+       "evidence": null,
+       "inferred_path": true,
+       "target_path": null,
+       "approved": false,
+       "reason": "no original path evidence",
+       "basis": "source-layout-map"
+      }
+     },
+     {
+      "source": "rebuild/2008-06/native-classes/WF_ATL_CWin32Heap_007a5d12.cpp",
+      "path_basis": {
+       "evidence": null,
+       "inferred_path": true,
+       "target_path": null,
+       "approved": false,
+       "reason": "no original path evidence",
+       "basis": "source-layout-map"
+      }
+     }
+    ],
+    "unresolved_sources": []
+   }
+  },
+  "rebuild/2008-06/layout/client/app/v8datamodel/DataModel__AddrRange_00576000-00577fff.cpp": {
+   "sources": [
+    "rebuild/2008-06/native-classes/BoostStringBindInvoker_00577630.cpp",
+    "rebuild/2008-06/native-classes/DataModelRecovery_00577460.cpp"
+   ],
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable",
+   "path": "inferred",
+   "status": "merged (per-symbol identical; link order unproven; pieces absorbed)",
+   "path_basis": {
+    "basis": "merged constituent provenance",
+    "sources": [
+     {
+      "source": "rebuild/2008-06/native-classes/BoostStringBindInvoker_00577630.cpp",
+      "path_basis": {
+       "evidence": null,
+       "inferred_path": true,
+       "target_path": null,
+       "approved": false,
+       "reason": "no original path evidence",
+       "basis": "source-layout-map"
+      }
+     },
+     {
+      "source": "rebuild/2008-06/native-classes/DataModelRecovery_00577460.cpp",
+      "path_basis": {
+       "evidence": null,
+       "inferred_path": true,
+       "target_path": null,
+       "approved": false,
+       "reason": "no original path evidence",
+       "basis": "source-layout-map"
+      }
+     }
+    ],
+    "unresolved_sources": []
+   }
+  },
+  "rebuild/2008-06/layout/client/app/v8datamodel/PartInstance__AddrRange_0048a000-0048bfff.cpp": {
+   "sources": [
+    "rebuild/2008-06/native-classes/AppUnit598PartInstance.cpp",
+    "rebuild/2008-06/native-classes/Thunk_0048ad70.cpp",
+    "rebuild/2008-06/native-classes/Thunk_004ac320.cpp",
+    "rebuild/2008-06/native-classes/TwinInst_0058b0f0.cpp",
+    "rebuild/2008-06/native-classes/TmplInst_005c0be0.cpp"
+   ],
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded",
+   "path": "inferred",
+   "status": "merged (per-symbol identical; link order unproven; pieces absorbed)"
+  },
+  "rebuild/2008-06/layout/client/rbxview/Part__AddrRange_004e6000-004e7fff.cpp": {
+   "sources": [
+    "rebuild/2008-06/native-classes/ViewNewPartChunkRecovery2008.cpp",
+    "rebuild/2008-06/native-classes/Conv2008_PartChunk_getMesh_004e6b50.cpp"
+   ],
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/partchunk-profile /I{headers}/part-embedded /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
+   "path": "inferred",
+   "status": "merged (per-symbol identical; link order unproven; pieces absorbed)"
+  },
+  "rebuild/2008-06/layout/client/rendering/rbxogre/RbxSceneManager__AddrRange_007f8000-007f9fff.cpp": {
+   "sources": [
+    "rebuild/2008-06/native-classes/AutoRecover_007f8ff0.cpp",
+    "rebuild/2008-06/native-classes/AutoRecover_007f9090.cpp",
+    "rebuild/2008-06/native-classes/AutoRecover_007f9070.cpp"
+   ],
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+   "path": "inferred",
+   "status": "merged (per-symbol identical; link order unproven; pieces absorbed)",
+   "path_basis": {
+    "basis": "merged constituent provenance",
+    "sources": [
+     {
+      "source": "rebuild/2008-06/native-classes/AutoRecover_007f8ff0.cpp",
+      "path_basis": {
+       "evidence": null,
+       "inferred_path": true,
+       "target_path": null,
+       "approved": false,
+       "reason": "no original path evidence",
+       "basis": "source-layout-map"
+      }
+     },
+     {
+      "source": "rebuild/2008-06/native-classes/AutoRecover_007f9090.cpp",
+      "path_basis": {
+       "evidence": null,
+       "inferred_path": true,
+       "target_path": null,
+       "approved": false,
+       "reason": "no original path evidence",
+       "basis": "source-layout-map"
+      }
+     },
+     {
+      "source": "rebuild/2008-06/native-classes/AutoRecover_007f9070.cpp",
+      "path_basis": {
+       "evidence": null,
+       "inferred_path": true,
+       "target_path": null,
+       "approved": false,
+       "reason": "no original path evidence",
+       "basis": "source-layout-map"
       }
      }
     ],
@@ -33089,11 +33089,6 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/MouseCommand_3.cpp": {
-   "source": "rebuild/2008-06/native-classes/OgreAuto_RBX_MouseCommand.cpp",
-   "status": "clean-identical",
-   "path": "inferred"
-  },
   "rebuild/2008-06/layout/client/network/InitStatics_ChangeHistoryService.cpp": {
    "source": "rebuild/2008-06/native-classes/InitStatics_ChangeHistoryService.cpp",
    "status": "clean-identical",
@@ -33191,11 +33186,6 @@
   },
   "rebuild/2008-06/layout/client/rendering/renderlib/mesh_3.cpp": {
    "source": "rebuild/2008-06/native-classes/AppUnit550AggregateChunk.cpp",
-   "status": "clean-identical",
-   "path": "inferred"
-  },
-  "rebuild/2008-06/layout/client/rendering/renderlib/mesh_13.cpp": {
-   "source": "rebuild/2008-06/native-classes/RenderBaseMeshBounds2008.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
@@ -33509,11 +33499,6 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/AddrRange_004cc000-004cdfff.cpp": {
-   "source": "rebuild/2008-06/native-classes/Exact_PhysicsSenderRecovery_004cce00.cpp",
-   "status": "clean-identical",
-   "path": "inferred"
-  },
   "rebuild/2008-06/layout/client/app/util/AddrRange_00554000-00555fff.cpp": {
    "source": "rebuild/2008-06/native-classes/AutoRecover_005545d0.cpp",
    "status": "clean-identical",
@@ -33549,23 +33534,8 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/AddrRange_005dc000-005ddfff.cpp": {
-   "source": "rebuild/2008-06/native-classes/Inferred_005dd820.cpp",
-   "status": "clean-identical",
-   "path": "inferred"
-  },
   "rebuild/2008-06/layout/client/app/util/AddrRange_005f2000-005f3fff.cpp": {
    "source": "rebuild/2008-06/native-classes/AutoRecover_005f24c0.cpp",
-   "status": "clean-identical",
-   "path": "inferred"
-  },
-  "rebuild/2008-06/layout/client/app/util/AddrRange_005fa000-005fbfff.cpp": {
-   "source": "rebuild/2008-06/native-classes/DonorCtx_005fadd0.cpp",
-   "status": "clean-identical",
-   "path": "inferred"
-  },
-  "rebuild/2008-06/layout/client/app/util/AddrRange_007a4000-007a5fff.cpp": {
-   "source": "rebuild/2008-06/native-classes/007a5d44_ATL_CWin32Heap_Free.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
@@ -33576,11 +33546,6 @@
   },
   "rebuild/2008-06/layout/client/app/util/AddrRange_007a6000-007a7fff.cpp": {
    "source": "rebuild/2008-06/native-classes/HttpRecovery_007a60ea.cpp",
-   "status": "clean-identical",
-   "path": "inferred"
-  },
-  "rebuild/2008-06/layout/client/app/util/AddrRange_007bc000-007bdfff.cpp": {
-   "source": "rebuild/2008-06/native-classes/HttpRecovery_007bca0b.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
@@ -33629,11 +33594,6 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/AddrRange_0048a000-0048bfff.cpp": {
-   "source": "rebuild/2008-06/native-classes/AppUnit598PartInstance.cpp",
-   "status": "clean-identical",
-   "path": "inferred"
-  },
   "rebuild/2008-06/layout/client/app/v8datamodel/AddrRange_004ac000-004adfff.cpp": {
    "source": "rebuild/2008-06/native-classes/CloneProp_004ac600.cpp",
    "status": "clean-identical",
@@ -33661,11 +33621,6 @@
   },
   "rebuild/2008-06/layout/client/app/v8datamodel/AddrRange_00564000-00565fff.cpp": {
    "source": "rebuild/2008-06/native-classes/TwinInst_005656b0.cpp",
-   "status": "clean-identical",
-   "path": "inferred"
-  },
-  "rebuild/2008-06/layout/client/app/v8datamodel/AddrRange_00576000-00577fff.cpp": {
-   "source": "rebuild/2008-06/native-classes/BoostStringBindInvoker_00577630.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
@@ -33984,11 +33939,6 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8world/AddrRange_00658000-00659fff.cpp": {
-   "source": "rebuild/2008-06/native-classes/Inferred_00659370.cpp",
-   "status": "clean-identical",
-   "path": "inferred"
-  },
   "rebuild/2008-06/layout/client/app/v8world/AddrRange_006f4000-006f5fff.cpp": {
    "source": "rebuild/2008-06/native-classes/AutoRecover_006f4e60.cpp",
    "status": "clean-identical",
@@ -34039,11 +33989,6 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/network/AddrRange_004aa000-004abfff.cpp": {
-   "source": "rebuild/2008-06/native-classes/FilePacketLoggerRecovery_004aae00.cpp",
-   "status": "clean-identical",
-   "path": "inferred"
-  },
   "rebuild/2008-06/layout/client/network/AddrRange_004cc000-004cdfff.cpp": {
    "source": "rebuild/2008-06/native-classes/PhysicsSenderRecovery_004cce00.cpp",
    "status": "clean-identical",
@@ -34077,11 +34022,6 @@
   "rebuild/2008-06/layout/client/rbxview/AddrRange_004de000-004dffff__brickmesh_5.cpp": {
    "source": "rebuild/2008-06/native-classes/AutoRecover_004de360.cpp",
    "status": "dropped",
-   "path": "inferred"
-  },
-  "rebuild/2008-06/layout/client/rbxview/AddrRange_004e6000-004e7fff.cpp": {
-   "source": "rebuild/2008-06/native-classes/ViewNewPartChunkRecovery2008.cpp",
-   "status": "clean-identical",
    "path": "inferred"
   },
   "rebuild/2008-06/layout/client/rbxview/AddrRange_004ea000-004ebfff.cpp": {
@@ -34304,11 +34244,6 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/rendering/rbxogre/AddrRange_007f8000-007f9fff.cpp": {
-   "source": "rebuild/2008-06/native-classes/AutoRecover_007f8ff0.cpp",
-   "status": "clean-identical",
-   "path": "inferred"
-  },
   "rebuild/2008-06/layout/client/rendering/rbxogre/AddrRange_007f8000-007f9fff__rbxscenemanager_9.cpp": {
    "source": "rebuild/2008-06/native-classes/AutoRecover_007f9070.cpp",
    "status": "dropped",
@@ -34509,11 +34444,6 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/win/AddrRange_004a4000-004a5fff.cpp": {
-   "source": "rebuild/2008-06/native-classes/AutoRecover_004a4830.cpp",
-   "status": "clean-identical",
-   "path": "inferred"
-  },
   "rebuild/2008-06/layout/client/app/script/TwinInst_005ac0d0.cpp": {
    "source": "rebuild/2008-06/native-classes/TwinInst_005ac0d0.cpp",
    "status": "clean-identical",
@@ -34649,19 +34579,9 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/DataModelRecovery_00579c10.cpp": {
-   "source": "rebuild/2008-06/native-classes/DataModelRecovery_00579c10.cpp",
-   "status": "clean-identical",
-   "path": "inferred"
-  },
   "rebuild/2008-06/layout/client/app/v8datamodel/FunctorInst_00638e60.cpp": {
    "source": "rebuild/2008-06/native-classes/FunctorInst_00638e60.cpp",
    "status": "verbatim-identical",
-   "path": "inferred"
-  },
-  "rebuild/2008-06/layout/client/network/FunctorInst_00493210.cpp": {
-   "source": "rebuild/2008-06/native-classes/FunctorInst_00493210.cpp",
-   "status": "clean-identical",
    "path": "inferred"
   },
   "rebuild/2008-06/layout/client/win/FunctorInst_0042b950.cpp": {
@@ -34764,11 +34684,6 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/unclassified/HumanoidState_2.cpp": {
-   "source": "rebuild/2008-06/native-classes/HumanoidState.cpp",
-   "status": "clean-identical",
-   "path": "inferred"
-  },
   "rebuild/2008-06/layout/client/app/util/AppUnit5BC_2008_unsplit.cpp": {
    "source": "rebuild/2008-06/native-classes/_unsplit/AppUnit5BC_2008_unsplit.cpp",
    "status": "clean-identical",
@@ -34784,23 +34699,8 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8kernel/AggregateChunkBuild2008.cpp": {
-   "source": "rebuild/2008-06/native-classes/AggregateChunkBuild2008.cpp",
-   "status": "clean-identical",
-   "path": "inferred"
-  },
   "rebuild/2008-06/layout/client/app/v8world/MouseCommand.cpp": {
    "source": "rebuild/2008-06/native-classes/accepted/App/v8datamodel/MouseCommand.cpp",
-   "status": "clean-identical",
-   "path": "inferred"
-  },
-  "rebuild/2008-06/layout/client/network/NetworkClientServer2008Client.cpp": {
-   "source": "rebuild/2008-06/native-classes/NetworkClientServer2008Client.cpp",
-   "status": "verbatim-identical",
-   "path": "inferred"
-  },
-  "rebuild/2008-06/layout/client/network/WF_ContentItem_Vector3Item_0043e840.cpp": {
-   "source": "rebuild/2008-06/native-classes/WF_ContentItem_Vector3Item_0043e840.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
@@ -35101,11 +35001,6 @@
   },
   "rebuild/2008-06/layout/client/rendering/renderlib/AggregatingSceneManagerOptimize2008.cpp": {
    "source": "rebuild/2008-06/native-classes/AggregatingSceneManagerOptimize2008.cpp",
-   "status": "clean-identical",
-   "path": "inferred"
-  },
-  "rebuild/2008-06/layout/client/win/AppUnit438PropGrid.cpp": {
-   "source": "rebuild/2008-06/native-classes/AppUnit438PropGrid.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
@@ -36404,11 +36299,6 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/Thunk_0042d180.cpp": {
-   "source": "rebuild/2008-06/native-classes/Thunk_0042d180.cpp",
-   "status": "clean-identical",
-   "path": "inferred"
-  },
   "rebuild/2008-06/layout/client/app/util/MetadataClassNames.cpp": {
    "source": "rebuild/2008-06/native-classes/MetadataClassNames.cpp",
    "status": "clean-identical",
@@ -36416,16 +36306,6 @@
   },
   "rebuild/2008-06/layout/client/app/util/BoundFuncDescInstances2008.cpp": {
    "source": "rebuild/2008-06/native-classes/BoundFuncDescInstances2008.cpp",
-   "status": "clean-identical",
-   "path": "inferred"
-  },
-  "rebuild/2008-06/layout/client/app/util/TwinInst_005a4bd0.cpp": {
-   "source": "rebuild/2008-06/native-classes/TwinInst_005a4bd0.cpp",
-   "status": "verbatim-identical",
-   "path": "inferred"
-  },
-  "rebuild/2008-06/layout/client/app/util/AutoRecover_005b87a0.cpp": {
-   "source": "rebuild/2008-06/native-classes/AutoRecover_005b87a0.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
@@ -36437,11 +36317,6 @@
   "rebuild/2008-06/layout/client/app/util/Sound_2.cpp": {
    "source": "rebuild/2008-06/native-classes/OgreAuto_RBX_Soundscape_Sound.cpp",
    "status": "clean-identical",
-   "path": "inferred"
-  },
-  "rebuild/2008-06/layout/client/app/util/TwinInst_005a4af0.cpp": {
-   "source": "rebuild/2008-06/native-classes/TwinInst_005a4af0.cpp",
-   "status": "verbatim-identical",
    "path": "inferred"
   },
   "rebuild/2008-06/layout/client/app/util/AppUnit5A4StatsItems.cpp": {
@@ -36609,11 +36484,6 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8tree/Inferred_004914b0.cpp": {
-   "source": "rebuild/2008-06/native-classes/Inferred_004914b0.cpp",
-   "status": "clean-identical",
-   "path": "inferred"
-  },
   "rebuild/2008-06/layout/client/app/v8tree/FamilyAnyCastVector3.cpp": {
    "source": "rebuild/2008-06/native-classes/FamilyAnyCastVector3.cpp",
    "status": "clean-identical",
@@ -36644,18 +36514,8 @@
    "status": "dropped",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8xml/WF_range_0055bf20_0055bf20_0055bf20.cpp": {
-   "source": "rebuild/2008-06/native-classes/WF_range_0055bf20_0055bf20_0055bf20.cpp",
-   "status": "clean-identical",
-   "path": "inferred"
-  },
   "rebuild/2008-06/layout/client/network/FunctorInst_0048e3b0.cpp": {
    "source": "rebuild/2008-06/native-classes/FunctorInst_0048e3b0.cpp",
-   "status": "clean-identical",
-   "path": "inferred"
-  },
-  "rebuild/2008-06/layout/client/network/FunctorInst_00490a60.cpp": {
-   "source": "rebuild/2008-06/native-classes/FunctorInst_00490a60.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
@@ -36869,11 +36729,6 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/rendering/appdraw/AutoRecover_0045b3a0.cpp": {
-   "source": "rebuild/2008-06/native-classes/AutoRecover_0045b3a0.cpp",
-   "status": "clean-identical",
-   "path": "inferred"
-  },
   "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/TPD_cframe_string.cpp": {
    "source": "rebuild/2008-06/native-classes/TPD_cframe_string.cpp",
    "status": "clean-identical",
@@ -36924,18 +36779,8 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/Inferred_00489aa0.cpp": {
-   "source": "rebuild/2008-06/native-classes/Inferred_00489aa0.cpp",
-   "status": "clean-identical",
-   "path": "inferred"
-  },
   "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/AppUnit46CStringIterators.cpp": {
    "source": "rebuild/2008-06/native-classes/AppUnit46CStringIterators.cpp",
-   "status": "clean-identical",
-   "path": "inferred"
-  },
-  "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/AutoRecover_007f9f80.cpp": {
-   "source": "rebuild/2008-06/native-classes/AutoRecover_007f9f80.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
@@ -36946,11 +36791,6 @@
   },
   "rebuild/2008-06/layout/client/rendering/renderlib/AutoRecover_0054bec0.cpp": {
    "source": "rebuild/2008-06/native-classes/AutoRecover_0054bec0.cpp",
-   "status": "clean-identical",
-   "path": "inferred"
-  },
-  "rebuild/2008-06/layout/client/rendering/renderlib/RenderBaseMeshMethods2008.cpp": {
-   "source": "rebuild/2008-06/native-classes/RenderBaseMeshMethods2008.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
@@ -37209,11 +37049,6 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/WF_range_0055db60_0055db60_0055db60.cpp": {
-   "source": "rebuild/2008-06/native-classes/WF_range_0055db60_0055db60_0055db60.cpp",
-   "status": "clean-identical",
-   "path": "inferred"
-  },
   "rebuild/2008-06/layout/client/app/util/HttpResultCheck.cpp": {
    "source": "rebuild/2008-06/native-classes/HttpResultCheck.cpp",
    "status": "clean-identical",
@@ -37304,11 +37139,6 @@
    "status": "clean-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/util/XBoolItemRecovery_0043d330.cpp": {
-   "source": "rebuild/2008-06/native-classes/XBoolItemRecovery_0043d330.cpp",
-   "status": "clean-identical",
-   "path": "inferred"
-  },
   "rebuild/2008-06/layout/client/app/util/PropertyGridNumericValues.cpp": {
    "source": "rebuild/2008-06/native-classes/PropertyGridNumericValues.cpp",
    "status": "clean-identical",
@@ -37346,11 +37176,6 @@
   },
   "rebuild/2008-06/layout/client/app/v8datamodel/AutoRecover_00579100.cpp": {
    "source": "rebuild/2008-06/native-classes/AutoRecover_00579100.cpp",
-   "status": "clean-identical",
-   "path": "inferred"
-  },
-  "rebuild/2008-06/layout/client/app/v8datamodel/FunctorInst_00578a20.cpp": {
-   "source": "rebuild/2008-06/native-classes/FunctorInst_00578a20.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
@@ -37574,23 +37399,8 @@
    "status": "verbatim-identical",
    "path": "inferred"
   },
-  "rebuild/2008-06/layout/client/app/v8datamodel/AutoRecover_005ee860.cpp": {
-   "source": "rebuild/2008-06/native-classes/AutoRecover_005ee860.cpp",
-   "status": "clean-identical",
-   "path": "inferred"
-  },
-  "rebuild/2008-06/layout/client/app/v8datamodel/AutoRecover_005ee970.cpp": {
-   "source": "rebuild/2008-06/native-classes/AutoRecover_005ee970.cpp",
-   "status": "clean-identical",
-   "path": "inferred"
-  },
   "rebuild/2008-06/layout/client/app/v8datamodel/AutoRecover_005eea70.cpp": {
    "source": "rebuild/2008-06/native-classes/AutoRecover_005eea70.cpp",
-   "status": "clean-identical",
-   "path": "inferred"
-  },
-  "rebuild/2008-06/layout/client/app/v8datamodel/AutoRecover_005ef180.cpp": {
-   "source": "rebuild/2008-06/native-classes/AutoRecover_005ef180.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
@@ -37606,11 +37416,6 @@
   },
   "rebuild/2008-06/layout/client/app/v8datamodel/AutoRecover_00638660.cpp": {
    "source": "rebuild/2008-06/native-classes/AutoRecover_00638660.cpp",
-   "status": "clean-identical",
-   "path": "inferred"
-  },
-  "rebuild/2008-06/layout/client/app/v8datamodel/FunctorInst_00638ef0.cpp": {
-   "source": "rebuild/2008-06/native-classes/FunctorInst_00638ef0.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
@@ -37681,11 +37486,6 @@
   },
   "rebuild/2008-06/layout/client/app/v8world/ContactManagerLifetime.cpp": {
    "source": "rebuild/2008-06/native-classes/ContactManagerLifetime.cpp",
-   "status": "clean-identical",
-   "path": "inferred"
-  },
-  "rebuild/2008-06/layout/client/app/v8world/Inferred_00659460.cpp": {
-   "source": "rebuild/2008-06/native-classes/Inferred_00659460.cpp",
    "status": "clean-identical",
    "path": "inferred"
   },
@@ -38157,6 +37957,206 @@
   "rebuild/2008-06/layout/client/app/script/ScriptContext__ScriptContextPrint.cpp": {
    "source": "rebuild/2008-06/native-classes/Fn_005a9320.cpp",
    "status": "dropped",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/app/unclassified/HumanoidState.cpp": {
+   "source": "rebuild/2008-06/native-classes/HumanoidState.cpp",
+   "status": "clean-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/app/v8datamodel/MouseCommand.cpp": {
+   "source": "rebuild/2008-06/native-classes/OgreAuto_RBX_MouseCommand.cpp",
+   "status": "clean-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/app/util/WF_range_0055db60_0055db60_0055db60.cpp": {
+   "source": "rebuild/2008-06/native-classes/WF_range_0055db60_0055db60_0055db60.cpp",
+   "status": "clean-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/app/util/DonorCtx_005fadd0.cpp": {
+   "source": "rebuild/2008-06/native-classes/DonorCtx_005fadd0.cpp",
+   "status": "clean-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/app/util/007a5d44_ATL_CWin32Heap_Free.cpp": {
+   "source": "rebuild/2008-06/native-classes/007a5d44_ATL_CWin32Heap_Free.cpp",
+   "status": "clean-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/app/util/HttpRecovery_007bca0b.cpp": {
+   "source": "rebuild/2008-06/native-classes/HttpRecovery_007bca0b.cpp",
+   "status": "clean-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/app/util/Inferred_005dd820.cpp": {
+   "source": "rebuild/2008-06/native-classes/Inferred_005dd820.cpp",
+   "status": "clean-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/app/util/Exact_PhysicsSenderRecovery_004cce00.cpp": {
+   "source": "rebuild/2008-06/native-classes/Exact_PhysicsSenderRecovery_004cce00.cpp",
+   "status": "clean-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/app/util/Thunk_0042d180.cpp": {
+   "source": "rebuild/2008-06/native-classes/Thunk_0042d180.cpp",
+   "status": "clean-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/app/util/AutoRecover_005b87a0.cpp": {
+   "source": "rebuild/2008-06/native-classes/AutoRecover_005b87a0.cpp",
+   "status": "clean-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/app/util/TwinInst_005a4af0.cpp": {
+   "source": "rebuild/2008-06/native-classes/TwinInst_005a4af0.cpp",
+   "status": "verbatim-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/app/util/TwinInst_005a4bd0.cpp": {
+   "source": "rebuild/2008-06/native-classes/TwinInst_005a4bd0.cpp",
+   "status": "verbatim-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/app/util/XBoolItemRecovery_0043d330.cpp": {
+   "source": "rebuild/2008-06/native-classes/XBoolItemRecovery_0043d330.cpp",
+   "status": "clean-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/app/v8datamodel/BoostStringBindInvoker_00577630.cpp": {
+   "source": "rebuild/2008-06/native-classes/BoostStringBindInvoker_00577630.cpp",
+   "status": "clean-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/app/v8datamodel/DataModelRecovery_00579c10.cpp": {
+   "source": "rebuild/2008-06/native-classes/DataModelRecovery_00579c10.cpp",
+   "status": "clean-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/app/v8datamodel/FunctorInst_00578a20.cpp": {
+   "source": "rebuild/2008-06/native-classes/FunctorInst_00578a20.cpp",
+   "status": "clean-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/app/v8datamodel/AppUnit598PartInstance.cpp": {
+   "source": "rebuild/2008-06/native-classes/AppUnit598PartInstance.cpp",
+   "status": "clean-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/app/v8datamodel/AutoRecover_005ee860.cpp": {
+   "source": "rebuild/2008-06/native-classes/AutoRecover_005ee860.cpp",
+   "status": "clean-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/app/v8datamodel/AutoRecover_005ee970.cpp": {
+   "source": "rebuild/2008-06/native-classes/AutoRecover_005ee970.cpp",
+   "status": "clean-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/app/v8datamodel/AutoRecover_005ef180.cpp": {
+   "source": "rebuild/2008-06/native-classes/AutoRecover_005ef180.cpp",
+   "status": "clean-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/app/v8datamodel/FunctorInst_00638ef0.cpp": {
+   "source": "rebuild/2008-06/native-classes/FunctorInst_00638ef0.cpp",
+   "status": "clean-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/app/v8kernel/AggregateChunkBuild2008.cpp": {
+   "source": "rebuild/2008-06/native-classes/AggregateChunkBuild2008.cpp",
+   "status": "clean-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/app/v8tree/Inferred_004914b0.cpp": {
+   "source": "rebuild/2008-06/native-classes/Inferred_004914b0.cpp",
+   "status": "clean-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/app/v8world/Inferred_00659370.cpp": {
+   "source": "rebuild/2008-06/native-classes/Inferred_00659370.cpp",
+   "status": "clean-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/app/v8world/Inferred_00659460.cpp": {
+   "source": "rebuild/2008-06/native-classes/Inferred_00659460.cpp",
+   "status": "clean-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/app/v8xml/WF_range_0055bf20_0055bf20_0055bf20.cpp": {
+   "source": "rebuild/2008-06/native-classes/WF_range_0055bf20_0055bf20_0055bf20.cpp",
+   "status": "clean-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/network/NetworkClientServer2008Client.cpp": {
+   "source": "rebuild/2008-06/native-classes/NetworkClientServer2008Client.cpp",
+   "status": "verbatim-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/network/WF_ContentItem_Vector3Item_0043e840.cpp": {
+   "source": "rebuild/2008-06/native-classes/WF_ContentItem_Vector3Item_0043e840.cpp",
+   "status": "clean-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/network/FunctorInst_00490a60.cpp": {
+   "source": "rebuild/2008-06/native-classes/FunctorInst_00490a60.cpp",
+   "status": "clean-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/network/FunctorInst_00493210.cpp": {
+   "source": "rebuild/2008-06/native-classes/FunctorInst_00493210.cpp",
+   "status": "clean-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/network/FilePacketLoggerRecovery_004aae00.cpp": {
+   "source": "rebuild/2008-06/native-classes/FilePacketLoggerRecovery_004aae00.cpp",
+   "status": "clean-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/rbxview/ViewNewPartChunkRecovery2008.cpp": {
+   "source": "rebuild/2008-06/native-classes/ViewNewPartChunkRecovery2008.cpp",
+   "status": "clean-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/rendering/appdraw/AutoRecover_0045b3a0.cpp": {
+   "source": "rebuild/2008-06/native-classes/AutoRecover_0045b3a0.cpp",
+   "status": "clean-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/Inferred_00489aa0.cpp": {
+   "source": "rebuild/2008-06/native-classes/Inferred_00489aa0.cpp",
+   "status": "clean-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/AutoRecover_007f9f80.cpp": {
+   "source": "rebuild/2008-06/native-classes/AutoRecover_007f9f80.cpp",
+   "status": "clean-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/rendering/rbxogre/AutoRecover_007f8ff0.cpp": {
+   "source": "rebuild/2008-06/native-classes/AutoRecover_007f8ff0.cpp",
+   "status": "clean-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/rendering/renderlib/RenderBaseMeshBounds2008.cpp": {
+   "source": "rebuild/2008-06/native-classes/RenderBaseMeshBounds2008.cpp",
+   "status": "clean-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/rendering/renderlib/RenderBaseMeshMethods2008.cpp": {
+   "source": "rebuild/2008-06/native-classes/RenderBaseMeshMethods2008.cpp",
+   "status": "clean-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/win/AutoRecover_004a4830.cpp": {
+   "source": "rebuild/2008-06/native-classes/AutoRecover_004a4830.cpp",
+   "status": "clean-identical",
+   "path": "inferred"
+  },
+  "rebuild/2008-06/layout/client/win/AppUnit438PropGrid.cpp": {
+   "source": "rebuild/2008-06/native-classes/AppUnit438PropGrid.cpp",
+   "status": "clean-identical",
    "path": "inferred"
   }
  },
@@ -39619,9 +39619,9 @@
   "proof": "exact inactive receipt of the function; its source is exported in this tree"
  },
  "absorbed_pieces": {
-  "groups": 1,
-  "pieces": 1,
-  "renamed_pieces": 0,
+  "groups": 0,
+  "pieces": 0,
+  "renamed_pieces": 38,
   "proof": "compare_merge of base members plus the piece (layout_pipeline merge proof)"
  },
  "renamed_generated_names": {
@@ -39642,19 +39642,1517 @@
   "input_fingerprint": null,
   "groups": [
    {
-    "base": "rebuild/2008-06/layout/client/app/script/ScriptContext.cpp",
+    "base": "rebuild/2008-06/layout/client/app/util/ContentProvider.cpp",
     "pieces": [
      {
-      "source": "rebuild/2008-06/native-classes/Fn_005a9320.cpp",
-      "disposition": "absorbed",
+      "source": "rebuild/2008-06/native-classes/WF_range_0055db60_0055db60_0055db60.cpp",
+      "disposition": "retained",
       "attempts": [
        {
         "sources": [
-         "rebuild/2008-06/native-classes/Fn_005a9320.cpp"
+         "rebuild/2008-06/native-classes/WF_range_0055db60_0055db60_0055db60.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_cp /I{headers}/content-cache-inline",
+        "passed": false,
+        "reason": "symbols differ 9/3: ??_R1A@?0A@EA@ContentProvider@RBX@@8"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/WF_range_0055db60_0055db60_0055db60.cpp"
+        ],
+        "flags": "/O2 /EHsc /GS-",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       }
+      ]
+     }
+    ],
+    "proof": "compare_merge of base member symbols and piece symbols"
+   },
+   {
+    "base": "rebuild/2008-06/layout/client/app/util/Http.cpp",
+    "pieces": [
+     {
+      "source": "rebuild/2008-06/native-classes/DonorCtx_005fadd0.cpp",
+      "disposition": "retained",
+      "attempts": [
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/DonorCtx_005fadd0.cpp",
+         "rebuild/2008-06/native-classes/007a5d44_ATL_CWin32Heap_Free.cpp",
+         "rebuild/2008-06/native-classes/HttpRecovery_007bca0b.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+        "passed": false,
+        "reason": "symbols differ 22/3: ?szInvalidDateTime@ATL@@3QBDB"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/DonorCtx_005fadd0.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+        "passed": false,
+        "reason": "symbols differ 16/0: ?szInvalidDateTime@ATL@@3QBDB"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/DonorCtx_005fadd0.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/rbxgs/Client/RbxGraphics/include /I{headers}/../../../tools/rbxgs/Client/Network/include /I{headers}/../../../tools/rbxgs/Client/RbxView/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/zlib /I{headers}/../../../tools/rbxgs/Client/Rendering/RenderLib/include /I{headers}/../../../tools/rbxgs/Client/Rendering/AppDraw/include /I{headers}/../../../tools/rbxgs/Client/boost_1_34_1/src /I{headers}/../../../tools/rbxgs/Client/App/lua-5.1.1/src /I{headers}/../../../tools/rbxgs/Client/Rendering/SDL-1.2.6/include /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include",
+        "passed": false,
+        "reason": "symbols differ 28/10: ??0CUrl@ATL@@QAE@XZ"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/DonorCtx_005fadd0.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/rbxgs/Client/RbxGraphics/include /I{headers}/../../../tools/rbxgs/Client/Network/include /I{headers}/../../../tools/rbxgs/Client/RbxView/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/zlib /I{headers}/../../../tools/rbxgs/Client/Rendering/RenderLib/include /I{headers}/../../../tools/rbxgs/Client/Rendering/AppDraw/include /I{headers}/../../../tools/rbxgs/Client/boost_1_34_1/src /I{headers}/../../../tools/rbxgs/Client/App/lua-5.1.1/src /I{headers}/../../../tools/rbxgs/Client/Rendering/SDL-1.2.6/include /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include",
+        "passed": false,
+        "reason": "symbols differ 16/0: ?szInvalidDateTime@ATL@@3QBDB"
+       }
+      ]
+     },
+     {
+      "source": "rebuild/2008-06/native-classes/007a5d44_ATL_CWin32Heap_Free.cpp",
+      "disposition": "retained",
+      "attempts": [
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/DonorCtx_005fadd0.cpp",
+         "rebuild/2008-06/native-classes/007a5d44_ATL_CWin32Heap_Free.cpp",
+         "rebuild/2008-06/native-classes/HttpRecovery_007bca0b.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+        "passed": false,
+        "reason": "symbols differ 22/3: ?szInvalidDateTime@ATL@@3QBDB"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/007a5d44_ATL_CWin32Heap_Free.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+        "passed": false,
+        "reason": "symbols differ 5/2: ??_I@YGXPAXIHP6EX0@Z@Z"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/007a5d44_ATL_CWin32Heap_Free.cpp"
+        ],
+        "flags": "/O2 /GS- /MD /hotpatch",
+        "passed": false,
+        "reason": "symbols differ 941/505: ?strict_sync@?$indirect_streambuf@V?$basic_null_device@DUinput@iostreams@boost@@@iostreams"
+       }
+      ]
+     },
+     {
+      "source": "rebuild/2008-06/native-classes/HttpRecovery_007bca0b.cpp",
+      "disposition": "retained",
+      "attempts": [
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/DonorCtx_005fadd0.cpp",
+         "rebuild/2008-06/native-classes/007a5d44_ATL_CWin32Heap_Free.cpp",
+         "rebuild/2008-06/native-classes/HttpRecovery_007bca0b.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+        "passed": false,
+        "reason": "symbols differ 22/3: ?szInvalidDateTime@ATL@@3QBDB"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/HttpRecovery_007bca0b.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+        "passed": false,
+        "reason": "symbols differ 17/1: ?szInvalidDateTime@ATL@@3QBDB"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/HttpRecovery_007bca0b.cpp"
+        ],
+        "flags": "/O1 /Ob2 /Oy- /GF /GS- /EHsc /MD /hotpatch /D_AFXDLL /DNDEBUG /D_MBCS",
+        "passed": false,
+        "reason": "symbols differ 1001/971: ?strict_sync@?$indirect_streambuf@V?$basic_null_device@DUinput@iostreams@boost@@@iostreams"
+       }
+      ]
+     }
+    ],
+    "proof": "compare_merge of base member symbols and piece symbols"
+   },
+   {
+    "base": "rebuild/2008-06/layout/client/app/util/Name.cpp",
+    "pieces": [
+     {
+      "source": "rebuild/2008-06/native-classes/Exact_PhysicsSenderRecovery_004cce00.cpp",
+      "disposition": "retained",
+      "attempts": [
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/Exact_PhysicsSenderRecovery_004cce00.cpp",
+         "rebuild/2008-06/native-classes/Thunk_0042d180.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/Exact_PhysicsSenderRecovery_004cce00.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/Exact_PhysicsSenderRecovery_004cce00.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/Exact_PhysicsSenderRecovery_004cce00.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/Exact_PhysicsSenderRecovery_004cce00.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/Exact_PhysicsSenderRecovery_004cce00.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/Exact_PhysicsSenderRecovery_004cce00.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/Exact_PhysicsSenderRecovery_004cce00.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world /I{headers}/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/Exact_PhysicsSenderRecovery_004cce00.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world /I{headers}/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/Exact_PhysicsSenderRecovery_004cce00.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world /I{headers}/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       }
+      ]
+     },
+     {
+      "source": "rebuild/2008-06/native-classes/Thunk_0042d180.cpp",
+      "disposition": "retained",
+      "attempts": [
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/Exact_PhysicsSenderRecovery_004cce00.cpp",
+         "rebuild/2008-06/native-classes/Thunk_0042d180.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/Thunk_0042d180.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/Thunk_0042d180.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/Thunk_0042d180.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/Thunk_0042d180.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../native-classes",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/Thunk_0042d180.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../native-classes",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/Thunk_0042d180.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../native-classes",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/Thunk_0042d180.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world /I{headers}/../native-classes",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/Thunk_0042d180.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world /I{headers}/../native-classes",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/Thunk_0042d180.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world /I{headers}/../native-classes",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       }
+      ]
+     }
+    ],
+    "proof": "compare_merge of base member symbols and piece symbols"
+   },
+   {
+    "base": "rebuild/2008-06/layout/client/app/util/Sound.cpp",
+    "pieces": [
+     {
+      "source": "rebuild/2008-06/native-classes/AutoRecover_005b87a0.cpp",
+      "disposition": "retained",
+      "attempts": [
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/AutoRecover_005b87a0.cpp",
+         "rebuild/2008-06/native-classes/TwinInst_005a4af0.cpp",
+         "rebuild/2008-06/native-classes/TwinInst_005a4bd0.cpp",
+         "rebuild/2008-06/native-classes/XBoolItemRecovery_0043d330.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/AutoRecover_005b87a0.cpp",
+         "rebuild/2008-06/native-classes/TwinInst_005a4af0.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/AutoRecover_005b87a0.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc",
+        "passed": false,
+        "reason": "symbols differ 6/2: __ehfuncinfo$_fn_005b87a0"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/AutoRecover_005b87a0.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc",
+        "passed": false,
+        "reason": "symbols differ 1/1: ?soundDisabled@SoundService@Soundscape@RBX@@2_NA"
+       }
+      ]
+     },
+     {
+      "source": "rebuild/2008-06/native-classes/TwinInst_005a4af0.cpp",
+      "disposition": "retained",
+      "attempts": [
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/AutoRecover_005b87a0.cpp",
+         "rebuild/2008-06/native-classes/TwinInst_005a4af0.cpp",
+         "rebuild/2008-06/native-classes/TwinInst_005a4bd0.cpp",
+         "rebuild/2008-06/native-classes/XBoolItemRecovery_0043d330.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/AutoRecover_005b87a0.cpp",
+         "rebuild/2008-06/native-classes/TwinInst_005a4af0.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/TwinInst_005a4af0.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/TwinInst_005a4af0.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/libs/boost_1_35_0",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/TwinInst_005a4af0.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/libs/boost_1_35_0",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       }
+      ]
+     },
+     {
+      "source": "rebuild/2008-06/native-classes/TwinInst_005a4bd0.cpp",
+      "disposition": "retained",
+      "attempts": [
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/AutoRecover_005b87a0.cpp",
+         "rebuild/2008-06/native-classes/TwinInst_005a4af0.cpp",
+         "rebuild/2008-06/native-classes/TwinInst_005a4bd0.cpp",
+         "rebuild/2008-06/native-classes/XBoolItemRecovery_0043d330.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/TwinInst_005a4bd0.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/TwinInst_005a4bd0.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/libs/boost_1_35_0",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/TwinInst_005a4bd0.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/libs/boost_1_35_0",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       }
+      ]
+     },
+     {
+      "source": "rebuild/2008-06/native-classes/XBoolItemRecovery_0043d330.cpp",
+      "disposition": "retained",
+      "attempts": [
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/AutoRecover_005b87a0.cpp",
+         "rebuild/2008-06/native-classes/TwinInst_005a4af0.cpp",
+         "rebuild/2008-06/native-classes/TwinInst_005a4bd0.cpp",
+         "rebuild/2008-06/native-classes/XBoolItemRecovery_0043d330.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/XBoolItemRecovery_0043d330.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/XBoolItemRecovery_0043d330.cpp"
         ],
         "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-        "passed": true,
-        "reason": "ok"
+        "passed": false,
+        "reason": "joined unit does not compile"
+       }
+      ]
+     }
+    ],
+    "proof": "compare_merge of base member symbols and piece symbols"
+   },
+   {
+    "base": "rebuild/2008-06/layout/client/app/v8datamodel/DataModel.cpp",
+    "pieces": [
+     {
+      "source": "rebuild/2008-06/native-classes/BoostStringBindInvoker_00577630.cpp",
+      "disposition": "retained",
+      "attempts": [
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/BoostStringBindInvoker_00577630.cpp",
+         "rebuild/2008-06/native-classes/DataModelRecovery_00579c10.cpp",
+         "rebuild/2008-06/native-classes/FunctorInst_00578a20.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/BoostStringBindInvoker_00577630.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/BoostStringBindInvoker_00577630.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast",
+        "passed": false,
+        "reason": "symbols differ 13/5: ?clear@?$basic_vtable0@XV?$allocator@Vfunction_base@boost@@@std@@@function@detail@boost@@Q"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/BoostStringBindInvoker_00577630.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/BoostStringBindInvoker_00577630.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable",
+        "passed": false,
+        "reason": "symbols differ 124/28: __ehhandler$??$assign_functor@V?$bind_t@V?$basic_string@DU?$char_traits@D@std@@V?$allocato"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/BoostStringBindInvoker_00577630.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers}/boost-function-pod-vtable",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/BoostStringBindInvoker_00577630.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers}/boost-function-pod-vtable",
+        "passed": false,
+        "reason": "symbols differ 124/28: __ehhandler$??$assign_functor@V?$bind_t@V?$basic_string@DU?$char_traits@D@std@@V?$allocato"
+       }
+      ]
+     },
+     {
+      "source": "rebuild/2008-06/native-classes/DataModelRecovery_00579c10.cpp",
+      "disposition": "retained",
+      "attempts": [
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/BoostStringBindInvoker_00577630.cpp",
+         "rebuild/2008-06/native-classes/DataModelRecovery_00579c10.cpp",
+         "rebuild/2008-06/native-classes/FunctorInst_00578a20.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/DataModelRecovery_00579c10.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/DataModelRecovery_00579c10.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/DataModelRecovery_00579c10.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/datamodel-2008 /I{headers}/instance-ancestor-inline /I{headers}/slingshot-load",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/DataModelRecovery_00579c10.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/datamodel-2008 /I{headers}/instance-ancestor-inline /I{headers}/slingshot-load",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/DataModelRecovery_00579c10.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers}/datamodel-2008 /I{headers}/instance-ancestor-inline /I{headers}/slingshot-load",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/DataModelRecovery_00579c10.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers}/datamodel-2008 /I{headers}/instance-ancestor-inline /I{headers}/slingshot-load",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       }
+      ]
+     },
+     {
+      "source": "rebuild/2008-06/native-classes/FunctorInst_00578a20.cpp",
+      "disposition": "retained",
+      "attempts": [
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/BoostStringBindInvoker_00577630.cpp",
+         "rebuild/2008-06/native-classes/DataModelRecovery_00579c10.cpp",
+         "rebuild/2008-06/native-classes/FunctorInst_00578a20.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/FunctorInst_00578a20.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/FunctorInst_00578a20.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast",
+        "passed": false,
+        "reason": "symbols differ 11/0: ?clear@?$basic_vtable0@XV?$allocator@Vfunction_base@boost@@@std@@@function@detail@boost@@Q"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/FunctorInst_00578a20.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/FunctorInst_00578a20.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable",
+        "passed": false,
+        "reason": "symbols differ 123/25: __ehhandler$??$assign_functor@V?$bind_t@V?$basic_string@DU?$char_traits@D@std@@V?$allocato"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/FunctorInst_00578a20.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers}/boost-function-pod-vtable",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/FunctorInst_00578a20.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers}/boost-function-pod-vtable",
+        "passed": false,
+        "reason": "symbols differ 123/25: __ehhandler$??$assign_functor@V?$bind_t@V?$basic_string@DU?$char_traits@D@std@@V?$allocato"
+       }
+      ]
+     }
+    ],
+    "proof": "compare_merge of base member symbols and piece symbols"
+   },
+   {
+    "base": "rebuild/2008-06/layout/client/app/v8datamodel/PartInstance.cpp",
+    "pieces": [
+     {
+      "source": "rebuild/2008-06/native-classes/AppUnit598PartInstance.cpp",
+      "disposition": "retained",
+      "attempts": [
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/AppUnit598PartInstance.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/part-embedded /I{headers}/engine-world",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/AppUnit598PartInstance.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       }
+      ]
+     }
+    ],
+    "proof": "compare_merge of base member symbols and piece symbols"
+   },
+   {
+    "base": "rebuild/2008-06/layout/client/app/v8datamodel/Surfaces.cpp",
+    "pieces": [
+     {
+      "source": "rebuild/2008-06/native-classes/AutoRecover_005ee860.cpp",
+      "disposition": "retained",
+      "attempts": [
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/AutoRecover_005ee860.cpp",
+         "rebuild/2008-06/native-classes/AutoRecover_005ee970.cpp",
+         "rebuild/2008-06/native-classes/AutoRecover_005ef180.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/AutoRecover_005ee860.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       }
+      ]
+     },
+     {
+      "source": "rebuild/2008-06/native-classes/AutoRecover_005ee970.cpp",
+      "disposition": "retained",
+      "attempts": [
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/AutoRecover_005ee860.cpp",
+         "rebuild/2008-06/native-classes/AutoRecover_005ee970.cpp",
+         "rebuild/2008-06/native-classes/AutoRecover_005ef180.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/AutoRecover_005ee970.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       }
+      ]
+     },
+     {
+      "source": "rebuild/2008-06/native-classes/AutoRecover_005ef180.cpp",
+      "disposition": "retained",
+      "attempts": [
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/AutoRecover_005ee860.cpp",
+         "rebuild/2008-06/native-classes/AutoRecover_005ee970.cpp",
+         "rebuild/2008-06/native-classes/AutoRecover_005ef180.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/AutoRecover_005ef180.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       }
+      ]
+     }
+    ],
+    "proof": "compare_merge of base member symbols and piece symbols"
+   },
+   {
+    "base": "rebuild/2008-06/layout/client/app/v8datamodel/Value.cpp",
+    "pieces": [
+     {
+      "source": "rebuild/2008-06/native-classes/FunctorInst_00638ef0.cpp",
+      "disposition": "retained",
+      "attempts": [
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/FunctorInst_00638ef0.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/FunctorInst_00638ef0.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
+        "passed": false,
+        "reason": "symbols differ 7/0: ??$assign_to@VGenericSlotAdapter@?$SignalDescImpl@$00$$A6AXVCoordinateFrame@G3D@@@Z@Reflec"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/FunctorInst_00638ef0.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/FunctorInst_00638ef0.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable",
+        "passed": false,
+        "reason": "symbols differ 320/68: __ehhandler$??$init@VGenericSlotAdapter@?$SignalDescImpl@$00$$A6AXV?$shared_ptr@VInstance@"
+       }
+      ]
+     }
+    ],
+    "proof": "compare_merge of base member symbols and piece symbols"
+   },
+   {
+    "base": "rebuild/2008-06/layout/client/app/v8kernel/Pair.cpp",
+    "pieces": [
+     {
+      "source": "rebuild/2008-06/native-classes/AggregateChunkBuild2008.cpp",
+      "disposition": "retained",
+      "attempts": [
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/AggregateChunkBuild2008.cpp"
+        ],
+        "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /I{headers}/materialfactory-surfaces /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/AggregateChunkBuild2008.cpp"
+        ],
+        "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /I{headers}/materialfactory-surfaces /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/AggregateChunkBuild2008.cpp"
+        ],
+        "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/AggregateChunkBuild2008.cpp"
+        ],
+        "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       }
+      ]
+     }
+    ],
+    "proof": "compare_merge of base member symbols and piece symbols"
+   },
+   {
+    "base": "rebuild/2008-06/layout/client/app/v8tree/Instance.cpp",
+    "pieces": [
+     {
+      "source": "rebuild/2008-06/native-classes/Inferred_004914b0.cpp",
+      "disposition": "retained",
+      "attempts": [
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/Inferred_004914b0.cpp"
+        ],
+        "flags": "",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/Inferred_004914b0.cpp"
+        ],
+        "flags": "",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/Inferred_004914b0.cpp"
+        ],
+        "flags": "",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/Inferred_004914b0.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/Inferred_004914b0.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/Inferred_004914b0.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/Inferred_004914b0.cpp"
+        ],
+        "flags": " /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       }
+      ]
+     }
+    ],
+    "proof": "compare_merge of base member symbols and piece symbols"
+   },
+   {
+    "base": "rebuild/2008-06/layout/client/app/v8world/ContactManager.cpp",
+    "pieces": [
+     {
+      "source": "rebuild/2008-06/native-classes/Inferred_00659370.cpp",
+      "disposition": "retained",
+      "attempts": [
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/Inferred_00659370.cpp",
+         "rebuild/2008-06/native-classes/Inferred_00659460.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/_scratch_cm /I{headers}/_scratch_spatial",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/Inferred_00659370.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/_scratch_cm /I{headers}/_scratch_spatial",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/Inferred_00659370.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       }
+      ]
+     },
+     {
+      "source": "rebuild/2008-06/native-classes/Inferred_00659460.cpp",
+      "disposition": "retained",
+      "attempts": [
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/Inferred_00659370.cpp",
+         "rebuild/2008-06/native-classes/Inferred_00659460.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/_scratch_cm /I{headers}/_scratch_spatial",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/Inferred_00659460.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/_scratch_cm /I{headers}/_scratch_spatial",
+        "passed": false,
+        "reason": "symbols differ 4/4: _floorf"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/Inferred_00659460.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/Inferred_00659460.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/_scratch_cm /I{headers}/_scratch_spatial /I{headers}/../../../tools/rbxgs/Client/App/include",
+        "passed": false,
+        "reason": "symbols differ 4/4: _floorf"
+       }
+      ]
+     }
+    ],
+    "proof": "compare_merge of base member symbols and piece symbols"
+   },
+   {
+    "base": "rebuild/2008-06/layout/client/app/v8xml/XmlSerializer.cpp",
+    "pieces": [
+     {
+      "source": "rebuild/2008-06/native-classes/WF_range_0055bf20_0055bf20_0055bf20.cpp",
+      "disposition": "retained",
+      "attempts": [
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/WF_range_0055bf20_0055bf20_0055bf20.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/writer-2008 /DNATIVE_APPUNIT58C_PENDING",
+        "passed": false,
+        "reason": "symbols differ 1/0: __bad_alloc_Message"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/WF_range_0055bf20_0055bf20_0055bf20.cpp"
+        ],
+        "flags": "/O2 /EHsc /MD /GS-",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       }
+      ]
+     }
+    ],
+    "proof": "compare_merge of base member symbols and piece symbols"
+   },
+   {
+    "base": "rebuild/2008-06/layout/client/network/Client.cpp",
+    "pieces": [
+     {
+      "source": "rebuild/2008-06/native-classes/NetworkClientServer2008Client.cpp",
+      "disposition": "retained",
+      "attempts": [
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/NetworkClientServer2008Client.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+        "passed": false,
+        "reason": "symbols differ 14/15: __catch$?_Insert_n@?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_pt"
+       }
+      ]
+     }
+    ],
+    "proof": "compare_merge of base member symbols and piece symbols"
+   },
+   {
+    "base": "rebuild/2008-06/layout/client/network/CrashReporter.cpp",
+    "pieces": [
+     {
+      "source": "rebuild/2008-06/native-classes/WF_ContentItem_Vector3Item_0043e840.cpp",
+      "disposition": "retained",
+      "attempts": [
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/WF_ContentItem_Vector3Item_0043e840.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string /I{headers}/../native-donor-2007",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       }
+      ]
+     }
+    ],
+    "proof": "compare_merge of base member symbols and piece symbols"
+   },
+   {
+    "base": "rebuild/2008-06/layout/client/network/Player.cpp",
+    "pieces": [
+     {
+      "source": "rebuild/2008-06/native-classes/FunctorInst_00490a60.cpp",
+      "disposition": "retained",
+      "attempts": [
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/FunctorInst_00490a60.cpp",
+         "rebuild/2008-06/native-classes/FunctorInst_00493210.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/FunctorInst_00490a60.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/FunctorInst_00490a60.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast",
+        "passed": false,
+        "reason": "symbols differ 14/43: ??_7?$RefPropDescriptor@VPlayer@Network@RBX@@VModelInstance@3@@Reflection@RBX@@6BRefProper"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/FunctorInst_00490a60.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/FunctorInst_00490a60.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable",
+        "passed": false,
+        "reason": "symbols differ 108/41: ?clear@?$basic_vtable2@_NVstored_group@detail@signals@boost@@V1234@V?$allocator@Vfunction_"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/FunctorInst_00490a60.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}/boost-function-pod-vtable",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/FunctorInst_00490a60.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}/boost-function-pod-vtable",
+        "passed": false,
+        "reason": "symbols differ 108/41: ?clear@?$basic_vtable2@_NVstored_group@detail@signals@boost@@V1234@V?$allocator@Vfunction_"
+       }
+      ]
+     },
+     {
+      "source": "rebuild/2008-06/native-classes/FunctorInst_00493210.cpp",
+      "disposition": "retained",
+      "attempts": [
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/FunctorInst_00490a60.cpp",
+         "rebuild/2008-06/native-classes/FunctorInst_00493210.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/FunctorInst_00493210.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/FunctorInst_00493210.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/FunctorInst_00493210.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/FunctorInst_00493210.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/FunctorInst_00493210.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}/boost-function-pod-vtable",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/FunctorInst_00493210.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}/boost-function-pod-vtable",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       }
+      ]
+     }
+    ],
+    "proof": "compare_merge of base member symbols and piece symbols"
+   },
+   {
+    "base": "rebuild/2008-06/layout/client/network/Replicator.cpp",
+    "pieces": [
+     {
+      "source": "rebuild/2008-06/native-classes/FilePacketLoggerRecovery_004aae00.cpp",
+      "disposition": "retained",
+      "attempts": [
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/FilePacketLoggerRecovery_004aae00.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source /fp:fast",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/FilePacketLoggerRecovery_004aae00.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       }
+      ]
+     }
+    ],
+    "proof": "compare_merge of base member symbols and piece symbols"
+   },
+   {
+    "base": "rebuild/2008-06/layout/client/rbxview/Part.cpp",
+    "pieces": [
+     {
+      "source": "rebuild/2008-06/native-classes/ViewNewPartChunkRecovery2008.cpp",
+      "disposition": "retained",
+      "attempts": [
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/ViewNewPartChunkRecovery2008.cpp"
+        ],
+        "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers}/partmaterial-profile /I{headers}/file-mesh-provider /I{headers}/part-embedded /I{headers}/partchunk-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include /I{headers}/boost-function-pod-vtable",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/ViewNewPartChunkRecovery2008.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/partchunk-profile /I{headers}/part-embedded /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       }
+      ]
+     }
+    ],
+    "proof": "compare_merge of base member symbols and piece symbols"
+   },
+   {
+    "base": "rebuild/2008-06/layout/client/rendering/appdraw/AdornRbxGfx.cpp",
+    "pieces": [
+     {
+      "source": "rebuild/2008-06/native-classes/AutoRecover_0045b3a0.cpp",
+      "disposition": "retained",
+      "attempts": [
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/AutoRecover_0045b3a0.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
+        "passed": false,
+        "reason": "symbols differ 6/1: @fn_0045b3a0@8"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/AutoRecover_0045b3a0.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
+        "passed": false,
+        "reason": "symbols differ 28/29: __unwindfunclet$?sphere@AdornRbxGfx@RBX@@UAEXABVSphere@G3D@@ABVColor4@4@1@Z$8"
+       }
+      ]
+     }
+    ],
+    "proof": "compare_merge of base member symbols and piece symbols"
+   },
+   {
+    "base": "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/GWindow.cpp",
+    "pieces": [
+     {
+      "source": "rebuild/2008-06/native-classes/Inferred_00489aa0.cpp",
+      "disposition": "retained",
+      "attempts": [
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/Inferred_00489aa0.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast",
+        "passed": false,
+        "reason": "symbols differ 105/0: ?pmField@?$CVarTypeInfo@PATtagCY@@@ATL@@2QQtagVARIANT@@PATtagCY@@Q3@"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/Inferred_00489aa0.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
+        "passed": false,
+        "reason": "symbols differ 1/1: ?resize@?$Array@VLoopBody@GWindow@G3D@@@G3D@@QAEXH_N@Z"
+       }
+      ]
+     }
+    ],
+    "proof": "compare_merge of base member symbols and piece symbols"
+   },
+   {
+    "base": "rebuild/2008-06/layout/client/rendering/rbxogre/RbxSceneManager.cpp",
+    "pieces": [
+     {
+      "source": "rebuild/2008-06/native-classes/AutoRecover_007f8ff0.cpp",
+      "disposition": "retained",
+      "attempts": [
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/AutoRecover_007f8ff0.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/OgreLightInline /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
+        "passed": false,
+        "reason": "symbols differ 106/0: ?VT@?$CVarTypeInfo@PAE@ATL@@2GB"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/AutoRecover_007f8ff0.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+        "passed": false,
+        "reason": "symbols differ 30/29: __unwindfunclet$?createSkydomePlane@RbxSceneManager@Ogre@@QAE?AVMeshPtr@2@W4BoxPlane@Scene"
+       }
+      ]
+     }
+    ],
+    "proof": "compare_merge of base member symbols and piece symbols"
+   },
+   {
+    "base": "rebuild/2008-06/layout/client/rendering/renderlib/Mesh.cpp",
+    "pieces": [
+     {
+      "source": "rebuild/2008-06/native-classes/RenderBaseMeshBounds2008.cpp",
+      "disposition": "retained",
+      "attempts": [
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/RenderBaseMeshBounds2008.cpp"
+        ],
+        "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
+        "passed": false,
+        "reason": "symbols differ 1/1: ?freeVertex@Mesh@RenderBase@RBX@@SAXI@Z"
+       }
+      ]
+     }
+    ],
+    "proof": "compare_merge of base member symbols and piece symbols"
+   },
+   {
+    "base": "rebuild/2008-06/layout/client/rendering/renderlib/RenderScene.cpp",
+    "pieces": [
+     {
+      "source": "rebuild/2008-06/native-classes/RenderBaseMeshMethods2008.cpp",
+      "disposition": "retained",
+      "attempts": [
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/RenderBaseMeshMethods2008.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/RenderBaseMeshMethods2008.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc",
+        "passed": false,
+        "reason": "symbols differ 27/10: ?ReferenceCountedObject_zeroWeakPointers@ReferenceCountedObject@G3D@@QAEXXZ"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/RenderBaseMeshMethods2008.cpp"
+        ],
+        "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/RenderBaseMeshMethods2008.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/RenderBaseMeshMethods2008.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
+        "passed": false,
+        "reason": "symbols differ 27/10: ?ReferenceCountedObject_zeroWeakPointers@ReferenceCountedObject@G3D@@QAEXXZ"
+       }
+      ]
+     }
+    ],
+    "proof": "compare_merge of base member symbols and piece symbols"
+   },
+   {
+    "base": "rebuild/2008-06/layout/client/win/DHTMLWindow.cpp",
+    "pieces": [
+     {
+      "source": "rebuild/2008-06/native-classes/AutoRecover_004a4830.cpp",
+      "disposition": "retained",
+      "attempts": [
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/AutoRecover_004a4830.cpp"
+        ],
+        "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /D_ATL_APARTMENT_THREADED /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include",
+        "passed": false,
+        "reason": "symbols differ 5/1: @fn_004a4830@16"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/AutoRecover_004a4830.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+        "passed": false,
+        "reason": "symbols differ 43/58: ?UpdateRegistryFromResourceS@CAtlModule@ATL@@QAGJIHPAU_ATL_REGMAP_ENTRY@2@@Z"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/AutoRecover_004a4830.cpp"
+        ],
+        "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /D_ATL_APARTMENT_THREADED /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+        "passed": false,
+        "reason": "symbols differ 5/1: @fn_004a4830@16"
+       }
+      ]
+     }
+    ],
+    "proof": "compare_merge of base member symbols and piece symbols"
+   },
+   {
+    "base": "rebuild/2008-06/layout/client/win/PropGrid.cpp",
+    "pieces": [
+     {
+      "source": "rebuild/2008-06/native-classes/AppUnit438PropGrid.cpp",
+      "disposition": "retained",
+      "attempts": [
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/AppUnit438PropGrid.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/AppUnit438PropGrid.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string",
+        "passed": false,
+        "reason": "symbols differ 74/88: ?writeValue@?$XItem@HVCXTPPropertyGridItemEnum@@VEnumPropertyDescriptor@Reflection@RBX@@@@"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/AppUnit438PropGrid.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/std-noinline-string",
+        "passed": false,
+        "reason": "joined unit does not compile"
+       },
+       {
+        "sources": [
+         "rebuild/2008-06/native-classes/AppUnit438PropGrid.cpp"
+        ],
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/std-noinline-string",
+        "passed": false,
+        "reason": "symbols differ 78/92: ?writeValue@?$XItem@HVCXTPPropertyGridItemEnum@@VEnumPropertyDescriptor@Reflection@RBX@@@@"
        }
       ]
      }

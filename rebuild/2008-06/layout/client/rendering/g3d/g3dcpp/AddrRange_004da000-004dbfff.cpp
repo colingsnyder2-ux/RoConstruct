@@ -1,5 +1,6 @@
 // INFERRED: layout from the disassembly offsets. Registry = singleton holding a hash bucket array
 // (+4 count, +8 buckets, +0xc capacity), a mutex at +0x10 and two std::map-style trees at +0x1c / +0x3c.
+#include "util/GuidRegistry.h"
 #include <G3D/System.h>
 #include <boost/thread/once.hpp>   // 00557330 boost::call_once (Boostonce.cpp exact)
 struct TreeNode {
@@ -26,8 +27,6 @@ struct Registry {
 
 extern "C" {
 void fn_004d9810();
-void __fastcall fn_00563090(void* mutex, int unusedEdx);
-void __fastcall fn_005630e0(void* mutex, int unusedEdx);
 int __fastcall fn_004d8ea0(void* self, int unusedEdx);
 void __fastcall fn_004d83e0(Tree* self, int unusedEdx, TreeNode* root);
 void __fastcall fn_004d8470(Tree* self, int unusedEdx, TreeNode* root);
@@ -38,8 +37,8 @@ extern long g_registryOnce_00972744;
 namespace {
 struct Lock {
     void* m;
-    explicit Lock(void* mutex) : m(mutex) { fn_00563090(m, 0); }
-    ~Lock() { fn_005630e0(m, 0); }
+    explicit Lock(void* mutex) : m(mutex) { ((RBX::GuidRegistryMutex*)m)->lock(); }
+    ~Lock() { ((RBX::GuidRegistryMutex*)m)->unlock(); }
 };
 
 void resetTree(Tree* t) {

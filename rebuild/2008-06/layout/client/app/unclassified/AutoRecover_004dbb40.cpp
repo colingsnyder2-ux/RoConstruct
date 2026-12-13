@@ -20,6 +20,8 @@
 //   slot_function(f) { data.reset(new data_t); create_connection(); }
 // INFERRED: layout is shared_ptr<data_t> at +0/+4, slot function storage at +8.
 
+#include <new>
+#include <boost/signals/slot.hpp>
 struct SlotArg {
     int a;
     int b;
@@ -34,9 +36,7 @@ struct SlotObj {
 extern "C" int  __fastcall fn_004dba40(void* self, int unusedEdx, int a1, int a2, int a3);
 extern "C" int  __fastcall fn_00595840(void* self, int unusedEdx);
 // boost::signals::detail::slot_base::data_t::data_t()
-extern "C" void* __fastcall fn_0041ad40(void* self);
 // shared_ptr<data_t>::reset<data_t>(data_t*)
-extern "C" void  __fastcall fn_0041b0f0(void* self, int unusedEdx, void* p);
 
 extern "C" SlotObj* __fastcall fn_004dbb40(SlotObj* self, int unusedEdx, const SlotArg* arg)
 {
@@ -48,9 +48,9 @@ extern "C" SlotObj* __fastcall fn_004dbb40(SlotObj* self, int unusedEdx, const S
     void* mem = (void*)::operator new(0x28);
     void* data = 0;
     if (mem)
-        data = fn_0041ad40(mem);
+        data = ::new (mem) boost::signals::detail::slot_base::data_t;
 
-    fn_0041b0f0(self, 0, data);
+    ((boost::shared_ptr<boost::signals::detail::slot_base::data_t>*)self)->reset((boost::signals::detail::slot_base::data_t*)(data));
     fn_00595840(self, 0);
     return self;
 }

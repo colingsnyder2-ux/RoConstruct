@@ -15,13 +15,13 @@
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
+#include <G3D/ReferenceCountedObject.h>
+#include "util/GuidRegistry.h"
 #include <G3D/System.h>
 #include <boost/thread/once.hpp>   // 00557330 boost::call_once (Boostonce.cpp exact)
 
 // INFERRED: unknown callees declared via fn_ externs; the structure is guessed from the disassembly and has not been compiled or diffed.
 extern "C" {
-int __fastcall fn_00563090(void* self, int unusedEdx);            // GuidRegistryMutex::lock
-int __fastcall fn_005630e0(void* self, int unusedEdx);            // GuidRegistryMutex::unlock
 int __fastcall fn_004e93b0(void* self, int unusedEdx, int a1, int a2);
 int __fastcall fn_004d7e30(void* self);
 int __fastcall fn_004e5cd0(void* self, int unusedEdx, int a1);
@@ -30,7 +30,6 @@ int __fastcall fn_004e5d30(void* self, int unusedEdx, int a1);
 int fn_004eca60(void);
 int __fastcall fn_004fa590(void* self, int unusedEdx, int a1, int a2);  // TorsoMesh ctor
 void __fastcall fn_00598fa0(void* self, int unusedEdx, void* p);        // setPointer
-void __fastcall fn_0045ad90(void* self, int unusedEdx);                 // zeroWeakPointers
 void fn_006a1598(void* p, unsigned size, int count, void (__stdcall* ctor)(void*), void (__stdcall* dtor)(void*));
 void fn_006a165b(void* p, unsigned size, int count, void (__stdcall* dtor)(void*));
 extern long __stdcall InterlockedIncrement(long volatile*);
@@ -45,7 +44,7 @@ extern "C" void* fn_004ee530(int pos, unsigned key)
     unsigned char* reg = g_registry_00972730;
     boost::call_once(init_004d9870, *(long*)&g_onceFlag_00972748);
     void* mtx = reg + 0x10;
-    fn_00563090(mtx, 0);
+    ((RBX::GuidRegistryMutex*)mtx)->lock();
 
     unsigned char** buckets = *(unsigned char***)(reg + 8);
     unsigned nb = *(unsigned*)(reg + 0xc);
@@ -85,11 +84,11 @@ extern "C" void* fn_004ee530(int pos, unsigned key)
                 InterlockedIncrement((long*)(held + 1));
             fn_004eca60();
             if (held && InterlockedDecrement((long*)(held + 1)) == 0) {
-                fn_0045ad90(held, 0);
+                ((G3D::ReferenceCountedObject*)held)->ReferenceCountedObject_zeroWeakPointers();
                 ((void (__thiscall*)(void*, int))(*(void***)held)[0])(held, 1);
             }
         }
     }
-    fn_005630e0(mtx, 0);
+    ((RBX::GuidRegistryMutex*)mtx)->unlock();
     return obj;
 }

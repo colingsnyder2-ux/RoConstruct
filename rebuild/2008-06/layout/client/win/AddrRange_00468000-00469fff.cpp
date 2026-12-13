@@ -1,3 +1,4 @@
+#include "util/RunStateOwner.h"
 #include <windows.h>
 #include <new>
 
@@ -8,7 +9,6 @@ extern "C" int  __fastcall fn_004328c0(void* self, int unusedEdx);              
 extern "C" void* __fastcall fn_006a14a8(void* wnd, int unusedEdx);                 // CWnd::GetTopLevelFrame
 extern "C" void* __fastcall fn_006a0974(void* wnd, int unusedEdx);                 // CWnd::GetParentFrame
 extern "C" void fn_00618a40(void* out, void* p);                                   // shared_from<...>
-extern "C" void* __fastcall fn_004530f0(void* sp, int unusedEdx);                  // ServiceProvider::create<RunService>
 // 0x69fbd0 is the import thunk for dinput8!DirectInput8Create (jmp [IAT]); original call passes 5 args (hinst, 0x800, IID at 0x81f028, out, 0)
 extern "C" __declspec(dllimport) long __stdcall DirectInput8Create(void* hinst, unsigned long version, const void* riid, void** out, void* outer);
 // IID_IDirectInput8A = BF798030-483A-4DA2-AA99-5D64ED369700 (the exe's 0x81f028 data)
@@ -51,7 +51,7 @@ extern "C" void* __fastcall fn_004690f0(void* selfv, int unusedEdx, void* wnd, v
     *(DWORD*)(self + 0x17c) = 0;
 
     fn_00618a40(self + 0x180, serviceProvider);
-    void* runService = serviceProvider ? fn_004530f0(serviceProvider, 0) : 0;
+    void* runService = serviceProvider ? ((RBX::ServiceProvider*)serviceProvider)->create<RBX::RunService>() : 0;
     fn_00618a40(self + 0x188, runService);
 
     *(BYTE*)(self + 0x190) = 0;

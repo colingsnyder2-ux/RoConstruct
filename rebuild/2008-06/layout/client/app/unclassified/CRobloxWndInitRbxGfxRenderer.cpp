@@ -17,6 +17,7 @@
 // =============================================================================
 
 // STOPGAP, NOT byte-exact (owner donor-stopgap lane; never census-exact): 0045cbf0 CRobloxWnd::initRbxGfxRenderer (INFERRED name) as a member
+#include <GLG3D/GWindow.h>
 #include "CRobloxView.h"
 #include "LogManager.h"
 #include <new>
@@ -60,7 +61,6 @@ extern "C" int __fastcall fn_0067a7e0(void* ve, int unusedEdx, int api, int hwnd
 extern "C" void fn_004d71a0(bool value);
 extern "C" int __fastcall fn_00449440(void* self, int unusedEdx);
 extern "C" int fn_0045b0d0(void);
-extern "C" void __fastcall fn_0045ace0(void* self, int unusedEdx);            // G3D::GWindow::Settings ctor
 
 // INFERRED: G3D headers not available; local stand-in for GWindow::Settings (0x60 bytes, width/height first, string at +0x40).
 struct LocalWindowSettings {
@@ -93,7 +93,7 @@ void CRobloxWnd::initRbxGfxRenderer(int width, int height)
 {
     char* base = (char*)this;
     char settingsBuf[sizeof(LocalWindowSettings)];
-    fn_0045ace0(settingsBuf, 0);
+    ::new (settingsBuf) G3D::GWindow::Settings;
     LocalWindowSettings& settings = *(LocalWindowSettings*)settingsBuf;
     settings.width = width;
     settings.height = height;

@@ -1,6 +1,7 @@
 // INFERRED: boost::signals::detail::signal_base_impl::empty() (named_slot_map at this+8):
 // true when no slot is still connected. The iterator is a checked-iterator
 // wrapper (0x1c bytes), laid out from the disassembly.
+#include "CRenderSettings.h"
 struct SlotConnection { char pad[8]; int connected; };
 struct SlotNode { char pad[0xc]; SlotConnection* con; };
 
@@ -114,7 +115,6 @@ extern "C" void __cdecl fn_005a1220(int a, int b, int c)
 #include <string>
 
 extern "C" int __fastcall fn_004490c0(void* self, int unusedEdx, float a1);
-extern "C" int __fastcall fn_00449060(void* self, int unusedEdx, float a1);
 extern "C" int __fastcall fn_00448fd0(void* self, int unusedEdx, float a1);
 extern "C" int __fastcall fn_00448f40(void* self, int unusedEdx, float a1);
 
@@ -140,7 +140,7 @@ extern "C" void __fastcall fn_004492d0(void* self, int unusedEdx, bool force)
     }
 
     fn_004490c0(self, 0, g_floatConst);
-    fn_00449060(self, 0, g_floatConst);
+    ((CRenderSettings*)self)->setMinMeshDetail(g_floatConst);
     fn_004490c0(self, 0, g_floatConst);
     fn_00448fd0(self, 0, g_floatConst);
     fn_00448f40(self, 0, g_floatConst);

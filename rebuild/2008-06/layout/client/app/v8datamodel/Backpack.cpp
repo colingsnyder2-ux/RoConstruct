@@ -16,6 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+#include "v8datamodel/PartInstance.h"
 extern "C" char g_0083ba4c[];   // INFERRED: unnamed global at 0x0083ba4c in the original
 extern "C" char g_0083ba68[];   // INFERRED: unnamed global at 0x0083ba68 in the original
 extern "C" char g_0083ba70[];   // INFERRED: unnamed global at 0x0083ba70 in the original
@@ -35,7 +36,6 @@ extern "C" char g_0083bb2c[];   // INFERRED: unnamed global at 0x0083bb2c in the
 extern "C" char g_0083bb3c[];   // INFERRED: unnamed global at 0x0083bb3c in the original
 // INFERRED: class type unknown; target is a destructor-like body that resets vtables then tail-jumps to a shared cleanup.
 
-extern "C" void __fastcall fn_0059b970(void* self);
 
 extern "C" void __fastcall fn_005d1bb0(void* self, int unusedEdx)
 {
@@ -73,5 +73,5 @@ extern "C" void __fastcall fn_005d1bb0(void* self, int unusedEdx)
     offset = table[3];
     *(int *)(p + offset + 0x130) = offset - 0x2c8;
 
-    fn_0059b970(self);
+    ((RBX::PartInstance*)self)->RBX::PartInstance::~PartInstance();
 }

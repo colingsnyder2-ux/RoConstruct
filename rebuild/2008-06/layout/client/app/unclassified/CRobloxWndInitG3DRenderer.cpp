@@ -17,6 +17,9 @@
 // =============================================================================
 
 // STOPGAP, NOT byte-exact (owner donor-stopgap lane; never census-exact): 0045d280 CRobloxWnd::initG3DRenderer (INFERRED name), member form of
+#include <new>
+#include <GLG3D/GWindow.h>
+#include "v8datamodel/GlobalSettings.h"
 #include "CRobloxView.h"
 #include <stdexcept>
 #include <string>
@@ -25,23 +28,19 @@
 // 0045d280 CRobloxWnd::initG3DRenderer (INFERRED name); member form of the fn_0045d280 draft. INFERRED: callee signatures follow the disassembly. Header types for G3D, RBX and CRenderSettings are not available here, so opaque pointers are used.
 struct SettingsBlob { int f[0x17]; };
 
-extern "C" void __fastcall fn_0045ace0(SettingsBlob* self, int unusedEdx);
 extern "C" void* fn_00482b30(SettingsBlob* s, HWND h);
 extern "C" int __fastcall fn_0045ba90(void* self, int unusedEdx, int a1);
 extern "C" int __fastcall fn_00449440(void* self, int unusedEdx);
 extern "C" int fn_0045b0d0(void);
-extern "C" void* fn_00412d50(void);
-extern "C" void __fastcall fn_00449180(void* self, int unusedEdx, int mode);
 extern "C" void* fn_00569620(void* out);
 extern "C" void fn_005693a0(void* so, int type, const char* fmt, ...);
 extern "C" void* fn_005690f0(void* out);
-extern "C" void __fastcall fn_00568910(void* self, int unusedEdx);
 extern "C" void __fastcall fn_00600660(void* sp, int unusedEdx);
 
 void CRobloxWnd::initG3DRenderer(int width, int height)
 {
 	SettingsBlob settings;
-	fn_0045ace0(&settings, 0);
+	::new (&settings) G3D::GWindow::Settings;
 	settings.f[0] = width;
 	settings.f[1] = height;
 	settings.f[5] = 8;
@@ -58,7 +57,7 @@ void CRobloxWnd::initG3DRenderer(int width, int height)
 		fn_0045ba90(this, 0, (int)win);
 	}
 	catch (std::exception& e) {
-		if (retries_60 == 0 && fn_00449440(fn_00412d50(), 0) == 1) {
+		if (retries_60 == 0 && fn_00449440((void*)&CRenderSettings::singleton(), 0) == 1) {
 			++retries_60;
 			char sp[8];
 			void* so = *(void**)fn_00569620(sp);
@@ -69,11 +68,11 @@ void CRobloxWnd::initG3DRenderer(int width, int height)
 				initRbxGfxRenderer(width, height);
 			}
 			catch (...) {
-				if (fn_00449440(fn_00412d50(), 0) == 1) {
-					fn_00449180(fn_00412d50(), 0, 3);
+				if (fn_00449440((void*)&CRenderSettings::singleton(), 0) == 1) {
+					CRenderSettings::singleton().setGraphicsMode((CRenderSettings::GraphicsMode)3);
 					char gs[8];
 					void* g = *(void**)fn_005690f0(gs);
-					fn_00568910(g, 0);
+					((RBX::GlobalSettings*)g)->saveState();
 					fn_00600660(gs, 0);
 					AfxMessageBox(
 						"There has been an error in graphics initialization. ROBLOX has made changes to your settings.",

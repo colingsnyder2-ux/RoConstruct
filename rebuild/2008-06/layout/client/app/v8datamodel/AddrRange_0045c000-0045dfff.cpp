@@ -1,3 +1,4 @@
+#include <boost/shared_ptr.hpp>
 #include <typeinfo>
 
 // INFERRED: boost::function-style functor manager for a small functor stored in-place (8 bytes).
@@ -58,7 +59,6 @@ extern long g_96de94;
 extern long g_96de88;
 extern "C" void __fastcall fn_004124c0(InstanceVector* v, int unusedEdx, unsigned newSize, SharedPtrInstance fill);
 extern "C" SharedPtrInstance* __fastcall fn_00572a90(void* self, int unusedEdx, SharedPtrInstance* out, const void* className);
-extern "C" void __fastcall fn_004025b0(void** dst, int unusedEdx, void** const* src);
 extern "C" void __fastcall fn_00600660(SharedPtrInstance* sp);
 extern "C" void __cdecl _invalid_parameter_noinfo(void);
 
@@ -100,7 +100,7 @@ extern "C" int __fastcall fn_0045dce0(void* self, int unusedEdx)
     SharedPtrInstance* slot = &vec->first[idx];
     slot->px = p;
     // shared_count assignment
-    fn_004025b0(&slot->pn, 0, reinterpret_cast<void** const*>(&svc.pn));
+    ((boost::detail::shared_count*)(&slot->pn))->operator=(*(const boost::detail::shared_count*)(reinterpret_cast<void** const*>(&svc.pn)));
     fn_00600660(&svc);
     return reinterpret_cast<int>(p);
 }

@@ -1,3 +1,4 @@
+#include <boost/shared_ptr.hpp>
 extern "C" long _InterlockedDecrement(long volatile*);
 #pragma intrinsic(_InterlockedDecrement)
 
@@ -46,14 +47,13 @@ struct PartArg {
 
 // INFERRED: callees may throw, so the temp gets an EH frame (extern "C" is nothrow under /EHsc otherwise).
 extern "C" SharedPartPtr* fn_00618a40(SharedPartPtr* ret, PartInstance* p) throw(...);
-extern "C" SharedCount* __fastcall fn_004025b0(SharedCount* self, int unusedEdx, SharedCount* other) throw(...);
 
 extern "C" void __fastcall fn_005fbff0(PartHolder* self, int unusedEdx, PartArg* arg)
 {
     SharedPartPtr tmp;
     SharedPartPtr* r = fn_00618a40(&tmp, arg->part);
     self->part = r->px;
-    fn_004025b0(&self->partCount, 0, &r->pn);
+    ((boost::detail::shared_count*)(&self->partCount))->operator=(*(const boost::detail::shared_count*)(&r->pn));
 }
 
 // 2008-06 native RBX::Tool (inactive): state-walk members of the original Tool unit 005fd3a0..006004d0.

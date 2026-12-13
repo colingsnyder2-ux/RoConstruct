@@ -16,6 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+#include <G3D/ReferenceCountedObject.h>
 #include <windows.h>
 
 // INFERRED: minimal local stand-ins for the types involved (no headers were provided).
@@ -40,7 +41,6 @@ struct DerivedBuilder {
 extern "C" void* g_00827194[];
 
 // ReferenceCountedObject::zeroWeakPointers
-extern "C" void __fastcall fn_0045ad90(RcObject* self, int unusedEdx);
 
 // LevelBuilder::LevelBuilder(ReferenceCountedPointer<Level>&, 3 floats by value, int)
 extern "C" DerivedBuilder* __fastcall fn_00500d80(DerivedBuilder* self, int unusedEdx,
@@ -52,7 +52,7 @@ inline LevelPtr::~LevelPtr()
 {
     if (p) {
         if (InterlockedDecrement(&p->refCount) == 0) {
-            fn_0045ad90(p, 0);
+            ((G3D::ReferenceCountedObject*)p)->ReferenceCountedObject_zeroWeakPointers();
             if (p)
                 p->deleting_dtor(1);
         }

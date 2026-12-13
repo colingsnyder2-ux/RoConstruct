@@ -2,6 +2,9 @@
 // (Vector3, int, Vector2) in a map guarded by a mutex. On a miss it creates
 // a new 0x8c-byte object and stores it in the map. On a hit it returns the
 // cached pointer.
+#include <new>
+#include <G3D/CoordinateFrame.h>
+#include "util/GuidRegistry.h"
 #include <G3D/Color4.h>
 #include <G3D/System.h>
 #include <boost/thread/once.hpp>   // 00557330 boost::call_once (Boostonce.cpp exact)
@@ -11,8 +14,6 @@ void fn_004d98d0();                                                 // once-init
 extern long g_once_flag_0097274c;
 extern char* g_registry_00972734;                                   // singleton registry
 
-void __fastcall fn_00563090(void* mutex, int unusedEdx);            // GuidRegistryMutex::lock
-void __fastcall fn_005630e0(void* mutex, int unusedEdx);            // GuidRegistryMutex::unlock
 int  __fastcall fn_004e8720(void* self, int unusedEdx, int a1, int a2);
 int  __fastcall fn_005004d0(void* self, int unusedEdx, int a1, int a2, int a3);
 int  __fastcall fn_004ea000(void* self, int unusedEdx, int a1);
@@ -22,8 +23,8 @@ void __fastcall fn_00598fa0(void* self, int unusedEdx, int ptr);    // Reference
 namespace {
 struct LockGuard {
     void* m;
-    explicit LockGuard(void* mm) : m(mm) { fn_00563090(m, 0); }
-    ~LockGuard() { fn_005630e0(m, 0); }
+    explicit LockGuard(void* mm) : m(mm) { ((RBX::GuidRegistryMutex*)m)->lock(); }
+    ~LockGuard() { ((RBX::GuidRegistryMutex*)m)->unlock(); }
 };
 
 struct Key {
@@ -83,7 +84,6 @@ struct Pts {
     int size;
 };
 
-extern "C" void* __fastcall fn_004782d0(void* self, int unusedEdx); // CoordinateFrame::CoordinateFrame()
 
 extern const float kA;   // 0x8249f8
 extern const float kC;   // 0x819bac
@@ -96,7 +96,7 @@ extern "C" void __fastcall fn_00608890(Pts* self, int unusedEdx, Dev* dev)
 {
     // INFERRED: one scratch block (CoordinateFrame, then per-item struct reuses it)
     float buf[16];
-    void* cf = fn_004782d0(&buf[4], 0);
+    void* cf = ::new (&buf[4]) G3D::CoordinateFrame;
     ((SetFrameFn)dev->vtbl[0x38 / 4])(dev, 0, cf);
 
     for (int i = 0; i < self->size; ++i) {
@@ -148,8 +148,6 @@ extern "C" void fn_007f25e0()
 struct TreeNode { TreeNode* left; TreeNode* parent; TreeNode* right; };
 
 extern "C" void __cdecl fn_004d9870();                                   // once initializer
-extern "C" void __fastcall fn_00563090(void* mutex, int unusedEdx);      // GuidRegistryMutex::lock
-extern "C" void __fastcall fn_005630e0(void* mutex, int unusedEdx);      // GuidRegistryMutex::unlock
 extern "C" int __fastcall fn_004d8f10(void* self, int unusedEdx);
 extern "C" void __fastcall fn_004d83e0(void* tree, int unusedEdx, TreeNode* root); // _Tree::_Erase (decal map)
 extern "C" void __fastcall fn_004d8470(void* tree, int unusedEdx, TreeNode* root); // _Tree::_Erase (texture map)
@@ -160,8 +158,8 @@ extern long g_onceFlag_00972748;
 namespace {
 struct MutexGuard {
     void* m;
-    explicit MutexGuard(void* mm) : m(mm) { fn_00563090(m, 0); }
-    ~MutexGuard() { fn_005630e0(m, 0); }
+    explicit MutexGuard(void* mm) : m(mm) { ((RBX::GuidRegistryMutex*)m)->lock(); }
+    ~MutexGuard() { ((RBX::GuidRegistryMutex*)m)->unlock(); }
 };
 
 inline void clearTree(char* tree, void (__fastcall *erase)(void*, int, TreeNode*))

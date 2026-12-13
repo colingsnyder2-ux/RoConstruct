@@ -3,6 +3,7 @@
 // Table layout: +4 numElements, +8 bucket array, +0xc numBuckets.
 // Simplifications: the vector-copy-constructor call (??__C...) used to copy the
 // Array<int> value is replaced by a plain 12-byte copy, and the EH registration is omitted.
+#include <boost/signals/connection.hpp>
 #include <G3D/System.h>
 
 struct V3Node {
@@ -87,12 +88,11 @@ extern "C" void __fastcall fn_004e7630(V3Table* self, int unusedEdx, const float
 #include <intrin.h>
 
 // INFERRED: layout from disassembly offsets only; no native header found.
-extern "C" void __fastcall fn_005954b0(void* self, int unusedEdx); // scoped_connection::~scoped_connection
 extern "C" void __fastcall fn_004e8250(void* self, int unusedEdx); // PartChunk::~PartChunk
 
 struct ScopedConn {
     char pad[0x14];
-    ~ScopedConn() { fn_005954b0(this, 0); }
+    ~ScopedConn() { ((boost::signals::scoped_connection*)this)->~scoped_connection(); }
 };
 
 // INFERRED: boost sp_counted_base (use count +4, weak count +8, vtbl[1]=dispose, vtbl[2]=destroy)

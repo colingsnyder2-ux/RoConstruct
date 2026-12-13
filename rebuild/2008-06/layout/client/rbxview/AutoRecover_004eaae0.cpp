@@ -17,6 +17,9 @@
 // =============================================================================
 
 // INFERRED: no native headers were available for this class, so every type is a local
+#include <new>
+#include <G3D/CoordinateFrame.h>
+#include <G3D/ReferenceCountedObject.h>
 #include <intrin.h>
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -65,8 +68,6 @@ extern "C" void __fastcall fn_004e6520(void* self, int unusedEdx, void* a);
 extern "C" void __fastcall fn_004e5f10(void* self, int unusedEdx, void* a);
 
 extern "C" int  __fastcall fn_004e8160(void* self, int unusedEdx, float a);          // Chunk::Chunk(float)
-extern "C" void __fastcall fn_004782d0(void* self, int unusedEdx);                   // CoordinateFrame::CoordinateFrame
-extern "C" void __fastcall fn_0045ad90(void* self, int unusedEdx);                   // zeroWeakPointers
 extern "C" int  __fastcall fn_004ea720(void* self, int unusedEdx, int a1);
 extern "C" int  __fastcall fn_004ea7c0(void* self, int unusedEdx, int a1);
 extern "C" int  __fastcall fn_0042b680(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
@@ -94,7 +95,7 @@ struct WeakRel {   // temporary shared_ptr-like returned by virtual call
     ~WeakRel() {
         if (p) {
             if (InterlockedDecrement((volatile long*)(p + 1)) == 0) {
-                fn_0045ad90(p, 0);
+                ((G3D::ReferenceCountedObject*)p)->ReferenceCountedObject_zeroWeakPointers();
                 if (p) {
                     void** vt = *(void***)p;
                     typedef void (__thiscall *Dtor)(void*, int);
@@ -114,7 +115,7 @@ extern "C" ViewChunk* __fastcall fn_004eaae0(ViewChunk* self, int unusedEdx, flo
 {
     fn_004e8160(self, 0, arg1);
     self->vptr = (void*)g_00826ec4;   // INFERRED: vtable
-    fn_004782d0(self->cframe, 0);
+    ::new (self->cframe) G3D::CoordinateFrame;
 
     for (int i = 0; i < 5; ++i) {
         self->conn[i].b = 0;

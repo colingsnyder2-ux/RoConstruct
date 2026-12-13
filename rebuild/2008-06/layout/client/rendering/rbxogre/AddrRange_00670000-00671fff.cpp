@@ -1,9 +1,9 @@
+#include <G3D/ReferenceCountedObject.h>
 #include <string>
 
 // INFERRED: all class/layout names below are guesses from the disassembly
 // (no headers were provided).
 
-extern "C" void __fastcall fn_0045ad90(void* self, int unusedEdx); // ReferenceCountedObject::zeroWeakPointers
 
 struct RcObj;
 
@@ -34,7 +34,7 @@ inline RcPtr::~RcPtr()
     RcObj* o = p;
     if (o) {
         if (InterlockedDecrement(&o->refCount) == 0) {
-            fn_0045ad90(p, 0);
+            ((G3D::ReferenceCountedObject*)p)->ReferenceCountedObject_zeroWeakPointers();
             if (p) delete p;
         }
         p = 0;

@@ -83,14 +83,7 @@ public:
     CXTPDockingPane* m_pSelectedPane; // 0x1a4
 };
 
-int CXTPDockingPaneTabbedContainer::IsTitleVisible() const
-{
-    if (m_198 && m_pSelectedPane &&
-        !(m_pSelectedPane->GetOptions() & 8) &&
-        GetPaintManager()->m_bShowCaption)
-        return 1;
-    return 0;
-}
+// n80/n81: CXTPDockingPaneTabbedContainer::IsTitleVisible cut; provider is libraries/xtp/Source/DockingPane/XTPDockingPaneTabbedContainer.cpp (XTP lib member)
 
 // INFERRED: RBX::CleanStage::sub_0064a3e0 (placeholder name for 0064a3e0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
 #include "v8world/CleanStage2008.h"

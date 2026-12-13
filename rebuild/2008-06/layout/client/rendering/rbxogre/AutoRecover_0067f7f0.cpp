@@ -1,5 +1,6 @@
 // INFERRED: Ogre headers not locatable by include path; minimal dllimport declarations
 // give the same import symbol ?setBackgroundColour@Viewport@Ogre@@QAEXABVColourValue@2@@Z.
+#include <G3D/ReferenceCountedObject.h>
 namespace Ogre {
 class ColourValue {
 public:
@@ -265,14 +266,13 @@ extern "C" {
     V3* fn_005ec9d0(V3* out, const V3* in, int face, RC** level);
     const V2* __fastcall fn_005185d0(const V3* self, int unusedEdx);
     void __fastcall fn_00500ca0(void* builder, int unusedEdx, int face, int purpose);
-    void __fastcall fn_0045ad90(RC* self, int unusedEdx);
 }
 extern "C" const float g_const_0081c434;
 
 static void release(RC* p)
 {
     if (p && InterlockedDecrement(&p->refs) == 0) {
-        fn_0045ad90(p, 0);
+        ((G3D::ReferenceCountedObject*)p)->ReferenceCountedObject_zeroWeakPointers();
         if (p)
             ((void* (__thiscall*)(RC*, int))p->vtbl[0])(p, 1);
     }

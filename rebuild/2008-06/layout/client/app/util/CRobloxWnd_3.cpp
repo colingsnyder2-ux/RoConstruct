@@ -1,3 +1,4 @@
+#include "CRenderSettings.h"
 #include "CRobloxView.h"
 #include "v8datamodel/DataModel.h"
 #include <GL/gl.h>
@@ -48,7 +49,6 @@ struct ProfilerMark {                                     // 005c3f80 ctor, 005c
     ~ProfilerMark();
 };
 void fn_00548cb0();                                       // RenderBaseMesh::makeVAR
-char* fn_00412d50();                                      // GlobalSettingsItem<CRenderSettings>::singleton
 // INFERRED: unknown global object with a vtable; slot 2 takes one pointer and returns bool.
 struct UnkIface {
     virtual void slot0();
@@ -80,7 +80,7 @@ bool CRobloxWnd::tryPaint()
             reinterpret_cast<RbxRenderDeviceOps*>(renderDevice.get())->endFrame();
             f8a = true;
             if (f8b == 0) {
-                char* s = fn_00412d50();
+                char* s = (char*)&CRenderSettings::singleton();
                 void* arg = s ? s + 0x14 : 0;
                 if (!g_0096d510->slot2(arg) || !reinterpret_cast<RbxDataModelOps*>(dataModelPtr.get())->unknown575820()) {
                     sub_0045beb0();

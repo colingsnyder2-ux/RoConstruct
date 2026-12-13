@@ -5,6 +5,8 @@
 // The 2008 deserialize guards the setValue with property.getInstance() (cmp [ecx+4],0 in 004adac0), as the
 // BrickColor specialization 004a75b0 does. ConstProperty::getValue<T> / Property::setValue<T> are separate bodies
 // (004accd0, 004ad2a0, ...) with the checked dynamic_cast shape of AppUnit49C_2008Streaming.cpp.
+#include <boost/signals/connection.hpp>
+#include "util/GuidRegistry.h"
 #include <boost/thread/once.hpp>   // 00557330 boost::call_once (Boostonce.cpp exact)
 #include "AppUnit49C_2008/Streaming2008.h"
 #include <BitStream.h>
@@ -1340,7 +1342,7 @@ int SlingshotTool::getShootSound() { return 6; }
 #include "G3D/Vector2.h"
 
 namespace G3D {
-Vector2 Vector3::xy() const  { return Vector2       (x, y); }
+// n80/n81: Vector3::xy cut; provider is client/rendering/g3d/g3dcpp/G3DVector3.cpp
 }
 
 #include "ActiveDocView.h"
@@ -1642,7 +1644,6 @@ struct ViewNewDerived {
     char connA[0x14];
 };
 
-extern "C" void __fastcall fn_005954b0(void* self, int unusedEdx); // boost::signals::scoped_connection::~scoped_connection
 extern "C" void __fastcall fn_004e8250(void* self, int unusedEdx); // RBX::ViewNew::PartChunk::~PartChunk
 extern "C" char g_00826f2c[]; // INFERRED: derived-class vtable
 
@@ -1650,8 +1651,8 @@ extern "C" void __fastcall fn_004e85f0(ViewNewDerived* self, int unusedEdx)
 {
     // INFERRED: SEH unwind (states 2..0) comes from member dtors in the original; modeled as plain calls.
     self->vtbl = g_00826f2c;
-    fn_005954b0(self->connA, 0);
-    fn_005954b0(self->connB, 0);
+    ((boost::signals::scoped_connection*)(self->connA))->~scoped_connection();
+    ((boost::signals::scoped_connection*)(self->connB))->~scoped_connection();
 
     SpCountedBase* p = self->pn;
     if (p) {
@@ -2093,8 +2094,6 @@ extern "C" Local_004e9e80* __fastcall fn_004e9e80(Local_004e9e80* self, int unus
 // INFERRED: best-effort draft. Types and the registry layout are guessed from the disassembly. It has not been compiled or diffed.
 
 extern "C" {
-int __fastcall fn_00563090(void* mutex, int unusedEdx);
-int __fastcall fn_005630e0(void* mutex, int unusedEdx);
 int __fastcall fn_004e9070(void* self, int unusedEdx, int a1, int a2);
 int __fastcall fn_004d7dc0(void* self, int unusedEdx);
 int __fastcall fn_004e5c70(void* self, int unusedEdx, int a1);
@@ -2106,7 +2105,6 @@ int fn_004ec220(void);
 void fn_004d9750(void);
 int __cdecl fn_00515780(int lo, int hi);
 void __fastcall fn_00598fa0(void* slot, int unusedEdx, void* p);
-void __fastcall fn_0045ad90(void* self, int unusedEdx);
 }
 
 struct RegNode {
@@ -2131,7 +2129,7 @@ extern "C" void* fn_004edb20(int a0, unsigned key)
 {
     Registry* r = g_registry;
     boost::call_once(fn_004d9750, g_registryOnce);
-    fn_00563090(r->mutex, 0);
+    ((RBX::GuidRegistryMutex*)(r->mutex))->lock();
 
     void* result = 0;
     RegNode* n = r->buckets[key % r->bucketCount];
@@ -2171,7 +2169,7 @@ extern "C" void* fn_004edb20(int a0, unsigned key)
     } else {
         result = *slot;
     }
-    fn_005630e0(r->mutex, 0);
+    ((RBX::GuidRegistryMutex*)(r->mutex))->unlock();
     return result;
 }
 

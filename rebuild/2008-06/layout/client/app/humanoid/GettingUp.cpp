@@ -16,13 +16,13 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+#include "humanoid/HumanoidState.h"
 extern "C" char g_0097a630[];
 
 // INFERRED: GettingUp::~GettingUp() (00667ec0). Two polymorphic bases emit the two
 extern "C" void* __fastcall fn_00793d50(void* self);
 extern "C" void __cdecl fn_0056b620();
 extern "C" void __cdecl fn_005e1f00();
-extern "C" void __fastcall fn_006435c0(void* self);
 
 typedef void* (__thiscall *ThisFn_0056b620)(void*, void*);
 typedef void (__thiscall *ThisFn_005e1f00)(void*, char*, int);
@@ -32,7 +32,7 @@ struct LocalSecondary { virtual ~LocalSecondary() {} };
 struct LocalBase : LocalPrimary, LocalSecondary
 {
     int value;
-    virtual ~LocalBase() { fn_006435c0(this); }
+    virtual ~LocalBase() { ((RBX::HUMAN::HumanoidState*)this)->RBX::HUMAN::HumanoidState::~HumanoidState(); }
 };
 struct LocalGettingUp : LocalBase
 {

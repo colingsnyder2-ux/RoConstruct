@@ -1,3 +1,4 @@
+#include "v8datamodel/PartInstance.h"
 extern "C" char g_00845f30[];   // INFERRED: unnamed global at 0x00845f30 in the original
 extern "C" char g_00845f4c[];   // INFERRED: unnamed global at 0x00845f4c in the original
 extern "C" char g_00845f54[];   // INFERRED: unnamed global at 0x00845f54 in the original
@@ -15,7 +16,6 @@ extern "C" char g_00846000[];   // INFERRED: unnamed global at 0x00846000 in the
 extern "C" char g_00846008[];   // INFERRED: unnamed global at 0x00846008 in the original
 extern "C" char g_00846010[];   // INFERRED: unnamed global at 0x00846010 in the original
 extern "C" char g_0084601c[];   // INFERRED: unnamed global at 0x0084601c in the original
-extern "C" void __fastcall fn_0059b970(void* self);
 
 extern "C" void __fastcall fn_0062b970(void* self, int unusedEdx)
 {
@@ -55,7 +55,7 @@ extern "C" void __fastcall fn_0062b970(void* self, int unusedEdx)
     offset = table[3];
     *(int*)((char*)self + 0x130 + offset) = offset - 0x2c8;
 
-    fn_0059b970(self);
+    ((RBX::PartInstance*)self)->RBX::PartInstance::~PartInstance();
 }
 
 // 0060bd80: explicit instantiation of the class the body at 0060bd80 stores the vftable of (RTTI identity, twin_lane.py, no model)

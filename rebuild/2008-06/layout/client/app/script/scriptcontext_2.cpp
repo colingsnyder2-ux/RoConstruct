@@ -66,7 +66,7 @@ void ScriptContext::sandboxThread(lua_State* thread)
 
 
 // 005a86e0
-ScriptContext& ScriptContext::getContext(lua_State* thread)
+inline ScriptContext& ScriptContext::getContext(lua_State* thread) // n80/n81: inline (select-any); linked provider is the C2 copy
 {
     lua_pushlightuserdata(thread, RBX_LUA_GLOBAL_SCRIPTCONTEXT);
     lua_gettable(thread, LUA_GLOBALSINDEX);

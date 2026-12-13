@@ -6,6 +6,7 @@
 // std::string&) 004a6560, operator<<(int) 004a61a0, peer slot 0x34 Send(HIGH_PRIORITY, RELIABLE, channel 2,
 // UNASSIGNED_SYSTEM_ADDRESS 00937854, broadcast), ChatMessage(const char*, shared_ptr<Player>) 00496c20, copy 00496480,
 // Notifier<Players, ChatMessage>::raise 00496d90, ~ChatMessage 004963c0.
+#include "v8tree/Instance.h"
 #include <RakPeer.h>
 #include <PluginInterface.h>
 #include "Network/Players.h"
@@ -573,13 +574,12 @@ struct Fn0049d450Self {
     int value; // INFERRED: field at +0x1ac compared and stored by target
 };
 
-extern "C" void __fastcall fn_0040db00(Fn0049d450Self* self, int unusedEdx, void* arg);
 
 extern "C" void __fastcall fn_0049d450(Fn0049d450Self* self, int unusedEdx, int v)
 {
     if (v != self->value) {
         self->value = v;
         // edx is passed through unchanged, so the tail call emits no "xor edx, edx"
-        fn_0040db00(self, unusedEdx, reinterpret_cast<void*>(0x97029c));
+        ((RBX::Instance*)self)->raisePropertyChanged(*(const RBX::Reflection::PropertyDescriptor*)(reinterpret_cast<void*>(0x97029c)));
     }
 }

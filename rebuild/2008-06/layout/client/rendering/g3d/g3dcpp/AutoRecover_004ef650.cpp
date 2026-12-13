@@ -15,12 +15,11 @@
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
+#include "util/GuidRegistry.h"
 #include <boost/thread/once.hpp>   // 00557330 boost::call_once (Boostonce.cpp exact)
 
 // INFERRED: structure is a find-or-create in a std::map<Vector3, Texture*> registry guarded by a mutex; exact types unknown.
 extern "C" {
-void __fastcall fn_00563090(void* self, int unusedEdx);
-void __fastcall fn_005630e0(void* self, int unusedEdx);
 int __fastcall fn_004e8690(void* self, int unusedEdx, int a1, int a2);
 int __fastcall fn_00500350(void* self, int unusedEdx, int a1, int a2);
 int __fastcall fn_004ea140(void* self, int unusedEdx, int a1);
@@ -38,7 +37,7 @@ extern "C" int fn_004ef650(const float* v, int arg2)
     boost::call_once(registryInit, g_registryOnce);
     char* reg = g_registry;
     void* mutex = reg + 0x10;
-    fn_00563090(mutex, 0);
+    ((RBX::GuidRegistryMutex*)mutex)->lock();
 
     Vec3Key key;
     key.x = v[0];
@@ -61,6 +60,6 @@ extern "C" int fn_004ef650(const float* v, int arg2)
     } else {
         result = *(int*)(out[1] + 0x1c);
     }
-    fn_005630e0(mutex, 0);
+    ((RBX::GuidRegistryMutex*)mutex)->unlock();
     return result;
 }

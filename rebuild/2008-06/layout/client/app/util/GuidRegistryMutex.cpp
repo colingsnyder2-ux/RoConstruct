@@ -39,8 +39,6 @@ void GuidRegistryMutex::unlock()
 // INFERRED: partial, unverified draft. Layout and iterator types come from the disassembly only. I did not compile or diff it.
 
 extern "C" void fn_004d9930();
-extern "C" void __fastcall fn_00563090(void* mutex, int unusedEdx);   // GuidRegistryMutex::lock
-extern "C" void __fastcall fn_005630e0(void* mutex, int unusedEdx);   // GuidRegistryMutex::unlock
 extern "C" int __fastcall fn_004e6cf0(void* self, int unusedEdx, int a1, int a2);
 extern "C" int __fastcall fn_004e6c90(void* self, int unusedEdx, int a1, int a2);
 
@@ -91,7 +89,7 @@ extern "C" void fn_004ec630()
 {
     boost::call_once(fn_004d9930, g_00972750);
     Registry* reg = g_00972738;
-    fn_00563090(reg->mutex, 0);
+    ((RBX::GuidRegistryMutex*)(reg->mutex))->lock();
 
     for (int i = 0; i < reg->nbuckets; ++i) {
         char* e = (char*)reg->buckets[i];
@@ -107,5 +105,5 @@ extern "C" void fn_004ec630()
         }
     }
     // INFERRED: remaining +0x1c / +0x34 map walks release slots at +0x1c / +0x24
-    fn_005630e0(reg->mutex, 0);
+    ((RBX::GuidRegistryMutex*)(reg->mutex))->unlock();
 }

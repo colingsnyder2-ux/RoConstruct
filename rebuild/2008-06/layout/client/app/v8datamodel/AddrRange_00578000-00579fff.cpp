@@ -1,6 +1,7 @@
 // INFERRED: no class header available; callees declared by address. Target is a
 // __thiscall member with one stack arg, written as __fastcall(self, edx, arg) -> ret 4.
 
+#include "Network/Players.h"
 struct ArrayAndFlags {
     unsigned char array[0xc];   // G3D::Array<Vector4>
     unsigned char flagA;        // +0xc
@@ -12,7 +13,6 @@ extern "C" ArrayAndFlags* fn_00577690();                                        
 extern "C" void  __fastcall fn_00576f90(void* dst, int unusedEdx, const void* src); // G3D::Array<Vector4>::operator=
 extern "C" void* __fastcall fn_004125d0(void* self, int unusedEdx);                 // ServiceProvider::find<Players>
 extern "C" void  __fastcall fn_004995d0(void* players, int unusedEdx, ArrayAndFlags* arg);
-extern "C" void* fn_0049ac80(void* instance);                                       // Players::findLocalPlayer (static, cdecl)
 extern "C" void  __fastcall fn_004930d0(void* player, int unusedEdx, ArrayAndFlags* arg);
 
 extern "C" void __fastcall fn_00578c20(void* self, int unusedEdx, ArrayAndFlags* arg)
@@ -27,7 +27,7 @@ extern "C" void __fastcall fn_00578c20(void* self, int unusedEdx, ArrayAndFlags*
         break;
     case 1:
     case 2: {
-        void* player = fn_0049ac80(self);
+        void* player = RBX::Network::Players::findLocalPlayer((const RBX::Instance*)self);
         if (player)
             fn_004930d0(player, 0, arg);
         break;

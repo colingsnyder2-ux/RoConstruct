@@ -15,6 +15,7 @@
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
+#include "util/GuidRegistry.h"
 #include <boost/thread/once.hpp>   // 00557330 boost::call_once (Boostonce.cpp exact)
 
 // INFERRED: all callees are raw externs; the registry layout is read from the disassembly only.
@@ -30,8 +31,6 @@ struct Registry {
 };
 
 extern "C" void __cdecl fn_004d9870();
-extern "C" void __fastcall fn_00563090(void* self, int unusedEdx);
-extern "C" void __fastcall fn_005630e0(void* self, int unusedEdx);
 extern "C" int __fastcall fn_004e8720(void* self, int unusedEdx, int a1, int a2);
 extern "C" int __fastcall fn_004ea000(void* self, int unusedEdx, int a1);
 extern "C" void* __fastcall fn_004fa880(void* self, int unusedEdx, const Vec3* a, int n, const Vec2* b);
@@ -42,8 +41,8 @@ extern long g_torsoRegistryOnce;    // 0x972748
 
 struct Lock {
     void* m;
-    explicit Lock(void* mm) : m(mm) { fn_00563090(m, 0); }
-    ~Lock() { fn_005630e0(m, 0); }
+    explicit Lock(void* mm) : m(mm) { ((RBX::GuidRegistryMutex*)m)->lock(); }
+    ~Lock() { ((RBX::GuidRegistryMutex*)m)->unlock(); }
 };
 
 extern "C" void* fn_004ee8b0(const Vec3* pos, int normalId, const Vec2* uv)
