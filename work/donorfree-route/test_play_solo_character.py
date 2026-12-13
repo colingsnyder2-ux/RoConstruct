@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 LOGDIR = Path.home() / 'AppData' / 'Local' / 'Roblox' / 'logs'
-SECONDS = 14.0
+SECONDS = float(__import__("os").environ.get("ROC_PROBE_SECS", "14"))  # gate under CPU load: exe needs ~17s (12-13), override via env
 
 # Default baseplate: no place file needed; Play Solo creates the character.
 PROBE = r"""

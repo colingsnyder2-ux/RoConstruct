@@ -2,7 +2,7 @@
 #include "PropertyGridItems.h"
 #include "v8tree/Instance.h"
 #include "G3D/Color3.h"
-#include "DataModelLock.cpp"
+#include "DataModelLockInline.h" // out-of-line Lock bodies come from Fn_0043f1c0.obj
 
 // 00437850: slot 58 is the SDK's virtual CXTPPropertyGridItemBool::GetBool.
 template<>

@@ -1978,8 +1978,8 @@
 "C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/n50/QuadFix.obj"
 "C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/n50/AdornRbxGfxShapes.obj"
 "C:\Users\colin\RoConstruct\out\one-build\native-sources\Fn_0043f1c0.obj"
-"C:\Users\colin\RoConstruct\out\one-build\native-sources\Fn_0043ee40.obj"
-"C:\Users\colin\RoConstruct\out\one-build\native-sources\Fn_0043ead0.obj"
+"C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/dsn/Fn_0043ee40.obj"
+"C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/dsn/Fn_0043ead0.obj"
 "C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/inc/Fn_0043dae0.obj"
 "C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/inc/Fn_0043dc00.obj"
 "C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/inc/Fn_0043d5b0.obj"
@@ -2412,7 +2412,7 @@
 "C:\Users\colin\RoConstruct\out\one-build\native-sources\NetworkCharacterEventsV3.obj"
 "C:\Users\colin\RoConstruct\out\one-build\native-sources\WorkspaceStatsCreate3V3.obj"
 "C:\Users\colin\RoConstruct\out\one-build\link\stage\a65d5020\client_app_unclassified_XBoolItem.cpp.obj"
-"C:\Users\colin\RoConstruct\out/one-build/native-sources/cand/xtex/AppUnit438PropGrid.obj"
+"C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/dsn/AppUnit438PropGrid.obj"
 "C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/n21/Inferred_004d6ff0.obj"
 "C:\Users\colin\RoConstruct\out\one-build\native-sources\TypedPropertyStringMembersB2008.obj"
 "C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/ldr/DataModelEvents2008.obj"
@@ -2488,7 +2488,7 @@
 "C:\Users\colin\RoConstruct\out\one-build\native-sources\Fn_0059b5b0.obj"
 "C:\Users\colin\RoConstruct\out\one-build\extras\OneBuildFactoryNames.obj"
 "C:\Users\colin\RoConstruct\out\one-build\native-sources\Native_CreatorsDecalTextureMessage.obj"
-"C:\Users\colin\RoConstruct\out\one-build\native-sources\XItemBoolColor3.obj"
+"C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/dsn/XItemBoolColor3.obj"
 "C:\Users\colin\RoConstruct\out\one-build\native-sources\Fn_0050d800.obj"
 "C:\Users\colin\RoConstruct\out\one-build\native-sources\Fn_0050edb0.obj"
 "C:\Users\colin\RoConstruct\out/one-build/native-sources/cand/gim/Unit_0050eef0.obj"
@@ -5814,8 +5814,6 @@
 /alternatename:_SendMessageA=__imp__SendMessageA@16
 "C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/n50/Inferred_0060ec60.obj"
 "C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/n50/CreateObjFix.obj"
-"C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/n50/PublishDelFix.obj"
-"C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/n50/DisposeFix.obj"
 "C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/n50/BindTFix.obj"
 "C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/n50/AllocateFix.obj"
 /alternatename:?loginRenewalUrl@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ=?func_00427310@@YA?AUString@@XZ
@@ -5828,6 +5826,5 @@
 /include:?getPV@NativeBodyPVView@RBX@@QBEABVPV@2@XZ
 "C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/n52/KernelGetPVStub.obj"
 /include:?computeLocalCoordinateFrame@Feature@RBX@@QBE?AVCoordinateFrame@G3D@@XZ
-"C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/n55/KernelGetPVStub.obj"
 "C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/n55/LocalMimic.obj"
 "C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/n57/AxisMoveRender3dFix2008.obj"
