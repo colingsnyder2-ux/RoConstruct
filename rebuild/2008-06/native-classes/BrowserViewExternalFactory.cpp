@@ -1,23 +1,7 @@
 #include <afxwin.h>
 #include "CBrowserViewExternal.h"
 
-HRESULT __cdecl createBrowserViewExternal(ATL::CComObjectNoLock<CBrowserViewExternal>** result, int)
-{
-    HRESULT status = E_OUTOFMEMORY;
-    ATL::CComObjectNoLock<CBrowserViewExternal>* object = NULL;
-    try {
-        object = new ATL::CComObjectNoLock<CBrowserViewExternal>;
-    } catch (CException* exception) {
-        exception->Delete();
-    }
-    if (object) {
-        object->InternalAddRef();
-        status = S_OK;
-        object->InternalRelease();
-    }
-    *result = object;
-    return status;
-}
+// createBrowserViewExternal 0040fbf0 moved to CBrowserView.cpp (defined above OnGetExternal).
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class ATL::CComPtrBase<ITypeInfo2>;

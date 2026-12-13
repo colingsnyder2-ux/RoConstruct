@@ -1,3 +1,4 @@
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string
 #include "CBrowserView.h"
 #include "CBrowserDoc.h"
 #include "CBrowserViewExternal.h"
@@ -241,6 +242,27 @@ int CBrowserView::OnCreateControl(LPCREATECONTROLSTRUCT create)
 //  2. `CIDEBrowserView* ide = dynamic_cast...` + `created` copy, store `ide ? VARIANT_TRUE : VARIANT_FALSE`:
 //     closest (169 bytes), only the eax/ecx role swap and the missing `mov ecx,eax` differ.
 //  3. `ide` pointer local with the store through `object`: same reload as this body (173 bytes).
+// 0040fbf0 createBrowserViewExternal, defined in this unit (its address sits just before OnGetExternal 0040fff0;
+// openrbx BrowserView.cpp also defines the creator right above OnGetExternal). OnGetExternal 0040fff0 is exact only
+// with this non-static definition visible: the isIDE store then cannot alias the address-taken object local.
+HRESULT __cdecl createBrowserViewExternal(ATL::CComObjectNoLock<CBrowserViewExternal>** result, int)
+{
+    HRESULT status = E_OUTOFMEMORY;
+    ATL::CComObjectNoLock<CBrowserViewExternal>* object = NULL;
+    try {
+        object = new ATL::CComObjectNoLock<CBrowserViewExternal>;
+    } catch (CException* exception) {
+        exception->Delete();
+    }
+    if (object) {
+        object->InternalAddRef();
+        status = S_OK;
+        object->InternalRelease();
+    }
+    *result = object;
+    return status;
+}
+
 HRESULT CBrowserView::OnGetExternal(LPDISPATCH* dispatch)
 {
     if (!external) {
