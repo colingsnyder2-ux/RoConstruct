@@ -14,7 +14,7 @@
 
 namespace RBX
 {
-	extern char sRunService[];
+	extern const char sRunService[]; // 2008 RTTI names mangle the template arg as 3QBDB (const char[], .rdata), see ??_R0 Described<...>
 
 	class DataModel;
 
@@ -67,7 +67,8 @@ namespace RBX
 		}
 	};
 
-	class IRunView
+	// INFERRED: __declspec(novtable), same evidence as IMetric (CRobloxWnd 0045c730 stores 0x54 once); only CRobloxWnd derives.
+	class __declspec(novtable) IRunView
 	{
 	public:
 		virtual void InvalidateRunView() = 0;
@@ -92,13 +93,12 @@ namespace RBX
 		bool stopRequested;                                      // +0x248
 		boost::condition runViewsDoneCondition;                  // +0x24c
 		boost::condition stateChangedCondition;                  // +0x264
-		// INFERRED: workspace pointer at +0x27c accessed by RunService::stop (00554460)
-		class Workspace* workspace;                              // +0x27c
+		// stop 00554460 joins it (boost::thread::join 005a6850), start 00556520 stores it, RunService() 00556b00 zeroes it
+		boost::scoped_ptr<boost::thread> runThread;              // +0x27c
 		boost::mutex viewMutex;                                  // +0x280
 		std::map<IRunView*, bool> views;                         // +0x288
-		boost::scoped_ptr<boost::thread> runThread;
-		int invalidRunViewCount;
-		boost::mutex unknownMutex0x2ac;
+		int invalidRunViewCount;                                 // +0x2a8
+		boost::mutex unknownMutex0x2ac;                          // +0x2ac
 		// Original enqueue and drain paths store zero-argument callables; return type remains inferred.
 		std::deque<boost::function<void()> > unknownQueue0x2b4;
 	public:
@@ -164,7 +164,12 @@ namespace RBX
 		void requestStop();                       // 00554330
 	private:
 		void runProc(boost::shared_ptr<DataModel> dataModel);
+		void sub_00554880(boost::shared_ptr<DataModel> dataModel); // INFERRED: 00554880 placeholder; runProc body measured byte-exact (437 B) with these three callee decls
+		bool sub_00554ed0();                                       // INFERRED: 00554ed0 placeholder (same note); returns bool in the exe (native RunServiceSubs.cpp: ?..AAE_NXZ), runProc ignores it
+		void sub_00554e10(double throttle);                        // INFERRED: 00554e10 placeholder (same note)
 	public:
 		void sub_005550a0(double throttle);   // INFERRED: 005550a0, placeholder name (identity tier), body byte-proved (Inferred_005550a0.cpp)
+	public:
+		void sub_00554460();   // INFERRED: 00554460, placeholder name (identity tier), body byte-proved (Inferred_00554460.cpp)
 	};
 }
