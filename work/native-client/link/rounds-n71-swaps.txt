@@ -1,0 +1,2 @@
+LocalMimic.obj=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/lm/FeatureLocalFrame2008.obj
+SurfacePropDescriptor.obj=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/lm/SurfacePropDescriptor.obj
