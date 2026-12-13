@@ -29,7 +29,7 @@ int nameCounter97db28 = 0;
 int nativeAdornFontPtr = 0;
 bool showFrameRate = 1;   // INFERRED: original initial value at VA 0x0094065c (mov in original 0x4d71a0)
 bool showProfile = 0;
-char* sScriptContext = "ScriptContext";   // INFERRED: Name constant string = identifier without the s prefix
+// dsx: sScriptContext defined by NameConstants2008B (char[] 0094c440)
 char* sChangeHistoryService = "ChangeHistoryService";   // INFERRED: Name constant string = identifier without the s prefix
 char* sGlobalSettings = "GlobalSettings";   // INFERRED: Name constant string = identifier without the s prefix
 }
@@ -67,8 +67,8 @@ char* g_varB = 0;
 char* g_varC = 0;
 char* g_varD = 0;
 char* g_wedgeRegistry = 0;
-Marshaller* htmlMarshaller = 0;
-char* sDHTMLWindow = "DHTMLWindow";   // INFERRED: Name constant string = identifier without the s prefix
+// dsx: htmlMarshaller defined by AppLeaves2008DHTMLWindow
+// dsx: sDHTMLWindow defined by AppLeaves2008DHTMLWindow ("HtmlWindow" 0092c204)
 Table* table = 0;
 char G = 0;
 extern const float K_bias; const float K_bias = 0.0f;
@@ -269,7 +269,6 @@ extern "C" char g_0082e318[] = "Prompt";        // INFERRED: pinned VA 0x0082e31
 extern "C" float g_0083a3e4 = 0.25f;            // INFERRED: pinned VA 0x0083a3e4 contains float 0.25f
 extern "C" char g_00844590[] = "Enum";          // INFERRED: pinned VA 0x00844590 string literal
 extern "C" char g_0084da30[] = "material explosion/explosionMatl\n{\n\ttechnique\n\t{\n\t\tpass\n\t\t{\n\t\t\tlighting off\n\t\t\tdepth_write off\n\t\t\tscene_blend add\n\n\t\t\ttexture_unit\n\t\t\t{\n\t\t\t\ttexture explosion.png\n\t\t\t\tcolour_op modulate\n\t\t\t}\n\t\t}\n\t}\n}\n";   // INFERRED: pinned VA 0x0084da30 material script
-extern "C" float g_009326f8 = 1.0f;   // INFERRED: pinned VA 0x009326f8 contains float 1.0f
 extern "C" char dz3t_0081ce1c[]; __declspec(align(16)) void* g_009336b0[4] = { (void*)dz3t_0081ce1c, 0, 0, (void*)0xa };   // INFERRED: original words at VA 0x009336b0
 __declspec(align(16)) char g_009337ac[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 extern "C" void fn_0050a6e0(void); void (*g_0094278c)(void) = fn_0050a6e0;   // INFERRED: original initial word = function at 0050a6e0

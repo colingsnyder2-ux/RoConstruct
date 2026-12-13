@@ -1,0 +1,8 @@
+Fn_0043f1c0.obj=out/one-build/native-sources/cand/dsx/Fn_0043f1c0.obj
+client_win_WinMiscC.cpp.obj=out/one-build/native-sources/cand/dsx/client_win_WinMiscC.cpp.obj
+005a83b0.obj=out/one-build/native-sources/cand/dsx/rl/005a83b0.obj
+005e5200.obj=out/one-build/native-sources/cand/dsx/rl/005e5200.obj
+00407450.obj=out/one-build/native-sources/cand/dsx/rl/00407450.obj
+005ca400.obj=out/one-build/native-sources/cand/dsx/st/005ca400.obj
+G3DRenderDevice.obj=out/one-build/native-sources/cand/dsx/g3d/G3DRenderDevice.obj
+OneBuildDataZero_dz8_noatl.obj=out/one-build/native-sources/cand/dsx/dz/OneBuildDataZero_dz8_noatl.obj
