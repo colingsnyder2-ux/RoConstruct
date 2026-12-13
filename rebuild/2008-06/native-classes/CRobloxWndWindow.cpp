@@ -389,17 +389,17 @@ BOOL CRobloxWnd::OnEraseBkgnd(CDC* pDC)
 
 // Message map 0081a398: entries 0081a3a8 in this order in the target (11 entries). Handlers without native bodies are
 // declared in CRobloxView.h with their addresses; the link binds them to the converted exact functions.
-BEGIN_MESSAGE_MAP(CRobloxWnd, CWnd)
-    ON_WM_CREATE()
-    ON_WM_DESTROY()
-    ON_WM_ERASEBKGND()
-    ON_WM_PAINT()
-    { WM_SIZE, 0, 0, 0, AfxSig_vwii, (AFX_PMSG)(AFX_PMSGW)static_cast<void (AFX_MSG_CALL CWnd::*)(UINT, int, int)>(&CRobloxWnd::OnSizeMessage) },   // 0045d7c0
-    { WM_TIMER, 0, 0, 0, AfxSig_vw, (AFX_PMSG)(AFX_PMSGW)static_cast<void (AFX_MSG_CALL CWnd::*)(UINT_PTR)>(reinterpret_cast<void (AFX_MSG_CALL CRobloxWnd::*)(UINT_PTR)>(&CRobloxWnd::handle)) },   // 0045cba0
-    ON_WM_SETFOCUS()
-    ON_WM_KILLFOCUS()
-    ON_MESSAGE(0x4bb, &CRobloxWnd::OnMessage4bb)
-    ON_WM_WINDOWPOSCHANGING()
-    ON_WM_CLOSE()
-END_MESSAGE_MAP()
+// dedup (ss): CRobloxWnd message map 0081a398 (GetThisMessageMap/GetMessageMap) defined in dup5_client_app_util_CRobloxWnd.obj (layout CRobloxWnd.cpp, byte-identical)
+
+
+
+
+
+
+
+
+
+
+
+
 

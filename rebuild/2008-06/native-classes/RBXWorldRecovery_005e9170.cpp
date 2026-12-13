@@ -59,32 +59,32 @@ namespace RBX
 	// p kept in ebx). Remaining blocker is registry only: the tempPrimitives resize call binds
 	// ?resize@?$Array@PAVPrimitive@RBX@@@G3D@@QAEXH_N@Z to 005025c0 while the original calls 00599a70 (COMDAT twin; alias
 	// proposal).
-	void World::createJoints(Primitive* p, std::set<Primitive*>* ignoreGroup)
-	{
-		this->numLinkCalls++;
-		this->tempPrimitives.fastClear();
-		this->contactManager->getPrimitivesTouchingExtents(p->getFastFuzzyExtents(), p, this->tempPrimitives);
+	// dedup (ss): RBX::World::createJoints defined in client_app_v8world_World.cpp.obj (layout World.cpp, byte-identical)
 
-		for (int i = 0; i < this->tempPrimitives.length(); i++)
-		{
-			Primitive* currentPrim = this->tempPrimitives[i];
 
-			if (!inIgnoreGroup(ignoreGroup, currentPrim))
-			{
-				if (!Primitive::getJoint(p, currentPrim))
-				{
-					Joint* canJoin = JointBuilder::canJoin(p, currentPrim);
-					if (canJoin)
-					{
-						this->insertJoint(canJoin);
-						this->inJointNotification = true;
-						Notifier<World, AutoJoin>::raise(AutoJoin(canJoin));
-						this->inJointNotification = false;
-					}
-				}
-			}
-		}
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	// 005ea3f0 ?destroyJoints@World@RBX@@AAEXPAVPrimitive@2@PAV?$set@PAVPrimitive@RBX@@U?$less@PAVPrimitive@RBX@@@std@@V?$allocator@PAVPrimitive@RBX@@@4@@std@@@Z
 	// (registry, reference vote). 2008 walks the joint array backwards by index (+0x3c size, Primitive 005e7ae0 per
@@ -92,24 +92,24 @@ namespace RBX
 	// virtual getJointType (slot 5), otherPrimitive inline (+0xc / +0x10), set find 004ae060, then the AutoDestroy
 	// raise 005e99d0 on the +0x20 base under inJointNotification (+0xa5).
 	// Batch 28: exact with the inIgnoreGroup helper (batch 27 near miss: end() register choice in the find block).
-	void World::destroyJoints(Primitive* p, std::set<Primitive*>* ignoreGroup)
-	{
-		for (int i = p->getNumJoints() - 1; i >= 0; i--)
-		{
-			Joint* j = p->getJoint(i);
-			Joint::JointType jointType = j->getJointType();
-			if (jointType != Joint::FREE_JOINT && jointType != Joint::ANCHOR_JOINT)
-			{
-				Primitive* otherPrim = j->otherPrimitive(p);
-				if (!inIgnoreGroup(ignoreGroup, otherPrim))
-				{
-					this->inJointNotification = true;
-					Notifier<World, AutoDestroy>::raise(AutoDestroy(j));
-					this->inJointNotification = false;
-				}
-			}
-		}
-	}
+	// dedup (ss): RBX::World::destroyJoints defined in client_app_v8world_World.cpp.obj (layout World.cpp, byte-identical)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	// Moved here from AppUnit5E8_2008World.cpp (batch 28), whose donor engine-world headers cannot see the 2008 Assembly.
 	// 005e91d0 (registry func_005e91d0; donor World::onAssemblyExtentsChanged, only caller
