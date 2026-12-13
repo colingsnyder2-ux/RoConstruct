@@ -121,3 +121,9 @@ Found with a preprocess-once variant harness (scratch) and 4 parallel subagent l
  MouseCommand* AxisMoveTool::isSticky() const { return new AxisMoveTool(workspace); }
  // dedup: RBX::AxisMoveTool::onMouseUp defined in Fn_006406a0.obj
 ```
+
+## n58: 004138f0 ??_ECopyVerb (former flapper) exact
+`virtual ~CopyVerb() {}` in native-headers/ClipboardVerbs.h: the original deleting dtor stores ??_7CopyVerb before
+calling ~EditSelectionVerb (user-declared inline dtor). Without it the body ICF-folded with ~64 verb dtors and
+bodydiff paired it nondeterministically. Swap cand/ins3b/DocumentInitialize.obj -> cand/n58/. Gate n58 bdiff=0.
+(First n58 gate run: probe line empty under load; probe re-run by hand 2/2 steps=45, second gate PASS.)
