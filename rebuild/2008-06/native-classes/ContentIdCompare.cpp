@@ -12,7 +12,10 @@ namespace RBX {
 // 0055bd50: ??MRBX@@YA_NABVContentId@0@0@Z (identity-registry decorated signature, 10 reference votes).
 // Body is one 'jmp [0x80235c]', the MSVCP90 import std::operator<(const string&, const string&): same tail-jump
 // shape as operator!= below (ContentId::id is the first member).
-bool operator<(const ContentId& a, const ContentId& b)
+// dsw 12-13: inline, as in the content-cache-inline util/NativeContentProvider.h of the original ContentProvider owner
+// (std::less<ContentId> and the map members inline it): the 0055bd50 copy is a select-any COMDAT, so this unit no longer
+// emits a strong copy; the identical COMDAT of ContentProviderLoadContent.obj supplies it (dup row gone).
+inline bool operator<(const ContentId& a, const ContentId& b)
 {
 	return a.toString() < b.toString();
 }
@@ -23,5 +26,13 @@ bool operator<(const ContentId& a, const ContentId& b)
 bool operator!=(const ContentId& a, const ContentId& b)
 {
 	return a.toString() != b.toString();
+}
+
+// INFERRED: no exe function exists for ContentId operator== (the neighbours < 0055bd50 and != 0055bd60 are the only out-of-line
+// comparisons), yet util/ContentId.h declares it and TypedPropertyDescriptor<ContentId>::equalValues (Script.cpp vtable) calls it:
+// one-build link left it unresolved. Same shape as the two operators above.
+bool operator==(const ContentId& a, const ContentId& b)
+{
+	return a.toString() == b.toString();
 }
 }
