@@ -2891,7 +2891,7 @@
 "C:\Users\colin\RoConstruct\work\native-client\layout\gates\compile-layout\obj\client_app_util_ContentProviderWorkerBinding.cpp.obj"
 "C:\Users\colin\RoConstruct\out\one-build\link\stage\a65d5020\client_app_util_ContentRead.cpp.obj"
 "C:\Users\colin\RoConstruct\work\native-client\layout\gates\compile-layout\obj\client_app_util_DataModelEvaluate.cpp.obj"
-"C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/n55/ThrustMimic.obj"
+"C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/mm/BodyThrustForce2008.obj"
 "C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/n49/client_app_v8datamodel_Gyro.cpp.obj"
 "C:\Users\colin\RoConstruct\out\one-build\link\stage\a65d5020\client_app_util_DocumentException.cpp.obj"
 "C:\Users\colin\RoConstruct\work\native-client\link\rounds\bdiff-renamed-h\0060f9b0.s.obj"
@@ -3242,7 +3242,7 @@
 "C:\Users\colin\RoConstruct\work\native-client\layout\gates\compile-layout\obj\client_app_v8tree_InstanceClassNameStr.cpp.obj"
 "C:\Users\colin\RoConstruct\out\one-build\link\stage\a65d5020\client_app_v8world_Controller.cpp.obj"
 "C:\Users\colin\RoConstruct\work\native-client\layout\gates\compile-layout\obj\client_app_v8tree_V8treeMiscI.cpp.obj"
-"C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/n55/KernelMimic.obj"
+"C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/mm/GlueJointKernel2008.obj"
 "C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/dd1/client_app_v8world_GlueJoint.cpp.obj"
 "C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/heap5-layout/client_app_v8world_IWorldStage.cpp.obj"
 "C:\Users\colin\RoConstruct\out\one-build\link\stage\a65d5020\client_app_v8world_Joint.cpp.obj"
@@ -3291,7 +3291,7 @@
 "C:\Users\colin\RoConstruct\out/one-build/native-sources/cand/l6/client_network_ErrorUploaderUpload.cpp.obj"
 "C:\Users\colin\RoConstruct\out\one-build\link\stage\a65d5020\client_app_v8world_ContactManagerHitLegacy.cpp.obj"
 "C:\Users\colin\RoConstruct\work\native-client\layout\gates\compile-layout\obj\client_network_InitStatics_ChangeHistoryService.cpp.obj"
-"C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/dsl/r5/client_app_v8kernel_KernelConnector.cpp.obj"
+"C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/mm/kc/client_app_v8kernel_KernelConnector.cpp.obj"
 "C:\Users\colin\RoConstruct\out\one-build\link\stage\a65d5020\client_network_LogManagerCOM.cpp.obj"
 "C:\Users\colin\RoConstruct\out/one-build/native-sources/cand/l6/client_network_LoginRenewer.cpp.obj"
 "C:\Users\colin\RoConstruct\work\native-client\layout\gates\compile-layout\obj\client_network_MarkerTemplates.cpp.obj"
@@ -5780,7 +5780,6 @@
 /alternatename:?make_exception@@YA?AUTemporary@@XZ=?applicationBaseUrl@@YA?AV?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@XZ
 /include:?func_00427310@@YA?AUString@@XZ
 "C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/n51/LoginMimic.obj"
-/include:?getPV@NativeBodyPVView@RBX@@QBEABVPV@2@XZ
 "C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/dd1/KernelGetPVStub.obj"
 /include:?computeLocalCoordinateFrame@Feature@RBX@@QBE?AVCoordinateFrame@G3D@@XZ
 "C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/lm/FeatureLocalFrame2008.obj"
