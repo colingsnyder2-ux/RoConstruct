@@ -1,7 +1,7 @@
 // 2008-06 native RBX::LocalBackpack / RBX::LocalBackpackItem (inactive): the original LocalBackpack unit
 // 005fb710..005fd330. Evidence in native-headers/LocalBackpack2008/LocalBackpack2008.h; verified by
 // tests/record_native_local_backpack.py.
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /DNATIVE_LOCAL_BACKPACK_PENDING
 #include "LocalBackpack2008/LocalBackpack2008.h"
 #include "v8datamodel/Backpack.h"
 #include "Network/Players.h"
@@ -257,27 +257,27 @@ namespace RBX
 		lastRemovedIndex = -1;
 	}
 
-	// 005fbc80 (129 bytes). PARKED (hard-leftover batch 9): same size, calls, branches and operands; the only difference
-	// is that VC9 shrink-wraps ebp/edi past the `test eax,eax / jbe` entry guard while the original pushes ebx, ebp, esi,
-	// edi at entry (pop order edi, esi, ebp, ebx). Rejected variants, each identical to this body: `return` instead of
-	// `break`; a size_t index; the donor LocakBackpack.cpp form (size_t i, getTypedChild-like static_cast of
-	// getChild((int)i) into a named LocalBackpackItem*, lastRemovedIndex = (int)i, return). The 2026-10-20 mining
-	// pass also left it at 93 (operand-order swap fixed, prologue still shrink-wrapped).
-	void LocalBackpack::removeBackpackItem(BackpackItem* item)
-	{
-		for (int i = 0; i < numChildren(); ++i)
-		{
-			Instance* child = getChild(i);
-			if (static_cast<LocalBackpackItem*>(child)->getItem() == item)
-			{
-				lastRemovedIndex = i;
-				child->setParent(NULL);
-				if (item == pendingClick.get())
-					pendingClick.reset();
-				break;
-			}
-		}
-	}
+// dd: LocalBackpack::removeBackpackItem defined in 005fbc80.s.obj (exact)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	void LocalBackpack::onEvent(const Instance* source, ChildAdded event)
 	{

@@ -73,23 +73,23 @@ namespace RBX
 
 
 
-// dedup: Primitive::getFirstContact defined in Fn_005e7bd0.obj
-	// 005e7c10 (`ret 4`; callers getFirstRigid 005e7c80 and getNextRigid 005e7ca0): the first rigid joint (weld / snap) from
-	// `start` on, walking the joint edges with getNextJoint (inline: edge index + 1 against joints.edges.size()).
-	RigidJoint* Primitive::getFirstRigidAt(Edge* start)
-	{
-		for (Joint* joint = static_cast<Joint*>(start); joint != NULL; )
-		{
-			if (RigidJoint::isRigidJoint(joint))
-				return static_cast<RigidJoint*>(joint);
+// dd: Primitive::getFirstRigidAt defined in PrimitiveState.obj (exact)
 
-			// getNextJoint 005e7ba0 expanded inline (same shape as PrimitiveState.cpp's body)
-			int i = joint->getIndex(this) + 1;
-			Edge* next = i < joints.edges.size() ? joints.edges[i] : NULL;
-			joint = static_cast<Joint*>(next);
-		}
-		return NULL;
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #ifdef PRIMITIVE_HEADER_DECLARES_GETFIRSTRIGID
 	// 005e7c80 (registry placeholder func_005e7c80; donor Primitive::getFirstRigid, caller FlagStand::GetFlag 0062b90c):

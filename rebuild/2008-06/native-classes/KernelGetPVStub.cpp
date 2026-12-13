@@ -22,10 +22,10 @@ void NativeBodyPVView::updatePV() const
 {
 }
 
-const PV& NativeBodyPVView::getPV() const
-{
-    return *reinterpret_cast<const PV*>(this);
-}
+// dd: NativeBodyPVView::getPV is defined by KernelMimic.obj (n55 extract); the stub copy was a diff duplicate.
+
+
+
 
 // Stand-in shape from the recovered source: Body* at +0x2c8.
 class RocketPart
