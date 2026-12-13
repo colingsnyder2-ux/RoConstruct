@@ -37,8 +37,8 @@ template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Message, RBX::I
 
 namespace RBX
 {
-	const char sMessage[] = "Message"; // 009542a0 (classDescriptor 004a3cd0)
-	const char sHint[] = "Hint";       // 009542a8 (classDescriptor 004a3dd0)
+	char sMessage[] = "Message"; // 009542a0 (classDescriptor 004a3cd0)
+	char sHint[] = "Hint";       // 009542a8 (classDescriptor 004a3dd0)
 
 	// Template members the shared headers only declare (same definitions as Team.cpp / DecalBases.cpp).
 	template<class C, class D, const char* N>

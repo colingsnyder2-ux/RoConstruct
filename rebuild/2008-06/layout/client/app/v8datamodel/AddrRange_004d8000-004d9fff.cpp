@@ -66,7 +66,6 @@ struct SharedCount {
 // up with "add esp, 4", so this is really an allocator, i.e. operator new.
 // The brief's declaration of this callee as a __fastcall helper with 7 args
 // does not match the call site.
-extern "C" void* __cdecl fn_006a0920(unsigned size);
 
 extern "C" void __fastcall fn_0042a800(SharedCount* self, int unusedEdx, int* p);
 extern "C" void __cdecl fn_0047d410(SharedCount* a, int* b, int* c);
@@ -86,7 +85,7 @@ extern "C" Connection* __fastcall fn_004d81c0(Owner* self, int unusedEdx,
         return ret;
     }
 
-    int* p = (int*)fn_006a0920(4);
+    int* p = (int*)::operator new(4);
     if (p)
         *p = *value;
 

@@ -29,7 +29,6 @@ struct GuidRegistryMutex {
 }
 
 extern "C" int __fastcall fn_004e8720(void* self, int unusedEdx, int a1, int a2);
-extern "C" int __fastcall fn_006a0920(void* self, int unusedEdx, int a1);
 extern "C" int __fastcall fn_004fd270(void* self, int unusedEdx, int a1, int a2, int a3);
 extern "C" int __fastcall fn_004ea000(void* self, int unusedEdx, int a1);
 extern "C" void fn_004d97b0();
@@ -66,7 +65,7 @@ extern "C" int fn_004eedb0(const float* a, int id, const float* b)
     fn_004e8720(map, 0, (int)&it, (int)&key);
     int result;
     if (it.node == *(void**)(map + 0x18) /* end */) {
-        void* mem = (void*)fn_006a0920(0, 0, 0x8c);
+        void* mem = (void*)::operator new(0x8c);
         result = mem ? fn_004fd270(mem, 0, (int)a, id, (int)b) : 0;
         int slot = fn_004ea000(map, 0, (int)&key);
         fn_00598fa0((void*)slot, 0, result);

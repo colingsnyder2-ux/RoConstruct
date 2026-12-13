@@ -26,9 +26,9 @@ bool ContentId::isHttp() const {
 // 0055c500: ?fromAssets@ContentId@RBX@@SA?AV12@ABV?$basic_string@...@Z (identity-registry decorated signature);
 // inline c_str() (_Myres +0x18 >= 0x10 picks the heap pointer +4, else the buffer +4), then the const char*
 // overload 0055bd80 with the hidden return slot. Caller: HopperBin::setLegacyTextureName 005d13d0.
-ContentId ContentId::fromAssets(const std::string& filePath) {
- return fromAssets(filePath.c_str());
-}
+// dedup: RBX::ContentId::fromAssets defined in Fn_0055c500.obj
+
+
 }
 
 // INFERRED: RBX::ContentProvider::sub_00562730 (placeholder name for 00562730 from the identity tier; body from assembly)
@@ -213,15 +213,15 @@ template class boost::date_time::int_adapter<__int64>;
 #include <stdexcept>
 
 namespace RBX {
-std::auto_ptr<std::istream> ContentProvider::getContent(ContentId id)
-{
-    CachedContent* content = loadContent(id, 2, 0);
-    if (!content)
-        throw std::runtime_error(G3D::format("Unable to load %s", id.c_str()));
-    if (content->data)
-        return std::auto_ptr<std::istream>(new std::istringstream(*content->data, std::ios::in));
-    return std::auto_ptr<std::istream>(new std::ifstream(content->filename->c_str(), std::ios::in | std::ios::binary));
-}
+// dd: definition dropped, defined in Fn_00561f20.obj: std::auto_ptr<std::istream> ContentProvider::getContent(ContentId id)
+
+
+
+
+
+
+
+
 }
 
 namespace RBX {
@@ -279,12 +279,12 @@ bool ContentProvider::registerFile(CachedContent* item)
 
 #include "util/ContentProvider.h"
 
-bool RBX::ContentProvider::isUrl(const std::string& value)
-{
-    if (value.find("http://") == 0) return true;
-    if (value.find("https://") == 0) return true;
-    return false;
-}
+// dedup: RBX::ContentProvider::isUrl defined in Fn_0055bd10.obj
+
+
+
+
+
 
 // 0041e220: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; classindex (clone_propagate.py, byte-proved standalone)
 #include <boost/thread/once.hpp>

@@ -15,11 +15,11 @@
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
+#include <G3D/System.h>
 
 extern "C" int __fastcall fn_004e7810(void* self, int unusedEdx, int a1);
 extern "C" int __fastcall fn_004e87c0(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6, int a7);
 extern "C" int __fastcall fn_004d7dc0(void* self, int unusedEdx);
-extern "C" void* __cdecl fn_00508530(unsigned n);
 extern "C" void __fastcall fn_004e5e10(void* self, int unusedEdx, int n);
 
 // INFERRED: vtable of G3D Array<int>; unknown global, address-taken
@@ -59,7 +59,7 @@ void Tbl::set(const unsigned* key, const Arr& value) {
     unsigned b = h % numBuckets;
     Node* n = bucket[b];
     if (!n) {
-        Node* m = (Node*)fn_00508530(0x1c);
+        Node* m = (Node*)G3D::System::malloc(0x1c);
         Node* r = 0;
         if (m) {
             Arr tmp(value);
@@ -88,7 +88,7 @@ void Tbl::set(const unsigned* key, const Arr& value) {
         fn_004e5e10(this, 0, numBuckets * 2 + 1);
     }
     b = h % numBuckets;
-    Node* m = (Node*)fn_00508530(0x1c);
+    Node* m = (Node*)G3D::System::malloc(0x1c);
     Node* r = 0;
     if (m) {
         Arr tmp(value);

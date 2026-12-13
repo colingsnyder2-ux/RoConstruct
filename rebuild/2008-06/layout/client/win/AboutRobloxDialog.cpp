@@ -17,7 +17,7 @@
 // =============================================================================
 
 #include "CAboutRobloxDialog.h"
-#include "CFileVersionInfo.h"
+#include "VersionInfo.h"
 #include <afxpriv.h>
 #include <G3D/System.h>
 #include <GLG3D/GLCaps.h>
@@ -26,11 +26,11 @@
 // Adopted existing native data-exchange recovery with typed shared dependencies.
 void CAboutRobloxDialog::DoDataExchange(CDataExchange* pDX) {
  if(!pDX->m_bSaveAndValidate) {
-  CFileVersionInfo version;
+  CVersionInfo version;
   CString filename;
   AfxGetModuleShortFileName(AfxGetApp()->m_hInstance,filename);
-  version.Create(filename);
-  CString product=version.GetFileVersion();
+  version.Load(filename);
+  CString product=version.GetFileVersionAsString();
   DDX_DHtml_ElementText(pDX,"Version",DISPID_IHTMLELEMENT_INNERHTML,product);
   std::string info;
   G3D::System::describeSystem(info);

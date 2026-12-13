@@ -1,6 +1,7 @@
 // INFERRED: the object is a std::vector<int>-like container (size()/capacity() helpers
 // are mis-named in the symbol comments); the field at +0x10 is the "last" iterator used
 // by the in-place fill path.
+#include <boost/thread/once.hpp>   // 00557330 boost::call_once (Boostonce.cpp exact)
 struct IntVecLike {
     int pad0[4];
     int last;   // +0x10
@@ -8,14 +9,25 @@ struct IntVecLike {
 
 extern "C" unsigned __fastcall fn_00546320(void* self, int unusedEdx);   // size()
 extern "C" unsigned __fastcall fn_005462e0(void* self, int unusedEdx);   // capacity()
-extern "C" int __fastcall fn_00541540(void* self, int unusedEdx, int a1, int a2, int a3);
+#include <memory>
+namespace Wml { template <class Real> class ConvexClipper { public: class Vertex { public: int v; }; }; }
+// 00541540: std::vector<ConvexClipper<float>::Vertex>::_Ufill - proven body AutoRecover_00541540.cpp;
+// the inner call is stdext::unchecked_uninitialized_fill_n (00545f50, registry mangling).
+extern "C" int __fastcall fn_00541540(void* self, int unusedEdx, int first, int count, int val)
+{
+    stdext::unchecked_uninitialized_fill_n(
+        reinterpret_cast<Wml::ConvexClipper<float>::Vertex*>(first), (unsigned)count,
+        *reinterpret_cast<const Wml::ConvexClipper<float>::Vertex*>(val),
+        *reinterpret_cast<std::allocator<Wml::ConvexClipper<float>::Vertex>*>((char*)self + 8));
+    return first + count * 4;
+}
 extern "C" int __fastcall fn_00540660(void* self, int unusedEdx, int a1);
 extern "C" int __fastcall fn_00541380(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
 
 extern "C" void __fastcall fn_00540690(IntVecLike* self, int unusedEdx, int value)
 {
     if (fn_00546320(self, 0) < fn_005462e0(self, 0)) {
-        self->last = fn_00541540(self, 0, self->last, 1, value);
+        self->last = fn_00541540(self, 0, self->last, 1, (int)&value);
     } else {
         int tmp[2];
         int out[2];
@@ -33,13 +45,17 @@ struct Obj40710 {
     char* last; // +0x10
 };
 
-extern "C" char* fn_00545e60(char* first, char* last, char* dest);
+#include <memory>
+// 00545e60: stdext::unchecked_copy<ConvexClipper<float>::Vertex*, ConvexClipper<float>::Vertex*>
+// (registry mangling; ConvexClipper declared earlier in this unit).
 extern "C" int __fastcall fn_005414a0(void* self, int unusedEdx, int a1, int a2);
 extern "C" int __fastcall fn_00541360(void* self, int unusedEdx, int a1, int a2, int a3);
 
 extern "C" int __fastcall fn_00540710(Obj40710* self, int unusedEdx, int a1, int a2, int a3)
 {
-    fn_00545e60((char*)a3 + 4, self->last, (char*)a3);
+    stdext::unchecked_copy(reinterpret_cast<Wml::ConvexClipper<float>::Vertex*>((char*)a3 + 4),
+                       reinterpret_cast<Wml::ConvexClipper<float>::Vertex*>(self->last),
+                       reinterpret_cast<Wml::ConvexClipper<float>::Vertex*>((char*)a3)); // 00545e60
     fn_005414a0(self, 0, (int)(self->last - 4), (int)self->last);
     self->last = self->last - 4;
     fn_00541360(self, 0, a1, a2, a3);
@@ -88,7 +104,6 @@ extern float     g_const0;                 // [0x941d5c]
 extern float     g_const1;                 // [0x941d60]
 
 extern "C" {
-void  fn_00557330(void (*fn)(), long* flag);                      // boost::call_once
 void  __fastcall fn_00563090(RegistryMutex* m, int);              // lock
 void  __fastcall fn_005630e0(RegistryMutex* m, int);              // unlock
 void  __fastcall fn_004f0d40(void* map, int, MapNode** itOut, MaterialKey* key);        // find
@@ -109,7 +124,7 @@ struct GuidLock {
 
 extern "C" RcPtr* __fastcall fn_004f1a60(void* self, int unusedEdx, RcPtr* out, float arg2, float a, float b)
 {
-    fn_00557330(fn_004f1a00, &g_onceFlag);
+    boost::call_once(fn_004f1a00, g_onceFlag);
     Registry* reg = g_registry;
     GuidLock lock(&reg->mutex);
 
@@ -162,7 +177,17 @@ extern "C" int __fastcall fn_00542680(void* self, int unusedEdx, int a1, int a2)
 extern "C" int __fastcall fn_005411e0(void* self, int unusedEdx);
 extern "C" int __fastcall fn_00541d70(void* self, int unusedEdx, int key, int val);
 extern "C" int __fastcall fn_005410b0(void* self, int unusedEdx);
-extern "C" int __fastcall fn_00540e20(void* self, int unusedEdx);
+namespace Wml {
+template <class Real>
+class ConvexHull3 {
+public:
+    class Triangle {
+    public:
+        virtual ~Triangle();
+    };
+};
+}
+// 00540e20: Wml::ConvexHull3<float>::Triangle destructor (??1Triangle@?$ConvexHull3@M@Wml@@UAE@XZ).
 extern "C" Iter* __fastcall fn_00541650(void* self, int unusedEdx, Iter* out, int a, int b, int c);
 extern "C" int __fastcall fn_00541e00(void* self, int unusedEdx, int key);
 extern "C" int __fastcall fn_0054bf70(void* self, int unusedEdx);
@@ -187,7 +212,7 @@ extern "C" void __fastcall fn_00540830(char* self, int unusedEdx, int key)
         Iter* res = fn_00541650(self, 0, &tmp, saved.a, saved.b, r2);
         it = *res;
         fn_005411e0(&g, 0);
-        fn_00540e20(&h, 0);
+        reinterpret_cast<Wml::ConvexHull3<float>::Triangle*>(&h)->Wml::ConvexHull3<float>::Triangle::~Triangle(); // 00540e20
     }
 done:
     fn_00542640(&it, 0);
@@ -199,14 +224,19 @@ done:
 // stub (named XMin in the symbol table) called on a one-byte local.
 
 extern "C" void* __fastcall fn_0054e310(void* self, int unusedEdx);
-extern "C" void* __fastcall fn_00541db0(void* self, int unusedEdx, void* lessRef, void* allocRef);
+#include <set>
+#include <new>
+// 00541db0: std::_Tree<_Tset_traits<int,less<int>,allocator<int>,0>>::_Tree(const less<int>&,
+// const allocator<int>&) (registry mangling; set<int> default-ctor body).
+typedef std::_Tree<std::_Tset_traits<int, std::less<int>, std::allocator<int>, false> > SetIntTree541db0;
 
 extern "C" void* __fastcall fn_00540a80(void* self, int unusedEdx)
 {
     char allocObj;
     char lessObj;
     void* allocRef = fn_0054e310(&allocObj, 0);
-    fn_00541db0(self, 0, &lessObj, allocRef);
+    new (self) SetIntTree541db0(*reinterpret_cast<const std::less<int>*>(&lessObj),
+                               *reinterpret_cast<const std::allocator<int>*>(allocRef)); // 00541db0
     return self;
 }
 
@@ -214,7 +244,9 @@ extern "C" void* __fastcall fn_00540a80(void* self, int unusedEdx)
 struct FnRange { int f0, f1, l0, l1; };
 
 extern "C" FnRange* __fastcall fn_00541ed0(void* self, int unusedEdx, FnRange* out, int arg);
-extern "C" void fn_00545ed0(int f0, int f1, int l0, int l1, int* n);
+#include <set>
+// 00545ed0: std::_Distance<set<int>::iterator, unsigned> (registry mangling; set<int>::erase(key)).
+typedef std::set<int>::iterator SetIntIter545ed0;
 extern "C" int __fastcall fn_00541e20(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5);
 
 extern "C" int __fastcall fn_00540ce0(void* self, int unusedEdx, int arg)
@@ -224,7 +256,8 @@ extern "C" int __fastcall fn_00540ce0(void* self, int unusedEdx, int arg)
     int n;
     fn_00541ed0(self, 0, &r, arg);
     n = 0;
-    fn_00545ed0(r.f0, r.f1, r.l0, r.l1, &n);
+    std::_Distance(*reinterpret_cast<SetIntIter545ed0*>(&r.f0), *reinterpret_cast<SetIntIter545ed0*>(&r.l0),
+                   *reinterpret_cast<unsigned*>(&n)); // 00545ed0
     fn_00541e20(self, 0, (int)buf, r.f0, r.f1, r.l0, r.l1);
     return n;
 }
@@ -244,7 +277,12 @@ extern "C" void** __fastcall fn_005423f0(void* self, int unusedEdx);
 // INFERRED: _Erase(node)
 extern "C" int __fastcall fn_00541ef0(void* self, int unusedEdx, void* node);
 // INFERRED: _Lmost() (mangled in the original as std::_Tree<...>::_Lmost)
-extern "C" void** __fastcall fn_005508e0(void* self, int unusedEdx);
+#include <set>
+// 005508e0: std::_Tree<_Tset_traits<int,...>>::_Lmost() const (protected; registry mangling),
+// reached through a derived-access shim.
+struct SetIntTreeAccess5508e0 : std::_Tree<std::_Tset_traits<int, std::less<int>, std::allocator<int>, false> > {
+    void*& lmost() const { return reinterpret_cast<void*&>(_Lmost()); }
+};
 // INFERRED: _Rmost()
 extern "C" void** __fastcall fn_0054cec0(void* self, int unusedEdx);
 
@@ -253,7 +291,7 @@ extern "C" void __fastcall fn_00540d60(TreeSetInt* self, int unusedEdx)
     fn_00541ef0(self, 0, *fn_005423f0(self, 0));
     *fn_005423f0(self, 0) = self->myhead;
     self->mysize = 0;
-    *fn_005508e0(self, 0) = self->myhead;
+    reinterpret_cast<SetIntTreeAccess5508e0*>(self)->lmost() = self->myhead; // 005508e0
     *fn_0054cec0(self, 0) = self->myhead;
 }
 

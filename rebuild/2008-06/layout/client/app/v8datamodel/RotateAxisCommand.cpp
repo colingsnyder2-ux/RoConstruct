@@ -16,6 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 #include "StandardVerbs.h"
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/DataModel.h"
@@ -24,12 +25,10 @@
 #include "tool/MegaDragger.h"
 #include <stdexcept>
 
-namespace RBX
-{
+namespace RBX {
 inline const Name& Verb::getName() const { return name; }
 void recordCameraHistory(const char*, const Instance*);
-namespace Network
-{
+namespace Network {
 class Client { public: static bool clientIsPresent(const Instance*, bool); };
 class Server { public: static bool serverIsPresent(const Instance*, bool); };
 }
@@ -53,15 +52,15 @@ void RotateAxisCommand::rotateAboutAxis(const G3D::Matrix3& axis, const std::vec
     }
 }
 
-void RotateAxisCommand::doIt(IDataState* state)
-{
-    checkRunPermissions(dataModel);
-    FilteredSelection<PVInstance>* selected = ServiceProvider::create<FilteredSelection<PVInstance> >(
-        static_cast<const ServiceProvider*>(dataModel));
-    rotateAboutAxis(getRotationAxis(), selected->items());
-    ServiceProvider::create<Soundscape::SoundService>(static_cast<const ServiceProvider*>(dataModel))->playSound(CLICK_SOUND);
-    workspace->raiseDrawChanged();
-    recordCameraHistory(getName().c_str(), dataModel);
-    state->setDirty(true);
-}
+// dedup: RBX::RotateAxisCommand::doIt defined in Fn_005812b0.obj
+
+
+
+
+
+
+
+
+
+
 }

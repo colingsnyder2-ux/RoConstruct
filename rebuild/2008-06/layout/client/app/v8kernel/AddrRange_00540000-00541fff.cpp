@@ -6,7 +6,8 @@ extern "C" int __fastcall fn_00540630(void* self, int unusedEdx, int a1);
 extern "C" int __fastcall fn_00540660(void* self, int unusedEdx, int a1);
 extern "C" bool __fastcall fn_00540f20(It* self, int unusedEdx, It* other);
 extern "C" void* __fastcall fn_00541180(It* self, int unusedEdx);
-extern "C" void __fastcall fn_00540f50(It* self, int unusedEdx);
+namespace Wml { template <class Real> class ConvexHull2 { public: struct SortedVertex { SortedVertex(); }; }; }
+// 00540f50: Wml::ConvexHull2<float>::SortedVertex::SortedVertex() (proven body AutoRecover_00540f50.cpp).
 extern "C" int __fastcall fn_0071f210(void* self, int unusedEdx);
 extern "C" int __fastcall fn_00540530(void* self, int unusedEdx, int a1);
 extern "C" void __fastcall fn_00502a70(void* self, int unusedEdx);
@@ -48,7 +49,7 @@ extern "C" void __fastcall fn_005400f0(Scene* self, int unusedEdx, Ref arg)
         g_00972890 -= 1;
         fn_004d7db0(self, 0, elem);
         self->v4(elem, 1);
-        fn_00540f50(&it, 0);
+        new (&it) Wml::ConvexHull2<float>::SortedVertex(); // 00540f50
     }
     {
         Ref tmp2;
@@ -62,7 +63,8 @@ extern "C" void __fastcall fn_005400f0(Scene* self, int unusedEdx, Ref arg)
 // the new iterator through a hidden sret pointer (a1). The checked iterator is 8 bytes
 // (a2/a3). It calls _Insert_n(where, 1, val) and returns begin() + offset.
 
-extern "C" int __fastcall fn_00546320(void* self, int unusedEdx);
+namespace Ogre { class ConvexBody { public: unsigned getPolygonCount() const; }; }
+// 00546320: Ogre::ConvexBody::getPolygonCount (registry mangling; local decl of real API).
 extern "C" int __fastcall fn_00540630(void* self, int unusedEdx, int a1);
 extern "C" int __fastcall fn_00544500(void* self, int unusedEdx, int a1);
 extern "C" int __fastcall fn_00542a50(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
@@ -75,7 +77,7 @@ extern "C" int __fastcall fn_00541380(void* self, int unusedEdx, int a1, int a2,
     int tmp2[2];
     int offset;
 
-    if (fn_00546320(self, 0) == 0)
+    if (reinterpret_cast<Ogre::ConvexBody*>(self)->getPolygonCount() == 0)
         offset = 0;
     else
         offset = fn_00544500(&a2, 0, fn_00540630(self, 0, (int)tmp1));
@@ -92,7 +94,13 @@ extern "C" char* fn_00541d90(int node);   // _Isnil(node) field address
 extern "C" int*  fn_00541da0(int node);   // _Right(node) field address
 extern "C" int*  fn_0054c630(int node);   // _Left(node) field address
 extern "C" int __fastcall fn_005442d0(void* self, int unusedEdx, int a1);   // destroy (this+0xc)
-extern "C" int __fastcall fn_00543610(void* self, int unusedEdx, int a1, int a2); // deallocate (this+0xc)
+#include <set>
+// 00543610: std::allocator<_Tree_nod<_Tset_traits<int,...>>::_Node>::deallocate (registry mangling);
+// _Node is protected, named through a derived-access shim.
+struct SetIntTreeNode543610 : std::_Tree<std::_Tset_traits<int, std::less<int>, std::allocator<int>, false> > {
+    typedef _Node Node;
+};
+typedef std::allocator<SetIntTreeNode543610::Node> SetIntNodeAlloc543610;
 extern "C" int __fastcall fn_00541ef0(void* self, int unusedEdx, int a1);
 
 extern "C" int __fastcall fn_00541ef0(void* self, int unusedEdx, int a1)
@@ -103,7 +111,8 @@ extern "C" int __fastcall fn_00541ef0(void* self, int unusedEdx, int a1)
         int cur = node;
         node = *fn_0054c630(node);
         fn_005442d0((char*)self + 0xc, 0, cur);
-        fn_00543610((char*)self + 0xc, 0, cur, 1);
+        reinterpret_cast<SetIntNodeAlloc543610*>((char*)self + 0xc)->deallocate(
+            reinterpret_cast<SetIntTreeNode543610::Node*>(cur), 1); // 00543610
     }
     return 0;
 }

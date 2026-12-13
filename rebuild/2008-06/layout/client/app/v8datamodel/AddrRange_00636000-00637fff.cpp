@@ -25,7 +25,6 @@ extern "C" char g_008482f8[];
 extern "C" int  __stdcall fn_00636a10(int name, int category);
 extern "C" void __fastcall fn_0040a290(BoolPropertyDescriptor* self, int unusedEdx,
                                        int classDesc, int zero, int autoPtrArg);
-extern "C" int  fn_006a0920(int a1);
 
 extern "C" BoolPropertyDescriptor* __fastcall fn_006373a0(BoolPropertyDescriptor* self, int unusedEdx,
                                                            int arg1, int arg2, int arg3,
@@ -35,7 +34,7 @@ extern "C" BoolPropertyDescriptor* __fastcall fn_006373a0(BoolPropertyDescriptor
     fn_0040a290(self, 0, desc, 0, arg6);
     self->vtbl = g_0080bc18;
 
-    PropImpl* p = (PropImpl*)fn_006a0920(0x18);
+    PropImpl* p = (PropImpl*)::operator new(0x18);
     if (p) {
         p->vtbl  = g_008482f8;
         p->owner = self;
@@ -55,7 +54,6 @@ extern "C" BoolPropertyDescriptor* __fastcall fn_006373a0(BoolPropertyDescriptor
 // auto_ptr temporaries or EH states of the original; it only reproduces the visible calls, stores and control flow.
 
 
-extern "C" int fn_006a0920(int a1);                // operator new
 // INFERRED: callee pops its two args (no add esp after the call), so stdcall.
 extern "C" void* __stdcall fn_00636b50(const char* a, const char* b);
 extern "C" void __fastcall fn_00563c60(void* self, int unusedEdx, void* classDesc,
@@ -87,7 +85,7 @@ extern "C" PropDesc* __fastcall fn_00637470(PropDesc* self, int unusedEdx,
     fn_00563c60(self, 0, fn_00636b50(name, category), 0, arg6);
     self->vtbl = (void*)g_00848bb4;
 
-    AccessorObj* p = (AccessorObj*)fn_006a0920(0x18);
+    AccessorObj* p = (AccessorObj*)::operator new(0x18);
     AccessorObj* n;
     if (p) {
         p->vtbl = (void*)g_0084830c;
@@ -143,7 +141,6 @@ extern "C" ClassDescriptor* fn_00636dd0(void);
 extern "C" Vec3PropDesc* __fastcall fn_0059a4b0(Vec3PropDesc* self, int unusedEdx,
                                                 ClassDescriptor* cd, const char* name,
                                                 const char* category, PropAttr attr, int arg6);
-extern "C" int fn_006a0920(int a1);
 
 extern "C" Vec3PropDesc* __fastcall fn_00637610(Vec3PropDesc* self, int unusedEdx,
                                                 const char* name, const char* category,
@@ -153,7 +150,7 @@ extern "C" Vec3PropDesc* __fastcall fn_00637610(Vec3PropDesc* self, int unusedEd
     fn_0059a4b0(self, 0, fn_00636dd0(), name, category, PropAttr(), arg6);
     self->vtbl = (void*)g_00845ce4;
 
-    GetSetImpl* p = (GetSetImpl*)fn_006a0920(0x18);
+    GetSetImpl* p = (GetSetImpl*)::operator new(0x18);
     GetSetImpl* n;
     if (p) {
         p->vtbl  = (void*)g_00848334;

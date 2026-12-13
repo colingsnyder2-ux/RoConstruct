@@ -49,47 +49,47 @@ static RBX::Reflection::BoundFuncDesc<RBX::Visit, void(std::string, int), 2> des
 
 namespace RBX
 {
-	Visit::Visit()
-		: uploadUrl("NoVisit")
-	{
-		setName("Visit");
-	}
+	// dedup: RBX::Visit::Visit defined in client_app_v8datamodel_unsplit.cpp.obj
+	// dedup: RBX::Visit::~Visit defined in client_app_v8datamodel_unsplit.cpp.obj
+	// dedup: RBX::Visit::setPing defined in client_app_v8datamodel_unsplit.cpp.obj
+	// dedup: RBX::Visit::ping defined in client_app_v8datamodel_unsplit.cpp.obj
 
-	Visit::~Visit() {}
 
-	void Visit::setPing(std::string url, int interval)
-	{
-		if (url != "")
-		{
-			pingThread.reset(new worker_thread(boost::bind(&Visit::ping, url, interval), "rbx_visit"));
-		}
-		else
-		{
-			pingThread.reset();
-		}
-	}
 
-	worker_thread::work_result Visit::ping(std::string url, int interval)
-	{
-		try
-		{
-			std::string message;
-			Http(url).get(message);
-		}
-		catch (...)
-		{
-			// 005c4692: the 2008 handler is an empty catch(...) that resumes at 005c464b (no failure message)
-		}
 
-		boost::xtime xt;
-		boost::xtime_get(&xt, boost::TIME_UTC);
 
-		xt.sec += interval;
 
-		boost::thread::sleep(xt);
 
-		return worker_thread::more;
-	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
@@ -209,3 +209,10 @@ boost::shared_ptr<Object> __stdcall sub_00452950()
 }
 
 }
+
+// 005c4710: forwarding thunk generated from its proven jump target (thunk_lane.py, no model)
+#include "v8datamodel/Visit.h"  // n23: decls only; Visit defs come from winner TU (lane-nodef)
+
+// INFERRED: 005c4710 is a 5-byte jump to RBX::FactoryProduct<class RBX::Visit,class RBX::Instance,RBX::sVisit>::~FactoryProduct<class RBX::Visit,class RBX::Instance,RBX::sVisit>: the destructor of a derived class with nothing of its own to destroy; the class name is a placeholder.
+struct __declspec(novtable) Thunk_005c4710 : RBX::FactoryProduct<class RBX::Visit,class RBX::Instance,RBX::sVisit> { ~Thunk_005c4710(); };
+Thunk_005c4710::~Thunk_005c4710() {}

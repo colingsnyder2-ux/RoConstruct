@@ -1,23 +1,11 @@
-// =============================================================================
-// XmlElement.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8xml/XmlElement.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// 2008-06 native XmlElement / XmlWriter leaves (inactive).
+// XmlNameValuePair::setValue(InstanceHandle) 004915e0, setValue(ContentId) 0056c9e0 and XmlElement::addChild(const Name&)
+// 00496bc0 are already defined inline in native-headers/v8xml/XmlElement.h; they are not repeated here.
 #include "v8xml/XmlSerializer.h"
 
+// 0057c810 ?isXsiNil@XmlElement@@QBE_NXZ
+// The attribute walk (first attribute at +0x20, tag reference at +8, sibling link at +0) is findAttribute(name_xsinil)
+// inlined; findAttribute is out of line in XmlElement.cpp, so this unit spells the same loop. getValue(bool&) 0057c5b0.
 bool XmlElement::isXsiNil() const
 {
 	const XmlAttribute* xsiNilAttribute = NULL;
@@ -34,6 +22,8 @@ bool XmlElement::isXsiNil() const
 	return xsiNilAttribute && xsiNilAttribute->getValue(isXsiNil) && isXsiNil;
 }
 
+// 0057cf50 ?getHandleIndex@XmlWriter@@QAEHVInstanceHandle@RBX@@@Z
+// handles.find 0057c8b0; on a miss the new index is handles.size() (+0x20) stored through operator[] 0057ce40.
 int XmlWriter::getHandleIndex(RBX::InstanceHandle h)
 {
 	std::map<RBX::InstanceHandle, int>::iterator iter = handles.find(h);
@@ -131,6 +121,9 @@ bool XmlNameValuePair::getValue(int& value) const
 	return false;
 }
 
+// 0057c670 (registry func_0057c670; after getValue(float&) 0057c610, caller 0056e760): the DOUBLE (9) read, the FLOAT
+// (7) widening and the STRING parse (StringConverter<double>::convertToValue 005be680) share one clearValue 0057c2d0 /
+// store-double tail (0057c6b7).
 bool XmlNameValuePair::getValue(double& value) const
 {
 	if (valueType == DOUBLE) {
@@ -218,8 +211,51 @@ XmlAttribute* XmlElement::findAttribute(const RBX::Name& name)
 	return NULL;
 }
 
+// 2008-06 native XmlNameValuePair::isValueType<RBX::ContentId>() (inactive). v8xml/XmlElement.h declares the member
+// template without a body; flags line copied from XmlNameValuePair.cpp. The original sits in the XmlElement object
+// (0057c1b0..0057c250, between getValue overloads 0057c1b0 / 0057c210 and findFirstChildByTag 0057c230 of
+// XmlElement.cpp), which is not this batch's file, so the specialization is kept in its own unit.
+
+// 0057c1f0 ??$isValueType@VContentId@RBX@@@XmlNameValuePair@@QBE_NXZ (registry; callers 0058ecd6 / 0058f29e in the
+// XmlSerializer ContentId read path, AppUnit58CXmlSerializer.cpp): valueType (+4) == CONTENTID (3).
 template<>
 bool XmlNameValuePair::isValueType<RBX::ContentId>() const
 {
 	return valueType == CONTENTID;
+}
+
+// 2008-06 native TypedPropertyDescriptor<T>::writeValue for ContentId, MeshId and TextureId (00615640, identical-code
+// folded across the content-id types; SoundId's is in TypedPropertyContentIdLeftovers.cpp). Flags and includes copied
+// from that sibling unit: with /fp:fast the out-of-line getValue call is inlined away and the body is 37 bytes instead of 124.
+#include "util/TextureId.h"
+#include "util/MeshId.h"
+#include "reflection/reflection.h"
+#include "util/Name.h"
+
+namespace RBX {
+namespace Reflection {
+
+// 00615640 (vtable 008312e0 slot 10)
+template<>
+void TypedPropertyDescriptor<ContentId>::writeValue(const DescribedBase* instance, XmlElement* element) const
+{
+	// The explicit ContentId(...) keeps the by-value copy the exe makes (passing getValue()'s prvalue directly elides it).
+	element->setValue(ContentId(getValue(instance)));
+}
+
+// 00615640 (vtable 00833318 slot 10)
+template<>
+void TypedPropertyDescriptor<MeshId>::writeValue(const DescribedBase* instance, XmlElement* element) const
+{
+	element->setValue(getValue(instance));
+}
+
+// 00615640 (vtable 00832494 slot 10)
+template<>
+void TypedPropertyDescriptor<TextureId>::writeValue(const DescribedBase* instance, XmlElement* element) const
+{
+	element->setValue(getValue(instance));
+}
+
+}
 }

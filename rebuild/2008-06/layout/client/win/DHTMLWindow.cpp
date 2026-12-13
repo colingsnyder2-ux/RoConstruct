@@ -1,3 +1,4 @@
+#include "Network/NetworkSettings.h"
 #include <stddef.h>
 #include "AppLeaves2008/DHTMLWindow2008.h"
 
@@ -237,7 +238,6 @@ extern "C" void fn_00491360();
 extern "C" void fn_0049a8a0();
 extern "C" void fn_0049ec10();
 extern "C" void fn_0049ec80();
-extern "C" void fn_0049e890();
 
 void __cdecl nativeSetVersion(const char* version)
 {
@@ -248,7 +248,7 @@ void __cdecl nativeSetVersion(const char* version)
     fn_0049a8a0();
     fn_0049ec10();
     fn_0049ec80();
-    fn_0049e890();
+    RBX::GlobalSettingsItem<RBX::NetworkSettings, RBX::sNetworkSettings>::singleton();
 }
 
 // 2008-06 Reflection::BoundFuncDesc<Class, void(int), 1> ctor #2 bodies at 004a06b0
@@ -301,7 +301,6 @@ template struct boost::detail::function::functor_manager<F, std::allocator<boost
 #include <new>
 
 // INFERRED: the allocator is called with the size only (cdecl, one pushed arg).
-extern "C" void* fn_006a0920(int size);
 // INFERRED: fn_0042b010 is the holder copy-constructor (this = new object, a1 = &source.held).
 // It returns "this" in eax, like any MSVC constructor.
 extern "C" int __fastcall fn_0042b010(void* self, int unusedEdx, int a1);
@@ -313,7 +312,7 @@ struct HolderClone
 
     static void* operator new(size_t n)
     {
-        return fn_006a0920((int)n);
+        return ::operator new((int)n);
     }
     static void operator delete(void* p)
     {

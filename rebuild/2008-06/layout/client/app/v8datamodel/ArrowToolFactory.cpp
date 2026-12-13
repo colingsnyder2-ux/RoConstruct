@@ -16,19 +16,19 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 #include "v8datamodel/DataModel.h"
 #include "tool/ToolsArrow.h"
 #include "StandardVerbs.h"
 
-namespace RBX
-{
+namespace RBX {
 char sArrowTool[] = "Arrow";
-template<> MouseCommand* TToolVerb<ArrowTool, RunStateVerb>::newMouseCommand()
-{
-    return new ArrowTool(dataModel->getWorkspace());
-}
-template<> const Name& Named<ArrowToolBase, sArrowTool>::getName() const
-{
-    return NativeToolName<ArrowTool>::get();
-}
+// dedup: RBX::TToolVerb<class RBX::ArrowTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_ToolVerbFactories.cpp.obj
+
+
+
+// dedup: RBX::Named<class RBX::ArrowToolBase,&char * RBX::sArrowTool>::getName defined in client_app_v8datamodel_ToolVerbFactories.cpp.obj
+
+
+
 }

@@ -604,7 +604,6 @@ extern "C" void fn_007f6570()
     atexit(fn_007ff3c0);
 }
 
-extern "C" void* fn_006a0920(unsigned int size);
 
 struct Local_005d81d0_Base {};
 struct Local_005d81d0_Obj : virtual public Local_005d81d0_Base {};
@@ -626,7 +625,7 @@ struct Local_005d81d0_GetSetImpl : public Local_005d81d0_GetSet {
     Local_005d81d0_GetSetImpl(Local_005d81d0_GetFn g, Local_005d81d0_SetFn s)
         : Local_005d81d0_GetSet(), get(g), set(s) {}
 
-    static void* operator new(unsigned int sz) { return fn_006a0920(sz); }
+    static void* operator new(unsigned int sz) { return ::operator new(sz); }
     static void operator delete(void*) {}
 
     virtual bool isReadOnly() const { return false; }

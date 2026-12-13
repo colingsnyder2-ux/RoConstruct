@@ -1,5 +1,5 @@
 // =============================================================================
-// Instance__InstanceTreeSignals2008.cpp
+// InstanceTreeSignals.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
@@ -38,8 +38,14 @@ namespace RBX
 	{
 		for (Instance* p = beginParent; p != NULL; p = p->parent)
 		{
-			if (p == oldParent || p->isAncestorOf(oldParent))
+			if (p == oldParent)
 				break;
+			if (oldParent)
+			{
+				Instance* pp = oldParent->parent;
+				if (pp == p || p->isAncestorOf(pp))
+					break;
+			}
 			p->onDescendentAdded(instance);
 		}
 
@@ -55,8 +61,14 @@ namespace RBX
 	{
 		for (Instance* p = beginParent; p != NULL; p = p->parent)
 		{
-			if (p == newParent || p->isAncestorOf(newParent))
+			if (p == newParent)
 				break;
+			if (newParent)
+			{
+				Instance* pp = newParent->parent;
+				if (pp == p || p->isAncestorOf(pp))
+					break;
+			}
 			p->onDescendentRemoving(instance);
 		}
 

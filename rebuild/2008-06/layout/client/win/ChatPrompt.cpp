@@ -52,3 +52,6 @@ RBX::GuiResponse ChatEnter::process(const RBX::GuiEvent& event)
 	}
 	return RBX::GuiResponse::notUsed();
 }
+
+// 2008-06 exact CChatPrompt destructor.
+#include <afxext.h>

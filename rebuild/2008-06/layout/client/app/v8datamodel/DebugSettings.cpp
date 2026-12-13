@@ -593,7 +593,6 @@ struct ErrorReportingEnumDesc {
     TreeHead t4;              // +0xd0
 };
 
-extern "C" int fn_006a0920(int a1);
 extern "C" void __fastcall fn_0056c590(void* self, int unusedEdx, const char* name, const void* typeInfo);
 extern "C" void __fastcall fn_00446110(void* self, int unusedEdx, void* a, void* b);
 extern "C" void __fastcall fn_0064d530(void* self, int unusedEdx, int value, const char* name);
@@ -606,7 +605,7 @@ extern char g_0082e380[];
 
 static inline void initTree(TreeHead* t)
 {
-    void** node = (void**)fn_006a0920(4);
+    void** node = (void**)::operator new(4);
     if (node)
         *node = t;
     else
@@ -681,4 +680,31 @@ boost::shared_ptr<Object> __stdcall sub_00408ce0()
 	return Creatable<Instance>::create<Teams>();
 }
 
+}
+
+#include "CRenderSettings.h"
+#include "v8tree/Instance.h"
+
+// INFERRED: global property descriptor at 0x0096d464 (MaxShadingQuality); the type is abstract, so it is declared as raw storage and cast.
+extern "C" char g_prop_0096d464[];
+// INFERRED: float constant at 0x008163a4, upper clamp bound.
+extern const float kShadingQualityUpper;
+
+// INFERRED: unnamed setter; clamps value to [minShadingQuality, upper] and raises change.
+extern "C" void __fastcall fn_00448fd0(CRenderSettings* self, int unusedEdx, float value)
+{
+    float* minQ = (float*)((char*)self + 0x144);
+    float* maxQ = (float*)((char*)self + 0x148);
+
+    if (value < *minQ)
+        self->setMinShadingQuality(value);
+
+    const float* p = (*minQ < value) ? &value : minQ;
+    float v = *p;
+    const float* q = (v < kShadingQualityUpper) ? &v : &kShadingQualityUpper;
+
+    if (*maxQ != *q) {
+        *maxQ = *q;
+        ((RBX::Instance*)self)->raisePropertyChanged(*(RBX::Reflection::PropertyDescriptor*)g_prop_0096d464);
+    }
 }

@@ -189,7 +189,6 @@ struct fn_004ea860_Arg {
 };
 
 extern "C" int  __fastcall fn_004ea260(void* self, int unusedEdx, int a1, int a2, int a3);
-extern "C" int  fn_006a0920(int a1);
 extern "C" int  __fastcall fn_0041ad40(void* self, int unusedEdx);               // data_t::data_t()
 extern "C" int  __fastcall fn_0041b0f0(void* self, int unusedEdx, void* p);      // shared_ptr::reset(data_t*)
 extern "C" int  __fastcall fn_00595840(void* self, int unusedEdx);
@@ -200,7 +199,7 @@ extern "C" fn_004ea860_Self* __fastcall fn_004ea860(fn_004ea860_Self* self, int 
     self->pn = 0;
     fn_004ea260(&self->member8, 0, arg->a, arg->b, 0);
 
-    void* mem = (void*)fn_006a0920(0x28);
+    void* mem = (void*)::operator new(0x28);
     void* data = 0;
     if (mem) {
         fn_0041ad40(mem, 0);

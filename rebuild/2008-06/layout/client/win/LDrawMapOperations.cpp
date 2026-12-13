@@ -16,6 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 #include "util/LDrawMapRoot.h"
 #include <algorithm>
 #include <cctype>
@@ -46,11 +47,11 @@ LDraw2RobloxColorMap* LDraw2RobloxMapRoot::findColor(int color)
     return it != colors.end() ? it->second : NULL;
 }
 
-int LDraw2RobloxMapRoot::mapColor(int color)
-{
-    LDraw2RobloxColorMap* mapping = findColor(color);
-    return mapping ? mapping->robloxCode : 1;
-}
+// dedup: RBX::LDraw2Lua::LDraw2RobloxMapRoot::mapColor defined in client_win_LDraw2RobloxMapRoot.cpp.obj
+
+
+
+
 
 std::string LDraw2RobloxPartMap::getFilename() const
 {
@@ -106,6 +107,7 @@ int LDraw2RobloxMapRoot::readFormFactor(std::string value)
 }
 } }
 
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::LDraw2Lua::NativeRobloxPart> >;
 template class std::_String_iterator<char,std::char_traits<char>,std::allocator<char> >;
 template class std::_Vector_const_iterator<RBX::LDraw2Lua::NativeRobloxPart,std::allocator<RBX::LDraw2Lua::NativeRobloxPart> >;

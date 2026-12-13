@@ -392,7 +392,6 @@ extern "C" void* __fastcall fn_0056c590(EnumDescPartType* self, int unusedEdx,
 extern "C" void* __fastcall fn_00446110(void* self, int unusedEdx,
                                         const void* comp, const void* alloc);
 // operator new style allocator
-extern "C" int fn_006a0920(int a1);
 // INFERRED: EnumDesc::addPair (folded instantiation)
 extern "C" void __fastcall fn_0064d530(EnumDescPartType* self, int unusedEdx,
                                        int value, const char* name);
@@ -423,7 +422,7 @@ struct EnumDescPartType
 
 static inline void initVec(VecLike* v)
 {
-    void** p = (void**)fn_006a0920(4);
+    void** p = (void**)::operator new(4);
     if (p != 0)
         *p = v;
     else

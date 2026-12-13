@@ -1130,3 +1130,8 @@ unsigned int ReliabilityLayer::GetResendListDataSize(void) const
 }
 
 //-------------------------------------------------------------------------------------------------------
+
+// RakNet resend tree; inactive pending original identity and ABI proof.
+template DataStructures::BPlusTree<MessageNumberType, InternalPacket*, RESEND_TREE_ORDER>::~BPlusTree();
+template bool DataStructures::BPlusTree<MessageNumberType, InternalPacket*, RESEND_TREE_ORDER>::Delete(MessageNumberType, InternalPacket*&);
+template bool DataStructures::BPlusTree<MessageNumberType, InternalPacket*, RESEND_TREE_ORDER>::Insert(MessageNumberType, InternalPacket* const&);

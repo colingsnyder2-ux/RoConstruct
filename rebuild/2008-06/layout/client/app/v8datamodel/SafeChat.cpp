@@ -1,21 +1,11 @@
-// =============================================================================
-// SafeChat.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/SafeChat.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// 2008-06 native RBX::SafeChat rows (inactive) of the SafeChat unit (00657c40..00658897; its 00658000.. part is in this
+// range) against the read-only gui owner header native-headers/GuiHud2008/GuiBuilder2008.h, which declares ChatOption
+// and SafeChat only by the members GuiBuilder reads. Verified by tests/record_native_app_unit658.py.
+//   sing                     0097d944: boost::scoped_ptr<SafeChat> (SafeChat_singleton 006587e0 swaps the new object in and
+//                            deletes the old one; singleton 00658880 returns *sing)
+//   once_SafeChat_singleton  0097d940: the boost::once_flag passed to boost::call_once 00557330
+// GuiBuilder2008.h declares the inline SafeChat constructor, loadChatTree, loadChildren, getMessage and the ChatOption
+// constructors / destructor (the recorder's proposal, landed).
 #include "GuiHud2008/GuiBuilder2008.h"
 #include <boost/thread/once.hpp>
 #include <algorithm>
@@ -34,9 +24,11 @@ namespace RBX
 	}
 }
 
+// Dynamic initializer of the reference (stored as a pointer in .data 0097d948; read by loadChildren 00658378).
 static const RBX::Name& utterance = RBX::Name::declare("utterance", -1);
 
 // 00657c40 (registry placeholder func_00657c40; file-local, result in esi): the SafeChat tree file. INFERRED name: the
+// 2007 openrbx analog is the unnamed FUN_00660930 (ContentProvider getAssetFile there; resolveMapPath 0055d0b0 here).
 static std::string safeChatFile()
 {
 	return RBX::LDraw2Lua::resolveMapPath("Fonts\\safechat.xml");   // 0084c1f0
@@ -45,6 +37,7 @@ static std::string safeChatFile()
 static boost::scoped_ptr<RBX::SafeChat> sing;
 static boost::once_flag once_SafeChat_singleton = BOOST_ONCE_INIT;
 
+// 006587e0 (the inline SafeChat() constructor calls loadChatTree 00658660; the old object's ~ChatOption is 00658200)
 static void SafeChat_singleton()
 {
 	sing.reset(new RBX::SafeChat());
@@ -57,20 +50,26 @@ static void del(RBX::ChatOption* c)
 
 namespace RBX
 {
+	// 00658100
 	ChatOption::ChatOption()
 	{
 	}
 
+	// 00658170: the text member is default-constructed (00658149-like call at 006581bd) and then assigned (006581cf)
 	ChatOption::ChatOption(std::string text)
 	{
 		this->text = text;
 	}
 
+	// 00658200
 	ChatOption::~ChatOption()
 	{
 		std::for_each(children.begin(), children.end(), &del);
 	}
 
+	// 00658360 (thiscall, ret 8): one ChatOption per <utterance> child, its trimmed text (boost::algorithm::trim:
+	// is_space 00657c10 / trim helpers 006582b0), then recursion. Statement shape after the 2007 openrbx
+	// SafeChat::loadChildren.
 	void SafeChat::loadChildren(ChatOption* parent, const XmlElement* parentElement)
 	{
 		for (const XmlElement* child = parentElement->findFirstChildByTag(utterance); child != NULL;
@@ -86,6 +85,8 @@ namespace RBX
 		}
 	}
 
+	// 006584e0 (thiscall, ret 0x1c: result pointer and the vector by value): walks the tree by the numeric path
+	// components after the first (lexical_cast<int> 005be120); "" (0080b716) when an index is out of range.
 	std::string SafeChat::getMessage(std::vector<std::string> code)
 	{
 		ChatOption* option = chatRoot.get();
@@ -103,6 +104,8 @@ namespace RBX
 		return option->text;
 	}
 
+	// 00658660 (thiscall): parses the SafeChat XML (ifstream in|binary 0x21, TextXmlParser 00415350, parse 0058f6c0)
+	// into a new root ChatOption named "ROOT" (0084c204).
 	void SafeChat::loadChatTree()
 	{
 		std::string fileName = safeChatFile();
@@ -115,9 +118,31 @@ namespace RBX
 		loadChildren(chatRoot.get(), root.get());
 	}
 
+	// 00658880
 	SafeChat& SafeChat::singleton()
 	{
 		boost::call_once(SafeChat_singleton, once_SafeChat_singleton);
 		return *sing;
 	}
+}
+
+// INFERRED: sub_00657c40 (placeholder name for 00657c40 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+
+namespace RBX {
+namespace LDraw2Lua {
+std::string resolveMapPath(const char* path);
+}
+
+static __declspec(noinline) std::string sub_00657c40()
+{
+    return LDraw2Lua::resolveMapPath("Fonts\\safechat.xml");
+}
+
+void use(const char* path);
+
+void loadSafeChat()
+{
+    std::string path = sub_00657c40();
+    use(path.c_str());
+}
 }

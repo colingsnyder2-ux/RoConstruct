@@ -16,6 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/mfc-noinline-pcxstr
 #include "CSaveToRobloxDialog.h"
 #include <exdispid.h>
 
@@ -45,10 +46,4 @@ void CSaveToRobloxDialog::WindowClosing(BOOL, VARIANT_BOOL* cancel)
         OnCancel();
 }
 
-CString applicationBaseUrl();
-
-CPublishAsPlaceDialog::CPublishAsPlaceDialog(IDispatch* dispatch, CWnd* parent)
-    : CSaveToRobloxDialog(dispatch, applicationBaseUrl() + "/IDE/Upload.aspx", parent) {}
-
-CSaveModelToRobloxDialog::CSaveModelToRobloxDialog(IDispatch* dispatch, CWnd* parent)
-    : CSaveToRobloxDialog(dispatch, applicationBaseUrl() + "/UI/Save.aspx?type=Model", parent) {}
+// CPublishAsPlaceDialog / CSaveModelToRobloxDialog live in SaveToRobloxSubDialogs.cpp (original TU at 0044f500).

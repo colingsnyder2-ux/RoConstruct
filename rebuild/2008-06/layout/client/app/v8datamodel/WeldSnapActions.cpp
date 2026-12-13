@@ -25,16 +25,14 @@
 #include <stdexcept>
 #include <boost/bind.hpp>
 
-namespace RBX
-{
+namespace RBX {
 
 inline const Name& Verb::getName() const { return name; }
 void recordCameraHistory(const char*, const Instance*);
 void weldInstance(boost::shared_ptr<Instance>);
 void snapInstance(boost::shared_ptr<Instance>);
 
-namespace Network
-{
+namespace Network {
 class Client { public: static bool clientIsPresent(const Instance*, bool); };
 class Server { public: static bool serverIsPresent(const Instance*, bool); };
 }
@@ -46,24 +44,24 @@ static __declspec(noinline) void checkRunPermissions(Instance* instance) {
     }
 }
 
-void WeldSelectionVerb::doIt(IDataState* state) {
-    checkRunPermissions(dataModel);
-    ServiceProvider::create<Selection>(static_cast<const ServiceProvider*>(dataModel));
-    std::for_each(selection->selection->begin(), selection->selection->end(), boost::bind(weldInstance, _1));
-    Soundscape::SoundService* sound = ServiceProvider::create<Soundscape::SoundService>(static_cast<const ServiceProvider*>(dataModel));
-    sound->playSound(PING_SOUND);
-    recordCameraHistory(getName().c_str(), workspace.get());
-    state->setDirty(true);
-}
+// dedup: RBX::WeldSelectionVerb::doIt defined in Fn_00582990.obj
 
-void SnapSelectionVerb::doIt(IDataState* state) {
-    checkRunPermissions(dataModel);
-    ServiceProvider::create<Selection>(static_cast<const ServiceProvider*>(dataModel));
-    std::for_each(selection->selection->begin(), selection->selection->end(), boost::bind(snapInstance, _1));
-    Soundscape::SoundService* sound = ServiceProvider::create<Soundscape::SoundService>(static_cast<const ServiceProvider*>(dataModel));
-    sound->playSound(PING_SOUND);
-    recordCameraHistory(getName().c_str(), workspace.get());
-    state->setDirty(true);
-}
+
+
+
+
+
+
+
+
+// dedup: RBX::SnapSelectionVerb::doIt defined in Fn_00582a70.obj
+
+
+
+
+
+
+
+
 
 }

@@ -29,7 +29,7 @@ class __declspec(novtable) ISelectionBase {
     friend class Selection; // raiseAdded 00566ba0 / raiseRemoved 00566d50 call slot 0 (donor Selection.h)
     virtual void onSelectionChanged(const SelectionChanged&) = 0;
 };
-extern char sSelection[];
+extern const char sSelection[]; // 2008 RTTI names mangle the template arg as 3QBDB (const char[], .rdata), see ??_R0 Described<...>
 
 class Selection : public DescribedCreatable<Selection, Instance, sSelection>,
                   public Notifier<Selection, SelectionChanged>,

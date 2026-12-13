@@ -226,7 +226,22 @@ extern "C" bool __fastcall fn_00541120(fn_0054112_Obj* self, int unusedEdx)
 // SortedVertex are guesses, and the body forwards to fn_00544500 and returns
 // its result as a bool.
 
-extern "C" bool __fastcall fn_00544500(void* self, int unusedEdx, int a1);
+extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
+extern "C" char __fastcall fn_00402410(void* self, int unusedEdx);
+
+// INFERRED: checked vector iterator operator- (body AutoRecover_00544500.cpp).
+extern "C" int __fastcall fn_00544500(void* self, int unusedEdx, void* other)
+{
+    struct VecIter { int proxy; int* ptr; };
+    VecIter* a = (VecIter*)self;
+    VecIter* b = (VecIter*)other;
+    if (!fn_00402410(self, 0) ||
+        !reinterpret_cast<std::_Iterator_base_aux*>(self)->_Same_container(
+            *reinterpret_cast<std::_Iterator_base_aux*>(other))) {
+        _invalid_parameter_noinfo();
+    }
+    return (int)(a->ptr - b->ptr);
+}
 
 namespace Wml {
 
@@ -246,38 +261,52 @@ public:
 template <>
 bool ConvexHull2<float>::SortedVertex::operator==(const SortedVertex& rkV) const
 {
-    return fn_00544500(const_cast<SortedVertex*>(this), 0, (int)&rkV);
+    return fn_00544500(const_cast<SortedVertex*>(this), 0, (void*)&rkV);
 }
 
+template <class Real>
+class ConvexHull3 {
+public:
+    class Triangle {
+    public:
+        virtual ~Triangle();
+    };
+};
+
 } // namespace Wml
+
+namespace G3D { class VertexAndPixelShader; }
 
 // INFERRED: this looks like a destructor body. It destroys a Wml ConvexHull3<float>::Triangle
 // member at offset 0xc, then runs the base/cleanup helper fn_00540370 on the object.
 // The original SEH frame (try level 0 then -1) comes from the member's unwind registration.
 // This file does not reproduce that frame.
 
-extern "C" void __fastcall fn_00540e20(void* self, int unusedEdx); // ??1Triangle@?$ConvexHull3@M@Wml@@UAE@XZ
-extern "C" int __fastcall fn_00540370(void* self, int unusedEdx);
-
 extern "C" void __fastcall fn_005411e0(void* self, int unusedEdx)
 {
-    fn_00540e20(static_cast<char*>(self) + 0xc, 0);
-    fn_00540370(self, 0);
+    reinterpret_cast<Wml::ConvexHull3<float>::Triangle*>(static_cast<char*>(self) + 0xc)->Wml::ConvexHull3<float>::Triangle::~Triangle(); // 00540e20 ??1Triangle@?$ConvexHull3@M@Wml@@UAE@XZ
+    reinterpret_cast<G3D::ReferenceCountedPointer<G3D::VertexAndPixelShader>*>((char*)self + 8)->~ReferenceCountedPointer(); // 00540370 -> zeroPointer at this+8 (AutoRecover_00540370.cpp)
 }
 
 // INFERRED: cache lookup of a material by tint, with a weak-pointer map under GuidRegistryMutex.
 // Signature guessed from the disassembly (ret 16: out pointer plus Color3 passed by value in 3 dwords).
 // Every callee is declared as an opaque fn_ extern. The body is only a best-effort sketch. It has not been compiled or diffed.
 
+#include "util/GuidRegistry.h"
+
 struct Color3Args { float r, g, b; };
 
-extern "C" void fn_00557330(void (*fn)(), long* flag);                                    // boost::call_once
-extern "C" void fn_00563090(void* mutex);                                                 // GuidRegistryMutex::lock
-extern "C" void fn_005630e0(void* mutex);                                                 // GuidRegistryMutex::unlock
-extern "C" void* __fastcall fn_004f1710(void* map, int unusedEdx, void* key, void* outPtr); // map::operator[]
-extern "C" void __fastcall fn_004f0c40(void* weakPtr, int unusedEdx, void* strongPtr);    // weak = strong
+// (fn_00557330 boost::call_once declaration removed 2026-12-12: no call sites in this TU.)
+namespace PlayerNativeMaterial {
+class MaterialBase : public G3D::ReferenceCountedObject {};
+struct Attributes {
+    float r, g, b;
+    bool operator<(const Attributes& o) const { return r < o.r || (r == o.r && (g < o.g || (g == o.g && b < o.b))); }
+};
+}
+#include <map>
 extern "C" void* __fastcall fn_004f0a20(void* self, int unusedEdx, void* out, Color3Args tint); // getSurfacesTexture
-extern "C" void* fn_00551730();                                                           // Part::getMaterial
+// (fn_00551730 declaration removed 2026-12-12: no call sites in this TU.)
 extern "C" void __fastcall fn_00598fa0(void* ptr, int unusedEdx, void* p);                // setPointer
 
 extern void* g_materialCache; // INFERRED: 0x972880 map object, mutex at +0x40
@@ -286,14 +315,15 @@ extern "C" void** __fastcall fn_004f1c60(void* self, int unusedEdx, void** out, 
 {
     void* cache = g_materialCache;
     void* mutex = (char*)cache + 0x40;
-    fn_00563090(mutex);
+    reinterpret_cast<RBX::GuidRegistryMutex*>(mutex)->lock(); // 00563090 GuidRegistryMutex::lock
     *out = 0;
     // INFERRED: find(key); on miss build a new material for the tint and cache it via map[key] = ptr.
     Color3Args tint = { r, g, b };
     void* mat = fn_004f0a20(self, 0, 0, tint);
     fn_00598fa0(out, 0, mat);
-    fn_004f0c40(fn_004f1710(cache, 0, &tint, out), 0, out);
-    fn_005630e0(mutex);
+    reinterpret_cast<std::map<PlayerNativeMaterial::Attributes, G3D::WeakReferenceCountedPointer<PlayerNativeMaterial::MaterialBase>>*>(cache)->operator[](*reinterpret_cast<const PlayerNativeMaterial::Attributes*>(&tint)) =
+        *reinterpret_cast<G3D::ReferenceCountedPointer<PlayerNativeMaterial::MaterialBase>*>(out); // 004f1710 map::operator[] + 004f0c40 weak = strong
+    reinterpret_cast<RBX::GuidRegistryMutex*>(mutex)->unlock(); // 005630e0 GuidRegistryMutex::unlock
     return out;
 }
 
@@ -318,11 +348,16 @@ struct VertexVector
 };
 
 // std::_Uninit / unchecked_uninitialized_fill_n<Vertex*, unsigned, Vertex, allocator<Vertex>>
-extern "C" void fn_00545f50(Vertex* first, unsigned int count, const Vertex* val, VertexAllocator* al);
+#include <memory>
+// 00545f50: stdext::unchecked_uninitialized_fill_n for ConvexClipper<float>::Vertex (registry mangled name).
+namespace Wml { template <class Real> class ConvexClipper { public: class Vertex { public: int v; }; class Face { public: int v; }; }; }
+struct FaceVec552ec0 : std::vector<Wml::ConvexClipper<float>::Face> {
+    void destroyRange(Wml::ConvexClipper<float>::Face* f, Wml::ConvexClipper<float>::Face* l) { _Destroy(f, l); }
+};
 
 extern "C" Vertex* __fastcall fn_00541540(VertexVector* self, int unusedEdx, Vertex* first, unsigned int count, const Vertex* val)
 {
-    fn_00545f50(first, count, val, &self->alloc);
+    stdext::unchecked_uninitialized_fill_n(reinterpret_cast<Wml::ConvexClipper<float>::Vertex*>(first), count, *reinterpret_cast<const Wml::ConvexClipper<float>::Vertex*>(val), *reinterpret_cast<std::allocator<Wml::ConvexClipper<float>::Vertex>*>(&self->alloc)); // 00545f50
     return first + count;
 }
 
@@ -331,15 +366,26 @@ extern "C" Vertex* __fastcall fn_00541540(VertexVector* self, int unusedEdx, Ver
 
 struct Iter8 { int a; int b; };
 
-extern "C" Iter8* __fastcall fn_005409b0(void* self, int unusedEdx, Iter8* out);
-extern "C" Iter8* __fastcall fn_0054f140(void* self, int unusedEdx, Iter8* out);
+#include <OgreQuaternion.h>
+// 005409b0: Quaternion construction from AxisAngleHolder {Vector3 axis(+0), Radian* angle(+0x18)}
+// (body AutoRecover_005409b0.cpp).
+extern "C" Iter8* __fastcall fn_005409b0(void* self, int unusedEdx, Iter8* out)
+{
+    new (out) Ogre::Quaternion(*reinterpret_cast<Ogre::Radian*>(*(void**)((char*)self + 0x18)), *reinterpret_cast<Ogre::Vector3*>(self));
+    return out;
+}
+// 0054f140: std::_Tree<_Tset_traits<int,...>>::begin() (registry ?begin@?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@QAE?AViterator@12@XZ).
 extern "C" int __fastcall fn_00542fe0(void* self, int unusedEdx, Iter8* ret, int a2, int a3, int a4, int a5);
 // INFERRED: the disassembly shows "add esp,4" after these two, so they are cdecl.
-extern "C" int fn_0054c630(int a1);
-extern "C" int fn_0054c640(int a1);
-extern "C" int fn_00541da0(int a1);
-extern "C" void __fastcall fn_0054f900(void* self, int unusedEdx, int ptr);
-extern "C" void __fastcall fn_00543610(void* self, int unusedEdx, int ptr, int count);
+// _Tree node accessors: _Left field address (+0, body AutoRecover_0054c630.cpp),
+// _Parent (+4, Coll3_0054c640.cpp), _Right (+8, AutoRecover_00541da0.cpp).
+extern "C" inline int fn_0054c630(int node) { return node; }
+extern "C" inline int fn_0054c640(int node) { return node + 4; }
+extern "C" inline int fn_00541da0(int node) { return node + 8; }
+// 0054f900: std::allocator<_Node*>::destroy in _Tidy (xtree: _Alptr.destroy(&_Left/_Parent/_Right(_Myhead))).
+// 00543610: std::allocator<_Node*>::deallocate for std::set<int> nodes (R2_BucketAlloc_00543610.cpp pattern).
+#include <set>
+typedef std::_Tree_nod<std::_Tset_traits<int, std::less<int>, std::allocator<int>, false> > SetIntNode;
 
 extern "C" void __fastcall fn_00541ca0(void* self, int unusedEdx)
 {
@@ -349,14 +395,15 @@ extern "C" void __fastcall fn_00541ca0(void* self, int unusedEdx)
     Iter8 tmpRet;
 
     Iter8 endIt = *fn_005409b0(self, 0, &tmpEnd);
-    Iter8 beginIt = *fn_0054f140(self, 0, &tmpBegin);
+    reinterpret_cast<Iter8&>(tmpBegin) = reinterpret_cast<Iter8&>(reinterpret_cast<std::_Tree<std::_Tset_traits<int, std::less<int>, std::allocator<int>, false> >*>(self)->begin());
+    Iter8 beginIt = tmpBegin; // 0054f140
 
     fn_00542fe0(self, 0, &tmpRet, beginIt.a, beginIt.b, endIt.a, endIt.b);
 
-    fn_0054f900(p + 0x10, 0, fn_0054c630(*(int*)(p + 0x18)));
-    fn_0054f900(p + 0x10, 0, fn_0054c640(*(int*)(p + 0x18)));
-    fn_0054f900(p + 0x10, 0, fn_00541da0(*(int*)(p + 0x18)));
-    fn_00543610(p + 0xc, 0, *(int*)(p + 0x18), 1);
+    reinterpret_cast<std::allocator<SetIntNode*>*>(p + 0x10)->destroy(reinterpret_cast<SetIntNode**>(fn_0054c630(*(int*)(p + 0x18)))); // 0054f900
+    reinterpret_cast<std::allocator<SetIntNode*>*>(p + 0x10)->destroy(reinterpret_cast<SetIntNode**>(fn_0054c640(*(int*)(p + 0x18)))); // 0054f900
+    reinterpret_cast<std::allocator<SetIntNode*>*>(p + 0x10)->destroy(reinterpret_cast<SetIntNode**>(fn_00541da0(*(int*)(p + 0x18)))); // 0054f900
+    reinterpret_cast<std::allocator<SetIntNode>*>(p + 0xc)->deallocate(reinterpret_cast<SetIntNode*>(*(int*)(p + 0x18)), 1); // 00543610
 
     *(int*)(p + 0x18) = 0;
     *(int*)(p + 0x1c) = 0;
@@ -374,13 +421,13 @@ struct Holder {
 };
 
 extern "C" int __fastcall fn_005442f0(void* self, int unusedEdx, int a1, int a2);
-extern "C" void __fastcall fn_00543610(void* self, int unusedEdx, int ptr, int count);
+// 00543610: std::allocator<_Node*>::deallocate for std::set<int> nodes (registry mangled name).
 
 extern "C" void __fastcall fn_00542500(Holder* self, int unusedEdx)
 {
     if (self->first) {
         fn_005442f0(self, 0, (int)self->first, (int)self->last);
-        fn_00543610((char*)self + 8, 0, (int)self->first, ((int)self->end - (int)self->first) / 0x28);
+        reinterpret_cast<std::allocator<SetIntNode>*>((char*)self + 8)->deallocate(reinterpret_cast<SetIntNode*>(self->first), ((int)self->end - (int)self->first) / 0x28); // 00543610
     }
     self->first = 0;
     self->last = 0;
@@ -388,10 +435,10 @@ extern "C" void __fastcall fn_00542500(Holder* self, int unusedEdx)
 }
 
 // INFERRED: object holds a std::set<int> at offset 8; the target is its (non-inlined) destructor wrapper.
-extern "C" void __fastcall fn_00540dc0(void* tree, int unusedEdx);
+// 00540dc0: std::_Tree<_Tset_traits<int,...>> destructor (registry ??1?$_Tree@V?$_Tset_traits@HU?$less@H@std@@V?$allocator@H@2@$0A@@std@@@std@@QAE@XZ).
 extern "C" void __fastcall fn_005404d0(char* self, int unusedEdx)
 {
-    fn_00540dc0(self + 8, 0);
+    reinterpret_cast<std::_Tree<std::_Tset_traits<int, std::less<int>, std::allocator<int>, false> >*>(self + 8)->std::_Tree<std::_Tset_traits<int, std::less<int>, std::allocator<int>, false> >::~_Tree(); // 00540dc0
 }
 
 // INFERRED: no class header was available. The layout is a guess from the disassembly:
@@ -407,8 +454,7 @@ struct TextureSlot {
     TexturePtrOpaque tex;
 };
 
-// ??0?$ReferenceCountedPointer@VTexture@G3D@@@G3D@@QAE@ABV01@@Z
-extern "C" void __fastcall fn_004f0820(TexturePtrOpaque* self, int unusedEdx, const TexturePtrOpaque* other);
+// 004f0820: G3D::ReferenceCountedPointer<G3D::Texture> copy constructor (registry mangled name).
 
 // INFERRED: this is a copy constructor of an unnamed class, so it takes the
 // source object by pointer and returns the destination.
@@ -417,7 +463,7 @@ extern "C" TextureSlot* __fastcall fn_005429e0(TextureSlot* self, int unusedEdx,
     self->b0 = other->b0;
     self->b1 = other->b1;
     self->f  = other->f;
-    fn_004f0820(&self->tex, 0, &other->tex);
+    new (&self->tex) G3D::ReferenceCountedPointer<G3D::Texture>(*reinterpret_cast<const G3D::ReferenceCountedPointer<G3D::Texture>*>(&other->tex)); // 004f0820
     return self;
 }
 
@@ -433,10 +479,22 @@ struct TreeIter {
 };
 
 // INFERRED: no stack argument is pushed at the call site, so the a1 parameter is dropped.
-extern "C" char __fastcall fn_00402410(void* self, int unusedEdx);
-extern "C" int fn_00541d90(int a1);
+// INFERRED: validity test - first dword member non-null (body AutoRecover_00402410.cpp).
+extern "C" inline char __fastcall fn_00402410(void* self, int unusedEdx) { return *(void**)self != 0; }
+// _Isnil(node): field-address accessor at +0x15 (bodies AutoRecover_00541d90.cpp, Coll3_00541d90.cpp).
+extern "C" inline int fn_00541d90(int node) { return node + 0x15; }
 extern "C" int fn_00541da0(int a1);
-extern "C" int fn_00545510(int a1);
+// INFERRED: walks _Left links until _Isnil(left) is set; returns the node (body
+// AutoRecover_00545510.cpp, adapted to the recovered inline accessors).
+extern "C" int fn_00545510(int node)
+{
+    for (;;) {
+        int left = *(int*)fn_0054c630(node);
+        if (*(char*)fn_00541d90(left) != 0)
+            return node;
+        node = left;
+    }
+}
 // INFERRED: the call site pushes one arg and the caller cleans up (cdecl), despite the
 // thiscall guess in the hint.
 extern "C" int fn_0054c640(int a1);
@@ -471,8 +529,8 @@ extern "C" void __fastcall fn_005445d0(TreeIter* self, int unusedEdx)
 
 // INFERRED: std::set<int> _Buyheadnode-style init; only the code up to the jmp at 0x54562a is shown.
 // INFERRED: allocators sit at this+0xc (node alloc) and this+0x10 (pointer alloc).
-extern "C" int __fastcall fn_00550e10(void* alloc, int unusedEdx, int count);
-extern "C" void __fastcall fn_00550e30(void* alloc, int unusedEdx, int* where, int* value);
+// 00550e10: std::allocator<_Node>::allocate for std::set<int> nodes (cf. deallocate 00543610).
+// 00550e30: std::allocator<_Node*>::construct in _Buynode (xtree: _Alptr.construct(&_Left/_Parent/_Right(_Wherenode), 0)).
 // disasm shows "add esp, 4" after each call, so these are cdecl; the inferred __thiscall convention does not match.
 extern "C" int fn_0054c630(int node);
 extern "C" int fn_0054c640(int node);
@@ -487,22 +545,22 @@ struct SetImpl {
 
 extern "C" void __fastcall fn_00545550(SetImpl* self, int unusedEdx)
 {
-    int node = fn_00550e10(&self->nodeAlloc, 0, 1);
+    int node = (int)reinterpret_cast<std::allocator<SetIntNode>*>(&self->nodeAlloc)->allocate(1); // 00550e10
     int count = 0;
     int nullPtr = 0;
 
     int left = fn_0054c630(node);
-    fn_00550e30(&self->ptrAlloc, 0, (int*)left, &nullPtr);
+    reinterpret_cast<std::allocator<SetIntNode*>*>(&self->ptrAlloc)->construct(reinterpret_cast<SetIntNode**>(left), reinterpret_cast<SetIntNode*>(nullPtr)); // 00550e30
     ++count;
 
     int nullPtr2 = 0;
     int parent = fn_0054c640(node);
-    fn_00550e30(&self->ptrAlloc, 0, (int*)parent, &nullPtr2);
+    reinterpret_cast<std::allocator<SetIntNode*>*>(&self->ptrAlloc)->construct(reinterpret_cast<SetIntNode**>(parent), reinterpret_cast<SetIntNode*>(nullPtr2)); // 00550e30
     ++count;
 
     int nullPtr3 = 0;
     int right = fn_00541da0(node);
-    fn_00550e30(&self->ptrAlloc, 0, (int*)right, &nullPtr3);
+    reinterpret_cast<std::allocator<SetIntNode*>*>(&self->ptrAlloc)->construct(reinterpret_cast<SetIntNode**>(right), reinterpret_cast<SetIntNode*>(nullPtr3)); // 00550e30
 }
 
 // INFERRED: std::vector<Vertex>::operator[] with checked-iterator debug-less assert (_invalid_parameter_noinfo); element size 0x28, begin pointer at +0xc.
@@ -519,13 +577,14 @@ struct ClipVertexVector {
     ClipVertex& operator[](unsigned i) const;
 };
 
-extern "C" unsigned __fastcall fn_00546400(ClipVertexVector* self, int unusedEdx);
+#include <vector>
+// 00546400: std::vector<Wml::ConvexClipper<double>::Vertex>::size() (registry mangled name).
 extern "C" void __stdcall _invalid_parameter_noinfo_stub(void);
 extern "C" void (__cdecl *__imp__invalid_parameter_noinfo)(void);
 
 extern "C" ClipVertex* __fastcall fn_00546290(ClipVertexVector* self, int unusedEdx, unsigned index)
 {
-    if (!(index < fn_00546400(self, 0)))
+    if (!(index < reinterpret_cast<std::vector<Wml::ConvexClipper<double>::Vertex>*>(self)->size()))
         __imp__invalid_parameter_noinfo();
     while (0) {}
     return &self->first[index];
@@ -538,20 +597,156 @@ struct Fn552a60Iter {
     int b;
 };
 
-extern "C" int __fastcall fn_00540630(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_00540660(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_00552e60(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_005529b0(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_00552ec0(void* self, int unusedEdx);
-extern "C" int __fastcall fn_005528e0(void* self, int unusedEdx, int a1, int a2);
+// 00540630/00540660: Ogre::Quaternion(Radian, Vector3) construction wrappers
+// (bodies AutoRecover_00540630.cpp / AutoRecover_00540660.cpp via fn_005426f0).
+#include <OgreQuaternion.h>
+extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
+extern "C" char __fastcall fn_00402410(void* self, int unusedEdx);
+// INFERRED: container getter - returns first dword of pointee or 0 (body AutoRecover_00402400.cpp).
+extern "C" int __fastcall fn_00402400(int** self, int unusedEdx)
+{
+    int* p = *self;
+    if (p)
+        return *p;
+    return 0;
+}
+
+// INFERRED: checked-iterator operator++ (element size 0x28), body AutoRecover_00542930.cpp.
+struct FnCont542930 { int pad[4]; char* endPtr; };
+struct FnIter542930 { void* cont; char* ptr; };
+extern "C" FnIter542930* __fastcall fn_00542930(FnIter542930* self, int unusedEdx)
+{
+    if (!fn_00402410(self, 0)) {
+        _invalid_parameter_noinfo();
+    }
+    if (!(self->ptr < ((FnCont542930*)fn_00402400((int**)self, 0))->endPtr)) {
+        _invalid_parameter_noinfo();
+    }
+    self->ptr += 0x28;
+    return self;
+}
+#include <OgreConvexBody.h> // ConvexBody::getPolygonCount (00546320)
+
+// INFERRED: checked vector<T>::operator[] (body AutoRecover_00552e60.cpp): bounds-check via
+// fn_00546320 (size), then return &first[index] for a 4-byte element (first at +0xc).
+extern "C" int __fastcall fn_00552e60(void* self, int unusedEdx, unsigned index)
+{
+    struct ElemContainer { int pad0; int pad1; int pad2; unsigned* first; };
+    ElemContainer* cont = (ElemContainer*)self;
+    if (!(index < reinterpret_cast<Ogre::ConvexBody*>(self)->getPolygonCount()))
+        _invalid_parameter_noinfo();
+    return (int)(cont->first + index);
+}
+class Provider;
+class Vector { // 00552e00: float Vector::distance(Provider*) const (registry ?distance@Vector@@QBEMPAVProvider@@@Z, server-matched)
+public:
+    float distance(Provider* p) const;
+};
+namespace G3D { const double& inf(); }
+
+extern "C" void __fastcall fn_00541160(void* self, int unusedEdx);
+extern "C" int __fastcall fn_00540f20(void* self, int unusedEdx, int a1);
+// INFERRED: checked-iterator deref - returns the current pointer at +4 (VecIter layout {proxy, ptr}).
+extern "C" char* __fastcall fn_00541180(void* self, int unusedEdx) { return *(char**)((char*)self + 4); }
+
+// INFERRED: nearest-node search over the container at self+8 (body AutoRecover_005529b0.cpp,
+// adapted to the recovered Quaternion-construction and iterator forms above).
+extern "C" int __fastcall fn_005529b0(void* self, int unusedEdx, int arg)
+{
+    void* result = 0;
+    float best = (float)G3D::inf();
+    Fn552a60Iter tmp;
+    Fn552a60Iter end;
+    Fn552a60Iter it;
+    Ogre::Vector3* axisPtr = (Ogre::Vector3*)*reinterpret_cast<void**>((char*)self + 8 + 0x10);
+    Ogre::Quaternion* q0 = new (&tmp) Ogre::Quaternion(*reinterpret_cast<Ogre::Radian*>((char*)self + 8), *axisPtr);
+    (void)q0;
+    end = tmp;
+    Ogre::Quaternion* q1 = new (&it) Ogre::Quaternion(*reinterpret_cast<Ogre::Radian*>(*(void**)((char*)self + 8 + 0xc)), *reinterpret_cast<Ogre::Vector3*>((char*)self + 8));
+    (void)q1;
+    for (;; fn_00541160(&it, 0)) {
+        if (!fn_00540f20(&it, 0, (int)&end))
+            break;
+        float d = reinterpret_cast<Vector*>(fn_00541180(&it, 0))->distance(reinterpret_cast<Provider*>((void*)arg)); // 00552e00
+        if (best > d) {
+            result = fn_00541180(&it, 0);
+            best = d;
+        }
+    }
+    return (int)result;
+}
+// INFERRED: vector empty() - _Myfirst (+0xc) == _Mylast (+0x10).
+extern "C" inline unsigned char __fastcall fn_00552fd0(void* self, int unusedEdx)
+{
+    return *(void**)((char*)self + 0xc) == *(void**)((char*)self + 0x10);
+}
+// 005467b0: std::vector<ConvexClipper<float>::Face>::_Destroy (protected; accessed via derived vec).
+// INFERRED: std::vector<T>::pop_back with a 4-byte element ([this+0x10] is _Mylast,
+// fn_00552fd0 is empty()); body AutoRecover_00552ec0.cpp.
+struct PodVec4_552ec0 { int pad0; int pad1; int pad2; int pad3; char* last; };
+extern "C" void __fastcall fn_00552ec0(PodVec4_552ec0* self, int unusedEdx)
+{
+    if (!fn_00552fd0(self, 0)) {
+        reinterpret_cast<FaceVec552ec0*>(self)->destroyRange(reinterpret_cast<Wml::ConvexClipper<float>::Face*>(self->last - 4), reinterpret_cast<Wml::ConvexClipper<float>::Face*>(self->last)); // 005467b0
+        self->last = self->last - 4;
+    }
+}
+#include <vector>
+// 00546210: std::vector<Wml::ConvexClipper<float>::Vertex>::push_back (registry mangled name;
+// ConvexClipper declared above at the fn_00541540 region).
+struct Node5528e0 { char pad[0xc]; char vec[0x18]; int count; };
+
+// INFERRED: recursive insert walk over a node's vector (body AutoRecover_005528e0.cpp,
+// adapted: size via ConvexBody::getPolygonCount).
+extern "C" int __fastcall fn_005528e0(void* self, int unusedEdx, int a1, int a2)
+{
+    Node5528e0* node = (Node5528e0*)a2;
+    while (1) {
+        if ((int)reinterpret_cast<Ogre::ConvexBody*>(node->vec)->getPolygonCount() == node->count) {
+            reinterpret_cast<std::vector<Wml::ConvexClipper<float>::Vertex>*>(node->vec)->push_back(*reinterpret_cast<Wml::ConvexClipper<float>::Vertex*>(&a1)); // 00546210
+            node->count++;
+            return 1;
+        }
+        int v = *(int*)fn_00552e60(node->vec, 0, node->count);
+        Node5528e0* r = (Node5528e0*)fn_005529b0(self, 0, v);
+        if (r == node) {
+            node->count++;
+            continue;
+        }
+        *(int*)fn_00552e60(node->vec, 0, node->count) = a1;
+        return fn_005528e0(self, 0, v, (int)r) + 1;
+    }
+}
 
 // INFERRED: iterator helpers (compare, increment, dereference), container size/back
-extern "C" int __fastcall fn_00540f20(void* self, int unusedEdx, int a1);
-extern "C" void __fastcall fn_00541160(void* self, int unusedEdx);
-extern "C" int* __fastcall fn_005462c0(void* self, int unusedEdx);
+// 004d71d0: std::_Iterator_base_aux::_Same_container (registry ?_Same_container@_Iterator_base_aux@std@@QBE_NABV12@@Z).
+
+// INFERRED: checked-iterator operator== (body AutoRecover_00540ed0.cpp): iterator base at +0, pointer at +4.
+struct CheckedIter540F20 { void* _Container; void* _Ptr; };
+extern "C" bool __fastcall fn_00540ed0(CheckedIter540F20* self, int unusedEdx, const CheckedIter540F20* right)
+{
+    if (!((const std::_Iterator_base_aux*)self)->_Has_container() || !reinterpret_cast<const std::_Iterator_base_aux*>(self)->_Same_container(*reinterpret_cast<const std::_Iterator_base_aux*>(right))) {
+        _invalid_parameter_noinfo();
+    }
+    return self->_Ptr == right->_Ptr;
+}
+
+// 00540f20: operator!= is !(operator==) (AutoRecover_00540f20.cpp form).
+extern "C" int __fastcall fn_00540f20(void* self, int unusedEdx, int a1)
+{
+    return !(fn_00540ed0((CheckedIter540F20*)self, 0, (const CheckedIter540F20*)a1) & 0xFF);
+}
+// 00541160: ConvexHull2<float>::SortedVertex::SortedVertex() forwards to fn_00542930 (AutoRecover_00541160.cpp).
+extern "C" void __fastcall fn_00541160(void* self, int unusedEdx)
+{
+    fn_00542930((FnIter542930*)self, 0);
+}
+// 005462c0: Wml::ConvexHull3<float>::Triangle destructor (registry ??1Triangle@?$ConvexHull3@M@Wml@@UAE@XZ, server MATCH).
 extern "C" char* __fastcall fn_00541180(void* self, int unusedEdx);
-extern "C" unsigned __fastcall fn_00546320(void* self, int unusedEdx);
-extern "C" int* __fastcall fn_00552e90(void* self, int unusedEdx);
+#include <OgreConvexBody.h> // ConvexBody::getPolygonCount (00546320)
+#include <deque>
+// 00552e90: std::deque<Wml::EMesh::Edge>::back (registry mangled name; Edge layout INFERRED 4-byte).
+namespace Wml { class EMesh { public: class Edge { public: int v; }; }; }
 
 extern "C" int __fastcall fn_00552a60(char* self, int unusedEdx)
 {
@@ -559,33 +754,41 @@ extern "C" int __fastcall fn_00552a60(char* self, int unusedEdx)
     Fn552a60Iter it;
     Fn552a60Iter endIt;
 
-    fn_00540630(self + 8, 0, (int)&it);
+    Ogre::Quaternion* q1 = new (&it) Ogre::Quaternion(*reinterpret_cast<Ogre::Radian*>(*(void**)(self + 8 + 0xc)), *reinterpret_cast<Ogre::Vector3*>(self + 8)); // 00540630
+    (void)q1;
     for (;;) {
-        int e = fn_00540660(self + 8, 0, (int)&endIt);
+        Ogre::Vector3* axisPtr = (Ogre::Vector3*)*reinterpret_cast<void**>((char*)(self + 8) + 0x10);
+        Ogre::Quaternion* q2 = new (&endIt) Ogre::Quaternion(*reinterpret_cast<Ogre::Radian*>(self + 8), *axisPtr); // 00540660
+        (void)q2;
+        int e = (int)&endIt;
         if (!(unsigned char)fn_00540f20(&it, 0, e))
             break;
-        int* p = fn_005462c0(&it, 0);
-        p[0x24 / 4] = 0;
+        reinterpret_cast<Wml::ConvexHull3<float>::Triangle*>(&it)->Wml::ConvexHull3<float>::Triangle::~Triangle(); // 005462c0 ??1Triangle@?$ConvexHull3@M@Wml@@UAE@XZ
+        *(int*)((char*)fn_00541180(&it, 0) + 0x24) = 0;
         fn_00541160(&it, 0);
     }
 
     Fn552a60Iter it2;
     Fn552a60Iter endIt2;
-    fn_00540630(self + 8, 0, (int)&it2);
+    Ogre::Quaternion* q3 = new (&it2) Ogre::Quaternion(*reinterpret_cast<Ogre::Radian*>(*(void**)(self + 8 + 0xc)), *reinterpret_cast<Ogre::Vector3*>(self + 8)); // 00540630
+    (void)q3;
     for (;;) {
-        int e = fn_00540660(self + 8, 0, (int)&endIt2);
+        Ogre::Vector3* axisPtr2 = (Ogre::Vector3*)*reinterpret_cast<void**>((char*)(self + 8) + 0x10);
+        Ogre::Quaternion* q4 = new (&endIt2) Ogre::Quaternion(*reinterpret_cast<Ogre::Radian*>(self + 8), *axisPtr2); // 00540660
+        (void)q4;
+        int e = (int)&endIt2;
         if (!(unsigned char)fn_00540f20(&it2, 0, e))
             break;
         char* node = fn_00541180(&it2, 0);
-        while (*(unsigned*)(node + 0x24) < fn_00546320(node + 0xc, 0)) {
+        while (*(unsigned*)(node + 0x24) < reinterpret_cast<Ogre::ConvexBody*>(node + 0xc)->getPolygonCount()) {
             int* slot = (int*)fn_00552e60(node + 0xc, 0, *(int*)(node + 0x24));
             int other = *slot;
             char* found = (char*)fn_005529b0(self, 0, other);
             if (found != node) {
-                int* last = fn_00552e90(node + 0xc, 0);
+                int* last = (int*)&reinterpret_cast<std::deque<Wml::EMesh::Edge>*>(node + 0xc)->back(); // 00552e90
                 int* dst = (int*)fn_00552e60(node + 0xc, 0, *(int*)(node + 0x24));
                 *dst = *last;
-                fn_00552ec0(node + 0xc, 0);
+                fn_00552ec0((PodVec4_552ec0*)(node + 0xc), 0);
                 total += fn_005528e0(self, 0, other, (int)found);
             } else {
                 *(int*)(node + 0x24) += 1;
@@ -611,16 +814,16 @@ struct RCPointerLocal {
     RCObjectLocal* m_p;
 };
 
-// G3D::AtomicInt32::decrement (thiscall)
-extern "C" unsigned int __fastcall fn_0045ad80(int* atomic, int unusedEdx);
-// G3D::ReferenceCountedObject::zeroWeakPointers (thiscall)
-extern "C" void __fastcall fn_0045ad90(RCObjectLocal* obj, int unusedEdx);
+#include <G3D/AtomicInt32.h>
+#include <G3D/ReferenceCount.h>
+// 0045ad80: G3D::AtomicInt32::decrement (registry ?decrement@AtomicInt32@G3D@@QAEIXZ).
+// 0045ad90: G3D::ReferenceCountedObject::ReferenceCountedObject_zeroWeakPointers (registry name).
 
 extern "C" void __fastcall fn_00542580(RCPointerLocal* self, int unusedEdx)
 {
     if (self->m_p != 0) {
-        if (fn_0045ad80(&self->m_p->refCount, 0) == 0) {
-            fn_0045ad90(self->m_p, 0);
+        if (reinterpret_cast<G3D::AtomicInt32*>(&self->m_p->refCount)->decrement() == 0) { // 0045ad80
+            reinterpret_cast<G3D::ReferenceCountedObject*>(self->m_p)->ReferenceCountedObject_zeroWeakPointers(); // 0045ad90
             RCObjectLocal* obj = self->m_p;
             if (obj != 0) {
                 obj->deletingDtor(1);
@@ -645,16 +848,32 @@ struct VecIter {
     int ptr;
 };
 
-extern "C" int fn_005534c0(VecIter* it, int extra);
-extern "C" int fn_005468c0(VecIter* dst, int* src);
-extern "C" int fn_00546880(int a1);
+// INFERRED: _Checked_base(it) returns the iterator's base pointer (it->ptr);
+// cf. 1-arg use in AutoRecover_00553380.cpp.
+extern "C" inline int fn_005534c0(VecIter* it, int extra) { return it->ptr; }
+#include <vector>
+// 005468c0: stdext::_Checked_assign_from_base for _Vector_iterator<ConvexHull2<float>::SortedVertex>
+// (registry mangled name).
+// INFERRED: find-if loop over 4-byte elements; returns first element for which the
+// callee returns true, or `last` (body AutoRecover_00546880.cpp, server-matched).
+extern "C" int* fn_00546880(int* first, int* last, int val)
+{
+    while (first != last)
+    {
+        if (reinterpret_cast<const std::_Iterator_base_aux*>(first)->_Same_container(*reinterpret_cast<const std::_Iterator_base_aux*>((const void*)val)))
+            break;
+        ++first;
+    }
+    return first;
+}
 
 extern "C" VecIter fn_00545d40(VecIter first, VecIter last, int val)
 {
     int base = fn_005534c0(&last, val);
     int base2 = fn_005534c0(&first, base);
-    int res = fn_00546880(base2);
-    fn_005468c0(&first, &res);
+    int res = (int)fn_00546880((int*)base2, (int*)base, val);
+    Wml::ConvexHull2<float>::SortedVertex* resPtr = (Wml::ConvexHull2<float>::SortedVertex*)res;
+    std::_Checked_assign_from_base(reinterpret_cast<std::_Vector_iterator<Wml::ConvexHull2<float>::SortedVertex, std::allocator<Wml::ConvexHull2<float>::SortedVertex> >&>(first), resPtr); // 005468c0
 
     VecIter out;
     out.proxy = first.proxy;

@@ -1,5 +1,6 @@
 // INFERRED: the by-value 16-byte argument and the embedded member at +8 are the same
 // container type (vptr, count, buffer, capacity). Its real name is unknown.
+#include <G3D/System.h>
 struct Table16 {
     void* vptr;
     int   count;
@@ -15,8 +16,6 @@ struct Obj {
     int     field18;  // +0x18
 };
 
-extern "C" void* __cdecl fn_00508580(unsigned size, unsigned align);          // G3D::System::alignedMalloc
-extern "C" void  __cdecl fn_00508a30(void* p, int value, unsigned count);     // G3D::System::memset
 extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
 extern "C" int __fastcall fn_004e7880(void* self, int unusedEdx, int a1);
 
@@ -29,8 +28,8 @@ extern "C" Obj* __fastcall fn_004e8940(Obj* self, int unusedEdx, int arg1, Table
     self->table.vptr = (void*)g_00826c0c;
     self->table.capacity = 10;
     self->table.count = 0;
-    self->table.buffer = fn_00508580(0x28, 0x10);
-    fn_00508a30(self->table.buffer, 0, (unsigned)self->table.capacity * 4);
+    self->table.buffer = G3D::System::alignedMalloc(0x28, 0x10);
+    G3D::System::memset(self->table.buffer, 0, (unsigned)self->table.capacity * 4);
 
     self->field4 = arg1;
     if (&self->table != &src) {
@@ -93,7 +92,6 @@ struct SignalOwner {
 
 // Callees (INFERRED conventions; see notes)
 // INFERRED: 0x6a0920 is called as "push 4 ... add esp,4", i.e. cdecl operator new(4).
-extern "C" void* fn_006a0920(unsigned size);
 extern "C" void __fastcall fn_0042a800(SharedCount* self, int unusedEdx, int* p);
 extern "C" void fn_0047d410(SharedCount* sp, int* p, int* q);
 extern "C" void __fastcall fn_004b1aa0(void* self, int unusedEdx, const void* fn);
@@ -112,7 +110,7 @@ extern "C" Connection* __fastcall fn_004e8e70(SignalOwner* self, int unusedEdx,
         return ret;
     }
 
-    int* p = (int*)fn_006a0920(4);
+    int* p = (int*)::operator new(4);
     if (p)
         *p = *value;
 
@@ -168,7 +166,6 @@ struct Node {
 extern "C" int __fastcall fn_004e8a00(void* self, int unusedEdx, unsigned key, Val v, unsigned hash, Node* next);
 
 // INFERRED: exe ?malloc@System@G3D@@SAPAXI@Z: System is a class with static members
-namespace G3D { class System { public: static void* malloc(unsigned n); }; }
 
 struct EdgeTable {
     int unk0;

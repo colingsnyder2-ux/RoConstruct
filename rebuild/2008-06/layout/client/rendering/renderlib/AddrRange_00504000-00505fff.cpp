@@ -424,17 +424,17 @@ namespace RBX
 			return memoryStatus.dwTotalPhys;
 		}
 
-		SpecData::SpecData()
-			: shaderModel(glLoaded ? getShaderModel() : 0.0f),
-			  videoMemory(G3D::DXCaps::videoMemorySize() / (1 << 20)),
-			  CPUSpeed(getCPUSpeed()),
-			  cpuCount(getCPUCount()),
-			  glVendor(glLoaded ? G3D::GLCaps::vendor() : "?"),
-			  gfxcard(glLoaded ? G3D::GLCaps::renderer() : "?"),
-			  cpu(getCPUMake()),
-			  ram(getTotalRAM() / (1 << 20)),
-			  resolution(getMaxRes())
-		{
-		}
+		// dedup: RBX::Render::SpecData::SpecData defined in client_rendering_renderlib_Profiler.cpp.obj
+
+
+
+
+
+
+
+
+
+
+
 	}
 }

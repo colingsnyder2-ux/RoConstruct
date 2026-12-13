@@ -21,7 +21,7 @@
 
 namespace RBX
 {
-	const char sSparkles[] = "Sparkles"; // 0096181c (classDescriptor 005c0780)
+	char sSparkles[] = "Sparkles"; // 0096181c (classDescriptor 005c0780)
 
 	// Template members the shared headers only declare (same definitions as Team.cpp / DecalBases.cpp).
 	template<class C, class D, const char* N>

@@ -15,6 +15,7 @@
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
+#include <boost/thread/once.hpp>   // 00557330 boost::call_once (Boostonce.cpp exact)
 
 struct Fn005ef180Holder
 {
@@ -24,9 +25,7 @@ struct Fn005ef180Holder
 // INFERRED: init routine passed to boost::call_once and its once-flag global
 extern "C" void fn_005ed690(void);
 extern "C" long g_0097b120;
-extern "C" void __cdecl fn_00557330(void (*)(void), long&);
 extern "C" int* __cdecl fn_005ed630();
-extern "C" int fn_006a0920(int a1);
 // INFERRED: vtable at 0x83fcf4
 extern int g_0083fcf4[];
 
@@ -44,7 +43,7 @@ struct Fn005ef180Obj
 
 __forceinline void Fn005ef180Slot::assign(int*& source)
 {
-    int* mem = (int*)fn_006a0920(8);
+    int* mem = (int*)::operator new(8);
     if (mem)
     {
         mem[0] = (int)g_0083fcf4;
@@ -69,7 +68,7 @@ __forceinline void Fn005ef180Slot::assign(int*& source)
 extern "C" Fn005ef180Obj* __fastcall fn_005ef180(Fn005ef180Obj* self, int unusedEdx, int* p)
 {
     // INFERRED: constructor body
-    fn_00557330(fn_005ed690, g_0097b120);
+    boost::call_once(fn_005ed690, g_0097b120);
     self->field0 = fn_005ed630();
     self->field4.assign(p);
     return self;

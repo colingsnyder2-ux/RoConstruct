@@ -21,13 +21,13 @@
 #include <atlwin.h>
 #include <atlsync.h>
 
-namespace RBX
-{
+namespace RBX {
 class EventDataBase;
 
 // Native window/registry recovery; original global initialization remains open.
 class CMarshalWindow : public ATL::CWindowImpl<CMarshalWindow> {
 public:
+    DECLARE_WND_CLASS("Roblox.MarshalWindow")   // orig WNDCLASSEX name 0x811c60
     unsigned references;
     DWORD threadId;
     ATL::CCriticalSection criticalSection;

@@ -15,12 +15,12 @@
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
+#include <G3D/System.h>
 
 // INFERRED: G3D Table<MeshDirectedEdgeKey, Array<int>>::set; layouts taken from the disassembly.
 extern "C" int __fastcall fn_004e7880(void* self, int unusedEdx, int a1);
 extern "C" int __fastcall fn_004e8ac0(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
-extern "C" void* __cdecl fn_00508530(unsigned size); // G3D::System::malloc
+extern "C" int __fastcall fn_004d7e30(void* self);
 extern "C" void __fastcall fn_004e5e10(void* self, int unusedEdx, int n); // Table::resize
 
 struct ArrInt { // INFERRED: 16-byte value with vtable
@@ -51,7 +51,7 @@ void MeshTable::set(const unsigned* key, const ArrInt* value)
     Node* n = bucket[i];
 
     if (!n) {
-        Node* nn = (Node*)fn_00508530(0x1c);
+        Node* nn = (Node*)G3D::System::malloc(0x1c);
         if (nn) {
             ArrInt tmp(*value);
             bucket[i] = (Node*)fn_004e8ac0(nn, 0, (int)*key, 0, 0, 0, 0, 0, 0);
@@ -71,7 +71,7 @@ void MeshTable::set(const unsigned* key, const ArrInt* value)
             found = false;
         if (h == n->hash && n->key == h) {
             if (&n->value != value) {
-                fn_004d7e30(&n->value, 0);
+                fn_004d7e30(&n->value);
                 fn_004e7880(&n->value, 0, (int)value);
             }
             return;
@@ -82,7 +82,7 @@ void MeshTable::set(const unsigned* key, const ArrInt* value)
         fn_004e5e10(this, 0, numBuckets * 2 + 1);
 
     i = h % numBuckets;
-    Node* nn = (Node*)fn_00508530(0x1c);
+    Node* nn = (Node*)G3D::System::malloc(0x1c);
     Node* r = 0;
     if (nn) {
         ArrInt tmp(*value);

@@ -177,7 +177,19 @@ void CRobloxView::OnEndPrinting(CDC* pDC, CPrintInfo* pInfo) {}
 void CRobloxView::OnDraw(CDC* pDC) {
 }
 
-void CRobloxView::onEvent(const RBX::ServiceProvider* source, RBX::ServiceAdded event) {}
+// 0045a030: the ServiceAdded twin of onEvent(ServiceRemoving) 00459d60 (CRobloxViewRecovery.cpp): same class-name
+// tests, PostMessageA(0x46b), and the Players SuperSafeChanged listener added instead of removed.
+// INFERRED: source shape mirrors 00459d60; the 0045a030 disassembly has the same compares, post and addListener (0x4218a0).
+void CRobloxView::onEvent(const RBX::ServiceProvider*, RBX::ServiceAdded event)
+{
+    if (event.service->getClassName() == "NetworkClient" || event.service->getClassName() == "Players")
+        ::PostMessageA(m_hWnd, 0x46b, 0, 0);
+    if (event.service->getClassName() == "Players") {
+        RBX::Listener<RBX::Network::Players, RBX::SuperSafeChanged>* listener = this;
+        RBX::Network::Players* players = static_cast<RBX::Network::Players*>(event.service.get());
+        if (players) players->RBX::Notifier<RBX::Network::Players, RBX::SuperSafeChanged>::addListener(listener);
+    }
+}
 
 void CRobloxView::detachDataModel() {
 	RBX::DataModel::Lock lock(owner_170);
@@ -310,19 +322,39 @@ void CRobloxView::OnInsertFromFile() {
 }
 
 void CRobloxView::OnInsertFromFileAt() {
-	insertFromFile(1);
+	insertFromFile(2);   // 00459550: push 2
 }
 
-LRESULT CRobloxView::updateReflector(WPARAM, LPARAM) {
-	return 0;
+// rw: updateReflector body from layout-snapshot client/app/unclassified/CRobloxView.cpp (byte-proved there)
+// 0045a140: shows the reflector pane while a client is present and super-safe mode is off.
+// INFERRED: local flag layout and the inlined find<Players>(const Instance*) null check (00491d50); byte-proved (IDENTICAL).
+LRESULT CRobloxView::updateReflector(WPARAM, LPARAM)
+{
+    if (m_hWnd) {
+        RBX::DataModel::Lock lock(owner_170);
+        bool show = false;
+        RBX::Network::Players* players = RBX::ServiceProvider::find<RBX::Network::Players>(getDataModel().get());
+        if (players) {
+            if (RBX::Network::Players::clientIsPresent(getDataModel().get(), true) && !players->superSafeOn())
+                show = true;
+        }
+        bool shown = reflector.m_hWnd != 0;
+        if (show != shown) {
+            if (show)
+                reflector.initialize(this, const_cast<RBX::DataModel*>(getDataModel().get())); // 00432f20 (native header name; layout snapshot says create)
+            else
+                reflector.DestroyWindow();
+            layout();
+        }
+    }
+    return 0;
 }
 
 void CRobloxView::OnUpdateAlwaysEnable(CCmdUI* pCmdUI) {
 	pCmdUI->Enable(TRUE);
 }
 
-void CRobloxView::insertFromFile(int mode) {
-}
+// insertFromFile(int) 00459420: defined by its own unit (empty stub removed; rv168 parity).
 
 void CRobloxView::onEvent(const RBX::Network::Players *, RBX::SuperSafeChanged)
 {

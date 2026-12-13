@@ -21,7 +21,6 @@
 
 extern "C" {
     void __fastcall fn_00548570(void* self, int unusedEdx);                 // Mesh::Mesh()
-    int fn_006a0920(int size);                                              // operator new
     void* __fastcall fn_004dd2e0(void* self, int unusedEdx, int primitive); // Level::Level(Primitive)
     void __fastcall fn_004dcbb0(void* arr, int unusedEdx, void* ptrRef);    // Array<RCP<Level>>::append
     void __fastcall fn_00598fa0(void* self, int unusedEdx, void* tex);      // RCP<Texture>::setPointer
@@ -53,7 +52,7 @@ extern "C" BoxMesh* __fastcall fn_00500350(BoxMesh* self, int unusedEdx, const f
     float scaled = *pick * g_0083a3e4;
 
     Level* level = 0;
-    void* mem = (void*)fn_006a0920(0x28);
+    void* mem = (void*)::operator new(0x28);
     if (mem)
         level = (Level*)fn_004dd2e0(mem, 0, 5);
 

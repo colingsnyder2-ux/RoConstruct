@@ -28,7 +28,6 @@ public:
 Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
 }
 
-extern "C" void* fn_006a0920(unsigned int size);
 
 struct Local_005d8170_Base {};
 struct Local_005d8170_Obj : virtual public Local_005d8170_Base {};
@@ -50,7 +49,7 @@ struct Local_005d8170_GetSetImpl : public Local_005d8170_GetSet {
     Local_005d8170_GetSetImpl(Local_005d8170_GetFn g, Local_005d8170_SetFn s)
         : Local_005d8170_GetSet(), get(g), set(s) {}
 
-    static void* operator new(unsigned int sz) { return fn_006a0920(sz); }
+    static void* operator new(unsigned int sz) { return ::operator new(sz); }
     static void operator delete(void*) {}
 
     virtual bool isReadOnly() const { return false; }

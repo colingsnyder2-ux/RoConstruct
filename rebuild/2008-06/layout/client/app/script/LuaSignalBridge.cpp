@@ -257,7 +257,6 @@ template class boost::shared_ptr<boost::signals::connection>;
 template class std::_Vector_const_iterator<boost::any,std::allocator<boost::any> >;
 
 // INFERRED: layouts guessed from the disassembly; boost::signals internals are reached through fn_ externs.
-extern "C" void* fn_006a0920(int size); // INFERRED: operator new(0x2c)
 extern "C" void __fastcall fn_00591e00(void* list, int unusedEdx);
 extern "C" void __fastcall fn_00595780(void* self, int unusedEdx, void* node);
 extern "C" void __fastcall fn_00595470(void* sc, int unusedEdx, void* conn);
@@ -294,7 +293,7 @@ struct Binder {
 
 extern "C" void __fastcall fn_00595840(Owner* self, int unusedEdx)
 {
-    Binder* b = (Binder*)fn_006a0920(0x2c);
+    Binder* b = (Binder*)::operator new(0x2c);
     if (b)
         fn_00591e00(b->list, 0);
     b->owner = self;

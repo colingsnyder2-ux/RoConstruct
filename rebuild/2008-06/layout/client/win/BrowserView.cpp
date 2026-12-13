@@ -14,6 +14,15 @@ IMPLEMENT_DYNCREATE(CBrowserView, CSecureHtmlView)
 IMPLEMENT_DYNCREATE(CIDEBrowserView, CBrowserView)
 IMPLEMENT_DYNCREATE(CPlayBrowserView, CBrowserView)
 
+// CBrowserDoc lives in this unit: GetThisClass 0040dfa0 and CreateObject 0040e4f0 sit among the CBrowserView
+// functions, and its base getter 0040df90 is `jmp CNullDoc::GetThisClass 004332e0` (CNullDoc is another TU).
+// CNullDoc::CNullDoc is inline in the original (CreateObject 0040e4f0 stores only the CBrowserDoc vtable).
+inline CNullDoc::CNullDoc()
+{
+}
+CBrowserDoc::CBrowserDoc() : view(NULL) {}
+IMPLEMENT_DYNCREATE(CBrowserDoc, CNullDoc)
+
 BEGIN_MESSAGE_MAP(CBrowserView, CHtmlView)
     ON_WM_ERASEBKGND()
     ON_WM_SIZE()
@@ -241,6 +250,27 @@ int CBrowserView::OnCreateControl(LPCREATECONTROLSTRUCT create)
 //  2. `CIDEBrowserView* ide = dynamic_cast...` + `created` copy, store `ide ? VARIANT_TRUE : VARIANT_FALSE`:
 //     closest (169 bytes), only the eax/ecx role swap and the missing `mov ecx,eax` differ.
 //  3. `ide` pointer local with the store through `object`: same reload as this body (173 bytes).
+// 0040fbf0 createBrowserViewExternal, defined in this unit (its address sits just before OnGetExternal 0040fff0;
+// openrbx BrowserView.cpp also defines the creator right above OnGetExternal). OnGetExternal 0040fff0 is exact only
+// with this non-static definition visible: the isIDE store then cannot alias the address-taken object local.
+HRESULT __cdecl createBrowserViewExternal(ATL::CComObjectNoLock<CBrowserViewExternal>** result, int)
+{
+    HRESULT status = E_OUTOFMEMORY;
+    ATL::CComObjectNoLock<CBrowserViewExternal>* object = NULL;
+    try {
+        object = new ATL::CComObjectNoLock<CBrowserViewExternal>;
+    } catch (CException* exception) {
+        exception->Delete();
+    }
+    if (object) {
+        object->InternalAddRef();
+        status = S_OK;
+        object->InternalRelease();
+    }
+    *result = object;
+    return status;
+}
+
 HRESULT CBrowserView::OnGetExternal(LPDISPATCH* dispatch)
 {
     if (!external) {
@@ -352,4 +382,32 @@ extern "C" int __stdcall fn_00407d40(void* self, const int* other)
         result = 0;
     }
     return result == 0;
+}
+
+#include <afxwin.h>
+
+extern HRESULT __cdecl reportWorkspaceSiteError(REFCLSID, const char*, HRESULT);
+extern const CLSID browserAppClass = {0xeec6b245, 0x01be, 0x4a51, {0x92, 0xba, 0x2a, 0xfd, 0xaf, 0x97, 0x58, 0x1b}};
+extern const IID browserAppInterface = {0x54f58168, 0x734e, 0x4379, {0xb1, 0x98, 0x64, 0xb0, 0x82, 0x6a, 0x00, 0x2e}};
+extern const CLSID browserExternalErrorContext = {0x70ebd57e, 0xfd0d, 0x4032, {0xb0, 0x90, 0x92, 0x44, 0xaa, 0x7d, 0xed, 0x6e}};
+
+STDMETHODIMP CBrowserViewExternal::GetApp(IDispatch** result)
+{
+    AFX_MANAGE_STATE(AfxGetAppModuleState());
+    CComPtr<IDispatch> app;
+    HRESULT hr = CoCreateInstance(browserAppClass, NULL, CLSCTX_ALL, browserAppInterface, reinterpret_cast<void**>(&app));
+    if (hr != S_OK) {
+        CString message;
+        message.Format("IBrowserViewExternal::GetApp-0x%X", hr);
+        return reportWorkspaceSiteError(browserExternalErrorContext, static_cast<LPCSTR>(message), hr);
+    }
+    CComPtr<IDispatch> copy(app);
+    return copy.CopyTo(result);
+}
+
+STDMETHODIMP CBrowserViewExternal::get_IsIDE(VARIANT_BOOL* result)
+{
+    AFX_MANAGE_STATE(AfxGetAppModuleState());
+    *result = isIDE;
+    return S_OK;
 }

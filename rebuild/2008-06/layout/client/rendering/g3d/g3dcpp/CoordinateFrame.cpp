@@ -16,6 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
+// 2008-06 native G3DCoordinateFrame (inactive): upstream tools/libs/g3d-6.09/source/G3Dcpp/CoordinateFrame.cpp, verbatim.
 #line 1 ".\\G3Dcpp\\CoordinateFrame.cpp"
 /**
  @file CoordinateFrame.cpp
@@ -40,14 +42,15 @@
 #include "G3D/Capsule.h"
 #include "G3D/Cylinder.h"
 
-namespace G3D
-{
+namespace G3D {
 
-const float CoordinateFrame::zLookDirection = -1;
+// zLookDirection definition moved to V2_pan_005df0c0.cpp (lookVector 005187f0 exactness needs the
+// definition visible in the TU whose COMDAT copy wins; that copy now lives in V2_pan)
 
 Ray CoordinateFrame::lookRay() const {
     return Ray::fromOriginAndDirection(translation, lookVector());
 }
+
 
 bool CoordinateFrame::fuzzyEq(const CoordinateFrame& other) const {
 
@@ -64,6 +67,7 @@ bool CoordinateFrame::fuzzyEq(const CoordinateFrame& other) const {
 
     return true;
 }
+
 
 bool CoordinateFrame::fuzzyIsIdentity() const {
     const Matrix3& I = Matrix3::identity();
@@ -82,15 +86,18 @@ bool CoordinateFrame::fuzzyIsIdentity() const {
     return true;
 }
 
+
 bool CoordinateFrame::isIdentity() const {
-    return
+    return 
         (translation == Vector3::zero()) &&
         (rotation == Matrix3::identity());
 }
 
+
 Matrix4 CoordinateFrame::toMatrix4() const {
     return Matrix4(*this);
 }
+
 
 std::string CoordinateFrame::toXML() const {
     return G3D::format(
@@ -100,6 +107,7 @@ std::string CoordinateFrame::toXML() const {
         rotation[2][0], rotation[2][1], rotation[2][2], translation.z,
         0.0, 0.0, 0.0, 1.0);
 }
+
 
 Plane CoordinateFrame::toObjectSpace(const Plane& p) const {
     Vector3 N, P;
@@ -111,6 +119,7 @@ Plane CoordinateFrame::toObjectSpace(const Plane& p) const {
     return Plane(N, P);
 }
 
+
 Plane CoordinateFrame::toWorldSpace(const Plane& p) const {
     Vector3 N, P;
     double d;
@@ -121,11 +130,13 @@ Plane CoordinateFrame::toWorldSpace(const Plane& p) const {
     return Plane(N, P);
 }
 
+
 Triangle CoordinateFrame::toObjectSpace(const Triangle& t) const {
     return Triangle(pointToObjectSpace(t.vertex(0)),
         pointToObjectSpace(t.vertex(1)),
         pointToObjectSpace(t.vertex(2)));
 }
+
 
 Triangle CoordinateFrame::toWorldSpace(const Triangle& t) const {
     return Triangle(pointToWorldSpace(t.vertex(0)),
@@ -135,15 +146,15 @@ Triangle CoordinateFrame::toWorldSpace(const Triangle& t) const {
 
 Cylinder CoordinateFrame::toWorldSpace(const Cylinder& c) const {
     return Cylinder(
-        pointToWorldSpace(c.getPoint1()),
-        pointToWorldSpace(c.getPoint2()),
+        pointToWorldSpace(c.getPoint1()), 
+        pointToWorldSpace(c.getPoint2()), 
         c.radius());
 }
 
 Capsule CoordinateFrame::toWorldSpace(const Capsule& c) const {
     return Capsule(
-        pointToWorldSpace(c.getPoint1()),
-        pointToWorldSpace(c.getPoint2()),
+        pointToWorldSpace(c.getPoint1()), 
+        pointToWorldSpace(c.getPoint2()), 
         c.getRadius());
 }
 
@@ -167,47 +178,58 @@ Box CoordinateFrame::toWorldSpace(const Box& b) const {
     return out;
 }
 
+
 Box CoordinateFrame::toObjectSpace(const Box &b) const {
     return inverse().toWorldSpace(b);
 }
+
 
 Box CoordinateFrame::toObjectSpace(const AABox& b) const {
     return toObjectSpace(b.toBox());
 }
 
+
 CoordinateFrame::CoordinateFrame(class BinaryInput& b) : rotation(Matrix3::zero()) {
     deserialize(b);
 }
+
 
 void CoordinateFrame::deserialize(class BinaryInput& b) {
     rotation.deserialize(b);
     translation.deserialize(b);
 }
 
+
 void CoordinateFrame::serialize(class BinaryOutput& b) const {
     rotation.serialize(b);
     translation.serialize(b);
 }
 
+
 Sphere CoordinateFrame::toWorldSpace(const Sphere &b) const {
     return Sphere(pointToWorldSpace(b.center), b.radius);
 }
+
 
 Sphere CoordinateFrame::toObjectSpace(const Sphere &b) const {
     return Sphere(pointToObjectSpace(b.center), b.radius);
 }
 
+
 Ray CoordinateFrame::toWorldSpace(const Ray& r) const {
     return Ray::fromOriginAndDirection(pointToWorldSpace(r.origin), vectorToWorldSpace(r.direction));
 }
+
 
 Ray CoordinateFrame::toObjectSpace(const Ray& r) const {
     return Ray::fromOriginAndDirection(pointToObjectSpace(r.origin), vectorToObjectSpace(r.direction));
 }
 
+
 void CoordinateFrame::lookAt(const Vector3 &target) {
     lookAt(target, Vector3::unitY());
 }
+
 
 void CoordinateFrame::lookAt(
     const Vector3&  target,
@@ -237,6 +259,7 @@ void CoordinateFrame::lookAt(
     rotation.setColumn(2, z);
 }
 
+
 CoordinateFrame CoordinateFrame::lerp(
     const CoordinateFrame&  other,
     float                   alpha) const {
@@ -253,7 +276,8 @@ CoordinateFrame CoordinateFrame::lerp(
             q1.slerp(q2, alpha).toRotationMatrix(),
             this->translation * (1 - alpha) + other.translation * alpha);
     }
-}
+} 
+
 
 void CoordinateFrame::pointToWorldSpace(const Array<Vector3>& v, Array<Vector3>& vout) const {
     vout.resize(v.size());
@@ -263,6 +287,7 @@ void CoordinateFrame::pointToWorldSpace(const Array<Vector3>& v, Array<Vector3>&
     }
 }
 
+
 void CoordinateFrame::normalToWorldSpace(const Array<Vector3>& v, Array<Vector3>& vout) const  {
     vout.resize(v.size());
 
@@ -270,6 +295,7 @@ void CoordinateFrame::normalToWorldSpace(const Array<Vector3>& v, Array<Vector3>
         vout[i] = normalToWorldSpace(v[i]);
     }
 }
+
 
 void CoordinateFrame::vectorToWorldSpace(const Array<Vector3>& v, Array<Vector3>& vout) const {
     vout.resize(v.size());
@@ -279,6 +305,7 @@ void CoordinateFrame::vectorToWorldSpace(const Array<Vector3>& v, Array<Vector3>
     }
 }
 
+
 void CoordinateFrame::pointToObjectSpace(const Array<Vector3>& v, Array<Vector3>& vout) const {
     vout.resize(v.size());
 
@@ -287,6 +314,7 @@ void CoordinateFrame::pointToObjectSpace(const Array<Vector3>& v, Array<Vector3>
     }
 }
 
+
 void CoordinateFrame::normalToObjectSpace(const Array<Vector3>& v, Array<Vector3>& vout) const {
     vout.resize(v.size());
 
@@ -294,6 +322,7 @@ void CoordinateFrame::normalToObjectSpace(const Array<Vector3>& v, Array<Vector3
         vout[i] = normalToObjectSpace(v[i]);
     }
 }
+
 
 void CoordinateFrame::vectorToObjectSpace(const Array<Vector3>& v, Array<Vector3>& vout) const {
     vout.resize(v.size());

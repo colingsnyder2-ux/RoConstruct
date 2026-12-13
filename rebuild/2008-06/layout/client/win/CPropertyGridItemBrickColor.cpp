@@ -21,13 +21,13 @@
 #include "v8datamodel/BrickColor.h"
 #include <G3D/Color3uint8.h>
 
-CString CPropertyGridItemBrickColor::brickColorName(COLORREF clr)
-{
-    const float scale = 1.0f / 255.0f;
-    RBX::BrickColor color = RBX::BrickColor::closest(G3D::Color3(GetRValue(clr) * scale, GetGValue(clr) * scale,
-                                                                 GetBValue(clr) * scale));
-    return color.name().c_str();
-}
+// dd: definition dropped, defined in Fn_00437a20.obj: CString CPropertyGridItemBrickColor::brickColorName(COLORREF clr)
+
+
+
+
+
+
 
 void CPropertyGridItemBrickColor::SetColor(COLORREF clr)
 {

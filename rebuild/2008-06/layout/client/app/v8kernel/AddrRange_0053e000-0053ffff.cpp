@@ -1,15 +1,58 @@
 // INFERRED: layout and helper signatures taken from the disassembly only; not compiled or diffed.
-extern "C" int __fastcall fn_00540fb0(void* self, int unusedEdx, int a1);
+#include <ios>
+namespace RakNet { class BitStream { public: int GetWriteOffset() const; }; } // 0071f210 real API
+extern "C" int __fastcall fn_00542770(void* self, int unusedEdx, int a1);
+// 00540fb0: stream ctor - std::ios_base init, clear +4, init helper with BitStream write offset
+// (proven body AutoRecover_00540fb0.cpp).
+struct Fn00540fb0Stream : public std::ios_base {
+    Fn00540fb0Stream(RakNet::BitStream* bs)
+        : std::ios_base()
+    {
+        *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 4) = 0;
+        fn_00542770(this, 0, bs->GetWriteOffset());
+    }
+    virtual ~Fn00540fb0Stream() {}
+};
+extern "C" void* __fastcall fn_00540fb0(void* self, int unusedEdx, RakNet::BitStream* bs)
+{
+    return new (self) Fn00540fb0Stream(bs);
+}
 extern "C" int __fastcall fn_00540ce0(void* self, int unusedEdx, int a1);
 extern "C" int __fastcall fn_00402410(void* self, int unusedEdx);
 extern "C" int __fastcall fn_005410d0(void* self, int unusedEdx, int a1);
 extern "C" int __fastcall fn_005400f0(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_0053f470(void* self, int unusedEdx, int a1);
+#include <set>
+extern "C" int __fastcall fn_0053f4e0(void* self, int unusedEdx, int a1);
+// 0053f470: iterate a std::set<int> member at +8, break when fn_0053f4e0(item, arg) is
+// true (proven body AutoRecover_0053f470.cpp).
+struct Owner53f470 { char pad[8]; std::set<int> items; };
+extern "C" int __fastcall fn_0053f470(Owner53f470* self, int unusedEdx, int arg)
+{
+    std::set<int>::iterator it = self->items.begin();
+    std::set<int>::iterator last = self->items.end();
+    for (; it != last; ++it) {
+        if (fn_0053f4e0((void*)(*it), 0, arg))
+            break;
+    }
+    return 0;
+}
 extern "C" void __fastcall fn_00541030(void* self);
 extern "C" int __fastcall fn_0071f210(int self, int unusedEdx, void* out);
 extern "C" void __fastcall fn_004e6c00(int self);
 extern "C" void __fastcall fn_004d8320(void* self, int unusedEdx, int a1);
-extern "C" void __fastcall fn_00502a70(void* self);
+namespace G3D {
+class VertexAndPixelShader;
+template <class T> class ReferenceCountedPointer {
+public:
+    ~ReferenceCountedPointer();
+};
+}
+// 00502a70: G3D::ReferenceCountedPointer<VertexAndPixelShader>::zeroPointer (registry mangled
+// name; defined via qualified destructor call - private method).
+extern "C" void __fastcall fn_00502a70(void* self)
+{
+    reinterpret_cast<G3D::ReferenceCountedPointer<G3D::VertexAndPixelShader>*>(self)->~ReferenceCountedPointer();
+}
 
 struct Tmp8 { int a, b; };
 
@@ -17,13 +60,13 @@ extern "C" void __fastcall fn_0053f580(char* self, int unusedEdx, int arg)
 {
     {
         Tmp8 t;
-        fn_00540fb0(&t, 0, arg);
+        fn_00540fb0(&t, 0, (RakNet::BitStream*)arg);
         fn_00540ce0(self + 0x28, 0, (int)&t);
         fn_00541030(&t);
     }
     {
         Tmp8 t;
-        fn_00540fb0(&t, 0, arg);
+        fn_00540fb0(&t, 0, (RakNet::BitStream*)arg);
         fn_00540ce0(self + 0x48, 0, (int)&t);
         fn_00541030(&t);
     }
@@ -38,7 +81,7 @@ extern "C" void __fastcall fn_0053f580(char* self, int unusedEdx, int arg)
     } else {
         fn_004d8320(self, 0, arg);
     }
-    fn_0053f470(self, 0, arg);
+    fn_0053f470((Owner53f470*)self, 0, arg);
     fn_00502a70(ptr);
 }
 
@@ -55,14 +98,19 @@ struct FnIter {
 struct SceneClearSelf;
 
 extern "C" int   __fastcall fn_00540d60(void* self, int unusedEdx);
-extern "C" void* __fastcall fn_0054f140(void* self, int unusedEdx, FnIter* out);               // set<int>::begin
+#include <set>
+// 0054f140: std::_Tree<_Tset_traits<int,...>>::begin() (registry mangling).
 extern "C" int   __fastcall fn_005409b0(void* self, int unusedEdx, FnIter* out);               // end
 extern "C" unsigned char __fastcall fn_00540f20(FnIter* self, int unusedEdx, FnIter* other);   // operator!=
 extern "C" char* __fastcall fn_00540e90(FnIter* self, int unusedEdx);                          // operator*
 extern "C" void* __fastcall fn_00540e80(void* self, int unusedEdx);                            // GetQuantity-like accessor
 extern "C" int   __fastcall fn_005404b0(void* self, int unusedEdx);
 extern "C" void* __fastcall fn_00540eb0(FnIter* self, int unusedEdx);                          // operator++
-extern "C" void  __fastcall fn_004d8310(void* self, int unusedEdx);                            // SceneManager::clearScene
+namespace RBX { namespace RenderBase {
+class SceneManager { protected: void clearScene(); }; // 004d8310
+struct SceneManagerClearAccess4d8310 : SceneManager { void clear() { clearScene(); } };
+} }
+// 004d8310: RBX::RenderBase::SceneManager::clearScene (protected; registry mangling).
 
 extern "C" void __fastcall fn_0053f6a0(SceneClearSelf* self, int unusedEdx)
 {
@@ -72,7 +120,7 @@ extern "C" void __fastcall fn_0053f6a0(SceneClearSelf* self, int unusedEdx)
 
     FnIter it;
     FnIter end;
-    fn_0054f140(p + 8, 0, &it);
+    *reinterpret_cast<std::set<int>::iterator*>(&it) = reinterpret_cast<std::set<int>*>(p + 8)->begin(); // 0054f140
     fn_005409b0(p + 8, 0, &end);
 
     while (fn_00540f20(&it, 0, &end)) {
@@ -82,5 +130,5 @@ extern "C" void __fastcall fn_0053f6a0(SceneClearSelf* self, int unusedEdx)
         fn_00540eb0(&it, 0);
     }
 
-    fn_004d8310(self, 0);
+    reinterpret_cast<RBX::RenderBase::SceneManagerClearAccess4d8310*>(self)->clear(); // 004d8310
 }

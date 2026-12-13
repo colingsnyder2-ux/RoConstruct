@@ -110,19 +110,19 @@ namespace RBX
 			return stream;
 		}
 
-		RakNet::BitStream& operator>>(RakNet::BitStream& stream, int& value)                    // 004a6250
-		{
-			if (!stream.Read(value))
-				throw std::runtime_error("BitStream >> int failed");
-			return stream;
-		}
+		// dedup: RBX::Network::operator>> defined in dup5_client_network_Streaming.obj
 
-		RakNet::BitStream& operator>>(RakNet::BitStream& stream, unsigned int& value)           // 004a62d0
-		{
-			if (!stream.Read(value))
-				throw std::runtime_error("BitStream >> size_t failed");
-			return stream;
-		}
+
+
+
+
+
+		// dedup: RBX::Network::operator>> defined in dup5_client_network_Streaming.obj
+
+
+
+
+
 
 		RakNet::BitStream& operator<<(RakNet::BitStream& stream, unsigned char value)           // 004a6350
 		{
@@ -130,12 +130,12 @@ namespace RBX
 			return stream;
 		}
 
-		RakNet::BitStream& operator>>(RakNet::BitStream& stream, unsigned char& value)          // 004a6380
-		{
-			if (!stream.Read(value))
-				throw std::runtime_error("BitStream >> unsigned char failed");
-			return stream;
-		}
+		// dedup: RBX::Network::operator>> defined in dup5_client_network_Streaming.obj
+
+
+
+
+
 
 		RakNet::BitStream& operator<<(RakNet::BitStream& stream, float value)                   // 004a6400
 		{
@@ -237,13 +237,13 @@ namespace RBX
 			}
 		}
 
-		RakNet::BitStream& operator<<(RakNet::BitStream& stream, const G3D::Vector3& value)     // 004a69a0
-		{
-			stream.Write(value.x);
-			stream.Write(value.y);
-			stream.Write(value.z);
-			return stream;
-		}
+		// dedup: RBX::Network::operator<< defined in dup5_client_network_Streaming.obj
+
+
+
+
+
+
 
 		void rationalize(G3D::CoordinateFrame& value)                                           // 004a6a00
 		{
@@ -259,25 +259,25 @@ namespace RBX
 			}
 		}
 
-		RakNet::BitStream& operator<<(RakNet::BitStream& stream, const G3D::CoordinateFrame& value) // 004a6ab0
-		{
-			G3D::CoordinateFrame cf = value;
-			rationalize(cf);
-			writeBrickVector(stream, cf.translation);
-			if (Math::isAxisAligned(cf.rotation))
-			{
-				stream.Write(true);
-				int orientId = Math::getOrientId(cf.rotation);
-				stream.WriteBits((unsigned char*)&orientId, 6);
-			}
-			else
-			{
-				stream.Write(false);
-				Quaternion q(cf.rotation);
-				stream.WriteNormQuat(q.w, q.x, q.y, q.z);
-			}
-			return stream;
-		}
+		// dedup: RBX::Network::operator<< defined in dup5_client_network_Streaming.obj
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 		RakNet::BitStream& operator>>(RakNet::BitStream& stream, G3D::CoordinateFrame& value)   // 004a6b80
 		{
@@ -492,3 +492,28 @@ extern "C" void __fastcall fn_00449440(Fn00449440Self* self, int unusedEdx)
     if (!g_fn_00449440_cache)
         g_fn_00449440_cache = self->cached;
 }
+
+// 2008-06 native STL instance of the Network/Replicator.cpp unit inside the application range 004b8000..004bc000
+// (inactive): std::_Tree<map<Guid::Data, std::vector<IdSerializer::WaitItem> > traits>::erase(const_iterator,
+// const_iterator) at 004b8a80, on the IdSerializer::waitItems element types of the read-only
+// native-headers/Network/IdSerializer.h (+0x2b54). Evidence: the original body calls the map's own
+// erase(const_iterator) 004a8d50 and _Erase(_Node*) 004b7e10 (bodies bytes-equal to this build's instances of the
+// Guid::Data tree), and the IdSerializer map destructor 004b93d0 (counted by network-replicator) calls it.
+// The std::string -> unsigned char dictionary tree builds the same bytes, but its erase(first, last) relocations
+// point at its own helpers (folded with set<ContentId> 0046af90), so 004b8a80 is the Guid::Data instance.
+// Explicit instantiation of the tree class only (VS2008 applies the access checks to an explicit member-function
+// instantiation, C2248 on the protected WaitItem, but not to an explicit class instantiation; std::map does not
+// instantiate the members of its _Tree base, so the tree itself is named). Verified by tests/record_native_app_unit4b8.py.
+
+template class std::_Tree<std::_Tmap_traits<RBX::Guid::Data, std::vector<RBX::Network::IdSerializer::WaitItem>,
+	std::less<RBX::Guid::Data>, std::allocator<std::pair<const RBX::Guid::Data,
+	std::vector<RBX::Network::IdSerializer::WaitItem> > >, false> >;
+
+// 2008-06 native STL instance of the Network/Replicator.cpp unit inside the application range 004ac000..004b0000
+// (inactive): the tree of std::map<Guid::Data, Instance*>, the GuidRegistry::tree of the read-only
+// native-headers/util/GuidRegistry.h. Rows: erase(const key_type&) 004af4c0 (caller 004b3760) with its
+// _Eqrange 004ad940 and std::_Distance2<const_iterator, unsigned int> 004ad520; erase(first, last) is 004983f0
+// (outside this range). Verified by tests/record_native_app_unit4ac.py.
+
+template class std::_Tree<std::_Tmap_traits<RBX::Guid::Data, RBX::Instance*, std::less<RBX::Guid::Data>,
+	std::allocator<std::pair<const RBX::Guid::Data, RBX::Instance*> >, false> >;

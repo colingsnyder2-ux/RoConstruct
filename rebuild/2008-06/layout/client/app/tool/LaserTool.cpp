@@ -16,6 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 #include "tool/BasicMouseTools.h"
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/Explosion.h"
@@ -24,8 +25,7 @@
 #include "v8datamodel/DataModel.h"
 #include "StandardVerbs.h"
 
-namespace RBX
-{
+namespace RBX {
 char sLaserTool[] = "Laser";
 const std::string LaserTool::getCursorName() const { return "GunCursor"; }
 MouseCommand* LaserTool::isSticky() const { return new LaserTool(workspace); }
@@ -60,12 +60,12 @@ MouseCommand* LaserTool::onMouseDown(const UIEvent& input)
     return this;
 }
 
-template<> const Name& Named<MouseCommand, sLaserTool>::getName() const
-{
-    return NativeToolName<LaserTool>::get();
-}
-template<> MouseCommand* TToolVerb<LaserTool, RunStateVerb>::newMouseCommand()
-{
-    return new LaserTool(dataModel->getWorkspace());
-}
+// dedup: RBX::Named<class RBX::MouseCommand,&char * RBX::sLaserTool>::getName defined in client_app_v8datamodel_ToolVerbFactories.cpp.obj
+
+
+
+// dedup: RBX::TToolVerb<class RBX::LaserTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
+
+
+
 }

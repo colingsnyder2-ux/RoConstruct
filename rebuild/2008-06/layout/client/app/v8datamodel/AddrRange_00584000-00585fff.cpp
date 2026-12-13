@@ -112,7 +112,6 @@ extern "C" bool __fastcall fn_00540ed0(CheckedIter* self, int unusedEdx, const C
 }
 
 // INFERRED: layout from disassembly; field +4 is a pointer to an object whose +8 slot holds a freshly built 8-byte node.
-extern "C" void* __cdecl fn_006a0920(unsigned size);  // cdecl: push 8 / add esp,4 (really operator new)
 extern "C" void __fastcall fn_004f0840(void* self, int unusedEdx);  // zeroPointer
 
 struct Node;
@@ -120,7 +119,7 @@ extern "C" Node* __fastcall fn_005f1270(Node* self, int unusedEdx, int a, int b)
 
 struct Node {
     int a, b;
-    static void* operator new(unsigned size) { return fn_006a0920(size); }
+    static void* operator new(unsigned size) { return ::operator new(size); }
 };
 
 struct Target {

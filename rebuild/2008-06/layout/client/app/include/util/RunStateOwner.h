@@ -16,6 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Inactive candidate: fields follow recovered 00556b00 constructor.
 #pragma once
 #include "reflection/reflection.h"
 #include "reflection/signal.h"
@@ -31,7 +32,7 @@
 
 namespace RBX
 {
-	extern char sRunService[];
+	extern const char sRunService[]; // 2008 RTTI names mangle the template arg as 3QBDB (const char[], .rdata), see ??_R0 Described<...>
 
 	class DataModel;
 
@@ -110,6 +111,7 @@ namespace RBX
 		bool stopRequested;                                      // +0x248
 		boost::condition runViewsDoneCondition;                  // +0x24c
 		boost::condition stateChangedCondition;                  // +0x264
+		// stop 00554460 joins it (boost::thread::join 005a6850), start 00556520 stores it, RunService() 00556b00 zeroes it
 		boost::scoped_ptr<boost::thread> runThread;              // +0x27c
 		boost::mutex viewMutex;                                  // +0x280
 		std::map<IRunView*, bool> views;                         // +0x288
@@ -156,6 +158,10 @@ namespace RBX
 		double frameRate() const { return stopwatch.smoothFPS(); }
 		double dutyCycle() const { return (unknown0x1d8 + unknown0x1d0 + unknown0x1c8) * (1.0 / framePeriod); }
 		// INFERRED: 005a0090/005a00b0/005a00d0 are the RunService CPU-percent callbacks bound by the
+		// WorkspaceStatsItem constructor 005a5c90 ("Physics CPU %" / "Render CPU %" / "Ui CPU %"; see
+		// work/big-mining-2008-20261020/workspace-stats-native-constructor-contract.json). Each is a
+		// __thiscall getter reading framePeriod (+0x1c0) and one accumulated-time double (+0x1c8/+0x1d0/
+		// +0x1d8), computing (1.0 / framePeriod) * time * 100.0 -- the same formula as dutyCycle().
 		double getPhysicsCpuPercent() const; // 005a0090
 		double getRenderCpuPercent() const;  // 005a00b0
 		double getUiCpuPercent() const;      // 005a00d0
@@ -170,11 +176,14 @@ namespace RBX
 		void runViewValid(IRunView*);
 		virtual void onAncestorChanged(const AncestorChanged& event);
 		// INFERRED: name is a placeholder (identity tier). Body byte-proved: unconditionally set stopRequested
+		// (+0x248) and stateChangedCondition.notify_all() (+0x264). Same stop word and condition notify as the
+		// guarded 00554440 sibling; caller 0057b800 (DataModel swaps this->runService shared_ptr +0x20c/+0x210)
+		// stops the old RunService with it.
 		void requestStop();                       // 00554330
 	private:
 		void runProc(boost::shared_ptr<DataModel> dataModel);
 		void sub_00554880(boost::shared_ptr<DataModel> dataModel); // INFERRED: 00554880 placeholder; runProc body measured byte-exact (437 B) with these three callee decls
-		void sub_00554ed0();                                       // INFERRED: 00554ed0 placeholder (same note)
+		bool sub_00554ed0();                                       // INFERRED: 00554ed0 placeholder (same note); returns bool in the exe (native RunServiceSubs.cpp: ?..AAE_NXZ), runProc ignores it
 		void sub_00554e10(double throttle);                        // INFERRED: 00554e10 placeholder (same note)
 	public:
 		void sub_005550a0(double throttle);   // INFERRED: 005550a0, placeholder name (identity tier), body byte-proved (Inferred_005550a0.cpp)

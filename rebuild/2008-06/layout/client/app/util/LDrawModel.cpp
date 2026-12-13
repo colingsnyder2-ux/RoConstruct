@@ -16,10 +16,11 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/std-noinline-string
 #include "util/LDrawEntities.h"
 
 namespace RBX { namespace LDraw2Lua {
-void LDrawModel::writeLua(std::ostream& out) const
+void LuaWriter::writeLua(std::ostream& out) const
 {
     if (items.size() > 0) {
         out << "-- " << "Get the current workspace" << "\n";
@@ -36,5 +37,6 @@ void LDrawModel::writeLua(std::ostream& out) const
 }
 } }
 
-template class std::_Vector_const_iterator<RBX::LDraw2Lua::LDrawItem *,std::allocator<RBX::LDraw2Lua::LDrawItem *> >;
-template class std::vector<RBX::LDraw2Lua::LDrawItem *,std::allocator<RBX::LDraw2Lua::LDrawItem *> >;
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
+template class std::_Vector_const_iterator<RBX::LDraw2Lua::LuaObjectWriter *,std::allocator<RBX::LDraw2Lua::LuaObjectWriter *> >;
+template class std::vector<RBX::LDraw2Lua::LuaObjectWriter *,std::allocator<RBX::LDraw2Lua::LuaObjectWriter *> >;

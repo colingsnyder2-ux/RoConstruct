@@ -1,8 +1,13 @@
 #include "CSettingsDialog.h"
+#include "CSettingsExplorer.h"
 #include "v8datamodel/GlobalSettings.h"
 #include "v8datamodel/Selection.h"
 
 IMPLEMENT_DYNCREATE(CSettingsDialog, CDialog)
+// CSettingsExplorer's runtime class is in this unit: GetRuntimeClass 00466b80 and CreateObject 00466b90 follow
+// CSettingsDialog::GetRuntimeClass 00466b60, and its base getter 00466b70 is `jmp` to CInstanceExplorer's
+// GetThisClass (CInstanceExplorer is another TU). Its vtables 0081bdcc..0081bdf4 sit in this unit's .rdata.
+IMPLEMENT_DYNCREATE(CSettingsExplorer, CInstanceExplorer)
 
 BEGIN_MESSAGE_MAP(CSettingsDialog, CDialog)
     ON_BN_CLICKED(1002, &CSettingsDialog::OnResetSettings)
@@ -140,4 +145,26 @@ extern "C" Local_0043d560* __fastcall fn_0043d560(Local_0043d560* self, int unus
     *(void**)((char*)self + 0x20) = (void*)((int)&g_008147ac);
     *(void**)((char*)self + 0x118) = (void*)((int)&g_008147a4);
     return self;
+}
+
+// 2008-06 RBX::DxUserInput window helper, using the existing native declaration.
+#include "util/DxUserInput.h"
+
+namespace RBX
+{
+	// INFERRED: 00467380 belongs to DxUserInput, not CSettingsDialog: its caller is
+	// DxUserInput::applyMouseDelta and window is the existing +0x16c CWnd member.
+	bool DxUserInput::sub_00467380() const
+	{
+		CRect rect;
+		window->GetClientRect(&rect);
+		CPoint point(rect.left, rect.top);
+		long x = point.x;
+		long y = point.y;
+		window->ClientToScreen(&point);
+
+		if (point.x != x || point.y != y)
+			return false;
+		return true;
+	}
 }

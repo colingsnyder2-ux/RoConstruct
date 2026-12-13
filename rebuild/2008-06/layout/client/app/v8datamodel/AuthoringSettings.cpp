@@ -21,7 +21,7 @@
 #include <G3D/format.h>
 #include <stdexcept>
 
-char sAuthoringSettings[] = "Authoring";
+const char sAuthoringSettings[] = "Authoring";
 
 namespace RBX { namespace Reflection {
 template<>

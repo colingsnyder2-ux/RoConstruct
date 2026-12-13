@@ -12,7 +12,6 @@ struct SlotObj {
 };
 
 extern "C" int  __fastcall fn_004e9fa0(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5);
-extern "C" int  fn_006a0920(int a1);
 extern "C" int  __fastcall fn_00595840(void* self, int unusedEdx);
 // data_t::data_t()
 extern "C" void* __fastcall fn_0041ad40(void* self, int unusedEdx);
@@ -27,7 +26,7 @@ extern "C" SlotObj* __fastcall fn_004ea490(SlotObj* self, int unusedEdx, const F
     Func16 f = *arg;
     fn_004e9fa0(&self->functor[0], 0, f.a, f.b, f.c, f.d, 0);
 
-    void* mem = (void*)fn_006a0920(0x28);
+    void* mem = (void*)::operator new(0x28);
     void* data = 0;
     if (mem)
         data = fn_0041ad40(mem, 0);

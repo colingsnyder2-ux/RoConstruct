@@ -37,7 +37,6 @@ struct SlotLike {
 };
 
 extern "C" int __fastcall fn_004d8760(void* self, int unusedEdx, int a1, int a2, int a3);
-extern "C" int fn_006a0920(int a1);
 extern "C" int __fastcall fn_00595840(void* self, int unusedEdx);
 // data_t::data_t()
 extern "C" void __fastcall fn_0041ad40(void* self, int unusedEdx);
@@ -50,7 +49,7 @@ extern "C" SlotLike* __fastcall fn_004d96b0(SlotLike* self, int unusedEdx, const
     self->pn = 0;
     fn_004d8760(&self->fn[0], 0, arg[0], arg[1], 0);
 
-    void* mem = (void*)fn_006a0920(0x28);
+    void* mem = (void*)::operator new(0x28);
     void* data = 0;
     if (mem) {
         fn_0041ad40(mem, 0);

@@ -15,11 +15,11 @@
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
+#include "v8tree/Service.h"
 
 // INFERRED: function-local static of ServiceProvider::newIndex() result; guard bit 0 at 0x97145c, value at 0x971458.
-extern "C" unsigned int __cdecl fn_00572690();
 
 extern "C" unsigned int fn_004ab470() {
-    static unsigned int value = fn_00572690();
+    static unsigned int value = (unsigned int)RBX::ServiceProvider::newIndex();
     return value;
 }

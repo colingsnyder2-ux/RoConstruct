@@ -21,6 +21,7 @@
 #include "util/ContentId.h"
 #include "util/ContentRequest.h" // INFERRED: 2008 ContentProvider stores std::list<ContentRequest> (NativeContentProvider.h, sizeof 0x19c)
 #include "util/boost.hpp"
+#include "v8tree/Service.h"
 #include "v8tree/Instance.h"     // INFERRED: 2008 ContentProvider inherits DescribedNonCreatable<ContentProvider, Instance, sContentProvider>
 #include <string>
 #include <list>
@@ -48,7 +49,8 @@ namespace RBX
 #endif
 
 	// INFERRED: 2008 ContentProvider is an Instance service (sizeof 0x19c; NativeContentProvider.h offset asserts)
-	class ContentProvider : public DescribedNonCreatable<ContentProvider, Instance, sContentProvider>
+	class ContentProvider : public DescribedNonCreatable<ContentProvider, Instance, sContentProvider>,
+							public Service   // INFERRED: RTTI base array (original ContentProvider lists Service at +304)
 	{
 	private:
 		enum HttpRequestType
@@ -69,7 +71,7 @@ namespace RBX
 		public:
 			std::string url;
 			boost::posix_time::ptime expiration;
-
+		  
 		public:
 			FailedUrl(const char* url);
 			bool expired() const;
@@ -82,8 +84,8 @@ namespace RBX
 		boost::mutex contentCacheMutex;                    // +0x170
 		std::map<ContentId, CachedContent> contentCache;   // +0x178
 		boost::scoped_ptr<worker_thread> requestProcessor; // +0x198 (INFERRED: no assetFolderPath member in 2008)
-
-	private:
+	  
+	public:   // INFERRED: registry names ??0ContentProvider@RBX@@QAE@XZ 00562c30 / ??1ContentProvider@RBX@@UAE@XZ 00562e60 are public (was private: E/A spellings never bound to the exe symbols)
 		ContentProvider();
 		virtual ~ContentProvider();
 
@@ -112,7 +114,7 @@ namespace RBX
 		std::string findAsset(ContentId contentId);
 		std::string findHashFile(ContentId contentId);
 		bool registerFile(CachedContent* item);
-
+	  
 	public:
 		static ContentProvider& singleton()
 		{
@@ -130,7 +132,7 @@ namespace RBX
 		virtual void addData(std::istream& data) = 0;
 		virtual void addData(const std::string& data) = 0;
 		virtual void addData(const char* data, size_t nBytes) = 0;
-
+		
 		virtual std::string toString() = 0;
 		virtual const char* c_str() = 0;
 

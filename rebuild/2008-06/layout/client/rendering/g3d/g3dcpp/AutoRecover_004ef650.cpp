@@ -15,14 +15,13 @@
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
+#include <boost/thread/once.hpp>   // 00557330 boost::call_once (Boostonce.cpp exact)
 
 // INFERRED: structure is a find-or-create in a std::map<Vector3, Texture*> registry guarded by a mutex; exact types unknown.
 extern "C" {
-void __cdecl fn_00557330(void (*once)(), long* flag);
 void __fastcall fn_00563090(void* self, int unusedEdx);
 void __fastcall fn_005630e0(void* self, int unusedEdx);
 int __fastcall fn_004e8690(void* self, int unusedEdx, int a1, int a2);
-void* __fastcall fn_006a0920(void* self, int unusedEdx, int a1);
 int __fastcall fn_00500350(void* self, int unusedEdx, int a1, int a2);
 int __fastcall fn_004ea140(void* self, int unusedEdx, int a1);
 void __fastcall fn_00598fa0(void* self, int unusedEdx, int ptr);
@@ -36,7 +35,7 @@ void registryInit();
 
 extern "C" int fn_004ef650(const float* v, int arg2)
 {
-    fn_00557330(registryInit, &g_registryOnce);
+    boost::call_once(registryInit, g_registryOnce);
     char* reg = g_registry;
     void* mutex = reg + 0x10;
     fn_00563090(mutex, 0);
@@ -53,7 +52,7 @@ extern "C" int fn_004ef650(const float* v, int arg2)
     int result;
     if (out[1] == *(int*)(map + 0x18)) {
         int obj = 0;
-        void* mem = fn_006a0920(0, 0, 0x8c);
+        void* mem = ::operator new(0x8c);
         if (mem)
             obj = fn_00500350(mem, 0, (int)v, arg2);
         int ref = fn_004ea140(map, 0, (int)&key);

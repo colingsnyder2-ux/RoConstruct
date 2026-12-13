@@ -97,19 +97,19 @@ namespace RBX
 		boost::call_once(&callDoGetClassIndex<Class>, flag);
 		return doGetClassIndex<Class>();
 	}
-	template<> JointsService* ServiceProvider::find<JointsService>() const {
-		size_t index = getClassIndex<JointsService>();
-		if (index + 1 > serviceArray.size()) {
-			serviceArray.resize(index + 1, boost::shared_ptr<Instance>());
-		} else {
-			JointsService* service = static_cast<JointsService*>(serviceArray[index].get());
-			if (service) return service;
-		}
-		boost::shared_ptr<Instance> item = findServiceByClassName(Name::declare("JointsService", -1));
-		if (!item) return NULL;
-		serviceArray[index] = item;
-		return static_cast<JointsService*>(item.get());
-	}
+	// dedup: RBX::ServiceProvider::find<class RBX::JointsService> defined in DataModelInitialize.obj
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).

@@ -7,10 +7,10 @@ int AggregateChunk(const char* name, int size);
 }
 }
 
-void func_007f2bd0()
-{
-    *(volatile int*)0x00973ec4 = RBX::RenderBase::AggregateChunk((const char*)0x0080f7cc, 0xbb8);
-}
+// dnr: func_007f2bd0 dropped: the n62 Name object has no such body and RenderBase::AggregateChunk is not linked
+
+
+
 
 // 2008-06 native RBX::PhysicsService (inactive); evidence in native-headers/v8datamodel/PhysicsService.h.
 // Unsplit/combined: includes onEvent bodies and service find/create (mew 5fe2214 integration, native-doc link).
@@ -74,19 +74,19 @@ namespace RBX
 		boost::call_once(&callDoGetClassIndex<Class>, flag);
 		return doGetClassIndex<Class>();
 	}
-	template<> PhysicsService* ServiceProvider::find<PhysicsService>() const {
-		size_t index = getClassIndex<PhysicsService>();
-		if (index + 1 > serviceArray.size()) {
-			serviceArray.resize(index + 1, boost::shared_ptr<Instance>());
-		} else {
-			PhysicsService* service = static_cast<PhysicsService*>(serviceArray[index].get());
-			if (service) return service;
-		}
-		boost::shared_ptr<Instance> item = findServiceByClassName(PhysicsService::className());
-		if (!item) return NULL;
-		serviceArray[index] = item;
-		return static_cast<PhysicsService*>(item.get());
-	}
+template<> PhysicsService* ServiceProvider::find<PhysicsService>() const; // dnr: defined in PhysicsServiceFind.cpp (LNK4006 dup cut)
+
+
+
+
+
+
+
+
+
+
+
+
 	template boost::shared_ptr<PhysicsService> Creatable<Instance>::create<PhysicsService>();
 }
 
@@ -112,8 +112,9 @@ namespace RBX {
 extern char* sRunService;
 
 // INFERRED: Name::callDoDeclare is assumed to be declared in the header as a private static template member.
+// dsw: inline = select-any COMDAT; the strong explicit specialization was the dup-row loser
 template<>
-void Name::callDoDeclare<&sRunService>()
+inline void Name::callDoDeclare<&sRunService>()
 {
     fn_00401a00();
 }

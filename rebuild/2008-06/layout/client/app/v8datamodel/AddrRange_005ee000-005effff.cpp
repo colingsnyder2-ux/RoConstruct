@@ -1,12 +1,11 @@
+#include <boost/thread/once.hpp>   // 00557330 boost::call_once (Boostonce.cpp exact)
 extern "C" char g_0083fd8c[];
 extern "C" char g_00840034[];
 extern "C" char g_0097b11c[];
 // INFERRED: layout and helper roles taken from the byte-exact analog; types are guesses.
 
-extern "C" void fn_00557330(void (*fn)(), long* flag);
 extern "C" void* fn_005ed5c0();
 extern "C" void* fn_0059c7f0();
-extern "C" int fn_006a0920(int a1);
 
 struct Local_005ee120;
 extern "C" Local_005ee120* __fastcall fn_0056c650(Local_005ee120* self, int unusedEdx,
@@ -34,14 +33,14 @@ extern "C" Local_005ee120* __fastcall fn_005ee120(Local_005ee120* self, int unus
                                                    unsigned int getter, unsigned int setter,
                                                    unsigned int flags)
 {
-    fn_00557330(fn_005ed620, reinterpret_cast<long*>(g_0097b11c));
+    boost::call_once(fn_005ed620, *reinterpret_cast<long*>(g_0097b11c));
     void* type = fn_005ed5c0();
     void* cls = fn_0059c7f0();
     fn_0056c650(self, 0, cls, type, a, b, flags);
     self->descriptor = type;
     self->vtable = (unsigned)g_00840034;
     Local_Binding_005ee120* bind =
-        reinterpret_cast<Local_Binding_005ee120*>(fn_006a0920(12));
+        reinterpret_cast<Local_Binding_005ee120*>((int)::operator new(12));
     if (bind) {
         bind->vtable = (unsigned)g_0083fd8c;
         bind->getter = getter;

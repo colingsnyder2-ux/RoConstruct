@@ -20,6 +20,7 @@
 #include "CRobloxView.h"
 #include <stdexcept>
 #include <string>
+#include "CRenderSettings.h"   // CRenderSettings::aaSamples 00930668
 
 // 0045d280 CRobloxWnd::initG3DRenderer (INFERRED name); member form of the fn_0045d280 draft. INFERRED: callee signatures follow the disassembly. Header types for G3D, RBX and CRenderSettings are not available here, so opaque pointers are used.
 struct SettingsBlob { int f[0x17]; };
@@ -36,59 +37,58 @@ extern "C" void fn_005693a0(void* so, int type, const char* fmt, ...);
 extern "C" void* fn_005690f0(void* out);
 extern "C" void __fastcall fn_00568910(void* self, int unusedEdx);
 extern "C" void __fastcall fn_00600660(void* sp, int unusedEdx);
-#include "CRenderSettings.h"   // CRenderSettings::aaSamples 00930668
 
 void CRobloxWnd::initG3DRenderer(int width, int height)
 {
-    SettingsBlob settings;
-    fn_0045ace0(&settings, 0);
-    settings.f[0] = width;
-    settings.f[1] = height;
-    settings.f[5] = 8;
-    settings.f[6] = flags_88_8b[0] ? 8 : 0;
-    settings.f[7] = 0x18;
-    settings.f[8] = 8;
-    settings.f[9] = (int)CRenderSettings::aaSamples;
+	SettingsBlob settings;
+	fn_0045ace0(&settings, 0);
+	settings.f[0] = width;
+	settings.f[1] = height;
+	settings.f[5] = 8;
+	settings.f[6] = f88 ? 8 : 0;
+	settings.f[7] = 0x18;
+	settings.f[8] = 8;
+	settings.f[9] = (int)CRenderSettings::aaSamples;
 
-    CClientDC dc(this);
-    RECT rc;
-    ::GetClientRect(m_hWnd, &rc);
-    try {
-        void* win = fn_00482b30(&settings, (HWND)dc.m_hDC);
-        fn_0045ba90(this, 0, (int)win);
-    }
-    catch (std::exception& e) {
-        if (retries_60 == 0 && fn_00449440(fn_00412d50(), 0) == 1) {
-            ++retries_60;
-            char sp[8];
-            void* so = *(void**)fn_00569620(sp);
-            fn_005693a0(so, 2, "OpenGL-G3D failed: \"%s\". Trying RbxGfx.", e.what());
-            fn_00600660(sp, 0);
-            mode_5c = 3;
-            try {
-                initRbxGfxRenderer(width, height);
-            }
-            catch (...) {
-                if (fn_00449440(fn_00412d50(), 0) == 1) {
-                    fn_00449180(fn_00412d50(), 0, 3);
-                    char gs[8];
-                    void* g = *(void**)fn_005690f0(gs);
-                    fn_00568910(g, 0);
-                    fn_00600660(gs, 0);
-                    AfxMessageBox(
-                        "There has been an error in graphics initialization. ROBLOX has made changes to your settings.",
-                        MB_ICONEXCLAMATION,
-                        0);
-                    AfxPostQuitMessage(0);
-                    fn_0045b0d0();
-                    throw;
-                }
-                fn_0045b0d0();
-                throw std::runtime_error(std::string("Graphics failed to initialize"));
-            }
-        } else {
-            fn_0045b0d0();
-            throw std::runtime_error(std::string("Graphics failed to initialize"));
-        }
-    }
+	CClientDC dc(this);
+	RECT rc;
+	::GetClientRect(m_hWnd, &rc);
+	try {
+		void* win = fn_00482b30(&settings, (HWND)dc.m_hDC);
+		fn_0045ba90(this, 0, (int)win);
+	}
+	catch (std::exception& e) {
+		if (retries_60 == 0 && fn_00449440(fn_00412d50(), 0) == 1) {
+			++retries_60;
+			char sp[8];
+			void* so = *(void**)fn_00569620(sp);
+			fn_005693a0(so, 2, "OpenGL-G3D failed: \"%s\". Trying RbxGfx.", e.what());
+			fn_00600660(sp, 0);
+			mode_5c = 3;
+			try {
+				initRbxGfxRenderer(width, height);
+			}
+			catch (...) {
+				if (fn_00449440(fn_00412d50(), 0) == 1) {
+					fn_00449180(fn_00412d50(), 0, 3);
+					char gs[8];
+					void* g = *(void**)fn_005690f0(gs);
+					fn_00568910(g, 0);
+					fn_00600660(gs, 0);
+					AfxMessageBox(
+						"There has been an error in graphics initialization. ROBLOX has made changes to your settings.",
+						MB_ICONEXCLAMATION,
+						0);
+					AfxPostQuitMessage(0);
+					fn_0045b0d0();
+					throw;
+				}
+				fn_0045b0d0();
+				throw std::runtime_error(std::string("Graphics failed to initialize"));
+			}
+		} else {
+			fn_0045b0d0();
+			throw std::runtime_error(std::string("Graphics failed to initialize"));
+		}
+	}
 }

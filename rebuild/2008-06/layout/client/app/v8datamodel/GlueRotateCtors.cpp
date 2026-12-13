@@ -16,7 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#define IJointOwner IJointOwnerDonor
+// dm 12-13: IJointOwner keeps its real name (original RTTI has only .?AVIJointOwner@RBX@@ at 00954ec8; the Donor
+// rename emitted a second type descriptor / R1 / R3 for JointInstance's empty base).
 #define Edge EdgeDonor
 #define EdgeState EdgeStateDonor
 #define UNDEFINED UNDEFINED_DONOR

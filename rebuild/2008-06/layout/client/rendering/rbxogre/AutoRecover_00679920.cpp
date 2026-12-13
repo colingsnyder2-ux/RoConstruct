@@ -161,7 +161,6 @@ extern "C" void fn_006791e0(int* first, int* last, int ideal)
         fn_00678950(first, last, 0);
 }
 
-extern "C" int fn_006a0920(int a1, int a2, int a3, int a4, int a5);
 extern "C" int __fastcall fn_006790b0(void* self, int unusedEdx, int a1, int a2);
 
 struct Node {
@@ -175,7 +174,7 @@ struct Obj {
 // INFERRED: __thiscall ctor, one stack arg forwarded to fn_006790b0 with a 0.0f float; node alloc size 4 with back pointer
 extern "C" Obj* __fastcall fn_006798b0(Obj* self, int unusedEdx, int arg1)
 {
-    Node* n = (Node*)fn_006a0920(4, 0, 0, 0, 0);
+    Node* n = (Node*)::operator new(4);
     if (n)
         n->owner = (Node*)self;
     self->node = n;

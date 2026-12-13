@@ -16,10 +16,9 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-namespace RBX
-{
+namespace RBX {
 char sWorkspace[] = "Workspace";
 char sRootInstance[] = "RootInstance";
-char sModel[] = "Model";
+
 char sPVInstance[] = "PVInstance";
 }

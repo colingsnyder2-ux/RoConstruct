@@ -22,7 +22,8 @@
 namespace RBX
 {
 #ifndef SERVICE_HISTORY_CREATE_ONLY
-template<> const Name& Name::doDeclare<sChangeHistoryService>() {
+// dsw: inline = select-any COMDAT like every header instantiation of Name::doDeclare (004137a0 is one folded copy)
+template<> inline const Name& Name::doDeclare<sChangeHistoryService>() {
     static const Name& name = declare("ChangeHistoryService", -1);
     return name;
 }

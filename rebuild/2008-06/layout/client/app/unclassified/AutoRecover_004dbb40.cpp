@@ -32,7 +32,6 @@ struct SlotObj {
 };
 
 extern "C" int  __fastcall fn_004dba40(void* self, int unusedEdx, int a1, int a2, int a3);
-extern "C" int  fn_006a0920(int a1);
 extern "C" int  __fastcall fn_00595840(void* self, int unusedEdx);
 // boost::signals::detail::slot_base::data_t::data_t()
 extern "C" void* __fastcall fn_0041ad40(void* self);
@@ -46,7 +45,7 @@ extern "C" SlotObj* __fastcall fn_004dbb40(SlotObj* self, int unusedEdx, const S
 
     fn_004dba40(self->func, 0, arg->a, arg->b, 0);
 
-    void* mem = (void*)fn_006a0920(0x28);
+    void* mem = (void*)::operator new(0x28);
     void* data = 0;
     if (mem)
         data = fn_0041ad40(mem);

@@ -40,7 +40,6 @@ struct PropDesc {      // INFERRED: base TypedPropertyDescriptor<BrickColor> is 
     Accessor* accessor;
 };
 
-extern "C" int fn_006a0920(int a1);
 extern "C" int fn_00637190();   // Described<Value<BrickColor,...>>::classDescriptor()
 // TypedPropertyDescriptor<BrickColor>::TypedPropertyDescriptor(ClassDescriptor&, name, category, X, arg6)
 extern "C" void __fastcall fn_0048b180(PropDesc* self, int unusedEdx, int classDesc, int name, int category, Ptr x, Ptr y);
@@ -54,7 +53,7 @@ extern "C" PropDesc* __fastcall fn_00637880(PropDesc* self, int unusedEdx, int a
     fn_0048b180(self, 0, fn_00637190(), a1, a2, Ptr(), a6);
     self->vtbl = (void*)g_0083c520;
 
-    Accessor* acc = (Accessor*)fn_006a0920(0x18);
+    Accessor* acc = (Accessor*)::operator new(0x18);
     if (acc) {
         acc->vtbl  = (void*)g_00848370;
         acc->owner = self;

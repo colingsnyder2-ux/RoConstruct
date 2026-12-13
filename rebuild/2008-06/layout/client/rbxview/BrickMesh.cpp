@@ -1,111 +1,73 @@
-// =============================================================================
-// BrickMesh.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/rbxview/BrickMesh.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
+// INFERRED: G3D::_WeakPtr is an empty polymorphic base (only a vptr) with an
+// inline virtual destructor. The original is the compiler-generated
+// deleting destructor: it sets the vptr, calls operator delete(this) when
+// bit 0 of the flag is set, and returns this. There is no array loop, so only
+// bit 0 is tested.
+namespace G3D {
+class _WeakPtr {
+public:
+    virtual ~_WeakPtr() {}
+};
+}
 
-// constructor is declared by brickcache-profile/ViewNew/BrickMesh.h (INFERRED there from the create calls 004e5574 /
-#include "ViewNewBrickBuild2008/BrickMeshCache2008.h"
-
-namespace RBX
+// INFERRED: a compiler-generated ??_E cannot be written directly, so the same
+// body is spelled out by hand. Calling the destructor explicitly inlines the
+// vptr store.
+extern "C" void* __fastcall fn_004e5b40(G3D::_WeakPtr* self, int unusedEdx, unsigned int flags)
 {
-	extern bool shadowsEnabled;   // 0096de64 (INFERRED name, pbb-surface-profile/RenderLib/ViewBase2008.h)
-	// INFERRED: 00942ec4 is the render-mode int; createMaterial 00551730 builds RenderNew materials when it is 0.
-	extern int renderMode;
-
-	namespace ViewNew
-	{
-		// INFERRED: original global float 00972758 (same name as ViewNewBrickCacheRecovery2008.cpp).
-		extern float currentBevel;
-
-		BrickMesh::BrickMesh(const G3D::Vector3& size, RenderSurfaceTypes surfaceTypes, BrickColor color, int a, int b,
-		                     int c, float scale)
-		{
-			meshKind = 1;
-
-			if (a && b && c)
-				buildBevel(size, surfaceTypes, color, a, b, c, scale);
-			else
-				buildBevel(size, surfaceTypes, color);
-
-			if (shadowsEnabled && renderMode == 0)
-			{
-				G3D::Vector3 halfSize = size * 0.5f;
-				buildShadowBox(G3D::Vector3(halfSize.x - currentBevel, halfSize.y - currentBevel, halfSize.z - currentBevel),
-				               shadowVertices, shadowIndices);
-			}
-		}
-	}
+    self->G3D::_WeakPtr::~_WeakPtr();
+    if (flags & 1)
+        ::operator delete((void*)self);
+    return self;
 }
 
-// INFERRED: method/global names and constructor argument types, evidenced by original calls.
-#undef OGRE_NONCLIENT_BUILD
-#define NOMINMAX
-#include <G3D/g3dmath.h>
-#include <algorithm>
+// INFERRED: partial draft. The disassembly was truncated after 0x4dfacd, so the tail is not recovered.
+// INFERRED: all callees are declared as fn_ externs, because no native headers were provided.
+#include <stdlib.h>
+#include <math.h>
 
-namespace RBX { namespace ViewNew {
-// INFERRED: original global accesses at 009413c0 / 0097275c / 00972758.
-extern bool useBevels;
-extern bool buildingBevel;
-extern float currentBevel;
-G3D::ReferenceCountedPointer<RenderBase::Mesh> BrickMesh::create(const G3D::Vector3& size, RenderSurfaceTypes surfaceTypes, BrickColor color) {
- Lookup lookup = {size, surfaceTypes, color};
- boost::call_once(initCache, cacheFlag);
- Cache* c = cache;
- boost::recursive_mutex::scoped_lock lock(c->mutex);
- Variations& variation = c->meshes[lookup];
- size_t index = variation.count == 4 ? G3D::iRandom(0, 3) : std::min(3, G3D::iRandom(0, 8));
- G3D::ReferenceCountedPointer<RenderBase::Mesh> thisMesh = variation.meshes[index];
- if (thisMesh.isNull()) {
-  buildingBevel = false;
-  if (useBevels) {
-   currentBevel = 0.065f;
-   thisMesh = new BrickMesh(size, surfaceTypes, color, 0, 0, 0, 0.0f);
-   currentBevel = 0.0f;
-   buildingBevel = true;
-   dynamic_cast<BrickMesh*>(thisMesh.getPointer())->buildBevel(size, surfaceTypes, color);
-   buildingBevel = false;
-  } else {
-   currentBevel = 0.0f;
-   thisMesh = new BrickMesh(size, surfaceTypes, color, 0, 0, 0, 0.0f);
-  }
-  variation.meshes[index] = thisMesh;
-  variation.count++;
-  if (++c->count % 100 == 0) {
-   G3D::ReferenceCountedPointer<RenderBase::Mesh> keep = variation.meshes[index];
-   releaseUnused();
-  }
- }
- return thisMesh;
+struct V3 { float x, y, z; };
+struct V2 { float x, y; };
+struct UIntArray { char pad[0xc]; };
+struct MeshHolder { UIntArray* arr; };
+
+extern "C" V3* __cdecl fn_005ec1c0(V3* out, const V3* in);
+extern "C" unsigned __cdecl fn_00548000(const V3* pos, const V3* normal, const V2* uv, bool flag);
+extern "C" V2* __fastcall fn_005185d0(void* rect, int unusedEdx, V2* out);
+extern "C" void __fastcall fn_004dc6a0(void* arr, int unusedEdx, const unsigned* a,
+                                       const unsigned* b, const unsigned* c, const unsigned* d);
+
+static float g_lastA, g_lastB, g_lastC, g_lastD;
+static bool g_haveRand;
+
+extern "C" void fn_004def80(const V3* size, float extent, unsigned flags, float offset,
+                            MeshHolder** mesh, unsigned* outIndices)
+{
+    unsigned face = (flags >> 3) & 7;
+    V3 obj;
+    fn_005ec1c0(&obj, size);
+
+    float ax = fabsf(obj.x), ay = fabsf(obj.y), az = fabsf(obj.z);
+    float hx = extent - az, hy = extent - ay, hz = extent - ax;
+    (void)hx; (void)hy; (void)hz; (void)face;
+
+    float r0 = (float)rand();
+    float r1 = (float)rand();
+    g_lastA = r0; g_lastB = r1;
+    g_lastC = r0; g_lastD = r1;
+
+    // INFERRED: quad emit path (face 0), remaining face/ring path unrecovered.
+    V3 p[4], n = { 0, 0, 1 };
+    V2 uv = { 0, 0 };
+    V3 t;
+    unsigned idx[4];
+    for (int i = 0; i < 4; ++i) {
+        fn_005ec1c0(&t, &p[i]);
+        idx[i] = fn_00548000(&t, &n, &uv, true);
+    }
+    fn_004dc6a0((char*)(*mesh) + 0xc, 0, &idx[0], &idx[1], &idx[2], &idx[3]);
+    outIndices[0] = idx[0];
+    outIndices[1] = idx[1];
+    outIndices[2] = idx[2];
+    outIndices[3] = idx[3];
 }
-// INFERRED: helper name from donor; original uses seven-argument factory at 004e54e0.
-G3D::ReferenceCountedPointer<RenderBase::Mesh> createSpecialBrick(const G3D::Vector3& size, RenderSurfaceTypes surfaceTypes, BrickColor color, int a, int b, int c, float scale) {
- G3D::ReferenceCountedPointer<RenderBase::Mesh> result;
- buildingBevel = false;
- if (useBevels) {
-  currentBevel = 0.065f;
-  result = new BrickMesh(size, surfaceTypes, color, a, b, c, scale);
-  currentBevel = 0.0f;
-  buildingBevel = true;
-  dynamic_cast<BrickMesh*>(result.getPointer())->buildBevel(size, surfaceTypes, color, a, b, c, scale);
-  buildingBevel = false;
- } else {
-  currentBevel = 0.0f;
-  result = new BrickMesh(size, surfaceTypes, color, a, b, c, scale);
- }
- return result;
-}
-}}

@@ -527,12 +527,11 @@ template boost::shared_ptr<RBX::ScriptContext> RBX::Creatable<RBX::Instance>::cr
 
 // INFERRED: boost::any::holder<function<void(shared_ptr<Instance>)>>::clone() is `new holder(held)`.
 // fn_006a0920 is operator new(size); fn_006343a0 is the holder copy constructor (held = this+8).
-extern "C" void* __cdecl fn_006a0920(unsigned int size);
 extern "C" void* __fastcall fn_006343a0(void* self, int unusedEdx, void* heldSrc);
 
 extern "C" void* __fastcall fn_00634410(char* self, int unusedEdx)
 {
-    void* mem = fn_006a0920(0x28);
+    void* mem = ::operator new(0x28);
     if (!mem)
         return 0;
     return fn_006343a0(mem, 0, self + 8);
@@ -681,3 +680,52 @@ boost::shared_ptr<RBX::Object> __stdcall sub_0063a080()
 #include "boost/any.hpp"
 
 template double & __cdecl boost::any_cast<double &>(boost::any & operand);
+
+// 0059b650: Value::get<G3D::Color3>() const (registry placeholder func_0059b650). The file name is historical: the
+// body was first attributed to get<Vector3>, but 0059b650 compares the held type against typeid 009463a4
+// '??_R0?AVColor3@G3D@@@8' and calls any_cast<const Color3&> 0059a880 (typeid 009463a4) and convert<Color3> 0056efd0
+// (jmp genericConvert<Color3> 0056dc00). The exact Value::get<Vector3> 0059b730 (typeid 00946364) lives in
+// Inferred_0056f0b0.cpp, which holds the generic Value::get<T> template (type.h declares it only).
+// Caller: TypedPropertyDescriptor<Color3>::setVariant (call at 0059b8e6; Vector3 twin calls 0059b730 at 0059b916).
+
+namespace RBX {
+namespace Reflection {
+
+// 0059b650 ??$get@VColor3@G3D@@@Value@Reflection@RBX@@QBE?AVColor3@G3D@@XZ
+// Same shape as the generic get<T> in Inferred_0056f0b0.cpp (which no longer instantiates Color3, so the body is
+// defined once): the stored value when the type matches, else convert<Color3>() on a copy.
+template<>
+G3D::Color3 Value::get<G3D::Color3>() const
+{
+	if (isType<G3D::Color3>())
+		return boost::any_cast<const G3D::Color3&>(value);
+
+	Value copy(*this);
+	return copy.convert<G3D::Color3>();
+}
+
+}
+}
+
+// Reflection-unit instances of boost::any_cast<Vector3> that this file proved before it became the Color3 instance:
+// 0056dfe0 any_cast<Vector3>(const any&) by value (called from Value::convert<std::string> at 0056f2d5; that unit
+// declares the specialization out of line, so it never emits the body) and 0056c6d0 any_cast<Vector3>(any*)
+// (called from genericConvert<Vector3> at 0056d930).
+template G3D::Vector3 boost::any_cast<G3D::Vector3>(const boost::any&);
+template G3D::Vector3* boost::any_cast<G3D::Vector3>(boost::any*);
+
+// ??1PartChunk@ViewNew@RBX@@UAE@XZ (PartChunk::~PartChunk) converted from the exact server analog src/2008-06/004e8250.cpp; byte-exact vs 2008.
+#include "RenderLib/Material2008.h"
+#include "ViewNew/RenderBaseMesh.h"
+#include "ViewNew/PartChunk.h"
+
+// DUPLICATE: PartChunk::~PartChunk 004e8250 is already byte-exact in native-classes/ViewNewPartChunk.cpp (the class's own
+// unit). This conversion copy is kept out of the build and reported for retirement; the Ogre include path above
+// (as ViewNewPartChunk.cpp uses) fixes the C1083 OgreMaterial.h failure of RenderLib/Material2008.h.
+#if defined(PARTCHUNK_CONVERSION_COPY_ENABLED)
+// 004e8250
+
+RBX::ViewNew::PartChunk::~PartChunk()
+{
+}
+#endif

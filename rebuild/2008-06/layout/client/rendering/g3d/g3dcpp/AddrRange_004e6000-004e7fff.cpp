@@ -3,6 +3,7 @@
 // Table layout: +4 numElements, +8 bucket array, +0xc numBuckets.
 // Simplifications: the vector-copy-constructor call (??__C...) used to copy the
 // Array<int> value is replaced by a plain 12-byte copy, and the EH registration is omitted.
+#include <G3D/System.h>
 
 struct V3Node {
     unsigned hash;
@@ -19,7 +20,6 @@ struct V3Table {
 };
 
 extern "C" unsigned __fastcall fn_005183a0(const void* vec, int unusedEdx); // Vector3::hashCode
-extern "C" void* __cdecl fn_00508530(unsigned size);                        // G3D::System::malloc
 extern "C" int __fastcall fn_004e6e00(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6);
 extern "C" int __fastcall fn_004e60f0(void* self, int unusedEdx, const void* a1);
 extern "C" void __fastcall fn_004e5e90(void* self, int unusedEdx, int newSize);
@@ -38,7 +38,7 @@ extern "C" void __fastcall fn_004e7630(V3Table* self, int unusedEdx, const float
     V3Node* head = self->bucket[idx];
 
     if (head == 0) {
-        V3Node* node = (V3Node*)fn_00508530(0x18);
+        V3Node* node = (V3Node*)G3D::System::malloc(0x18);
         if (node) {
             int tmp[3];
             tmp[0] = value[0];
@@ -71,7 +71,7 @@ extern "C" void __fastcall fn_004e7630(V3Table* self, int unusedEdx, const float
     }
 
     idx = h % (unsigned)self->numBuckets;
-    V3Node* node = (V3Node*)fn_00508530(0x18);
+    V3Node* node = (V3Node*)G3D::System::malloc(0x18);
     if (node) {
         V3Node* nextNode = self->bucket[idx];
         int tmp[3];
@@ -171,7 +171,6 @@ extern "C" {
     extern char signalDesc_0097a88c[];
     extern char signalDesc_00973e40[];
 
-    int  fn_006a0920(int size);                      // operator new
     void fn_006a067a(void* p);                       // operator delete
     void* __fastcall fn_004d8a20(void* self, int edx, void* px, SpCountedBase* pn);   // ViewBase ctor
     void* __fastcall fn_007aae40(void* self, int edx);                                // RenderScene ctor
@@ -208,7 +207,7 @@ extern "C" void* __fastcall fn_004d9990(NativeView* self, int unusedEdx, void* d
 
     // render scene
     {
-        void* mem = (void*)fn_006a0920(0x590);
+        void* mem = (void*)::operator new(0x590);
         void** scene = mem ? (void**)fn_007aae40(mem, 0) : 0;
         void** old = self->scene;
         if (scene != old && old) {
@@ -220,7 +219,7 @@ extern "C" void* __fastcall fn_004d9990(NativeView* self, int unusedEdx, void* d
 
     // texture manager
     {
-        void* mem = (void*)fn_006a0920(0x18);
+        void* mem = (void*)::operator new(0x18);
         void** tm = mem ? (void**)fn_0047e400(mem, 0, 0xa00000) : 0;
         void** old = self->textureMgr;
         if (tm != old && old) {
@@ -233,7 +232,7 @@ extern "C" void* __fastcall fn_004d9990(NativeView* self, int unusedEdx, void* d
 
     // small object referencing the scene
     {
-        void** mem = (void**)fn_006a0920(8);
+        void** mem = (void**)::operator new(8);
         void** obj = 0;
         if (mem) {
             mem[1] = self->scene;
@@ -250,7 +249,7 @@ extern "C" void* __fastcall fn_004d9990(NativeView* self, int unusedEdx, void* d
 
     // material factory
     {
-        void* mem = (void*)fn_006a0920(0x10);
+        void* mem = (void*)::operator new(0x10);
         void* mf = mem ? (void*)fn_004f0920(mem, 0, (int)self->textureMgr) : 0;
         void* old = self->materialFactory;
         if (mf != old && old) {
@@ -315,8 +314,6 @@ extern "C" void* __fastcall fn_004d9990(NativeView* self, int unusedEdx, void* d
 
 extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
 extern "C" int __fastcall fn_004e7880(void* self, int unusedEdx, int a1);
-extern "C" void* __cdecl fn_00508580(unsigned size, unsigned align);
-extern "C" void __cdecl fn_00508a30(void* p, unsigned char v, unsigned n);
 // INFERRED: vtable of the G3D-style array type
 extern "C" char g_00826c1c[];
 
@@ -343,8 +340,8 @@ Obj::Obj(int a1, Arr src, int a6, int a7)
     arr.vt = g_00826c1c;
     arr.a = 0;
     arr.cap = 10;
-    arr.data = fn_00508580(0x28, 0x10);
-    fn_00508a30(arr.data, 0, arr.cap * 4);
+    arr.data = G3D::System::alignedMalloc(0x28, 0x10);
+    G3D::System::memset(arr.data, 0, arr.cap * 4);
     f4 = a1;
     if (&arr != &src) {
         fn_004d7e30(&arr, 0);
@@ -356,13 +353,6 @@ Obj::Obj(int a1, Arr src, int a6, int a7)
 
 #include <stddef.h>
 
-namespace G3D {
-class System {
-public:
-    static void* alignedMalloc(unsigned int bytes, unsigned int alignment);
-    static void memset(void* dst, unsigned char value, unsigned int n);
-};
-}
 
 extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
 extern "C" int __fastcall fn_004e7880(void* self, int unusedEdx, int a1);

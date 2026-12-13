@@ -33,7 +33,6 @@ struct SlotObject {
 };
 
 extern "C" int  __fastcall fn_004ea380(void* self, int unusedEdx, int a1, int a2, int a3);
-extern "C" int  fn_006a0920(int a1);
 extern "C" int  __fastcall fn_00595840(void* self, int unusedEdx);
 // data_t::data_t()
 extern "C" void __fastcall fn_0041ad40(void* self, int unusedEdx);
@@ -46,7 +45,7 @@ extern "C" SlotObject* __fastcall fn_004eaa40(SlotObject* self, int unusedEdx, S
     self->pn = 0;
     fn_004ea380(self->func, 0, arg->first, arg->second, 0);
 
-    void* mem = (void*)fn_006a0920(0x28);
+    void* mem = (void*)::operator new(0x28);
     void* data = 0;
     if (mem) {
         fn_0041ad40(mem, 0);

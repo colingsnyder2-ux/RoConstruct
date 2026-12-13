@@ -157,27 +157,31 @@ namespace RBX
     // sparkleNodes (+0xdc). Callees: map find 00696f30, erase 00696c50, operator[] 00671910, vector push_back 006740e0.
     void AdornRbxGfx::sparkle()
     {
-        Ogre::Quaternion q;
-        q.FromRotationMatrix(reinterpret_cast<const Ogre::Matrix3&>(objectToWorld.rotation));
-        Ogre::Vector3 pos = rootNode->createChildSceneNode(reinterpret_cast<const Ogre::Vector3&>(objectToWorld.translation), q)
-                                ->getPosition();
+        Ogre::Vector3 pos;
+        {
+            const Ogre::Matrix3& rotation = reinterpret_cast<const Ogre::Matrix3&>(objectToWorld.rotation);
+            Ogre::Quaternion orientation(1, 0, 0, 0);
+            orientation.FromRotationMatrix(rotation);
+            pos = rootNode->createChildSceneNode(reinterpret_cast<const Ogre::Vector3&>(objectToWorld.translation), orientation)
+                    ->getPosition();
+        }
         char buf[64];
         _snprintf(buf, 64, "%.1f %.1f %.1f", pos.x, pos.y, pos.z);
 
         if (sparkles.find(buf) != sparkles.end())
         {
             Ogre::ParticleSystem* system = static_cast<Ogre::ParticleSystem*>(sparkles[buf]->getAttachedObject(0));
-            if (system->getNumParticles() == 0)
-            {
-                system->getEmitter(0)->setEnabled(false);
-                system->setParticleQuota(1);
-                sparkles.erase(sparkles.find(buf));
-            }
+            if (system->getNumParticles())
+                return;
+            system->getEmitter(0)->setEnabled(false);
+            system->setParticleQuota(1);
+            sparkles.erase(sparkles.find(buf));
             return;
         }
 
         std::vector<std::map<std::string, Ogre::SceneNode*>::iterator> finished;
-        for (std::map<std::string, Ogre::SceneNode*>::iterator it = sparkles.begin(); it != sparkles.end(); ++it)
+        std::map<std::string, Ogre::SceneNode*>::iterator it;
+        for (it = sparkles.begin(); it != sparkles.end(); ++it)
         {
             Ogre::ParticleSystem* system = static_cast<Ogre::ParticleSystem*>(it->second->getAttachedObject(0));
             if (system->getNumParticles() == 0)
@@ -227,13 +231,11 @@ namespace RBX
             }
             if (sparkleRoot == NULL)
             {
-                Ogre::SceneManager* sceneManager = visualEngine->sceneManager;
-                sparkleRoot = sceneManager->getRootSceneNode()->createChildSceneNode(
-                    visualEngine->sceneManager->getName() + "rbxsparkle", Ogre::Vector3::ZERO, Ogre::Quaternion::IDENTITY);
+                sparkleRoot = visualEngine->getSceneManager()->getRootSceneNode()->createChildSceneNode(
+                    visualEngine->getSceneManager()->getName() + "rbxsparkle", Ogre::Vector3::ZERO, Ogre::Quaternion::IDENTITY);
             }
-            Ogre::SceneManager* sceneManager = visualEngine->sceneManager;
-            Ogre::ParticleSystem* system = sceneManager->createParticleSystem(
-                visualEngine->sceneManager->getName() + "sparkle" + Ogre::StringConverter::toString(i), "sparkle/sparkle1");
+            Ogre::ParticleSystem* system = visualEngine->getSceneManager()->createParticleSystem(
+                visualEngine->getSceneManager()->getName() + "sparkle" + Ogre::StringConverter::toString(i), "sparkle/sparkle1");
             if (system == NULL)
             {
                 Ogre::LogManager::getSingleton().logMessage("RBX Error creating psys. John is an idiot.");

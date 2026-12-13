@@ -16,7 +16,7 @@
 
 namespace RBX {
 
-char sAxisMoveTool[] = "AxisMove";
+extern char sAxisMoveTool[]; // dedup: defined in client_app_v8datamodel_workspace.cpp.obj
 
 bool hitMoveHandles(const Extents&, const G3D::Ray&, G3D::Vector3&, NormalId&);
 void recordCameraHistory(const char*, const Instance*);
@@ -96,22 +96,7 @@ void AxisMoveTool::render2d(Adorn* adorn) {
 		DrawAdorn::handles2d(size, frame, workspace->getGCamera(), adorn, G3D::Color3::orange());
 	}
 }
-// 00641040 ?render3dAdorn@AxisMoveTool@RBX@@EAEXPAVAdorn@2@@Z (283 B), near miss (287 B). The target frame is 0x90 with
-// the GCamera::getCoordinateFrame 005107b0 result at esp+0x64, not packed over the Extents (esp+4); the inline
-// temporary form (openrbx 2007 STUB shape) packs it over the Extents (277 B, frame 0x78). This named-local form
-// gives the target frame and instruction stream except the last argument: the target pushes the returned pointer
-// plus 0x24 ('add eax, 0x24'), this pushes the local's address. Rejected (batch 40): const CoordinateFrame& binding
-// (same 287 B), const Vector3& bound to .translation (314 B, frame 0x84). The inactive lifetime trial
-// (tests/NativeAxisRenderTrial.cpp) is exact only with a non-Extents box struct (float high[3]) reinterpreted.
-void AxisMoveTool::render3dAdorn(Adorn* adorn) {
-	Extents box;
-	if (bounds(box)) {
-		G3D::CoordinateFrame frame(box.center());
-		G3D::Vector3 size = box.size();
-		G3D::CoordinateFrame cameraFrame = workspace->getGCamera().getCoordinateFrame();
-		DrawAdorn::handles3d(size, frame, adorn, HANDLE_MOVE, cameraFrame.translation);
-	}
-}
+// render3dAdorn 00641040 is defined in AxisMoveToolRender3d.cpp
 
 MouseCommand* AxisMoveTool::isSticky() const { return new AxisMoveTool(workspace); }
 MouseCommand* AxisMoveTool::onMouseUp(const UIEvent&) {
@@ -336,16 +321,16 @@ MouseCommand* SlingshotTool::isSticky() const { return new SlingshotTool(workspa
 
 namespace RBX {
 void recordCameraHistory(const char*, const Instance*);
-MouseCommand* SurfaceTool::onMouseDown(const UIEvent& input) {
-    onMouseHover(input);
-    if (surface) {
-        applyToSurface(surface);
-        ServiceProvider::create<Soundscape::SoundService>(reinterpret_cast<Instance*>(workspace))->playSound(PING_SOUND);
-        recordCameraHistory(cursor.c_str(), reinterpret_cast<Instance*>(workspace));
-        workspace->getDataState().setDirty(true);
-    }
-    return NULL;
-}
+// dd: definition dropped, defined in Fn_00619f00.obj: MouseCommand* SurfaceTool::onMouseDown(const UIEvent& input) {
+
+
+
+
+
+
+
+
+
 void SurfaceTool::onMouseHover(const UIEvent& input) {
     PartInstance* part;
     surface = getSurface(input, part, surfaceId);
@@ -359,3 +344,55 @@ void SurfaceTool::render3dAdorn(Adorn* adorn) {
 
 
 
+
+// RBX::DecalTool vtable-slot bodies. Identity: all three are registry placeholders that sit only in the DecalTool
+// INamed vtable 0083387c (slots 0x04 / 0x10 / 0x18), inside the part-tools object range 00619a80..0061a41f next to
+// the SurfaceTool bodies of SurfaceToolInteractions.cpp (render3dAdorn 00619c30, onMouseHover 00619e50,
+// onMouseDown 00619f00); flags follow that unit.
+#include "tool/DecalTool.h"
+
+namespace RBX {
+void recordCameraHistory(const char*, const Instance*);
+
+// 00619a80 (INamed slot 0x04): releaseCapture (slot 0x28), then the ChangeHistory waypoint 0058c5c0 named after
+// getName() (slot 0) with workspace (+0x18); returns NULL.
+MouseCommand* DecalTool::onMouseDown(const UIEvent&)
+{
+    releaseCapture();
+    recordCameraHistory(getName().c_str(), workspace);
+    return NULL;
+}
+
+// 00619c90 (INamed slot 0x18): MouseCommand::getSurface 00615f10; with a part, a decal, a surface and an unlocked part
+// (PartInstance::locked +0x1f0) the decal is parented to the part (Instance::setParent 0055a8f0) and faced to the
+// surface's NormalId (Surface +4) via FaceInstance::setFace 005ef770; otherwise the decal is unparented.
+void DecalTool::onMouseMove(const UIEvent& event)
+{
+    PartInstance* part;
+    int surfaceId;
+    Surface* surface = getSurface(event, part, surfaceId);
+    if (part && decal && surface && !part->getPartLocked())
+    {
+        decal->setParent(part);
+        decal->setFace(surface->getNormalId());
+    }
+    else if (decal)
+    {
+        decal->setParent(NULL);
+    }
+}
+
+// 00619d00 (INamed slot 0x10): Delete (0x7f) or Escape (0x1b) cancels the drag: releaseCapture (slot 0x28), the
+// decal is unparented and NULL ends the command; any other key keeps this command.
+MouseCommand* DecalTool::onKeyDown(const UIEvent& event)
+{
+    if (event.key == SDLK_DELETE || event.key == SDLK_ESCAPE)
+    {
+        releaseCapture();
+        if (decal)
+            decal->setParent(NULL);
+        return NULL;
+    }
+    return this;
+}
+}

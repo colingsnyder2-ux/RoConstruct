@@ -16,6 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 #include "tool/BasicMouseTools.h"
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/Explosion.h"
@@ -23,8 +24,7 @@
 #include "v8datamodel/DataModel.h"
 #include "StandardVerbs.h"
 
-namespace RBX
-{
+namespace RBX {
 char sHammerTool[] = "Hammer";
 void HammerTool::onMouseIdle(const UIEvent& input)
 {
@@ -56,18 +56,17 @@ MouseCommand* HammerTool::onMouseDown(const UIEvent&)
     return NULL;
 }
 
-template<> const Name& Named<MouseCommand, sHammerTool>::getName() const
-{
-    return NativeToolName<HammerTool>::get();
-}
-template<> MouseCommand* TToolVerb<HammerTool, RunStateVerb>::newMouseCommand()
-{
-    return new HammerTool(dataModel->getWorkspace());
-}
+// dedup: RBX::Named<class RBX::MouseCommand,&char * RBX::sHammerTool>::getName defined in client_app_v8datamodel_ToolVerbFactories.cpp.obj
+
+
+
+// dedup: RBX::TToolVerb<class RBX::HammerTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
+
+
+
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class RBX::Reflection::TypedPropertyDescriptor<G3D::Vector3>;
 template class RBX::Reflection::TypedPropertyDescriptor<float>;
 template class boost::shared_ptr<RBX::Explosion>;

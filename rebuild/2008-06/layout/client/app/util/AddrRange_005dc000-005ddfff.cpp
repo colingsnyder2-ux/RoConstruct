@@ -18,7 +18,7 @@
 
 // INFERRED: sub_005dd820 (placeholder name for 005dd820 from the identity tier; body byte-proved against the native headers by the placeholder lane)
 #include "util/Name.h"
-#include "../../../../../../tools/rbxgs/Client/App/include/util/Math.h"
+#include "util/Math.h"
 
 namespace RBX
 {

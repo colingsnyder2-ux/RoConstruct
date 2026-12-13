@@ -36,73 +36,9 @@ extern G3D::GWindow* g_currentWindow_0096eff4;   // 0x96eff4 (last made-current 
 struct SharedPtrResetShim { void reset(); };                 // 00456e80 (out-of-line shared_ptr<T>::reset, ICF-folded)
 struct StatsItemShim { void setProfiler(void* profiler); };  // 005ca240 (Stats::Item, argument source_98)
 struct ViewStatsShim { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
-                       virtual void v5(); virtual void v6(); virtual RBX::Instance* getStatsItem(); };   // slot 7 (+0x1c)
+	virtual void v5(); virtual void v6(); virtual RBX::Instance* getStatsItem(); };   // slot 7 (+0x1c)
 boost::shared_ptr<RBX::RunService> sub_00618a40(RBX::RunService* raw);   // shared_from (cdecl, hidden return)
 boost::shared_ptr<RBX::Instance> sub_0045f730(RBX::Instance* raw);   // shared_from for the stats item (cdecl, hidden return)
 
 // INFERRED: the target stores the hardware device directly (mov [eax+0x130], x) in both places, so the setter is inline here.
 inline void RBX::ControllerService::setHardwareDevice(RBX::UserInputBase* device) { hardwareDevice = device; }
-
-void CRobloxWnd::setDataModel(void* arg)
-{
-    IUnknown* dm = static_cast<IUnknown*>(arg);
-    if (dm == dataModel)
-        return;
-
-    if (dataModelPtr) {
-        {
-            RBX::DataModel::Lock lock(dataModelPtr);
-            if (slot_64.get()) {
-                slot_64->setParent(0);
-                reinterpret_cast<SharedPtrResetShim*>(&slot_64)->reset();
-            }
-            RBX::ControllerService* controllers = RBX::ServiceProvider::find<RBX::ControllerService>(dataModelPtr.get());
-            if (controllers)
-                controllers->setHardwareDevice(0);
-            G3D::GWindow* window = adorn;
-            if (g_currentWindow_0096eff4 != window) {
-                typedef void (__thiscall *VirtualWindowFn)(G3D::GWindow*);
-                reinterpret_cast<VirtualWindowFn*>(*reinterpret_cast<void***>(window))[0x98 / 4](window);
-                g_currentWindow_0096eff4 = window;
-            }
-            slot_b0.reset();
-            slot_78->removeRunView(static_cast<RBX::IRunView*>(this));
-            userInput.reset();
-            reinterpret_cast<SharedPtrResetShim*>(&slot_78)->reset();
-        }
-    }
-
-    dataModel = dm;
-
-    if (dm) {
-        dataModelPtr = reinterpret_cast<CWorkspace*>(dm)->getDataModel();
-    } else {
-        reinterpret_cast<SharedPtrResetShim*>(&dataModelPtr)->reset();
-    }
-
-    if (dataModelPtr) {
-        RBX::DataModel::Lock lock(dataModelPtr);
-        if (!flag_9c) {
-            userInput.reset(new RBX::DxUserInput(this, dataModelPtr.get()));
-        }
-        slot_78 = sub_00618a40(RBX::ServiceProvider::create<RBX::RunService>(dataModelPtr.get()));
-        CRenderSettings::singleton().checkProfile(false);
-        if (mode_5c == 2)
-            attachG3DAdorn();
-        else
-            attachRbxGfxAdorn();
-        userInput->init(slot_b4.get());
-        static_cast<RBX::IRunView*>(this)->AdjustThrottle(0.0);
-        sub_0045c890();
-        RBX::ControllerService* controllers = RBX::ServiceProvider::create<RBX::ControllerService>(dataModelPtr.get());
-        controllers->setHardwareDevice(userInput.get());
-        RBX::Stats::StatsService* stats = RBX::ServiceProvider::create<RBX::Stats::StatsService>(dataModelPtr.get());
-        slot_64 = sub_0045f730(reinterpret_cast<ViewStatsShim*>(slot_b0.get())->getStatsItem());
-        slot_64->setName(std::string("Render"));   // INFERRED: literal at 0x818750 not read; name from the renderer stats item
-        slot_64->setParent(stats);
-        reinterpret_cast<StatsItemShim*>(slot_64.get())->setProfiler(source_98.get());
-        slot_78->addRunView(static_cast<RBX::IRunView*>(this));
-    }
-    if (m_hWnd)
-        ::InvalidateRect(m_hWnd, 0, TRUE);
-}

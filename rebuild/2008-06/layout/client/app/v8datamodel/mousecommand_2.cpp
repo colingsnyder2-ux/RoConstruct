@@ -16,6 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world /I{headers}/part-embedded
 #undef _RELEASEASSERT
 #pragma float_control(precise, off)
 #include "v8datamodel/MouseCommand.h"
@@ -37,6 +38,7 @@ namespace RBX
 	MouseCommand::~MouseCommand()
 	{
 	}
+
 
 	TextureId MouseCommand::getCursorId() const
 	{
@@ -80,8 +82,8 @@ namespace RBX
 	G3D::Ray MouseCommand::getUnitMouseRay(const UIEvent& uiEvent, ICameraOwner* _workspace)
 	{
 		return _workspace->getGCamera().worldRay(
-			uiEvent.mousePosition.x,
-			uiEvent.mousePosition.y,
+			uiEvent.mousePosition.x, 
+			uiEvent.mousePosition.y, 
 			G3D::Rect2D::xyxy(0.0f, 0.0f, uiEvent.windowSize.x, uiEvent.windowSize.y)
 		);
 	}
@@ -127,12 +129,7 @@ namespace RBX
 		return getPart(uiEvent, &filter, hitWorld);
 	}
 
-	void MouseCommand::capture()
-	{
-		                                                           ;
-		capturedMouse = true;
-	}
-
+// dedup: MouseCommand::capture defined in client_app_v8datamodel_mousecommand.cpp.obj
 	Instance* MouseCommand::getTopSelectable3d(PartInstance* part)
 	{
 		Instance* current = part;
@@ -144,7 +141,7 @@ namespace RBX
 			if (dynamic_cast<ISelectable3d*>(current))
 				top = current;
 		}
-
+		
 		return top;
 	}
 }

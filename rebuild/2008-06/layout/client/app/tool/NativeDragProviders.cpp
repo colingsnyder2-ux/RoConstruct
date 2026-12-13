@@ -9,12 +9,12 @@
 #include "v8datamodel/PartInstance.h"
 #include "v8world/Primitive.h"
 namespace RBX {
-__declspec(noinline) void collectPrimitives(const Instance* object, std::vector<Primitive*>& output) {
-    if (const PartInstance* part = dynamic_cast<const PartInstance*>(object))
-        output.push_back(const_cast<Primitive*>(part->getPrimitive()));
-    for (size_t i = 0; i < object->numChildren(); ++i)
-        collectPrimitives(object->getChild(i), output);
-}
+void collectPrimitives(const Instance* object, std::vector<Primitive*>& output); // dedup: defined in client_app_tool_DragPrimitiveBounds.cpp.obj
+
+
+
+
+
 void DragUtilities::getPrimitives(const Instance* object, std::vector<Primitive*>& output) {
     collectPrimitives(object, output);
 }

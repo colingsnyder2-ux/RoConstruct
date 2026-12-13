@@ -17,7 +17,7 @@
 // =============================================================================
 
 #include "v8datamodel/MouseCommand.h"
-#include "../../../../../../tools/rbxgs/Client/Rendering/g3d/include/G3D/Ray.h"
+#include "G3D/Ray.h"
 #include "v8datamodel/PartInstance.h"
 
 namespace RBX

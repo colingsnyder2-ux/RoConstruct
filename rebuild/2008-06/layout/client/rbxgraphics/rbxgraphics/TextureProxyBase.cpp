@@ -1,10 +1,10 @@
 // =============================================================================
-// TextureProxyBase.cpp
+// AutoRecover_00551d50.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/rbxgraphics/rbxgraphics/TextureProxyBase.cpp
+//   Path    : rebuild/2008-06/layout/client/rbxgraphics/rbxgraphics/AddrRange_00550000-00551fff.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,20 +16,28 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "RbxGraphics/TextureProxyBase2008.h"
-#pragma optimize("", off)
-void RBX::TextureProxyBase::setIntProperty(int v)
+// INFERRED: the class layout is unknown. The original is a compiler-generated
+#include <new>
+
+namespace RBX
 {
-    intProperty = v;
+class TextureProxyBase {
+public:
+    virtual ~TextureProxyBase();
+};
 }
 
-#pragma optimize("", off)
-void RBX::TextureProxyBase::setFloatProperty(float value)
+namespace PlayerNativeMaterial
 {
-    floatProperty = value;
+class TextureProxyBase : public RBX::TextureProxyBase {
+};
 }
 
-#include "util/Name.h"
-
-#pragma optimize("", off)
-#pragma optimize("", on)
+extern "C" void* __fastcall fn_00551d50(PlayerNativeMaterial::TextureProxyBase* self, int unusedEdx, unsigned int flags)
+{
+    // INFERRED: explicit non-virtual call to the destructor at 0x551cf0
+    self->RBX::TextureProxyBase::~TextureProxyBase();
+    if (flags & 1)
+        ::operator delete(self);
+    return self;
+}

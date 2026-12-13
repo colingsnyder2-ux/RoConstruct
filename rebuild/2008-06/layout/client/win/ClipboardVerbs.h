@@ -29,6 +29,7 @@ public:
 class CopyVerb : public RBX::EditSelectionVerb, public ClipboardObject {
 public:
     __declspec(noinline) CopyVerb(RBX::DataModel*);
+    virtual ~CopyVerb() {}
     virtual void doIt(RBX::IDataState*);
 };
 class PasteVerb : public RBX::Verb, public ClipboardObject {

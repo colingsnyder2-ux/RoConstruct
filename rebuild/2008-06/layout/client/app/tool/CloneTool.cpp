@@ -16,6 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 #include "tool/BasicMouseTools.h"
 #include "tool/PartDragTool.h"
 #include "v8datamodel/Workspace.h"
@@ -24,8 +25,7 @@
 #include "v8datamodel/DataModel.h"
 #include "StandardVerbs.h"
 
-namespace RBX
-{
+namespace RBX {
 char sCloneTool[] = "Clone";
 CloneTool::CloneTool(Workspace* workspace) : Named<MouseCommand, sCloneTool>(workspace) {}
 
@@ -57,12 +57,12 @@ MouseCommand* CloneTool::onMouseDown(const UIEvent& input)
     return NULL;
 }
 
-template<> const Name& Named<MouseCommand, sCloneTool>::getName() const
-{
-    return NativeToolName<CloneTool>::get();
-}
-template<> MouseCommand* TToolVerb<CloneTool, RunStateVerb>::newMouseCommand()
-{
-    return new CloneTool(dataModel->getWorkspace());
-}
+// dedup: RBX::Named<class RBX::MouseCommand,&char * RBX::sCloneTool>::getName defined in client_app_v8datamodel_ToolVerbFactories.cpp.obj
+
+
+
+// dedup: RBX::TToolVerb<class RBX::CloneTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
+
+
+
 }

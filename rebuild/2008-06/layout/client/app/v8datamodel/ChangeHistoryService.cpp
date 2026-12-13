@@ -62,32 +62,32 @@ void RBX::ChangeHistoryService::onHistoryChanged(boost::shared_ptr<Instance> ins
     if (!playing && instance.get() != this && current) current->get(instance)->update(property);
 }
 
-bool RBX::ChangeHistoryService::queryPlay(std::string& result, int count)
-{
-    if (!enabled) return false;
-    std::list<HistoryRecord*>::iterator it = forward;
-    for (int i = 0; i < count; ++i) {
-        if (it == history.end()) return false;
-        ++it;
-    }
-    if (it == history.end()) return false;
-    result = (*it)->name;
-    return true;
-}
+// dnr: RBX::ChangeHistoryService::queryPlay defined out of line elsewhere (LNK4006 dup cut)
+// dnr: RBX::ChangeHistoryService::queryUnplay defined out of line elsewhere (LNK4006 dup cut)
 
-bool RBX::ChangeHistoryService::queryUnplay(std::string& result, int count)
-{
-    if (!enabled) return false;
-    std::list<HistoryRecord*>::iterator it = backward;
-    for (int i = 0; i < count; ++i) {
-        if (it == history.begin()) return false;
-        --it;
-    }
-    if (it == history.end()) return false;
-    if (it == history.begin()) return false;
-    result = (*it)->name;
-    return true;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // RBX::ChangeHistoryService::getCanUndo / getCanRedo (00589d60 / 00589ed0)
 // INFERRED: names from BoundFuncDesc N=0 registrations at 007f40b0 ("GetCanUndo",

@@ -1,21 +1,12 @@
-// =============================================================================
-// Mouse.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Mouse.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// 2008-06 native RBX::Mouse (inactive); evidence in native-headers/v8datamodel/Mouse.h. Verified by
+// tests/record_native_mouse.py. Original Mouse bodies 0064df60..0064e80f with their descriptor template instances
+// 0064e1e0..0064e5f0, dynamic initializers 007f8c40..007f8f30 and atexit rows 008010c0..008013c0. The class-template
+// instances the original emits in the Tool unit (constructor chain 005fd5c0 / 005ff240 / 005ff3b0, classDescriptor
+// 005fe7f0, ~Mouse 005ff520, create<Mouse> 005ff600) come out of this unit as COMDATs: this file is a codegen
+// analog for them, not their original translation unit.
+// Unit profile: document-swap flags plus /fp:fast (getOrigin 0064e050 keeps ray.origin + ray.direction in x87
+// registers). cacheUIEvent is the inline donor member: defined out of line in this file it is compiled before update,
+// whose register allocation then relies on it preserving ecx, unlike the original 0064e660.
 #include "v8datamodel/Mouse.h"
 #include "v8datamodel/MouseCommand.h"
 #include "v8datamodel/PartInstance.h"
@@ -32,6 +23,7 @@ namespace RBX
 	template<class D, const char* N>
 	const Name& NonFactoryProduct<D, N>::getClassName() const { return className(); }
 
+	// Dynamic initializers 007f8c40..007f8f30 (in this order).
 	static Reflection::SignalDesc<Mouse, void(void)> event_Move("Move");
 	static Reflection::SignalDesc<Mouse, void(void)> event_Idle("Idle");
 	static Reflection::SignalDesc<Mouse, void(void)> event_Button1Down("Button1Down");
@@ -41,44 +33,14 @@ namespace RBX
 	static Reflection::SignalDesc<Mouse, void(void)> event_WheelForward("WheelForward");
 	static Reflection::SignalDesc<Mouse, void(void)> event_WheelBackward("WheelBackward");
 	static Reflection::SignalDesc<Mouse, void(std::string)> event_KeyDown("KeyDown", "Key");
-	static Reflection::PropDescriptor<Mouse, G3D::CoordinateFrame> prop_Hit(
-		"Hit",
-		"Data",
-		&Mouse::getHit,
-		NULL,
-		Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::PropDescriptor<Mouse, G3D::CoordinateFrame> prop_Origin(
-		"Origin",
-		"Data",
-		&Mouse::getOrigin,
-		NULL,
-		Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::RefPropDescriptor<Mouse, PartInstance> prop_Target(
-		"Target",
-		"Data",
-		&Mouse::getTarget,
-		NULL,
-		Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<Mouse, G3D::CoordinateFrame> prop_Hit("Hit", "Data", &Mouse::getHit, NULL, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<Mouse, G3D::CoordinateFrame> prop_Origin("Origin", "Data", &Mouse::getOrigin, NULL, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::RefPropDescriptor<Mouse, PartInstance> prop_Target("Target", "Data", &Mouse::getTarget, NULL, Reflection::PropertyDescriptor::STANDARD);
 	static Reflection::PropDescriptor<Mouse, int> prop_X("X", "Data", &Mouse::getX, NULL, Reflection::PropertyDescriptor::STANDARD);
 	static Reflection::PropDescriptor<Mouse, int> prop_Y("Y", "Data", &Mouse::getY, NULL, Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::PropDescriptor<Mouse, int> prop_ViewSizeX(
-		"ViewSizeX",
-		"Data",
-		&Mouse::getViewSizeX,
-		NULL,
-		Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::PropDescriptor<Mouse, int> prop_ViewSizeY(
-		"ViewSizeY",
-		"Data",
-		&Mouse::getViewSizeY,
-		NULL,
-		Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::PropDescriptor<Mouse, TextureId> prop_Icon(
-		"Icon",
-		"Data",
-		&Mouse::getIcon,
-		&Mouse::setIcon,
-		Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<Mouse, int> prop_ViewSizeX("ViewSizeX", "Data", &Mouse::getViewSizeX, NULL, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<Mouse, int> prop_ViewSizeY("ViewSizeY", "Data", &Mouse::getViewSizeY, NULL, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<Mouse, TextureId> prop_Icon("Icon", "Data", &Mouse::getIcon, &Mouse::setIcon, Reflection::PropertyDescriptor::STANDARD);
 
 	PartInstance* Mouse::getTarget() const
 	{
@@ -157,7 +119,18 @@ namespace RBX
 		}
 	}
 
+	// The factory Tool::getMouse 005ff680 and ScriptMouseCommand's constructor call (005ff600); explicitly
+	// instantiated here so the constructor chain, ~Mouse and the shared_ptr instances come out of this unit.
 	template boost::shared_ptr<Mouse> Creatable<Instance>::create<Mouse>();
 }
 
+// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
 template void RBX::Name::callDoDeclare<RBX::sMouse>();
+
+// Native template instantiations.
+#include "v8datamodel/Feature.h"
+
+namespace RBX {
+template boost::shared_ptr<Hole> Creatable<Instance>::create<Hole>();
+template boost::shared_ptr<Mouse> Creatable<Instance>::create<Mouse>();
+}

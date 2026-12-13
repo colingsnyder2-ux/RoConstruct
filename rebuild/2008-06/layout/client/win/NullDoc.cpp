@@ -33,7 +33,6 @@ inline CNullDoc::CNullDoc()
 {
 }
 
-CBrowserDoc::CBrowserDoc() : view(NULL) {}
 
 IMPLEMENT_DYNCREATE(CNullDoc, CDocument)
-IMPLEMENT_DYNCREATE(CBrowserDoc, CNullDoc)
+// CBrowserDoc (CRuntimeClass 0080cfac, CreateObject 0040e4f0) is defined in BrowserView.cpp.

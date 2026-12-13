@@ -23,13 +23,11 @@
 #include "util/Sound.h"
 #include <stdexcept>
 
-namespace RBX
-{
+namespace RBX {
 
 inline const Name& Verb::getName() const { return name; }
 void recordCameraHistory(const char*, const Instance*);
-namespace Network
-{
+namespace Network {
 class Client { public: static bool clientIsPresent(const Instance*, bool); };
 class Server { public: static bool serverIsPresent(const Instance*, bool); };
 }
@@ -41,14 +39,14 @@ static __declspec(noinline) void checkRunPermissions(Instance* instance) {
     }
 }
 
-void GroupSelectionVerb::doIt(IDataState* state) {
-    checkRunPermissions(dataModel);
-    Selection* current = ServiceProvider::create<Selection>(static_cast<const ServiceProvider*>(dataModel));
-    Instance* group = workspace->group(current->selection->begin(), current->selection->end()).get();
-    current->setSelection(group);
-    Soundscape::SoundService* sound = ServiceProvider::create<Soundscape::SoundService>(static_cast<const ServiceProvider*>(dataModel));
-    sound->playSound(PING_SOUND);
-    recordCameraHistory(getName().c_str(), workspace.get()); state->setDirty(true);
-}
+// dedup: RBX::GroupSelectionVerb::doIt defined in Fn_00580c00.obj
+
+
+
+
+
+
+
+
 
 }

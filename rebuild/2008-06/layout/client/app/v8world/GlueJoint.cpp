@@ -163,3 +163,8 @@ void* __fastcall sub_006f6650(void* self, void* /*edx*/, void* a)
     ((void* (__thiscall*)(void*, void*, void*))(*(void***)p)[0xe0 / 4])(p, self, a);
     return p;
 }
+
+// 006ecf60: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
+#include "v8datamodel/Hopper.h"
+
+template void RBX::Name::callDoDeclare<RBX::sLegacyHopperService>();

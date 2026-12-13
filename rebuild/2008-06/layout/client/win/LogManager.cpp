@@ -333,7 +333,6 @@ struct StrVecRaw {
 // INFERRED: empty iterator/allocator tag structs passed by value, as in std::_Uninit_copy.
 struct Tag {};
 
-extern "C" void* fn_006a0920(int size) throw(...);
 extern "C" bool __fastcall fn_00428e50(StrVecRaw* self, int unusedEdx, int count) throw(...);
 extern "C" void __fastcall fn_004077d0(StrVecRaw* self) throw(...);
 extern "C" char* fn_0048b720(char* first, char* last, char* dest, void* alloc, Tag t1, Tag t2) throw(...);
@@ -341,7 +340,7 @@ extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
 extern "C" StrVecRaw* __fastcall fn_004299c0(StrVecRaw* self, int unusedEdx, StrVecRaw* other)
 {
-    void** p = (void**)fn_006a0920(4);
+    void** p = (void**)::operator new(4);
     self->proxy = p ? (*p = self, p) : 0;
     try {
         int junk;
@@ -365,4 +364,19 @@ extern "C" StrVecRaw* __fastcall fn_004299c0(StrVecRaw* self, int unusedEdx, Str
 void LogManager::ReportException(const std::exception& error)
 {
     RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, error.what());
+}
+
+#include <windows.h>
+
+extern void __cdecl reportWorkspaceStatus(unsigned short, const char*);
+
+namespace ATL {
+HRESULT __stdcall AtlReportError(REFCLSID, const char*, DWORD, const char*, REFIID, HRESULT);
+}
+
+extern const CLSID workspaceSiteErrorContext = {0xabb1fabf, 0xe42e, 0x45b8, {0x81, 0xb4, 0x39, 0xb1, 0xcf, 0x16, 0x01, 0x42}};
+
+HRESULT __cdecl reportWorkspaceSiteError(REFCLSID context, const char* message, HRESULT result) {
+    reportWorkspaceStatus(1, message);
+    return ATL::AtlReportError(context, message, 0, NULL, IID_NULL, result);
 }

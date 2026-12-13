@@ -1,5 +1,7 @@
 // INFERRED: layout from the disassembly offsets. Registry = singleton holding a hash bucket array
 // (+4 count, +8 buckets, +0xc capacity), a mutex at +0x10 and two std::map-style trees at +0x1c / +0x3c.
+#include <G3D/System.h>
+#include <boost/thread/once.hpp>   // 00557330 boost::call_once (Boostonce.cpp exact)
 struct TreeNode {
     TreeNode* left;
     TreeNode* parent;
@@ -24,12 +26,9 @@ struct Registry {
 
 extern "C" {
 void fn_004d9810();
-void fn_00557330(void (*fn)(), long* flag);
 void __fastcall fn_00563090(void* mutex, int unusedEdx);
 void __fastcall fn_005630e0(void* mutex, int unusedEdx);
 int __fastcall fn_004d8ea0(void* self, int unusedEdx);
-void* fn_00508580(unsigned size, unsigned align);
-void fn_00508a30(void* p, unsigned char value, unsigned count);
 void __fastcall fn_004d83e0(Tree* self, int unusedEdx, TreeNode* root);
 void __fastcall fn_004d8470(Tree* self, int unusedEdx, TreeNode* root);
 extern Registry* g_registry_0097272c;
@@ -54,15 +53,15 @@ void resetTree(Tree* t) {
 
 extern "C" void fn_004db130()
 {
-    fn_00557330(fn_004d9810, &g_registryOnce_00972744);
+    boost::call_once(fn_004d9810, g_registryOnce_00972744);
     Registry* r = g_registry_0097272c;
     Lock lock(r->mutex);
 
     fn_004d8ea0(r, 0);
     r->capacity = 0x14;
     r->count = 0;
-    r->buckets = fn_00508580(0x50, 0x10);
-    fn_00508a30(r->buckets, 0, r->capacity * 4);
+    r->buckets = G3D::System::alignedMalloc(0x50, 0x10);
+    G3D::System::memset(r->buckets, 0, r->capacity * 4);
 
     fn_004d83e0(&r->decals, 0, r->decals.head->parent);
     resetTree(&r->decals);

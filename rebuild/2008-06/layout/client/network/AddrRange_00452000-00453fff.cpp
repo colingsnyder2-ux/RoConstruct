@@ -15,6 +15,7 @@
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
+#include <boost/thread/once.hpp>   // 00557330 boost::call_once (Boostonce.cpp exact)
 
 // INFERRED: self-contained layout; ServiceProvider service vector at +0x190 (checked-iterator build).
 struct RunService;
@@ -39,7 +40,6 @@ struct ServiceProvider {
     ServiceVector services;
 };
 
-extern "C" void __cdecl fn_00557330(void (*once)(void), long* flag);
 extern "C" unsigned __cdecl fn_0044f3c0(void);
 extern "C" void __cdecl fn_00450860(void);
 extern "C" void __cdecl fn_004029f0(void);
@@ -53,7 +53,7 @@ extern long g_flag_96c2b0;
 
 extern "C" void* __fastcall fn_00452c80(ServiceProvider* self, int unusedEdx)
 {
-    fn_00557330(fn_00450860, &g_flag_96dd70);
+    boost::call_once(fn_00450860, g_flag_96dd70);
     unsigned index = fn_0044f3c0();
     ServiceVector& v = self->services;
 
@@ -64,7 +64,7 @@ extern "C" void* __fastcall fn_00452c80(ServiceProvider* self, int unusedEdx)
         return v.first[index].px;
     }
 
-    fn_00557330(fn_004029f0, &g_flag_96c2b0);
+    boost::call_once(fn_004029f0, g_flag_96c2b0);
     SharedInstance found;
     fn_00572a90(self, 0, &found, fn_00401a00());
     if (!found.px)

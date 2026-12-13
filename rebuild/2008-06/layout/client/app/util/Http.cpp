@@ -238,3 +238,7 @@ namespace RBX
 
 template class boost::iostreams::stream_buffer<boost::iostreams::basic_gzip_compressor<std::allocator<char> >, std::char_traits<char>, std::allocator<char>, boost::iostreams::output>;
 template class boost::iostreams::stream_buffer<boost::iostreams::basic_gzip_decompressor<std::allocator<char> >, std::char_traits<char>, std::allocator<char>, boost::iostreams::input>;
+
+// Boost 1.34.1 filtering streams; inactive pending source identity and ABI proof.
+template class boost::iostreams::filtering_stream<boost::iostreams::output>;
+template class boost::iostreams::filtering_stream<boost::iostreams::input>;

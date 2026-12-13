@@ -43,7 +43,7 @@ extern int nativeStartupMode;   // 0096d358
 // Rejected: /Oi /Ot /fp:fast flags (no change), flags assigned in the body (extra zero store of 0x98 etc.), per-member flags.
 CRobloxWnd::CRobloxWnd(int arg)
 	: flag_80(true), // INFERRED: member-initializer list in declaration order (ctor 0045c730 store order and EH states)
-	  flags_88_8b(static_cast<unsigned char>(arg)),
+	  f88(static_cast<unsigned char>(arg)),
 	  pendingThrottle(666.0),
 	  source_98(new RBX::Profiling::CodeProfiler("Render")),
 	  flag_9c(false),

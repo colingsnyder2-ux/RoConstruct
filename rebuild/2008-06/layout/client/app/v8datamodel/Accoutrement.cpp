@@ -56,7 +56,7 @@ namespace RBX
 	Accoutrement::Accoutrement()
 		: backendAccoutrementState(NOTHING)
 	{
-		setName("Accoutrement");
+		setName(sAccoutrement);  // dm 12-13: ctor 005b2230 pushes 008349f8, the sAccoutrement array (no separate literal in the original)
 	}
 
 	Accoutrement::~Accoutrement()
@@ -296,7 +296,7 @@ namespace RBX
 
 	Hat::Hat()
 	{
-		setName("Hat");
+		setName(sHat);  // dm 12-13: ctor 005b2d10 pushes 00834a08, the sHat array (the only "Hat" string in the original)
 	}
 }
 
@@ -575,12 +575,11 @@ struct Local_005b13d0 {
     int pad24;
 };
 
-extern "C" void* fn_006a0920(unsigned size);
 
 extern "C" Local_005b13d0** fn_005b13d0(Local_005b13d0** out, int a2, int a3, int a4, int a5, int a6, int a7)
 {
     Local_005b13d0* p = 0;
-    void* mem = fn_006a0920(0x28);
+    void* mem = ::operator new(0x28);
     if (mem) {
         p = (Local_005b13d0*)mem;
         // vtable store 0x834b20 implied by virtual class; INFERRED

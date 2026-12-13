@@ -1,3 +1,4 @@
+#include <G3D/System.h>
 #include <string>
 #include <intrin.h>
 
@@ -202,7 +203,6 @@ namespace RBX {
 }
 extern "C" int fn_00574fe0(void* self);                                    // run mode 0..4
 extern "C" RBX::RenderArrayState* fn_00577690();                           // shared state static
-extern "C" void __cdecl fn_00507d20(void* p);                              // G3D::System::alignedFree
 extern bool g_flag_00974e61;                                               // INFERRED: debug global
 
 struct Fn00578ca0State {   // local copy of the shared state; copy constructor is 00496ef0 (array copy)
@@ -211,7 +211,7 @@ struct Fn00578ca0State {   // local copy of the shared state; copy constructor i
     bool flagA;
     bool flagB;
     Fn00578ca0State(const RBX::RenderArrayState* src);   // 00496ef0
-    ~Fn00578ca0State() { fn_00507d20(data); }
+    ~Fn00578ca0State() { G3D::System::alignedFree(data); }
 };
 struct Fn00578ca0Run { char pad[0x1b4]; int mode; void step(float dt); void idleStep(float dt); };   // 005571b0 / 00557150 (INFERRED)
 struct Fn00578ca0Owner {   // object at Self+0x204
@@ -284,7 +284,6 @@ struct IAdornSink {
 struct Fn0057a6c0JointsBucket { void renderAdorn(Adorn* a); };   // 005dd360 at JointsService+0x138
 struct Fn0057a6c0Joints { char pad[0x138]; Fn0057a6c0JointsBucket bucket; };
 struct Fn0057a6c0Finder { Fn0057a6c0Joints* findJoints(); };      // 004b34c0 ServiceProvider::find<JointsService>
-extern "C" void __cdecl fn_00507d20(void* p);                     // G3D::System::alignedFree
 extern bool g_flag_00974e61;   // INFERRED: debug globals
 extern bool g_flag_00974e62;
 
@@ -295,7 +294,7 @@ struct Fn0057a6c0Array {   // INFERRED: G3D-array-like local freed by its dtor
     bool b0;
     bool b1;
     Fn0057a6c0Array() { size = 0; alloc = 0; data = 0; b0 = false; b1 = true; }   // INFERRED: store order in 0057a6c0 is +4,+8,+0,+0xc,+0xd
-    ~Fn0057a6c0Array() { fn_00507d20(data); }
+    ~Fn0057a6c0Array() { G3D::System::alignedFree(data); }
     void consume(Adorn* a);   // 00608890
 };
 struct Fn0057a6c0SecondBase { virtual void vfFirst(); };

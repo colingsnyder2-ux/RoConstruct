@@ -154,9 +154,9 @@ public:
 
 // Defining the constructor forces emission of the vtable, and with it the
 // `vector deleting destructor'`adjustor{16}' thunk for the secondary base.
-JointsService::JointsService() {}
+// dd: definition dropped, defined in DataModelInitialize.obj: JointsService::JointsService() {}
+// dd: definition dropped, defined in DataModelInitialize.obj: JointsService::~JointsService() {}
 
-JointsService::~JointsService() {}
 
 } // namespace RBX
 

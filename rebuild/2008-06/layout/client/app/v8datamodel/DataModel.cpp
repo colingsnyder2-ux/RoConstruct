@@ -419,13 +419,13 @@ extern "C" unsigned short fn_005e01b0(const std::string& s)
 namespace RBX {
 extern template boost::shared_ptr<DataModel> Creatable<Instance>::create<DataModel>();
 
-boost::shared_ptr<DataModel> DataModel::createDataModel(bool start) {
-    boost::shared_ptr<DataModel> result = Creatable<Instance>::create<DataModel>();
-    Lock lock(result);
-    result->initializeContents(start);
-    result->renderEnabled = true;
-    return result;
-}
+// dedup: RBX::DataModel::createDataModel defined in client_app_v8datamodel_DataModel.cpp.obj
+
+
+
+
+
+
 }
 
 double RBX::DataModel::getDutyCycle() const { return runService->dutyCycle(); }
@@ -455,39 +455,39 @@ double RBX::DataModel::getFrameRate() const { return runService->frameRate(); }
 
 namespace RBX
 {
-	void DataModel::onChildAdded(Instance* child)
-	{
-		ServiceProvider::onChildAdded(child);
+	// dedup: RBX::DataModel::onChildAdded defined in client_app_v8datamodel_DataModel.cpp.obj
 
-		if (child->getClassName() == "NetworkClient")
-		{
-			Verb* lockPlayMode = getVerb("LockPlayMode");
-			if (lockPlayMode)
-				lockPlayMode->doIt(NULL);
 
-			workspace->setNullMouseCommand();
-		}
-	}
 
-	void DataModel::onEvent(const RunService* source, RunTransition event)
-	{
-		if (!renderEnabled)
-			return;
 
-		switch (event.newState)
-		{
-		case RS_NORMAL:
-			if (event.oldState == RS_RUNNING)
-				workspace->reset();
-			break;
-		case RS_RUNNING:
-			workspace->start();
-			break;
-		case RS_PAUSED:
-			workspace->stop();
-			break;
-		}
-	}
+
+
+
+
+
+
+
+
+
+	// dedup: RBX::DataModel::onEvent defined in client_app_v8datamodel_DataModel.cpp.obj
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 
 // GuiBuilder is the native 2008-06 one (GuiHud2008/GuiBuilder2008.h: 8-byte dataModel/workspace, buildGui 00605c20),
@@ -501,12 +501,12 @@ namespace RBX
 #include "v8tree/PropertyChanged.h"
 
 namespace RBX {
-void DataModel::onChildChanged(Instance* instance, const PropertyChanged& event)
-{
-    Instance::onChildChanged(instance, event);
-    setDirty(true);
-    Instance::event_itemChanged.fire(this, shared_from(instance), &event.getProperty().getDescriptor());
-}
+// dedup: RBX::DataModel::onChildChanged defined in client_app_v8datamodel_DataModel.cpp.obj
+
+
+
+
+
 }
 
 // DataModel vtable 008303cc slots 5 / 6 (vtable-slot-base over ??_7ServiceProvider slots 5 / 6, onDescendentAdded
@@ -516,18 +516,18 @@ void DataModel::onChildChanged(Instance* instance, const PropertyChanged& event)
 // DATAMODEL_HEADER_DECLARES_DESCENDENT_HOOKS guard is dropped.
 namespace RBX {
 // 0057b040
-void DataModel::onDescendentAdded(Instance* instance)
-{
-    ServiceProvider::onDescendentAdded(instance);
-    setDirty(true);
-}
+// dedup: RBX::DataModel::onDescendentAdded defined in client_app_v8datamodel_DataModel.cpp.obj
+
+
+
+
 
 // 0057b070
-void DataModel::onDescendentRemoving(const boost::shared_ptr<Instance>& instance)
-{
-    ServiceProvider::onDescendentRemoving(instance);
-    setDirty(true);
-}
+// dedup: RBX::DataModel::onDescendentRemoving defined in client_app_v8datamodel_DataModel.cpp.obj
+
+
+
+
 }
 
 // 2008-06 native rows of the Creatable / ServiceProvider template instances that the DataModel translation unit
@@ -568,7 +568,17 @@ template boost::shared_ptr<RBX::LocalBackpack> RBX::Creatable<RBX::Instance>::cr
 // security 1 / "SetMessageBrickCount" 008304b4 / the 8-byte member pointer {00574f80, 0} and calls the
 // BoundFuncDesc<DataModel, void(), 0> constructor 00579920 on the static object 00974eb8 (donor openrbx
 // v8datamodel/DataModel.cpp func_SetUIMessageBrickCount; the target binary passes security 1).
-// The header now declares it; the descriptor is defined with the other DataModel descriptors at the end of this file.
+// BLOCKED: the core v8datamodel/DataModel.h does not declare it. Proposal, public section next to getGuiRoot:
+//     void setUiMessageBrickCount() { uiMessage = "[[[progress]]]"; }   // 00574f80
+// Define DATAMODEL_HEADER_DECLARES_SETUIMESSAGEBRICKCOUNT (or drop the guard) once the core header declares it.
+#ifdef DATAMODEL_HEADER_DECLARES_SETUIMESSAGEBRICKCOUNT
+#include "reflection/reflection.h"
+
+namespace RBX
+{
+	static Reflection::BoundFuncDesc<DataModel, void(), 0> func_SetUIMessageBrickCount(&DataModel::setUiMessageBrickCount, "SetMessageBrickCount", static_cast<Reflection::FunctionDescriptor::Security>(1));
+}
+#endif
 
 // 00577630 / 00577670: boost::function invokers for bound string(*)(string) and string(*)(string,string),
 // instantiated by DataModel.cpp (library rbxgs v8datamodel/DataModel.cpp).
@@ -683,7 +693,7 @@ void Fn005a0e30Self::forward() { member->run(); }
 
 template void RBX::Name::callDoDeclare<RBX::sBackpack>();
 
-// STOPGAP: typed DataModel::clearContents + ~DataModel (replaces broken anonymous shims)
+// Typed DataModel::clearContents (00578ef0, exact 100.00 via nc_build) + ~DataModel; real class declarations, not a shim.
 #include "v8datamodel/Hopper.h"
 #include "v8datamodel/Lighting2008.h"
 #include "script/ScriptContext.h"
@@ -691,27 +701,7 @@ template void RBX::Name::callDoDeclare<RBX::sBackpack>();
 #include "v8datamodel/SpawnerService.h"
 
 namespace RBX {
-void DataModel::clearContents()
-{
-    workspace->setMouseCommand(NULL);
-    workspace->removeAllChildren();
-    workspace->setCamera(NULL);
-    starterPackService->removeAllChildren();
-    if (Teams* teams = find<Teams>())
-        teams->removeAllChildren();
-    if (SpawnerService* spawners = find<SpawnerService>())
-        spawners->ClearSpawners();
-    if (ChangeHistoryService* history = find<ChangeHistoryService>())
-        history->reset();
-    if (Lighting* lighting = find<Lighting>())
-        lighting->removeAllChildren();
-    if (ScriptContext* script = find<ScriptContext>())
-    {
-        script->closeState();
-        ScriptContext::propScriptsDisabled.setValue(script, false);
-    }
-}
-
+// dedup: DataModel::clearContents defined in Fn_00578ef0.obj
 DataModel::~DataModel()
 {
     if (runService)
@@ -738,6 +728,20 @@ namespace RBX
 }
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::LocalBackpackItem, RBX::Widget, RBX::sLocalBackpackItem>::Creator::create() const;
 
-// The DataModel descriptors (HttpGet 007f3530, ClearContent 007f35b0, SetMessage 007f3610, ClearMessage 007f3640,
-// SetMessageBrickCount 007f3670, and get/GetObjects/Load/Save 007f3470..007f3500) live in
-// native-classes/DataModelContentDescriptors.cpp, linked beside this object (a swap of this object drifts from canonical).
+// 0057b570: real name from the identity registry; body byte-proved against the native headers (named lane)
+#include "v8tree/Instance.h"
+
+template void RBX::Reflection::SignalDescImpl<2, void __cdecl(boost::shared_ptr<RBX::Instance>, int)>::fire(RBX::Reflection::SignalSource*, boost::shared_ptr<RBX::Instance>, int);
+
+// INFERRED: sub_00440c70 (placeholder name for 00440c70 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+#include "v8datamodel/BodyMovers.h"
+#include "boost/shared_ptr.hpp"
+
+namespace RBX {
+
+boost::shared_ptr<Object> __stdcall sub_00440c70()
+{
+	return Creatable<Instance>::create<BodyPosition>();
+}
+
+}

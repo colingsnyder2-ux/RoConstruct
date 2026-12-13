@@ -35,7 +35,6 @@ struct Local_005d8740 {
 };
 
 extern "C" void __fastcall fn_00409960(void* self, int unusedEdx); // NonFactoryProduct<Instance> ctor
-extern "C" int fn_006a0920(int a1);
 extern "C" void __fastcall fn_0055af90(void* self, int unusedEdx, const std::string* name); // Instance::setName
 
 extern "C" Local_005d8740* __fastcall fn_005d8740(Local_005d8740* self, int unusedEdx)
@@ -57,7 +56,7 @@ extern "C" Local_005d8740* __fastcall fn_005d8740(Local_005d8740* self, int unus
     *(unsigned*)(p + 0x138) = 0;
 
     unsigned* list = (unsigned*)(p + 0x13c);
-    unsigned* node = (unsigned*)fn_006a0920(4);
+    unsigned* node = (unsigned*)::operator new(4);
     if (node)
         *node = (unsigned)list;
     else

@@ -101,11 +101,11 @@ void CRobloxWnd::handle(int code)
 // [vtbl+0x1c] of the object at 0xb0; GWindow::swapGLBuffers is slot 16 [vtbl+0x40] of the adorn at 0xa4).
 void CRobloxWnd::sub_0045beb0()
 {
-    if (flags_88_8b[2]) {
+    if (f8a) {
         // INFERRED: 0xb0 holds the RBX::ViewBase (CRobloxView.h types it void*; proposal for its owner).
         StopwatchScope scope(slot_b0->getRenderStats().swapBuffer);
         adorn->swapGLBuffers();
-        flags_88_8b[2] = false;
+        f8a = false;
     }
 }
 

@@ -48,7 +48,6 @@ extern "C" void* __fastcall fn_0041a890(void* self, int unusedEdx)
 template class RBX::Reflection::BoundFuncDesc<class DHTMLWindow,void __cdecl(void),0>;
 
 // INFERRED: boost::shared_ptr<T> ctor(T* p): sp_counted_base_impl<T*, checked_deleter<T>> with use=1, weak=1, ptr at +0xc.
-extern "C" void* fn_006a0920(unsigned size); // operator new, cdecl (only 1 arg is actually used)
 
 struct CountedBase {
     int use;
@@ -66,7 +65,7 @@ struct SharedPtrHolder {
 extern "C" SharedPtrHolder* __fastcall fn_0041ae30(SharedPtrHolder* self, int unusedEdx, void* p)
 {
     self->pn = 0;
-    CountedBase* c = (CountedBase*)fn_006a0920(0x10);
+    CountedBase* c = (CountedBase*)::operator new(0x10);
     if (c) {
         c->use = 1;
         c->weak = 1;
@@ -120,7 +119,6 @@ struct SignalOwner {
     SignalImpl* impl;
 };
 
-extern "C" void* __cdecl fn_006a0920(unsigned size);
 extern "C" void  __fastcall fn_0042a800(void* sharedCount, int unusedEdx, int* p);
 extern "C" void  __cdecl fn_0047d410(void* sp, void* a, void* b);
 extern "C" void  __fastcall fn_0042b220(void* anyOut, int unusedEdx, void* func);
@@ -142,7 +140,7 @@ extern "C" SigConnection* __fastcall fn_0042b400(SignalOwner* self, int unusedEd
         return result;
     }
 
-    int* raw = (int*)fn_006a0920(4);
+    int* raw = (int*)::operator new(4);
     if (raw) {
         *raw = *group;
     }

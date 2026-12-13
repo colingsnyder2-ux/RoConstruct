@@ -333,7 +333,6 @@ RBX::DescribedCreatable<RBX::Script, RBX::Instance, RBX::sScript>::DescribedCrea
 }
 
 // INFERRED: shared-count style control block (vptr, use=1, weak=1, ptr); the real type name is unknown.
-extern "C" void* fn_006a0920(unsigned size);
 
 struct CountedBlock2008 {
     virtual ~CountedBlock2008() {}
@@ -349,7 +348,7 @@ struct Holder2008 {
 extern "C" Holder2008* __fastcall fn_005c91b0(Holder2008* self, int unusedEdx, int arg1, int arg2)
 {
     self->block = 0;
-    CountedBlock2008* b = (CountedBlock2008*)fn_006a0920(0x14);
+    CountedBlock2008* b = (CountedBlock2008*)::operator new(0x14);
     if (b) {
         b->use = 1;
         b->weak = 1;

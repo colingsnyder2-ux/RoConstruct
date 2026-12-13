@@ -22,7 +22,6 @@ struct Ptr { void* p; };  // INFERRED: G3D::ReferenceCountedPointer<T> is one po
 struct V3 { float x, y, z; };
 
 extern "C" {
-void* fn_006a0920(int size);
 void* __fastcall fn_00548570(void* self, int edx);
 void* __fastcall fn_004e6030(void* self, int edx, void* p);
 void __fastcall fn_0054c1d0(void* self, int edx, void* out);
@@ -45,7 +44,7 @@ void* __fastcall fn_004f0820(void* self, int edx, void* other);
 
 extern "C" Ptr* fn_00547610(Ptr* result, void* a, void* frame, float* outRadius)
 {
-    void* raw = fn_006a0920(0x88);
+    void* raw = ::operator new(0x88);
     void* mesh = raw ? fn_00548570(raw, 0) : 0;
     Ptr meshPtr;
     fn_004e6030(&meshPtr, 0, mesh);
@@ -59,7 +58,7 @@ extern "C" Ptr* fn_00547610(Ptr* result, void* a, void* frame, float* outRadius)
 
     *outRadius = 0;
     for (int pass = 0; pass < 1; ++pass) {
-        void* lraw = fn_006a0920(0x28);
+        void* lraw = ::operator new(0x28);
         void* level = lraw ? fn_004dd2e0(lraw, 0, 5) : 0;
         Ptr levelPtr;
         fn_004e6030(&levelPtr, 0, level);

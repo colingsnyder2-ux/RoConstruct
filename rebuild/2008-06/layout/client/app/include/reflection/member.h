@@ -21,6 +21,7 @@
 #include <iterator>
 #include <vector>
 #include <algorithm>
+#include <boost/thread/once.hpp>
 
 namespace RBX
 {
@@ -34,7 +35,7 @@ namespace RBX
 		public:
 			const Name& category;
 			const ClassDescriptor& owner;
-
+		  
 		protected:
 			MemberDescriptor(const ClassDescriptor& owner, const char* name, const char* category)
 				: Descriptor(name),
@@ -67,7 +68,7 @@ namespace RBX
 			private:
 				DescribedBase* instance;
 				typename CollectionType::const_iterator iter;
-
+			  
 			public:
 				Iterator(const typename CollectionType::const_iterator& iter, DescribedBase* instance)
 					: instance(instance),
@@ -99,7 +100,7 @@ namespace RBX
 			private:
 				const DescribedBase* instance;
 				typename CollectionType::const_iterator iter;
-
+		  
 			public:
 				ConstIterator(const typename CollectionType::const_iterator& iter, const DescribedBase* instance)
 					: instance(instance),
@@ -126,6 +127,24 @@ namespace RBX
 					return **iter;
 				}
 			};
+
+		private:
+			// INFERRED: static-local singleton (guard + boost::call_once + operator new + atexit inlined into declare at 0056c170/0056fff0, per-T copies; no out-of-line allDescriptors in the binary). Shape from mined roc_member_registry header.
+			static Collection& staticData()
+			{
+				static Collection result;
+				return result;
+			}
+			static void initStaticData()
+			{
+				staticData();
+			}
+			static Collection& allDescriptors()
+			{
+				static boost::once_flag flag = BOOST_ONCE_INIT;
+				boost::call_once(&initStaticData, flag);
+				return staticData();
+			}
 
 		protected:
 			Collection descriptors;
@@ -159,6 +178,30 @@ namespace RBX
 				{
 					(*iter)->declare(descriptor);
 				}
+				// Add this to allDescriptors (in a determanistic order)
+				{
+					typename CollectionType::iterator iter = allDescriptors().begin();
+					while (iter!=allDescriptors().end())
+					{
+						TheDescriptor* desc = *iter;
+						if (desc==descriptor)
+							goto SKIP;
+						int compare = RBX::Name::compare(const_cast<Name&>(descriptor->name), const_cast<Name&>(desc->name)) /* INFERRED: exe symbol takes Name& (AAV12@0) */;
+						if (compare<0)
+							break;
+						if (compare==0)
+						{
+							// This descriptor name already exists in a different class
+							compare = RBX::Name::compare(const_cast<Name&>(descriptor->owner.name), const_cast<Name&>(desc->owner.name));
+							// Enforce order using class name
+							if (compare<0)
+								break;
+						}
+						++iter;
+					}
+					allDescriptors().insert(iter, descriptor);
+SKIP:				;
+				}
 			}
 
 			typename CollectionType::const_iterator descriptors_begin() const
@@ -190,12 +233,12 @@ namespace RBX
 							found = true;
 							break;
 						}
-
+						
 						int compare = name.compare(descName);
 
 						if (compare < 0)
 						{
-							posEnd = i;
+							posEnd = i;	
 						}
 						else
 						{

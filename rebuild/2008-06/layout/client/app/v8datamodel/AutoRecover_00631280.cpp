@@ -21,7 +21,6 @@
 // The original has an SEH/EH frame: arg6 is a by-value owning pointer that is nulled when it is
 // moved into an 8-byte by-value temporary, which is then handed to the base constructor.
 
-extern "C" int fn_006a0920(int a1);
 
 // INFERRED: Described<Rocket>::classDescriptor is callee-cleaned and takes two stack dwords.
 extern "C" int __stdcall fn_00631060(const char* a, const char* b);
@@ -73,7 +72,7 @@ extern "C" RocketPropertyDescriptor* __fastcall fn_00631280(RocketPropertyDescri
 
     self->vtbl = g_00824134;
 
-    RocketAccessor* acc = reinterpret_cast<RocketAccessor*>(fn_006a0920(0x18));
+    RocketAccessor* acc = reinterpret_cast<RocketAccessor*>((int)::operator new(0x18));
     RocketAccessor* neu;
     if (acc) {
         acc->vtbl  = g_008472d8;

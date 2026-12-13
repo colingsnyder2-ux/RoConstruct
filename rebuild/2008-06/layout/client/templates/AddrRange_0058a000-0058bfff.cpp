@@ -31,7 +31,6 @@ struct GraphicsModeDesc {
     char  lists[5][0x18];// 0x70, 0x88, 0xa0, 0xb8, 0xd0
 };
 
-extern "C" int fn_006a0920(int a1);
 extern "C" void __fastcall fn_0056c590(void* self, int unusedEdx, const char* name, const type_info* ti);
 extern "C" void __fastcall fn_00446110(void* self, int unusedEdx, char* a, char* b);
 extern "C" void __fastcall fn_0064d530(void* self, int unusedEdx, int value, const char* name);
@@ -42,7 +41,7 @@ extern "C" const type_info g_00931434; // INFERRED: typeid(GraphicsMode)
 // INFERRED: 5 small list-like members, each with a 4-byte sentinel node pointing back at the owner
 static inline void initList(char* p)
 {
-    int* node = (int*)fn_006a0920(4);
+    int* node = (int*)::operator new(4);
     int* head;
     if (node != 0) {
         *node = (int)p;

@@ -703,3 +703,6 @@ template class RBX::Reflection::BoundFuncDesc<class RBX::Selection,class boost::
 #include "util/Name.h"
 
 template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sClasses>();
+
+// 0055a190: explicit instantiation of the class the body at 0055a190 stores the vftable of (RTTI identity, twin_lane.py, no model)
+template class RBX::Reflection::BoundFuncDesc<class RBX::Instance,class boost::shared_ptr<class std::vector<class boost::shared_ptr<class RBX::Instance>,class std::allocator<class boost::shared_ptr<class RBX::Instance> > > const > __cdecl(void),0>;

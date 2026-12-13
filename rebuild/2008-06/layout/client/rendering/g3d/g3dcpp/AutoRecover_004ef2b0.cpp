@@ -15,6 +15,7 @@
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
+#include <boost/thread/once.hpp>   // 00557330 boost::call_once (Boostonce.cpp exact)
 
 // INFERRED: all types below are reconstructed from the disassembly only; no class headers were available.
 
@@ -30,7 +31,6 @@ struct MapIter {
 };
 
 extern "C" {
-    void fn_00557330(void (*initFn)(), long* flag);                              // boost::call_once
     void __fastcall fn_00563090(void* mutex, int unusedEdx);                     // GuidRegistryMutex::lock
     void __fastcall fn_005630e0(void* mutex, int unusedEdx);                     // GuidRegistryMutex::unlock
     int  __fastcall fn_004e8720(void* self, int unusedEdx, int a1, int a2);      // map find(out, key)
@@ -38,7 +38,6 @@ extern "C" {
     int  __fastcall fn_004ea000(void* self, int unusedEdx, int a1);              // map operator[]
     void __fastcall fn_00598fa0(void* self, int unusedEdx, int ptr);             // ReferenceCountedPointer<Texture>::setPointer
     // INFERRED: the caller pops its own argument, so this is really a cdecl allocator.
-    void* fn_006a0920(unsigned size);
     void fn_004d9810();
 }
 
@@ -54,7 +53,7 @@ struct MutexGuard {
 
 extern "C" int fn_004ef2b0(const float* vec3, int arg1, const float* vec2)
 {
-    fn_00557330(fn_004d9810, &g_onceFlag_00972744);
+    boost::call_once(fn_004d9810, g_onceFlag_00972744);
     char* reg = g_registry_0097272c;
     MutexGuard guard(reg + 0x10);
 
@@ -72,7 +71,7 @@ extern "C" int fn_004ef2b0(const float* vec3, int arg1, const float* vec2)
     char* endNode = *(char**)(map + 0x18);
 
     if (it.node == endNode) {
-        void* mem = fn_006a0920(0x8c);
+        void* mem = ::operator new(0x8c);
         int obj = 0;
         if (mem)
             obj = fn_004fd960(mem, 0, (int)vec3, arg1, (int)vec2);

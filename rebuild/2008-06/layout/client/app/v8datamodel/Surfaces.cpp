@@ -3,6 +3,7 @@
 // Layout (constructor 005ecbb0): six 8-byte Surface members, Top +0x0 (NORM_Y), Bottom +0x8 (NORM_Y_NEG),
 // Left +0x10 (NORM_X_NEG), Right +0x18 (NORM_X), Front +0x20 (NORM_Z_NEG), Back +0x28 (NORM_Z), each built by
 // Surface(PartInstance*, NormalId) 005f1270.
+#include <boost/thread/once.hpp>   // 00557330 boost::call_once (Boostonce.cpp exact)
 #undef _RELEASEASSERT
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Surfaces.h"
@@ -167,16 +168,16 @@ namespace RBX
 	{
 		switch (face)
 		{
-		case NORM_X:
-			return desc_RightType;
-		case NORM_Z:
-			return desc_BackType;
-		case NORM_X_NEG:
-			return desc_LeftType;
 		case NORM_Y_NEG:
 			return desc_BottomType;
+		case NORM_Z:
+			return desc_BackType;
 		case NORM_Z_NEG:
 			return desc_FrontType;
+		case NORM_X:
+			return desc_RightType;
+		case NORM_X_NEG:
+			return desc_LeftType;
 		default:
 		case NORM_Y:
 			return desc_TopType;
@@ -188,16 +189,16 @@ namespace RBX
 	{
 		switch (face)
 		{
-		case NORM_X:
-			return desc_RightSurfaceInput;
-		case NORM_Z:
-			return desc_BackSurfaceInput;
-		case NORM_X_NEG:
-			return desc_LeftSurfaceInput;
 		case NORM_Y_NEG:
 			return desc_BottomSurfaceInput;
+		case NORM_Z:
+			return desc_BackSurfaceInput;
 		case NORM_Z_NEG:
 			return desc_FrontSurfaceInput;
+		case NORM_X:
+			return desc_RightSurfaceInput;
+		case NORM_X_NEG:
+			return desc_LeftSurfaceInput;
 		default:
 		case NORM_Y:
 			return desc_TopSurfaceInput;
@@ -209,16 +210,16 @@ namespace RBX
 	{
 		switch (face)
 		{
-		case NORM_X:
-			return desc_RightParamA;
-		case NORM_Z:
-			return desc_BackParamA;
-		case NORM_X_NEG:
-			return desc_LeftParamA;
 		case NORM_Y_NEG:
 			return desc_BottomParamA;
+		case NORM_Z:
+			return desc_BackParamA;
 		case NORM_Z_NEG:
 			return desc_FrontParamA;
+		case NORM_X:
+			return desc_RightParamA;
+		case NORM_X_NEG:
+			return desc_LeftParamA;
 		default:
 		case NORM_Y:
 			return desc_TopParamA;
@@ -230,16 +231,16 @@ namespace RBX
 	{
 		switch (face)
 		{
-		case NORM_X:
-			return desc_RightParamB;
-		case NORM_Z:
-			return desc_BackParamB;
-		case NORM_X_NEG:
-			return desc_LeftParamB;
 		case NORM_Y_NEG:
 			return desc_BottomParamB;
+		case NORM_Z:
+			return desc_BackParamB;
 		case NORM_Z_NEG:
 			return desc_FrontParamB;
+		case NORM_X:
+			return desc_RightParamB;
+		case NORM_X_NEG:
+			return desc_LeftParamB;
 		default:
 		case NORM_Y:
 			return desc_TopParamB;
@@ -312,7 +313,6 @@ struct Local_005ee210_EnumDesc {
 };
 
 // INFERRED: callee types; real symbols are boost::call_once and a static enum descriptor accessor.
-extern "C" void __cdecl fn_00557330(void (__cdecl* initializer)(), int* flag);
 extern "C" Local_005ee210_EnumDesc* __cdecl fn_005ed5c0();
 extern "C" void __cdecl fn_005ed620();
 
@@ -325,9 +325,7 @@ extern "C" void* __fastcall fn_005ee210(Local_005ee210_Self* self, int unusedEdx
 {
     volatile int state = 0;
     value = self->getter->get(value);
-    fn_00557330(
-        reinterpret_cast<void (__cdecl*)()>(((int)&g_005ed620)),
-        reinterpret_cast<int*>(((int)&g_0097b11c)));
+    boost::call_once(reinterpret_cast<void (*)()>(reinterpret_cast<void (__cdecl*)()>(((int)&g_005ed620))), *reinterpret_cast<long*>(reinterpret_cast<int*>(((int)&g_0097b11c))));
     Local_005ee210_EnumDesc* descriptor = fn_005ed5c0();
     descriptor->convert(result, &value);
     return result;
@@ -338,7 +336,6 @@ extern "C" void* __fastcall fn_005ee210(Local_005ee210_Self* self, int unusedEdx
 typedef unsigned int (__thiscall* Local_005ee310_GetFn)(void*, void*);
 extern "C" void __cdecl fn_005ed690();
 extern "C" int g_0097b120;
-extern "C" void __cdecl fn_00557330(void (__cdecl*)(), int*);
 extern "C" char* __cdecl fn_005ed630();
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo();
 
@@ -346,7 +343,7 @@ extern "C" int __fastcall fn_005ee310(void* self, int unusedEdx, void* object)
 {
     void* source = *reinterpret_cast<void**>(reinterpret_cast<char*>(self) + 0x1c);
     unsigned int index = (*reinterpret_cast<Local_005ee310_GetFn**>(source))[2](source, object);
-    fn_00557330(fn_005ed690, &g_0097b120);
+    boost::call_once(fn_005ed690, *reinterpret_cast<long*>(&g_0097b120));
     char* table = fn_005ed630();
 
     if (index < static_cast<unsigned int>(*reinterpret_cast<int* volatile*>(table + 0xe0) - *reinterpret_cast<int**>(table + 0xdc))) {
@@ -375,3 +372,25 @@ void __stdcall sub_005eecc0(Reflection::DescribedBase* instance, const XmlElemen
 #include "reflection/Metadata.h"
 
 template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sFunctions>();
+
+// 2008-06 native StringConverter<SurfaceType>::convertToValue/convertToString (inactive).
+// Uses EnumDesc<SurfaceType>::singleton() for string<->enum conversion.
+
+#include "util/SurfaceType.h"
+#include "util/Utilities.h"
+#include "reflection/enumconverter.h"
+
+namespace RBX
+{
+    template<>
+    bool StringConverter<SurfaceType>::convertToValue(const std::string& text, SurfaceType& value)
+    {
+        return Reflection::EnumDesc<SurfaceType>::singleton().convertToValue(text, value);
+    }
+
+    template<>
+    std::string StringConverter<SurfaceType>::convertToString(const SurfaceType& value)
+    {
+        return Reflection::EnumDesc<SurfaceType>::singleton().convertToString(value);
+    }
+}

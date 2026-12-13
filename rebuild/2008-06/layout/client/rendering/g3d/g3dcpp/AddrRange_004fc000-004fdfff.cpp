@@ -62,7 +62,6 @@ struct LevelBuilderObj {
 extern "C" void* g_00827154[];
 extern "C" void* g_00827134[];
 
-extern "C" int  fn_006a0920(int a1);
 extern "C" void __fastcall fn_00548570(MeshObj* self, int unusedEdx);                       // RBX::RenderBase::Mesh::Mesh()
 extern "C" Level* __fastcall fn_004dd2e0(Level* self, int unusedEdx, int primitive);        // Mesh::Level::Level(Primitive)
 extern "C" void __fastcall fn_004dcbb0(LevelArray* self, int unusedEdx, LevelPtr* item);    // Array<RCP<Level>>::append
@@ -88,7 +87,7 @@ extern "C" MeshObj* __fastcall fn_004fcfb0(MeshObj* self, int unusedEdx, const V
     self->kind = 2;
 
     Level* lvl = 0;
-    void* mem = (void*)fn_006a0920(0x28);
+    void* mem = (void*)::operator new(0x28);
     if (mem)
         lvl = fn_004dd2e0((Level*)mem, 0, 5);
 

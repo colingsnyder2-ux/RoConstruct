@@ -1,10 +1,10 @@
 // INFERRED: layouts guessed from the disassembly; the registry is a singleton with a mutex
 // at +0x10, a hash container at +8/+0xc, and two std::map-like trees at +0x34 and +0x54.
+#include <boost/thread/once.hpp>   // 00557330 boost::call_once (Boostonce.cpp exact)
 #include <windows.h>
 
 extern "C" int __fastcall fn_004e6c30(void* self, int unusedEdx, int a1, int a2);
 extern "C" int __fastcall fn_004e6c90(void* self, int unusedEdx, int a1, int a2);
-extern "C" void fn_00557330(void (*once)(), long* flag);
 extern "C" void __fastcall fn_00563090(void* mutex);
 extern "C" void __fastcall fn_005630e0(void* mutex);
 extern "C" void fn_004d9750();
@@ -47,7 +47,7 @@ extern long g_registryOnce;    // 0x97273c
 
 extern "C" void fn_004ec220()
 {
-    fn_00557330(fn_004d9750, &g_registryOnce);
+    boost::call_once(fn_004d9750, g_registryOnce);
     Registry* r = g_registry;
     fn_00563090((char*)r + 0x10);
 
@@ -78,10 +78,8 @@ struct Vec2 { float x, y; };
 struct Key { Vec3 v; int normalId; Vec2 uv; };
 
 extern "C" void fn_004d9750();
-extern "C" void fn_00557330(void (*f)(), long* flag);
 extern "C" int __fastcall fn_004e8720(void* self, int unusedEdx, int a1, int a2);
 extern "C" void* __fastcall fn_004ea000(void* self, int unusedEdx, int a1);
-extern "C" void* __fastcall fn_006a0920(void* self, int unusedEdx, int a1);
 extern "C" void* __fastcall fn_004f4b20(void* self, int unusedEdx, Vec3* v, int n, Vec2* uv);
 extern "C" void __fastcall fn_00563090(void* self);
 extern "C" void __fastcall fn_005630e0(void* self);
@@ -94,7 +92,7 @@ extern Cache* g_cache_00972724;
 
 extern "C" void* fn_004edeb0(Vec3* v, int normalId, Vec2* uv)
 {
-    fn_00557330(fn_004d9750, &g_once_flag_00972738);
+    boost::call_once(fn_004d9750, g_once_flag_00972738);
     Cache* c = g_cache_00972724;
     void* mtx = (char*)c + 0x10;
     fn_00563090(mtx);
@@ -111,7 +109,7 @@ extern "C" void* fn_004edeb0(Vec3* v, int normalId, Vec2* uv)
 
     void* result;
     if (it[1] == *(int*)(map + 0x18)) {
-        void* mem = fn_006a0920(0, 0, 0x8c);
+        void* mem = ::operator new(0x8c);
         result = mem ? fn_004f4b20(mem, 0, v, normalId, uv) : 0;
         void* slot = fn_004ea000(map, 0, (int)&key);
         fn_00598fa0(slot, 0, result);

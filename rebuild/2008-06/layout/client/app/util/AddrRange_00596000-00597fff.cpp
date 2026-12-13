@@ -29,7 +29,6 @@ struct Holder {
 // INFERRED: unknown global at the old address 0x832358 (a vtable of the object stored in the holder).
 extern "C" char g_00832358[];
 
-extern "C" int  fn_006a0920(int a1);
 extern "C" int  __fastcall fn_00596a50(void* self, int unusedEdx, int a1, int a2);
 extern "C" void __fastcall fn_00596470(void* self);
 // StringConverter<CoordinateFrame>::convertToValue(const std::string&, CoordinateFrame&-ish)
@@ -43,7 +42,7 @@ extern "C" Holder* __fastcall fn_00597080(Holder* self, int unusedEdx,
 {
     self->vtbl = 0;
     if (!fn_0060a2f0(&arg1)) {
-        int obj = fn_006a0920(0x50);
+        int obj = (int)::operator new(0x50);
         // INFERRED: ecx is left holding &arg1 from the earlier lea
         fn_00596a50(&arg1, 0, obj, (int)&arg1);
         self->ptr = obj;

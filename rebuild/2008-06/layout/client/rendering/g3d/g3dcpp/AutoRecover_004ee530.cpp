@@ -15,20 +15,18 @@
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
+#include <G3D/System.h>
+#include <boost/thread/once.hpp>   // 00557330 boost::call_once (Boostonce.cpp exact)
 
 // INFERRED: unknown callees declared via fn_ externs; the structure is guessed from the disassembly and has not been compiled or diffed.
 extern "C" {
-void fn_00557330(void (*fn)(), long* flag);                       // boost::call_once, cdecl
 int __fastcall fn_00563090(void* self, int unusedEdx);            // GuidRegistryMutex::lock
 int __fastcall fn_005630e0(void* self, int unusedEdx);            // GuidRegistryMutex::unlock
-void* fn_00508580(unsigned size, unsigned align);                 // G3D::System::alignedMalloc
-void fn_00508a30(void* p, unsigned char v, unsigned n);           // G3D::System::memset
 int __fastcall fn_004e93b0(void* self, int unusedEdx, int a1, int a2);
-int __fastcall fn_004d7e30(void* self, int unusedEdx);
+int __fastcall fn_004d7e30(void* self);
 int __fastcall fn_004e5cd0(void* self, int unusedEdx, int a1);
 int __fastcall fn_004e7630(void* self, int unusedEdx, int a1, int a2);
 int __fastcall fn_004e5d30(void* self, int unusedEdx, int a1);
-int fn_006a0920(int a1);
 int fn_004eca60(void);
 int __fastcall fn_004fa590(void* self, int unusedEdx, int a1, int a2);  // TorsoMesh ctor
 void __fastcall fn_00598fa0(void* self, int unusedEdx, void* p);        // setPointer
@@ -45,7 +43,7 @@ extern unsigned char* g_registry_00972730;
 extern "C" void* fn_004ee530(int pos, unsigned key)
 {
     unsigned char* reg = g_registry_00972730;
-    fn_00557330(init_004d9870, (long*)&g_onceFlag_00972748);
+    boost::call_once(init_004d9870, *(long*)&g_onceFlag_00972748);
     void* mtx = reg + 0x10;
     fn_00563090(mtx, 0);
 
@@ -56,10 +54,10 @@ extern "C" void* fn_004ee530(int pos, unsigned key)
         n = *(unsigned char**)(n + 0x18);
 
     if (!n) {
-        void* tmp = fn_00508580(0x28, 0x10);
-        fn_00508a30(tmp, 0, 0x28);
+        void* tmp = G3D::System::alignedMalloc(0x28, 0x10);
+        G3D::System::memset(tmp, 0, 0x28);
         fn_004e93b0(reg, 0, (int)&key, (int)&tmp);
-        fn_004d7e30(&tmp, 0);
+        fn_004d7e30(&tmp);
         buckets = *(unsigned char***)(reg + 8);
         nb = *(unsigned*)(reg + 0xc);
         n = buckets[key % nb];
@@ -75,7 +73,7 @@ extern "C" void* fn_004ee530(int pos, unsigned key)
     int* slot = (int*)fn_004e5d30(entry, 0, pos);
     int* obj = (int*)*slot;
     if (!obj) {
-        void* mem = (void*)fn_006a0920(0x8c);
+        void* mem = (void*)::operator new(0x8c);
         obj = 0;
         if (mem)
             obj = (int*)fn_004fa590(mem, 0, pos, key);

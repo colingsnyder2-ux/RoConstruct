@@ -113,5 +113,5 @@ namespace RBX
 	}
 }
 
-#include "../../../../../../tools/rbxgs/Client/App/include/util/Rect.h"
+#include "util/Rect.h"
 

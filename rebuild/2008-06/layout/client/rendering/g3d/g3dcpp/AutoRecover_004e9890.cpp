@@ -15,12 +15,12 @@
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
+#include <G3D/System.h>
 
 extern "C" int __fastcall fn_004e7880(void* self, int unusedEdx, int a1);
 extern "C" int __fastcall fn_004e8b80(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6, int a7);
-extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
+extern "C" int __fastcall fn_004d7e30(void* self);
 extern "C" int __fastcall fn_004e5e10(void* self, int unusedEdx, int newSize);
-extern "C" void* __cdecl fn_00508530(unsigned int size);
 
 // INFERRED: G3D Table<MeshDirectedEdgeKey, Array<int>> node, 0x1c bytes
 struct EdgeNode {
@@ -50,7 +50,7 @@ extern "C" void __fastcall fn_004e9890(EdgeTable* self, int unusedEdx, unsigned 
     EdgeNode* n = self->bucket[b];
 
     if (n == 0) {
-        EdgeNode* nn = (EdgeNode*)fn_00508530(0x1c);
+        EdgeNode* nn = (EdgeNode*)G3D::System::malloc(0x1c);
         if (nn) {
             EdgeValue tmp(*value);
             n = (EdgeNode*)(size_t)fn_004e8b80(nn, 0, *(int*)&tmp, ((int*)&tmp)[1], ((int*)&tmp)[2], ((int*)&tmp)[3], code, 0, *key);
@@ -69,7 +69,7 @@ extern "C" void __fastcall fn_004e9890(EdgeTable* self, int unusedEdx, unsigned 
         if (code == n->hashCode && n->key == code) {
             EdgeValue* dst = (EdgeValue*)n->value;
             if (dst != value) {
-                fn_004d7e30(dst, 0);
+                fn_004d7e30(dst);
                 fn_004e7880(dst, 0, (int)value);
             }
             return;
@@ -84,7 +84,7 @@ extern "C" void __fastcall fn_004e9890(EdgeTable* self, int unusedEdx, unsigned 
     }
 
     b = code % self->numBuckets;
-    EdgeNode* nn = (EdgeNode*)fn_00508530(0x1c);
+    EdgeNode* nn = (EdgeNode*)G3D::System::malloc(0x1c);
     EdgeNode* result = 0;
     if (nn) {
         EdgeValue tmp(*value);

@@ -23,7 +23,6 @@
 extern "C" void* __fastcall fn_0056c590(void* self, int unusedEdx, const char* name, const void* typeInfo);
 extern "C" void* __fastcall fn_00446110(void* self, int unusedEdx, void* a, void* b);
 extern "C" void __fastcall fn_0064d530(void* self, int unusedEdx, int value, const char* name);
-extern "C" int fn_006a0920(int a1);
 
 extern "C" char g_009452a0[];   // type_info of the enum (INFERRED)
 extern "C" char g_0082e2fc[];   // vtable (INFERRED)
@@ -31,7 +30,7 @@ extern "C" char g_0082e2fc[];   // vtable (INFERRED)
 static void initList(char* base)
 {
     // INFERRED: empty container with a freshly allocated sentinel node
-    int* head = (int*)fn_006a0920(4);
+    int* head = (int*)::operator new(4);
     if (head)
         *head = (int)base;
     else

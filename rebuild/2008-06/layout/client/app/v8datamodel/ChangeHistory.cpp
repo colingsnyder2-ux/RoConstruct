@@ -222,3 +222,8 @@ extern "C" DestIter* fn_00588240(DestIter* out, TreeIter first, TreeIter last, D
     out->b = dest.b;
     return out;
 }
+
+RBX::HistoryRecord::HistoryRecord(ChangeHistoryService* owner)
+    : service(owner)
+{
+}

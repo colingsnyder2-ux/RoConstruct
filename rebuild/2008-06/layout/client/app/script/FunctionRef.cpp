@@ -16,7 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "../../../../../../tools/rbxgs/Client/App/include/script/ThreadRef.h"
+#include "script/ThreadRef.h"
 
 namespace RBX
 {

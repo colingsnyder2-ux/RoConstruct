@@ -30,7 +30,6 @@ extern "C" {
     // INFERRED: vtable of the derived mesh class (unknown global)
     extern void* g_008271b8[];
 
-    int  fn_006a0920(int a1);                                          // operator new
     void __fastcall fn_00548570(void* self, int unusedEdx);            // Mesh::Mesh()
     void* __fastcall fn_004dd2e0(void* self, int unusedEdx, int prim); // Level::Level(Primitive)
     void __fastcall fn_004dcbb0(void* arr, int unusedEdx, void* rcpLevel); // Array<RCP<Level>>::append
@@ -78,7 +77,7 @@ extern "C" MeshSelf* __fastcall fn_005004d0(MeshSelf* self, int unusedEdx, const
     float bevel = *pm * 0.1f;
 
     RcObj* level = 0;
-    void* mem = (void*)fn_006a0920(0x28);
+    void* mem = (void*)::operator new(0x28);
     if (mem)
         level = (RcObj*)fn_004dd2e0(mem, 0, 5);
 

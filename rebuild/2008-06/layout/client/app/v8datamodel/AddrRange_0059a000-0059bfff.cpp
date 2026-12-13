@@ -41,7 +41,6 @@ extern "C" void __fastcall fn_0059a350(Self* self, int unusedEdx)
     }
 }
 
-extern "C" void* fn_006a0920(unsigned size);
 extern "C" int g_00832bcc[]; // vtable of GetSet (0x832bcc)
 
 struct Local_0059a7c0 {
@@ -60,7 +59,7 @@ extern "C" Local_0059a7c0** __fastcall fn_0059a7c0(Local_0059a7c0** self, int un
     int* args = (int*)_AddressOfReturnAddress() + 1;
     Local_0059a7c0** ret = (Local_0059a7c0**)args[0];
     Local_0059a7c0* p = 0;
-    Local_0059a7c0* mem = (Local_0059a7c0*)fn_006a0920(0x28);
+    Local_0059a7c0* mem = (Local_0059a7c0*)::operator new(0x28);
     if (mem) {
         mem->vtbl = g_00832bcc;
         mem->f8 = args[1];

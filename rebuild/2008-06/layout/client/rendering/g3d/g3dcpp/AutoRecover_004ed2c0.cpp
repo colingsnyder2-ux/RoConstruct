@@ -15,11 +15,11 @@
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
+#include <boost/thread/once.hpp>   // 00557330 boost::call_once (Boostonce.cpp exact)
 
 // INFERRED: structure is a loose analog; the real types are nested hash tables of
 #include <windows.h>
 
-extern "C" void fn_00557330(void (*init)(), long* flag);
 extern "C" void __fastcall fn_00563090(void* mutex, int unusedEdx);
 extern "C" void __fastcall fn_005630e0(void* mutex, int unusedEdx);
 extern "C" void fn_004d9810();
@@ -70,7 +70,7 @@ struct TreeNode {
 
 extern "C" void fn_004ed2c0()
 {
-    fn_00557330(fn_004d9810, &g_00972744);
+    boost::call_once(fn_004d9810, g_00972744);
     Registry* reg = (Registry*)g_0097272c;
     void* mutex = (char*)reg + 0x10;
     fn_00563090(mutex, 0);

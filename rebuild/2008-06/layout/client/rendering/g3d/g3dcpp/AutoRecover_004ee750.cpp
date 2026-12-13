@@ -29,7 +29,6 @@ extern "C" void __cdecl fn_004d9870();
 extern "C" long g_00972748;
 extern "C" char* g_00972730;
 extern "C" int __fastcall fn_004e8690(void* self, int unusedEdx, int a1, int a2);
-extern "C" int __fastcall fn_006a0920(void* self, int unusedEdx, int a1);
 extern "C" int __fastcall fn_004ea140(void* self, int unusedEdx, int a1);
 extern "C" void* __cdecl operator_new_006a0920(unsigned);
 extern "C" RBX::ViewNew::TorsoMesh* __fastcall fn_004fa700(void* self, int unusedEdx, const G3D::Vector3* v, int normalId);
@@ -53,7 +52,7 @@ extern "C" void* __cdecl fn_004ee750(const G3D::Vector3* v, int normalId)
     MapNode* head = *(MapNode**)map;
     MapNode* found = (MapNode*)it;
     if (found == *(MapNode**)(map + 0x18)) {
-        void* mem = (void*)(unsigned)fn_006a0920(0, 0, 0x8c);
+        void* mem = (void*)(unsigned)::operator new(0x8c);
         RBX::ViewNew::TorsoMesh* mesh = 0;
         if (mem)
             mesh = fn_004fa700(mem, 0, v, normalId);

@@ -164,7 +164,7 @@ namespace RBX
 namespace RBX
 {
 	const char sBackpackItem[] = "BackpackItem";        // 0083a730 (doDeclare / classDescriptor)
-	const char sHopperBin[] = "HopperBin";              // 0083a740
+// dd: definition dropped (winner NameConstants2008B.obj / Hopper.obj): const char sHopperBin[] = "HopperBin";              // 0083a740
 	const char sStarterPackService[] = "StarterPack";   // 0083a74c (also the constructor's setName)
 	const char sLegacyHopperService[] = "Hopper";       // 0083a758 (also the constructor's setName)
 

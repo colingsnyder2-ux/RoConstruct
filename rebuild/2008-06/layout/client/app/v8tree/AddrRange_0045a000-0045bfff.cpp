@@ -43,7 +43,6 @@ struct CountedImplStub {
 };
 
 // INFERRED: callee is operator new(0x14); the disassembly shows a single pushed argument.
-extern "C" void* fn_006a0920(int size);
 
 // vtable of sp_counted_impl_pd<Instance*, Creatable<Instance>::Deleter>
 // INFERRED: unknown global, declared as an array so its address is the vtable pointer.
@@ -57,7 +56,7 @@ extern "C" SharedCountStub* __fastcall fn_0045b8c0(SharedCountStub* self, int un
 {
     self->pi_ = 0;
     try {
-        CountedImplStub* impl = (CountedImplStub*)fn_006a0920(0x14);
+        CountedImplStub* impl = (CountedImplStub*)::operator new(0x14);
         if (impl) {
             impl->use_count = 1;
             impl->weak_count = 1;
