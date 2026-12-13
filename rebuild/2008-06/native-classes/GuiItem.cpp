@@ -178,7 +178,12 @@ namespace RBX {
 }
 
 namespace RBX {
-// dedup: RBX::GuiItem::menuEnabledFill defined in 00618a40.obj
+// dls 2026-12-13: restored; 00618a40.obj (n28) no longer defines it, so the analog lib GuiItem member was pulled for it.
+const G3D::Color4& GuiItem::menuEnabledFill()
+{
+    static G3D::Color4 c(0.3f, 0.3f, 0.3f, 1.0f);
+    return c;
+}
 
 
 
@@ -186,7 +191,12 @@ namespace RBX {
 }
 
 namespace RBX {
-// dedup: RBX::GuiItem::menuDisabledFill defined in 00618a40.obj
+// dls 2026-12-13: restored; 00618a40.obj (n28) no longer defines it, so the analog lib GuiItem member was pulled for it.
+const G3D::Color4& GuiItem::menuDisabledFill()
+{
+    static G3D::Color4 c(0.6f, 0.6f, 0.6f, 1.0f);
+    return c;
+}
 
 
 
