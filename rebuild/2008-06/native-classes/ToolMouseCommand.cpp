@@ -8,7 +8,7 @@
 
 namespace RBX
 {
-	const char sToolMouseCommand[] = "ToolMouseCommand";
+	char sToolMouseCommand[] = "ToolMouseCommand";
 
 	ToolMouseCommand::ToolMouseCommand(Workspace* workspace, Tool* tool)
 		: Base(workspace),

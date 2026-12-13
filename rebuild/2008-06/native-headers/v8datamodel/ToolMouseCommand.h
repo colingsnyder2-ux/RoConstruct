@@ -4,7 +4,7 @@
 
 namespace RBX
 {
-	extern const char sToolMouseCommand[];
+	extern char sToolMouseCommand[]; // 2008 RTTI names mangle the template arg as 3PADA (char[], .data), see ??_R0 Described<...>
 
 	class Tool;
 

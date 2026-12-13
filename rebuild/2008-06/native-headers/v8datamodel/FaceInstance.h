@@ -7,7 +7,7 @@
 
 namespace RBX 
 {
-	extern char sFaceInstance[];
+	extern const char sFaceInstance[]; // 2008 RTTI names mangle the template arg as 3QBDB (const char[]), see ??_R0 Described<FaceInstance,...>
 
 	class FaceInstance : public Reflection::Described<FaceInstance, sFaceInstance, Instance>, public IRenderable 
 	{

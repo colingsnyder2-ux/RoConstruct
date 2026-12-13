@@ -18,7 +18,7 @@
 
 namespace RBX
 {
-	extern const char sMessage[];
+	extern char sMessage[]; // 2008 RTTI names mangle the template arg as 3PADA (char[], .data), see ??_R0 Described<...>
 
 	class Message : public DescribedCreatable<Message, Instance, sMessage>, public IRenderable
 	{
@@ -51,7 +51,7 @@ namespace RBX
 		void setText(const std::string& value);    // 005dd280
 	};
 
-	extern const char sHint[];
+	extern char sHint[];
 
 	class Hint : public DescribedCreatable<Hint, Message, sHint>
 	{
