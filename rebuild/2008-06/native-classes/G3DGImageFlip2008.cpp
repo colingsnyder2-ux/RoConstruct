@@ -26,76 +26,8 @@
 
 namespace G3D {
 
-void GImage::flipRGBAVertical(
-    const uint8*            in,
-    uint8*                  out,
-    int                     width,
-    int                     height) {
+// GImage::flipRGBAVertical and GImage::convertToRGB: duplicates; the linked definitions come from
+// the gimage.cpp unit (Unit_0050eef0.obj). Cut 12-13 (owner option a).
 
-    
-    // Allocate a temp row so the operation
-    // is still safe if in == out
-    uint8* temp = (uint8*)System::malloc(width * 4);
-#line 393
-    alwaysAssertM(temp != NULL, "Out of memory");
-
-    int oneRow = width * 4;
-
-    // if height is an odd value, don't swap odd middle row
-    for (int i = 0; i < height / 2; ++i) {
-        int topOff = i * oneRow;
-        int botOff = (height - i - 1) * oneRow;
-        System::memcpy(temp,         in + topOff, oneRow);
-        System::memcpy(out + topOff, in + botOff, oneRow);
-        System::memcpy(out + botOff, temp,        oneRow);
-    }
-
-    System::free(temp);
-}
-
-////////////////////////////////////////////////////////////////////////////////////////
-
-void GImage::convertToRGB() {
-    switch(channels) {
-    case 1:
-        {            
-            // Spread
-            uint8* old = _byte;
-            _byte = NULL;
-            resize(width, height, 3);
-            for (int i = width * height - 1; i >= 0; --i) {
-                const uint8  s = old[i];
-                Color3uint8& d = ((Color3uint8*)_byte)[i]; 
-                d.r = d.g = d.b = s;
-            }
-            System::free(old);
-        }
-        break;
-
-    case 3:
-		return;
-
-    case 4:
-		// Strip alpha
-        {            
-            Color4uint8* old = (Color4uint8*)_byte;
-            _byte = NULL;
-            resize(width, height, 3);
-            for (int i = width * height - 1; i >= 0; --i) {
-                const Color4uint8   s = old[i];
-                Color3uint8&        d = ((Color3uint8*)_byte)[i]; 
-                d.r = s.r;
-                d.g = s.g;
-                d.b = s.b;
-            }
-            System::free(old);
-        }
-        break;
-
-    default:
-#line 3072
-        alwaysAssertM(false, "Bad number of channels in input image");
-    }
-}
 
 }
