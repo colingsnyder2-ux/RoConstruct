@@ -44,7 +44,9 @@ worker_thread::work_result ContentProvider::processRequests()
 }
 template<> Reflection::ClassDescriptor& Reflection::Described<ContentProvider, sContentProvider,
     NonFactoryProduct<Instance, sContentProvider> >::classDescriptor() {
-    static Reflection::ClassDescriptor descriptor(Instance::classDescriptor(), "ContentProvider");
+    // sContentProvider, not a literal: classDescriptor 005612b0 pushes 009441cc, the .data name array (the original
+    // has no separate "ContentProvider" string; datascan conflicting-mapping 12-13).
+    static Reflection::ClassDescriptor descriptor(Instance::classDescriptor(), sContentProvider);
     return descriptor;
 }
 ContentProvider::ContentProvider()
