@@ -2219,7 +2219,7 @@
 "C:\Users\colin\RoConstruct\out\one-build\fresh\SleepStageStepContacts.obj"
 "C:\Users\colin\RoConstruct\out\one-build\fresh\RoundRobinFindTarget.obj"
 "C:\Users\colin\RoConstruct\out\one-build\native-sources\ReplicatorReadInstanceNew.obj"
-"C:\Users\colin\RoConstruct\out\one-build\fresh\EnumDescriptorRegistry.obj"
+"C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/ox/EnumDescriptorRegistry.obj"
 "C:\Users\colin\RoConstruct\out\one-build\fresh\Boostmutex.obj"
 "C:\Users\colin\RoConstruct\out\one-build\fresh\ApplicationExceptionLog.obj"
 "C:\Users\colin\RoConstruct\out\one-build\fresh\G3DGLCaps.obj"
@@ -3400,8 +3400,7 @@
 "C:\Users\colin\RoConstruct\out\one-build\link\stage\a65d5020\client_win_BrowserViewExternalRegistration.cpp.obj"
 "C:\Users\colin\RoConstruct\out\one-build\link\stage\a65d5020\client_win_CAppObjectSafety.cpp.obj"
 "C:\Users\colin\RoConstruct\out\one-build\link\stage\a65d5020\client_win_CBrowserDocManager.cpp.obj"
-"C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/n50/OniMimic.obj"
-"C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/da/AS/client_win_CClassTreeView.cpp.obj"
+"C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/ox/ctv/client_win_CClassTreeView.cpp.obj"
 "C:\Users\colin\RoConstruct\out/one-build/native-sources/cand/ccontent/client_win_CContentRegistration.cpp.obj"
 "C:\Users\colin\RoConstruct\out\one-build\link\stage\a65d5020\client_app_unclassified_CRobloxApp.cpp.obj"
 "C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/da/AS/client_win_CInsertObjectDialog.cpp.obj"
@@ -5748,18 +5747,6 @@
 /alternatename:?allocate@TwoDManager@@QAEXI@Z=?createVertexBuffer@TwoDManager@Ogre@@AAEXI@Z
 /alternatename:?setup@TwoDManager@@QAEXXZ=?prepareRenderState@TwoDManager@Ogre@@AAEXXZ
 /include:??$_Allocate@H@std@@YAPAHIPAH@Z
-/alternatename:?baseInitialize@CClassTreeView@@QAEXXZ=?OnInitialUpdate@CView@@UAEXXZ
-/alternatename:?compareItems@@YGHJJJ@Z=?compareItems@CClassTreeView@@SGHJJJ@Z
-/alternatename:?getBegin@@YAPAUIterator@@PAU1@@Z=?enumsBegin@EnumDescriptor@Reflection@RBX@@SA?AV?$_Vector_const_iterator@PBVEnumDescriptor@Reflection@RBX@@V?$allocator@PBVEnumDescriptor@Reflection@RBX@@@std@@@std@@XZ
-/alternatename:?getDescriptor@@YAPAXXZ=?rootDescriptor@ClassDescriptor@Reflection@RBX@@SAAAV123@XZ
-/alternatename:?getEnd@@YAPAUIterator@@PAU1@@Z=?enumsEnd@EnumDescriptor@Reflection@RBX@@SA?AV?$_Vector_const_iterator@PBVEnumDescriptor@Reflection@RBX@@V?$allocator@PBVEnumDescriptor@Reflection@RBX@@@std@@@std@@XZ
-/alternatename:?getMutex@@YAPAUMutex@@XZ=?axes@Shape@G3D@@UAEAAVCoordinateFrame@2@XZ
-/alternatename:?lock@Mutex@@QAEXXZ=?lock@GuidRegistryMutex@RBX@@QAEXXZ
-/alternatename:?populate@CClassTreeView@@QAEXPAX@Z=?addClass@CClassTreeView@@QAEXPBVClassDescriptor@Reflection@RBX@@@Z
-/alternatename:?unlock@Mutex@@QAEXXZ=?unlock@GuidRegistryMutex@RBX@@QAEXXZ
-/alternatename:?visitItem@CClassTreeView@@QAEXPAX@Z=?addEnum@CClassTreeView@@QAEXPBVEnumDescriptor@Reflection@RBX@@@Z
-/alternatename:?visitRange@@YA?AUFunction@@UIterator@@0U1@@Z=??$for_each@V?$_Vector_const_iterator@PBVEnumDescriptor@Reflection@RBX@@V?$allocator@PBVEnumDescriptor@Reflection@RBX@@@std@@@std@@V?$bind_t@XV?$mf1@XVCClassTreeView@@PBVEnumDescriptor@Reflection@RBX@@@_mfi@boost@@V?$list2@V?$value@PAVCClassTreeView@@@_bi@boost@@V?$arg@$00@3@@_bi@3@@_bi@boost@@@std@@YA?AV?$bind_t@XV?$mf1@XVCClassTreeView@@PBVEnumDescriptor@Reflection@RBX@@@_mfi@boost@@V?$list2@V?$value@PAVCClassTreeView@@@_bi@boost@@V?$arg@$00@3@@_bi@3@@_bi@boost@@V?$_Vector_const_iterator@PBVEnumDescriptor@Reflection@RBX@@V?$allocator@PBVEnumDescriptor@Reflection@RBX@@@std@@@0@0V123@@Z
-/alternatename:_SendMessageA=__imp__SendMessageA@16
 "C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/n50/Inferred_0060ec60.obj"
 "C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/dls/2/CreateObjFix.obj"
 "C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/n50/BindTFix.obj"

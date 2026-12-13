@@ -68,14 +68,10 @@ namespace RBX
 			}
 		  
 		public:
-			static std::vector<const EnumDescriptor*>::const_iterator enumsBegin()
-			{
-				return allEnums().begin();
-			}
-			static std::vector<const EnumDescriptor*>::const_iterator enumsEnd()
-			{
-				return allEnums().end();
-			}
+			// Out of line: 0056bff0 / 0056c020 sit after allEnums 0056bf90 in the registry unit, and CClassTreeView::OnInitialUpdate
+			// 00435eb0 calls them (EnumDescriptorRegistry.cpp).
+			static std::vector<const EnumDescriptor*>::const_iterator enumsBegin();
+			static std::vector<const EnumDescriptor*>::const_iterator enumsEnd();
 		public:
 			// INFERRED (0061f080, 110 B; called by Bridge<AllEnumDescriptorsPtr>::on_index 0061f0f0): allEnumsByName() twice, map find
 			// on &name, iterator->second or NULL.
