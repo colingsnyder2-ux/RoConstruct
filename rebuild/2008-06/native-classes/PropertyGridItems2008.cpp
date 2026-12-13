@@ -252,7 +252,30 @@ void ScriptItem::update(RBX::SelectionGroup* selection)
 	SetHidden(1);
 }
 
-// dedup: RefItem::update defined in Fn_0043dc00.obj
+void RefItem::update(RBX::SelectionGroup* group)
+{
+    bool found = false;
+    RBX::Instance* first;
+    const RBX::SelectionGroup::iterator groupEnd = group->end();
+    for (std::vector<const RBX::Reflection::ClassDescriptor*>::const_iterator it = classes.begin(), end = classes.end(); it != end; ++it) {
+        const RBX::Reflection::ClassDescriptor* descriptor = *it;
+        RBX::SelectionGroup::iterator instances = group->find(descriptor);
+        if (instances != groupEnd) {
+            for (std::vector<boost::shared_ptr<RBX::Instance> >::iterator i = instances->second.begin(), end = instances->second.end(); i != end; ++i) {
+                if (!found) {
+                    first = static_cast<RBX::Instance*>(refDescriptor->getRefValue(i->get()));
+                    displayValue(first ? first->getName() : std::string(""));
+                } else if (first != refDescriptor->getRefValue(i->get())) {
+                    CXTPPropertyGridItem::SetValue(CString(""));
+                    SetHidden(0);
+                    return;
+                }
+                found = true;
+            }
+        }
+    }
+    SetHidden(!found);
+}
 // 0043e140: ScriptItem::OnInplaceButtonDown (primary slot 52). Guarded draft, never compiled yet.
 // Remaining blocker: the call target 0044ae00 is a CRobloxApp member (thiscall on AfxGetApp(), ret 8: one
 // boost::shared_ptr<RBX::Script> by value; it opens a document through the template at app+0x58 and hands it

@@ -1445,7 +1445,24 @@ size_t Texture::sizeInMemory() const {
 }
 
 
-// dedup: Texture::getOpenGLTextureTarget defined in Fn_00473700.obj
+unsigned int Texture::getOpenGLTextureTarget() const {
+    switch (dimension) {
+    case DIM_CUBE_MAP_NPOT:
+    case DIM_CUBE_MAP:
+        return GL_TEXTURE_CUBE_MAP_ARB;
+
+    case DIM_2D_NPOT:
+    case DIM_2D:
+        return GL_TEXTURE_2D;
+
+    case Texture::DIM_2D_RECT:
+        return GL_TEXTURE_RECTANGLE_EXT;
+
+    default:
+        debugAssertM(false, "Fell through switch");
+    }
+    return 0;
+}
 TextureRef Texture::alphaOnlyVersion() const {
     if (opaque()) {
         return NULL;

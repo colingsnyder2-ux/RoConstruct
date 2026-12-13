@@ -13,10 +13,10 @@
 namespace RBX
 {
 	// 0064a310
-	// dedup: RBX::CleanStage::CleanStage defined in Fn_0064a310.obj
-
-
-
+	CleanStage::CleanStage(IStage* upstream, World* world)
+		: IWorldStage(upstream, new JointStage(this, world), world)
+	{
+	}
 
 	// 00416690 (folded `xor eax, eax`): CLEAN_STAGE 0 of the 2008 StageType (opt-in native-headers/kernel-stages
 	// v8kernel/IStage.h through the native-flags line; the default flags of this file plus that overlay).
@@ -61,5 +61,10 @@ namespace RBX
 		}
 	}
 
-// dedup: CleanStage::onEdgeRemoving defined in Fn_0064a510.obj
+	void CleanStage::onEdgeRemoving(Edge* e)
+	{
+		if (e->downstreamOfStage(this))
+			getDownstreamWS()->onEdgeRemoving(e);
+		e->removeFromPipeline(this);
+	}
 }

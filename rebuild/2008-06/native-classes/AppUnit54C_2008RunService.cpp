@@ -49,7 +49,28 @@ namespace RBX
 		unknownQueue0x2b4.push_back(task);
 	}
 
-// dedup: RunService::drainTasks defined in Fn_005559a0.obj
+	void RunService::drainTasks()
+	{
+		while (true)
+		{
+			boost::function<void()> item;
+			{
+				boost::mutex::scoped_lock lock(unknownMutex0x2ac);
+				if (unknownQueue0x2b4.empty())
+					return;
+				item = unknownQueue0x2b4.front();
+				unknownQueue0x2b4.pop_front();
+			}
+			try
+			{
+				item();
+			}
+			catch (std::exception& e)
+			{
+				StandardOut::singleton()->print(MESSAGE_ERROR, "%s", e.what());
+			}
+		}
+	}
 	// 00554440: stopRequested +0x248, stateChangedCondition +0x264 notify_all (005f1d30).
 	void RunService::onAncestorChanged(const AncestorChanged&)
 	{
@@ -248,3 +269,15 @@ namespace RBX
 	}
 }
 #endif
+
+namespace RBX
+{
+	// 005550a0: RunService::sub_005550a0 (INFERRED name: placeholder from the identity tier, no original symbol).
+	// Under viewMutex, pass the throttle to every registered view (rw3: moved here from Inferred_005550a0.obj).
+	void RunService::sub_005550a0(double throttle)
+	{
+		boost::mutex::scoped_lock lock(viewMutex);
+		for (std::map<IRunView*, bool>::iterator it = views.begin(); it != views.end(); ++it)
+			it->first->AdjustThrottle(throttle);
+	}
+}
