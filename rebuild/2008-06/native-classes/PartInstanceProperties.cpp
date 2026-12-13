@@ -122,6 +122,7 @@ namespace RBX
 	// 0059b4f0: Workspace::getWorldIfInWorkspace 005a3390, Array append 0059a190,
 	// Dragger::safeMoveNoDrop 00610930 with World contact manager (+0x84 in the 2008 World: native-headers/engine-world,
 	// as Humanoid::getContactManager 005d77b0 reads), Vector3::zero 0096f044.
+#if 0 // dedup: defined in Fn_0059b4f0.obj (winner; this copy lost as a lib-member duplicate)
 	void PartInstance::safeMove()
 	{
 		if (World* world = Workspace::getWorldIfInWorkspace(this))
@@ -131,6 +132,7 @@ namespace RBX
 			Dragger::safeMoveNoDrop(temp, G3D::Vector3::zero(), world->getContactManager());
 		}
 	}
+#endif
 
 	// 0059c640 ?findParts@PartInstance@RBX@@SAXPAVInstance@2@AAV?$vector@V?$weak_ptr@VPartInstance@RBX@@@boost@@...@Z
 	// (registry name; self-recursive, PartInstance unit neighbours 0059c3b0 vector<weak_ptr<PartInstance> >::push_back
@@ -240,6 +242,7 @@ namespace RBX
 
 	// 0059dee0 (registry placeholder func_0059dee0): alphaModifier +0x328, raises prop_Transparency 00976128. Also
 	// inlined into onCameraNear 0059e430, render3dAdorn 0059e80d and 0062d241.
+	// dla 2026-12-13: kept (Fn_0059dee0.obj wins the link, one lib dup row stays): onCameraNear inlines it.
 	void PartInstance::setAlphaModifier(float value)
 	{
 		if (value != alphaModifier)
@@ -262,15 +265,17 @@ namespace RBX
 	}
 
 	// 0059df40: color +0x1e4, prop_BrickColor 009762d0 then prop_Color 0097610c
-	// dedup: RBX::PartInstance::setColor defined in Fn_0059df40.obj
-
-
-
-
-
-
-
-
+	// dla 2026-12-13: body restored. Fn_0059df40.obj still wins the link (one lib dup row stays), but the original
+	// inlines it into the inline setColor3 COMDAT 0059e3d0 this unit emits for prop_Color (85 B with it, 55 B without).
+	void PartInstance::setColor(BrickColor value)
+	{
+		if (value != color)
+		{
+			color = value;
+			raisePropertyChanged(prop_BrickColor);
+			raisePropertyChanged(prop_Color);
+		}
+	}
 
 	// 0059df10: setter of the "Reflectance" descriptor (initializer 007f4750); reflectance +0x1ec, prop_Reflectance 0097601c.
 	void PartInstance::setReflectance(float value)

@@ -49,6 +49,7 @@ static char THIS_FILE[] = __FILE__;
 #endif
 
 
+#if 0 // dedup: defined in Fn_006e6b80.obj (winner; this copy lost as a lib-member duplicate)
 CXTPDockingPaneManager::CXTPDockingPaneManager()
 {
 	m_pSite = 0;
@@ -126,7 +127,9 @@ CXTPDockingPaneManager::CXTPDockingPaneManager()
 
 	EnableAutomation();
 }
+#endif
 
+#if 0 // dedup: defined in Fn_006e4da0.obj (winner; this copy lost as a lib-member duplicate)
 CXTPDockingPaneManager::~CXTPDockingPaneManager()
 {
 	CMDTARGET_RELEASE(m_pLayout);
@@ -143,6 +146,7 @@ CXTPDockingPaneManager::~CXTPDockingPaneManager()
 
 	OleUninitialize();
 }
+#endif
 
 void CXTPDockingPaneManager::HideClient(BOOL bHide)
 {
@@ -379,6 +383,7 @@ CXTPDockingPane* CXTPDockingPaneManager::CreatePane(UINT nID, CRect rc, XTPDocki
 }
 
 
+#if 0 // dedup: defined in Fn_006e5490.obj (winner; this copy lost as a lib-member duplicate)
 CXTPDockingPaneBase* CXTPDockingPaneManager::OnCreatePane(XTPDockingPaneType type, CXTPDockingPaneLayout* pLayout)
 {
 	CXTPDockingPaneBase* pPane = NULL;
@@ -411,8 +416,10 @@ CXTPDockingPaneBase* CXTPDockingPaneManager::OnCreatePane(XTPDockingPaneType typ
 	ASSERT(pPane);
 	return pPane;
 }
+#endif
 
 
+#if 0 // dedup: defined in Fn_006e6f20.obj (winner; this copy lost as a lib-member duplicate)
 void CXTPDockingPaneManager::DockPane(CXTPDockingPaneBase* pPane, XTPDockingPaneDirection direction, CXTPDockingPaneBase* pNeighbour)
 {
 	if (pPane->GetType() == xtpPaneTypeSplitterContainer)
@@ -439,6 +446,7 @@ void CXTPDockingPaneManager::DockPane(CXTPDockingPaneBase* pPane, XTPDockingPane
 	m_pLayout->_FreeEmptyPanes();
 	m_hwndLastFocus = 0;
 }
+#endif
 
 void CXTPDockingPaneManager::_RemovePane(CXTPDockingPaneBase* pPane)
 {
@@ -458,6 +466,7 @@ void CXTPDockingPaneManager::AttachPane(CXTPDockingPaneBase* pPane, CXTPDockingP
 	SyncPanesState();
 }
 
+#if 0 // dedup: defined in Fn_006e61a0.obj (winner; this copy lost as a lib-member duplicate)
 void CXTPDockingPaneManager::_AttachPane(CXTPDockingPaneBase* pPane, CXTPDockingPaneBase* pNeighbour)
 {
 	ASSERT(pNeighbour);
@@ -499,6 +508,7 @@ void CXTPDockingPaneManager::_AttachPane(CXTPDockingPaneBase* pPane, CXTPDocking
 	}
 	m_hwndLastFocus = NULL;
 }
+#endif
 
 CRect CXTPDockingPaneManager::_CalculateResultDockingRect(CXTPDockingPaneBase* pPane, XTPDockingPaneDirection direction, CXTPDockingPaneBase* pNeighbour)
 {
@@ -657,6 +667,7 @@ void CXTPDockingPaneManager::ToggleAutoHide(CXTPDockingPaneBase* pPane)
 	}
 }
 
+#if 0 // dedup: defined in Fn_006e7180.obj (winner; this copy lost as a lib-member duplicate)
 void CXTPDockingPaneManager::ToggleDocking(CXTPDockingPaneBase* pPane)
 {
 	ASSERT(pPane);
@@ -717,6 +728,7 @@ void CXTPDockingPaneManager::ToggleDocking(CXTPDockingPaneBase* pPane)
 	m_pLayout->_FreeEmptyPanes();
 	m_hwndLastFocus = 0;
 }
+#endif
 
 
 
@@ -1011,6 +1023,7 @@ void CXTPDockingPaneManager::SyncActiveFloatingFrames(BOOL bSyncActiveFloatingFr
 }
 
 
+#if 0 // dedup: defined in Fn_006e6620.obj (winner; this copy lost as a lib-member duplicate)
 void CXTPDockingPaneManager::SetTheme(XTPDockingPanePaintTheme paintTheme)
 {
 	if (m_pPaintManager != NULL)
@@ -1038,6 +1051,7 @@ void CXTPDockingPaneManager::SetTheme(XTPDockingPanePaintTheme paintTheme)
 		SetDockingContextStickerStyle(xtpPaneStickerStyleVisualStudio2005);
 	}
 }
+#endif
 
 void CXTPDockingPaneManager::SetCustomTheme(CXTPDockingPanePaintManager* pTheme)
 {
@@ -1061,10 +1075,12 @@ XTPDockingPanePaintTheme CXTPDockingPaneManager::GetCurrentTheme() const
 	return m_pPaintManager->m_themeCurrent;
 }
 
+#if 0 // dedup: defined in Fn_006e5a30.obj (winner; this copy lost as a lib-member duplicate)
 CXTPDockingPaneLayout* CXTPDockingPaneManager::CreateLayout()
 {
 	return new CXTPDockingPaneLayout(this);
 }
+#endif
 
 
 void CXTPDockingPaneManager::GetLayout(CXTPDockingPaneLayout* pLayout) const
@@ -1334,6 +1350,7 @@ void CXTPDockingPaneManager::OnActivatePane(BOOL bActive, CXTPDockingPane* pPane
 	}
 }
 
+#if 0 // dedup: defined in Fn_006e6950.obj (winner; this copy lost as a lib-member duplicate)
 BOOL CXTPDockingPaneManager::DoPropExchange(CXTPPropExchange* pPX)
 {
 	if (pPX->IsStoring())
@@ -1351,6 +1368,7 @@ BOOL CXTPDockingPaneManager::DoPropExchange(CXTPPropExchange* pPX)
 	}
 	return TRUE;
 }
+#endif
 
 void CXTPDockingPaneManager::RecalcFrameLayout(CXTPDockingPaneBase* pPane, BOOL bDelay)
 {
@@ -1386,6 +1404,7 @@ void CXTPDockingPaneManager::RecalcFrameLayout(CXTPDockingPaneBase* pPane, BOOL 
 	}
 }
 
+#if 0 // dedup: defined in Fn_006e5d10.obj (winner; this copy lost as a lib-member duplicate)
 void CXTPDockingPaneManager::_TrackPopupContextMenu(CXTPDockingPane* pPane)
 {
 	CPoint pt(0, 0);
@@ -1415,6 +1434,7 @@ void CXTPDockingPaneManager::_TrackPopupContextMenu(CXTPDockingPane* pPane)
 		pContext->Drag(pContainer, CPoint(-1, -1));
 	}
 }
+#endif
 
 BOOL CXTPDockingPaneManager::ActivateNextPane(CXTPDockingPane* pPaneActive, BOOL bForward)
 {
