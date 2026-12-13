@@ -2,7 +2,7 @@
 #include "util/LDrawEntities.h"
 
 namespace RBX { namespace LDraw2Lua {
-bool LDrawPart::writeLua(std::ostream& out, std::string parent) const
+bool LDrawCommand::writeLua(std::ostream& out, std::string parent) const
 {
     if (type == 1) {
         LDraw2RobloxPartMap* entry = output->findPartCaseInsensitive(name);

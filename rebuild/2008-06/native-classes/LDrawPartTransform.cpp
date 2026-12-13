@@ -3,7 +3,7 @@
 #include <cstdlib>
 
 namespace RBX { namespace LDraw2Lua {
-bool LDrawPart::writeTransform(std::ostream& out, std::string offset) const
+bool LDrawCommand::writeTransform(std::ostream& out, std::string offset) const
 {
     double value = atof(offset.c_str());
     double px = values[0] * 0.05;

@@ -2,20 +2,20 @@
 #include "util/LDrawEntities.h"
 
 namespace RBX { namespace LDraw2Lua {
-LDrawItem::~LDrawItem() {}
-LDrawModel::LDrawModel(const char* value) : name(value) {}
-LDrawModel::~LDrawModel()
+LuaObjectWriter::~LuaObjectWriter() {}
+LuaWriter::LuaWriter(const char* value) : name(value) {}
+LuaWriter::~LuaWriter()
 {
     unsigned int count = items.size();
     for (unsigned int i = 0; i < count; ++i) {
-        LDrawItem* item = items.at(i);
+        LuaObjectWriter* item = items.at(i);
         if (item) delete item;
     }
     items.erase(items.begin(), items.end());
 }
-void LDrawModel::add(LDrawItem* item) { LDrawItem* copy = item; items.push_back(copy); }
+void LuaWriter::add(LuaObjectWriter* item) { LuaObjectWriter* copy = item; items.push_back(copy); }
 
-LDrawPart::LDrawPart(LDraw2RobloxMapRoot* owner) : output(owner)
+LDrawCommand::LDrawCommand(LDraw2RobloxMapRoot* owner) : output(owner)
 {
     values[0] = 0.0; values[1] = 0.0; values[2] = 0.0; values[3] = 0.0;
     type = 0;
@@ -28,5 +28,5 @@ LDrawPart::LDrawPart(LDraw2RobloxMapRoot* owner) : output(owner)
 } }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::LDraw2Lua::LDrawItem *> >;
-template class std::_Vector_iterator<RBX::LDraw2Lua::LDrawItem *,std::allocator<RBX::LDraw2Lua::LDrawItem *> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::LDraw2Lua::LuaObjectWriter *> >;
+template class std::_Vector_iterator<RBX::LDraw2Lua::LuaObjectWriter *,std::allocator<RBX::LDraw2Lua::LuaObjectWriter *> >;
