@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /DNATIVE_SCENE_MANAGER_EXTERNAL_CONSTRUCTORS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
 // 004d7350 hand-written: unit copied whole from SceneManager2008.cpp (registry says ??_E, binary body is the scalar deleting dtor ??_G; exact as ??_G)
 // roc-sym: ??_GSceneManager@RenderBase@RBX@@UAEPAXI@Z
 // 2008-06 native RBX::RenderBase::Chunk (base members) and SceneManager / SimpleSceneManager (inactive).
