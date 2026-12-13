@@ -44,15 +44,16 @@ namespace RBX
 
 		switch (align)
 		{
+		case Adorn::XALIGN_LEFT:
+		default:
+			pos.x = myRect.low.x + size.x * 0.1f;
+			break;
+
 		case Adorn::XALIGN_RIGHT:
 			pos.x = myRect.high.x - size.x * 0.1f;
 			break;
 
 		case Adorn::XALIGN_CENTER:
-			break;
-
-		default:
-			pos.x = myRect.low.x + size.x * 0.1f;
 			break;
 		}
 
