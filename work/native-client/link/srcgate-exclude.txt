@@ -2,3 +2,7 @@ libraries_xtp_
 libraries_libpng_
 libraries_boost_
 libraries_lua_
+client_app_unclassified_ZlibWdeflate.
+client_app_unclassified_Zlibdeflate.
+client_app_unclassified_ZlibWadler32.
+client_app_unclassified_ZlibWinflate.
