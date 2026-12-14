@@ -253,6 +253,7 @@ def main():
     of = H / 'srcgate-order.txt'   # obj file names linked first: their COMDAT / first definition matches the original
     front = set(of.read_text().split()) if of.exists() else set()
     objs = sorted(objs, key=lambda o: Path(o).name not in front)   # stable: everything else keeps its order
+    objs = sorted(objs, key=lambda o: '_AutoRecover_' in Path(o).name and Path(o).name not in front)   # recovered units hold stand-in classes; real definitions must win
     xf = H / 'srcgate-exclude.txt'   # obj name prefixes left out: third-party copies that the recipe libs provide
     skip = tuple(xf.read_text().split()) if xf.exists() else ()
     objs = [o for o in objs if not Path(o).name.startswith(skip)] if skip else objs
