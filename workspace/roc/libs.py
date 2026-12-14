@@ -135,6 +135,11 @@ for _v, _sha in [("1.2.5", "58ec845f95ff351c8a25bfbfa667a8f3924bb0f1a1ec572cc7e0
 RECIPES["libpng-1.2.6-winapi"] = dict(RECIPES["libpng-1.2.6"], include=["zlib-1.2.3", "WINSDK"],
                                       defines="WIN32 ZLIB_WINAPI")
 
+# lib1 (2008-06): the exe's libpng is 1.2.7 (G3D 6.09 bundles exactly this tree), not 1.2.5/1.2.6: against the original,
+# 1.2.7 + VS2008 RTM /O2 /GS- /MD gives 81 exact functions vs 64 for 1.2.5 (work/native-client/link/lib_cmp.py; png_handle_tRNS .46 -> .96,
+# png_handle_sRGB .54 -> .94, rtran/wutil/mem/error gain too), and 1.2.6 gives 78. VS2005 RTM is worse (tRNS .71). Same ZLIB_WINAPI zlib as 1.2.6-winapi.
+RECIPES["libpng-1.2.7-winapi"] = dict(RECIPES["libpng-1.2.7"], include=["zlib-1.2.3", "WINSDK"], defines="WIN32 ZLIB_WINAPI")
+
 # G3D 6.09 (2007-2010 clients) bundles its own zlib, libjpeg and libpng. Old releases left
 # SourceForge; this is the archive.org copy (SHA-1 matches archive.org's record).
 RECIPES["g3d-6.09"] = dict(url="https://archive.org/download/g3d-src-6_09/g3d-src-6_09.zip",
@@ -177,7 +182,15 @@ RECIPES["g3d-6.09-rbx2008"] = dict(RECIPES["g3d-6.09"], patches={"include/G3D/GI
     # Inlined getCArray in GImage::load (0x510490) builds std::exception(const char* const&) from
     # "Cannot getCArray for a huge file" (0x820c68) and throws it.
     "include/G3D/BinaryInput.h": [('throw "Cannot getCArray for a huge file";',
-                                   'throw std::exception("Cannot getCArray for a huge file");')]})
+                                   'throw std::exception("Cannot getCArray for a huge file");')],
+    # RenderDevice layout (lib2): the exe's RenderDevice has lightSaturation at +0x10 and RenderState::color at +0x4a8;
+    # stock 6.09 has +0x18/+0x4b0. debugLog stays at +8 (init stores it there); 8 bytes less before lightSaturation = no
+    # generation/stencilBits/depthBits members (unused; setVideoMode shadows the last two; native-headers RenderDevice.h has none).
+    "include/GLG3D/RenderDevice.h": [("    uint32                      generation;\n", ""),
+        ("\tint                         stencilBits;\n", ""),
+        ("    int                         depthBits;\n", ""),
+        ("\tinline int getStencilBitDepth() const {\n\t\treturn stencilBits;\n\t}\n", ""),
+        ("\tinline int getZBufferBitDepth() const {\n\t\treturn depthBits;\n\t}\n", "")]})
 
 RECIPES["sdl-1.2.11"] = dict(url="https://www.libsdl.org/release/SDL-1.2.11.tar.gz",  # headers for GLG3D
                              sha256="6985823287b224b57390b1c1b6cbc54cc9a7d7757fbf9934ed20754b4cd23730",
@@ -486,7 +499,7 @@ _OPENRBX_INC = [_OPENRBX + d for d in (
     "Client/RbxViewBase", "Client/Rendering/RenderLib/include",
     "Client/Rendering/AppDraw/include", "Client/RbxGraphics/include",
     "3rdparty/RakNet30/Source", "util", "3rdparty/boost_1_34_1",
-    "3rdparty/g3d/source/include", "3rdparty/lua-5.1.1/src",
+    "3rdparty/g3d/source/include", "Client/Rendering/g3d/include", "Client/Rendering/SDL-1.2.6/include", "3rdparty/lua-5.1.1/src",
     "3rdparty/g3d/source/png", "3rdparty/g3d/source/zlib",
     "3rdparty/SDL-1.2.6/include")] + ["WINSDK"]
 
@@ -719,6 +732,40 @@ RECIPES["xtp-11.2.2-lib-imports"] = dict(
     RECIPES["xtp-11.2.2-lib-strlen"],
     noinline=RECIPES["xtp-11.2.2-lib-strlen"]["noinline"] + ("inline BOOL __stdcall FreeResource(HGLOBAL)",))
 
+# rv lane (2008-06 lib module xtp.json, layer "variants"): the two members the gated link's XTP.lib carries in a
+# variant form. (1) XTPDrawHelpers: XTPEnumFontFamExProc is not defined in this member (layout owns it; the lib member
+# only references it), so the static body is cut to an extern declaration (lane me86 xtpdraw_noenum.py).
+# (2) XTPRibbonSystemButton: CXTPRibbonControlSystemPopupBarButton::CreateObject and its empty ctor are defined in
+# CreateObjFix2008.cpp (lane lb v1.i), so IMPLEMENT_XTP_CONTROL is expanded by hand without CreateObject and the ctor.
+_XTP_RV_ENUM_OLD = """static int CALLBACK XTPEnumFontFamExProc(ENUMLOGFONTEX* pelf, NEWTEXTMETRICEX* /*lpntm*/, int /*FontType*/, LPVOID pThis)
+{
+	LPCTSTR strFontName = (LPCTSTR)pThis;
+	CString strFaceName = pelf->elfLogFont.lfFaceName;
+
+	if (strFaceName.CompareNoCase(strFontName) == 0)
+		return 0;
+
+	return 1;
+}"""
+_XTP_RV_BTN_OLD = """IMPLEMENT_XTP_CONTROL(CXTPRibbonControlSystemPopupBarButton, CXTPControlButton)
+
+CXTPRibbonControlSystemPopupBarButton::CXTPRibbonControlSystemPopupBarButton()
+{
+
+}
+"""
+_XTP_RV_BTN_NEW = """// rv: CreateObject and the empty ctor are defined in CreateObjFix2008.cpp (IMPLEMENT_XTP_CONTROL expanded without them)
+extern AFX_CLASSINIT _init_CXTPRibbonControlSystemPopupBarButton;
+_IMPLEMENT_RUNTIMECLASS(CXTPRibbonControlSystemPopupBarButton, CXTPControlButton, VERSIONABLE_SCHEMA | _XTP_SCHEMA_CURRENT, CXTPRibbonControlSystemPopupBarButton::CreateObject, &_init_CXTPRibbonControlSystemPopupBarButton)
+AFX_CLASSINIT _init_CXTPRibbonControlSystemPopupBarButton(RUNTIME_CLASS(CXTPRibbonControlSystemPopupBarButton));
+CArchive& AFXAPI operator>>(CArchive& ar, CXTPRibbonControlSystemPopupBarButton* &pOb) { pOb = (CXTPRibbonControlSystemPopupBarButton*) ar.ReadObject(RUNTIME_CLASS(CXTPRibbonControlSystemPopupBarButton)); return ar; }
+CXTPControl* CXTPRibbonControlSystemPopupBarButton::Clone(BOOL bRecursive) { CXTPRibbonControlSystemPopupBarButton* pButton = (CXTPRibbonControlSystemPopupBarButton*)CXTPRibbonControlSystemPopupBarButton::CreateObject(); pButton->Copy(this, bRecursive); return pButton; }
+"""
+RECIPES["xtp-11.2.2-lib-strlen-rv"] = dict(
+    RECIPES["xtp-11.2.2-lib-strlen"],
+    patches={"Source/Common/XTPDrawHelpers.cpp": [(_XTP_RV_ENUM_OLD, "int CALLBACK XTPEnumFontFamExProc(ENUMLOGFONTEX* pelf, NEWTEXTMETRICEX* lpntm, int FontType, LPVOID pThis);")],
+             "Source/Ribbon/XTPRibbonSystemButton.cpp": [(_XTP_RV_BTN_OLD, _XTP_RV_BTN_NEW)]})
+
 RECIPES["xtp-11.2.2-vc8"] = dict(src="xtp-11.2.2", langs=["cpp"], builds=[50727],
                                  include=_xtp_inc("xtp-11.2.2", "mfc-8.0"), grid=_MFC_GRID,
                                  files="Source/**/*.cpp", write=_XTP_STDAFX)
@@ -816,6 +863,9 @@ for _name, _r in list(RECIPES.items()):
     if _r.get("files") and _r.get("archive") is not True and _grid and not _name.startswith("mfc-") \
             and "_DLL" not in _r.get("defines", "").split():
         RECIPES[_name + "-dll"] = dict(_r, defines=(_r.get("defines", "") + " _DLL").strip(), grid=_grid)
+# The openrbx tree now keeps Lua under Client/App (3rdparty/lua-5.1.1 is gone): the static openrbx-client recipe still
+# works only from cached .i units; the _DLL twin preprocesses fresh and needs the moved path (Script.cpp, LuaBridge.h).
+RECIPES["openrbx-client-dll"]["include"] = RECIPES["openrbx-client"]["include"] + [_OPENRBX + "Client/App/lua-5.1.1/src"]
 
 # ContentProvider includes ATL utilities; use the 2008 RTM headers already pinned
 # for this client's static ATL/MFC runtime instead of changing every RBXGS unit.
@@ -829,9 +879,6 @@ RECIPES["rbxgs-atl90-dll"] = dict(RECIPES["rbxgs-dll"], builds=[21022],
 # 2016 luaconf.h/llex.c dropped it too).
 RECIPES["lua-5.1.4-dll-nolstr"] = dict(RECIPES["lua-5.1.4-dll"],
                                        patches={"luaconf.h": [("#define LUA_COMPAT_LSTR\t\t1", "")]})
-# The openrbx tree now keeps Lua under Client/App (3rdparty/lua-5.1.1 is gone): the static openrbx-client recipe still
-# works only from cached .i units; the _DLL twin preprocesses fresh and needs the moved path (Script.cpp, LuaBridge.h).
-RECIPES["openrbx-client-dll"]["include"] = RECIPES["openrbx-client"]["include"] + [_OPENRBX + "Client/App/lua-5.1.1/src"]
 
 # 2008-06 was built with VS2008 RTM (cl 21022), whose ATL/MFC headers predate SP1 (e.g.
 # CSimpleStringT::SetString, AFX_IMPORT_DATA). tools/libs/mfc-9.0-rtm/atlmfc holds the
@@ -961,7 +1008,13 @@ def fetch(name):
     One at a time per process: parallel compile threads all call this, and two downloads of the
     same archive collide on its .part file."""
     with _FETCH_LOCK:
-        return _fetch(name)
+        if os.environ.get("ROC_UNIT_MEMO") and name in _FETCHED:   # batch converters: checked once per process
+            return _FETCHED[name]
+        _FETCHED[name] = _fetch(name)
+        return _FETCHED[name]
+
+
+_FETCHED = {}
 
 
 # Public repositories that recipes read in place (their folders sit beside tools/libs).
@@ -1227,6 +1280,24 @@ def unit(name, path, build):
     Only files of a known recipe, inside its folder, are accepted."""
     if name not in RECIPES:
         raise match.CompileError("unknown library %r" % name)
+    # ROC_UNIT_MEMO=1 (batch converters): sources do not change during the run, so one expanded unit per
+    # (recipe identity, path, build) and process; skips the ~1 s fetch check + dependency re-stat per call
+    _memo_key = None
+    if os.environ.get("ROC_UNIT_MEMO"):
+        _r0 = RECIPES[name]
+        _memo_key = (name, path, build, _recipe_identity(_r0, _r0.get("noinline", MFC_STRING_CALLS if _r0.get("noinline_mfc_strings") else ())))
+        if _memo_key in _UNIT_MEMO:
+            return _UNIT_MEMO[_memo_key]
+    body_ = _unit(name, path, build)
+    if _memo_key is not None:
+        _UNIT_MEMO[_memo_key] = body_
+    return body_
+
+
+_UNIT_MEMO = {}
+
+
+def _unit(name, path, build):
     folder = fetch(name).resolve()
     src = (folder / path).resolve()
     if not src.is_relative_to(folder) or not src.is_file():

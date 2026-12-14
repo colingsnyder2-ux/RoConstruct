@@ -1,5 +1,5 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_adorn /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
-// Real 2008-06 ClassDictionarySender/Receiver and PropDictionarySender/Receiver send/receive
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
+// Real 2008-06 DescriptorDictionary<Class/PropertyDescriptor>::send and ::Receiver::receive
 // (replaces 0x0 and "bad allocation" aliases in Replicator::OnReceive 004b8c20.obj).
 #include "Network/Replicator2008.h"
 #include "reflection/object.h"
@@ -37,41 +37,10 @@ namespace RBX
 			return b + 1;
 		}
 
-		// Layout matches DescriptorDictionaryBase<T> at +0x00 (edi+0x3c / edi+0x80)
-		class ClassDictionarySender
-		{
-		public:
-			std::map<const Reflection::ClassDescriptor*, int> dictionary;
-			int bits;
-			void send(RakNet::BitStream& out);
-		};
+		// 12-13: bodies are the real DescriptorDictionary<T> members (header Network/Replicator2008.h), no longer
+		// ClassDictionarySender/... stand-ins reached through link-line /alternatename (wasm has no such alias).
 
-		class PropDictionarySender
-		{
-		public:
-			std::map<const Reflection::PropertyDescriptor*, int> dictionary;
-			int bits;
-			void send(RakNet::BitStream& out);
-		};
-
-		// Layout matches DescriptorDictionary<T> suffix at +0x24 (edi+0x60 / edi+0xa4)
-		class ClassDictionaryReceiver
-		{
-		public:
-			std::vector<const Reflection::ClassDescriptor*> descriptors;
-			int receiveBits;
-			void receive(RakNet::BitStream& in);
-		};
-
-		class PropDictionaryReceiver
-		{
-		public:
-			std::vector<const Reflection::PropertyDescriptor*> descriptors;
-			int receiveBits;
-			void receive(RakNet::BitStream& in);
-		};
-
-		void ClassDictionarySender::send(RakNet::BitStream& out)
+		template<> void DescriptorDictionary<Reflection::ClassDescriptor>::send(RakNet::BitStream& out)
 		{
 			out << (unsigned int)dictionary.size();
 			for (std::map<const Reflection::ClassDescriptor*, int>::const_iterator it = dictionary.begin(); it != dictionary.end(); ++it)
@@ -82,7 +51,7 @@ namespace RBX
 			}
 		}
 
-		void PropDictionarySender::send(RakNet::BitStream& out)
+		template<> void DescriptorDictionary<Reflection::PropertyDescriptor>::send(RakNet::BitStream& out)
 		{
 			out << (unsigned int)dictionary.size();
 			for (std::map<const Reflection::PropertyDescriptor*, int>::const_iterator it = dictionary.begin(); it != dictionary.end(); ++it)
@@ -93,7 +62,7 @@ namespace RBX
 			}
 		}
 
-		void ClassDictionaryReceiver::receive(RakNet::BitStream& in)
+		template<> void DescriptorDictionary<Reflection::ClassDescriptor>::Receiver::receive(RakNet::BitStream& in)
 		{
 			unsigned int count = 0;
 			in >> count;
@@ -120,7 +89,7 @@ namespace RBX
 			receiveBits = calcBits((unsigned int)descriptors.size());
 		}
 
-		void PropDictionaryReceiver::receive(RakNet::BitStream& in)
+		template<> void DescriptorDictionary<Reflection::PropertyDescriptor>::Receiver::receive(RakNet::BitStream& in)
 		{
 			unsigned int count = 0;
 			in >> count;
