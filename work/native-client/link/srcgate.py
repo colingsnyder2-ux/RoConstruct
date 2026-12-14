@@ -32,7 +32,7 @@ MFCRTM = R / 'tools/libs/mfc-9.0-rtm/atlmfc/lib'
 MSLIBS = [MFCRTM / 'atls.lib', MFCRTM / 'mfcs90.lib', R / 'rebuild/2008-06/out/native-current-audit/mfc90.lib',
           VC / 'VC/lib/comsupp.lib', R / 'tools/openrbx/3rdparty/Microsoft DirectX SDK (November 2007)/Lib/x86/dxguid.lib']
 DLLIMP = [R / 'rebuild/2008-06/out/importlibs' / n for n in ('rgmain.lib', 'rgdx.lib', 'fmodex.lib')]
-UNDEF = re.compile(r'^(\S+?)\s*:\s*error LNK20(?:01|19):\s*unresolved external symbol (?:"[^"]*" \()?(\S+?)\)?(?: referenced in function (\S+))?\s*$')
+UNDEF = re.compile(r'^(\S+?)\s*:\s*error LNK20(?:01|19):\s*unresolved external symbol (?:"[^"]*" \((?=\S+\)))?(\S+?)\)?(?: referenced in function .*?)?\s*$')
 
 
 def sh(cmd, **kw):
@@ -261,6 +261,8 @@ def main():
     if '--no-res' not in a:
         args.append(str(R / 'rebuild/2008-06/out/native-current-audit/roblox.res'))
     args += [s + '.lib' for s in SYSTEM] + ['msvcrt.lib', 'msvcprt.lib']
+    x = os.environ.get('SRCGATE_EXTRA', '')
+    args += (Path(x[1:]).read_text().split() if x.startswith('@') else x.split())   # trial switches (e.g. /alternatename:a=b) before the fix lands in the layout tree
     (out / 'srcgate.rsp').write_text('\n'.join('"%s"' % x for x in args) + '\n', encoding='utf-8')
     env = dict(os.environ, PATH='%s;%s;%s' % (VC_IDE, VC_BIN, os.environ.get('PATH', '')), LIB=';'.join(map(str, LIB_DIRS)))
     if reuse:
