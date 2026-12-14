@@ -1,0 +1,4 @@
+libraries_xtp_
+libraries_libpng_
+libraries_boost_
+libraries_lua_
