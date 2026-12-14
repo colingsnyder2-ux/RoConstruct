@@ -24,3 +24,4 @@ client_app_unclassified_Lua54
 client_app_unclassified_AutoRecover_007a8380.
 client_win_AutoRecover_00768650.
 client_app_util_ZlibWinflate.
+client_rendering_g3d_glg3dcpp_Sdlwindow.
