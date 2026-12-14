@@ -54,9 +54,9 @@ results[#results + 1] = 'MapScriptRan=' .. tostring(mapRan ~= nil and mapRan.Val
 
 local msg = table.concat(results, ';')
 if ok then
-    error('PLAYSOLO_REGRESSION_PASS ' .. msg)
+    error('PLAYSOLO_' .. 'REGRESSION_PASS ' .. msg)  -- split: the log echoes this script
 else
-    error('PLAYSOLO_REGRESSION_FAIL ' .. msg)
+    error('PLAYSOLO_' .. 'REGRESSION_FAIL ' .. msg)
 end
 """
 
@@ -101,7 +101,7 @@ local n = 0
 if head then for _, kid in ipairs(head:GetChildren()) do if kid.className == 'Sound' then n = n + 1 end end end
 check('Sound_creates_sounds', n > 0)
 
-error('EXEC_PROBE ' .. table.concat(results, ';'))
+error('EXEC_' .. 'PROBE ' .. table.concat(results, ';'))
 """
 
 
