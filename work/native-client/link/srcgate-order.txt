@@ -67,3 +67,4 @@ libraries_libpng_Png7pngrtran.cpp.obj
 libraries_libpng_Png7pngtrans.cpp.obj
 libraries_libpng_Pngwutil.cpp.obj
 libraries_xtp_Source_Controls_XTButtonTheme.cpp.obj
+client_app_v8tree_Instance.cpp.obj
