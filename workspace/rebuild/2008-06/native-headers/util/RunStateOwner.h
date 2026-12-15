@@ -116,7 +116,7 @@ namespace RBX
 
 		void run()
 		{
-			if (!runDisabled && (runState == RS_NORMAL || runState == RS_PAUSED) && runState != RS_RUNNING)
+			if ((runState == RS_NORMAL || runState == RS_PAUSED) && runState != RS_RUNNING)
 				setRunState(RS_RUNNING);
 		}
 
