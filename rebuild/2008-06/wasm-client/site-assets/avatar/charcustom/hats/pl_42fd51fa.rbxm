@@ -1,0 +1,158 @@
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
+<External>null</External>
+<External>nil</External>
+<Item class="Hat" referent="16609">
+        <Properties>
+          <string name="Name">GirlHair</string>
+          <CoordinateFrame name="AttachmentPoint">
+            <X>0</X>
+            <Y>0.8</Y>
+            <Z>0</Z>
+            <R00>1</R00>
+            <R01>-0</R01>
+            <R02>-0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>-0</R12>
+            <R20>0</R20>
+            <R21>0</R21>
+            <R22>0.99999994</R22>
+          </CoordinateFrame>
+          <BinaryString name="AttributesSerialize"></BinaryString>
+          
+          
+          <bool name="DefinesCapabilities">false</bool>
+          <int name="SourceAssetId">-1</int>
+          <BinaryString name="Tags"></BinaryString>
+          
+        </Properties>
+        <Item class="Part" referent="16587">
+          <Properties>
+            <string name="Name">Handle</string>
+            <bool name="Anchored">false</bool>
+            <BinaryString name="AttributesSerialize"></BinaryString>
+            <float name="BackParamA">-0.5</float>
+            <float name="BackParamB">0.5</float>
+            <token name="BackSurface">0</token>
+            <token name="BackSurfaceInput">0</token>
+            <float name="BottomParamA">-0.5</float>
+            <float name="BottomParamB">0.5</float>
+            <token name="BottomSurface">0</token>
+            <token name="BottomSurfaceInput">0</token>
+            <CoordinateFrame name="CFrame">
+              <X>6.616912</X>
+              <Y>5.289889</Y>
+              <Z>-16.67885</Z>
+              <R00>0.01383993</R00>
+              <R01>0.00000007480633</R01>
+              <R02>0.9999041</R02>
+              <R10>0.000000023459148</R10>
+              <R11>1</R11>
+              <R12>-0.00000007513818</R12>
+              <R20>-0.99990416</R20>
+              <R21>0.000000024496808</R21>
+              <R22>0.013839929</R22>
+            </CoordinateFrame>
+            <bool name="CanCollide">false</bool>
+            <bool name="CanQuery">true</bool>
+            <bool name="CanTouch">true</bool>
+            
+            <bool name="CastShadow">true</bool>
+            <string name="CollisionGroup">Default</string>
+            <int name="CollisionGroupId">0</int>
+            <int name="BrickColor">26</int>
+            
+            <bool name="EnableFluidForces">true</bool>
+            <token name="formFactorRaw">3</token>
+            <float name="FrontParamA">-0.5</float>
+            <float name="FrontParamB">0.5</float>
+            <token name="FrontSurface">0</token>
+            <token name="FrontSurfaceInput">0</token>
+            
+            <float name="LeftParamA">-0.5</float>
+            <float name="LeftParamB">0.5</float>
+            <token name="LeftSurface">0</token>
+            <token name="LeftSurfaceInput">0</token>
+            <bool name="Locked">false</bool>
+            <bool name="Massless">false</bool>
+            <token name="Material">272</token>
+            <string name="MaterialVariantSerialized"></string>
+            <CoordinateFrame name="PivotOffset">
+              <X>0</X>
+              <Y>0</Y>
+              <Z>0</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <float name="Reflectance">0</float>
+            <float name="RightParamA">-0.5</float>
+            <float name="RightParamB">0.5</float>
+            <token name="RightSurface">0</token>
+            <token name="RightSurfaceInput">0</token>
+            <int name="RootPriority">0</int>
+            <Vector3 name="RotVelocity">
+              <X>0</X>
+              <Y>0</Y>
+              <Z>0</Z>
+            </Vector3>
+            <bool name="DefinesCapabilities">false</bool>
+            <token name="shape">1</token>
+            <Vector3 name="size">
+              <X>0.2</X>
+              <Y>0.2</Y>
+              <Z>0.2</Z>
+            </Vector3>
+            <int name="SourceAssetId">-1</int>
+            <BinaryString name="Tags"></BinaryString>
+            <float name="TopParamA">-0.5</float>
+            <float name="TopParamB">0.5</float>
+            <token name="TopSurface">0</token>
+            <token name="TopSurfaceInput">0</token>
+            <float name="Transparency">1</float>
+            
+            <Vector3 name="Velocity">
+              <X>0</X>
+              <Y>0</Y>
+              <Z>0</Z>
+            </Vector3>
+          </Properties>
+          <Item class="SpecialMesh" referent="16610">
+            <Properties>
+              <string name="Name">Mesh</string>
+              <BinaryString name="AttributesSerialize"></BinaryString>
+              
+              
+              <Content name="MeshId"><url>rbxasset://../../../shareddata/assets/13070796</url></Content>
+              <token name="MeshType">5</token>
+              <Vector3 name="Offset">
+                <X>0</X>
+                <Y>0</Y>
+                <Z>0</Z>
+              </Vector3>
+              <bool name="DefinesCapabilities">false</bool>
+              <Vector3 name="Scale">
+                <X>1</X>
+                <Y>1</Y>
+                <Z>1</Z>
+              </Vector3>
+              <int name="SourceAssetId">-1</int>
+              <BinaryString name="Tags"></BinaryString>
+              <Content name="TextureId"><null></null></Content>
+              
+              <Vector3 name="VertexColor">
+                <X>1</X>
+                <Y>1</Y>
+                <Z>1</Z>
+              </Vector3>
+            </Properties>
+          </Item>
+        </Item>
+      </Item>
+</roblox>

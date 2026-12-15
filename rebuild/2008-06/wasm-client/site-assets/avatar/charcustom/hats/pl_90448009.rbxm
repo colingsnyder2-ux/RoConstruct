@@ -1,0 +1,188 @@
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
+<External>null</External>
+<External>nil</External>
+<Item class="Hat" referent="28706">
+          <Properties>
+            <string name="Name">WhiteCatScarf</string>
+            <CoordinateFrame name="AttachmentPoint">
+              <X>-0.02</X>
+              <Y>1.6</Y>
+              <Z>0.2</Z>
+              <R00>1</R00>
+              <R01>0</R01>
+              <R02>0</R02>
+              <R10>0</R10>
+              <R11>1</R11>
+              <R12>0</R12>
+              <R20>0</R20>
+              <R21>0</R21>
+              <R22>1</R22>
+            </CoordinateFrame>
+            <BinaryString name="AttributesSerialize"></BinaryString>
+            <BinaryString name="Tags"></BinaryString>
+          </Properties>
+          <Item class="Part" referent="28707">
+            <Properties>
+              <string name="Name">Handle</string>
+              <bool name="Anchored">false</bool>
+              <BinaryString name="AttributesSerialize"></BinaryString>
+              <float name="BackParamA">-0.5</float>
+              <float name="BackParamB">0.5</float>
+              <token name="BackSurface">0</token>
+              <token name="BackSurfaceInput">0</token>
+              <float name="BottomParamA">-0.5</float>
+              <float name="BottomParamB">0.5</float>
+              <token name="BottomSurface">0</token>
+              <token name="BottomSurfaceInput">0</token>
+              <CoordinateFrame name="CFrame">
+                <X>4880.129</X>
+                <Y>5013.3994</Y>
+                <Z>5088.568</Z>
+                <R00>-0.00000000000000000000076845463</R00>
+                <R01>0.0000000000000000000007546981</R01>
+                <R02>1</R02>
+                <R10>0.00000000000000000000052369136</R10>
+                <R11>1</R11>
+                <R12>-0.0000000000000000000007546981</R12>
+                <R20>-1</R20>
+                <R21>0.00000000000000000000052369136</R21>
+                <R22>-0.00000000000000000000076845463</R22>
+              </CoordinateFrame>
+              <bool name="CanCollide">false</bool>
+              <bool name="CastShadow">true</bool>
+              <int name="CollisionGroupId">0</int>
+              <int name="BrickColor">200</int>
+              
+              <token name="formFactorRaw">3</token>
+              <float name="FrontParamA">-0.5</float>
+              <float name="FrontParamB">0.5</float>
+              <token name="FrontSurface">0</token>
+              <token name="FrontSurfaceInput">0</token>
+              <float name="LeftParamA">-0.5</float>
+              <float name="LeftParamB">0.5</float>
+              <token name="LeftSurface">0</token>
+              <token name="LeftSurfaceInput">0</token>
+              <bool name="Locked">false</bool>
+              <bool name="Massless">false</bool>
+              <token name="Material">1312</token>
+              <float name="Reflectance">0</float>
+              <float name="RightParamA">-0.5</float>
+              <float name="RightParamB">0.5</float>
+              <token name="RightSurface">0</token>
+              <token name="RightSurfaceInput">0</token>
+              <int name="RootPriority">0</int>
+              <Vector3 name="RotVelocity">
+                <X>0</X>
+                <Y>0</Y>
+                <Z>0</Z>
+              </Vector3>
+              <token name="shape">1</token>
+              <Vector3 name="size">
+                <X>1.2</X>
+                <Y>2</Y>
+                <Z>2</Z>
+              </Vector3>
+              <BinaryString name="Tags"></BinaryString>
+              <float name="TopParamA">-0.5</float>
+              <float name="TopParamB">0.5</float>
+              <token name="TopSurface">0</token>
+              <token name="TopSurfaceInput">0</token>
+              <float name="Transparency">0</float>
+              <Vector3 name="Velocity">
+                <X>-0.000000000000000000000000000000000000000000001</X>
+                <Y>0</Y>
+                <Z>-0.000000000000000000000000000000000000000000001</Z>
+              </Vector3>
+            </Properties>
+            <Item class="SpecialMesh" referent="28708">
+              <Properties>
+                <string name="Name">Mesh</string>
+                <BinaryString name="AttributesSerialize"></BinaryString>
+                <token name="LODX">2</token>
+                <token name="LODY">2</token>
+                <Content name="MeshId"><url>rbxasset://../../../shareddata/assets/135452693</url></Content>
+                <token name="MeshType">5</token>
+                <Vector3 name="Offset">
+                  <X>0</X>
+                  <Y>0</Y>
+                  <Z>0</Z>
+                </Vector3>
+                <Vector3 name="Scale">
+                  <X>1</X>
+                  <Y>1</Y>
+                  <Z>1</Z>
+                </Vector3>
+                <BinaryString name="Tags"></BinaryString>
+                <Content name="TextureId"><url>rbxasset://../../../shareddata/assets/135451711</url></Content>
+                <Vector3 name="VertexColor">
+                  <X>1</X>
+                  <Y>1</Y>
+                  <Z>1</Z>
+                </Vector3>
+              </Properties>
+            </Item>
+            <Item class="Decal" referent="28709">
+              <Properties>
+                <string name="Name">Decal</string>
+                <BinaryString name="AttributesSerialize"></BinaryString>
+                <Color3 name="Color3">4294967295</Color3>
+                <token name="Face">5</token>
+                <BinaryString name="Tags"></BinaryString>
+                <Content name="TextureContent"><url>rbxasset://../../../shareddata/assets/75715565</url></Content>
+                <float name="Transparency">0</float>
+              </Properties>
+            </Item>
+            <Item class="Decal" referent="28710">
+              <Properties>
+                <string name="Name">Decal</string>
+                <BinaryString name="AttributesSerialize"></BinaryString>
+                <Color3 name="Color3">4294967295</Color3>
+                <token name="Face">5</token>
+                <BinaryString name="Tags"></BinaryString>
+                <Content name="TextureContent"><url>rbxasset://../../../shareddata/assets/21176306</url></Content>
+                <float name="Transparency">0.5</float>
+              </Properties>
+            </Item>
+          </Item>
+          <Item class="Camera" referent="28711">
+            <Properties>
+              <string name="Name">ThumbnailCamera</string>
+              <BinaryString name="AttributesSerialize"></BinaryString>
+              <CoordinateFrame name="CFrame">
+                <X>-1.1247909</X>
+                <Y>18.662724</Y>
+                <Z>19.823315</Z>
+                <R00>-0.8894105</R00>
+                <R01>0.21812102</R01>
+                <R02>-0.40171158</R02>
+                <R10>-0</R10>
+                <R11>0.8788085</R11>
+                <R12>0.47717473</R12>
+                <R20>0.45710933</R20>
+                <R21>0.4244042</R21>
+                <R22>-0.7816215</R22>
+              </CoordinateFrame>
+              <Ref name="CameraSubject">null</Ref>
+              <token name="CameraType">0</token>
+              <float name="FieldOfView">70</float>
+              <CoordinateFrame name="Focus">
+                <X>-0.3213693</X>
+                <Y>17.708376</Y>
+                <Z>21.386555</Z>
+                <R00>1</R00>
+                <R01>0</R01>
+                <R02>0</R02>
+                <R10>0</R10>
+                <R11>1</R11>
+                <R12>0</R12>
+                <R20>0</R20>
+                <R21>0</R21>
+                <R22>1</R22>
+              </CoordinateFrame>
+              <bool name="HeadLocked">true</bool>
+              <float name="HeadScale">1</float>
+              <BinaryString name="Tags"></BinaryString>
+            </Properties>
+          </Item>
+        </Item>
+</roblox>
