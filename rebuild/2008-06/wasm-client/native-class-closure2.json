@@ -1,0 +1,82 @@
+{
+  "base_manifest": "rebuild/2008-06/wasm-client/native-class-roster.json",
+  "previous_closure": "rebuild/2008-06/wasm-client/native-class-closure1.json",
+  "source_root": "rebuild/2008-06/native-classes",
+  "unresolved_count": 331,
+  "symbols_with_candidate_definer": 19,
+  "added_sources": [
+    "AutoRecover_0056ab90.cpp",
+    "ClassStaticsSound2008.cpp",
+    "ContactUnit2008Connector.cpp",
+    "KernelConnector.cpp",
+    "MeshIdValueGenericConvert.cpp",
+    "OgreAuto_RBX_Soundscape_Sound.cpp",
+    "RakRPCMap2008.cpp",
+    "SimBodyStep.cpp",
+    "SoundChannelSessionExtra.cpp",
+    "SoundTypedProperties.cpp",
+    "SpatialHashGridHelpers.cpp",
+    "TwinInst_006154e0.cpp",
+    "Y1_FmodChannelSetUserData.cpp"
+  ],
+  "symbol_providers": {
+    "FMOD::Channel::setUserData(void*)": [
+      "Y1_FmodChannelSetUserData"
+    ],
+    "RBX::MeshId& RBX::Reflection::Value::genericConvert<RBX::MeshId>()": [
+      "MeshIdValueGenericConvert",
+      "TwinInst_006154e0"
+    ],
+    "RBX::PointToPointBreakConnector::getBody(int)": [
+      "KernelConnector"
+    ],
+    "RBX::PointToPointBreakConnector::potentialEnergy()": [
+      "KernelConnector"
+    ],
+    "RBX::Reflection::TypedPropertyDescriptor<RBX::Soundscape::SoundId>::getVariant(RBX::Reflection::DescribedBase const*, RBX::Reflection::Value&) const": [
+      "SoundTypedProperties"
+    ],
+    "RBX::Reflection::TypedPropertyDescriptor<RBX::Soundscape::SoundId>::isWriteOnly() const": [
+      "SoundTypedProperties"
+    ],
+    "RBX::Reflection::TypedPropertyDescriptor<RBX::Soundscape::SoundId>::setVariant(RBX::Reflection::DescribedBase*, RBX::Reflection::Value const&) const": [
+      "SoundTypedProperties"
+    ],
+    "RBX::RotateConnector::RotateConnector(RBX::Point*, RBX::Point*, RBX::Point*, RBX::Point*, float, float)": [
+      "KernelConnector"
+    ],
+    "RBX::SimBody::step()": [
+      "SimBodyStep"
+    ],
+    "RBX::Soundscape::Sound::Sound(FMOD::System*, RBX::Soundscape::SoundId, bool)": [
+      "OgreAuto_RBX_Soundscape_Sound"
+    ],
+    "RBX::Soundscape::SoundChannel::update3D(FMOD::Channel*)": [
+      "SoundChannelSessionExtra"
+    ],
+    "RBX::Soundscape::SoundService::soundDisabled": [
+      "ClassStaticsSound2008"
+    ],
+    "RBX::SpatialHash::hashGridToRealExtents(int, G3D::Vector3 const&)": [
+      "SpatialHashGridHelpers"
+    ],
+    "RBX::SpatialHash::realToHashGrid(int, G3D::Vector3 const&)": [
+      "SpatialHashGridHelpers"
+    ],
+    "RPCMap::AddIdentifierWithFunction(char const*, void*, bool)": [
+      "RakRPCMap2008"
+    ],
+    "RPCMap::RemoveNode(char const*)": [
+      "RakRPCMap2008"
+    ],
+    "fn_0056ab90": [
+      "AutoRecover_0056ab90"
+    ],
+    "typeinfo for RBX::PointToPointBreakConnector": [
+      "ContactUnit2008Connector"
+    ],
+    "vtable for RBX::PointToPointBreakConnector": [
+      "ContactUnit2008Connector"
+    ]
+  }
+}

@@ -1,0 +1,914 @@
+{
+ "menu": [
+  {
+   "t": "&File",
+   "sub": [
+    {
+     "t": "&New\tCtrl+N",
+     "id": 57600,
+     "tip": "Create a new document",
+     "tt": "New"
+    },
+    {
+     "t": "&Open...\tCtrl+O",
+     "id": 57601,
+     "tip": "Open an existing document",
+     "tt": "Open"
+    },
+    {
+     "t": "&Close",
+     "id": 57602,
+     "tip": "Close the active document",
+     "tt": "Close"
+    },
+    {
+     "sep": 1
+    },
+    {
+     "t": "&Save\tCtrl+S",
+     "id": 57603,
+     "tip": "Save the active document",
+     "tt": "Save"
+    },
+    {
+     "t": "Save &As...",
+     "id": 57604,
+     "tip": "Save the active document with a new name",
+     "tt": "Save As"
+    },
+    {
+     "t": "Publish to ROBLOX...",
+     "id": 32950,
+     "tip": "Save the active document to Roblox",
+     "tt": ""
+    },
+    {
+     "sep": 1
+    },
+    {
+     "t": "&Save Selection as Model...",
+     "id": 32805,
+     "tip": "Save the selection as a Model to a file",
+     "tt": ""
+    },
+    {
+     "t": "Publish Selection to ROBLOX...",
+     "id": 32951,
+     "tip": "Save the selection as a Model to Roblox",
+     "tt": ""
+    },
+    {
+     "sep": 1
+    },
+    {
+     "t": "&Print...\tCtrl+P",
+     "id": 57607,
+     "tip": "Print the active document",
+     "tt": "Print"
+    },
+    {
+     "t": "Print Pre&view",
+     "id": 57609,
+     "tip": "Display full pages",
+     "tt": "Print Preview"
+    },
+    {
+     "t": "P&rint Setup...",
+     "id": 57606,
+     "tip": "Change the printer and printing options",
+     "tt": "Print Setup"
+    },
+    {
+     "sep": 1
+    },
+    {
+     "t": "Recent File",
+     "id": 57616,
+     "tip": "Open this document",
+     "tt": ""
+    },
+    {
+     "sep": 1
+    },
+    {
+     "t": "E&xit",
+     "id": 57665,
+     "tip": "Quit the application; prompts to save documents",
+     "tt": "Exit"
+    }
+   ]
+  },
+  {
+   "t": "&Edit",
+   "sub": [
+    {
+     "t": "&Undo\tCtrl+Z",
+     "id": 57643,
+     "tip": "Undo the last action",
+     "tt": "Undo"
+    },
+    {
+     "t": "&Redo\tCtrl+Y",
+     "id": 57644,
+     "tip": "Redo the previously undone action",
+     "tt": "Redo"
+    },
+    {
+     "sep": 1
+    },
+    {
+     "t": "Cu&t\tCtrl+X",
+     "id": 57635,
+     "tip": "Cut the selection and put it on the Clipboard",
+     "tt": "Cut"
+    },
+    {
+     "t": "&Copy\tCtrl+C",
+     "id": 57634,
+     "tip": "Copy the selection and put it on the Clipboard",
+     "tt": "Copy"
+    },
+    {
+     "t": "&Paste\tCtrl+V",
+     "id": 57637,
+     "tip": "Insert Clipboard contents",
+     "tt": "Paste"
+    },
+    {
+     "sep": 1
+    },
+    {
+     "t": "Clear\tDel",
+     "id": 57632,
+     "tip": "Erase the selection",
+     "tt": "Erase"
+    },
+    {
+     "t": "Select &All\tCtrl+A",
+     "id": 57642,
+     "tip": "Select the entire document",
+     "tt": "Select All"
+    },
+    {
+     "t": "&Duplicate\tCtrl+D",
+     "id": 32773,
+     "tip": "",
+     "tt": ""
+    },
+    {
+     "sep": 1
+    },
+    {
+     "t": "Find and Replace",
+     "sub": [
+      {
+       "t": "&Find...\tCtrl+F",
+       "id": 57636,
+       "tip": "Find the specified text",
+       "tt": "Find"
+      },
+      {
+       "t": "Find &Next\tF3",
+       "id": 57640,
+       "tip": "Repeat the last action",
+       "tt": "Repeat"
+      },
+      {
+       "t": "&Replace...\tCtrl+H",
+       "id": 57641,
+       "tip": "Replace specific text with different text",
+       "tt": "Replace"
+      }
+     ]
+    },
+    {
+     "t": "Script",
+     "sub": [
+      {
+       "t": "Display &Line Numbers",
+       "id": 32994,
+       "tip": "",
+       "tt": ""
+      },
+      {
+       "t": "Display &Selection/Bookmark Margin",
+       "id": 32995,
+       "tip": "",
+       "tt": ""
+      },
+      {
+       "t": "Display &folding Margin",
+       "id": 32996,
+       "tip": "",
+       "tt": ""
+      },
+      {
+       "sep": 1
+      },
+      {
+       "t": "&Add a Marker",
+       "id": 32997,
+       "tip": "",
+       "tt": ""
+      },
+      {
+       "t": "&Delete Marker",
+       "id": 32998,
+       "tip": "",
+       "tt": ""
+      },
+      {
+       "t": "Find &Next Marker",
+       "id": 32999,
+       "tip": "",
+       "tt": ""
+      },
+      {
+       "t": "Find &Previous Marker",
+       "id": 33000,
+       "tip": "",
+       "tt": ""
+      }
+     ]
+    },
+    {
+     "sep": 1
+    },
+    {
+     "t": "Lock",
+     "id": 32784,
+     "tip": "",
+     "tt": ""
+    },
+    {
+     "t": "Unlock All",
+     "id": 32785,
+     "tip": "",
+     "tt": ""
+    }
+   ]
+  },
+  {
+   "t": "&View",
+   "sub": [
+    {
+     "t": "&Explorer",
+     "id": 32792,
+     "tip": "",
+     "tt": ""
+    },
+    {
+     "t": "&Properties",
+     "id": 32783,
+     "tip": "",
+     "tt": ""
+    },
+    {
+     "t": "&Output",
+     "id": 32927,
+     "tip": "",
+     "tt": ""
+    },
+    {
+     "t": "&Start Page",
+     "id": 32959,
+     "tip": "",
+     "tt": ""
+    },
+    {
+     "t": "&Report",
+     "id": 33011,
+     "tip": "",
+     "tt": ""
+    },
+    {
+     "t": "Toolbox",
+     "id": 33022,
+     "tip": "",
+     "tt": ""
+    },
+    {
+     "sep": 1
+    },
+    {
+     "t": "Game Layout",
+     "id": 33013,
+     "tip": "",
+     "tt": ""
+    },
+    {
+     "t": "Full Screen",
+     "id": 33012,
+     "tip": "",
+     "tt": ""
+    },
+    {
+     "t": "&Toolbars",
+     "sub": [
+      {
+       "t": "&Toolbar",
+       "id": 59392,
+       "tip": "Show or hide the toolbar",
+       "tt": "Toggle ToolBar"
+      },
+      {
+       "sep": 1
+      },
+      {
+       "t": "Customize...",
+       "id": 35001,
+       "tip": "Customize application appearance, toolbars, and menus",
+       "tt": "&Customize..."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "&Insert",
+   "sub": [
+    {
+     "t": "Model...",
+     "id": 32800,
+     "tip": "",
+     "tt": ""
+    },
+    {
+     "t": "LDraw file...",
+     "id": 33016,
+     "tip": "",
+     "tt": ""
+    },
+    {
+     "sep": 1
+    },
+    {
+     "t": "Decal...",
+     "id": 32866,
+     "tip": "",
+     "tt": ""
+    },
+    {
+     "t": "Texture...",
+     "id": 33006,
+     "tip": "",
+     "tt": ""
+    },
+    {
+     "t": "Object...",
+     "id": 32895,
+     "tip": "",
+     "tt": ""
+    },
+    {
+     "t": "Service...",
+     "id": 33031,
+     "tip": "",
+     "tt": ""
+    },
+    {
+     "t": "Tool",
+     "id": 32780,
+     "tip": "",
+     "tt": ""
+    },
+    {
+     "sep": 1
+    },
+    {
+     "t": "Clear Tools in Starterpack",
+     "id": 32781,
+     "tip": "",
+     "tt": ""
+    },
+    {
+     "t": "Clear Tools in My Backpack",
+     "id": 32782,
+     "tip": "",
+     "tt": ""
+    }
+   ]
+  },
+  {
+   "t": "For&mat",
+   "sub": [
+    {
+     "t": "Rotate\tCtrl+R",
+     "id": 32835,
+     "tip": "Rotate objects",
+     "tt": "Rotate objects"
+    },
+    {
+     "t": "Tilt",
+     "id": 32836,
+     "tip": "Tilt objects",
+     "tt": "Tilt Objects"
+    },
+    {
+     "t": "Camera Positioning",
+     "sub": [
+      {
+       "t": "Fixed",
+       "id": 32815,
+       "tip": "",
+       "tt": ""
+      },
+      {
+       "t": "Watching",
+       "id": 32930,
+       "tip": "",
+       "tt": ""
+      },
+      {
+       "t": "Attached",
+       "id": 32816,
+       "tip": "",
+       "tt": ""
+      },
+      {
+       "t": "Tracking",
+       "id": 32931,
+       "tip": "",
+       "tt": ""
+      },
+      {
+       "t": "Following",
+       "id": 32818,
+       "tip": "",
+       "tt": ""
+      }
+     ]
+    },
+    {
+     "sep": 1
+    },
+    {
+     "t": "&Group\tCtrl+G",
+     "id": 32825,
+     "tip": "Group parts or models",
+     "tt": "Group"
+    },
+    {
+     "t": "&Ungroup\tCtrl+U",
+     "id": 32826,
+     "tip": "Ungroup models or parts",
+     "tt": "Ungroup"
+    },
+    {
+     "sep": 1
+    },
+    {
+     "t": "Set Model Front",
+     "id": 32938,
+     "tip": "",
+     "tt": ""
+    },
+    {
+     "t": "Set Model Primary Part",
+     "id": 32939,
+     "tip": "",
+     "tt": ""
+    },
+    {
+     "sep": 1
+    },
+    {
+     "t": "Replace Glue with Welds",
+     "id": 32865,
+     "tip": "",
+     "tt": ""
+    },
+    {
+     "t": "Replace Weld with Snaps",
+     "id": 32933,
+     "tip": "",
+     "tt": ""
+    }
+   ]
+  },
+  {
+   "t": "&Tools",
+   "sub": [
+    {
+     "t": "E&xecute Script...",
+     "id": 33009,
+     "tip": "",
+     "tt": ""
+    },
+    {
+     "t": "&GC",
+     "id": 32986,
+     "tip": "",
+     "tt": ""
+    },
+    {
+     "sep": 1
+    },
+    {
+     "t": "Test",
+     "sub": [
+      {
+       "t": "Play Solo",
+       "id": 33028,
+       "tip": "",
+       "tt": ""
+      },
+      {
+       "t": "Start Server",
+       "id": 33032,
+       "tip": "",
+       "tt": ""
+      },
+      {
+       "t": "Start Player",
+       "id": 33033,
+       "tip": "",
+       "tt": ""
+      }
+     ]
+    },
+    {
+     "t": "Join Selected Bricks",
+     "id": 32984,
+     "tip": "",
+     "tt": ""
+    },
+    {
+     "t": "Force Assertion",
+     "id": 32980,
+     "tip": "",
+     "tt": ""
+    },
+    {
+     "t": "Engine Stats",
+     "id": 32981,
+     "tip": "",
+     "tt": ""
+    },
+    {
+     "t": "Insert Model Raw...",
+     "id": 32982,
+     "tip": "",
+     "tt": ""
+    },
+    {
+     "t": "Image Server Model View",
+     "id": 32983,
+     "tip": "",
+     "tt": ""
+    },
+    {
+     "t": "Report Abuse...",
+     "id": 33024,
+     "tip": "",
+     "tt": ""
+    },
+    {
+     "t": "Report Crashes...",
+     "id": 33025,
+     "tip": "",
+     "tt": ""
+    },
+    {
+     "sep": 1
+    },
+    {
+     "t": "&Customize...",
+     "id": 35001,
+     "tip": "Customize application appearance, toolbars, and menus",
+     "tt": "&Customize..."
+    },
+    {
+     "t": "&Settings...",
+     "id": 32989,
+     "tip": "",
+     "tt": ""
+    }
+   ]
+  },
+  {
+   "t": "&Window",
+   "sub": [
+    {
+     "t": "Window List",
+     "id": 35000,
+     "tip": "",
+     "tt": ""
+    }
+   ]
+  },
+  {
+   "t": "&Help",
+   "sub": [
+    {
+     "t": "&About Roblox...",
+     "id": 57664,
+     "tip": "Display program information, version number and copyright",
+     "tt": "About"
+    },
+    {
+     "t": "Online &Help...\tF1",
+     "id": 57670,
+     "tip": "",
+     "tt": ""
+    },
+    {
+     "t": "&Object Browser",
+     "id": 32990,
+     "tip": "",
+     "tt": ""
+    }
+   ]
+  }
+ ],
+ "ctx": [
+  {
+   "t": "Cu&t\tCtrl+X",
+   "id": 57635,
+   "tip": "Cut the selection and put it on the Clipboard",
+   "tt": "Cut"
+  },
+  {
+   "t": "&Copy\tCtrl+C",
+   "id": 57634,
+   "tip": "Copy the selection and put it on the Clipboard",
+   "tt": "Copy"
+  },
+  {
+   "t": "&Paste Into\tCtrl+V",
+   "id": 33015,
+   "tip": "",
+   "tt": ""
+  },
+  {
+   "sep": 1
+  },
+  {
+   "t": "&Group",
+   "id": 32825,
+   "tip": "Group parts or models",
+   "tt": "Group"
+  },
+  {
+   "t": "&Ungroup",
+   "id": 32826,
+   "tip": "Ungroup models or parts",
+   "tt": "Ungroup"
+  },
+  {
+   "sep": 1
+  },
+  {
+   "t": "Insert Into from File...",
+   "id": 32801,
+   "tip": "",
+   "tt": ""
+  },
+  {
+   "sep": 1
+  },
+  {
+   "t": "&Save to File...",
+   "id": 32805,
+   "tip": "Save the selection as a Model to a file",
+   "tt": ""
+  },
+  {
+   "t": "Save to Roblox...",
+   "id": 32951,
+   "tip": "Save the selection as a Model to Roblox",
+   "tt": ""
+  }
+ ],
+ "toolbars": {
+  "standard": [
+   {
+    "id": 57600,
+    "tip": "Create a new document",
+    "tt": "New"
+   },
+   {
+    "id": 57601,
+    "tip": "Open an existing document",
+    "tt": "Open"
+   },
+   {
+    "id": 57603,
+    "tip": "Save the active document",
+    "tt": "Save"
+   },
+   {
+    "sep": 1
+   },
+   {
+    "id": 57635,
+    "tip": "Cut the selection and put it on the Clipboard",
+    "tt": "Cut"
+   },
+   {
+    "id": 57634,
+    "tip": "Copy the selection and put it on the Clipboard",
+    "tt": "Copy"
+   },
+   {
+    "id": 57637,
+    "tip": "Insert Clipboard contents",
+    "tt": "Paste"
+   },
+   {
+    "sep": 1
+   },
+   {
+    "id": 57643,
+    "tip": "Undo the last action",
+    "tt": "Undo"
+   },
+   {
+    "id": 57644,
+    "tip": "Redo the previously undone action",
+    "tt": "Redo"
+   },
+   {
+    "sep": 1
+   },
+   {
+    "id": 32825,
+    "tip": "Group parts or models",
+    "tt": "Group"
+   },
+   {
+    "id": 32826,
+    "tip": "Ungroup models or parts",
+    "tt": "Ungroup"
+   },
+   {
+    "sep": 1
+   },
+   {
+    "id": 32835,
+    "tip": "Rotate objects",
+    "tt": "Rotate objects"
+   },
+   {
+    "id": 32836,
+    "tip": "Tilt objects",
+    "tt": "Tilt Objects"
+   },
+   {
+    "id": 32855,
+    "tip": "Move objects up",
+    "tt": "Move up"
+   },
+   {
+    "id": 32856,
+    "tip": "Move objects down",
+    "tt": "Move down"
+   }
+  ],
+  "tools": [
+   {
+    "id": 32867,
+    "tip": "Drag objects",
+    "tt": "Drag"
+   },
+   {
+    "id": 32871,
+    "tip": "Move Objects",
+    "tt": "Move on axis"
+   },
+   {
+    "id": 32869,
+    "tip": "Resize Object",
+    "tt": "Resize"
+   },
+   {
+    "id": 32872,
+    "tip": "Set velocity",
+    "tt": "Velocity"
+   },
+   {
+    "sep": 1
+   },
+   {
+    "id": 32883,
+    "tip": "Lock objects",
+    "tt": "Lock - prevent selection"
+   },
+   {
+    "id": 32884,
+    "tip": "Anchor objects",
+    "tt": "Anchor - prevent moving"
+   },
+   {
+    "sep": 1
+   },
+   {
+    "id": 32832,
+    "tip": "Fills a part with a color",
+    "tt": "Fill With Color"
+   },
+   {
+    "id": 32833,
+    "tip": "Picks up a color from a part",
+    "tt": "Pick Color"
+   },
+   {
+    "sep": 1
+   },
+   {
+    "id": 32888,
+    "tip": "",
+    "tt": "Smooth Surface"
+   },
+   {
+    "id": 32887,
+    "tip": "",
+    "tt": "Glue Surface"
+   },
+   {
+    "id": 32889,
+    "tip": "",
+    "tt": "Weld Surface"
+   },
+   {
+    "id": 32935,
+    "tip": "",
+    "tt": "Studs"
+   },
+   {
+    "id": 32936,
+    "tip": "",
+    "tt": "Inlet"
+   },
+   {
+    "id": 32892,
+    "tip": "",
+    "tt": "Hinge on Surface"
+   },
+   {
+    "id": 32891,
+    "tip": "",
+    "tt": "Motor on Surface"
+   }
+  ],
+  "run": [
+   {
+    "id": 32966,
+    "tip": "Test-run",
+    "tt": "Run"
+   },
+   {
+    "id": 32967,
+    "tip": "Pauses the run",
+    "tt": "Pause"
+   },
+   {
+    "id": 32968,
+    "tip": "Stops and reloads the document",
+    "tt": "Reset"
+   }
+  ],
+  "camera": [
+   {
+    "id": 32807,
+    "tip": "Pan Left",
+    "tt": "Pan Left"
+   },
+   {
+    "id": 32808,
+    "tip": "Pan Right",
+    "tt": "Pan Right"
+   },
+   {
+    "id": 32809,
+    "tip": "Tilt Up",
+    "tt": "Tilt Up"
+   },
+   {
+    "id": 32810,
+    "tip": "Tilt Down",
+    "tt": "Tilt Down"
+   },
+   {
+    "id": 32811,
+    "tip": "Zoom In",
+    "tt": "Zoom In"
+   },
+   {
+    "id": 32812,
+    "tip": "Zoom Out",
+    "tt": "Zoom Out"
+   },
+   {
+    "id": 32934,
+    "tip": "Center View on Object",
+    "tt": "Look At Object"
+   },
+   {
+    "id": 32813,
+    "tip": "Zoom Extents",
+    "tt": "Zoom Extents"
+   }
+  ]
+ }
+}

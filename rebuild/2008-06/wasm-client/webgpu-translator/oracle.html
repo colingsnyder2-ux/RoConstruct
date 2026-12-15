@@ -1,0 +1,120 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>T2 WebGL1 oracle</title>
+<style>body{margin:0;background:#111}canvas{display:block}</style></head>
+<body><canvas id="c" width="960" height="640"></canvas>
+<script>
+// WebGL1 fixed-function-emulation oracle for T2 regions a,b,c,f,i,j,k,l.
+// Equations written from GL texenv/combine spec independently of the WGSL
+// generator; textures generated with the same procedural patterns as t2main.
+const RECTS = {
+  a:[40,30,300,150], b:[330,30,590,150], c:[620,30,920,150],
+  f:[620,190,920,310], i:[620,350,920,470], j:[40,510,300,630],
+  k:[330,510,590,630], l:[620,510,920,630]};
+const cvs = document.getElementById('c');
+const gl = cvs.getContext('webgl', {antialias:false, preserveDrawingBuffer:true});
+function checker(w,h,cell,c1,c2){
+  const px = new Uint8Array(w*h*4);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const c = (((x/cell|0)+(y/cell|0))%2===0)?c1:c2, o=(y*w+x)*4;
+    px[o]=c[0];px[o+1]=c[1];px[o+2]=c[2];px[o+3]=c[3]; }
+  return px;
+}
+function solid(w,h,c){ const px=new Uint8Array(w*h*4);
+  for(let i=0;i<px.length;i+=4){px[i]=c[0];px[i+1]=c[1];px[i+2]=c[2];px[i+3]=c[3];} return px; }
+function halves(w,h,left,right){ const px=new Uint8Array(w*h*4);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){ const c=x<w/2?left:right, o=(y*w+x)*4;
+    px[o]=c[0];px[o+1]=c[1];px[o+2]=c[2];px[o+3]=c[3]; } return px; }
+function makeTex(px,w,h,mips){
+  const t=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,t);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,px);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER, mips?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);
+  if(mips) gl.generateMipmap(gl.TEXTURE_2D);
+  return t;
+}
+const CREAM=[245,240,225,255], ORANGE=[200,90,40,255];
+const texBase = makeTex(checker(64,64,8,CREAM,ORANGE),64,64,true);
+const texDetail = makeTex(halves(32,32,[255,255,255,255],[153,153,153,255]),32,32,false);
+const texDecal = makeTex(halves(32,16,[255,217,51,64],[51,255,102,191]),32,16,false);
+const texBlend = makeTex(halves(32,16,[255,255,255,77],[255,255,255,204]),32,16,false);
+const texS300 = makeTex(solid(16,16,[77,51,26,102]),16,16,false);
+const texS750 = makeTex(solid(16,16,[191,140,89,255]),16,16,false);
+const texNV = makeTex(checker(64,64,8,[230,230,230,255],[40,40,40,255]),64,64,true);
+
+const vs = `attribute vec2 pos; attribute vec2 uv; varying vec2 vUv;
+void main(){ vUv=uv; gl_Position=vec4(pos,0.0,1.0); }`;
+const fsHead = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+`;
+const fsBody = `
+uniform int mode; uniform vec4 prevColor; uniform vec4 envColor;
+uniform sampler2D tex0; uniform sampler2D tex1; uniform float detailScale;
+varying vec2 vUv;
+void main(){
+  vec4 tx = texture2D(tex0, vUv);
+  vec4 acc = prevColor;
+  if (mode==0){ // a: two-unit MODULATE (detail uv scaled by texture matrix)
+    acc = acc * tx * texture2D(tex1, vUv*detailScale);
+  } else if (mode==1){ // b: DECAL
+    acc = vec4(mix(acc.rgb, tx.rgb, tx.a), acc.a);
+  } else if (mode==2){ // c: BLEND env
+    acc = vec4(mix(acc.rgb, envColor.rgb, tx.a), mix(acc.a, envColor.a, tx.a));
+  } else if (mode==3){ // f: COMBINE MODULATE x2 (Ogre LBX_MODULATE_X2)
+    acc = vec4(clamp(tx.rgb*acc.rgb*2.0, 0.0, 1.0), clamp(tx.a*acc.a, 0.0, 1.0));
+  } else if (mode==4){ // i: NV subset stage0 (TEX x PRIMARY) via spare -> final
+    acc = tx * acc;
+  } else if (mode==5){ // j: ADD
+    acc = clamp(acc + tx, 0.0, 1.0);
+  } else if (mode==6){ // k: COMBINE INTERPOLATE factor=CONSTANT.alpha
+    acc = vec4(mix(acc.rgb, tx.rgb, envColor.a), acc.a*tx.a);
+  } else if (mode==7){ // l: COMBINE DOT3_RGB replicated, alpha MODULATE
+    float d = 4.0*dot(tx.rgb-0.5, envColor.rgb-0.5);
+    acc = vec4(vec3(clamp(d,0.0,1.0)), acc.a*tx.a);
+  }
+  gl_FragColor = acc;
+}`;
+function shader(type,src){ const s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+const prog = gl.createProgram();
+gl.attachShader(prog, shader(gl.VERTEX_SHADER, vs));
+gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, fsHead+fsBody));
+gl.linkProgram(prog); gl.useProgram(prog);
+const prec = gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT);
+document.title = 'oracle precision highp=' + (prec && prec.precision>0);
+const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+const posLoc = gl.getAttribLocation(prog,'pos'), uvLoc = gl.getAttribLocation(prog,'uv');
+gl.enableVertexAttribArray(posLoc); gl.enableVertexAttribArray(uvLoc);
+const U = n => gl.getUniformLocation(prog,n);
+gl.clearColor(0.07,0.09,0.16,1); gl.clear(gl.COLOR_BUFFER_BIT);
+function drawRegion(rect, mode, prev, env, t0, t1, detailScale){
+  gl.viewport(rect[0], 640-rect[3], rect[2]-rect[0], rect[3]-rect[1]); // GL origin bottom-left
+  const quad = new Float32Array([-1,-1, 1,-1, 1,1, -1,-1, 1,1, -1,1,
+                                  0,0, 1,0, 1,1, 0,0, 1,1, 0,1]);
+  gl.bufferData(gl.ARRAY_BUFFER, quad, gl.STREAM_DRAW);
+  gl.vertexAttribPointer(posLoc,2,gl.FLOAT,false,0,0);
+  gl.vertexAttribPointer(uvLoc,2,gl.FLOAT,false,0,48);
+  gl.uniform1i(U('mode'),mode);
+  gl.uniform4f(U('prevColor'),prev[0],prev[1],prev[2],prev[3]);
+  gl.uniform4f(U('envColor'),env[0],env[1],env[2],env[3]);
+  gl.uniform1f(U('detailScale'),detailScale||1);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,t0); gl.uniform1i(U('tex0'),0);
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D,t1||t0); gl.uniform1i(U('tex1'),1);
+  gl.drawArrays(gl.TRIANGLES,0,6);
+}
+drawRegion(RECTS.a,0,[1,1,1,1],[0,0,0,1],texBase,texDetail,2);
+drawRegion(RECTS.b,1,[0.2,0.4,0.9,1],[0,0,0,1],texDecal,null);
+drawRegion(RECTS.c,2,[0.85,0.35,0.3,1],[0.15,0.85,0.25,0.6],texBlend,null);
+drawRegion(RECTS.f,3,[0.5,0.6,0.7,1],[0,0,0,1],texBase,null);
+drawRegion(RECTS.i,4,[0.85,0.7,0.5,1],[0,0,0,1],texNV,null);
+drawRegion(RECTS.j,5,[0.5,0.6,0.7,0.5],[0,0,0,1],texS300,null);
+drawRegion(RECTS.k,6,[0.2,0.3,0.8,1],[0,0,0,0.25],texS750,null);
+drawRegion(RECTS.l,7,[1,1,1,1],[0.6,0.5,0.4,1],texS750,null);
+window.__oracleReady = true;
+console.log('ORACLE precision highp available:', !!(prec && prec.precision>0), 'title:', document.title);
+</script></body></html>

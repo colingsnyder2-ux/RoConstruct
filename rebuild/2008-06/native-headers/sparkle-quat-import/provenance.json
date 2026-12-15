@@ -1,0 +1,16 @@
+{
+  "scope": "Per-unit shadow for AdornRbxGfx sparkle 00674790 (AdornRbxGfxBounds_0066fe30.cpp). Codegen analog, not a proven original vendor declaration.",
+  "base": "Ogre 1.4.5 OgreQuaternion.h",
+  "changes": [
+    "Quaternion(Real,Real,Real,Real) default ctor declared out of line (OgreMain export) instead of inline; target calls the imported ctor (call dword ptr [__imp_]) in sparkle.",
+    "Other headers are unmodified Ogre 1.4.5 copies of headers that #include \"OgreQuaternion.h\" with quotes (same-dir include would bypass the shadow)."
+  ],
+  "evidence": "sparkle 00674790 scores 100 only with this shadow plus VisualEngine::getSceneManager() (openrbx appdraw/VisualEngine.h:94); 77 without the shadow.",
+  "sources": {
+    "OgreQuaternion.h": {
+      "vendor": "tools/libs/ogre-1.4.5/ogrenew/OgreMain/include/OgreQuaternion.h",
+      "vendor_sha256": "0f4a9f16168fae078acfebb8c0c95de26574af45d899762ebbeb5b605b6ab89f",
+      "profile_sha256": "8a619917d60798c50439f84c22f83d3df5958764b7e7026e463d7ee08fe787ad"
+    }
+  }
+}

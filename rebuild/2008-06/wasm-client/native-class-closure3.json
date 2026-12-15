@@ -1,0 +1,12 @@
+{
+  "previous_closure": "rebuild/2008-06/wasm-client/native-class-closure2.json",
+  "added_source_root": "rebuild/2008-06/native-classes",
+  "added_sources": [
+    "FamA_CreatableDeleter_00405e30.cpp"
+  ],
+  "browser_compile_adjustments": {
+    "ContactUnit2008PVInstance.cpp": "define NATIVE_CONTACTUNIT_PENDING to enable recovered readProperty body",
+    "FamA_CreatableDeleter_00405e30.cpp": "use generated browser headers; omit scratch header include dirs"
+  },
+  "link": "duplicate definitions allowed; undefined symbols remain fatal"
+}

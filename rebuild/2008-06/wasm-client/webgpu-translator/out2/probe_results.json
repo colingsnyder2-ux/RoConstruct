@@ -1,0 +1,564 @@
+{
+ "probes": [
+  {
+   "region": "a",
+   "label": "2unitMOD tex(8,8)",
+   "pixel": [
+    74,
+    134
+   ],
+   "expected": [
+    245,
+    240,
+    225
+   ],
+   "sampled": [
+    245,
+    239,
+    223
+   ],
+   "maxdiff": 2,
+   "pass_le1": false,
+   "pass_le2": true
+  },
+  {
+   "region": "a",
+   "label": "2unitMOD tex(20,20)",
+   "pixel": [
+    123,
+    111
+   ],
+   "expected": [
+    147,
+    144,
+    135
+   ],
+   "sampled": [
+    147,
+    144,
+    135
+   ],
+   "maxdiff": 0,
+   "pass_le1": true,
+   "pass_le2": true
+  },
+  {
+   "region": "a",
+   "label": "2unitMOD tex(44,10)",
+   "pixel": [
+    220,
+    130
+   ],
+   "expected": [
+    245,
+    240,
+    225
+   ],
+   "sampled": [
+    245,
+    240,
+    225
+   ],
+   "maxdiff": 0,
+   "pass_le1": true,
+   "pass_le2": true
+  },
+  {
+   "region": "b",
+   "label": "DECAL left",
+   "pixel": [
+    399,
+    86
+   ],
+   "expected": [
+    102,
+    131,
+    185
+   ],
+   "sampled": [
+    102,
+    131,
+    185
+   ],
+   "maxdiff": 0,
+   "pass_le1": true,
+   "pass_le2": true
+  },
+  {
+   "region": "b",
+   "label": "DECAL right",
+   "pixel": [
+    529,
+    86
+   ],
+   "expected": [
+    51,
+    217,
+    134
+   ],
+   "sampled": [
+    51,
+    217,
+    134
+   ],
+   "maxdiff": 0,
+   "pass_le1": true,
+   "pass_le2": true
+  },
+  {
+   "region": "c",
+   "label": "BLEND left a=.3",
+   "pixel": [
+    699,
+    86
+   ],
+   "expected": [
+    163,
+    128,
+    73
+   ],
+   "sampled": [
+    163,
+    128,
+    73
+   ],
+   "maxdiff": 0,
+   "pass_le1": true,
+   "pass_le2": true
+  },
+  {
+   "region": "c",
+   "label": "BLEND right a=.8",
+   "pixel": [
+    849,
+    86
+   ],
+   "expected": [
+    74,
+    191,
+    67
+   ],
+   "sampled": [
+    74,
+    191,
+    66
+   ],
+   "maxdiff": 1,
+   "pass_le1": true,
+   "pass_le2": true
+  },
+  {
+   "region": "f",
+   "label": "COMBINE_X2 cream",
+   "pixel": [
+    659,
+    294
+   ],
+   "expected": [
+    246,
+    255,
+    255
+   ],
+   "sampled": [
+    242,
+    255,
+    255
+   ],
+   "maxdiff": 4,
+   "pass_le1": false,
+   "pass_le2": false
+  },
+  {
+   "region": "f",
+   "label": "COMBINE_X2 orange",
+   "pixel": [
+    697,
+    294
+   ],
+   "expected": [
+    201,
+    108,
+    56
+   ],
+   "sampled": [
+    200,
+    108,
+    56
+   ],
+   "maxdiff": 1,
+   "pass_le1": true,
+   "pass_le2": true
+  },
+  {
+   "region": "i",
+   "label": "NV cream",
+   "pixel": [
+    659,
+    454
+   ],
+   "expected": [
+    196,
+    161,
+    115
+   ],
+   "sampled": [
+    183,
+    151,
+    108
+   ],
+   "maxdiff": 13,
+   "pass_le1": false,
+   "pass_le2": false
+  },
+  {
+   "region": "i",
+   "label": "NV dark",
+   "pixel": [
+    697,
+    454
+   ],
+   "expected": [
+    34,
+    28,
+    20
+   ],
+   "sampled": [
+    34,
+    28,
+    20
+   ],
+   "maxdiff": 0,
+   "pass_le1": true,
+   "pass_le2": true
+  },
+  {
+   "region": "j",
+   "label": "ADD solid",
+   "pixel": [
+    178,
+    566
+   ],
+   "expected": [
+    205,
+    204,
+    205
+   ],
+   "sampled": [
+    204,
+    204,
+    204
+   ],
+   "maxdiff": 1,
+   "pass_le1": true,
+   "pass_le2": true
+  },
+  {
+   "region": "k",
+   "label": "INTERPOLATE",
+   "pixel": [
+    460,
+    570
+   ],
+   "expected": [
+    86,
+    93,
+    175
+   ],
+   "sampled": [
+    86,
+    92,
+    175
+   ],
+   "maxdiff": 1,
+   "pass_le1": true,
+   "pass_le2": true
+  },
+  {
+   "region": "l",
+   "label": "DOT3",
+   "pixel": [
+    779,
+    566
+   ],
+   "expected": [
+    41,
+    41,
+    41
+   ],
+   "sampled": [
+    41,
+    41,
+    41
+   ],
+   "maxdiff": 0,
+   "pass_le1": true,
+   "pass_le2": true
+  },
+  {
+   "region": "e",
+   "label": "FOG lv=-0.3 d=5.77 amt=0.25",
+   "pixel": [
+    459,
+    271
+   ],
+   "expected": [
+    202,
+    142,
+    93
+   ],
+   "sampled": [
+    202,
+    142,
+    93
+   ],
+   "maxdiff": 0,
+   "pass_le1": true,
+   "pass_le2": true
+  },
+  {
+   "region": "e",
+   "label": "FOG lv=0.0 d=6.00 amt=0.35",
+   "pixel": [
+    460,
+    250
+   ],
+   "expected": [
+    206,
+    153,
+    105
+   ],
+   "sampled": [
+    206,
+    153,
+    106
+   ],
+   "maxdiff": 1,
+   "pass_le1": true,
+   "pass_le2": true
+  },
+  {
+   "region": "e",
+   "label": "FOG lv=0.3 d=6.23 amt=0.45",
+   "pixel": [
+    461,
+    230
+   ],
+   "expected": [
+    211,
+    164,
+    117
+   ],
+   "sampled": [
+    211,
+    164,
+    117
+   ],
+   "maxdiff": 0,
+   "pass_le1": true,
+   "pass_le2": true
+  },
+  {
+   "region": "g",
+   "label": "SPOT node(1,1) d=3.17",
+   "pixel": [
+    64,
+    459
+   ],
+   "expected": [
+    132,
+    132,
+    132
+   ],
+   "sampled": [
+    132,
+    132,
+    132
+   ],
+   "maxdiff": 0,
+   "pass_le1": true,
+   "pass_le2": true
+  },
+  {
+   "region": "g",
+   "label": "SPOT node(5,5) d=3.00",
+   "pixel": [
+    158,
+    415
+   ],
+   "expected": [
+    163,
+    163,
+    163
+   ],
+   "sampled": [
+    163,
+    163,
+    163
+   ],
+   "maxdiff": 0,
+   "pass_le1": true,
+   "pass_le2": true
+  },
+  {
+   "region": "g",
+   "label": "SPOT node(10,10) d=3.17",
+   "pixel": [
+    276,
+    361
+   ],
+   "expected": [
+    132,
+    132,
+    132
+   ],
+   "sampled": [
+    131,
+    131,
+    131
+   ],
+   "maxdiff": 1,
+   "pass_le1": true,
+   "pass_le2": true
+  },
+  {
+   "region": "g",
+   "label": "SPOT node(10,1) d=3.17",
+   "pixel": [
+    276,
+    459
+   ],
+   "expected": [
+    132,
+    132,
+    132
+   ],
+   "sampled": [
+    131,
+    131,
+    131
+   ],
+   "maxdiff": 1,
+   "pass_le1": true,
+   "pass_le2": true
+  },
+  {
+   "region": "h",
+   "label": "CM front ndl=0.641 (rawN)",
+   "pixel": [
+    492,
+    425
+   ],
+   "expected": [
+    213,
+    129,
+    89
+   ],
+   "sampled": [
+    213,
+    129,
+    89
+   ],
+   "maxdiff": 0,
+   "pass_le1": true,
+   "pass_le2": true
+  },
+  {
+   "region": "h",
+   "label": "CM top ndl=0.549 (rawN)",
+   "pixel": [
+    469,
+    375
+   ],
+   "expected": [
+    193,
+    121,
+    86
+   ],
+   "sampled": [
+    192,
+    121,
+    86
+   ],
+   "maxdiff": 1,
+   "pass_le1": true,
+   "pass_le2": true
+  },
+  {
+   "region": "h",
+   "label": "CM left ndl=0.000 (rawN)",
+   "pixel": [
+    384,
+    412
+   ],
+   "expected": [
+    70,
+    70,
+    70
+   ],
+   "sampled": [
+    70,
+    70,
+    70
+   ],
+   "maxdiff": 0,
+   "pass_le1": true,
+   "pass_le2": true
+  }
+ ],
+ "oracle": {
+  "a": {
+   "max": 99,
+   "pct_gt1": 19.861286254728878,
+   "pct_gt4": 19.861286254728878,
+   "mean": 6.436764396805381,
+   "interiorExclBoundaryMax": 0,
+   "interiorExclBoundaryMean": 0.0
+  },
+  "b": {
+   "max": 1,
+   "pct_gt1": 0.0,
+   "pct_gt4": 0.0,
+   "mean": 0.00273224043715847
+  },
+  "c": {
+   "max": 1,
+   "pct_gt1": 0.0,
+   "pct_gt4": 0.0,
+   "mean": 0.002347417840375587
+  },
+  "f": {
+   "max": 138,
+   "pct_gt1": 19.907908992416033,
+   "pct_gt4": 19.907908992416033,
+   "mean": 8.343140574214518,
+   "interiorExclBoundaryMax": 0,
+   "interiorExclBoundaryMean": 0.0
+  },
+  "i": {
+   "max": 1,
+   "pct_gt1": 0.0,
+   "pct_gt4": 0.0,
+   "mean": 0.13997607439508847,
+   "interiorExclBoundaryMax": 1,
+   "interiorExclBoundaryMean": 0.499970898085094
+  },
+  "j": {
+   "max": 1,
+   "pct_gt1": 0.0,
+   "pct_gt4": 0.0,
+   "mean": 0.3333333333333333
+  },
+  "k": {
+   "max": 0,
+   "pct_gt1": 0.0,
+   "pct_gt4": 0.0,
+   "mean": 0.0
+  },
+  "l": {
+   "max": 0,
+   "pct_gt1": 0.0,
+   "pct_gt4": 0.0,
+   "mean": 0.0
+  }
+ }
+}

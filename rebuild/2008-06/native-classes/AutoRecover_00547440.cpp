@@ -1,0 +1,134 @@
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: every callee is declared as an fn_<address> extern, because no native headers were shown.
+// INFERRED: the callee names in the disassembly comments are mislabeled by identical-code folding, so the real roles are guessed from usage.
+// INFERRED: 0x71f210 is a smart-pointer get(), 0x4dc3d0 is empty(), 0x502a70 is zeroPointer(), 0x540f20 is iterator operator!=.
+// INFERRED: exception-unwind state is not reproduced; the smart pointers are released by explicit calls.
+// INFERRED: g_009738f0 is a global object (list of vertices) used as a 'this' pointer.
+
+#include <new>
+namespace G3D {
+class Vector3 {
+public:
+    float x, y, z;
+    Vector3() {}
+    Vector3(const Vector3& o) : x(o.x), y(o.y), z(o.z) {}
+    static const Vector3& inf();          // 00510960
+    Vector3 operator-() const;            // 00483410
+    Vector3 (max)(const Vector3& o) const;
+    Vector3 (min)(const Vector3& o) const;
+};
+class CoordinateFrame {
+public:
+    Vector3 pointToWorldSpace(const Vector3& p) const; // 004766a0
+};
+}
+// V3 is the 12-byte G3D::Vector3 (real API declared locally: no G3D headers in this TU).
+typedef G3D::Vector3 V3;
+struct Iter { int a, b; };
+
+extern "C" char g_009738f0[];
+
+// (00510960: real G3D API declared above)
+// (00514be0: real G3D API declared above)
+// (00483410: real G3D API declared above)
+extern "C" int __fastcall fn_0054c1d0(void* self, int unusedEdx, void* out);
+extern "C" int __fastcall fn_00553850(void* self, int unusedEdx, void* out);
+extern "C" int __fastcall fn_00542710(void* self, int unusedEdx);
+extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
+struct CheckedIter542990 { void* proxy; unsigned char* ptr; };
+struct ContainerLike542990 { int pad[4]; unsigned char* end; };
+// 00402410: validity test - first dword non-null (proven body AutoRecover_00402410.cpp).
+extern "C" unsigned char __fastcall fn_00402410(void* self, int unusedEdx)
+{
+    return *(void**)self != 0;
+}
+// 00402400: container getter - first dword of pointee or 0 (proven body AutoRecover_00402400.cpp).
+extern "C" int __fastcall fn_00402400(int** self, int unusedEdx)
+{
+    int* p = *self;
+    if (p)
+        return *p;
+    return 0;
+}
+// 00542990: checked-iterator deref (operator*): validity tests, then ptr at +4
+// (body AutoRecover_00542990.cpp).
+extern "C" void* __fastcall fn_00542990(CheckedIter542990* self, int unusedEdx)
+{
+    if (!fn_00402410(self, 0))
+        _invalid_parameter_noinfo();
+    if (!(self->ptr < ((ContainerLike542990*)fn_00402400((int**)self, 0))->end))
+        _invalid_parameter_noinfo();
+    return self->ptr;
+}
+extern "C" int __fastcall fn_00548f80(void* self, int unusedEdx, void* out, float t);
+extern "C" bool __fastcall fn_00540f20(void* self, int unusedEdx, void* other);
+extern "C" void** __fastcall fn_0071f210(void* self, int unusedEdx);
+extern "C" bool __fastcall fn_004dc3d0(void* self, int unusedEdx);
+extern "C" void __fastcall fn_00502a70(void* self, int unusedEdx);
+extern "C" unsigned __fastcall fn_00442cd0(void* self, int unusedEdx);
+// RakNet DataStructures::List<T>::operator[] (registry manglings; header DS_List.h).
+class CommandParserInterface;
+struct RegisteredCommand { int a; };
+namespace DataStructures {
+template <class T> class List {
+public:
+    T& operator[](unsigned i) const; // 0047f7e0 / 00518b80
+};
+}
+// (00518b80: List<V3>::operator[] declared above)
+// (004766a0: real G3D API declared above)
+// (00525e60: real G3D API declared above)
+// (00525e00: real G3D API declared above)
+
+typedef void* (__thiscall *VFn1)(void* self, void* out);
+typedef void* (__thiscall *VFn0)(void* self);
+
+extern "C" void fn_00547440(void* self, V3* lo, V3* hi)
+{
+    V3 negInf;
+    Iter end;
+    Iter it;
+
+    new (lo) V3(V3::inf()); // 00514be0 + 00510960
+    negInf = -V3::inf(); new (hi) V3(negInf); // 00514be0 + 00483410 + 00510960
+
+    fn_0054c1d0(self, 0, &end);
+    fn_00553850(self, 0, &it);
+
+    for (;; fn_00542710(&it, 0))
+    {
+        if (!fn_00540f20(&it, 0, &end))
+            break;
+
+        void* elem = fn_00542990((CheckedIter542990*)&it, 0);
+
+        void* ref1[1];
+        void** o1 = fn_0071f210(elem, 0);
+        ((VFn1)((void**)*o1)[6])(o1, ref1);
+        if (fn_004dc3d0(ref1, 0)) {
+            fn_00502a70(ref1, 0);
+            continue;
+        }
+
+        void** o2 = fn_0071f210(elem, 0);
+        void* cframe = ((VFn0)((void**)*o2)[7])(o2);
+
+        void* ref2[1];
+        fn_00548f80(fn_0071f210(ref1, 0), 0, ref2, 0.0f);
+
+        char* list = (char*)fn_0071f210(ref2, 0) + 0xc;
+        for (int i = 0; i < (int)fn_00442cd0(list, 0); ++i)
+        {
+            int idx = (int)(*reinterpret_cast<DataStructures::List<CommandParserInterface*>*>(list))[i]; // 0047f7e0
+            V3* vert = reinterpret_cast<V3*>(&(*reinterpret_cast<DataStructures::List<RegisteredCommand>*>((void*)g_009738f0))[idx]); // 00518b80
+            V3 w;
+            V3 tmp;
+            w = ((G3D::CoordinateFrame*)cframe)->pointToWorldSpace(*vert); // 004766a0
+            tmp = (hi->max)(w); new (hi) V3(tmp); // 00514be0 + 00525e60
+            tmp = (lo->min)(w); new (lo) V3(tmp); // 00514be0 + 00525e00
+        }
+
+        fn_00502a70(ref2, 0);
+        fn_00502a70(ref1, 0);
+    }
+}
