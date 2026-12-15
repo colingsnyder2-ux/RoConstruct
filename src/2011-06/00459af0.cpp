@@ -1,9 +1,0 @@
-// from server: 100% by auto
-struct S_func_00459af0 {
-
-    int f(int a1, int a2, int a3);
-};
-int S_func_00459af0::f(int a1, int a2, int a3)
-{
-    return 0;
-}

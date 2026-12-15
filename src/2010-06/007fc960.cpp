@@ -1,7 +1,0 @@
-// from server: 100% by auto
-extern char G;
-
-char* func_007fc960()
-{
-    return &G;
-}

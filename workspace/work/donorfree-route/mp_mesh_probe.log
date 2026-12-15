@@ -1,2 +1,0 @@
-{'type': 'send', 'payload': {'permission': 1, 'identity': 1, 'message': 'ChangeHistoryService.enabled', 'caller': '0x500066'}}
-exit= None

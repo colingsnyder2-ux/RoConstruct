@@ -1,2 +1,0 @@
-// Native layer: the recovered native source compiled under its upstream object name.
-#include "../../native-classes/G3DCrypto_md5.cpp"

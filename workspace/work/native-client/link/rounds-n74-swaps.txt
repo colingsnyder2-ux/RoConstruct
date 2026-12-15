@@ -1,3 +1,0 @@
-ThrustMimic.obj=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/mm/BodyThrustForce2008.obj
-KernelMimic.obj=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/mm/GlueJointKernel2008.obj
-client_app_v8kernel_KernelConnector.cpp.obj=C:/Users/colin/RoConstruct/out/one-build/native-sources/cand/mm/kc/client_app_v8kernel_KernelConnector.cpp.obj

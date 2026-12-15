@@ -1,3 +1,0 @@
-LIBRARY fmodex.dll
-EXPORTS
-  ?setUserData@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PAX@Z

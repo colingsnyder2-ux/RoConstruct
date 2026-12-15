@@ -1,1 +1,0 @@
-0fa3f1e414   # layoutpatch.py on 0918b2dfa7: CMainFrame: findDisplayMode forward decl after body strip (owner-approved targeted re-export, 2026-12-07). Previous pin: 0918b2dfa7

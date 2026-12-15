@@ -1,3 +1,0 @@
-C:\Users\colin\RoConstruct\out\one-build\fresh\G3DQuat.obj
-C:\Users\colin\RoConstruct\out\one-build\fresh\G3DMatrix3.obj
-C:\Users\colin\RoConstruct\out\one-build\fresh\G3DCoordinateFrame.obj

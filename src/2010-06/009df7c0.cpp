@@ -1,4 +1,0 @@
-// from server: 100% by auto
-void func_009df7c0()
-{
-}
