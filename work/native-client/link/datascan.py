@@ -48,7 +48,9 @@ def objsizes():  # {(map obj name, symbol): size}; cached by path+mtime in out/o
     try: cache = json.load(open(cp))
     except Exception: cache = {}
     new = {}; res = {}
-    for l in open(H / 'canonical.rsp'):
+    g_ = os.environ.get('DS_GATE', '')  # 12-16: a srcgate build caps sizes from its OWN objects, not canonical's (layout obj names differ)
+    rsp = R / 'out/one-build/srcgate' / g_[8:] / 'srcgate.rsp' if g_.startswith('srcgate-') else H / 'canonical.rsp'
+    for l in open(rsp if rsp.exists() else H / 'canonical.rsp', encoding='utf-8', errors='replace'):
         o = l.strip().strip('"')
         if not o.lower().endswith(('.obj', '.lib')) or o.startswith('/'): continue
         try: mt = Path(o).stat().st_mtime
