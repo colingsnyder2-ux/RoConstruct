@@ -1,3 +1,4 @@
+client_app_unclassified_HumanoidMoveFix2008.cpp.obj
 client_app_unclassified_BackpackItemFix2008.cpp.obj
 client_app_unclassified_BalancingFix2008.cpp.obj
 client_app_unclassified_BindTFix2008.cpp.obj
