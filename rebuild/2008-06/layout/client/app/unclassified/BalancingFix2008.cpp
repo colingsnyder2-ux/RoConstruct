@@ -16,6 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 // claude-opus-5-5 opusC: codegen analog; unused float locals set the /fp:fast x87 frame-local count (not original declarations)
 // roc-cl: 21022
 // roc-flags: /O2 /GS- /EHsc /MD /fp:fast
