@@ -191,5 +191,6 @@ client_network_raknet30_source_RakPeer.cpp.obj
 client_app_unclassified_AutoRecover_00408a70.cpp.obj
 client_app_unclassified_G3DWin32Window.cpp.obj
 client_app_v8world_Fn_00607ea0.cpp.obj
+client_app_v8world_AddrRange_00606000_00607fff.cpp.obj
 ~client_app_unclassified_AggregateChunk.cpp.obj
 ~client_rendering_renderlib_clusterer__Clusterer.cpp.obj
