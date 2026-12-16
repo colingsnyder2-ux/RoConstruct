@@ -11,3 +11,7 @@ CRobloxTreeCtrl.cpp
 CPropertyGridItemBrickColor.cpp
 WorkspaceSiteTrust.cpp
 COutputView.cpp
+AggregateChunkBuild2008.cpp
+AppUnit438PropGrid.cpp
+CInstanceExplorer.cpp
+ObjectBrowser.cpp
