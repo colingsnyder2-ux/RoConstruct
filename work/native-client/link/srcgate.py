@@ -86,7 +86,7 @@ def layout_objects(out, compile_now, report=None):
         cl._compile_one, cl.ensure_pch = compile_one_tls, ensure_pch_shared
         if not (cl.OUT / 'cache.json').exists() and not os.environ.get('SRCGATE_NOSEED'):
             print('seeded', seed_cache(cl, cl.OUT / 'cache.json'), 'objects from the gate compile cache', flush=True)
-        one_cl()
+        # 12-16: no one_cl() wait here or before link: a cached compile and a 13s link were stalling up to 10 min each behind other sessions' cl.exe
         argv = sys.argv
         sys.argv = ['compile_layout.py', '--live', '--workers', os.environ.get('SRCGATE_WORKERS', '1')] 
         try:
@@ -281,7 +281,7 @@ def main():
         p = type('P', (), {'returncode': json.loads((out / 'report.json').read_text()).get('link_exit') if (out / 'report.json').exists() else None})
     else:
         exe.unlink(missing_ok=True)
-        one_cl()
+        # (no one_cl wait: link.exe is one process)
         p = sh([str(VC_BIN / 'link.exe'), '@' + str(out / 'srcgate.rsp')], env=env)
         log.write_text(p.stdout + '\n' + p.stderr, encoding='utf-8')
     refs = defaultdict(set)
