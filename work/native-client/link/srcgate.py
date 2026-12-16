@@ -72,16 +72,23 @@ def layout_objects(out, compile_now, report=None):
         exec(src_bs.replace("ROOT / 'work/layout-stage/overlay'", "ROOT / 'out/one-build/srcgate/layout-stage/overlay'"), cl.__dict__)
         _ep, _seen = cl.ensure_pch, Counter()
 
+        import threading
+        pf = H / 'srcgate-pch.txt'   # unit source names whose original was built with a precompiled header (MFC UI units); all others compile without
+        want = set(pf.read_text().split()) if pf.exists() else set()
+        tls, _co = threading.local(), cl._compile_one
+
+        def compile_one_tls(runner, tc, src, flags, objdir, cache):
+            tls.on = Path(src).name in want
+            return _co(runner, tc, src, flags, objdir, cache)
+
         def ensure_pch_shared(runner, tc, pargs, objdir, cache):
-            # ponytail: PCH only for flag lists used >= 3 times (271 flag groups, PCH builds are serialized under a lock); the rest compile plain
-            k = tuple(pargs); _seen[k] += 1
-            return _ep(runner, tc, pargs, objdir, cache) if _seen[k] >= 3 else None
-        cl.ensure_pch = ensure_pch_shared
+            return _ep(runner, tc, pargs, objdir, cache) if getattr(tls, 'on', False) else None
+        cl._compile_one, cl.ensure_pch = compile_one_tls, ensure_pch_shared
         if not (cl.OUT / 'cache.json').exists() and not os.environ.get('SRCGATE_NOSEED'):
             print('seeded', seed_cache(cl, cl.OUT / 'cache.json'), 'objects from the gate compile cache', flush=True)
         one_cl()
         argv = sys.argv
-        sys.argv = ['compile_layout.py', '--live', '--workers', os.environ.get('SRCGATE_WORKERS', '1')] + ['--no-pch']   # a /Yu header changes codegen (Fn_00581920: c_str no longer inlined), so never use one builds dominate (12-13)   # the live export rebuild/2008-06/layout (coordinator 12-13), not the pinned snapshot
+        sys.argv = ['compile_layout.py', '--live', '--workers', os.environ.get('SRCGATE_WORKERS', '1')] 
         try:
             cl.main()
         finally:
