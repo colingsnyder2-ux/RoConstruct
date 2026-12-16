@@ -27,11 +27,13 @@ client_app_unclassified_SetParentFix2008.cpp.obj
 client_app_unclassified_SimBodyFix2008.cpp.obj
 client_app_unclassified_SimBodyUpdateFix2008.cpp.obj
 client_app_unclassified_SphereFix2008.cpp.obj
+client_app_unclassified_BallBlockContactStep.cpp.obj
 client_app_unclassified_StepGoalFix2008.cpp.obj
 client_app_unclassified_TwoDManagerRenderFix2008.cpp.obj
 client_app_unclassified_UpdateLightFix2008.cpp.obj
 client_rendering_g3d_glg3dcpp_G3DRenderDevice.cpp.obj
 client_win_CRobloxTreeCtrl.cpp.obj
+client_app_v8datamodel_MachineConfiguration.cpp.obj
 client_app_util_Boostonce.cpp.obj
 client_network_raknet30_source_BitStream.cpp.obj
 client_app_humanoid_Humanoid.cpp.obj
@@ -80,7 +82,7 @@ client_app_v8datamodel_workspaceExtraA.cpp.obj
 client_app_v8tree_AddrRange_0040c000_0040dfff.cpp.obj
 client_app_v8world_AddrRange_005e8000_005e9fff.cpp.obj
 client_app_v8world_MouseCommand__mousecommand.cpp.obj
-client_app_v8world_RenderBaseMeshShadowVolume.cpp.obj
+~client_app_v8world_RenderBaseMeshShadowVolume.cpp.obj
 client_network_Players.cpp.obj
 client_network_Server.cpp.obj
 client_rbxview_ViewG3D2008.cpp.obj
@@ -114,6 +116,7 @@ client_app_util_UtilMiscK.cpp.obj
 client_app_util_UtilMiscAN.cpp.obj
 client_app_unclassified_guibuilder.cpp.obj
 client_app_unclassified_UnclassifiedMiscBC.cpp.obj
+client_app_unclassified_G3DCoordinateFrame.cpp.obj
 client_app_v8world_V8worldMiscO.cpp.obj
 client_rendering_renderlib_clusterer.cpp.obj
 client_app_v8datamodel_brickcolor.cpp.obj
@@ -186,15 +189,13 @@ client_app_v8datamodel_StopgapServiceLookups2008.cpp.obj
 client_app_unclassified_RenderSceneRender2008.cpp.obj
 client_rendering_rbxogre_OgreVisualEngine.cpp.obj
 client_app_unclassified_004ef930.cpp.obj
+client_app_v8world_Fn_00607ea0.cpp.obj
 client_app_v8world_Contact.cpp.obj
 client_rendering_renderlib_RenderBaseMeshLevelSubMesh.cpp.obj
 client_app_script_LuaAtomicClasses.cpp.obj
-client_app_unclassified_G3DCoordinateFrame.cpp.obj
-client_app_unclassified_BallBlockContactStep.cpp.obj
 client_network_raknet30_source_RakPeer.cpp.obj
 client_app_unclassified_AutoRecover_00408a70.cpp.obj
 client_app_unclassified_G3DWin32Window.cpp.obj
-client_app_v8world_Fn_00607ea0.cpp.obj
 client_app_v8world_AddrRange_00606000_00607fff.cpp.obj
 client_app_v8world_ContactManager.cpp.obj
 client_app_unclassified_Unit_007ff320.cpp.obj
