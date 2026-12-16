@@ -81,7 +81,7 @@ def layout_objects(out, compile_now, report=None):
             print('seeded', seed_cache(cl, cl.OUT / 'cache.json'), 'objects from the gate compile cache', flush=True)
         one_cl()
         argv = sys.argv
-        sys.argv = ['compile_layout.py', '--live', '--workers', os.environ.get('SRCGATE_WORKERS', '1')] + (['--no-pch'] if os.environ.get('SRCGATE_NOPCH') else [])  # 271 flag groups -> serialized PCH builds dominate (12-13)   # the live export rebuild/2008-06/layout (coordinator 12-13), not the pinned snapshot
+        sys.argv = ['compile_layout.py', '--live', '--workers', os.environ.get('SRCGATE_WORKERS', '1')] + ['--no-pch']   # a /Yu header changes codegen (Fn_00581920: c_str no longer inlined), so never use one builds dominate (12-13)   # the live export rebuild/2008-06/layout (coordinator 12-13), not the pinned snapshot
         try:
             cl.main()
         finally:
@@ -251,8 +251,10 @@ def main():
         if '--allow-stale' not in a:
             print('SRCGATE %s FAIL stale-layout-report (pass --allow-stale to link anyway)' % tag); sys.exit(3)
     of = H / 'srcgate-order.txt'   # obj file names linked first: their COMDAT / first definition matches the original
-    front = set(of.read_text().split()) if of.exists() else set()
-    objs = sorted(objs, key=lambda o: Path(o).name not in front)   # stable: everything else keeps its order
+    names = of.read_text().split() if of.exists() else []   # '~name' = linked last (e.g. /Od units, whose inline copies must lose)
+    front = {n: i for i, n in enumerate(names) if not n.startswith('~')}
+    back = {n[1:] for n in names if n.startswith('~')}
+    objs = sorted(objs, key=lambda o: (Path(o).name in back, front.get(Path(o).name, len(names))))   # file order, stable otherwise
     objs = sorted(objs, key=lambda o: '_AutoRecover_' in Path(o).name and Path(o).name not in front)   # recovered units hold stand-in classes; real definitions must win
     # the compiler emits its own /alternatename fallbacks (to the undefined primary template) and the first one wins
     objs = sorted(objs, key=lambda o: 'AliasBridge' not in Path(o).name)

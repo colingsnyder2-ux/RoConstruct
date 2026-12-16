@@ -25,6 +25,14 @@ client_app_unclassified_SphereFix2008.cpp.obj
 client_app_unclassified_StepGoalFix2008.cpp.obj
 client_app_unclassified_TwoDManagerRenderFix2008.cpp.obj
 client_app_unclassified_UpdateLightFix2008.cpp.obj
+client_rendering_g3d_glg3dcpp_G3DRenderDevice.cpp.obj
+client_win_CRobloxTreeCtrl.cpp.obj
+client_app_util_Boostonce.cpp.obj
+client_network_raknet30_source_BitStream.cpp.obj
+client_app_humanoid_Humanoid.cpp.obj
+client_win_CClassTreeView.cpp.obj
+client_app_unclassified_V2_pan_005df0c0.cpp.obj
+libraries_xtp_Source_Controls_XTPXTColorPageStandard.cpp.obj
 client_app_gui_ChatOutput.cpp.obj
 client_app_util_AliasBridge_TEMP.cpp.obj
 client_app_gui_UnifiedWidgetLayout.cpp.obj
@@ -41,9 +49,7 @@ client_app_unclassified_Fn_005ade40.cpp.obj
 client_app_unclassified_G3DConvexPolyhedron.cpp.obj
 client_app_unclassified_Humanoid2008Parts.cpp.obj
 client_app_unclassified_TypedPropertyDescriptorValueOrderMember2008.cpp.obj
-client_app_unclassified_V2_pan_005df0c0.cpp.obj
 client_app_util_AutoRecover_00556eb0.cpp.obj
-client_app_util_Boostonce.cpp.obj
 client_app_util_ContentProviderServiceFind.cpp.obj
 client_app_util_Extents.cpp.obj
 client_app_util_FileSystem.cpp.obj
@@ -72,14 +78,12 @@ client_app_v8world_MouseCommand__mousecommand.cpp.obj
 client_app_v8world_RenderBaseMeshShadowVolume.cpp.obj
 client_network_Players.cpp.obj
 client_network_Server.cpp.obj
-client_network_raknet30_source_BitStream.cpp.obj
 client_rbxview_ViewG3D2008.cpp.obj
 client_rendering_g3d_g3dcpp_BinaryInput.cpp.obj
 client_rendering_g3d_g3dcpp_G3DNetworkDevice.cpp.obj
 client_rendering_g3d_g3dcpp_System.cpp.obj
 client_rendering_g3d_g3dcpp_Vector3.cpp.obj
 client_rendering_g3d_glg3dcpp_Draw.cpp.obj
-client_rendering_g3d_glg3dcpp_G3DRenderDevice.cpp.obj
 client_rendering_g3d_glg3dcpp_Texture.cpp.obj
 client_rendering_g3d_glg3dcpp_TextureManager.cpp.obj
 client_rendering_rbxogre_OgreRbxSceneManagerSkybox.cpp.obj
@@ -89,7 +93,6 @@ client_rendering_renderlib_Chunk.cpp.obj
 client_rendering_renderlib_RenderSceneAllocateProxies.cpp.obj
 client_rendering_renderlib_mesh_16.cpp.obj
 client_templates_TmplMachinery_IntTrees.cpp.obj
-client_win_CRobloxTreeCtrl.cpp.obj
 client_app_v8tree_Instance.cpp.obj
 client_app_unclassified_UnclassifiedMiscBA.cpp.obj
 client_app_v8kernel_V8kernelMiscC.cpp.obj
@@ -181,3 +184,5 @@ client_app_v8datamodel_StopgapServiceLookups2008.cpp.obj
 client_app_unclassified_RenderSceneRender2008.cpp.obj
 client_rendering_rbxogre_OgreVisualEngine.cpp.obj
 client_app_unclassified_004ef930.cpp.obj
+~client_app_unclassified_AggregateChunk.cpp.obj
+~client_rendering_renderlib_clusterer__Clusterer.cpp.obj
