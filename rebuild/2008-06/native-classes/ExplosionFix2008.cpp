@@ -1,3 +1,4 @@
+// native-flags: /O2 /GS- /EHsc /MD /fp:fast
 // ExplosionFix2008: server-exact AdornRbxGfx::explosion (src/2008-06/00675360.cpp, 100% masked).
 // Stand-in class ExplosionAdornRecovery bridged to canonical AdornRbxGfx::explosion; statics
 // bridged to the canonical TU statics (_explosionMaterial*). Body stripped from AdornRbxGfxBounds_0066fe30.cpp.
@@ -444,13 +445,14 @@ static __forceinline void explosionParameters(ParticleSystem* system,ParticleEmi
 }
 
 struct NativeExplosionContext {char unobserved00[4];SceneManager*scene; SceneManager* sceneManager(){return scene;}};
-class ExplosionAdornRecovery {public:
- char unobserved00[4];NativeExplosionContext*engine;char unobserved08[0x28];SceneNode*coordinateNode;
+namespace RBX { class AdornRbxGfx {public:
+NativeExplosionContext*engine;char unobserved08[0x28];SceneNode*coordinateNode;
  char unobserved34[0x68];SceneNode*explosionParent;std::vector<SceneNode*>nodes;std::map<String,SceneNode*>cache;
  char unobservedd8[0x3c];Matrix3 rotation;Vector3 translation;
- void explosion(const G3D::Sphere&,const G3D::Color4&,const G3D::Color4&);
-};
-void ExplosionAdornRecovery::explosion(const G3D::Sphere& sphere,const G3D::Color4&,const G3D::Color4&) {
+ virtual void explosion(const G3D::Sphere&,const G3D::Color4&,const G3D::Color4&);
+}; }
+using RBX::AdornRbxGfx;
+void AdornRbxGfx::explosion(const G3D::Sphere& sphere,const G3D::Color4&,const G3D::Color4&) {
     SceneNode* node;
     {
         const Matrix3& rotation=this->rotation;
@@ -541,10 +543,10 @@ void ExplosionAdornRecovery::explosion(const G3D::Sphere& sphere,const G3D::Colo
 
 typedef char native_explosion_sphere[sizeof(G3D::Sphere)==20?1:-1];
 typedef char native_explosion_radius[offsetof(G3D::Sphere,radius)==0x10?1:-1];
-typedef char native_explosion_cache[offsetof(ExplosionAdornRecovery,cache)==0xb8?1:-1];
-typedef char native_explosion_nodes[offsetof(ExplosionAdornRecovery,nodes)==0xa0?1:-1];
-typedef char native_explosion_rotation[offsetof(ExplosionAdornRecovery,rotation)==0x114?1:-1];
-typedef char native_explosion_translation[offsetof(ExplosionAdornRecovery,translation)==0x138?1:-1];
+typedef char native_explosion_cache[offsetof(AdornRbxGfx,cache)==0xb8?1:-1];
+typedef char native_explosion_nodes[offsetof(AdornRbxGfx,nodes)==0xa0?1:-1];
+typedef char native_explosion_rotation[offsetof(AdornRbxGfx,rotation)==0x114?1:-1];
+typedef char native_explosion_translation[offsetof(AdornRbxGfx,translation)==0x138?1:-1];
 
 typedef char native_explosion_quaternion[sizeof(Ogre::Quaternion)==16?1:-1];
 typedef char native_explosion_matrix[sizeof(Ogre::Matrix3)==36?1:-1];

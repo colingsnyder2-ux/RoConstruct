@@ -203,6 +203,7 @@ client_win_DxUserInput.cpp.obj
 client_app_v8datamodel_StopgapServiceLookups2008.cpp.obj
 client_app_unclassified_RenderSceneRender2008.cpp.obj
 client_rendering_rbxogre_OgreVisualEngine.cpp.obj
+client_app_unclassified_Exact2_004ef930.cpp.obj
 client_app_unclassified_004ef930.cpp.obj
 client_app_v8world_Fn_00607ea0.cpp.obj
 client_app_v8world_Contact.cpp.obj
