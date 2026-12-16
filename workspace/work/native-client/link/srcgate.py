@@ -25,7 +25,7 @@ VC = R / 'tools/vc2008rtm/Program Files/Microsoft Visual Studio 9.0'
 VC_BIN, VC_IDE = VC / 'VC/bin', VC / 'Common7/IDE'
 from auto_link_triage import LIB_DIRS  # noqa: E402  same LIB search path as gate.sh's link
 LAYOUT = R / 'work/native-client/layout'
-MODULES = ['zlib', 'zlib-winapi', 'libpng', 'jpeg', 'lua', 'lua-cpp-512x-rbxgs', 'boost', 'g3d', 'g3d-gl', 'xtp', 'raknet', 'scintilla']
+MODULES = ['zlib', 'zlib-winapi', 'libpng', 'lua', 'lua-cpp-512x-rbxgs', 'boost', 'g3d', 'g3d-gl', 'jpeg', 'xtp', 'raknet', 'scintilla']
 SYSTEM = ('kernel32 user32 gdi32 advapi32 shell32 ole32 oleaut32 comdlg32 comctl32 ws2_32 winmm setupapi winhttp sensapi iphlpapi '
           'dinput8 opengl32 glu32 imagehlp version wininet dbghelp psapi gdiplus uuid shlwapi msimg32 mswsock oledlg urlmon winspool').split()
 MFCRTM = R / 'tools/libs/mfc-9.0-rtm/atlmfc/lib'
@@ -72,16 +72,23 @@ def layout_objects(out, compile_now, report=None):
         exec(src_bs.replace("ROOT / 'work/layout-stage/overlay'", "ROOT / 'out/one-build/srcgate/layout-stage/overlay'"), cl.__dict__)
         _ep, _seen = cl.ensure_pch, Counter()
 
+        import threading
+        pf = H / 'srcgate-pch.txt'   # unit source names whose original was built with a precompiled header (MFC UI units); all others compile without
+        want = set(pf.read_text().split()) if pf.exists() else set()
+        tls, _co = threading.local(), cl._compile_one
+
+        def compile_one_tls(runner, tc, src, flags, objdir, cache):
+            tls.on = Path(src).name in want
+            return _co(runner, tc, src, flags, objdir, cache)
+
         def ensure_pch_shared(runner, tc, pargs, objdir, cache):
-            # ponytail: PCH only for flag lists used >= 3 times (271 flag groups, PCH builds are serialized under a lock); the rest compile plain
-            k = tuple(pargs); _seen[k] += 1
-            return _ep(runner, tc, pargs, objdir, cache) if _seen[k] >= 3 else None
-        cl.ensure_pch = ensure_pch_shared
+            return _ep(runner, tc, pargs, objdir, cache) if getattr(tls, 'on', False) else None
+        cl._compile_one, cl.ensure_pch = compile_one_tls, ensure_pch_shared
         if not (cl.OUT / 'cache.json').exists() and not os.environ.get('SRCGATE_NOSEED'):
             print('seeded', seed_cache(cl, cl.OUT / 'cache.json'), 'objects from the gate compile cache', flush=True)
-        one_cl()
+        # 12-16: no one_cl() wait here or before link: a cached compile and a 13s link were stalling up to 10 min each behind other sessions' cl.exe
         argv = sys.argv
-        sys.argv = ['compile_layout.py', '--live', '--workers', os.environ.get('SRCGATE_WORKERS', '1')] + (['--no-pch'] if os.environ.get('SRCGATE_NOPCH') else [])  # 271 flag groups -> serialized PCH builds dominate (12-13)   # the live export rebuild/2008-06/layout (coordinator 12-13), not the pinned snapshot
+        sys.argv = ['compile_layout.py', '--live', '--workers', os.environ.get('SRCGATE_WORKERS', '1')] 
         try:
             cl.main()
         finally:
@@ -251,8 +258,10 @@ def main():
         if '--allow-stale' not in a:
             print('SRCGATE %s FAIL stale-layout-report (pass --allow-stale to link anyway)' % tag); sys.exit(3)
     of = H / 'srcgate-order.txt'   # obj file names linked first: their COMDAT / first definition matches the original
-    front = set(of.read_text().split()) if of.exists() else set()
-    objs = sorted(objs, key=lambda o: Path(o).name not in front)   # stable: everything else keeps its order
+    names = of.read_text().split() if of.exists() else []   # '~name' = linked last (e.g. /Od units, whose inline copies must lose)
+    front = {n: i for i, n in enumerate(names) if not n.startswith('~')}
+    back = {n[1:] for n in names if n.startswith('~')}
+    objs = sorted(objs, key=lambda o: (Path(o).name in back, front.get(Path(o).name, len(names))))   # file order, stable otherwise
     objs = sorted(objs, key=lambda o: '_AutoRecover_' in Path(o).name and Path(o).name not in front)   # recovered units hold stand-in classes; real definitions must win
     # the compiler emits its own /alternatename fallbacks (to the undefined primary template) and the first one wins
     objs = sorted(objs, key=lambda o: 'AliasBridge' not in Path(o).name)
@@ -272,7 +281,7 @@ def main():
         p = type('P', (), {'returncode': json.loads((out / 'report.json').read_text()).get('link_exit') if (out / 'report.json').exists() else None})
     else:
         exe.unlink(missing_ok=True)
-        one_cl()
+        # (no one_cl wait: link.exe is one process)
         p = sh([str(VC_BIN / 'link.exe'), '@' + str(out / 'srcgate.rsp')], env=env)
         log.write_text(p.stdout + '\n' + p.stderr, encoding='utf-8')
     refs = defaultdict(set)

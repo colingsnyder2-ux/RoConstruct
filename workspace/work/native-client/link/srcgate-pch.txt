@@ -1,0 +1,17 @@
+BrowserView.cpp
+Q1Stop_ClassDescriptor.cpp
+Mesh.cpp
+CreatableSharedCount2008.cpp
+CRobloxDoc.cpp
+CClassTreeView.cpp
+PropertyGridItems2008.cpp
+RobloxView.cpp
+CRobloxViewDockingPane.cpp
+CRobloxTreeCtrl.cpp
+CPropertyGridItemBrickColor.cpp
+WorkspaceSiteTrust.cpp
+COutputView.cpp
+AggregateChunkBuild2008.cpp
+AppUnit438PropGrid.cpp
+CInstanceExplorer.cpp
+ObjectBrowser.cpp
