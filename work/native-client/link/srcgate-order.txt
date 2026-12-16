@@ -1,4 +1,3 @@
-client_app_unclassified_HumanoidMoveFix2008.cpp.obj
 client_app_unclassified_BackpackItemFix2008.cpp.obj
 client_app_unclassified_BalancingFix2008.cpp.obj
 client_app_unclassified_BindTFix2008.cpp.obj
@@ -27,6 +26,7 @@ client_app_unclassified_UpdateLightFix2008.cpp.obj
 client_app_gui_ChatOutput.cpp.obj
 client_app_util_AliasBridge_TEMP.cpp.obj
 client_app_gui_UnifiedWidgetLayout.cpp.obj
+client_app_unclassified_HumanoidMoveFix2008.cpp.obj
 client_app_humanoid_HumanoidExtraA.cpp.obj
 client_app_reflection_Q1Stop_ClassDescriptor.cpp.obj
 client_app_reflection_Reflection_object.cpp.obj
