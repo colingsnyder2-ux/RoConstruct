@@ -199,3 +199,4 @@ client_rendering_renderlib_Fn_007adbe0.cpp.obj
 client_app_v8kernel_LeavesPoint.cpp.obj
 ~client_app_unclassified_AggregateChunk.cpp.obj
 ~client_rendering_renderlib_clusterer__Clusterer.cpp.obj
+~client_rendering_renderlib_EffectSettingsUpdate.cpp.obj
