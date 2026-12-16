@@ -49,6 +49,6 @@ struct PropDescriptor {
     ~PropDescriptor() {}
 };
 
-static PropDescriptor propRightLeg("RightLeg", "Data");
+extern PropDescriptor propRightLeg;
 
 }

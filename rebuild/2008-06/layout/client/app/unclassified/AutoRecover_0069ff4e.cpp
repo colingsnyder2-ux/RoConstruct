@@ -37,7 +37,4 @@ namespace Ogre
 	};
 }
 
-const Ogre::Vector3& Ogre::SceneNode::getAutoTrackOffset(void)
-{
-	return reinterpret_cast<SceneNodeImport*>(this)->getAutoTrackOffsetImpl();
-}
+// removed: SceneNode::getAutoTrackOffset comes from the rgmain.dll import.

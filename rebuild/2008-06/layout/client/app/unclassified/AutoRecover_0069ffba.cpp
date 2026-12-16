@@ -37,9 +37,5 @@ protected:
     SceneManager* mManager;
 };
 
-void MovableObject::_notifyManager(SceneManager* man)
-{
-    reinterpret_cast<NotifyManagerImport*>(this)->notifyManagerImpl(man);
-}
-
+// removed: MovableObject::_notifyManager comes from the rgmain.dll import.
 } // namespace Ogre

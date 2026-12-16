@@ -154,7 +154,7 @@ _SCINTILLA_EDIT_STATE::_SCINTILLA_EDIT_STATE() : bRegularExpression(FALSE),
 {
 }
 
-_SCINTILLA_EDIT_STATE _scintillaEditState;
+extern _SCINTILLA_EDIT_STATE _scintillaEditState;
 
 
 

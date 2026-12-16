@@ -30,8 +30,5 @@ namespace Ogre
 	// The slot name is local because the real __imp_ symbol cannot be named here.
 	extern "C" void (__thiscall * const rgmain_imp_SceneNode_setVisible)(SceneNode* self, bool visible, bool cascade);
 
-	void SceneNode::setVisible(bool visible, bool cascade)
-	{
-		rgmain_imp_SceneNode_setVisible(this, visible, cascade);
-	}
+// removed: SceneNode::setVisible comes from the rgmain.dll import.
 }

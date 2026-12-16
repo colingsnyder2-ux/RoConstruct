@@ -20,10 +20,5 @@
 
 namespace RBX
 {
-	static const Reflection::PropDescriptor<Instance, std::string> prop_className(
-		"className",
-		"Data",
-		&Instance::getClassNameStr,
-		NULL,
-		Reflection::PropertyDescriptor::UI);
+extern Reflection::PropDescriptor<Instance, std::string> prop_className;
 }

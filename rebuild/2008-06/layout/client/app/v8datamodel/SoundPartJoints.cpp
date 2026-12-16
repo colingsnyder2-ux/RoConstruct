@@ -21,12 +21,6 @@
 
 namespace RBX
 {
-	static Reflection::BoundFuncDesc<PartInstance, void(), 0> desc_breakJoints(
-		&PartInstance::destroyJoints,
-		"BreakJoints",
-		Reflection::FunctionDescriptor::NeedTrustedCaller);
-	static Reflection::BoundFuncDesc<PartInstance, void(), 0> desc_makeJoints(
-		&PartInstance::join,
-		"MakeJoints",
-		Reflection::FunctionDescriptor::NeedTrustedCaller);
+extern Reflection::BoundFuncDesc<PartInstance, void(), 0> desc_breakJoints;
+extern Reflection::BoundFuncDesc<PartInstance, void(), 0> desc_makeJoints;
 }

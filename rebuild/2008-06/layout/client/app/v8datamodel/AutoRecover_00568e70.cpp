@@ -56,8 +56,8 @@ namespace RBX {
 
     class Instance {
     public:
-        Instance() {}
-        virtual ~Instance() {}
+        Instance();
+        virtual ~Instance();
         int instancePad[3];
     };
 

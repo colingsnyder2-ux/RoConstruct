@@ -1,5 +1,5 @@
 // =============================================================================
-// FactoryProductCreators2008Names.cpp
+// FactoryProductCreatorsNames.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
@@ -15,6 +15,8 @@
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
+
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #include "util/RunStateOwner.h"
 #include "v8datamodel/Selection.h"
@@ -68,3 +70,9 @@ CREATOR(RBX::Sparkles, RBX::Instance, RBX::sSparkles)
 CREATOR(RBX::Vector3Value, RBX::Instance, RBX::sVector3Value)
 CREATOR(RBX::Color3Value, RBX::Instance, RBX::sColor3Value)
 template const RBX::Name& RBX::Name::declare<RBX::sHint>();   // callDoDeclare<sHint> 004a1b60 (jmp doDeclare 004a16f0)
+
+#include "Network/Player.h"
+namespace RBX
+{
+	template const ICreator& FactoryProduct<Network::Player, Instance, Network::sPlayer>::getCreator();
+}

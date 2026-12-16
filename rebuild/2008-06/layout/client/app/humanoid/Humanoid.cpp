@@ -56,19 +56,19 @@ namespace RBX
 	// Dynamic initializers 007f62d0..007f6950, in this order (descriptor statics 0097a2..0097a6). The PartInstance
 	// reference properties Torso / LeftLeg / RightLeg / WalkToPart (007f62d0..007f63f0) are defined in
 	// Humanoid2008Parts.cpp with the bodies that need a complete PartInstance.
-	Reflection::PropDescriptor<Humanoid, G3D::Vector3> propWalkToPoint("WalkToPoint", "Control", &Humanoid::getWalkToPoint, &Humanoid::setWalkToPoint, Reflection::PropertyDescriptor::STREAMING); // 0097a4cc
-	Reflection::PropDescriptor<Humanoid, G3D::Vector3> propWalkDirection("WalkDirection", "Control", &Humanoid::getWalkDirection, &Humanoid::setWalkDirection, Reflection::PropertyDescriptor::STREAMING); // 0097a4e8
-	Reflection::PropDescriptor<Humanoid, float> propWalkRotationalVelocity("WalkRotationalVelocity", "Control", &Humanoid::getWalkRotationalVelocity, &Humanoid::setWalkRotationalVelocity, Reflection::PropertyDescriptor::STREAMING); // 0097a2d8
-	Reflection::PropDescriptor<Humanoid, bool> propJump("Jump", "Control", &Humanoid::getJump, &Humanoid::setJump, Reflection::PropertyDescriptor::STREAMING);                       // 0097a26c
-	Reflection::PropDescriptor<Humanoid, G3D::Vector3> propTargetPoint("TargetPoint", "Control", &Humanoid::getTargetPoint, &Humanoid::setTargetPoint, Reflection::PropertyDescriptor::STREAMING); // 0097a4b0
-	Reflection::PropDescriptor<Humanoid, bool> propSit("Sit", "Control", &Humanoid::getSit, &Humanoid::setSit, Reflection::PropertyDescriptor::STREAMING);                           // 0097a3ec
-	Reflection::PropDescriptor<Humanoid, bool> propStrafe("Strafe", "Control", &Humanoid::getStrafe, &Humanoid::setStrafe, Reflection::PropertyDescriptor::STREAMING);               // 0097a5c0
-	Reflection::PropDescriptor<Humanoid, float> propHealth("Health", "Game", &Humanoid::getHealth, &Humanoid::setHealth, Reflection::PropertyDescriptor::STANDARD);                    // 0097a460
-	Reflection::PropDescriptor<Humanoid, float> propMaxHealth("MaxHealth", "Game", &Humanoid::getMaxHealth, &Humanoid::setMaxHealth, Reflection::PropertyDescriptor::STANDARD);       // 0097a3d0
+extern Reflection::PropDescriptor<Humanoid, G3D::Vector3> propWalkToPoint; // 0097a4cc
+extern Reflection::PropDescriptor<Humanoid, G3D::Vector3> propWalkDirection; // 0097a4e8
+extern Reflection::PropDescriptor<Humanoid, float> propWalkRotationalVelocity; // 0097a2d8
+extern Reflection::PropDescriptor<Humanoid, bool> propJump;                       // 0097a26c
+extern Reflection::PropDescriptor<Humanoid, G3D::Vector3> propTargetPoint; // 0097a4b0
+extern Reflection::PropDescriptor<Humanoid, bool> propSit;                           // 0097a3ec
+extern Reflection::PropDescriptor<Humanoid, bool> propStrafe;               // 0097a5c0
+	extern Reflection::PropDescriptor<Humanoid, float> propHealth;   // defined in Humanoid2008
+	extern Reflection::PropDescriptor<Humanoid, float> propMaxHealth;   // defined in Humanoid2008
 
 	// TakeDamage 007f67b0 and MoveTo 007f67f0 push security 0 (NeedTrustedCaller).
 	static Reflection::BoundFuncDesc<Humanoid, void(float), 1> func_TakeDamage(&Humanoid::takeDamage, "TakeDamage", "amount", Reflection::FunctionDescriptor::NeedTrustedCaller); // 0097a288
-	Reflection::BoundFuncDesc<Humanoid, void(G3D::Vector3, boost::shared_ptr<Instance>), 2> func_MoveTo(&Humanoid::moveTo2, "MoveTo", "location", "part", Reflection::FunctionDescriptor::NeedTrustedCaller); // 0097a408
+extern Reflection::BoundFuncDesc<Humanoid, void(G3D::Vector3, boost::shared_ptr<Instance>), 2> func_MoveTo; // 0097a408
 
 	Humanoid::Humanoid()
 		: health(100.0f),
@@ -393,15 +393,15 @@ namespace RBX
 		}
 	}
 
-	Reflection::SignalDesc<Humanoid, void(void)> Humanoid::event_Died("Died");
-	Reflection::SignalDesc<Humanoid, void(float)> Humanoid::event_Running("Running", "speed");
-	Reflection::SignalDesc<Humanoid, void(float)> Humanoid::event_Climbing("Climbing", "speed");
-	Reflection::SignalDesc<Humanoid, void(bool)> Humanoid::event_Jumping("Jumping", "active");
-	Reflection::SignalDesc<Humanoid, void(bool)> Humanoid::event_FreeFalling("FreeFalling", "active");
-	Reflection::SignalDesc<Humanoid, void(bool)> Humanoid::event_GettingUp("GettingUp", "active");
-	Reflection::SignalDesc<Humanoid, void(bool)> Humanoid::event_Strafing("Strafing", "active");
-	Reflection::SignalDesc<Humanoid, void(bool)> Humanoid::event_FallingDown("FallingDown", "active");
-	Reflection::SignalDesc<Humanoid, void(bool)> Humanoid::event_Seated("Seated", "active");
+// removed: event_Died is initialized by its gated unit.
+// removed: event_Running is initialized by its gated unit.
+// removed: event_Climbing is initialized by its gated unit.
+// removed: event_Jumping is initialized by its gated unit.
+// removed: event_FreeFalling is initialized by its gated unit.
+// removed: event_GettingUp is initialized by its gated unit.
+// removed: event_Strafing is initialized by its gated unit.
+// removed: event_FallingDown is initialized by its gated unit.
+// removed: event_Seated is initialized by its gated unit.
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
@@ -661,11 +661,7 @@ namespace Ogre
     // The disassembly shows jmp dword ptr [0x80414c] which is an import table entry
     extern "C" const std::vector<Light*>& (__thiscall *g_0080414c)(const Node*);
 
-    const std::vector<Light*>& Node::getLights() const
-    {
-        // INFERRED: Call through the import table pointer
-        return g_0080414c(this);
-    }
+// removed: Node::getLights comes from the rgmain.dll import.
 }
 
 #include "reflection/property.h"
@@ -700,10 +696,7 @@ namespace Ogre
 		virtual unsigned short getNumWorldTransforms(void) const;
 	};
 
-	unsigned short Renderable::getNumWorldTransforms(void) const
-	{
-		return rgmain_getNumWorldTransforms(this);
-	}
+// removed: Renderable::getNumWorldTransforms comes from the rgmain.dll import.
 }
 
 // 006c7dd0: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)

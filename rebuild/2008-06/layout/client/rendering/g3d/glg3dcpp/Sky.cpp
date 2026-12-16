@@ -21,14 +21,14 @@ namespace RBX
 		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
 
 	// Dynamic initializers 007f6e80..007f6fd0 (in this order).
-	Reflection::BoundProp<TextureId, 1> Sky::prop_SkyUp("SkyboxUp", "Appearance", &Sky::skyUp, Reflection::PropertyDescriptor::STANDARD);
-	Reflection::BoundProp<TextureId, 1> Sky::prop_SkyLf("SkyboxLf", "Appearance", &Sky::skyLf, Reflection::PropertyDescriptor::STANDARD);
-	Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt("SkyboxRt", "Appearance", &Sky::skyRt, Reflection::PropertyDescriptor::STANDARD);
-	Reflection::BoundProp<TextureId, 1> Sky::prop_SkyBk("SkyboxBk", "Appearance", &Sky::skyBk, Reflection::PropertyDescriptor::STANDARD);
-	Reflection::BoundProp<TextureId, 1> Sky::prop_SkyFt("SkyboxFt", "Appearance", &Sky::skyFt, Reflection::PropertyDescriptor::STANDARD);
-	Reflection::BoundProp<TextureId, 1> Sky::prop_SkyDn("SkyboxDn", "Appearance", &Sky::skyDn, Reflection::PropertyDescriptor::STANDARD);
-	Reflection::BoundProp<int, 1> Sky::prop_StarCount("StarCount", "Appearance", &Sky::numStars, Reflection::PropertyDescriptor::STANDARD);
-	Reflection::BoundProp<bool, 1> Sky::prop_CelestialBodiesShown("CelestialBodiesShown", "Appearance", &Sky::drawCelestialBodies, Reflection::PropertyDescriptor::STANDARD);
+// removed: prop_SkyUp is initialized by its gated unit.
+// removed: prop_SkyLf is initialized by its gated unit.
+// removed: prop_SkyRt is initialized by its gated unit.
+// removed: prop_SkyBk is initialized by its gated unit.
+// removed: prop_SkyFt is initialized by its gated unit.
+// removed: prop_SkyDn is initialized by its gated unit.
+// removed: prop_StarCount is initialized by its gated unit.
+// removed: prop_CelestialBodiesShown is initialized by its gated unit.
 
 #ifdef NATIVE_SKY_PENDING
 	// Needs ContentId::fromAssets(const char*) (proposal for util/ContentProvider.h).

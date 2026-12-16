@@ -27,11 +27,7 @@ public:
     virtual MovableObjectFactory* _getCreator(void) const;
 };
 
-MovableObjectFactory* MovableObject::_getCreator(void) const
-{
-    return reinterpret_cast<const MovableObjectImport*>(this)->_getCreatorImp();
-}
-
+// removed: MovableObject::_getCreator comes from the rgmain.dll import.
 } // namespace Ogre
 
 // INFERRED: This function is a thunk that jumps through a function pointer table.
@@ -50,12 +46,7 @@ namespace Ogre
     };
 }
 
-void Ogre::Node::_updateFromParent() const
-{
-    // INFERRED: Call through the function pointer stored in the global table
-    g_00804168(this);
-}
-
+// removed: Node::_updateFromParent comes from the rgmain.dll import.
 // INFERRED: 0069fd2c is a linker import thunk (jmp [IAT]) into rgmain.dll's
 // Ogre::Renderable::getCastsShadows. The body below tail-calls a same-ABI
 // dllimport, so /O2 emits `jmp dword ptr [__imp_...]`. The imported class name
@@ -74,10 +65,7 @@ namespace Ogre
 		virtual bool getCastsShadows(void) const;
 	};
 
-	bool Renderable::getCastsShadows(void) const
-	{
-		return reinterpret_cast<const RenderableImp*>(this)->getCastsShadows();
-	}
+// removed: Renderable::getCastsShadows comes from the rgmain.dll import.
 }
 
 // INFERRED: the target at 0x0069fed6 is a bare import thunk (jmp dword ptr [0x804294]) that
@@ -100,10 +88,7 @@ namespace Ogre
 		virtual bool isInSceneGraph(void) const;
 	};
 
-	bool SceneNode::isInSceneGraph(void) const
-	{
-		return reinterpret_cast<const ImportedSceneNode*>(this)->isInSceneGraphImpl();
-	}
+// removed: SceneNode::isInSceneGraph comes from the rgmain.dll import.
 }
 
 // INFERRED: this address is an import thunk (jmp through the IAT slot at 0x802f70)

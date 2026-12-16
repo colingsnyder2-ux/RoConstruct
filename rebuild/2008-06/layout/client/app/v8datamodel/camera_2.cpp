@@ -54,8 +54,8 @@ namespace RBX
 		  cameraExternallyAdjusted(false)
 	{
 		setName("Camera");
-		gCamera.setNearPlaneZ(1.25);
-		gCamera.setFarPlaneZ(5000);
+		gCamera.setNearPlaneZ(-1.25);   // setter stores -z: gated Camera.obj holds +1.25
+		gCamera.setFarPlaneZ(-5000);
 		gCamera.setFieldOfView(G3D::toRadians(60));
 
 		G3D::CoordinateFrame cameraCoord(G3D::Vector3(0, 5, 5));

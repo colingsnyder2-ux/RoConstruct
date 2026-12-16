@@ -1,5 +1,5 @@
 // =============================================================================
-// CComObject__WorkspaceFactory.cpp
+// WorkspaceFactory.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
@@ -21,3 +21,8 @@
 
 typedef HRESULT (WINAPI *WorkspaceFactory)(ATL::CComObject<CWorkspace>**);
 WorkspaceFactory nativeWorkspaceFactory = &ATL::CComObject<CWorkspace>::CreateInstance;
+
+HRESULT __cdecl createWorkspaceObject(ATL::CComObject<CWorkspace>** result, IUnknown*)
+{
+	return ATL::CComObject<CWorkspace>::CreateInstance(result);
+}

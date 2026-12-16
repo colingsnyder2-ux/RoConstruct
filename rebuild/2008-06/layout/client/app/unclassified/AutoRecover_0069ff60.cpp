@@ -31,8 +31,5 @@ namespace Ogre
 		virtual void flipVisibility(bool cascade);
 	};
 
-	void SceneNode::flipVisibility(bool cascade)
-	{
-		reinterpret_cast<SceneNodeImport*>(this)->flipVisibilityImpl(cascade);
-	}
+// removed: SceneNode::flipVisibility comes from the rgmain.dll import.
 }

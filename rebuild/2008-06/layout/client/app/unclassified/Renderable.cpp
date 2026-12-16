@@ -33,8 +33,5 @@ namespace Ogre
 		virtual Technique* getTechnique() const;
 	};
 
-	Technique* Renderable::getTechnique() const
-	{
-		return fn_0069fcf0(this);
-	}
+// removed: Renderable::getTechnique comes from the rgmain.dll import.
 }

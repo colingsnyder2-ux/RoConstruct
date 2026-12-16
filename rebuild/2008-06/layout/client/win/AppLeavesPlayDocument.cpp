@@ -1,5 +1,5 @@
 // =============================================================================
-// Roblox__AppLeaves2008PlayDocument.cpp
+// AppLeavesPlayDocument.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
@@ -29,61 +29,69 @@ boost::scoped_ptr<std::exception> pendingPlayError;          // 0096dcf4
 
 void setPendingPlayError(const std::exception& e)
 {
-    pendingPlayError.reset(new std::runtime_error(e.what()));
+	pendingPlayError.reset(new std::runtime_error(e.what()));
 }
 
 void throwPendingPlayError()
 {
-    if (pendingPlayError)
-    {
-        std::runtime_error error(pendingPlayError->what());
-        pendingPlayError.reset();
-        throw error;
-    }
+	if (pendingPlayError)
+	{
+		std::runtime_error error(pendingPlayError->what());
+		pendingPlayError.reset();
+		throw error;
+	}
 }
 
 CDocument* CRbxPlayDocTemplate::getPlayDocument()
 {
-    if (playDocument == NULL)
-    {
-        pendingPlayError.reset();
-        CDocument* document = openDocumentFile(NULL, TRUE);
-        try
-        {
-            throwPendingPlayError();
-        }
-        catch (...)
-        {
-            AfxMessageBox(AFX_IDP_FAILED_TO_CREATE_DOC);
-            if (document)
-                document->OnCloseDocument();
-            throw;
-        }
-        if (document == NULL)
-        {
-            if (!lastError.IsEmpty())
-                throw std::runtime_error((LPCTSTR)lastError);
-            throw std::runtime_error("OpenDocumentFile returned NULL");
-        }
-        playDocument = document;
-        return document;
-    }
-    else
-    {
-        if (!playDocument->SaveModified())
-            throw std::runtime_error("User cancelled");
-        SetDefaultTitle(playDocument);
-        if (!playDocument->OnNewDocument())
-            throw std::runtime_error("CDocument::OnNewDocument returned FALSE");
-        if (activeRobloxDoc == playDocument)
-            setActiveDocument(true, activeRobloxDoc);
-        POSITION pos = playDocument->GetFirstViewPosition();
-        while (pos)
-        {
-            CView* view = playDocument->GetNextView(pos);
-            pendingPlayError.reset();
-            ::SendMessage(view->m_hWnd, WM_INITIALUPDATE, 0, 0);
-        }
-        return playDocument;
-    }
+	if (playDocument == NULL)
+	{
+		pendingPlayError.reset();
+		CDocument* document = openDocumentFile(NULL, TRUE);
+		try
+		{
+			throwPendingPlayError();
+		}
+		catch (...)
+		{
+			AfxMessageBox(AFX_IDP_FAILED_TO_CREATE_DOC);
+			if (document)
+				document->OnCloseDocument();
+			throw;
+		}
+		if (document == NULL)
+		{
+			if (!lastError.IsEmpty())
+				throw std::runtime_error((LPCTSTR)lastError);
+			throw std::runtime_error("OpenDocumentFile returned NULL");
+		}
+		playDocument = document;
+		return document;
+	}
+	else
+	{
+		if (!playDocument->SaveModified())
+			throw std::runtime_error("User cancelled");
+		SetDefaultTitle(playDocument);
+		if (!playDocument->OnNewDocument())
+			throw std::runtime_error("CDocument::OnNewDocument returned FALSE");
+		if (activeRobloxDoc == playDocument)
+			setActiveDocument(true, activeRobloxDoc);
+		POSITION pos = playDocument->GetFirstViewPosition();
+		while (pos)
+		{
+			CView* view = playDocument->GetNextView(pos);
+			pendingPlayError.reset();
+			::SendMessage(view->m_hWnd, WM_INITIALUPDATE, 0, 0);
+		}
+		return playDocument;
+	}
+}
+
+// 0044bbf0: the app forwards to its play template (CIDEDocManager +0x24, INFERRED from src/2008-06/0044bbf0.cpp).
+struct PlayApp : CWinApp { CRobloxDoc* getPlay(); };
+CRobloxDoc* PlayApp::getPlay()
+{
+	CRbxPlayDocTemplate* playTemplate = *reinterpret_cast<CRbxPlayDocTemplate**>(reinterpret_cast<char*>(m_pDocManager) + 0x24);
+	return static_cast<CRobloxDoc*>(playTemplate->getPlayDocument());
 }

@@ -70,10 +70,7 @@ public:
     virtual void _notifyCreator(MovableObjectFactory* fact);
 };
 
-void MovableObject::_notifyCreator(MovableObjectFactory* fact)
-{
-    reinterpret_cast<MovableObjectImport*>(this)->_notifyCreator(fact);
-}
+// removed: MovableObject::_notifyCreator comes from the rgmain.dll import.
 }
 
 // 0069fd02 is an import thunk: a single "jmp dword ptr [0x804468]" to the imported
@@ -101,7 +98,4 @@ namespace Ogre
 	};
 }
 
-const Ogre::Quaternion& Ogre::Node::getWorldOrientation() const
-{
-	return reinterpret_cast<const Ogre::NodeImport*>(this)->getWorldOrientation();
-}
+// removed: Node::getWorldOrientation comes from the rgmain.dll import.

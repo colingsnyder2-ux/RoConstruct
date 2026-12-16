@@ -32,7 +32,7 @@ template RBX::Reflection::EnumPropDescriptor<class RBX::FaceInstance,enum RBX::N
 // compile this or check the header names.
 namespace RBX {
 const char* const sSkyRt = "SkyboxRt";
-Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt("SkyboxRt", "Appearance", &Sky::skyRt, Reflection::PropertyDescriptor::STANDARD);
+// removed: prop_SkyRt is initialized by its gated unit.
 }
 
 extern "C" char g_00846144[];   // INFERRED: unnamed global at 0x00846144 in the original

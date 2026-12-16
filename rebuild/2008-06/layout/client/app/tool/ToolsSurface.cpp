@@ -99,16 +99,7 @@ void AxisMoveTool::render2d(Adorn* adorn) {
 // render3dAdorn 00641040 is defined in AxisMoveToolRender3d.cpp
 
 MouseCommand* AxisMoveTool::isSticky() const { return new AxisMoveTool(workspace); }
-MouseCommand* AxisMoveTool::onMouseUp(const UIEvent&) {
-	if (dragging) {
-		megaDragger->finishDragging();
-		megaDragger.release();
-		dragging = false;
-		recordCameraHistory(getName().c_str(), workspace);
-	}
-	releaseCapture();
-	return NULL;
-}
+
 void AxisMoveTool::onMouseIdle(const UIEvent& event) {
 	ArrowToolBase::onMouseIdle(event);
 	if (captured()) cursor = "DragCursor";

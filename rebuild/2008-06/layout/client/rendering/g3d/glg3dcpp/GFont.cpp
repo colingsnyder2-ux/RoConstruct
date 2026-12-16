@@ -605,3 +605,4 @@ void GFont::convertRAWINItoPWF(const std::string& infileBase, std::string outfil
 }
 
 }
+// Absorbs G3DGFont2008.cpp (twin unit, removed).

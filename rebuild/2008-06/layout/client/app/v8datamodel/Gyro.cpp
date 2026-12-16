@@ -410,9 +410,7 @@ template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Rocket, RBX::Bo
 // The supplied 0x008007d0 disassembly uses Rocket::prop_targetRadius storage.
 // This definition emits the requested Sky symbol.
 
-RBX::Reflection::BoundProp<RBX::TextureId, 1> RBX::Sky::prop_SkyRt(
-    "SkyboxRt", "Appearance", &RBX::Sky::skyRt,
-    RBX::Reflection::PropertyDescriptor::STANDARD);
+// removed: prop_SkyRt is initialized by its gated unit.
 
 // 005c1a00 ??$create@VBodyGyro@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VBodyGyro@RBX@@@boost@@XZ: explicit template instantiation (template_instances.py, byte-proved standalone)
 

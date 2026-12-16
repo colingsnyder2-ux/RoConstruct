@@ -1,22 +1,19 @@
-// =============================================================================
-// Sparkles.h
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/include/v8datamodel/Sparkles.h
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
 #pragma once
+// 2008-06 native RBX::Sparkles and its base RBX::Effect (inactive). No donor source: every field, virtual and
+// descriptor below is read from the 2008-06 binary.
+//   RTTI       vtable 0084a234 .?AVSparkles@RBX@@ -> DescribedCreatable<Sparkles, Instance, sSparkles> (23 bases;
+//              name mangled $1?sSparkles@2@3PADA, a char array in .data at 0096181c), IRenderable at +0x130,
+//              Effect at +0x140.
+//   Effect     RTTI .?AVEffect@RBX@@, vtable 0084cb84 with one slot (deleting destructor 00665690); out-of-line
+//              constructor 00665670 and destructor 00665680 only store that vtable, so Effect is a bare vptr.
+//   size       0x148: Creatable<Instance>::create<Sparkles> 005c32f0 allocates 0x148. Constructor 0063da90 stores
+//              IRenderable defaults (+0x134/+0x138 = -1, +0x13c = 0), calls Effect() on +0x140, stores
+//              bool enabled +0x144 = 1, then setName("Sparkles") (literal 0084a274).
+//   vtable     Instance slot 2 askAddChild -> 00565ff0 (return true), slot 3 askSetParent -> 0062e190
+//              (dynamic_cast to PartInstance, ICF-shared); IRenderable vtable 0084a1a0 = {0060a2f0 shouldRender2d false, 00565950 shouldRender3dAdorn true,
+//              render2d default, 0063d710 render3dAdorn, 00458e90 render3dSelect}.
+//   descriptor prop_Enabled 0097d58c (BoundProp<bool,1> "Enabled"/"Data", member +0x144, dynamic initializer
+//              007f8be0, constructor 0063d8e0).
 #include "v8tree/Instance.h"
 #include "util/IRenderable.h"
 
@@ -29,7 +26,7 @@ namespace RBX
 		virtual ~Effect();             // 00665680 (deleting 00665690)
 	};
 
-	extern const char sSparkles[];
+	extern char sSparkles[]; // 2008 RTTI names mangle the template arg as 3PADA (char[], .data), see ??_R0 Described<...>
 
 	class Sparkles : public DescribedCreatable<Sparkles, Instance, sSparkles>,
 					 public IRenderable,

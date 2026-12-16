@@ -39,7 +39,7 @@ LRESULT CRobloxView::updateReflector(WPARAM, LPARAM)
         bool shown = reflector.m_hWnd != 0;
         if (show != shown) {
             if (show)
-                reflector.create(this, getDataModel().get());
+                reflector.initialize(this, const_cast<RBX::DataModel*>(getDataModel().get()));
             else
                 reflector.DestroyWindow();
             layout();

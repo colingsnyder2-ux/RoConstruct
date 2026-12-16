@@ -34,8 +34,5 @@ public:
     virtual const std::string& getName(void) const;
 };
 
-const std::string& MovableObject::getName(void) const
-{
-    return rgmain_MovableObject_getName(this);
-}
+// removed: MovableObject::getName comes from the rgmain.dll import.
 }

@@ -35,8 +35,5 @@ namespace Ogre
 		virtual void _notifyRootNode(void);
 	};
 
-	void SceneNode::_notifyRootNode(void)
-	{
-		ogre_SceneNode_notifyRootNode_import(this);
-	}
+// removed: SceneNode::_notifyRootNode comes from the rgmain.dll import.
 }

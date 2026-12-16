@@ -175,7 +175,11 @@ Instance* Instance::findFirstChildByName(const std::string& findName) const
 }
 
 // 0055afd0
-// dedup: RBX::Instance::removeAllChildren defined in client_app_v8tree_Instance.cpp.obj
+void Instance::removeAllChildren()
+{
+    while (children)
+        children->back()->setParent(NULL);
+}
 
 
 
@@ -294,7 +298,17 @@ Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::ConstIter
 
 // 00558b80. Batch 32: the donor while loop with a named descriptor keeps the DescribedBase conversion of this
 // inside the loop as the target does (the for loop hoisted it, 192 B).
-// dedup: RBX::Instance::writeProperties defined in client_app_v8tree_Instance.cpp.obj
+void Instance::writeProperties(XmlElement* container) const
+{
+    Reflection::ConstPropertyIterator iter = properties_begin();
+    while (iter != properties_end()) {
+        const Reflection::PropertyDescriptor& descriptor = iter.getDescriptor();
+        XmlElement* child = descriptor.write(this, false);
+        if (child)
+            container->addChild(child);
+        ++iter;
+    }
+}
 
 
 
@@ -307,7 +321,13 @@ Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::ConstIter
 
 
 // 0055b4a0; std::for_each<bind_t<mf0<void, Instance> > > 00558fa0
-// dedup: RBX::Instance::remove defined in client_app_v8tree_Instance.cpp.obj
+void Instance::remove()
+{
+    boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > c = children.read();
+    setParent(NULL);
+    if (c)
+        std::for_each(c->begin(), c->end(), boost::bind(&Instance::remove, _1));
+}
 
 
 
@@ -317,7 +337,10 @@ Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::ConstIter
 
 // getChildren2 is now declared by v8tree/Instance.h (005580e0), so it left the pending block below.
 // 005580e0
-// dedup: RBX::Instance::getChildren2 defined in client_app_v8tree_Instance.cpp.obj
+boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > Instance::getChildren2()
+{
+    return children.read();
+}
 
 
 
@@ -448,7 +471,7 @@ template class std::vector<RBX::Listener<RBX::Instance,RBX::DescendantRemoving> 
 template class std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > >;
 
 // Methods recovered from exact mined packets: field offsets mapped to this header by compiler layout.
-// dedup: RBX::Instance::isDescendentOf defined in client_app_v8tree_Instance.cpp.obj
+bool RBX::Instance::isDescendentOf(RBX::Instance const * node) const { Instance* p = parent; while (node != p) { if (!p) return false; p = p->parent; } return true; }
 
 // 2008-06 native Instance::predelete() 0055b060 (private; static wrapper 0055b770 is in InstanceReadChild.cpp).
 // Skeleton: donor tools/openrbx v8tree/Instance.cpp:518 (read for evidence), event order as InstanceSetParent2008.cpp.
@@ -463,7 +486,31 @@ namespace RBX
 		ChildRemoved(Instance* value) : child(shared_from(value)) {}
 	};
 
-	// dedup: RBX::Instance::predelete defined in client_app_v8tree_Instance.cpp.obj
+		void Instance::predelete()
+	{
+		while (children)
+		{
+			boost::shared_ptr<Instance> child;
+			{
+				boost::shared_ptr<std::vector<boost::shared_ptr<Instance> > > c = children.write();
+				child = c->back();
+
+				signalDescendentRemoving(child, this, NULL);
+				onChildRemoving(child.get());
+				child->parent = NULL;
+
+				c->pop_back();
+				if (c->size() == 0)
+					children.reset();
+			}
+
+			event_childRemoved.fire(this, child);
+			Notifier<Instance, ChildRemoved>::raise(ChildRemoved(child.get()));
+
+			child->onAncestorChanged(AncestorChanged(child.get(), this, NULL));
+			child->raisePropertyChanged(propParent);
+		}
+	}
 
 
 
@@ -719,7 +766,14 @@ namespace RBX {
 }
 
 namespace RBX {
-// dedup: RBX::Instance::getFullName defined in client_app_v8tree_Instance.cpp.obj
+std::string Instance::getFullName() const {
+    if (parent) {
+        if (parent->parent)
+            return parent->getFullName() + "." + name;
+        return name;
+    }
+    return "";
+}
 
 
 
@@ -734,22 +788,34 @@ namespace RBX {
 
 namespace RBX {
 extern long instanceCount;
-// dedup: RBX::Instance::Instance defined in client_app_v8tree_Instance.cpp.obj
+Instance::Instance() : parent(0), name("Instance"), archivable(true)
+{
+    InterlockedIncrement(&instanceCount);
+}
 
 
 
-// dedup: RBX::Instance::Instance defined in client_app_v8tree_Instance.cpp.obj
+Instance::Instance(const char* value) : parent(0), name(value), archivable(true)
+{
+    InterlockedIncrement(&instanceCount);
+}
 
 
 
-// dedup: RBX::Instance::~Instance defined in client_app_v8tree_Instance.cpp.obj
+Instance::~Instance()
+{
+    InterlockedDecrement(&instanceCount);
+}
 
 
 
 }
 
 #ifndef NATIVE_INSTANCE_EXTERNAL_CREATE_CHILD
-// dedup: RBX::Instance::createChild defined in client_app_v8tree_Instance.cpp.obj
+boost::shared_ptr<RBX::Instance> RBX::Instance::createChild(const Name& className)
+{
+    return AbstractFactoryProduct::create(className);
+}
 
 
 

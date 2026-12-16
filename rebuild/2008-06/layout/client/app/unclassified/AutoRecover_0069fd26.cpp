@@ -42,8 +42,5 @@ namespace Ogre
 		virtual const std::vector<Plane>& getClipPlanes() const;
 	};
 
-	const std::vector<Plane>& Renderable::getClipPlanes() const
-	{
-		return reinterpret_cast<const RenderableClipPlanesImport*>(this)->getClipPlanesImported();
-	}
+// removed: Renderable::getClipPlanes comes from the rgmain.dll import.
 }

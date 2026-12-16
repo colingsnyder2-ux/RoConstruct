@@ -33,15 +33,10 @@ namespace RBX
 {
 	extern Reflection::PropDescriptor<Humanoid, G3D::Vector3> propTargetPoint;   // Humanoid2008.cpp (0097a4b0), setTargetPoint
 
-	Reflection::RefPropDescriptor<Humanoid, PartInstance> propTorso("Torso", "Data", &Humanoid::getTorso, &Humanoid::setTorso, Reflection::PropertyDescriptor::UI);                // 0097a538
-	Reflection::RefPropDescriptor<Humanoid, PartInstance> propLeftLeg("LeftLeg", "Data", &Humanoid::getLeftLeg, &Humanoid::setLeftLeg, Reflection::PropertyDescriptor::UI);        // 0097a3b0
-	Reflection::RefPropDescriptor<Humanoid, PartInstance> propRightLeg("RightLeg", "Data", &Humanoid::getRightLeg, &Humanoid::setRightLeg, Reflection::PropertyDescriptor::UI);    // 0097a5dc
-	Reflection::RefPropDescriptor<Humanoid, PartInstance> propWalkToPart(
-		"WalkToPart",
-		"Control",
-		&Humanoid::getWalkToPart,
-		&Humanoid::setWalkToPart,
-		Reflection::PropertyDescriptor::STREAMING); // 0097a328
+extern Reflection::RefPropDescriptor<Humanoid, PartInstance> propTorso;                // 0097a538
+extern Reflection::RefPropDescriptor<Humanoid, PartInstance> propLeftLeg;        // 0097a3b0
+extern Reflection::RefPropDescriptor<Humanoid, PartInstance> propRightLeg;    // 0097a5dc
+extern Reflection::RefPropDescriptor<Humanoid, PartInstance> propWalkToPart; // 0097a328
 
 	PartInstance* Humanoid::getHead() const
 	{

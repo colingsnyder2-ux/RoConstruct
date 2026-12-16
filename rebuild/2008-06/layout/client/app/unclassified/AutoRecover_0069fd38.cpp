@@ -33,8 +33,5 @@ namespace Ogre
 		virtual void setPolygonModeOverrideable(bool override);
 	};
 
-	void Renderable::setPolygonModeOverrideable(bool override)
-	{
-		reinterpret_cast<RenderableImport*>(this)->setPolygonModeOverrideable(override);
-	}
+// removed: Renderable::setPolygonModeOverrideable comes from the rgmain.dll import.
 }

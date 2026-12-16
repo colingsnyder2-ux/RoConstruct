@@ -52,12 +52,7 @@ template class RBX::FilteredSelection<class RBX::ModelInstance>;
 #include "v8datamodel/Sky.h"
 
 // INFERRED: Static initialization generates the target atexit destructor.
-RBX::Reflection::BoundProp<RBX::TextureId, 1> RBX::Sky::prop_SkyRt(
-    "SkyboxRt",
-    "Appearance",
-    &RBX::Sky::skyRt,
-    RBX::Reflection::PropertyDescriptor::STANDARD
-);
+// removed: prop_SkyRt is initialized by its gated unit.
 
 // 0057b040: real name from the identity registry; body byte-proved against the native headers (named lane)
 #include "v8datamodel/DataModel.h"

@@ -35,8 +35,5 @@ namespace Ogre
 		virtual void getWorldTransforms(Matrix4* xform) const;
 	};
 
-	void Node::getWorldTransforms(Matrix4* xform) const
-	{
-		reinterpret_cast<const NodeImport*>(this)->getWorldTransformsImported(xform);
-	}
+// removed: Node::getWorldTransforms comes from the rgmain.dll import.
 }

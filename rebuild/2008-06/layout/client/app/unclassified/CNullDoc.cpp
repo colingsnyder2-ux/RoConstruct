@@ -22,3 +22,10 @@ void CNullDoc::OnUpdateDisabledCommand(CCmdUI* command)
 {
     command->Enable(FALSE);
 }
+
+// Entries read from the 2008-06 message map at 0081242c.
+BEGIN_MESSAGE_MAP(CNullDoc, CDocument)
+    ON_UPDATE_COMMAND_UI(ID_FILE_SAVE, OnUpdateDisabledCommand)
+    ON_UPDATE_COMMAND_UI(ID_FILE_SAVE_AS, OnUpdateDisabledCommand)
+    ON_UPDATE_COMMAND_UI(32950, OnUpdateDisabledCommand)
+END_MESSAGE_MAP()

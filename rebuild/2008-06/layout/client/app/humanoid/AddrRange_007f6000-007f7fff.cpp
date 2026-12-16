@@ -21,19 +21,7 @@ namespace RBX {
 
 // INFERRED: the property descriptor type is unknown; this stand-in has a non-trivial
 // destructor so the compiler emits the atexit registration.
-struct PropLeftLegType
-{
-    char storage[0x40]; // INFERRED: size unknown
-    PropLeftLegType()
-    {
-        RbxMemberPtr getter = { (void*)&fn_005dc480, -332, 0 };
-        RbxMemberPtr setter = { (void*)&fn_005d8c10, -332, 0 };
-        fn_005da4e0(this, 0, "LeftLeg", "Data", setter, getter, 1);
-    }
-    ~PropLeftLegType(); // INFERRED: defined elsewhere (0x7ff2e0 stub calls it)
-};
-
-PropLeftLegType propLeftLeg;
+// removed: LeftLeg is registered by Humanoid2008Parts.
 
 }
 
@@ -91,22 +79,7 @@ extern "C" void fn_005d74c0(void);
 
 namespace RBX {
 
-// INFERRED: property descriptor type; its constructor is the callee fn_005da980.
-// The compiler-generated `dynamic initializer for 'propMaxHealth'' is the target.
-struct PropMaxHealthT {
-    char storage[64];
-    PropMaxHealthT()
-    {
-        FnDesc getter = { (void*)&fn_005dbf10, (int)0xfffffeb4, 0 };
-        FnDesc setter = { (void*)&fn_005d74c0, (int)0xfffffeb4, 0 };
-        fn_005da980(this, 0, "MaxHealth", "Game", setter, getter, 5);
-    }
-    // INFERRED: non-trivial destructor defined elsewhere; the compiler-generated
-    // atexit stub (0x7ff360) calls it.
-    ~PropMaxHealthT();
-};
-
-PropMaxHealthT propMaxHealth;
+// removed: MaxHealth is registered by Humanoid2008 propMaxHealth.
 
 }
 

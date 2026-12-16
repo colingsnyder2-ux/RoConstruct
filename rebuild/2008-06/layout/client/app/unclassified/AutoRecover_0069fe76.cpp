@@ -32,8 +32,5 @@ namespace Ogre
 		virtual void resetToInitialState();
 	};
 
-	void Node::resetToInitialState()
-	{
-		reinterpret_cast<NodeImportStub*>(this)->resetToInitialState();
-	}
+// removed: Node::resetToInitialState comes from the rgmain.dll import.
 }

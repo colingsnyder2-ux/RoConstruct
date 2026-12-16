@@ -1,5 +1,7 @@
 // INFERRED: the by-value 16-byte argument and the embedded member at +8 are the same
 // container type (vptr, count, buffer, capacity). Its real name is unknown.
+#include <new>
+#include <boost/shared_ptr.hpp>
 #include <G3D/System.h>
 struct Table16 {
     void* vptr;
@@ -92,7 +94,6 @@ struct SignalOwner {
 
 // Callees (INFERRED conventions; see notes)
 // INFERRED: 0x6a0920 is called as "push 4 ... add esp,4", i.e. cdecl operator new(4).
-extern "C" void __fastcall fn_0042a800(SharedCount* self, int unusedEdx, int* p);
 extern "C" void fn_0047d410(SharedCount* sp, int* p, int* q);
 extern "C" void __fastcall fn_004b1aa0(void* self, int unusedEdx, const void* fn);
 extern "C" void __fastcall fn_004915b0(Slot* self, int unusedEdx, void* sretSharedPtr);
@@ -115,7 +116,7 @@ extern "C" Connection* __fastcall fn_004e8e70(SignalOwner* self, int unusedEdx,
         *p = *value;
 
     SharedCount sc;
-    fn_0042a800(&sc, 0, p);
+    ::new (&sc) boost::detail::shared_count((int*)(p));
     SharedCount tmp;
     fn_0047d410(&tmp, p, p);
 

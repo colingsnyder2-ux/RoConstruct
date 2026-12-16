@@ -146,10 +146,15 @@ public:
     }
     template<class T> const T* getTypedParent() const { return rbx_static_cast<const T*>(parent); }
     template<class T> T* getTypedParent() { return rbx_static_cast<T*>(parent); }
-    template<class T> const T* getTypedRoot() const {
+    // INFERRED: noinline + iterative body (as pv-parent/v8tree/Instance.h). The original keeps getTypedRoot<PVInstance> out of
+    // line at 005836d0 (registry: decorated-signature + unique-body) as a dynamic_cast loop (mov esi,eax; jne back); the donor's
+    // recursive form compiles to a self tail-jmp (0.68 vs original without asserts), this form to 1.00 (heap5 objcmp).
+    template<class T> __declspec(noinline) const T* getTypedRoot() const {
         RBXASSERT(dynamic_cast<const T*>(this));
-        const T* typedParent = dynamic_cast<const T*>(parent);
-        return typedParent ? typedParent->getTypedRoot<T>() : static_cast<const T*>(this);
+        const Instance* current = this;
+        const T* typedParent = dynamic_cast<const T*>(current->parent);
+        while (typedParent) { current = typedParent; typedParent = dynamic_cast<const T*>(current->parent); }
+        return static_cast<const T*>(current);
     }
     template<class T> const T* queryTypedParent() const { return dynamic_cast<T*>(parent); }
     template<class T> T* queryTypedParent() { return dynamic_cast<T*>(parent); }

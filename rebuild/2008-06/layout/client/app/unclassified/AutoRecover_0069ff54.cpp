@@ -39,8 +39,5 @@ namespace Ogre
 		virtual const Vector3& getAutoTrackLocalDirection(void);
 	};
 
-	const Vector3& SceneNode::getAutoTrackLocalDirection(void)
-	{
-		return fn_008042e8(this);
-	}
+// removed: SceneNode::getAutoTrackLocalDirection comes from the rgmain.dll import.
 }

@@ -23,13 +23,6 @@ namespace RBX
 namespace HUMAN
 {
 
-__declspec(noinline) float HumanoidState::getRatio() const
-{
-    // INFERRED: placeholder helper for 006439b0; kept non-constant to force a call.
-    volatile float value = 0.0f;
-    return value;
-}
-
 bool HumanoidState::tipped() const
 {
     if (getRatio() < 0.85f)

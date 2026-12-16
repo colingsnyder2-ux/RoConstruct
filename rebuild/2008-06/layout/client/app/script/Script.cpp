@@ -417,6 +417,4 @@ boost::shared_ptr<Object> __stdcall sub_00406020()
 
 #include "v8datamodel/Sky.h"
 
-RBX::Reflection::BoundProp<RBX::TextureId, 1> RBX::Sky::prop_SkyRt(
-    "SkyboxRt", "Appearance", &RBX::Sky::skyRt,
-    RBX::Reflection::PropertyDescriptor::STANDARD);
+// removed: prop_SkyRt is initialized by its gated unit.

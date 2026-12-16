@@ -215,5 +215,5 @@ extern "C" void* __fastcall fn_00540530(void* self, int unusedEdx, const Wml::Un
 
 namespace RBX {
 	extern char sModel[];
-	static const Name& partName = Name::declare(sModel, 2000);
+extern Name& partName;
 }

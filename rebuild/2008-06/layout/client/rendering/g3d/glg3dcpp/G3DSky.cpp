@@ -686,3 +686,4 @@ void Sky::renderLensFlare(
 }
 
 } // namespace
+// Absorbs G3DSky2008.cpp (twin unit, removed).

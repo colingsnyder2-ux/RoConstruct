@@ -1,7 +1,21 @@
-// 2008-06 native RBX::Network streaming rows of the Network/Streaming.cpp unit inside the application range
-// 0049c000..004a8000 (inactive). Declarations: native-headers/AppUnit49C_2008/Streaming2008.h. RakNet::BitStream and
-// StringCompressor are the RakNet 3.x library headers (tools/rbxgs/Client/Network/raknet30/Source, read-only).
-// Bodies are in address order of the original. Verified by tests/record_native_app_unit49c_2008.py.
+// =============================================================================
+// Streaming.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/network/Streaming.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
 #include "AppUnit49C_2008/Streaming2008.h"
 #include <BitStream.h>
 #include <StringCompressor.h>
@@ -31,7 +45,6 @@ namespace RBX
 			int value = 0;
 			if (!bitStream.ReadBits((unsigned char*)&value, (int)prop.enumDescriptor.getEnumCountMSB() + 1))
 				throw std::runtime_error("deserializeEnum failed");
-			// 004a5ae8: the setter is skipped for a null instance
 			if (property.getInstance())
 				prop.setIndexValue(property.getInstance(), value);
 		}
@@ -54,8 +67,6 @@ namespace RBX
 			return a == b || fabs(a - b) <= 0.0005f;
 		}
 
-		// Internal linkage: the original passes v in esi (writeBrickVector 004a6700 pushes only x, y, z), the custom
-		// convention MSVC gives a static function of the unit.
 		static bool isBrickLocation(const G3D::Vector3& v, short& x, unsigned short& y, short& z) // 004a5c00
 		{
 			if (v.x >= 512.0f)
@@ -112,17 +123,7 @@ namespace RBX
 
 		// dedup: RBX::Network::operator>> defined in dup5_client_network_Streaming.obj
 
-
-
-
-
-
 		// dedup: RBX::Network::operator>> defined in dup5_client_network_Streaming.obj
-
-
-
-
-
 
 		RakNet::BitStream& operator<<(RakNet::BitStream& stream, unsigned char value)           // 004a6350
 		{
@@ -131,11 +132,6 @@ namespace RBX
 		}
 
 		// dedup: RBX::Network::operator>> defined in dup5_client_network_Streaming.obj
-
-
-
-
-
 
 		RakNet::BitStream& operator<<(RakNet::BitStream& stream, float value)                   // 004a6400
 		{
@@ -239,12 +235,6 @@ namespace RBX
 
 		// dedup: RBX::Network::operator<< defined in dup5_client_network_Streaming.obj
 
-
-
-
-
-
-
 		void rationalize(G3D::CoordinateFrame& value)                                           // 004a6a00
 		{
 			if (!value.translation.isFinite())
@@ -253,31 +243,11 @@ namespace RBX
 			}
 			else
 			{
-				// G3D::clamp(v, low, high) is v.clamp(low, high): the first argument is the vector clamped (004a6a92 calls
-				// Vector3::clamp 004a6100 on the (-1e6) temporary).
 				value.translation = G3D::clamp(G3D::Vector3(-1e+6f, -1e+6f, -1e+6f), value.translation, G3D::Vector3(1e+6f, 1e+6f, 1e+6f));
 			}
 		}
 
 		// dedup: RBX::Network::operator<< defined in dup5_client_network_Streaming.obj
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 		RakNet::BitStream& operator>>(RakNet::BitStream& stream, G3D::CoordinateFrame& value)   // 004a6b80
 		{
@@ -337,9 +307,6 @@ namespace RBX
 
 	namespace Reflection
 	{
-		// Declared in the read-only native reflection/property.h and defined in no native header (same definition as
-		// native-classes/LuaBridge2008Instance.cpp): checked dynamic_cast of the descriptor to TypedPropertyDescriptor<T>
-		// (type descriptor 0092ff20 in both bodies), std::bad_cast on failure, then the getset slot.
 		template<typename T>
 		T ConstProperty::getValue() const                                                       // 004a7460
 		{
@@ -362,8 +329,6 @@ namespace RBX
 	namespace Network
 	{
 		// INFERRED: an inline by-value BrickColor writer. 004a7570 copies the getValue<BrickColor> 004a7460 result into a
-		// second local before getClosestPaletteIndex 005b5c90 and loads the stream after it, the shape of a by-value
-		// parameter of an inlined helper (the out-of-line reader is operator>> 004a7000).
 		inline RakNet::BitStream& operator<<(RakNet::BitStream& stream, BrickColor value)
 		{
 			int index = value.getClosestPaletteIndex();
@@ -388,66 +353,65 @@ namespace RBX
 	}
 }
 
-// 004a7150: real name from the identity registry; body byte-proved against the native headers (named lane)
 #include "v8tree/Instance.h"
 #include "Network/IdSerializer.h"
 #include "util/Name.h"
 
-namespace RBX {
-namespace Network {
-
-void StringReceiver::deserializeString(Reflection::Property& property, RakNet::BitStream& bitStream)
+namespace RBX
 {
-	std::string value;
-	receive(bitStream, value);
-
-	if (property.getInstance())
+	namespace Network
 	{
-		Instance* instance = static_cast<Instance*>(property.getInstance());
-		const Reflection::PropertyDescriptor& desc = property.getDescriptor();
-		desc.setStringValue(instance, value);
+
+		void StringReceiver::deserializeString(Reflection::Property& property, RakNet::BitStream& bitStream)
+		{
+			std::string value;
+			receive(bitStream, value);
+
+			if (property.getInstance())
+			{
+				Instance* instance = static_cast<Instance*>(property.getInstance());
+				const Reflection::PropertyDescriptor& desc = property.getDescriptor();
+				desc.setStringValue(instance, value);
+			}
+		}
+
 	}
 }
 
-}
-}
-
-// Inactive registry interfaces: names provisional; offsets and calls from 004b3760.
 #include "util/GuidRegistry.h"
 #include <boost/thread/once.hpp>
 
-namespace RBX {
-extern GuidRegistry* guidRegistry;
-extern boost::once_flag guidRegistryInitialized;
-extern void initializeGuidRegistry();
-struct GuidRegistryLock {
-    GuidRegistryMutex* mutex; bool locked;
-    GuidRegistryLock(GuidRegistryMutex& value) : mutex(&value), locked(false) { mutex->lock(); locked = true; }
-    ~GuidRegistryLock() { if (locked) mutex->unlock(); }
-};
-template<class T> GuidItem<T>::~GuidItem()
+namespace RBX
 {
-    if (registeredGuid) {
-        Guid::Data key;
-        guid.extract(key);
-        boost::call_once(initializeGuidRegistry, guidRegistryInitialized);
-        GuidRegistry* value = guidRegistry;
-        GuidRegistryLock lock(value->mutex);
-        value->tree.erase(key);
-    }
-    registeredGuid = false;
-}
-template GuidItem<Instance>::~GuidItem();
+	extern GuidRegistry* guidRegistry;
+	extern boost::once_flag guidRegistryInitialized;
+	extern void initializeGuidRegistry();
+	struct GuidRegistryLock {
+		GuidRegistryMutex* mutex; bool locked;
+		GuidRegistryLock(GuidRegistryMutex& value) : mutex(&value), locked(false) { mutex->lock(); locked = true; }
+		~GuidRegistryLock() { if (locked) mutex->unlock(); }
+	};
+	template<class T> GuidItem<T>::~GuidItem()
+	{
+		if (registeredGuid) {
+			Guid::Data key;
+			guid.extract(key);
+			boost::call_once(initializeGuidRegistry, guidRegistryInitialized);
+			GuidRegistry* value = guidRegistry;
+			GuidRegistryLock lock(value->mutex);
+			value->tree.erase(key);
+		}
+		registeredGuid = false;
+	}
+	template GuidItem<Instance>::~GuidItem();
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class std::_Tmap_traits<RBX::Guid::Data,RBX::Instance *,std::less<RBX::Guid::Data>,std::allocator<std::pair<RBX::Guid::Data const ,RBX::Instance *> >,0>;
 template class std::_Tree<std::_Tmap_traits<RBX::Guid::Data,RBX::Instance *,std::less<RBX::Guid::Data>,std::allocator<std::pair<RBX::Guid::Data const ,RBX::Instance *> >,0> >;
 template class std::pair<std::_Tree<std::_Tmap_traits<RBX::Guid::Data,RBX::Instance *,std::less<RBX::Guid::Data>,std::allocator<std::pair<RBX::Guid::Data const ,RBX::Instance *> >,0> >::iterator,std::_Tree<std::_Tmap_traits<RBX::Guid::Data,RBX::Instance *,std::less<RBX::Guid::Data>,std::allocator<std::pair<RBX::Guid::Data const ,RBX::Instance *> >,0> >::iterator>;
 
 RBX::GuidRegistry::GuidRegistry() : tree(), mutex() {}
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Guid::Data const ,RBX::Instance *> > >;
 template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Guid::Data,RBX::Instance *,std::less<RBX::Guid::Data>,std::allocator<std::pair<RBX::Guid::Data const ,RBX::Instance *> >,0> >::_Node *>;
 template class std::allocator<std::pair<RBX::Guid::Data const ,RBX::Instance *> >;
@@ -459,9 +423,9 @@ extern int nativeStartupMode; // defined in NativeAppStartupState.cpp (odrdiff: 
 
 int __fastcall sub_00449440(const char* source)
 {
-    if (!nativeStartupMode)
-        nativeStartupMode = *reinterpret_cast<const int*>(source + 0x130);
-    return nativeStartupMode;
+	if (!nativeStartupMode)
+		nativeStartupMode = *reinterpret_cast<const int*>(source + 0x130);
+	return nativeStartupMode;
 }
 
 // INFERRED: sub_004a5d40 (placeholder name for 004a5d40 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
@@ -469,12 +433,13 @@ int __fastcall sub_00449440(const char* source)
 #include "reflection/member.h"
 #include "reflection/descriptor.h"
 
-namespace RBX {
-
-std::string __stdcall sub_004a5d40(const Reflection::MemberDescriptor* desc)
+namespace RBX
 {
-	return desc->owner.name.toString() + ":" + desc->name.toString();
-}
+
+	std::string __stdcall sub_004a5d40(const Reflection::MemberDescriptor* desc)
+	{
+		return desc->owner.name.toString() + ":" + desc->name.toString();
+	}
 
 }
 
@@ -483,37 +448,55 @@ extern "C" void* g_fn_00449440_cache;
 void* g_fn_00449440_cache;
 
 struct Fn00449440Self {
-    char pad[0x130];
-    void* cached;
+	char pad[0x130];
+	void* cached;
 };
 
 extern "C" void __fastcall fn_00449440(Fn00449440Self* self, int unusedEdx)
 {
-    if (!g_fn_00449440_cache)
-        g_fn_00449440_cache = self->cached;
+	if (!g_fn_00449440_cache)
+		g_fn_00449440_cache = self->cached;
 }
-
-// 2008-06 native STL instance of the Network/Replicator.cpp unit inside the application range 004b8000..004bc000
-// (inactive): std::_Tree<map<Guid::Data, std::vector<IdSerializer::WaitItem> > traits>::erase(const_iterator,
-// const_iterator) at 004b8a80, on the IdSerializer::waitItems element types of the read-only
-// native-headers/Network/IdSerializer.h (+0x2b54). Evidence: the original body calls the map's own
-// erase(const_iterator) 004a8d50 and _Erase(_Node*) 004b7e10 (bodies bytes-equal to this build's instances of the
-// Guid::Data tree), and the IdSerializer map destructor 004b93d0 (counted by network-replicator) calls it.
-// The std::string -> unsigned char dictionary tree builds the same bytes, but its erase(first, last) relocations
-// point at its own helpers (folded with set<ContentId> 0046af90), so 004b8a80 is the Guid::Data instance.
-// Explicit instantiation of the tree class only (VS2008 applies the access checks to an explicit member-function
-// instantiation, C2248 on the protected WaitItem, but not to an explicit class instantiation; std::map does not
-// instantiate the members of its _Tree base, so the tree itself is named). Verified by tests/record_native_app_unit4b8.py.
 
 template class std::_Tree<std::_Tmap_traits<RBX::Guid::Data, std::vector<RBX::Network::IdSerializer::WaitItem>,
 	std::less<RBX::Guid::Data>, std::allocator<std::pair<const RBX::Guid::Data,
 	std::vector<RBX::Network::IdSerializer::WaitItem> > >, false> >;
 
-// 2008-06 native STL instance of the Network/Replicator.cpp unit inside the application range 004ac000..004b0000
-// (inactive): the tree of std::map<Guid::Data, Instance*>, the GuidRegistry::tree of the read-only
-// native-headers/util/GuidRegistry.h. Rows: erase(const key_type&) 004af4c0 (caller 004b3760) with its
-// _Eqrange 004ad940 and std::_Distance2<const_iterator, unsigned int> 004ad520; erase(first, last) is 004983f0
-// (outside this range). Verified by tests/record_native_app_unit4ac.py.
-
 template class std::_Tree<std::_Tmap_traits<RBX::Guid::Data, RBX::Instance*, std::less<RBX::Guid::Data>,
 	std::allocator<std::pair<const RBX::Guid::Data, RBX::Instance*> >, false> >;
+
+namespace RBX
+{
+	namespace Network
+	{
+		RakNet::BitStream& operator>>(RakNet::BitStream& stream, unsigned char& value) { stream.Read(value); return stream; }
+		RakNet::BitStream& operator>>(RakNet::BitStream& stream, int& value) { stream.Read(value); return stream; }
+		template<class T> RakNet::BitStream& operator>>(RakNet::BitStream& stream, T& value);
+		template<> RakNet::BitStream& operator>><unsigned int>(RakNet::BitStream& stream, unsigned int& value) { stream.Read(value); return stream; }
+		RakNet::BitStream& operator<<(RakNet::BitStream& stream, const G3D::Vector3& value) { stream << value.x; stream << value.y; stream << value.z; return stream; }
+		RakNet::BitStream& operator<<(RakNet::BitStream& stream, const G3D::Color3& value) { stream << value.r; stream << value.g; stream << value.b; return stream; }
+	}
+
+	namespace Network
+	{
+		RakNet::BitStream& operator<<(RakNet::BitStream& stream, const G3D::CoordinateFrame& cf)
+		{
+			G3D::CoordinateFrame value = cf;
+			rationalize(value);
+			writeBrickVector(stream, value.translation);
+			if (Math::isAxisAligned(value.rotation))
+			{
+				stream.Write(true);
+				int orientId = Math::getOrientId(value.rotation);
+				stream.WriteBits((unsigned char*)&orientId, 6);
+			}
+			else
+			{
+				stream.Write(false);
+				Quaternion q(value.rotation);
+				stream.WriteNormQuat(q.w, q.x, q.y, q.z);
+			}
+			return stream;
+		}
+	}
+}

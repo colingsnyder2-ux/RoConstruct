@@ -134,7 +134,7 @@ public:
 protected:
     virtual boost::shared_ptr<Decal> createInstance();
 };
-#include "_scratch_dsfix2/InsertObject.h"
+#include "InsertObject.h"
 InsertObject::InsertObject(DataModel* dm) : RunStateVerb("Insert Object", dm) {}
 class InsertService : public RunStateVerb {
 public:

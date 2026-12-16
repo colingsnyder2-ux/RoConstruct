@@ -11,8 +11,8 @@ namespace RBX {
 // INFERRED: global at 0x96ee48 is a reference to the declared Name. extern keeps external linkage
 // so the dynamic initializer is emitted as ??__Etag_roblox_part@@YAXXZ.
 extern const RBX::Name& tag_roblox_part;
-const RBX::Name& tag_roblox_part = RBX::Name::declare("roblox_part", -1);
+// removed: tag_roblox_part is initialized by its gated unit.
 
 
 // INFERRED: global reference to the declared Name at 0x96ee54
-const RBX::Name& tag_size_vect3 = RBX::Name::declare("size_vect3", -1);
+extern RBX::Name& tag_size_vect3;

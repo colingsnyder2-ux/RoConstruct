@@ -30,7 +30,4 @@ public:
 extern "C" __declspec(dllimport) Ogre::SceneManager* __fastcall
     fn_0069ffc0(const Ogre::MovableObject* self);
 
-Ogre::SceneManager* Ogre::MovableObject::_getManager() const
-{
-    return fn_0069ffc0(this);
-}
+// removed: MovableObject::_getManager comes from the rgmain.dll import.

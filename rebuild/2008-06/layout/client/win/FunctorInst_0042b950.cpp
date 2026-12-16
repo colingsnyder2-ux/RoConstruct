@@ -119,7 +119,6 @@ struct SignalOwner {
     SignalImpl* impl;
 };
 
-extern "C" void  __fastcall fn_0042a800(void* sharedCount, int unusedEdx, int* p);
 extern "C" void  __cdecl fn_0047d410(void* sp, void* a, void* b);
 extern "C" void  __fastcall fn_0042b220(void* anyOut, int unusedEdx, void* func);
 extern "C" void  __fastcall fn_004915b0(void* slot, int unusedEdx, void* retSharedPtr);
@@ -147,7 +146,7 @@ extern "C" SigConnection* __fastcall fn_0042b400(SignalOwner* self, int unusedEd
 
     SharedPtrInt nameSp;
     nameSp.px = raw;
-    fn_0042a800(&nameSp.pn, 0, raw);
+    ::new (&nameSp.pn) boost::detail::shared_count((int*)(raw));
     fn_0047d410(&nameSp, raw, raw);
 
     AnyHolder slotAny;

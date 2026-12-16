@@ -20,6 +20,8 @@
 // reconstructed from the disassembly. The call order and control flow follow
 // the disassembly; the types and the temporaries' stack layout are guesses.
 
+#include <new>
+#include <boost/shared_ptr.hpp>
 struct sp_counted_base {
     virtual void dispose() = 0;   // vtbl+0 (dispose)
     virtual void destroy() = 0;   // vtbl+4
@@ -67,7 +69,6 @@ struct SharedCount {
 // The brief's declaration of this callee as a __fastcall helper with 7 args
 // does not match the call site.
 
-extern "C" void __fastcall fn_0042a800(SharedCount* self, int unusedEdx, int* p);
 extern "C" void __cdecl fn_0047d410(SharedCount* a, int* b, int* c);
 extern "C" void __fastcall fn_004d7d50(void* self, int unusedEdx, void* func);
 extern "C" void __fastcall fn_004915b0(SlotBase* self, int unusedEdx, void* outSharedPtr, void* a);
@@ -90,7 +91,7 @@ extern "C" Connection* __fastcall fn_004d81c0(Owner* self, int unusedEdx,
         *p = *value;
 
     SharedCount sc;
-    fn_0042a800(&sc, 0, p);
+    ::new (&sc) boost::detail::shared_count((int*)(p));
     SharedCount tmp;
     fn_0047d410(&tmp, p, p);
 

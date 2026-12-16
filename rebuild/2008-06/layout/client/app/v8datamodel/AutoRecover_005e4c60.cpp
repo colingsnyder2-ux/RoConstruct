@@ -73,7 +73,7 @@ extern char* sScript;
 class Instance {
 public:
     Instance();
-    virtual ~Instance() {}
+    virtual ~Instance();
 };
 
 template<class T, class Base, char** Name>

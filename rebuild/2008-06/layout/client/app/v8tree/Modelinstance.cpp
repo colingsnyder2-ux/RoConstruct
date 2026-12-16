@@ -153,7 +153,7 @@ struct PropTest3 : public PropBase {
     virtual ~PropTest3() {}
 };
 
-static PropTest3 prop_Test3;
+extern PropTest3 prop_Test3;
 
 }
 

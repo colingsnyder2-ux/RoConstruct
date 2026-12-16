@@ -57,9 +57,7 @@ template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Snap, RBX::Join
 #include "v8datamodel/Sky.h"
 
 // INFERRED: Instructions match with relocations masked; relocation targets remain unverified.
-RBX::Reflection::BoundProp<RBX::TextureId, 1> RBX::Sky::prop_SkyRt(
-    "SkyboxRt", "Appearance", &RBX::Sky::skyRt,
-    RBX::Reflection::PropertyDescriptor::STANDARD);
+// removed: prop_SkyRt is initialized by its gated unit.
 
 // INFERRED: sub_004d6fb0 (placeholder name for 004d6fb0 from the identity tier): returns the translation of the camera focus frame; body byte-proved
 namespace RBX {

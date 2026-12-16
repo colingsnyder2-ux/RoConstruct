@@ -1,5 +1,5 @@
 // =============================================================================
-// AutoRecover_005a8210.cpp
+// AddrRange_005a8000-005a9fff.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
@@ -21,41 +21,31 @@
 namespace RBX
 {
 
-class Guid {
-public:
-    // INFERRED: scope node layout; string lives at +4 per the disassembly
-    struct Scope {
-        int reserved;
-        std::string name;
-    };
+	class Guid {
+	public:
+		// INFERRED: scope node layout; string lives at +4 per the disassembly
+		struct Scope {
+			int reserved;
+			std::string name;
+		};
 
-    struct Data {
-        const Scope* scope;
-        int index;
+		struct Data {
+			const Scope* scope;
+			int index;
 
-        bool operator<(const Data& other) const;
-    };
-};
+			bool operator<(const Data& other) const;
+		};
+	};
 
-bool Guid::Data::operator<(const Data& other) const
-{
-    // INFERRED: operand order and switch shape chosen to match load order and block layout
-    const Scope* o = other.scope;
-    const Scope* s = scope;
-    if (s != o)
-    {
-        int c = s->name.compare(o->name);
-        switch (c)
-        {
-        case -1:
-            return true;
-        case 0:
-            break;
-        default:
-            return false;
-        }
-    }
-    return index < other.index;
-}
+	bool Guid::Data::operator<(const Data& other) const
+	{
+		const Scope* o = other.scope;
+		const Scope* s = scope;
+		switch (s == o ? 0 : s->name.compare(o->name)) {
+			case -1: return true;
+			case 0: return index < other.index;
+			default: return false;
+		}
+	}
 
 } // namespace RBX

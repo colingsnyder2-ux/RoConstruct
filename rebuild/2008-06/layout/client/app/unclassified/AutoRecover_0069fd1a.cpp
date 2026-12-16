@@ -32,8 +32,5 @@ namespace Ogre
 		virtual bool getNormaliseNormals(void) const;
 	};
 
-	bool Renderable::getNormaliseNormals(void) const
-	{
-		return rgmain_Renderable_getNormaliseNormals(this);
-	}
+// removed: Renderable::getNormaliseNormals comes from the rgmain.dll import.
 }

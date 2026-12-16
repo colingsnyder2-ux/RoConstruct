@@ -397,26 +397,7 @@ BOOL CRobloxDoc::OnSaveDocument(LPCTSTR path) {
     return TRUE;
 }
 
-BOOL CRobloxDoc::SaveModified()
-{
-    if (!workspace || !workspace->getDataModel()) return TRUE;
-    if (!IsModified()) return TRUE;
-    RBX::DataModel::Lock request(getDataModel());
-    bool wasRunning = getDataModel()->create<RBX::RunService>()->getRunState() == RBX::RS_RUNNING;
-    getDataModel()->create<RBX::RunService>()->setRunState(RBX::RS_PAUSED);
-    RBX::Visit* visit = RBX::ServiceProvider::find<RBX::Visit>(getDataModel().get());
-    if (!visit || visit->getUploadUrl() == "NoVisit") {
-        SetForegroundWindow(AfxGetMainWnd()->m_hWnd);
-        return CDocument::SaveModified();
-    }
-    if (visit->getUploadUrl().size() == 0) return TRUE;
-    FlashWindow(AfxGetMainWnd()->m_hWnd, FALSE);
-    CPublishAsPlaceDialog dlg(workspace, 0);
-    int result = dlg.DoModal() == IDOK;
-    if (!result && wasRunning)
-        workspace->getDataModel()->create<RBX::RunService>()->setRunState(RBX::RS_RUNNING);
-    return result;
-}
+
 
 // 004533f0: reject cached paths, then load and enable history.
 BOOL CRobloxDoc::OnOpenDocument(LPCTSTR path) {

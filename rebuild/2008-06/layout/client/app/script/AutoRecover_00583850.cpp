@@ -50,8 +50,8 @@ extern char* sScriptContext;
 
 class Instance {
 public:
-    Instance() {}
-    virtual ~Instance() {}
+    Instance();
+    virtual ~Instance();
 protected:
     int pad[3]; // INFERRED: Instance + ScriptContext occupy 16 bytes up to the second base
 };

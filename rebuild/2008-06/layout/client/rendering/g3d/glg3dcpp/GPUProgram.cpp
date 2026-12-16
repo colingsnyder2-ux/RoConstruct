@@ -795,3 +795,4 @@ void GPUProgram::BindingTable::parse(const std::string& code) {
 #if defined(_MSC_VER) && !defined(_NDEBUG)
 #   pragma warning( pop )
 #endif
+// Absorbs G3DGPUProgram.cpp (twin unit, removed).

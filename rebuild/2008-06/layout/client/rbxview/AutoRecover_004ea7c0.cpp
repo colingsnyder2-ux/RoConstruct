@@ -126,8 +126,8 @@ public:
 
 class Sky {
 public:
-    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
+static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
 };
 
-Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+// removed: prop_SkyRt is initialized by its gated unit.
 }

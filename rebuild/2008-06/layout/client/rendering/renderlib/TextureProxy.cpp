@@ -130,7 +130,7 @@ static void halveImage_ubyte(GLint components, GLuint width, GLuint height,
 namespace RBX { namespace RenderNew {
 extern bool shadeGroupCreated;
 // 0097f3b4 (initialized to "shadetex" at 007f9f80 in RobloxOrig.exe)
-Ogre::String shadeResourceGroup("shadetex");
+extern Ogre::String shadeResourceGroup;
 bool loadTexture(const std::string&, Ogre::Image&);
 int __fastcall nextPowerOfTwo(int);
 void collectUnusedTextures();

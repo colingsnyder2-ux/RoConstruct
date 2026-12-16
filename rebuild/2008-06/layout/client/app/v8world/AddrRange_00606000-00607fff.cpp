@@ -10,30 +10,10 @@
 namespace RBX
 {
 	// 0065a6f0
-	void SpatialHash::getPrimitivesAtGrid(int level, const Vector3int32& grid, G3D::Array<Primitive*>& found)
-	{
-		int hash = getHash(level, grid);
 
-		for (SpatialNode* node = levels[level][hash].nodes; node != NULL; node = node->nextHashLink)
-		{
-			if (node->gridId.x == grid.x && node->gridId.y == grid.y && node->gridId.z == grid.z)
-				found.append(node->primitive);
-		}
-	}
 
 	// 0065a7d0
-	void SpatialHash::getPrimitivesAtAllLevels(const Vector3int32& grid, G3D::Array<Primitive*>& found)
-	{
-		Vector3int32 g = grid;
 
-		for (int level = 0; level < spatialHashLevels; level++)
-		{
-			getPrimitivesAtGrid(level, g, found);
-			g.x >>= 1;
-			g.y >>= 1;
-			g.z >>= 1;
-		}
-	}
 
 	// 00659920 (`ret 8`; caller destroyNode 0065a080): clears the child bit (x + 2y + 4z of the original grid at each depth) in
 	// the tree node of every level above `level` and releases tree nodes that end up unreferenced and childless, stopping at

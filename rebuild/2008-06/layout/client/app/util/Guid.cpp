@@ -51,6 +51,27 @@ Guid::Guid()
 }
 
 namespace RBX {
+// 4-argument pair order (openrbx App/util/Guid.cpp, 2008-06 005a83b0).
+int Guid::compare(const Guid* a0, const Guid* a1, const Guid* b0, const Guid* b1)
+{
+	int a = compare(a0, a1);
+	int b = compare(b0, b1);
+	const Guid* worseA = a == 1 ? a0 : a1;
+	int order = compare(worseA, b == 1 ? b0 : b1);
+
+	if (order != -1) {
+		if (order != 0) {
+			return order == 1;
+		}
+
+		const Guid* betterA = a == 1 ? a1 : a0;
+
+		return compare(betterA, b == 1 ? b1 : b0);
+	}
+
+	return -1;
+}
+
 int Guid::compare(const Guid* a, const Guid* b)
 {
 	Name* x = a ? const_cast<Name*>(a->data.scope) : 0;

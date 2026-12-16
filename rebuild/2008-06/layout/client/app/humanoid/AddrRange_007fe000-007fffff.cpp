@@ -97,6 +97,6 @@ struct PropTorsoDesc {
     ~PropTorsoDesc() {}
 };
 
-PropTorsoDesc propTorso;
+extern PropTorsoDesc propTorso;
 
 } // namespace RBX

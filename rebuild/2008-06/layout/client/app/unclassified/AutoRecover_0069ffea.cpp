@@ -35,9 +35,5 @@ public:
     virtual bool isInScene(void) const;
 };
 
-bool MovableObject::isInScene(void) const
-{
-    return reinterpret_cast<const Imp::MO*>(this)->Imp::MO::isInScene();
-}
-
+// removed: MovableObject::isInScene comes from the rgmain.dll import.
 } // namespace Ogre

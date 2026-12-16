@@ -419,7 +419,13 @@ extern "C" unsigned short fn_005e01b0(const std::string& s)
 namespace RBX {
 extern template boost::shared_ptr<DataModel> Creatable<Instance>::create<DataModel>();
 
-// dedup: RBX::DataModel::createDataModel defined in client_app_v8datamodel_DataModel.cpp.obj
+boost::shared_ptr<DataModel> DataModel::createDataModel(bool start) {
+    boost::shared_ptr<DataModel> result = Creatable<Instance>::create<DataModel>();
+    Lock lock(result);
+    result->initializeContents(start);
+    result->renderEnabled = true;
+    return result;
+}
 
 
 
@@ -455,7 +461,19 @@ double RBX::DataModel::getFrameRate() const { return runService->frameRate(); }
 
 namespace RBX
 {
-	// dedup: RBX::DataModel::onChildAdded defined in client_app_v8datamodel_DataModel.cpp.obj
+		void DataModel::onChildAdded(Instance* child)
+	{
+		ServiceProvider::onChildAdded(child);
+
+		if (child->getClassName() == "NetworkClient")
+		{
+			Verb* lockPlayMode = getVerb("LockPlayMode");
+			if (lockPlayMode)
+				lockPlayMode->doIt(NULL);
+
+			workspace->setNullMouseCommand();
+		}
+	}
 
 
 
@@ -469,7 +487,25 @@ namespace RBX
 
 
 
-	// dedup: RBX::DataModel::onEvent defined in client_app_v8datamodel_DataModel.cpp.obj
+		void DataModel::onEvent(const RunService* source, RunTransition event)
+	{
+		if (!renderEnabled)
+			return;
+
+		switch (event.newState)
+		{
+		case RS_NORMAL:
+			if (event.oldState == RS_RUNNING)
+				workspace->reset();
+			break;
+		case RS_RUNNING:
+			workspace->start();
+			break;
+		case RS_PAUSED:
+			workspace->stop();
+			break;
+		}
+	}
 
 
 
@@ -501,7 +537,12 @@ namespace RBX
 #include "v8tree/PropertyChanged.h"
 
 namespace RBX {
-// dedup: RBX::DataModel::onChildChanged defined in client_app_v8datamodel_DataModel.cpp.obj
+void DataModel::onChildChanged(Instance* instance, const PropertyChanged& event)
+{
+    Instance::onChildChanged(instance, event);
+    setDirty(true);
+    Instance::event_itemChanged.fire(this, shared_from(instance), &event.getProperty().getDescriptor());
+}
 
 
 
@@ -523,7 +564,11 @@ namespace RBX {
 
 
 // 0057b070
-// dedup: RBX::DataModel::onDescendentRemoving defined in client_app_v8datamodel_DataModel.cpp.obj
+void DataModel::onDescendentRemoving(const boost::shared_ptr<Instance>& instance)
+{
+    ServiceProvider::onDescendentRemoving(instance);
+    setDirty(true);
+}
 
 
 

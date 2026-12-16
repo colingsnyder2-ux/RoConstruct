@@ -16,6 +16,4 @@ template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Explosion, RBX:
 #include "v8datamodel/Sky.h"
 
 // INFERRED: This definition generates the dynamic atexit destructor.
-RBX::Reflection::BoundProp<RBX::TextureId, 1> RBX::Sky::prop_SkyRt(
-    "SkyboxRt", "Appearance", &RBX::Sky::skyRt,
-    RBX::Reflection::PropertyDescriptor::STANDARD);
+// removed: prop_SkyRt is initialized by its gated unit.

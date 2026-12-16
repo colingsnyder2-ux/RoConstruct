@@ -32,8 +32,5 @@ namespace Ogre
 		__declspec(dllimport) void setListener(Node::Listener* listener);
 	};
 
-	void Node::setListener(Listener* listener)
-	{
-		reinterpret_cast<NodeImport*>(this)->setListener(listener);
-	}
+// removed: Node::setListener comes from the rgmain.dll import.
 }

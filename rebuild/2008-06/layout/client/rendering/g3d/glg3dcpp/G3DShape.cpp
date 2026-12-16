@@ -249,3 +249,4 @@ void PlaneShape::render(RenderDevice* rd, const CoordinateFrame& cframe, Color4 
 }
 
 }
+// Absorbs Unit_00438060.cpp (twin unit, removed).

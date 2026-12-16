@@ -29,7 +29,7 @@ namespace LDraw2Lua { std::string originalAssetFolder(); }
 
 namespace RBX
 {
-	std::string nativeAssetFolderPath;   // 009740f0
+extern std::string nativeAssetFolderPath;   // 009740f0
 
 	void ContentProvider::setAssetFolder(const char* sPath)
 	{

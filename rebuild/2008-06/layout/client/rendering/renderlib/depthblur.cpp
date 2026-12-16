@@ -18,4 +18,4 @@
 
 #include "util/Name.h"
 
-const RBX::Name& tag_part_map = RBX::Name::declare((const char*)0x81c954, -1);
+extern RBX::Name& tag_part_map;

@@ -1000,7 +1000,7 @@ namespace RBX
 		// 009717d0 with "Disconnection" 008256a8, "peer" 00823258, "lostConnection" 008256b8 (donor Replicator.h
 		// event_Disconnection). INFERRED: file-local here because Network/Replicator2008.h (not this lease) does not
 		// declare the static member; the descriptor object and its constructor are the same.
-		Reflection::SignalDesc<Replicator, void(std::string, bool)> Replicator::event_Disconnection("Disconnection", "peer", "lostConnection");
+// removed: event_Disconnection is initialized by its gated unit.
 
 		// 004b9bd0 (ret 0xc): DescribedNonCreatable 004b9ad0, PluginInterface 0049ed30, G3D::System::time 00508410,
 		// DescriptorDictionary constructors 004b1570 / 004b1620, CodeProfiler(const char*) 005c43a0 ("Replication" ..
@@ -1364,3 +1364,4 @@ extern "C" SharedPtrStats fn_00458590()
     fn_00456f10(&result, 0, obj, deleter);
     return result;
 }
+// Absorbs Replicator_4.cpp (twin unit, removed).

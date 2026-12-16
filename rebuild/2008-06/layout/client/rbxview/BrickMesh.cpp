@@ -33,7 +33,6 @@ struct MeshHolder { UIntArray* arr; };
 
 extern "C" V3* __cdecl fn_005ec1c0(V3* out, const V3* in);
 extern "C" unsigned __cdecl fn_00548000(const V3* pos, const V3* normal, const V2* uv, bool flag);
-extern "C" V2* __fastcall fn_005185d0(void* rect, int unusedEdx, V2* out);
 extern "C" void __fastcall fn_004dc6a0(void* arr, int unusedEdx, const unsigned* a,
                                        const unsigned* b, const unsigned* c, const unsigned* d);
 

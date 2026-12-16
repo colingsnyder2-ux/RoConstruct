@@ -31,9 +31,5 @@ public:
     virtual bool getCastShadows(void) const;
 };
 
-bool MovableObject::getCastShadows(void) const
-{
-    return reinterpret_cast<const MovableObjectImport*>(this)->getCastShadowsImp();
-}
-
+// removed: MovableObject::getCastShadows comes from the rgmain.dll import.
 } // namespace Ogre

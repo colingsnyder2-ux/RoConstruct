@@ -49,7 +49,10 @@ namespace RBX
 		}
 
 		InterpolatingPhysicsReceiver::InterpolatingPhysicsReceiver(Replicator* replicator)
-			: replicator(replicator), clockSynced(false), clockOffsetMs(0), clockSamples(0)
+			: replicator(replicator)
+#ifdef __EMSCRIPTEN__
+			, clockSynced(false), clockOffsetMs(0), clockSamples(0)
+#endif
 		{
 		}
 	}

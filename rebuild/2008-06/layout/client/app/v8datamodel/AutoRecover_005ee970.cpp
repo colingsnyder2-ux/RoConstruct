@@ -36,9 +36,7 @@ extern "C" bool __fastcall fn_005ee970(Local_005ee970_Self* self, int unusedEdx,
 
 // INFERRED: This definition generates the dynamic atexit destructor.
 // Relocation targets remain unverified.
-RBX::Reflection::BoundProp<RBX::TextureId, 1> RBX::Sky::prop_SkyRt(
-    "SkyboxRt", "Appearance", &RBX::Sky::skyRt,
-    RBX::Reflection::PropertyDescriptor::STANDARD);
+// removed: prop_SkyRt is initialized by its gated unit.
 
 // 005c3da0 ??$create@VObjectValue@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VObjectValue@RBX@@@boost@@XZ: explicit template instantiation (template_instances.py, byte-proved standalone)
 #include "v8datamodel/Value.h"

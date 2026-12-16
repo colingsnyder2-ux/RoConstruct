@@ -1212,3 +1212,4 @@ void describeSystem(
 
 }
 
+// Absorbs G3DGLCaps.cpp (twin unit, removed).

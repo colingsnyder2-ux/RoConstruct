@@ -31,8 +31,5 @@ namespace Ogre
 
 	extern "C" __declspec(dllimport) Node::Listener* __fastcall rgmain_Node_getListener(const Node* self);
 
-	Node::Listener* Node::getListener(void) const
-	{
-		return rgmain_Node_getListener(this);
-	}
+// removed: Node::getListener comes from the rgmain.dll import.
 }

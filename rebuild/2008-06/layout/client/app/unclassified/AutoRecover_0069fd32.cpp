@@ -37,8 +37,5 @@ namespace Ogre
 		virtual void _updateCustomGpuParameter(const GpuProgramParameters::AutoConstantEntry& constantEntry, GpuProgramParameters* params) const;
 	};
 
-	void Renderable::_updateCustomGpuParameter(const GpuProgramParameters::AutoConstantEntry& constantEntry, GpuProgramParameters* params) const
-	{
-		reinterpret_cast<const RenderableImport*>(this)->_updateCustomGpuParameter(constantEntry, params);
-	}
+// removed: Renderable::_updateCustomGpuParameter comes from the rgmain.dll import.
 }

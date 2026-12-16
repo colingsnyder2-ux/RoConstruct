@@ -97,3 +97,4 @@ void Stopwatch::tock() {
 
 }
 
+// Absorbs G3DStopwatch.cpp (twin unit, removed).

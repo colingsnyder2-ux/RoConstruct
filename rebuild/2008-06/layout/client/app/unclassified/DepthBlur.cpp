@@ -7,12 +7,12 @@ public:
 }
 
 // INFERRED: the global is a reference to a declared Name (stored as a pointer at 0x96ee2c).
-const RBX::Name& tag_roblox_code = RBX::Name::declare("roblox_code", -1);
+extern RBX::Name& tag_roblox_code;
 
 
 // INFERRED: tag_part is a global reference to the interned Name "part" (stored as a pointer at 0x96ee34).
 extern const RBX::Name& tag_part;
-const RBX::Name& tag_part = RBX::Name::declare("part", -1);
+// removed: tag_part is initialized by its gated unit.
 
 #include <new>
 #include <cstddef>

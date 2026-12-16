@@ -34,8 +34,5 @@ namespace Ogre
 		virtual void setParent(Node* parent);
 	};
 
-	void SceneNode::setParent(Node* parent)
-	{
-		setParentImported(parent);
-	}
+// removed: SceneNode::setParent comes from the rgmain.dll import.
 }

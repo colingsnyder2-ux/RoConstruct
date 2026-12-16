@@ -30,7 +30,4 @@ namespace Ogre
 // INFERRED: stand-in for the imported rgmain export, which takes this in ecx.
 extern "C" __declspec(dllimport) void __fastcall rgmain_Ogre_Node_setInitialState(Ogre::Node* self);
 
-void Ogre::Node::setInitialState()
-{
-	rgmain_Ogre_Node_setInitialState(this);
-}
+// removed: Node::setInitialState comes from the rgmain.dll import.

@@ -17,27 +17,7 @@ struct FlagGuard {
 }
 
 // 0045e6c0
-void CRobloxWnd::draw(int arg)
-{
-    if (f89)
-        return;
-    FlagGuard guard(&f89);
-
-    if (!dataModelPtr.get()) {
-        glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
-        glClear(0x4100);
-    } else if (!slot_b0.get()) {
-        if (slot_78.get())
-            slot_78->runViewValid(static_cast<RBX::IRunView*>(this));
-    } else {
-        g_contentProvider_00974d74 = dataModelPtr->getContentProvider();
-        if (mode_5c == 2)
-            render(arg);
-        else
-            doRender(arg);
-        g_contentProvider_00974d74 = 0;
-    }
-}
+// dedup: CRobloxWnd::draw defined in CRobloxWndDraw.obj
 
 // INFERRED: minimal member-call shims for callees whose real classes are not recovered; each is a plain thiscall at the address given.
 struct RbxGWindowOps { void makeCurrent(); };            // 0045ad50

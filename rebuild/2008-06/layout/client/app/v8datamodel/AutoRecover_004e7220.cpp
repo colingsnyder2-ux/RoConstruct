@@ -199,18 +199,18 @@ public:
 
 // INFERRED: the global is a const reference to a Name, which gives the dynamic initializer
 // ??__Etag_schema_version@@YAXXZ. It stores the pointer returned by declare into 0x96ee1c.
-const RBX::Name& tag_schema_version = RBX::Name::declare("schema_version", -1);
+extern RBX::Name& tag_schema_version;
 
 
 // INFERRED: the global is a reference, so the initializer stores the returned pointer.
-static const RBX::Name& tag_color_map = RBX::Name::declare("color_map", -1);
+extern RBX::Name& tag_color_map;
 
 
 // INFERRED: the global is a reference to a Name; the initializer stores the address returned by declare("color", -1).
-const RBX::Name& tag_color = RBX::Name::declare("color", -1);
+extern RBX::Name& tag_color;
 
 
 // INFERRED: tag_ldraw_code is a global const RBX::Name& (the mangled name has no namespace).
 // The compiler generates its dynamic initializer, which calls declare("ldraw_code", -1)
 // and stores the returned reference.
-const RBX::Name& tag_ldraw_code = RBX::Name::declare("ldraw_code", -1);
+extern RBX::Name& tag_ldraw_code;
