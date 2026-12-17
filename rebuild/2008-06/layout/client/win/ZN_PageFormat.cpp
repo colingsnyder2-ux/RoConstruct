@@ -16,4 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-extern const char pageFormat[] = "%d";
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
+extern const char pageFormat[];
+#pragma comment(linker, "/alternatename:?pageFormat@@3QBDB=??_C@_02DPKJAMEF@?$CFd?$AA@")

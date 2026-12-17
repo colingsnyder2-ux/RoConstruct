@@ -20,6 +20,11 @@
 #include <stdio.h>
 #include <string>
 #include "util/Guid.h"
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
+extern const char pageFormat[];
 
 namespace RBX
 {
@@ -34,7 +39,8 @@ namespace RBX
 			sprintf(buf, "%s_%d", prefix.c_str(), index);
 		}
 		else
-			sprintf(buf, "%d", index);
+			sprintf(buf, pageFormat, index);
 		return buf;
 	}
 }
+#pragma comment(linker, "/alternatename:?pageFormat@@3QBDB=??_C@_02DPKJAMEF@?$CFd?$AA@")

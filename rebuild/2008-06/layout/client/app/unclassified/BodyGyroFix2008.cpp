@@ -16,6 +16,12 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 // from server: 98% by king_originala
 // roc-cl: 21022
 // roc-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
@@ -27,7 +33,7 @@ namespace G3D
 {
 	double eps(double,double);
 	inline bool fuzzyEq(double a,double b){return(a==b)||(fabs(a-b)<=eps(a,b));}
-	struct Vector3 {
+	class Vector3 { public:
 		float x,y,z;
 		Vector3():x(0),y(0),z(0){}
 		Vector3(float a,float b,float c):x(a),y(b),z(c){}
@@ -125,3 +131,4 @@ typedef char body_pv_offset[offsetof(RBX::Body,pv)==0x94?1:-1];
 typedef char simbody_torque_offset[offsetof(RBX::SimBody,torque)==0x90?1:-1];
 typedef char gyro_gain_offset[offsetof(RBX::BodyGyro,kP)==0x148?1:-1];
 typedef char gyro_frame_offset[offsetof(RBX::BodyGyro,cframe)==0x15c?1:-1];
+#pragma comment(linker, "/alternatename:?toDiagonal@Math@RBX@@SA?AVVector3@G3D@@ABUMatrix3@4@@Z=?toDiagonal@Math@RBX@@SA?AVVector3@G3D@@ABVMatrix3@4@@Z")

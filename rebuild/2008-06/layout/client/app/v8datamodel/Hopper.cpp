@@ -16,6 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #include "v8datamodel/Hopper.h"
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/ScriptMouseCommand.h"
@@ -36,11 +38,12 @@ namespace RBX
 
 		if (findFirstChildOfType<BackpackItem>())
 		{
-			G3D::Rect2D viewPort = adorn->getViewport();
+			Adorn* a = adorn;
+			G3D::Rect2D viewPort = a->getViewport();
 			int fontSize = GuiRoot::normalizedFontSize(12);
 			G3D::Vector2 pos2d = viewPort.x0y1() + G3D::Vector2(4.0f, -4.0f);
 
-			adorn->drawFont2D(
+			a->drawFont2D(
 				"StarterPack - these items will be given to each new player",
 				pos2d,
 				fontSize,

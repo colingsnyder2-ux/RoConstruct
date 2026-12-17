@@ -133,8 +133,8 @@ bool g_scratchB = 0;
 bool g_skipPaintCheck_0096df64 = 0;
 long g_torsoRegistryOnce = 0;
 long g_wedgeOnce = 0;
-float headingFactor = 0.0f;
-float heightOffset = 0.0f;
+extern float headingFactor;
+extern float heightOffset;
 unsigned long index_once = 0;
 extern const float kA; const float kA = 0.0f;
 extern const float kB; const float kB = 0.0f;
@@ -185,7 +185,7 @@ char* g_0097a88c = 0;
 char* g_0097a91c = 0;
 char* g_0097dc3c = 0;
 float meshBevel = 0.0f;
-float threshold = 0.0f;
+extern float threshold;
 double sampleInterval = 3.0;   // INFERRED: original initial value at VA 0x0094f640 (fld in original 0x5a02e0)
 extern const double limit; const double limit = 10000000000.0;   // INFERRED: original initial value at VA 0x0082cef8 (fcomp in original 0x53f9e0)
 unsigned char* functionTable = 0;
@@ -396,3 +396,6 @@ extern "C" char g_00823244[] = "ConnectionAccepted"; // INFERRED: pinned VA 0x00
 extern "C" char g_00823258[] = "peer";          // INFERRED: pinned VA 0x00823258 string literal
 extern "C" char g_00823260[] = "replicator";    // INFERRED: pinned VA 0x00823260 string literal
 }
+#pragma comment(linker, "/alternatename:?heightOffset@@3MA=__real@3dcccccd")
+#pragma comment(linker, "/alternatename:?headingFactor@@3MA=__real@41000000")
+#pragma comment(linker, "/alternatename:?threshold@@3MA=__real@3ccccccd")

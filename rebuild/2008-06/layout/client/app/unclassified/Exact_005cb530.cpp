@@ -16,6 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 // roc-cl: 21022
 // roc-flags: /O2 /GS- /EHsc /MD /fp:fast
 #include <intrin.h>
@@ -120,3 +122,4 @@ namespace RBX
 		}
 	}
 }
+#pragma comment(linker, "/alternatename:?zero@Vector3@G3D@@SAABU12@XZ=?zero@Vector3@G3D@@SAABV12@XZ")

@@ -1,9 +1,3 @@
-#include "stats/Stats.h"
-#include "util/Log.h"
-#include "util/Profiling.h"
-#include <G3D/format.h>
-#include <stdarg.h>
-#include <stdio.h>
 // =============================================================================
 // StatsService.cpp
 // =============================================================================
@@ -21,6 +15,14 @@
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
+
+#include "stats/Stats.h"
+#include "util/Log.h"
+#include "util/Profiling.h"
+#include <G3D/format.h>
+#include <stdarg.h>
+#include <stdio.h>
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
@@ -234,6 +236,8 @@ void ProfilingItem::update()
 		sValue = "?";
 	}
 }
+
+#pragma comment(linker, "/alternatename:?pageFormat@@3QBDB=??_C@_02DPKJAMEF@?$CFd?$AA@")
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.

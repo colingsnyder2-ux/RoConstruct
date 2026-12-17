@@ -39,8 +39,8 @@ namespace RBX
 			static const float twoPi() {return 6.283185f;}
 			static const float& inf()
 			{
-				static float inf = std::numeric_limits<float>::infinity();
-				return inf;
+				static float i = std::numeric_limits<float>::infinity();
+				return i;
 			}
 			static inline int iRound(float fvalue) {return G3D::iRound(fvalue);}
 			static int iFloor(float);

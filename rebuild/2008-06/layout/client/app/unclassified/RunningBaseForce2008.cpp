@@ -51046,7 +51046,7 @@ public:
 };
 } 
 namespace RBX {
-struct Velocity {G3D::Vector3 linear,rotational;__declspec(noinline) Velocity():linear(G3D::Vector3::zero()),rotational(G3D::Vector3::zero()){}static const Velocity&zero(){static Velocity v;return v;}};
+class Velocity { public: G3D::Vector3 linear,rotational;__declspec(noinline) Velocity():linear(G3D::Vector3::zero()),rotational(G3D::Vector3::zero()){}static const Velocity&zero(){static Velocity v;return v;}};
 struct PV {G3D::CoordinateFrame position;Velocity velocity;};
 struct SimBody {char opaque[12];PV pv;void accumulateForce(const G3D::Vector3&,const G3D::Vector3&);};
 struct Cofm {float getMass()const;};
@@ -51068,13 +51068,14 @@ struct Balancing:HumanoidState {float kP,kD;void onComputeForce(float);};
 struct RunningBase:Balancing {G3D::Vector3 floorVelocity;float floorRotationalVelocity;G3D::Vector3 desiredVelocity;float desiredYRotationalVelocity,desiredAltitude;void onComputeForce(float);};
 __forceinline G3D::Vector3 clampMove(const G3D::Vector3& low,const G3D::Vector3& high,const G3D::Vector3& value){return value.clamp(low,high);}
 __forceinline void accumulateAtSimulation(SimBody* body,const G3D::Vector3& force,const G3D::Vector3& position){if(body)body->accumulateForce(force,position);}
+float kRunBaseTurnTorqueScale = 7500.0f;
 void RunningBase::onComputeForce(float dt){
  Balancing::onComputeForce(dt);
  Body*torso=getHumanoid()->getTorsoBody();if(!torso)return;
  Body*root=getHumanoid()->getRootBody();if(!root)return;
  const Velocity&vel=root->getVelocity();
  float walkRotation=getHumanoid()->getWalkRotationalVelocity();
- float turnTorque=((walkRotation*4.0f+desiredYRotationalVelocity)+floorRotationalVelocity-vel.rotational.y)*root->getBranchIBodyV3().y*7500.0f;
+ float turnTorque=((walkRotation*4.0f+desiredYRotationalVelocity)+floorRotationalVelocity-vel.rotational.y)*root->getBranchIBodyV3().y*kRunBaseTurnTorqueScale;
  turnTorque-=root->getBranchTorque().y;
  float maxTorque=root->getBranchIBodyV3().y*160000.0f;
  turnTorque=G3D::clamp(turnTorque,-maxTorque,maxTorque);

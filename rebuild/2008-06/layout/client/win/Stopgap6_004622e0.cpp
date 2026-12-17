@@ -109,3 +109,4 @@ void __stdcall drawPage(DC *dc, Page *page, PrintInfo *info)
 
 // PrintFooter is a thiscall member in the original; same body as drawPage (autofill alias)
 #pragma comment(linker, "/alternatename:?PrintFooter@CScintillaView@Scintilla@@MAEXPAVCDC@@PAUCPrintInfo@@AAURangeToFormat@@@Z=?drawPage@@YGXPAUDC@@PAUPage@@PAUPrintInfo@@@Z")
+#pragma comment(linker, "/alternatename:?pageFormat@@3QBDB=??_C@_02DPKJAMEF@?$CFd?$AA@")
