@@ -43,6 +43,8 @@ client_app_humanoid_Humanoid.cpp.obj
 client_win_CClassTreeView.cpp.obj
 client_app_unclassified_V2_pan_005df0c0.cpp.obj
 libraries_xtp_Source_Controls_XTPXTColorPageStandard.cpp.obj
+client_app_gui_LightingCharSeparator.cpp.obj
+client_app_gui_Fn_00650cc0.cpp.obj
 client_app_gui_ChatOutput.cpp.obj
 client_app_util_AliasBridge_TEMP.cpp.obj
 client_app_gui_UnifiedWidgetLayout.cpp.obj
