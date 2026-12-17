@@ -6552,18 +6552,22 @@
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/ChangeHistory.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/ChangeHistoryPlayback.cpp",
-   "rebuild/2008-06/native-classes/ChangeHistoryCommit.cpp",
-   "rebuild/2008-06/native-classes/ChangeHistoryLifetime.cpp",
-   "rebuild/2008-06/native-classes/HistoryRecordPlayback.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00588240.cpp",
-   "rebuild/2008-06/native-classes/HistoryRecordLifetime.cpp"
-  ],
-  "build": {
-   "flags": ""
-  },
-  "notes": []
+  "source": "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n278_client_app_v8datamodel_ChangeHistory.cpp",
+  "build": {},
+  "notes": [
+   {
+    "line": 125,
+    "text": [
+     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
+    ]
+   },
+   {
+    "line": 142,
+    "text": [
+     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
+    ]
+   }
+  ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/ChangeHistoryReset.cpp": {
   "source": "rebuild/2008-06/native-classes/ChangeHistoryReset.cpp",
@@ -7956,7 +7960,7 @@
   "notes": []
  },
  "rebuild/2008-06/layout/client/app/unclassified/NativeLinkClassNames.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n268_client_app_unclassified_NativeLinkClassNames.cpp",
+  "source": "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n278_client_app_unclassified_NativeLinkClassNames.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
@@ -17376,7 +17380,7 @@
   ]
  },
  "rebuild/2008-06/layout/client/app/util/ContentProvider.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_util_ContentProvider.cpp",
+  "source": "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n278_client_app_util_ContentProvider.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_cp /I{headers}/content-cache-inline"
   },
@@ -17384,100 +17388,53 @@
    {
     "line": 1,
     "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_cp /I{headers}/content-cache-inline",
-     "// Inactive native 2008-06 recovery: RBX::ContentId::fromAssets(const std::string&) from the original ContentId unit",
-     "// (0055bae0 isAsset, 0055bb50 isHttp, 0055bd80 fromAssets(const char*), 0055c500 this overload). Flags and include",
-     "// path copied from ContentIdAssets.cpp, which holds the const char* overload.",
-     "// The donor util/ContentProvider.h (reached through util/NativeContentProvider.h) keeps isAsset/isHttp inline, but the",
-     "// binary has them out of line in this unit (0055bae0 / 0055bb50, identity-registry decorated names).",
-     "// Following the slingshot-load/util/ContentProvider.h macro pattern, this unit turns the donor inline bodies into",
-     "// declarations (the inline text survives under a unit-local name only) and defines the members below.",
-     "// INFERRED: out-of-line placement from the binary (addresses beside fromAssets 0055bd80 in the ContentId unit)."
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_cp /I{headers}/content-cache-inline"
     ]
    },
    {
-    "line": 17,
+    "line": 3,
     "text": [
-     "// 0055bae0: ?isAsset@ContentId@RBX@@QBE_NXZ; substr(0, 11) (MSVCP90 import) == \"rbxasset://\" (0082da68)."
-    ]
-   },
-   {
-    "line": 19,
-    "text": [
-     "// 0055bb50: ?isHttp@ContentId@RBX@@QBE_NXZ; substr(0, 4) == \"http\"."
+     "// =============================================================================",
+     "// ContentProvider.cpp",
+     "// =============================================================================",
+     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
+     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
+     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
+     "//   Path    : rebuild/2008-06/layout/client/app/util/ContentProvider.cpp",
+     "//",
+     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
+     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
+     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
+     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
+     "// server match or a runtime gate.",
+     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
+     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
+     "// rebuild/2008-06/layout/evidence.json.",
+     "// ============================================================================="
     ]
    },
    {
     "line": 21,
     "text": [
-     "// 0055c500: ?fromAssets@ContentId@RBX@@SA?AV12@ABV?$basic_string@...@Z (identity-registry decorated signature);",
-     "// inline c_str() (_Myres +0x18 >= 0x10 picks the heap pointer +4, else the buffer +4), then the const char*",
-     "// overload 0055bd80 with the hidden return slot. Caller: HopperBin::setLegacyTextureName 005d13d0.",
-     "// dedup: RBX::ContentId::fromAssets defined in Fn_0055c500.obj"
+     "// INFERRED: out-of-line placement from the binary (addresses beside fromAssets 0055bd80 in the ContentId unit)."
     ]
    },
    {
-    "line": 29,
+    "line": 33,
     "text": [
      "// INFERRED: RBX::ContentProvider::sub_00562730 (placeholder name for 00562730 from the identity tier; body from assembly)"
     ]
    },
    {
-    "line": 34,
+    "line": 39,
     "text": [
      "// INFERRED: 0055f4f0 is an out-of-line stream copy helper (istream, ostream, chunk size); a boost iostreams copy, not recovered here"
     ]
    },
    {
-    "line": 53,
+    "line": 68,
     "text": [
-     "// 005624b0: real name from the identity registry; body byte-proved against the native headers (named lane)"
-    ]
-   },
-   {
-    "line": 65,
-    "text": [
-     "// INFERRED: RBX::ContentProvider::sub_00562670 (placeholder name for 00562670 from the identity tier; body from assembly)"
-    ]
-   },
-   {
-    "line": 95,
-    "text": [
-     "// Isolated layout/lifetime trial; donor ContentProvider is a different singleton class."
-    ]
-   },
-   {
-    "line": 154,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   },
-   {
-    "line": 200,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   },
-   {
-    "line": 247,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   },
-   {
-    "line": 284,
-    "text": [
-     "// 0041e220: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; classindex (clone_propagate.py, byte-proved standalone)"
-    ]
-   },
-   {
-    "line": 294,
-    "text": [
-     "// NOT BYTE-EXACT (478 B vs 417 B: exception-state layout differs; 3 spelling variants tried), same behaviour as the donor, never census.",
-     "// 2008-06 native RBX::ContentProvider::requestContentString(ContentId) 00562730 (417 B; hidden shared_ptr result, ret 8). Body after the",
-     "// donor tools/openrbx ContentProvider::requestContentString: loadContent(id, 1, 0) 00561980 (mode 1 pushed before the null callback,",
-     "// `push 0 / push 1` at 00562755), NULL -> empty result; else under contentCacheMutex (+0x170) a missing `data` is filled by reading",
-     "// the cached file (ifstream, binary) into an ostringstream through boost::iostreams::copy (copy_impl 0055f4f0) and `new std::string`."
+     "// INFERRED: ContentProvider::sub_00562670 (placeholder name for 00562670 from the identity tier; body from assembly)"
     ]
    }
   ]
@@ -18354,7 +18311,7 @@
   ]
  },
  "rebuild/2008-06/layout/client/app/util/ServiceChangeHistory.cpp": {
-  "source": "rebuild/2008-06/native-classes/ServiceChangeHistory.cpp",
+  "source": "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n278_client_app_util_ServiceChangeHistory.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boost-noinline-shared-destructor /DSERVICE_HISTORY_FIND_ONLY"
   },
@@ -18363,6 +18320,34 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boost-noinline-shared-destructor /DSERVICE_HISTORY_FIND_ONLY"
+    ]
+   },
+   {
+    "line": 3,
+    "text": [
+     "// =============================================================================",
+     "// Name__ServiceChangeHistory.cpp",
+     "// =============================================================================",
+     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
+     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
+     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
+     "//   Path    : rebuild/2008-06/layout/client/app/util/ServiceChangeHistory.cpp",
+     "//",
+     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
+     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
+     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
+     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
+     "// server match or a runtime gate.",
+     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
+     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
+     "// rebuild/2008-06/layout/evidence.json.",
+     "// ============================================================================="
+    ]
+   },
+   {
+    "line": 27,
+    "text": [
+     "// dsw: inline = select-any COMDAT like every header instantiation of Name::doDeclare (004137a0 is one folded copy)"
     ]
    }
   ]
@@ -26563,18 +26548,98 @@
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/_str_match.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_005b17c0.cpp",
-   "rebuild/2008-06/native-classes/AppUnit588_2008ChangeHistory.cpp",
-   "rebuild/2008-06/native-classes/CloneProp_007215c0.cpp",
-   "rebuild/2008-06/native-classes/AppUnit418_2008Creators.cpp",
-   "rebuild/2008-06/native-classes/AppUnit580Creators.cpp",
-   "rebuild/2008-06/native-classes/DataModelDoHttp.cpp"
-  ],
+  "source": "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n278_client_app_v8datamodel__str_match.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_http"
   },
-  "notes": []
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_http"
+    ]
+   },
+   {
+    "line": 13,
+    "text": [
+     "// Inactive 2008-06 native recovery: the ChangeHistoryService.cpp unit of the application range 00588000..0058c91f",
+     "// (ChangeHistoryService, HistoryRecord, HistoryItem), one translation unit as in the original. Layout from the",
+     "// committed read-only native v8datamodel/ChangeHistoryService.h / HistoryRecord.h (0x1a4 from 004150d0, HistoryRecord",
+     "// 0x40, HistoryItem 0x38; tests/NativeChangeHistoryLayout.cpp). Bodies consolidated from the ChangeHistory* /",
+     "// HistoryItem* / HistoryRecord* native-classes (their owners' per-method trials) into one unit; the original",
+     "// Instance::event_itemChanged definition is not part of this unit (its initializer is at 007f344b) and is omitted.",
+     "// Verified by tests/record_native_app_unit588_2008.py."
+    ]
+   },
+   {
+    "line": 30,
+    "text": [
+     "// The member-pointer argument type of applyProperty / unplayProperty / mergeProperty (v8datamodel/HistoryRecord.h):",
+     "// the std::for_each body 00588240 they are bound into (callers 00588486 / 005884b1 / 0058a0de / 0058bdf4) converts",
+     "// each map element into a temporary pair<const PropertyDescriptor*, Value> through 00587710 (copy of the key, Value",
+     "// clone through its vtable slot 2, call, destroy), so the 2008 parameter type is pair<const PropertyDescriptor*, Value>."
+    ]
+   },
+   {
+    "line": 515,
+    "text": [
+     "// 007215c0: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)"
+    ]
+   },
+   {
+    "line": 521,
+    "text": [
+     "// 2008-06 native Creatable / FactoryProduct / Name template instances of the application range 00418000..00424000",
+     "// (inactive). Verified by tests/record_native_app_unit418_2008.py. All headers are read-only here.",
+     "//",
+     "// Two COMDAT runs of compiler-emitted template instances, each class with, in link order:",
+     "//   * boost::detail::shared_count(C*, Creatable<Instance>::Deleter) (131 B; counted by creatable-shared-count);",
+     "//   * boost::shared_ptr<C>(C*, Creatable<Instance>::Deleter) (171 B, the enable_shared_from_this hook-up);",
+     "//   * Creatable<Instance>::create<C>() (120 / 122 B: malloc(sizeof(C)), C(), shared_ptr<C>(p, Deleter()));",
+     "//   * FactoryProduct<C, D, N>::Creator::create() const (175 B, slot 0 of the one-slot Creator vtable).",
+     "// The DHTMLWindowService run 0041ba00..0041cf5f (sizeof 0x130) and the insert-verb run 0041e100..0041ed5f: Decal",
+     "// (0x16c), Texture (0x174), PartInstance (0x404; its constructor takes the virtual-base flag, push 1) and SpecialShape;",
+     "// the ContentProvider rows of that run are built in AppUnit418_2008Content.cpp. sizeof(C) comes from the native",
+     "// headers and is checked against the malloc size by the recorder.",
+     "// Name::doDeclare<sC>() / callDoDeclare<sC>() (inline in native util/Name.h, instantiated through Name::declare<sC>())",
+     "// for Decal 0041de20, Texture 0041de90 and Part 0041df00 / 0041e0d0.",
+     "// DHTMLWindowService2008.h includes MFC and must precede the headers that include windows.h (afxv_w32.h C1189)."
+    ]
+   },
+   {
+    "line": 568,
+    "text": [
+     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
+    ]
+   },
+   {
+    "line": 573,
+    "text": [
+     "// 2008-06 native rows of the Creatable / FactoryProduct template instances for the Feature.cpp classes (Hole,",
+     "// MotorFeature, VelocityMotor) that the StandardVerbs / command verbs translation unit (0057d250..005831ff) emits at",
+     "// the start of the application range 00580000..00584000, inactive. Verified by tests/record_native_app_unit580.py.",
+     "// Every header is a committed native header, read-only here.",
+     "//",
+     "// The rows (COMDAT run of the verbs unit, link order):",
+     "//   * FactoryProduct<MotorFeature, Feature, sMotorFeature>::Creator::create() const 00580040 (175 B; calls",
+     "//     Creatable<Instance>::create<MotorFeature> 0057ffc0);",
+     "//   * shared_ptr<Hole>(Hole*, Creatable<Instance>::Deleter) 00580180 (171 B; calls the shared_count instance 005800f0,",
+     "//     counted by creatable-shared-count), Creatable<Instance>::create<Hole>() 00580230 (120 B: new 0x150 =",
+     "//     sizeof(Hole), Hole() 0060c840) and FactoryProduct<Hole, Feature, sHole>::Creator::create() const 005802b0;",
+     "//   * shared_ptr<VelocityMotor>(VelocityMotor*, Deleter) 005803f0 (shared_count instance 00580360), create<VelocityMotor>",
+     "//     005804a0 (new 0x170 = sizeof(VelocityMotor), VelocityMotor() 0060bbb0) and the VelocityMotor Creator 00580520.",
+     "// v8datamodel/Feature.h declares the const char class-name arrays the RTTI names (3QBDB). The Creator::create",
+     "// definition is the one native-classes/AppUnit578_2008Creators.cpp uses for the declaration in util/Object.h."
+    ]
+   },
+   {
+    "line": 598,
+    "text": [
+     "// 2008-06 native DataModel::doHttpGet 00575060 and doHttpPost 00575120 (static workers behind httpGet/httpPost). Bodies from",
+     "// donor tools/rbxgs Client/App/v8datamodel/DataModel.cpp:115 / :123."
+    ]
+   }
+  ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/DebugSettingsSpecData.cpp": {
   "source": "rebuild/2008-06/native-classes/DebugSettingsSpecData.cpp",
@@ -41664,9 +41729,32 @@
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/ChangeHistoryFactory.cpp": {
-  "source": "rebuild/2008-06/native-classes/ChangeHistoryFactory.cpp",
+  "source": "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n278_client_app_v8datamodel_ChangeHistoryFactory.cpp",
   "build": {},
-  "notes": []
+  "notes": [
+   {
+    "line": 2,
+    "text": [
+     "// =============================================================================",
+     "// ChangeHistoryFactory.cpp",
+     "// =============================================================================",
+     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
+     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
+     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
+     "//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/ChangeHistoryFactory.cpp",
+     "//",
+     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
+     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
+     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
+     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
+     "// server match or a runtime gate.",
+     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
+     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
+     "// rebuild/2008-06/layout/evidence.json.",
+     "// ============================================================================="
+    ]
+   }
+  ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/StandardVerbs.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8datamodel_StandardVerbs.cpp",

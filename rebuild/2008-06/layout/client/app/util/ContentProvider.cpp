@@ -16,6 +16,9 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+namespace RBX { extern char sContentProvider[]; }
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 // INFERRED: out-of-line placement from the binary (addresses beside fromAssets 0055bd80 in the ContentId unit).
 #define isAsset isAsset() const; bool unitInlineIsAsset
 #define isHttp isHttp() const; bool unitInlineIsHttp
@@ -135,7 +138,7 @@ namespace RBX
 	}
 	template<> Reflection::ClassDescriptor& Reflection::Described<ContentProvider, sContentProvider,
 		NonFactoryProduct<Instance, sContentProvider> >::classDescriptor() {
-		static Reflection::ClassDescriptor descriptor(Instance::classDescriptor(), "ContentProvider");
+		static Reflection::ClassDescriptor descriptor(Instance::classDescriptor(), RBX::sContentProvider);
 		return descriptor;
 	}
 	ContentProvider::ContentProvider()
