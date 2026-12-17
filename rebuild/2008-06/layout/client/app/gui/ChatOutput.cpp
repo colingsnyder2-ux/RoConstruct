@@ -16,6 +16,10 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #include "gui/ChatOutput.h"
 #include "v8datamodel/SafeChat.h"
 #include <boost/tokenizer.hpp>
@@ -102,7 +106,7 @@ namespace RBX
 		return line->dieTime < time;
 	}
 
-	void ChatOutput::onEvent(const RunService*, Heartbeat event)
+	inline void ChatOutput::onEvent(const RunService*, Heartbeat event)
 	{
 		time += event.step;
 		while (frontIsOld())
@@ -151,22 +155,6 @@ namespace RBX
 			userColor = Color::colorFromIndex8(stringHash(user) % 8);
 	}
 
-	void ChatOutput::onEvent(const Network::Players*, Network::ChatMessage event)
-	{
-		while (fifo.size() > GameSettings::singleton().chatScrollLength)
-			removeOldest();
-		if (event.message.size() > 0 && event.message[0] == '/' && ParseCommand(event) == true)
-			return;
-		Network::Player* localPlayer = players->getLocalPlayer();
-		if (localPlayer && localPlayer->getSuperSafeChat())
-			return;
-		bool profane = filter.ContainsProfanity(event.message);
-		if (localPlayer && event.source.get() != localPlayer && profane)
-			return;
-		ChatLine* line = new ChatLine(event.source.get(), event.message, time + 60.0f);
-		line->profane = false;
-		fifo.push_back(line);
-	}
 }
 
 #include "gui/ScoreHud.h"
@@ -177,29 +165,6 @@ namespace RBX
 {
 
 #ifdef DEFINE_PENDING
-	void ChatOutput::onEvent(const Network::Players*, Network::ChatMessage event)
-	{
-		while (fifo.size() > (size_t)GameSettings::singleton().chatScrollLength)
-			removeOldest();
-
-		if (event.message.size() > 0 && event.message[0] == '/')
-		{
-			if (ParseCommand(event) == true)   // cmp al, 1 at 00650d50 (not test al, al)
-				return;
-		}
-
-		Network::Player* localPlayer = players->getLocalPlayer();
-		if (localPlayer && localPlayer->getSuperSafeChat())
-			return;
-
-		bool profane = filter.ContainsProfanity(event.message);
-		if (localPlayer && event.source.get() != localPlayer && profane)
-			return;
-
-		ChatLine* line = new ChatLine(event.source.get(), event.message, time + 60.0f);
-		line->profane = false;
-		fifo.push_back(line);
-	}
 #endif
 }
 
@@ -209,13 +174,13 @@ template class std::_Container_base_aux_alloc_real<std::allocator<RBX::ChatLine 
 template class std::_Deque_const_iterator<RBX::ChatLine *,std::allocator<RBX::ChatLine *>,1>;
 template class std::_Deque_iterator<RBX::ChatLine *,std::allocator<RBX::ChatLine *>,1>;
 template class std::_Vector_const_iterator<RBX::Listener<RBX::Network::Players,RBX::Network::ChatMessage> *,
-    std::allocator<RBX::Listener<RBX::Network::Players,RBX::Network::ChatMessage> *> >;
+	std::allocator<RBX::Listener<RBX::Network::Players,RBX::Network::ChatMessage> *> >;
 template class std::_Vector_const_iterator<RBX::Listener<RBX::RunService,RBX::Heartbeat> *,
-    std::allocator<RBX::Listener<RBX::RunService,RBX::Heartbeat> *> >;
+	std::allocator<RBX::Listener<RBX::RunService,RBX::Heartbeat> *> >;
 template class std::_Vector_iterator<RBX::Listener<RBX::Network::Players,RBX::Network::ChatMessage> *,
-    std::allocator<RBX::Listener<RBX::Network::Players,RBX::Network::ChatMessage> *> >;
+	std::allocator<RBX::Listener<RBX::Network::Players,RBX::Network::ChatMessage> *> >;
 template class std::_Vector_iterator<RBX::Listener<RBX::RunService,RBX::Heartbeat> *,
-    std::allocator<RBX::Listener<RBX::RunService,RBX::Heartbeat> *> >;
+	std::allocator<RBX::Listener<RBX::RunService,RBX::Heartbeat> *> >;
 template class std::deque<RBX::ChatLine *,std::allocator<RBX::ChatLine *> >;
 template class std::vector<RBX::Listener<RBX::Network::Players,RBX::Network::ChatMessage> *,
-    std::allocator<RBX::Listener<RBX::Network::Players,RBX::Network::ChatMessage> *> >;
+	std::allocator<RBX::Listener<RBX::Network::Players,RBX::Network::ChatMessage> *> >;

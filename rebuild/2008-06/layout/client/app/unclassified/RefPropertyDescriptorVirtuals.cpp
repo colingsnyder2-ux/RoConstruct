@@ -16,6 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #include "reflection/property.h"
 #include "reflection/type.h"
 #include "reflection/reflection.h"
@@ -40,12 +42,6 @@ namespace RBX
 		void RefPropertyDescriptor::getVariant(const DescribedBase* instance, Value& value) const
 		{
 			value = getRefValue(instance);
-		}
-
-		void RefPropertyDescriptor::setVariant(RBX::Reflection::DescribedBase* instance, const RBX::Reflection::Value& value) const
-		{
-			boost::shared_ptr<RBX::Reflection::DescribedBase> ref = value.get<boost::shared_ptr<RBX::Reflection::DescribedBase> >();
-			setRefValue(instance, ref.get());
 		}
 
 		std::string RefPropertyDescriptor::getStringValue(const DescribedBase* instance) const

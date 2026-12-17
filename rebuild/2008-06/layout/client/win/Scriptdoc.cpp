@@ -1,3 +1,4 @@
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 // Inactive 2008-06 recovery: the MarshaledListener<..>::EventData rows CScriptEditor.cpp instantiates
 // (application range 00460000..0046c000, between ~CScriptEditor's MarshaledListener members 00464970..00464a40
 // and its ctor 00465010).
@@ -113,13 +114,3 @@ extern "C" void* fn_004651c0(Node* node)
 #include "v8datamodel/Workspace.h"
 #include "tool/ShootTools.h"
 
-namespace RBX {
-template<> ContentProvider* ServiceProvider::create<ContentProvider>(const Instance* context) {
- while (context) {
-  const ServiceProvider* provider=dynamic_cast<const ServiceProvider*>(context);
-  if (provider) return provider->create<ContentProvider>();
-  context=context->getParent();
- }
- return NULL;
-}
-}

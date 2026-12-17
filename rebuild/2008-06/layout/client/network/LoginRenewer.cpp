@@ -1,5 +1,5 @@
 // =============================================================================
-// Players__LoginRenewer.cpp
+// LoginRenewer.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
@@ -16,6 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #include <afxwin.h>
 #include "LoginRenewer.h"
 #include <boost/bind.hpp>
@@ -26,7 +28,13 @@
 #include "util/Http.h" // datamodel-2008 copy: implicit ~Http (url / additionalHeaders destroyed inline, see 00427480)
 #include "util/standardout.h"
 
-std::string loginRenewalUrl();
+CString applicationBaseUrl();
+static std::string loginRenewalUrl()
+{
+	std::string url(applicationBaseUrl());
+	url += "/Game/KeepAlivePinger.ashx";
+	return url;
+}
 
 RBX::worker_thread::work_result renewLogin(std::string);
 LoginRenewer::LoginRenewer()

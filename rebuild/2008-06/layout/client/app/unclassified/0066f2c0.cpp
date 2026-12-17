@@ -16,6 +16,10 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 // from server: 100% by coldek
 // roc-cl: 21022
 // roc-flags: /O2 /GS- /EHsc /MD /fp:fast

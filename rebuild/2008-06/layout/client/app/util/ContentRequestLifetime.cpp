@@ -16,6 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #include "util/NativeContentProvider.h"
 
 namespace RBX
@@ -30,7 +32,4 @@ namespace RBX
 	{
 	}
 
-	ContentRequest::~ContentRequest()
-	{
-	}
 }

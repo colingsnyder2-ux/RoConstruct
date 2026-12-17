@@ -16,6 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #include <string>
 #include <new>
 #include <stdlib.h>
@@ -25,9 +27,3 @@ extern std::string g_0097dad4;
 
 // INFERRED: atexit destructor stub for g_0097dad4 at 0x801470
 extern "C" void __cdecl fn_00801450(void) { g_0097dad4.~basic_string(); }
-
-extern "C" void __cdecl fn_007f8fb0(void)
-{
-	new (&g_0097dad4) std::string("c01adorn");
-	atexit(fn_00801450);
-}

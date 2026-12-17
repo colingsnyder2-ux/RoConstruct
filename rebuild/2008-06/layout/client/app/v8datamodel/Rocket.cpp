@@ -1,5 +1,5 @@
 // =============================================================================
-// Gyro__Rocket.cpp
+// Rocket.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
@@ -15,6 +15,8 @@
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
+
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #include "v8datamodel/Rocket.h"
 #include "v8datamodel/PartInstance.h"
@@ -90,19 +92,19 @@ namespace RBX
 
 	Rocket::Rocket()
 		: Base(sRocket),
-		  active(false),
-		  target(),
-		  targetOffset(),
-		  targetRadius(4.0f),
-		  firedEvent(false),
-		  maxThrust(4000.0f),
-		  kThrustP(5.0f),
-		  kThrustD(0.001f),
-		  maxSpeed(30.0f),
-		  kTurnP(3000.0f),
-		  kTurnD(500.0f),
-		  maxTorque(400000.0f, 400000.0f, 0.0f),
-		  cartoonFactor(0.7f)
+		active(false),
+		target(),
+		targetOffset(),
+		targetRadius(4.0f),
+		firedEvent(false),
+		maxThrust(4000.0f),
+		kThrustP(5.0f),
+		kThrustD(0.001f),
+		maxSpeed(30.0f),
+		kTurnP(3000.0f),
+		kTurnD(500.0f),
+		maxTorque(400000.0f, 400000.0f, 0.0f),
+		cartoonFactor(0.7f)
 	{
 	}
 
@@ -113,11 +115,6 @@ namespace RBX
 		if (Network::Players::clientIsPresent(this, true))
 			throw std::runtime_error("Rocket:Fire may not be called from a client");
 		active = true;
-	}
-
-	void Rocket::abort()
-	{
-		active = false;
 	}
 
 	void Rocket::setTarget(PartInstance* value)
@@ -131,4 +128,6 @@ namespace RBX
 	}
 }
 
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
 template void RBX::Name::callDoDeclare<RBX::sRocket>();

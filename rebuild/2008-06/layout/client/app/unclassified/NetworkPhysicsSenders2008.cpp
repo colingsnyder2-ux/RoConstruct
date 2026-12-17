@@ -16,6 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #include "Network/PhysicsSenders2008.h"
 #include "v8datamodel/PartInstance.h"  // complete PartInstance for shared_dynamic_cast 005d4080
 
@@ -48,7 +50,7 @@ namespace RBX
 				index.insert(PartItem(part));
 		}
 
-		InterpolatingPhysicsReceiver::InterpolatingPhysicsReceiver(Replicator* replicator)
+		inline InterpolatingPhysicsReceiver::InterpolatingPhysicsReceiver(Replicator* replicator)
 			: replicator(replicator)
 #ifdef __EMSCRIPTEN__
 			, clockSynced(false), clockOffsetMs(0), clockSamples(0)
@@ -65,20 +67,21 @@ template class boost::multi_index::multi_index_container<
 template bool RBX::Network::PhysicsSender::PartItems::nth_index<0>::type::modify_(
 	RBX::Network::PhysicsSender::PartItems::nth_index<0>::type::node_type* x);
 
+template class boost::multi_index::detail::auto_space<boost::multi_index::detail::copy_map_entry<boost::multi_index::detail::hashed_index_node<boost::multi_index::detail::ordered_index_node<boost::multi_index::detail::ordered_index_node<boost::multi_index::detail::index_node_base<RBX::Network::PhysicsSender::PartItem> > > > >,
+	std::allocator<RBX::Network::PhysicsSender::PartItem> >;
+template class boost::multi_index::detail::auto_space<boost::multi_index::detail::hashed_index_node_impl,
+	std::allocator<RBX::Network::InterpolatingPhysicsReceiver::PartItem> >;
+template class boost::multi_index::detail::auto_space<unsigned int,
+	std::allocator<RBX::Network::PhysicsSender::PartItem> >;
+template class boost::multi_index::detail::bidir_node_iterator<boost::multi_index::detail::ordered_index_node<boost::multi_index::detail::ordered_index_node<boost::multi_index::detail::index_node_base<RBX::Network::PhysicsSender::PartItem> > >,
+	boost::mpl::na>;
+template class std::pair<boost::multi_index::detail::copy_map_entry<boost::multi_index::detail::hashed_index_node<boost::multi_index::detail::ordered_index_node<boost::multi_index::detail::ordered_index_node<boost::multi_index::detail::index_node_base<RBX::Network::PhysicsSender::PartItem> > > > > *,
+	boost::multi_index::detail::copy_map_entry<boost::multi_index::detail::hashed_index_node<boost::multi_index::detail::ordered_index_node<boost::multi_index::detail::ordered_index_node<boost::multi_index::detail::index_node_base<RBX::Network::PhysicsSender::PartItem> > > > > *>;
+
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
-template class boost::multi_index::detail::auto_space<boost::multi_index::detail::copy_map_entry<boost::multi_index::detail::hashed_index_node<boost::multi_index::detail::ordered_index_node<boost::multi_index::detail::ordered_index_node<boost::multi_index::detail::index_node_base<RBX::Network::PhysicsSender::PartItem> > > > >,
-    std::allocator<RBX::Network::PhysicsSender::PartItem> >;
-template class boost::multi_index::detail::auto_space<boost::multi_index::detail::hashed_index_node_impl,
-    std::allocator<RBX::Network::InterpolatingPhysicsReceiver::PartItem> >;
-template class boost::multi_index::detail::auto_space<unsigned int,
-    std::allocator<RBX::Network::PhysicsSender::PartItem> >;
-template class boost::multi_index::detail::bidir_node_iterator<boost::multi_index::detail::ordered_index_node<boost::multi_index::detail::ordered_index_node<boost::multi_index::detail::index_node_base<RBX::Network::PhysicsSender::PartItem> > >,
-    boost::mpl::na>;
 template class boost::multi_index::detail::bucket_array<std::allocator<RBX::Network::InterpolatingPhysicsReceiver::PartItem> >;
 template class boost::shared_ptr<RBX::PhysicsService>;
 template class std::_Vector_val<float,std::allocator<float> >;
 template class std::allocator<RBX::Network::PhysicsSender::PartItem>;
-template class std::pair<boost::multi_index::detail::copy_map_entry<boost::multi_index::detail::hashed_index_node<boost::multi_index::detail::ordered_index_node<boost::multi_index::detail::ordered_index_node<boost::multi_index::detail::index_node_base<RBX::Network::PhysicsSender::PartItem> > > > > *,
-    boost::multi_index::detail::copy_map_entry<boost::multi_index::detail::hashed_index_node<boost::multi_index::detail::ordered_index_node<boost::multi_index::detail::ordered_index_node<boost::multi_index::detail::index_node_base<RBX::Network::PhysicsSender::PartItem> > > > > *>;
 template class std::vector<float,std::allocator<float> >;

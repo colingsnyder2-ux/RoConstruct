@@ -1,5 +1,5 @@
 // =============================================================================
-// AutoRecover_004454d0.cpp
+// AddrRange_00444000-00445fff.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
@@ -15,6 +15,8 @@
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
+
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 // INFERRED: no native header for FactoryProduct/Instance/Script was provided. The
 
@@ -47,6 +49,9 @@ namespace RBX
 	class Instance : public GlobalSettings::Item,
 	public IfaceA, public IfaceB, public IfaceC, public IfaceD,
 	public IfaceE, public IfaceF, public IfaceG, public IfaceH, public IfaceI {
+	public:
+		Instance();
+		virtual ~Instance();
 	};
 
 	class Script : public Instance {

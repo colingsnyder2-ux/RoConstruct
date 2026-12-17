@@ -1,3 +1,6 @@
+// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
+// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
+// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
 #undef OGRE_NONCLIENT_BUILD
 #define NOMINMAX
 #include "RenderLib/TextureProxy2008.h"
@@ -134,7 +137,7 @@ extern Ogre::String shadeResourceGroup;
 bool loadTexture(const std::string&, Ogre::Image&);
 int __fastcall nextPowerOfTwo(int);
 void collectUnusedTextures();
-G3D::TextureRef TextureProxy::resolve(G3D::RenderDevice* rd) {
+inline G3D::TextureRef TextureProxy::resolve(G3D::RenderDevice* rd) {
     // INFERRED: Ogre caller passes VisualEngine through backend-neutral renderer pointer.
     Ogre::VisualEngine* engine = reinterpret_cast<Ogre::VisualEngine*>(rd);
     if (!loaded) {

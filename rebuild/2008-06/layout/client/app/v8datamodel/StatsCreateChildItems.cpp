@@ -16,6 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #include "v8datamodel/Stats.h"
 #include "util/Name.h"
 
@@ -23,19 +25,6 @@ namespace RBX
 {
 	namespace Stats
 	{
-
-		template<>
-		Item* Item::createChildItem<int>(const char* name, boost::function0<int> f)
-		{
-			boost::shared_ptr<Instance> item = Creatable<Instance>::create<TypedStatsItem<int>, boost::function0<int> >(f);
-			Instance* p = item.get();
-			{
-				std::string s(name);
-				p->setName(s);
-			}
-			p->setParent(this);
-			return static_cast<Item*>(p);
-		}
 
 		template<>
 		Item* Item::createChildItem<float>(const char* name, boost::function0<float> f)

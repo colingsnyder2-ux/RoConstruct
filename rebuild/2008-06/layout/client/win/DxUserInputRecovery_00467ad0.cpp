@@ -4,7 +4,7 @@
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/dxuserinput.cpp
+//   Path    : rebuild/2008-06/layout/client/win/DxUserInputRecovery_00467ad0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -15,6 +15,8 @@
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
+
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #ifdef NATIVE_DXUSERINPUT_TOOLBOX_PENDING
 #include <afxwin.h>
@@ -31,68 +33,37 @@ using namespace RBX; // MarshaledListener.h names Listener<> unqualified at glob
 
 namespace RBX
 {
-	G3D::Vector2 DxUserInput::getCenteredPosition()
-	{
-		mutex.Lock();
-		CRect rect;
-		window->GetClientRect(&rect);
-		G3D::Vector2 result = G3D::Vector2((float)rect.Width(), (float)rect.Height()) * 0.5f;
-		result += lastPosition;
-		mutex.Unlock();
-		return result;
-	}
 
 	// tl: RBX::DxUserInput::readDeviceData defined in layout/client/win/DxUserInput.cpp (LNK4006 dup cut)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 	void DxUserInput::processMessage(unsigned int message, int wParam, long lParam)
 	{
 		switch (message)
 		{
-		case WM_KEYDOWN:
-		case WM_KEYUP:
+			case WM_KEYDOWN:
+			case WM_KEYUP:
 			setKeyboardWanted(true);
 			break;
-		case WM_MOUSEACTIVATE:
+			case WM_MOUSEACTIVATE:
 			ignoreNextLeftClick = true;
 			break;
-		case WM_SETFOCUS:
+			case WM_SETFOCUS:
 			{
 				UIEvent event(this, UIEvent::EVENT_13, sub_00467440());
 				postEvent(event);
 			}
 			break;
-		case WM_KILLFOCUS:
+			case WM_KILLFOCUS:
 			{
 				UIEvent event(this, UIEvent::EVENT_12, sub_00467440());
 				postEvent(event);
 			}
 			break;
-		case WM_MOUSEMOVE:
-		case WM_LBUTTONDOWN:
-		case WM_LBUTTONUP:
-		case WM_RBUTTONDOWN:
-		case WM_RBUTTONUP:
+			case WM_MOUSEMOVE:
+			case WM_LBUTTONDOWN:
+			case WM_LBUTTONUP:
+			case WM_RBUTTONDOWN:
+			case WM_RBUTTONUP:
 			if (ignoreNextLeftClick && message == WM_LBUTTONDOWN)
 			{
 				ignoreNextLeftClick = false;
@@ -104,14 +75,14 @@ namespace RBX
 				updateMouseWanted(position);
 			}
 			break;
-		case WM_MOUSEWHEEL:
+			case WM_MOUSEWHEEL:
 			{
 				G3D::Vector2 position((float)(short)(lParam & 0xffff), (float)(short)((unsigned long)lParam >> 16));
 				postMouseEvent(wParam > 0.0 ? 8 : 9, position);
 			}
 			break;
-		case WM_ENTERMENULOOP:
-		case WM_ENTERSIZEMOVE:
+			case WM_ENTERMENULOOP:
+			case WM_ENTERSIZEMOVE:
 			return;
 		}
 	}

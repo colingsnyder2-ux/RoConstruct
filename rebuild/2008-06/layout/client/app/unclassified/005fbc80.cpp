@@ -16,58 +16,72 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-extern "C" void (__cdecl *invalid_parameter_noinfo)();
+extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo();
 
-struct Item {
-	char padding[0x148];
-	void* key;
-	void update(int);
-};
-
-struct Entry {
-	Item* item;
-	void* owner;
-};
-
-struct Items {
-	char padding[0x0C];
-	Entry* first;
-	Entry* last;
-};
-
-struct Reference {
-	void* object;
-	void* owner;
-	void clear();
-};
-
-struct S {
-	char padding0[0x108];
-	Items* items;
-	char padding1[0x94];
-	Reference selected;
-	unsigned index;
-
-	unsigned count();
-	void f(void* key);
-};
-
-void S::f(void* key)
+namespace RBX
 {
-	do {
-		for (unsigned i = 0; i < count(); ++i) {
-			Items* list = items;
-			if (i >= static_cast<unsigned>(list->last - list->first))
-				invalid_parameter_noinfo();
+	class Instance;
+}
 
-			Item* item = list->first[i].item;
-			if (item->key == key) {
-				index = i;
-				item->update(0);
-				if (key == selected.object)
-					selected.clear();
-				return;
+namespace boost
+{
+	template<class T> class shared_ptr {
+	public:
+		T* px;
+		void* pn;
+		void reset();
+	};
+}
+
+namespace RBX
+{
+	class BackpackItem;
+
+	class Instance {
+	public:
+		char padding0[0x108];
+		struct ChildrenVec {
+			char padding[0x0C];
+			boost::shared_ptr<Instance>* first;
+			boost::shared_ptr<Instance>* last;
+		};
+		ChildrenVec* children;
+		unsigned numChildren() const;
+		void setParent(Instance* parent);
+	};
+
+	class LocalBackpackItem : public Instance {
+	public:
+		char padding1[0x148 - 0x10C];
+		BackpackItem* key;
+	};
+
+	class LocalBackpack : public Instance {
+	public:
+		char padding1[0x1A0 - 0x10C];
+		boost::shared_ptr<Instance> selected;
+		unsigned index;
+	private:
+		void removeBackpackItem(BackpackItem* item);
+	};
+
+	void LocalBackpack::removeBackpackItem(BackpackItem* key)
+	{
+		do {
+			for (unsigned i = 0; i < numChildren(); ++i) {
+				ChildrenVec* list = children;
+				if (i >= static_cast<unsigned>(list->last - list->first))
+					_invalid_parameter_noinfo();
+
+				LocalBackpackItem* item = static_cast<LocalBackpackItem*>(list->first[i].px);
+				if (item->key == key) {
+					index = i;
+					item->setParent(0);
+					if (static_cast<void*>(key) == static_cast<void*>(selected.px))
+						selected.reset();
+					return;
+				}
 			}
-		}
-	} while (0);
+		} while (0);
+	}
 }

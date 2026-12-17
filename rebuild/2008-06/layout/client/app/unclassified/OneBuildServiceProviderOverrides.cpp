@@ -16,6 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 // compiled against the committed native v8tree/Service.h + Instance.h (the overrides are INFERRED-declared there).
 #include <windows.h>
 #include <stdexcept>
@@ -38,56 +40,12 @@ namespace RBX
 
 	struct ServiceEventLocal { boost::shared_ptr<Instance> service; };
 
-	void ServiceProvider::onChildAdded(Instance* child)
-	{
-		if (dynamic_cast<Service*>(child))
-		{
-			if (child->getClassName() != Name::getNullName())
-				serviceMap[&child->getClassName()] = shared_from(child);
-			ServiceEventLocal ev; ev.service = shared_from(child);
-			Notifier<ServiceProvider, ServiceAdded>::raise(reinterpret_cast<const ServiceAdded&>(ev));
-		}
-	}
-
-	void ServiceProvider::onChildRemoving(Instance* child)
-	{
-		std::map<const Name*, boost::shared_ptr<Instance> >::iterator iter = serviceMap.find(&child->getClassName());
-		if (iter != serviceMap.end())
-		{
-			ServiceEventLocal ev; ev.service = shared_from(child);
-			Notifier<ServiceProvider, ServiceRemoving>::raise(reinterpret_cast<const ServiceRemoving&>(ev));
-		}
-	}
-
 	boost::shared_ptr<Instance> ServiceProvider::createChild(const Name& className)            // 00572e40
 	{
 		boost::shared_ptr<Instance> instance = findServiceByClassName(className);
 		if (instance)
 			return instance;
 		return AbstractFactoryProduct<Instance>::create(className);
-	}
-
-	void ServiceProvider::onAddListener(Listener<ServiceProvider, ServiceAdded>* listener) const   // 00572bc0
-	{
-		if (children) {
-			std::vector<boost::shared_ptr<Instance> >::const_iterator end = children->end();
-			for (std::vector<boost::shared_ptr<Instance> >::const_iterator iter = children->begin(); iter != end; ++iter) {
-				if (dynamic_cast<Service*>(iter->get())) {
-					ServiceEventLocal ev; ev.service = *iter;
-					Notifier<ServiceProvider, ServiceAdded>::raise(reinterpret_cast<const ServiceAdded&>(ev), listener);
-				}
-			}
-		}
-	}
-
-	boost::shared_ptr<Instance> ServiceProvider::findServiceByClassNameString(std::string className)   // 005729c0 (197 B identical in batch 32)
-	{
-		const Name& name = Name::lookup(className);
-		if (&Name::getNullName() == &name) {
-			char buf[512]; _snprintf(buf, sizeof(buf) - 1, "'%s' is not a valid Service name", className.c_str()); buf[sizeof(buf) - 1] = 0;
-			throw std::runtime_error(std::string(buf));
-		}
-		return shared_from(create(this, name));
 	}
 
 	size_t ServiceProvider::newIndex()                                         // ServiceLookup.cpp

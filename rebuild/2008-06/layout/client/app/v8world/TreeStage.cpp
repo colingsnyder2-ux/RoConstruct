@@ -1,3 +1,4 @@
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include /DNATIVE_KERNEL_STAGE_NUMBERING /D__RBXGS_LAST__
 // INFERRED: RBX::TreeStage::sub_00669090 (placeholder name for 00669090 from the identity tier; body byte-proved against the native headers by the placeholder lane)
 #define NATIVE_KERNEL_STAGE_NUMBERING
 #include "AppUnit668/TreeStage.h"
@@ -274,69 +275,5 @@ void TreeStage::process()
 // 006699a0: Joint* findLightestDownstream(Primitive* p, Primitive*& outLightestPrimitive) - callgraph-adjacency
 // Target: 446 bytes. Candidate: 314 bytes (DIFF - SEH frame and local set layout differs)
 // PARKED: 4+ LLM tries. Complex SEH prologue and stack-allocated std::set.
-Joint* TreeStage::findLightestDownstream(Primitive* p, Primitive*& outLightestPrimitive)
-{
-    // Create local std::set<Primitive*> on stack for collecting top joints
-    // Target allocates this at [esp+0x40] with 0x50 byte stack frame including SEH
-    std::set<Primitive*> topJoints;
-    
-    // Call collectTopJoints(p, &topJoints) - 00669150
-    collectTopJoints(p, &topJoints);
-    
-    Joint* lightestJoint = 0;
-    Primitive* lightestPrimitive = 0;
-    int lightestDepth = -1;  // INFERRED: tracks the "lightest" by some metric
-    
-    // Iterate through collected top joints
-    for (std::set<Primitive*>::iterator it = topJoints.begin(); it != topJoints.end(); ++it)
-    {
-        Primitive* currentPrimitive = *it;
-        
-        // Call getFirstJoint() on primitive - 005e7b90
-        Joint* joint = currentPrimitive->getFirstJoint();
-        while (joint)
-        {
-            // Check if joint is active at +0x24
-            if (joint->getActive())
-            {
-                // Call getEdgeType() - should return JOINT (0)
-                // getEdgeType is protected in Joint, but virtual - call through Edge interface
-                Edge* edgePtr = joint;
-                Edge::EdgeType edgeType = edgePtr->getEdgeType();
-                if (edgeType == Edge::JOINT)
-                {
-                    // Call getJointType() (vtable slot 5)
-                    Joint::JointType jointType = joint->getJointType();
-                    
-                    // INFERRED: Complex logic to determine "lightest" joint
-                    // The assembly compares joint's primitive's assembly/clump depth
-                    // and selects based on some criteria
-                    
-                    // Get the other primitive from this joint
-                    Primitive* otherPrim = joint->otherPrimitive(currentPrimitive);
-                    
-                    // Get assembly of the other primitive
-                    Assembly* assembly = otherPrim->getAssembly();
-                    if (assembly)
-                    {
-                        // INFERRED: Compare some metric (depth, mass, etc.)
-                        // For now, pick the first valid one
-                        if (!lightestJoint)
-                        {
-                            lightestJoint = joint;
-                            lightestPrimitive = otherPrim;
-                        }
-                    }
-                }
-            }
-            
-            // Get next joint - 005e7ba0
-            joint = currentPrimitive->getNextJoint(joint);
-        }
-    }
-    
-    outLightestPrimitive = lightestPrimitive;
-    return lightestJoint;
-}
 
 } // namespace RBX

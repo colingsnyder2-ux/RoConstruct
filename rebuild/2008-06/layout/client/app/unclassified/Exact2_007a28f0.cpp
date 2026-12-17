@@ -1,4 +1,5 @@
 // native-flags: /O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/Controls
+// native-flags: /O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/Controls
 // 2008-06 native XTPXTButtonTheme (inactive): upstream tools/libs/xtp-11.2.2/Source/Controls/XTButtonTheme.cpp, verbatim.
 // XTButtonTheme.cpp: implementation of the CXTButtonTheme class.
 //
@@ -860,7 +861,7 @@ BOOL CXTButtonThemeOffice2003::DrawButtonThemeBackground(LPDRAWITEMSTRUCT lpDIS,
 // CXTDisabledButtonTheme class
 //===========================================================================
 
-void CXTDisabledButtonTheme::DrawButtonIcon(CDC* pDC, UINT nState, CRect& rcItem, CXTButton* pButton)
+inline void CXTDisabledButtonTheme::DrawButtonIcon(CDC* pDC, UINT nState, CRect& rcItem, CXTButton* pButton)
 {
 	if (pButton == NULL || m_bShowIcon == FALSE)
 		return;
@@ -898,20 +899,20 @@ void CXTDisabledButtonTheme::DrawButtonIcon(CDC* pDC, UINT nState, CRect& rcItem
 // CXTToolbarButtonTheme class
 //===========================================================================
 
-BOOL CXTToolbarButtonTheme::DrawWinThemeBackground(LPDRAWITEMSTRUCT lpDIS, CXTButton* pButton)
+inline BOOL CXTToolbarButtonTheme::DrawWinThemeBackground(LPDRAWITEMSTRUCT lpDIS, CXTButton* pButton)
 {
 	lpDIS->itemState &= ~ODS_FOCUS;
 	return CXTButtonTheme::DrawWinThemeBackground(lpDIS, pButton);
 }
 
-void CXTToolbarButtonTheme::RefreshMetrics()
+inline void CXTToolbarButtonTheme::RefreshMetrics()
 {
 	CXTDisabledButtonTheme::RefreshMetrics();
 
 	m_themeWrapper.OpenThemeData(0, L"TOOLBAR");
 }
 
-BOOL CXTToolbarButtonTheme::UseWinXPThemes(CXTButton* pButton)
+inline BOOL CXTToolbarButtonTheme::UseWinXPThemes(CXTButton* pButton)
 {
 	// if the button should not use Windows XP themes return FALSE.
 	if (!pButton || (pButton->GetXButtonStyle() & BS_XT_WINXP_COMPAT) == 0)

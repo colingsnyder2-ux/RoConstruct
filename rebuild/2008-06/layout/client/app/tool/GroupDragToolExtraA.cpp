@@ -1,10 +1,10 @@
 // =============================================================================
-// ToolMiscB.cpp
+// GroupDragToolExtraA.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/tool/groupdragtool_2.cpp
+//   Path    : rebuild/2008-06/layout/client/app/tool/GroupDragToolExtraA.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,15 +16,11 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 // UNSPLIT CANDIDATE (2026-11-08): AppUnit660 tool family
 // Originals preserved.
 
-// ---- BEGIN AppUnit660_2008ERA.cpp ----
-// Inactive native recovery of the RBX exponential running average unit 00666240..006662e5 (2008-06), between the
-// PartDragTool unit and the HUMAN::Running state unit. The classes are declared by util/ExponentialRunningAverage.h
-// (donor header, read-only): floatERA {weight +0, avg +4} and Vector3ERA {weight +0, x/y/z +4/+8/+0xc}, the offsets
-// every body below reads (reset 00666240 / 00666280 store +4 / +4..+0xc, pushAndGetAverage multiplies by [ecx]).
-// See tests/record_native_app_unit660_2008.py.
 #include "util/ExponentialRunningAverage.h"
 
 namespace RBX
@@ -70,133 +66,14 @@ namespace RBX
 // ---- BEGIN AppUnit660_2008GroupDragTool.cpp ----
 // n79 rw3: GroupDragTool section blanked line-preserving; it links as its own unit (client/app/tool/GroupDragTool.cpp)
 
-
-
-
-
-
-
 #include "tool/GroupDragTool.h"
 #include "v8datamodel/Workspace.h"
 #include "util/Math.h"
 #include "tool/Dragger.h"
 #include "StandardVerbs.h"
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // ---- END AppUnit660_2008GroupDragTool.cpp ----
 
-// ---- BEGIN AppUnit660_2008PartDragTool.cpp ----
-// Inactive native recovery of the RBX::PartDragTool unit 006659a0..00666238 (2008-06) against the committed native
-// tool/PartDragTool.h (read-only). Layout evidence: DragTool::onMouseDown 006605c0 news 0x44 for the constructor
-// 00665f20; MouseCommand base 0x1c bytes (MouseCommand(Workspace*) 006159f0); runDragger +0x1c and megaDragger +0x20
-// (auto_ptrs destroyed in that reverse order by ~PartDragTool 00665bd0: ~MegaDragger 0060e700, ~RunDragger 0066c400),
-// dragDecal shared_ptr +0x24/+0x28 (released first), downPoint +0x2c, dragging +0x34, hitWorld +0x38; RTTI
-// .?AVPartDragTool@RBX@@ vtable 0084cbb4 with the IRenderable base vtable 0084cb9c at +4.
-// Named<MouseCommand, sPartDragTool>::getName 00665f00 call_once's the thunk 00665af0 of the function-local Name
-// declare 00665a30 (sPartDragTool 0096265c, "PartDragTool"); the helper names come from StandardVerbs.h (codegen
-// analogs). See tests/record_native_app_unit660_2008.py.
 #include "tool/PartDragTool.h"
 #include "tool/RunDragger.h"
 #include "tool/MegaDragger.h"
@@ -207,8 +84,6 @@ namespace RBX
 
 namespace RBX
 {
-	// 0058c5c0: commits a ChangeHistoryService waypoint (not declared in a shared header; same local declaration as
-	// AxisMoveToolMethods.cpp / CSelectionTreeCtrl.cpp).
 	void recordCameraHistory(const char*, const Instance*);
 
 	char sPartDragTool[] = "PartDragTool";
@@ -218,13 +93,11 @@ namespace RBX
 		static const char* get() { return sPartDragTool; }
 	};
 
-	// 00665f20: new(0x70) RunDragger (0066c900), then new(0x2c) MegaDragger(part, items, workspace) (0060e540, the
-	// std::vector<PVInstance*> overload).
 	PartDragTool::PartDragTool(PartInstance* part, const G3D::Vector3& point, Workspace* workspace, boost::shared_ptr<Instance> decal)
 		: Named<MouseCommand, sPartDragTool>(workspace),
-		  dragDecal(decal),
-		  dragging(false),
-		  hitWorld(point)
+		dragDecal(decal),
+		dragging(false),
+		hitWorld(point)
 	{
 		runDragger.reset(new RunDragger);
 		std::vector<PVInstance*> items;
@@ -260,9 +133,7 @@ namespace RBX
 			onMouseIdle(uiEvent);
 	}
 
-#ifdef NATIVE_APPUNIT660_PENDING
-	// These three bodies call MegaDragger::getMousePart, which the original emits out of line at 00665aa0 (an inline
-	// member returning the weak_ptr copy); the committed native tool/MegaDragger.h does not declare it (proposal).
+#ifdef DEFINE_PENDING
 	void PartDragTool::onMouseDelta(const UIEvent& uiEvent)
 	{
 		if (!dragging && megaDragger->mousePartAlive())
@@ -284,10 +155,10 @@ namespace RBX
 			{
 				switch (uiEvent.key)
 				{
-				case SDLK_r:
+					case SDLK_r:
 					runDragger->rotatePart(megaDragger->getMousePart().lock().get());
 					break;
-				case SDLK_t:
+					case SDLK_t:
 					runDragger->tiltPart(megaDragger->getMousePart().lock().get(), workspace->getCamera()->getCameraCoordinateFrame());
 					break;
 				}
@@ -304,27 +175,6 @@ namespace RBX
 	}
 #endif
 
-	MouseCommand* PartDragTool::onMouseUp(const UIEvent& uiEvent)
-	{
-		if (dragging)
-		{
-			if (megaDragger->mousePartAlive())
-				runDragger->snap(getUnitMouseRay(uiEvent));
-			megaDragger->finishDragging();
-			dragging = false;
-			recordCameraHistory(getName().c_str(), workspace);
-		}
-		else if (dragDecal)
-		{
-			ServiceClient<Selection> selection(workspace);
-			selection->clearSelection();
-			Selection* selected = selection.operator->();
-			selected->addToSelection(dragDecal.get());
-		}
-		releaseCapture();
-		return NULL;
-	}
-
 	template<> const Name& Named<MouseCommand, sPartDragTool>::getName() const
 	{
 		return NativeToolName<PartDragTool>::get();
@@ -332,12 +182,6 @@ namespace RBX
 }
 // ---- END AppUnit660_2008PartDragTool.cpp ----
 
-// ---- BEGIN AppUnit660_2008Units.cpp ----
-// Inactive native recovery of the RBX::Units unit 00660180..006601ba (2008-06): the two out-of-line conversions of
-// util/Units.h (donor header, read-only), between the Cofm getters 00660160 / 00660170 and the hit-test filter unit
-// 006601c0. Both multiply by the 20.0f constant at 008222f0 and return in the cdecl way the callers expect (Vector3 by
-// hidden return pointer at 00660180; float in st0 at 006601b0). Callers: 0063e5bb, 00658f82, 0066ec49 (Vector3) and
-// 00646c91 (float). See tests/record_native_app_unit660_2008.py.
 #include "util/Units.h"
 
 namespace RBX
@@ -353,4 +197,3 @@ namespace RBX
 	}
 }
 // ---- END AppUnit660_2008Units.cpp ----
-

@@ -16,6 +16,10 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #include "PropertyGridItems.h"
 #include "CPropertyGridItemBrickColor.h"
 #include "v8datamodel/BrickColor.h"
@@ -27,12 +31,28 @@
 #include "v8tree/Instance.h"
 #include "v8tree/PropertyChanged.h"
 #include "v8datamodel/DataModel.h"
-#include "../../../native-classes/DataModelLock.cpp"
+#include "v8datamodel/DataModel.h"
 #include <G3D/Color3.h>
 #include <G3D/Vector3.h>
 #include <algorithm>
 #include <functional>
 #include <boost/bind.hpp>
+// inline copy of DataModelLock.cpp; the out-of-line copies come from Fn_0043f1c0.obj (identical code); inline keeps the TU codegen while ctor(shared_ptr) folds away
+
+namespace RBX
+{
+	inline DataModel::Lock::Lock(const DataModel* dataModel) : lock(0) { doLock(dataModel); }
+	inline DataModel::Lock::Lock(boost::shared_ptr<const DataModel> dataModel) : lock(0) { doLock(dataModel.get()); }
+	inline void DataModel::Lock::doLock(const DataModel* dataModel) {
+		if (dataModel) {
+			mutex = dataModel->mutex;
+			lock = new boost::recursive_mutex::scoped_lock(*mutex);
+		}
+	}
+	inline DataModel::Lock::~Lock() { delete lock; }
+}
+
+template class boost::shared_ptr<boost::recursive_mutex>;
 
 BEGIN_MESSAGE_MAP(CPropGrid, CXTPPropertyGrid)
 ON_WM_CREATE()
@@ -144,16 +164,6 @@ void CPropGrid::Item::addClass(const RBX::Reflection::ClassDescriptor* descripto
 
 namespace RBX
 {
-	void SelectionGroup::remove(Instance* instance)
-	{
-		const Reflection::ClassDescriptor* key = &instance->getDescriptor();
-		iterator found = find(key);
-		if (found != end()) {
-			std::vector<boost::shared_ptr<Instance> >::iterator current =
-				std::find(found->second.begin(), found->second.end(), shared_from(instance));
-			if (current != found->second.end()) found->second.erase(current);
-		}
-	}
 }
 
 template XItem<bool, CXTPPropertyGridItemBool, RBX::Reflection::TypedPropertyDescriptor<bool> >::XItem(
@@ -257,32 +267,6 @@ void XItem<RBX::Soundscape::SoundId, CXTPPropertyGridItem, RBX::Reflection::Type
 	SetHidden(!found);
 }
 
-template<>
-void XItem<RBX::TextureId, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<RBX::TextureId> >::update(RBX::SelectionGroup* group)
-{
-	RBX::TextureId value;
-	bool found = false;
-	const RBX::SelectionGroup::iterator groupEnd = group->end();
-	for (std::vector<const RBX::Reflection::ClassDescriptor*>::iterator it = classes.begin(), end = classes.end(); it != end; ++it) {
-		const RBX::Reflection::ClassDescriptor* descriptor = *it;
-		RBX::SelectionGroup::iterator instances = group->find(descriptor);
-		if (instances == groupEnd)
-			continue;
-		for (std::vector<boost::shared_ptr<RBX::Instance> >::iterator i = instances->second.begin(), iend = instances->second.end(); i != iend; ++i) {
-			if (!found) {
-				value = getValue(i->get());
-				displayValue(value);
-			} else if (!equalValues(value, getValue(i->get()))) {
-				CXTPPropertyGridItem::SetValue("");
-				SetHidden(FALSE);
-				return;
-			}
-			found = true;
-		}
-	}
-	SetHidden(!found);
-}
-
 typedef boost::_bi::bind_t<RBX::Instance*, boost::_mfi::cmf0<RBX::Instance*, boost::shared_ptr<RBX::Instance> >,
 	boost::_bi::list1<boost::arg<1> > > PropGridInstanceGetBind;
 typedef std::vector<boost::shared_ptr<RBX::Instance> >::iterator PropGridInstanceIterator;
@@ -325,44 +309,44 @@ template PropGridColor3Write std::for_each<PropGridInstanceIterator, PropGridCol
 // where other files used them. Likely removable once the whole client links and those users exist.
 template void CPropGrid::addItem(XBoolItem*);
 template void CPropGrid::addItem(XItem<G3D::Color3, CXTPPropertyGridItemColor,
-    RBX::Reflection::TypedPropertyDescriptor<G3D::Color3> >*);
+	RBX::Reflection::TypedPropertyDescriptor<G3D::Color3> >*);
 template void CPropGrid::addItem(XItem<int, CXTPPropertyGridItemEnum,
-    RBX::Reflection::EnumPropertyDescriptor>*);
+	RBX::Reflection::EnumPropertyDescriptor>*);
 template void CPropGrid::addItem(XItem<float, CXTPPropertyGridItem,
-    RBX::Reflection::TypedPropertyDescriptor<float> >*);
+	RBX::Reflection::TypedPropertyDescriptor<float> >*);
 template bool XItem<bool, CXTPPropertyGridItemBool,
-    RBX::Reflection::TypedPropertyDescriptor<bool> >::getValue(RBX::Instance*);
+	RBX::Reflection::TypedPropertyDescriptor<bool> >::getValue(RBX::Instance*);
 template float XItem<float, CXTPPropertyGridItem,
-    RBX::Reflection::TypedPropertyDescriptor<float> >::getValue(RBX::Instance*);
+	RBX::Reflection::TypedPropertyDescriptor<float> >::getValue(RBX::Instance*);
 template int XItem<int, CXTPPropertyGridItem,
-    RBX::Reflection::TypedPropertyDescriptor<int> >::getValue(RBX::Instance*);
+	RBX::Reflection::TypedPropertyDescriptor<int> >::getValue(RBX::Instance*);
 template G3D::Vector3 XItem<G3D::Vector3, CXTPPropertyGridItem,
-    RBX::Reflection::TypedPropertyDescriptor<G3D::Vector3> >::getValue(RBX::Instance*);
+	RBX::Reflection::TypedPropertyDescriptor<G3D::Vector3> >::getValue(RBX::Instance*);
 template void XItem<bool, CXTPPropertyGridItemBool,
-    RBX::Reflection::TypedPropertyDescriptor<bool> >::update(RBX::SelectionGroup*);
+	RBX::Reflection::TypedPropertyDescriptor<bool> >::update(RBX::SelectionGroup*);
 template void XItem<float, CXTPPropertyGridItem,
-    RBX::Reflection::TypedPropertyDescriptor<float> >::update(RBX::SelectionGroup*);
+	RBX::Reflection::TypedPropertyDescriptor<float> >::update(RBX::SelectionGroup*);
 template void XItem<int, CXTPPropertyGridItem,
-    RBX::Reflection::TypedPropertyDescriptor<int> >::update(RBX::SelectionGroup*);
+	RBX::Reflection::TypedPropertyDescriptor<int> >::update(RBX::SelectionGroup*);
 template void XItem<int, CXTPPropertyGridItemEnum,
-    RBX::Reflection::EnumPropertyDescriptor>::update(RBX::SelectionGroup*);
+	RBX::Reflection::EnumPropertyDescriptor>::update(RBX::SelectionGroup*);
 template void XItem<G3D::Color3, CXTPPropertyGridItemColor,
-    RBX::Reflection::TypedPropertyDescriptor<G3D::Color3> >::update(RBX::SelectionGroup*);
+	RBX::Reflection::TypedPropertyDescriptor<G3D::Color3> >::update(RBX::SelectionGroup*);
 template void XItem<G3D::Vector3, CXTPPropertyGridItem,
-    RBX::Reflection::TypedPropertyDescriptor<G3D::Vector3> >::update(RBX::SelectionGroup*);
+	RBX::Reflection::TypedPropertyDescriptor<G3D::Vector3> >::update(RBX::SelectionGroup*);
 template void XItem<RBX::BrickColor, CPropertyGridItemBrickColor,
-    RBX::Reflection::TypedPropertyDescriptor<RBX::BrickColor> >::update(RBX::SelectionGroup*);
+	RBX::Reflection::TypedPropertyDescriptor<RBX::BrickColor> >::update(RBX::SelectionGroup*);
 template void XItem<G3D::Color3, CXTPPropertyGridItemColor,
-    RBX::Reflection::TypedPropertyDescriptor<G3D::Color3> >::OnValueChanged(CString);
+	RBX::Reflection::TypedPropertyDescriptor<G3D::Color3> >::OnValueChanged(CString);
 template void XItem<RBX::BrickColor, CPropertyGridItemBrickColor,
-    RBX::Reflection::TypedPropertyDescriptor<RBX::BrickColor> >::OnValueChanged(CString);
+	RBX::Reflection::TypedPropertyDescriptor<RBX::BrickColor> >::OnValueChanged(CString);
 template void XItem<std::string, CXTPPropertyGridItem,
-    RBX::Reflection::PropertyDescriptor>::OnValueChanged(CString);
+	RBX::Reflection::PropertyDescriptor>::OnValueChanged(CString);
 template void XItem<G3D::Vector3, CXTPPropertyGridItem,
-    RBX::Reflection::TypedPropertyDescriptor<G3D::Vector3> >::OnValueChanged(CString);
+	RBX::Reflection::TypedPropertyDescriptor<G3D::Vector3> >::OnValueChanged(CString);
 template void XItem<std::string, CXTPPropertyGridItem,
-    RBX::Reflection::PropertyDescriptor>::update(RBX::SelectionGroup*);
+	RBX::Reflection::PropertyDescriptor>::update(RBX::SelectionGroup*);
 template PropGridStringWriteList::list3(PropGridStringItemValue, PropGridInstanceGetBind,
-    boost::_bi::value<std::string>);
+	boost::_bi::value<std::string>);
 template PropGridSoundWriteList::list3(PropGridSoundItemValue, PropGridInstanceGetBind,
-    boost::_bi::value<RBX::Soundscape::SoundId>);
+	boost::_bi::value<RBX::Soundscape::SoundId>);

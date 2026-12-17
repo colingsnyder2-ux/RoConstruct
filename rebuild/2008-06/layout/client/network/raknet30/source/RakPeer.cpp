@@ -1,3 +1,4 @@
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASE /I{headers}/../layout/client/network/raknet30/source /I{headers}/../../../tools/openrbx/Client/Network/raknet30/Source /I{headers}/../../../tools/openrbx/util
 #include "RakPeer.h"
 
 void RakPeer::SetPerConnectionOutgoingBandwidthLimit(unsigned maxBitsPerSecond)
@@ -2705,7 +2706,7 @@ void ProcessNetworkPacket( const unsigned int binaryAddress, const unsigned shor
 			|| (unsigned char)(data)[0] == ID_PING)	&& length == sizeof(unsigned char)+sizeof(RakNetTime) )
 		{
 			if ( (unsigned char)(data)[0] == ID_PING ||
-				rakPeer->AllowIncomingConnections() ) // Open connections with players
+				(rakPeer->GetNumberOfRemoteInitiatedConnections() < rakPeer->GetMaximumIncomingConnections()) ) // Open connections with players
 			{
 #if !defined(_COMPATIBILITY_1)
 				RakNet::BitStream inBitStream( (unsigned char *) data, length, false );

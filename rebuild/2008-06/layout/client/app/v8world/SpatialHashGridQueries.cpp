@@ -16,6 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #include "v8world/SpatialHash2008.h"
 #include "v8world/Primitive2008.h"
 
@@ -45,12 +47,4 @@ namespace RBX
 		}
 	}
 
-	void SpatialHash::onPrimitivesExtentsChanged(const G3D::Array<Primitive*>& primitives)
-	{
-		for (int i = 0; i < primitives.size(); ++i)
-		{
-			Primitive* p = primitives[i];
-			onPrimitiveExtentsChanged(p, p->fuzzyExtents);
-		}
-	}
 }

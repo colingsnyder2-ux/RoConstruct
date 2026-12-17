@@ -1,3 +1,4 @@
+// native-flags: /O2 /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /U_RELEASE /FImalloc.h /I{headers}/../../../tools/openrbx/Client/Network/raknet30/Source /I{headers}/../../../tools/openrbx/util /I{headers}/value-set-inline
 // =============================================================================
 // RakPeer__RakPeerLifetime.cpp
 // =============================================================================
@@ -33,9 +34,9 @@
 /// Software Foundation; either version 2 of the License, or (at your
 /// option) any later version.
 
-#include "RakNetDefines.h"
-#include "RakPeer.h"
-#include "RakNetTypes.h"
+#include <RakNetDefines.h>
+#include <RakPeer.h>
+#include <RakNetTypes.h>
 
 #ifdef _WIN32
 //#include <Shlwapi.h>
@@ -55,7 +56,7 @@
 #include "StringCompressor.h"
 #include "StringTable.h"
 #include "NetworkIDObject.h"
-#include "RakNetTypes.h"
+#include <RakNetTypes.h>
 #include "SHA1.h"
 #include "RakSleep.h"
 #include "RouterInterface.h"

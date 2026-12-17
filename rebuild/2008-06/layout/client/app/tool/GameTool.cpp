@@ -1,51 +1,64 @@
+// =============================================================================
+// GameTool.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/tool/GameTool.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
 #include "tool/BasicMouseTools.h"
 #include "tool/PartDragTool.h"
 #include "v8datamodel/DataModel.h"
 #include "StandardVerbs.h"
 
-namespace RBX {
-char sGameTool[] = "GameTool";
-GameTool::GameTool(Workspace* workspace) : Named<MouseCommand, sGameTool>(workspace) {}
-GameTool::~GameTool() {}
-
-template<> const Name& Named<MouseCommand, sGameTool>::getName() const
+namespace RBX
 {
-    return NativeToolName<GameTool>::get();
-}
-template<> MouseCommand* TToolVerb<GameTool, RunStateVerb>::newMouseCommand()
-{
-    return new GameTool(dataModel->getWorkspace());
-}
+	char sGameTool[] = "GameTool";
+	GameTool::GameTool(Workspace* workspace) : Named<MouseCommand, sGameTool>(workspace) {}
+	GameTool::~GameTool() {}
 
-MouseCommand* GameTool::isSticky() const { return new GameTool(workspace); }
-void GameTool::onMouseIdle(const UIEvent& event) { onMouseHover(event); }
+	template<> MouseCommand* TToolVerb<GameTool, RunStateVerb>::newMouseCommand()
+	{
+		return new GameTool(dataModel->getWorkspace());
+	}
 
-void GameTool::onMouseHover(const UIEvent& event)
-{
-    if (event.windowSize.x && event.windowSize.y) {
-        G3D::Vector3 point;
-        PartInstance* part = getUnlockedPartByLocalCharacter(event, point);
-        if (!part) cursor = "ArrowFarCursor";
-        else if (!canDrag(part, point)) cursor = "ArrowCursor";
-        else cursor = "DragCursor";
-    }
-}
+	MouseCommand* GameTool::isSticky() const { return new GameTool(workspace); }
+	void GameTool::onMouseIdle(const UIEvent& event) { onMouseHover(event); }
 
-MouseCommand* GameTool::onMouseDown(const UIEvent& event)
-{
-    G3D::Vector3 point;
-    PartInstance* part = getUnlockedPartByLocalCharacter(event, point);
-    if (part && !part->getPartLocked() && !part->lockedInPlace() && characterCanReach(point))
-        return (new PartDragTool(part, point, workspace, boost::shared_ptr<Instance>()))->onMouseDown(event);
-    return NULL;
-}
-}
+	void GameTool::onMouseHover(const UIEvent& event)
+	{
+		if (event.windowSize.x && event.windowSize.y) {
+			G3D::Vector3 point;
+			PartInstance* part = getUnlockedPartByLocalCharacter(event, point);
+			if (!part) cursor = "ArrowFarCursor";
+			else if (!canDrag(part, point)) cursor = "ArrowCursor";
+			else cursor = "DragCursor";
+		}
+	}
 
-namespace RBX {
-bool GameTool::canDrag(PartInstance* part, const G3D::Vector3& hitPoint)
-{
-    return !part->getPartLocked() && !part->lockedInPlace() && characterCanReach(hitPoint);
-}
+	MouseCommand* GameTool::onMouseDown(const UIEvent& event)
+	{
+		G3D::Vector3 point;
+		PartInstance* part = getUnlockedPartByLocalCharacter(event, point);
+		if (part && !part->getPartLocked() && !part->lockedInPlace() && characterCanReach(point))
+			return (new PartDragTool(part, point, workspace, boost::shared_ptr<Instance>()))->onMouseDown(event);
+		return NULL;
+	}
+
+	bool GameTool::canDrag(PartInstance* part, const G3D::Vector3& hitPoint)
+	{
+		return !part->getPartLocked() && !part->lockedInPlace() && characterCanReach(hitPoint);
+	}
 }
 
 #include "tool/ToolsArrow.h"
@@ -59,8 +72,9 @@ bool GameTool::canDrag(PartInstance* part, const G3D::Vector3& hitPoint)
 #include <G3D/Rect2D.h>
 #include <G3D/Color3.h>
 
-namespace RBX {
-void BoxSelectCommand::getMouseInstances(std::set<Instance*>& instances, const UIEvent& uiEvent, G3D::Rect2D& selectBox)
+namespace RBX
+{
+	void BoxSelectCommand::getMouseInstances(std::set<Instance*>& instances, const UIEvent& uiEvent, G3D::Rect2D& selectBox)
 	{
 		Camera* camera = workspace->getCamera();
 		G3D::Rect2D viewport = G3D::Rect2D::xyxy(0.0f, 0.0f, uiEvent.windowSize.x, uiEvent.windowSize.y);
@@ -84,18 +98,14 @@ void BoxSelectCommand::getMouseInstances(std::set<Instance*>& instances, const U
 			}
 		}
 	}
-}
 
-namespace RBX {
-void BoxSelectCommand::render2d(Adorn* adorn)
+	void BoxSelectCommand::render2d(Adorn* adorn)
 	{
 		G3D::Rect2D temp = G3D::Rect2D::xyxy(mouseDownView.x, mouseDownView.y, mouseCurrentView.x, mouseCurrentView.y);
 		adorn->outlineRect2d(temp, 0.5f, G3D::Color3::gray());
 	}
-}
 
-namespace RBX {
-void BoxSelectCommand::onMouseMove(const UIEvent& uiEvent)
+	void BoxSelectCommand::onMouseMove(const UIEvent& uiEvent)
 	{
 		mouseCurrentView = uiEvent.mousePosition;
 
@@ -107,10 +117,8 @@ void BoxSelectCommand::onMouseMove(const UIEvent& uiEvent)
 		else
 			selectAnd(instances);
 	}
-}
 
-namespace RBX {
-MouseCommand* BoxSelectCommand::onMouseDown(const UIEvent& uiEvent)
+	MouseCommand* BoxSelectCommand::onMouseDown(const UIEvent& uiEvent)
 	{
 		previousItemsInBox.clear();
 		capture();
@@ -125,39 +133,29 @@ MouseCommand* BoxSelectCommand::onMouseDown(const UIEvent& uiEvent)
 		mouseCurrentView = uiEvent.mousePosition;
 		return this;
 	}
-}
 
-namespace RBX {
-BoxSelectCommand::BoxSelectCommand(Workspace* workspace)
+	BoxSelectCommand::BoxSelectCommand(Workspace* workspace)
 		: Base(workspace),
-		  selection(workspace)
+		selection(workspace)
 	{
 	}
-}
 
-namespace RBX {
-// 00617a50 (registry func_00617a50; caller onMouseMove 00617d69): openrbx ToolsArrow.cpp BoxSelectCommand::selectAnd.
-// ServiceClient<Selection>::createService(true) 00581cc0 per iterator, std::_Set_difference 006165f0 (AddIterator) /
-// 006167a0 (RemoveIterator), then the set assignment (_Tree erase 0064ad30 / _Copy 005ac050).
-// INFERRED: selection.operator->() for the ServiceClient conversion: the target pushes `true` to createService before
-// each iterator, as the inline operator-> does (core v8tree/Service.h declares operator T*() out of line).
-void BoxSelectCommand::selectAnd(const std::set<Instance*>& newItemsInBox)
-{
-	std::set_difference(newItemsInBox.begin(), newItemsInBox.end(), previousItemsInBox.begin(), previousItemsInBox.end(),
-		Selection::AddIterator(selection.operator->()));
-	std::set_difference(previousItemsInBox.begin(), previousItemsInBox.end(), newItemsInBox.begin(), newItemsInBox.end(),
-		Selection::RemoveIterator(selection.operator->()));
-	previousItemsInBox = newItemsInBox;
-}
+	// INFERRED: selection.operator->() for the ServiceClient conversion: the target pushes `true` to createService before
+	void BoxSelectCommand::selectAnd(const std::set<Instance*>& newItemsInBox)
+	{
+		std::set_difference(newItemsInBox.begin(), newItemsInBox.end(), previousItemsInBox.begin(), previousItemsInBox.end(),
+			Selection::AddIterator(selection.operator->()));
+		std::set_difference(previousItemsInBox.begin(), previousItemsInBox.end(), newItemsInBox.begin(), newItemsInBox.end(),
+			Selection::RemoveIterator(selection.operator->()));
+		previousItemsInBox = newItemsInBox;
+	}
 
-// 00617b30 (registry func_00617b30; caller onMouseMove 00617d5b): openrbx BoxSelectCommand::selectReverse
-// (ToggleIterator, std::_Set_difference 00616950 twice).
-void BoxSelectCommand::selectReverse(const std::set<Instance*>& newItemsInBox)
-{
-	std::set_difference(newItemsInBox.begin(), newItemsInBox.end(), previousItemsInBox.begin(), previousItemsInBox.end(),
-		Selection::ToggleIterator(selection.operator->()));
-	std::set_difference(previousItemsInBox.begin(), previousItemsInBox.end(), newItemsInBox.begin(), newItemsInBox.end(),
-		Selection::ToggleIterator(selection.operator->()));
-	previousItemsInBox = newItemsInBox;
-}
+	void BoxSelectCommand::selectReverse(const std::set<Instance*>& newItemsInBox)
+	{
+		std::set_difference(newItemsInBox.begin(), newItemsInBox.end(), previousItemsInBox.begin(), previousItemsInBox.end(),
+			Selection::ToggleIterator(selection.operator->()));
+		std::set_difference(previousItemsInBox.begin(), previousItemsInBox.end(), newItemsInBox.begin(), newItemsInBox.end(),
+			Selection::ToggleIterator(selection.operator->()));
+		previousItemsInBox = newItemsInBox;
+	}
 }

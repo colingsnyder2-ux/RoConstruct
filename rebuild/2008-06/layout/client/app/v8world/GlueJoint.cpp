@@ -1,3 +1,4 @@
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded
 // 2008-06 RBX::GlueJoint members that read the native Primitive / Body (inactive): the face constructor 00646cc0, canBuildJoint 00646f60 and
 // putInKernel 00647190. The other rows of the GlueJoint unit (default constructor 00646b60, getMaxForce 00646c10,
 // ??_G 00646ca0) live in WorldJointGlue.cpp. Donor bodies: tools/rbxgs v8world/GlueJoint.cpp.
@@ -103,27 +104,6 @@ namespace RBX
 	// diff). Batch 27 (rejected): the whole original GlueJoint unit in one file (default constructor 00646b60 and
 	// getMaxForce 00646c10 defined ahead of these bodies, as in the original object order) leaves the diff unchanged
 	// (580 B, insn 32), so the commutative x87 operand order is not driven by the unit's function order.
-	void GlueJoint::putInKernel(Kernel* _kernel)
-	{
-		MultiJoint::putInKernel(_kernel);
-
-		Body* b0 = getPrimitive(0)->getBody();
-		Body* b1 = getPrimitive(1)->getBody();
-
-		NormalId nId0 = Matrix3ToNormalId(jointCoord0.rotation);
-
-		for (int i = 0; i < 4; ++i)
-		{
-			G3D::Vector3 p0World = b0->getPV().position.pointToWorldSpace(overlapInP0[i]);
-			G3D::Vector3 p1World = b1->getPV().position.pointToWorldSpace(overlapInP1[i]);
-
-			Point* p0 = getKernel()->newPoint(b0, p0World);
-			Point* p1 = getKernel()->newPoint(b1, p1World);
-
-			NormalBreakConnector* connector = new NormalBreakConnector(p0, p1, getJointK(), getMaxForce(), nId0);
-			addToMultiJoint(p0, p1, connector);
-		}
-	}
 }
 
 // 2008-06 native RBX::GlueJoint (inactive); evidence in native-headers/v8world/Joints2008.h.

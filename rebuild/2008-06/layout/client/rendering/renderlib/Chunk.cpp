@@ -16,6 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #include "RenderLib/SceneManager2008.h"
 #include "OgreRbx/RbxEntity2008.h"
 #include "RenderLib/RenderScene2008.h"
@@ -34,8 +36,8 @@ namespace RBX
 
 		Chunk::Chunk(float polygonOffset)
 			: sortValue(0.0f),
-			  polygonOffset(polygonOffset),
-			  radius(G3D::inf())
+			polygonOffset(polygonOffset),
+			radius(G3D::inf())
 		{
 			RenderStats::chunkCount++;
 			subEntity = NULL;
@@ -49,18 +51,18 @@ namespace RBX
 				entity->removeSubEntity(subEntity);
 		}
 
-		void Chunk::setSortValue(float value)
+		inline void Chunk::setSortValue(float value)
 		{
 			sortValue = value;
 		}
 
-		float Chunk::getSortValue() const
+		inline float Chunk::getSortValue() const
 		{
 			return sortValue;
 		}
 
 #ifndef NATIVE_SCENE_MANAGER_EXTERNAL_CONSTRUCTORS
-		SceneManager::SceneManager(RenderSceneBase* renderScene)
+		inline SceneManager::SceneManager(RenderSceneBase* renderScene)
 			: renderScene(renderScene)
 		{
 		}
@@ -86,7 +88,7 @@ namespace RBX
 		}
 
 #ifndef NATIVE_SCENE_MANAGER_EXTERNAL_CONSTRUCTORS
-		SimpleSceneManager::SimpleSceneManager(RenderSceneBase* renderScene)
+		inline SimpleSceneManager::SimpleSceneManager(RenderSceneBase* renderScene)
 			: SceneManager(renderScene)
 		{
 		}

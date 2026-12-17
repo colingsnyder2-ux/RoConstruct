@@ -1,5 +1,5 @@
 // =============================================================================
-// Humanoid__HumanoidCamera.cpp
+// HumanoidCamera.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
@@ -16,6 +16,10 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 #include "util/NativeContentProvider.h"
 #include "v8datamodel/PartInstance.h"
@@ -29,7 +33,7 @@ namespace RBX
 	{
 	public:
 		Connector() {}
-		__declspec(noinline) int& getKernelIndex() { return kernelIndex; }
+		int& getKernelIndex() { return kernelIndex; }
 		virtual ~Connector() {}                                         // slot 0 (??_G 006062c0)
 		virtual void computeForce(const float dt, bool throttling) = 0; // slot 1
 		virtual bool canThrottle() const                                // slot 2 (00565950)
@@ -105,7 +109,7 @@ namespace RBX
 		return NULL;
 	}
 
-	Primitive* Humanoid::getTorsoPrimitive() const
+	inline Primitive* Humanoid::getTorsoPrimitive() const
 	{
 		PartInstance* part = getTorso();
 		return part ? part->getPrimitive() : NULL;

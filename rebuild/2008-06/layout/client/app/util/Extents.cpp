@@ -16,6 +16,10 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #include "util/Extents.h"
 #include "util/Math.h"
 
@@ -80,37 +84,37 @@ namespace RBX
 	{
 		switch (faceId)
 		{
-		case NORM_X:
+			case NORM_X:
 			v0 = getCorner(4);
 			v1 = getCorner(6);
 			v2 = getCorner(7);
 			v3 = getCorner(5);
 			break;
-		case NORM_Y:
+			case NORM_Y:
 			v0 = getCorner(2);
 			v1 = getCorner(3);
 			v2 = getCorner(7);
 			v3 = getCorner(6);
 			break;
-		case NORM_Z:
+			case NORM_Z:
 			v0 = getCorner(1);
 			v1 = getCorner(5);
 			v2 = getCorner(7);
 			v3 = getCorner(3);
 			break;
-		case NORM_X_NEG:
+			case NORM_X_NEG:
 			v0 = getCorner(0);
 			v1 = getCorner(1);
 			v2 = getCorner(3);
 			v3 = getCorner(2);
 			break;
-		case NORM_Y_NEG:
+			case NORM_Y_NEG:
 			v0 = getCorner(0);
 			v1 = getCorner(4);
 			v2 = getCorner(5);
 			v3 = getCorner(1);
 			break;
-		case NORM_Z_NEG:
+			case NORM_Z_NEG:
 			v0 = getCorner(0);
 			v1 = getCorner(2);
 			v2 = getCorner(6);
@@ -175,22 +179,6 @@ namespace RBX
 		return result;
 	}
 
-	Extents Extents::express(const G3D::CoordinateFrame& myFrame, const G3D::CoordinateFrame& expressInFrame)
-	{
-		G3D::Vector3 minC(Math::inf(), Math::inf(), Math::inf());
-		G3D::Vector3 maxC(-Math::inf(), -Math::inf(), -Math::inf());
-
-		for (int i = 0; i < 8; i++)
-		{
-			G3D::Vector3 inOther = expressInFrame.pointToObjectSpace(myFrame.pointToWorldSpace(getCorner(i)));
-
-			minC = minC.min(inOther);
-			maxC = maxC.max(inOther);
-		}
-
-		return vv(minC, maxC);
-	}
-
 	Extents Extents::toWorldSpace(const G3D::CoordinateFrame& localCoord)
 	{
 		G3D::Vector3 minC(Math::inf(), Math::inf(), Math::inf());
@@ -242,10 +230,7 @@ namespace RBX
 
 		return true;
 	}
-}
 
-namespace RBX
-{
 	void Extents::unionWith(const Extents& other)
 	{
 		low = low.min(other.low);

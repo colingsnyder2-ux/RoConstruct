@@ -1,3 +1,4 @@
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded
 // =============================================================================
 // PartInstance__PartInstanceLifetime.cpp
 // =============================================================================
@@ -58,7 +59,6 @@ void PartInstance::primitivesToParts(const G3D::Array<Primitive*>& primitives, G
 }
 
 #ifndef NATIVE_PART_INSTANCE_EXTERNAL_DESTRUCTOR
-PartInstance::~PartInstance() {}
 #endif
 }
 

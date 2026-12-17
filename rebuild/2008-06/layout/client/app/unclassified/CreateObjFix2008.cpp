@@ -1,3 +1,4 @@
+// native-flags: /O2 /MD /GS /EHsc /Ob2 /D_AFXDLL /D_XTP_STATICLINK /D_DLL
 // CreateObjFix2008: server-exact CXTPRibbonControlSystemPopupBarButton::CreateObject (2008-06 006f5970, 100% masked).
 // Source = preprocessed extract of libcache xtp-11.2.2-lib-strlen/21022/Source__Ribbon__XTPRibbonSystemButton.cpp.i
 // truncated right after the CreateObject definition, with the derived ctor definition appended and the
@@ -97487,18 +97488,12 @@ inline CString CXTPControl::GetShortcutText() const {
 inline void CXTPControl::SetDescription(LPCTSTR lpszDescription) {
 	m_strDescriptionText = lpszDescription;
 }
-inline CString CXTPControl::GetDescription() const {
-	return !m_strDescriptionText.IsEmpty() ? m_strDescriptionText : m_pAction ? m_pAction->GetDescription() : "";
-}
-inline CString CXTPControl::GetTooltip() const {
-	return !m_strTooltipText.IsEmpty() ? m_strTooltipText : m_pAction ? m_pAction->GetTooltip() : "";
-}
+
+
 inline void CXTPControl::SetTooltip(LPCTSTR lpszTooltip) {
 	m_strTooltipText = lpszTooltip;
 }
-inline CString CXTPControl::GetCaption() const {
-	return !m_strCustomCaption.IsEmpty() ? m_strCustomCaption : !m_strCaption.IsEmpty() ? m_strCaption : m_pAction ? m_pAction->GetCaption() : "";
-}
+
 inline void CXTPControl::SetParameter(LPCTSTR lpszParameter) {
 	m_strParameter = lpszParameter;
 }

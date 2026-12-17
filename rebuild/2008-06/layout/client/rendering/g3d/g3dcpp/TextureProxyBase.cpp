@@ -1,5 +1,5 @@
 // =============================================================================
-// ReferenceCount__TextureProxyBase2008.cpp
+// TextureProxyBase.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
@@ -16,29 +16,21 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #include "RenderLib/TextureProxy2008.h"
 
 namespace RBX
 {
 	TextureProxyBase::TextureProxyBase()
 		: intProperty(1),
-		  floatProperty(1.0f)
+		floatProperty(1.0f)
 	{
-	}
-
-	void TextureProxyBase::setIntProperty(int value)
-	{
-		intProperty = value;
 	}
 
 	int TextureProxyBase::getIntProperty() const
 	{
 		return intProperty;
-	}
-
-	void TextureProxyBase::setFloatProperty(float value)
-	{
-		floatProperty = value;
 	}
 
 	float TextureProxyBase::getFloatProperty() const
@@ -50,8 +42,8 @@ namespace RBX
 	{
 		TextureProxy::TextureProxy(G3D::TextureManager& textureManager, const std::string& filename, bool tiled)
 			: loaded(false),
-			  textureManager(&textureManager),
-			  tiled(tiled)
+			textureManager(&textureManager),
+			tiled(tiled)
 		{
 			this->filename = filename;
 		}
@@ -61,12 +53,14 @@ namespace RBX
 	{
 		TextureProxy::TextureProxy(G3D::TextureManager& textureManager, const std::string& filename, bool tiled)
 			: loaded(false),
-			  textureManager(&textureManager),
-			  tiled(tiled)
+			textureManager(&textureManager),
+			tiled(tiled)
 		{
 			this->filename = filename;
 		}
 	}
 }
 
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
 template class G3D::ReferenceCountedPointer<RBX::RenderNew::TextureProxy>;

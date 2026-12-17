@@ -16,14 +16,12 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 struct Vector3 {
 	float x, y, z;
 	Vector3(float, float, float);
 };
-
-Vector3::Vector3(float a, float b, float c)
-	: x(a), y(b), z(c) {
-}
 
 struct Matrix3 {
 	float elements[9];

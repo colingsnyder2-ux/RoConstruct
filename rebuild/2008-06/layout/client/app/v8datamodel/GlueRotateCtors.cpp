@@ -1,5 +1,5 @@
 // =============================================================================
-// JointInstance__GlueRotateCtors.cpp
+// GlueRotateCtors.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
@@ -16,8 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// dm 12-13: IJointOwner keeps its real name (original RTTI has only .?AVIJointOwner@RBX@@ at 00954ec8; the Donor
-// rename emitted a second type descriptor / R1 / R3 for JointInstance's empty base).
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #define Edge EdgeDonor
 #define EdgeState EdgeStateDonor
 #define UNDEFINED UNDEFINED_DONOR
@@ -52,36 +52,19 @@ static RBX::Reflection::PropDescriptor<RBX::Motor, float> prop_MaxVelocity(
 
 namespace RBX
 {
-Glue::Glue(Joint* joint) : DescribedCreatable<Glue, JointInstance, sGlue>(joint) { }
-Glue::Glue() : DescribedCreatable<Glue, JointInstance, sGlue>(new GlueJoint()) { }
-Rotate::Rotate(Joint* joint) : DescribedCreatable<Rotate, JointInstance, sRotate>(joint) { }
-Rotate::Rotate() : DescribedCreatable<Rotate, JointInstance, sRotate>(new RotateJoint()) { }
-RotateP::RotateP(Joint* joint)
-	: DescribedCreatable<RotateP, JointInstance, sRotateP>(joint)
-{
-}
-RotateP::RotateP() : DescribedCreatable<RotateP, JointInstance, sRotateP>(static_cast<Joint*>(new RotatePJoint()))
-{
-}
-RotateV::RotateV(Joint* joint) : DescribedCreatable<RotateV, JointInstance, sRotateV>(joint)
-{
-}
-RotateV::RotateV() : DescribedCreatable<RotateV, JointInstance, sRotateV>(static_cast<Joint*>(new RotateVJoint()))
-{
-}
-Motor::Motor(Joint* joint) : DescribedCreatable<Motor, JointInstance, sMotor>(joint) { }
+	Motor::Motor(Joint* joint) : DescribedCreatable<Motor, JointInstance, sMotor>(joint) { }
 
-float Motor::getMaxVelocity() const
-{
-	return static_cast<MotorJoint*>(joint)->maxVelocity;
-}
-
-void Motor::setMaxVelocity(float value)
-{
-	if (value != getMaxVelocity())
+	float Motor::getMaxVelocity() const
 	{
-		static_cast<MotorJoint*>(joint)->maxVelocity = value;
-		raisePropertyChanged(prop_MaxVelocity);
+		return static_cast<MotorJoint*>(joint)->maxVelocity;
 	}
-}
+
+	void Motor::setMaxVelocity(float value)
+	{
+		if (value != getMaxVelocity())
+		{
+			static_cast<MotorJoint*>(joint)->maxVelocity = value;
+			raisePropertyChanged(prop_MaxVelocity);
+		}
+	}
 }

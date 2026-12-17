@@ -16,6 +16,10 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #include "v8datamodel/Message.h"
 #include "util/Object.h"
 
@@ -77,21 +81,6 @@ namespace RBX
 		{
 			text = value;
 			raisePropertyChanged(desc_Text);
-		}
-	}
-
-	void Message::render2d(Adorn* adorn)
-	{
-		if (text.size() > 0)
-		{
-			if (!dynamic_cast<Network::Player*>(getParent()))
-			{
-				renderFullScreen(adorn);
-			}
-			else
-			{
-				renderPersonalMsg(adorn);
-			}
 		}
 	}
 

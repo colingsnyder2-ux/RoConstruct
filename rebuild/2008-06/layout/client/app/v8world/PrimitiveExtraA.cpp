@@ -1,3 +1,4 @@
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /fp:fast
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 // 2008-06 v8world/Primitive.cpp rows of the application range 005e4000..005e8000 (inactive native unit) that the native
 // v8world/Primitive2008.h declares (read-only; the Body/Primitive owner's 0xfc layout). Built next to v8world/Contact2008.h on the
@@ -61,11 +62,6 @@ namespace RBX
 
 // dedup: Primitive::computeJointK defined in Fn_005e7580.obj
 	// 005e7850: surfaceType[id] at +0xb8 + 4 * id.
-	void Primitive::setSurfaceType(NormalId id, SurfaceType newSurfaceType)
-	{
-		if (surfaceType[id] != newSurfaceType)
-			surfaceType[id] = newSurfaceType;
-	}
 
 	// 005e7910: out-of-line ~EdgeList: the two G3D::Array destructors (otherPrimitives +0x10, then edges +0x4;
 	// G3D::System::alignedFree 00507d20), with an EH frame.
@@ -76,20 +72,6 @@ namespace RBX
 // dedup: Primitive::getFirstContact defined in Fn_005e7bd0.obj
 	// 005e7c10 (`ret 4`; callers getFirstRigid 005e7c80 and getNextRigid 005e7ca0): the first rigid joint (weld / snap) from
 	// `start` on, walking the joint edges with getNextJoint (inline: edge index + 1 against joints.edges.size()).
-	RigidJoint* Primitive::getFirstRigidAt(Edge* start)
-	{
-		for (Joint* joint = static_cast<Joint*>(start); joint != NULL; )
-		{
-			if (RigidJoint::isRigidJoint(joint))
-				return static_cast<RigidJoint*>(joint);
-
-			// getNextJoint 005e7ba0 expanded inline (same shape as PrimitiveState.cpp's body)
-			int i = joint->getIndex(this) + 1;
-			Edge* next = i < joints.edges.size() ? joints.edges[i] : NULL;
-			joint = static_cast<Joint*>(next);
-		}
-		return NULL;
-	}
 
 #ifdef PRIMITIVE_HEADER_DECLARES_GETFIRSTRIGID
 	// 005e7c80 (registry placeholder func_005e7c80; donor Primitive::getFirstRigid, caller FlagStand::GetFlag 0062b90c):
@@ -107,17 +89,6 @@ namespace RBX
 	// of getContact 005e7d30 below (same shape on joints: size +0x3c, otherPrimitives data +0x44, edges data +0x38).
 	// Donor static Primitive::getJoint(p0, p1); callers World::createJoints 005ea4d0 (005ea573) and
 	// RBXWorldRecovery_005e9170.cpp. No other native unit defines it.
-	Joint* Primitive::getJoint(Primitive* p0, Primitive* p1)
-	{
-		Primitive* least = p0->joints.edges.size() < p1->joints.edges.size() ? p0 : p1;
-		Primitive* other = least == p0 ? p1 : p0;
-		for (int i = 0; i < least->joints.edges.size(); ++i)
-		{
-			if (least->joints.otherPrimitives[i] == other)
-				return static_cast<Joint*>(least->joints.edges[i]);
-		}
-		return NULL;
-	}
 
 	// 005e7d30: search the smaller contact list's parallel primitive/edge arrays (donor Primitive::getContact).
 	Contact* Primitive::getContact(Primitive* p0, Primitive* p1)

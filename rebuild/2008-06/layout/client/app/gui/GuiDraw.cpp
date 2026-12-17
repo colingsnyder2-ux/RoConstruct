@@ -16,6 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #include "gui/GuiDraw.h"
 #include "AppDraw/Textures.h"
 
@@ -42,48 +44,13 @@ namespace RBX
 		return size;
 	}
 
-	bool GuiDrawImage::setImage(Adorn* adorn, const TextureId& textureId)
+	void GuiDrawImage::setImageFromName(Adorn* adorn, const std::string& name)
 	{
-		if (textureId != currentTexture)
-		{
-			currentTexture = textureId;
-
-			normal = NULL;
-			hover = NULL;
-			down = NULL;
-			disable = NULL;
-
-			size = G3D::Vector2(0.0f, 0.0f);
-
-			normal = silentGetTextureProxyBase(adorn, currentTexture);
-
-			if (normal.notNull())
-			{
-				std::string id = textureId.toString();
-				std::string base = id.substr(0, id.size() - 4);
-
-				hover = silentGetTextureProxyBase(adorn, ContentId(base + "_ovr.png"));
-				down = silentGetTextureProxyBase(adorn, ContentId(base + "_dn.png"));
-				disable = silentGetTextureProxyBase(adorn, ContentId(base + "_ds.png"));
-			}
-		}
-
-		return normal.notNull();
+		ContentId id = ContentId::fromAssets("Textures\\" + name + ".png");
+		setImage(adorn, id);
 	}
-}
 
-namespace RBX
-{
-void GuiDrawImage::setImageFromName(Adorn* adorn, const std::string& name)
-{
-	ContentId id = ContentId::fromAssets("Textures\\" + name + ".png");
-	setImage(adorn, id);
-}
-}
-
-namespace RBX
-{
-void GuiDrawImage::draw(Adorn* adorn, G3D::ReferenceCountedPointer<TextureProxyBase> texture, const Rect& rect, const G3D::Color4& behind, const G3D::Color4& inFront)
+	void GuiDrawImage::draw(Adorn* adorn, G3D::ReferenceCountedPointer<TextureProxyBase> texture, const Rect& rect, const G3D::Color4& behind, const G3D::Color4& inFront)
 	{
 		G3D::Rect2D rect2D = rect.toRect2D();
 
@@ -100,11 +67,8 @@ void GuiDrawImage::draw(Adorn* adorn, G3D::ReferenceCountedPointer<TextureProxyB
 			adorn->rect2d(rect2D, inFront);
 		}
 	}
-}
 
-namespace RBX
-{
-void GuiDrawImage::render2d(Adorn* adorn, bool enabled, Rect& rect, Widget::WidgetState state)
+	void GuiDrawImage::render2d(Adorn* adorn, bool enabled, Rect& rect, Widget::WidgetState state)
 	{
 		if (!enabled)
 		{

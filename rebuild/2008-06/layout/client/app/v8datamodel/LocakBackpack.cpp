@@ -1,17 +1,32 @@
+// =============================================================================
+// LocakBackpack.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/LocakBackpack.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
 #include "LocalBackpack2008/LocalBackpack2008.h"
 
 namespace RBX
 {
-    LocalBackpack::LocalBackpack()
-        : lastRemovedIndex(-1)
-    {
-        yLocation = Rect::BOTTOM;
-    }
+	LocalBackpack::LocalBackpack()
+		: lastRemovedIndex(-1)
+	{
+		yLocation = Rect::BOTTOM;
+	}
 }
 
-// 2008-06 native RBX::LocalBackpack / RBX::LocalBackpackItem (inactive): the original LocalBackpack unit
-// 005fb710..005fd330. Evidence in native-headers/LocalBackpack2008/LocalBackpack2008.h; verified by
-// tests/record_native_local_backpack.py.
 #include "v8datamodel/Backpack.h"
 #include "Network/Players.h"
 #include "util/Utilities.h"
@@ -35,7 +50,6 @@ namespace RBX
 	DescribedCreatable<C, D, N>::DescribedCreatable()
 		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
 
-	// ServiceProvider::create<Network::Players>(const Instance*) 005fcc80 (same definition as SoundServiceProvider.cpp).
 	template<class Class> Class* ServiceProvider::create(const Instance* context)
 	{
 		while (context)
@@ -47,10 +61,6 @@ namespace RBX
 		return NULL;
 	}
 
-	// 00573770 (GuiRoot unit of GUI.cpp; assigned here as LocalBackpackItem::render2d's helper). Read from the original:
-	// a function-static Vector2 (100.0f 008163a4, 75.0f 0082f870; guard bit 1 of 00974e5c, value 00974e54), the
-	// out-of-line GuiRoot::toPixelSize 005736f0, fontSize * .x * 0.001f (0081839c), CRT floor 006a1bb0 (the <cmath>
-	// floorf inline) and G3D::iRound's fistp. Body as the donor tools/rbxgs gui/GUI.cpp.
 	int GuiRoot::normalizedFontSize(int fontSize)
 	{
 		static G3D::Vector2 percentSize(100.0f, 75.0f);
@@ -69,8 +79,6 @@ namespace RBX
 	}
 
 #ifdef NATIVE_LOCAL_BACKPACK_PENDING
-	// 005fb900 needs Instance::findChildIndex(const Instance*) const (00558ac0, called on the parent +0x104), which the
-	// native v8tree/Instance.h does not declare: pending build only (proposal in tests/record_native_local_backpack.py).
 	void LocalBackpackItem::render2d(Adorn* adorn)
 	{
 		int fontSize = GuiRoot::normalizedFontSize(12);
@@ -83,7 +91,7 @@ namespace RBX
 			G3D::Color4 fontColor(G3D::Color3::white());
 			int number = getParent()->findChildIndex(this) + 1;
 			adorn->drawFont2D(StringConverter<int>::convertToString(number), numberRect.center(), fontSize, fontColor,
-							  G3D::Color4::clear(), Adorn::XALIGN_CENTER, Adorn::YALIGN_CENTER, Adorn::PROPORTIONAL_SPACING);
+				G3D::Color4::clear(), Adorn::XALIGN_CENTER, Adorn::YALIGN_CENTER, Adorn::PROPORTIONAL_SPACING);
 		}
 		if (myItem.get())
 		{
@@ -120,7 +128,6 @@ namespace RBX
 	{
 		myItem = shared_from(item);
 	}
-
 
 	LocalBackpack::~LocalBackpack()
 	{
@@ -260,28 +267,6 @@ namespace RBX
 		lastRemovedIndex = -1;
 	}
 
-	// 005fbc80 (129 bytes). PARKED (hard-leftover batch 9): same size, calls, branches and operands; the only difference
-	// is that VC9 shrink-wraps ebp/edi past the `test eax,eax / jbe` entry guard while the original pushes ebx, ebp, esi,
-	// edi at entry (pop order edi, esi, ebp, ebx). Rejected variants, each identical to this body: `return` instead of
-	// `break`; a size_t index; the donor LocakBackpack.cpp form (size_t i, getTypedChild-like static_cast of
-	// getChild((int)i) into a named LocalBackpackItem*, lastRemovedIndex = (int)i, return). The 2026-10-20 mining
-	// pass also left it at 93 (operand-order swap fixed, prologue still shrink-wrapped).
-	void LocalBackpack::removeBackpackItem(BackpackItem* item)
-	{
-		for (int i = 0; i < numChildren(); ++i)
-		{
-			Instance* child = getChild(i);
-			if (static_cast<LocalBackpackItem*>(child)->getItem() == item)
-			{
-				lastRemovedIndex = i;
-				child->setParent(NULL);
-				if (item == pendingClick.get())
-					pendingClick.reset();
-				break;
-			}
-		}
-	}
-
 	void LocalBackpack::onEvent(const Instance* source, ChildAdded event)
 	{
 		if (Network::Player* player = dynamic_cast<Network::Player*>(event.child.get()))
@@ -340,19 +325,31 @@ namespace RBX
 	}
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
 template class RBX::Listener<RBX::Instance,RBX::DescendantAdded>;
 template class RBX::Listener<RBX::Instance,RBX::DescendantRemoving>;
 template class RBX::Listener<RBX::Network::Player,RBX::Network::CharacterAdded>;
 template class RBX::Listener<RBX::Network::Player,RBX::Network::CharacterRemoving>;
 template class boost::shared_ptr<RBX::LocalBackpackItem>;
-template class std::_Vector_const_iterator<RBX::Listener<RBX::Instance,RBX::DescendantAdded> *,std::allocator<RBX::Listener<RBX::Instance,RBX::DescendantAdded> *> >;
-template class std::_Vector_const_iterator<RBX::Listener<RBX::Instance,RBX::DescendantRemoving> *,std::allocator<RBX::Listener<RBX::Instance,RBX::DescendantRemoving> *> >;
-template class std::_Vector_const_iterator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterAdded> *,std::allocator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterAdded> *> >;
-template class std::_Vector_const_iterator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterRemoving> *,std::allocator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterRemoving> *> >;
-template class std::_Vector_iterator<RBX::Listener<RBX::Instance,RBX::DescendantAdded> *,std::allocator<RBX::Listener<RBX::Instance,RBX::DescendantAdded> *> >;
-template class std::_Vector_iterator<RBX::Listener<RBX::Instance,RBX::DescendantRemoving> *,std::allocator<RBX::Listener<RBX::Instance,RBX::DescendantRemoving> *> >;
-template class std::_Vector_iterator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterAdded> *,std::allocator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterAdded> *> >;
-template class std::_Vector_iterator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterRemoving> *,std::allocator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterRemoving> *> >;
-template class std::vector<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterAdded> *,std::allocator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterAdded> *> >;
-template class std::vector<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterRemoving> *,std::allocator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterRemoving> *> >;
+template class std::_Vector_const_iterator<RBX::Listener<RBX::Instance,RBX::DescendantAdded> *,
+    std::allocator<RBX::Listener<RBX::Instance,RBX::DescendantAdded> *> >;
+template class std::_Vector_const_iterator<RBX::Listener<RBX::Instance,RBX::DescendantRemoving> *,
+    std::allocator<RBX::Listener<RBX::Instance,RBX::DescendantRemoving> *> >;
+template class std::_Vector_const_iterator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterAdded> *,
+    std::allocator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterAdded> *> >;
+template class std::_Vector_const_iterator<RBX::Listener<RBX::Network::Player,
+    RBX::Network::CharacterRemoving> *,std::allocator<RBX::Listener<RBX::Network::Player,
+    RBX::Network::CharacterRemoving> *> >;
+template class std::_Vector_iterator<RBX::Listener<RBX::Instance,RBX::DescendantAdded> *,
+    std::allocator<RBX::Listener<RBX::Instance,RBX::DescendantAdded> *> >;
+template class std::_Vector_iterator<RBX::Listener<RBX::Instance,RBX::DescendantRemoving> *,
+    std::allocator<RBX::Listener<RBX::Instance,RBX::DescendantRemoving> *> >;
+template class std::_Vector_iterator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterAdded> *,
+    std::allocator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterAdded> *> >;
+template class std::_Vector_iterator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterRemoving> *,
+    std::allocator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterRemoving> *> >;
+template class std::vector<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterAdded> *,
+    std::allocator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterAdded> *> >;
+template class std::vector<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterRemoving> *,
+    std::allocator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterRemoving> *> >;

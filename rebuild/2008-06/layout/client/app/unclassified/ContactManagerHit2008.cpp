@@ -16,6 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #include <algorithm>
 #include <math.h>
 
@@ -29,6 +31,7 @@ namespace G3D
 		Vector3() {}
 		Vector3(float _x, float _y, float _z) : x(_x), y(_y), z(_z) {}
 		Vector3(const Vector3& v) : x(v.x), y(v.y), z(v.z) {}
+		float dot(const Vector3& v) const { return x * v.x + y * v.y + z * v.z; }
 		float magnitude() const { return sqrtf(x * x + y * y + z * z); }
 		Vector3& operator=(const Vector3& v) { x = v.x; y = v.y; z = v.z; return *this; }
 		Vector3 operator-(const Vector3& v) const { return Vector3(x - v.x, y - v.y, z - v.z); }
@@ -134,58 +137,68 @@ namespace RBX
 		return 0;
 	}
 
-	static const Primitive* const* findIgnored(const Array<const Primitive*>& a, const Primitive* p)
+	static inline const Primitive* const* findIgnored(const Array<const Primitive*>& a, const Primitive* p)
 	{
-		for (int i = 0; i < a.num; i++) {
+		for (int i = 0; i < a.num; ++i) {
 			if (a.data[i] == p)
 				return a.data + i;
 		}
 		return a.data + a.num;
 	}
 
-	Primitive* ContactManager::getSlowHit(const Array<Primitive*>& found, const Ray& unitRay, const Array<const Primitive*>* ignore,
-		const HitTestFilter* filter, Vector3& hitPoint, float maxDistance, bool& hitSurface, bool& blocked) const
+	Primitive* ContactManager::getSlowHit(const Array<Primitive*>& primitives, const Ray& unitRay, const Array<const Primitive*>* ignorePrim,
+		const HitTestFilter* filter, Vector3& hitPoint, float maxDistance, bool& inside, bool& stopped) const
 	{
-		float stopDist = maxDistance;
-		float bestDist = maxDistance;
-		blocked = false;
-		hitSurface = false;
-		Primitive* best = 0;
+		float bestOffset = maxDistance;
+		float stopOffset = maxDistance;
+		Primitive* bestPrimitive = 0;
 
-		for (int i = 0; i < found.num; i++) {
-			Primitive* p = found.data[i];
+		stopped = false;
+		inside = false;
+
+		for (int i = 0; i < primitives.num; ++i) {
+			Primitive* primitive = primitives.data[i];
+
 			bool notIgnored;
-			if (ignore == 0)
-				notIgnored = true;
+			if (ignorePrim != 0)
+				notIgnored = findIgnored(*ignorePrim, primitive) == ignorePrim->data + ignorePrim->num;
 			else
-				notIgnored = findIgnored(*ignore, p) == ignore->data + ignore->num;
-			HitTestFilter::Result r = filter ? filter->filterResult(p) : HitTestFilter::INCLUDE_PRIM;
-			if (notIgnored && r != HitTestFilter::IGNORE_PRIM) {
-				Vector3 c = p->getCoordinateFrame().translation;
-				float radius = p->getRadius();
-				Vector3 d = c - unitRay.origin;
-				float t = unitRay.direction.x * d.x + (d.y * unitRay.direction.y + d.z * unitRay.direction.z);
-				Vector3 closest = unitRay.origin + unitRay.direction * t;
-				if ((c - closest).magnitude() <= radius) {
-					Vector3 hit(0, 0, 0);
-					bool ins;
-					if (p->hitTest(unitRay, hit, ins)) {
-						Vector3 e = hit - unitRay.origin;
-						float tt = unitRay.direction.x * e.x + (e.y * unitRay.direction.y + e.z * unitRay.direction.z);
-						if (tt > 0.0f) {
-							switch (r) {
+				notIgnored = true;
+
+			HitTestFilter::Result result;
+			if (filter != 0)
+				result = filter->filterResult(primitive);
+			else
+				result = HitTestFilter::INCLUDE_PRIM;
+
+			if (notIgnored && result != HitTestFilter::IGNORE_PRIM) {
+				Vector3 worldPos = primitive->getCoordinateFrame().translation;
+				float radius = primitive->getRadius();
+
+				float along = (worldPos - unitRay.origin).dot(unitRay.direction);
+
+				if ((worldPos - (unitRay.origin + unitRay.direction * along)).magnitude() <= radius) {
+					Vector3 thisHitPoint(0.0f, 0.0f, 0.0f);
+					bool thisInside;
+
+					if (primitive->hitTest(unitRay, thisHitPoint, thisInside)) {
+						float distance = (thisHitPoint - unitRay.origin).dot(unitRay.direction);
+
+						if (distance > 0.0f) {
+							switch (result) {
 								case HitTestFilter::STOP_TEST:
-								if (tt < stopDist) {
-									stopDist = tt;
-									blocked = true;
+								if (distance < stopOffset) {
+									stopped = true;
+									stopOffset = distance;
 								}
 								break;
+
 								case HitTestFilter::INCLUDE_PRIM:
-								if (tt < bestDist) {
-									bestDist = tt;
-									hitSurface = ins;
-									hitPoint = hit;
-									best = p;
+								if (distance < bestOffset) {
+									inside = thisInside;
+									bestOffset = distance;
+									hitPoint = thisHitPoint;
+									bestPrimitive = primitive;
 								}
 								break;
 							}
@@ -194,8 +207,11 @@ namespace RBX
 				}
 			}
 		}
-		if (blocked && best && stopDist > bestDist)
-			blocked = false;
-		return best;
+
+		if (stopped && bestPrimitive != 0 && bestOffset < stopOffset) {
+			stopped = false;
+		}
+
+		return bestPrimitive;
 	}
 }

@@ -16,6 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #include "reflection/Metadata.h"
 namespace RBX
 {
@@ -32,17 +34,5 @@ namespace RBX
 			bool Class::askAddChild(const Instance* child) const
 			{
 				return dynamic_cast<const Members*>(child) != NULL;
-			}
-			void Classes::addClass(const ClassDescriptor& descriptor)
-			{
-				Class* found = static_cast<Class*>(findFirstChildByName(descriptor.name.toString()));
-				if (found) {
-					found->unknown_130 = false;
-					return;
-				}
-				boost::shared_ptr<Class> item = Creatable<Instance>::create<Class>();
-				item->setName(descriptor.name.toString());
-				item->unknown_130 = false;
-				item->setParent(this);
 			}
 }}}

@@ -1,3 +1,4 @@
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 // 2008-06 v8datamodel/Surfaces.cpp (application range 005ec000..005f0000): Surfaces members plus the 24 per-face
 // property descriptor statics they return. Inactive native unit against the read-only native v8datamodel/Surfaces.h.
 // Layout (constructor 005ecbb0): six 8-byte Surface members, Top +0x0 (NORM_Y), Bottom +0x8 (NORM_Y_NEG),
@@ -21,18 +22,6 @@ namespace RBX
 	// The descriptor GetSetImpl bodies add the face offset to the Surfaces* from getSurfaces 00598de0 with no
 	// switch (Top +0x00 Bottom +0x08 Left +0x10 Right +0x18 Front +0x20 Back +0x28), so the lookup is inline in
 	// this unit; the out-of-line copy at 005ecc00 stays what other units call.
-	inline Surface& Surfaces::operator[](NormalId face)
-	{
-		switch (face)
-		{
-		case NORM_Y: return Top;
-		case NORM_Y_NEG: return Bottom;
-		case NORM_X_NEG: return Left;
-		case NORM_X: return Right;
-		case NORM_Z_NEG: return Front;
-		default: return Back;
-		}
-	}
 
 	// INFERRED: nested GetSetImpl modelled on Reflection::PropDescriptor::GetSetImpl; the object is the PartInstance
 	// (DescribedBase +0x14, null-checked cast) and the member pointers (+4 getter, +8 setter) are Surface members.

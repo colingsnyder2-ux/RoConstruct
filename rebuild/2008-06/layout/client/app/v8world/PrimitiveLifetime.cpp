@@ -1,4 +1,5 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/part-embedded
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/part-embedded
 #undef _RELEASEASSERT
 // NATIVE_PRIMITIVE_NATIVE_BODY (batch 14): the part-embedded Primitive.h reaches native-headers/v8kernel/Body2008.h
 // (0xdc, pv +0x94) instead of the donor v8kernel/Body.h (pv +0x88); Contact / Joint come from the native
@@ -55,10 +56,6 @@ Edge* Primitive::getFirstEdge() const
     return joints.edges.size() > 0 ? joints.edges[0] : (contacts.edges.size() > 0 ? contacts.edges[0] : NULL);
 }
 
-Contact* Primitive::getFirstContact()
-{
-    return contacts.edges.size() > 0 ? static_cast<Contact*>(contacts.edges[0]) : NULL;
-}
 
 const G3D::CoordinateFrame& Primitive::getCoordinateFrame() const
 {
@@ -118,11 +115,6 @@ void Primitive::setController(Controller* _controller)
 
     if (controller != _controller)
         controller = _controller;
-}
-float Primitive::computeJointK() const
-{
-	Geometry::GeometryType type = geometry->getGeometryType();
-	return Constants::getJointK(geometry->getGridSize(), type == Geometry::GEOMETRY_BALL);
 }
 // STOPGAP: 2008-layout Primitive setters beating 2007-layout client_app_v8world_V8worldMiscI.cpp.obj
 // (whose setClump wrote to +0x2c, smashing contacts.otherPrimitives.num and leaving +0x5c clump NULL).

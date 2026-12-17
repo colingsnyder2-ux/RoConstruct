@@ -23,10 +23,12 @@ __declspec(noreturn) void __stdcall AfxThrowOleException(HRESULT sc);
 
 namespace ATL
 {
-	void __stdcall AtlThrowImpl(HRESULT hr)
+	inline void __stdcall AtlThrowImpl(HRESULT hr)
 	{
 		if (hr == 0x8007000EL)
 			AfxThrowMemoryException();
 		AfxThrowOleException(hr);
 	}
 }
+
+void (__stdcall *keep_AtlThrowImpl_00401000)(HRESULT) = &ATL::AtlThrowImpl;

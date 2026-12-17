@@ -16,6 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #include <string>
 #include <vector>
 #include <math.h>
@@ -157,10 +159,10 @@ namespace RBX
 		};
 		static inline int renderSurfaceType(SurfaceType type) {
 			switch (type) {
-				case STUDS: return 1;
-				case INLET: return 2;
-				case WELD: return 3;
-				case GLUE: return 4;
+				case WELD: return 1;
+				case GLUE: return 2;
+				case INLET: return 3;
+				case STUDS: return 4;
 				default: return 0;
 			}
 		}
@@ -294,9 +296,9 @@ namespace RBX
 				size.z = specialShape->scale.z * size.z;
 				switch (specialShape->meshType)
 				{
-					case 0: mesh = createHead(size, surfaces); break;
-					case 1: mesh = createTorso(size, surfaces); break;
-					case 2: mesh = createWedge(size, surfaces); break;
+					case 2: mesh = createHead(size, surfaces); break;
+					case 0: mesh = createTorso(size, surfaces); break;
+					case 1: mesh = createWedge(size, surfaces); break;
 					case 3: mesh = createSphere(size, surfaces); break;
 					case 4: mesh = createCylinder(size, surfaces); break;
 					case 6: mesh = createBlock(size, surfaces); break;

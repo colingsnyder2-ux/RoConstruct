@@ -16,6 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #include "Network/Replicator2008.h"
 #include "reflection/object.h"
 #include "reflection/property.h"
@@ -168,7 +170,6 @@ namespace RBX
 			boost::shared_ptr<Item> ptr;
 			ItemPtr(Item* p);
 		};
-		ItemPtr::ItemPtr(Item* p) : ptr(p) {}
 	}
 
 	struct InstanceIterator

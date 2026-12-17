@@ -1,3 +1,5 @@
+// native-flags: /I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// native-flags: /I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 // 2008-06 native RBX::Kernel (inactive); evidence in native-headers/v8kernel/Kernel2008.h.
 // Verified by tests/record_native_kernel_stages.py. Rows: the scalar deleting destructor 005fb0c0 (vtable 0084105c is
 // emitted here), numBodies 005faa20, numPoints 005faa30, numConnectors 005faa40. The constructor 005fb650 and the
@@ -13,14 +15,6 @@ namespace RBX
 	int Kernel::numKernels;
 
 	// 005fb650 (not exact: KernelData / CodeProfiler sizes)
-	Kernel::Kernel(IStage* upstream)
-		: IStage(upstream, NULL),
-		  inStepCode(false),
-		  kernelData(new KernelData()),
-		  profilingKernel(new Profiling::CodeProfiler("Kernel"))
-	{
-		++numKernels;
-	}
 
 	// 005faca0 (not exact: the donor ~KernelData is inline)
 	Kernel::~Kernel()
@@ -215,7 +209,7 @@ Cache* cache;
 }
 }
 
-void __cdecl initialize(void)
+inline void __cdecl initialize(void)
 {
 	PlayerNativeMaterial::cache = new PlayerNativeMaterial::Cache;
 }

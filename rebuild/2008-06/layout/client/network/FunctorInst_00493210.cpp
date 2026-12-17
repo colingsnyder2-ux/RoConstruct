@@ -1,4 +1,21 @@
-// 00493210: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
+// =============================================================================
+// FunctorInst_00493210.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/network/FunctorInst_00493210.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
 // INFERRED: std::allocator<void> (boost default) over the byte-identical [('ctor', 'function', 'fb')]
 #include <string>
 #include <vector>
@@ -14,31 +31,17 @@
 typedef boost::_bi::bind_t<void,void (*)(boost::shared_ptr<RBX::Instance>,boost::shared_ptr<RBX::RunService>,RBX::ContentProvider::RequestResult,boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > > >),boost::_bi::list4<boost::_bi::value<boost::shared_ptr<RBX::ModelInstance> >,boost::_bi::value<boost::shared_ptr<RBX::RunService> >,boost::arg<1>,boost::arg<2> > > F;
 template boost::slot<boost::function<void (RBX::ContentProvider::RequestResult, boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > > >), std::allocator<void> > >::slot(const F&);      // emits the function constructor at 00493210 as its callee
 
-// 00492a90: real name from the identity registry; body byte-proved against the native headers (named lane)
 #include "Network/Player.h"
 
-namespace boost {
-
-template<class Target, class Source>
-Target polymorphic_cast(Source* x);
-
-template<>
-RBX::Network::Player* polymorphic_cast<RBX::Network::Player*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase* x)
+namespace boost
 {
-	RBX::Network::Player* tmp = dynamic_cast<RBX::Network::Player*>(x);
-	if (tmp == 0)
-		throw std::bad_cast("bad cast");
-	return tmp;
-}
+
+	template<class Target, class Source>
+	Target polymorphic_cast(Source* x);
 
 }
 
-// 00496f50: real name from the identity registry; body byte-proved against the native headers (named lane)
 #include "Network/Players.h"
-
-template void std::list<RBX::Network::AbuseReport::Message, std::allocator<RBX::Network::AbuseReport::Message> >::_Incsize(std::list<RBX::Network::AbuseReport::Message, std::allocator<RBX::Network::AbuseReport::Message> >::size_type);
-
-// 004992e0: real name from the identity registry; body byte-proved against the native headers (named lane)
 
 class XmlElement;
 
@@ -52,24 +55,29 @@ template AbuseVisitFn std::for_each<AbuseMsgList::_Iterator<1>, AbuseVisitFn>(
 	AbuseMsgList::_Iterator<1> last,
 	AbuseVisitFn f);
 
-// 00496c20: translated from its byte-exact mined analog against the 2007 rbxgs donor headers (donor_translate.py); byte-proved standalone
-
 typedef boost::shared_ptr<void> Shared;
 
-namespace RBX {
-    void __cdecl makeGuidString(std::string& s);
+namespace RBX
+{
+	void __cdecl makeGuidString(std::string& s);
 }
 
 struct S {
-    std::string first;
-    std::string second;
-    Shared owner;
-    Shared empty;
-    S(const char* text, Shared value);
+	std::string first;
+	std::string second;
+	Shared owner;
+	Shared empty;
+	S(const char* text, Shared value);
 };
 
 S::S(const char* text, Shared value)
-    : first(), second(text), owner(value), empty()
+	: first(), second(text), owner(value), empty()
 {
-    RBX::makeGuidString(first);
+	RBX::makeGuidString(first);
 }
+
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
+template void std::list<RBX::Network::AbuseReport::Message,
+    std::allocator<RBX::Network::AbuseReport::Message> >::_Incsize(std::list<RBX::Network::AbuseReport::Message,
+    std::allocator<RBX::Network::AbuseReport::Message> >::size_type);

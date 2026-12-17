@@ -1,5 +1,5 @@
 // =============================================================================
-// OgreAuto_RBX_Lua_FunctionRef.cpp
+// FunctionRef.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
@@ -16,16 +16,18 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #include "script/ThreadRef.h"
 
 namespace RBX
 {
-namespace Lua
-{
-FunctionRef::FunctionRef()
-    : ThreadRef()
-{
-    functionId = 0;
-}
-}
+	namespace Lua
+	{
+		inline FunctionRef::FunctionRef()
+			: ThreadRef()
+		{
+			functionId = 0;
+		}
+	}
 }

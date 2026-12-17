@@ -16,6 +16,10 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/Hopper.h"
@@ -48,14 +52,5 @@ namespace RBX
 			ScriptContext::propScriptsDisabled.setValue(script, false);
 		}
 	}
-	DataModel::~DataModel()
-	{
-		if (runService)
-			runService->Notifier<RunService, RunTransition>::removeListener(this);
-	}
 
-	template<> const Name& NonFactoryProduct<ServiceProvider, sDataModel>::getClassName() const
-	{
-		return Name::declare<sDataModel>();
-	}
 }

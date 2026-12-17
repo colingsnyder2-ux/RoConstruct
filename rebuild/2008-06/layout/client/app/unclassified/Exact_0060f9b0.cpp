@@ -16,6 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #include <limits>
 #include <algorithm>
 namespace G3D
@@ -77,11 +79,11 @@ namespace RBX
 	public:
 		Extents() {}
 		static Extents vv(const Vector3& v0, const Vector3& v1);
-		Vector3 getCorner(int index) const;
+		Vector3 getCornerLocal(int index) const;
 		Extents express(const CoordinateFrame& from, const CoordinateFrame& to);
 		Vector3 low, high;
 	};
-	Vector3 Extents::getCorner(int i) const
+	Vector3 Extents::getCornerLocal(int i) const
 	{
 		const Vector3* corners = &low;
 		return Vector3(corners[i / 4].x, corners[i / 2 % 2].y, corners[i % 2].z);
@@ -92,7 +94,7 @@ namespace RBX
 		Vector3 maxC(-Math::inf(), -Math::inf(), -Math::inf());
 
 		for (int i = 0; i < 8; ++i) {
-			const Vector3 inOther = expressInFrame.pointToObjectSpace(myFrame.pointToWorldSpace(getCorner(i)));
+			const Vector3 inOther = expressInFrame.pointToObjectSpace(myFrame.pointToWorldSpace(getCornerLocal(i)));
 
 			minC = minC.min(inOther);
 			maxC = maxC.max(inOther);

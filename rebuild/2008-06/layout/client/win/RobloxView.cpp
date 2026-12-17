@@ -16,6 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #include "CRobloxView.h"
 #include "CRobloxDoc.h"
 #include "CWorkspace.h"
@@ -52,61 +54,52 @@ inline RBX::VerbContainer* workspaceVerbs(RBX::Workspace* workspace) {
 
 void CRobloxView::OnInitialUpdate() {
 	try {
-	detachDataModel();                       // 0045a2f0
-	window.setDataModel(0);                  // 0045f7b0
-	owner_170.reset();                       // 00456e80
-	CView::OnInitialUpdate();                // 006a0cc2
-	window.setDataModel(DOC()->workspace);
-	owner_170 = DOC()->workspace->getDataModel();                  // 0046a940, 004025b0
-	RBX::DataModel::Lock lock(owner_170); // 00411b40
-	if (slot_1d8) {
-		IDispatch** site = &slot_1d8->external.p;
-		IWorkspace* workspace = DOC()->workspace;
-		if (*site != workspace) {
-			if (workspace) workspace->AddRef();
-			if (*site) (*site)->Release();
-			*site = workspace;
+		detachDataModel();                       // 0045a2f0
+		window.setDataModel(0);                  // 0045f7b0
+		owner_170.reset();                       // 00456e80
+		CView::OnInitialUpdate();                // 006a0cc2
+		window.setDataModel(DOC()->workspace);
+		owner_170 = DOC()->workspace->getDataModel();                  // 0046a940, 004025b0
+		RBX::DataModel::Lock lock(owner_170); // 00411b40
+		if (slot_1d8) {
+			IDispatch** site = &slot_1d8->external.p;
+			IWorkspace* workspace = DOC()->workspace;
+			if (*site != workspace) {
+				if (workspace) workspace->AddRef();
+				if (*site) (*site)->Release();
+				*site = workspace;
+			}
 		}
-	}
-	RBX::Notifier<RBX::ServiceProvider, RBX::ServiceAdded>::connect(owner_170.get(), this);
-	RBX::Notifier<RBX::ServiceProvider, RBX::ServiceRemoving>::connect(owner_170.get(), this);
-	setVerbParent(workspaceVerbs(DM()->getWorkspace()));                    // 00583210
-	slot_1e0.reset(new InsertModelFromRobloxVerb(this, DM()));              // 00458ec0
-	slot_1dc.reset(new HelpCommand(this, DM()));
-	slot_1e4.reset(new ToggleFullscreenVerb(DM()));
-	slot_1e8.reset(new ToggleIDEModeVerb(DM()));
-	slot_1ec.reset(new LockPlayModeVerb(DM()));
-	bindExisting(0x8027, DM()->getWorkspace()->getVerb(std::string("CameraPanLeft")));
-	bindExisting(0x8028, DM()->getWorkspace()->getVerb(std::string("CameraPanRight")));
-	bindExisting(0x8029, DM()->getWorkspace()->getVerb(std::string("CameraTiltUp")));
-	bindExisting(0x802a, DM()->getWorkspace()->getVerb(std::string("CameraTiltDown")));
-	bindExisting(0x802b, DM()->getWorkspace()->getVerb(std::string("CameraZoomIn")));
-	bindExisting(0x802c, DM()->getWorkspace()->getVerb(std::string("CameraZoomOut")));
-	bindExisting(0x80a6, DM()->getWorkspace()->getVerb(std::string("CameraCenter")));
-	bindExisting(0x802d, DM()->getWorkspace()->getVerb(std::string("CameraZoomExtents")));
-	bindExisting(0x80d7, DM()->getWorkspace()->getVerb(std::string("CameraModelView")));
-	bindName(0x802f, RBX::Name::lookup("FixedCamera"));
-	bindName(0x8030, RBX::Name::lookup("AttachCamera"));
-	bindName(0x80a3, RBX::Name::lookup("TrackCamera"));
-	bindName(0x8032, RBX::Name::lookup("FollowCamera"));
-	bindName(0x80a2, RBX::Name::lookup("WatchCamera"));
-	bindName(0x8043, RBX::Name::lookup("SelectionRotate"));
-	bindName(0x8044, RBX::Name::lookup("SelectionTilt"));
-	window.finishAttach();                                            // 0045ead0
-	if (RBX::ChangeHistoryService* history = DM()->create<RBX::ChangeHistoryService>()) history->initializeBase(); // 00452a00, 0058c5e0
+		RBX::Notifier<RBX::ServiceProvider, RBX::ServiceAdded>::connect(owner_170.get(), this);
+		RBX::Notifier<RBX::ServiceProvider, RBX::ServiceRemoving>::connect(owner_170.get(), this);
+		setVerbParent(workspaceVerbs(DM()->getWorkspace()));                    // 00583210
+		slot_1e0.reset(new InsertModelFromRobloxVerb(this, DM()));              // 00458ec0
+		slot_1dc.reset(new HelpCommand(this, DM()));
+		slot_1e4.reset(new ToggleFullscreenVerb(DM()));
+		slot_1e8.reset(new ToggleIDEModeVerb(DM()));
+		slot_1ec.reset(new LockPlayModeVerb(DM()));
+		bindExisting(0x8027, DM()->getWorkspace()->getVerb(std::string("CameraPanLeft")));
+		bindExisting(0x8028, DM()->getWorkspace()->getVerb(std::string("CameraPanRight")));
+		bindExisting(0x8029, DM()->getWorkspace()->getVerb(std::string("CameraTiltUp")));
+		bindExisting(0x802a, DM()->getWorkspace()->getVerb(std::string("CameraTiltDown")));
+		bindExisting(0x802b, DM()->getWorkspace()->getVerb(std::string("CameraZoomIn")));
+		bindExisting(0x802c, DM()->getWorkspace()->getVerb(std::string("CameraZoomOut")));
+		bindExisting(0x80a6, DM()->getWorkspace()->getVerb(std::string("CameraCenter")));
+		bindExisting(0x802d, DM()->getWorkspace()->getVerb(std::string("CameraZoomExtents")));
+		bindExisting(0x80d7, DM()->getWorkspace()->getVerb(std::string("CameraModelView")));
+		bindName(0x802f, RBX::Name::lookup("FixedCamera"));
+		bindName(0x8030, RBX::Name::lookup("AttachCamera"));
+		bindName(0x80a3, RBX::Name::lookup("TrackCamera"));
+		bindName(0x8032, RBX::Name::lookup("FollowCamera"));
+		bindName(0x80a2, RBX::Name::lookup("WatchCamera"));
+		bindName(0x8043, RBX::Name::lookup("SelectionRotate"));
+		bindName(0x8044, RBX::Name::lookup("SelectionTilt"));
+		window.finishAttach();                                            // 0045ead0
+		if (RBX::ChangeHistoryService* history = DM()->create<RBX::ChangeHistoryService>()) history->initializeBase(); // 00452a00, 0058c5e0
 	} catch (std::exception& error) {
 		reportViewException(error);                                   // 0044aa70
 	}
 }
-
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template class std::_Vector_const_iterator<RBX::Listener<RBX::ServiceProvider,RBX::ServiceAdded> *,std::allocator<RBX::Listener<RBX::ServiceProvider,RBX::ServiceAdded> *> >;
-template class std::_Vector_const_iterator<RBX::Listener<RBX::ServiceProvider,RBX::ServiceRemoving> *,std::allocator<RBX::Listener<RBX::ServiceProvider,RBX::ServiceRemoving> *> >;
-template class std::_Vector_iterator<RBX::Listener<RBX::ServiceProvider,RBX::ServiceAdded> *,std::allocator<RBX::Listener<RBX::ServiceProvider,RBX::ServiceAdded> *> >;
-template class std::_Vector_iterator<RBX::Listener<RBX::ServiceProvider,RBX::ServiceRemoving> *,std::allocator<RBX::Listener<RBX::ServiceProvider,RBX::ServiceRemoving> *> >;
-template class std::vector<RBX::Listener<RBX::ServiceProvider,RBX::ServiceAdded> *,std::allocator<RBX::Listener<RBX::ServiceProvider,RBX::ServiceAdded> *> >;
-template class std::vector<RBX::Listener<RBX::ServiceProvider,RBX::ServiceRemoving> *,std::allocator<RBX::Listener<RBX::ServiceProvider,RBX::ServiceRemoving> *> >;
 
 #include "Network/Players.h"
 
@@ -116,25 +109,25 @@ void setActiveDocument(bool active, CRobloxDoc* document);
 IMPLEMENT_DYNCREATE(CRobloxView, CView)
 
 BEGIN_MESSAGE_MAP(CRobloxView, CView)
-	ON_COMMAND(ID_FILE_PRINT, &CView::OnFilePrint)
-	ON_COMMAND(ID_FILE_PRINT_DIRECT, &CView::OnFilePrint)
-	ON_COMMAND(ID_FILE_PRINT_PREVIEW, &CView::OnFilePrintPreview)
-	ON_WM_SIZE()
-	ON_WM_CREATE()
-	ON_WM_ERASEBKGND()
-	ON_WM_DESTROY()
-	ON_MESSAGE(WM_USER + 107, &CRobloxView::updateReflector)
-	ON_MESSAGE(WM_USER + 108, &CRobloxView::closeToolbox)
-	ON_COMMAND(0x8020, &CRobloxView::OnInsertFromFileAt)
-	ON_COMMAND(0x80d6, &CRobloxView::OnInsertFromFile)
-	ON_WM_CONTEXTMENU()
-	ON_WM_SETFOCUS()
-	ON_COMMAND(0x80fc, &CRobloxView::OnWindowCommand)
-	ON_UPDATE_COMMAND_UI(0x80fe, &CRobloxView::OnUpdateToolboxCheck)
-	ON_COMMAND(0x80fe, &CRobloxView::toggleToolbox)
-	ON_COMMAND(0x80fd, &CRobloxView::showHelp)
-	ON_COMMAND(0x800c, &CRobloxView::openToolboxPage)
-	ON_UPDATE_COMMAND_UI(0x800c, &CRobloxView::OnUpdateAlwaysEnable)
+ON_COMMAND(ID_FILE_PRINT, &CView::OnFilePrint)
+ON_COMMAND(ID_FILE_PRINT_DIRECT, &CView::OnFilePrint)
+ON_COMMAND(ID_FILE_PRINT_PREVIEW, &CView::OnFilePrintPreview)
+ON_WM_SIZE()
+ON_WM_CREATE()
+ON_WM_ERASEBKGND()
+ON_WM_DESTROY()
+ON_MESSAGE(WM_USER + 107, &CRobloxView::updateReflector)
+ON_MESSAGE(WM_USER + 108, &CRobloxView::closeToolbox)
+ON_COMMAND(0x8020, &CRobloxView::OnInsertFromFileAt)
+ON_COMMAND(0x80d6, &CRobloxView::OnInsertFromFile)
+ON_WM_CONTEXTMENU()
+ON_WM_SETFOCUS()
+ON_COMMAND(0x80fc, &CRobloxView::OnWindowCommand)
+ON_UPDATE_COMMAND_UI(0x80fe, &CRobloxView::OnUpdateToolboxCheck)
+ON_COMMAND(0x80fe, &CRobloxView::toggleToolbox)
+ON_COMMAND(0x80fd, &CRobloxView::showHelp)
+ON_COMMAND(0x800c, &CRobloxView::openToolboxPage)
+ON_UPDATE_COMMAND_UI(0x800c, &CRobloxView::OnUpdateAlwaysEnable)
 END_MESSAGE_MAP()
 
 CRobloxView::CRobloxView() : RBX::VerbContainer(0), window(0), slot_1d8(0) {
@@ -177,18 +170,16 @@ void CRobloxView::OnEndPrinting(CDC* pDC, CPrintInfo* pInfo) {}
 void CRobloxView::OnDraw(CDC* pDC) {
 }
 
-// 0045a030: the ServiceAdded twin of onEvent(ServiceRemoving) 00459d60 (CRobloxViewRecovery.cpp): same class-name
-// tests, PostMessageA(0x46b), and the Players SuperSafeChanged listener added instead of removed.
 // INFERRED: source shape mirrors 00459d60; the 0045a030 disassembly has the same compares, post and addListener (0x4218a0).
 void CRobloxView::onEvent(const RBX::ServiceProvider*, RBX::ServiceAdded event)
 {
-    if (event.service->getClassName() == "NetworkClient" || event.service->getClassName() == "Players")
-        ::PostMessageA(m_hWnd, 0x46b, 0, 0);
-    if (event.service->getClassName() == "Players") {
-        RBX::Listener<RBX::Network::Players, RBX::SuperSafeChanged>* listener = this;
-        RBX::Network::Players* players = static_cast<RBX::Network::Players*>(event.service.get());
-        if (players) players->RBX::Notifier<RBX::Network::Players, RBX::SuperSafeChanged>::addListener(listener);
-    }
+	if (event.service->getClassName() == "NetworkClient" || event.service->getClassName() == "Players")
+		::PostMessageA(m_hWnd, 0x46b, 0, 0);
+	if (event.service->getClassName() == "Players") {
+		RBX::Listener<RBX::Network::Players, RBX::SuperSafeChanged>* listener = this;
+		RBX::Network::Players* players = static_cast<RBX::Network::Players*>(event.service.get());
+		if (players) players->RBX::Notifier<RBX::Network::Players, RBX::SuperSafeChanged>::addListener(listener);
+	}
 }
 
 void CRobloxView::detachDataModel() {
@@ -208,14 +199,8 @@ void CRobloxView::detachDataModel() {
 	RBX::Network::Players* players = RBX::ServiceProvider::find<RBX::Network::Players>(getDataModel().get());
 	if (players)
 		players->RBX::Notifier<RBX::Network::Players, RBX::SuperSafeChanged>::removeListener(
-			static_cast<RBX::Listener<RBX::Network::Players, RBX::SuperSafeChanged>*>(this));
+		static_cast<RBX::Listener<RBX::Network::Players, RBX::SuperSafeChanged>*>(this));
 }
-
-template class RBX::Listener<RBX::Network::Players,RBX::SuperSafeChanged>;
-template class RBX::Listener<RBX::ServiceProvider,RBX::ServiceAdded>;
-template class RBX::Listener<RBX::ServiceProvider,RBX::ServiceRemoving>;
-template class boost::scoped_ptr<RBX::Verb>;
-template class std::map<unsigned int,RBX::Name const *,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,RBX::Name const *> > >;
 
 void CRobloxView::toggleToolbox()
 {
@@ -269,24 +254,6 @@ void CRobloxView::layout()
 		reflector.MoveWindow(0, h, w, 0x14, 1);
 }
 
-void CRobloxView::showHelp()
-{
-	CStringA applicationBaseUrl();
-	class CBrowserView* showBrowserPopup(tagRECT, CWnd*, CStringA, IDispatch*);
-
-	tagRECT rect;
-	::GetClientRect(window.m_hWnd, &rect);
-	::InflateRect(&rect, -12, -12);
-
-	rect.right = (rect.right - rect.left) / 2;
-	int height = rect.bottom - rect.top;
-	int limit = 480;
-	const int& m = height < limit ? height : limit;
-	rect.bottom = m - rect.top;
-
-	showBrowserPopup(rect, &window, applicationBaseUrl() + "/Game/Help.aspx", 0);
-}
-
 int CRobloxView::OnCreate(LPCREATESTRUCT lpCreateStruct) {
 	RECT rect;
 	if (CView::OnCreate(lpCreateStruct) == -1)
@@ -325,36 +292,11 @@ void CRobloxView::OnInsertFromFileAt() {
 	insertFromFile(2);   // 00459550: push 2
 }
 
-// rw: updateReflector body from layout-snapshot client/app/unclassified/CRobloxView.cpp (byte-proved there)
-// 0045a140: shows the reflector pane while a client is present and super-safe mode is off.
 // INFERRED: local flag layout and the inlined find<Players>(const Instance*) null check (00491d50); byte-proved (IDENTICAL).
-LRESULT CRobloxView::updateReflector(WPARAM, LPARAM)
-{
-    if (m_hWnd) {
-        RBX::DataModel::Lock lock(owner_170);
-        bool show = false;
-        RBX::Network::Players* players = RBX::ServiceProvider::find<RBX::Network::Players>(getDataModel().get());
-        if (players) {
-            if (RBX::Network::Players::clientIsPresent(getDataModel().get(), true) && !players->superSafeOn())
-                show = true;
-        }
-        bool shown = reflector.m_hWnd != 0;
-        if (show != shown) {
-            if (show)
-                reflector.initialize(this, const_cast<RBX::DataModel*>(getDataModel().get())); // 00432f20 (native header name; layout snapshot says create)
-            else
-                reflector.DestroyWindow();
-            layout();
-        }
-    }
-    return 0;
-}
 
 void CRobloxView::OnUpdateAlwaysEnable(CCmdUI* pCmdUI) {
 	pCmdUI->Enable(TRUE);
 }
-
-// insertFromFile(int) 00459420: defined by its own unit (empty stub removed; rv168 parity).
 
 void CRobloxView::onEvent(const RBX::Network::Players *, RBX::SuperSafeChanged)
 {
@@ -365,8 +307,8 @@ void CRobloxView::onEvent(const RBX::Network::Players *, RBX::SuperSafeChanged)
 #include <G3D/System.h>
 
 namespace RBX { namespace Network {
-class Client { public: static bool clientIsPresent(const Instance*, bool); };
-} }
+		class Client { public: static bool clientIsPresent(const Instance*, bool); };
+	} }
 
 InsertModelFromRobloxVerb::InsertModelFromRobloxVerb(CRobloxView* view, RBX::DataModel* model)
 	: RBX::Verb(model, "ToggleToolbox"), view(view), model(model), createdAt(G3D::System::getTick()) {}
@@ -398,3 +340,24 @@ void HelpCommand::doIt(RBX::IDataState* dataState)
 {
 	view->PostMessageA(0x111, 0x80fd, 0);
 }
+
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
+template class std::_Vector_const_iterator<RBX::Listener<RBX::ServiceProvider,RBX::ServiceAdded> *,
+    std::allocator<RBX::Listener<RBX::ServiceProvider,RBX::ServiceAdded> *> >;
+template class std::_Vector_const_iterator<RBX::Listener<RBX::ServiceProvider,RBX::ServiceRemoving> *,
+    std::allocator<RBX::Listener<RBX::ServiceProvider,RBX::ServiceRemoving> *> >;
+template class std::_Vector_iterator<RBX::Listener<RBX::ServiceProvider,RBX::ServiceAdded> *,
+    std::allocator<RBX::Listener<RBX::ServiceProvider,RBX::ServiceAdded> *> >;
+template class std::_Vector_iterator<RBX::Listener<RBX::ServiceProvider,RBX::ServiceRemoving> *,
+    std::allocator<RBX::Listener<RBX::ServiceProvider,RBX::ServiceRemoving> *> >;
+template class std::vector<RBX::Listener<RBX::ServiceProvider,RBX::ServiceAdded> *,
+    std::allocator<RBX::Listener<RBX::ServiceProvider,RBX::ServiceAdded> *> >;
+template class std::vector<RBX::Listener<RBX::ServiceProvider,RBX::ServiceRemoving> *,
+    std::allocator<RBX::Listener<RBX::ServiceProvider,RBX::ServiceRemoving> *> >;
+template class RBX::Listener<RBX::Network::Players,RBX::SuperSafeChanged>;
+template class RBX::Listener<RBX::ServiceProvider,RBX::ServiceAdded>;
+template class RBX::Listener<RBX::ServiceProvider,RBX::ServiceRemoving>;
+template class boost::scoped_ptr<RBX::Verb>;
+template class std::map<unsigned int,RBX::Name const *,std::less<unsigned int>,
+    std::allocator<std::pair<unsigned int const ,RBX::Name const *> > >;

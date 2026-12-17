@@ -16,6 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #include "v8datamodel/Camera.h"
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/ICameraOwner.h"
@@ -51,13 +53,13 @@ namespace RBX
 		Reflection::PropertyDescriptor::STANDARD);
 
 	// No out-of-line copy in the binary (inlined at every call site).
-	void Camera::tellCameraMoved()
+	inline void Camera::tellCameraMoved()
 	{
 		if (ICameraOwner* owner = getCameraOwner())
 			owner->cameraMoved();
 	}
 
-	void Camera::setGCameraCoordinateFrame(const G3D::CoordinateFrame& coord)
+	inline void Camera::setGCameraCoordinateFrame(const G3D::CoordinateFrame& coord)
 	{
 		if (Math::legalCameraCoord(coord))
 			gCamera.setCoordinateFrame(coord);

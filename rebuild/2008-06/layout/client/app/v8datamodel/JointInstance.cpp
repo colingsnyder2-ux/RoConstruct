@@ -1,3 +1,4 @@
+// native-flags: /I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded
 #undef _RELEASEASSERT
 // 2008-06 RBX::JointInstance IRenderable rows of the v8datamodel/JointInstance.cpp unit (inactive), built against the
 // committed native v8datamodel/JointInstance.h (read-only; the getset factories of the same unit are in
@@ -187,10 +188,6 @@ namespace RBX
 
 	// 005e49a0: vendor JointInstance.cpp default constructor.
 	// INFERRED: base ctor (005e4010) is DescribedCreatable<Glue, JointInstance, sGlue>(Joint*).
-	Glue::Glue()
-		: DescribedCreatable<Glue, JointInstance, sGlue>(reinterpret_cast<Joint*>(new GlueJoint()))
-	{
-	}
 }
 
 static RBX::Reflection::RefPropDescriptor<RBX::AutoJoint, RBX::PartInstance> prop_Part0("Part0", "Data", &RBX::AutoJoint::getPart0, &RBX::AutoJoint::setPart0, RBX::Reflection::PropertyDescriptor::STANDARD);
@@ -436,12 +433,6 @@ boost::shared_ptr<Object> __stdcall sub_004a38d0()
 
 struct Matrix3;
 
-void __cdecl rotate(::Matrix3& matrix, float angle)
-{
-	G3D::Matrix3& m = reinterpret_cast<G3D::Matrix3&>(matrix);
-	G3D::Matrix3 r = G3D::Matrix3::fromAxisAngle(G3D::Vector3::unitY(), angle);
-	m = r * m;
-}
 
 // 0076baf0: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
 #include "LocalBackpack2008/LocalBackpack2008.h"
@@ -460,8 +451,6 @@ template boost::shared_ptr<RBX::Reflection::Metadata::Classes> RBX::Creatable<RB
 
 namespace RBX {
 // Template base follows the JointInstance.h declaration (binary RTTI binds DescribedCreatable<Snap, JointInstance, sSnap>).
-Snap::Snap(Joint* joint) : DescribedCreatable<Snap, JointInstance, sSnap>(joint) { setName(sSnap); }  // 005e44f0
-Snap::Snap() : DescribedCreatable<Snap, JointInstance, sSnap>(new SnapJoint()) { setName(sSnap); }    // 005e4600
 Weld::Weld(Joint* joint) : DescribedCreatable<Weld, JointInstance, sWeld>(joint) { setName(sWeld); }  // 005e4710
 Weld::Weld() : DescribedCreatable<Weld, JointInstance, sWeld>(new WeldJoint()) { setName(sWeld); }    // 005e4810
 }

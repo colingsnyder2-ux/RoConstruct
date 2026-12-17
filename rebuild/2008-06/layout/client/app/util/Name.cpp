@@ -1,19 +1,36 @@
+// =============================================================================
+// Name.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/util/Name.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
 #include <cstddef>
 
-namespace RBX {
-namespace RenderBase {
-// INFERRED: free function 00553f90 (AggregateChunk) used by 007f2bd0.
-int AggregateChunk(const char* name, int size);
-}
+namespace boost { class mutex; }
+boost::mutex& moo2();
+namespace RBX
+{
+	namespace RenderBase
+	{
+		// INFERRED: free function 00553f90 (AggregateChunk) used by 007f2bd0.
+		int AggregateChunk(const char* name, int size);
+	}
 }
 
 // dnr: func_007f2bd0 dropped: the n62 Name object has no such body and RenderBase::AggregateChunk is not linked
 
-
-
-
-// 2008-06 native RBX::PhysicsService (inactive); evidence in native-headers/v8datamodel/PhysicsService.h.
-// Unsplit/combined: includes onEvent bodies and service find/create (mew 5fe2214 integration, native-doc link).
 #include "engine-world/v8world/World.h"
 #include "v8datamodel/PhysicsService.h"
 #include "v8datamodel/PartInstance.h"
@@ -32,7 +49,6 @@ namespace RBX
 	template<class D, const char* N>
 	const Name& NonFactoryProduct<D, N>::getClassName() const { return className(); }
 
-	// Dynamic initializers 007f6e40, 007f6e60 (atexit 007ffa50 / 007ffa10 region).
 	Reflection::SignalDesc<PhysicsService, void(boost::shared_ptr<Instance>)> PhysicsService::eventAdded("AssemblyAdded", "part");
 	Reflection::SignalDesc<PhysicsService, void(boost::shared_ptr<Instance>)> PhysicsService::eventRemoved("AssemblyRemoved", "part");
 
@@ -74,50 +90,39 @@ namespace RBX
 		boost::call_once(&callDoGetClassIndex<Class>, flag);
 		return doGetClassIndex<Class>();
 	}
-template<> PhysicsService* ServiceProvider::find<PhysicsService>() const; // dnr: defined in PhysicsServiceFind.cpp (LNK4006 dup cut)
-
-
-
-
-
-
-
-
-
-
-
+	template<> PhysicsService* ServiceProvider::find<PhysicsService>() const; // dnr: defined in PhysicsServiceFind.cpp (LNK4006 dup cut)
 
 	template boost::shared_ptr<PhysicsService> Creatable<Instance>::create<PhysicsService>();
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::PartInstance *> >;
 template class std::_Tree<std::_Tset_traits<RBX::PartInstance *,std::less<RBX::PartInstance *>,std::allocator<RBX::PartInstance *>,0> >;
 template class std::allocator<RBX::PartInstance *>;
 template class std::allocator<std::_Tree_nod<std::_Tset_traits<RBX::PartInstance *,std::less<RBX::PartInstance *>,std::allocator<RBX::PartInstance *>,0> >::_Node *>;
 template class std::pair<std::_Tree<std::_Tset_traits<RBX::PartInstance *,std::less<RBX::PartInstance *>,std::allocator<RBX::PartInstance *>,0> >::iterator,std::_Tree<std::_Tset_traits<RBX::PartInstance *,std::less<RBX::PartInstance *>,std::allocator<RBX::PartInstance *>,0> >::iterator>;
 
-// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
 template void RBX::Name::callDoDeclare<RBX::sPhysicsService>();
 
 #include "util/Name.h"
 
 // INFERRED: the callee at 0x00401a00 is unnamed, so it is declared with the fn_ convention.
-// The target is a tail jump to it, which is probably the inlined doDeclare body.
 extern "C" void fn_00401a00();
 
-namespace RBX {
-
-// INFERRED: sRunService is declared as `extern char* sRunService`, matching the mangled template argument.
-extern char* sRunService;
-
-// INFERRED: Name::callDoDeclare is assumed to be declared in the header as a private static template member.
-// dsw: inline = select-any COMDAT; the strong explicit specialization was the dup-row loser
-template<>
-inline void Name::callDoDeclare<&sRunService>()
+namespace RBX
 {
-    fn_00401a00();
-}
+
+	// INFERRED: sRunService is declared as `extern char* sRunService`, matching the mangled template argument.
+	extern char* sRunService;
+
+	// INFERRED: Name::callDoDeclare is assumed to be declared in the header as a private static template member.
+	// dsw: inline = select-any COMDAT; the strong explicit specialization was the dup-row loser
+	template<>
+	inline void Name::callDoDeclare<&sRunService>()
+	{
+		fn_00401a00();
+	}
 
 }
 
@@ -125,12 +130,6 @@ inline void Name::callDoDeclare<&sRunService>()
 
 // intentionally outside of the RBX namespace
 boost::once_flag flag = BOOST_ONCE_INIT;
-
-boost::mutex& moo2()
-{
-	static boost::mutex mutex2;
-	return mutex2;
-}
 
 void initMoo()
 {
@@ -140,7 +139,7 @@ void initMoo()
 static const RBX::Name* nullName;
 static void initNullName()
 {
-    nullName = &RBX::Name::declare("", 0);
+	nullName = &RBX::Name::declare("", 0);
 }
 
 namespace RBX
@@ -166,10 +165,10 @@ namespace RBX
 
 	const Name& Name::getNullName()
 	{
-        static boost::once_flag nullNameFlag = BOOST_ONCE_INIT;
-        boost::call_once(initNullName, nullNameFlag);
-        return *nullName;
-    }
+		static boost::once_flag nullNameFlag = BOOST_ONCE_INIT;
+		boost::call_once(initNullName, nullNameFlag);
+		return *nullName;
+	}
 
 	const Name& Name::declare(const char* sName, int dictionaryIndex)
 	{
@@ -201,7 +200,7 @@ namespace RBX
 
 	const Name& Name::lookup(const std::string& sName)
 	{
-		                            ;
+		;
 		boost::mutex::scoped_lock scoped_lock(mutex());
 
 		NamMap::iterator iter = namMap().find(sName);
@@ -226,27 +225,10 @@ namespace RBX
 	}
 }
 
-// 2008-06 native ServiceProvider / Creatable template instances for Stats::StatsService in the CRobloxReportView unit
-// (application range 00454000..00460000, inactive). Verified by tests/record_native_app_unit454_2008.py. All headers
-// are read-only here.
-//
-// The rows lie in the COMDAT run of the CRobloxReportView unit (vtable 0081888c), whose setDataModel 00458700 calls
-// dataModel->create<Stats::StatsService>():
-//   * ServiceProvider::doGetClassIndex<StatsService>() 00455ea0 (91 B, `static size_t index = newIndex()`, newIndex
-//     00572690) and callDoGetClassIndex<StatsService>() 00456400 (5 B, a tail jump);
-//   * ServiceProvider::find<StatsService>() const 00457b60 (320 B): getClassIndex (call_once 00557330 on 00456400),
-//     serviceArray (+0x190) resize / lookup, findServiceByClassName(className()) 00572a90, the serviceArray store;
-//   * ServiceProvider::create<StatsService>() const 00458610 (228 B): find, else Creatable<Instance>::create, the
-//     serviceArray store and setParent(this) 0055a8f0;
-//   * Creatable<Instance>::create<StatsService>() 00458590 (120 B: malloc 0x130, StatsService() 00458520) and
-//     shared_ptr<StatsService>(StatsService*, Creatable<Instance>::Deleter) 00456f10 (171 B).
-// v8tree/Service.h and util/Object.h declare these templates without bodies; the definitions below are the ones
-// AppUnit48C_2008Services.cpp uses.
 #include "stats/Stats.h"
 
 namespace RBX
 {
-
 
 	template<class Class> Class* ServiceProvider::find() const
 	{
@@ -289,46 +271,35 @@ namespace RBX
 	template Stats::StatsService* ServiceProvider::create<Stats::StatsService>() const;
 }
 
-// boost::shared_dynamic_cast<Stats::Item>(const shared_ptr<Instance>&) 00456ee0 (37 B) and the shared_ptr<Stats::Item>
-// dynamic_cast_tag constructor 00456360 (142 B: __RTDynamicCast Instance 0092907c -> Stats::Item 009320f4, the
-// shared_count copy, and the reset through shared_count::operator= 004025b0 when the cast fails); both callers of
-// 00456ee0 are the report view's ChildAdded / ChildRemoved handlers 004582f0 / 004581a0 in this unit.
 template boost::shared_ptr<RBX::Stats::Item> boost::shared_dynamic_cast<RBX::Stats::Item, RBX::Instance>(
 	const boost::shared_ptr<RBX::Instance>&);
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class boost::shared_ptr<RBX::Stats::Item>;
 template class boost::shared_ptr<RBX::Stats::StatsService>;
 
 #include "v8datamodel/DataModel.h"
 
-namespace RBX {
-char sDataModel[] = "DataModel";
+namespace RBX
+{
+	char sDataModel[] = "DataModel";
 }
 
-// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
 template void RBX::Name::callDoDeclare<RBX::sDataModel>();
 
-// 00553970: translated from its byte-exact mined analog against the 2007 rbxgs donor headers (donor_translate.py); byte-proved standalone
 #include <boost/thread/mutex.hpp>
-
-boost::mutex& __cdecl moo2(void);
-
 
 #include "reflection/Metadata.h"
 
-namespace RBX {
-template<> const Name& NonFactoryProduct<Instance, Reflection::Metadata::sItem>::getClassName() const
+namespace RBX
 {
-    return Name::declare<Reflection::Metadata::sItem>();
-}
-namespace Reflection { namespace Metadata {
-Item::Item() : unknown_130(true), unknown_131(false), unknown_132(false) {}
+	template<> const Name& NonFactoryProduct<Instance, Reflection::Metadata::sItem>::getClassName() const
+	{
+		return Name::declare<Reflection::Metadata::sItem>();
+	}
+	namespace Reflection { namespace Metadata {
+			Item::Item() : unknown_130(true), unknown_131(false), unknown_132(false) {}
 }}}
 
-
-
-// 0040d5e0 ?create@Creator@?$FactoryProduct@VClasses@Metadata@Reflection@RBX@@VInstance@4@$1?sClasses@234@3PADA@RBX@@UBE?AV?$shared: explicit template instantiation (template_instances.py, byte-proved standalone)
 #include "util/Object.h"
 
 namespace RBX
@@ -342,10 +313,6 @@ namespace RBX
 }
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Reflection::Metadata::Classes, RBX::Instance, RBX::Reflection::Metadata::sClasses>::Creator::create() const;
 
-// 2008-06 subchat_2 recoveries (inactive, PARKED at 82%: 317 B vs target 322 B; the target keeps element in edi and the
-// value sub-object (element+0x10) in ebx with instance in ebp, this build folds the +0x10 into edi. Rejected: header body
-// via EnumDesc::singleton() (50%), hoisting `val` to function scope (unchanged).) 00565970: EnumPropDescriptor<CRenderSettings, AASamples>::readValue, the
-// generic body from reflection/reflection.h (isXsiNil / string enum lookup / int fallback).
 #include "CRenderSettings.h"
 #include "reflection/reflection.h"
 #include "reflection/property.h"
@@ -353,58 +320,57 @@ template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Reflection::Met
 #include "v8xml/XmlElement.h"
 
 // INFERRED: the 2008 client's body looks the enum up through enumDescPtr (+0x20) with Name::lookup(const char*) 00554290
-// (the header's generic body goes through EnumDesc<Enum>::singleton() and Name::lookup(std::string)).
 namespace RBX { namespace Reflection {
-template<>
-void EnumPropDescriptor<CRenderSettings, CRenderSettings::AASamples>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
-{
-	CRenderSettings::AASamples val;
-	if (!element->isXsiNil())
-	{
-		if (element->isValueType<std::string>())
+		template<>
+		void EnumPropDescriptor<CRenderSettings, CRenderSettings::AASamples>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
 		{
-			std::string text;
-			if (element->getValue(text))
+			CRenderSettings::AASamples val;
+			if (!element->isXsiNil())
 			{
-				if (static_cast<const EnumDesc<CRenderSettings::AASamples>*>(enumDescPtr)->convertToValue(Name::lookup(text.c_str()), val))
+				if (element->isValueType<std::string>())
 				{
-					setValue(instance, val);
-					return;
+					std::string text;
+					if (element->getValue(text))
+					{
+						if (static_cast<const EnumDesc<CRenderSettings::AASamples>*>(enumDescPtr)->convertToValue(Name::lookup(text.c_str()), val))
+						{
+							setValue(instance, val);
+							return;
+						}
+
+						if (text.size() == 0)
+						{
+							if (setIndexValue(instance, 0))
+								return;
+						}
+					}
 				}
 
-				if (text.size() == 0)
-				{
-					if (setIndexValue(instance, 0))
-						return;
-				}
+				int value;
+				if (element->getValue(value))
+					setValue(instance, (CRenderSettings::AASamples) value);
 			}
 		}
-
-		int value;
-		if (element->getValue(value))
-			setValue(instance, (CRenderSettings::AASamples) value);
-	}
-}
-} }
+	} }
 
 template class RBX::Reflection::EnumPropDescriptor<CRenderSettings, CRenderSettings::AASamples>;
 
 struct Local_00401ab0_Iface {
-    virtual void slot0() = 0;
-    virtual void slot1() = 0;
-    virtual void slot2() = 0;
+	virtual void slot0() = 0;
+	virtual void slot1() = 0;
+	virtual void slot2() = 0;
 };
 
 struct Local_00401ab0 {
-    unsigned long field00;
-    unsigned long field04;
-    unsigned long field08;
-    unsigned long field0C;
-    unsigned long field10;
-    unsigned long field14;
-    unsigned long field18;
-    unsigned long field1C;
-    unsigned long field20;
+	unsigned long field00;
+	unsigned long field04;
+	unsigned long field08;
+	unsigned long field0C;
+	unsigned long field10;
+	unsigned long field14;
+	unsigned long field18;
+	unsigned long field1C;
+	unsigned long field20;
 };
 
 // Callees take only ecx (original thiscall never sets edx), so declare one-arg fastcall.
@@ -414,14 +380,14 @@ extern Local_00401ab0_Iface* g_0096c268;
 
 extern "C" void __fastcall fn_00401ab0(Local_00401ab0* self, int unusedEdx)
 {
-    self->field00 = 0x0080AE6C;
-    self->field04 = 0x0080AE58;
-    self->field08 = 0x0080AE40;
-    self->field10 = 0x0080AE24;
-    self->field18 = 0x0080AE18;
-    self->field1C = 0x0080AE0C;
-    self->field20 = 0xC0000001;
-    fn_0046b740(self);
-    g_0096c268->slot2();
-    fn_0046a9b0(self);
+	self->field00 = 0x0080AE6C;
+	self->field04 = 0x0080AE58;
+	self->field08 = 0x0080AE40;
+	self->field10 = 0x0080AE24;
+	self->field18 = 0x0080AE18;
+	self->field1C = 0x0080AE0C;
+	self->field20 = 0xC0000001;
+	fn_0046b740(self);
+	g_0096c268->slot2();
+	fn_0046a9b0(self);
 }

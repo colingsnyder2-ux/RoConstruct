@@ -1,3 +1,6 @@
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS
 #undef _RELEASEASSERT
 // 2008-06 native rows of the v8datamodel/Workspace.cpp unit inside the application range 005a4000..005a8000
 // (inactive). Verified by tests/record_native_app_unit5a4.py (receipt app-unit5a4-working.json). Built against the
@@ -47,10 +50,6 @@ namespace RBX
 // 005a0de0 ?joinAllHack@Workspace@RBX@@QAEXXZ: mechanical analog rewrite (analog_convert2.py), byte-proved standalone
 #include "v8world/World.h"
 
-void RBX::Workspace::joinAllHack()
-{
-    world->joinAll();
-}
 
 #include "v8datamodel/DataModel.h"
 #include "tool/MegaDragger.h"
@@ -60,11 +59,6 @@ void RBX::Workspace::joinAllHack()
 
 namespace RBX {
 char sAxisMoveTool[] = "AxisMove";
-AxisMoveTool::AxisMoveTool(Workspace* w) : Named<ArrowToolBase, sAxisMoveTool>(w), cursor("ArrowCursor"), dragging(false) {}
-template<> MouseCommand* TToolVerb<AxisMoveTool, RunStateVerb>::newMouseCommand() {
-    return new AxisMoveTool(dataModel->getWorkspace());
-}
-template<> const Name& Named<ArrowToolBase, sAxisMoveTool>::getName() const { return NativeToolName<AxisMoveTool>::get(); }
 }
 
 #include "tool/ModelTools.h"
@@ -120,7 +114,6 @@ RBX_SURFACE_FACTORY(OscillateMotorTool)
 namespace RBX {
 template<> MouseCommand* TToolVerb<CloneTool, RunStateVerb>::newMouseCommand() { return new CloneTool(dataModel->getWorkspace()); }
 template<> MouseCommand* TToolVerb<FlatTool, RunStateVerb>::newMouseCommand() { return new FlatTool(dataModel->getWorkspace()); }
-template<> MouseCommand* TToolVerb<GameTool, RunStateVerb>::newMouseCommand() { return new GameTool(dataModel->getWorkspace()); }
 template<> MouseCommand* TToolVerb<GrabTool, RunStateVerb>::newMouseCommand() { return new GrabTool(dataModel->getWorkspace()); }
 template<> MouseCommand* TToolVerb<HammerTool, RunStateVerb>::newMouseCommand() { return new HammerTool(dataModel->getWorkspace()); }
 template<> MouseCommand* TToolVerb<LaserTool, RunStateVerb>::newMouseCommand() { return new LaserTool(dataModel->getWorkspace()); }

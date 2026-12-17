@@ -1,10 +1,11 @@
+// native-flags: /O2 /GS- /EHsc /MD
 // from server: 100% by atomic.potato
 struct StatsItem
 {
     float get() const;
 };
 
-float g_value;
+static float g_value;
 
 float StatsItem::get() const
 {

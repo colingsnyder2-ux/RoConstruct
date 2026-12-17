@@ -1,3 +1,4 @@
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc /I{headers}/../../../tools/openrbx/Client/fmod/api/inc
 #undef _RELEASEASSERT
 // 2008-06 native RBX::Math::radWrap (inactive). Flags copied from AppUnit5DC_2008Math.cpp (the util/Math.cpp rows).
 // Identity: registry ?radWrap@Math@RBX@@SAMM@Z 005cbec0 (identity-closure); its row sits between the ControllerService
@@ -22,16 +23,6 @@ namespace RBX
 }
 
 namespace RBX {
-const G3D::Matrix3 Math::matrixTiltQuadrant(int quadrant)
-{
-    switch (quadrant) {
-    case 0: return G3D::Matrix3(1, 0, 0, 0, 0, -1, 0, 1, 0);
-    case 1: return matrixTiltZ();
-    case 2: return G3D::Matrix3(1, 0, 0, 0, 0, 1, 0, -1, 0);
-    case 3: return matrixTiltNegativeZ();
-    default: return G3D::Matrix3::identity();
-    }
-}
 }
 
 #include "util/Name.h"

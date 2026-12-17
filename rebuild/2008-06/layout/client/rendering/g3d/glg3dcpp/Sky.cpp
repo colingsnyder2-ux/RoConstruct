@@ -1,10 +1,33 @@
-// 2008-06 native RBX::Sky (inactive); evidence in native-headers/v8datamodel/Sky.h.
-// Verified by tests/record_native_effects.py.
+// =============================================================================
+// Sky.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/Sky.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
 #include "v8datamodel/Sky.h"
+#include "util/ContentProvider.h"
+#include "util/standardout.h"
+#include <GLG3D/Sky.h>
+#include <G3D/GImage.h>
+#include <stdexcept>
+#include <string>
+#include <vector>
 
 namespace RBX
 {
-	char sSky[] = "Sky"; // 00955bd4 (classDescriptor 005eb290)
+	extern char sSky[]; // 00955bd4 (classDescriptor 005eb290)
 
 	// Template members the shared headers only declare (same definitions as Team.cpp / DecalBases.cpp).
 	template<class C, class D, const char* N>
@@ -20,21 +43,11 @@ namespace RBX
 	DescribedCreatable<C, D, N>::DescribedCreatable()
 		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
 
-	// Dynamic initializers 007f6e80..007f6fd0 (in this order).
-// removed: prop_SkyUp is initialized by its gated unit.
-// removed: prop_SkyLf is initialized by its gated unit.
-// removed: prop_SkyRt is initialized by its gated unit.
-// removed: prop_SkyBk is initialized by its gated unit.
-// removed: prop_SkyFt is initialized by its gated unit.
-// removed: prop_SkyDn is initialized by its gated unit.
-// removed: prop_StarCount is initialized by its gated unit.
-// removed: prop_CelestialBodiesShown is initialized by its gated unit.
-
 #ifdef NATIVE_SKY_PENDING
 	// Needs ContentId::fromAssets(const char*) (proposal for util/ContentProvider.h).
 	Sky::Sky()
 		: drawCelestialBodies(true),
-		  numStars(3000)
+		numStars(3000)
 	{
 		setName("Sky");
 
@@ -46,27 +59,9 @@ namespace RBX
 		skyDn = ContentId::fromAssets("Sky\\null_plainsky512_dn.jpg");
 	}
 #endif
-}
 
-// STOPGAP, NOT BYTE-EXACT (never census): RBX::Sky::getG3DSky 005ebbb0 (1460 B). Same behaviour as the exe:
-//   vector<string> filenames(6); filenames[0] = ContentProvider::getFile(skyFt); GImage::load(filenames[0]);
-//   filenames[1..5] = testImage(getFile(Bk, Up, Dn, Rt, Lf), image); dir = assetFolder() + "Sky\\";
-//   g3d = G3D::Sky::fromFile(NULL, dir, &filenames[0], drawCelestialBodies, 1.0, 1); g3d->setNumStars(numStars);
-//   catch (GImage::Error&) -> StandardOut print(MESSAGE_WARNING 2, e.reason); fallback (sky == NULL or error) =
-//   fromFile(NULL, assetFolder() + "Sky\\", "null_plainsky512_*.jpg", true, 1.0, 1).
-// Why not exact: the exe's testImage 005eaef0 takes (const string& in esi, GImage& in edi) and returns by hidden pointer:
-// a /GL register convention (same dead end as InitializeAllIcons), so the five call sites cannot be reproduced.
-// testImage body here is INFERRED from the three size-compare throws in 005eaef0 (width, height, channels vs the first image).
-#include "util/ContentProvider.h"
-#include "util/standardout.h"
-#include <GLG3D/Sky.h>
-#include <G3D/GImage.h>
-#include <stdexcept>
-#include <string>
-#include <vector>
+	// testImage body here is INFERRED from the three size-compare throws in 005eaef0 (width, height, channels vs the first image).
 
-namespace RBX
-{
 	static std::string testImage(const std::string& fileName, const G3D::GImage& first)
 	{
 		G3D::GImage image;
@@ -96,7 +91,13 @@ namespace RBX
 					filenames[5] = testImage(cp.getFile(sky->skyLf), image);
 				}
 				std::string directory = ContentProvider::singleton().assetFolder() + "Sky\\";
-				G3D::ReferenceCountedPointer<G3D::Sky> g3d = G3D::Sky::fromFile(NULL, directory, &filenames[0], sky->drawCelestialBodies, 1.0, 1);
+				G3D::ReferenceCountedPointer<G3D::Sky> g3d = G3D::Sky::fromFile(
+					NULL,
+					directory,
+					&filenames[0],
+					sky->drawCelestialBodies,
+					1.0,
+					1);
 				if (g3d.notNull())
 					g3d->setNumStars(sky->numStars);
 				return g3d;

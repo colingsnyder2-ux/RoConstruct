@@ -16,19 +16,13 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #include "tool/ModelTools.h"
 #include "StandardVerbs.h"
 
 namespace RBX
 {
-char sAnchorTool[] = "Anchor";
-char sLockTool[] = "Lock";
-template<> const Name& Named<ModelTool, sAnchorTool>::getName() const
-{
-    return NativeToolName<AnchorTool>::get();
-}
-template<> const Name& Named<ModelTool, sLockTool>::getName() const
-{
-    return NativeToolName<LockTool>::get();
-}
+	char sAnchorTool[] = "Anchor";
+	char sLockTool[] = "Lock";
 }

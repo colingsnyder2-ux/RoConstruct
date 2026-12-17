@@ -1,3 +1,22 @@
+#include <string>
+// =============================================================================
+// ifsmodel.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/libraries/g3d/source/contrib/ifsbuilder/ifsmodel.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
 // INFERRED: callees are only known from disassembly names; types are guesses.
 extern "C" int fn_005514a0(int a1);
 extern "C" void __fastcall fn_004f0810(void* self, int unusedEdx);
@@ -9,15 +28,15 @@ extern "C" void __fastcall fn_00502a70(void* self, int unusedEdx);
 
 extern "C" void* __fastcall fn_00551400(void* self, int unusedEdx, void* arg1, void* arg2)
 {
-    fn_004f0810(self, 0);
-    int size = fn_005514a0(8);
-    char tmp[4];
-    fn_004f0820(tmp, 0, arg2);
-    int type = fn_0054bf70(arg1, 0);
-    int qty = fn_00540e80(arg1, 0);
-    fn_00489490(self, 0, qty, type, *(void**)tmp, size, 0);
-    fn_00502a70(&arg2, 0);
-    return self;
+	fn_004f0810(self, 0);
+	int size = fn_005514a0(8);
+	char tmp[4];
+	fn_004f0820(tmp, 0, arg2);
+	int type = fn_0054bf70(arg1, 0);
+	int qty = fn_00540e80(arg1, 0);
+	fn_00489490(self, 0, qty, type, *(void**)tmp, size, 0);
+	fn_00502a70(&arg2, 0);
+	return self;
 }
 
 // INFERRED: The jump target accepts the adjusted object pointer in ECX.
@@ -27,17 +46,15 @@ extern "C" void __fastcall fn_00422c60(void* self);
 // This cannot reproduce the original ECX-based entry without assembly.
 extern "C" void __fastcall fn_00555090(char* self)
 {
-    fn_00422c60(self + 8);
+	fn_00422c60(self + 8);
 }
-
-#include <string>
 
 // The original is a one-instruction import thunk that jumps to MSVCP90's
 // std::operator==<char, char_traits<char>, allocator<char>>(const string&, const string&).
 // INFERRED: both arguments are const std::string& (from the mangled name), cdecl, returns bool.
 extern "C" bool fn_0055bd70(const std::string& lhs, const std::string& rhs)
 {
-    return std::operator==(lhs, rhs);
+	return std::operator==(lhs, rhs);
 }
 
 // INFERRED: the target is a compiler-generated adjustor thunk for
@@ -56,8 +73,8 @@ extern "C" void* __cdecl fn_00565590();
 
 extern "C" void* __cdecl fn_00563bd0()
 {
-    // adjustor{20}: forward to the vector deleting destructor of the full object.
-    return fn_00565590();
+	// adjustor{20}: forward to the vector deleting destructor of the full object.
+	return fn_00565590();
 }
 
 // INFERRED: 0x564944 is not a real function entry. It starts with a stray "ret" and
@@ -75,36 +92,36 @@ extern "C" void __fastcall fn_0056c080(void* self, int unusedEdx);         // Re
 
 extern "C" void fn_00564944(char* self)
 {
-    // INFERRED: the first "je" tests the pointer at +0xac before freeing it.
-    void* e0 = *(void**)(self + 0xac);
-    if (e0)
-        ::operator delete(e0);
-    void* p0 = *(void**)(self + 0xa0);
-    *(void**)(self + 0xac) = 0;
-    *(void**)(self + 0xb0) = 0;
-    *(void**)(self + 0xb4) = 0;
-    ::operator delete(p0);
+	// INFERRED: the first "je" tests the pointer at +0xac before freeing it.
+	void* e0 = *(void**)(self + 0xac);
+	if (e0)
+		::operator delete(e0);
+	void* p0 = *(void**)(self + 0xa0);
+	*(void**)(self + 0xac) = 0;
+	*(void**)(self + 0xb0) = 0;
+	*(void**)(self + 0xb4) = 0;
+	::operator delete(p0);
 
-    // vector<std::string> at +0x88
-    fn_004077d0(self + 0x88, 0);
-    ::operator delete(*(void**)(self + 0x88));
+	// vector<std::string> at +0x88
+	fn_004077d0(self + 0x88, 0);
+	::operator delete(*(void**)(self + 0x88));
 
-    // buffer at +0x7c (freed only if non-null), then buffer at +0x70
-    void* p1 = *(void**)(self + 0x7c);
-    if (p1)
-        ::operator delete(p1);
-    void* p2 = *(void**)(self + 0x70);
-    *(void**)(self + 0x7c) = 0;
-    *(void**)(self + 0x80) = 0;
-    *(void**)(self + 0x84) = 0;
-    ::operator delete(p2);
+	// buffer at +0x7c (freed only if non-null), then buffer at +0x70
+	void* p1 = *(void**)(self + 0x7c);
+	if (p1)
+		::operator delete(p1);
+	void* p2 = *(void**)(self + 0x70);
+	*(void**)(self + 0x7c) = 0;
+	*(void**)(self + 0x80) = 0;
+	*(void**)(self + 0x84) = 0;
+	::operator delete(p2);
 
-    // two map trees
-    fn_00553d80(self + 0x50, 0);
-    fn_00553d80(self + 0x30, 0);
+	// two map trees
+	fn_00553d80(self + 0x50, 0);
+	fn_00553d80(self + 0x30, 0);
 
-    // base class destructor
-    fn_0056c080(self, 0);
+	// base class destructor
+	fn_0056c080(self, 0);
 }
 
 // INFERRED: no class header was available. The target is the compiler-generated
@@ -114,25 +131,24 @@ extern "C" void fn_00564944(char* self)
 // base at offset 20 (0x14) and defines Team's virtual destructor. The compiler
 // then emits the thunk when it builds the vftable for that secondary base.
 
-namespace RBX {
+namespace RBX
+{
 
-// INFERRED: primary base occupying 20 bytes (vptr + 16 bytes of data)
-struct TeamPrimaryBase {
-    virtual ~TeamPrimaryBase() {}
-    int pad[4];
-};
+	// INFERRED: primary base occupying 20 bytes (vptr + 16 bytes of data)
+	struct TeamPrimaryBase {
+		virtual ~TeamPrimaryBase() {}
+		int pad[4];
+	};
 
-// INFERRED: secondary base with a virtual destructor, located at offset 20
-struct TeamSecondaryBase {
-    virtual ~TeamSecondaryBase() {}
-};
+	// INFERRED: secondary base with a virtual destructor, located at offset 20
+	struct TeamSecondaryBase {
+		virtual ~TeamSecondaryBase() {}
+	};
 
-class Team : public TeamPrimaryBase, public TeamSecondaryBase {
-public:
-    virtual ~Team();
-};
-
-Team::~Team() {}
+	class Team : public TeamPrimaryBase, public TeamSecondaryBase {
+	public:
+		virtual ~Team();
+	};
 
 } // namespace RBX
 
@@ -144,5 +160,5 @@ extern "C" int __fastcall fn_00568d40(char* self);
 
 extern "C" int __cdecl fn_00568d10(char* self)
 {
-    return fn_00568d40(self - 0x64);
+	return fn_00568d40(self - 0x64);
 }
