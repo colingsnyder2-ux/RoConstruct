@@ -1,3 +1,4 @@
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
 // BodyPosFix2008: server-exact BodyPosition::computeForce (src/2008-06/00630140.cpp, 100% masked).
 // Stored decl is public non-virtual (QAE); bridged to canonical UAE name. Stand-in callees bridged
 // by target call-site identity. Body stripped from layout Gyro.cpp (snapshot only, third strip).
@@ -134,14 +135,14 @@ public:
 
 class BodyPosition {
 public:
-    char pad[0x10];
+    char pad[0x0c];  // after vptr
     weak_ptr<PartInstance> part;
     float kP;
     float kD;
     Vector3 maxForce;
     Vector3 position;
     Vector3 lastForce;
-    void computeForce(float dt, bool throttling);
+    virtual void computeForce(float dt, bool throttling);
 };
 
 void BodyPosition::computeForce(float dt, bool throttling)

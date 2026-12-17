@@ -30,16 +30,22 @@ struct Feature {
     void* object;
 
     Transform localTransform();
-    bool f(Transform& result);
-};
+    };
+namespace G3D { class CoordinateFrame; }
+namespace RBX { class Feature {
+protected:
+    bool getRenderCoord(G3D::CoordinateFrame& out) const;
+}; }
 
-bool Feature::f(Transform& result)
+bool RBX::Feature::getRenderCoord(G3D::CoordinateFrame& out) const
 {
+    Transform& result = reinterpret_cast<Transform&>(out);
+    ::Feature* self = (::Feature*)this;
     Part* part = static_cast<Part*>(
-        runtimeCast(object, 0, &instanceType, &partType, 0));
+        runtimeCast(self->object, 0, &instanceType, &partType, 0));
 
     if (part) {
-        Transform local = localTransform();
+        Transform local = self->localTransform();
         const Transform& value = part->convert(local).get();
 
         result.rotation = value.rotation;
