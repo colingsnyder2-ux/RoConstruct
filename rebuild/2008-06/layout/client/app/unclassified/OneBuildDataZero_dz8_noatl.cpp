@@ -30,7 +30,7 @@ int nativeAdornFontPtr = 0;
 bool showFrameRate = 1;   // INFERRED: original initial value at VA 0x0094065c (mov in original 0x4d71a0)
 bool showProfile = 0;
 // dsx: sScriptContext defined by NameConstants2008B (char[] 0094c440)
-char* sChangeHistoryService = "ChangeHistoryService";   // INFERRED: Name constant string = identifier without the s prefix
+char sChangeHistoryService[] = "ChangeHistoryService";   // INFERRED: Name constant string = identifier without the s prefix
 char* sGlobalSettings = "GlobalSettings";   // INFERRED: Name constant string = identifier without the s prefix
 }
 
