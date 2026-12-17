@@ -155,191 +155,9 @@
  "rebuild/2008-06/layout/client/app/tool/RunDragger.cpp": {
   "source": "rebuild/2008-06/native-classes/AppUnit66CRunDragger.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+   "flags": "/I{headers}/part-embedded /I{headers}/engine-world /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-    ]
-   },
-   {
-    "line": 3,
-    "text": [
-     "// 2008-06 native RBX::RunDragger unit 0066c330..0066e650 (inactive), against the donor tool/RunDragger.h (read-only; no",
-     "// native header declares RunDragger, and its donor layout is the 2008 one: PartDragTool() 00665fc1 news 0x70 before",
-     "// RunDragger() 0066c900, whose stores cover dragPart +0x0 / snapPart +0x8 (weak_ptrs released in reverse by ~RunDragger",
-     "// 0066c400), workspace +0x10, drag +0x14, dragPointLocal +0x18, snapInfo +0x24 (snap +0x24, surface +0x28 = 6, hitWorld",
-     "// +0x2c, lastDragSnap +0x38 = Vector3::inf()), mouseRay +0x44 (G3D::Ray vtable 008282c4, origin +0x48, direction",
-     "// +0x54), dragSurface +0x60 and dragHitLocal +0x64; checked by tests/record_native_app_unit66c.py).",
-     "// Built with native-headers/part-embedded and native-headers/engine-world first on the include path (the 2008",
-     "// Primitive / PartInstance / World / ContactManager declarations), as AppUnit5E4PrimitiveParts.cpp.",
-     "// The donor tool/RunDragger.cpp bodies compile exact as they are; the 2008-only members (findSnap, smartPtrHackPre /",
-     "// Post, init, fallOffPart, snap, snapDragPart, moveDragPart) are written from the target bytes. RBXASSERT is compiled",
-     "// out (/U_RELEASEASSERT): no row of the unit contains assertion code. Codegen analog; names follow the donor header."
-    ]
-   },
-   {
-    "line": 27,
-    "text": [
-     "// 0066c330"
-    ]
-   },
-   {
-    "line": 36,
-    "text": [
-     "// 0066c640 (2008: plus the two function-local debug copies 0097da0c / 0097da20)"
-    ]
-   },
-   {
-    "line": 60,
-    "text": [
-     "// 0066c810"
-    ]
-   },
-   {
-    "line": 70,
-    "text": [
-     "// 0066c900 (SnapInfo() 0066c600 inlined; the out-of-line copy is emitted for findSnap)"
-    ]
-   },
-   {
-    "line": 77,
-    "text": [
-     "// 0066c400"
-    ]
-   },
-   {
-    "line": 80,
-    "text": [
-     "// 0066c4c0"
-    ]
-   },
-   {
-    "line": 92,
-    "text": [
-     "// 0066c510"
-    ]
-   },
-   {
-    "line": 98,
-    "text": [
-     "// 0066c5a0"
-    ]
-   },
-   {
-    "line": 109,
-    "text": [
-     "// 0066c970"
-    ]
-   },
-   {
-    "line": 153,
-    "text": [
-     "// 0066cc70 (also inlined into snap)"
-    ]
-   },
-   {
-    "line": 160,
-    "text": [
-     "// 0066ccc0"
-    ]
-   },
-   {
-    "line": 182,
-    "text": [
-     "// 0066ce20"
-    ]
-   },
-   {
-    "line": 198,
-    "text": [
-     "// 0066ced0"
-    ]
-   },
-   {
-    "line": 211,
-    "text": [
-     "// 0066d0d0"
-    ]
-   },
-   {
-    "line": 230,
-    "text": [
-     "// 0066d9f0"
-    ]
-   },
-   {
-    "line": 245,
-    "text": [
-     "// 0066daf0"
-    ]
-   },
-   {
-    "line": 265,
-    "text": [
-     "// 0066e330"
-    ]
-   },
-   {
-    "line": 274,
-    "text": [
-     "// no row: inlined into snap 0066e550 (World +0x84 ContactManager, intersectingOthers 0060dcd0)"
-    ]
-   },
-   {
-    "line": 280,
-    "text": [
-     "// 0066d260"
-    ]
-   },
-   {
-    "line": 304,
-    "text": [
-     "// 0066d430"
-    ]
-   },
-   {
-    "line": 314,
-    "text": [
-     "// 0066dc80"
-    ]
-   },
-   {
-    "line": 324,
-    "text": [
-     "// 0066d4f0"
-    ]
-   },
-   {
-    "line": 336,
-    "text": [
-     "// 0066e1a0 (G3D::Array<NormalId>::append 0066d3c0 / resize 0066cfd0 instantiated here)"
-    ]
-   },
-   {
-    "line": 355,
-    "text": [
-     "// 0066e3d0. Not exact (batch 24): 639 B against 642. The only difference is the inline colliding(): the target reads",
-     "// the ContactManager at World +0x84 (`mov eax, [eax + 0x84]`, disp32), the engine-world v8world/World.h declares",
-     "// contactManager at +0x40 (disp8, the 3 missing bytes); every other instruction is identical. Blocked on the World",
-     "// header owner (v8world/World2008.h already records +0x84 at 005e91c0 / 005e9230); no source change here can fix it."
-    ]
-   },
-   {
-    "line": 393,
-    "text": [
-     "// 0066d710"
-    ]
-   },
-   {
-    "line": 415,
-    "text": [
-     "// 0066dd90 (not exact: same size, x87 scheduling of the snap normal differs; see the recorder)"
-    ]
-   }
-  ]
+  "notes": []
  },
  "rebuild/2008-06/layout/client/app/tool/ToolsArrow.cpp": {
   "sources": [
@@ -17840,13 +17658,13 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/LuaArgs.cpp": {
   "source": "rebuild/2008-06/native-classes/LuaArgs.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/luaargs-shadow /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string"
   },
   "notes": [
    {
     "line": 1,
     "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string"
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/luaargs-shadow /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string"
     ]
    },
    {
@@ -19799,18 +19617,9 @@
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/G3DGImage_bmp.cpp": {
   "source": "rebuild/2008-06/native-classes/G3DGImage_bmp.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/g3d-image-2008"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/_scratch_bmp /I{headers}/g3d-image-2008"
   },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/g3d-image-2008",
-     "// NOT BYTE-EXACT for encodeBMP 0050aef0 (668 B vs 683 B: the exe keeps 12 more bytes of locals), same behaviour; registered as a stopgap for the link.",
-     "// 2008-06 native G3DGImage_bmp (inactive): upstream tools/libs/g3d-6.09/source/G3Dcpp/GImage_bmp.cpp, verbatim."
-    ]
-   }
-  ]
+  "notes": []
  },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/G3DNetworkDevice.cpp": {
   "source": "rebuild/2008-06/native-classes/G3DNetworkDevice.cpp",
@@ -40927,13 +40736,13 @@
  "rebuild/2008-06/layout/client/app/script/scriptcontext_2.cpp": {
   "source": "rebuild/2008-06/native-classes/AppUnit5A8_2008ScriptContext.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/scriptevent-double"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/scriptevent-double"
   },
   "notes": [
    {
     "line": 1,
     "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/scriptevent-double",
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/scriptevent-double",
      "// 2008-06 native rows of the ScriptContext translation unit (script/ScriptContext.cpp) in the application range",
      "// 005a8000..005b0000 (inactive). Verified by tests/record_native_app_unit5a8_2008.py; the unit map is in its receipt.",
      "//",
@@ -40952,7 +40761,8 @@
    {
     "line": 41,
     "text": [
-     "// 005a9120: RobloxExtraSpace (12 bytes before the lua_State, luaconf.h LUAI_EXTRASPACE) holds the thread counter."
+     "// 005a9120: RobloxExtraSpace (12 bytes before the lua_State, luaconf.h LUAI_EXTRASPACE) holds the thread counter.",
+     "// dedup: RBX::ScriptContext::getThreadCount defined in client_app_script_ScriptContext.cpp.obj"
     ]
    },
    {
@@ -40990,7 +40800,8 @@
    {
     "line": 102,
     "text": [
-     "// 005a9320"
+     "// 005a9320",
+     "// dedup: RBX::ScriptContext::print defined in Fn_005a9320.obj"
     ]
    },
    {
@@ -41717,9 +41528,9 @@
   ]
  },
  "rebuild/2008-06/layout/client/network/NetworkClientServer2008Client.cpp": {
-  "source": "rebuild/2008-06/native-classes/NetworkClientServer2008Client.cpp",
+  "source": "rebuild/2008-06/gated-sources/layout_flags_NetworkClient.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source /I{headers}/boost-noinline-shared-destructor"
   },
   "notes": [
    {
@@ -41735,11 +41546,13 @@
    {
     "line": 27,
     "text": [
-     "// Real Creator::create (beats stand-in 007f18c0.obj which lacked +0x10 RBX::Object upcast)"
+     "// Real Creator::create (beats stand-in 007f18c0.obj which lacked +0x10 RBX::Object upcast)",
+     "// inline (select-any): Fn_0049a260.obj links first and provides the 0049a260 body; a non-inline",
+     "// specialization here was a nodup COMDAT and a duplicate definition (tl lane, 12-13)."
     ]
    },
    {
-    "line": 36,
+    "line": 38,
     "text": [
      "// 0049fa40: SignalDescImpl<3, void(std::string, int, std::string)>::GenericSlotAdapter::operator() of",
      "// event_ConnectionFailed (00970bb4). The binary's RTTI names SignalDescImpl<3, ...>::GenericSlotAdapter",
@@ -41750,14 +41563,14 @@
     ]
    },
    {
-    "line": 61,
+    "line": 63,
     "text": [
      "// 0049fd90: the boost::function<void(std::string, int, std::string)> invoker of that adapter (function vtable",
      "// 00822fa8 slot 1): copies both strings and calls 0049fa40 on the stored functor."
     ]
    },
    {
-    "line": 70,
+    "line": 72,
     "text": [
      "// 0049fc50: ServiceProvider::find<Client>() const (320 B), the only callee of Client::clientIsPresent 0049fe20",
      "// (call at 0049fe33). Same template body as TeamsServiceFind.cpp / WorkspaceServiceFind.cpp: getClassIndex<Client>",
@@ -41768,7 +41581,7 @@
     ]
    },
    {
-    "line": 152,
+    "line": 154,
     "text": [
      "// INFERRED: the ServiceProvider Closing event, defined exactly as the unit-local class in DataModelClose.cpp",
      "// (an empty class: RTTI .?AV?$Listener@VServiceProvider@RBX@@VClosing@2@@RBX@@ names it a class; 0049f130",
@@ -41776,17 +41589,11 @@
     ]
    },
    {
-    "line": 162,
+    "line": 164,
     "text": [
      "// 0049f130 (Listener<ServiceProvider, Closing> slot 0, entered through the +0x144 subobject; inlines",
      "// disconnect 0049f0f0 with 3000). The complete RBX::Closing follows the unit-local definition in",
      "// DataModelClose.cpp (the native v8tree/Service.h only forward-declares it), defined above."
-    ]
-   },
-   {
-    "line": 171,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
     ]
    }
   ]
