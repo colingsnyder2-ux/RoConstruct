@@ -1,3 +1,4 @@
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 // BrickMapFix2008: server-exact BrickColor::BrickMap::insert (src/2008-06/005b4410.cpp, 100% masked).
 // Stand-in S::f body bridged to canonical insert name; body stripped from layout BrickColor.cpp (snapshot only).
 // from server: 100% by coldek
@@ -90,6 +91,13 @@
 // 005b4553  83c468               add esp, 0x68
 // 005b4556  c22c00               ret 0x2c
 
+#pragma comment(linker, "/alternatename:?string_copy@@3P6EPAUString@@PAU1@ABU1@@ZA=__imp_??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@@Z")
+#pragma comment(linker, "/alternatename:?string_destroy@@3P6EXPAUString@@@ZA=__imp_??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ")
+#pragma comment(linker, "/alternatename:??0FloatColor@@QAE@PBUColor@@@Z=??0Color4@G3D@@QAE@ABVColor4uint8@1@@Z")
+#pragma comment(linker, "/alternatename:?insert@StringMap@@QAE?AUInsertResult@@ABUStringEntry@@@Z=?insert@?$_Tree@V?$_Tmap_traits@W4Number@BrickColor@RBX@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@W4Number@BrickColor@RBX@@@5@V?$allocator@U?$pair@$$CBW4Number@BrickColor@RBX@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@5@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@W4Number@BrickColor@RBX@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@W4Number@BrickColor@RBX@@@5@V?$allocator@U?$pair@$$CBW4Number@BrickColor@RBX@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@5@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBW4Number@BrickColor@RBX@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@Z")
+#pragma comment(linker, "/alternatename:?insert@FloatMap@@QAE?AUInsertResult@@ABUFloatEntry@@@Z=?insert@?$_Tree@V?$_Tmap_traits@W4Number@BrickColor@RBX@@VColor4@G3D@@U?$less@W4Number@BrickColor@RBX@@@std@@V?$allocator@U?$pair@$$CBW4Number@BrickColor@RBX@@VColor4@G3D@@@std@@@7@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@W4Number@BrickColor@RBX@@VColor4@G3D@@U?$less@W4Number@BrickColor@RBX@@@std@@V?$allocator@U?$pair@$$CBW4Number@BrickColor@RBX@@VColor4@G3D@@@std@@@7@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBW4Number@BrickColor@RBX@@VColor4@G3D@@@2@@Z")
+#pragma comment(linker, "/alternatename:?insert@ColorMap@@QAE?AUInsertResult@@ABUColorEntry@@@Z=?insert@?$_Tree@V?$_Tmap_traits@W4Number@BrickColor@RBX@@HU?$less@W4Number@BrickColor@RBX@@@std@@V?$allocator@U?$pair@$$CBW4Number@BrickColor@RBX@@H@std@@@5@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@W4Number@BrickColor@RBX@@HU?$less@W4Number@BrickColor@RBX@@@std@@V?$allocator@U?$pair@$$CBW4Number@BrickColor@RBX@@H@std@@@5@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBW4Number@BrickColor@RBX@@H@2@@Z")
+#pragma comment(linker, "/alternatename:?prepare@S@@QAEXPBH@Z=?push_back@?$vector@VBrickColor@RBX@@V?$allocator@VBrickColor@RBX@@@std@@@std@@QAEXABVBrickColor@RBX@@@Z")
 struct String;
 
 extern String* (__thiscall *string_copy)(String*, const String&);
@@ -181,8 +189,13 @@ struct S {
     StringMap strings;
 
     void prepare(const int*);
-    void f(int, unsigned char, unsigned char, unsigned char, String);
 };
+
+namespace std { template<class T> struct char_traits; template<class T> class allocator;
+template<class C,class T,class A> class basic_string;
+template<> class basic_string<char,char_traits<char>,allocator<char> > : public ::String {}; }
+namespace RBX { class BrickColor { public: enum Number { number0 };
+class BrickMap { private: void insert(Number, unsigned char, unsigned char, unsigned char, std::basic_string<char,std::char_traits<char>,std::allocator<char> >); }; }; }
 
 inline FloatColor convert(const Color* c)
 {
@@ -190,9 +203,11 @@ inline FloatColor convert(const Color* c)
     return converted;
 }
 
-void S::f(int key, unsigned char r, unsigned char g,
-          unsigned char b, String text)
+void RBX::BrickColor::BrickMap::insert(RBX::BrickColor::Number number, unsigned char r, unsigned char g,
+          unsigned char b, std::basic_string<char,std::char_traits<char>,std::allocator<char> > text)
 {
+    int key = number;
+    S* self = (S*)this;
     Color color;
     color.r = r;
     color.g = g;
@@ -200,20 +215,20 @@ void S::f(int key, unsigned char r, unsigned char g,
     color.b = b;
 
     *reinterpret_cast<int*>(&r) = key;
-    prepare(reinterpret_cast<const int*>(&r));
+    self->prepare(reinterpret_cast<const int*>(&r));
 
     {
         ColorEntry entry;
         entry.key = key;
         entry.value = color;
-        colors.insert(entry);
+        self->colors.insert(entry);
     }
 
     {
         FloatEntry entry(key, convert(&color));
-        floats.insert(entry);
+        self->floats.insert(entry);
     }
 
     StringEntry entry(key, text);
-    strings.insert(StringEntry(entry.key, entry.value));
+    self->strings.insert(StringEntry(entry.key, entry.value));
 }

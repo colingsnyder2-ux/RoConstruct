@@ -219,6 +219,7 @@ client_rendering_renderlib_Fn_007adbe0.cpp.obj
 client_app_v8kernel_LeavesPoint.cpp.obj
 libraries_xtp_Source_Controls_XTButtonTheme.cpp.obj
 client_rendering_renderlib_AddrRange_00504000_00505fff.cpp.obj
+client_app_unclassified_DisposeFix2008.cpp.obj
 ~client_app_unclassified_AggregateChunk.cpp.obj
 ~client_rendering_renderlib_clusterer__Clusterer.cpp.obj
 ~client_rendering_renderlib_EffectSettingsUpdate.cpp.obj
