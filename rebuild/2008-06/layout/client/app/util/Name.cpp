@@ -16,6 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #include <cstddef>
 
 namespace boost { class mutex; }
@@ -281,7 +283,7 @@ template class boost::shared_ptr<RBX::Stats::StatsService>;
 
 namespace RBX
 {
-	char sDataModel[] = "DataModel";
+	extern const char sDataModel[] = "DataModel";
 }
 
 template void RBX::Name::callDoDeclare<RBX::sDataModel>();

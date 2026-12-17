@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /U_RELEASE /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /U_RELEASE /I{headers}/../layout/client/network/raknet30/source /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
 // Upstream RakNet RakPeer.cpp (rbxgs): only the methods no other layout unit defines.
 /// \file
 ///
@@ -128,7 +128,7 @@ static const int MAX_OFFLINE_DATA_LENGTH=400; // I set this because I limit ID_C
 
 //#define _TEST_AES
 
-Packet *AllocPacket(unsigned dataSize)
+inline Packet *AllocPacket(unsigned dataSize)
 {
 	Packet *p = (Packet *)malloc(sizeof(Packet)+dataSize);
 	p->data=(unsigned char*)p+sizeof(Packet);
@@ -137,7 +137,7 @@ Packet *AllocPacket(unsigned dataSize)
 	return p;
 }
 
-Packet *AllocPacket(unsigned dataSize, unsigned char *data)
+inline Packet *AllocPacket(unsigned dataSize, unsigned char *data)
 {
 	Packet *p = (Packet *)malloc(sizeof(Packet));
 	p->data=data;

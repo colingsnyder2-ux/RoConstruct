@@ -16,6 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #include "reflection/type.h"
 #include "util/ContentProvider.h"
 #include <boost/any.hpp>
@@ -46,7 +48,7 @@ namespace RBX
 {
 
 	template<> template<>
-	boost::shared_ptr<DHTMLWindowService> Creatable<Instance>::create<DHTMLWindowService>()
+	inline boost::shared_ptr<DHTMLWindowService> Creatable<Instance>::create<DHTMLWindowService>()
 	{
 		return boost::shared_ptr<DHTMLWindowService>(new DHTMLWindowService(), Deleter());
 	}
@@ -121,8 +123,9 @@ template RBX::Reflection::EnumPropDescriptor<class RBX::Soundscape::SoundService
 	void (RBX::Soundscape::SoundService::*)(RBX::Soundscape::ReverbType const&),
 	RBX::Reflection::PropertyDescriptor::Functionality);
 
+template class RBX::Reflection::EnumPropDescriptor<class RBX::Soundscape::SoundService,
+	enum RBX::Soundscape::ReverbType>;
+
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
 template class RBX::Reflection::BoundFuncDesc<class RBX::Soundscape::SoundChannel,void(void),0>;
-template class RBX::Reflection::EnumPropDescriptor<class RBX::Soundscape::SoundService,
-    enum RBX::Soundscape::ReverbType>;

@@ -17,7 +17,7 @@
 // =============================================================================
 
 #include "reflection/Metadata.h"
-namespace RBX { namespace Metadata {
+namespace RBX { namespace Reflection { namespace Metadata {
 RBX::Reflection::Metadata::Class* Reflection::lookup(const RBX::Reflection::ClassDescriptor& descriptor, bool recursive) const
 {
     return classes ? classes->lookup(descriptor, recursive) : NULL;
@@ -52,4 +52,4 @@ RBX::Reflection::Metadata::Member* Reflection::lookup(const RBX::Reflection::Sig
     }
     return NULL;
 }
-}}
+}}}

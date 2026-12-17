@@ -188,7 +188,8 @@
 #pragma comment(linker, "/alternatename:@fn_007b8fb0@16=??0MegaTextureProxy@Render@RBX@@QAE@AAVTextureManager@G3D@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z")
 #pragma comment(linker, "/alternatename:_fn_004057f0@16=?UpdateRegistryFromResourceS@CAtlModule@ATL@@QAGJIHPAU_ATL_REGMAP_ENTRY@2@@Z")
 #pragma comment(linker, "/alternatename:_fn_0040a3f0=??$throw_exception@Vbad_any_cast@boost@@@boost@@YAXABVbad_any_cast@0@@Z")
-#pragma comment(linker, "/alternatename:_fn_00412d50=?singleton@?$GlobalSettingsItem@VCRenderSettings@@$1?sRenderSettings@@3PADA@RBX@@SAAAVCRenderSettings@@XZ")
+#pragma comment(linker, "/alternatename:_fn_00412d50=?singleton@?$GlobalSettingsItem@VCRenderSettings@@$1?sRenderSettings@@3QBDB@RBX@@SAAAVCRenderSettings@@XZ")
+#pragma comment(linker, "/alternatename:?singleton@?$GlobalSettingsItem@VCRenderSettings@@$1?sRenderSettings@@3PADA@RBX@@SAAAVCRenderSettings@@XZ=?singleton@?$GlobalSettingsItem@VCRenderSettings@@$1?sRenderSettings@@3QBDB@RBX@@SAAAVCRenderSettings@@XZ")
 #pragma comment(linker, "/alternatename:_fn_00420b50=??$_Allocate@H@std@@YAPAHIPAH@Z")
 #pragma comment(linker, "/alternatename:_fn_00459670=??$_Copy_backward_opt@PAIPAIUrandom_access_iterator_tag@std@@@std@@YAPAIPAI00Urandom_access_iterator_tag@0@U_Scalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z")
 #pragma comment(linker, "/alternatename:_fn_0047d410=??1?$external_device_closer@UString_sink@@@detail@iostreams@boost@@QAE@XZ")
@@ -652,7 +653,7 @@
 #pragma comment(linker, "/alternatename:_fn_004763d0=?create@VARArea@G3D@@SA?AV?$ReferenceCountedPointer@VVARArea@G3D@@@2@IW4UsageHint@12@@Z")
 #pragma comment(linker, "/alternatename:_fn_0048b720=??$_Uninit_copy@PAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAV12@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@YAPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PAV10@00AAV?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z")
 #pragma comment(linker, "/alternatename:_fn_004915b0=?getTarget@InstanceHandle@RBX@@QBE?AV?$shared_ptr@VInstance@RBX@@@boost@@XZ")
-#pragma comment(linker, "/alternatename:_fn_0049e9a0=?classDescriptor@?$Described@VServiceProvider@RBX@@$1?sServiceProvider@2@3PADAV?$NonFactoryProduct@VInstance@RBX@@$1?sServiceProvider@2@3PADA@2@@Reflection@RBX@@SAAAVClassDescriptor@23@XZ")
+#pragma comment(linker, "/alternatename:_fn_0049e9a0=?classDescriptor@?$Described@VServiceProvider@RBX@@$1?sServiceProvider@2@3QBDBV?$NonFactoryProduct@VInstance@RBX@@$1?sServiceProvider@2@3QBDB@2@@Reflection@RBX@@SAAAVClassDescriptor@23@XZ")
 #pragma comment(linker, "/alternatename:_fn_0049ea10=?classDescriptor@?$Described@VPeer@Network@RBX@@$1?sPeer@23@3QBDBVInstance@3@@Reflection@RBX@@SAAAVClassDescriptor@23@XZ")
 #pragma comment(linker, "/alternatename:_fn_004abf40=?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@KV?$_Iterator@$00@?$list@U?$pair@V?$shared_ptr@$$CBV?$w32_regex_traits_implementation@D@re_detail@boost@@@boost@@PBK@std@@V?$allocator@U?$pair@V?$shared_ptr@$$CBV?$w32_regex_traits_implementation@D@re_detail@boost@@@boost@@PBK@std@@@2@@std@@U?$less@K@3@V?$allocator@U?$pair@$$CBKV?$_Iterator@$00@?$list@U?$pair@V?$shared_ptr@$$CBV?$w32_regex_traits_implementation@D@re_detail@boost@@@boost@@PBK@std@@V?$allocator@U?$pair@V?$shared_ptr@$$CBV?$w32_regex_traits_implementation@D@re_detail@boost@@@boost@@PBK@std@@@2@@std@@@std@@@3@$0A@@std@@@std@@QAEXXZ")
 #pragma comment(linker, "/alternatename:_fn_004ac600=??$callDoGetClassIndex@VLighting@RBX@@@ServiceProvider@RBX@@SAXXZ")
@@ -686,7 +687,7 @@
 #pragma comment(linker, "/alternatename:_fn_0056ad40=?erase@?$_Tree@V?$_Tmap_traits@Vstored_group@detail@signals@boost@@V?$list@Uconnection_slot_pair@detail@signals@boost@@V?$allocator@Uconnection_slot_pair@detail@signals@boost@@@std@@@std@@V?$function2@_NVstored_group@detail@signals@boost@@V1234@V?$allocator@Vfunction_base@boost@@@std@@@4@V?$allocator@U?$pair@$$CBVstored_group@detail@signals@boost@@V?$list@Uconnection_slot_pair@detail@signals@boost@@V?$allocator@Uconnection_slot_pair@detail@signals@boost@@@std@@@std@@@std@@@6@$0A@@std@@@std@@QAE?AViterator@12@Vconst_iterator@12@@Z")
 #pragma comment(linker, "/alternatename:_fn_00571120=?empty@named_slot_map@detail@signals@boost@@ABE_NVconst_iterator@?$_Tree@V?$_Tmap_traits@Vstored_group@detail@signals@boost@@V?$list@Uconnection_slot_pair@detail@signals@boost@@V?$allocator@Uconnection_slot_pair@detail@signals@boost@@@std@@@std@@V?$function2@_NVstored_group@detail@signals@boost@@V1234@V?$allocator@Vfunction_base@boost@@@std@@@4@V?$allocator@U?$pair@$$CBVstored_group@detail@signals@boost@@V?$list@Uconnection_slot_pair@detail@signals@boost@@V?$allocator@Uconnection_slot_pair@detail@signals@boost@@@std@@@std@@@std@@@6@$0A@@std@@@std@@@Z")
 #pragma comment(linker, "/alternatename:_fn_005711a0=?erase@?$list@Uconnection_slot_pair@detail@signals@boost@@V?$allocator@Uconnection_slot_pair@detail@signals@boost@@@std@@@std@@QAE?AV?$_Iterator@$00@12@V?$_Const_iterator@$00@12@@Z")
-#pragma comment(linker, "/alternatename:_fn_00585090=?classDescriptor@?$Described@VPVInstance@RBX@@$1?sPVInstance@2@3PADAVInstance@2@@Reflection@RBX@@SAAAVClassDescriptor@23@XZ")
+#pragma comment(linker, "/alternatename:_fn_00585090=?classDescriptor@?$Described@VPVInstance@RBX@@$1?sPVInstance@2@3QBDBVInstance@2@@Reflection@RBX@@SAAAVClassDescriptor@23@XZ")
 #pragma comment(linker, "/alternatename:_fn_00596c90=?manage@?$functor_manager@V?$bind_t@XP6AXV?$shared_ptr@Udata@worker_thread@RBX@@@boost@@ABV?$function0@W4work_result@worker_thread@RBX@@V?$allocator@Vfunction_base@boost@@@std@@@2@@ZV?$list2@V?$value@V?$shared_ptr@Udata@worker_thread@RBX@@@boost@@@_bi@boost@@V?$value@V?$function0@W4work_result@worker_thread@RBX@@V?$allocator@Vfunction_base@boost@@@std@@@boost@@@23@@_bi@2@@_bi@boost@@V?$allocator@Vfunction_base@boost@@@std@@@function@detail@boost@@SAXABTfunction_buffer@234@AAT5234@W4functor_manager_operation_type@234@@Z")
 #pragma comment(linker, "/alternatename:_fn_005a5200=?setCamera@Workspace@RBX@@QAEXPAVCamera@2@@Z")
 #pragma comment(linker, "/alternatename:_fn_005a9a90=?push@?$SingletonBridge@PBVAllEnumDescriptors@Lua@RBX@@@Lua@RBX@@SAXPAUlua_State@@PBVAllEnumDescriptors@23@@Z")
@@ -936,7 +937,7 @@
 #pragma comment(linker, "/alternatename:?removeEdgeFromPrimitives@RBX@@YAXPAVEdge@1@@Z=?removeEdge@Primitive@RBX@@SAXPAVEdge@2@@Z")
 #pragma comment(linker, "/alternatename:?render@CRobloxWnd@@QAEXH@Z=?render@CRobloxWnd@@QAEX_N@Z")
 #pragma comment(linker, "/alternatename:?render@RenderScene@RenderNew@RBX@@UAEXPAVRenderDevice@G3D@@ABVGCamera@5@@Z=?render@RenderScene@RenderNew@RBX@@QAEXPAVVisualEngine@Ogre@@PBVGCamera@G3D@@@Z")
-#pragma comment(linker, "/alternatename:?renderSettingsSingleton_00412d50@@YAPAVCRenderSettings@RBX@@H@Z=?singleton@?$GlobalSettingsItem@VCRenderSettings@@$1?sRenderSettings@@3PADA@RBX@@SAAAVCRenderSettings@@XZ")
+#pragma comment(linker, "/alternatename:?renderSettingsSingleton_00412d50@@YAPAVCRenderSettings@RBX@@H@Z=?singleton@?$GlobalSettingsItem@VCRenderSettings@@$1?sRenderSettings@@3QBDB@RBX@@SAAAVCRenderSettings@@XZ")
 #pragma comment(linker, "/alternatename:?reset@?$shared_ptr@VGuiItem@RBX@@@RBX@@QAEXXZ=?reset@?$shared_ptr@VBackpack@RBX@@@boost@@QAEXXZ")
 #pragma comment(linker, "/alternatename:?resize@Vector@@QAEXIUEmptyPair@@@Z=?resize@?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@QAEXIV?$shared_ptr@VInstance@RBX@@@boost@@@Z")
 #pragma comment(linker, "/alternatename:?resize@Vector@@QAEXIUValue@@@Z=?resize@?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@QAEXIV?$shared_ptr@VInstance@RBX@@@boost@@@Z")
@@ -1594,7 +1595,7 @@
 #pragma comment(linker, "/alternatename:?setupLegacy@CRobloxWnd@@QAEXXZ=?attachRbxGfxAdorn@CRobloxWnd@@QAEXXZ")
 #pragma comment(linker, "/alternatename:?setupOgre@CRobloxWnd@@QAEXXZ=?attachG3DAdorn@CRobloxWnd@@QAEXXZ")
 #pragma comment(linker, "/alternatename:?setupStatsGui@CRobloxWnd@@QAEXXZ=?sub_0045c890@CRobloxWnd@@QAEXXZ")
-#pragma comment(linker, "/alternatename:?singleton@GameSettings@RBX@@SAAAV12@XZ=?singleton@?$GlobalSettingsItem@VCRenderSettings@@$1?sRenderSettings@@3PADA@RBX@@SAAAVCRenderSettings@@XZ")
+#pragma comment(linker, "/alternatename:?singleton@GameSettings@RBX@@SAAAV12@XZ=?singleton@?$GlobalSettingsItem@VCRenderSettings@@$1?sRenderSettings@@3QBDB@RBX@@SAAAVCRenderSettings@@XZ")
 #pragma comment(linker, "/alternatename:?torso@Human@@QAEPAUBody@@XZ=?getRootBody@Humanoid@RBX@@QAEPAVBody@2@XZ")
 // bdiff gated-aliases-t39.txt,canonical-aliases-still-unresolved.txt
 #pragma comment(linker, "/alternatename:?get@NII_LabelProvider@NIIWriter@@QAEPBDH@Z=?ToString@SystemAddress@@QBEPAD_N@Z")
@@ -1976,7 +1977,6 @@
 #pragma comment(linker, "/alternatename:_g_00846354=?roc_dead_trap@@YAXXZ")
 #pragma comment(linker, "/alternatename:_sym=?roc_dead_trap@@YAXXZ")
 // bdiff aliases-b152.txt
-#pragma comment(linker, "/alternatename:?ActivateFrame@CMainFrame@@UAEXH@Z=?ActivateFrame@CFrameWnd@@UAEXH@Z")
 // bdiff aliases-b152.txt
 // bdiff aliases-b155.txt
 #pragma comment(linker, "/alternatename:?apply@Target@@QAEXV?$shared_ptr@X@boost@@@Z=?f@S@@QAEXRAUDocument@@UHolder@@@Z")

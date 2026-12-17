@@ -1,3 +1,4 @@
+﻿// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
 // 2008-06 native RBX::Value<T, sXValue> instances other than Value<double> (application range 00634000..00640000),
 // inactive. The class template, its descriptor statics and the class-name arrays are declared by the committed
 // read-only native v8datamodel/Value.h; ValueDouble2008.cpp (value-double2008-working.json) owns T = double.
@@ -427,12 +428,14 @@ namespace RBX
 #include "reflection/Metadata.h"
 
 namespace RBX {
+namespace Reflection {
 namespace Metadata {
 RBX::Reflection::Metadata::Class* Reflection::lookup(const RBX::Reflection::ClassDescriptor& descriptor, bool flag) const
 {
     if (classes)
         return classes->lookup(descriptor, flag);
     return 0;
+}
 }
 }
 }

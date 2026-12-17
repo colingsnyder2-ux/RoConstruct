@@ -118,7 +118,7 @@ struct S {
 
 namespace std { template<class T> struct char_traits; template<class T> class allocator;
 	template<class C,class T,class A> class basic_string;
-	template<> class basic_string<char,char_traits<char>,allocator<char> > : public ::String {}; }
+	template<> class __declspec(dllimport) basic_string<char,char_traits<char>,allocator<char> > { unsigned char data[28]; public: basic_string(const basic_string&); ~basic_string(); }; }
 namespace RBX { class BrickColor { public: enum Number { number0 };
 		class BrickMap { private: void insert(Number, unsigned char, unsigned char, unsigned char, std::basic_string<char,std::char_traits<char>,std::allocator<char> >); }; }; }
 
@@ -154,6 +154,6 @@ void RBX::BrickColor::BrickMap::insert(RBX::BrickColor::Number number, unsigned 
 		self->floats.insert(entry);
 	}
 
-	StringEntry entry(key, text);
+	StringEntry entry(key, *reinterpret_cast<const ::String*>(&text));
 	self->strings.insert(StringEntry(entry.key, entry.value));
 }

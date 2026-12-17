@@ -16,6 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 // INFERRED: no exe symbol (the originals are string literals), so no byte proof; identifier == class name is the
 namespace RBX
 {
@@ -37,4 +39,3 @@ namespace RBX
 	}
 }
 extern const char* const sAuthoringSettings = "AuthoringSettings";
-extern const char* const sRenderSettings = "RenderSettings";

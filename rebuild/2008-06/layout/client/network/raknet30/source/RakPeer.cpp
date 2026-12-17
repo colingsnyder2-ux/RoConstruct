@@ -1,3 +1,4 @@
+// native-flags: /I{headers}/../layout/client/network/raknet30/source /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASE /I{headers}/../layout/client/network/raknet30/source /I{headers}/../../../tools/openrbx/Client/Network/raknet30/Source /I{headers}/../../../tools/openrbx/util /fp:fast /U_RELEASE /I{headers}/../layout/client/network/raknet30/source /I{headers}/../../../tools/openrbx/Client/Network/raknet30/Source /I{headers}/../../../tools/openrbx/util
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASE /I{headers}/../layout/client/network/raknet30/source /I{headers}/../../../tools/openrbx/Client/Network/raknet30/Source /I{headers}/../../../tools/openrbx/util
 #include "RakPeer.h"
 
@@ -1469,7 +1470,7 @@ void* UpdateNetworkLoop( void* arguments );
 
 // FUNCTION: WEBSERVICE 0x101af8a0
 
-Packet *AllocPacket(unsigned dataSize)
+inline Packet *AllocPacket(unsigned dataSize)
 {
 	Packet *p = (Packet *)malloc(sizeof(Packet)+dataSize);
 	p->data=(unsigned char*)p+sizeof(Packet);
@@ -1479,7 +1480,7 @@ Packet *AllocPacket(unsigned dataSize)
 }
 
 // FUNCTION: WEBSERVICE 0x101af900
-Packet *AllocPacket(unsigned dataSize, unsigned char *data)
+inline Packet *AllocPacket(unsigned dataSize, unsigned char *data)
 {
 	Packet *p = (Packet *)malloc(sizeof(Packet));
 	p->data=data;

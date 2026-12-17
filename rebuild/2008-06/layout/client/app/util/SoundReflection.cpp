@@ -16,6 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #include "util/Sound.h"
 #include "reflection/enumconverter.h"
 #include "v8datamodel/Stats.h"
@@ -183,7 +185,7 @@ namespace RBX
 
 	namespace Soundscape
 	{
-		void SoundService::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
+		inline void SoundService::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 		{
 			Listener<RunService, Heartbeat>* listener = this;
 			if (oldProvider)

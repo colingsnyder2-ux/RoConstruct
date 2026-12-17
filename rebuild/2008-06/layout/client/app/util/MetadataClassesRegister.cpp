@@ -18,6 +18,8 @@
 
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #include "reflection/Metadata.h"
 namespace RBX
 {
@@ -25,7 +27,7 @@ namespace RBX
 	FactoryProduct<C, B, N>::FactoryProduct() {}
 	template<typename C, typename B, const char* N>
 	DescribedCreatable<C, B, N>::DescribedCreatable() {}
-	template<> const Name& FactoryProduct<Reflection::Metadata::Class, Reflection::Metadata::Item, Reflection::Metadata::sClass>::getClassName() const
+	template<> inline const Name& FactoryProduct<Reflection::Metadata::Class, Reflection::Metadata::Item, Reflection::Metadata::sClass>::getClassName() const
 	{
 		return Name::declare<Reflection::Metadata::sClass>();
 	}

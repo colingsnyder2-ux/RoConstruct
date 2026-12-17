@@ -1,5 +1,5 @@
 // =============================================================================
-// JointInstance__MotorDefaultCtor.cpp
+// MotorDefaultCtor.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
@@ -16,7 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#define IJointOwner IJointOwnerDonor
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #define Edge EdgeDonor
 #define EdgeState EdgeStateDonor
 #define UNDEFINED UNDEFINED_DONOR
@@ -44,8 +45,8 @@
 
 namespace RBX
 {
-Motor::Motor() : DescribedCreatable<Motor, JointInstance, sMotor>(new MotorJoint())
-{
-	setName(sMotor);
-}
+	Motor::Motor() : DescribedCreatable<Motor, JointInstance, sMotor>(new MotorJoint())
+	{
+		setName(sMotor);
+	}
 }

@@ -16,7 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#define IJointOwner IJointOwnerDonor
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #define Edge EdgeDonor
 #define EdgeState EdgeStateDonor
 #define UNDEFINED UNDEFINED_DONOR
@@ -43,9 +44,7 @@
 #include "v8datamodel/JointInstance.h"
 
 extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
 extern "C" double __cdecl fabs(double);
-#pragma intrinsic(fabs)
 
 // INFERRED: the descriptor addresses 0097aae0 / 0097ab58 are the two PropDescriptor<Motor,float>
 const float toleranceBase = 1.0f;   // INFERRED: binary constant at 00827494
@@ -54,49 +53,49 @@ extern const float toleranceScale;  // INFERRED: binary constant at 0083f6d4 (ro
 namespace RBX
 {
 
-float Motor::getCurrentAngle() const
-{
-	return static_cast<MotorJoint*>(joint)->getCurrentAngle();
-}
-
-float Motor::getDesiredAngle() const
-{
-	return static_cast<MotorJoint*>(joint)->desiredAngle;
-}
-
-static Reflection::PropDescriptor<Motor, float> prop_CurrentAngle(
-	"CurrentAngle",
-	"Data",
-	&Motor::getCurrentAngle,
-	&Motor::setCurrentAngle,
-	Reflection::PropertyDescriptor::STANDARD);
-static Reflection::PropDescriptor<Motor, float> prop_DesiredAngle(
-	"DesiredAngle",
-	"Data",
-	&Motor::getDesiredAngle,
-	&Motor::setDesiredAngle,
-	Reflection::PropertyDescriptor::STANDARD);
-
-void Motor::setCurrentAngle(float value)
-{
-	MotorJoint* mj = static_cast<MotorJoint*>(joint);
-	if (value != mj->getCurrentAngle())
+	float Motor::getCurrentAngle() const
 	{
-		mj->setCurrentAngle(value);
-		raisePropertyChanged(prop_CurrentAngle);
+		return static_cast<MotorJoint*>(joint)->getCurrentAngle();
 	}
-}
 
-void Motor::setDesiredAngle(float value)
-{
-	MotorJoint* mj = static_cast<MotorJoint*>(joint);
-	float previous = mj->desiredAngle;
-	_ReadWriteBarrier();
-	if (value != previous && !(fabs(value - previous) <= (fabs(value) + toleranceBase) * toleranceScale))
+	float Motor::getDesiredAngle() const
 	{
-		mj->desiredAngle = value;
-		raisePropertyChanged(prop_DesiredAngle);
+		return static_cast<MotorJoint*>(joint)->desiredAngle;
 	}
-}
+
+	static Reflection::PropDescriptor<Motor, float> prop_CurrentAngle(
+		"CurrentAngle",
+		"Data",
+		&Motor::getCurrentAngle,
+		&Motor::setCurrentAngle,
+		Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<Motor, float> prop_DesiredAngle(
+		"DesiredAngle",
+		"Data",
+		&Motor::getDesiredAngle,
+		&Motor::setDesiredAngle,
+		Reflection::PropertyDescriptor::STANDARD);
+
+	void Motor::setCurrentAngle(float value)
+	{
+		MotorJoint* mj = static_cast<MotorJoint*>(joint);
+		if (value != mj->getCurrentAngle())
+		{
+			mj->setCurrentAngle(value);
+			raisePropertyChanged(prop_CurrentAngle);
+		}
+	}
+
+	void Motor::setDesiredAngle(float value)
+	{
+		MotorJoint* mj = static_cast<MotorJoint*>(joint);
+		float previous = mj->desiredAngle;
+		_ReadWriteBarrier();
+		if (value != previous && !(fabs(value - previous) <= (fabs(value) + toleranceBase) * toleranceScale))
+		{
+			mj->desiredAngle = value;
+			raisePropertyChanged(prop_DesiredAngle);
+		}
+	}
 
 } // namespace RBX

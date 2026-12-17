@@ -22,7 +22,7 @@
 #include "reflection/function.h"
 #include "reflection/signal.h"
 
-namespace RBX { namespace Metadata {
+namespace RBX { namespace Reflection { namespace Metadata {
 
 		// The null check inside the helper is what keeps the caller's own test from being threaded.
 		static __forceinline Instance* childOf(Instance* parent, const std::string& name)
@@ -62,4 +62,4 @@ namespace RBX { namespace Metadata {
 			return NULL;
 		}
 
-}}
+}}}

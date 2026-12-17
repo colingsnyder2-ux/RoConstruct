@@ -16,6 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #include "v8datamodel/Accoutrement.h"
 #include "v8datamodel/ModelInstance.h"
 #include "v8datamodel/Workspace.h"
@@ -38,7 +40,7 @@ namespace RBX
 
 	template<>
 	template<>
-	boost::shared_ptr<Hat> __cdecl Creatable<Instance>::create<Hat>()
+	inline boost::shared_ptr<Hat> __cdecl Creatable<Instance>::create<Hat>()
 	{
 		return boost::shared_ptr<Hat>(new Hat(), Creatable<Instance>::Deleter());
 	}
@@ -85,10 +87,11 @@ static __forceinline RBX::HistoryItem* findHistoryItem(RBX::HistoryRecord* recor
 	return it != record->end() ? &it->second : NULL;
 }
 
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Hat, RBX::Accoutrement,
+	RBX::sHat>::Creator::create() const;
+
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Hat, RBX::Accoutrement,
-    RBX::sHat>::Creator::create() const;
 template void RBX::Name::callDoDeclare<RBX::sCamera>();
 template void RBX::Name::callDoDeclare<RBX::sFlagStand>();
 template class RBX::Reflection::EnumPropDescriptor<class RBX::Camera,enum RBX::Camera::CameraType>;

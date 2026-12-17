@@ -18,6 +18,10 @@
 
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #include "PropertyGridItems2008.h"
 #include <stdio.h>
 #include "util/Utilities.h"
@@ -331,7 +335,7 @@ void XItem<RBX::Soundscape::SoundId, CXTPPropertyGridItem, RBX::Reflection::Type
 
 // XItem<TextureId, CXTPPropertyGridItem, TypedPropertyDescriptor<TextureId>> specializations
 template<>
-void XItem<RBX::TextureId, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<RBX::TextureId> >::update(RBX::SelectionGroup*) {}
+void XItem<RBX::TextureId, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<RBX::TextureId> >::update(RBX::SelectionGroup*);
 template<>
 void XItem<RBX::TextureId, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<RBX::TextureId> >::writeValue(RBX::Instance* instance, RBX::TextureId const& v)
 {

@@ -31,4 +31,4 @@ namespace ATL
 	}
 }
 
-void (__stdcall *keep_AtlThrowImpl_00401000)(HRESULT) = &ATL::AtlThrowImpl;
+void _force_AtlThrowImpl_00401000() { volatile void* p = (void*)&ATL::AtlThrowImpl; (void)p; }

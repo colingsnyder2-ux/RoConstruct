@@ -16,6 +16,10 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #include "LuaBridge2008/LuaSignalBridge2008.h"
 #include "LuaBridge2008/LuaEnumBridge2008.h"
 #include "LuaBridge2008/LuaArguments2008.h"
@@ -606,6 +610,6 @@ template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<RBX::Textu
 template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<boost::shared_ptr<RBX::Instance> >::GetSet>;
 template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<boost::shared_ptr<RBX::Reflection::DescribedBase> >::GetSet>;
 template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance>,
-    std::allocator<boost::shared_ptr<RBX::Instance> > > const > >::GetSet>;
+	std::allocator<boost::shared_ptr<RBX::Instance> > > const > >::GetSet>;
 template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<int>::GetSet>;
 template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<std::string >::GetSet>;

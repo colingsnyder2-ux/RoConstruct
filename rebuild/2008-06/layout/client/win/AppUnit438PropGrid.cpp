@@ -20,6 +20,8 @@
 
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #include "PropertyGridItems.h"
 #include "CPropertyGridItemBrickColor.h"
 #include "v8datamodel/BrickColor.h"
@@ -214,7 +216,7 @@ void XItem<std::string, CXTPPropertyGridItem, RBX::Reflection::PropertyDescripto
 }
 
 template<class T, class GridItem, class Descriptor>
-void XItem<T, GridItem, Descriptor>::update(RBX::SelectionGroup* group)
+inline void XItem<T, GridItem, Descriptor>::update(RBX::SelectionGroup* group)
 {
 	T value;
 	bool found = false;

@@ -1,5 +1,5 @@
 // =============================================================================
-// DebugSettings__CRenderSettingsBase.cpp
+// CRenderSettingsBase.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
@@ -20,29 +20,29 @@
 #include <G3D/format.h>
 #include <stdexcept>
 
-char sRenderSettings[] = "RenderSettings";
+extern const char sRenderSettings[] = "RenderSettings";
 
 namespace RBX
 {
-template<typename Class, const char* ClassName>
-GlobalSettingsItem<Class, ClassName>::GlobalSettingsItem()
-{
-    this->setName(ClassName);
-    if (sing) throw std::runtime_error(G3D::format("singleton %s already exists", ClassName));
-    sing = this;
-}
+	template<typename Class, const char* ClassName>
+	GlobalSettingsItem<Class, ClassName>::GlobalSettingsItem()
+	{
+		this->setName(ClassName);
+		if (sing) throw std::runtime_error(G3D::format("singleton %s already exists", ClassName));
+		sing = this;
+	}
 
-template<typename Class, const char* ClassName>
-GlobalSettingsItem<Class, ClassName>::~GlobalSettingsItem()
-{
-    sing = NULL;
-}
+	template<typename Class, const char* ClassName>
+	GlobalSettingsItem<Class, ClassName>::~GlobalSettingsItem()
+	{
+		sing = NULL;
+	}
 
-template<> const Name& FactoryProduct<CRenderSettings, GlobalSettings::Item, sRenderSettings>::getClassName() const
-{
-    return Name::declare<sRenderSettings>();
-}
+	template<> const Name& FactoryProduct<CRenderSettings, GlobalSettings::Item, sRenderSettings>::getClassName() const
+	{
+		return Name::declare<sRenderSettings>();
+	}
 
-template GlobalSettingsItem<CRenderSettings, sRenderSettings>::GlobalSettingsItem();
-template GlobalSettingsItem<CRenderSettings, sRenderSettings>::~GlobalSettingsItem();
+	template GlobalSettingsItem<CRenderSettings, sRenderSettings>::GlobalSettingsItem();
+	template GlobalSettingsItem<CRenderSettings, sRenderSettings>::~GlobalSettingsItem();
 }

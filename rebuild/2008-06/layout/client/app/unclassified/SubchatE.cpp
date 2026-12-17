@@ -1,5 +1,5 @@
 // =============================================================================
-// SubchatRecovery2008E.cpp
+// SubchatE.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
@@ -16,6 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 // INFERRED: parameter names. 451 B vs target 453 B; the only difference is import hoisting: the target calls the mfc90
 #include <afxwin.h>
 #include <shlwapi.h>
@@ -23,7 +25,7 @@
 #include <direct.h>
 #include <string>
 
-std::string MoveRelative(const char* logPath, std::string subdir)
+inline std::string MoveRelative(const char* logPath, std::string subdir)
 {
 	ATL::CPath dir(logPath);
 	dir.RemoveFileSpec();

@@ -18,6 +18,10 @@
 
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
 #include "util/NativeContentProvider.h"
 #include "script/ScriptContext.h"
 #include "lauxlib.h"
@@ -442,81 +446,6 @@ static void pushLuaValue(ConstProperty p, lua_State* L)
 		descriptor.type.name.c_str()));
 }
 
-template<>
-int ObjectBridge::on_index(const boost::shared_ptr<DescribedBase>& object, const char* name, lua_State* L)
-{
-	if (!object)
-		throw std::runtime_error("The object has been deleted");
-
-	const Name& name2 = Name::lookup(name);
-
-	// what's with the scopes? they can't be inlines
-
-	{
-		PropertyIterator iter = object->findProperty(name2);
-		if (iter != object->properties_end())
-		{
-			pushLuaValue(*iter, L);
-			return 1;
-		}
-	}
-
-	{
-		FunctionIterator iter = object->findFunction(name2);
-		if (iter != object->functions_end())
-		{
-			const FunctionDescriptor* fd = (*iter).getDescriptor();
-
-			lua_pushlightuserdata(L, (void*)fd);
-			lua_rawget(L, LUA_ENVIRONINDEX);
-
-			if (lua_type(L, -1) == LUA_TNIL)
-			{
-				lua_pop(L, 1);
-				lua_pushlightuserdata(L, (void*)fd);
-				lua_pushcclosure(L, ObjectBridge::callMemberFunction, 1);
-				lua_pushlightuserdata(L, (void*)fd);
-				lua_pushvalue(L, -2);
-				lua_settable(L, LUA_ENVIRONINDEX);
-			}
-
-			return 1;
-		}
-	}
-
-	{
-		SignalIterator iter = object->findSignal(name2);
-		if (iter != object->signals_end())
-		{
-			Signal s = *iter;
-			SignalBridge::push(L, s.getSignalInstance());
-			return 1;
-		}
-	}
-
-	Instance* instance = dynamic_cast<Instance*>(object.get());
-	if (instance)
-	{
-		Instance* child = instance->findFirstChildByName(name);
-		if (child)
-		{
-			ObjectBridge::push(L, shared_from(child));
-			return 1;
-		}
-	}
-
-	if (name2.empty())
-	{
-		std::string pascalName = name;
-		pascalName[0] = toupper(name[0]);
-
-		if (pascalName[0] != name[0] && !Name::lookup(pascalName).empty())
-			return on_index(object, pascalName.c_str(), L);
-	}
-
-	throw std::runtime_error(G3D::format("%s is not a valid member of %s", name, instance->getClassName().c_str()));
-}
-
 static void assignLuaValue(Property p, lua_State* L, int index)
 {
 	if (p.getDescriptor().type == Type::singleton<int>())
@@ -645,50 +574,6 @@ static void assignLuaValue(Property p, lua_State* L, int index)
 
 // TODO: 91.56%
 // a lot of stack space gets wasted for some reason
-template <>
-void ObjectBridge::on_newindex(boost::shared_ptr<DescribedBase>& object, const char* name, lua_State* L)
-{
-	// (0033F8)  S_BPREL32: [FFFFFF68], Type:             0x3058, iter
-	// (00340C)  S_BPREL32: [FFFFFF58], Type:             0x238B, parent (boost::shared_ptr<RBX::Instance>)
-
-	if (!object)
-		throw std::runtime_error("The object has been deleted");
-
-	DescribedBase* objectPtr = object.get();
-	PropertyIterator iter = object->findProperty(Name::lookup(name));
-	if (iter != object->properties_end())
-	{
-		if ((*iter).getDescriptor() == Instance::propParent)
-		{
-			Instance* instance = dynamic_cast<Instance*>(objectPtr);
-
-			if (!instance)
-				throw std::runtime_error(G3D::format("%s is not a valid member of %s", name, object->classDescriptor().name.c_str()));
-
-			boost::shared_ptr<Instance> parent = ObjectBridge::getInstance(L, 3);
-
-			if (instance->getParent() != parent.get())
-			{
-				if (!instance->canSetParent(parent.get()))
-					StandardOut::singleton()->print(
-					MESSAGE_WARNING,
-					"%s should not be a child of %s",
-					instance->getName().c_str(),
-					parent->getName().c_str());
-
-				instance->setParent2(parent);
-			}
-		}
-		else
-		{
-			assignLuaValue(*iter, L, 3);
-		}
-
-		return;
-	}
-
-	throw std::runtime_error(G3D::format("%s is not a valid member of %s", name, object->classDescriptor().name.c_str()));
-}
 
 #ifdef NATIVE_LUABRIDGE_PENDING
 static void checkWriteAccess(Instance* instance)

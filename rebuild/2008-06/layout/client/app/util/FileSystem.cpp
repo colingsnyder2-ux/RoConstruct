@@ -17,6 +17,7 @@
 // =============================================================================
 
 #include <atlpath.h>
+namespace ATL { extern template class __declspec(dllimport) CSimpleStringT<char, true>; }
 #include "util/FileSystem.h"
 
 namespace RBX
