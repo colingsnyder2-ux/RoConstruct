@@ -1,3 +1,4 @@
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
 // EmitFix2008: server-exact LevelBuilder::buildFace<4,TorsoBuilder> strip body (src/2008-06/004f9ca0.cpp, 100% masked, stored as emit).
 // Stand-in callees bridged by target call-site identity. Canonical instantiation suppressed in the
 // TorsoMesh unit via buildface-shadow header (decl-only Rect2D overload, evidence-flag include).
@@ -297,7 +298,7 @@
 // from server: 97% by king_originala
 // roc-cl: 21022
 // roc-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
-// Complete 931-byte owned-builder grid emitter; RTTI proves ViewNew WedgeBuilder/BevelMesh::Builder/LevelBuilder.
+// Complete 931-byte owned-builder grid emitter; RTTI proves ViewNew TorsoBuilder/BevelMesh::Builder/LevelBuilder.
 // Native G3D ReferenceCount and the 36-byte by-value builder explain parameter cleanup.
 // RTTI tables8270c8/827088/8270a8 prove the native three-level hierarchy.
 // Native AtomicInt32 imports and weak-list invalidation account for every cleanup call.
@@ -324,14 +325,19 @@ public:
  ReferenceCountedPointer():m_pointer(0){}ReferenceCountedPointer(const ReferenceCountedPointer&p):m_pointer(0){setPointer(p.m_pointer);}~ReferenceCountedPointer(){zeroPointer();}
 };
 
-struct Vector2 {float x,y;Vector2():x(0),y(0){}Vector2(float a,float b):x(a),y(b){}Vector2(const Vector2&v):x(v.x),y(v.y){}Vector2 operator*(float f)const{return Vector2(x*f,y*f);}Vector2&operator=(const Vector2&v){x=v.x;y=v.y;return *this;}float&operator[](int i){return (&x)[i];}const float&operator[](int i)const{return (&x)[i];}};
-struct Vector3 {float x,y,z;Vector3():x(0),y(0),z(0){}Vector3(float a,float b,float c):x(a),y(b),z(c){}Vector3(const Vector3&v):x(v.x),y(v.y),z(v.z){}Vector3 abs()const{return Vector3((float)fabs(x),(float)fabs(y),(float)fabs(z));}};
-struct Vector2int16 {short x,y;Vector2int16(short a,short b):x(a),y(b){}};
-struct Rect2D {Vector2 min,max;};
+class Vector2 { public:float x,y;Vector2():x(0),y(0){}Vector2(float a,float b):x(a),y(b){}Vector2(const Vector2&v):x(v.x),y(v.y){}Vector2 operator*(float f)const{return Vector2(x*f,y*f);}Vector2&operator=(const Vector2&v){x=v.x;y=v.y;return *this;}float&operator[](int i){return (&x)[i];}const float&operator[](int i)const{return (&x)[i];}};
+class Vector3 { public:float x,y,z;Vector3():x(0),y(0),z(0){}Vector3(float a,float b,float c):x(a),y(b),z(c){}Vector3(const Vector3&v):x(v.x),y(v.y),z(v.z){}Vector3 abs()const{return Vector3((float)fabs(x),(float)fabs(y),(float)fabs(z));}};
+class Vector2int16 { public:short x,y;Vector2int16(short a,short b):x(a),y(b){}};
+class Rect2D { public:Vector2 min,max;};
 }
+#pragma comment(linker, "/alternatename:?mapFace@ViewNew@RBX@@YA?AVVector3@G3D@@ABV34@@Z=??$uvwToObject@$03@RBX@@YA?AVVector3@G3D@@ABV12@@Z")
+#pragma comment(linker, "/alternatename:?zeroVector2@ViewNew@RBX@@YAABVVector2@G3D@@XZ=?zero@Vector2@G3D@@SAABV12@XZ")
+#pragma comment(linker, "/alternatename:?allocVertex@ViewNew@RBX@@YAIABVVector3@G3D@@0ABVVector2@4@_N@Z=?allocVertex@Mesh@RenderBase@RBX@@SAIABVVector3@G3D@@0ABVVector2@5@_N@Z")
+#pragma comment(linker, "/alternatename:?appendQuadFromVertexIndices@LevelBuilder@ViewNew@RBX@@QAEXIIII@Z=?appendQuadFromVertexIndices@LevelBuilder@ViewNew@RBX@@IAEXIIII@Z")
+#pragma comment(linker, "/alternatename:?freeVertex@ViewNew@RBX@@YAXI@Z=?freeVertex@Mesh@RenderBase@RBX@@SAXI@Z")
 namespace RBX {namespace ViewNew {
 using G3D::Vector2;using G3D::Vector3;using G3D::Rect2D;using G3D::Vector2int16;
-class WedgeBuilder;
+class TorsoBuilder;
 Vector3 __cdecl mapFace(const Vector3&);
 const Vector2&__cdecl zeroVector2();
 unsigned __cdecl allocVertex(const Vector3&,const Vector3&,const Vector2&,bool);
@@ -343,7 +349,8 @@ public:
  virtual void build(Purpose);virtual void buildTop(Purpose)=0;virtual void buildBottom(Purpose)=0;virtual void buildLeft(Purpose)=0;virtual void buildRight(Purpose)=0;virtual void buildFront(Purpose)=0;virtual void buildBack(Purpose)=0;
  const Vector3 halfSize;unsigned surfaceTypes;const G3D::ReferenceCountedPointer<Level>level;Vector2 textureScale;
  void appendQuadFromVertexIndices(unsigned,unsigned,unsigned,unsigned);
- void emit(WedgeBuilder,Rect2D,float,Vector2,Vector2,int,Vector2int16);
+protected: template<int N,class B> void buildFace(B,Rect2D,float,Vector2,Vector2,int,Vector2int16);
+public:
 };
 struct BevelMesh {class Builder:public LevelBuilder {
 public:
@@ -353,10 +360,10 @@ public:
   if(vertex.y>0)vertex.y-=bevel;else vertex.y+=bevel;
  }
 };};
-class WedgeBuilder:public BevelMesh::Builder {
+class TorsoBuilder:public BevelMesh::Builder {
 public:char wedgeField[4];virtual void buildTop(Purpose);virtual void buildBottom(Purpose);virtual void buildLeft(Purpose);virtual void buildRight(Purpose);virtual void buildFront(Purpose);virtual void buildBack(Purpose);
 };
-void LevelBuilder::emit(WedgeBuilder function,Rect2D rect,float depth,Vector2 origin,Vector2 extent,int axis,Vector2int16 grid){
+template<int N,class B> void LevelBuilder::buildFace(B function,Rect2D rect,float depth,Vector2 origin,Vector2 extent,int axis,Vector2int16 grid){
  Vector3 size=mapFace(halfSize).abs();
  float pointX=0,uvX=0,pointY=0,uvY=0;
  float stepX=(rect.max.x-rect.min.x)/grid.x;float stepY=(rect.max.y-rect.min.y)/grid.y;
@@ -386,8 +393,9 @@ void LevelBuilder::emit(WedgeBuilder function,Rect2D rect,float depth,Vector2 or
  for(unsigned k=0;k<count;++k)freeVertex(indices[k]);
  delete[]indices;
 }
+template void LevelBuilder::buildFace<4,TorsoBuilder>(TorsoBuilder,Rect2D,float,Vector2,Vector2,int,Vector2int16);
 }}
-typedef char deformation_extent[sizeof(RBX::ViewNew::WedgeBuilder)==40?1:-1];
+typedef char deformation_extent[sizeof(RBX::ViewNew::TorsoBuilder)==40?1:-1];
 typedef char rectangle_extent[sizeof(G3D::Rect2D)==16?1:-1];
 typedef char builder_extent[sizeof(RBX::ViewNew::LevelBuilder)==32?1:-1];
 typedef char size_offset[offsetof(RBX::ViewNew::LevelBuilder,halfSize)==4?1:-1];
