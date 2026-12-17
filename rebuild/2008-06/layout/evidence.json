@@ -60262,5 +60262,26 @@
     ]
    }
   ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/SpecData.cpp": {
+  "source": "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n279_client_app_unclassified_SpecData.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+    ]
+   },
+   {
+    "line": 32,
+    "text": [
+     "// 00501400 (reconciled with AppUnit500Profiler.cpp, which builds it with external linkage): the target",
+     "// multiplies t1Hi through _allmul (006a16d0) by 0x100000000 and shift-subtracts t0Hi."
+    ]
+   }
+  ]
  }
 }

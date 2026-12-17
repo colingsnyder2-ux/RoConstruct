@@ -1,4 +1,21 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
+// =============================================================================
+// SpecData.cpp
+// =============================================================================
+// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
+//   Project : https://github.com/colingsnyder2-ux/RoConstruct
+//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/SpecData.cpp
+//
+// Recovered from the shipped binary and tidied for this layout. The path and the file
+// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// original source file. Each function in it compiles to bytes identical to the 2008-06
+// binary (same compiler and flags, relocations compared). Not a source-only client, a
+// server match or a runtime gate.
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
+// rebuild/2008-06/layout/evidence.json.
+// =============================================================================
+
 #include "RenderLib/Profiler.h"
 #include <GLG3D/GLCaps.h>
 #include <GLG3D/DXCaps.h>
@@ -7,8 +24,8 @@
 
 namespace RBX
 {
-namespace Render
-{
+	namespace Render
+	{
 		static float getShaderModel()
 		{
 			if ((G3D::GLCaps::supports_GL_ARB_fragment_shader() && G3D::GLCaps::supports_GL_ARB_vertex_shader()) ||
@@ -27,10 +44,8 @@ namespace Render
 			return 1.0f;
 		}
 
-typedef void (*DELAY_FUNC)(unsigned uiMS);
+		typedef void (*DELAY_FUNC)(unsigned uiMS);
 
-		// 00501400 (reconciled with AppUnit500Profiler.cpp, which builds it with external linkage): the target
-		// multiplies t1Hi through _allmul (006a16d0) by 0x100000000 and shift-subtracts t0Hi.
 		static G3D::int64 GetCyclesDifference(DELAY_FUNC DelayFunction, unsigned uiParameter)
 		{
 			unsigned t0Hi, t0Lo;
@@ -42,19 +57,19 @@ typedef void (*DELAY_FUNC)(unsigned uiMS);
 				__asm
 				{
 					rdtsc
-					mov esi, eax
-					mov edi, edx
+						mov esi, eax
+						mov edi, edx
 
-					push uiParameter
-					call DelayFunction
-					
-					pop ebx
+						push uiParameter
+						call DelayFunction
 
-					rdtsc
-					mov t1Hi, edx
-					mov t1Lo, eax
-					mov t0Hi, edi
-					mov t0Lo, esi
+						pop ebx
+
+						rdtsc
+						mov t1Hi, edx
+						mov t1Lo, eax
+						mov t0Hi, edi
+						mov t0Lo, esi
 				}
 			}
 			__except (1)
@@ -65,13 +80,13 @@ typedef void (*DELAY_FUNC)(unsigned uiMS);
 			return ((G3D::int64)t1Hi * 0x100000000 + t1Lo) - (((G3D::int64)t0Hi << 32) + t0Lo);
 		}
 
-static void Delay(unsigned time)
+		static void Delay(unsigned time)
 		{
 			LARGE_INTEGER Frequency, StartCounter, EndCounter;
 			G3D::int64 x;
 
 			// Get the frequency of the high performance counter.
-			if (!QueryPerformanceFrequency(&Frequency)) 
+			if (!QueryPerformanceFrequency(&Frequency))
 				return;
 
 			x = Frequency.QuadPart / 1000 * time;
@@ -79,37 +94,37 @@ static void Delay(unsigned time)
 			// Get the starting position of the counter.
 			QueryPerformanceCounter(&StartCounter);
 
-			do 
+			do
 			{
-				// Get the ending position of the counter.  
+				// Get the ending position of the counter.
 				QueryPerformanceCounter(&EndCounter);
-			} 
+			}
 			while (EndCounter.QuadPart - StartCounter.QuadPart < x);
 		}
 
-static void DelayOverhead(unsigned time)
+		static void DelayOverhead(unsigned time)
 		{
 			LARGE_INTEGER Frequency, StartCounter, EndCounter;
 			G3D::int64 x;
 
 			// Get the frequency of the high performance counter.
-			if (!QueryPerformanceFrequency(&Frequency)) 
+			if (!QueryPerformanceFrequency(&Frequency))
 				return;
 
 			x = Frequency.QuadPart / 1000 * time;
 
 			// Get the starting position of the counter.
 			QueryPerformanceCounter(&StartCounter);
-		  
-			do 
+
+			do
 			{
-				// Get the ending position of the counter.  
+				// Get the ending position of the counter.
 				QueryPerformanceCounter(&EndCounter);
-			} 
+			}
 			while (EndCounter.QuadPart - StartCounter.QuadPart == x);
 		}
 
-static int getCPUSpeed()
+		static int getCPUSpeed()
 		{
 			G3D::int32 speed;
 
@@ -144,16 +159,16 @@ static int getCPUSpeed()
 			return total;
 		}
 
-static std::string getCPUMake()
+		static std::string getCPUMake()
 		{
 			std::string cpu_name;
 			if (G3D::RegistryUtil::readString("HKEY_LOCAL_MACHINE\\HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\0\\ProcessorNameString", cpu_name))
 				return cpu_name;
 			else
-				return "Could not determine CPU name";
+				return "?";
 		}
 
-static std::string getMaxRes()
+		static std::string getMaxRes()
 		{
 			int width = GetSystemMetrics(SM_CXSCREEN);
 			int height = GetSystemMetrics(SM_CYSCREEN);
@@ -164,7 +179,7 @@ static std::string getMaxRes()
 			return w + "x" + h;
 		}
 
-static int inline_getTotalRAM()
+		static int inline_getTotalRAM()
 		{
 			MEMORYSTATUS memoryStatus;
 			GlobalMemoryStatus(&memoryStatus);
@@ -172,7 +187,7 @@ static int inline_getTotalRAM()
 			return memoryStatus.dwTotalPhys;
 		}
 
-static int getCPUCount()
+		static int getCPUCount()
 		{
 			int count = 0;
 			for (;;)
@@ -185,18 +200,18 @@ static int getCPUCount()
 			return count;
 		}
 
-SpecData::SpecData()
+		SpecData::SpecData()
 			: shaderModel(glLoaded ? getShaderModel() : 0.0f),
-			  videoMemory(G3D::DXCaps::videoMemorySize() / (1 << 20)),
-			  glVendor(glLoaded ? G3D::GLCaps::vendor() : "?"),
-			  gfxcard(glLoaded ? G3D::GLCaps::renderer() : "?"),
-			  CPUSpeed(getCPUSpeed()),
-			  CPUCount(getCPUCount()),
-			  cpu(getCPUMake()),
-			  ram(inline_getTotalRAM() / (1 << 20)),
-			  resolution(getMaxRes())
+			videoMemory(G3D::DXCaps::videoMemorySize() / (1 << 20)),
+			glVendor(glLoaded ? G3D::GLCaps::vendor() : "?"),
+			gfxcard(glLoaded ? G3D::GLCaps::renderer() : "?"),
+			CPUSpeed(getCPUSpeed()),
+			CPUCount(getCPUCount()),
+			cpu(getCPUMake()),
+			ram(inline_getTotalRAM() / (1 << 20)),
+			resolution(getMaxRes())
 		{
 		}
 
-}
+	}
 }
