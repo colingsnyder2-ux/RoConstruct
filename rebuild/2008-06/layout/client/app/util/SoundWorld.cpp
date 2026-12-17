@@ -16,7 +16,9 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+namespace RBX { extern const char sSnap[]; }
 #include "util/Sound.h"
+namespace RBX { extern const char sSnap[]; }
 #include "reflection/enumconverter.h"
 
 namespace RBX
@@ -33,7 +35,7 @@ namespace RBX
 		addPair(RUBBERBAND_SOUND, "Slingshot");
 		addPair(PAGE_SOUND, "Page");
 		addPair(PING_SOUND, "Ping");
-		addPair(SNAP_SOUND, "Snap");
+		addPair(SNAP_SOUND, RBX::sSnap);
 		addPair(SPLAT_SOUND, "Splat");
 		addPair(STEP_SOUND, "Step");
 		addPair(STEP_ON_SOUND, "StepOn");

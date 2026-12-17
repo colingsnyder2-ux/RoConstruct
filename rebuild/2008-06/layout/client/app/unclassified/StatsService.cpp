@@ -1,3 +1,9 @@
+#include "stats/Stats.h"
+#include "util/Log.h"
+#include "util/Profiling.h"
+#include <G3D/format.h>
+#include <stdarg.h>
+#include <stdio.h>
 // =============================================================================
 // StatsService.cpp
 // =============================================================================
@@ -18,12 +24,14 @@
 
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
-#include "stats/Stats.h"
-#include "util/Log.h"
-#include "util/Profiling.h"
-#include <G3D/format.h>
-#include <stdarg.h>
-#include <stdio.h>
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
+extern const char pageFormat[];
+extern const char pageFormat[];
+extern const char pageFormat[];
+extern const char pageFormat[];
+extern const char pageFormat[];
+extern const char pageFormat[];
 
 extern const char sProfilingItem[];
 
@@ -135,13 +143,13 @@ namespace RBX
 		template<>
 		void Item::formatValue<int>(const int& value)
 		{
-			formatValue(value, "%d", value);
+			formatValue(value, pageFormat, value);
 		}
 
 		template<>
 		void Item::formatValue<unsigned int>(const unsigned int& value)
 		{
-			formatValue(value, "%d", value);
+			formatValue(value, pageFormat, value);
 		}
 
 		template<>

@@ -8773,27 +8773,9 @@
   ]
  },
  "rebuild/2008-06/layout/client/app/util/SoundWorld.cpp": {
-  "source": "rebuild/2008-06/native-classes/ScriptApp2008SoundType.cpp",
+  "source": "rebuild/2008-06/gated-sources/layout_n270_client_app_util_SoundWorld.cpp",
   "build": {},
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native Reflection::EnumDesc<RBX::SoundType> constructor 00629120 (inactive): defined out of line right",
-     "// after the IEquipable unit (00628f80..00629113) and before the ClickDetector unit (00629340); its only caller is",
-     "// the function-local singleton 005bb2c0 (guard 009772c8, object 009771e0, atexit 007fe4b0) in the Sound unit.",
-     "// Name \"SoundType\" 00845858, type descriptor 0095b3a4, EnumDesc<SoundType> vtable 00837a40, fifteen addPair calls",
-     "// (ICF-shared addPair 0064d530). Enum values from the native util/Sound.h (read-only).",
-     "// Verified by tests/record_native_script_app2008.py."
-    ]
-   },
-   {
-    "line": 33,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ]
+  "notes": []
  },
  "rebuild/2008-06/layout/client/app/script/ScriptContextCall.cpp": {
   "source": "rebuild/2008-06/native-classes/ScriptContextCall.cpp",
@@ -56664,7 +56646,7 @@
   "notes": []
  },
  "rebuild/2008-06/layout/client/app/unclassified/StatsService.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_flags_StatsService.cpp",
+  "source": "rebuild/2008-06/gated-sources/layout_n270_client_app_unclassified_StatsService.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boost-function-pod-vtable"
   },
@@ -56693,7 +56675,7 @@
     ]
    },
    {
-    "line": 200,
+    "line": 208,
     "text": [
      "// INFERRED: process-wide profiling window, double at 0094f640 (.data, initial 3.0); no header declares it (the same"
     ]
