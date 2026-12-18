@@ -776,9 +776,7 @@ template bool EnumPropDescriptor<CRenderSettings, CRenderSettings::GraphicsMode>
 }}
 
 #pragma float_control(precise, off)
-#include "../../../../native-classes/PVFrameOps.h"
-
-// 00598a60 ?velocityAtPoint@PV@RBX@@QBE?AVVelocity@2@ABVVector3@G3D@@@Z: core util/PV.h defines PV::velocityAtPoint
+#include "PVFrameOps.h"
 // inline in the class, so a second body here was C2084. The compiler keeps the call below out of line and emits the
 // header body as a COMDAT, which is byte-exact against 00598a60 (005991c0 calls it), so no body is written here.
 

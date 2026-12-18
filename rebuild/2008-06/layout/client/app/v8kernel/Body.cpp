@@ -289,8 +289,7 @@ namespace RBX
 // The other Body rows of this assignment already have bodies and are not repeated here:
 //   accumulateTorque 006060b0 and getBranchMass 00613f00 are the out-of-line COMDATs of the in-class inline bodies in
 //   native-headers/v8kernel/Body2008.h (Body::accumulateTorque / Body::getBranchMass).
-#include "../../../../native-classes/PVFrameOps.h"
-
+#include "PVFrameOps.h"
 namespace RBX
 {
 	// 00599360 (?updatePV@Body@RBX@@ABEXXZ). Evidence from the target body: parent +0x14 tested first; the root
