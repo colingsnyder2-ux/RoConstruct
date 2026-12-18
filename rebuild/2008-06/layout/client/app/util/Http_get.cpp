@@ -1,10 +1,10 @@
 // =============================================================================
-// Fn_00500ca0.cpp
+// Fn_00569ae0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/Fn_00500ca0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Fn_00569ae0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,35 +16,23 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "ViewNew/QuadVolume.h"
+#include "util/Http.h"
+#include <sstream>
 
 namespace RBX
 {
-	namespace ViewNew
+	extern int httpTransportMode;
+	void Http::get(std::string& response)
 	{
-		void LevelBuilder::buildFace(NormalId normalId, Purpose purpose)
-		{
-			switch (normalId)
-			{
-				case NORM_X:
-				buildRight(purpose);
-				break;
-				case NORM_Y:
-				buildTop(purpose);
-				break;
-				case NORM_Z:
-				buildBack(purpose);
-				break;
-				case NORM_X_NEG:
-				buildLeft(purpose);
-				break;
-				case NORM_Y_NEG:
-				buildBottom(purpose);
-				break;
-				case NORM_Z_NEG:
-				buildFront(purpose);
-				break;
-			}
+		const char* headers = NULL;
+		if (!additionalHeaders.empty()) headers = additionalHeaders.c_str();
+		std::istringstream input;
+		try {
+			if (httpTransportMode == 0) httpRequest(false, input, false, headers, response);
+			else if (httpTransportMode == 1) httpRequestAlternate(false, input, false, headers, response);
+		} catch (...) {
+			if (httpTransportMode == 0) httpRequest(false, input, false, headers, response);
+			else if (httpTransportMode == 1) httpRequestAlternate(false, input, false, headers, response);
 		}
 	}
 }

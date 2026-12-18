@@ -1,10 +1,10 @@
 // =============================================================================
-// Fn_005a8720.cpp
+// Fn_005ade40.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/script/Fn_005a8720.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/Fn_005ade40.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,14 +16,42 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+#include "util/NativeContentProvider.h"
 #include "script/ScriptContext.h"
-#include "Network/API.h"
+#include "lauxlib.h"
+#include "script/ScriptEvent.h"
+#include "util/RunStateOwner.h"
+#include "util/StandardOut.h"
 
 namespace RBX
 {
-	int getVersion(lua_State* L)
+	namespace Lua
 	{
-		lua_pushstring(L, Network::API::version.c_str());
-		return 1;
+		const char* safe_lua_tostring(lua_State* thread, int index);
+
+	}
+
+	inline ScriptContext& ScriptContext::getContext(lua_State* thread)
+	{
+		lua_pushlightuserdata(thread, RBX_LUA_GLOBAL_SCRIPTCONTEXT);
+		lua_gettable(thread, LUA_GLOBALSINDEX);
+		ScriptContext* context = static_cast<ScriptContext*>(lua_touserdata(thread, -1));
+		lua_pop(thread, 1);
+		return *context;
+	}
+
+	int ScriptContext::loadfile(lua_State* thread)
+	{
+		Security::Context::current().requirePermission(Security::Administrator, "loadfile");
+		ContentId id(Lua::safe_lua_tostring(thread, -1));
+		const std::string& file = ServiceProvider::create<ContentProvider>(&getContext(thread))->getFile(id);
+		int results;
+		if (luaL_loadfile(thread, file.c_str()) == 0) results = 1;
+		else {
+			lua_pushnil(thread);
+			lua_insert(thread, -2);
+			results = 2;
+		}
+		return results;
 	}
 }

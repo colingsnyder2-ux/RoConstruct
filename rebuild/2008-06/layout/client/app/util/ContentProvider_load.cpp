@@ -1,10 +1,10 @@
 // =============================================================================
-// Fn_0064edb0.cpp
+// Fn_005628e0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/gui/Fn_0064edb0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Fn_005628e0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,22 +16,19 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "gui/WidgetMenuItem.h"
+#include "util/NativeContentProvider.h"
+#include "v8xml/XmlSerializer.h"
+#include "v8xml/SerializerV2.h"
+#include <boost/scoped_ptr.hpp>
+#include <istream>
 
 namespace RBX
 {
-	void MenuItem::render2d(Adorn* adorn)
+	void ContentProvider::load(ContentId id, std::vector<boost::shared_ptr<Instance> >& instances)
 	{
-		if (widgetState == HOVER || widgetState == DOWN_OVER)
-			adorn->rect2d(getMyRect2D(), GuiItem::menuSelect());
-
-		bool enabled = isEnabled();
-		const G3D::Color4& fontColor = isEnabled() ? GuiItem::menuEnabledFill() : GuiItem::menuDisabledFill();
-		label2d(adorn, (getVerb() && getVerb()->isChecked()) ? "x " + getTitle() : getTitle(), fontColor,
-			G3D::Color4::clear(), Adorn::XALIGN_LEFT);
-
-		if (accelerator.size() > 0)
-			label2d(adorn, accelerator, isEnabled() ? GuiItem::menuEnabledFill() : GuiItem::menuDisabledFill(),
-			G3D::Color4::clear(), Adorn::XALIGN_RIGHT);
+		boost::scoped_ptr<std::istream> stream(getContent(id));
+		TextXmlParser machine(stream->rdbuf());
+		boost::scoped_ptr<XmlElement> root(machine.parse());
+		SerializerV2().loadInstances(root.get(), instances);
 	}
 }

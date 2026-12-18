@@ -1,10 +1,10 @@
 // =============================================================================
-// Fn_0063ed20.cpp
+// Fn_00561e30.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/tool/Fn_0063ed20.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Fn_00561e30.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,20 +16,17 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "v8datamodel/DataModel.h"
-#include "v8datamodel/Workspace.h"
-#include "tool/ResizeTool.h"
+#include "util/NativeContentProvider.h"
+#include <G3D/format.h>
+#include <stdexcept>
+
 namespace RBX
 {
-	void recordCameraHistory(const char*, const Instance*);
-	MouseCommand* ResizeTool::onMouseUp(const UIEvent&) {
-		if (captured()) {
-			releaseCapture();
-			if (!targetPV.expired()) {
-				recordCameraHistory(getName().c_str(), workspace);
-				workspace->getDataState().setDirty(true);
-			}
-		}
-		return NULL;
+	std::string ContentProvider::getFile(ContentId ticket)
+	{
+		CachedContent* content = loadContent(ticket, /* SyncHttpRequest */ 2, 0);
+		if (content && registerFile(content))
+			return *content->filename;
+		throw std::runtime_error(G3D::format("Unable to load %s", ticket.c_str()));
 	}
 }

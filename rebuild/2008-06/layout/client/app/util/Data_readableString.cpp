@@ -1,10 +1,10 @@
 // =============================================================================
-// Fn_00666100.cpp
+// Fn_005a8440.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/tool/Fn_00666100.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Fn_005a8440.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,35 +16,31 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "tool/PartDragTool.h"
-#include "tool/RunDragger.h"
-#include "tool/MegaDragger.h"
-#include "v8datamodel/PartInstance.h"
-#include "v8datamodel/Workspace.h"
-#include "v8datamodel/Selection.h"
-#include "StandardVerbs.h"
+#include <algorithm>
+#include <stdio.h>
+#include <string>
+#include "util/Guid.h"
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
+extern const char pageFormat[];
 
 namespace RBX
 {
-	void recordCameraHistory(const char*, const Instance*);
-	MouseCommand* PartDragTool::onMouseUp(const UIEvent& uiEvent)
+	// INFERRED: the scope prefix is name.substr(min(3, size), min(scopeLength, 32)); buffer size from the frame (char buf[64]).
+	std::string Guid::Data::readableString(int scopeLength) const
 	{
-		if (dragging)
+		char buf[64];
+		if (scopeLength > 0)
 		{
-			if (megaDragger->mousePartAlive())
-				runDragger->snap(getUnitMouseRay(uiEvent));
-			megaDragger->finishDragging();
-			dragging = false;
-			recordCameraHistory(getName().c_str(), workspace);
+			std::string prefix = scope->name;
+			prefix = prefix.substr(std::min<std::string::size_type>(3, prefix.size()), std::min(scopeLength, 32));
+			sprintf(buf, "%s_%d", prefix.c_str(), index);
 		}
-		else if (dragDecal)
-		{
-			ServiceClient<Selection> selection(workspace);
-			selection->clearSelection();
-			Selection* selected = selection.operator->();
-			selected->addToSelection(dragDecal.get());
-		}
-		releaseCapture();
-		return NULL;
+		else
+			sprintf(buf, pageFormat, index);
+		return buf;
 	}
 }
+#pragma comment(linker, "/alternatename:?pageFormat@@3QBDB=??_C@_02DPKJAMEF@?$CFd?$AA@")

@@ -1,10 +1,10 @@
 // =============================================================================
-// NMX_FamA_RaisePropertyChanged_0040db00.cpp
+// Fn_00586b10.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/NMX_FamA_RaisePropertyChanged_0040db00.cpp
+//   Path    : rebuild/2008-06/layout/client/app/script/Fn_00586b10.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,15 +16,19 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "v8tree/Instance.h"
-#include "v8tree/PropertyChanged.h"
+#include "util/NativeContentProvider.h"
+#include "script/Script.h"
+#include "script/ScriptContext.h"
+#include "v8tree/Service.h"
+
 namespace RBX
 {
-	void Instance::raisePropertyChanged(const Reflection::PropertyDescriptor& descriptor) {
-		PropertyChanged event(Reflection::Property(descriptor, this));
-		Notifier<Instance, PropertyChanged>::raise(event);
-		if (!event_propertyChanged.empty(this)) event_propertyChanged.fire(this, &descriptor);
-		Instance* p = parent;
-		if (p) p->onChildChanged(this, event);
+	boost::shared_ptr<const std::string> Script::requestCode()
+	{
+		if (scriptId.isNull())
+			return embeddedSource;
+		if (ContentProvider* provider = ServiceProvider::create<ContentProvider>(this))
+			return provider->sub_00562730(scriptId);
+		return boost::shared_ptr<const std::string>();
 	}
 }

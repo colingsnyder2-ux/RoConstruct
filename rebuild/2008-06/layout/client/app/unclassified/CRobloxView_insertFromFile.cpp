@@ -1,10 +1,10 @@
 // =============================================================================
-// Fn_005dcd90.cpp
+// Fn_00459420.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Fn_005dcd90.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/Fn_00459420.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,24 +16,21 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "v8datamodel/Message.h"
-#include "util/Rect.h"
-#include "Network/Player.h" // native Network::Player (render2d dynamic_casts the parent to it)
+#include "CRobloxView.h"
+#include "CRobloxDoc.h"
+#include "CWorkspace.h"
+#include <afxdlgs.h>
+#include <fstream>
 
-namespace RBX
+void CRobloxView::insertFromFile(int mode)
 {
-	void Message::render2d(Adorn* adorn)
+	CString filter;
+	filter.LoadString(0xb8);
+	CFileDialog dialog(TRUE, "rbxm", NULL, 6, filter, this);
+	if (dialog.DoModal() == IDOK)
 	{
-		if (text.size() > 0)
-		{
-			if (!dynamic_cast<Network::Player*>(getParent()))
-			{
-				renderFullScreen(adorn);
-			}
-			else
-			{
-				renderPersonalMsg(adorn);
-			}
-		}
+		std::ifstream file(dialog.GetPathName(), std::ios::in | std::ios::binary, _SH_DENYNO);
+		CRobloxDoc* document = reinterpret_cast<CRobloxDoc*>(m_pDocument);
+		document->workspace->insert(file, false);
 	}
 }

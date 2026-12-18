@@ -1,10 +1,10 @@
 // =============================================================================
-// Fn_00581920.cpp
+// Fn_004e8250.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Fn_00581920.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Fn_004e8250.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,18 +16,15 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "StandardVerbs.h"
-#include "v8datamodel/Workspace.h"
+#include "ViewNew/PartChunk.h"
+#include "RenderLib/Material2008.h"
 
 namespace RBX
 {
-	inline const Name& Verb::getName() const { return name; }
-	void recordCameraHistory(const char*, const Instance*);
-
-	void PrimaryControllerCommand::doIt(IDataState* state)
+	namespace ViewNew
 	{
-		applyController(1);
-		recordCameraHistory(getName().c_str(), workspace.get());
-		state->setDirty(true);
+		PartChunk::~PartChunk()
+		{
+		}
 	}
 }

@@ -1,10 +1,10 @@
 // =============================================================================
-// Fn_005c3fd0.cpp
+// Fn_00569a40.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Fn_005c3fd0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Fn_00569a40.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,29 +16,22 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "util/Profiling.h"
+#include "util/Http.h"
+#include <sstream>
 
 namespace RBX
 {
-	namespace Profiling
+	extern int httpTransportMode;
+
+	void Http::post(std::istream& input, bool compress, std::string& response)
 	{
-		void CountProfiler::sample(unsigned int count)
-		{
-			double time = G3D::System::getTick();
-			double elapsed = time - lastSampleTime;
-			if (elapsed >= bucketTimeSpan)
-			{
-				currentBucket = (currentBucket + 1) & 2047;
-				buckets[currentBucket].wallTimeSpan = count - lastCount;
-				buckets[currentBucket].sampleTimeSpan = elapsed;
-			}
-			else
-			{
-				buckets[currentBucket].wallTimeSpan += count - lastCount;
-				buckets[currentBucket].sampleTimeSpan += elapsed;
-			}
-			lastCount = count;
-			lastSampleTime = time;
+		if (additionalHeaders.empty()) {
+			if (httpTransportMode == 0) httpRequest(true, input, compress, NULL, response);
+			else if (httpTransportMode == 1) httpRequestAlternate(true, input, compress, NULL, response);
+		} else {
+			const char* headers = additionalHeaders.c_str();
+			if (httpTransportMode == 0) httpRequest(true, input, compress, headers, response);
+			else if (httpTransportMode == 1) httpRequestAlternate(true, input, compress, headers, response);
 		}
 	}
 }

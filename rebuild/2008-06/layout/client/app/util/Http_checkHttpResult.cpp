@@ -1,10 +1,10 @@
 // =============================================================================
-// Fn_005693a0.cpp
+// Fn_00569920.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Fn_005693a0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Fn_00569920.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,36 +16,18 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "leaves2008/StandardOut2008.h"
-#include "leaves2008/Log2008.h"
+#include <windows.h>
+#include <stdexcept>
 #include <G3D/format.h>
-#include <new>
+#include "util/Http.h"
 
-namespace RBX
+void RBX::Http::checkHttpResult(bool success, const char* message)
 {
-	void StandardOut::print(MessageType type, const char* format, ...)
-	{
-		va_list argsList;
-		va_start(argsList, format);
-		std::string message = G3D::vformat(format, argsList);
-		va_end(argsList);
-
-		if (Log::current())
-		{
-			if (type == MESSAGE_ERROR)
-				Log::current()->writeEntry(Log::Error, message.c_str());
-			else if (type == MESSAGE_WARNING)
-				Log::current()->writeEntry(Log::Warning, message.c_str());
-			else if (type == MESSAGE_INFO)
-				Log::current()->writeEntry(Log::Information, message.c_str());
-		}
-
-		if (Notifier<StandardOut, StandardOutMessage>::hasListeners())
-		{
-			boost::mutex::scoped_lock lock(sync);
-			if (Notifier<StandardOut, StandardOutMessage>::hasListeners())
-				Notifier<StandardOut, StandardOutMessage>::raise(StandardOutMessage(type, message.c_str()));
-		}
+	if (!success) {
+		DWORD error = GetLastError();
+		char text[256];
+		if (!FormatMessageA(FORMAT_MESSAGE_FROM_SYSTEM, NULL, error, MAKELANGID(LANG_NEUTRAL, SUBLANG_SYS_DEFAULT), text, sizeof(text), NULL))
+			throw std::runtime_error(G3D::format("%s: %s, err=0x%X", url.c_str(), message, error));
+		throw std::runtime_error(G3D::format("%s: %s, %s", url.c_str(), message, text));
 	}
-
 }
