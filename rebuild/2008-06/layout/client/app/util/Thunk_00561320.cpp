@@ -15,8 +15,6 @@
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
-
-#include "../../../../native-classes/AppUnit55CContentTemplates.cpp"
-// INFERRED: 00561320 is a 5-byte jump to std::_Tree<class std::_Tmap_traits<class RBX::ContentId,struct RBX::ContentProvider::CachedContent,struct std::less<class RBX::ContentId>,class std::allocator<struct std::pair<class RBX::ContentId const ,struct RBX::ContentProvider::CachedContent> >,0> >::~_Tree<class std::_Tmap_traits<class RBX::ContentId,struct RBX::ContentProvider::CachedContent,struct std::less<class RBX::ContentId>,class std::allocator<struct std::pair<class RBX::ContentId const ,struct RBX::ContentProvider::CachedContent> >,0> >: the destructor of a derived class with nothing of its own to destroy; the class name is a placeholder.
+#include "AppUnit55CContentTemplates.impl.h"
 struct __declspec(novtable) Thunk_00561320 : std::_Tree<class std::_Tmap_traits<class RBX::ContentId,struct RBX::ContentProvider::CachedContent,struct std::less<class RBX::ContentId>,class std::allocator<struct std::pair<class RBX::ContentId const ,struct RBX::ContentProvider::CachedContent> >,0> > { ~Thunk_00561320(); };
 Thunk_00561320::~Thunk_00561320() {}
