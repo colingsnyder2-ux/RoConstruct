@@ -1,10 +1,10 @@
 // =============================================================================
-// Fn_00569a40.cpp
+// Fn_00465110.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Fn_00569a40.cpp
+//   Path    : rebuild/2008-06/layout/client/win/Fn_00465110.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,22 +16,22 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "util/Http.h"
-#include <sstream>
+#include "CScriptEditor.h"
+#include "script/Script.h"
+#include "v8datamodel/DataModel.h"
 
 namespace RBX
 {
-	extern int httpTransportMode;
+	// INFERRED: original copies PropertyChanged inline (see Fn_004649f0.cpp); RBXASSERT in ConstProperty(desc, inst) is empty in release flags.
+	inline Reflection::Property::Property(const Property& other) : ConstProperty(other) {}
+	inline PropertyChanged::PropertyChanged(const PropertyChanged& other)
+		: property(Reflection::Property(other.property.getDescriptor(), other.property.getInstance())) {}
+}
 
-	void Http::post(std::istream& input, bool compress, std::string& response)
-	{
-		if (additionalHeaders.empty()) {
-			if (httpTransportMode == 0) httpRequest(true, input, compress, NULL, response);
-			else if (httpTransportMode == 1) httpRequestAlternate(true, input, compress, NULL, response);
-		} else {
-			const char* headers = additionalHeaders.c_str();
-			if (httpTransportMode == 0) httpRequest(true, input, compress, headers, response);
-			else if (httpTransportMode == 1) httpRequestAlternate(true, input, compress, headers, response);
-		}
-	}
+void CScriptEditor::marshal(const RBX::Instance* source, RBX::PropertyChanged event) throw()
+{
+	if (&event.getDescriptor() == &RBX::Script::prop_EmbeddedSourceCode)
+		RBX::MarshaledListener<RBX::Instance, RBX::PropertyChanged>::marshal(source, event);
+	else if (&event.getDescriptor() == &RBX::Instance::desc_Name)
+		RBX::MarshaledListener<RBX::Instance, RBX::PropertyChanged>::marshal(source, event);
 }

@@ -1,10 +1,10 @@
 // =============================================================================
-// Fn_004e8250.cpp
+// Fn_007adbe0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Fn_004e8250.cpp
+//   Path    : rebuild/2008-06/layout/client/rendering/renderlib/Fn_007adbe0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,15 +16,19 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "ViewNew/PartChunk.h"
-#include "RenderLib/Material2008.h"
+#include <sstream>
+#include "RenderLib/TextureProxy2008.h"
 
 namespace RBX
 {
-	namespace ViewNew
+	namespace RenderNew
 	{
-		PartChunk::~PartChunk()
+		std::string stringify(double x)
 		{
+			std::ostringstream o;
+			if (!(o << x))
+				throw BadConversion("stringify(double)");
+			return o.str();
 		}
 	}
 }

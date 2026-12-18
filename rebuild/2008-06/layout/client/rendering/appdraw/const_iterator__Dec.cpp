@@ -1,10 +1,10 @@
 // =============================================================================
-// Fn_00561e30.cpp
+// Fn_0066ff20.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Fn_00561e30.cpp
+//   Path    : rebuild/2008-06/layout/client/rendering/appdraw/Fn_0066ff20.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,17 +16,18 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "util/NativeContentProvider.h"
-#include <G3D/format.h>
-#include <stdexcept>
+#include <vector>
+#include <string>
+#include <memory>
+#include <map>
+#include <set>
+#include <algorithm>
+#include <boost/shared_ptr.hpp>
+#include <boost/any.hpp>
+#include "util/Sound.h"
 
-namespace RBX
-{
-	std::string ContentProvider::getFile(ContentId ticket)
-	{
-		CachedContent* content = loadContent(ticket, /* SyncHttpRequest */ 2, 0);
-		if (content && registerFile(content))
-			return *content->filename;
-		throw std::runtime_error(G3D::format("Unable to load %s", ticket.c_str()));
-	}
-}
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
+template void std::_Tree<std::_Tmap_traits<RBX::Soundscape::SoundId,boost::shared_ptr<RBX::Soundscape::Sound>,
+    std::less<RBX::Soundscape::SoundId>,std::allocator<std::pair<RBX::Soundscape::SoundId const ,
+    boost::shared_ptr<RBX::Soundscape::Sound> > >,0> >::const_iterator::_Dec(void);
