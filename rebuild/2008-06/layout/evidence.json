@@ -23109,29 +23109,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/Node.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0069fcfc.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// 0069fcfc is a one-instruction thunk, \"jmp dword ptr [0x80446c]\", for the Ogre DLL's",
-     "// ?getWorldTransforms@Node@Ogre@@UBEXPAVMatrix4@2@@Z.",
-     "// INFERRED: no Ogre headers are available, so Node and Matrix4 are forward-declared minimally here.",
-     "// INFERRED: the thunk is recreated as an optimized tail call. The forwarded call has the same this",
-     "// and the same single stack argument, so /O2 should emit \"jmp dword ptr [__imp_...]\".",
-     "// INFERRED: the imported callee is declared on a separate stand-in class (NodeImport) so it has a",
-     "// different decorated name from the function being defined. The IAT slot is a masked relocation,",
-     "// so only the jmp-through-IAT shape matters for matching.",
-     "// This has not been compiled, so the jmp output is unverified."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/SceneNode.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_0069fd44.cpp",
   "build": {
@@ -25536,11 +25513,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/MemberDescriptorContainer_recovery.cpp": {
-  "source": "rebuild/2008-06/native-classes/MemberDescriptorContainer_recovery.cpp",
-  "build": {},
-  "notes": []
  },
  "rebuild/2008-06/layout/client/app/unclassified/Minedopenrbxclientdllrocespeonglobalpair31391fc200652c51.cpp": {
   "source": "rebuild/2008-06/native-classes/Minedopenrbxclientdllrocespeonglobalpair31391fc200652c51.cpp",
@@ -42853,34 +42825,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/RefPropertyDescriptor.cpp": {
-  "source": "rebuild/2008-06/native-classes/OgreAuto_RBX_Reflection_RefPropertyDescriptor.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/HUMAN.cpp": {
-  "source": "rebuild/2008-06/native-classes/OgreAuto_RBX_HUMAN.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/win/RobloxTreeCtrl.cpp": {
   "source": "rebuild/2008-06/native-classes/CRobloxTreeCtrl.cpp",
   "build": {},
@@ -51271,88 +51215,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/unclassified/GuiItem.cpp": {
-  "source": "rebuild/2008-06/native-classes/GuiItem.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS- /fp:fast /I{headers}/widget-rect-2008"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS- /fp:fast /I{headers}/widget-rect-2008"
-    ]
-   },
-   {
-    "line": 16,
-    "text": [
-     "// UnifiedWidget menu handlers of the GUI unit, in source order between onDescendentRemoving 005746a0 and",
-     "// processNonFocus 00574980 (openrbx Client/App/gui/GUI.cpp statement shapes); callers: UnifiedWidget::process",
-     "// 00574e70 (GuiWidgets2008Chat.cpp: NOTHING -> 00574860, HOVER -> 00574760) and processShown 00574de0",
-     "// (pointInRect 00573130 -> 005746e0, else 00574cb0). Rect::pointInRect(Vector2int16) is out of line through the",
-     "// widget-rect-2008 profile, as in Widget.cpp."
-    ]
-   },
-   {
-    "line": 22,
-    "text": [
-     "// INFERRED: unit-local inline definitions (the ScriptFileLoad.cpp getContext pattern). gui/Gui.h declares both out of",
-     "// line, but the target handlers inline them: getFocus is the focus (+0x134) pointer read at 00574cbf (no registry",
-     "// address: never emitted out of line), and setMenuState (out-of-line copy 005735c0, Inferred_005735c0.cpp) is merged",
-     "// into the menuState compare/store at 00574707..00574733 while processShown_OutOfTitle still calls 005735c0 on the",
-     "// new focus (00574d3e), as when GUI.cpp defined it ahead of these handlers."
-    ]
-   },
-   {
-    "line": 42,
-    "text": [
-     "// 005746e0 (registry placeholder func_005746e0)",
-     "// Each branch returns used() itself: the target stores GuiResponse +4 before +0 (as UnifiedWidget::process 00574e70);",
-     "// rejected: one trailing `return GuiResponse::used()` after the if/else (openrbx shape), which stores +0 first."
-    ]
-   },
-   {
-    "line": 63,
-    "text": [
-     "// 00574760 (registry placeholder func_00574760)"
-    ]
-   },
-   {
-    "line": 87,
-    "text": [
-     "// 00574860 (registry placeholder func_00574860)"
-    ]
-   },
-   {
-    "line": 181,
-    "text": [
-     "// dls 2026-12-13: restored; 00618a40.obj (n28) no longer defines it, so the analog lib GuiItem member was pulled for it."
-    ]
-   },
-   {
-    "line": 194,
-    "text": [
-     "// dls 2026-12-13: restored; 00618a40.obj (n28) no longer defines it, so the analog lib GuiItem member was pulled for it."
-    ]
-   },
-   {
-    "line": 210,
-    "text": [
-     "// Pending (batch 42 verify): UnifiedWidgetRecovery_00573570.cpp already defines processShown_OutOfTitle (non-exact",
-     "// draft, not assigned here); this GUI-unit variant is also a near miss. Keep one definition: enable this copy and",
-     "// retire the other only when this one is proven closer or exact (owner decision).",
-     "// 00574cb0 (registry placeholder func_00574cb0): dynamic_cast<UnifiedWidget*>(getFocus()) (RTTI 0092b8d8 ->",
-     "// 0094674c), GuiItem::process 00574b10, out-of-line setMenuState 005735c0 on the new focus."
-    ]
-   },
-   {
-    "line": 258,
-    "text": [
-     "// 00574de0 (registry placeholder func_00574de0)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/Humanoid2008.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_trim_Humanoid2008.cpp",
   "build": {
@@ -55413,82 +55275,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/Glue.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_ds_Glue.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/RotateP.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n264_RotateP.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-    ]
-   },
-   {
-    "line": 33,
-    "text": [
-     "// 005e4c60 (registry placeholder func_005e4c60; caller 004b2db4): the RotateP twin of RotateV() 005e4dd0: news a native",
-     "// RotatePJoint (0xc8 bytes; DynamicRotateJoint base ctor 00645a70, channel value +0xc4 cleared inline, vtable 0083e13c)",
-     "// and forwards it to the DescribedCreatable<RotateP> base ctor 005e41d0, then the RotateP vtables (0083f4dc ...)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/GlobalSettingsItem.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n267_client_app_unclassified_GlobalSettingsItem.cpp",
-  "build": {},
-  "notes": []
- },
- "rebuild/2008-06/layout/client/app/unclassified/Rotate.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n269_client_app_unclassified_Rotate.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/RotateV.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n269_client_app_unclassified_RotateV.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-    ]
-   },
-   {
-    "line": 32,
-    "text": [
-     "// 005e4dd0: the 2008 default ctor news a native RotateVJoint (0xc8 bytes, channelValue at +0xc4 cleared inline),",
-     "// stores the proven 0083e17c vtable and forwards a Joint* to the proven DescribedCreatable base ctor 005e42b0."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/SpecData.cpp": {
   "source": "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n279_client_app_unclassified_SpecData.cpp",
   "build": {
@@ -55728,37 +55514,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
      "// 00666100 hand-written public: virtual class RBX::MouseCommand * __thiscall RBX::PartDragTool::onMouseUp(class RBX::UIEvent const &) as its own unit (generated by extract_fn.py from AppUnit660_2008PartDragTool.cpp), no afx prelude; body identical to the source unit."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/PlayerController_onEvent.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n274_client_app_unclassified_Exact_005cb530.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /EHsc /MD /fp:fast",
-     "// =============================================================================",
-     "// Exact_005cb530.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/unclassified/Exact_005cb530.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
     ]
    }
   ]
@@ -56207,48 +55962,6 @@
     "text": [
      "// 00607ea0: the analog loads the two bodies (second/b1 then first/b0) into locals before create, then",
      "// computes mappedSecond (b1) before mappedFirst (b0). Match that statement order with real classes."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/ScriptContext_loadfile.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_005ade40.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// hand-written: 005ade40 ScriptContext::loadfile as its own unit (body from ScriptFileLoad.cpp)"
-    ]
-   },
-   {
-    "line": 13,
-    "text": [
-     "// dedup (ss): safe_lua_tostring defined in Fn_005adf80.obj (byte-identical)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/ScriptContext_dofile.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_005adf80.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// hand-written: 005adf80 ScriptContext::dofile as its own unit (body from ScriptFileLoad.cpp)"
-    ]
-   },
-   {
-    "line": 24,
-    "text": [
-     "// dsw 12-13: inline (select-any COMDAT) like the other ScriptContext units' copies; 005a86e0 is a single folded copy."
     ]
    }
   ]
@@ -57934,22 +57647,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/LuaAllocator.cpp": {
-  "source": "rebuild/2008-06/native-classes/StopgapLuaAllocator2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// STOPGAP: LuaAllocator::LuaAllocator() and static LuaAllocator::alloc(ud, ptr, osize, nsize)",
-     "// Fixes garbage cross-namespace /alternatename bindings to Ogre::ConstMapIterator and boost::iostreams::gzip::read.",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/LuaPush.cpp": {
   "source": "rebuild/2008-06/native-classes/StopgapLuaPush2008.cpp",
   "build": {
@@ -58504,29 +58201,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/boost-noinline-shared-destructor",
      "// hand-written 004125d0 RBX::ServiceProvider::find<Network::Players>() const: template body from AppUnit48C_2008Services.cpp (header declares it without a body)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/Sky_descriptors.cpp": {
-  "source": "rebuild/2008-06/native-classes/Unit_007ff320.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_MBCS /I{headers}/../../../rebuild/2008-06/native-classes /I{headers}/../../../tools/rbxgs/Client/App"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_MBCS /I{headers}/../../../rebuild/2008-06/native-classes /I{headers}/../../../tools/rbxgs/Client/App",
-     "// server-exact (byte-verified) unit copy of rebuild/2008-06/native-classes/Sky.cpp for 007ff320",
-     "// 2008-06 native RBX::Sky (inactive); evidence in native-headers/v8datamodel/Sky.h.",
-     "// Verified by tests/record_native_effects.py."
-    ]
-   },
-   {
-    "line": 11,
-    "text": [
-     "// Dynamic initializers 007f6e80..007f6fd0 (in this order)."
     ]
    }
   ]
@@ -59844,82 +59518,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/Node_setListener.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0069fe64.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// 0069fe64 is an import thunk (jmp [0x804224]) to rgmain.dll's Ogre::Node::setListener.",
-     "// INFERRED: the original had no source here. The linker generated the thunk from the import lib.",
-     "// Best analog: a body that tail-calls a dllimport'd __thiscall member with the same argument,",
-     "// so /O2 emits a single jmp through the import slot."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/Node_getListener.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0069fe6a.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// 0069fe6a is a linker import thunk (jmp [0x804228]) to rgmain.dll's",
-     "// ?getListener@Node@Ogre@@UBEPAVListener@12@XZ. It is not Roblox source code.",
-     "// INFERRED: a tail call through a dllimport function with the same register",
-     "// convention (ecx = this) compiles to `jmp dword ptr [__imp_...]`, which",
-     "// reproduces the thunk bytes.",
-     "// INFERRED: the layout below is a placeholder, not the Ogre 1.4.5 layout."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/Node_setInitialState.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0069fe70.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// 0069fe70 is the import thunk \"jmp dword ptr [0x80422c]\" for rgmain!?setInitialState@Node@Ogre@@UAEXXZ.",
-     "// No Ogre header is available, so a minimal Node declaration is used.",
-     "// INFERRED: the real import is the mangled C++ symbol of Ogre::Node::setInitialState exported by rgmain.",
-     "// It is modelled here as a dllimport __fastcall function taking only `this` (ecx). With a single",
-     "// argument, edx is not touched, so the tail call compiles to a bare jmp [__imp_...]."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/Node_resetToInitialState.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0069fe76.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// 0069fe76 is a one-instruction import thunk: jmp dword ptr [0x804230], i.e. the IAT slot for",
-     "// rgmain!?resetToInitialState@Node@Ogre@@UAEXXZ. It has no body of its own.",
-     "// INFERRED: the import is modelled as a dllimport thiscall member of a stand-in type, so the",
-     "// compiler emits a tail call through the IAT (jmp [iat]). The real import symbol is the Ogre",
-     "// one named above, which cannot be both defined and imported in the same file."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/SceneNode__notifyRootNode.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_0069fedc.cpp",
   "build": {
@@ -60271,21 +59869,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/Sky_prop_SkyRt_atexit.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_007fcc90.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: layout of the static; only the vtable slot and the deleted pointer matter."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/Sky_prop_SkyRt_atexit_2.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_007fcd10.cpp",
   "build": {
@@ -60400,6 +59983,423 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Sky_prop_SkyRt_atexit.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_007fcc90.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: layout of the static; only the vtable slot and the deleted pointer matter."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/GlobalSettingsItem.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_n267_client_app_unclassified_GlobalSettingsItem.cpp",
+  "build": {},
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/Glue.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_ds_Glue.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/GuiItem.cpp": {
+  "source": "rebuild/2008-06/native-classes/GuiItem.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS- /fp:fast /I{headers}/widget-rect-2008"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS- /fp:fast /I{headers}/widget-rect-2008"
+    ]
+   },
+   {
+    "line": 16,
+    "text": [
+     "// UnifiedWidget menu handlers of the GUI unit, in source order between onDescendentRemoving 005746a0 and",
+     "// processNonFocus 00574980 (openrbx Client/App/gui/GUI.cpp statement shapes); callers: UnifiedWidget::process",
+     "// 00574e70 (GuiWidgets2008Chat.cpp: NOTHING -> 00574860, HOVER -> 00574760) and processShown 00574de0",
+     "// (pointInRect 00573130 -> 005746e0, else 00574cb0). Rect::pointInRect(Vector2int16) is out of line through the",
+     "// widget-rect-2008 profile, as in Widget.cpp."
+    ]
+   },
+   {
+    "line": 22,
+    "text": [
+     "// INFERRED: unit-local inline definitions (the ScriptFileLoad.cpp getContext pattern). gui/Gui.h declares both out of",
+     "// line, but the target handlers inline them: getFocus is the focus (+0x134) pointer read at 00574cbf (no registry",
+     "// address: never emitted out of line), and setMenuState (out-of-line copy 005735c0, Inferred_005735c0.cpp) is merged",
+     "// into the menuState compare/store at 00574707..00574733 while processShown_OutOfTitle still calls 005735c0 on the",
+     "// new focus (00574d3e), as when GUI.cpp defined it ahead of these handlers."
+    ]
+   },
+   {
+    "line": 42,
+    "text": [
+     "// 005746e0 (registry placeholder func_005746e0)",
+     "// Each branch returns used() itself: the target stores GuiResponse +4 before +0 (as UnifiedWidget::process 00574e70);",
+     "// rejected: one trailing `return GuiResponse::used()` after the if/else (openrbx shape), which stores +0 first."
+    ]
+   },
+   {
+    "line": 63,
+    "text": [
+     "// 00574760 (registry placeholder func_00574760)"
+    ]
+   },
+   {
+    "line": 87,
+    "text": [
+     "// 00574860 (registry placeholder func_00574860)"
+    ]
+   },
+   {
+    "line": 181,
+    "text": [
+     "// dls 2026-12-13: restored; 00618a40.obj (n28) no longer defines it, so the analog lib GuiItem member was pulled for it."
+    ]
+   },
+   {
+    "line": 194,
+    "text": [
+     "// dls 2026-12-13: restored; 00618a40.obj (n28) no longer defines it, so the analog lib GuiItem member was pulled for it."
+    ]
+   },
+   {
+    "line": 210,
+    "text": [
+     "// Pending (batch 42 verify): UnifiedWidgetRecovery_00573570.cpp already defines processShown_OutOfTitle (non-exact",
+     "// draft, not assigned here); this GUI-unit variant is also a near miss. Keep one definition: enable this copy and",
+     "// retire the other only when this one is proven closer or exact (owner decision).",
+     "// 00574cb0 (registry placeholder func_00574cb0): dynamic_cast<UnifiedWidget*>(getFocus()) (RTTI 0092b8d8 ->",
+     "// 0094674c), GuiItem::process 00574b10, out-of-line setMenuState 005735c0 on the new focus."
+    ]
+   },
+   {
+    "line": 258,
+    "text": [
+     "// 00574de0 (registry placeholder func_00574de0)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/HUMAN.cpp": {
+  "source": "rebuild/2008-06/native-classes/OgreAuto_RBX_HUMAN.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/LuaAllocator.cpp": {
+  "source": "rebuild/2008-06/native-classes/StopgapLuaAllocator2008.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// STOPGAP: LuaAllocator::LuaAllocator() and static LuaAllocator::alloc(ud, ptr, osize, nsize)",
+     "// Fixes garbage cross-namespace /alternatename bindings to Ogre::ConstMapIterator and boost::iostreams::gzip::read.",
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/MemberDescriptorContainer_recovery.cpp": {
+  "source": "rebuild/2008-06/native-classes/MemberDescriptorContainer_recovery.cpp",
+  "build": {},
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/Node.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0069fcfc.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// 0069fcfc is a one-instruction thunk, \"jmp dword ptr [0x80446c]\", for the Ogre DLL's",
+     "// ?getWorldTransforms@Node@Ogre@@UBEXPAVMatrix4@2@@Z.",
+     "// INFERRED: no Ogre headers are available, so Node and Matrix4 are forward-declared minimally here.",
+     "// INFERRED: the thunk is recreated as an optimized tail call. The forwarded call has the same this",
+     "// and the same single stack argument, so /O2 should emit \"jmp dword ptr [__imp_...]\".",
+     "// INFERRED: the imported callee is declared on a separate stand-in class (NodeImport) so it has a",
+     "// different decorated name from the function being defined. The IAT slot is a masked relocation,",
+     "// so only the jmp-through-IAT shape matters for matching.",
+     "// This has not been compiled, so the jmp output is unverified."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/Node_getListener.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0069fe6a.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// 0069fe6a is a linker import thunk (jmp [0x804228]) to rgmain.dll's",
+     "// ?getListener@Node@Ogre@@UBEPAVListener@12@XZ. It is not Roblox source code.",
+     "// INFERRED: a tail call through a dllimport function with the same register",
+     "// convention (ecx = this) compiles to `jmp dword ptr [__imp_...]`, which",
+     "// reproduces the thunk bytes.",
+     "// INFERRED: the layout below is a placeholder, not the Ogre 1.4.5 layout."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/Node_resetToInitialState.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0069fe76.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// 0069fe76 is a one-instruction import thunk: jmp dword ptr [0x804230], i.e. the IAT slot for",
+     "// rgmain!?resetToInitialState@Node@Ogre@@UAEXXZ. It has no body of its own.",
+     "// INFERRED: the import is modelled as a dllimport thiscall member of a stand-in type, so the",
+     "// compiler emits a tail call through the IAT (jmp [iat]). The real import symbol is the Ogre",
+     "// one named above, which cannot be both defined and imported in the same file."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/Node_setInitialState.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0069fe70.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// 0069fe70 is the import thunk \"jmp dword ptr [0x80422c]\" for rgmain!?setInitialState@Node@Ogre@@UAEXXZ.",
+     "// No Ogre header is available, so a minimal Node declaration is used.",
+     "// INFERRED: the real import is the mangled C++ symbol of Ogre::Node::setInitialState exported by rgmain.",
+     "// It is modelled here as a dllimport __fastcall function taking only `this` (ecx). With a single",
+     "// argument, edx is not touched, so the tail call compiles to a bare jmp [__imp_...]."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/Node_setListener.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0069fe64.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// 0069fe64 is an import thunk (jmp [0x804224]) to rgmain.dll's Ogre::Node::setListener.",
+     "// INFERRED: the original had no source here. The linker generated the thunk from the import lib.",
+     "// Best analog: a body that tail-calls a dllimport'd __thiscall member with the same argument,",
+     "// so /O2 emits a single jmp through the import slot."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/PlayerController_onEvent.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_n274_client_app_unclassified_Exact_005cb530.cpp",
+  "build": {
+   "flags": "/O2 /GS- /EHsc /MD /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /EHsc /MD /fp:fast",
+     "// =============================================================================",
+     "// Exact_005cb530.cpp",
+     "// =============================================================================",
+     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
+     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
+     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
+     "//   Path    : rebuild/2008-06/layout/client/app/unclassified/Exact_005cb530.cpp",
+     "//",
+     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
+     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
+     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
+     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
+     "// server match or a runtime gate.",
+     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
+     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
+     "// rebuild/2008-06/layout/evidence.json.",
+     "// ============================================================================="
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/RefPropertyDescriptor.cpp": {
+  "source": "rebuild/2008-06/native-classes/OgreAuto_RBX_Reflection_RefPropertyDescriptor.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/Rotate.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_n269_client_app_unclassified_Rotate.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/RotateP.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_n264_RotateP.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
+    ]
+   },
+   {
+    "line": 33,
+    "text": [
+     "// 005e4c60 (registry placeholder func_005e4c60; caller 004b2db4): the RotateP twin of RotateV() 005e4dd0: news a native",
+     "// RotatePJoint (0xc8 bytes; DynamicRotateJoint base ctor 00645a70, channel value +0xc4 cleared inline, vtable 0083e13c)",
+     "// and forwards it to the DescribedCreatable<RotateP> base ctor 005e41d0, then the RotateP vtables (0083f4dc ...)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/RotateV.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_n269_client_app_unclassified_RotateV.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
+    ]
+   },
+   {
+    "line": 32,
+    "text": [
+     "// 005e4dd0: the 2008 default ctor news a native RotateVJoint (0xc8 bytes, channelValue at +0xc4 cleared inline),",
+     "// stores the proven 0083e17c vtable and forwards a Joint* to the proven DescribedCreatable base ctor 005e42b0."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/ScriptContext_dofile.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_005adf80.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// hand-written: 005adf80 ScriptContext::dofile as its own unit (body from ScriptFileLoad.cpp)"
+    ]
+   },
+   {
+    "line": 24,
+    "text": [
+     "// dsw 12-13: inline (select-any COMDAT) like the other ScriptContext units' copies; 005a86e0 is a single folded copy."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/ScriptContext_loadfile.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_005ade40.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// hand-written: 005ade40 ScriptContext::loadfile as its own unit (body from ScriptFileLoad.cpp)"
+    ]
+   },
+   {
+    "line": 13,
+    "text": [
+     "// dedup (ss): safe_lua_tostring defined in Fn_005adf80.obj (byte-identical)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/Sky_descriptors.cpp": {
+  "source": "rebuild/2008-06/native-classes/Unit_007ff320.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_MBCS /I{headers}/../../../rebuild/2008-06/native-classes /I{headers}/../../../tools/rbxgs/Client/App"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_MBCS /I{headers}/../../../rebuild/2008-06/native-classes /I{headers}/../../../tools/rbxgs/Client/App",
+     "// server-exact (byte-verified) unit copy of rebuild/2008-06/native-classes/Sky.cpp for 007ff320",
+     "// 2008-06 native RBX::Sky (inactive); evidence in native-headers/v8datamodel/Sky.h.",
+     "// Verified by tests/record_native_effects.py."
+    ]
+   },
+   {
+    "line": 11,
+    "text": [
+     "// Dynamic initializers 007f6e80..007f6fd0 (in this order)."
     ]
    }
   ]
