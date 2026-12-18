@@ -15,8 +15,7 @@
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
-
-#include "../../../../../../../tools/rbxgs/Client/Network/raknet30/Source/StringCompressor.h"
+#include "StringCompressor.h"
 #include "DS_HuffmanEncodingTree.h"
 #include "BitStream.h"
 

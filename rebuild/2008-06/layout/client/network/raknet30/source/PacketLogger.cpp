@@ -16,17 +16,16 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "../../../../../../../tools/rbxgs/Client/Network/raknet30/Source/PacketLogger.h"
+#include "PacketLogger.h"
 
-#include "../../../../../../../tools/rbxgs/Client/Network/raknet30/Source/BitStream.h"
-#include "../../../../../../../tools/rbxgs/Client/Network/raknet30/Source/DS_List.h"
-#include "../../../../../../../tools/rbxgs/Client/Network/raknet30/Source/InternalPacket.h"
+#include "BitStream.h"
+#include "DS_List.h"
+#include "InternalPacket.h"
 #include "RakPeerInterface.h"
-#include "../../../../../../../tools/rbxgs/Client/Network/raknet30/Source/MessageIdentifiers.h"
-#include "../../../../../../../tools/rbxgs/Client/Network/raknet30/Source/StringCompressor.h"
-#include "../../../../../../../tools/rbxgs/Client/Network/raknet30/Source/RPCMap.h"
-#include "../../../../../../../tools/rbxgs/Client/Network/raknet30/Source/GetTime.h"
-
+#include "MessageIdentifiers.h"
+#include "StringCompressor.h"
+#include "RPCMap.h"
+#include "GetTime.h"
 char* PacketLogger::UserIDTOString(unsigned char)
 {
 	return "Unknown";

@@ -15,9 +15,7 @@
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
-
-#include "../../../../../../../tools/rbxgs/Client/Network/raknet30/Source/SimpleMutex.h"
-
+#include "SimpleMutex.h"
 void SimpleMutex::Lock(void)
 {
 #ifdef _WIN32

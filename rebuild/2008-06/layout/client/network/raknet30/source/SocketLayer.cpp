@@ -15,11 +15,9 @@
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
-
-#include "../../../../../../../tools/rbxgs/Client/Network/raknet30/Source/SocketLayer.h"
-#include "../../../../../../../tools/rbxgs/Client/Network/raknet30/Source/MTUSize.h"
-#include "../../../../../../../tools/rbxgs/Client/Network/raknet30/Source/ExtendedOverlappedPool.h"
-
+#include "SocketLayer.h"
+#include "MTUSize.h"
+#include "ExtendedOverlappedPool.h"
 extern void __stdcall ProcessNetworkPacket(
 	const unsigned int binaryAddress,
 	const unsigned short port,
