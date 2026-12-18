@@ -430,6 +430,7 @@ for s in sorted(names):
     elif n0.startswith(('_IID_', '__GUID_', '_CLSID_')): size = min(size, 16)
     elif n0.startswith(('___rtc_', '___xi_', '___xc_', '___xp_', '___xt_')): size = min(size, 4)
     elif re.search(r'@@[0-3][MNHIJK][AB]$', n0): size = min(size, 8 if re.search(r'@@[0-3]N[AB]$', n0) else 4)  # 12-07: scalar static (float/double/int): gap to the next symbol over-sized scaleValue (16 B)
+    elif n0.endswith('QBDB') and ob0 < len(ob): size = min(size, ob.find(b'\x00', ob0) - ob0 + 1)  # 12-17: const char array: string length, not the gap to the next symbol
     elif n0.startswith('__real@'): size = min(size, len(n0[7:]) // 2)
     elif n0.startswith(('__CT??', '??_R1')): size = min(size, 0x1c)  # 12-07: fixed MSVC x86 EH/RTTI record sizes (was gap to the next symbol: __CT rows 'differed' over 3 KB)
     elif n0.startswith(('__TI', '??_R3')): size = min(size, 0x10)
