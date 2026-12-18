@@ -807,3 +807,10 @@ client_app_util_func_0055d950.cpp.
 client_app_util_func_00597080.cpp.
 client_app_util_func_007a60ea.cpp.
 client_app_v8datamodel_func_004459f0.cpp.
+client_app_v8datamodel_func_00597a00.cpp.
+client_app_v8datamodel_func_0059a350.cpp.
+client_app_v8datamodel_func_0062f780.cpp.
+client_app_v8datamodel_func_006373a0.cpp.
+client_app_v8datamodel_Sky_prop_SkyRt_atexit_2.cpp.
+client_app_v8datamodel_Sky_prop_SkyRt_atexit_3.cpp.
+client_app_v8datamodel_Sky_prop_SkyRt_atexit_4.cpp.
