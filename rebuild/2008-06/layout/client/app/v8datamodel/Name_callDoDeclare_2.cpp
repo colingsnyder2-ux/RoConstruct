@@ -1,10 +1,10 @@
 // =============================================================================
-// Stopgap11_ModelInstanceMove.cpp
+// Fn_00633530.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Stopgap11_ModelInstanceMove.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Fn_00633530.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,14 +16,14 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "v8datamodel/ModelInstance.h"
+#include "v8datamodel/BodyMovers.h"
+#include "v8datamodel/Rocket.h"
+#include "v8datamodel/DebrisService.h"
+#include "v8datamodel/Seat.h"
+#include "v8datamodel/Sparkles.h"
+#include "v8datamodel/Value.h"
+#define CREATOR(C, D, N) template const RBX::ICreator& RBX::FactoryProduct<C, D, N>::getCreator();
 
-namespace RBX
-{
-	// INFERRED: 00598cc0 is `mov eax,[ecx+2c8h]; fld [eax+8Ch]; ret` (reads a float through the pointer at this+0x2c8).
-	void ModelInstance::getMass()
-	{
-		volatile float mass = *(const float*)(*(const char* const*)((const char*)this + 0x2c8) + 0x8c);
-		(void)mass;
-	}
-}
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
+template void RBX::Name::callDoDeclare<RBX::sBoolValue>(void);

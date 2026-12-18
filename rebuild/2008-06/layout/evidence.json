@@ -46892,96 +46892,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/Fn_00633520.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00633520.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
-     "// 00633520 private: static void __cdecl RBX::Name::callDoDeclare<&char * RBX::sIntValue>(void) as its own unit (template mode, extract_fn.py; includes from GeneratedInit_Creators.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Fn_00633530.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00633530.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
-     "// 00633530 private: static void __cdecl RBX::Name::callDoDeclare<&char * RBX::sBoolValue>(void) as its own unit (template mode, extract_fn.py; includes from GeneratedInit_Creators.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Fn_00633540.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00633540.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
-     "// 00633540 private: static void __cdecl RBX::Name::callDoDeclare<&char * RBX::sDoubleValue>(void) as its own unit (template mode, extract_fn.py; includes from GeneratedInit_Creators.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Fn_00633550.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00633550.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
-     "// 00633550 private: static void __cdecl RBX::Name::callDoDeclare<&char * RBX::sStringValue>(void) as its own unit (template mode, extract_fn.py; includes from GeneratedInit_Creators.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Fn_00633570.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00633570.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
-     "// 00633570 private: static void __cdecl RBX::Name::callDoDeclare<&char * RBX::sCFrameValue>(void) as its own unit (template mode, extract_fn.py; includes from GeneratedInit_Creators.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Fn_00633590.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00633590.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
-     "// 00633590 private: static void __cdecl RBX::Name::callDoDeclare<&char * RBX::sBrickColorValue>(void) as its own unit (template mode, extract_fn.py; includes from GeneratedInit_Creators.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/Fn_00638380.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_00638380.cpp",
   "build": {
@@ -47691,21 +47601,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8xml/Fn_0048c2b0.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0048c2b0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 0048c2b0 public: void __thiscall std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >::_Construct<class std::_String_iterator<char,struct std::char_traits<char>,class std::allocator<char> > >(class std::_String_iterator<char,struct std::char_traits<char>,class std::allocator<char> >,class std::_String_iterator<char,struct std::char_traits<char>,class std::allocator<char> >,struct std::forward_iterator_tag) as its own unit (template mode, extract_fn.py; includes from ProfanityFilter.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/network/DataModelGetRenderSettings_00578c20.cpp": {
   "source": "rebuild/2008-06/native-classes/DataModelGetRenderSettings_00578c20.cpp",
   "build": {
@@ -47754,21 +47649,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/network/Fn_004125d0.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_004125d0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/boost-noinline-shared-destructor"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/boost-noinline-shared-destructor",
-     "// hand-written 004125d0 RBX::ServiceProvider::find<Network::Players>() const: template body from AppUnit48C_2008Services.cpp (header declares it without a body)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/network/Fn_0048e5d0.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_0048e5d0.cpp",
   "build": {
@@ -47780,57 +47660,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}-parent /fp:fast /I{headers}/boost-function-pod-vtable-memptr",
      "// 0048e5d0 (hand-written) public: __thiscall boost::function0<void,class std::allocator<class boost::function_base> >::function0<void,class std::allocator<class boost::function_base> ><class boost::_bi::bind_t<void,class boost::_mfi::mf0<void,class RBX::Network::Player>,class boost::_bi::list1<class boost::_bi::value<class boost::shared_ptr<class RBX::Network::Player> > > > >(class boost::_bi::bind_t<void,class boost::_mfi::mf0<void,class RBX::Network::Player>,class boost::_bi::list1<class boost::_bi::value<class boost::shared_ptr<class RBX::Network::Player> > > >,int) as its own unit (template mode, extract_fn.py; includes from NetworkPlayer.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/network/Fn_00490f10.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00490f10.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/boost-noinline-shared-destructor"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/boost-noinline-shared-destructor",
-     "// 00490f10 hand-written: ServiceProvider templates of AppUnit48C_2008Services.cpp with only find<TimerService>() const instantiated",
-     "// read-only here.",
-     "//",
-     "//   * ServiceProvider::find<C>() const (320 B) for Workspace 00490af0, SpawnerService 00490c30, StarterPackService",
-     "//     00490d70 and TimerService 00490f10: getClassIndex<C>() (call_once 00557330 on callDoGetClassIndex<C>, then",
-     "//     doGetClassIndex<C>), serviceArray (+0x190) resize / lookup, else findServiceByClassName(C::className())",
-     "//     00572a90 and the serviceArray store;",
-     "//   * ServiceProvider::create<TimerService>() const 00492020 (228 B): find<TimerService>() 00490f10, else",
-     "//     Creatable<Instance>::create<TimerService>() 0048bcf0, the serviceArray store and setParent(this) 0055a8f0;",
-     "//   * ServiceProvider::find<C>(const Instance*) (65 B) for Workspace 00491e50, SpawnerService 00491ea0 and",
-     "//     StarterPackService 00491ef0, and create<TimerService>(const Instance*) 00492e50: the parent chain (+0x104) with",
-     "//     dynamic_cast<const ServiceProvider*> (Instance 0092907c -> ServiceProvider 0092e15c), then a tail call of the",
-     "//     member template; the same for find<Players>(const Instance*) 00491d50 (-> find<Players>() const 004125d0) and",
-     "//     create<RunService>(const Instance*) 00492e00 (-> create<RunService>() const 004530f0);",
-     "//   * FactoryProduct<Player, Instance, sPlayer>::getClassName() const 0048c480 (23 B: className(), i.e.",
-     "//     Name::declare<sPlayer>(): call_once 00557330 on callDoDeclare<sPlayer> 00406eb0, then doDeclare 00406850);",
-     "//   * Player::getPlayerBackpack() const 0048c470 (5 B: a tail jump to findFirstChildOfType<Backpack>() 0048bb80);",
-     "//     Network/Player.h declares it (\"2008 body not located\"); its evidence name is",
-     "//     ?getPlayerBackpack@Player@Network@RBX@@QBEPAVBackpack@3@XZ.",
-     "// v8tree/Service.h and util/Object.h declare these templates without bodies; the definitions below are the ones",
-     "// native-classes/ServiceProvider.cpp (find / create / getClassIndex / className) and AppUnit588_2008RootInstance.cpp",
-     "// (the const Instance* forms) use."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/network/Fn_00498f00.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00498f00.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 00498f00 public: void __thiscall std::list<struct RBX::Network::AbuseReport::Message,class std::allocator<struct RBX::Network::AbuseReport::Message> >::_Insert<class std::list<struct RBX::Network::AbuseReport::Message,class std::allocator<struct RBX::Network::AbuseReport::Message> >::_Const_iterator<1> >(class std::list<struct RBX::Network::AbuseReport::Message,class std::allocator<struct RBX::Network::AbuseReport::Message> >::_Const_iterator<1>,class std::list<struct RBX::Network::AbuseReport::Message,class std::allocator<struct RBX::Network::AbuseReport::Message> >::_Const_iterator<1>,class std::list<struct RBX::Network::AbuseReport::Message,class std::allocator<struct RBX::Network::AbuseReport::Message> >::_Const_iterator<1>,struct std::forward_iterator_tag) as its own unit (template mode, extract_fn.py; includes from AppUnit48C_2008Services.cpp), no afx prelude."
     ]
    }
   ]
@@ -48211,21 +48040,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/rbxogre/Fn_004dc480.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_004dc480.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 004dc480 unsigned short * __cdecl std::_Allocate<unsigned short>(unsigned int,unsigned short *) as its own unit (template mode, extract_fn.py; includes from Fn_004dc480.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/rbxogre/R3_StlMap.cpp": {
   "source": "rebuild/2008-06/native-classes/R3_StlMap.cpp",
   "build": {
@@ -48270,21 +48084,6 @@
      "// The initializers (AutoRecover_007f8fb0/8ff0/9090/9f80 strings, 007f26a0 CoordinateFrame; VARs are zero-initialised = default ctor)",
      "// construct these in place and register their own atexit destructors. A real global here would construct and destroy them a second",
      "// time (double free at exit), so this TU defines RAW zeroed storage (.bss) and aliases the mangled global names to it."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/renderlib/Fn_005018d0.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_005018d0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 005018d0 class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > __cdecl boost::lexical_cast<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,int>(int const &) as its own unit (template mode, extract_fn.py; includes from ScoreHud.cpp), no afx prelude."
     ]
    }
   ]
@@ -48495,51 +48294,6 @@
      "// func_00465210 (original 00465210): walk Instance parents to the ServiceProvider, then tail-jump to",
      "// ServiceProvider::find<ContentProvider>() (original 0041eea0). The mined stub (src/2008-06/00465210.cpp) ended in a",
      "// generic finish() that the link aliased to find<RunService>, so every caller got a RunService as ContentProvider."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/win/Fn_0041aa50.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0041aa50.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source /I{headers}/boost-noinline-shared-destructor"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source /I{headers}/boost-noinline-shared-destructor",
-     "// 0041aa50 void __cdecl std::_Uninit_fill_n<class boost::any *,unsigned int,class boost::any,class std::allocator<class boost::any> >(class boost::any *,unsigned int,class boost::any const &,class std::allocator<class boost::any> &,struct std::_Nonscalar_ptr_iterator_tag,struct std::_Range_checked_iterator_tag) as its own unit (template mode, extract_fn.py; includes from NetworkClientServer2008Client.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/win/Fn_00428a20.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00428a20.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 00428a20 class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > * __cdecl std::_Uninit_move<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > *,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > *,class std::allocator<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > >(class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > *,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > *,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > *,class std::allocator<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > &,struct std::_Swap_move_tag,struct std::_Range_checked_iterator_tag) as its own unit (template mode, extract_fn.py; includes from ScoreHud.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/win/Fn_00428fb0.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00428fb0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 00428fb0 void __cdecl std::_Uninit_fill_n<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > *,unsigned int,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::allocator<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > >(class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > *,unsigned int,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const &,class std::allocator<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > &,struct std::_Nonscalar_ptr_iterator_tag,struct std::_Range_checked_iterator_tag) as its own unit (template mode, extract_fn.py; includes from ScoreHud.cpp), no afx prelude."
     ]
    }
   ]
@@ -60400,6 +60154,252 @@
      "// (address 0 -> crash). Define it locally with the IEEE +inf bit pattern. Remove once those objs are rebuilt with",
      "// dllimport. Layout: _Dconst = union {unsigned short _Word[8]; float; double; long double} (VS2008 xmath.h);",
      "// +inf double = 0x7FF0000000000000 -> little-endian _Word[3] = 0x7FF0."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8xml/D__Construct.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_0048c2b0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// 0048c2b0 public: void __thiscall std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >::_Construct<class std::_String_iterator<char,struct std::char_traits<char>,class std::allocator<char> > >(class std::_String_iterator<char,struct std::char_traits<char>,class std::allocator<char> >,class std::_String_iterator<char,struct std::char_traits<char>,class std::allocator<char> >,struct std::forward_iterator_tag) as its own unit (template mode, extract_fn.py; includes from ProfanityFilter.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/network/RBX_find.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00490f10.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/boost-noinline-shared-destructor"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/boost-noinline-shared-destructor",
+     "// 00490f10 hand-written: ServiceProvider templates of AppUnit48C_2008Services.cpp with only find<TimerService>() const instantiated",
+     "// read-only here.",
+     "//",
+     "//   * ServiceProvider::find<C>() const (320 B) for Workspace 00490af0, SpawnerService 00490c30, StarterPackService",
+     "//     00490d70 and TimerService 00490f10: getClassIndex<C>() (call_once 00557330 on callDoGetClassIndex<C>, then",
+     "//     doGetClassIndex<C>), serviceArray (+0x190) resize / lookup, else findServiceByClassName(C::className())",
+     "//     00572a90 and the serviceArray store;",
+     "//   * ServiceProvider::create<TimerService>() const 00492020 (228 B): find<TimerService>() 00490f10, else",
+     "//     Creatable<Instance>::create<TimerService>() 0048bcf0, the serviceArray store and setParent(this) 0055a8f0;",
+     "//   * ServiceProvider::find<C>(const Instance*) (65 B) for Workspace 00491e50, SpawnerService 00491ea0 and",
+     "//     StarterPackService 00491ef0, and create<TimerService>(const Instance*) 00492e50: the parent chain (+0x104) with",
+     "//     dynamic_cast<const ServiceProvider*> (Instance 0092907c -> ServiceProvider 0092e15c), then a tail call of the",
+     "//     member template; the same for find<Players>(const Instance*) 00491d50 (-> find<Players>() const 004125d0) and",
+     "//     create<RunService>(const Instance*) 00492e00 (-> create<RunService>() const 004530f0);",
+     "//   * FactoryProduct<Player, Instance, sPlayer>::getClassName() const 0048c480 (23 B: className(), i.e.",
+     "//     Name::declare<sPlayer>(): call_once 00557330 on callDoDeclare<sPlayer> 00406eb0, then doDeclare 00406850);",
+     "//   * Player::getPlayerBackpack() const 0048c470 (5 B: a tail jump to findFirstChildOfType<Backpack>() 0048bb80);",
+     "//     Network/Player.h declares it (\"2008 body not located\"); its evidence name is",
+     "//     ?getPlayerBackpack@Player@Network@RBX@@QBEPAVBackpack@3@XZ.",
+     "// v8tree/Service.h and util/Object.h declare these templates without bodies; the definitions below are the ones",
+     "// native-classes/ServiceProvider.cpp (find / create / getClassIndex / className) and AppUnit588_2008RootInstance.cpp",
+     "// (the const Instance* forms) use."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/network/UMessage__Insert.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00498f00.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// 00498f00 public: void __thiscall std::list<struct RBX::Network::AbuseReport::Message,class std::allocator<struct RBX::Network::AbuseReport::Message> >::_Insert<class std::list<struct RBX::Network::AbuseReport::Message,class std::allocator<struct RBX::Network::AbuseReport::Message> >::_Const_iterator<1> >(class std::list<struct RBX::Network::AbuseReport::Message,class std::allocator<struct RBX::Network::AbuseReport::Message> >::_Const_iterator<1>,class std::list<struct RBX::Network::AbuseReport::Message,class std::allocator<struct RBX::Network::AbuseReport::Message> >::_Const_iterator<1>,class std::list<struct RBX::Network::AbuseReport::Message,class std::allocator<struct RBX::Network::AbuseReport::Message> >::_Const_iterator<1>,struct std::forward_iterator_tag) as its own unit (template mode, extract_fn.py; includes from AppUnit48C_2008Services.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/rbxogre/G__Allocate.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_004dc480.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// 004dc480 unsigned short * __cdecl std::_Allocate<unsigned short>(unsigned int,unsigned short *) as its own unit (template mode, extract_fn.py; includes from Fn_004dc480.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/renderlib/D_lexical_cast.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_005018d0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// 005018d0 class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > __cdecl boost::lexical_cast<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,int>(int const &) as its own unit (template mode, extract_fn.py; includes from ScoreHud.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/PAVany__Uninit_fill_n.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_0041aa50.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source /I{headers}/boost-noinline-shared-destructor"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source /I{headers}/boost-noinline-shared-destructor",
+     "// 0041aa50 void __cdecl std::_Uninit_fill_n<class boost::any *,unsigned int,class boost::any,class std::allocator<class boost::any> >(class boost::any *,unsigned int,class boost::any const &,class std::allocator<class boost::any> &,struct std::_Nonscalar_ptr_iterator_tag,struct std::_Range_checked_iterator_tag) as its own unit (template mode, extract_fn.py; includes from NetworkClientServer2008Client.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/D__Uninit_move.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00428a20.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// 00428a20 class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > * __cdecl std::_Uninit_move<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > *,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > *,class std::allocator<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > >(class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > *,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > *,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > *,class std::allocator<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > &,struct std::_Swap_move_tag,struct std::_Range_checked_iterator_tag) as its own unit (template mode, extract_fn.py; includes from ScoreHud.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/D__Uninit_fill_n.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00428fb0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// 00428fb0 void __cdecl std::_Uninit_fill_n<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > *,unsigned int,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::allocator<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > >(class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > *,unsigned int,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const &,class std::allocator<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > &,struct std::_Nonscalar_ptr_iterator_tag,struct std::_Range_checked_iterator_tag) as its own unit (template mode, extract_fn.py; includes from ScoreHud.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Name_callDoDeclare.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00633520.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+     "// 00633520 private: static void __cdecl RBX::Name::callDoDeclare<&char * RBX::sIntValue>(void) as its own unit (template mode, extract_fn.py; includes from GeneratedInit_Creators.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Name_callDoDeclare_2.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00633530.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+     "// 00633530 private: static void __cdecl RBX::Name::callDoDeclare<&char * RBX::sBoolValue>(void) as its own unit (template mode, extract_fn.py; includes from GeneratedInit_Creators.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Name_callDoDeclare_3.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00633540.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+     "// 00633540 private: static void __cdecl RBX::Name::callDoDeclare<&char * RBX::sDoubleValue>(void) as its own unit (template mode, extract_fn.py; includes from GeneratedInit_Creators.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Name_callDoDeclare_4.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00633550.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+     "// 00633550 private: static void __cdecl RBX::Name::callDoDeclare<&char * RBX::sStringValue>(void) as its own unit (template mode, extract_fn.py; includes from GeneratedInit_Creators.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Name_callDoDeclare_5.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00633570.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+     "// 00633570 private: static void __cdecl RBX::Name::callDoDeclare<&char * RBX::sCFrameValue>(void) as its own unit (template mode, extract_fn.py; includes from GeneratedInit_Creators.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Name_callDoDeclare_6.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00633590.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+     "// 00633590 private: static void __cdecl RBX::Name::callDoDeclare<&char * RBX::sBrickColorValue>(void) as its own unit (template mode, extract_fn.py; includes from GeneratedInit_Creators.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/network/Fn_004125d0.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_004125d0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/boost-noinline-shared-destructor"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/boost-noinline-shared-destructor",
+     "// hand-written 004125d0 RBX::ServiceProvider::find<Network::Players>() const: template body from AppUnit48C_2008Services.cpp (header declares it without a body)"
     ]
    }
   ]
