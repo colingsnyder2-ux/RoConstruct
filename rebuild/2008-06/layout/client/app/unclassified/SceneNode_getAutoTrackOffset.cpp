@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00543650.cpp
+// SceneNode__AutoRecover_0069ff4e.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00543650.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069ff4e.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,15 +16,25 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the disassembly pushes no stack arguments before the call, so the
-// callee is declared with none, despite the "2 stack args" hint.
-extern "C" int __fastcall fn_00550de0(void* self, int unusedEdx);
+// INFERRED: forward to a __thiscall dllimport member with the same `this`
 
-// INFERRED: the class is unknown, so the object is treated as an opaque struct.
-struct Unknown543650;
-
-extern "C" int __fastcall fn_00543650(Unknown543650* self, int unusedEdx)
+namespace Ogre
 {
-    // INFERRED: forwards the sub-object at this+0x14 and returns the callee's eax.
-    return fn_00550de0(reinterpret_cast<char*>(self) + 0x14, unusedEdx);
+	class Vector3;
+
+	// INFERRED: stand-in for the OgreMain export; only used to produce the
+	// indirect jump through the import slot.
+	class SceneNodeImport
+	{
+	public:
+		__declspec(dllimport) const Vector3& getAutoTrackOffsetImpl(void);
+	};
+
+	class SceneNode
+	{
+	public:
+		virtual const Vector3& getAutoTrackOffset(void);
+	};
 }
+
+// removed: SceneNode::getAutoTrackOffset comes from the rgmain.dll import.

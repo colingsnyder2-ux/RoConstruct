@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00568e60.cpp
+// MovableObject__AutoRecover_0069ffc6.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00568e60.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069ffc6.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,12 +16,23 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: fn_00568d40 is a __thiscall member; modelled as __fastcall (ecx = object, edx unused).
-extern "C" int __fastcall fn_00568d40(void* self, int unusedEdx);
+// INFERRED: 0x0069ffc6 is an import thunk (jmp [IAT]) into rgmain.dll. A same-signature
+#include <string>
 
-// INFERRED: original is a this-adjustor thunk (sub ecx, 0x84; jmp 0x568d40).
-// The ABI checker requires __cdecl, so the object pointer is taken from the stack here.
-extern "C" int __cdecl fn_00568e60(void* self)
+namespace Ogre
 {
-    return fn_00568d40(reinterpret_cast<void*>(reinterpret_cast<unsigned int>(self) - 0x84u), 0);
+class MovableObject;
+}
+
+// INFERRED: stands in for rgmain's MovableObject::getName import slot (thiscall: this in ecx).
+extern "C" __declspec(dllimport) const std::string& __fastcall rgmain_MovableObject_getName(const Ogre::MovableObject* self);
+
+namespace Ogre
+{
+class MovableObject {
+public:
+    virtual const std::string& getName(void) const;
+};
+
+// removed: MovableObject::getName comes from the rgmain.dll import.
 }

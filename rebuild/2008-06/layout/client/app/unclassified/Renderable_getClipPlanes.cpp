@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0054e3a0.cpp
+// Renderable__AutoRecover_0069fd26.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0054e3a0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069fd26.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,22 +16,31 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-namespace Wml
+// INFERRED: no Ogre headers were provided, so the declarations below are guesses.
+#include <vector>
+
+namespace Ogre
 {
+	// INFERRED: minimal Plane, only needed to be a complete type for the vector.
+	class Plane
+	{
+	public:
+		float normal[3];
+		float d;
+	};
 
-// INFERRED: no class header was provided. The real layout is unknown, so this
-// declares only what the function needs: an int member at offset 0x1c
-// (likely the hull's quantity, m_iHQuantity), with padding before it.
-template <class Real>
-class ConvexHull2 {
-public:
-    int GetQuantity() const { return m_iHQuantity; }
+	// INFERRED: stand-in for the import-library entry of Renderable::getClipPlanes.
+	class __declspec(dllimport) RenderableClipPlanesImport
+	{
+	public:
+		const std::vector<Plane>& getClipPlanesImported() const;
+	};
 
-private:
-    char m_pad[0x1c];
-    int m_iHQuantity;
-};
+	class Renderable
+	{
+	public:
+		virtual const std::vector<Plane>& getClipPlanes() const;
+	};
 
-template int ConvexHull2<float>::GetQuantity() const;
-
-} // namespace Wml
+// removed: Renderable::getClipPlanes comes from the rgmain.dll import.
+}

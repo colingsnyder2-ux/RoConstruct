@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00568d20.cpp
+// AutoRecover_005e1430.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00568d20.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005e1430.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,14 +16,10 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: this-adjusting thunk (sub ecx,0x10; jmp func_00568d40) to a
-// __thiscall member. The required ABI is __cdecl, and C++ cannot read ecx in a
-// __cdecl function, so the object pointer is taken as a stack argument instead.
-// The adjusted pointer is forwarded in ecx via __fastcall with a dummy edx,
-// which lets the compiler emit a tail jmp.
-extern "C" int __fastcall fn_00568d40(void* self, int unusedEdx);
+// INFERRED: this-adjustor thunk (this -= 0xc4, tail-jump). Callee's return type and stack args are unknown, so it is declared as taking only ecx/edx and returning int.
+extern "C" int __fastcall fn_005e1470(char* self, int unusedEdx);
 
-extern "C" int __cdecl fn_00568d20(void* self)
+extern "C" int __fastcall fn_005e1430(char* self, int unusedEdx)
 {
-    return fn_00568d40(reinterpret_cast<char*>(self) - 0x10, 0);
+    return fn_005e1470(self - 0xc4, unusedEdx);
 }

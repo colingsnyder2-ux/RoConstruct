@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00550de0.cpp
+// Renderable__AutoRecover_0069fd32.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00550de0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069fd32.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,11 +16,26 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: std::allocator<T>::max_size() for 4-byte T (0x1fffffff = UINT_MAX/8 style bound), max(1, n) form.
-struct Allocator550de0 {};
-
-extern "C" unsigned int __fastcall fn_00550de0(Allocator550de0* self, int unusedEdx)
+// INFERRED: 0x0069fd32 is a linker import thunk (jmp [IAT]) for the rgmain.dll export.
+namespace Ogre
 {
-    unsigned int count = 0x1fffffff;
-    return count > 0 ? count : 1;
+	class GpuProgramParameters
+	{
+	public:
+		class AutoConstantEntry;
+	};
+
+	// INFERRED: stand-in for the imported rgmain implementation (same signature).
+	struct RenderableImport
+	{
+		__declspec(dllimport) void _updateCustomGpuParameter(const GpuProgramParameters::AutoConstantEntry& constantEntry, GpuProgramParameters* params) const;
+	};
+
+	class Renderable
+	{
+	public:
+		virtual void _updateCustomGpuParameter(const GpuProgramParameters::AutoConstantEntry& constantEntry, GpuProgramParameters* params) const;
+	};
+
+// removed: Renderable::_updateCustomGpuParameter comes from the rgmain.dll import.
 }

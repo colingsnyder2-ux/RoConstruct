@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00568e80.cpp
+// Node__AutoRecover_0069fe70.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00568e80.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069fe70.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,11 +16,18 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the original is a this-adjusting thunk (sub ecx, 0x170; jmp 0x00568d40).
-extern "C" void __fastcall fn_00568d40(void* self, int unusedEdx);
+// INFERRED: the real import is the mangled C++ symbol of Ogre::Node::setInitialState exported by rgmain.
 
-extern "C" void __cdecl fn_00568e80(void* self)
+namespace Ogre
 {
-    // INFERRED: unsigned subtraction so that the compiler emits `sub ecx, 0x170`.
-    fn_00568d40(reinterpret_cast<void*>(reinterpret_cast<unsigned int>(self) - 0x170u), 0);
+	class Node
+	{
+	public:
+		virtual void setInitialState();
+	};
 }
+
+// INFERRED: stand-in for the imported rgmain export, which takes this in ecx.
+extern "C" __declspec(dllimport) void __fastcall rgmain_Ogre_Node_setInitialState(Ogre::Node* self);
+
+// removed: Node::setInitialState comes from the rgmain.dll import.

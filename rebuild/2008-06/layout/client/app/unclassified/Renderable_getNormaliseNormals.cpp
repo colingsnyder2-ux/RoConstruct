@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0057aca0.cpp
+// Renderable__AutoRecover_0069fd1a.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0057aca0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069fd1a.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,12 +16,21 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: this is a this-adjusting thunk. The original subtracts 0xc4 from ecx and tail-jumps to 0x568d40.
-// The checker requires the target to be __cdecl, and plain C++ cannot read ecx in a cdecl function.
-// So the adjusted pointer is passed as an ordinary cdecl argument instead, which will not match the original register use.
-extern "C" void fn_00568d40(void* self);
-
-extern "C" void fn_0057aca0(void* self)
+// INFERRED: 0069fd1a is a linker-made import thunk (jmp [IAT]) from rgmain.dll's import lib.
+namespace Ogre
 {
-    fn_00568d40((char*)self - 0xc4);
+	class Renderable;
+}
+
+extern "C" __declspec(dllimport) bool __fastcall rgmain_Renderable_getNormaliseNormals(const Ogre::Renderable* self);
+
+namespace Ogre
+{
+	class Renderable
+	{
+	public:
+		virtual bool getNormaliseNormals(void) const;
+	};
+
+// removed: Renderable::getNormaliseNormals comes from the rgmain.dll import.
 }

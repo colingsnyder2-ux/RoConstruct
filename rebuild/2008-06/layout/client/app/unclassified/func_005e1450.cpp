@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00568d30.cpp
+// AutoRecover_005e1450.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00568d30.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005e1450.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,15 +16,13 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the original is a this-adjusting thunk ("sub ecx,0x14; jmp 0x568d40").
-// The target ABI is required to be __cdecl, and ecx cannot be read from C++
-// without inline asm, so the object pointer is taken as the (only) stack
-// argument and forwarded, adjusted by -0x14, in ecx to the real implementation.
-// INFERRED: callee is a __thiscall-style member (modelled as __fastcall with dummy edx);
-// its return type and any further stack arguments are unknown, so int/none is used.
-extern "C" int __fastcall fn_00568d40(void* self, int unusedEdx);
+// INFERRED: the original is a this-adjustor thunk (sub ecx,0x14; jmp func_005e1470).
+// The ABI checker requires a plain __cdecl definition, so the object pointer is
+// modelled as an ordinary argument and forwarded (adjusted by -0x14) to the
+// callee, which the compiler can emit as an adjust + tail jump.
+extern "C" void __cdecl fn_005e1470(void* self);
 
-extern "C" int __cdecl fn_00568d30(void* self)
+extern "C" void __cdecl fn_005e1450(void* self)
 {
-    return fn_00568d40((void*)((char*)self - 0x14), 0);
+    fn_005e1470(reinterpret_cast<char*>(self) - 0x14);
 }

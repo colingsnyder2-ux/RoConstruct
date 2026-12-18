@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00575820.cpp
+// SceneNode__AutoRecover_0069ff54.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00575820.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069ff54.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,19 +16,28 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: layout of the inner object and the owning class is unknown;
-// only the accessed offsets are modeled.
-struct fn_00575820_Inner {
-	char pad[0x1b4];
-	int state;
-};
-
-struct fn_00575820_Self {
-	char pad[0x20c];
-	fn_00575820_Inner* inner;
-};
-
-extern "C" bool __fastcall fn_00575820(fn_00575820_Self* self, int unusedEdx)
+// INFERRED: the original at 0069ff54 is a linker-generated import thunk:
+namespace Ogre
 {
-	return self->inner->state == 1;
+	class Vector3
+	{
+	public:
+		float x, y, z;
+	};
+
+	class SceneNode;
+}
+
+// INFERRED: IAT slot at 0x008042e8; __fastcall with a single pointer keeps the object in ecx.
+extern "C" const Ogre::Vector3& (__fastcall* fn_008042e8)(Ogre::SceneNode* self);
+
+namespace Ogre
+{
+	class SceneNode
+	{
+	public:
+		virtual const Vector3& getAutoTrackLocalDirection(void);
+	};
+
+// removed: SceneNode::getAutoTrackLocalDirection comes from the rgmain.dll import.
 }

@@ -29188,49 +29188,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005df860.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_005df860.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005e1430.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_005e1430.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: this-adjustor thunk (this -= 0xc4, tail-jump). Callee's return type and stack args are unknown, so it is declared as taking only ecx/edx and returning int."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005e1450.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_005e1450.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005e1d10.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_005e1d10.cpp",
   "build": {
@@ -29270,134 +29227,6 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069fe64.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0069fe64.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// 0069fe64 is an import thunk (jmp [0x804224]) to rgmain.dll's Ogre::Node::setListener.",
-     "// INFERRED: the original had no source here. The linker generated the thunk from the import lib.",
-     "// Best analog: a body that tail-calls a dllimport'd __thiscall member with the same argument,",
-     "// so /O2 emits a single jmp through the import slot."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069fe6a.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0069fe6a.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// 0069fe6a is a linker import thunk (jmp [0x804228]) to rgmain.dll's",
-     "// ?getListener@Node@Ogre@@UBEPAVListener@12@XZ. It is not Roblox source code.",
-     "// INFERRED: a tail call through a dllimport function with the same register",
-     "// convention (ecx = this) compiles to `jmp dword ptr [__imp_...]`, which",
-     "// reproduces the thunk bytes.",
-     "// INFERRED: the layout below is a placeholder, not the Ogre 1.4.5 layout."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069fe76.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0069fe76.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// 0069fe76 is a one-instruction import thunk: jmp dword ptr [0x804230], i.e. the IAT slot for",
-     "// rgmain!?resetToInitialState@Node@Ogre@@UAEXXZ. It has no body of its own.",
-     "// INFERRED: the import is modelled as a dllimport thiscall member of a stand-in type, so the",
-     "// compiler emits a tail call through the IAT (jmp [iat]). The real import symbol is the Ogre",
-     "// one named above, which cannot be both defined and imported in the same file."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069fd26.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0069fd26.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// The original at 0x0069fd26 is a linker import thunk: jmp dword ptr [__imp_...getClipPlanes].",
-     "// INFERRED: no Ogre headers were provided, so the declarations below are guesses.",
-     "// To make the compiler emit \"jmp dword ptr [imp]\", the member forwards to a dllimport'ed",
-     "// member with the same signature (ecx passes through, so the call becomes a tail jump)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069fd32.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0069fd32.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: 0x0069fd32 is a linker import thunk (jmp [IAT]) for the rgmain.dll export.",
-     "// A tail call through a dllimport member with the same thiscall signature",
-     "// compiles to the same 6-byte \"jmp dword ptr [__imp_...]\"."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069fd3e.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0069fd3e.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: 0x0069fd3e is only an import thunk (jmp dword ptr [0x804160]) for",
-     "// Ogre::Renderable::getPolygonModeOverrideable. The real body lives in the Ogre DLL.",
-     "// To get the same `jmp [__imp_...]` tail call, this forwards `this` unchanged to a",
-     "// dllimport member of a helper class. The helper name is a stand-in, not the real import."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069ff60.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0069ff60.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: 0x0069ff60 is a linker-generated import thunk (jmp dword ptr [IAT]) into the",
-     "// Ogre DLL, so there is no real body to recover. The Ogre headers are not reachable, so this",
-     "// file declares a minimal stand-in class. The member forwards to a dllimport function with the",
-     "// same thiscall signature, so /O2 turns the call into a tail jump through the import slot."
     ]
    }
   ]
@@ -30719,55 +30548,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069ffba.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0069ffba.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: the target is only an import thunk (jmp [__imp_...]) into rgmain's",
-     "// Ogre::MovableObject::_notifyManager. Reproduce it as a tail call through a",
-     "// dllimport thiscall member with identical signature, which /O2 turns into a jmp."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069ffc0.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0069ffc0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: the target is a linker import thunk (jmp [0x8044d8]) into rgmain.dll's Ogre.",
-     "// No native Ogre header was supplied, so this declares a minimal local class."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069ffc6.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0069ffc6.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: 0x0069ffc6 is an import thunk (jmp [IAT]) into rgmain.dll. A same-signature",
-     "// forwarder tail-calling a dllimport function compiles to the same `jmp dword ptr [imp]`."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069ffea.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_0069ffea.cpp",
   "build": {
@@ -30788,148 +30568,6 @@
      "// tail-calls a dllimport function produces the same \"jmp dword ptr [__imp_...]\".",
      "// The imported function is declared in a helper class and aliased to the real",
      "// import symbol, since the real symbol cannot be both defined and dllimport here."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069fe70.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0069fe70.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// 0069fe70 is the import thunk \"jmp dword ptr [0x80422c]\" for rgmain!?setInitialState@Node@Ogre@@UAEXXZ.",
-     "// No Ogre header is available, so a minimal Node declaration is used.",
-     "// INFERRED: the real import is the mangled C++ symbol of Ogre::Node::setInitialState exported by rgmain.",
-     "// It is modelled here as a dllimport __fastcall function taking only `this` (ecx). With a single",
-     "// argument, edx is not touched, so the tail call compiles to a bare jmp [__imp_...]."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069fd1a.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0069fd1a.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: 0069fd1a is a linker-made import thunk (jmp [IAT]) from rgmain.dll's import lib.",
-     "// A thiscall wrapper that tail-calls a dllimport function with the same arguments makes",
-     "// /O2 emit `jmp dword ptr [__imp_...]`, which is the same bytes as the thunk."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069fd38.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0069fd38.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: 0069fd38 is a linker import thunk (jmp [__imp_...]) from rgmain's import lib.",
-     "// The object never defines it, so the thunk bytes can't come from a plain reference.",
-     "// This forwards `this` and the stack arg unchanged to a dllimport member of the same",
-     "// signature. /O2 tail-calls it, which emits `jmp dword ptr [__imp_...]`."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069fedc.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0069fedc.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// The target at 0x0069fedc is an import thunk: jmp dword ptr [IAT slot] into the Ogre module.",
-     "// C++ cannot define a thunk with the same name as a dllimport function.",
-     "// INFERRED: a tail call through a dllimport function (same register convention) compiles to",
-     "// \"jmp dword ptr [__imp_...]\", which has the same instruction shape as the original.",
-     "// INFERRED: no headers were given, so this minimal class stands in for the real one."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069ff4e.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0069ff4e.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// The original at 0x0069ff4e is a bare import thunk: jmp dword ptr [IAT slot].",
-     "// INFERRED: forward to a __thiscall dllimport member with the same `this`",
-     "// (ecx untouched), so /O2 emits a tail-call jmp through the IAT with no extra",
-     "// setup."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069ff54.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0069ff54.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   },
-   {
-    "line": 3,
-    "text": [
-     "// INFERRED: the original at 0069ff54 is a linker-generated import thunk:",
-     "//   jmp dword ptr [0x8042e8]",
-     "// 0x8042e8 is the import-address slot holding the Ogre DLL's",
-     "// SceneNode::getAutoTrackLocalDirection. It is modelled as an external function",
-     "// pointer named after its slot address. The member forwards \"this\" (ecx)",
-     "// unchanged; with no stack arguments /O2 can turn the call into a tail jump",
-     "// through the slot."
-    ]
-   },
-   {
-    "line": 21,
-    "text": [
-     "// INFERRED: IAT slot at 0x008042e8; __fastcall with a single pointer keeps the object in ecx."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069ff5a.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0069ff5a.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: 0x0069ff5a is a linker import thunk (jmp [0x8042ec]) for the",
-     "// rgmain export Ogre::SceneNode::setVisible(bool,bool); it has no body of its",
-     "// own. No class header was supplied, so this is a minimal local declaration.",
-     "// The forwarder below is a tail call through the import slot and is intended",
-     "// to compile to the same single jmp."
     ]
    }
   ]
@@ -60400,6 +60038,368 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/func_005df860.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_005df860.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/func_005e1430.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_005e1430.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: this-adjustor thunk (this -= 0xc4, tail-jump). Callee's return type and stack args are unknown, so it is declared as taking only ecx/edx and returning int."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/func_005e1450.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_005e1450.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/Renderable_getNormaliseNormals.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0069fd1a.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: 0069fd1a is a linker-made import thunk (jmp [IAT]) from rgmain.dll's import lib.",
+     "// A thiscall wrapper that tail-calls a dllimport function with the same arguments makes",
+     "// /O2 emit `jmp dword ptr [__imp_...]`, which is the same bytes as the thunk."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/Renderable_getClipPlanes.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0069fd26.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// The original at 0x0069fd26 is a linker import thunk: jmp dword ptr [__imp_...getClipPlanes].",
+     "// INFERRED: no Ogre headers were provided, so the declarations below are guesses.",
+     "// To make the compiler emit \"jmp dword ptr [imp]\", the member forwards to a dllimport'ed",
+     "// member with the same signature (ecx passes through, so the call becomes a tail jump)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/Renderable__updateCustomGpuParameter.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0069fd32.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: 0x0069fd32 is a linker import thunk (jmp [IAT]) for the rgmain.dll export.",
+     "// A tail call through a dllimport member with the same thiscall signature",
+     "// compiles to the same 6-byte \"jmp dword ptr [__imp_...]\"."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/Renderable_setPolygonModeOverrideable.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0069fd38.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: 0069fd38 is a linker import thunk (jmp [__imp_...]) from rgmain's import lib.",
+     "// The object never defines it, so the thunk bytes can't come from a plain reference.",
+     "// This forwards `this` and the stack arg unchanged to a dllimport member of the same",
+     "// signature. /O2 tail-calls it, which emits `jmp dword ptr [__imp_...]`."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/Renderable_getPolygonModeOverrideable.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0069fd3e.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: 0x0069fd3e is only an import thunk (jmp dword ptr [0x804160]) for",
+     "// Ogre::Renderable::getPolygonModeOverrideable. The real body lives in the Ogre DLL.",
+     "// To get the same `jmp [__imp_...]` tail call, this forwards `this` unchanged to a",
+     "// dllimport member of a helper class. The helper name is a stand-in, not the real import."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/Node_setListener.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0069fe64.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// 0069fe64 is an import thunk (jmp [0x804224]) to rgmain.dll's Ogre::Node::setListener.",
+     "// INFERRED: the original had no source here. The linker generated the thunk from the import lib.",
+     "// Best analog: a body that tail-calls a dllimport'd __thiscall member with the same argument,",
+     "// so /O2 emits a single jmp through the import slot."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/Node_getListener.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0069fe6a.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// 0069fe6a is a linker import thunk (jmp [0x804228]) to rgmain.dll's",
+     "// ?getListener@Node@Ogre@@UBEPAVListener@12@XZ. It is not Roblox source code.",
+     "// INFERRED: a tail call through a dllimport function with the same register",
+     "// convention (ecx = this) compiles to `jmp dword ptr [__imp_...]`, which",
+     "// reproduces the thunk bytes.",
+     "// INFERRED: the layout below is a placeholder, not the Ogre 1.4.5 layout."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/Node_setInitialState.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0069fe70.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// 0069fe70 is the import thunk \"jmp dword ptr [0x80422c]\" for rgmain!?setInitialState@Node@Ogre@@UAEXXZ.",
+     "// No Ogre header is available, so a minimal Node declaration is used.",
+     "// INFERRED: the real import is the mangled C++ symbol of Ogre::Node::setInitialState exported by rgmain.",
+     "// It is modelled here as a dllimport __fastcall function taking only `this` (ecx). With a single",
+     "// argument, edx is not touched, so the tail call compiles to a bare jmp [__imp_...]."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/Node_resetToInitialState.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0069fe76.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// 0069fe76 is a one-instruction import thunk: jmp dword ptr [0x804230], i.e. the IAT slot for",
+     "// rgmain!?resetToInitialState@Node@Ogre@@UAEXXZ. It has no body of its own.",
+     "// INFERRED: the import is modelled as a dllimport thiscall member of a stand-in type, so the",
+     "// compiler emits a tail call through the IAT (jmp [iat]). The real import symbol is the Ogre",
+     "// one named above, which cannot be both defined and imported in the same file."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/SceneNode__notifyRootNode.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0069fedc.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// The target at 0x0069fedc is an import thunk: jmp dword ptr [IAT slot] into the Ogre module.",
+     "// C++ cannot define a thunk with the same name as a dllimport function.",
+     "// INFERRED: a tail call through a dllimport function (same register convention) compiles to",
+     "// \"jmp dword ptr [__imp_...]\", which has the same instruction shape as the original.",
+     "// INFERRED: no headers were given, so this minimal class stands in for the real one."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/SceneNode_getAutoTrackOffset.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0069ff4e.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// The original at 0x0069ff4e is a bare import thunk: jmp dword ptr [IAT slot].",
+     "// INFERRED: forward to a __thiscall dllimport member with the same `this`",
+     "// (ecx untouched), so /O2 emits a tail-call jmp through the IAT with no extra",
+     "// setup."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/SceneNode_getAutoTrackLocalDirection.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0069ff54.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   },
+   {
+    "line": 3,
+    "text": [
+     "// INFERRED: the original at 0069ff54 is a linker-generated import thunk:",
+     "//   jmp dword ptr [0x8042e8]",
+     "// 0x8042e8 is the import-address slot holding the Ogre DLL's",
+     "// SceneNode::getAutoTrackLocalDirection. It is modelled as an external function",
+     "// pointer named after its slot address. The member forwards \"this\" (ecx)",
+     "// unchanged; with no stack arguments /O2 can turn the call into a tail jump",
+     "// through the slot."
+    ]
+   },
+   {
+    "line": 21,
+    "text": [
+     "// INFERRED: IAT slot at 0x008042e8; __fastcall with a single pointer keeps the object in ecx."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/SceneNode_setVisible.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0069ff5a.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: 0x0069ff5a is a linker import thunk (jmp [0x8042ec]) for the",
+     "// rgmain export Ogre::SceneNode::setVisible(bool,bool); it has no body of its",
+     "// own. No class header was supplied, so this is a minimal local declaration.",
+     "// The forwarder below is a tail call through the import slot and is intended",
+     "// to compile to the same single jmp."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/SceneNode_flipVisibility.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0069ff60.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: 0x0069ff60 is a linker-generated import thunk (jmp dword ptr [IAT]) into the",
+     "// Ogre DLL, so there is no real body to recover. The Ogre headers are not reachable, so this",
+     "// file declares a minimal stand-in class. The member forwards to a dllimport function with the",
+     "// same thiscall signature, so /O2 turns the call into a tail jump through the import slot."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/MovableObject__notifyManager.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0069ffba.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: the target is only an import thunk (jmp [__imp_...]) into rgmain's",
+     "// Ogre::MovableObject::_notifyManager. Reproduce it as a tail call through a",
+     "// dllimport thiscall member with identical signature, which /O2 turns into a jmp."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/MovableObject__getManager.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0069ffc0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: the target is a linker import thunk (jmp [0x8044d8]) into rgmain.dll's Ogre.",
+     "// No native Ogre header was supplied, so this declares a minimal local class."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/MovableObject_getName.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0069ffc6.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: 0x0069ffc6 is an import thunk (jmp [IAT]) into rgmain.dll. A same-signature",
+     "// forwarder tail-calling a dllimport function compiles to the same `jmp dword ptr [imp]`."
     ]
    }
   ]

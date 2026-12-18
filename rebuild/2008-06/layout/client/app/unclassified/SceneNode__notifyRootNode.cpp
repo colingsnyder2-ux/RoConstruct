@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00545e30.cpp
+// SceneNode__AutoRecover_0069fedc.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00545e30.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069fedc.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,17 +16,24 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: callee names are mislabeled analogs; real types unknown. Treat as
-struct Obj545e30 {
-    int field0;
-};
+// INFERRED: a tail call through a dllimport function (same register convention) compiles to
+// INFERRED: no headers were given, so this minimal class stands in for the real one.
 
-extern "C" int __fastcall fn_00540e80(void* self, int unusedEdx);
-extern "C" void __fastcall fn_00598fa0(Obj545e30* self, int unusedEdx, int value);
-
-extern "C" Obj545e30* __fastcall fn_00545e30(Obj545e30* self, int unusedEdx, void* arg1)
+namespace Ogre
 {
-    self->field0 = 0;
-    fn_00598fa0(self, 0, fn_00540e80(arg1, 0));
-    return self;
+	class SceneNode;
+}
+
+// INFERRED: stand-in for the imported Ogre implementation; this pointer arrives in ecx.
+extern "C" __declspec(dllimport) void __fastcall ogre_SceneNode_notifyRootNode_import(Ogre::SceneNode* self);
+
+namespace Ogre
+{
+	class SceneNode
+	{
+	public:
+		virtual void _notifyRootNode(void);
+	};
+
+// removed: SceneNode::_notifyRootNode comes from the rgmain.dll import.
 }

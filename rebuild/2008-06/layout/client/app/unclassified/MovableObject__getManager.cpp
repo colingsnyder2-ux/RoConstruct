@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005528a0.cpp
+// AutoRecover_0069ffc0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005528a0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069ffc0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,19 +16,18 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: unknown class layout; first dword zeroed, second holds arg, subobject at +8.
-struct Fn005528a0Obj {
-    int field0;
-    int field4;
-    int sub[1];
-};
-
-extern "C" int __fastcall fn_00552f10(void* self, int unusedEdx, int a1);
-
-extern "C" Fn005528a0Obj* __fastcall fn_005528a0(Fn005528a0Obj* self, int unusedEdx, int arg1)
+// INFERRED: the target is a linker import thunk (jmp [0x8044d8]) into rgmain.dll's Ogre.
+namespace Ogre
 {
-    self->field0 = 0;
-    self->field4 = arg1;
-    fn_00552f10(&self->sub, 0, arg1);
-    return self;
+class SceneManager;
+class MovableObject {
+public:
+    virtual SceneManager* _getManager() const;
+};
 }
+
+// INFERRED: one-arg __fastcall puts this in ecx only (edx untouched), so the tail call is a bare jmp.
+extern "C" __declspec(dllimport) Ogre::SceneManager* __fastcall
+    fn_0069ffc0(const Ogre::MovableObject* self);
+
+// removed: MovableObject::_getManager comes from the rgmain.dll import.
