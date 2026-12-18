@@ -59684,54 +59684,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/FuncsD.cpp": {
-  "source": "rebuild/2008-06/native-classes/StopgapFuncsD.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 5,
-    "text": [
-     "// ---- scalar deleting destructors (orig: thiscall; push esi; call baseDtor; if(flags&1) free(this); return this; ret 4)",
-     "// STOPGAP: base dtors (005b0da0, 005b6a40) not called: not recovered. Fastcall w/ dummy edx == same ABI as thiscall+1 stack arg."
-    ]
-   },
-   {
-    "line": 15,
-    "text": [
-     "// wanted @fn_005e1de0@8: two-arg fastcall decoration; orig is (this, flags) thiscall deleting dtor (base 005e1d60).",
-     "// STOPGAP-NULL: decoration has no stack arg slot for flags, so no free; returns self."
-    ]
-   },
-   {
-    "line": 18,
-    "text": [
-     "// wanted _fn_005a3050 (cdecl): orig is thiscall deleting dtor of RBX::Workspace-unit class (base 005a28c0).",
-     "// STOPGAP-NULL: does nothing, returns 0."
-    ]
-   },
-   {
-    "line": 22,
-    "text": [
-     "// ---- STOPGAP-NULL: wanted @fn_00699c60@24. Orig: std::vector<12-byte Vec3>::_Insert_n(pos, count, const Vec3& val)",
-     "// (EH frame, grows/relocates buffer via 0068d4b0/68e350/693eb0 helpers; begin=[this+0xc], end=[this+0x10], cap=[this+0x14])."
-    ]
-   },
-   {
-    "line": 26,
-    "text": [
-     "// ---- STOPGAP-NULL: 0065a5d0 (RBX::BallBallContact unit, not an unresolved name). Orig: iterates a 3D integer box",
-     "// ([ax,ay,az]..[bx,by,bz]) and for cells inside/outside two other boxes dispatches to 0065a220 / 659890+65a080. Unbound."
-    ]
-   },
-   {
-    "line": 30,
-    "text": [
-     "// ---- STOPGAP-NULL: static initializers. Orig: SEH frame, call ctor 004199e0 on global (007fb770: 0x96fcb8,",
-     "// 007fcac0: 0x973cb8, 007ff500: 0x97a360), then store vtable 0x80b730 at 0x96fca0 / 0x973ca0 / 0x97a348. Not constructed here."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/LuaAllocator.cpp": {
   "source": "rebuild/2008-06/native-classes/StopgapLuaAllocator2008.cpp",
   "build": {
@@ -60185,51 +60137,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/D_ctor.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_004175d0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 004175d0 hand-written: RBX::Reflection::Value::Value<std::string>(const std::string&) instantiation (template mode)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Value_ctor.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0042d200.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 0042d200 hand-written: RBX::Reflection::Value::Value<float>(const float&) instantiation (template mode)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Value_ctor_2.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0042d240.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 0042d240 hand-written: RBX::Reflection::Value::Value<bool>(const bool&) instantiation (template mode)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/vector_dtor.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_0042d630.cpp",
   "build": {
@@ -60336,36 +60243,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/network/Network_ctor.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0048e5d0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}-parent /fp:fast /I{headers}/boost-function-pod-vtable-memptr"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}-parent /fp:fast /I{headers}/boost-function-pod-vtable-memptr",
-     "// 0048e5d0 (hand-written) public: __thiscall boost::function0<void,class std::allocator<class boost::function_base> >::function0<void,class std::allocator<class boost::function_base> ><class boost::_bi::bind_t<void,class boost::_mfi::mf0<void,class RBX::Network::Player>,class boost::_bi::list1<class boost::_bi::value<class boost::shared_ptr<class RBX::Network::Player> > > > >(class boost::_bi::bind_t<void,class boost::_mfi::mf0<void,class RBX::Network::Player>,class boost::_bi::list1<class boost::_bi::value<class boost::shared_ptr<class RBX::Network::Player> > > >,int) as its own unit (template mode, extract_fn.py; includes from NetworkPlayer.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Value_ctor_3.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00638380.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// 00638380 RBX::Value<double,sDoubleValue>::Value hand-written unit (R3 manual, body from ValueDouble2008.cpp)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/network/Fn_004125d0_VPlayers_find.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_004125d0.cpp",
   "build": {
@@ -60400,6 +60277,129 @@
     "line": 11,
     "text": [
      "// Dynamic initializers 007f6e80..007f6fd0 (in this order)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Value_ctor_string.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_004175d0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// 004175d0 hand-written: RBX::Reflection::Value::Value<std::string>(const std::string&) instantiation (template mode)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Value_ctor_float.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_0042d200.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// 0042d200 hand-written: RBX::Reflection::Value::Value<float>(const float&) instantiation (template mode)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Value_ctor_bool.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_0042d240.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// 0042d240 hand-written: RBX::Reflection::Value::Value<bool>(const bool&) instantiation (template mode)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/UnnamedFuncsFamilyD.cpp": {
+  "source": "rebuild/2008-06/native-classes/StopgapFuncsD.cpp",
+  "build": {},
+  "notes": [
+   {
+    "line": 5,
+    "text": [
+     "// ---- scalar deleting destructors (orig: thiscall; push esi; call baseDtor; if(flags&1) free(this); return this; ret 4)",
+     "// STOPGAP: base dtors (005b0da0, 005b6a40) not called: not recovered. Fastcall w/ dummy edx == same ABI as thiscall+1 stack arg."
+    ]
+   },
+   {
+    "line": 15,
+    "text": [
+     "// wanted @fn_005e1de0@8: two-arg fastcall decoration; orig is (this, flags) thiscall deleting dtor (base 005e1d60).",
+     "// STOPGAP-NULL: decoration has no stack arg slot for flags, so no free; returns self."
+    ]
+   },
+   {
+    "line": 18,
+    "text": [
+     "// wanted _fn_005a3050 (cdecl): orig is thiscall deleting dtor of RBX::Workspace-unit class (base 005a28c0).",
+     "// STOPGAP-NULL: does nothing, returns 0."
+    ]
+   },
+   {
+    "line": 22,
+    "text": [
+     "// ---- STOPGAP-NULL: wanted @fn_00699c60@24. Orig: std::vector<12-byte Vec3>::_Insert_n(pos, count, const Vec3& val)",
+     "// (EH frame, grows/relocates buffer via 0068d4b0/68e350/693eb0 helpers; begin=[this+0xc], end=[this+0x10], cap=[this+0x14])."
+    ]
+   },
+   {
+    "line": 26,
+    "text": [
+     "// ---- STOPGAP-NULL: 0065a5d0 (RBX::BallBallContact unit, not an unresolved name). Orig: iterates a 3D integer box",
+     "// ([ax,ay,az]..[bx,by,bz]) and for cells inside/outside two other boxes dispatches to 0065a220 / 659890+65a080. Unbound."
+    ]
+   },
+   {
+    "line": 30,
+    "text": [
+     "// ---- STOPGAP-NULL: static initializers. Orig: SEH frame, call ctor 004199e0 on global (007fb770: 0x96fcb8,",
+     "// 007fcac0: 0x973cb8, 007ff500: 0x97a360), then store vtable 0x80b730 at 0x96fca0 / 0x973ca0 / 0x97a348. Not constructed here."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/network/Network_ctor.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_0048e5d0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}-parent /fp:fast /I{headers}/boost-function-pod-vtable-memptr"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}-parent /fp:fast /I{headers}/boost-function-pod-vtable-memptr",
+     "// 0048e5d0 (hand-written) public: __thiscall boost::function0<void,class std::allocator<class boost::function_base> >::function0<void,class std::allocator<class boost::function_base> ><class boost::_bi::bind_t<void,class boost::_mfi::mf0<void,class RBX::Network::Player>,class boost::_bi::list1<class boost::_bi::value<class boost::shared_ptr<class RBX::Network::Player> > > > >(class boost::_bi::bind_t<void,class boost::_mfi::mf0<void,class RBX::Network::Player>,class boost::_bi::list1<class boost::_bi::value<class boost::shared_ptr<class RBX::Network::Player> > > >,int) as its own unit (template mode, extract_fn.py; includes from NetworkPlayer.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Value_ctor_3.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00638380.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// 00638380 RBX::Value<double,sDoubleValue>::Value hand-written unit (R3 manual, body from ValueDouble2008.cpp)"
     ]
    }
   ]
