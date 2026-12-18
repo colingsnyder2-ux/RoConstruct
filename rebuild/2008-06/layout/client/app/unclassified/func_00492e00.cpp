@@ -1,10 +1,10 @@
 // =============================================================================
-// Fn_00569780.cpp
+// AutoRecover_00492e00.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Fn_00569780.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00492e00.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,18 +16,35 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <vector>
-#include <string>
-#include <memory>
-#include <map>
-#include <set>
-#include <algorithm>
-#include <boost/shared_ptr.hpp>
-#include <boost/any.hpp>
-#include "util/Events.h"
-#include "util/standardout.h"
+// INFERRED: Src/Dst are opaque polymorphic types; real names unknown (TDs 0x92907c / 0x92e15c).
+// Src has a parent pointer at +0x104 (vptr + 0x100 bytes of unknown members).
+struct Dst;
+struct Src {
+    virtual ~Src() {}
+    char pad[0x100];
+    Src* parent; // +0x104
+};
+struct Dst : Src {
+};
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template void RBX::Notifier<RBX::StandardOut,RBX::StandardOutMessage>::raise(RBX::StandardOutMessage,
-    RBX::Listener<RBX::StandardOut,RBX::StandardOutMessage> *)const;
+namespace RBX
+{
+class RunService;
+class ServiceProvider {
+public:
+    template<class T> T* create() const;
+};
+template<> RunService* ServiceProvider::create<RunService>() const;
+}
+// ServiceProvider::create<RunService>() const @0x4530f0 (identity registry, body-exact)
+
+// INFERRED: cdecl; walks the parent chain to the first Dst ancestor-or-self, then tail-calls fn_004530f0.
+extern "C" void* fn_00492e00(Src* node)
+{
+    for (; node; node = node->parent) {
+        Dst* d = dynamic_cast<Dst*>(node);
+        if (d)
+            return reinterpret_cast<RBX::ServiceProvider*>(d)->create<RBX::RunService>();
+    }
+    return 0;
+}

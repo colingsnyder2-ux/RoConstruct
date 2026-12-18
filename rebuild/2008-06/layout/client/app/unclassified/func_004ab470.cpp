@@ -1,10 +1,10 @@
 // =============================================================================
-// Fn_00554750.cpp
+// AutoRecover_004ab470.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Fn_00554750.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004ab470.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -15,19 +15,11 @@
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
+#include "v8tree/Service.h"
 
-#include <vector>
-#include <string>
-#include <memory>
-#include <map>
-#include <set>
-#include <algorithm>
-#include <boost/shared_ptr.hpp>
-#include <boost/any.hpp>
-#include "util/Events.h"
-#include "util/RunStateOwner.h"
+// INFERRED: function-local static of ServiceProvider::newIndex() result; guard bit 0 at 0x97145c, value at 0x971458.
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template void RBX::Notifier<RBX::RunService,RBX::RunState>::raise(RBX::RunState,RBX::Listener<RBX::RunService,
-    RBX::RunState> *)const;
+extern "C" unsigned int fn_004ab470() {
+    static unsigned int value = (unsigned int)RBX::ServiceProvider::newIndex();
+    return value;
+}

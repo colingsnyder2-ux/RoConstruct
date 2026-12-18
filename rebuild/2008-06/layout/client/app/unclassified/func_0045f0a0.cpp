@@ -1,10 +1,10 @@
 // =============================================================================
-// Fn_0048b030.cpp
+// AutoRecover_0045f0a0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/network/Fn_0048b030.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0045f0a0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,19 +16,20 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <vector>
-#include <string>
-#include <memory>
-#include <map>
-#include <set>
-#include <algorithm>
-#include <boost/shared_ptr.hpp>
-#include <boost/any.hpp>
-#include "Network/Player.h"
-#include "util/Events.h"
+#include <stdlib.h>
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template void RBX::Notifier<RBX::Network::Player,
-    RBX::Network::CharacterRemoving>::raise(RBX::Network::CharacterRemoving,
-    RBX::Listener<RBX::Network::Player,RBX::Network::CharacterRemoving> *)const;
+// INFERRED: func_0045eef0 is the RBX::Script ctor (object size 0x178), one stack arg.
+extern "C" void* __fastcall fn_0045eef0(void* self, int unusedEdx, void* arg);
+// INFERRED: func_0045c300 is boost::shared_ptr<Script>::shared_ptr<Script, Creatable<Instance>::Deleter>(p, d); the Deleter is an empty 4-byte value.
+extern "C" void* __fastcall fn_0045c300(void* self, int unusedEdx, void* p, int deleter);
+
+extern "C" void* fn_0045f0a0(void* out, void* arg)
+{
+    int deleter = 0;
+    void* p = malloc(0x178);
+    void* obj = 0;
+    if (p)
+        obj = fn_0045eef0(p, 0, arg);
+    fn_0045c300(out, 0, obj, deleter);
+    return out;
+}

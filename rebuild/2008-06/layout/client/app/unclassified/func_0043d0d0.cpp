@@ -1,10 +1,10 @@
 // =============================================================================
-// Fn_0048af10.cpp
+// AutoRecover_0043d0d0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/network/Fn_0048af10.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0043d0d0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,19 +16,10 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <vector>
 #include <string>
-#include <memory>
-#include <map>
-#include <set>
-#include <algorithm>
-#include <boost/shared_ptr.hpp>
-#include <boost/any.hpp>
-#include "Network/Player.h"
-#include "util/Events.h"
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template void RBX::Notifier<RBX::Network::Player,
-    RBX::Network::CharacterAdded>::raise(RBX::Network::CharacterAdded,RBX::Listener<RBX::Network::Player,
-    RBX::Network::CharacterAdded> *)const;
+// INFERRED: Object contains a string at offset 0x14.
+extern "C" void __fastcall fn_0043d0d0(void* self, int)
+{
+    reinterpret_cast<std::string*>(static_cast<char*>(self) + 0x14)->~basic_string();
+}
