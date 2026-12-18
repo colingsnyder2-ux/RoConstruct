@@ -26520,133 +26520,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/humanoid/AddrRange_005d8000-005d9fff.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_005d8740.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/humanoid/AddrRange_005da000-005dbfff.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_005da7e0.cpp",
-   "rebuild/2008-06/native-classes/FunctorInst_005dbc70.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boost-function-pod-vtable"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/app/humanoid/AddrRange_00642000-00643fff.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/HumanoidLocalHead.cpp",
-   "rebuild/2008-06/native-classes/Inferred_00643280.cpp",
-   "rebuild/2008-06/native-classes/Inferred_00644420.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/app/humanoid/AddrRange_007f6000-007f7fff.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_007f6330.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007f6690.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007f6750.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007f6910.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007f65d0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/app/humanoid/AddrRange_007fe000-007fffff.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_007ff340.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005d8170.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007f62d0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/app/script/AddrRange_0041c000-0041dfff.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/FunctorInst_0041c860.cpp",
-   "rebuild/2008-06/native-classes/CloneProp_00771690.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_005a9c70.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_005aaa30.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_005ab6c0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/app/script/AddrRange_005aa000-005abfff.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/TwinInst_005aa860.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_005aade0.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_005ab790.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_005ab840.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/app/script/AddrRange_0061a000-0061bfff.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0061aac0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/script/AddrRange_00632000-00633fff.cpp": {
-  "source": "rebuild/2008-06/native-classes/DonorCtx_006329e0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/rbxgs/Client/RbxGraphics/include /I{headers}/../../../tools/rbxgs/Client/Network/include /I{headers}/../../../tools/rbxgs/Client/RbxView/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/zlib /I{headers}/../../../tools/rbxgs/Client/Rendering/RenderLib/include /I{headers}/../../../tools/rbxgs/Client/Rendering/AppDraw/include /I{headers}/../../../tools/rbxgs/Client/boost_1_34_1/src /I{headers}/../../../tools/rbxgs/Client/App/lua-5.1.1/src /I{headers}/../../../tools/rbxgs/Client/Rendering/SDL-1.2.6/include /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/rbxgs/Client/RbxGraphics/include /I{headers}/../../../tools/rbxgs/Client/Network/include /I{headers}/../../../tools/rbxgs/Client/RbxView/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/zlib /I{headers}/../../../tools/rbxgs/Client/Rendering/RenderLib/include /I{headers}/../../../tools/rbxgs/Client/Rendering/AppDraw/include /I{headers}/../../../tools/rbxgs/Client/boost_1_34_1/src /I{headers}/../../../tools/rbxgs/Client/App/lua-5.1.1/src /I{headers}/../../../tools/rbxgs/Client/Rendering/SDL-1.2.6/include /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include",
-     "// 006329e0: translated from its byte-exact mined analog against the 2007 rbxgs donor headers (donor_translate.py); byte-proved standalone"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/AddrRange_0040e000-0040ffff.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0040ee70.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/AddrRange_00412000-00413fff.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_004138f0.cpp",
   "build": {
@@ -26661,93 +26534,8 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/AddrRange_00416000-00417fff.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_00416870.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/AddrRange_0043c000-0043dfff.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0043d0c0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/AddrRange_00444000-00445fff.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_00444540.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/AddrRange_00484000-00485fff.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_00485420.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/AddrRange_0048a000-0048bfff.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_0048b250.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/AddrRange_0048c000-0048dfff.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0048d0a0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: this-adjust thunk (this+4) tail-calling fn_00422c60; callee takes only ecx."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/AddrRange_004aa000-004abfff.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_004ab950.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
@@ -28995,23 +28783,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/script/TwinInst_005ac0d0.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/TwinInst_005ac0d0.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_005ac1e0.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_005ac560.cpp",
-   "rebuild/2008-06/native-classes/func_0044ce20.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004a1580.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005a8dd0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005a9e00.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005ab090.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005ab120.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005e1d10.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_005e1d10.cpp",
   "build": {
@@ -29426,41 +29197,6 @@
   ],
   "build": {
    "flags": ""
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/app/script/TwinInst_005aa660.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/TwinInst_005aa660.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_005aad90.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00541c70.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00541d90.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00541da0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005423f0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00542930.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00542e00.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00543630.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00543640.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/app/script/TwinInst_005aabf0.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/TwinInst_005aabf0.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_005aacc0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007f8fb0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00568410.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0043d6c0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004672e0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004674a0.cpp",
-   "rebuild/2008-06/native-classes/CComCtlWrapperRecovery_00422000.cpp",
-   "rebuild/2008-06/native-classes/SoundChannelRecovery_005bc610.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
   },
   "notes": []
  },
@@ -39242,21 +38978,6 @@
      "// XML exchange (AppSettings.xml next to the exe: SilentCrashReport, BaseUrl, ContentFolder with HKLM Software\\Roblox",
      "// BaseUrl as the fallback), the content asset folder, then the four GlobalSettings items and GlobalSettings::loadState.",
      "// INFERRED: local names, CPath use and the helper at 0044c620 (GlobalSettings state dump, called last) from the disassembly."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/script/TwinInst_005ac150.cpp": {
-  "source": "rebuild/2008-06/native-classes/TwinInst_005ac150.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
-     "// 005ac150: explicit instantiation of the class the body at 005ac150 stores the vftable of (RTTI identity, twin_lane.py, no model)"
     ]
    }
   ]
@@ -60400,6 +60121,285 @@
     "line": 11,
     "text": [
      "// Dynamic initializers 007f6e80..007f6fd0 (in this order)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/humanoid/func_005d8740.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_005d8740.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/humanoid/func_005da7e0.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_005da7e0.cpp",
+   "rebuild/2008-06/native-classes/FunctorInst_005dbc70.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boost-function-pod-vtable"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/humanoid/func_00643280.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/HumanoidLocalHead.cpp",
+   "rebuild/2008-06/native-classes/Inferred_00643280.cpp",
+   "rebuild/2008-06/native-classes/Inferred_00644420.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/humanoid/func_007f6330.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_007f6330.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_007f6690.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_007f6750.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_007f6910.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_007f65d0.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/humanoid/Sky_prop_SkyRt_atexit_2.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_007ff340.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_005d8170.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_007f62d0.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/script/func_0041c860.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/FunctorInst_0041c860.cpp",
+   "rebuild/2008-06/native-classes/CloneProp_00771690.cpp",
+   "rebuild/2008-06/native-classes/TwinInst_005a9c70.cpp",
+   "rebuild/2008-06/native-classes/TwinInst_005aaa30.cpp",
+   "rebuild/2008-06/native-classes/TwinInst_005ab6c0.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/script/Bridge_registerClass.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/TwinInst_005aa860.cpp",
+   "rebuild/2008-06/native-classes/TwinInst_005aade0.cpp",
+   "rebuild/2008-06/native-classes/TwinInst_005ab790.cpp",
+   "rebuild/2008-06/native-classes/TwinInst_005ab840.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/script/func_0061aac0.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0061aac0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/script/func_006329e0.cpp": {
+  "source": "rebuild/2008-06/native-classes/DonorCtx_006329e0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/rbxgs/Client/RbxGraphics/include /I{headers}/../../../tools/rbxgs/Client/Network/include /I{headers}/../../../tools/rbxgs/Client/RbxView/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/zlib /I{headers}/../../../tools/rbxgs/Client/Rendering/RenderLib/include /I{headers}/../../../tools/rbxgs/Client/Rendering/AppDraw/include /I{headers}/../../../tools/rbxgs/Client/boost_1_34_1/src /I{headers}/../../../tools/rbxgs/Client/App/lua-5.1.1/src /I{headers}/../../../tools/rbxgs/Client/Rendering/SDL-1.2.6/include /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/rbxgs/Client/RbxGraphics/include /I{headers}/../../../tools/rbxgs/Client/Network/include /I{headers}/../../../tools/rbxgs/Client/RbxView/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/zlib /I{headers}/../../../tools/rbxgs/Client/Rendering/RenderLib/include /I{headers}/../../../tools/rbxgs/Client/Rendering/AppDraw/include /I{headers}/../../../tools/rbxgs/Client/boost_1_34_1/src /I{headers}/../../../tools/rbxgs/Client/App/lua-5.1.1/src /I{headers}/../../../tools/rbxgs/Client/Rendering/SDL-1.2.6/include /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include",
+     "// 006329e0: translated from its byte-exact mined analog against the 2007 rbxgs donor headers (donor_translate.py); byte-proved standalone"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/script/Bridge_registerClass_2.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/TwinInst_005aa660.cpp",
+   "rebuild/2008-06/native-classes/TwinInst_005aad90.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00541c70.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00541d90.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00541da0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_005423f0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00542930.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00542e00.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00543630.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00543640.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/script/Bridge_registerClass_3.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/TwinInst_005aabf0.cpp",
+   "rebuild/2008-06/native-classes/TwinInst_005aacc0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_007f8fb0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00568410.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0043d6c0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004672e0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004674a0.cpp",
+   "rebuild/2008-06/native-classes/CComCtlWrapperRecovery_00422000.cpp",
+   "rebuild/2008-06/native-classes/SoundChannelRecovery_005bc610.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/script/VValue_getValue.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/TwinInst_005ac0d0.cpp",
+   "rebuild/2008-06/native-classes/TwinInst_005ac1e0.cpp",
+   "rebuild/2008-06/native-classes/TwinInst_005ac560.cpp",
+   "rebuild/2008-06/native-classes/func_0044ce20.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004a1580.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_005a8dd0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_005a9e00.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_005ab090.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_005ab120.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/script/func_005ac150.cpp": {
+  "source": "rebuild/2008-06/native-classes/TwinInst_005ac150.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
+     "// 005ac150: explicit instantiation of the class the body at 005ac150 stores the vftable of (RTTI identity, twin_lane.py, no model)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/func_0040ee70.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0040ee70.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/func_00416870.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_00416870.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/func_0043d0c0.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0043d0c0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/func_00444540.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_00444540.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/func_00485420.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_00485420.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/func_0048d0a0.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0048d0a0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: this-adjust thunk (this+4) tail-calling fn_00422c60; callee takes only ecx."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/func_004ab950.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_004ab950.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
     ]
    }
   ]
