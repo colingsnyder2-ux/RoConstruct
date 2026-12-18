@@ -58601,36 +58601,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/util/Notifier_raise.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00554690.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast",
-     "// 00554690 protected: void __thiscall RBX::Notifier<class RBX::RunService,class RBX::RunTransition>::raise(class RBX::RunTransition,class RBX::Listener<class RBX::RunService,class RBX::RunTransition> *)const  as its own unit (template mode, extract_fn.py; includes from AppUnit54C_2008RunService.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/util/Notifier_raise_2.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00554750.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast",
-     "// 00554750 protected: void __thiscall RBX::Notifier<class RBX::RunService,enum RBX::RunState>::raise(enum RBX::RunState,class RBX::Listener<class RBX::RunService,enum RBX::RunState> *)const  as its own unit (template mode, extract_fn.py; includes from AppUnit54C_2008RunService.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/_List_nod__Buynode.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_0055d8c0.cpp",
   "build": {
@@ -58672,21 +58642,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
      "// 0055e010 protected: struct std::_Tree_nod<class std::_Tmap_traits<class RBX::ContentId,struct RBX::ContentProvider::CachedContent,struct std::less<class RBX::ContentId>,class std::allocator<struct std::pair<class RBX::ContentId const ,struct RBX::ContentProvider::CachedContent> >,0> >::_Node * __thiscall std::_Tree<class std::_Tmap_traits<class RBX::ContentId,struct RBX::ContentProvider::CachedContent,struct std::less<class RBX::ContentId>,class std::allocator<struct std::pair<class RBX::ContentId const ,struct RBX::ContentProvider::CachedContent> >,0> >::_Buynode(struct std::_Tree_nod<class std::_Tmap_traits<class RBX::ContentId,struct RBX::ContentProvider::CachedContent,struct std::less<class RBX::ContentId>,class std::allocator<struct std::pair<class RBX::ContentId const ,struct RBX::ContentProvider::CachedContent> >,0> >::_Node *,struct std::_Tree_nod<class std::_Tmap_traits<class RBX::ContentId,struct RBX::ContentProvider::CachedContent,struct std::less<class RBX::ContentId>,class std::allocator<struct std::pair<class RBX::ContentId const ,struct RBX::ContentProvider::CachedContent> >,0> >::_Node *,struct std::_Tree_nod<class std::_Tmap_traits<class RBX::ContentId,struct RBX::ContentProvider::CachedContent,struct std::less<class RBX::ContentId>,class std::allocator<struct std::pair<class RBX::ContentId const ,struct RBX::ContentProvider::CachedContent> >,0> >::_Node *,struct std::pair<class RBX::ContentId const ,struct RBX::ContentProvider::CachedContent> const &,char) as its own unit (template mode, extract_fn.py; includes from ContentProvider.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/util/Notifier_raise_3.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00569780.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 00569780 protected: void __thiscall RBX::Notifier<class RBX::StandardOut,struct RBX::StandardOutMessage>::raise(struct RBX::StandardOutMessage,class RBX::Listener<class RBX::StandardOut,struct RBX::StandardOutMessage> *)const  as its own unit (template mode, extract_fn.py; includes from standardout.cpp), no afx prelude."
     ]
    }
   ]
@@ -58826,36 +58781,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/Notifier_raise.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00557780.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 00557780 protected: void __thiscall RBX::Notifier<class RBX::Instance,struct RBX::DescendantAdded>::raise(struct RBX::DescendantAdded,class RBX::Listener<class RBX::Instance,struct RBX::DescendantAdded> *)const  as its own unit (template mode, extract_fn.py; includes from AppUnit558_2008Instance.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Notifier_raise_2.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00557d60.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 00557d60 protected: void __thiscall RBX::Notifier<class RBX::Instance,struct RBX::AncestorChanged>::raise(struct RBX::AncestorChanged,class RBX::Listener<class RBX::Instance,struct RBX::AncestorChanged> *)const  as its own unit (template mode, extract_fn.py; includes from AppUnit558_2008Instance.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/vector__Insert_n_2.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_00560c20.cpp",
   "build": {
@@ -58882,21 +58807,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
      "// 005717d0 protected: struct std::_Tree_nod<class std::_Tmap_traits<class boost::signals::detail::stored_group,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> >,class boost::function2<bool,class boost::signals::detail::stored_group,class boost::signals::detail::stored_group,class std::allocator<class boost::function_base> >,class std::allocator<struct std::pair<class boost::signals::detail::stored_group const ,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> > > >,0> >::_Node * __thiscall std::_Tree<class std::_Tmap_traits<class boost::signals::detail::stored_group,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> >,class boost::function2<bool,class boost::signals::detail::stored_group,class boost::signals::detail::stored_group,class std::allocator<class boost::function_base> >,class std::allocator<struct std::pair<class boost::signals::detail::stored_group const ,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> > > >,0> >::_Buynode(struct std::_Tree_nod<class std::_Tmap_traits<class boost::signals::detail::stored_group,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> >,class boost::function2<bool,class boost::signals::detail::stored_group,class boost::signals::detail::stored_group,class std::allocator<class boost::function_base> >,class std::allocator<struct std::pair<class boost::signals::detail::stored_group const ,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> > > >,0> >::_Node *,struct std::_Tree_nod<class std::_Tmap_traits<class boost::signals::detail::stored_group,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> >,class boost::function2<bool,class boost::signals::detail::stored_group,class boost::signals::detail::stored_group,class std::allocator<class boost::function_base> >,class std::allocator<struct std::pair<class boost::signals::detail::stored_group const ,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> > > >,0> >::_Node *,struct std::_Tree_nod<class std::_Tmap_traits<class boost::signals::detail::stored_group,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> >,class boost::function2<bool,class boost::signals::detail::stored_group,class boost::signals::detail::stored_group,class std::allocator<class boost::function_base> >,class std::allocator<struct std::pair<class boost::signals::detail::stored_group const ,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> > > >,0> >::_Node *,struct std::pair<class boost::signals::detail::stored_group const ,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> > > const &,char) as its own unit (template mode, extract_fn.py; includes from AppUnit558_2008Instance.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Notifier_raise_3.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00576450.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/_scratch_dxinput /I{headers}/uievent-native"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/_scratch_dxinput /I{headers}/uievent-native",
-     "// 00576450 protected: void __thiscall RBX::Notifier<class RBX::Workspace,class RBX::DrawChanged>::raise(class RBX::DrawChanged,class RBX::Listener<class RBX::Workspace,class RBX::DrawChanged> *)const  as its own unit (template mode, extract_fn.py; includes from DataModelFunc00577460.cpp), no afx prelude."
     ]
    }
   ]
@@ -59064,36 +58974,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8world/Notifier_raise.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_005e95c0.cpp",
-  "build": {
-   "flags": "/I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world",
-     "// 005e95c0 protected: void __thiscall RBX::Notifier<class RBX::World,struct RBX::AutoJoin>::raise(struct RBX::AutoJoin,class RBX::Listener<class RBX::World,struct RBX::AutoJoin> *)const  as its own unit (template mode, extract_fn.py; includes from RBXWorldRecovery_005e9170.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8world/Notifier_raise_2.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_005e9680.cpp",
-  "build": {
-   "flags": "/I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world",
-     "// 005e9680 protected: void __thiscall RBX::Notifier<class RBX::World,struct RBX::AutoDestroy>::raise(struct RBX::AutoDestroy,class RBX::Listener<class RBX::World,struct RBX::AutoDestroy> *)const  as its own unit (template mode, extract_fn.py; includes from RBXWorldRecovery_005e9170.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/network/_Tree__Insert.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_00423e30.cpp",
   "build": {
@@ -59106,36 +58986,6 @@
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
      "// hand-written: 00423e30 std::_Tree<_Tset_traits<shared_ptr<Instance>>>::_Insert (callee _Buynode 004238f0 is the shared_ptr<Instance> set; registry label names the G3D Chunk set)",
      "// roc-sym: ?_Insert@?$_Tree@V?$_Tset_traits@V?$shared_ptr@VInstance@RBX@@@boost@@U?$less@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@4@$0A@@std@@@std@@IAE?AViterator@12@_NPAU_Node@?$_Tree_nod@V?$_Tset_traits@V?$shared_ptr@VInstance@RBX@@@boost@@U?$less@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@4@$0A@@std@@@2@ABV?$shared_ptr@VInstance@RBX@@@boost@@@Z"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/network/Notifier_raise.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0048af10.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}-parent"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}-parent",
-     "// 0048af10 protected: void __thiscall RBX::Notifier<class RBX::Network::Player,struct RBX::Network::CharacterAdded>::raise(struct RBX::Network::CharacterAdded,class RBX::Listener<class RBX::Network::Player,struct RBX::Network::CharacterAdded> *)const  as its own unit (template mode, extract_fn.py; includes from NetworkPlayer.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/network/Notifier_raise_2.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0048b030.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}-parent"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}-parent",
-     "// 0048b030 protected: void __thiscall RBX::Notifier<class RBX::Network::Player,struct RBX::Network::CharacterRemoving>::raise(struct RBX::Network::CharacterRemoving,class RBX::Listener<class RBX::Network::Player,struct RBX::Network::CharacterRemoving> *)const  as its own unit (template mode, extract_fn.py; includes from NetworkPlayer.cpp), no afx prelude."
     ]
    }
   ]
@@ -60400,6 +60250,156 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS",
      "// 00638380 RBX::Value<double,sDoubleValue>::Value hand-written unit (R3 manual, body from ValueDouble2008.cpp)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/Notifier_raise_RunService.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00554690.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast",
+     "// 00554690 protected: void __thiscall RBX::Notifier<class RBX::RunService,class RBX::RunTransition>::raise(class RBX::RunTransition,class RBX::Listener<class RBX::RunService,class RBX::RunTransition> *)const  as its own unit (template mode, extract_fn.py; includes from AppUnit54C_2008RunService.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/Notifier_raise_RunService_2.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00554750.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast",
+     "// 00554750 protected: void __thiscall RBX::Notifier<class RBX::RunService,enum RBX::RunState>::raise(enum RBX::RunState,class RBX::Listener<class RBX::RunService,enum RBX::RunState> *)const  as its own unit (template mode, extract_fn.py; includes from AppUnit54C_2008RunService.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/Notifier_raise_StandardOut.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00569780.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// 00569780 protected: void __thiscall RBX::Notifier<class RBX::StandardOut,struct RBX::StandardOutMessage>::raise(struct RBX::StandardOutMessage,class RBX::Listener<class RBX::StandardOut,struct RBX::StandardOutMessage> *)const  as its own unit (template mode, extract_fn.py; includes from standardout.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Notifier_raise_Instance.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00557780.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// 00557780 protected: void __thiscall RBX::Notifier<class RBX::Instance,struct RBX::DescendantAdded>::raise(struct RBX::DescendantAdded,class RBX::Listener<class RBX::Instance,struct RBX::DescendantAdded> *)const  as its own unit (template mode, extract_fn.py; includes from AppUnit558_2008Instance.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Notifier_raise_Instance_2.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00557d60.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// 00557d60 protected: void __thiscall RBX::Notifier<class RBX::Instance,struct RBX::AncestorChanged>::raise(struct RBX::AncestorChanged,class RBX::Listener<class RBX::Instance,struct RBX::AncestorChanged> *)const  as its own unit (template mode, extract_fn.py; includes from AppUnit558_2008Instance.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Notifier_raise_Workspace.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00576450.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/_scratch_dxinput /I{headers}/uievent-native"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/_scratch_dxinput /I{headers}/uievent-native",
+     "// 00576450 protected: void __thiscall RBX::Notifier<class RBX::Workspace,class RBX::DrawChanged>::raise(class RBX::DrawChanged,class RBX::Listener<class RBX::Workspace,class RBX::DrawChanged> *)const  as its own unit (template mode, extract_fn.py; includes from DataModelFunc00577460.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8world/Notifier_raise_World.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_005e95c0.cpp",
+  "build": {
+   "flags": "/I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world",
+     "// 005e95c0 protected: void __thiscall RBX::Notifier<class RBX::World,struct RBX::AutoJoin>::raise(struct RBX::AutoJoin,class RBX::Listener<class RBX::World,struct RBX::AutoJoin> *)const  as its own unit (template mode, extract_fn.py; includes from RBXWorldRecovery_005e9170.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8world/Notifier_raise_World_2.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_005e9680.cpp",
+  "build": {
+   "flags": "/I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world",
+     "// 005e9680 protected: void __thiscall RBX::Notifier<class RBX::World,struct RBX::AutoDestroy>::raise(struct RBX::AutoDestroy,class RBX::Listener<class RBX::World,struct RBX::AutoDestroy> *)const  as its own unit (template mode, extract_fn.py; includes from RBXWorldRecovery_005e9170.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/network/Notifier_raise_Player.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_0048af10.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}-parent"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}-parent",
+     "// 0048af10 protected: void __thiscall RBX::Notifier<class RBX::Network::Player,struct RBX::Network::CharacterAdded>::raise(struct RBX::Network::CharacterAdded,class RBX::Listener<class RBX::Network::Player,struct RBX::Network::CharacterAdded> *)const  as its own unit (template mode, extract_fn.py; includes from NetworkPlayer.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/network/Notifier_raise_Player_2.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_0048b030.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}-parent"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}-parent",
+     "// 0048b030 protected: void __thiscall RBX::Notifier<class RBX::Network::Player,struct RBX::Network::CharacterRemoving>::raise(struct RBX::Network::CharacterRemoving,class RBX::Listener<class RBX::Network::Player,struct RBX::Network::CharacterRemoving> *)const  as its own unit (template mode, extract_fn.py; includes from NetworkPlayer.cpp), no afx prelude."
     ]
    }
   ]

@@ -1,10 +1,10 @@
 // =============================================================================
-// Fn_004175d0.cpp
+// Fn_00569780.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Fn_004175d0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Fn_00569780.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -24,8 +24,10 @@
 #include <algorithm>
 #include <boost/shared_ptr.hpp>
 #include <boost/any.hpp>
-#include "reflection/type.h"
+#include "util/Events.h"
+#include "util/standardout.h"
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
-template RBX::Reflection::Value::Value(const std::string&);
+template void RBX::Notifier<RBX::StandardOut,RBX::StandardOutMessage>::raise(RBX::StandardOutMessage,
+    RBX::Listener<RBX::StandardOut,RBX::StandardOutMessage> *)const;
