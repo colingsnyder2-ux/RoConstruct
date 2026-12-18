@@ -1,10 +1,10 @@
 // =============================================================================
-// TwinInst_00492870_V3.cpp
+// AutoRecover_007ffb50.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/network/TwinInst_00492870_V3.cpp
+//   Path    : rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/AddrRange_007fe000-007fffff.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,13 +16,38 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "Network/Player.h"
+// INFERRED: standalone stand-in types. The static's atexit destructor deletes the
+// INFERRED: operator delete is throw() as in the MSVC 2008 <new> header, so no EH frame is emitted.
+void __cdecl operator delete(void*) throw();
+
 namespace RBX
 {
-	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
-	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable()
-		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
-	template class FactoryProduct<Network::Player, Instance, Network::sPlayer>;
-}
+namespace Reflection
+{
+
+class PropBase {
+public:
+    int fields[5]; // INFERRED: pads the layout so the owned pointer lands at +0x18
+    PropBase() {}
+    virtual ~PropBase() {}
+    virtual void anchor();
+};
+
+template <class T, int B>
+class BoundProp : public PropBase {
+public:
+    T* owned; // INFERRED: heap-owned member freed in the destructor (operator delete)
+    BoundProp() : owned(new T) {}
+    virtual ~BoundProp() { delete owned; }
+};
+
+} // namespace Reflection
+
+class Sky {
+public:
+    static Reflection::BoundProp<int, 1> prop_StarCount;
+};
+
+Reflection::BoundProp<int, 1> Sky::prop_StarCount;
+
+} // namespace RBX

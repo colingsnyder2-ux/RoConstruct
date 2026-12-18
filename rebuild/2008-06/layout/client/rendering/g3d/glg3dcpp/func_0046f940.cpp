@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_006f4e60.cpp
+// AutoRecover_0046f940.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8world/AddrRange_006f4000-006f5fff.cpp
+//   Path    : rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/AddrRange_0046e000-0046ffff.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,43 +16,26 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <afx.h>
-#include <mbctype.h>
+#include <string>
+#include <stdlib.h>
 
-#pragma inline_depth(0)
+// INFERRED: checked-iterator layout {container, ptr}; container -4 means "no check" sentinel.
+struct StrIter {
+    const std::string* cont;
+    const char* ptr;
+};
 
-// INFERRED: Control flow follows the vendor implementation. Byte-exact codegen
-// remains unverified; the target has a security cookie despite the required /GS-.
-extern "C" CString __cdecl fn_006f4e60(const CString& text, int number)
+struct StrPeek : std::string {
+    const char* peek() const { return _Myptr(); }
+};
+
+extern "C" const char* __fastcall fn_0046f940(StrIter* self, int unusedEdx)
 {
-    CString escaped;
-    const char* src = text;
-    char* dst = escaped.GetBuffer(text.GetLength() * 2);
-
-    while (*src != 0)
-    {
-        if (*src == '&')
-            *dst++ = '&';
-
-        if (_ismbblead(*src))
-            *dst++ = *src++;
-        *dst++ = *src++;
+    if (self->cont != (const std::string*)-4) {
+        if (self->cont == 0)
+            _invalid_parameter_noinfo();
+        if (self->ptr >= static_cast<const StrPeek*>(self->cont)->peek() + self->cont->size())
+            _invalid_parameter_noinfo();
     }
-
-    *dst = 0;
-    escaped.ReleaseBuffer();
-
-    CString result;
-
-    if (number == 0)
-        return escaped;
-
-    if (number < 10)
-        result.Format("&%i %s", number, (const char*)escaped);
-    else if (number == 10)
-        result.Format("1&0 %s", (const char*)escaped);
-    else
-        result.Format("%i %s", number, (const char*)escaped);
-
-    return result;
+    return self->ptr;
 }
