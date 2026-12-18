@@ -23,9 +23,8 @@
 #include "reflection/property.h"
 #include "reflection/enumconverter.h"
 #include "v8xml/XmlElement.h"
-#include "../../../../../rebuild/2008-06/native-classes/RefPropDescriptorMembers.cpp"
-#include "../../../../../rebuild/2008-06/native-classes/RefPropDescriptorRefIO.cpp"
-
+#include "RefPropDescriptorMembers.impl.h"
+#include "RefPropDescriptorRefIO.impl.h"
 namespace RBX { namespace Reflection {
 
 template void RefPropDescriptor<Network::Players, Network::Player>::readValue(DescribedBase*, const XmlElement*, IReferenceBinder&) const;

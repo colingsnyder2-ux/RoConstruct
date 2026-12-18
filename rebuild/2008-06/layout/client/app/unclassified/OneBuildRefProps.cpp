@@ -30,9 +30,8 @@
 #include "Network/Player.h"
 #include "v8datamodel/Workspace.h"
 #include "v8xml/XmlElement.h"
-#include "../../../../native-classes/RefPropDescriptorMembers.cpp"
-#include "../../../../native-classes/RefPropDescriptorRefIO.cpp"
-
+#include "RefPropDescriptorMembers.impl.h"
+#include "RefPropDescriptorRefIO.impl.h"
 namespace RBX { namespace Reflection {
 
 		template<typename Class, typename ReturnType>
