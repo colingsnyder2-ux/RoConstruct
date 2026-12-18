@@ -15,26 +15,8 @@
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
-
 // INFERRED: minimal local types; layout from disassembly (member pointer at +0x1c deleted, then base vtable restored).
-namespace RBX
-{
-class TextureId {};
-namespace Reflection
-{
-struct PropDescriptor {
-    virtual ~PropDescriptor() {}
-    int pad[6]; // INFERRED: fields up to +0x1c
-};
-template <class T, int B>
-struct BoundProp : PropDescriptor {
-    void* p; // INFERRED: owned pointer at +0x1c
-    BoundProp() : p(0) {}
-    ~BoundProp() { delete (char*)p; }
-};
-}
-struct Sky {
-    static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
-};
-Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
-}
+
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// 12-18: prop_SkyRt is defined in Sky_descriptors.cpp against the real v8datamodel/Sky.h.
+// The local BoundProp stand-in here was retired so the exe keeps one .?AV RTTI record like the original.
