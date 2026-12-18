@@ -26809,60 +26809,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/v8tree/AddrRange_007f2000-007f3fff.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_007f2b50.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8world/AddrRange_00548000-00549fff.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_00549050.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: layout/types guessed from disassembly; static local is a G3D::Array<bool> of per-normal facing flags."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8world/AddrRange_005e6000-005e7fff.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/SpatialHashHelpers_00659510.cpp",
-   "rebuild/2008-06/native-classes/Exact_PrimitiveGetJoint_005e7ce0.cpp",
-   "rebuild/2008-06/native-classes/SimJobStage2008Ctor.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/_scratch_spatial"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/app/v8world/AddrRange_005e8000-005e9fff.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_005e95c0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8world/AddrRange_00606000-00607fff.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_trim3_client_app_v8world_AddrRange_00606000_00607fff.cpp",
   "build": {
@@ -26957,73 +26903,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8world/AddrRange_006f4000-006f5fff.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_006f4e60.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/network/AddrRange_00452000-00453fff.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_00452c80.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: self-contained layout; ServiceProvider service vector at +0x190 (checked-iterator build)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/network/AddrRange_00458000-00459fff.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_00458610.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/network/AddrRange_00492000-00493fff.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_004930d0.cpp",
-   "rebuild/2008-06/native-classes/FunctorInst_00493590.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boost-function-pod-vtable"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/network/AddrRange_00496000-00497fff.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_004974f0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/network/AddrRange_0049a000-0049bfff.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_0049b160.cpp",
   "build": {
@@ -27035,36 +26914,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
      "// Byte match unverified."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/network/AddrRange_004a0000-004a1fff.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_004a0900.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable",
-     "// 004a0900: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)",
-     "// INFERRED: std::allocator<void> (signal path: caller 004a0e50) over the byte-identical [('ctor', 'functionN', 'fb')]"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/network/AddrRange_004a4000-004a5fff.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_004a42c0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
     ]
    }
   ]
@@ -27120,54 +26969,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/network/raknet30/source/AddrRange_0049e000-0049ffff.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0049edb0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/network/raknet30/source/AddrRange_004c6000-004c7fff.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_004c69e0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rbxview/AddrRange_004dc000-004ddfff.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_004dc360.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004dc590.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/rbxview/AddrRange_004de000-004dffff.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_004de250.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004de360.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
  },
  "rebuild/2008-06/layout/client/rbxview/AddrRange_004ea000-004ebfff.cpp": {
   "sources": [
@@ -36754,21 +36555,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/network/TwinInst_004b3f30.cpp": {
-  "source": "rebuild/2008-06/native-classes/TwinInst_004b3f30.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-",
-     "// 004b3f30: explicit instantiation of the class the body at 004b3f30 stores the vftable of (RTTI identity, twin_lane.py, no model)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/network/CloneProp_0077ae90.cpp": {
   "source": "rebuild/2008-06/native-classes/CloneProp_0077ae90.cpp",
   "build": {
@@ -44892,21 +44678,6 @@
      "// vtable TUs (Humanoid2008Parts <Humanoid,PartInstance>, Camera <Camera,Instance>, NetworkPlayers <Players,Player>,",
      "// NetworkPlayer <Player,ModelInstance>). In the original exe every RefPropDescriptor<X,Y> vftable (13 of them) shares these",
      "// three bodies (identical code), see Stg1RefPropJointPart.cpp for the evidence of each body."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/network/TwinInst_00492870_V3.cpp": {
-  "source": "rebuild/2008-06/native-classes/TwinInst_00492870_V3.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}",
-     "// 00492870: scalar deleting destructor of FactoryProduct<Player, Instance, sPlayer> (~ 004899e0), explicit instantiation."
     ]
    }
   ]
@@ -60286,6 +60057,278 @@
    }
   ]
  },
+ "rebuild/2008-06/layout/client/app/v8tree/func_007f2b50.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_007f2b50.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8world/func_00549050.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_00549050.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: layout/types guessed from disassembly; static local is a G3D::Array<bool> of per-normal facing flags."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8world/func_00659510.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/SpatialHashHelpers_00659510.cpp",
+   "rebuild/2008-06/native-classes/Exact_PrimitiveGetJoint_005e7ce0.cpp",
+   "rebuild/2008-06/native-classes/SimJobStage2008Ctor.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/_scratch_spatial"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/v8world/Notifier_raise.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_005e95c0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8world/func_006f4e60.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_006f4e60.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/network/func_00452c80.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_00452c80.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: self-contained layout; ServiceProvider service vector at +0x190 (checked-iterator build)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/network/func_00458610.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_00458610.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/network/func_004930d0.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_004930d0.cpp",
+   "rebuild/2008-06/native-classes/FunctorInst_00493590.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boost-function-pod-vtable"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/network/func_004974f0.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_004974f0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/network/func_004a0900.cpp": {
+  "source": "rebuild/2008-06/native-classes/FunctorInst_004a0900.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable",
+     "// 004a0900: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)",
+     "// INFERRED: std::allocator<void> (signal path: caller 004a0e50) over the byte-identical [('ctor', 'functionN', 'fb')]"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/network/func_004a42c0.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_004a42c0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/network/raknet30/source/func_0049edb0.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0049edb0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/network/raknet30/source/func_004c69e0.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_004c69e0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/network/func_00492870.cpp": {
+  "source": "rebuild/2008-06/native-classes/TwinInst_00492870_V3.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}",
+     "// 00492870: scalar deleting destructor of FactoryProduct<Player, Instance, sPlayer> (~ 004899e0), explicit instantiation."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/network/BoundFuncDesc_ctor.cpp": {
+  "source": "rebuild/2008-06/native-classes/TwinInst_004b3f30.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-",
+     "// 004b3f30: explicit instantiation of the class the body at 004b3f30 stores the vftable of (RTTI identity, twin_lane.py, no model)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rbxview/func_004dc360.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_004dc360.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004dc590.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/rbxview/func_004de250.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_004de250.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004de360.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/v8tree/AddrRange_0040c000-0040dfff.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_n256_client_app_v8tree_AddrRange_0040c000_0040dfff.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable",
+     "// =============================================================================",
+     "// AddrRange_0040c000-0040dfff.cpp",
+     "// =============================================================================",
+     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
+     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
+     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
+     "//   Path    : rebuild/2008-06/layout/client/app/v8tree/AddrRange_0040c000-0040dfff.cpp",
+     "//",
+     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
+     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
+     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
+     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
+     "// server match or a runtime gate.",
+     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
+     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
+     "// rebuild/2008-06/layout/evidence.json.",
+     "// ============================================================================="
+    ]
+   },
+   {
+    "line": 29,
+    "text": [
+     "// INFERRED: v8tree/Instance.h only forward-declares ChildRemoved; 00557b20 is byte-identical to the ChildAdded raise, so"
+    ]
+   },
+   {
+    "line": 100,
+    "text": [
+     "// INFERRED: std::allocator<void> (boost default) over the byte-identical [('ctor', 'function', 'fb')]"
+    ]
+   }
+  ]
+ },
  "rebuild/2008-06/layout/client/app/v8tree/AddrRange_00558000-00559fff.cpp": {
   "source": "rebuild/2008-06/native-classes/BoundFuncDescRecovery_00559cb0.cpp",
   "build": {
@@ -60357,49 +60400,6 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8tree/AddrRange_0040c000-0040dfff.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n256_client_app_v8tree_AddrRange_0040c000_0040dfff.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable",
-     "// =============================================================================",
-     "// AddrRange_0040c000-0040dfff.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/v8tree/AddrRange_0040c000-0040dfff.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   },
-   {
-    "line": 29,
-    "text": [
-     "// INFERRED: v8tree/Instance.h only forward-declares ChildRemoved; 00557b20 is byte-identical to the ChildAdded raise, so"
-    ]
-   },
-   {
-    "line": 100,
-    "text": [
-     "// INFERRED: std::allocator<void> (boost default) over the byte-identical [('ctor', 'function', 'fb')]"
     ]
    }
   ]

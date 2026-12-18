@@ -1,10 +1,10 @@
 // =============================================================================
-// TwinInst_005e3f10.cpp
+// TwinInst_00492870_V3.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/TwinInst_005e3f10.cpp
+//   Path    : rebuild/2008-06/layout/client/network/TwinInst_00492870_V3.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,7 +16,13 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "reflection/reflection.h"
-#include "v8datamodel/JointInstance.h"
-template class RBX::DescribedCreatable<class RBX::Weld,class RBX::JointInstance,RBX::sWeld>;
-namespace RBX { template RBX::DescribedCreatable<class RBX::Weld,class RBX::JointInstance,RBX::sWeld>::DescribedCreatable(Joint*); }
+#include "Network/Player.h"
+namespace RBX
+{
+	template<class C, class D, const char* N>
+	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
+	template<class C, class D, const char* N>
+	DescribedCreatable<C, D, N>::DescribedCreatable()
+		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
+	template class FactoryProduct<Network::Player, Instance, Network::sPlayer>;
+}

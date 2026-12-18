@@ -1,10 +1,10 @@
 // =============================================================================
-// TmplInst_0048ea00.cpp
+// AutoRecover_006f4e60.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/TmplInst_0048ea00.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8world/AddrRange_006f4000-006f5fff.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,9 +16,43 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "v8datamodel/Hopper.h"
-#include "util/Object.h"
+#include <afx.h>
+#include <mbctype.h>
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template boost::shared_ptr<RBX::LegacyHopperService> RBX::Creatable<RBX::Instance>::create<RBX::LegacyHopperService>();
+#pragma inline_depth(0)
+
+// INFERRED: Control flow follows the vendor implementation. Byte-exact codegen
+// remains unverified; the target has a security cookie despite the required /GS-.
+extern "C" CString __cdecl fn_006f4e60(const CString& text, int number)
+{
+    CString escaped;
+    const char* src = text;
+    char* dst = escaped.GetBuffer(text.GetLength() * 2);
+
+    while (*src != 0)
+    {
+        if (*src == '&')
+            *dst++ = '&';
+
+        if (_ismbblead(*src))
+            *dst++ = *src++;
+        *dst++ = *src++;
+    }
+
+    *dst = 0;
+    escaped.ReleaseBuffer();
+
+    CString result;
+
+    if (number == 0)
+        return escaped;
+
+    if (number < 10)
+        result.Format("&%i %s", number, (const char*)escaped);
+    else if (number == 10)
+        result.Format("1&0 %s", (const char*)escaped);
+    else
+        result.Format("%i %s", number, (const char*)escaped);
+
+    return result;
+}
