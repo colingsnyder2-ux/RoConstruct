@@ -150,8 +150,20 @@ def equiv(da, db):  # 12-07: our pointer target da proven equivalent to original
 def sameguid(da, db):  # 12-07: pointer to a GUID/IID: the 16 bytes at both targets are equal (12-17: no name requirement; 16 equal bytes is proof enough)
     try: return bool(secof(gsec, db)) and ob[da - obase:da - obase + 16] == gb[db - gbase:db - gbase + 16]
     except Exception: return False
-def bss_zero(va):  # 12-17: pointer to a zeroed BSS object (dynamic-init node): its address cannot be verified statically
-    try: return va and not any(gb[va - gbase:va - gbase + 16])
+def bss_zero(va, b=None, base=None):  # 12-17: pointer to a zeroed BSS object (dynamic-init node): its address cannot be verified statically
+    try: return va and not any((b or gb)[va - (base if base is not None else gbase):va - (base if base is not None else gbase) + 16])
+    except Exception: return False
+def samecreate(da, db):  # 12-17: XTP CRuntimeClass CreateObject fields may point at a sibling class's ICF twin: accept identical bodies ignoring immediates
+    if not (names.get(da, ['?'])[0].startswith('?CreateObject@') and (reg.get('%08x' % db, {}) or {}).get('name', '').startswith('?CreateObject@')): return False
+    if da not in starts: return False
+    try:
+        if not BD:
+            sv = sys.argv; sys.argv = [sv[0], str(exe), str(mp), '^$']; g = {'__file__': str(H / 'bodydiff_check.py')}
+            exec(open(H / 'bodydiff_check.py').read().split('rows = []')[0], g); sys.argv = sv; BD.update(g)
+        e = lambda arr, a: arr[bisect.bisect_right(arr, a)]
+        na = BD['norm'](BD['ob'], BD['obase'], da, e(BD['st'], da)); nb = BD['norm'](BD['gb'], BD['gbase'], db, e(BD['codes'], db))
+        mask = lambda xs: [re.sub(r'0x[0-9a-f]{5,8}\b', 'ADDR', x) for x in xs]
+        return mask(na) == mask(nb)
     except Exception: return False
 def samepointee(da, db):  # 12-17: pointer statics (chatPromptText, sep strings): both targets hold equal content
     try:
@@ -278,6 +290,24 @@ def ctx_ok(s, t, n=48):  # 12-17: identical strings: the bytes after the termina
         i = ob.find(b'\x00', s - obase) - (s - obase) + 1; j = gb.find(b'\x00', t - gbase) - (t - gbase) + 1
         return i == j and ob[s - obase + i:s - obase + i + n] == gb[t - gbase + j:t - gbase + j + n]
     except Exception: return False
+for s in sorted(names):  # 12-17: CRuntimeClass records pair by (class name, size, schema, reloc pattern, BSS init target) — every field verified, else no assignment
+    if '2UCRuntimeClass@@' not in names[s][0] or s not in orel: continue
+    try:
+        nm_o = ob[dw(ob, obase, s) - obase:ob.find(b'\x00', dw(ob, obase, s) - obase)]
+        cands = []
+        for lo2, hi2, n2 in gsec:
+            for p in range(lo2, hi2 - 0x1c, 4):
+                if p not in grel: continue
+                try:
+                    if gb[dw(gb, gbase, p) - gbase:gb.find(b'\x00', dw(gb, gbase, p) - gbase)] != nm_o: continue
+                except Exception: continue
+                if dw(gb, gbase, p + 4) != dw(ob, obase, s + 4) or dw(gb, gbase, p + 8) != dw(ob, obase, s + 8): continue
+                if dw(gb, gbase, p + 0x14) != dw(ob, obase, s + 0x14): continue
+                if [o for o in range(0, 0x1c, 4) if s + o in orel] != [o for o in range(0, 0x1c, 4) if p + o in grel]: continue
+                if s + 0x18 in orel and not (bss_zero(dw(ob, obase, s + 0x18), ob, obase) and bss_zero(dw(gb, gbase, p + 0x18))): continue
+                cands.append(p)
+        if len(cands) == 1: assign(s, cands[0])
+    except Exception: continue
 for s in list(conflict):  # 12-17: split votes: accept the one candidate whose target content really matches (still ambiguous if several do)
     c = votes.get(s)
     if not c: continue
@@ -425,7 +455,7 @@ for s in sorted(names):
                     if (a_ in orel) != (b_ in grel): status = 'reloc-differ at +%x' % o
                     else:
                         ex = expect(da)
-                        if ex is not None and db not in ex and not samebody(da, db) and not sameguid(da, db) and not samepointee(da, db) and not (bss_zero(da) and bss_zero(db)): status = 'reloc-differ at +%x' % o
+                        if ex is not None and db not in ex and not samebody(da, db) and not sameguid(da, db) and not samepointee(da, db) and not samecreate(da, db) and not (bss_zero(da, ob, obase) and bss_zero(db)): status = 'reloc-differ at +%x' % o
                         elif ex is None and status == 'exact': unv += 1
                     continue
                 if o % 4 and (a_ - o % 4 in orel): continue
