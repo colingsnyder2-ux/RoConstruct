@@ -1,10 +1,10 @@
 // =============================================================================
-// Exact2_005c45c0.cpp
+// StringConverterRecovery_005be040.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/Exact2_005c45c0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/AddrRange_005be000-005bffff.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,46 +16,18 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "v8datamodel/Visit.h"
-#include "util/Http.h"
-#include <boost/thread.hpp>
-
+#include <limits>
+#include <stdio.h>
+#include "util/Utilities.h"
 namespace RBX
 {
-	namespace
-	{
-		// INFERRED: the original inlines Http's constructor and destructor; the destructor is out of line in
-		// the header, so this file-local mirror of the Http layout (two std::string members at offsets 0 and
-		// 0x1c, no vtable) is used instead, and Http::get is called through a cast.
-		struct PingHttp
-		{
-			std::string url;
-			std::string extra;
-
-			PingHttp(const std::string& u) : url(u), extra() {}
-		};
-	}
-
-	worker_thread::work_result Visit::ping(std::string url, int interval)
-	{
-		try
-		{
-			std::string message;
-			PingHttp h(url);
-			reinterpret_cast<Http*>(&h)->get(message);
-		}
-		catch (...)
-		{
-			// INFERRED: the 2008 handler is an empty catch(...) that resumes at 005c464b (no failure message)
-		}
-
-		boost::xtime xt;
-		boost::xtime_get(&xt, boost::TIME_UTC);
-
-		xt.sec += interval;
-
-		boost::thread::sleep(xt);
-
-		return worker_thread::more;
-	}
+template<> std::string StringConverter<float>::convertToString(const float& value) {
+ volatile int state = 0;
+ char buffer[32];
+ if (std::numeric_limits<float>::infinity() == value) return "INF";
+ if (-std::numeric_limits<float>::infinity() == value) return "-INF";
+ if (!(value < 0.0f || value >= 0.0f)) return "NAN";
+ _snprintf(buffer, 32, "%.9g", value);
+ return buffer;
+}
 }

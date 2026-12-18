@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00710ed0.cpp
+// TmplInst_0040d390.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AddrRange_00710000-00711fff.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/TmplInst_0040d390.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,11 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "CBrowserDoc.h"
+#include "reflection/Metadata.h"
+#include "util/Object.h"
 
-// INFERRED: The target destroys a CString at offset 4.
-// A cdecl parameter is stack-passed, so this cannot reproduce the ECX-based thunk.
-extern "C" void __fastcall fn_00710ed0(void* self, int)
-{
-    reinterpret_cast<CString*>(static_cast<char*>(self) + 4)->~CString();
-}
+template boost::shared_ptr<RBX::Reflection::Metadata::Events> RBX::Creatable<RBX::Instance>::create<RBX::Reflection::Metadata::Events>();

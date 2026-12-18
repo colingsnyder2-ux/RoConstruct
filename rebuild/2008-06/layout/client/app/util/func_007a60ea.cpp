@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005897d0.cpp
+// HttpRecovery_007a60ea.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AddrRange_00588000-00589fff.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/AddrRange_007a6000-007a7fff.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,13 +16,17 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the original is an adjustor thunk (add ecx,4; jmp fn_00589720), so `this` arrives in ecx.
-// The harness requires a __cdecl definition, and plain C++ cannot read ecx from a cdecl function
-// without inline asm. So `self` is declared as an ordinary cdecl parameter. This is an approximation.
-// INFERRED: the callee's return type and arguments are unknown, so it is declared void.
-extern "C" void __fastcall fn_00589720(void* self);
-
-extern "C" void __fastcall fn_005897d0(char* self)
+// util/http.cpp, but it is a statically linked ATL/XTP array helper (CXTIconHandle range). Names INFERRED from the body.
+#include <windows.h>
+struct Fn007a60eaArray16 {
+    short* data;
+    int count;
+    short* elementAt(int index);
+};
+short* Fn007a60eaArray16::elementAt(int index)
 {
-    fn_00589720(self + 4);
+    if (index >= 0 && index < count)
+        return &data[index];
+    RaiseException(0xC000008C, EXCEPTION_NONCONTINUABLE, 0, 0);
+    __assume(0);   // INFERRED: target ends right after the RaiseException call (no epilogue)
 }

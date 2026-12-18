@@ -1,10 +1,10 @@
 // =============================================================================
-// DHTMLWindow__CComAggObjectRecovery_00403410.cpp
+// TwinInst_004b4170.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/AddrRange_00402000-00403fff.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8tree/runstateowner.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,9 +16,9 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <afxwin.h>
-#include "CWorkspace.h"
-#include "LuaFunctionCom2008.h"
-
-template class ATL::CComAggObject<CWorkspace>;
-template class ATL::CComAggObject<CLuaFunction>;
+#include <boost/shared_ptr.hpp>
+#include "reflection/Metadata.h"
+#include "reflection/reflection.h"
+#include "Replicator.h"
+#include "v8tree/Instance.h"
+template class RBX::Reflection::BoundFuncDesc<class RBX::Network::Replicator,class boost::shared_ptr<class RBX::Instance> __cdecl(void),0>;

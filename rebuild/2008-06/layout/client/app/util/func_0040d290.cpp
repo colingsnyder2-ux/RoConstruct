@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005965c0.cpp
+// TmplInst_0040d290.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AddrRange_00596000-00597fff.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/TmplInst_0040d290.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,13 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the original is a thiscall thunk (ecx = this) that adds 8 to `this`
-// and tail-calls fn_0049f710. The harness requires a __cdecl definition, so `self`
-// is passed as an ordinary stack argument. The callee's return type and any stack
-// arguments are unknown.
-extern "C" int __fastcall fn_0049f710(void* self);
+#include "AppLeaves2008/DHTMLWindowService2008.h"
+#include "util/Object.h"
 
-extern "C" int __fastcall fn_005965c0(void* self)
-{
-    return fn_0049f710(static_cast<char*>(self) + 8);
-}
+template boost::shared_ptr<DHTMLWindowService> RBX::Creatable<RBX::Instance>::create<DHTMLWindowService>();
