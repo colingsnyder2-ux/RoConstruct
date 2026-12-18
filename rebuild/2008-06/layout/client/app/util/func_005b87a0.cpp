@@ -1,10 +1,10 @@
 // =============================================================================
-// SceneNode__AutoRecover_0069ff54.cpp
+// Sound__AutoRecover_005b87a0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069ff54.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/AddrRange_005b8000-005b9fff.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,28 +16,28 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the original at 0069ff54 is a linker-generated import thunk:
-namespace Ogre
+#include <string.h>
+#include <boost/shared_ptr.hpp>
+#include "v8datamodel/DebugSettings.h"
+#include "v8tree/Instance.h"
+#include "util/Object.h"
+#include "util/StandardOut.h"
+
+#include <fmod.h>
+#include <fmod_errors.h>   // static FMOD_ErrorString: the original passes errcode in eax (file-local copy)
+
+// INFERRED: this is the ERRCHECK(FMOD_RESULT) helper from the FMOD vendor code.
+// INFERRED: the settings class is DebugSettings. Its flag byte at +0x133 is read by raw offset.
+extern "C" void fn_005b87a0(FMOD_RESULT result)
 {
-	class Vector3
-	{
-	public:
-		float x, y, z;
-	};
-
-	class SceneNode;
-}
-
-// INFERRED: IAT slot at 0x008042e8; __fastcall with a single pointer keeps the object in ecx.
-extern "C" const Ogre::Vector3& (__fastcall* fn_008042e8)(Ogre::SceneNode* self);
-
-namespace Ogre
-{
-	class SceneNode
-	{
-	public:
-		virtual const Vector3& getAutoTrackLocalDirection(void);
-	};
-
-// removed: SceneNode::getAutoTrackLocalDirection comes from the rgmain.dll import.
+    if (result != FMOD_OK)
+    {
+        char* settings = reinterpret_cast<char*>(&RBX::DebugSettings::singleton());
+        if (settings[0x133])
+        {
+            char buf[512];
+            strncpy(buf, FMOD_ErrorString(result), 512);
+            RBX::StandardOut::singleton()->print(RBX::MESSAGE_WARNING, "FMOD %d: %s", result, buf);
+        }
+    }
 }

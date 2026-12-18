@@ -1,10 +1,10 @@
 // =============================================================================
-// Renderable__AutoRecover_0069fd32.cpp
+// MovableObject__AutoRecover_0069ffea.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069fd32.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069ffea.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,26 +16,24 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: 0x0069fd32 is a linker import thunk (jmp [IAT]) for the rgmain.dll export.
+// INFERRED: the original at 0x0069ffea is only an import thunk (jmp [IAT]) to
+
+namespace Imp
+{
+struct MO {
+    __declspec(dllimport) virtual bool isInScene(void) const;
+};
+}
+
+#pragma comment(linker, "/alternatename:__imp_?isInScene@MO@Imp@@UBE_NXZ=__imp_?isInScene@MovableObject@Ogre@@UBE_NXZ")
+
 namespace Ogre
 {
-	class GpuProgramParameters
-	{
-	public:
-		class AutoConstantEntry;
-	};
 
-	// INFERRED: stand-in for the imported rgmain implementation (same signature).
-	struct RenderableImport
-	{
-		__declspec(dllimport) void _updateCustomGpuParameter(const GpuProgramParameters::AutoConstantEntry& constantEntry, GpuProgramParameters* params) const;
-	};
+class MovableObject {
+public:
+    virtual bool isInScene(void) const;
+};
 
-	class Renderable
-	{
-	public:
-		virtual void _updateCustomGpuParameter(const GpuProgramParameters::AutoConstantEntry& constantEntry, GpuProgramParameters* params) const;
-	};
-
-// removed: Renderable::_updateCustomGpuParameter comes from the rgmain.dll import.
-}
+// removed: MovableObject::isInScene comes from the rgmain.dll import.
+} // namespace Ogre

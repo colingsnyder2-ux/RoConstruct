@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005e1430.cpp
+// AutoRecover_007f8fb0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005e1430.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f8fb0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,10 +16,14 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: this-adjustor thunk (this -= 0xc4, tail-jump). Callee's return type and stack args are unknown, so it is declared as taking only ecx/edx and returning int.
-extern "C" int __fastcall fn_005e1470(char* self, int unusedEdx);
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
-extern "C" int __fastcall fn_005e1430(char* self, int unusedEdx)
-{
-    return fn_005e1470(self - 0xc4, unusedEdx);
-}
+#include <string>
+#include <new>
+#include <stdlib.h>
+
+// INFERRED: global std::string at 0x97da68 literal fixed from the exe initializer; storage defined elsewhere
+extern std::string g_0097dad4;
+
+// INFERRED: atexit destructor stub for g_0097dad4 at 0x801470
+extern "C" void __cdecl fn_00801450(void) { g_0097dad4.~basic_string(); }

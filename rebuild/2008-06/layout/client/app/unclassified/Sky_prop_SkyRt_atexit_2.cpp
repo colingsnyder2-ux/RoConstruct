@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005e1450.cpp
+// AutoRecover_007fcd10.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005e1450.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007fcd10.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,13 +16,24 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the original is a this-adjustor thunk (sub ecx,0x14; jmp func_005e1470).
-// The ABI checker requires a plain __cdecl definition, so the object pointer is
-// modelled as an ordinary argument and forwarded (adjusted by -0x14) to the
-// callee, which the compiler can emit as an adjust + tail jump.
-extern "C" void __cdecl fn_005e1470(void* self);
+// INFERRED: layout of BoundProp modeled as a file-local struct; object at 0x9746e0,
+// pointer member at +0x18 (0x9746f8), vtable pointer at +0.
+struct FakeBoundProp {
+    const void* vtable;
+    char pad[0x14];
+    void* ptr;
+};
 
-extern "C" void __cdecl fn_005e1450(void* self)
+extern FakeBoundProp prop_SkyRt_obj;
+extern const char g_vtable_0080b730[];
+
+extern "C" void fn_007fcd10(void);
+
+#pragma comment(linker, "/alternatename:fn_007fcd10=??__F?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A@@YAXXZ")
+
+extern "C" void fn_007fcd10(void)
 {
-    fn_005e1470(reinterpret_cast<char*>(self) - 0x14);
+    if (prop_SkyRt_obj.ptr)
+        operator delete(prop_SkyRt_obj.ptr);
+    prop_SkyRt_obj.vtable = g_vtable_0080b730;
 }

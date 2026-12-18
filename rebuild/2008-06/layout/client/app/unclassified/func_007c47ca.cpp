@@ -1,10 +1,10 @@
 // =============================================================================
-// SceneNode__AutoRecover_0069ff4e.cpp
+// AutoRecover_007c47ca.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069ff4e.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007c47ca.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,25 +16,4 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: forward to a __thiscall dllimport member with the same `this`
-
-namespace Ogre
-{
-	class Vector3;
-
-	// INFERRED: stand-in for the OgreMain export; only used to produce the
-	// indirect jump through the import slot.
-	class SceneNodeImport
-	{
-	public:
-		__declspec(dllimport) const Vector3& getAutoTrackOffsetImpl(void);
-	};
-
-	class SceneNode
-	{
-	public:
-		virtual const Vector3& getAutoTrackOffset(void);
-	};
-}
-
-// removed: SceneNode::getAutoTrackOffset comes from the rgmain.dll import.
+// INFERRED: This is an exception-unwind funclet that accesses its parent's EBP frame.

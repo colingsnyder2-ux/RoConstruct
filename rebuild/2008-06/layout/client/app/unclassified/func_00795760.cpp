@@ -1,10 +1,10 @@
 // =============================================================================
-// SceneNode__AutoRecover_0069ff5a.cpp
+// AutoRecover_00795760.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069ff5a.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00795760.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,19 +16,24 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: 0x0069ff5a is a linker import thunk (jmp [0x8042ec]) for the
+// INFERRED: base ctor is CCmdTarget::CCmdTarget (0x7bbfaa); declared as fn_ extern to avoid MFC header dependency.
+extern "C" int __fastcall fn_007bbfaa(void* self);
+extern "C" int __fastcall fn_00795700(void* self);
 
-namespace Ogre
+struct Fn00795760Obj {
+    void* vtable;                 // 0x00
+    char pad0[0x1C];              // 0x04..0x1F (CCmdTarget base)
+    char sub[0x14];               // 0x20..0x33 (constructed by fn_00795700)
+    int field34;                  // 0x34
+    int field38;                  // 0x38
+};
+
+extern "C" Fn00795760Obj* __fastcall fn_00795760(Fn00795760Obj* self, int unusedEdx)
 {
-	class SceneNode
-	{
-	public:
-		virtual void setVisible(bool visible, bool cascade);
-	};
-
-	// INFERRED: import address slot of rgmain's exported setVisible.
-	// The slot name is local because the real __imp_ symbol cannot be named here.
-	extern "C" void (__thiscall * const rgmain_imp_SceneNode_setVisible)(SceneNode* self, bool visible, bool cascade);
-
-// removed: SceneNode::setVisible comes from the rgmain.dll import.
+    fn_007bbfaa(self);
+    self->vtable = (void*)0x86b7fc;
+    fn_00795700(self->sub);
+    self->field34 = 0;
+    self->field38 = 0;
+    return self;
 }
