@@ -107,7 +107,6 @@ template class RBX::FilteredSelection<class RBX::PartInstance>;
 template class RBX::FilteredSelection<class RBX::PartInstance>;
 
 // 0045b820: ServiceProvider::callDoGetClassIndex<RBX::ControllerService>, a 5-byte jump to 0045b2b0. The functions that pass this thunk to call_once then declare the class name "ControllerService", the name of RBX::ControllerService (thunk_lane.py, no model)
-#include "../../../../native-classes/ServiceProvider.cpp"
 #include "v8datamodel/UserController.h"
 
 template void RBX::ServiceProvider::callDoGetClassIndex<RBX::ControllerService>();
