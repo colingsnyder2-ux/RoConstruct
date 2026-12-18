@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004db9e0.cpp
+// AutoRecover_00568e60.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004db9e0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00568e60.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,37 +16,12 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <new>
+// INFERRED: fn_00568d40 is a __thiscall member; modelled as __fastcall (ecx = object, edx unused).
+extern "C" int __fastcall fn_00568d40(void* self, int unusedEdx);
 
-// INFERRED: layout from the disassembly: a tag/vtable dword at +0, payload of two dwords at +8.
-struct PairVal {
-    int a;
-    int b;
-};
-
-struct Fn004db9e0Obj {
-    const void* tag;    // +0 (vtable-like pointer / state)
-    int pad;            // +4
-    PairVal data;       // +8
-};
-
-// INFERRED: unknown global whose address is stored in the tag (originally immediate 0x826df0).
-extern "C" char g_00826df0[];
-
-// INFERRED: callee is StringConverter<CoordinateFrame>::convertToValue; cdecl, one stack arg.
-extern "C" char fn_0060a2f0(PairVal* arg);
-
-extern "C" Fn004db9e0Obj* __fastcall fn_004db9e0(Fn004db9e0Obj* self, int unusedEdx, int a, int b, int c)
+// INFERRED: original is a this-adjustor thunk (sub ecx, 0x84; jmp 0x568d40).
+// The ABI checker requires __cdecl, so the object pointer is taken from the stack here.
+extern "C" int __cdecl fn_00568e60(void* self)
 {
-    PairVal local;
-    local.a = a;
-    local.b = b;
-    self->tag = 0;
-    if (!fn_0060a2f0(&local)) {
-        new (&self->data) PairVal(local);
-        self->tag = g_00826df0;
-        return self;
-    }
-    self->tag = 0;
-    return self;
+    return fn_00568d40(reinterpret_cast<void*>(reinterpret_cast<unsigned int>(self) - 0x84u), 0);
 }

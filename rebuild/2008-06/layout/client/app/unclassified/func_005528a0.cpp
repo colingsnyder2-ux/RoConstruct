@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004ea2c0.cpp
+// AutoRecover_005528a0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004ea2c0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005528a0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,29 +16,19 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-extern "C" char g_00826f6c[];   // INFERRED: unnamed global at 0x00826f6c in the original
-struct Local_004ea2c0 {
-    int f(int a, int b, int c);
+// INFERRED: unknown class layout; first dword zeroed, second holds arg, subobject at +8.
+struct Fn005528a0Obj {
+    int field0;
+    int field4;
+    int sub[1];
 };
 
-// INFERRED: callee takes a pointer to an 8-byte output and (by stack) the string reference pair
-extern "C" bool __cdecl fn_0060a2f0(int* p);
+extern "C" int __fastcall fn_00552f10(void* self, int unusedEdx, int a1);
 
-extern "C" Local_004ea2c0* __fastcall fn_004ea2c0(Local_004ea2c0* self, int unusedEdx, int a, int b, int c)
+extern "C" Fn005528a0Obj* __fastcall fn_005528a0(Fn005528a0Obj* self, int unusedEdx, int arg1)
 {
-    int local[2];
-    local[0] = a;
-    local[1] = b;
-    *(int*)self = 0;
-    if (!fn_0060a2f0(local)) {
-        int* p = (int*)((char*)self + 8);
-        if (p) {
-            p[0] = local[0];
-            p[1] = local[1];
-        }
-        *(int*)self = ((int)&g_00826f6c);
-        return self;
-    }
-    *(int*)self = 0;
+    self->field0 = 0;
+    self->field4 = arg1;
+    fn_00552f10(&self->sub, 0, arg1);
     return self;
 }

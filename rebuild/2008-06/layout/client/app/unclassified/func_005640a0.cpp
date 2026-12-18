@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004e9ee0.cpp
+// AutoRecover_005640a0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004e9ee0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005640a0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,35 +16,26 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-extern "C" char g_00826eb0[];   // INFERRED: unnamed global at 0x00826eb0 in the original
-#include <string>
-
-// INFERRED: the callee takes the std::string by const reference plus the output
-// pointer; the disassembly pushes one stack arg (&local) with the string
-// reference carried in the stack slot as the 3rd argument.
-struct Local_004e9ee0 {
-    int vtbl;
-    int pad;
-    int val[2];
+// INFERRED: vtable-slots-only object (0xc8 bytes). Target is __thiscall (ecx) and tail-jumps to 0x563b40, so the "cdecl" ABI guess comes from the jmp. A member function matches the server-verified analog.
+struct Local_005640a0
+{
+    unsigned long data[50];
+    void fn_005640a0();
+    void fn_00563b40();
 };
 
-extern "C" bool __cdecl fn_0060a2f0(int* out);
-
-extern "C" Local_004e9ee0* __fastcall fn_004e9ee0(Local_004e9ee0* self, int unusedEdx, int a, int b, int c)
+void Local_005640a0::fn_005640a0()
 {
-    int local[2];
-    local[0] = a;
-    local[1] = b;
-    self->vtbl = 0;
-    if (!fn_0060a2f0(local)) {
-        int* p = (int*)((char*)self + 8);
-        if (p) {
-            p[0] = local[0];
-            p[1] = local[1];
-        }
-        self->vtbl = ((int)&g_00826eb0);
-        return self;
-    }
-    self->vtbl = 0;
-    return self;
+    data[0] = 0x82e2ac;
+    data[4] = 0x82e29c;
+    data[5] = 0x82e294;
+    data[8] = 0x82e28c;
+    data[9] = 0x82e27c;
+    data[17] = 0x82e26c;
+    data[25] = 0x82e25c;
+    data[33] = 0x82e24c;
+    data[41] = 0x82e23c;
+    data[49] = 0x82e22c;
+    *(unsigned long*)0x96c318 = 0;
+    fn_00563b40();
 }

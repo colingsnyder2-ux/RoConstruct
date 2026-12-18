@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004e9f40.cpp
+// AutoRecover_00543650.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004e9f40.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00543650.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,32 +16,15 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-struct S {
-    int f(int a, int b, int c);
-};
+// INFERRED: the disassembly pushes no stack arguments before the call, so the
+// callee is declared with none, despite the "2 stack args" hint.
+extern "C" int __fastcall fn_00550de0(void* self, int unusedEdx);
 
-// StringConverter<CoordinateFrame>::convertToValue
-extern "C" bool __cdecl fn_0060a2f0(int* p);
+// INFERRED: the class is unknown, so the object is treated as an opaque struct.
+struct Unknown543650;
 
-// INFERRED: the value stored at offset 0 is the address of an unknown global (likely a vtable)
-extern "C" char g_00826eb8;
-
-// INFERRED: unnamed target, so it is defined as the fixed-name extern "C" __fastcall function
-extern "C" int __fastcall fn_004e9f40(S* self, int unusedEdx, int a, int b, int c)
+extern "C" int __fastcall fn_00543650(Unknown543650* self, int unusedEdx)
 {
-    int local[2];
-    local[0] = a;
-    local[1] = b;
-    *(int*)self = 0;
-    if (!fn_0060a2f0(local)) {
-        int* p = (int*)((char*)self + 8);
-        if (p) {
-            p[0] = local[0];
-            p[1] = local[1];
-        }
-        *(int*)self = (int)&g_00826eb8;
-        return (int)self;
-    }
-    *(int*)self = 0;
-    return (int)self;
+    // INFERRED: forwards the sub-object at this+0x14 and returns the callee's eax.
+    return fn_00550de0(reinterpret_cast<char*>(self) + 0x14, unusedEdx);
 }

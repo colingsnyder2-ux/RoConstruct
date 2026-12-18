@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005428f0.cpp
+// AutoRecover_00568e80.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005428f0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00568e80.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,32 +16,11 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the disassembly pushes no stack arguments, so the helper is declared
-// with no extra arguments, which differs from the inferred 2-arg signature. It is
-// probably the default constructor of a Vector2<float> member.
-extern "C" int __fastcall fn_005445d0(void* self, int unusedEdx);
+// INFERRED: the original is a this-adjusting thunk (sub ecx, 0x170; jmp 0x00568d40).
+extern "C" void __fastcall fn_00568d40(void* self, int unusedEdx);
 
-namespace Wml
+extern "C" void __cdecl fn_00568e80(void* self)
 {
-
-template <class Real>
-class ConvexHull2 {
-public:
-    class SortedVertex {
-    public:
-        SortedVertex();
-        // INFERRED: member layout (point plus index); only the first member is initialised by the helper.
-        Real m_afTuple[2];
-        int m_iIndex;
-    };
-};
-
-template <class Real>
-ConvexHull2<Real>::SortedVertex::SortedVertex()
-{
-    fn_005445d0(this, 0);
+    // INFERRED: unsigned subtraction so that the compiler emits `sub ecx, 0x170`.
+    fn_00568d40(reinterpret_cast<void*>(reinterpret_cast<unsigned int>(self) - 0x170u), 0);
 }
-
-template ConvexHull2<float>::SortedVertex::SortedVertex();
-
-} // namespace Wml

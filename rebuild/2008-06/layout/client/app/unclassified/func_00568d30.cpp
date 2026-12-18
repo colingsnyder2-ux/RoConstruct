@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00542680.cpp
+// AutoRecover_00568d30.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00542680.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00568d30.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,23 +16,15 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-struct Obj542680;
-extern "C" int __fastcall fn_005429e0(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_00544320(void* self, int unusedEdx, int a1);
-// INFERRED: unwind state 0 after the first call means the base part is destroyed on exception.
-// Real base dtor is unknown, so the unwind funclet will not match exactly.
-extern "C" void __fastcall fn_unwind_542680(void* self);
+// INFERRED: the original is a this-adjusting thunk ("sub ecx,0x14; jmp 0x568d40").
+// The target ABI is required to be __cdecl, and ecx cannot be read from C++
+// without inline asm, so the object pointer is taken as the (only) stack
+// argument and forwarded, adjusted by -0x14, in ecx to the real implementation.
+// INFERRED: callee is a __thiscall-style member (modelled as __fastcall with dummy edx);
+// its return type and any further stack arguments are unknown, so int/none is used.
+extern "C" int __fastcall fn_00568d40(void* self, int unusedEdx);
 
-struct BaseGuard542680 {
-    void* p;
-    ~BaseGuard542680() { fn_unwind_542680(p); }
-};
-
-extern "C" Obj542680* __fastcall fn_00542680(Obj542680* self, int unusedEdx, int a1, int a2)
+extern "C" int __cdecl fn_00568d30(void* self)
 {
-    fn_005429e0(self, 0, a1);
-    BaseGuard542680 g = { self };
-    fn_00544320((char*)self + 0xc, 0, a2);
-    g.p = 0;
-    return self;
+    return fn_00568d40((void*)((char*)self - 0x14), 0);
 }
