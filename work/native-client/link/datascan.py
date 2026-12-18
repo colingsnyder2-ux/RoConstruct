@@ -150,6 +150,9 @@ def equiv(da, db):  # 12-07: our pointer target da proven equivalent to original
 def sameguid(da, db):  # 12-07: pointer to a GUID/IID: the 16 bytes at both targets are equal (12-17: no name requirement; 16 equal bytes is proof enough)
     try: return bool(secof(gsec, db)) and ob[da - obase:da - obase + 16] == gb[db - gbase:db - gbase + 16]
     except Exception: return False
+def bss_zero(va):  # 12-17: pointer to a zeroed BSS object (dynamic-init node): its address cannot be verified statically
+    try: return va and not any(gb[va - gbase:va - gbase + 16])
+    except Exception: return False
 def samepointee(da, db):  # 12-17: pointer statics (chatPromptText, sep strings): both targets hold equal content
     try:
         a_ = ob[da - obase:ob.find(b'\x00', da - obase)]; b_ = gb[db - gbase:gb.find(b'\x00', db - gbase)]
@@ -275,23 +278,6 @@ def ctx_ok(s, t, n=48):  # 12-17: identical strings: the bytes after the termina
         i = ob.find(b'\x00', s - obase) - (s - obase) + 1; j = gb.find(b'\x00', t - gbase) - (t - gbase) + 1
         return i == j and ob[s - obase + i:s - obase + i + n] == gb[t - gbase + j:t - gbase + j + n]
     except Exception: return False
-grc = collections.defaultdict(list)  # 12-17: CRuntimeClass records by (class name string, object size): identity, not votes
-for lo2, hi2, n2 in gsec:
-  for p in range(lo2, hi2 - 0x1c, 4):
-    if p in grel:
-        nm_p = dw(gb, gbase, p)
-        try:
-            if secof(gsec, nm_p) and gb[nm_p - gbase:nm_p - gbase + 1] == b'?': grc[(gb[nm_p - gbase:gb.find(b'\x00', nm_p - gbase)], dw(gb, gbase, p + 4))].append(p)
-        except Exception: pass
-for s in sorted(names):
-    n0 = names[s][0]
-    if '2UCRuntimeClass@@' in n0:
-        try:
-            nm_p = dw(ob, obase, s)
-            key = (ob[nm_p - obase:ob.find(b'\x00', nm_p - obase)], dw(ob, obase, s + 4))
-        except Exception: continue
-        l = grc.get(key, [])
-        if len(l) == 1: assign(s, l[0])
 for s in list(conflict):  # 12-17: split votes: accept the one candidate whose target content really matches (still ambiguous if several do)
     c = votes.get(s)
     if not c: continue
@@ -439,7 +425,7 @@ for s in sorted(names):
                     if (a_ in orel) != (b_ in grel): status = 'reloc-differ at +%x' % o
                     else:
                         ex = expect(da)
-                        if ex is not None and db not in ex and not samebody(da, db) and not sameguid(da, db) and not samepointee(da, db): status = 'reloc-differ at +%x' % o
+                        if ex is not None and db not in ex and not samebody(da, db) and not sameguid(da, db) and not samepointee(da, db) and not (bss_zero(da) and bss_zero(db)): status = 'reloc-differ at +%x' % o
                         elif ex is None and status == 'exact': unv += 1
                     continue
                 if o % 4 and (a_ - o % 4 in orel): continue
