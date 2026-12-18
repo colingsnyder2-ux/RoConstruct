@@ -15,5 +15,4 @@
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
-
-#include "../../../../native-classes/AppUnit454_2008ReportStats.cpp"
+#include "AppUnit454_2008ReportStats.impl.h"
