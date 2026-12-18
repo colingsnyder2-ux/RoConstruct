@@ -19,7 +19,7 @@
 #include "PropertyGridItems.h"
 #include "v8tree/Instance.h"
 #include "G3D/Color3.h"
-#include "../../../../native-classes/DataModelLockInline.h" // out-of-line Lock bodies come from Fn_0043f1c0.obj
+#include "DataModelLockInline.h"
 
 template<>
 bool XItem<bool, CXTPPropertyGridItemBool, RBX::Reflection::TypedPropertyDescriptor<bool> >::readValue()

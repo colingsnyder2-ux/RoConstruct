@@ -20,7 +20,7 @@
 #include <stdio.h>
 #include "util/Utilities.h"
 #include "v8tree/Instance.h"
-#include "../../../../native-classes/DataModelLockWin.h" // dsx
+#include "DataModelLockWin.h"
 #include <algorithm>
 #include <boost/bind.hpp>
 namespace RBX

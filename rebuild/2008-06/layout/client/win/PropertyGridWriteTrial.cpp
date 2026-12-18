@@ -18,7 +18,7 @@
 
 #include "PropertyGridItems.h"
 #include "v8tree/Instance.h"
-#include "../../../native-classes/DataModelLockInline.h" // dsx: inline Lock copies fold (COMDAT any) with Fn_0043f1c0
+#include "DataModelLockInline.h"
 
 template<>
 void XItem<float, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<float> >::writeValue(RBX::Instance* instance, const float& value)
