@@ -16,7 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "../../../../../../../tools/rbxgs/Client/Network/raknet30/Source/PluginInterface.h"
+#include "PluginInterface.h"
 #include "LocalBackpack2008/LocalBackpack2008.h"
 #include "util/Name.h"
 
