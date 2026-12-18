@@ -795,3 +795,10 @@ client_app_unclassified_func_00444540.cpp.
 client_app_unclassified_func_00485420.cpp.
 client_app_unclassified_func_0048d0a0.cpp.
 client_app_unclassified_func_004ab950.cpp.
+client_app_unclassified_Balancing_onComputeForce.cpp.
+client_app_unclassified_func_0057a840.cpp.
+client_app_unclassified_func_005897d0.cpp.
+client_app_unclassified_func_005965c0.cpp.
+client_app_unclassified_func_005df840.cpp.
+client_app_unclassified_func_00710ed0.cpp.
+client_app_unclassified_func_0076d120.cpp.
