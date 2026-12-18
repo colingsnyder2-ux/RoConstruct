@@ -285,6 +285,14 @@ for s in sorted(names):  # 12-17: a guard variable lives at a fixed delta from i
     if names[s][0].startswith('??_B?1??'):
         st_ = _stby.get(_guardkey(names[s][0]))
         if st_ is not None: assign(s, vmap[st_] + (s - st_))
+used0 = set(vmap.values())
+for nm_, l in sorted(r0records(ob, obase, osec).items()):  # 12-18: duplicates: rescue only records whose current mapping does not hold their name
+    for o in sorted(l):
+        if o in RP: continue
+        t = vmap.get(o)
+        if t and content_ok(o, t): continue
+        cand = [x for x in g0.get(nm_, []) if x not in used0]
+        if len(cand) == 1: assign(o, cand[0]); used0.add(cand[0])
 def ctx_ok(s, t, n=48):  # 12-17: identical strings: the bytes after the terminator differ per occurrence and disambiguate
     try:
         i = ob.find(b'\x00', s - obase) - (s - obase) + 1; j = gb.find(b'\x00', t - gbase) - (t - gbase) + 1
@@ -320,6 +328,34 @@ for s in list(conflict):  # 12-17: split votes: accept the one candidate whose t
             if len({gb[t - gbase:t - gbase + 8] for t in keep}) == 1: keep = keep[:1]
         except Exception: pass
     if len(keep) == 1: assign(s, keep[0])
+def r3key(b, base, r3):  # 12-18: class-hierarchy descriptor -> tuple of base-class type names (R3 -> R2 -> R1 -> R0)
+    try:
+        n = dw(b, base, r3 + 8); r2 = dw(b, base, r3 + 12)
+        if n > 64: return None
+        return tuple(b[dw(b, base, dw(b, base, r2 + 4 * i)) - base + 8:b.find(b'\x00', dw(b, base, dw(b, base, r2 + 4 * i)) - base + 8)] for i in range(n))
+    except Exception:
+        return None
+if gsec:
+    gcol = set()
+    for r in grel:
+        if secof(gsec, r) != '.rdata': continue
+        try:
+            c = dw(gb, gbase, r)
+            sig, off, cdo, td = struct.unpack_from('<IIII', gb, c - gbase)
+            if sig or secof(gsec, td) != '.data': continue
+            gcol.add(c)
+        except Exception: pass
+    gr3 = collections.defaultdict(list)
+    for c in gcol:
+        r3 = dw(gb, gbase, c + 0x10)
+        k = r3key(gb, gbase, r3)
+        if k: gr3[k].append(r3)
+    used3 = set(RP.values())
+    for s in sorted(names):
+        if names[s][0].startswith('??_R3'):
+            k = r3key(ob, obase, s)
+            l = [x for x in gr3.get(k, []) if x not in used3] if k else []
+            if l: assign(s, l[0]); used3.add(l[0])
 for s in sorted(names):  # 12-17: late re-derivation: the entry count is exactly what its map's +8 slot points at
     if names[s][0].startswith('?eventsinkMap@') and s in vmap and s + 8 in orel and vmap[s] + 8 in grel:
         t_ = dw(ob, obase, s + 8)
