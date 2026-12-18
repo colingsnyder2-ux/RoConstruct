@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/App
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 // STOPGAP: server-exact mined unit roc_class_registry_native_family_dca4fea35dc48f15.cpp copied for 005708f0 (unit-local class stubs).
 #pragma include_alias("reflection/object.h", "../roc_class_registry_native_header_a61a6f26f57e648b.cpp")
 #pragma include_alias("util/Name.h", "../roc_member_name_const_header_435e0dbf905df038.cpp")
