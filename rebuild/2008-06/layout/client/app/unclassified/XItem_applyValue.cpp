@@ -20,7 +20,7 @@
 #include <stdio.h>
 #include "util/Utilities.h"
 #include "v8tree/Instance.h"
-#include "../../../../native-classes/DataModelLockInline.h" // out-of-line Lock bodies come from Fn_0043f1c0.obj
+#include "DataModelLockInline.h"
 #include <algorithm>
 #include <boost/bind.hpp>
 namespace RBX
