@@ -58751,37 +58751,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/util/Fn_00561850.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00561850.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// hand-written 00561850 std::list<RBX::ContentRequest>::clear(): the original expands an implicit ~ContentRequest inline (vector dtor, then ContentId), so this unit declares ContentRequest without the header's out-of-line destructor"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/script/Fn_0061ba10.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0061ba10.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/find-descriptor-loop"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/find-descriptor-loop",
-     "// hand-written (overlay header find-descriptor-loop)",
-     "// 0061ba10 public: class std::_Vector_const_iterator<class RBX::Reflection::PropertyDescriptor *,class std::allocator<class RBX::Reflection::PropertyDescriptor *> > __thiscall RBX::Reflection::MemberDescriptorContainer<class RBX::Reflection::PropertyDescriptor>::findDescriptor(class RBX::Name const &)const  as its own unit (template mode, extract_fn.py; includes from LuaBridge2008Instance.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/_Vector_iterator_erase.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_00412180.cpp",
   "build": {
@@ -59347,21 +59316,6 @@
     "text": [
      "// native-flags: /O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/DockingPane",
      "// hand-written 006e5200 CThreadLocal<CXTPDockingPaneKeyboardHook>::CreateObject: explicit instantiation (afxtls_.h template) with the keyboard-hook unit includes"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Fn_0059b5b0.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0059b5b0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 0059b5b0 FactoryProduct<PartInstance,PVInstance,sPart>::getClassName as its own unit (hand-written: local template definition, as Accoutrement.cpp)"
     ]
    }
   ]
@@ -60224,21 +60178,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/network/Fn_004125d0.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_004125d0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/boost-noinline-shared-destructor"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/boost-noinline-shared-destructor",
-     "// hand-written 004125d0 RBX::ServiceProvider::find<Network::Players>() const: template body from AppUnit48C_2008Services.cpp (header declares it without a body)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/auto_ptr_dtor.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_0055c910.cpp",
   "build": {
@@ -60374,7 +60313,68 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/Fn_00638380.cpp": {
+ "rebuild/2008-06/layout/client/app/v8datamodel/FactoryProduct_getClassName.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_0059b5b0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// 0059b5b0 FactoryProduct<PartInstance,PVInstance,sPart>::getClassName as its own unit (hand-written: local template definition, as Accoutrement.cpp)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/list_clear.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00561850.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// hand-written 00561850 std::list<RBX::ContentRequest>::clear(): the original expands an implicit ~ContentRequest inline (vector dtor, then ContentId), so this unit declares ContentRequest without the header's out-of-line destructor"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/script/_Vector_const_iterator_findDescriptor.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_0061ba10.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/find-descriptor-loop"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/find-descriptor-loop",
+     "// hand-written (overlay header find-descriptor-loop)",
+     "// 0061ba10 public: class std::_Vector_const_iterator<class RBX::Reflection::PropertyDescriptor *,class std::allocator<class RBX::Reflection::PropertyDescriptor *> > __thiscall RBX::Reflection::MemberDescriptorContainer<class RBX::Reflection::PropertyDescriptor>::findDescriptor(class RBX::Name const &)const  as its own unit (template mode, extract_fn.py; includes from LuaBridge2008Instance.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/network/Network_ctor.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_0048e5d0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}-parent /fp:fast /I{headers}/boost-function-pod-vtable-memptr"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}-parent /fp:fast /I{headers}/boost-function-pod-vtable-memptr",
+     "// 0048e5d0 (hand-written) public: __thiscall boost::function0<void,class std::allocator<class boost::function_base> >::function0<void,class std::allocator<class boost::function_base> ><class boost::_bi::bind_t<void,class boost::_mfi::mf0<void,class RBX::Network::Player>,class boost::_bi::list1<class boost::_bi::value<class boost::shared_ptr<class RBX::Network::Player> > > > >(class boost::_bi::bind_t<void,class boost::_mfi::mf0<void,class RBX::Network::Player>,class boost::_bi::list1<class boost::_bi::value<class boost::shared_ptr<class RBX::Network::Player> > > >,int) as its own unit (template mode, extract_fn.py; includes from NetworkPlayer.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Value_ctor_3.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_00638380.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
@@ -60389,17 +60389,17 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/network/Fn_0048e5d0.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0048e5d0.cpp",
+ "rebuild/2008-06/layout/client/network/Fn_004125d0.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_004125d0.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}-parent /fp:fast /I{headers}/boost-function-pod-vtable-memptr"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/boost-noinline-shared-destructor"
   },
   "notes": [
    {
     "line": 1,
     "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}-parent /fp:fast /I{headers}/boost-function-pod-vtable-memptr",
-     "// 0048e5d0 (hand-written) public: __thiscall boost::function0<void,class std::allocator<class boost::function_base> >::function0<void,class std::allocator<class boost::function_base> ><class boost::_bi::bind_t<void,class boost::_mfi::mf0<void,class RBX::Network::Player>,class boost::_bi::list1<class boost::_bi::value<class boost::shared_ptr<class RBX::Network::Player> > > > >(class boost::_bi::bind_t<void,class boost::_mfi::mf0<void,class RBX::Network::Player>,class boost::_bi::list1<class boost::_bi::value<class boost::shared_ptr<class RBX::Network::Player> > > >,int) as its own unit (template mode, extract_fn.py; includes from NetworkPlayer.cpp), no afx prelude."
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/boost-noinline-shared-destructor",
+     "// hand-written 004125d0 RBX::ServiceProvider::find<Network::Players>() const: template body from AppUnit48C_2008Services.cpp (header declares it without a body)"
     ]
    }
   ]

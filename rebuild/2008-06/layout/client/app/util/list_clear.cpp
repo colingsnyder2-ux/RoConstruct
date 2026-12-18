@@ -1,10 +1,10 @@
 // =============================================================================
-// Fn_00445b90.cpp
+// Fn_00561850.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Fn_00445b90.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Fn_00561850.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,9 +16,23 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <string>
+#include <list>
 #include <vector>
+#include "util/ContentId.h"
+#include "util/ContentRequest.h"
+
+namespace RBX
+{
+	struct ContentRequest // INFERRED: 0x38 bytes, member layout as util/ContentProvider.h; destructor implicit
+	{
+		ContentId id;
+		std::vector<RequestCallback> callbacks;
+		bool operator==(const ContentId& other) const { return id.toString() == other.toString(); }
+		ContentRequest(const ContentRequest&);
+		ContentRequest();
+	};
+}
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
-template class std::_Container_base_aux_alloc_real<std::allocator<std::string > >;
+template void std::list<RBX::ContentRequest,std::allocator<RBX::ContentRequest> >::clear(void);

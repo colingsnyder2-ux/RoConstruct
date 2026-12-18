@@ -1,10 +1,10 @@
 // =============================================================================
-// Fn_0055c910.cpp
+// Fn_0061ba10.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Fn_0055c910.cpp
+//   Path    : rebuild/2008-06/layout/client/app/script/Fn_0061ba10.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -24,8 +24,11 @@
 #include <algorithm>
 #include <boost/shared_ptr.hpp>
 #include <boost/any.hpp>
+#include "reflection/member.h"
+#include "reflection/property.h"
+#include "util/Name.h"
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
-template std::auto_ptr<std::basic_istream<char,std::char_traits<char> > >::~auto_ptr<std::basic_istream<char,
-    std::char_traits<char> > >(void);
+template std::_Vector_const_iterator<RBX::Reflection::PropertyDescriptor *,
+    std::allocator<RBX::Reflection::PropertyDescriptor *> > RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>::findDescriptor(RBX::Name const &)const;
