@@ -15,8 +15,6 @@
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
-
-#include "../../../native-classes/NetworkClientServer2008Server.cpp"
-// INFERRED: 004a1d70 is a 5-byte jump to RBX::FactoryProduct<class RBX::Network::Server,class RBX::Network::Peer,RBX::Network::sServer>::~FactoryProduct<class RBX::Network::Server,class RBX::Network::Peer,RBX::Network::sServer>: the destructor of a derived class with nothing of its own to destroy; the class name is a placeholder.
+#include "NetworkClientServer2008Server.impl.h"
 struct __declspec(novtable) Thunk_004a1d70 : RBX::FactoryProduct<class RBX::Network::Server,class RBX::Network::Peer,RBX::Network::sServer> { ~Thunk_004a1d70(); };
 Thunk_004a1d70::~Thunk_004a1d70() {}

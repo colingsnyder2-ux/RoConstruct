@@ -17,8 +17,7 @@
 // =============================================================================
 
 #define NATIVE_MODELINSTANCE_SPLIT_DEFS // tl: the 6 per-function ModelInstance defs come from v8datamodel/modelinstance_2.cpp (LNK4006 dup cut)
-#include "../../../../native-classes/AppUnit57C_2008ModelInstance.cpp"
-// descriptor globals left out here (NATIVE_MODELINSTANCE_SPLIT_DEFS).
+#include "AppUnit57C_2008ModelInstance.impl.h"
 // INFERRED: 00590020 is a 5-byte jump to RBX::ModelInstance::~ModelInstance: the destructor of a derived class with nothing of its own to destroy; the class name is a placeholder.
 struct __declspec(novtable) Thunk_00590020 : RBX::ModelInstance { ~Thunk_00590020(); };
 Thunk_00590020::~Thunk_00590020() {}
