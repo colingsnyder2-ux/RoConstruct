@@ -1,10 +1,10 @@
 // =============================================================================
-// Fn_00465110.cpp
+// Stopgap_0055f3b0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/win/Fn_00465110.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Stopgap_0055f3b0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,22 +16,51 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "CScriptEditor.h"
-#include "script/Script.h"
-#include "v8datamodel/DataModel.h"
+typedef void (__cdecl *Manager)(const void *, void *, int);
 
-namespace RBX
+struct Function {
+	Manager *manager;
+	union Storage {
+		double alignment[3];
+		char bytes[24];
+	} storage;
+
+	Function(int, int, Function);
+	Function(const Function &);
+	~Function();
+};
+
+struct Result {
+	void *value;
+	Function function;
+
+	Result(void *, const Function &);
+};
+
+inline Function::Function(const Function &other) : manager(0)
 {
-	// INFERRED: original copies PropertyChanged inline (see Fn_004649f0.cpp); RBXASSERT in ConstProperty(desc, inst) is empty in release flags.
-	inline Reflection::Property::Property(const Property& other) : ConstProperty(other) {}
-	inline PropertyChanged::PropertyChanged(const PropertyChanged& other)
-		: property(Reflection::Property(other.property.getDescriptor(), other.property.getInstance())) {}
+	if (other.manager) {
+		manager = other.manager;
+		(*other.manager)(&other.storage, &storage, 0);
+	}
 }
 
-void CScriptEditor::marshal(const RBX::Instance* source, RBX::PropertyChanged event) throw()
+inline Function::~Function()
 {
-	if (&event.getDescriptor() == &RBX::Script::prop_EmbeddedSourceCode)
-		RBX::MarshaledListener<RBX::Instance, RBX::PropertyChanged>::marshal(source, event);
-	else if (&event.getDescriptor() == &RBX::Instance::desc_Name)
-		RBX::MarshaledListener<RBX::Instance, RBX::PropertyChanged>::marshal(source, event);
+	if (manager) {
+		Manager m = *manager;
+		if (m)
+			m(&storage, &storage, 1);
+		manager = 0;
+	}
+}
+
+inline Result::Result(void *p, const Function &f)
+	: value(p), function(f)
+{
+}
+
+Result __cdecl bindCallback(void (*p)(), int a, int b, Function f)
+{
+	return Result((void*)p, Function(a, b, f));
 }

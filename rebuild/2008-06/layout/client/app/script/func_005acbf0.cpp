@@ -1,10 +1,10 @@
 // =============================================================================
-// Fn_007adbe0.cpp
+// Unit_005acbf0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/rendering/renderlib/Fn_007adbe0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/script/Unit_005acbf0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,19 +16,38 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <sstream>
-#include "RenderLib/TextureProxy2008.h"
+#define Argument Argument_005acbf0
+#define S S_005acbf0
+struct Data {
+	unsigned long a, b, c, d;
+};
 
-namespace RBX
+struct Argument {
+	Data data;
+	unsigned long extra;
+};
+
+extern bool __cdecl func_0060a2f0();
+extern unsigned char tag;
+
+struct S {
+	const void *type;
+	unsigned long unused;
+	Data data;
+
+	S(Argument value);
+};
+
+S::S(Argument value)
 {
-	namespace RenderNew
-	{
-		std::string stringify(double x)
-		{
-			std::ostringstream o;
-			if (!(o << x))
-				throw BadConversion("stringify(double)");
-			return o.str();
-		}
+	type = 0;
+	if (!reinterpret_cast<bool (__cdecl *)(Argument *)>(
+		&func_0060a2f0)(&value)) {
+		Data *destination = &data;
+		if (destination)
+			*destination = value.data;
+		type = &tag;
+	} else {
+		type = 0;
 	}
 }
