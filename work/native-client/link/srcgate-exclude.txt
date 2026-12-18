@@ -802,3 +802,8 @@ client_app_unclassified_func_005965c0.cpp.
 client_app_unclassified_func_005df840.cpp.
 client_app_unclassified_func_00710ed0.cpp.
 client_app_unclassified_func_0076d120.cpp.
+client_app_util_func_00458590.cpp.
+client_app_util_func_0055d950.cpp.
+client_app_util_func_00597080.cpp.
+client_app_util_func_007a60ea.cpp.
+client_app_v8datamodel_func_004459f0.cpp.
