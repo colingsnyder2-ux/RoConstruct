@@ -1,10 +1,10 @@
 // =============================================================================
-// Fn_005018d0.cpp
+// Fn_00445b90.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/rendering/renderlib/Fn_005018d0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Fn_00445b90.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,21 +16,9 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "gui/ScoreHud.h"
-#include "v8tree/Service.h"
-#include "v8tree/InstanceEvents.h"
-#include "Network/Players.h"
-#include "Network/Player.h"
-#include "v8datamodel/Value.h"
-#include "v8datamodel/Teams.h"
-#include "v8datamodel/Team.h"
-#include "util/Color.h"
-#include <boost/lexical_cast.hpp>
+#include <string>
 #include <vector>
-#include <memory>
-#include "util/Name.h"
-#include "LuaBridge2008/LuaArguments2008.h"
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
-template std::string boost::lexical_cast<std::string,int>(int const &);
+template class std::_Container_base_aux_alloc_real<std::allocator<std::string > >;

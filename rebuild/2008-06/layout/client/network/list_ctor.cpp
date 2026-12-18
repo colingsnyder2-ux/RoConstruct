@@ -1,10 +1,10 @@
 // =============================================================================
-// Fn_00428fb0.cpp
+// Fn_00499520.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/win/Fn_00428fb0.cpp
+//   Path    : rebuild/2008-06/layout/client/network/Fn_00499520.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -24,11 +24,11 @@
 #include <algorithm>
 #include <boost/shared_ptr.hpp>
 #include <boost/any.hpp>
+#include "Network/Players.h"
 
-template void std::_Uninit_fill_n<std::string *,unsigned int,std::string,std::allocator<std::string > >(
-	std::string *,
-	unsigned int,
-	std::string const &,
-	std::allocator<std::string > &,
-	std::_Nonscalar_ptr_iterator_tag,
-	std::_Range_checked_iterator_tag);
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
+template std::list<RBX::Network::AbuseReport::Message,
+    std::allocator<RBX::Network::AbuseReport::Message> >::list<RBX::Network::AbuseReport::Message,
+    std::allocator<RBX::Network::AbuseReport::Message> >(std::list<RBX::Network::AbuseReport::Message,
+    std::allocator<RBX::Network::AbuseReport::Message> > const &);
