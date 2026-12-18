@@ -1,10 +1,10 @@
 // =============================================================================
-// Fn_0046e430.cpp
+// Stopgap8_RootDescriptor.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/win/Fn_0046e430.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/Stopgap8_RootDescriptor.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,17 +16,11 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <vector>
-#include <string>
-#include <memory>
-#include <map>
-#include <set>
-#include <algorithm>
-#include <boost/shared_ptr.hpp>
-#include <boost/any.hpp>
-#include "util/LDrawMapRoot.h"
-
-template void std::vector<RBX::LDraw2Lua::NativeRobloxPart,std::allocator<RBX::LDraw2Lua::NativeRobloxPart> >::_Insert_n(
-	std::_Vector_const_iterator<RBX::LDraw2Lua::NativeRobloxPart,std::allocator<RBX::LDraw2Lua::NativeRobloxPart> >,
-	unsigned int,
-	RBX::LDraw2Lua::NativeRobloxPart const &);
+// INFERRED: the ClassDescriptor() ctor (exe 00570820) is private in native-headers/reflection/object.h and the header has no friend for this
+#define private public
+#include "v8datamodel/Workspace.h"
+#include "reflection/reflection.h"
+#undef private
+#pragma comment(linker, "/alternatename:??0ClassDescriptor@Reflection@RBX@@QAE@XZ=??0ClassDescriptor@Reflection@RBX@@AAE@XZ")
+using RBX::Reflection::ClassDescriptor;
+extern "C" ClassDescriptor& fn_0040ad20() { static ClassDescriptor d; return d; }

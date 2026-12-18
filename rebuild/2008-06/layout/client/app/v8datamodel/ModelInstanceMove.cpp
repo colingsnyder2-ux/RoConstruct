@@ -1,10 +1,10 @@
 // =============================================================================
-// Fn_00502f50.cpp
+// Stopgap11_ModelInstanceMove.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Fn_00502f50.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Stopgap11_ModelInstanceMove.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,8 +16,14 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "ViewNew/RenderBaseMesh.h"
+#include "v8datamodel/ModelInstance.h"
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template void G3D::Array<G3D::Vector3>::append(G3D::Vector3 const &);
+namespace RBX
+{
+	// INFERRED: 00598cc0 is `mov eax,[ecx+2c8h]; fld [eax+8Ch]; ret` (reads a float through the pointer at this+0x2c8).
+	void ModelInstance::getMass()
+	{
+		volatile float mass = *(const float*)(*(const char* const*)((const char*)this + 0x2c8) + 0x8c);
+		(void)mass;
+	}
+}

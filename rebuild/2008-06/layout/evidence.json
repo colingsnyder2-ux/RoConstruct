@@ -44482,21 +44482,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/StopgapServiceLookups2008.cpp": {
-  "source": "rebuild/2008-06/native-classes/StopgapServiceLookups2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// STOPGAP: typed ServiceProvider lookups replacing folded ?get@S@@QAEPAXXZ and stale AutoRecover_0045de20",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/HumanoidState.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_trim_HumanoidState.cpp",
   "build": {},
@@ -46323,24 +46308,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/Stopgap8_RootDescriptor.cpp": {
-  "source": "rebuild/2008-06/native-classes/Stopgap8_RootDescriptor.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// STOPGAP: root class-descriptor accessor 0040ad20 (Instance's base): `static ClassDescriptor d; return d;` (no name literal), not exact",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: the ClassDescriptor() ctor (exe 00570820) is private in native-headers/reflection/object.h and the header has no friend for this",
-     "//   accessor. Instead of editing the core header, this TU opens access only while including it, then aliases the (public-spelled)",
-     "//   ctor symbol it emits to the registry's private-spelled one (access letter A vs Q in the mangled name)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/V1RcpControllerDtor.cpp": {
   "source": "rebuild/2008-06/native-classes/V1RcpControllerDtor.cpp",
   "build": {
@@ -47425,72 +47392,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/Stopgap11_ModelInstanceMove.cpp": {
-  "source": "rebuild/2008-06/native-classes/Stopgap11_ModelInstanceMove.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// STOPGAP: ModelInstance::getMass (00598cc0) body so the 007f4530 reflection initializer can bind; not exact.",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   },
-   {
-    "line": 6,
-    "text": [
-     "// INFERRED: 00598cc0 is `mov eax,[ecx+2c8h]; fld [eax+8Ch]; ret` (reads a float through the pointer at this+0x2c8).",
-     "// The registering BoundFuncDesc mangled name says void(), so the stopgap keeps that signature and only performs the read."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Stopgap7_ClassNames.cpp": {
-  "source": "rebuild/2008-06/native-classes/Stopgap7_ClassNames.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// STOPGAP: functional rewrites of 8 class-name accessors (originals' exact class literals), not exact",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: 0049eba0 NetworkServer / 0049ec10 GlobalSettings / 0059c7f0 Part / 005c3a40 Seat / 005d2760 SpawnLocation are",
-     "//   Described<Class,sClass,Base>::classDescriptor(): `static ClassDescriptor d(Base::classDescriptor(), \"Class\"); return d;`",
-     "//   (guard bit, ClassDescriptor ctor 005708f0 with (base&, name), atexit dtor). Bases from the disassembly: NetworkServer ->",
-     "//   0049ea10 (Described<Network::Peer>), GlobalSettings -> 0049e9a0, Part -> 00585090 (PVInstance), Seat/SpawnLocation -> Part.",
-     "//   Class headers are not instantiated (Seat/Part native headers are blocked on PartInstance size), so these are fn_<addr>.",
-     "// 00406770 / 0042ced0 are Name::doDeclare<&Class::sClass>: `static const Name& n = Name::declare(\"Class\", -1); return &n;`.",
-     "// 007f4e60 is the namespace-scope static BoundFuncDesc<Workspace,void(),0>(\"ZoomToExtents\", AnyCaller) init (5a0240 = zoomToExtents)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Stopgap9_FactoryDtors.cpp": {
-  "source": "rebuild/2008-06/native-classes/Stopgap9_FactoryDtors.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// STOPGAP: functional rewrites of 7 FactoryProduct<X,...> destructor bodies (registry folded them all to one name), not exact",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: each original (disassembly + RTTI of the stored vtable) re-stores ~10 vtable pointers of FactoryProduct<X,Base,...>",
-     "//   (this+0,0x10,0x14,0x20,0x24,0x44,0x64,0x84,0xa4,0xc4; 005d3bc0 also +0x130) then tail-jumps to 0055a540 = RBX::Instance::~Instance.",
-     "//   0040a0e0 AuthoringSettings(GlobalSettings::Item)  004a9b70 NetworkSettings(Item)  00563b40 DebugSettings(Item)",
-     "//   005bf0d0 GameSettings(Item)  005d1cb0 SpawnerService(Instance)  0062ba70 FlagStandService(Instance)",
-     "//   005d3bc0 ShirtGraphic(CharacterAppearance).",
-     "//   The vtable stores are redundant (Instance::~Instance restores its own vtables first), so the stopgap only calls it.",
-     "// Link spellings: _fn_<addr> (alias), @fn_<addr>@4/@8, ?fn_<addr>@Local_xxxx@@QAEXXZ (thiscall member)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/TmplInst_0048ea00.cpp": {
   "source": "rebuild/2008-06/native-classes/TmplInst_0048ea00.cpp",
   "build": {
@@ -48178,26 +48079,6 @@
      "// vtable TUs (Humanoid2008Parts <Humanoid,PartInstance>, Camera <Camera,Instance>, NetworkPlayers <Players,Player>,",
      "// NetworkPlayer <Player,ModelInstance>). In the original exe every RefPropDescriptor<X,Y> vftable (13 of them) shares these",
      "// three bodies (identical code), see Stg1RefPropJointPart.cpp for the evidence of each body."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/network/StopgapMsvcp90Inf.cpp": {
-  "source": "rebuild/2008-06/native-classes/StopgapMsvcp90Inf.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// STOPGAP 2008-06: data symbol __Inf (MSVCP90's exported `_Inf`, xmath.h _Dconst). Objs compiled without dllimport",
-     "// (numeric_limits<double>::infinity in 004a6ea0.obj, pre5961_pre5871_unplaced.lib(005e7d80.obj)) reference the plain",
-     "// `__Inf`; the link only has `__imp___Inf` (msvcprt.lib), and a data import cannot be aliased, so it is unresolved",
-     "// (address 0 -> crash). Define it locally with the IEEE +inf bit pattern. Remove once those objs are rebuilt with",
-     "// dllimport. Layout: _Dconst = union {unsigned short _Word[8]; float; double; long double} (VS2008 xmath.h);",
-     "// +inf double = 0x7FF0000000000000 -> little-endian _Word[3] = 0x7FF0."
     ]
    }
   ]
@@ -50423,63 +50304,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/StopgapLuaPush2008.cpp": {
-  "source": "rebuild/2008-06/native-classes/StopgapLuaPush2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}-parent",
-     "// STOPGAP: 3 API-parity class fixes:",
-     "// 1. RBX::Lua::LuaArguments2008::push (was 0x0, crashing all Lua method return values)",
-     "// 2. RBX::JointInstance C0/C1/Part0/Part1 reflection descriptors (Weld inherits JointInstance, not AutoJoint)",
-     "// 3. Instance::getDetector (was mis-aliased to 0049fc50 ServiceProvider::create<NetworkClient>, crashing Part::updateMesh)",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   },
-   {
-    "line": 125,
-    "text": [
-     "// Beats mis-aliased 0049fc50.obj (ServiceProvider::create<NetworkClient>) called from Part::updateMesh"
-    ]
-   },
-   {
-    "line": 135,
-    "text": [
-     "// STOPGAP: replaces toy-named 00559350.obj whose convertRoot was 0x0",
-     "// dedup: RBX::Instance::clone defined in Stg1InstanceClone.obj"
-    ]
-   },
-   {
-    "line": 188,
-    "text": [
-     "// STOPGAP: beats mis-folded 005a0610.obj for @fn_0054ad30@8 (G3D::Array::resize(0) in 004e8250/004e8550)"
-    ]
-   },
-   {
-    "line": 217,
-    "text": [
-     "// DragUtilities::unJoinFromOutsiders real body lives in Inferred_0060ecd0.cpp (0060ec60);",
-     "// the empty stopgap definition that used to be here is removed."
-    ]
-   },
-   {
-    "line": 220,
-    "text": [
-     "// STOPGAP: beats mis-aliased 00449440.obj returning garbage 0xa8112936 in PlayerController::onEvent"
-    ]
-   },
-   {
-    "line": 232,
-    "text": [
-     "// STOPGAP: beats mis-aliased 0049fc50.obj (ServiceProvider::find<Client>) called by 00629b20.obj on NewNullTool::onMouseHover"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/Thunk_0046b740.cpp": {
   "source": "rebuild/2008-06/native-classes/Thunk_0046b740.cpp",
   "build": {
@@ -51635,38 +51459,6 @@
      "// claude-opus-5-5 opusC: codegen analog; 7 unused float locals set the /fp:fast x87 frame-local count (not original declarations)",
      "// roc-cl: 21022",
      "// roc-flags: /O2 /GS- /EHsc /MD /fp:fast"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/Stopgap10_WrongAnalogs.cpp": {
-  "source": "rebuild/2008-06/native-classes/Stopgap10_WrongAnalogs.cpp",
-  "build": {
-   "flags": "/I{headers}/_scratch_misc /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/_scratch_spatial"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// STOPGAP: functional rewrites of two wrong-analog functions (analog code right, constant data wrong), not exact",
-     "// native-flags: /I{headers}/_scratch_misc /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/_scratch_spatial",
-     "// 00659b60 RBX::sub_00659b60 (grid-level search, see SpatialHashSub00659b60.cpp): original data int at 009625b4 is 0x20 (analog had 0).",
-     "// 005ca3c0 NavKeys::leftRightASDW: original float at 0081c3b8 is -1.0f (analog had 0): [this+6] ? 1 : [this+7] ? -1 : 0."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/StopgapCreateRenderDevice2008.cpp": {
-  "source": "rebuild/2008-06/native-classes/StopgapCreateRenderDevice2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// STOPGAP: CRobloxWnd::createRenderDevice (fn_0045ba90) with defined state globals (fixes cmp [0], edi crash)",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
     ]
    }
   ]
@@ -54787,22 +54579,6 @@
   "build": {},
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/unclassified/StopgapLuaAllocator2008.cpp": {
-  "source": "rebuild/2008-06/native-classes/StopgapLuaAllocator2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// STOPGAP: LuaAllocator::LuaAllocator() and static LuaAllocator::alloc(ud, ptr, osize, nsize)",
-     "// Fixes garbage cross-namespace /alternatename bindings to Ogre::ConstMapIterator and boost::iostreams::gzip::read.",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/DescriptorDictionarySendRecv2008Built2008.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_unclassified_DescriptorDictionarySendRecv2008Built2008.cpp",
   "build": {
@@ -55344,72 +55120,6 @@
     "line": 12,
     "text": [
      "// 005b6590 (ICF-folded with Player::getCharacter: mov eax, [ecx+0x170]; ret): AmbientReverb getter"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/StopgapFuncsD.cpp": {
-  "source": "rebuild/2008-06/native-classes/StopgapFuncsD.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 5,
-    "text": [
-     "// ---- scalar deleting destructors (orig: thiscall; push esi; call baseDtor; if(flags&1) free(this); return this; ret 4)",
-     "// STOPGAP: base dtors (005b0da0, 005b6a40) not called: not recovered. Fastcall w/ dummy edx == same ABI as thiscall+1 stack arg."
-    ]
-   },
-   {
-    "line": 15,
-    "text": [
-     "// wanted @fn_005e1de0@8: two-arg fastcall decoration; orig is (this, flags) thiscall deleting dtor (base 005e1d60).",
-     "// STOPGAP-NULL: decoration has no stack arg slot for flags, so no free; returns self."
-    ]
-   },
-   {
-    "line": 18,
-    "text": [
-     "// wanted _fn_005a3050 (cdecl): orig is thiscall deleting dtor of RBX::Workspace-unit class (base 005a28c0).",
-     "// STOPGAP-NULL: does nothing, returns 0."
-    ]
-   },
-   {
-    "line": 22,
-    "text": [
-     "// ---- STOPGAP-NULL: wanted @fn_00699c60@24. Orig: std::vector<12-byte Vec3>::_Insert_n(pos, count, const Vec3& val)",
-     "// (EH frame, grows/relocates buffer via 0068d4b0/68e350/693eb0 helpers; begin=[this+0xc], end=[this+0x10], cap=[this+0x14])."
-    ]
-   },
-   {
-    "line": 26,
-    "text": [
-     "// ---- STOPGAP-NULL: 0065a5d0 (RBX::BallBallContact unit, not an unresolved name). Orig: iterates a 3D integer box",
-     "// ([ax,ay,az]..[bx,by,bz]) and for cells inside/outside two other boxes dispatches to 0065a220 / 659890+65a080. Unbound."
-    ]
-   },
-   {
-    "line": 30,
-    "text": [
-     "// ---- STOPGAP-NULL: static initializers. Orig: SEH frame, call ctor 004199e0 on global (007fb770: 0x96fcb8,",
-     "// 007fcac0: 0x973cb8, 007ff500: 0x97a360), then store vtable 0x80b730 at 0x96fca0 / 0x973ca0 / 0x97a348. Not constructed here."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/StopgapStdInstances.cpp": {
-  "source": "rebuild/2008-06/native-classes/StopgapStdInstances.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 31,
-    "text": [
-     "// 00659f60: VS2005-style _Uninit_copy signature (VS2008 headers use a different one), so define the exact overload here."
-    ]
-   },
-   {
-    "line": 36,
-    "text": [
-     "// 005411c0: _Tmap_traits<...>::~_Tmap_traits (implicitly trivial in these headers; force an out-of-line copy)."
     ]
    }
   ]
@@ -60400,6 +60110,296 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source /FIwinsock2.h /I{headers}/../../../tools/rbxgs/Client/Network",
      "// 005c8fa0 hand-written: Item::formatValue<G3D::Stopwatch> as its own unit (body from Inferred_005c8fa0.cpp)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/WrongAnalogs.cpp": {
+  "source": "rebuild/2008-06/native-classes/Stopgap10_WrongAnalogs.cpp",
+  "build": {
+   "flags": "/I{headers}/_scratch_misc /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/_scratch_spatial"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// STOPGAP: functional rewrites of two wrong-analog functions (analog code right, constant data wrong), not exact",
+     "// native-flags: /I{headers}/_scratch_misc /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/_scratch_spatial",
+     "// 00659b60 RBX::sub_00659b60 (grid-level search, see SpatialHashSub00659b60.cpp): original data int at 009625b4 is 0x20 (analog had 0).",
+     "// 005ca3c0 NavKeys::leftRightASDW: original float at 0081c3b8 is -1.0f (analog had 0): [this+6] ? 1 : [this+7] ? -1 : 0."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/RootDescriptor.cpp": {
+  "source": "rebuild/2008-06/native-classes/Stopgap8_RootDescriptor.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// STOPGAP: root class-descriptor accessor 0040ad20 (Instance's base): `static ClassDescriptor d; return d;` (no name literal), not exact",
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: the ClassDescriptor() ctor (exe 00570820) is private in native-headers/reflection/object.h and the header has no friend for this",
+     "//   accessor. Instead of editing the core header, this TU opens access only while including it, then aliases the (public-spelled)",
+     "//   ctor symbol it emits to the registry's private-spelled one (access letter A vs Q in the mangled name)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/CreateRenderDevice.cpp": {
+  "source": "rebuild/2008-06/native-classes/StopgapCreateRenderDevice2008.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// STOPGAP: CRobloxWnd::createRenderDevice (fn_0045ba90) with defined state globals (fixes cmp [0], edi crash)",
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/FuncsD.cpp": {
+  "source": "rebuild/2008-06/native-classes/StopgapFuncsD.cpp",
+  "build": {},
+  "notes": [
+   {
+    "line": 5,
+    "text": [
+     "// ---- scalar deleting destructors (orig: thiscall; push esi; call baseDtor; if(flags&1) free(this); return this; ret 4)",
+     "// STOPGAP: base dtors (005b0da0, 005b6a40) not called: not recovered. Fastcall w/ dummy edx == same ABI as thiscall+1 stack arg."
+    ]
+   },
+   {
+    "line": 15,
+    "text": [
+     "// wanted @fn_005e1de0@8: two-arg fastcall decoration; orig is (this, flags) thiscall deleting dtor (base 005e1d60).",
+     "// STOPGAP-NULL: decoration has no stack arg slot for flags, so no free; returns self."
+    ]
+   },
+   {
+    "line": 18,
+    "text": [
+     "// wanted _fn_005a3050 (cdecl): orig is thiscall deleting dtor of RBX::Workspace-unit class (base 005a28c0).",
+     "// STOPGAP-NULL: does nothing, returns 0."
+    ]
+   },
+   {
+    "line": 22,
+    "text": [
+     "// ---- STOPGAP-NULL: wanted @fn_00699c60@24. Orig: std::vector<12-byte Vec3>::_Insert_n(pos, count, const Vec3& val)",
+     "// (EH frame, grows/relocates buffer via 0068d4b0/68e350/693eb0 helpers; begin=[this+0xc], end=[this+0x10], cap=[this+0x14])."
+    ]
+   },
+   {
+    "line": 26,
+    "text": [
+     "// ---- STOPGAP-NULL: 0065a5d0 (RBX::BallBallContact unit, not an unresolved name). Orig: iterates a 3D integer box",
+     "// ([ax,ay,az]..[bx,by,bz]) and for cells inside/outside two other boxes dispatches to 0065a220 / 659890+65a080. Unbound."
+    ]
+   },
+   {
+    "line": 30,
+    "text": [
+     "// ---- STOPGAP-NULL: static initializers. Orig: SEH frame, call ctor 004199e0 on global (007fb770: 0x96fcb8,",
+     "// 007fcac0: 0x973cb8, 007ff500: 0x97a360), then store vtable 0x80b730 at 0x96fca0 / 0x973ca0 / 0x97a348. Not constructed here."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/LuaAllocator.cpp": {
+  "source": "rebuild/2008-06/native-classes/StopgapLuaAllocator2008.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// STOPGAP: LuaAllocator::LuaAllocator() and static LuaAllocator::alloc(ud, ptr, osize, nsize)",
+     "// Fixes garbage cross-namespace /alternatename bindings to Ogre::ConstMapIterator and boost::iostreams::gzip::read.",
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/LuaPush.cpp": {
+  "source": "rebuild/2008-06/native-classes/StopgapLuaPush2008.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}-parent",
+     "// STOPGAP: 3 API-parity class fixes:",
+     "// 1. RBX::Lua::LuaArguments2008::push (was 0x0, crashing all Lua method return values)",
+     "// 2. RBX::JointInstance C0/C1/Part0/Part1 reflection descriptors (Weld inherits JointInstance, not AutoJoint)",
+     "// 3. Instance::getDetector (was mis-aliased to 0049fc50 ServiceProvider::create<NetworkClient>, crashing Part::updateMesh)",
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   },
+   {
+    "line": 125,
+    "text": [
+     "// Beats mis-aliased 0049fc50.obj (ServiceProvider::create<NetworkClient>) called from Part::updateMesh"
+    ]
+   },
+   {
+    "line": 135,
+    "text": [
+     "// STOPGAP: replaces toy-named 00559350.obj whose convertRoot was 0x0",
+     "// dedup: RBX::Instance::clone defined in Stg1InstanceClone.obj"
+    ]
+   },
+   {
+    "line": 188,
+    "text": [
+     "// STOPGAP: beats mis-folded 005a0610.obj for @fn_0054ad30@8 (G3D::Array::resize(0) in 004e8250/004e8550)"
+    ]
+   },
+   {
+    "line": 217,
+    "text": [
+     "// DragUtilities::unJoinFromOutsiders real body lives in Inferred_0060ecd0.cpp (0060ec60);",
+     "// the empty stopgap definition that used to be here is removed."
+    ]
+   },
+   {
+    "line": 220,
+    "text": [
+     "// STOPGAP: beats mis-aliased 00449440.obj returning garbage 0xa8112936 in PlayerController::onEvent"
+    ]
+   },
+   {
+    "line": 232,
+    "text": [
+     "// STOPGAP: beats mis-aliased 0049fc50.obj (ServiceProvider::find<Client>) called by 00629b20.obj on NewNullTool::onMouseHover"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/StdInstances.cpp": {
+  "source": "rebuild/2008-06/native-classes/StopgapStdInstances.cpp",
+  "build": {},
+  "notes": [
+   {
+    "line": 31,
+    "text": [
+     "// 00659f60: VS2005-style _Uninit_copy signature (VS2008 headers use a different one), so define the exact overload here."
+    ]
+   },
+   {
+    "line": 36,
+    "text": [
+     "// 005411c0: _Tmap_traits<...>::~_Tmap_traits (implicitly trivial in these headers; force an out-of-line copy)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/ModelInstanceMove.cpp": {
+  "source": "rebuild/2008-06/native-classes/Stopgap11_ModelInstanceMove.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// STOPGAP: ModelInstance::getMass (00598cc0) body so the 007f4530 reflection initializer can bind; not exact.",
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   },
+   {
+    "line": 6,
+    "text": [
+     "// INFERRED: 00598cc0 is `mov eax,[ecx+2c8h]; fld [eax+8Ch]; ret` (reads a float through the pointer at this+0x2c8).",
+     "// The registering BoundFuncDesc mangled name says void(), so the stopgap keeps that signature and only performs the read."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/ClassNames.cpp": {
+  "source": "rebuild/2008-06/native-classes/Stopgap7_ClassNames.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// STOPGAP: functional rewrites of 8 class-name accessors (originals' exact class literals), not exact",
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: 0049eba0 NetworkServer / 0049ec10 GlobalSettings / 0059c7f0 Part / 005c3a40 Seat / 005d2760 SpawnLocation are",
+     "//   Described<Class,sClass,Base>::classDescriptor(): `static ClassDescriptor d(Base::classDescriptor(), \"Class\"); return d;`",
+     "//   (guard bit, ClassDescriptor ctor 005708f0 with (base&, name), atexit dtor). Bases from the disassembly: NetworkServer ->",
+     "//   0049ea10 (Described<Network::Peer>), GlobalSettings -> 0049e9a0, Part -> 00585090 (PVInstance), Seat/SpawnLocation -> Part.",
+     "//   Class headers are not instantiated (Seat/Part native headers are blocked on PartInstance size), so these are fn_<addr>.",
+     "// 00406770 / 0042ced0 are Name::doDeclare<&Class::sClass>: `static const Name& n = Name::declare(\"Class\", -1); return &n;`.",
+     "// 007f4e60 is the namespace-scope static BoundFuncDesc<Workspace,void(),0>(\"ZoomToExtents\", AnyCaller) init (5a0240 = zoomToExtents)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/FactoryDtors.cpp": {
+  "source": "rebuild/2008-06/native-classes/Stopgap9_FactoryDtors.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// STOPGAP: functional rewrites of 7 FactoryProduct<X,...> destructor bodies (registry folded them all to one name), not exact",
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: each original (disassembly + RTTI of the stored vtable) re-stores ~10 vtable pointers of FactoryProduct<X,Base,...>",
+     "//   (this+0,0x10,0x14,0x20,0x24,0x44,0x64,0x84,0xa4,0xc4; 005d3bc0 also +0x130) then tail-jumps to 0055a540 = RBX::Instance::~Instance.",
+     "//   0040a0e0 AuthoringSettings(GlobalSettings::Item)  004a9b70 NetworkSettings(Item)  00563b40 DebugSettings(Item)",
+     "//   005bf0d0 GameSettings(Item)  005d1cb0 SpawnerService(Instance)  0062ba70 FlagStandService(Instance)",
+     "//   005d3bc0 ShirtGraphic(CharacterAppearance).",
+     "//   The vtable stores are redundant (Instance::~Instance restores its own vtables first), so the stopgap only calls it.",
+     "// Link spellings: _fn_<addr> (alias), @fn_<addr>@4/@8, ?fn_<addr>@Local_xxxx@@QAEXXZ (thiscall member)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/ServiceLookups.cpp": {
+  "source": "rebuild/2008-06/native-classes/StopgapServiceLookups2008.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// STOPGAP: typed ServiceProvider lookups replacing folded ?get@S@@QAEPAXXZ and stale AutoRecover_0045de20",
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/network/Msvcp90Inf.cpp": {
+  "source": "rebuild/2008-06/native-classes/StopgapMsvcp90Inf.cpp",
+  "build": {
+   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// STOPGAP 2008-06: data symbol __Inf (MSVCP90's exported `_Inf`, xmath.h _Dconst). Objs compiled without dllimport",
+     "// (numeric_limits<double>::infinity in 004a6ea0.obj, pre5961_pre5871_unplaced.lib(005e7d80.obj)) reference the plain",
+     "// `__Inf`; the link only has `__imp___Inf` (msvcprt.lib), and a data import cannot be aliased, so it is unresolved",
+     "// (address 0 -> crash). Define it locally with the IEEE +inf bit pattern. Remove once those objs are rebuilt with",
+     "// dllimport. Layout: _Dconst = union {unsigned short _Word[8]; float; double; long double} (VS2008 xmath.h);",
+     "// +inf double = 0x7FF0000000000000 -> little-endian _Word[3] = 0x7FF0."
     ]
    }
   ]

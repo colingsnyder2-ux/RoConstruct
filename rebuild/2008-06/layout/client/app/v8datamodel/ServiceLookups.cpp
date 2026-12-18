@@ -1,10 +1,10 @@
 // =============================================================================
-// Fn_00415d30.cpp
+// StopgapServiceLookups2008.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Fn_00415d30.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/StopgapServiceLookups2008.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,25 +16,32 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "LuaBridge2008/LuaArguments2008.h"
-#include "LuaBridge2008/LuaEnumBridge2008.h"
-#include "LuaBridge2008/LuaInstanceBridge2008.h"
-#include "script/LuaAtomicClasses.h"
-#include "v8datamodel/JointInstance.h"
-#include "v8datamodel/Value.h"
-#include "v8tree/Instance.h"
-#include "v8xml/SerializerV2.h"
-#include "v8xml/XmlElement.h"
-#include "util/ContentId.h"
-#include "util/Name.h"
-#include <boost/weak_ptr.hpp>
-#include <cstring>
-#include "reflection/reflection.h"
-#include <G3D/Vector3.h>
-#include <G3D/CoordinateFrame.h>
-#include <G3D/Color3.h>
-#include <G3D/ReferenceCount.h>
+#include "v8datamodel/UserController.h"
+#include "v8datamodel/Lighting2008.h"
+#include "v8datamodel/GeometryService.h"
+#include "util/RunStateOwner.h"
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template bool RBX::Reflection::Value::isType<RBX::ContentId>(void)const;
+extern "C" RBX::ControllerService* __fastcall fn_0045de20(const RBX::ServiceProvider* self, int)
+{
+	return self->create<RBX::ControllerService>();
+}
+
+extern "C" RBX::Lighting* __fastcall fn_004b3380(const RBX::ServiceProvider* self, int)
+{
+	return self->find<RBX::Lighting>();
+}
+
+extern "C" RBX::RunService* __fastcall fn_00452c80(const RBX::ServiceProvider* self)
+{
+	return self->find<RBX::RunService>();
+}
+
+extern "C" RBX::GeometryService* __fastcall fn_006447b0(const RBX::ServiceProvider* self)
+{
+	return self->find<RBX::GeometryService>();
+}
+
+extern "C" RBX::ControllerService* fn_005a3330(const RBX::Instance* context)
+{
+	return RBX::ServiceProvider::create<RBX::ControllerService>(context);
+}
