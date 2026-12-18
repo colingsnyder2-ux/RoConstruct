@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0043d0d0.cpp
+// AutoRecover_004e9f40.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0043d0d0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004e9f40.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,10 +16,32 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <string>
+struct S {
+    int f(int a, int b, int c);
+};
 
-// INFERRED: Object contains a string at offset 0x14.
-extern "C" void __fastcall fn_0043d0d0(void* self, int)
+// StringConverter<CoordinateFrame>::convertToValue
+extern "C" bool __cdecl fn_0060a2f0(int* p);
+
+// INFERRED: the value stored at offset 0 is the address of an unknown global (likely a vtable)
+extern "C" char g_00826eb8;
+
+// INFERRED: unnamed target, so it is defined as the fixed-name extern "C" __fastcall function
+extern "C" int __fastcall fn_004e9f40(S* self, int unusedEdx, int a, int b, int c)
 {
-    reinterpret_cast<std::string*>(static_cast<char*>(self) + 0x14)->~basic_string();
+    int local[2];
+    local[0] = a;
+    local[1] = b;
+    *(int*)self = 0;
+    if (!fn_0060a2f0(local)) {
+        int* p = (int*)((char*)self + 8);
+        if (p) {
+            p[0] = local[0];
+            p[1] = local[1];
+        }
+        *(int*)self = (int)&g_00826eb8;
+        return (int)self;
+    }
+    *(int*)self = 0;
+    return (int)self;
 }

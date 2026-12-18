@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004490c0.cpp
+// AutoRecover_004ea2c0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004490c0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004ea2c0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,30 +16,29 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: object layout; only the two floats at +0x14c (lower bound) and +0x150 (value) are used.
-#include "v8tree/Instance.h"
-struct ClampedFloatObject {
-    char  pad[0x14c];
-    float minValue;   // +0x14c
-    float value;      // +0x150
+extern "C" char g_00826f6c[];   // INFERRED: unnamed global at 0x00826f6c in the original
+struct Local_004ea2c0 {
+    int f(int a, int b, int c);
 };
 
-// INFERRED: global float upper bound at 0x8163a4
-extern "C" float g_float_008163a4;
-// INFERRED: property descriptor at 0x96d49c, passed to the change notifier
-extern "C" char g_desc_0096d49c[];
+// INFERRED: callee takes a pointer to an 8-byte output and (by stack) the string reference pair
+extern "C" bool __cdecl fn_0060a2f0(int* p);
 
-// INFERRED: tail-called thiscall helper (property-changed raise) taking a descriptor pointer
-
-extern "C" void __fastcall fn_004490c0(ClampedFloatObject* self, int unusedEdx, float v)
+extern "C" Local_004ea2c0* __fastcall fn_004ea2c0(Local_004ea2c0* self, int unusedEdx, int a, int b, int c)
 {
-    float upper = g_float_008163a4;
-    const float* p = (v > self->minValue) ? &v : &self->minValue;
-    if (!(upper > *p))
-        p = &upper;
-    float result = *p;
-    if (self->value != result) {
-        self->value = result;
-        ((RBX::Instance*)self)->raisePropertyChanged(*(const RBX::Reflection::PropertyDescriptor*)(g_desc_0096d49c));
+    int local[2];
+    local[0] = a;
+    local[1] = b;
+    *(int*)self = 0;
+    if (!fn_0060a2f0(local)) {
+        int* p = (int*)((char*)self + 8);
+        if (p) {
+            p[0] = local[0];
+            p[1] = local[1];
+        }
+        *(int*)self = ((int)&g_00826f6c);
+        return self;
     }
+    *(int*)self = 0;
+    return self;
 }

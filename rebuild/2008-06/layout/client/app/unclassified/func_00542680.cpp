@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007ff380.cpp
+// AutoRecover_00542680.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/humanoid/AutoRecover_007ff380.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00542680.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,35 +16,23 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <new>
+struct Obj542680;
+extern "C" int __fastcall fn_005429e0(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall fn_00544320(void* self, int unusedEdx, int a1);
+// INFERRED: unwind state 0 after the first call means the base part is destroyed on exception.
+// Real base dtor is unknown, so the unwind funclet will not match exactly.
+extern "C" void __fastcall fn_unwind_542680(void* self);
 
-// INFERRED: minimal stand-ins for the RBX types so the real mangled symbol is produced.
-namespace RBX
+struct BaseGuard542680 {
+    void* p;
+    ~BaseGuard542680() { fn_unwind_542680(p); }
+};
+
+extern "C" Obj542680* __fastcall fn_00542680(Obj542680* self, int unusedEdx, int a1, int a2)
 {
-    class TextureId {};
-    namespace Reflection
-    {
-        struct PropBase {
-            virtual ~PropBase() {}
-        };
-        // INFERRED: owning member destroyed after the BoundProp body, before the base vptr reset
-        struct Owned {
-            void* p;
-            ~Owned() {
-                if (p)
-                    ::operator delete(p);
-            }
-        };
-        template<class T, int N>
-        class BoundProp : public PropBase {
-        public:
-            int pad[5];
-            Owned owned;
-        };
-    }
-    class Sky {
-    public:
-        static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
-    };
-    Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+    fn_005429e0(self, 0, a1);
+    BaseGuard542680 g = { self };
+    fn_00544320((char*)self + 0xc, 0, a2);
+    g.p = 0;
+    return self;
 }

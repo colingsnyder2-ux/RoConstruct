@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0048e620.cpp
+// AutoRecover_005428f0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0048e620.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_005428f0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,27 +16,32 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-extern "C" int __fastcall fn_0048d9e0(void* self, int unusedEdx, int a1, int a2);
+// INFERRED: the disassembly pushes no stack arguments, so the helper is declared
+// with no extra arguments, which differs from the inferred 2-arg signature. It is
+// probably the default constructor of a Vector2<float> member.
+extern "C" int __fastcall fn_005445d0(void* self, int unusedEdx);
 
-extern "C" void* _AddressOfReturnAddress(void);
-#pragma intrinsic(_AddressOfReturnAddress)
-
-// INFERRED: the original reads two stack dwords (object, const char*) and returns with
-// a plain ret, so no callee-cleaned stack args. The required signature is
-// (self, unusedEdx) with 0 stack args, so the two real args are read from the caller's
-// stack right above the return address.
-extern "C" void* __fastcall fn_0048e620(void* self, int unusedEdx)
+namespace Wml
 {
-    void** ra = (void**)_AddressOfReturnAddress();
-    void* obj = ra[1];
-    const char* s = (const char*)ra[2];
 
-    volatile int dummy = 0; // INFERRED: dead local stored to [esp+4]
-    (void)dummy;
-    const char* p = s;
-    while (*p++ != '\0') {
-    }
-    const char* end = s + (p - (s + 1));
-    fn_0048d9e0(obj, 0, (int)s, (int)end);
-    return obj;
+template <class Real>
+class ConvexHull2 {
+public:
+    class SortedVertex {
+    public:
+        SortedVertex();
+        // INFERRED: member layout (point plus index); only the first member is initialised by the helper.
+        Real m_afTuple[2];
+        int m_iIndex;
+    };
+};
+
+template <class Real>
+ConvexHull2<Real>::SortedVertex::SortedVertex()
+{
+    fn_005445d0(this, 0);
 }
+
+template ConvexHull2<float>::SortedVertex::SortedVertex();
+
+} // namespace Wml

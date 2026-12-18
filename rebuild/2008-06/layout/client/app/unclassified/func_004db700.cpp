@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0048b8a0.cpp
+// AutoRecover_004db700.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0048b8a0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004db700.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,26 +16,34 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: signature from the disassembly (thiscall, 3 stack args, ret 0xc); the arg types are guesses.
-#include <new>
-#include <G3D/Vector2.h>
-#include <G3D/Vector2int16.h>
-struct Vec2 { float x, y; };
-struct Vec2i16 { short x, y; };
+#include <typeinfo>
 
-// INFERRED: callee at +0xc in the vtable of the object at [arg+0x18]; takes (ptr, Vector2int16*).
-struct Target { virtual void v0(); virtual void v1(); virtual void v2(); virtual void set(void* sub, Vec2i16* v); };
-struct Holder { char pad[0x18]; Target* target; };
+// INFERRED: boost::function-style functor manager; 8-byte small buffer, typeid at 0x941238 is the stored functor type.
+struct FunctorBuf {
+    const void* a;
+    const void* b;
+};
 
-// G3D::Vector2int16::Vector2int16(const Vector2&)
+struct StoredFunctor {
+    const void* a;
+    const void* b;
+};
 
-extern "C" void __fastcall fn_0048b8a0(char* self, int unusedEdx, const Vec2* pair, Holder* a, Holder* b)
+extern "C" void fn_004db700(const FunctorBuf* in, FunctorBuf* out, int op)
 {
-    Vec2i16 v;
-    ::new (&v) G3D::Vector2int16(*(const G3D::Vector2*)(pair));
-    a->target->set(self ? self + 0x14 : 0, &v);
-
-    Vec2i16 w;
-    ::new (&w) G3D::Vector2int16(*(const G3D::Vector2*)(pair + 1));
-    b->target->set(self ? self + 0x14 : 0, &w);
+    if (op == 3) {
+        out->a = &typeid(StoredFunctor);
+        return;
+    }
+    if (op == 0) {
+        if (out) {
+            out->a = in->a;
+            out->b = in->b;
+        }
+        return;
+    }
+    if (op == 1)
+        return;
+    const std::type_info* t = (const std::type_info*)out->a;
+    out->a = (*t == typeid(StoredFunctor)) ? (const void*)in : 0;
 }

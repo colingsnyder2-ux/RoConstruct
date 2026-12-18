@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00492e00.cpp
+// AutoRecover_004e9ee0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00492e00.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004e9ee0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,35 +16,35 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: Src/Dst are opaque polymorphic types; real names unknown (TDs 0x92907c / 0x92e15c).
-// Src has a parent pointer at +0x104 (vptr + 0x100 bytes of unknown members).
-struct Dst;
-struct Src {
-    virtual ~Src() {}
-    char pad[0x100];
-    Src* parent; // +0x104
-};
-struct Dst : Src {
+extern "C" char g_00826eb0[];   // INFERRED: unnamed global at 0x00826eb0 in the original
+#include <string>
+
+// INFERRED: the callee takes the std::string by const reference plus the output
+// pointer; the disassembly pushes one stack arg (&local) with the string
+// reference carried in the stack slot as the 3rd argument.
+struct Local_004e9ee0 {
+    int vtbl;
+    int pad;
+    int val[2];
 };
 
-namespace RBX
-{
-class RunService;
-class ServiceProvider {
-public:
-    template<class T> T* create() const;
-};
-template<> RunService* ServiceProvider::create<RunService>() const;
-}
-// ServiceProvider::create<RunService>() const @0x4530f0 (identity registry, body-exact)
+extern "C" bool __cdecl fn_0060a2f0(int* out);
 
-// INFERRED: cdecl; walks the parent chain to the first Dst ancestor-or-self, then tail-calls fn_004530f0.
-extern "C" void* fn_00492e00(Src* node)
+extern "C" Local_004e9ee0* __fastcall fn_004e9ee0(Local_004e9ee0* self, int unusedEdx, int a, int b, int c)
 {
-    for (; node; node = node->parent) {
-        Dst* d = dynamic_cast<Dst*>(node);
-        if (d)
-            return reinterpret_cast<RBX::ServiceProvider*>(d)->create<RBX::RunService>();
+    int local[2];
+    local[0] = a;
+    local[1] = b;
+    self->vtbl = 0;
+    if (!fn_0060a2f0(local)) {
+        int* p = (int*)((char*)self + 8);
+        if (p) {
+            p[0] = local[0];
+            p[1] = local[1];
+        }
+        self->vtbl = ((int)&g_00826eb0);
+        return self;
     }
-    return 0;
+    self->vtbl = 0;
+    return self;
 }

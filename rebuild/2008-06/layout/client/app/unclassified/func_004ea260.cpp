@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_004ab470.cpp
+// AutoRecover_004ea260.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004ab470.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004ea260.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -15,11 +15,30 @@
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
-#include "v8tree/Service.h"
 
-// INFERRED: function-local static of ServiceProvider::newIndex() result; guard bit 0 at 0x97145c, value at 0x971458.
+extern "C" char g_00826f64[];   // INFERRED: unnamed global at 0x00826f64 in the original
+struct Local_004ea260 {
+    int f(int a, int b, int c);
+};
 
-extern "C" unsigned int fn_004ab470() {
-    static unsigned int value = (unsigned int)RBX::ServiceProvider::newIndex();
-    return value;
+// INFERRED: convertToValue(const std::string&, CoordinateFrame&) analog; first stack arg is passed through a local 2-dword block
+extern "C" bool __cdecl fn_0060a2f0(int* p);
+
+extern "C" int __fastcall fn_004ea260(Local_004ea260* self, int unusedEdx, int a, int b, int c)
+{
+    int local[2];
+    local[0] = a;
+    local[1] = b;
+    *(int*)self = 0;
+    if (!fn_0060a2f0(local)) {
+        int* p = (int*)((char*)self + 8);
+        if (p) {
+            p[0] = local[0];
+            p[1] = local[1];
+        }
+        *(int*)self = ((int)&g_00826f64);
+        return (int)self;
+    }
+    *(int*)self = 0;
+    return (int)self;
 }
