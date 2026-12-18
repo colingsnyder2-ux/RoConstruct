@@ -1,21 +1,3 @@
-// =============================================================================
-// AutoRecover_004459f0.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/AddrRange_00444000-00445fff.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
 // INFERRED: the two MSVCR90 imports are called through function-pointer slots
 // (0x802878 = type_info::operator==, 0x802864 = std::bad_cast ctor), as in the analog.
 extern void (__thiscall *construct_bad_cast)(void *, const char *);
@@ -26,10 +8,11 @@ extern bool (__thiscall *type_info_equal)(const void *, const void *);
 // 0x929614: type_info of the empty any placeholder
 extern "C" char g_00929614[];
 // 0x92bef8: type_info of the requested type
-extern "C" char g_00931034[];
+extern "C" char g_00949c78[];
 // 0x80ba2c: vtable of bad_any_cast
 extern "C" char g_0080ba2c[];
 
+// boost::throw_exception<boost::bad_any_cast>(const bad_any_cast&) at 0x0040a3f0
 extern "C" __declspec(noreturn) void __cdecl fn_0040a3f0(const void *);
 
 struct Holder
@@ -52,7 +35,7 @@ inline BadCast::BadCast()
     storage[0] = reinterpret_cast<unsigned long>(g_0080ba2c);
 }
 
-extern "C" void *__cdecl fn_004459f0(Holder **operand)
+extern "C" void *__cdecl fn_00597a00(Holder **operand)
 {
     if (operand)
     {
@@ -60,7 +43,7 @@ extern "C" void *__cdecl fn_004459f0(Holder **operand)
             ? (*operand)->type()
             : static_cast<const void *>(g_00929614);
 
-        if (type_info_equal(type, static_cast<const void *>(g_00931034)))
+        if (type_info_equal(type, static_cast<const void *>(g_00949c78)))
         {
             void *result = reinterpret_cast<char *>(*operand) + 4;
             if (result)
@@ -70,4 +53,38 @@ extern "C" void *__cdecl fn_004459f0(Holder **operand)
 
     BadCast error;
     fn_0040a3f0(&error);
+}
+
+// 00597740: Value::genericConvert<TextureId> (inactive, draft)
+#include "reflection/type.h"
+#include "util/Sound.h"
+#include "util/TextureId.h"
+#include "util/Utilities.h"
+#include "G3D/format.h"
+#include "AppUnit594_2008/TextureIdType2008.h"
+#include <stdexcept>
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		template<>
+		TextureId& Value::genericConvert<TextureId>()
+		{
+			TextureId* id = boost::any_cast<TextureId>(&value);
+			if (id)
+				return *id;
+			if (isType<std::string>())
+			{
+				Soundscape::SoundId v;
+				if (StringConverter<Soundscape::SoundId>::convertToValue(*boost::any_cast<std::string>(&value), v))
+				{
+					value = v;
+					_type = &Type::singleton<ContentId>();
+					return *boost::any_cast<TextureId>(&value);
+				}
+			}
+			throw std::runtime_error(G3D::format("Unable to cast %s to %s", _type->tag.name.c_str(), Type::singleton<ContentId>().tag.name.c_str()));
+		}
+	}
 }
