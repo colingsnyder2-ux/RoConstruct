@@ -44728,21 +44728,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/util/XBoolItemRecovery_0043d330.cpp": {
-  "source": "rebuild/2008-06/native-classes/XBoolItemRecovery_0043d330.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// 2008-06 native XBoolItem editor row (inactive until owner integration)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/BoostStringBindInvoker_00577630.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/BoostStringBindInvoker_00577630.cpp",
@@ -46100,101 +46085,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/gui/Fn_00642750.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00642750.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/partchunk-profile"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/partchunk-profile",
-     "// 00642750 public: bool __thiscall RBX::GuiDrawImage::setImage(class RBX::Adorn *,class RBX::TextureId const &) as its own unit (hand-written fix of extract_fn.py output from Fn_00642750.cpp), no afx prelude; body identical to the source unit."
-    ]
-   },
-   {
-    "line": 10,
-    "text": [
-     "// 006426f0: ContentProvider::hasContent(ContentId) by value, then Textures::getTextureProxy 00677d30."
-    ]
-   },
-   {
-    "line": 19,
-    "text": [
-     "// 00642750: string != currentTexture 0055bd60; resets normal, hover, down, disable (in that order) and size; the",
-     "// \"_ovr.png\" 0084a840 / \"_dn.png\" 0084a838 / \"_ds.png\" 0084a830 variants of the id less its 4-character extension."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/gui/Fn_0064edb0.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0064edb0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// hand-written: 0064edb0 MenuItem::render2d as its own unit (body from GuiWidgets2008MenuItem.cpp)",
-     "// 2008-06 native RBX::MenuItem::render2d 0064edb0 (slot 24 of 0084b5f4), the last row of the MenuItem unit",
-     "// 0064ebf0..0064ef90 that native-classes/WidgetMenuItem.cpp (tests/record_native_widget.py) does not compile. Class and",
-     "// layout in native-headers/gui/WidgetMenuItem.h (read-only here); verified by tests/record_native_gui_widgets2008.py.",
-     "//",
-     "// Read from the original: widgetState +0x144 HOVER / DOWN_OVER (0064edda) -> adorn->rect2d (slot 11, 0064ee1a) of the",
-     "// inline GuiItem::getMyRect2D (getMyRect 00573310, Rect2D::xyxy 004f35d0) in the colour 00573250; isEnabled (slot 30) is",
-     "// called twice, the first result unused (0064ee1c..0064ee23); the title colour is 005731d0 when enabled, else 00573210;",
-     "// verb (+0x148, read directly) && verb->isChecked() (Verb slot 3, 0064ee51) prefixes \"x \" (0084b670) to getTitle()",
-     "// (slot 22); label2d 00573360 with Color4::clear 007baf10 and XAlign 1 (XALIGN_LEFT); then, when accelerator (+0x14c)",
-     "// is not empty (_Mysize +0x160 at 0064ef32), the accelerator with XAlign 0 (XALIGN_RIGHT).",
-     "// The three GuiItem colour getters have no evidence names: 00573250 (0.7, 0.7, 0.7, 1), 005731d0 (0.3, 0.3, 0.3, 1),",
-     "// 00573210 (0.6, 0.6, 0.6, 1) are written as menuSelect / menuEnabledFill / menuDisabledFill of gui/Gui.h (codegen",
-     "// analogs; the recorder binds them by their call sites).",
-     "//",
-     "// VerbWidget::getVerb (the donor's protected accessor) is inline in native-headers/gui/Widget.h."
-    ]
-   },
-   {
-    "line": 22,
-    "text": [
-     "// 0064edb0"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/gui/Fn_00650cc0.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n259_client_app_gui_Fn_00650cc0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast",
-     "// =============================================================================",
-     "// Fn_00650cc0.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/gui/Fn_00650cc0.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/gui/Fn_00651250.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_00651250.cpp",
   "build": {
@@ -46236,21 +46126,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
      "// 00652e90 protected: void __thiscall std::vector<class std::vector<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::allocator<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > >,class std::allocator<class std::vector<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::allocator<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > > > >::_Insert_n(class std::_Vector_const_iterator<class std::vector<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::allocator<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > >,class std::allocator<class std::vector<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::allocator<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > > > >,unsigned int,class std::vector<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::allocator<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > > const &) as its own unit (template mode, extract_fn.py; includes from ScoreHud.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/gui/Fn_00654d20.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00654d20.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast",
-     "// 00654d20 protected: void __thiscall RBX::ScoreHud::BuildBoardData(class RBX::BoardData &) as its own unit (generated by extract_fn.py from ScoreHudLeaderboard2008.cpp), no afx prelude; body identical to the source unit."
     ]
    }
   ]
@@ -46399,28 +46274,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT",
      "// 00586b10 RBX::Script::requestCode as its own unit (hand-written: no afx prelude; ContentProvider::sub_00562730 is requestContentString)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/script/Fn_005a8720.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_005a8720.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// 005a8720 hand-written: RBX::getVersion (root referrer recovery for openState 005aefa0)",
-     "// roc-sym: ?getVersion@RBX@@YAHPAUlua_State@@@Z"
-    ]
-   },
-   {
-    "line": 9,
-    "text": [
-     "// 005a8720"
     ]
    }
   ]
@@ -46585,36 +46438,6 @@
     "text": [
      "// STOPGAP: reconstructed 2008-06 YieldingThreads body; original func_00621590 identity remains unresolved.",
      "// Masked native check matched the original range 00621590-006217ca (573 bytes); owner link/runtime proof remains open."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/tool/Fn_0063ed20.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0063ed20.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast",
-     "// 0063ed20 RBX::ResizeTool::onMouseUp hand-written unit (R3 manual, body from ResizeToolMethods.cpp)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/tool/Fn_00666100.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00666100.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// 00666100 hand-written public: virtual class RBX::MouseCommand * __thiscall RBX::PartDragTool::onMouseUp(class RBX::UIEvent const &) as its own unit (generated by extract_fn.py from AppUnit660_2008PartDragTool.cpp), no afx prelude; body identical to the source unit."
     ]
    }
   ]
@@ -46951,22 +46774,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/util/Fn_005693a0.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_005693a0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /D_AFXDLL",
-     "// hand-written 005693a0 RBX::StandardOut::print(MessageType, const char*, ...) (body from Leaves2008StandardOut.cpp)",
-     "// roc-sym: ?print@StandardOut@RBX@@QAAXW4MessageType@2@PBDZZ"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/Fn_00569780.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_00569780.cpp",
   "build": {
@@ -47134,21 +46941,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast",
      "// 005be790 StringConverter<float>::convertToValue hand-written unit (body from StringConverterTemplates2008.cpp)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/util/Fn_005c3fd0.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_005c3fd0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /GS-"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /GS-",
-     "// 005c3fd0 public: void __thiscall RBX::Profiling::CountProfiler::sample(unsigned int) as its own unit (generated by extract_fn.py from Profiling.cpp), no afx prelude; body identical to the source unit."
     ]
    }
   ]
@@ -47831,13 +47623,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/Fn_0050d800.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0050d800.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/g3d-image-2008"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/Fn_00557780.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_00557780.cpp",
   "build": {
@@ -48100,111 +47885,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/Fn_00580c00.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00580c00.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /D_AFXDLL",
-     "// hand-written 00580c00 RBX::GroupSelectionVerb::doIt (body + file-local helper from GroupSelectionVerb.cpp)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Fn_005812b0.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_005812b0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// 005812b0 hand-written public: virtual void __thiscall RBX::RotateAxisCommand::doIt(class RBX::IDataState *) as its own unit (generated by extract_fn.py from RotateAxisAction.cpp), no afx prelude; body identical to the source unit."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Fn_00581750.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00581750.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// hand-written: 00581750 MoveDownSelectionVerb::doIt as its own unit (body from MoveDownSelectionVerb.cpp, flags from AppUnit580CameraVerbs.cpp)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Fn_00581920.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00581920.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// 00581920 PrimaryControllerCommand::doIt hand-written (body from ControllerActions.cpp)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Fn_00581960.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00581960.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// 00581960 SecondaryControllerCommand::doIt hand-written (body from ControllerActions.cpp)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Fn_00582990.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00582990.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// hand-written 00582990 WeldSelectionVerb::doIt: from WeldSnapActions.cpp as its own unit; checkRunPermissions static noinline as in the original unit"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Fn_00582a70.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00582a70.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// hand-written 00582a70 SnapSelectionVerb::doIt: from WeldSnapActions.cpp as its own unit; checkRunPermissions static noinline as in the original unit"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/Fn_0059b5b0.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_0059b5b0.cpp",
   "build": {
@@ -48342,21 +48022,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast",
      "// 005d7b60 public: virtual class G3D::Vector3 __thiscall RBX::Reflection::PropDescriptor<class RBX::Humanoid,class G3D::Vector3>::GetSetImpl<class G3D::Vector3 const & (__thiscall RBX::Humanoid::*)(void)const ,void (__thiscall RBX::Humanoid::*)(class G3D::Vector3 const &)>::getValue(class RBX::Reflection::DescribedBase const *)const  as its own unit (template mode, extract_fn.py; includes from Humanoid2008.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Fn_005dcd90.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_005dcd90.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast",
-     "// 005dcd90 public: virtual void __thiscall RBX::Message::render2d(class RBX::Adorn *) as its own unit (generated by extract_fn.py from Message.cpp), no afx prelude; body identical to the source unit."
     ]
    }
   ]
@@ -48507,21 +48172,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /DNDEBUG /D_MBCS /I{headers}-parent",
      "// 0063b260 public: virtual void __thiscall RBX::Reflection::BoundProp<double,1>::BoundPropGetSet<class RBX::Value<double,&char * RBX::sDoubleValue> >::setValue(class RBX::Reflection::DescribedBase *,double const &)const  as its own unit (template mode, extract_fn.py; includes from StopgapLuaPush2008.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Fn_006406a0.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_006406a0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast",
-     "// 006406a0 RBX::AxisMoveTool::onMouseUp hand-written unit (R3 manual, body from AxisMoveToolMethods.cpp)."
     ]
    }
   ]
@@ -51962,36 +51612,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/Fn_00500ca0.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00500ca0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast",
-     "// 00500ca0 public: void __thiscall RBX::ViewNew::LevelBuilder::buildFace(enum RBX::NormalId,enum RBX::ViewNew::LevelBuilder::Purpose) as its own unit (generated by extract_fn.py from ViewNewQuadVolume.cpp), no afx prelude; body identical to the source unit."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/Fn_00580d10.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00580d10.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// hand-written: 00580d10 UngroupSelectionVerb::doIt as its own unit (body from UngroupSelectionVerb.cpp)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/Fn_00583570.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_00583570.cpp",
   "build": {
@@ -52156,23 +51776,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string"
   },
   "notes": []
- },
- "rebuild/2008-06/layout/client/app/unclassified/NMX_FamA_RaisePropertyChanged_0040db00.cpp": {
-  "source": "rebuild/2008-06/native-classes/NMX_FamA_RaisePropertyChanged_0040db00.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /DNMC=1 /DNMP=2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_nm2 /I{headers}/_scratch_famA /I{headers}"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /DNMC=1 /DNMP=2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_nm2 /I{headers}/_scratch_famA /I{headers}",
-     "// EXACT 160 B: scratch header edits (_scratch_nm2): reflection/property.h ConstProperty ctor without RBXASSERT(isMemberOf); v8tree/PropertyChanged.h ctor `: property(value)` (NMV=1).",
-     "// 2008-06 Instance::raisePropertyChanged 0040db00 (inactive). Body per the donor Instance.h; needs the scratch Instance.h",
-     "// declaring event_propertyChanged (00973f48) and unit-local inline Property/PropertyChanged copy ctors (see NotifierRaiseTemplatesB2008.cpp)."
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/unclassified/OneBuildBackpack.cpp": {
   "source": "work/native-client/one-build-extras/OneBuildBackpack.cpp",
@@ -52987,29 +52590,6 @@
      "// were dup rows. Flags and headers as Feature.cpp (the unit's other rows); /MD defines _DLL, so the STL is msvcp90 imports.",
      "// Body: the roc_trial shape (INSET as a two-iteration loop over uv[i] with the 2016 sign helper), which compiled to the",
      "// 625 B the n55 extract supplied; Feature.cpp's two-statement spelling is the 627 B near miss documented there."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/Fn_005a9320.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_005a9320.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/scriptevent-double"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/scriptevent-double",
-     "// 005a9320 hand-written: RBX::ScriptContext::print (root referrer recovery for openState 005aefa0)",
-     "// roc-sym: ?print@ScriptContext@RBX@@CAHPAUlua_State@@@Z",
-     "// are the committed ScriptContextLifetime.cpp (compiled unchanged by the recorder)."
-    ]
-   },
-   {
-    "line": 26,
-    "text": [
-     "// 005a9320"
     ]
    }
   ]
@@ -56519,13 +56099,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/Unit_00438060.cpp": {
-  "source": "rebuild/2008-06/native-classes/Unit_00438060.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/g3d-6.09/source/GLG3Dcpp /I{headers}/../../../tools/libs/g3d-6.09/source /I{headers}/../../../tools/rbxgs/Client/App"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/app/unclassified/ViewNewBrickCacheRecovery2008.cpp": {
   "source": "rebuild/2008-06/native-classes/ViewNewBrickCacheRecovery2008.cpp",
   "build": {
@@ -57345,13 +56918,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/Fn_0066f6e0.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0066f6e0.cpp",
-  "build": {
-   "flags": "/I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": []
  },
  "rebuild/2008-06/layout/client/app/unclassified/ContactManagerHit2008.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_fix_ContactManagerHit2008.cpp",
@@ -59348,37 +58914,6 @@
   "build": {},
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/unclassified/Exact_005cb530.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n274_client_app_unclassified_Exact_005cb530.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /EHsc /MD /fp:fast",
-     "// =============================================================================",
-     "// Exact_005cb530.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/unclassified/Exact_005cb530.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/Exact_0060f9b0.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n256_client_app_unclassified_Exact_0060f9b0.cpp",
   "build": {
@@ -60410,6 +59945,471 @@
     "text": [
      "// 00501400 (reconciled with AppUnit500Profiler.cpp, which builds it with external linkage): the target",
      "// multiplies t1Hi through _allmul (006a16d0) by 0x100000000 and shift-subtracts t0Hi."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/gui/GuiDrawImage_setImage.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00642750.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/partchunk-profile"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/partchunk-profile",
+     "// 00642750 public: bool __thiscall RBX::GuiDrawImage::setImage(class RBX::Adorn *,class RBX::TextureId const &) as its own unit (hand-written fix of extract_fn.py output from Fn_00642750.cpp), no afx prelude; body identical to the source unit."
+    ]
+   },
+   {
+    "line": 10,
+    "text": [
+     "// 006426f0: ContentProvider::hasContent(ContentId) by value, then Textures::getTextureProxy 00677d30."
+    ]
+   },
+   {
+    "line": 19,
+    "text": [
+     "// 00642750: string != currentTexture 0055bd60; resets normal, hover, down, disable (in that order) and size; the",
+     "// \"_ovr.png\" 0084a840 / \"_dn.png\" 0084a838 / \"_ds.png\" 0084a830 variants of the id less its 4-character extension."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/gui/MenuItem_render2d.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_0064edb0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// hand-written: 0064edb0 MenuItem::render2d as its own unit (body from GuiWidgets2008MenuItem.cpp)",
+     "// 2008-06 native RBX::MenuItem::render2d 0064edb0 (slot 24 of 0084b5f4), the last row of the MenuItem unit",
+     "// 0064ebf0..0064ef90 that native-classes/WidgetMenuItem.cpp (tests/record_native_widget.py) does not compile. Class and",
+     "// layout in native-headers/gui/WidgetMenuItem.h (read-only here); verified by tests/record_native_gui_widgets2008.py.",
+     "//",
+     "// Read from the original: widgetState +0x144 HOVER / DOWN_OVER (0064edda) -> adorn->rect2d (slot 11, 0064ee1a) of the",
+     "// inline GuiItem::getMyRect2D (getMyRect 00573310, Rect2D::xyxy 004f35d0) in the colour 00573250; isEnabled (slot 30) is",
+     "// called twice, the first result unused (0064ee1c..0064ee23); the title colour is 005731d0 when enabled, else 00573210;",
+     "// verb (+0x148, read directly) && verb->isChecked() (Verb slot 3, 0064ee51) prefixes \"x \" (0084b670) to getTitle()",
+     "// (slot 22); label2d 00573360 with Color4::clear 007baf10 and XAlign 1 (XALIGN_LEFT); then, when accelerator (+0x14c)",
+     "// is not empty (_Mysize +0x160 at 0064ef32), the accelerator with XAlign 0 (XALIGN_RIGHT).",
+     "// The three GuiItem colour getters have no evidence names: 00573250 (0.7, 0.7, 0.7, 1), 005731d0 (0.3, 0.3, 0.3, 1),",
+     "// 00573210 (0.6, 0.6, 0.6, 1) are written as menuSelect / menuEnabledFill / menuDisabledFill of gui/Gui.h (codegen",
+     "// analogs; the recorder binds them by their call sites).",
+     "//",
+     "// VerbWidget::getVerb (the donor's protected accessor) is inline in native-headers/gui/Widget.h."
+    ]
+   },
+   {
+    "line": 22,
+    "text": [
+     "// 0064edb0"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/gui/ChatOutput_onEvent.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_n259_client_app_gui_Fn_00650cc0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast",
+     "// =============================================================================",
+     "// Fn_00650cc0.cpp",
+     "// =============================================================================",
+     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
+     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
+     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
+     "//   Path    : rebuild/2008-06/layout/client/app/gui/Fn_00650cc0.cpp",
+     "//",
+     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
+     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
+     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
+     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
+     "// server match or a runtime gate.",
+     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
+     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
+     "// rebuild/2008-06/layout/evidence.json.",
+     "// ============================================================================="
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/gui/ScoreHud_BuildBoardData.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00654d20.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast",
+     "// 00654d20 protected: void __thiscall RBX::ScoreHud::BuildBoardData(class RBX::BoardData &) as its own unit (generated by extract_fn.py from ScoreHudLeaderboard2008.cpp), no afx prelude; body identical to the source unit."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/script/getVersion.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_005a8720.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// 005a8720 hand-written: RBX::getVersion (root referrer recovery for openState 005aefa0)",
+     "// roc-sym: ?getVersion@RBX@@YAHPAUlua_State@@@Z"
+    ]
+   },
+   {
+    "line": 9,
+    "text": [
+     "// 005a8720"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/ViewNew_LevelBuilder.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00500ca0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast",
+     "// 00500ca0 public: void __thiscall RBX::ViewNew::LevelBuilder::buildFace(enum RBX::NormalId,enum RBX::ViewNew::LevelBuilder::Purpose) as its own unit (generated by extract_fn.py from ViewNewQuadVolume.cpp), no afx prelude; body identical to the source unit."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/CAHPAUlua_State_ScriptContext.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_005a9320.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/scriptevent-double"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/scriptevent-double",
+     "// 005a9320 hand-written: RBX::ScriptContext::print (root referrer recovery for openState 005aefa0)",
+     "// roc-sym: ?print@ScriptContext@RBX@@CAHPAUlua_State@@@Z",
+     "// are the committed ScriptContextLifetime.cpp (compiled unchanged by the recorder)."
+    ]
+   },
+   {
+    "line": 26,
+    "text": [
+     "// 005a9320"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/UAEXPAVEdge_AssemblyStage.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_0066f6e0.cpp",
+  "build": {
+   "flags": "/I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/util/Profiling_CountProfiler.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_005c3fd0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /GS-"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /GS-",
+     "// 005c3fd0 public: void __thiscall RBX::Profiling::CountProfiler::sample(unsigned int) as its own unit (generated by extract_fn.py from Profiling.cpp), no afx prelude; body identical to the source unit."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/tool/ResizeTool_onMouseUp.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_0063ed20.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast",
+     "// 0063ed20 RBX::ResizeTool::onMouseUp hand-written unit (R3 manual, body from ResizeToolMethods.cpp)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/tool/PartDragTool_onMouseUp.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00666100.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
+     "// 00666100 hand-written public: virtual class RBX::MouseCommand * __thiscall RBX::PartDragTool::onMouseUp(class RBX::UIEvent const &) as its own unit (generated by extract_fn.py from AppUnit660_2008PartDragTool.cpp), no afx prelude; body identical to the source unit."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/PlayerController_onEvent.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_n274_client_app_unclassified_Exact_005cb530.cpp",
+  "build": {
+   "flags": "/O2 /GS- /EHsc /MD /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /EHsc /MD /fp:fast",
+     "// =============================================================================",
+     "// Exact_005cb530.cpp",
+     "// =============================================================================",
+     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
+     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
+     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
+     "//   Path    : rebuild/2008-06/layout/client/app/unclassified/Exact_005cb530.cpp",
+     "//",
+     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
+     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
+     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
+     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
+     "// server match or a runtime gate.",
+     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
+     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
+     "// rebuild/2008-06/layout/evidence.json.",
+     "// ============================================================================="
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/Instance_raisePropertyChanged.cpp": {
+  "source": "rebuild/2008-06/native-classes/NMX_FamA_RaisePropertyChanged_0040db00.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /DNMC=1 /DNMP=2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_nm2 /I{headers}/_scratch_famA /I{headers}"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /DNMC=1 /DNMP=2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_nm2 /I{headers}/_scratch_famA /I{headers}",
+     "// EXACT 160 B: scratch header edits (_scratch_nm2): reflection/property.h ConstProperty ctor without RBXASSERT(isMemberOf); v8tree/PropertyChanged.h ctor `: property(value)` (NMV=1).",
+     "// 2008-06 Instance::raisePropertyChanged 0040db00 (inactive). Body per the donor Instance.h; needs the scratch Instance.h",
+     "// declaring event_propertyChanged (00973f48) and unit-local inline Property/PropertyChanged copy ctors (see NotifierRaiseTemplatesB2008.cpp)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/Shape_axes.cpp": {
+  "source": "rebuild/2008-06/native-classes/Unit_00438060.cpp",
+  "build": {
+   "flags": "/O2 /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/g3d-6.09/source/GLG3Dcpp /I{headers}/../../../tools/libs/g3d-6.09/source /I{headers}/../../../tools/rbxgs/Client/App"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/UngroupSelectionVerb_doIt.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00580d10.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// hand-written: 00580d10 UngroupSelectionVerb::doIt as its own unit (body from UngroupSelectionVerb.cpp)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/StandardOut_print.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_005693a0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /D_AFXDLL"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /D_AFXDLL",
+     "// hand-written 005693a0 RBX::StandardOut::print(MessageType, const char*, ...) (body from Leaves2008StandardOut.cpp)",
+     "// roc-sym: ?print@StandardOut@RBX@@QAAXW4MessageType@2@PBDZZ"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/XBoolItem.cpp": {
+  "source": "rebuild/2008-06/native-classes/XBoolItemRecovery_0043d330.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
+     "// 2008-06 native XBoolItem editor row (inactive until owner integration)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/GImage_decodePCX.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_0050d800.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/g3d-image-2008"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/AxisMoveTool_onMouseUp.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_006406a0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast",
+     "// 006406a0 RBX::AxisMoveTool::onMouseUp hand-written unit (R3 manual, body from AxisMoveToolMethods.cpp)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Message_render2d.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_005dcd90.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast",
+     "// 005dcd90 public: virtual void __thiscall RBX::Message::render2d(class RBX::Adorn *) as its own unit (generated by extract_fn.py from Message.cpp), no afx prelude; body identical to the source unit."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/GroupSelectionVerb_doIt.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00580c00.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /D_AFXDLL"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /D_AFXDLL",
+     "// hand-written 00580c00 RBX::GroupSelectionVerb::doIt (body + file-local helper from GroupSelectionVerb.cpp)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/MoveDownSelectionVerb_doIt.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00581750.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// hand-written: 00581750 MoveDownSelectionVerb::doIt as its own unit (body from MoveDownSelectionVerb.cpp, flags from AppUnit580CameraVerbs.cpp)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/PrimaryControllerCommand_doIt.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00581920.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// 00581920 PrimaryControllerCommand::doIt hand-written (body from ControllerActions.cpp)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/RotateAxisCommand_doIt.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_005812b0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// 005812b0 hand-written public: virtual void __thiscall RBX::RotateAxisCommand::doIt(class RBX::IDataState *) as its own unit (generated by extract_fn.py from RotateAxisAction.cpp), no afx prelude; body identical to the source unit."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/SecondaryControllerCommand_doIt.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00581960.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// 00581960 SecondaryControllerCommand::doIt hand-written (body from ControllerActions.cpp)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/SnapSelectionVerb_doIt.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00582a70.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// hand-written 00582a70 SnapSelectionVerb::doIt: from WeldSnapActions.cpp as its own unit; checkRunPermissions static noinline as in the original unit"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/WeldSelectionVerb_doIt.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00582990.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// hand-written 00582990 WeldSelectionVerb::doIt: from WeldSnapActions.cpp as its own unit; checkRunPermissions static noinline as in the original unit"
     ]
    }
   ]
