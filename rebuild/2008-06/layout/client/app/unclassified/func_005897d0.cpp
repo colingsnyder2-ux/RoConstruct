@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00416870.cpp
+// AutoRecover_005897d0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AddrRange_00416000-00417fff.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AddrRange_00588000-00589fff.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,27 +16,13 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-namespace std
+// INFERRED: the original is an adjustor thunk (add ecx,4; jmp fn_00589720), so `this` arrives in ecx.
+// The harness requires a __cdecl definition, and plain C++ cannot read ecx from a cdecl function
+// without inline asm. So `self` is declared as an ordinary cdecl parameter. This is an approximation.
+// INFERRED: the callee's return type and arguments are unknown, so it is declared void.
+extern "C" void __fastcall fn_00589720(void* self);
+
+extern "C" void __fastcall fn_005897d0(char* self)
 {
-template<class T> struct char_traits;
-template<> struct char_traits<char> {};
-template<class T> class allocator;
-template<> class allocator<char> {};
-
-// INFERRED: Virtual inheritance selects the imported vbase destructor.
-class Local_00416870_base {};
-
-template<class C, class T = char_traits<C>, class A = allocator<C> >
-class basic_stringstream : virtual public Local_00416870_base {
-public:
-    __declspec(dllimport) ~basic_stringstream();
-};
-}
-
-// INFERRED: A cdecl argument supplies the object whose stream starts at offset 0xc.
-// The disassembly instead receives this pointer in ECX; this definition is not byte-exact.
-extern "C" void __fastcall fn_00416870(void* self, int)
-{
-    reinterpret_cast<std::basic_stringstream<char>*>(
-        static_cast<char*>(self) + 0xc)->~basic_stringstream();
+    fn_00589720(self + 4);
 }

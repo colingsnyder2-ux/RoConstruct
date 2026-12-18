@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0043d0c0.cpp
+// AutoRecover_00710ed0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AddrRange_0043c000-0043dfff.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AddrRange_00710000-00711fff.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,23 +16,11 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-namespace std
-{
-template<class T> struct char_traits;
-template<> struct char_traits<char> {};
-template<class T> class allocator;
-template<> class allocator<char> {};
+#include "CBrowserDoc.h"
 
-template<class C, class T = char_traits<C>, class A = allocator<C> >
-class basic_string
+// INFERRED: The target destroys a CString at offset 4.
+// A cdecl parameter is stack-passed, so this cannot reproduce the ECX-based thunk.
+extern "C" void __fastcall fn_00710ed0(void* self, int)
 {
-public:
-    __declspec(dllimport) ~basic_string();
-};
-}
-
-// INFERRED: A cdecl argument requires a stack load; the target instead uses ECX directly.
-extern "C" void __fastcall fn_0043d0c0(char* self, int)
-{
-    reinterpret_cast<std::basic_string<char>*>(self + 12)->~basic_string();
+    reinterpret_cast<CString*>(static_cast<char*>(self) + 4)->~CString();
 }

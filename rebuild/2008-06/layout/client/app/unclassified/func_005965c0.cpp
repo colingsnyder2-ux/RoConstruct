@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00444540.cpp
+// AutoRecover_005965c0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AddrRange_00444000-00445fff.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AddrRange_00596000-00597fff.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,10 +16,13 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: The target forwards an adjusted object pointer.
-extern "C" void __fastcall fn_00443cf0(void* self);
+// INFERRED: the original is a thiscall thunk (ecx = this) that adds 8 to `this`
+// and tail-calls fn_0049f710. The harness requires a __cdecl definition, so `self`
+// is passed as an ordinary stack argument. The callee's return type and any stack
+// arguments are unknown.
+extern "C" int __fastcall fn_0049f710(void* self);
 
-extern "C" void __fastcall fn_00444540(void* self)
+extern "C" int __fastcall fn_005965c0(void* self)
 {
-    fn_00443cf0(static_cast<char*>(self) + 4);
+    return fn_0049f710(static_cast<char*>(self) + 8);
 }
