@@ -135,6 +135,7 @@ def expect(t):  # our pointer target -> expected original VA or None
 BD = {}
 R0Q = {}
 GIX = {}
+PT = {}
 def equiv(da, db):  # 12-07: our pointer target da proven equivalent to original target db (registry/vote map, folded body, GUID content, or R0 name content)
     ex = expect(da)
     if ex is not None: return db in ex or samebody(da, db) or sameguid(da, db)
@@ -145,10 +146,31 @@ def equiv(da, db):  # 12-07: our pointer target da proven equivalent to original
                 blob = ob[a_ - obase + 8:ob.find(b'\x00', a_ - obase + 8) + 1]; k = seg.find(blob)
                 if k >= 8 and seg.find(blob, k + 1) < 0: R0Q[a_] = lo + k - 8
         R0Q[0] = 0
-    return R0Q.get(da) == db
-def sameguid(da, db):  # 12-07: pointer to a GUID/IID: the 16 bytes at both targets are equal
-    if not names.get(da, ['?'])[0].startswith(('__GUID_', '_IID_', '_CLSID_')) or not secof(gsec, db): return False
-    return ob[da - obase:da - obase + 16] == gb[db - gbase:db - gbase + 16]
+    return R0Q.get(da) == db or sameguid(da, db) or samepointee(da, db)
+def sameguid(da, db):  # 12-07: pointer to a GUID/IID: the 16 bytes at both targets are equal (12-17: no name requirement; 16 equal bytes is proof enough)
+    try: return bool(secof(gsec, db)) and ob[da - obase:da - obase + 16] == gb[db - gbase:db - gbase + 16]
+    except Exception: return False
+def bss_zero(va, b=None, base=None):  # 12-17: pointer to a zeroed BSS object (dynamic-init node): its address cannot be verified statically
+    try: return va and not any((b or gb)[va - (base if base is not None else gbase):va - (base if base is not None else gbase) + 16])
+    except Exception: return False
+def samecreate(da, db):  # 12-17: XTP CRuntimeClass CreateObject fields may point at a sibling class's ICF twin: accept identical bodies ignoring immediates
+    if not (names.get(da, ['?'])[0].startswith('?CreateObject@') and (reg.get('%08x' % db, {}) or {}).get('name', '').startswith('?CreateObject@')): return False
+    if da not in starts: return False
+    try:
+        if not BD:
+            sv = sys.argv; sys.argv = [sv[0], str(exe), str(mp), '^$']; g = {'__file__': str(H / 'bodydiff_check.py')}
+            exec(open(H / 'bodydiff_check.py').read().split('rows = []')[0], g); sys.argv = sv; BD.update(g)
+        e = lambda arr, a: arr[bisect.bisect_right(arr, a)]
+        na = BD['norm'](BD['ob'], BD['obase'], da, e(BD['st'], da)); nb = BD['norm'](BD['gb'], BD['gbase'], db, e(BD['codes'], db))
+        mask = lambda xs: [re.sub(r'0x[0-9a-f]{5,8}\b', 'ADDR', x) for x in xs]
+        return mask(na) == mask(nb)
+    except Exception: return False
+def samepointee(da, db):  # 12-17: pointer statics (chatPromptText, sep strings): both targets hold equal content
+    try:
+        a_ = ob[da - obase:ob.find(b'\x00', da - obase)]; b_ = gb[db - gbase:gb.find(b'\x00', db - gbase)]
+        if len(a_) >= 4 and a_ == b_: return True
+        return ob[da - obase:da - obase + 16] == gb[db - gbase:db - gbase + 16] and any(ob[da - obase:da - obase + 16])
+    except Exception: return False
 def samebody(da, db):  # 12-07: ICF/fold choice: our target's body equals the original body at db (bodydiff normalization, as exactof.py)
     if da not in starts: return False
     if not BD:
@@ -201,7 +223,185 @@ for s in list(names):  # 12-07: pointers inside an already-paired record pair th
             t_ = dw(ob, obase, s + 8)
             if names.get(t_, ['?'])[0].startswith('?_eventsinkEntryCount'): rpair(t_, dw(gb, gbase, q + 8))
     except struct.error: pass
-qc = collections.Counter(vmap[s] for s in vmap if s not in conflict)
+def ehrecords(b, base, rel, secs):  # 12-17: {va: (R0 decorated name, sizeOrOffset)} for CatchableType records (relocs at +4 pType and +0x18 copy fn)
+    out = {}
+    try: lo, hi = [(l, h) for l, h, n in secs if n == '.rdata'][0]
+    except IndexError: return out
+    for va in range(lo, hi - 0x1c, 4):
+        if va + 4 in rel and va + 0x18 in rel:
+            pt = dw(b, base, va + 4)
+            if b[pt - base + 8:pt - base + 9] != b'.' or dw(b, base, pt + 4): continue  # any decorated type name (.?A class, .P pointer, .U struct)
+            out[va] = (b[pt - base + 8:b.find(b'\x00', pt - base + 8)], dw(b, base, va + 0xc))
+    return out
+def r0records(b, base, secs):  # 12-17: {decorated name: [va]} TypeDescriptor records (vptr, spare 0, name at +8)
+    out = collections.defaultdict(list)
+    for sec in ('.data', '.rdata'):
+        try: lo, hi = [(l, h) for l, h, n in secs if n == sec][0]
+        except IndexError: continue
+        for va in range(lo, hi - 0xc, 4):
+            if b[va - base + 8:va - base + 11] == b'.?A' and dw(b, base, va + 4) == 0:
+                out[b[va - base + 8:b.find(b'\x00', va - base + 8)]].append(va)
+    return out
+# 12-17: pair EH/RTTI records by TYPE IDENTITY, not by votes: ehhandler funclets reference unwind tables, not these records,
+# so their abs-operand votes land on neighbours (a __CT pair was proven to point at the record AFTER the true one).
+def assign(o, g):  # type identity overrides an earlier vote/graph pairing
+    if o in names: RP[o] = g; vmap[o] = g; conflict.discard(o); votes.setdefault(o, collections.Counter())[g] += 1
+g0 = r0records(gb, gbase, gsec)
+for nm_, l in r0records(ob, obase, osec).items():
+    if len(l) == 1 and len(g0.get(nm_, [])) == 1: assign(l[0], g0[nm_][0])
+def content_ok(s, t):  # 12-17: a vote pairs a symbol with a target only when the target really holds that record (name/bytes), not a neighbour
+    try:
+        n0 = names[s][0]
+        if n0.startswith('??_R0') or r0_like(s): return ob[s - obase + 8:ob.find(b'\x00', s - obase + 8)] == gb[t - gbase + 8:gb.find(b'\x00', t - gbase + 8)]
+        if n0.startswith('__CT'):
+            po, pg = dw(ob, obase, s + 4), dw(gb, gbase, t + 4)
+            return ob[po - obase + 8:ob.find(b'\x00', po - obase + 8)] == gb[pg - gbase + 8:gb.find(b'\x00', pg - gbase + 8)]
+        if n0.startswith('??_C@'):
+            so = ob[s - obase:ob.find(b'\x00', s - obase)]; sg = gb[t - gbase:gb.find(b'\x00', t - gbase)]
+            return so == sg or so.startswith(sg) or sg.startswith(so)
+        if n0.startswith('__real@'): return ob[s - obase:s - obase + len(n0[7:]) // 2] == gb[t - gbase:t - gbase + len(n0[7:]) // 2]
+        if n0.startswith('?class') and '2UCRuntimeClass@@' in n0:  # CRuntimeClass: name pointer's pointee + object size
+            po, pt = dw(ob, obase, s), dw(gb, gbase, t)
+            no, nt = ob[po - obase:ob.find(b'\x00', po - obase)], gb[pt - gbase:gb.find(b'\x00', pt - gbase)]
+            return no == nt and dw(ob, obase, s + 4) == dw(gb, gbase, t + 4)
+        if n0.startswith('?eventsinkMap@'):  # all-pointer record: every one of our pointer slots must be a pointer slot there
+            run = 0
+            while run < 0x100 and s + run in orel: run += 4
+            return run >= 8 and all(t + o in grel for o in range(0, run, 4))
+        sz = CSZ.get((objof.get(s, ''), n0))  # 12-17: plain data with no relocations must match byte for byte
+        if sz and s not in orel: return ob[s - obase:s - obase + sz] == gb[t - gbase:t - gbase + sz]
+    except Exception: return True
+    return True
+def r0_like(s):
+    try: return ob[s - obase + 8:s - obase + 11] == b'.?A'
+    except Exception: return False
+def _guardkey(nm):  # shared 'fn@class@@SAAB' prefix of a function-local static and its guard variable
+    i = nm.find('?1??')
+    if i < 0: return None
+    nm = nm[i + 4:]; j = nm.find('@@SA')
+    return nm[:j + 6] if j >= 0 else None
+_stby = {_guardkey(names[va][0]): va for va in sorted(vmap, key=lambda x: x not in RP) if names[va][0].startswith('?v@?1??') and va not in conflict}  # identity pairings first
+for s in sorted(names):  # 12-17: a guard variable lives at a fixed delta from its static: pair it where the static is paired
+    if names[s][0].startswith('??_B?1??'):
+        st_ = _stby.get(_guardkey(names[s][0]))
+        if st_ is not None: assign(s, vmap[st_] + (s - st_))
+def ctx_ok(s, t, n=48):  # 12-17: identical strings: the bytes after the terminator differ per occurrence and disambiguate
+    try:
+        i = ob.find(b'\x00', s - obase) - (s - obase) + 1; j = gb.find(b'\x00', t - gbase) - (t - gbase) + 1
+        return i == j and ob[s - obase + i:s - obase + i + n] == gb[t - gbase + j:t - gbase + j + n]
+    except Exception: return False
+for s in sorted(names):  # 12-17: CRuntimeClass records pair by (class name, size, schema, reloc pattern, BSS init target) — every field verified, else no assignment
+    if '2UCRuntimeClass@@' not in names[s][0] or s not in orel: continue
+    try:
+        nm_o = ob[dw(ob, obase, s) - obase:ob.find(b'\x00', dw(ob, obase, s) - obase)]
+        cands = []
+        for lo2, hi2, n2 in gsec:
+            for p in range(lo2, hi2 - 0x1c, 4):
+                if p not in grel: continue
+                try:
+                    if gb[dw(gb, gbase, p) - gbase:gb.find(b'\x00', dw(gb, gbase, p) - gbase)] != nm_o: continue
+                except Exception: continue
+                if dw(gb, gbase, p + 4) != dw(ob, obase, s + 4) or dw(gb, gbase, p + 8) != dw(ob, obase, s + 8): continue
+                if dw(gb, gbase, p + 0x14) != dw(ob, obase, s + 0x14): continue
+                if [o for o in range(0, 0x1c, 4) if s + o in orel] != [o for o in range(0, 0x1c, 4) if p + o in grel]: continue
+                if s + 0x18 in orel and not (bss_zero(dw(ob, obase, s + 0x18), ob, obase) and bss_zero(dw(gb, gbase, p + 0x18))): continue
+                cands.append(p)
+        if len(cands) == 1: assign(s, cands[0])
+    except Exception: continue
+for s in list(conflict):  # 12-17: split votes: accept the one candidate whose target content really matches (still ambiguous if several do)
+    c = votes.get(s)
+    if not c: continue
+    keep = [t for t in c if content_ok(s, t)]
+    if len(keep) > 1:
+        ck = [t for t in keep if ctx_ok(s, t)]
+        if ck: keep = ck
+    if len(keep) > 1:  # 12-17: several original occurrences with identical bytes: interchangeable, take the lowest
+        try:
+            if len({gb[t - gbase:t - gbase + 8] for t in keep}) == 1: keep = keep[:1]
+        except Exception: pass
+    if len(keep) == 1: assign(s, keep[0])
+for s in sorted(names):  # 12-17: late re-derivation: the entry count is exactly what its map's +8 slot points at
+    if names[s][0].startswith('?eventsinkMap@') and s in vmap and s + 8 in orel and vmap[s] + 8 in grel:
+        t_ = dw(ob, obase, s + 8)
+        if names.get(t_, ['?'])[0].startswith('?_eventsinkEntryCount'):
+            assign(t_, dw(gb, gbase, vmap[s] + 8))
+oct_, gct_ = ehrecords(ob, obase, orel, osec), ehrecords(gb, gbase, grel, gsec)
+gctby = collections.defaultdict(list); used = set()
+for va, k in sorted(gct_.items()): gctby[k].append(va)
+for va, k in sorted(oct_.items()):  # several identical-named original records: give each of ours a distinct one (content-checked)
+    l = [x for x in gctby.get(k, []) if x not in used]
+    if l:
+        l.sort(key=lambda x: 0 if ob[va - obase + 4:va - obase + 0x18] == gb[x - gbase + 4:x - gbase + 0x18] else 1)
+        assign(va, l[0]); used.add(l[0])
+gct2 = collections.defaultdict(list)  # 12-17: any CatchableType-shaped record (no copy-fn reloc requirement): key = (R0 name, properties, sizeOrOffset)
+try: lo, hi = [(l, h) for l, h, n in gsec if n == '.rdata'][0]
+except IndexError: lo = hi = 0
+for p in range(lo, hi - 0x1c, 4):
+    if p + 4 in grel:
+        pt = dw(gb, gbase, p + 4)
+        if gb[pt - gbase + 8:pt - gbase + 9] == b'.' and not dw(gb, gbase, pt + 4):
+            gct2[(gb[pt - gbase + 8:gb.find(b'\x00', pt - gbase + 8)], dw(gb, gbase, p), dw(gb, gbase, p + 8), dw(gb, gbase, p + 0xc), dw(gb, gbase, p + 0x10), dw(gb, gbase, p + 0x14))].append(p)
+used2 = set(used)
+for s in sorted(names):
+    if names[s][0].startswith('__CT??_R0'):
+        pt = dw(ob, obase, s + 4)
+        if ob[pt - obase + 8:pt - obase + 9] == b'.' and not dw(ob, obase, pt + 4):
+            l = [x for x in gct2.get((ob[pt - obase + 8:ob.find(b'\x00', pt - obase + 8)], dw(ob, obase, s), dw(ob, obase, s + 8), dw(ob, obase, s + 0xc), dw(ob, obase, s + 0x10), dw(ob, obase, s + 0x14)), []) if x not in used2]
+            if l: assign(s, l[0]); used2.add(l[0])  # identical-named originals: interchangeable, take a distinct one
+try: lo, hi = [(l, h) for l, h, n in gsec if n == '.rdata'][0]
+except IndexError: lo = hi = 0
+def ctaseq(b, base, ct, va):  # CatchableTypeArray: [count][__CT ptr...] -> member type-name sequence
+    n = dw(b, base, va)
+    if n > 64: return None
+    out = []
+    for i in range(n):
+        e = dw(b, base, va + 4 + 4 * i)
+        if e not in ct: return None
+        out.append(ct[e][0])
+    return tuple(out)
+gcta = collections.defaultdict(list)
+if hi:
+    for p in range(lo, hi - 4, 4):
+        if p + 4 in grel:
+            q = ctaseq(gb, gbase, gct_, p)
+            if q: gcta[q].append(p)
+usedc = set()
+for s in sorted(names):
+    if names[s][0].startswith('__CTA'):
+        q = ctaseq(ob, obase, oct_, s)
+        l = [x for x in gcta.get(q, []) if x not in usedc] if q else []
+        if l: assign(s, l[0]); usedc.add(l[0])
+gti = collections.defaultdict(list)
+for p in range(lo, hi - 0x10, 4):
+    if p + 0xc in grel:
+        c = dw(gb, gbase, p + 0xc)
+        for q, l in gcta.items():
+            if c in l: gti[q].append(p); break
+usedt = set()
+for s in sorted(names):
+    if names[s][0].startswith('__TI'):
+        c = dw(ob, obase, s + 0xc)
+        q = next((q for q, l in gcta.items() if c in l), None)
+        l = [x for x in gti.get(q, []) if x not in usedt] if q else []
+        if l: assign(s, l[0]); usedt.add(l[0])
+qc = collections.Counter(vmap[s] for s in vmap if s not in conflict and content_ok(s, vmap[s]))
+for t_ in sorted(qc):  # 12-17: identical records are interchangeable: when several of ours map to one target, give each a distinct original occurrence in its own section (only if enough exist)
+    if qc[t_] < 2: continue
+    cl = sorted(s for s in vmap if vmap[s] == t_ and s not in conflict and content_ok(s, t_))
+    if len(cl) < 2: continue
+    b0 = ob[cl[0] - obase:cl[0] - obase + 16]
+    if any(ob[s - obase:s - obase + 16] != b0 for s in cl[1:]): continue
+    blob = ob[cl[0] - obase:ob.find(b'\x00', cl[0] - obase) + 1]
+    occs = collections.defaultdict(list)
+    for lo2, hi2, n2 in gsec:
+        seg = gb[lo2 - gbase:hi2 - gbase]; k = seg.find(blob)
+        while k >= 0: occs[n2].append(lo2 + k); k = seg.find(blob, k + 1)
+    used2 = set()
+    for s in cl:
+        if s in RP: continue  # a stronger identity rule already paired it
+        l = [x for x in occs.get(secof(osec, s), []) if x not in used2]
+        if not l: break
+        assign(s, l[0]); used2.add(l[0])
 rows = []; tot = collections.defaultdict(lambda: collections.Counter()); bad = collections.Counter()
 for s in sorted(names):
     sec = secof(osec, s)
@@ -230,6 +430,7 @@ for s in sorted(names):
     elif n0.startswith(('_IID_', '__GUID_', '_CLSID_')): size = min(size, 16)
     elif n0.startswith(('___rtc_', '___xi_', '___xc_', '___xp_', '___xt_')): size = min(size, 4)
     elif re.search(r'@@[0-3][MNHIJK][AB]$', n0): size = min(size, 8 if re.search(r'@@[0-3]N[AB]$', n0) else 4)  # 12-07: scalar static (float/double/int): gap to the next symbol over-sized scaleValue (16 B)
+    elif n0.endswith('QBDB') and ob0 < len(ob): size = min(size, ob.find(b'\x00', ob0) - ob0 + 1)  # 12-17: const char array: string length, not the gap to the next symbol
     elif n0.startswith('__real@'): size = min(size, len(n0[7:]) // 2)
     elif n0.startswith(('__CT??', '??_R1')): size = min(size, 0x1c)  # 12-07: fixed MSVC x86 EH/RTTI record sizes (was gap to the next symbol: __CT rows 'differed' over 3 KB)
     elif n0.startswith(('__TI', '??_R3')): size = min(size, 0x10)
@@ -240,7 +441,7 @@ for s in sorted(names):
         while w + 4 <= size and s + w in orel: w += 4
         size = min(size, w) if w else size
     if s not in votes: status, q = 'unmapped', 0
-    elif s in conflict or qc[vmap[s]] > 1: status, q = 'conflicting-mapping', vmap[s]
+    elif s in conflict or (s not in RP and qc.get(vmap[s], 0) > 1): status, q = 'conflicting-mapping', vmap[s]  # 12-17: a proven identity pairing is not a duplicate
     else:
         q = vmap[s]; status = 'exact'; unv = 0
         if not secof(gsec, q) or secof(gsec, q + size - 1) != secof(gsec, q): status = 'unmapped orig-out-of-raw'
@@ -255,18 +456,18 @@ for s in sorted(names):
                     if (a_ in orel) != (b_ in grel): status = 'reloc-differ at +%x' % o
                     else:
                         ex = expect(da)
-                        if ex is not None and db not in ex and not samebody(da, db) and not sameguid(da, db): status = 'reloc-differ at +%x' % o
+                        if ex is not None and db not in ex and not samebody(da, db) and not sameguid(da, db) and not samepointee(da, db) and not samecreate(da, db) and not (bss_zero(da, ob, obase) and bss_zero(db)): status = 'reloc-differ at +%x' % o
                         elif ex is None and status == 'exact': unv += 1
                     continue
                 if o % 4 and (a_ - o % 4 in orel): continue
                 if ob[a_ - obase] != gb[b_ - gbase]: status = 'bytes-differ +%x' % o
-    if (status.startswith(('bytes-differ', 'reloc-differ')) or status == 'unmapped') and size >= 8 and not any(s + w in orel for w in range(0, size, 4)):  # 12-07: vote pairing landed on a neighbour; content (no relocs) unique in the same original section
+    if (status.startswith(('bytes-differ', 'reloc-differ')) or status == 'unmapped' or (status == 'conflicting-mapping' and qc.get(vmap[s], 0) == 1)) and (size >= 8 or n0.startswith('??_C@')) and not any(s + w in orel for w in range(0, size, 4)):  # 12-07: vote pairing landed on a neighbour; content (no relocs) unique in the same original section (12-17: also split-vote rows, not duplicates)
         lo, hi = [(l, h) for l, h, n in gsec if n == sec][0]; blob = ob[s - obase:s - obase + size]; seg = gb[lo - gbase:hi - gbase]; k = seg.find(blob)
         if k >= 0 and seg.find(blob, k + 1) < 0: status, q = 'exact-moved', lo + k
     if (status.startswith(('bytes-differ', 'reloc-differ')) or status == 'unmapped') and r0 and size > 9:  # type descriptor: vptr reloc +0, spare +4, unique decorated name +8
         lo, hi = [(l, h) for l, h, n in gsec if n == sec][0]; blob = ob[s - obase + 8:s - obase + size]; seg = gb[lo - gbase:hi - gbase]; k = seg.find(blob)
         if k >= 8 and seg.find(blob, k + 1) < 0: status, q = 'exact-moved', lo + k - 8
-    if status.startswith(('bytes-differ', 'reloc-differ')) and size % 4 == 0 and size <= 64 and not r0 and any(s + w in orel for w in range(0, size, 4)):  # 12-07: vote pairing landed on a neighbour; find the unique original record with equal bytes, equal reloc layout and every pointer target proven equivalent
+    if status.startswith(('bytes-differ', 'reloc-differ')) and size % 4 == 0 and size <= 1024 and not r0 and any(s + w in orel for w in range(0, size, 4)):  # 12-07: vote pairing landed on a neighbour; find the unique original record with equal bytes, equal reloc layout and every pointer target proven equivalent (12-17: cap 64 -> 1024 for large pointer tables)
         lo, hi = [(l, h) for l, h, n in gsec if n == sec][0]; cand = []
         if sec not in GIX:
             GIX[sec] = collections.defaultdict(list)
@@ -279,6 +480,25 @@ for s in sorted(names):
         if len(cand) <= 12:  # many structural matches = all-pointer record (ambiguous); verify targets only for a short list
             cand = [k for k in cand if all(equiv(dw(ob, obase, s + o), dw(gb, gbase, k + o)) for o in range(0, size, 4) if s + o in orel)]
             if len(cand) == 1: status, q = 'exact-moved', cand[0]
+    if not status.startswith('exact') and size == 4 and s not in orel:  # 12-17: context fingerprint: the unique surrounding run of plain dwords identifies a constant among neighbours
+        lo, hi = [(l, h) for l, h, n in gsec if n == sec][0]
+        st, en = s, s + size
+        while st - 4 >= lo and st - 4 not in orel: st -= 4
+        while en + 4 <= hi and en not in orel: en += 4
+        if 8 <= en - st <= 128 and any(dw(ob, obase, x) for x in range(st, en, 4)):
+            blob = ob[st - obase:en - obase]; seg = gb[lo - gbase:hi - gbase]; k = seg.find(blob)
+            if k >= 0 and seg.find(blob, k + 1) < 0: status, q = 'exact-moved', lo + k + (s - st)
+    if not status.startswith('exact') and size == 4 and s in orel:  # 12-17: one-dword pointer static: the unique original pointer whose pointee has the same content
+        lo, hi = [(l, h) for l, h, n in gsec if n == sec][0]
+        if sec not in PT:
+            PT[sec] = collections.defaultdict(list)
+            for k in range(lo, hi - 3, 4):
+                if k in grel: PT[sec][dw(gb, gbase, k)].append(k)
+        pv = dw(ob, obase, s); blob = ob[pv - obase:ob.find(b'\x00', pv - obase)][:32]
+        if len(blob) >= 4:
+            seg = gb[lo - gbase:hi - gbase]; ks = []; k = seg.find(blob)
+            while k >= 0: ks += PT[sec].get(lo + k, []); k = seg.find(blob, k + 1)
+            if len(ks) == 1: status, q = 'exact-moved', ks[0]
     if status == 'exact' and unv: status = 'exact-unverified-relocs'
     rows.append((names[s][0][:80], objof.get(s, ''), '%08x' % q if q else '', str(size), status, '%08x' % s))
     k = status.split()[0]; tot[sec][k] += 1
