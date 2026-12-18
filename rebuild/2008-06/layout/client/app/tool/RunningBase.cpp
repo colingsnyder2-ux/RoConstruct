@@ -15,6 +15,5 @@
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
-
-#include "../../../../native-classes/HumanoidStates1Leaves.cpp"
+#include "HumanoidStates1Leaves.impl.h"
 template void RBX::Name::callDoDeclare<RBX::HUMAN::sRunning>();
