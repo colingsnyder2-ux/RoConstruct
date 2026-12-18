@@ -1,10 +1,10 @@
 // =============================================================================
-// Unit_005df140.cpp
+// Fn_0055d8c0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Unit_005df140.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Fn_0055d8c0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,21 +16,12 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+#include "util/NativeContentProvider.h"
+#include "util/Http.h"
+#include "util/standardout.h"
+#include <algorithm>
 
-struct Vector3 {
-	float x, y, z;
-	Vector3(float, float, float);
-};
-
-struct Matrix3 {
-	float elements[9];
-	static Matrix3 __cdecl fromAxisAngle(const Vector3&, float);
-	Matrix3 operator*(const Matrix3&) const;
-};
-
-void __cdecl rotate(Matrix3& matrix, float angle) {
-	static const Vector3 axis(0.0f, 1.0f, 0.0f);
-	Matrix3 rotation = Matrix3::fromAxisAngle(axis, angle);
-	matrix = rotation * matrix;
-}
+template std::_List_nod<RBX::ContentProvider::FailedUrl,std::allocator<RBX::ContentProvider::FailedUrl> >::_Node * std::list<RBX::ContentProvider::FailedUrl,std::allocator<RBX::ContentProvider::FailedUrl> >::_Buynode(
+	std::_List_nod<RBX::ContentProvider::FailedUrl,std::allocator<RBX::ContentProvider::FailedUrl> >::_Node *,
+	std::_List_nod<RBX::ContentProvider::FailedUrl,std::allocator<RBX::ContentProvider::FailedUrl> >::_Node *,
+	RBX::ContentProvider::FailedUrl const &);

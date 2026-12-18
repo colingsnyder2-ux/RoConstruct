@@ -1,10 +1,10 @@
 // =============================================================================
-// Unit_005acbf0.cpp
+// Fn_00569780.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/script/Unit_005acbf0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Fn_00569780.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,38 +16,18 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#define Argument Argument_005acbf0
-#define S S_005acbf0
-struct Data {
-	unsigned long a, b, c, d;
-};
+#include <vector>
+#include <string>
+#include <memory>
+#include <map>
+#include <set>
+#include <algorithm>
+#include <boost/shared_ptr.hpp>
+#include <boost/any.hpp>
+#include "util/Events.h"
+#include "util/standardout.h"
 
-struct Argument {
-	Data data;
-	unsigned long extra;
-};
-
-extern bool __cdecl func_0060a2f0();
-extern unsigned char tag;
-
-struct S {
-	const void *type;
-	unsigned long unused;
-	Data data;
-
-	S(Argument value);
-};
-
-S::S(Argument value)
-{
-	type = 0;
-	if (!reinterpret_cast<bool (__cdecl *)(Argument *)>(
-		&func_0060a2f0)(&value)) {
-		Data *destination = &data;
-		if (destination)
-			*destination = value.data;
-		type = &tag;
-	} else {
-		type = 0;
-	}
-}
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
+template void RBX::Notifier<RBX::StandardOut,RBX::StandardOutMessage>::raise(RBX::StandardOutMessage,
+    RBX::Listener<RBX::StandardOut,RBX::StandardOutMessage> *)const;

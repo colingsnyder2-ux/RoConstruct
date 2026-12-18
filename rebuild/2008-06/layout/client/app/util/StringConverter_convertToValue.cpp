@@ -1,10 +1,10 @@
 // =============================================================================
-// Fn_005a8260.cpp
+// Fn_005be5a0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Fn_005a8260.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Fn_005be5a0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,12 +16,33 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "util/Guid.h"
-#include <string>
-extern const RBX::Name* localScope;
-void initLocalScope()
+#include <limits>
+#include <boost/lexical_cast.hpp>
+#include "util/Utilities.h"
+#include "v8datamodel/BrickColor.h"
+#include "G3D/Vector2int16.h"
+#include "G3D/Color3.h"
+#include "G3D/Vector3.h"
+#include <stdlib.h>
+#include <stdio.h>
+
+namespace RBX
 {
-	std::string guid;
-	RBX::Guid::generateGUID(guid);
-	localScope = &RBX::Name::declare(guid.c_str(), -1);
+	template<>
+	bool StringConverter<int>::convertToValue(const std::string& text, int& value)
+	{
+		unsigned length = text.size();
+		if (length)
+		{
+			try
+			{
+				value = boost::lexical_cast<int>(text);
+				return true;
+			}
+			catch (...)
+			{
+			}
+		}
+		return false;
+	}
 }

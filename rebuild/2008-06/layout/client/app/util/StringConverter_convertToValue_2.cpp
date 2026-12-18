@@ -1,10 +1,10 @@
 // =============================================================================
-// Unit_005a2e30.cpp
+// Fn_005be680.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Unit_005a2e30.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Fn_005be680.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,38 +16,47 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#define Argument Argument_005a2e30
-#define S S_005a2e30
-struct Data {
-	unsigned long a, b, c, d;
-};
+#include <limits>
+#include <boost/lexical_cast.hpp>
+#include "util/Utilities.h"
+#include "v8datamodel/BrickColor.h"
+#include "G3D/Vector2int16.h"
+#include "G3D/Color3.h"
+#include "G3D/Vector3.h"
+#include <stdlib.h>
+#include <stdio.h>
 
-struct Argument {
-	Data data;
-	unsigned long extra;
-};
-
-extern bool __cdecl func_0060a2f0();
-extern unsigned char tag;
-
-struct S {
-	const void *type;
-	unsigned long unused;
-	Data data;
-
-	S(Argument value);
-};
-
-S::S(Argument value)
+namespace RBX
 {
-	type = 0;
-	if (!reinterpret_cast<bool (__cdecl *)(Argument *)>(
-		&func_0060a2f0)(&value)) {
-		Data *destination = &data;
-		if (destination)
-			*destination = value.data;
-		type = &tag;
-	} else {
-		type = 0;
+	template<>
+	bool StringConverter<double>::convertToValue(const std::string& text, double& value)
+	{
+		unsigned length = text.size();
+		if (!length)
+			return false;
+		if (text == "INF")
+		{
+			value = std::numeric_limits<double>::infinity();
+			return true;
+		}
+		if (text == "-INF")
+		{
+			value = -std::numeric_limits<double>::infinity();
+			return true;
+		}
+		if (text == "NAN")
+		{
+			value = std::numeric_limits<double>::quiet_NaN();
+			return true;
+		}
+		try
+		{
+			value = boost::lexical_cast<double>(text);
+			return true;
+		}
+		catch (...)
+		{
+			return false;
+		}
 	}
 }

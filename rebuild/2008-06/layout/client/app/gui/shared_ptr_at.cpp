@@ -1,10 +1,10 @@
 // =============================================================================
-// Fn_0049a260.cpp
+// Fn_00651250.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/script/Fn_0049a260.cpp
+//   Path    : rebuild/2008-06/layout/client/app/gui/Fn_00651250.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,20 +16,17 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "Network/Client2008.h"
-#include "util/Object.h"
-
-namespace RBX
-{
-	// util/Object.h declares Creator::create() only (same definition as AppUnit400_2008Creators.cpp).
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
-}
+#include <vector>
+#include <string>
+#include <memory>
+#include <map>
+#include <set>
+#include <algorithm>
+#include <boost/shared_ptr.hpp>
+#include <boost/any.hpp>
+#include "v8tree/Instance.h"
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Network::Client,RBX::Network::Peer,
-    RBX::Network::sClient>::Creator::create(void)const;
+template boost::shared_ptr<RBX::Instance> const & std::vector<boost::shared_ptr<RBX::Instance>,
+    std::allocator<boost::shared_ptr<RBX::Instance> > >::at(unsigned int)const;

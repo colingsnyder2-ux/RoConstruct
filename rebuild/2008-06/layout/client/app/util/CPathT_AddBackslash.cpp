@@ -1,10 +1,10 @@
 // =============================================================================
-// Stopgap_0055f3b0.cpp
+// Fn_0055dee0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Stopgap_0055f3b0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Fn_0055dee0.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,51 +16,11 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-typedef void (__cdecl *Manager)(const void *, void *, int);
+#include <atlbase.h>
+#include <atlpath.h>
+#include <shlwapi.h>
 
-struct Function {
-	Manager *manager;
-	union Storage {
-		double alignment[3];
-		char bytes[24];
-	} storage;
-
-	Function(int, int, Function);
-	Function(const Function &);
-	~Function();
-};
-
-struct Result {
-	void *value;
-	Function function;
-
-	Result(void *, const Function &);
-};
-
-inline Function::Function(const Function &other) : manager(0)
-{
-	if (other.manager) {
-		manager = other.manager;
-		(*other.manager)(&other.storage, &storage, 0);
-	}
-}
-
-inline Function::~Function()
-{
-	if (manager) {
-		Manager m = *manager;
-		if (m)
-			m(&storage, &storage, 1);
-		manager = 0;
-	}
-}
-
-inline Result::Result(void *p, const Function &f)
-	: value(p), function(f)
-{
-}
-
-Result __cdecl bindCallback(void (*p)(), int a, int b, Function f)
-{
-	return Result((void*)p, Function(a, b, f));
-}
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
+template void ATL::CPathT<ATL::CStringT<char,ATL::StrTraitATL<char,
+    ATL::ChTraitsCRT<char> > > >::AddBackslash(void);

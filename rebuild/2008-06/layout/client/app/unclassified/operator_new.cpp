@@ -1,10 +1,10 @@
 // =============================================================================
-// Stopgap_005a1030.cpp
+// Stopgap3_006a0920.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Stopgap_005a1030.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/Stopgap3_006a0920.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,23 +16,18 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: Owner must be non-POD (sret in the target, which returns the sret pointer in eax); ~Owner is left undefined.
-struct Vec { float x, y, z; };
-struct Owner {
-	void* p;
-	Owner(void* q) : p(q) {}
-	~Owner();  // INFERRED: owning pointer wrapper; never called here
-};
-struct ToolImpl {  // INFERRED: 0x28 bytes, Vec at +8 and +0x18
-	virtual ~ToolImpl() {}
-	int unk4;
-	Vec a;
-	int unk14;
-	Vec b;
-	int unk24;
-	ToolImpl(const Vec& va, const Vec& vb) : a(va), b(vb) {}
-};
+#include <new>
 
-Owner __cdecl createImpl(Vec a, Vec b) {
-	return Owner(new ToolImpl(a, b));
+extern "C" void* __cdecl fn_006a0920_c(unsigned size) { return ::operator new(size); }
+// callers declare it __fastcall(self, edx, size): only the stack arg is the size
+extern "C" void* __fastcall fn_006a0920_fc(void*, int, unsigned size) { return ::operator new(size); }
+
+// INFERRED: identity rotation + zero translation, matching the default-constructed static at 0x9771e0.
+extern "C" void* __cdecl fn_005bb320_c() {
+	static float frame[12] = { 1,0,0, 0,1,0, 0,0,1, 0,0,0 };
+	return frame;
 }
+
+// _fn_006a0920 is bound to the real ??2@YAPAXI@Z (mfc90 operator new) by canonical.rsp; the alias to this stopgap conflicted.
+#pragma comment(linker, "/alternatename:@fn_006a0920@12=@fn_006a0920_fc@12")
+#pragma comment(linker, "/alternatename:?G1_func_005bb320@@YAXXZ=_fn_005bb320_c")

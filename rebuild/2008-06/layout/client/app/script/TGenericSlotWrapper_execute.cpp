@@ -1,10 +1,10 @@
 // =============================================================================
-// Stopgap_006a15fd.cpp
+// Fn_00620310.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/templates/Stopgap_006a15fd.cpp
+//   Path    : rebuild/2008-06/layout/client/app/script/Fn_00620310.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,15 +16,11 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <exception>
+#include "LuaBridge2008/LuaSignalBridge2008.h"
+#include "G3D/format.h"
+#include "util/standardout.h"
+using namespace RBX;
+using namespace RBX::Lua;
+using namespace RBX::Reflection;
 
-extern "C" void __stdcall array_unwind(char* ptr, unsigned size, int count, void (__thiscall* dtor)(void*)) {
-	try {
-		while (--count >= 0) {
-			ptr -= size;
-			dtor(ptr);
-		}
-	} catch (...) {
-		std::terminate();
-	}
-}
+template void RBX::Reflection::TGenericSlotWrapper<FunctionScriptSlot>::execute(std::vector<boost::any,std::allocator<boost::any> > const &);
