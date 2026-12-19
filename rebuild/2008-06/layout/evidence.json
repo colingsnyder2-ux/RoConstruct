@@ -40680,55 +40680,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/unclassified/HumanoidState.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_trim_HumanoidState.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// Inactive native HumanoidState base methods (2008-06). Not in any build list.",
-     "// Flags and includes follow the sibling unit HumanoidStateFloor.cpp (same original HumanoidState.cpp, 00643xxx):",
-     "// the limb flag setters need a complete part-embedded Primitive (Primitive::setCanSleep 005e75e0, +0xab).",
-     "// Batch 13: switched from the native humanoid/Humanoid.h to humanoid/Humanoid2008.h, which declares setStrafe 005dc230",
-     "// and the const limb-primitive getters 005d90a0..005d9140 (the decorated names HumanoidCamera.cpp defines). The",
-     "// part-embedded PartInstance.h reaches the donor v8kernel/Connector.h, so this unit selects",
-     "// NATIVE_HUMANOID2008_DONOR_CONNECTOR as HumanoidCamera.cpp / Humanoid2008Parts.cpp do (no Humanoid vtable built here)."
-    ]
-   },
-   {
-    "line": 13,
-    "text": [
-     "// The state factories 00643660 / 00643280 construct every leaf state (constructors out of line in their own units)."
-    ]
-   },
-   {
-    "line": 21,
-    "text": [
-     "// Inactive native HumanoidState step/transition (2008-06): 00645450, 006453a0."
-    ]
-   },
-   {
-    "line": 28,
-    "text": [
-     "// 006453a0 (cdecl): for each event id 0..16 pick the target state (7 when GameSettings funnyPhysics, else the table",
-     "// entry, 13 = none); if it differs and canTransition(event) holds, replace the state via the factory and run preStep."
-    ]
-   },
-   {
-    "line": 56,
-    "text": [
-     "// 00645450 (cdecl)"
-    ]
-   },
-   {
-    "line": 67,
-    "text": [
-     "// 007904c0: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/MouseCommand.cpp": {
   "source": "rebuild/2008-06/native-classes/OgreAuto_RBX_MouseCommand.cpp",
   "build": {
@@ -56865,20 +56816,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/Sky_prop_SkyRt_atexit_2.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_007fcd10.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/func_0045f020.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_0045f020.cpp",
   "build": {
@@ -60243,6 +60180,69 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
      "// hand-written: 00580d10 UngroupSelectionVerb::doIt as its own unit (body from UngroupSelectionVerb.cpp)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/humanoid/HumanoidState/HumanoidState.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_trim_HumanoidState.cpp",
+  "build": {},
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// Inactive native HumanoidState base methods (2008-06). Not in any build list.",
+     "// Flags and includes follow the sibling unit HumanoidStateFloor.cpp (same original HumanoidState.cpp, 00643xxx):",
+     "// the limb flag setters need a complete part-embedded Primitive (Primitive::setCanSleep 005e75e0, +0xab).",
+     "// Batch 13: switched from the native humanoid/Humanoid.h to humanoid/Humanoid2008.h, which declares setStrafe 005dc230",
+     "// and the const limb-primitive getters 005d90a0..005d9140 (the decorated names HumanoidCamera.cpp defines). The",
+     "// part-embedded PartInstance.h reaches the donor v8kernel/Connector.h, so this unit selects",
+     "// NATIVE_HUMANOID2008_DONOR_CONNECTOR as HumanoidCamera.cpp / Humanoid2008Parts.cpp do (no Humanoid vtable built here)."
+    ]
+   },
+   {
+    "line": 13,
+    "text": [
+     "// The state factories 00643660 / 00643280 construct every leaf state (constructors out of line in their own units)."
+    ]
+   },
+   {
+    "line": 21,
+    "text": [
+     "// Inactive native HumanoidState step/transition (2008-06): 00645450, 006453a0."
+    ]
+   },
+   {
+    "line": 28,
+    "text": [
+     "// 006453a0 (cdecl): for each event id 0..16 pick the target state (7 when GameSettings funnyPhysics, else the table",
+     "// entry, 13 = none); if it differs and canTransition(event) holds, replace the state via the factory and run preStep."
+    ]
+   },
+   {
+    "line": 56,
+    "text": [
+     "// 00645450 (cdecl)"
+    ]
+   },
+   {
+    "line": 67,
+    "text": [
+     "// 007904c0: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Sky/Sky_prop_SkyRt_atexit_2.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_007fcd10.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
     ]
    }
   ]
