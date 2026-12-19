@@ -853,3 +853,8 @@ client_rendering_renderlib_func_0054c000.cpp.
 client_rendering_renderlib_func_00552810.cpp.
 client_rendering_renderlib_func_007f27a0.cpp.
 client_templates_func_00414510.cpp.
+client_templates_AxisAlignedBox2_XMin.cpp.
+client_templates_func_0054f170.cpp.
+client_templates_func_00550a30.cpp.
+client_win_func_00417e20.cpp.
+client_win_func_00434470.cpp.
