@@ -57983,31 +57983,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/renderlib/func_00502100.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_00502100.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/renderlib/func_00504b60.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/RenderSceneLights2008.cpp",
-   "rebuild/2008-06/native-classes/RenderSceneRecovery_00504b60.cpp",
-   "rebuild/2008-06/native-classes/AppUnit500Profiler.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/rendering/renderlib/func_00540560.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_00540560.cpp",
   "build": {
@@ -58148,26 +58123,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/templates/func_00544000.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_trim3_client_templates_AddrRange_00544000_00545fff.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: this is std::_Tree::_Lrotate (red-black tree left rotation) from the MSVC 2008 STL.",
-     "// INFERRED: fn_0054c630 is _Right, fn_00541da0 is _Left, fn_0054c640 is _Parent,",
-     "// INFERRED: fn_00541d90 is _Isnil, and fn_005423f0 is _Root.",
-     "// INFERRED: the disassembly pushes one stack argument for fn_0054c630 and fn_00541da0, so they",
-     "// are declared with one argument each, as static cdecl accessors. This differs from the",
-     "// 3-argument and thiscall declarations suggested in the task."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/templates/func_0054c000.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n252_client_templates_AddrRange_0054c000_0054dfff.cpp",
   "build": {
@@ -58266,26 +58221,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/win/func_00434470.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_00434470.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   },
-   {
-    "line": 17,
-    "text": [
-     "// boost::throw_exception<boost::bad_any_cast>(const bad_any_cast&) at 0x0040a3f0"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/win/PAUIDREFItem__Uninit_copy.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n258_client_win_AddrRange_00444000_00445fff.cpp",
   "build": {
@@ -58313,20 +58248,6 @@
      "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
      "// rebuild/2008-06/layout/evidence.json.",
      "// ============================================================================="
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/win/func_0045d650.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0045d650.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
     ]
    }
   ]
@@ -60235,6 +60156,85 @@
  },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/System_memcpy.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_0050ad90.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/renderlib/GLight_directional.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_00502100.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/renderlib/GLCaps_supports.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/RenderSceneLights2008.cpp",
+   "rebuild/2008-06/native-classes/RenderSceneRecovery_00504b60.cpp",
+   "rebuild/2008-06/native-classes/AppUnit500Profiler.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/templates/Triangle.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_trim3_client_templates_AddrRange_00544000_00545fff.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: this is std::_Tree::_Lrotate (red-black tree left rotation) from the MSVC 2008 STL.",
+     "// INFERRED: fn_0054c630 is _Right, fn_00541da0 is _Left, fn_0054c640 is _Parent,",
+     "// INFERRED: fn_00541d90 is _Isnil, and fn_005423f0 is _Root.",
+     "// INFERRED: the disassembly pushes one stack argument for fn_0054c630 and fn_00541da0, so they",
+     "// are declared with one argument each, as static cdecl accessors. This differs from the",
+     "// 3-argument and thiscall declarations suggested in the task."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/BadCast.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_00434470.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   },
+   {
+    "line": 17,
+    "text": [
+     "// boost::throw_exception<boost::bad_any_cast>(const bad_any_cast&) at 0x0040a3f0"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/GLCaps_renderer.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0045d650.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
