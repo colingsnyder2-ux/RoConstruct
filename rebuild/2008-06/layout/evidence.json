@@ -58398,20 +58398,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/network/func_004a42c0.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_004a42c0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/network/raknet30/source/func_0049edb0.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_0049edb0.cpp",
   "build": {
@@ -58436,21 +58422,6 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/network/func_00492870.cpp": {
-  "source": "rebuild/2008-06/native-classes/TwinInst_00492870_V3.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}",
-     "// 00492870: scalar deleting destructor of FactoryProduct<Player, Instance, sPlayer> (~ 004899e0), explicit instantiation."
     ]
    }
   ]
@@ -60235,6 +60206,35 @@
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Sky/Sky_prop_SkyRt_atexit_2.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_007fcd10.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/network/FactoryProduct_ctor.cpp": {
+  "source": "rebuild/2008-06/native-classes/TwinInst_00492870_V3.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}",
+     "// 00492870: scalar deleting destructor of FactoryProduct<Player, Instance, sPlayer> (~ 004899e0), explicit instantiation."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/network/DescribedCreatable_ctor.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_004a42c0.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },

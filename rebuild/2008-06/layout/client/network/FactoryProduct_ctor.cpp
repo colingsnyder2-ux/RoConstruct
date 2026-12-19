@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007fcd10.cpp
+// TwinInst_00492870_V3.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007fcd10.cpp
+//   Path    : rebuild/2008-06/layout/client/network/TwinInst_00492870_V3.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,24 +16,13 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: layout of BoundProp modeled as a file-local struct; object at 0x9746e0,
-// pointer member at +0x18 (0x9746f8), vtable pointer at +0.
-struct FakeBoundProp {
-    const void* vtable;
-    char pad[0x14];
-    void* ptr;
-};
-
-extern FakeBoundProp prop_SkyRt_obj;
-extern const char g_vtable_0080b730[];
-
-extern "C" void fn_007fcd10(void);
-
-#pragma comment(linker, "/alternatename:fn_007fcd10=??__F?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A@@YAXXZ")
-
-extern "C" void fn_007fcd10(void)
+#include "Network/Player.h"
+namespace RBX
 {
-    if (prop_SkyRt_obj.ptr)
-        operator delete(prop_SkyRt_obj.ptr);
-    prop_SkyRt_obj.vtable = g_vtable_0080b730;
+	template<class C, class D, const char* N>
+	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
+	template<class C, class D, const char* N>
+	DescribedCreatable<C, D, N>::DescribedCreatable()
+		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
+	template class FactoryProduct<Network::Player, Instance, Network::sPlayer>;
 }
