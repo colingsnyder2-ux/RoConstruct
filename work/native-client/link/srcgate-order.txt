@@ -1112,7 +1112,7 @@ client_app_v8datamodel_func_004117b0.cpp.obj
 client_app_v8datamodel_func_0048ea00.cpp.obj
 client_app_v8datamodel_func_004c7a90.cpp.obj
 client_app_v8datamodel_func_004d81c0.cpp.obj
-client_app_v8datamodel_func_005ca3e0.cpp.obj
+client_app_v8datamodel_StatsItem_get.cpp.obj
 client_app_v8datamodel_func_005d2670.cpp.obj
 client_app_v8datamodel_func_005e2420.cpp.obj
 client_app_v8datamodel_func_005e3f10.cpp.obj
@@ -1266,7 +1266,7 @@ client_app_v8world_WorldJoinAll.cpp.obj
 client_app_v8world_WorldJoint.cpp.obj
 client_app_v8world_WorldJointRotate.cpp.obj
 client_app_v8world_WorldLifetime.cpp.obj
-client_app_v8world_func_006f4e60.cpp.obj
+client_app_v8world_CXTPControlWindowList_ConstructCaption.cpp.obj
 client_app_v8xml_MD5HasherLegacyHash.cpp.obj
 client_app_v8xml_MergeBinder.cpp.obj
 client_app_v8xml_SerializerRoot.cpp.obj
@@ -1365,7 +1365,7 @@ client_network_Thunk_004ac360.cpp.obj
 client_network_TreeNodeRemoveChildren.cpp.obj
 client_network_UMessage__Insert.cpp.obj
 client_network_Vec4Result.cpp.obj
-client_network_func_00458610.cpp.obj
+client_network_DataModel_getStats.cpp.obj
 client_network_func_004974f0.cpp.obj
 client_network_func_004a0900.cpp.obj
 client_network_gregorian_calendar_base_end_of_month_day.cpp.obj
@@ -1493,7 +1493,7 @@ client_rendering_g3d_g3dcpp_ViewNewHeadMesh.cpp.obj
 client_rendering_g3d_g3dcpp_ViewRbxGfxLighting.cpp.obj
 client_rendering_g3d_g3dcpp_ViewRbxGfxSkybox.cpp.obj
 client_rendering_g3d_g3dcpp_func_004ec220.cpp.obj
-client_rendering_g3d_g3dcpp_func_00508110.cpp.obj
+client_rendering_g3d_g3dcpp_System_init.cpp.obj
 client_rendering_g3d_glg3dcpp_DDSTexture.cpp.obj
 client_rendering_g3d_glg3dcpp_DXCaps.cpp.obj
 client_rendering_g3d_glg3dcpp_DrawSelectionBox.cpp.obj
@@ -1571,7 +1571,7 @@ client_rendering_renderlib_ViewTemplates.cpp.obj
 client_rendering_renderlib_W5_od.cpp.obj
 client_rendering_renderlib_depthblur.cpp.obj
 client_rendering_renderlib_func_00548cb0.cpp.obj
-client_rendering_renderlib_func_0054a9f0.cpp.obj
+client_rendering_renderlib_Mesh_0ShadowSurface.cpp.obj
 client_rendering_renderlib_mesh_14.cpp.obj
 client_rendering_renderlib_mesh_15.cpp.obj
 client_rendering_renderlib_mesh_2.cpp.obj
@@ -1687,7 +1687,7 @@ client_win_func_00412cf0.cpp.obj
 client_win_func_0041ce20.cpp.obj
 client_win_func_0043e840.cpp.obj
 client_win_func_0045d650.cpp.obj
-client_win_func_004690f0.cpp.obj
+client_win_RBX_0DxUserInput.cpp.obj
 client_win_func_0046a130.cpp.obj
 client_win_vector__Insert_n.cpp.obj
 libraries_g3d_source_contrib_ifsbuilder_ifsmodel.cpp.obj
