@@ -1,7 +1,19 @@
+client_app_unclassified_KernelDataLifetime2008.cpp.obj
+client_app_unclassified_Exact2_004339d0.cpp.obj
+client_app_unclassified_Exact2_006a17f0.cpp.obj
+client_app_unclassified_Exact2_0044a450.cpp.obj
+client_app_tool_Dragger.cpp.obj
+client_app_util_HumanoidStates2.cpp.obj
+client_app_unclassified_Exact2_005bc860.cpp.obj
+client_app_unclassified_Exact2_0062e530.cpp.obj
+client_app_unclassified_Exact2_00660260.cpp.obj
+client_app_unclassified_005fbc80.cpp.obj
 client_app_unclassified_Exact_00401000.cpp.obj
+client_app_unclassified_Exact2_0042e770.cpp.obj
+client_app_unclassified_CLuaHtmlView.cpp.obj
+client_app_unclassified_CreateObjFix2008.cpp.obj
 client_app_unclassified_Exact_005cb530.cpp.obj
 client_app_unclassified_Exact_0060f9b0.cpp.obj
-client_app_unclassified_CLuaHtmlView.cpp.obj
 client_app_unclassified_NetworkReplicator2008StatsItem.cpp.obj
 libraries_xtp_Source_PropertyGrid_XTPPropertyGridItemMetrics.cpp.obj
 client_app_unclassified_BackpackItemFix2008.cpp.obj
@@ -10,7 +22,6 @@ client_app_unclassified_BindTFix2008.cpp.obj
 client_app_unclassified_BodyGyroFix2008.cpp.obj
 client_app_unclassified_BodyPosFix2008.cpp.obj
 client_app_unclassified_BrickMapFix2008.cpp.obj
-client_app_unclassified_CreateObjFix2008.cpp.obj
 client_app_unclassified_DescendantFix2008.cpp.obj
 client_app_unclassified_EmitFix2008.cpp.obj
 client_app_unclassified_EnumFontFix2008.cpp.obj
@@ -49,7 +60,7 @@ client_app_gui_ChatOutput.cpp.obj
 client_app_util_AliasBridge_TEMP.cpp.obj
 client_app_gui_UnifiedWidgetLayout.cpp.obj
 client_app_humanoid_HumanoidExtraA.cpp.obj
-client_app_script_Fn_0061ba10.cpp.obj
+client_app_script__Vector_const_iterator_findDescriptor.cpp.obj
 client_app_unclassified_CRobloxViewDockingPane.cpp.obj
 client_app_reflection_Q1Stop_ClassDescriptor.cpp.obj
 client_app_reflection_Reflection_object.cpp.obj
@@ -66,7 +77,7 @@ client_app_util_AutoRecover_00556eb0.cpp.obj
 client_app_util_ContentProviderServiceFind.cpp.obj
 client_app_util_Extents.cpp.obj
 client_app_util_FileSystem.cpp.obj
-client_app_util_Fn_00561850.cpp.obj
+client_app_util_list_clear.cpp.obj
 client_app_util_Irenderable.cpp.obj
 client_app_util_Profiling.cpp.obj
 client_app_util_ReflectionDescriptors.cpp.obj
@@ -76,7 +87,7 @@ client_app_v8datamodel_CMainFramePropertyGrid.cpp.obj
 client_app_v8datamodel_DataModel.cpp.obj
 client_app_v8datamodel_DataModelInitialize.cpp.obj
 client_app_v8datamodel_Decal.cpp.obj
-client_app_v8datamodel_Fn_0059b5b0.cpp.obj
+client_app_v8datamodel_FactoryProduct_getClassName.cpp.obj
 client_network_Players.cpp.obj
 client_app_v8datamodel_Lighting.cpp.obj
 client_app_v8datamodel_PVInstance.cpp.obj
@@ -160,7 +171,6 @@ client_app_unclassified_G3DGFont2008.cpp.obj
 client_app_unclassified_0040abc0.cpp.obj
 client_app_unclassified_005a20e0.cpp.obj
 client_app_unclassified_AppUnit668TreeStage2.cpp.obj
-client_app_unclassified_KernelDataLifetime2008.cpp.obj
 client_app_unclassified_00574cb0.cpp.obj
 client_app_unclassified_AdornRbxGfxCylX_006726a0.cpp.obj
 client_app_unclassified_AdornRbxGfxShapes.cpp.obj
@@ -196,7 +206,7 @@ client_win_AppUnit438PropGrid.cpp.obj
 client_win_Fn_00455060.cpp.obj
 client_network_PlayerAppearanceLoaded_00492360.cpp.obj
 client_network_InitStatics_NetworkClient.cpp.obj
-client_network_Fn_0048e5d0.cpp.obj
+client_network_Network_ctor.cpp.obj
 libraries_xtp_Source_PropertyGrid_XTPPropertyGridItem.cpp.obj
 client_network_ClientProxyOnReceive.cpp.obj
 client_network_NetworkClientServer2008Client.cpp.obj
@@ -220,7 +230,7 @@ client_app_unclassified_Unit_007ff320.cpp.obj
 client_rendering_renderlib_Fn_007adbe0.cpp.obj
 client_app_v8kernel_LeavesPoint.cpp.obj
 libraries_xtp_Source_Controls_XTButtonTheme.cpp.obj
-client_rendering_renderlib_AddrRange_00504000_00505fff.cpp.obj
+client_rendering_renderlib_func_00504b60.cpp.obj
 client_app_unclassified_DisposeFix2008.cpp.obj
 ~client_app_unclassified_AggregateChunk.cpp.obj
 ~client_rendering_renderlib_clusterer__Clusterer.cpp.obj
@@ -266,7 +276,7 @@ client_app_v8datamodel_workspace__Workspace.cpp.obj
 client_app_v8datamodel_BrickColor.cpp.obj
 client_app_v8datamodel_AutoRecover_00800530.cpp.obj
 libraries_jpeg_Jerror.cpp.obj
-client_app_v8datamodel_Fn_00638380.cpp.obj
+client_app_v8datamodel_Value_ctor_3.cpp.obj
 client_app_v8datamodel_Value.cpp.obj
 client_templates_EnumDescriptors_CRenderSettings.cpp.obj
 client_network_AddrRange_00496000_00497fff.cpp.obj
@@ -284,3 +294,6 @@ client_rendering_g3d_glg3dcpp_G3DToneMap.cpp.obj
 client_clientbase_MetadataReflectionSingleton.cpp.obj
 client_app_v8datamodel_AutoRecover_007fcff0.cpp.obj
 client_rendering_g3d_glg3dcpp_G3DMD2Model.cpp.obj
+client_app_util_MathRadWrap.cpp.obj
+client_rendering_g3d_g3dcpp_debugAssert.cpp.obj
+client_app_v8datamodel_AutoRecover_004f0920.cpp.obj
