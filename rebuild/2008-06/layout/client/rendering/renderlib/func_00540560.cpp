@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007ffb50.cpp
+// AutoRecover_00540560.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/AddrRange_007fe000-007fffff.cpp
+//   Path    : rebuild/2008-06/layout/client/rendering/renderlib/AddrRange_00540000-00541fff.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,38 +16,20 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: standalone stand-in types. The static's atexit destructor deletes the
-// INFERRED: operator delete is throw() as in the MSVC 2008 <new> header, so no EH frame is emitted.
-void __cdecl operator delete(void*) throw();
+// INFERRED: this is the inlined std::vector<ConvexClipper<float>::Vertex> default
+// constructor: build a temporary allocator, construct _Vector_val from it, then _Buy(0).
 
-namespace RBX
+struct FakeAllocator {};
+
+extern "C" void __fastcall fn_0054e310(FakeAllocator* self, int unusedEdx);
+extern "C" void __fastcall fn_0054da40(void* self, int unusedEdx, FakeAllocator a);
+extern "C" int __fastcall fn_005530e0(void* self, int unusedEdx, int a1);
+
+extern "C" void* __fastcall fn_00540560(void* self, int unusedEdx)
 {
-namespace Reflection
-{
-
-class PropBase {
-public:
-    int fields[5]; // INFERRED: pads the layout so the owned pointer lands at +0x18
-    PropBase() {}
-    virtual ~PropBase() {}
-    virtual void anchor();
-};
-
-template <class T, int B>
-class BoundProp : public PropBase {
-public:
-    T* owned; // INFERRED: heap-owned member freed in the destructor (operator delete)
-    BoundProp() : owned(new T) {}
-    virtual ~BoundProp() { delete owned; }
-};
-
-} // namespace Reflection
-
-class Sky {
-public:
-    static Reflection::BoundProp<int, 1> prop_StarCount;
-};
-
-Reflection::BoundProp<int, 1> Sky::prop_StarCount;
-
-} // namespace RBX
+    FakeAllocator alloc;
+    fn_0054e310(&alloc, 0);
+    fn_0054da40(self, 0, alloc);
+    fn_005530e0(self, 0, 0);
+    return self;
+}

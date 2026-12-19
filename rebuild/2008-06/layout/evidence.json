@@ -27083,289 +27083,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/rendering/rbxogre/AddrRange_00682000-00683fff.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_006825b0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: no Ogre headers exist under native-headers, so the Ogre types are local stand-ins.",
-     "// INFERRED: RenderSystem vtable slots are called by byte offset, via fastcall pointers with a dummy edx.",
-     "// INFERRED: the layout of LayerBlendModeEx and the target object comes from the disassembly only.",
-     "// This has not been compiled or diffed."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/rbxogre/AddrRange_00684000-00685fff.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_00684730.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00685e30.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00685ea0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/rendering/rbxogre/AddrRange_00686000-00687fff.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_00687860.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: disassembly is truncated at 0x6882fe. This draft covers the prologue, the sin/cos tables and the first (mode 0) arc outline only."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/rbxogre/AddrRange_00688000-00689fff.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_006892d0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: partial draft. The disassembly was truncated at 0x689e8x, so only the",
-     "// prologue, the sin/cos table setup and the first switch case are recovered."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/rbxogre/AddrRange_0068c000-0068dfff.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0068df50.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: red-black tree left rotate (MSVC std::_Tree::_Lrotate); node layout left,parent,right,color,isnil"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/rbxogre/AddrRange_00698000-00699fff.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_006999f0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: map<unsigned, V>::operator[] where V holds an Ogre AxisAlignedBox; V is modelled as an opaque blob."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/rbxogre/AddrRange_0069a000-0069bfff.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0069b070.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/renderlib/AddrRange_00500000-00501fff.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_00501400.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/renderlib/AddrRange_00502000-00503fff.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_00502100.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/renderlib/AddrRange_00504000-00505fff.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/RenderSceneLights2008.cpp",
-   "rebuild/2008-06/native-classes/RenderSceneRecovery_00504b60.cpp",
-   "rebuild/2008-06/native-classes/AppUnit500Profiler.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/rendering/renderlib/AddrRange_00540000-00541fff.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_00540560.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/renderlib/AddrRange_00546000-00547fff.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n257_client_rendering_renderlib_AddrRange_00546000_00547fff.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   },
-   {
-    "line": 33,
-    "text": [
-     "// (00510960: real G3D API declared above)",
-     "// (00514be0: real G3D API declared above)",
-     "// (00483410: real G3D API declared above)"
-    ]
-   },
-   {
-    "line": 42,
-    "text": [
-     "// 00402410: validity test - first dword non-null (proven body AutoRecover_00402410.cpp).",
-     "// 00402400: container getter - first dword of pointee or 0 (proven body AutoRecover_00402400.cpp).",
-     "// 00542990: checked-iterator deref (operator*): validity tests, then ptr at +4",
-     "// (body AutoRecover_00542990.cpp)."
-    ]
-   },
-   {
-    "line": 69,
-    "text": [
-     "// (00518b80: List<V3>::operator[] declared above)",
-     "// (004766a0: real G3D API declared above)",
-     "// (00525e60: real G3D API declared above)",
-     "// (00525e00: real G3D API declared above)"
-    ]
-   },
-   {
-    "line": 131,
-    "text": [
-     "// 0054ae90: element accessor - returns self->data + index (body AutoRecover_0054ae90.cpp)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/renderlib/AddrRange_00548000-00549fff.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_00548cb0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00549030.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/rendering/renderlib/AddrRange_0054a000-0054bfff.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_0054a9f0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0054aca0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/rendering/renderlib/AddrRange_0054c000-0054dfff.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_0054c000.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0054c030.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00552690.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005526b0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005527b0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005527d0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00552830.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00552f10.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/rendering/renderlib/AddrRange_00552000-00553fff.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_00552810.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00552ff0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/rendering/renderlib/AddrRange_007f2000-007f3fff.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_007f27a0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   },
-   {
-    "line": 17,
-    "text": [
-     "// INFERRED: global list instance at 0x009738c4"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/templates/AddrRange_00414000-00415fff.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_00414510.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/templates/AddrRange_00540000-00541fff.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/AutoRecover_00540660.cpp",
@@ -27375,40 +27092,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": []
- },
- "rebuild/2008-06/layout/client/templates/AddrRange_00544000-00545fff.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_trim3_client_templates_AddrRange_00544000_00545fff.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: this is std::_Tree::_Lrotate (red-black tree left rotation) from the MSVC 2008 STL.",
-     "// INFERRED: fn_0054c630 is _Right, fn_00541da0 is _Left, fn_0054c640 is _Parent,",
-     "// INFERRED: fn_00541d90 is _Isnil, and fn_005423f0 is _Root.",
-     "// INFERRED: the disassembly pushes one stack argument for fn_0054c630 and fn_00541da0, so they",
-     "// are declared with one argument each, as static cdecl accessors. This differs from the",
-     "// 3-argument and thiscall declarations suggested in the task."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/templates/AddrRange_0054c000-0054dfff.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n252_client_templates_AddrRange_0054c000_0054dfff.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/templates/AddrRange_0054e000-0054ffff.cpp": {
   "sources": [
@@ -60392,6 +60075,323 @@
  },
  "rebuild/2008-06/layout/client/app/v8tree/AddrRange_00570000-00571fff.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_005715a0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/rbxogre/func_006825b0.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_006825b0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: no Ogre headers exist under native-headers, so the Ogre types are local stand-ins.",
+     "// INFERRED: RenderSystem vtable slots are called by byte offset, via fastcall pointers with a dummy edx.",
+     "// INFERRED: the layout of LayerBlendModeEx and the target object comes from the disassembly only.",
+     "// This has not been compiled or diffed."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/rbxogre/func_00684730.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_00684730.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00685e30.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00685ea0.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/rendering/rbxogre/func_00687860.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_00687860.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: disassembly is truncated at 0x6882fe. This draft covers the prologue, the sin/cos tables and the first (mode 0) arc outline only."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/rbxogre/func_006892d0.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_006892d0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: partial draft. The disassembly was truncated at 0x689e8x, so only the",
+     "// prologue, the sin/cos table setup and the first switch case are recovered."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/rbxogre/_Tree__Lrotate.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0068df50.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: red-black tree left rotate (MSVC std::_Tree::_Lrotate); node layout left,parent,right,color,isnil"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/rbxogre/func_006999f0.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_006999f0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: map<unsigned, V>::operator[] where V holds an Ogre AxisAlignedBox; V is modelled as an opaque blob."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/rbxogre/vector_resize.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0069b070.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/renderlib/Render_GetCyclesDifference.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_00501400.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/renderlib/func_00502100.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_00502100.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/renderlib/func_00504b60.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/RenderSceneLights2008.cpp",
+   "rebuild/2008-06/native-classes/RenderSceneRecovery_00504b60.cpp",
+   "rebuild/2008-06/native-classes/AppUnit500Profiler.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/rendering/renderlib/func_00540560.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_00540560.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/renderlib/M__Unchecked_move_backward.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_n257_client_rendering_renderlib_AddrRange_00546000_00547fff.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   },
+   {
+    "line": 33,
+    "text": [
+     "// (00510960: real G3D API declared above)",
+     "// (00514be0: real G3D API declared above)",
+     "// (00483410: real G3D API declared above)"
+    ]
+   },
+   {
+    "line": 42,
+    "text": [
+     "// 00402410: validity test - first dword non-null (proven body AutoRecover_00402410.cpp).",
+     "// 00402400: container getter - first dword of pointee or 0 (proven body AutoRecover_00402400.cpp).",
+     "// 00542990: checked-iterator deref (operator*): validity tests, then ptr at +4",
+     "// (body AutoRecover_00542990.cpp)."
+    ]
+   },
+   {
+    "line": 69,
+    "text": [
+     "// (00518b80: List<V3>::operator[] declared above)",
+     "// (004766a0: real G3D API declared above)",
+     "// (00525e60: real G3D API declared above)",
+     "// (00525e00: real G3D API declared above)"
+    ]
+   },
+   {
+    "line": 131,
+    "text": [
+     "// 0054ae90: element accessor - returns self->data + index (body AutoRecover_0054ae90.cpp)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/renderlib/func_00548cb0.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_00548cb0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00549030.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/rendering/renderlib/func_0054a9f0.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_0054a9f0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0054aca0.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/rendering/renderlib/func_0054c000.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_0054c000.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0054c030.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00552690.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_005526b0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_005527b0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_005527d0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00552830.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00552f10.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/rendering/renderlib/func_00552810.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_00552810.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00552ff0.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/rendering/renderlib/func_007f27a0.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_007f27a0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   },
+   {
+    "line": 17,
+    "text": [
+     "// INFERRED: global list instance at 0x009738c4"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/templates/func_00414510.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_00414510.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/templates/func_00544000.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_trim3_client_templates_AddrRange_00544000_00545fff.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: this is std::_Tree::_Lrotate (red-black tree left rotation) from the MSVC 2008 STL.",
+     "// INFERRED: fn_0054c630 is _Right, fn_00541da0 is _Left, fn_0054c640 is _Parent,",
+     "// INFERRED: fn_00541d90 is _Isnil, and fn_005423f0 is _Root.",
+     "// INFERRED: the disassembly pushes one stack argument for fn_0054c630 and fn_00541da0, so they",
+     "// are declared with one argument each, as static cdecl accessors. This differs from the",
+     "// 3-argument and thiscall declarations suggested in the task."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/templates/func_0054c000.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_n252_client_templates_AddrRange_0054c000_0054dfff.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },

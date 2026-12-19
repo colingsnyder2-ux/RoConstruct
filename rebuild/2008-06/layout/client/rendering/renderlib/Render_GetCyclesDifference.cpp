@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0046f940.cpp
+// AutoRecover_00501400.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/AddrRange_0046e000-0046ffff.cpp
+//   Path    : rebuild/2008-06/layout/client/rendering/renderlib/AddrRange_00500000-00501fff.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,26 +16,35 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <string>
-#include <stdlib.h>
+#include <intrin.h>
 
-// INFERRED: checked-iterator layout {container, ptr}; container -4 means "no check" sentinel.
-struct StrIter {
-    const std::string* cont;
-    const char* ptr;
-};
+namespace RBX { namespace Render {
 
-struct StrPeek : std::string {
-    const char* peek() const { return _Myptr(); }
-};
-
-extern "C" const char* __fastcall fn_0046f940(StrIter* self, int unusedEdx)
+__int64 __cdecl GetCyclesDifference(void (__cdecl *func)(unsigned int), unsigned int arg)
 {
-    if (self->cont != (const std::string*)-4) {
-        if (self->cont == 0)
-            _invalid_parameter_noinfo();
-        if (self->ptr >= static_cast<const StrPeek*>(self->cont)->peek() + self->cont->size())
-            _invalid_parameter_noinfo();
+    unsigned int startLo, startHi, endLo, endHi;
+    __try
+    {
+        // INFERRED: timestamps kept in try-local 64-bit temporaries and split
+        // into 32-bit halves only after the second rdtsc.
+        unsigned __int64 s = __rdtsc();
+        func(arg);
+        unsigned __int64 e = __rdtsc();
+        endHi = (unsigned int)(e >> 32);
+        endLo = (unsigned int)e;
+        startHi = (unsigned int)(s >> 32);
+        startLo = (unsigned int)s;
     }
-    return self->ptr;
+    __except (1)
+    {
+        // INFERRED: fault in func yields 0.
+        return 0;
+    }
+    // INFERRED: the end-high term is a real multiply (__allmul); the start-high term is a shift.
+    return (__int64)endHi * 4294967296LL
+         - ((__int64)startHi << 32)
+         - (__int64)startLo
+         + (__int64)endLo;
 }
+
+} }
