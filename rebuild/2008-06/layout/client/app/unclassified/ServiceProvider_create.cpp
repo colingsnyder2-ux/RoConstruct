@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_0048e620.cpp
+// AutoRecover_00492e00.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0048e620.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00492e00.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,27 +16,35 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-extern "C" int __fastcall fn_0048d9e0(void* self, int unusedEdx, int a1, int a2);
+// INFERRED: Src/Dst are opaque polymorphic types; real names unknown (TDs 0x92907c / 0x92e15c).
+// Src has a parent pointer at +0x104 (vptr + 0x100 bytes of unknown members).
+struct Dst;
+struct Src {
+    virtual ~Src() {}
+    char pad[0x100];
+    Src* parent; // +0x104
+};
+struct Dst : Src {
+};
 
-extern "C" void* _AddressOfReturnAddress(void);
-#pragma intrinsic(_AddressOfReturnAddress)
-
-// INFERRED: the original reads two stack dwords (object, const char*) and returns with
-// a plain ret, so no callee-cleaned stack args. The required signature is
-// (self, unusedEdx) with 0 stack args, so the two real args are read from the caller's
-// stack right above the return address.
-extern "C" void* __fastcall fn_0048e620(void* self, int unusedEdx)
+namespace RBX
 {
-    void** ra = (void**)_AddressOfReturnAddress();
-    void* obj = ra[1];
-    const char* s = (const char*)ra[2];
+class RunService;
+class ServiceProvider {
+public:
+    template<class T> T* create() const;
+};
+template<> RunService* ServiceProvider::create<RunService>() const;
+}
+// ServiceProvider::create<RunService>() const @0x4530f0 (identity registry, body-exact)
 
-    volatile int dummy = 0; // INFERRED: dead local stored to [esp+4]
-    (void)dummy;
-    const char* p = s;
-    while (*p++ != '\0') {
+// INFERRED: cdecl; walks the parent chain to the first Dst ancestor-or-self, then tail-calls fn_004530f0.
+extern "C" void* fn_00492e00(Src* node)
+{
+    for (; node; node = node->parent) {
+        Dst* d = dynamic_cast<Dst*>(node);
+        if (d)
+            return reinterpret_cast<RBX::ServiceProvider*>(d)->create<RBX::RunService>();
     }
-    const char* end = s + (p - (s + 1));
-    fn_0048d9e0(obj, 0, (int)s, (int)end);
-    return obj;
+    return 0;
 }

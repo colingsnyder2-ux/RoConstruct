@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_006f4e60.cpp
+// Vector3__TwinInst_005ac150.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8world/AddrRange_006f4000-006f5fff.cpp
+//   Path    : rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/scriptcontext.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,43 +16,13 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <afx.h>
-#include <mbctype.h>
-
-#pragma inline_depth(0)
-
-// INFERRED: Control flow follows the vendor implementation. Byte-exact codegen
-// remains unverified; the target has a security cookie despite the required /GS-.
-extern "C" CString __cdecl fn_006f4e60(const CString& text, int number)
-{
-    CString escaped;
-    const char* src = text;
-    char* dst = escaped.GetBuffer(text.GetLength() * 2);
-
-    while (*src != 0)
-    {
-        if (*src == '&')
-            *dst++ = '&';
-
-        if (_ismbblead(*src))
-            *dst++ = *src++;
-        *dst++ = *src++;
-    }
-
-    *dst = 0;
-    escaped.ReleaseBuffer();
-
-    CString result;
-
-    if (number == 0)
-        return escaped;
-
-    if (number < 10)
-        result.Format("&%i %s", number, (const char*)escaped);
-    else if (number == 10)
-        result.Format("1&0 %s", (const char*)escaped);
-    else
-        result.Format("%i %s", number, (const char*)escaped);
-
-    return result;
-}
+#include <G3D/Vector3.h>
+#include "lua/LuaBridge.h"
+#include <g3d/vector3.h>
+#include "reflection/reflection.h"
+#include "LuaBridge2008/LuaInstanceBridge2008.h"
+#include <boost/any.hpp>
+template class RBX::Lua::Bridge<G3D::Vector3, true>;
+template bool RBX::Lua::Bridge<G3D::Vector3, true>::getValue<RBX::Reflection::Value>(lua_State*, size_t, RBX::Reflection::Value&);
+template bool RBX::Lua::Bridge<G3D::Vector3, true>::getValue<boost::any>(lua_State*, size_t, boost::any&);
+template bool RBX::Lua::Bridge<G3D::Vector3, true>::getValue<G3D::Vector3>(lua_State*, size_t, G3D::Vector3&);
