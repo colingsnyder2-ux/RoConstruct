@@ -313,7 +313,7 @@ client_app_script_TmplInst_005c1a80.cpp.obj
 client_app_script_TmplInst_005c21d0.cpp.obj
 client_app_script_TmplInst_005c3e20.cpp.obj
 client_app_script_YieldingThreadsResume2008.cpp.obj
-client_app_script_func_005ac150.cpp.obj
+client_app_script_Bridge_getValue.cpp.obj
 client_app_script_func_006329e0.cpp.obj
 client_app_script_getVersion.cpp.obj
 client_app_script_scriptcontext_2.cpp.obj

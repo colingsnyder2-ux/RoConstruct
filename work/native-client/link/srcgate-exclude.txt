@@ -839,3 +839,4 @@ client_network_DataModel_stopStats.cpp.
 client_rendering_g3d_glg3dcpp_Texture_copyFromScreen.cpp.
 client_rendering_rbxogre_TwoDManager_prepareRenderState.cpp.
 client_rendering_rbxogre_AdornQuadric_sphere.cpp.
+client_app_unclassified_ServiceProvider_create.cpp.
