@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00501400.cpp
+// FunctorInst_0041ce20.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/rendering/renderlib/AddrRange_00500000-00501fff.cpp
+//   Path    : rebuild/2008-06/layout/client/win/AddrRange_0041c000-0041dfff.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,35 +16,16 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <intrin.h>
-
-namespace RBX { namespace Render {
-
-__int64 __cdecl GetCyclesDifference(void (__cdecl *func)(unsigned int), unsigned int arg)
-{
-    unsigned int startLo, startHi, endLo, endHi;
-    __try
-    {
-        // INFERRED: timestamps kept in try-local 64-bit temporaries and split
-        // into 32-bit halves only after the second rdtsc.
-        unsigned __int64 s = __rdtsc();
-        func(arg);
-        unsigned __int64 e = __rdtsc();
-        endHi = (unsigned int)(e >> 32);
-        endLo = (unsigned int)e;
-        startHi = (unsigned int)(s >> 32);
-        startLo = (unsigned int)s;
-    }
-    __except (1)
-    {
-        // INFERRED: fault in func yields 0.
-        return 0;
-    }
-    // INFERRED: the end-high term is a real multiply (__allmul); the start-high term is a shift.
-    return (__int64)endHi * 4294967296LL
-         - ((__int64)startHi << 32)
-         - (__int64)startLo
-         + (__int64)endLo;
-}
-
-} }
+// INFERRED: std::allocator<void> (signal path: caller 0041cff0) over the byte-identical [('ctor', 'functionN', 'fb')]
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "reflection/signal.h"
+typedef RBX::Reflection::SignalDescImpl<1,void (std::basic_string<char,std::char_traits<char>,std::allocator<char> >)>::GenericSlotAdapter F;
+template boost::function1<void, std::basic_string<char,std::char_traits<char>,std::allocator<char> >, std::allocator<void> >::function1(
+    F,
+    boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);

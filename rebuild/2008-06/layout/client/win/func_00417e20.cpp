@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007f27a0.cpp
+// AutoRecover_00417e20.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/rendering/renderlib/AddrRange_007f2000-007f3fff.cpp
+//   Path    : rebuild/2008-06/layout/client/win/AddrRange_00416000-00417fff.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,30 +16,25 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#pragma optimize("g", off)
-struct HuffmanEncodingTreeNode;
-namespace DataStructures
+// INFERRED: compares a 16-byte GUID-like value against a global; the function returns true when they differ.
+extern "C" int g_008164a8;
+extern "C" int g_008164ac;
+extern "C" int g_008164b0;
+extern "C" int g_008164b4;
+
+extern "C" int __stdcall fn_00417e20(void* self, const int* other)
 {
-template <class T>
-class CircularLinkedList {
-public:
-    CircularLinkedList();
-    char pad[12];
-};
-}
-
-// INFERRED: tag type for an in-place construction helper (no matching delete -> no EH cleanup)
-struct InPlaceTag {};
-inline void* operator new(unsigned int, InPlaceTag* p) { return p; }
-
-// INFERRED: global list instance at 0x009738c4
-extern DataStructures::CircularLinkedList<HuffmanEncodingTreeNode*> g_009738c4;
-extern "C" void __cdecl fn_007fc6c0(void);
-extern "C" int __cdecl atexit(void (__cdecl *)(void));
-
-// INFERRED: static-initializer; the global is constructed in place by a direct call
-extern "C" void fn_007f27a0(void)
-{
-    new ((InPlaceTag*)&g_009738c4) DataStructures::CircularLinkedList<HuffmanEncodingTreeNode*>();
-    atexit(fn_007fc6c0);
+    int result;
+    if (other[0] == g_008164a8 &&
+        other[1] == g_008164ac &&
+        other[2] == g_008164b0 &&
+        other[3] == g_008164b4)
+    {
+        result = 1;
+    }
+    else
+    {
+        result = 0;
+    }
+    return result == 0;
 }

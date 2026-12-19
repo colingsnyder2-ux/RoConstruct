@@ -25529,21 +25529,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/libraries/xtp/Source/CommandBars/TmplInst_007716b0.cpp": {
-  "source": "rebuild/2008-06/native-classes/TmplInst_007716b0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
-     "// 007716b0 ??$callDoDeclare@$1?sMarker@Network@RBX@@3PADA@Name@RBX@@CAXXZ: explicit template instantiation (generic_templates.py, function form, byte-proved standalone)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0048e5d0.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_0048e5d0.cpp",
   "build": {
@@ -27093,149 +27078,10 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/templates/AddrRange_0054e000-0054ffff.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_0054e310.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0054f3f0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/templates/AddrRange_00552000-00553fff.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/AutoRecover_005526e0.cpp",
    "rebuild/2008-06/native-classes/AutoRecover_00552760.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/templates/AddrRange_0058a000-0058bfff.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/TmplInst_0058a310.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004471e0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00540630.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00540f20.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004d7460.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/win/AddrRange_00416000-00417fff.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_00417e20.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: compares a 16-byte GUID-like value against a global; the function returns true when they differ."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/win/AddrRange_0041c000-0041dfff.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_0041ce20.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable",
-     "// 0041ce20: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)",
-     "// INFERRED: std::allocator<void> (signal path: caller 0041cff0) over the byte-identical [('ctor', 'functionN', 'fb')]"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/win/AddrRange_00434000-00435fff.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_00434470.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   },
-   {
-    "line": 17,
-    "text": [
-     "// boost::throw_exception<boost::bad_any_cast>(const bad_any_cast&) at 0x0040a3f0"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/win/AddrRange_00444000-00445fff.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n258_client_win_AddrRange_00444000_00445fff.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// =============================================================================",
-     "// AutoRecover_004454d0.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/win/AddrRange_00444000-00445fff.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/win/AddrRange_0045c000-0045dfff.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0045d650.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/win/AddrRange_00468000-00469fff.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_004690f0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004697e0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/win/AddrRange_0046a000-0046bfff.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_0046a130.cpp",
-   "rebuild/2008-06/native-classes/Inferred_0046a100.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
@@ -36913,21 +36759,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/win/TwinInst_0043e840.cpp": {
-  "source": "rebuild/2008-06/native-classes/TwinInst_0043e840.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-",
-     "// 0043e840: explicit instantiation of the class the body at 0043e840 stores the vftable of (RTTI identity, twin_lane.py, no model)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/win/CPropGridEvents.cpp": {
   "source": "rebuild/2008-06/native-classes/CPropGridEvents.cpp",
   "build": {},
@@ -39694,36 +39525,6 @@
     "text": [
      "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
      "// Original registry initializer 0054ab60; names and types inferred from member accesses."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/templates/TwinInst_0054f170.cpp": {
-  "source": "rebuild/2008-06/native-classes/TwinInst_0054f170.cpp",
-  "build": {
-   "flags": "/Od /Ob0 /GS- /MD"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /Od /Ob0 /GS- /MD",
-     "// 0054f170: explicit instantiation of the class the body at 0054f170 stores the vftable of (RTTI identity, twin_lane.py, no model)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/templates/TwinInst_00550a30.cpp": {
-  "source": "rebuild/2008-06/native-classes/TwinInst_00550a30.cpp",
-  "build": {
-   "flags": "/Od /Ob0 /GS /EHsc /MD"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /Od /Ob0 /GS /EHsc /MD",
-     "// 00550a30: explicit instantiation for the _Tree_nod<_Tmap_traits<int, int>> constructor evidence."
     ]
    }
   ]
@@ -60400,6 +60201,205 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/templates/AxisAlignedBox2_XMin.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_0054e310.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0054f3f0.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/templates/_Tree_nod__Buynode.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/TmplInst_0058a310.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004471e0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00540630.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00540f20.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004d7460.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/templates/func_0054f170.cpp": {
+  "source": "rebuild/2008-06/native-classes/TwinInst_0054f170.cpp",
+  "build": {
+   "flags": "/Od /Ob0 /GS- /MD"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /Od /Ob0 /GS- /MD",
+     "// 0054f170: explicit instantiation of the class the body at 0054f170 stores the vftable of (RTTI identity, twin_lane.py, no model)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/templates/func_00550a30.cpp": {
+  "source": "rebuild/2008-06/native-classes/TwinInst_00550a30.cpp",
+  "build": {
+   "flags": "/Od /Ob0 /GS /EHsc /MD"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /Od /Ob0 /GS /EHsc /MD",
+     "// 00550a30: explicit instantiation for the _Tree_nod<_Tmap_traits<int, int>> constructor evidence."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/func_00417e20.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_00417e20.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: compares a 16-byte GUID-like value against a global; the function returns true when they differ."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/func_0041ce20.cpp": {
+  "source": "rebuild/2008-06/native-classes/FunctorInst_0041ce20.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable",
+     "// 0041ce20: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)",
+     "// INFERRED: std::allocator<void> (signal path: caller 0041cff0) over the byte-identical [('ctor', 'functionN', 'fb')]"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/func_00434470.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_00434470.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   },
+   {
+    "line": 17,
+    "text": [
+     "// boost::throw_exception<boost::bad_any_cast>(const bad_any_cast&) at 0x0040a3f0"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/PAUIDREFItem__Uninit_copy.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_n258_client_win_AddrRange_00444000_00445fff.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// =============================================================================",
+     "// AutoRecover_004454d0.cpp",
+     "// =============================================================================",
+     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
+     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
+     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
+     "//   Path    : rebuild/2008-06/layout/client/win/AddrRange_00444000-00445fff.cpp",
+     "//",
+     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
+     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
+     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
+     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
+     "// server match or a runtime gate.",
+     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
+     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
+     "// rebuild/2008-06/layout/evidence.json.",
+     "// ============================================================================="
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/func_0045d650.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0045d650.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/func_004690f0.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_004690f0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004697e0.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/win/func_0046a130.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_0046a130.cpp",
+   "rebuild/2008-06/native-classes/Inferred_0046a100.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/win/func_0043e840.cpp": {
+  "source": "rebuild/2008-06/native-classes/TwinInst_0043e840.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-",
+     "// 0043e840: explicit instantiation of the class the body at 0043e840 stores the vftable of (RTTI identity, twin_lane.py, no model)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/xtp/Source/CommandBars/func_007716b0.cpp": {
+  "source": "rebuild/2008-06/native-classes/TmplInst_007716b0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
+     "// 007716b0 ??$callDoDeclare@$1?sMarker@Network@RBX@@3PADA@Name@RBX@@CAXXZ: explicit template instantiation (generic_templates.py, function form, byte-proved standalone)"
     ]
    }
   ]
