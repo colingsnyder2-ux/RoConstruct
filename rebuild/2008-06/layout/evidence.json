@@ -26461,20 +26461,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/gui/AddrRange_00572000-00573fff.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_trim3_client_app_gui_AddrRange_00572000_00573fff.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/rbxgs/Client/RbxGraphics/include /I{headers}/../../../tools/rbxgs/Client/Network/include /I{headers}/../../../tools/rbxgs/Client/RbxView/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/zlib /I{headers}/../../../tools/rbxgs/Client/Rendering/RenderLib/include /I{headers}/../../../tools/rbxgs/Client/Rendering/AppDraw/include /I{headers}/../../../tools/rbxgs/Client/boost_1_34_1/src /I{headers}/../../../tools/rbxgs/Client/App/lua-5.1.1/src /I{headers}/../../../tools/rbxgs/Client/Rendering/SDL-1.2.6/include /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include /U_RELEASEASSERT /D__RBXGS_LAST__"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/rbxgs/Client/RbxGraphics/include /I{headers}/../../../tools/rbxgs/Client/Network/include /I{headers}/../../../tools/rbxgs/Client/RbxView/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/zlib /I{headers}/../../../tools/rbxgs/Client/Rendering/RenderLib/include /I{headers}/../../../tools/rbxgs/Client/Rendering/AppDraw/include /I{headers}/../../../tools/rbxgs/Client/boost_1_34_1/src /I{headers}/../../../tools/rbxgs/Client/App/lua-5.1.1/src /I{headers}/../../../tools/rbxgs/Client/Rendering/SDL-1.2.6/include /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include /U_RELEASEASSERT /D__RBXGS_LAST__"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/AddrRange_00412000-00413fff.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_004138f0.cpp",
   "build": {
@@ -26516,62 +26502,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/AddrRange_005e0000-005e1fff.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_005e1d00.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005e1d20.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005e1d50.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0060cbd0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0064dc50.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_006700c0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_006850a0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005e1420.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005e1460.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/app/unclassified/AddrRange_0060c000-0060dfff.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0060cb70.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/AddrRange_0069e000-0069ffff.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_0069fc7e.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0069ffb4.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0069fd4a.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0069fd2c.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0069fed6.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0069fbd6.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0069fc5a.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0069fc84.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0069fc90.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0069fc96.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_006a14a8.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_006a17af.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0075d4f0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0069ff66.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0069fc8a.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0069fc9c.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0069fca2.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
  },
  "rebuild/2008-06/layout/client/app/unclassified/AddrRange_00760000-00761fff.cpp": {
   "sources": [
@@ -35097,66 +35027,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/script/TmplInst_0040d690.cpp": {
-  "source": "rebuild/2008-06/native-classes/TmplInst_0040d690.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
-     "// 0040d690 ?create@Creator@?$FactoryProduct@VProperties@Metadata@Reflection@RBX@@VMembers@234@$1?sProperties@234@3PADA@RBX@@UBE?AV?: explicit template instantiation (template_instances.py, byte-proved standalone)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/script/TmplInst_004149e0.cpp": {
-  "source": "rebuild/2008-06/native-classes/TmplInst_004149e0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
-     "// 004149e0 ?create@Creator@?$FactoryProduct@VModelInstance@RBX@@VPVInstance@2@$1?sModel@2@3PADA@RBX@@UBE?AV?$shared_ptr@VObject@RBX: explicit template instantiation (template_instances.py, byte-proved standalone)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/script/TmplInst_0048eda0.cpp": {
-  "source": "rebuild/2008-06/native-classes/TmplInst_0048eda0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
-     "// 0048eda0 ?create@Creator@?$FactoryProduct@VBackpack@RBX@@VHopper@2@$1?sBackpack@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject@RBX@@@boo: explicit template instantiation (template_instances.py, byte-proved standalone)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/script/TmplInst_00494940.cpp": {
-  "source": "rebuild/2008-06/native-classes/TmplInst_00494940.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
-     "// 00494940 ?create@Creator@?$FactoryProduct@VPants@RBX@@VClothing@2@$1?sPants@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject@RBX@@@boost@@: explicit template instantiation (template_instances.py, byte-proved standalone)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/script/TmplInst_004b2df0.cpp": {
   "source": "rebuild/2008-06/native-classes/TmplInst_004b2df0.cpp",
   "build": {
@@ -37028,66 +36898,6 @@
      "// XML exchange (AppSettings.xml next to the exe: SilentCrashReport, BaseUrl, ContentFolder with HKLM Software\\Roblox",
      "// BaseUrl as the fallback), the content asset folder, then the four GlobalSettings items and GlobalSettings::loadState.",
      "// INFERRED: local names, CPath use and the helper at 0044c620 (GlobalSettings state dump, called last) from the disassembly."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/script/TmplInst_0040d740.cpp": {
-  "source": "rebuild/2008-06/native-classes/TmplInst_0040d740.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
-     "// 0040d740 ?create@Creator@?$FactoryProduct@VFunctions@Metadata@Reflection@RBX@@VMembers@234@$1?sFunctions@234@3PADA@RBX@@UBE?AV?$s: explicit template instantiation (template_instances.py, byte-proved standalone)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/script/TmplInst_0040d7f0.cpp": {
-  "source": "rebuild/2008-06/native-classes/TmplInst_0040d7f0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
-     "// 0040d7f0 ?create@Creator@?$FactoryProduct@VEvents@Metadata@Reflection@RBX@@VMembers@234@$1?sEvents@234@3PADA@RBX@@UBE?AV?$shared_: explicit template instantiation (template_instances.py, byte-proved standalone)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/script/TmplInst_0040de90.cpp": {
-  "source": "rebuild/2008-06/native-classes/TmplInst_0040de90.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
-     "// 0040de90 ?create@Creator@?$FactoryProduct@VMember@Metadata@Reflection@RBX@@VItem@234@$1?sMember@234@3PADA@RBX@@UBE?AV?$shared_ptr: explicit template instantiation (template_instances.py, byte-proved standalone)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/script/TmplInst_0048f030.cpp": {
-  "source": "rebuild/2008-06/native-classes/TmplInst_0048f030.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
-     "// 0048f030 ?create@Creator@?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@UBE?AV?$shared_ptr@V: explicit template instantiation (template_instances.py, byte-proved standalone)"
     ]
    }
   ]
@@ -50103,51 +49913,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/TmplInst_00440a00.cpp": {
-  "source": "rebuild/2008-06/native-classes/TmplInst_00440a00.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
-     "// 00440a00 ?create@Creator@?$FactoryProduct@VSoundService@Soundscape@RBX@@VInstance@3@$1?sSoundService@23@3PADA@RBX@@UBE?AV?$shared: explicit template instantiation (template_instances.py, byte-proved standalone)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/TmplInst_00440c70.cpp": {
-  "source": "rebuild/2008-06/native-classes/TmplInst_00440c70.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
-     "// 00440c70 ?create@Creator@?$FactoryProduct@VSoundChannel@Soundscape@RBX@@VInstance@3@$1?sSoundChannel@23@3PADA@RBX@@UBE?AV?$shared: explicit template instantiation (template_instances.py, byte-proved standalone)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/TmplInst_004d8d10.cpp": {
-  "source": "rebuild/2008-06/native-classes/TmplInst_004d8d10.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
-     "// 004d8d10 ?create@Creator@?$FactoryProduct@VSky@RBX@@VInstance@2@$1?sSky@2@3PADA@RBX@@UBE?AV?$shared_ptr@VObject@RBX@@@boost@@XZ: explicit template instantiation (template_instances.py, byte-proved standalone)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/ContactManagerHit2008.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_fix_ContactManagerHit2008.cpp",
   "build": {
@@ -51915,47 +51680,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/Exact2_0042db20.cpp": {
-  "source": "rebuild/2008-06/native-classes/LuaArgs.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/luaargs-shadow /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/luaargs-shadow /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string"
-    ]
-   },
-   {
-    "line": 25,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/Exact2_006f5970.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_CreateObj.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/app/unclassified/Exact2_007125e0.cpp": {
-  "source": "rebuild/2008-06/native-classes/XTPPropertyGridItem.cpp",
-  "build": {
-   "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/PropertyGrid"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/app/unclassified/Exact2_0074d870.cpp": {
-  "source": "rebuild/2008-06/native-classes/XTPReportInplaceControls.cpp",
-  "build": {
-   "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/ReportControl"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/app/unclassified/BrickMapFix2008.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n264_BrickMapFix2008.cpp",
   "build": {},
@@ -52298,21 +52022,6 @@
      "// RTTI tables8270c8/827088/8270a8 prove the native three-level hierarchy.",
      "// Native AtomicInt32 imports and weak-list invalidation account for every cleanup call.",
      "// Remaining local storage/FP differences are retained as partial, not exact."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/Exact2_0044a450.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_exact_0044a450.cpp",
-  "build": {
-   "flags": "/O2 /Ob0 /Oy /GF /GS- /EHsc /MD"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob0 /Oy /GF /GS- /EHsc /MD",
-     "// Canonicalized exact 0044a450 (std::operator<< <std::char_traits<char>>)."
     ]
    }
   ]
@@ -60243,6 +59952,297 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/gui/UnifiedWidget_init.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_trim3_client_app_gui_AddrRange_00572000_00573fff.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/rbxgs/Client/RbxGraphics/include /I{headers}/../../../tools/rbxgs/Client/Network/include /I{headers}/../../../tools/rbxgs/Client/RbxView/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/zlib /I{headers}/../../../tools/rbxgs/Client/Rendering/RenderLib/include /I{headers}/../../../tools/rbxgs/Client/Rendering/AppDraw/include /I{headers}/../../../tools/rbxgs/Client/boost_1_34_1/src /I{headers}/../../../tools/rbxgs/Client/App/lua-5.1.1/src /I{headers}/../../../tools/rbxgs/Client/Rendering/SDL-1.2.6/include /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include /U_RELEASEASSERT /D__RBXGS_LAST__"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/rbxgs/Client/RbxGraphics/include /I{headers}/../../../tools/rbxgs/Client/Network/include /I{headers}/../../../tools/rbxgs/Client/RbxView/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/zlib /I{headers}/../../../tools/rbxgs/Client/Rendering/RenderLib/include /I{headers}/../../../tools/rbxgs/Client/Rendering/AppDraw/include /I{headers}/../../../tools/rbxgs/Client/boost_1_34_1/src /I{headers}/../../../tools/rbxgs/Client/App/lua-5.1.1/src /I{headers}/../../../tools/rbxgs/Client/Rendering/SDL-1.2.6/include /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include /U_RELEASEASSERT /D__RBXGS_LAST__"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/script/Creator_create_2.cpp": {
+  "source": "rebuild/2008-06/native-classes/TmplInst_0040d690.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
+     "// 0040d690 ?create@Creator@?$FactoryProduct@VProperties@Metadata@Reflection@RBX@@VMembers@234@$1?sProperties@234@3PADA@RBX@@UBE?AV?: explicit template instantiation (template_instances.py, byte-proved standalone)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/script/Creator_create_3.cpp": {
+  "source": "rebuild/2008-06/native-classes/TmplInst_0040d740.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
+     "// 0040d740 ?create@Creator@?$FactoryProduct@VFunctions@Metadata@Reflection@RBX@@VMembers@234@$1?sFunctions@234@3PADA@RBX@@UBE?AV?$s: explicit template instantiation (template_instances.py, byte-proved standalone)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/script/Creator_create_4.cpp": {
+  "source": "rebuild/2008-06/native-classes/TmplInst_0040d7f0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
+     "// 0040d7f0 ?create@Creator@?$FactoryProduct@VEvents@Metadata@Reflection@RBX@@VMembers@234@$1?sEvents@234@3PADA@RBX@@UBE?AV?$shared_: explicit template instantiation (template_instances.py, byte-proved standalone)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/script/Creator_create_5.cpp": {
+  "source": "rebuild/2008-06/native-classes/TmplInst_0040de90.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
+     "// 0040de90 ?create@Creator@?$FactoryProduct@VMember@Metadata@Reflection@RBX@@VItem@234@$1?sMember@234@3PADA@RBX@@UBE?AV?$shared_ptr: explicit template instantiation (template_instances.py, byte-proved standalone)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/script/Creator_create_6.cpp": {
+  "source": "rebuild/2008-06/native-classes/TmplInst_004149e0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
+     "// 004149e0 ?create@Creator@?$FactoryProduct@VModelInstance@RBX@@VPVInstance@2@$1?sModel@2@3PADA@RBX@@UBE?AV?$shared_ptr@VObject@RBX: explicit template instantiation (template_instances.py, byte-proved standalone)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/script/Creator_create_7.cpp": {
+  "source": "rebuild/2008-06/native-classes/TmplInst_0048eda0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
+     "// 0048eda0 ?create@Creator@?$FactoryProduct@VBackpack@RBX@@VHopper@2@$1?sBackpack@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject@RBX@@@boo: explicit template instantiation (template_instances.py, byte-proved standalone)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/script/Creator_create_8.cpp": {
+  "source": "rebuild/2008-06/native-classes/TmplInst_0048f030.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
+     "// 0048f030 ?create@Creator@?$FactoryProduct@VSpawnLocation@RBX@@VPartInstance@2@$1?sSpawnLocation@2@3PADA@RBX@@UBE?AV?$shared_ptr@V: explicit template instantiation (template_instances.py, byte-proved standalone)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/script/Creator_create_9.cpp": {
+  "source": "rebuild/2008-06/native-classes/TmplInst_00494940.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
+     "// 00494940 ?create@Creator@?$FactoryProduct@VPants@RBX@@VClothing@2@$1?sPants@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject@RBX@@@boost@@: explicit template instantiation (template_instances.py, byte-proved standalone)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/Point.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_005e1d00.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_005e1d20.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_005e1d50.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0060cbd0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0064dc50.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_006700c0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_006850a0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_005e1420.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_005e1460.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/Local_0060cb70.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0060cb70.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/DataStream_getAsString.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_0069fc7e.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0069ffb4.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0069fd4a.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0069fd2c.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0069fed6.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0069fbd6.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0069fc5a.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0069fc84.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0069fc90.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0069fc96.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_006a14a8.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_006a17af.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0075d4f0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0069ff66.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0069fc8a.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0069fc9c.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0069fca2.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/LuaArgs_push.cpp": {
+  "source": "rebuild/2008-06/native-classes/LuaArgs.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/luaargs-shadow /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/luaargs-shadow /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string"
+    ]
+   },
+   {
+    "line": 25,
+    "text": [
+     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/T_eof.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_exact_0044a450.cpp",
+  "build": {
+   "flags": "/O2 /Ob0 /Oy /GF /GS- /EHsc /MD"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob0 /Oy /GF /GS- /EHsc /MD",
+     "// Canonicalized exact 0044a450 (std::operator<< <std::char_traits<char>>)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/CWnd_Create.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_CreateObj.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/CXTPPropertyGridItem.cpp": {
+  "source": "rebuild/2008-06/native-classes/XTPPropertyGridItem.cpp",
+  "build": {
+   "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/PropertyGrid"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/CXTPReportInplaceControl.cpp": {
+  "source": "rebuild/2008-06/native-classes/XTPReportInplaceControls.cpp",
+  "build": {
+   "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/ReportControl"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/Creator_create.cpp": {
+  "source": "rebuild/2008-06/native-classes/TmplInst_00440a00.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
+     "// 00440a00 ?create@Creator@?$FactoryProduct@VSoundService@Soundscape@RBX@@VInstance@3@$1?sSoundService@23@3PADA@RBX@@UBE?AV?$shared: explicit template instantiation (template_instances.py, byte-proved standalone)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/Creator_create_2.cpp": {
+  "source": "rebuild/2008-06/native-classes/TmplInst_00440c70.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
+     "// 00440c70 ?create@Creator@?$FactoryProduct@VSoundChannel@Soundscape@RBX@@VInstance@3@$1?sSoundChannel@23@3PADA@RBX@@UBE?AV?$shared: explicit template instantiation (template_instances.py, byte-proved standalone)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/Creator_create_3.cpp": {
+  "source": "rebuild/2008-06/native-classes/TmplInst_004d8d10.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
+     "// 004d8d10 ?create@Creator@?$FactoryProduct@VSky@RBX@@VInstance@2@$1?sSky@2@3PADA@RBX@@UBE?AV?$shared_ptr@VObject@RBX@@@boost@@XZ: explicit template instantiation (template_instances.py, byte-proved standalone)"
     ]
    }
   ]
