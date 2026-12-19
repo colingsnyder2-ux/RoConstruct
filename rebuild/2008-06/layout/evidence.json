@@ -53235,102 +53235,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/func_005a2e30.cpp": {
-  "source": "rebuild/2008-06/native-classes/Unit_005a2e30.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../src/2008-06 /I{headers}/../../../tools/rbxgs/Client/App"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../src/2008-06 /I{headers}/../../../tools/rbxgs/Client/App"
-    ]
-   },
-   {
-    "line": 4,
-    "text": [
-     "// STOPGAP local-class-name server-exact unit copy of src/2008-06/005a2e30.cpp for 005a2e30",
-     "// from server: 100% by tester"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/func_005a2e90.cpp": {
-  "source": "rebuild/2008-06/native-classes/Unit_005a2e90.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../src/2008-06 /I{headers}/../../../tools/rbxgs/Client/App"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../src/2008-06 /I{headers}/../../../tools/rbxgs/Client/App"
-    ]
-   },
-   {
-    "line": 4,
-    "text": [
-     "// STOPGAP local-class-name server-exact unit copy of src/2008-06/005a2e90.cpp for 005a2e90",
-     "// from server: 100% by tester"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/func_005ef840.cpp": {
-  "source": "rebuild/2008-06/native-classes/Unit_005ef840.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../../../tools/rbxgs/Client/App /I{headers}/../../../tools/rbxgs/Client/App"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../../../tools/rbxgs/Client/App /I{headers}/../../../tools/rbxgs/Client/App",
-     "// server-exact (byte-verified) unit copy of tools/rbxgs/Client/App/roc_espclaude_e9f9dfe69397faf1.cpp for 005ef840",
-     "// Binary-derived legacy atlas migration; API/layout from authentic headers.",
-     "// Coordinates are observed call arguments, not raw target bytes."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8world/func_0060d2d0.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0060d2d0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast",
-     "// 0060d2d0 ContactManager::getFastHit as its own unit (hand-written; getSlowHit 0060cd60 stays external, defined by its own unit)",
-     "// roc-sym: ?getFastHit@ContactManager@RBX@@ABEPAVPrimitive@2@ABVRay@G3D@@PBV?$Array@PBVPrimitive@RBX@@@5@PBVHitTestFilter@2@AAVVector3@5@AA_N4@Z",
-     "// Self-contained TU: the native Primitive/SpatialHash",
-     "// headers lack hitTest/realToHashGrid, so the minimal donor-context types below carry only what these bodies call."
-    ]
-   },
-   {
-    "line": 36,
-    "text": [
-     "// INFERRED: original Ray vtable 008282c4 slot 0 = Ray scalar-deleting dtor 00510780 (COL .?AVRay@G3D@@), so ~Ray is the first virtual."
-    ]
-   },
-   {
-    "line": 46,
-    "text": [
-     "// INFERRED: RBX::Vector3int32 (the exe names it ?floor@Vector3int32@RBX@@SA?AV12@ABVVector3@G3D@@@Z at 006592b0)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8world/func_0066f5f0.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0066f5f0.cpp",
-  "build": {
-   "flags": "/I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/templates/func_006a15fd.cpp": {
   "source": "rebuild/2008-06/native-classes/Stopgap_006a15fd.cpp",
   "build": {
@@ -57218,18 +57122,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/func_0059a350.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_0059a350.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0059a7c0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0059a880.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0059a910.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/func_005ca3e0.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/Inferred_005ca3e0.cpp",
@@ -57254,37 +57146,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/func_005db680.cpp": {
-  "source": "rebuild/2008-06/native-classes/HumanoidRecovery_005db680.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/draw-handles"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::Humanoid recovery: renderMultiplayer 005db680 (734 bytes, byte-exact).",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/draw-handles"
-    ]
-   },
-   {
-    "line": 13,
-    "text": [
-     "// 005db680 (734 bytes): name tag and health bar of another player's character. Read from the target:",
-     "// getHead 005d8a10, PartInstance::getCoordinateFrame 00598cb0 + 1.5f (0081e37c) up, Adorn::getViewport (slot 4),",
-     "// GCamera::project 00510d00, GCamera::getCoordinateFrame 005107b0; drawn only under 100.0f (008163a4) and head",
-     "// transparency (+0x1e8) under 0.99f (0083d7e0). Font size 12 / 10 / 8 below 20.0f (008222f0) / 50.0f (00819ba4).",
-     "// ServiceProvider::find<Teams> 0049ab50 + Teams::getTeamColorForHumanoid 005d6180, else Color3::white 00514a60;",
-     "// outline Color3::black 005149f0. The parent's name (+0x104 -> +0x110) through Adorn::drawFont2D (slot 13),",
-     "// Vector3::xy (ICF 005185d0). The bar is fontSize * 4 wide and fontSize / 2 high (both int, fild'd), split at",
-     "// health (+0x1a8) / maxHealth (+0x1ac): Rect2D::xyxy 004f35d0 and Adorn::rect2d (slot 11) with RBX::Color::lightGreen",
-     "// 005d7560 then Color3::red 005148b0 (ICF with Vector3::unitX). Each bar is a Rect of two Vector2 corners, and the",
-     "// Color3 -> Color4 temporary is built before the xyxy call, so the call is `rect2d(rect.toRect2D(), Color::x())`",
-     "// with the Color3 implicitly converted (right-to-left argument evaluation)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/func_005e2420.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/AutoRecover_005e2420.cpp",
@@ -57304,20 +57165,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /IC:/Users/colin/RoConstruct/2008-06/src/Client/App/include"
   },
   "notes": []
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/func_00629ac0.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_00629ac0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/func_0062f780.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_0062f780.cpp",
@@ -57361,16 +57208,6 @@
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/func_006388b0.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_006388b0.cpp",
-   "rebuild/2008-06/native-classes/FunctorInst_00638dd0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boost-function-pod-vtable"
   },
   "notes": []
  },
@@ -57423,32 +57260,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/func_0059d130.cpp": {
-  "source": "rebuild/2008-06/native-classes/TwinInst_0059d130.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable",
-     "// 0059d130: explicit instantiation of the class the body at 0059d130 stores the vftable of (RTTI identity, twin_lane.py, no model)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/func_0059d390.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/TwinInst_0059d390.cpp",
-   "rebuild/2008-06/native-classes/CloneProp_007052e0.cpp",
-   "rebuild/2008-06/native-classes/FunctorInst_00427720.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable"
-  },
-  "notes": []
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/func_005e3f10.cpp": {
   "source": "rebuild/2008-06/native-classes/TwinInst_005e3f10.cpp",
@@ -57567,17 +57378,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/v8kernel/func_005425f0.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_005425f0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00542910.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00543e50.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/app/v8kernel/func_005458a0.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_005458a0.cpp",
   "build": {
@@ -57629,46 +57429,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/app/v8tree/func_007f2b50.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_007f2b50.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8world/func_00549050.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_00549050.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: layout/types guessed from disassembly; static local is a G3D::Array<bool> of per-normal facing flags."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8world/func_00659510.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/SpatialHashHelpers_00659510.cpp",
-   "rebuild/2008-06/native-classes/Exact_PrimitiveGetJoint_005e7ce0.cpp",
-   "rebuild/2008-06/native-classes/SimJobStage2008Ctor.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/_scratch_spatial"
-  },
-  "notes": []
  },
  "rebuild/2008-06/layout/client/app/v8world/Notifier_raise.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_005e95c0.cpp",
@@ -57726,16 +57486,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/network/func_004930d0.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_004930d0.cpp",
-   "rebuild/2008-06/native-classes/FunctorInst_00493590.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boost-function-pod-vtable"
-  },
-  "notes": []
  },
  "rebuild/2008-06/layout/client/network/func_004974f0.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_004974f0.cpp",
@@ -57840,45 +57590,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/func_004db130.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_004db130.cpp",
-   "rebuild/2008-06/native-classes/FunctorInst_004db9e0.cpp",
-   "rebuild/2008-06/native-classes/FunctorInst_004dbaa0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boost-function-pod-vtable"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/func_004e5c70.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_004e5c70.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004d96b0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004e5d90.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004e61e0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004e6220.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004e6c30.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004e6c90.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/func_004e7630.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_004e7630.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004e8550.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004d9990.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004e8880.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004e8a00.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/func_004ec220.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/AutoRecover_004ec220.cpp",
@@ -57928,20 +57639,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": []
- },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/func_0050ad90.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0050ad90.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/func_0046f940.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_0046f940.cpp",
@@ -60246,5 +59943,308 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/BadCast_4.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_0059a350.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0059a7c0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0059a880.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0059a910.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Part_PartType.cpp": {
+  "source": "rebuild/2008-06/native-classes/TwinInst_0059d130.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable",
+     "// 0059d130: explicit instantiation of the class the body at 0059d130 stores the vftable of (RTTI identity, twin_lane.py, no model)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/PartInstance_FormFactor.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/TwinInst_0059d390.cpp",
+   "rebuild/2008-06/native-classes/CloneProp_007052e0.cpp",
+   "rebuild/2008-06/native-classes/FunctorInst_00427720.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/S.cpp": {
+  "source": "rebuild/2008-06/native-classes/Unit_005a2e30.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../src/2008-06 /I{headers}/../../../tools/rbxgs/Client/App"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../src/2008-06 /I{headers}/../../../tools/rbxgs/Client/App"
+    ]
+   },
+   {
+    "line": 4,
+    "text": [
+     "// STOPGAP local-class-name server-exact unit copy of src/2008-06/005a2e30.cpp for 005a2e30",
+     "// from server: 100% by tester"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/S_2.cpp": {
+  "source": "rebuild/2008-06/native-classes/Unit_005a2e90.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../src/2008-06 /I{headers}/../../../tools/rbxgs/Client/App"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../src/2008-06 /I{headers}/../../../tools/rbxgs/Client/App"
+    ]
+   },
+   {
+    "line": 4,
+    "text": [
+     "// STOPGAP local-class-name server-exact unit copy of src/2008-06/005a2e90.cpp for 005a2e90",
+     "// from server: 100% by tester"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Humanoid_renderMultiplayer.cpp": {
+  "source": "rebuild/2008-06/native-classes/HumanoidRecovery_005db680.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/draw-handles"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// 2008-06 native RBX::Humanoid recovery: renderMultiplayer 005db680 (734 bytes, byte-exact).",
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/draw-handles"
+    ]
+   },
+   {
+    "line": 13,
+    "text": [
+     "// 005db680 (734 bytes): name tag and health bar of another player's character. Read from the target:",
+     "// getHead 005d8a10, PartInstance::getCoordinateFrame 00598cb0 + 1.5f (0081e37c) up, Adorn::getViewport (slot 4),",
+     "// GCamera::project 00510d00, GCamera::getCoordinateFrame 005107b0; drawn only under 100.0f (008163a4) and head",
+     "// transparency (+0x1e8) under 0.99f (0083d7e0). Font size 12 / 10 / 8 below 20.0f (008222f0) / 50.0f (00819ba4).",
+     "// ServiceProvider::find<Teams> 0049ab50 + Teams::getTeamColorForHumanoid 005d6180, else Color3::white 00514a60;",
+     "// outline Color3::black 005149f0. The parent's name (+0x104 -> +0x110) through Adorn::drawFont2D (slot 13),",
+     "// Vector3::xy (ICF 005185d0). The bar is fontSize * 4 wide and fontSize / 2 high (both int, fild'd), split at",
+     "// health (+0x1a8) / maxHealth (+0x1ac): Rect2D::xyxy 004f35d0 and Adorn::rect2d (slot 11) with RBX::Color::lightGreen",
+     "// 005d7560 then Color3::red 005148b0 (ICF with Vector3::unitX). Each bar is a Rect of two Vector2 corners, and the",
+     "// Color3 -> Color4 temporary is built before the xyxy call, so the call is `rect2d(rect.toRect2D(), Color::x())`",
+     "// with the Color3 implicitly converted (right-to-left argument evaluation)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/GImage_pasteSubImage.cpp": {
+  "source": "rebuild/2008-06/native-classes/Unit_005ef840.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../../../tools/rbxgs/Client/App /I{headers}/../../../tools/rbxgs/Client/App"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../../../tools/rbxgs/Client/App /I{headers}/../../../tools/rbxgs/Client/App",
+     "// server-exact (byte-verified) unit copy of tools/rbxgs/Client/App/roc_espclaude_e9f9dfe69397faf1.cpp for 005ef840",
+     "// Binary-derived legacy atlas migration; API/layout from authentic headers.",
+     "// Coordinates are observed call arguments, not raw target bytes."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Players_backendProcessing.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_00629ac0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Instance_setName.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_006388b0.cpp",
+   "rebuild/2008-06/native-classes/FunctorInst_00638dd0.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boost-function-pod-vtable"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/v8kernel/SortedVertex.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_005425f0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00542910.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00543e50.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/v8tree/DescendantAddedDesc_SignalDesc.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_007f2b50.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8world/Mesh_build.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_00549050.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: layout/types guessed from disassembly; static local is a G3D::Array<bool> of per-normal facing flags."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8world/ContactManager_getFastHit.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_0060d2d0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast",
+     "// 0060d2d0 ContactManager::getFastHit as its own unit (hand-written; getSlowHit 0060cd60 stays external, defined by its own unit)",
+     "// roc-sym: ?getFastHit@ContactManager@RBX@@ABEPAVPrimitive@2@ABVRay@G3D@@PBV?$Array@PBVPrimitive@RBX@@@5@PBVHitTestFilter@2@AAVVector3@5@AA_N4@Z",
+     "// Self-contained TU: the native Primitive/SpatialHash",
+     "// headers lack hitTest/realToHashGrid, so the minimal donor-context types below carry only what these bodies call."
+    ]
+   },
+   {
+    "line": 36,
+    "text": [
+     "// INFERRED: original Ray vtable 008282c4 slot 0 = Ray scalar-deleting dtor 00510780 (COL .?AVRay@G3D@@), so ~Ray is the first virtual."
+    ]
+   },
+   {
+    "line": 46,
+    "text": [
+     "// INFERRED: RBX::Vector3int32 (the exe names it ?floor@Vector3int32@RBX@@SA?AV12@ABVVector3@G3D@@@Z at 006592b0)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8world/SpatialBox_unionOf.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/SpatialHashHelpers_00659510.cpp",
+   "rebuild/2008-06/native-classes/Exact_PrimitiveGetJoint_005e7ce0.cpp",
+   "rebuild/2008-06/native-classes/SimJobStage2008Ctor.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/_scratch_spatial"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/v8world/AssemblyStage_onEdgeAdded.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_0066f5f0.cpp",
+  "build": {
+   "flags": "/I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/network/Humanoid_getHeadFromCharacter.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_004930d0.cpp",
+   "rebuild/2008-06/native-classes/FunctorInst_00493590.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boost-function-pod-vtable"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/System_alignedMalloc.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_004db130.cpp",
+   "rebuild/2008-06/native-classes/FunctorInst_004db9e0.cpp",
+   "rebuild/2008-06/native-classes/FunctorInst_004dbaa0.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boost-function-pod-vtable"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/System_alignedMalloc_2.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_004e5c70.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004d96b0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004e5d90.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004e61e0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004e6220.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004e6c30.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004e6c90.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/System_malloc.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_004e7630.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004e8550.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004d9990.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004e8880.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004e8a00.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/System_memcpy.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0050ad90.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
  }
 }

@@ -1,10 +1,10 @@
 // =============================================================================
-// Sound__AutoRecover_005b87a0.cpp
+// AutoRecover_00629ac0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/AddrRange_005b8000-005b9fff.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/AddrRange_00628000-00629fff.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,28 +16,23 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <string.h>
-#include <boost/shared_ptr.hpp>
-#include "v8datamodel/DebugSettings.h"
-#include "v8tree/Instance.h"
-#include "util/Object.h"
-#include "util/StandardOut.h"
+#include "v8datamodel/ClickDetector.h"
+#include "Network/Players.h"
 
-#include <fmod.h>
-#include <fmod_errors.h>   // static FMOD_ErrorString: the original passes errcode in eax (file-local copy)
+// INFERRED: unknown globals (property descriptor desc_FrontendMouseClick and signal descriptor event_MouseClick)
+extern "C" char g_0097bf64[];
+extern "C" char g_0097bf80[];
 
-// INFERRED: this is the ERRCHECK(FMOD_RESULT) helper from the FMOD vendor code.
-// INFERRED: the settings class is DebugSettings. Its flag byte at +0x133 is read by raw offset.
-extern "C" void fn_005b87a0(FMOD_RESULT result)
+extern "C" void __fastcall fn_00629ac0(RBX::ClickDetector* self, int unusedEdx, RBX::PartInstance* part, float distance)
 {
-    if (result != FMOD_OK)
-    {
-        char* settings = reinterpret_cast<char*>(&RBX::DebugSettings::singleton());
-        if (settings[0x133])
-        {
-            char buf[512];
-            strncpy(buf, FMOD_ErrorString(result), 512);
-            RBX::StandardOut::singleton()->print(RBX::MESSAGE_WARNING, "FMOD %d: %s", result, buf);
+    float& maxActivationDistance = *reinterpret_cast<float*>(reinterpret_cast<char*>(self) + 0x144);
+    bool& frontendMouseClick = *reinterpret_cast<bool*>(reinterpret_cast<char*>(self) + 0x148);
+    if (distance < maxActivationDistance) {
+        frontendMouseClick = !frontendMouseClick;
+        self->raisePropertyChanged(
+            *reinterpret_cast<const RBX::Reflection::PropertyDescriptor*>(g_0097bf64));
+        if (RBX::Network::Players::backendProcessing(self, true)) {
+            reinterpret_cast<RBX::Reflection::SignalDesc<RBX::ClickDetector, void(void)>*>(g_0097bf80)->fire(self);
         }
     }
 }

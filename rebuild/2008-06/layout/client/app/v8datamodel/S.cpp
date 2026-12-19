@@ -1,10 +1,10 @@
 // =============================================================================
-// Stopgap_0055f3b0.cpp
+// Unit_005a2e30.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Stopgap_0055f3b0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Unit_005a2e30.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,51 +16,38 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-typedef void (__cdecl *Manager)(const void *, void *, int);
-
-struct Function {
-	Manager *manager;
-	union Storage {
-		double alignment[3];
-		char bytes[24];
-	} storage;
-
-	Function(int, int, Function);
-	Function(const Function &);
-	~Function();
+#define Argument Argument_005a2e30
+#define S S_005a2e30
+struct Data {
+	unsigned long a, b, c, d;
 };
 
-struct Result {
-	void *value;
-	Function function;
-
-	Result(void *, const Function &);
+struct Argument {
+	Data data;
+	unsigned long extra;
 };
 
-inline Function::Function(const Function &other) : manager(0)
+extern bool __cdecl func_0060a2f0();
+extern unsigned char tag;
+
+struct S {
+	const void *type;
+	unsigned long unused;
+	Data data;
+
+	S(Argument value);
+};
+
+S::S(Argument value)
 {
-	if (other.manager) {
-		manager = other.manager;
-		(*other.manager)(&other.storage, &storage, 0);
+	type = 0;
+	if (!reinterpret_cast<bool (__cdecl *)(Argument *)>(
+		&func_0060a2f0)(&value)) {
+		Data *destination = &data;
+		if (destination)
+			*destination = value.data;
+		type = &tag;
+	} else {
+		type = 0;
 	}
-}
-
-inline Function::~Function()
-{
-	if (manager) {
-		Manager m = *manager;
-		if (m)
-			m(&storage, &storage, 1);
-		manager = 0;
-	}
-}
-
-inline Result::Result(void *p, const Function &f)
-	: value(p), function(f)
-{
-}
-
-Result __cdecl bindCallback(void (*p)(), int a, int b, Function f)
-{
-	return Result((void*)p, Function(a, b, f));
 }

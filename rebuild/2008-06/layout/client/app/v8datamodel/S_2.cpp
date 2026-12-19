@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_007f1c00.cpp
+// Unit_005a2e90.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_007f1c00.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Unit_005a2e90.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,28 +16,38 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: the constructor is a plain thiscall member with no EH, so declare it
-namespace RBX
-{
-class RunService;
-namespace Reflection
-{
-template<class C, class Sig>
-struct SignalDesc {
-    SignalDesc(const char* name, const char* arg);
+#define Argument Argument_005a2e90
+#define S S_005a2e90
+struct Data {
+	unsigned long a, b, c, d;
 };
-}
-}
 
-typedef RBX::Reflection::SignalDesc<RBX::RunService, void(float)> Desc;
+struct Argument {
+	Data data;
+	unsigned long extra;
+};
 
-extern Desc g_00970c7c;
-extern "C" void fn_007fbae0(void);
-extern "C" int atexit(void (__cdecl *)(void));
+extern bool __cdecl func_0060a2f0();
+extern unsigned char tag;
 
-extern "C" void fn_007f1c00()
+struct S {
+	const void *type;
+	unsigned long unused;
+	Data data;
+
+	S(Argument value);
+};
+
+S::S(Argument value)
 {
-    // INFERRED: constructs the global in place
-    g_00970c7c.Desc::SignalDesc("ConnectionRejected", "peer");
-    atexit(fn_007fbae0);
+	type = 0;
+	if (!reinterpret_cast<bool (__cdecl *)(Argument *)>(
+		&func_0060a2f0)(&value)) {
+		Data *destination = &data;
+		if (destination)
+			*destination = value.data;
+		type = &tag;
+	} else {
+		type = 0;
+	}
 }

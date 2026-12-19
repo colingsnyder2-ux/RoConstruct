@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00778840.cpp
+// AutoRecover_007f2b50.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_00778840.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8tree/AddrRange_007f2000-007f3fff.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,29 +16,34 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: no class header was provided, so the classes are declared locally.
-// INFERRED: the target is the compiler-generated vector deleting destructor of
-// a class derived from CXTPPropertyGridItemMetrics. It calls the base
-// destructor (0x776720), then the optional global operator delete.
-// Base constructor and destructor are declared but not defined here.
+#include <stdlib.h>
 
-class CXTPPropertyGridItemMetrics
+namespace RBX
 {
+class RunService;
+namespace Reflection
+{
+template<class C, class Sig> class SignalDesc {
 public:
-    CXTPPropertyGridItemMetrics();
-    virtual ~CXTPPropertyGridItemMetrics();
+    SignalDesc(const char* name, const char* arg);
+    char data[0x40];
 };
+}
+}
 
-// INFERRED: the derived class name is unknown, so a unique local name is used.
-class Local_00778840 : public CXTPPropertyGridItemMetrics
-{
-public:
-    Local_00778840();
-    virtual ~Local_00778840() {}
-};
+typedef RBX::Reflection::SignalDesc<RBX::RunService, void(float)> DescendantAddedDesc;
 
-// INFERRED: defining the constructor out of line makes this translation unit
-// emit the vtable, and with it the deleting destructor (the target).
-Local_00778840::Local_00778840()
+// INFERRED: global signal descriptor at 0x973e40, constructed by static initializer
+extern DescendantAddedDesc g_00973e40;
+
+extern "C" void fn_007fca80();
+
+// INFERRED: the original is the static-initializer for a global with a constructor
+// and an atexit-registered destructor; the callee is declared as a plain function.
+extern "C" void fn_007f2b50()
 {
+    // INFERRED: call the constructor directly on the global, no EH frame needed
+    DescendantAddedDesc* p = &g_00973e40;
+    p->DescendantAddedDesc::SignalDesc("DescendantAdded", "descendant");
+    atexit(fn_007fca80);
 }
