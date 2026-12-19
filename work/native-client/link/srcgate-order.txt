@@ -177,7 +177,7 @@ client_app_unclassified_AdornRbxGfxShapes.cpp.obj
 client_app_unclassified_ScriptContext2008State.cpp.obj
 client_app_unclassified_ViewNewPartMesh2008.cpp.obj
 client_app_unclassified_LuaBridge2008Instance.cpp.obj
-client_app_unclassified_GuiItem.cpp.obj
+client_app_gui_GuiItem.cpp.obj
 client_app_unclassified_Humanoid2008.cpp.obj
 client_app_unclassified_AllocateStandardOutMessage_00546070.cpp.obj
 client_app_unclassified_StatsService.cpp.obj
@@ -250,7 +250,7 @@ client_app_v8datamodel_AppUnit598PartInstance.cpp.obj
 client_rendering_g3d_glg3dcpp_GPUProgram.cpp.obj
 client_app_util_ContentProviderLoadContent.cpp.obj
 client_app_util_ContentProvider.cpp.obj
-client_app_unclassified_Glue.cpp.obj
+client_app_v8datamodel_Glue.cpp.obj
 client_app_unclassified_Snap.cpp.obj
 client_app_unclassified_AutoRecover_00778840.cpp.obj
 client_app_v8datamodel_WorkspaceRaiseError.cpp.obj
@@ -260,7 +260,7 @@ client_rendering_g3d_glg3dcpp_Shader.cpp.obj
 client_app_unclassified_CChatPrompt.cpp.obj
 client_clientbase_Reflectionmetadata.cpp.obj
 client_app_unclassified_CRenderSettingsDescribed.cpp.obj
-client_app_unclassified_GlobalSettingsItem.cpp.obj
+client_app_v8datamodel_GlobalSettingsItem.cpp.obj
 client_win_App.cpp.obj
 client_win_BrowserViewExternalRegistration.cpp.obj
 client_app_unclassified_XTPImageManager_fr.cpp.obj
@@ -287,7 +287,7 @@ client_rendering_g3d_glg3dcpp_GLCaps.cpp.obj
 client_app_util_007a5d44_ATL_CWin32Heap_Free.cpp.obj
 client_win_AboutRobloxDialog.cpp.obj
 libraries_g3d_source_g3dcpp_textinput.cpp.obj
-client_app_unclassified_RotateP.cpp.obj
+client_app_v8datamodel_RotateP.cpp.obj
 client_network_AddrRange_00492000_00493fff.cpp.obj
 client_app_v8datamodel_AutoRecover_008001d0.cpp.obj
 client_rendering_g3d_glg3dcpp_G3DToneMap.cpp.obj
