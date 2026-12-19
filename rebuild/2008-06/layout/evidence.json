@@ -52531,23 +52531,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/Instance_raisePropertyChanged.cpp": {
-  "source": "rebuild/2008-06/native-classes/NMX_FamA_RaisePropertyChanged_0040db00.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /DNMC=1 /DNMP=2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_nm2 /I{headers}/_scratch_famA /I{headers}"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /DNMC=1 /DNMP=2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_nm2 /I{headers}/_scratch_famA /I{headers}",
-     "// EXACT 160 B: scratch header edits (_scratch_nm2): reflection/property.h ConstProperty ctor without RBXASSERT(isMemberOf); v8tree/PropertyChanged.h ctor `: property(value)` (NMV=1).",
-     "// 2008-06 Instance::raisePropertyChanged 0040db00 (inactive). Body per the donor Instance.h; needs the scratch Instance.h",
-     "// declaring event_propertyChanged (00973f48) and unit-local inline Property/PropertyChanged copy ctors (see NotifierRaiseTemplatesB2008.cpp)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/Shape_axes.cpp": {
   "source": "rebuild/2008-06/native-classes/Unit_00438060.cpp",
   "build": {
@@ -59248,77 +59231,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/ServiceProvider_newIndex.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_004ab470.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: function-local static of ServiceProvider::newIndex() result; guard bit 0 at 0x97145c, value at 0x971458."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/System_free.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_004d8f10.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/System_free_2.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_004d8ff0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/System_malloc.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_004e9070.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/System_malloc_2.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_004e9210.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/GImage_pasteSubImage.cpp": {
   "source": "rebuild/2008-06/native-classes/Unit_0050eef0.cpp",
   "build": {
@@ -60233,8 +60145,96 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/ServiceProvider_create.cpp": {
+ "rebuild/2008-06/layout/client/app/reflection/Instance_raisePropertyChanged.cpp": {
+  "source": "rebuild/2008-06/native-classes/NMX_FamA_RaisePropertyChanged_0040db00.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /DNMC=1 /DNMP=2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_nm2 /I{headers}/_scratch_famA /I{headers}"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /DNMC=1 /DNMP=2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_nm2 /I{headers}/_scratch_famA /I{headers}",
+     "// EXACT 160 B: scratch header edits (_scratch_nm2): reflection/property.h ConstProperty ctor without RBXASSERT(isMemberOf); v8tree/PropertyChanged.h ctor `: property(value)` (NMV=1).",
+     "// 2008-06 Instance::raisePropertyChanged 0040db00 (inactive). Body per the donor Instance.h; needs the scratch Instance.h",
+     "// declaring event_propertyChanged (00973f48) and unit-local inline Property/PropertyChanged copy ctors (see NotifierRaiseTemplatesB2008.cpp)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8tree/ServiceProvider_create.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_00492e00.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8tree/ServiceProvider_newIndex.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_004ab470.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: function-local static of ServiceProvider::newIndex() result; guard bit 0 at 0x97145c, value at 0x971458."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/System_free.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_004d8f10.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/System_free_2.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_004d8ff0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/System_malloc.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_004e9070.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/System_malloc_2.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_004e9210.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },

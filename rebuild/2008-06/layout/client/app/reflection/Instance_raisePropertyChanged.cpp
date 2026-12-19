@@ -1,10 +1,10 @@
 // =============================================================================
-// Vector3__TwinInst_005ac150.cpp
+// NMX_FamA_RaisePropertyChanged_0040db00.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/scriptcontext.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/NMX_FamA_RaisePropertyChanged_0040db00.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,13 +16,15 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <G3D/Vector3.h>
-#include "lua/LuaBridge.h"
-#include <g3d/vector3.h>
-#include "reflection/reflection.h"
-#include "LuaBridge2008/LuaInstanceBridge2008.h"
-#include <boost/any.hpp>
-template class RBX::Lua::Bridge<G3D::Vector3, true>;
-template bool RBX::Lua::Bridge<G3D::Vector3, true>::getValue<RBX::Reflection::Value>(lua_State*, size_t, RBX::Reflection::Value&);
-template bool RBX::Lua::Bridge<G3D::Vector3, true>::getValue<boost::any>(lua_State*, size_t, boost::any&);
-template bool RBX::Lua::Bridge<G3D::Vector3, true>::getValue<G3D::Vector3>(lua_State*, size_t, G3D::Vector3&);
+#include "v8tree/Instance.h"
+#include "v8tree/PropertyChanged.h"
+namespace RBX
+{
+	void Instance::raisePropertyChanged(const Reflection::PropertyDescriptor& descriptor) {
+		PropertyChanged event(Reflection::Property(descriptor, this));
+		Notifier<Instance, PropertyChanged>::raise(event);
+		if (!event_propertyChanged.empty(this)) event_propertyChanged.fire(this, &descriptor);
+		Instance* p = parent;
+		if (p) p->onChildChanged(this, event);
+	}
+}
