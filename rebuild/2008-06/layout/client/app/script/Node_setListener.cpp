@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_00417e20.cpp
+// Node__AutoRecover_0069fe64.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/win/AddrRange_00416000-00417fff.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069fe64.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,25 +16,21 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: compares a 16-byte GUID-like value against a global; the function returns true when they differ.
-extern "C" int g_008164a8;
-extern "C" int g_008164ac;
-extern "C" int g_008164b0;
-extern "C" int g_008164b4;
-
-extern "C" int __stdcall fn_00417e20(void* self, const int* other)
+// INFERRED: the original had no source here. The linker generated the thunk from the import lib.
+namespace Ogre
 {
-    int result;
-    if (other[0] == g_008164a8 &&
-        other[1] == g_008164ac &&
-        other[2] == g_008164b0 &&
-        other[3] == g_008164b4)
-    {
-        result = 1;
-    }
-    else
-    {
-        result = 0;
-    }
-    return result == 0;
+	class Node
+	{
+	public:
+		class Listener;
+		virtual void setListener(Listener* listener);
+	};
+
+	// INFERRED: stand-in for the rgmain.dll export ?setListener@Node@Ogre@@UAEXPAVListener@12@@Z.
+	struct NodeImport
+	{
+		__declspec(dllimport) void setListener(Node::Listener* listener);
+	};
+
+// removed: Node::setListener comes from the rgmain.dll import.
 }

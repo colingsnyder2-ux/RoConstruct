@@ -1,10 +1,10 @@
 // =============================================================================
-// TmplInst_007716b0.cpp
+// Node__AutoRecover_0069fe70.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/libraries/xtp/Source/CommandBars/TmplInst_007716b0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_0069fe70.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,21 +16,18 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <map>
-#include <set>
-#include <list>
-#include <vector>
-#include <string>
-#include <algorithm>
-#include <functional>
-#include <memory>
-#include <boost/shared_ptr.hpp>
-#include <boost/weak_ptr.hpp>
-#include <boost/function.hpp>
-#include <boost/bind.hpp>
-#include <boost/any.hpp>
-#include "util/Name.h"
-#include "Replicator.h"
-#include "util/Object.h"
+// INFERRED: the real import is the mangled C++ symbol of Ogre::Node::setInitialState exported by rgmain.
 
-template void RBX::Name::callDoDeclare<RBX::Network::sMarker>();
+namespace Ogre
+{
+	class Node
+	{
+	public:
+		virtual void setInitialState();
+	};
+}
+
+// INFERRED: stand-in for the imported rgmain export, which takes this in ecx.
+extern "C" __declspec(dllimport) void __fastcall rgmain_Ogre_Node_setInitialState(Ogre::Node* self);
+
+// removed: Node::setInitialState comes from the rgmain.dll import.

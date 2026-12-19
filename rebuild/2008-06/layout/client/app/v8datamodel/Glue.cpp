@@ -1,10 +1,10 @@
 // =============================================================================
-// TwinInst_00550a30.cpp
+// Glue.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/templates/TwinInst_00550a30.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/Glue.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,5 +16,34 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <map>
-template class std::map<int, int>;
+#define Edge EdgeDonor
+#define EdgeState EdgeStateDonor
+#define UNDEFINED UNDEFINED_DONOR
+#define STEPPING STEPPING_DONOR
+#define SLEEPING SLEEPING_DONOR
+#define TOUCHING TOUCHING_DONOR
+#define TOUCHING_SLEEPING TOUCHING_SLEEPING_DONOR
+#define Joint JointDonor
+#define RigidJoint RigidJointDonor
+#include "v8world/Joint.h"
+#include "v8world/RigidJoint.h"
+#undef RigidJoint
+#undef Edge
+#undef EdgeState
+#undef UNDEFINED
+#undef STEPPING
+#undef SLEEPING
+#undef TOUCHING
+#undef TOUCHING_SLEEPING
+#undef Joint
+#define NATIVE_IPIPELINED2008_DONOR
+#include "v8world/Joints2008.h"
+#include "v8datamodel/JointInstance.h"
+
+namespace RBX
+{
+	Glue::Glue(Joint* joint) : DescribedCreatable<Glue, JointInstance, sGlue>(joint) { }
+
+	Glue::Glue() : DescribedCreatable<Glue, JointInstance, sGlue>(new GlueJoint()) { }
+
+}
