@@ -840,3 +840,6 @@ client_rendering_g3d_glg3dcpp_Texture_copyFromScreen.cpp.
 client_rendering_rbxogre_TwoDManager_prepareRenderState.cpp.
 client_rendering_rbxogre_AdornQuadric_sphere.cpp.
 client_app_unclassified_ServiceProvider_create.cpp.
+client_app_v8tree_ServiceProvider_create.cpp.
+client_app_util_System_free_2.cpp.
+client_app_util_System_malloc_2.cpp.
