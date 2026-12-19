@@ -53267,27 +53267,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/win/CWorkspace_cleanup.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0046b0e0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-",
-     "// hand-written 0046b0e0 CWorkspace::cleanup() (MFC header: keeps /D_AFXDLL); body from CWorkspace.cpp"
-    ]
-   },
-   {
-    "line": 12,
-    "text": [
-     "// 0046b0e0: detach typed notifier listeners before releasing owners."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/win/CXTPCommandBar_ProcessSpecialKey.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_006b6fd0.cpp",
   "build": {
