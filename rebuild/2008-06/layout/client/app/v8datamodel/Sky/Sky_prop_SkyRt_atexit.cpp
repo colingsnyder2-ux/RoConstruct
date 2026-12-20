@@ -1,10 +1,10 @@
 // =============================================================================
-// Fn_005e9680.cpp
+// AutoRecover_007ff380.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8world/Notifier_raise_World_2.cpp
+//   Path    : rebuild/2008-06/layout/client/app/humanoid/Sky_prop_SkyRt_atexit.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,15 +16,35 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <vector>
-#include <string>
-#include <memory>
-#include <map>
-#include <set>
-#include <algorithm>
-#include <boost/shared_ptr.hpp>
-#include <boost/any.hpp>
-#include "util/Events.h"
-#include "v8world/World.h"
+#include <new>
 
-template void RBX::Notifier<RBX::World,RBX::AutoDestroy>::raise(RBX::AutoDestroy,RBX::Listener<RBX::World,RBX::AutoDestroy> *)const;
+// INFERRED: minimal stand-ins for the RBX types so the real mangled symbol is produced.
+namespace RBX
+{
+    class TextureId {};
+    namespace Reflection
+    {
+        struct PropBase {
+            virtual ~PropBase() {}
+        };
+        // INFERRED: owning member destroyed after the BoundProp body, before the base vptr reset
+        struct Owned {
+            void* p;
+            ~Owned() {
+                if (p)
+                    ::operator delete(p);
+            }
+        };
+        template<class T, int N>
+        class BoundProp : public PropBase {
+        public:
+            int pad[5];
+            Owned owned;
+        };
+    }
+    class Sky {
+    public:
+        static Reflection::BoundProp<TextureId, 1> prop_SkyRt;
+    };
+    Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
+}

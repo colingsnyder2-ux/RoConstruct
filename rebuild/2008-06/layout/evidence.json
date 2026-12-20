@@ -35002,21 +35002,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/tool/RunningBase.cpp": {
-  "source": "rebuild/2008-06/native-classes/Thunk_00666af0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../native-classes"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../native-classes",
-     "// 00666af0: forwarding thunk generated from its proven jump target (thunk_lane.py, no model)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/tool/Inferred_006174e0.cpp": {
   "source": "rebuild/2008-06/native-classes/Inferred_006174e0.cpp",
   "build": {
@@ -53402,57 +53387,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/StringConverter_convertToValue.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_005be950.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast",
-     "// hand-written 005be950 RBX::StringConverter<G3D::Vector2int16>::convertToValue (explicit specialization; util/Utilities.h declares it without a body)"
-    ]
-   },
-   {
-    "line": 11,
-    "text": [
-     "// \"x,y\" or \"x;y\": split at the first separator (data 00838460 is \",;\")."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/StringConverter_convertToValue_2.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_005bed50.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast",
-     "// 005bed50 (hand-written) RBX::StringConverter<G3D::Color3>::convertToValue as its own unit (body from StringConverterTemplates2008.cpp)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/StringConverter_convertToValue_3.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_005bf0a0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 005bf0a0 StringConverter<BrickColor>::convertToValue as its own unit (hand-written)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/pool_malloc_need_resize.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_005c89e0.cpp",
   "build": {
@@ -54827,20 +54761,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/humanoid/Sky_prop_SkyRt_atexit.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_007ff380.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/script/func_007efcc0.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/AutoRecover_007efcc0.cpp",
@@ -56055,7 +55975,7 @@
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Sky_prop_SkyRt_atexit.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_007fcc90.cpp",
+  "source": "rebuild/2008-06/native-classes/AutoRecover_007ff380.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
@@ -56063,8 +55983,7 @@
    {
     "line": 1,
     "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: layout of the static; only the vtable slot and the deleted pointer matter."
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
     ]
    }
   ]
@@ -59105,31 +59024,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/ServiceProvider_newIndex.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_0045af20.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0045b2b0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Creator_create.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/CloneProp_004ac600.cpp",
-   "rebuild/2008-06/native-classes/CloneProp_004b1690.cpp",
-   "rebuild/2008-06/native-classes/OwnerlessRecovery_004b1690.cpp",
-   "rebuild/2008-06/native-classes/TmplInst_004b2430.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007ff6e0.cpp",
-   "rebuild/2008-06/native-classes/Inferred_004d6fb0.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_005e1560.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/World_EThrottle.cpp": {
   "source": "rebuild/2008-06/native-classes/TwinInst_005656b0.cpp",
   "build": {
@@ -60243,6 +60137,97 @@
     "text": [
      "// native-flags: /I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world",
      "// 005e9680 protected: void __thiscall RBX::Notifier<class RBX::World,struct RBX::AutoDestroy>::raise(struct RBX::AutoDestroy,class RBX::Listener<class RBX::World,struct RBX::AutoDestroy> *)const  as its own unit (template mode, extract_fn.py; includes from RBXWorldRecovery_005e9170.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/humanoid/RunningBase/RunningBase.cpp": {
+  "source": "rebuild/2008-06/native-classes/Thunk_00666af0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../native-classes"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../native-classes",
+     "// 00666af0: forwarding thunk generated from its proven jump target (thunk_lane.py, no model)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/Creator/Creator_create.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/CloneProp_004ac600.cpp",
+   "rebuild/2008-06/native-classes/CloneProp_004b1690.cpp",
+   "rebuild/2008-06/native-classes/OwnerlessRecovery_004b1690.cpp",
+   "rebuild/2008-06/native-classes/TmplInst_004b2430.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_007ff6e0.cpp",
+   "rebuild/2008-06/native-classes/Inferred_004d6fb0.cpp",
+   "rebuild/2008-06/native-classes/TwinInst_005e1560.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/v8tree/ServiceProvider/ServiceProvider_newIndex.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_0045af20.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0045b2b0.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/util/StringConverter/StringConverter_convertToValue.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_005be950.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast",
+     "// hand-written 005be950 RBX::StringConverter<G3D::Vector2int16>::convertToValue (explicit specialization; util/Utilities.h declares it without a body)"
+    ]
+   },
+   {
+    "line": 11,
+    "text": [
+     "// \"x,y\" or \"x;y\": split at the first separator (data 00838460 is \",;\")."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/StringConverter/StringConverter_convertToValue_2.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_005bed50.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast",
+     "// 005bed50 (hand-written) RBX::StringConverter<G3D::Color3>::convertToValue as its own unit (body from StringConverterTemplates2008.cpp)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/StringConverter/StringConverter_convertToValue_3.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_005bf0a0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// 005bf0a0 StringConverter<BrickColor>::convertToValue as its own unit (hand-written)"
     ]
    }
   ]

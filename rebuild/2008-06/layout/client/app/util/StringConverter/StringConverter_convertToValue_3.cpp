@@ -1,10 +1,10 @@
 // =============================================================================
-// Fn_005e95c0.cpp
+// Fn_005bf0a0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8world/Notifier_raise_World.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/StringConverter_convertToValue_3.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,18 +16,16 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <vector>
 #include <string>
-#include <memory>
-#include <map>
-#include <set>
-#include <algorithm>
-#include <boost/shared_ptr.hpp>
-#include <boost/any.hpp>
-#include "util/Events.h"
-#include "v8world/World.h"
+#include "v8datamodel/BrickColor.h"
+#include "util/Utilities.h"
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template void RBX::Notifier<RBX::World,RBX::AutoJoin>::raise(RBX::AutoJoin,RBX::Listener<RBX::World,
-    RBX::AutoJoin> *)const;
+namespace RBX
+{
+	template<>
+	bool StringConverter<BrickColor>::convertToValue(const std::string& text, BrickColor& value)
+	{
+		value = BrickColor::parse(text.c_str());
+		return true;
+	}
+}
