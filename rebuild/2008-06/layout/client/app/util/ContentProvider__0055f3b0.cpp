@@ -1,4 +1,3 @@
-// from server: 100% by king_originala
 typedef void (__cdecl *Manager)(const void *, void *, int);
 
 struct Function {

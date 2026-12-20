@@ -1,4 +1,3 @@
-// from server: 100% by king_originala
 struct Vector3i {
     int x, y, z;
 };

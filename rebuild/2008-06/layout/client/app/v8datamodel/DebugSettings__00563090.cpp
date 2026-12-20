@@ -1,4 +1,3 @@
-// from server: 100% by king_originala
 extern "C" {
     extern void (__stdcall *EnterCriticalSection)(void *);
     extern void (__stdcall *LeaveCriticalSection)(void *);

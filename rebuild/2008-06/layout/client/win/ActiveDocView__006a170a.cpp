@@ -1,6 +1,3 @@
-// from server: 100% by colin
-// from server: 97% by EspClaude
-// from server: 63% by colin
 // roc 2008-06 006a170a  unit: ActiveDocView  size: 156 bytes
 // Make this compile to the exact bytes below, then: roc check 2008-06 006a170a
 // 006a170a  6a14                 push 0x14

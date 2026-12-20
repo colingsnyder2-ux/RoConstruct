@@ -1,4 +1,3 @@
-// from server: 100% by auto
 struct S_func_005a05c0 {
     char pad0[1020];
     int m_x;

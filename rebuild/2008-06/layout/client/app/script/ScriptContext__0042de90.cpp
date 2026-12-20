@@ -1,4 +1,3 @@
-// from server: 100% by king_originala
 extern void (__cdecl* invalid_parameter)();
 extern void __cdecl initialize_index();
 extern void __cdecl initialize_type();

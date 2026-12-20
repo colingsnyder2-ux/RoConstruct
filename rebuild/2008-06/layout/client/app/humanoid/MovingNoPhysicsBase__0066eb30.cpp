@@ -1,4 +1,3 @@
-// from server: 100% by colin
 struct S {
     float f0;
     float f4;

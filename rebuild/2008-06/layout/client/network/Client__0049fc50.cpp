@@ -1,4 +1,3 @@
-// from server: 100% by king_originala
 extern "C" void __cdecl register_value(void (__cdecl *)(), void *);
 extern void __cdecl initialize_first();
 extern void __cdecl initialize_second();

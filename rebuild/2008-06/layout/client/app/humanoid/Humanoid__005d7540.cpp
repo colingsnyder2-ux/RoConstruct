@@ -1,4 +1,3 @@
-// from server: 100% by tester
 struct RbxSceneManager {
     char pad[0x1e8];
     unsigned char lo : 4;

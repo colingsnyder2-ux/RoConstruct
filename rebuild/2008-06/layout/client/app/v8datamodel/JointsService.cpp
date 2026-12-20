@@ -116,7 +116,6 @@ namespace RBX
 template class boost::shared_ptr<RBX::JointInstance>;
 
 
-// from server: 100% by king_originala
 extern "C" long __cdecl _InterlockedExchangeAdd(volatile long*, long);
 #pragma intrinsic(_InterlockedExchangeAdd)
 

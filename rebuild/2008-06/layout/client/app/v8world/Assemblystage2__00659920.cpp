@@ -1,4 +1,3 @@
-// from server: 100% by king_originala
 struct Key {
     unsigned int a, b, c;
 };

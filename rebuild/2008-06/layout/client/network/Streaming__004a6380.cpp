@@ -1,4 +1,3 @@
-// from server: 100% by king_originala
 namespace std {
 template<class T> struct char_traits;
 template<class T> class allocator;

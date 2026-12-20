@@ -1,4 +1,3 @@
-// from server: 100% by king_originala
 #pragma optimize("", off)
 
 extern int __cdecl clampValue(int value, int minimum, int maximum);

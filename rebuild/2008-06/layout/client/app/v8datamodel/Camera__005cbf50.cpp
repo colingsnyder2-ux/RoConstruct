@@ -1,4 +1,3 @@
-// from server: 100% by tester
 namespace RBX {
 class ICameraOwner { public: virtual void f(); };
 class Instance {

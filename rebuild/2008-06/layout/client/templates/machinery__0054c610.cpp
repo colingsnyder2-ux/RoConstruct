@@ -1,4 +1,3 @@
-// from server: 100% by king_originala
 struct VChunk { char pad[0xc]; };
 
 extern char* __cdecl chunk_data(VChunk* p);

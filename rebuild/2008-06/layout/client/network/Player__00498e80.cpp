@@ -1,4 +1,3 @@
-// from server: 100% by king_originala
 void __cdecl alignedFree(void*);
 
 struct Array {

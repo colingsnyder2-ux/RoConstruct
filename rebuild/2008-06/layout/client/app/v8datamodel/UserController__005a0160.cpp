@@ -1,4 +1,3 @@
-// from server: 100% by king_originala
 struct S {
     unsigned char padding[4];
     unsigned char a, b, c, d;

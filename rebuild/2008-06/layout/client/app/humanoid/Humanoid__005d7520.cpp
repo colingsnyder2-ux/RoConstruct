@@ -1,4 +1,3 @@
-// from server: 100% by colin
 // roc-cl: 50727
 // roc-flags: /O2 /GS- /MD
 struct Ogre_RbxSceneManager {

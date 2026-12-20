@@ -1,7 +1,4 @@
-// from server: 100% by colin
-// from server: 86% by EspClaude
 // roc-flags: /O2 /GS /EHsc /MD
-// from server: 80% by king_originala
 // roc 2008-06 006a165b  unit: std::bad_alloc  size: 75 bytes
 // Make this compile to the exact bytes below, then: roc check 2008-06 006a165b
 //

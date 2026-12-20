@@ -2,13 +2,10 @@
 // ExplosionFix2008: server-exact AdornRbxGfx::explosion (src/2008-06/00675360.cpp, 100% masked).
 // Stand-in class ExplosionAdornRecovery bridged to canonical AdornRbxGfx::explosion; statics
 // bridged to the canonical TU statics (_explosionMaterial*). Body stripped from AdornRbxGfxBounds_0066fe30.cpp.
-// from server: 100% by EspClaude
-// from server: 74% by EspClaude
 // roc 2008-06 00675360  unit: RBX::AdornRbxGfx  size: 4379 bytes
 // Make this compile to the exact bytes below, then: roc check 2008-06 00675360
 //
 
-// from server: 73% by king_originala
 // roc-cl: 21022
 // roc-flags: /O2 /GS- /EHsc /MD /fp:fast
 #include <algorithm>

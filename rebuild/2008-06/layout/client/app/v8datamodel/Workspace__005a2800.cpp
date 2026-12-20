@@ -1,4 +1,3 @@
-// from server: 100% by colin
 typedef int (__thiscall *Getter)(void *);
 typedef void (__thiscall *Setter)(void *, int);
 

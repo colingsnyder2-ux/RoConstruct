@@ -1,4 +1,3 @@
-// from server: 100% by auto
 extern void G1_func_004968f0();
 void func_004968f0()
 {

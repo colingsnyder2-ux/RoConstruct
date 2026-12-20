@@ -1,4 +1,3 @@
-// from server: 100% by king_originala
 struct S_00553310 {
     unsigned int f();
 };

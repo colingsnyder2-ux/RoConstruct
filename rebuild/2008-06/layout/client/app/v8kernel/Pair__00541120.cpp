@@ -1,4 +1,3 @@
-// from server: 100% by king_originala
 #pragma optimize("", off)
 struct S_00541120 {
     void* pointer;

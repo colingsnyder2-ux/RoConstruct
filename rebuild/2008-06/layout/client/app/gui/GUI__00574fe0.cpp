@@ -1,4 +1,3 @@
-// from server: 100% by colin
 extern "C" {
     bool __cdecl sub_495E60(int, int);
     bool __cdecl sub_495E70(int, int);

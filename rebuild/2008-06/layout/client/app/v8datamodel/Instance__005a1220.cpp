@@ -1,4 +1,3 @@
-// from server: 100% by tester
 extern "C" void __cdecl sub_4CA360(int, int, int, int);
 
 void __cdecl sub_4CB170(int a, int b, int c)

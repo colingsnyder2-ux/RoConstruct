@@ -1,4 +1,3 @@
-// from server: 100% by king_originala
 extern void (__thiscall *stringConstruct)(void*, const char*);
 
 namespace std {

@@ -16,7 +16,6 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// from server: 100% by king_originala
 struct Detector;
 
 struct Instance {

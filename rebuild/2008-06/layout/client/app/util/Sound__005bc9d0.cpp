@@ -1,4 +1,3 @@
-// from server: 100% by king_originala
 extern "C" void* (__cdecl *_imp__malloc)(unsigned int);
 extern "C" void __cdecl free(void*);
 

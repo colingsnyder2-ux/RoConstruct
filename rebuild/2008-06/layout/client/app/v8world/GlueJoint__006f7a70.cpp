@@ -1,4 +1,3 @@
-// from server: 100% by tester
 struct CXTPPrintingDialog {
     void* SetPos(void* p);
 };

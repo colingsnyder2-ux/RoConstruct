@@ -22,7 +22,6 @@
 
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
-// from server: 98% by king_originala
 // roc-cl: 21022
 // roc-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
 // Native Gyro.cpp Rocket::turn, with target-observed Body/SimBody/Rocket offsets.

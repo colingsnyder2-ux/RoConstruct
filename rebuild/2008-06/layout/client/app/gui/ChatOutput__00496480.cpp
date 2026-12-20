@@ -1,5 +1,3 @@
-// from server: 100% by colin
-// from server: 97% by king_originala
 // roc 2008-06 00496480  unit: RBX::Network::Players::Plugin  size: 139 bytes
 // Make this compile to the exact bytes below, then: roc check 2008-06 00496480
 //

@@ -2,7 +2,6 @@
 // RenderFix2008: server-exact RenderScene::render (src/2008-06/007ab0a0.cpp, 100% masked).
 // Stand-in callees bridged to canonical equivalents by target call-site identity (reloc alignment
 // vs target disasm). Body stripped from RenderSceneNew2008.cpp (live + layout snapshot RenderlibMiscM).
-// from server: 100% by EspClaude
 // roc-lang: cpp
 // roc-cl: 21022
 // roc-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast

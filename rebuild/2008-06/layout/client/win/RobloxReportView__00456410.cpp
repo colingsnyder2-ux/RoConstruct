@@ -1,4 +1,3 @@
-// from server: 100% by king_originala
 #pragma optimize("y", off)
 
 void* __cdecl operator new(unsigned int);

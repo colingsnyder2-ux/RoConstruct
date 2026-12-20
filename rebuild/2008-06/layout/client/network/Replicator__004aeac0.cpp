@@ -1,4 +1,3 @@
-// from server: 100% by king_originala
 extern "C" {
     extern void (__cdecl* _imp___invalid_parameter_noinfo)();
 }

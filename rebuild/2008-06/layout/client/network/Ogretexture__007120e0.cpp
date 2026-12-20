@@ -1,4 +1,3 @@
-// from server: 100% by tester
 struct CXTPPropertyGridItem {
     char pad[0x90];
     int m_nValue;

@@ -1,5 +1,3 @@
-// from server: 100% by colin
-// from server: 73% by king_originala
 // roc 2008-06 006595d0  unit: RBX::BallBallContact  size: 159 bytes
 // Make this compile to the exact bytes below, then: roc check 2008-06 006595d0
 //

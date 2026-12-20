@@ -1,4 +1,3 @@
-// from server: 100% by king_originala
 typedef unsigned int size_t;
 
 extern "C" void *(__cdecl *allocate_memory)(size_t);

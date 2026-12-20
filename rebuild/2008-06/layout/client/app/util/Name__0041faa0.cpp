@@ -1,4 +1,3 @@
-// from server: 100% by king_originala
 struct String_0041faa0
 {
     unsigned char storage[28];
