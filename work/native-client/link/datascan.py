@@ -93,11 +93,17 @@ def ins(im, base, lo, hi):
         out.append(i)
         if i.mnemonic == 'int3': break
     return out
-def absops(i, base, size):
+def absops(i, base, size, rel=None, im=None):
+    """absolute operands; with rel/im (base-relocation set + image) only operands held by a relocated dword inside the instruction
+    (12-20: RGB immediates such as 0x808080 next to a relocated displacement are not pointers)"""
     r = []
+    if rel is not None:
+        held = {struct.unpack_from('<I', im, a - base)[0] for a in range(i.address, i.address + i.size - 3) if a in rel}
     for o in i.operands:
-        if o.type == X86_OP_MEM and o.mem.base == 0 and o.mem.index == 0 and base <= o.mem.disp < base + size: r.append(o.mem.disp)
-        elif o.type == X86_OP_IMM and base + 0x100000 <= o.imm < base + size and i.mnemonic in ('push', 'mov'): r.append(o.imm)
+        if o.type == X86_OP_MEM and o.mem.base == 0 and o.mem.index == 0 and base <= o.mem.disp < base + size:
+            if rel is None or o.mem.disp in held: r.append(o.mem.disp)
+        elif o.type == X86_OP_IMM and base + 0x100000 <= o.imm < base + size and i.mnemonic in ('push', 'mov'):
+            if rel is None or o.imm in held: r.append(o.imm)
     return r
 def orig_addr(ns):
     for n in ns:
@@ -117,9 +123,12 @@ for k, s in enumerate(st):
     except Exception: continue
     if len(a) < len(b) - 2 or len(a) > len(b) + 2 or [x.mnemonic for x in a[:len(b)]] != [x.mnemonic for x in b[:len(a)]]: continue
     for x, y in zip(a, b):
-        for p, q in zip(absops(x, obase, osz), absops(y, gbase, gsz)):
+        # 12-20: an operand is a pointer only if its own bytes carry a base relocation in both exes (RGB immediates such as
+        # XTP's 0x947c7c voted keyodf); a ref past the symbol's COFF size points at unnamed static data, not at the symbol
+        for p, q in zip(absops(x, obase, osz, orel, ob), absops(y, gbase, gsz, grel, gb)):
             if p in OI or q in GI or p < 0x410000 or q < 0x402000: continue
             sy = symof(p)
+            if sy and p - sy[0] >= (CSZ.get((objof.get(sy[0], ''), names[sy[0]][0])) or 1 << 30): continue
             if sy: votes[sy[0]][q - (p - sy[0])] += 1
 vmap = {}; conflict = set()
 for s, c in votes.items():

@@ -7,11 +7,11 @@
    "name": "variants",
    "mode": "recipe",
    "recipe": "xtp-11.2.2-lib-strlen-rv",
-   "files": "Source/Common/XTPDrawHelpers.cpp Source/Ribbon/XTPRibbonSystemButton.cpp",
+   "files": "Source/Common/XTPDrawHelpers.cpp",
    "direct": true,
    "flags": "/O2 /MD /GS /EHsc /Ob1",
    "extra_defines": "_MBCS",
-   "note": "rv: the two members the gated XTP.lib carries as variants (see libs.py xtp-11.2.2-lib-strlen-rv): XTPDrawHelpers without the XTPEnumFontFamExProc body (layout owns it), XTPRibbonSystemButton without PopupBarButton CreateObject/ctor (CreateObjFix2008.cpp owns them). Earlier layer wins over upstream."
+   "note": "rv: the two members the gated XTP.lib carries as variants (see libs.py xtp-11.2.2-lib-strlen-rv): XTPDrawHelpers without the XTPEnumFontFamExProc body (layout owns it), XTPRibbonSystemButton is upstream again (2026-12-20: CreateObjFix2008.cpp reproduced CXTPControlOleItems::CreateObject 006f5970 under the PopupBarButton name; the real one is 0079ae70, /Ob1 out-of-line ctor). Earlier layer wins over upstream."
   },
   {
    "name": "upstream",

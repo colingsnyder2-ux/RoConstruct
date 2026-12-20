@@ -1,5 +1,4 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_onrecv /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source /I{headers}/boost-noinline-shared-destructor
-// NOT BYTE-EXACT 1034 vs 1026: regalloc in the ID_INVALID_PASSWORD case (packet+4 kept in ebx, this spilled to [ebp-0x14] + extra reload; target keeps this in ebx).
 // 2008-06 native RBX::Network::Client::OnReceive 004a1070 (inactive). Shape after the donor tools/rbxgs
 // Client/Network/Client.cpp; the original's catch handlers all resume at one label (each catch ends with
 // `return RR_CONTINUE_PROCESSING;`). Scratch headers: Client2008.h + event_ConnectionFailed (00970bb4),
@@ -15,6 +14,14 @@ namespace RBX
 {
 	namespace Network
 	{
+		// INFERRED: the ID_INVALID_PASSWORD case keeps &packet->systemAddress in the dead `peer` slot ([ebp+8]) and reloads it
+		// once after the print; this helper reproduces that store (004a131a). Exact 1026 bytes.
+		static __forceinline const SystemAddress* stash(const SystemAddress* volatile& slot, const SystemAddress* v)
+		{
+			slot = v;
+			return v;
+		}
+
 		PluginReceiveResult Client::OnReceive(RakPeerInterface* peer, Packet* packet)
 		{
 			PluginReceiveResult result = PluginInterface::OnReceive(peer, packet);
@@ -59,9 +66,11 @@ namespace RBX
 			case ID_INVALID_PASSWORD:
 				try
 				{
-					StandardOut::singleton()->print(MESSAGE_ERROR, "Invalid version from %s", packet->systemAddress.ToString());
-					event_ConnectionFailed.fire(this, packet->systemAddress.ToString(), (int)packet->data[0], Exposer::IDTOString(packet->data[0]));
-					event_ConnectionRejected.fire(this, packet->systemAddress.ToString());
+					const SystemAddress* volatile paddress;
+					StandardOut::singleton()->print(MESSAGE_ERROR, "Invalid version from %s", stash(paddress, &packet->systemAddress)->ToString());
+					const SystemAddress& address = *paddress;
+					event_ConnectionFailed.fire(this, address.ToString(), packet->data[0], Exposer::IDTOString(packet->data[0]));
+					event_ConnectionRejected.fire(this, address.ToString());
 				}
 				catch (std::exception& e)
 				{
