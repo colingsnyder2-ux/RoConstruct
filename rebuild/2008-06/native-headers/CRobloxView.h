@@ -104,7 +104,7 @@ public:
     DECLARE_MESSAGE_MAP()                  // messageMap 0081a398 (base CWnd 006a1082), entries 0081a3a8
 public:   // DECLARE_MESSAGE_MAP leaves the access at protected
     void handle(int);                      // 0045cba0, 0 = run 0045beb0 then 0045c890, 1 = update the mouse; always ends in CWnd::Default
-    void sub_0045beb0();                   // INFERRED placeholder name: restores the window state when f8a is set; body not recovered
+    void swapBuffers();                   // INFERRED placeholder name: restores the window state when f8a is set; body not recovered
     void applyPendingThrottle();                   // INFERRED placeholder name: applies pendingThrottle under the shared lock; body not recovered
     void draw(int);                        // 0045e6c0, INFERRED name (OnPaint 0045eaa0 -> draw; mode 2 -> render 0045bc80, else doRender 0045e3f0)
     void render(int);                      // 0045bc80, INFERRED name (AutoRecover_0045bc80 calls it run)

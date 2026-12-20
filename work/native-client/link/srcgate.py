@@ -51,7 +51,7 @@ def one_cl():
         time.sleep(15)
 
 
-BRIDGE_SRC = LAYOUT / 'aliases/AliasBridge_TEMP.cpp'   # layout unit client/app/util/AliasBridge_TEMP.cpp (temporary alias bridge)
+BRIDGE_SRC = LAYOUT / 'aliases/AliasBridge_TEMP.cpp'   # fallback only; the layout unit is client/app/util/LinkerAliases.cpp
 
 
 def bridge_lines():
@@ -238,7 +238,7 @@ def main():
     reuse = '--reuse' in a and log.exists()   # --reuse: keep the existing link of TAG, only re-run the analysis/checks
     lrep = a[a.index('--layout-report') + 1] if '--layout-report' in a else None
     objs, failed, rep = layout_objects(R / 'out/one-build/srcgate', '--compile' in a and not reuse and not lrep, lrep)
-    nb = [o for o in objs if 'aliasbridge_temp' in Path(o).name.lower()]
+    nb = [o for o in objs if any(k in Path(o).name.lower() for k in ('aliasbridge_temp', 'linkeraliases'))]   # layout alias unit (renamed LinkerAliases.cpp 12-20)
     bridge_src = 'layout'
     if not nb and BRIDGE_SRC.exists():   # bridge not exported into the layout tree yet: compile its source of record
         from roc import rebuild
