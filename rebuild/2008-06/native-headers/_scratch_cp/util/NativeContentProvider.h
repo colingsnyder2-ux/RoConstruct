@@ -62,7 +62,7 @@ public:
 	public:
 		void sub_00562530(const ContentId& id, boost::function<void(::RBX::RequestResult, std::istream&)> callback);   // INFERRED: 00562530, placeholder name (identity tier), body byte-proved (Inferred_00562530.cpp)
 public:
-	void sub_00562670(const ContentId& id, ::RBX::RequestResult& result, std::string& filename);   // INFERRED: 00562670, placeholder name, body from assembly
+	void requestContentFile(const ContentId& id, ::RBX::RequestResult& result, std::string& filename);   // 00562670, body from assembly
 public:
 	boost::shared_ptr<const std::string> sub_00562730(const ContentId& id);   // INFERRED: 00562730, placeholder name, body from assembly
 public:
