@@ -60231,5 +60231,243 @@
     ]
    }
   ]
+ },
+ "rebuild/2008-06/layout/client/app/reflection/EnumPropDescriptor.cpp": {
+  "source": "rebuild/2008-06/layout/client/app/reflection/EnumPropDescriptor.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/reflection/EnumPropertyDescriptor.cpp": {
+  "source": "rebuild/2008-06/layout/client/app/reflection/EnumPropertyDescriptor.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/MovementKeys.cpp": {
+  "source": "rebuild/2008-06/layout/client/app/util/MovementKeys.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/reflection/RefPropDescriptor.cpp": {
+  "source": "rebuild/2008-06/layout/client/app/reflection/RefPropDescriptor.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+    ]
+   },
+   {
+    "line": 44,
+    "text": [
+     "// 0049ab10: vtable 0082288c slot 13 (RTTI RefPropDescriptor<Network::Players, Network::Player>, Players::propLocalPlayer",
+     "// 00970388); polymorphic_cast<Player*> 00492a90 (__RTDynamicCast to .?AVPlayer@Network@RBX@@ 00937460)."
+    ]
+   },
+   {
+    "line": 48,
+    "text": [
+     "// 00491720: vtable 00821b50 slot 13 (RTTI RefPropDescriptor<Network::Player, ModelInstance>, Player prop_Character",
+     "// 0096fe70); polymorphic_cast<ModelInstance*> 004914f0."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Snap.cpp": {
+  "source": "rebuild/2008-06/layout/client/app/v8datamodel/Snap.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
+    ]
+   },
+   {
+    "line": 8,
+    "text": [
+     "// Template base follows the JointInstance.h declaration (binary RTTI binds DescribedCreatable<Snap, JointInstance, sSnap>)."
+    ]
+   },
+   {
+    "line": 11,
+    "text": [
+     "// 005e44f0"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/reflection/TypedPropertyDescriptor.cpp": {
+  "source": "rebuild/2008-06/layout/client/app/reflection/TypedPropertyDescriptor.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/script/YieldingThreads.cpp": {
+  "source": "rebuild/2008-06/layout/client/app/script/YieldingThreads.cpp",
+  "build": {},
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/humanoid/HumanoidState__HumanoidState.cpp": {
+  "source": "rebuild/2008-06/layout/client/app/humanoid/HumanoidState__HumanoidState.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/part-embedded /I{headers}/engine-world"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/part-embedded /I{headers}/engine-world"
+    ]
+   },
+   {
+    "line": 17,
+    "text": [
+     "// 006431b0",
+     "// Stores Body +0x30 (2008 Body canThrottle): this unit defines NATIVE_PRIMITIVE_NATIVE_BODY, so the part-embedded",
+     "// Primitive reaches native-headers/v8kernel/Body2008.h and its inline setCanThrottle (batch 28)."
+    ]
+   },
+   {
+    "line": 38,
+    "text": [
+     "// 006439b0 (registry func_006439b0; declared INFERRED in humanoid/HumanoidState.h; callers tipped 00643a30 and",
+     "// upright 00643a50 only): Humanoid::getTorsoBody 005d9160 (NULL -> 1.0f), the guarded G3D Vector3::unitY() static",
+     "// (00972898, guard 009728a4), Body::updatePV 00599360, Matrix3::transpose 00513510 of pv.position.rotation (+0x94),",
+     "// then only row 1 of the product (+0xc..+0x14) dotted with unitY (inline",
+     "// CoordinateFrame::vectorToObjectSpace). Here, not in HumanoidState.cpp: this unit reaches the 2008 Body (pv +0x94)."
+    ]
+   },
+   {
+    "line": 50,
+    "text": [
+     "// 00643a30 (registry func_00643a30): getRatio() < 0.85f [0082f83c] (`test ah, 5; jp`)."
+    ]
+   },
+   {
+    "line": 58,
+    "text": [
+     "// 00643a50 (registry func_00643a50): getRatio() > 0.9f [00826fc8] (`test ah, 0x41; jne`)."
+    ]
+   },
+   {
+    "line": 66,
+    "text": [
+     "// 006432e0"
+    ]
+   },
+   {
+    "line": 77,
+    "text": [
+     "// 00643360"
+    ]
+   },
+   {
+    "line": 90,
+    "text": [
+     "// INFERRED: the donor v8tree/Instance.h defines isDescendentOf inline (first level `ancestor == parent`, then the",
+     "// parent's recursion); 00644a30 inlines that first level and calls the out-of-line copy 00422ae0 on the parent, while",
+     "// core v8tree/Instance.h only declares it out of line. File-local copy of the donor inline's shape (batch 25 rule 3)."
+    ]
+   },
+   {
+    "line": 104,
+    "text": [
+     "// 00644a30 (585 bytes, thiscall `ret 4`, analog name; registry placeholder func_00644a30; only caller findClimbable",
+     "// 00644c80, same original HumanoidState unit 00643xxx..006454xx). Decoded from the target (no donor body): torso Body",
+     "// 005d9160 coordinate frame (updatePV 00599360, pv +0x94), ServiceProvider::find<GeometryService>(humanoid) 006449e0,",
+     "// lookVector (getColumn 00513240 times -1), Extents center -/+ (1, 2.7, 1) / (1, 0, 1), array14 resize(0, false)",
+     "// 0062d9e0, GeometryService::getPartsTouchingExtents 0062db60; any part outside the character (humanoid parent +0x104,",
+     "// isDescendentOf 00422ae0) returns true after Draw::selectionBox 00676e00 (Color3 red 005148b0); otherwise, with an",
+     "// adorn, setObjectToWorldMatrix (slot 14) and box (slot 16) with Color4(1, 0.2, 0.2, 0.5) / Color4::zero 007baf10.",
+     "// PARKED (batch 28, 585/585 bytes, first divergence insn 83 00644b18): instructions 1..82 match (torso frame, lookVector,",
+     "// extents, the GeometryService query); the target walks the array with a hoisted data pointer (`mov edi, [edi]` once,",
+     "// `add edi, 4`, part kept in [esp+0x10]) where the candidate reloads data each iteration (`mov ecx, [edi]; mov eax,",
+     "// [ecx+ebx*4]`), then register choices in the adorn tails. Rejected: `i < array14.size()` (diverges at insn 78, size",
+     "// reloaded), a `parts = array14.getCArray()` local (data loaded before the size test, insn 78). Kept: the `count` local."
+    ]
+   },
+   {
+    "line": 145,
+    "text": [
+     "// 00644000 (1045 bytes, plain `ret`; registry placeholder func_00644000, analog name; caller preStep 006451c0).",
+     "// Torso Body 005d9160 test, torso Primitive frame 005e82c0, torso grid size * 0.5 (0x819bac); search depth 1.0, or a",
+     "// leg's grid y * (floorPart ? 0x81e37c : 0x83a6e4) + 0x827494 (getLeftLegPrimitive 005d90c0, else getRightLegPrimitive",
+     "// 005d90e0). First ray from pointToWorldSpace 004766a0 (0, -half.y, 0) down (-Vector3::unitY() static 0x972898), then a",
+     "// 2x2 loop x, z in {-1, 1} of corner rays (pointToWorldSpace inlined) until floorPart is found. The helper 00643f10",
+     "// (floorPartFromRay) is in HumanoidState.cpp (Humanoid2008.h world +0x21c), byte-identical there.",
+     "// PARKED (batch 29, 1029/1045 bytes, first divergence insn 17 only through the shorter branch targets; first real",
+     "// difference insn 27 00644050): the target keeps the torso grid-size pointer (`add eax, 4` then [eax], [eax+4], [eax+8])",
+     "// and tests floorPart after it, and does not tail-merge the two leg loads (left `mov eax, [eax+0x9c]; fld [eax+8]`,",
+     "// right `mov ecx, [eax+0x9c]; fld [ecx+8]`), where the candidate merges them (16 bytes shorter); the corner loop with",
+     "// the reused bottom/ray locals and the shared_ptr assignments match apart from edx/eax/ecx rotation. Rejected:",
+     "// separate corner/cornerRay locals in the loop (no ray reuse: Ray copied by value into a new slot), a ternary leg",
+     "// pointer (right getter called once, 8 bytes shorter), Primitive::getGridSize() inline for the right leg (unchanged).",
+     "// Batch 36 rejected: `0.5f * gridSize` (free operator*) for the torso half size: identical output (1029 B, the",
+     "// `add eax, 4` pointer form and the leg tail-merge remain)."
+    ]
+   },
+   {
+    "line": 190,
+    "text": [
+     "// 00644c80 (985 bytes, thiscall `ret 4`, al; registry placeholder func_00644c80, analog name; caller preStep 006451c0",
+     "// with NULL). Decoded from the target (no donor body): getTorsoBody 005d9160 (NULL -> false), climbableInFront 00644a30",
+     "// (false -> false), Body frame (updatePV 00599360, pv +0x94), lookVector 005187f0 * 2.0f [0081c434],",
+     "// ServiceProvider::find<GeometryService> 006449e0, Color3::orange 005149b0; 17 rays i = 1..17 at height i / 7",
+     "// [0084ac8c = 1/7] - 2.7f [008378b8] (Ray() 00510a30, origin/direction stored), GeometryService::",
+     "// getHitLocationFilterStairs 0062dc10 (humanoid parent +0x104, Ray by value with vptr 008282c4); hit distance < 0.7f",
+     "// [008288b8]: first hit records the bottom height (Color3::green 005148e0), the first clear ray after it records the",
+     "// span (Color3::red, folded with Vector3::unitX 005148b0). With an adorn each ray is drawn (setObjectToWorldMatrix slot",
+     "// 14 with CoordinateFrame(Matrix3::identity() 00513e20 [copy 00513220], translation), Adorn::ray slot 21 with",
+     "// Ray::fromOriginAndDirection 00518830, Color4(color, 1), 1.0f). Climbable when bottom < 2.45f [0084ac88] and",
+     "// 0 < span < 2.45f; then DrawAdorn::cylinder 006773f0 (CoordinateFrame(translation + (0, 5 [0081ccbc], 0)) 0057d210,",
+     "// axis 1, 0.2f [008249f8], 1.0f, Color3::purple 00514940).",
+     "// PARKED (batch 29, 983/985 bytes, first divergence insn 9 00644c9e): the only difference is register assignment: the",
+     "// target keeps this in edi and adorn in ebp (`mov edx, [ebp]` needs a disp8, the 2 bytes), the candidate the mirror.",
+     "// Accepted steps: offset Vector3 before Ray() and origin after it (h - 2.7 spilled before the Ray ctor call), a named",
+     "// CoordinateFrame and a named drawRay in the adorn block (frame size 0xe8, EH state 1). Rejected for the register",
+     "// mirror: the body nested in `if (torsoBody && climbableInFront(adorn))`, separate early returns for the two tests."
+    ]
+   }
+  ]
  }
 }
