@@ -1,5 +1,5 @@
 // =============================================================================
-// AutoRecover_00417e20.cpp
+// func_00417e20.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct

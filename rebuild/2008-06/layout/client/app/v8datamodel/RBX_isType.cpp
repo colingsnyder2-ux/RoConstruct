@@ -1,5 +1,5 @@
 // =============================================================================
-// Fn_00415d30.cpp
+// RBX_isType.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct

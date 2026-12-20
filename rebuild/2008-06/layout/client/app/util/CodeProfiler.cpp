@@ -1,5 +1,5 @@
 // =============================================================================
-// Profiling__WF_RBX_Profiling_Mark_005c3f80.cpp
+// CodeProfiler.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct

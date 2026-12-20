@@ -1,8 +1,8 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
-// STOPGAP: server-exact mined unit roc_class_registry_native_family_dca4fea35dc48f15.cpp copied for 005708f0 (unit-local class stubs).
-#pragma include_alias("reflection/object.h", "../roc_class_registry_native_header_a61a6f26f57e648b.cpp")
-#pragma include_alias("util/Name.h", "../roc_member_name_const_header_435e0dbf905df038.cpp")
-#pragma include_alias("reflection/member.h", "../roc_member_registry_native_header_9d65f5dc84cdc322.cpp")
+// RBX::Reflection::ClassDescriptor registry (005708f0), built against the 2008 class layouts in ReflectionObject2008.h / ReflectionMember2008.h / UtilName2008.h.
+#pragma include_alias("reflection/object.h", "ReflectionObject2008.h")
+#pragma include_alias("util/Name.h", "UtilName2008.h")
+#pragma include_alias("reflection/member.h", "ReflectionMember2008.h")
 #undef _RELEASEASSERT
 #include "reflection/object.h"
 template void RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>::declare(RBX::Reflection::PropertyDescriptor*);

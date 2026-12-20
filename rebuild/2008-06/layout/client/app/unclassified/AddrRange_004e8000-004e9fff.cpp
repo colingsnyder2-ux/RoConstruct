@@ -1,5 +1,5 @@
 // =============================================================================
-// AutoRecover_004e9000.cpp
+// AddrRange_004e8000-004e9fff.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct

@@ -1,5 +1,5 @@
 // =============================================================================
-// Instance__BoundFuncDescRecovery_00559cb0.cpp
+// AddrRange_00558000-00559fff.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct

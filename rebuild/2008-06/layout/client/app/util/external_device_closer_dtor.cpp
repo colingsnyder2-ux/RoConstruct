@@ -1,5 +1,5 @@
 // =============================================================================
-// Fn_005f38e0.cpp
+// external_device_closer_dtor.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct

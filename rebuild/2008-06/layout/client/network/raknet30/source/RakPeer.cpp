@@ -1,4 +1,4 @@
-// native-flags: /I{headers}/../layout/client/network/raknet30/source /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASE /I{headers}/../layout/client/network/raknet30/source /I{headers}/../../../tools/openrbx/Client/Network/raknet30/Source /I{headers}/../../../tools/openrbx/util /fp:fast /U_RELEASE /I{headers}/../layout/client/network/raknet30/source /I{headers}/../../../tools/openrbx/Client/Network/raknet30/Source /I{headers}/../../../tools/openrbx/util
+// native-flags: /I{headers}/../layout/client/network/raknet30/source /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASE /I{headers}/../layout/client/network/raknet30/source /I{headers}/../layout/libraries/raknet30-2008/Source /fp:fast /U_RELEASE /I{headers}/../layout/client/network/raknet30/source /I{headers}/../layout/libraries/raknet30-2008/Source
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASE /I{headers}/../layout/client/network/raknet30/source /I{headers}/../../../tools/openrbx/Client/Network/raknet30/Source /I{headers}/../../../tools/openrbx/util
 #include "RakPeer.h"
 

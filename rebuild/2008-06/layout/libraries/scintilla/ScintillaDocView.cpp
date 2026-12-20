@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /D_MBCS /I{headers}/mfc-noinline-pcxstr-isempty /I{headers}/../../../tools/openrbx/Client/win /I{headers}/../../../tools/openrbx/3rdparty/scintilla/include
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /D_MBCS /I{headers}/mfc-noinline-pcxstr-isempty /I{headers}/../layout/libraries/scintilla /I{headers}/../layout/libraries/scintilla/include
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /D_MBCS /I{headers}/mfc-noinline-pcxstr-isempty /I{headers}/../../../tools/openrbx/Client/win /I{headers}/../../../tools/openrbx/3rdparty/scintilla/include
 // =============================================================================
 // ScintillaDocView.cpp

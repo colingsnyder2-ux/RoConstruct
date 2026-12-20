@@ -1,5 +1,5 @@
 // =============================================================================
-// Instance__Inferred_004914b0.cpp
+// Inferred_004914b0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct

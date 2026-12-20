@@ -1,5 +1,5 @@
 // =============================================================================
-// Fn_0059b5b0.cpp
+// FactoryProduct_getClassName.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct

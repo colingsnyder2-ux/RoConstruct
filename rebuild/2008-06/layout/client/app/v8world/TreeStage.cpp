@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include /DNATIVE_KERNEL_STAGE_NUMBERING /D__RBXGS_LAST__
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /DNATIVE_KERNEL_STAGE_NUMBERING /D__RBXGS_LAST__
 // INFERRED: RBX::TreeStage::sub_00669090 (placeholder name for 00669090 from the identity tier; body byte-proved against the native headers by the placeholder lane)
 #define NATIVE_KERNEL_STAGE_NUMBERING
 #include "AppUnit668/TreeStage.h"

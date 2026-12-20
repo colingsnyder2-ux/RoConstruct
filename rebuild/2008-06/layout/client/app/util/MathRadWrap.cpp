@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc /I{headers}/../../../tools/openrbx/Client/fmod/api/inc
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../layout/libraries/fmod/inc /I{headers}/../layout/libraries/fmod/inc
 #undef _RELEASEASSERT
 // 2008-06 native RBX::Math::radWrap (inactive). Flags copied from AppUnit5DC_2008Math.cpp (the util/Math.cpp rows).
 // Identity: registry ?radWrap@Math@RBX@@SAMM@Z 005cbec0 (identity-closure); its row sits between the ControllerService

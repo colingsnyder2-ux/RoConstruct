@@ -1,5 +1,5 @@
 // =============================================================================
-// Fn_00642750.cpp
+// GuiDrawImage_setImage.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct

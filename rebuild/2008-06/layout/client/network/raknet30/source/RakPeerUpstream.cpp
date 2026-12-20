@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /U_RELEASE /I{headers}/../layout/client/network/raknet30/source /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /U_RELEASE /I{headers}/../layout/client/network/raknet30/source
 // Upstream RakNet RakPeer.cpp (rbxgs): only the methods no other layout unit defines.
 /// \file
 ///

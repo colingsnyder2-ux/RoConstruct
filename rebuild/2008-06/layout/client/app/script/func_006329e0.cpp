@@ -1,5 +1,5 @@
 // =============================================================================
-// Script__DonorCtx_006329e0.cpp
+// func_006329e0.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct

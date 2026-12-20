@@ -1,5 +1,5 @@
 // =============================================================================
-// JointStage__OgreAuto_RBX_JointStage.cpp
+// RBX_JointStage.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct

@@ -1,5 +1,5 @@
 // =============================================================================
-// Fn_00557780.cpp
+// Notifier_raise_Instance.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct

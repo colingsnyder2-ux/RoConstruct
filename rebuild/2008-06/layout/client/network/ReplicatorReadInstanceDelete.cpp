@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_repl /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_repl
 // 2008-06 native RBX::Network::Replicator::readInstanceDelete 004b0800 (inactive). Same body as the guarded one in
 // NetworkReplicator2008Items.cpp; byte-exact with the donor ScopedAssign constructor body from
 // native-headers/_scratch_repl/util/scopedassign.h (core util/scopedassign.h needs the same one-line change).

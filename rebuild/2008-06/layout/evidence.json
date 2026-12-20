@@ -445,7 +445,7 @@
  "rebuild/2008-06/layout/client/network/raknet30/source/DataBlockEncryptor.cpp": {
   "source": "rebuild/2008-06/native-classes/DataBlockEncryptor2008.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /FImalloc.h /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /FImalloc.h"
   },
   "notes": [
    {
@@ -1523,7 +1523,7 @@
  "rebuild/2008-06/layout/client/network/raknet30/source/PacketLogger.cpp": {
   "source": "rebuild/2008-06/native-classes/PacketLogger.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /GS- /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /GS-"
   },
   "notes": [
    {
@@ -1704,14 +1704,14 @@
    "rebuild/2008-06/native-classes/AutoRecover_004a18c0.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": []
  },
  "rebuild/2008-06/layout/client/network/raknet30/source/BitStream.cpp": {
   "source": "rebuild/2008-06/native-classes/RakBitStream2008.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /FImalloc.h /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /FImalloc.h"
   },
   "notes": [
    {
@@ -1901,7 +1901,7 @@
  "rebuild/2008-06/layout/client/network/raknet30/source/GetTime.cpp": {
   "source": "rebuild/2008-06/native-classes/RakGetTime2008.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /FImalloc.h /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /FImalloc.h"
   },
   "notes": [
    {
@@ -2000,7 +2000,7 @@
  "rebuild/2008-06/layout/client/network/raknet30/source/RPCMap.cpp": {
   "source": "rebuild/2008-06/native-classes/RakRPCMap2008.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /FImalloc.h /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /FImalloc.h"
   },
   "notes": [
    {
@@ -2029,7 +2029,7 @@
  "rebuild/2008-06/layout/client/network/raknet30/source/Rand.cpp": {
   "source": "rebuild/2008-06/native-classes/RakRand2008.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /FImalloc.h /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /FImalloc.h"
   },
   "notes": [
    {
@@ -2064,7 +2064,7 @@
  "rebuild/2008-06/layout/client/network/raknet30/source/SHA1.cpp": {
   "source": "rebuild/2008-06/native-classes/RakSHA12008.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /FImalloc.h /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /FImalloc.h"
   },
   "notes": [
    {
@@ -2130,7 +2130,7 @@
  "rebuild/2008-06/layout/client/network/raknet30/source/StringTable.cpp": {
   "source": "rebuild/2008-06/native-classes/RakStringTable.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /FImalloc.h /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /FImalloc.h"
   },
   "notes": [
    {
@@ -2159,7 +2159,7 @@
  "rebuild/2008-06/layout/client/network/raknet30/source/SimpleMutex.cpp": {
   "source": "rebuild/2008-06/native-classes/SimpleMutex.cpp",
   "build": {
-   "flags": "/O2 /GS- /EHsc /MD /GS- /I{root}\\tools\\rbxgs\\Client\\Network\\raknet30\\Source"
+   "flags": "/O2 /GS- /EHsc /MD /GS-"
   },
   "notes": [
    {
@@ -2173,7 +2173,7 @@
  "rebuild/2008-06/layout/client/network/raknet30/source/StringCompressor.cpp": {
   "source": "rebuild/2008-06/native-classes/StringCompressor.cpp",
   "build": {
-   "flags": "/O2 /GS- /EHsc /MD /GS- /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /GS- /EHsc /MD /GS-"
   },
   "notes": [
    {
@@ -7179,7 +7179,7 @@
  "rebuild/2008-06/layout/client/network/IdSerializer.cpp": {
   "source": "rebuild/2008-06/native-classes/IdSerializerTrySerializeId.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -7206,7 +7206,7 @@
  "rebuild/2008-06/layout/client/app/util/Soundscape.cpp": {
   "source": "rebuild/2008-06/native-classes/Inferred_005bc6c0.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
   },
   "notes": [
    {
@@ -7221,7 +7221,7 @@
  "rebuild/2008-06/layout/client/app/v8world/TreeStage.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8world_TreeStage.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include /DNATIVE_KERNEL_STAGE_NUMBERING /D__RBXGS_LAST__"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /DNATIVE_KERNEL_STAGE_NUMBERING /D__RBXGS_LAST__"
   },
   "notes": []
  },
@@ -7761,7 +7761,7 @@
  "rebuild/2008-06/layout/client/network/raknet30/source/NetworkIDManager.cpp": {
   "source": "rebuild/2008-06/native-classes/NetworkIDManager2008.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /FImalloc.h /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /FImalloc.h"
   },
   "notes": [
    {
@@ -7790,7 +7790,7 @@
  "rebuild/2008-06/layout/client/network/RoundRobinPhysicsSender.cpp": {
   "source": "rebuild/2008-06/native-classes/NetworkPhysics.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -8044,7 +8044,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/PhysicsSenderPartItemUpdate.cpp": {
   "source": "rebuild/2008-06/native-classes/PhysicsSenderPartItemUpdate.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded"
   },
   "notes": [
    {
@@ -8091,7 +8091,7 @@
  "rebuild/2008-06/layout/client/network/PhysicsSenderReadPosition.cpp": {
   "source": "rebuild/2008-06/native-classes/PhysicsSenderReadPosition.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -8120,7 +8120,7 @@
  "rebuild/2008-06/layout/client/app/v8tree/PhysicsServiceFind.cpp": {
   "source": "rebuild/2008-06/native-classes/PhysicsServiceFind.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-noinline-shared-destructor /I{headers}/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-noinline-shared-destructor /I{headers}/part-embedded"
   },
   "notes": [
    {
@@ -8292,7 +8292,7 @@
  "rebuild/2008-06/layout/client/network/raknet30/source/CheckSum.cpp": {
   "source": "rebuild/2008-06/native-classes/RakCheckSum2008.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /FImalloc.h /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /FImalloc.h"
   },
   "notes": [
    {
@@ -8348,7 +8348,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/RefPropDescriptorRefIO.cpp": {
   "source": "rebuild/2008-06/native-classes/RefPropDescriptorRefIO.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
   },
   "notes": [
    {
@@ -8397,7 +8397,7 @@
  "rebuild/2008-06/layout/client/app/unclassified/ReflectionTypeSingletonLeftovers.cpp": {
   "source": "rebuild/2008-06/native-classes/ReflectionTypeSingletonLeftovers.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
   },
   "notes": [
    {
@@ -8456,7 +8456,7 @@
  "rebuild/2008-06/layout/client/network/ReplicatorSendMarker.cpp": {
   "source": "rebuild/2008-06/native-classes/ReplicatorSendMarker.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -12053,14 +12053,14 @@
    "rebuild/2008-06/native-classes/NativeProfilerEnable.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": []
  },
  "rebuild/2008-06/layout/client/app/util/Sound.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_util_Sound.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../layout/libraries/fmod/inc"
   },
   "notes": [
    {
@@ -13351,7 +13351,7 @@
    "rebuild/2008-06/native-classes/InitStatics_Sound.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../layout/libraries/fmod/inc"
   },
   "notes": []
  },
@@ -15249,7 +15249,7 @@
    "rebuild/2008-06/native-classes/TypedPropertyContentIdWritersB2008.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
   },
   "notes": []
  },
@@ -15271,7 +15271,7 @@
    "rebuild/2008-06/native-classes/ClientRecovery_004a0a70.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": []
  },
@@ -15490,14 +15490,14 @@
    "rebuild/2008-06/native-classes/AutoRecover_0049d450.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/value-set-inline /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/value-set-inline"
   },
   "notes": []
  },
  "rebuild/2008-06/layout/client/network/raknet30/source/RakPeer.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n261_client_network_raknet30_source_RakPeer.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASE /I{headers}/../layout/client/network/raknet30/source /I{headers}/../../../tools/openrbx/Client/Network/raknet30/Source /I{headers}/../../../tools/openrbx/util"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASE /I{headers}/../layout/client/network/raknet30/source /I{headers}/../layout/libraries/raknet30-2008/Source"
   },
   "notes": []
  },
@@ -15509,7 +15509,7 @@
    "rebuild/2008-06/native-classes/RakBPlusTree2008.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /FImalloc.h /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /FImalloc.h"
   },
   "notes": []
  },
@@ -15519,21 +15519,21 @@
    "rebuild/2008-06/native-classes/SocketLayerLifetime2008.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /GS- /I{root}\\tools\\rbxgs\\Client\\Network\\raknet30\\Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /GS-"
   },
   "notes": []
  },
  "rebuild/2008-06/layout/client/network/Replicator.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_trim_Replicator.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source /fp:fast /DREPLICATOR_HEADER_DECLARES_SEND_BY_POINTER /D__RBXGS_LAST__"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /DREPLICATOR_HEADER_DECLARES_SEND_BY_POINTER /D__RBXGS_LAST__"
   },
   "notes": []
  },
  "rebuild/2008-06/layout/client/network/Streaming.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_trim_Streaming.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source /D__RBXGS_LAST__"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /D__RBXGS_LAST__"
   },
   "notes": [
    {
@@ -16199,7 +16199,7 @@
  "rebuild/2008-06/layout/client/rendering/renderlib/RenderScene.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n262_client_rendering_renderlib_RenderScene.cpp",
   "build": {
-   "flags": "/I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc"
+   "flags": "/I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../layout/libraries/fmod/inc"
   },
   "notes": [
    {
@@ -17944,7 +17944,7 @@
  "rebuild/2008-06/layout/client/app/util/SoundServiceFmod.cpp": {
   "source": "rebuild/2008-06/native-classes/SoundServiceFmod.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc /I{headers}/../../../tools/openrbx/Client/fmod/api/inc"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../layout/libraries/fmod/inc /I{headers}/../layout/libraries/fmod/inc"
   },
   "notes": [
    {
@@ -17998,7 +17998,7 @@
  "rebuild/2008-06/layout/client/app/util/SoundServiceStatsItemCtor.cpp": {
   "source": "rebuild/2008-06/native-classes/SoundServiceStatsItemCtor.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../layout/libraries/fmod/inc"
   },
   "notes": [
    {
@@ -20296,7 +20296,7 @@
  "rebuild/2008-06/layout/client/network/DirectPhysicsReceiverPacket.cpp": {
   "source": "rebuild/2008-06/native-classes/DirectPhysicsReceiverPacket.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded"
   },
   "notes": [
    {
@@ -20357,7 +20357,7 @@
  "rebuild/2008-06/layout/client/network/PlayersAbuseReport.cpp": {
   "source": "rebuild/2008-06/native-classes/PlayersAbuseReport.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -20418,7 +20418,7 @@
  "rebuild/2008-06/layout/client/network/raknet30/source/RakPeerLifetime.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_inc_RakPeerLifetime.cpp",
   "build": {
-   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /U_RELEASE /FImalloc.h /I{headers}/../../../tools/openrbx/Client/Network/raknet30/Source /I{headers}/../../../tools/openrbx/util /I{headers}/value-set-inline"
+   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /U_RELEASE /FImalloc.h /I{headers}/../layout/libraries/raknet30-2008/Source /I{headers}/value-set-inline"
   },
   "notes": []
  },
@@ -20457,7 +20457,7 @@
  "rebuild/2008-06/layout/client/network/ClientProxyOnReceive.cpp": {
   "source": "rebuild/2008-06/native-classes/ClientProxyOnReceive.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -20488,7 +20488,7 @@
  "rebuild/2008-06/layout/client/network/PhysicsSenderWriteSnapshot.cpp": {
   "source": "rebuild/2008-06/native-classes/PhysicsSenderWriteSnapshot.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded"
   },
   "notes": [
    {
@@ -21968,7 +21968,7 @@
  "rebuild/2008-06/layout/client/win/MainLogManagerState.cpp": {
   "source": "rebuild/2008-06/native-classes/MainLogManagerState.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/mfc-noinline-pcxstr-strlen /I{headers}/std-noinline-string /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/include /I{headers}/../../../tools/rbxgs/Client/boost_1_34_1/src /I{headers}"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/mfc-noinline-pcxstr-strlen /I{headers}/std-noinline-string /I{headers}"
   },
   "notes": [
    {
@@ -22853,7 +22853,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/BoundFuncDescTemplates.cpp": {
   "source": "rebuild/2008-06/native-classes/BoundFuncDescTemplates2008.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -22943,7 +22943,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/BoundFunctionLists.cpp": {
   "source": "rebuild/2008-06/native-classes/Exact_BoundFunctionLists.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -23116,7 +23116,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/FactoryProductCreatorsNames.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_CreatorsNames.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -23499,7 +23499,7 @@
  "rebuild/2008-06/layout/client/network/CreatableSharedCountNetwork.cpp": {
   "source": "rebuild/2008-06/native-classes/CreatableSharedCount2008Network.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -23575,7 +23575,7 @@
  "rebuild/2008-06/layout/client/network/raknet30/source/ReliabilityLayerAux.cpp": {
   "source": "rebuild/2008-06/native-classes/ReliabilityLayerAux2008.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /FImalloc.h /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /FImalloc.h"
   },
   "notes": [
    {
@@ -23956,7 +23956,7 @@
  "rebuild/2008-06/layout/client/templates/ClientProxy.cpp": {
   "source": "rebuild/2008-06/native-classes/ClientProxyRecovery_004a1570.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -24148,7 +24148,7 @@
  "rebuild/2008-06/layout/client/network/PlayersAbuseReporterCtor.cpp": {
   "source": "rebuild/2008-06/native-classes/PlayersAbuseReporterCtor.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boost-function-pod-vtable /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boost-function-pod-vtable"
   },
   "notes": [
    {
@@ -24344,7 +24344,7 @@
  "rebuild/2008-06/layout/client/app/unclassified/Inferred_005641e0.cpp": {
   "source": "rebuild/2008-06/native-classes/Inferred_005641e0.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
   },
   "notes": [
    {
@@ -24359,7 +24359,7 @@
  "rebuild/2008-06/layout/client/app/util/Inferred_005c3e20.cpp": {
   "source": "rebuild/2008-06/native-classes/Inferred_005c3e20.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
   },
   "notes": [
    {
@@ -25095,7 +25095,7 @@
  "rebuild/2008-06/layout/client/app/gui/AddrRange_00572000-00573fff.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_trim3_client_app_gui_AddrRange_00572000_00573fff.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/rbxgs/Client/RbxGraphics/include /I{headers}/../../../tools/rbxgs/Client/Network/include /I{headers}/../../../tools/rbxgs/Client/RbxView/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/zlib /I{headers}/../../../tools/rbxgs/Client/Rendering/RenderLib/include /I{headers}/../../../tools/rbxgs/Client/Rendering/AppDraw/include /I{headers}/../../../tools/rbxgs/Client/boost_1_34_1/src /I{headers}/../../../tools/rbxgs/Client/App/lua-5.1.1/src /I{headers}/../../../tools/rbxgs/Client/Rendering/SDL-1.2.6/include /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include /U_RELEASEASSERT /D__RBXGS_LAST__"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /U_RELEASEASSERT /D__RBXGS_LAST__"
   },
   "notes": [
    {
@@ -25537,7 +25537,7 @@
  "rebuild/2008-06/layout/client/network/AddrRange_004cc000-004cdfff.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_trim3_client_network_AddrRange_004cc000_004cdfff.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded"
   },
   "notes": [
    {
@@ -25865,7 +25865,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/BoostFunctionBindCtors2008.cpp": {
   "source": "rebuild/2008-06/native-classes/BoostFunctionBindCtors2008.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source /D__RBXGS_LAST__"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable /D__RBXGS_LAST__"
   },
   "notes": [
    {
@@ -25943,7 +25943,7 @@
    "rebuild/2008-06/native-classes/TwinInst_005bcb60.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
   },
   "notes": []
  },
@@ -26301,7 +26301,7 @@
  "rebuild/2008-06/layout/client/app/script/Inferred_005947f0.cpp": {
   "source": "rebuild/2008-06/native-classes/Inferred_005947f0.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
   },
   "notes": [
    {
@@ -26407,7 +26407,7 @@
  "rebuild/2008-06/layout/libraries/lua/LuaRobloxLstate.cpp": {
   "source": "rebuild/2008-06/native-classes/LuaRobloxLstate.cpp",
   "build": {
-   "flags": "/O2 /GS- /EHsc /MD /I{headers}/../../../tools/rbxgs/Client/App/lua-5.1.1/src /TP"
+   "flags": "/O2 /GS- /EHsc /MD /TP"
   },
   "notes": [
    {
@@ -26422,7 +26422,7 @@
  "rebuild/2008-06/layout/libraries/scintilla/CScintillaViewPrint.cpp": {
   "source": "rebuild/2008-06/native-classes/CScintillaViewPrint.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /DNDEBUG /I{headers}/mfc-noinline-pcxstr-len /I{headers}/../../../tools/openrbx/Client/win /I{headers}/../../../tools/openrbx/3rdparty/scintilla/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /DNDEBUG /I{headers}/mfc-noinline-pcxstr-len /I{headers}/../layout/libraries/scintilla /I{headers}/../layout/libraries/scintilla/include"
   },
   "notes": [
    {
@@ -26437,7 +26437,7 @@
  "rebuild/2008-06/layout/libraries/scintilla/ScintillaCtrl.cpp": {
   "source": "rebuild/2008-06/native-classes/ScintillaCtrl.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/../../../tools/openrbx/Client/win /I{headers}/../../../tools/openrbx/3rdparty/scintilla/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/../layout/libraries/scintilla /I{headers}/../layout/libraries/scintilla/include"
   },
   "notes": [
    {
@@ -26452,7 +26452,7 @@
  "rebuild/2008-06/layout/libraries/scintilla/ScintillaDocView.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n258_libraries_scintilla_ScintillaDocView.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /D_MBCS /I{headers}/mfc-noinline-pcxstr-isempty /I{headers}/../../../tools/openrbx/Client/win /I{headers}/../../../tools/openrbx/3rdparty/scintilla/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /D_MBCS /I{headers}/mfc-noinline-pcxstr-isempty /I{headers}/../layout/libraries/scintilla /I{headers}/../layout/libraries/scintilla/include"
   },
   "notes": []
  },
@@ -26549,7 +26549,7 @@
  "rebuild/2008-06/layout/libraries/lua/LuaRobloxLapi.cpp": {
   "source": "rebuild/2008-06/native-classes/LuaRobloxLapi.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../../../tools/openrbx/Client/App/lua-5.1.1/src /TP"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../layout/libraries/lua /TP"
   },
   "notes": [
    {
@@ -26564,7 +26564,7 @@
  "rebuild/2008-06/layout/libraries/lua/LuaRobloxLauxlib.cpp": {
   "source": "rebuild/2008-06/native-classes/LuaRobloxLauxlib.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../../../tools/openrbx/Client/App/lua-5.1.1/src /TP"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../layout/libraries/lua /TP"
   },
   "notes": [
    {
@@ -26579,7 +26579,7 @@
  "rebuild/2008-06/layout/libraries/lua/LuaRobloxLcode.cpp": {
   "source": "rebuild/2008-06/native-classes/LuaRobloxLcode.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../../../tools/openrbx/Client/App/lua-5.1.1/src /TP"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../layout/libraries/lua /TP"
   },
   "notes": [
    {
@@ -26594,7 +26594,7 @@
  "rebuild/2008-06/layout/libraries/lua/LuaRobloxLdebug.cpp": {
   "source": "rebuild/2008-06/native-classes/LuaRobloxLdebug.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../../../tools/openrbx/Client/App/lua-5.1.1/src /TP"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../layout/libraries/lua /TP"
   },
   "notes": [
    {
@@ -26606,25 +26606,10 @@
    }
   ]
  },
- "rebuild/2008-06/layout/libraries/lua/Lua54ldo.cpp": {
-  "source": "rebuild/2008-06/native-classes/Lua54ldo.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC",
-     "// 2008-06 native Lua54ldo (inactive): upstream tools/libs/lua-5.1.4/src/ldo.c, verbatim."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/libraries/lua/LuaRobloxLfunc.cpp": {
   "source": "rebuild/2008-06/native-classes/LuaRobloxLfunc.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../../../tools/openrbx/Client/App/lua-5.1.1/src /TP"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../layout/libraries/lua /TP"
   },
   "notes": [
    {
@@ -26639,7 +26624,7 @@
  "rebuild/2008-06/layout/libraries/lua/LuaRobloxLgc.cpp": {
   "source": "rebuild/2008-06/native-classes/LuaRobloxLgc.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../../../tools/openrbx/Client/App/lua-5.1.1/src /TP"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../layout/libraries/lua /TP"
   },
   "notes": [
    {
@@ -26654,7 +26639,7 @@
  "rebuild/2008-06/layout/libraries/lua/LuaRobloxLiolib.cpp": {
   "source": "rebuild/2008-06/native-classes/LuaRobloxLiolib.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../../../tools/openrbx/Client/App/lua-5.1.1/src /TP"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../layout/libraries/lua /TP"
   },
   "notes": [
    {
@@ -26666,40 +26651,10 @@
    }
   ]
  },
- "rebuild/2008-06/layout/libraries/lua/Lua54lmathlib.cpp": {
-  "source": "rebuild/2008-06/native-classes/Lua54lmathlib.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC",
-     "// 2008-06 native Lua54lmathlib (inactive): Lua 5.1.4 with the original compatibility setting."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/lua/Lua54lstrlib.cpp": {
-  "source": "rebuild/2008-06/native-classes/Lua54lstrlib.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC",
-     "// 2008-06 native Lua54lstrlib (inactive): Lua 5.1.4 with the original compatibility setting."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/libraries/lua/LuaRobloxLtablib.cpp": {
   "source": "rebuild/2008-06/native-classes/LuaRobloxLtablib.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../../../tools/openrbx/Client/App/lua-5.1.1/src /TP"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../layout/libraries/lua /TP"
   },
   "notes": [
    {
@@ -26714,7 +26669,7 @@
  "rebuild/2008-06/layout/libraries/lua/LuaRobloxLundump.cpp": {
   "source": "rebuild/2008-06/native-classes/LuaRobloxLundump.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../../../tools/openrbx/Client/App/lua-5.1.1/src /TP"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../layout/libraries/lua /TP"
   },
   "notes": [
    {
@@ -26804,7 +26759,7 @@
  "rebuild/2008-06/layout/libraries/lua/LuaRobloxLbaselib.cpp": {
   "source": "rebuild/2008-06/native-classes/LuaRobloxLbaselib.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../../../tools/openrbx/Client/App/lua-5.1.1/src /TP"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../layout/libraries/lua /TP"
   },
   "notes": [
    {
@@ -26819,7 +26774,7 @@
  "rebuild/2008-06/layout/libraries/lua/LuaRobloxLlex.cpp": {
   "source": "rebuild/2008-06/native-classes/LuaRobloxLlex.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../../../tools/openrbx/Client/App/lua-5.1.1/src /TP"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../layout/libraries/lua /TP"
   },
   "notes": [
    {
@@ -26834,7 +26789,7 @@
  "rebuild/2008-06/layout/libraries/lua/LuaRobloxLmem.cpp": {
   "source": "rebuild/2008-06/native-classes/LuaRobloxLmem.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../../../tools/openrbx/Client/App/lua-5.1.1/src /TP"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../layout/libraries/lua /TP"
   },
   "notes": [
    {
@@ -26849,7 +26804,7 @@
  "rebuild/2008-06/layout/libraries/lua/LuaRobloxLobject.cpp": {
   "source": "rebuild/2008-06/native-classes/LuaRobloxLobject.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../../../tools/openrbx/Client/App/lua-5.1.1/src /TP"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../layout/libraries/lua /TP"
   },
   "notes": [
    {
@@ -26864,7 +26819,7 @@
  "rebuild/2008-06/layout/libraries/lua/LuaRobloxLparser.cpp": {
   "source": "rebuild/2008-06/native-classes/LuaRobloxLparser.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /GS- /EHsc /MD /I{headers}/../../../tools/openrbx/Client/App/lua-5.1.1/src /TP"
+   "flags": "/O2 /Ob2 /GS- /EHsc /MD /I{headers}/../layout/libraries/lua /TP"
   },
   "notes": [
    {
@@ -26879,7 +26834,7 @@
  "rebuild/2008-06/layout/libraries/lua/LuaRobloxLtm.cpp": {
   "source": "rebuild/2008-06/native-classes/LuaRobloxLtm.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../../../tools/openrbx/Client/App/lua-5.1.1/src /TP"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../layout/libraries/lua /TP"
   },
   "notes": [
    {
@@ -26894,7 +26849,7 @@
  "rebuild/2008-06/layout/libraries/lua/LuaRobloxLzio.cpp": {
   "source": "rebuild/2008-06/native-classes/LuaRobloxLzio.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../../../tools/openrbx/Client/App/lua-5.1.1/src /TP"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../layout/libraries/lua /TP"
   },
   "notes": [
    {
@@ -26924,7 +26879,7 @@
  "rebuild/2008-06/layout/client/network/ReplicatorOnServiceProvider_004b87f0.cpp": {
   "source": "rebuild/2008-06/native-classes/ReplicatorOnServiceProvider_004b87f0.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -27359,7 +27314,7 @@
  "rebuild/2008-06/layout/client/app/util/SoundServiceEvent.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n275_client_app_util_SoundServiceEvent.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc /I{headers}/../../../tools/openrbx/Client/fmod/api/inc"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../layout/libraries/fmod/inc /I{headers}/../layout/libraries/fmod/inc"
   },
   "notes": [
    {
@@ -27390,7 +27345,7 @@
  "rebuild/2008-06/layout/client/app/util/SoundReflection.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n261_client_app_util_SoundReflection.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../layout/libraries/fmod/inc"
   },
   "notes": [
    {
@@ -27456,7 +27411,7 @@
  "rebuild/2008-06/layout/client/app/util/MathRadWrap.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_util_MathRadWrap.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc /I{headers}/../../../tools/openrbx/Client/fmod/api/inc"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../layout/libraries/fmod/inc /I{headers}/../layout/libraries/fmod/inc"
   },
   "notes": []
  },
@@ -27589,7 +27544,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/FeatureExtraA.cpp": {
   "source": "rebuild/2008-06/native-classes/FeatureRecovery.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/rbxgs/Client/RbxGraphics/include /I{headers}/../../../tools/rbxgs/Client/Network/include /I{headers}/../../../tools/rbxgs/Client/RbxView/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/zlib /I{headers}/../../../tools/rbxgs/Client/Rendering/RenderLib/include /I{headers}/../../../tools/rbxgs/Client/Rendering/AppDraw/include /I{headers}/../../../tools/rbxgs/Client/boost_1_34_1/src /I{headers}/../../../tools/rbxgs/Client/App/lua-5.1.1/src /I{headers}/../../../tools/rbxgs/Client/Rendering/SDL-1.2.6/include /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include /fp:fast /U_RELEASEASSERT"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /fp:fast /U_RELEASEASSERT"
   },
   "notes": [
    {
@@ -28659,7 +28614,7 @@
  "rebuild/2008-06/layout/client/network/RoundRobinSendPhysicsData.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_trim_RoundRobinSendPhysicsData.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source /D__RBXGS_LAST__"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded /D__RBXGS_LAST__"
   },
   "notes": [
    {
@@ -28698,7 +28653,7 @@
    "rebuild/2008-06/native-classes/Inferred_004a8b60.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source /DNATIVE_GUID_REGISTRY_LOOKUP"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /DNATIVE_GUID_REGISTRY_LOOKUP"
   },
   "notes": []
  },
@@ -28708,14 +28663,14 @@
    "rebuild/2008-06/native-classes/InterpolatingPhysicsReceiverRecovery_004b6290.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded"
   },
   "notes": []
  },
  "rebuild/2008-06/layout/client/network/raknet30/source/RakPeerLifecycle.cpp": {
   "source": "rebuild/2008-06/native-classes/RakPeerLifecycle2008.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /FImalloc.h /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /FImalloc.h"
   },
   "notes": [
    {
@@ -28729,7 +28684,7 @@
  "rebuild/2008-06/layout/client/network/raknet30/source/RakPeerSend.cpp": {
   "source": "rebuild/2008-06/native-classes/RakPeerSend2008.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /FImalloc.h /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /FImalloc.h"
   },
   "notes": [
    {
@@ -28743,7 +28698,7 @@
  "rebuild/2008-06/layout/client/network/raknet30/source/ReliabilityLayerPacket.cpp": {
   "source": "rebuild/2008-06/native-classes/ReliabilityLayerPacket2008.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /FImalloc.h /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /FImalloc.h"
   },
   "notes": [
    {
@@ -29549,7 +29504,7 @@
  "rebuild/2008-06/layout/client/win/MainLogManager.cpp": {
   "source": "rebuild/2008-06/native-classes/MainLogManagerRecovery.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_logfix /I{headers}/mfc-import-length /I{headers}/std-noinline-string /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/include /I{headers}/../../../tools/rbxgs/Client/boost_1_34_1/src /I{headers}"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_logfix /I{headers}/mfc-import-length /I{headers}/std-noinline-string /I{headers}"
   },
   "notes": []
  },
@@ -30990,7 +30945,7 @@
    "rebuild/2008-06/native-classes/WF_RBX_Reflection_PropDescriptor_RBX_Instance_std_bas_004a2030.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": []
  },
@@ -31088,7 +31043,7 @@
    "rebuild/2008-06/native-classes/Inferred_005e6ba0.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include /DNATIVE_CLUMP_DECL /DNATIVE_CLUMP_DECL"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /DNATIVE_CLUMP_DECL /DNATIVE_CLUMP_DECL"
   },
   "notes": []
  },
@@ -31245,7 +31200,7 @@
  "rebuild/2008-06/layout/client/network/DHTMLwindow.cpp": {
   "source": "rebuild/2008-06/native-classes/TwinInst_004a4930.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -31271,7 +31226,7 @@
  "rebuild/2008-06/layout/client/network/raknet30/source/Datacompressor.cpp": {
   "source": "rebuild/2008-06/native-classes/RakDataCompressor2008.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /FImalloc.h /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /FImalloc.h"
   },
   "notes": [
    {
@@ -31286,7 +31241,7 @@
  "rebuild/2008-06/layout/client/network/raknet30/source/Filelist.cpp": {
   "source": "rebuild/2008-06/native-classes/RakFileList2008.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /FImalloc.h /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /FImalloc.h"
   },
   "notes": [
    {
@@ -31310,7 +31265,7 @@
  "rebuild/2008-06/layout/client/network/raknet30/source/Rijndael.cpp": {
   "source": "rebuild/2008-06/native-classes/RakRijndael2008.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /FImalloc.h /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /FImalloc.h"
   },
   "notes": [
    {
@@ -31391,7 +31346,7 @@
  "rebuild/2008-06/layout/client/network/raknet30/source/Systemaddresslist.cpp": {
   "source": "rebuild/2008-06/native-classes/SystemAddressList2008.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /FImalloc.h /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /FImalloc.h"
   },
   "notes": [
    {
@@ -31406,7 +31361,7 @@
  "rebuild/2008-06/layout/client/network/Replicator.changepropertyitem.cpp": {
   "source": "rebuild/2008-06/native-classes/ReplicatorOnPropertyChanged_004b0540.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/mark-outofline /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/mark-outofline"
   },
   "notes": [
    {
@@ -31792,7 +31747,7 @@
    "rebuild/2008-06/native-classes/ZlibBaseRecovery_0064dac0.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/rbxgs/Client/RbxGraphics/include /I{headers}/../../../tools/rbxgs/Client/Network/include /I{headers}/../../../tools/rbxgs/Client/RbxView/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/zlib /I{headers}/../../../tools/rbxgs/Client/Rendering/RenderLib/include /I{headers}/../../../tools/rbxgs/Client/Rendering/AppDraw/include /I{headers}/../../../tools/rbxgs/Client/boost_1_34_1/src /I{headers}/../../../tools/rbxgs/Client/App/lua-5.1.1/src /I{headers}/../../../tools/rbxgs/Client/Rendering/SDL-1.2.6/include /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
   },
   "notes": [
    {
@@ -32587,85 +32542,10 @@
    }
   ]
  },
- "rebuild/2008-06/layout/libraries/lua/Lapi.cpp": {
-  "source": "rebuild/2008-06/native-classes/Lua54lapi.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC",
-     "// 2008-06 native Lua54lapi (inactive): upstream tools/libs/lua-5.1.4/src/lapi.c, verbatim."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/lua/Lauxlib.cpp": {
-  "source": "rebuild/2008-06/native-classes/Lua54lauxlib.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC",
-     "// 2008-06 native Lua54lauxlib (inactive): upstream tools/libs/lua-5.1.4/src/lauxlib.c, verbatim."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/lua/Lbaselib.cpp": {
-  "source": "rebuild/2008-06/native-classes/Lua511lbaselib.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.1/src /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.1/src /TC",
-     "// 2008-06 native Lua511lbaselib (inactive): upstream tools/libs/lua-5.1.1/src/lbaselib.c, verbatim."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/lua/Lcode.cpp": {
-  "source": "rebuild/2008-06/native-classes/Lua54lcode.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC",
-     "// 2008-06 native Lua54lcode (inactive): upstream tools/libs/lua-5.1.4/src/lcode.c, verbatim."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/lua/Ldebug.cpp": {
-  "source": "rebuild/2008-06/native-classes/Lua54ldebug.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC",
-     "// 2008-06 native Lua54ldebug (inactive): upstream tools/libs/lua-5.1.4/src/ldebug.c, verbatim."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/libraries/lua/Ldo.cpp": {
   "source": "rebuild/2008-06/native-classes/LuaRobloxLdo.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../../../tools/openrbx/Client/App/lua-5.1.1/src /TP"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../layout/libraries/lua /TP"
   },
   "notes": [
    {
@@ -32723,7 +32603,7 @@
  "rebuild/2008-06/layout/libraries/lua/Ldump.cpp": {
   "source": "rebuild/2008-06/native-classes/LuaRobloxLdump.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../../../tools/openrbx/Client/App/lua-5.1.1/src /TP"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../layout/libraries/lua /TP"
   },
   "notes": [
    {
@@ -32735,70 +32615,10 @@
    }
   ]
  },
- "rebuild/2008-06/layout/libraries/lua/Lfunc.cpp": {
-  "source": "rebuild/2008-06/native-classes/Lua54lfunc.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC",
-     "// 2008-06 native Lua54lfunc (inactive): upstream tools/libs/lua-5.1.4/src/lfunc.c, verbatim."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/lua/Lgc.cpp": {
-  "source": "rebuild/2008-06/native-classes/Lua54lgc.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC",
-     "// 2008-06 native Lua54lgc (inactive): upstream tools/libs/lua-5.1.4/src/lgc.c, verbatim."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/lua/Liolib.cpp": {
-  "source": "rebuild/2008-06/native-classes/Lua54liolib.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC",
-     "// 2008-06 native Lua54liolib (inactive): upstream tools/libs/lua-5.1.4/src/liolib.c, verbatim."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/lua/Llex.cpp": {
-  "source": "rebuild/2008-06/native-classes/Lua54llex.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC",
-     "// 2008-06 native Lua54llex (inactive): upstream tools/libs/lua-5.1.4/src/llex.c, verbatim."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/libraries/lua/Lmathlib.cpp": {
   "source": "rebuild/2008-06/native-classes/LuaRobloxLmathlib.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/openrbx/Client/App/lua-5.1.1/src /TP"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../layout/libraries/lua /TP"
   },
   "notes": [
    {
@@ -32810,40 +32630,10 @@
    }
   ]
  },
- "rebuild/2008-06/layout/libraries/lua/Lmem.cpp": {
-  "source": "rebuild/2008-06/native-classes/Lua54lmem.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC",
-     "// 2008-06 native Lua54lmem (inactive): upstream tools/libs/lua-5.1.4/src/lmem.c, verbatim."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/lua/Lobject.cpp": {
-  "source": "rebuild/2008-06/native-classes/Lua54lobject.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC",
-     "// 2008-06 native Lua54lobject (inactive): upstream tools/libs/lua-5.1.4/src/lobject.c, verbatim."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/libraries/lua/Lopcodes.cpp": {
   "source": "rebuild/2008-06/native-classes/LuaRobloxLopcodes.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../../../tools/openrbx/Client/App/lua-5.1.1/src /TP"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../layout/libraries/lua /TP"
   },
   "notes": [
    {
@@ -32855,40 +32645,10 @@
    }
   ]
  },
- "rebuild/2008-06/layout/libraries/lua/Lparser.cpp": {
-  "source": "rebuild/2008-06/native-classes/Lua54lparser.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC",
-     "// 2008-06 native Lua54lparser (inactive): upstream tools/libs/lua-5.1.4/src/lparser.c, verbatim."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/lua/Lstate.cpp": {
-  "source": "rebuild/2008-06/native-classes/Lua54lstate.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC",
-     "// 2008-06 native Lua54lstate (inactive): upstream tools/libs/lua-5.1.4/src/lstate.c, verbatim."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/libraries/lua/Lstring.cpp": {
   "source": "rebuild/2008-06/native-classes/LuaRobloxLstring.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../../../tools/openrbx/Client/App/lua-5.1.1/src /TP"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../layout/libraries/lua /TP"
   },
   "notes": [
    {
@@ -32903,7 +32663,7 @@
  "rebuild/2008-06/layout/libraries/lua/Lstrlib.cpp": {
   "source": "rebuild/2008-06/native-classes/LuaRobloxLstrlib.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../../../tools/openrbx/Client/App/lua-5.1.1/src /TP"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../layout/libraries/lua /TP"
   },
   "notes": [
    {
@@ -32918,7 +32678,7 @@
  "rebuild/2008-06/layout/libraries/lua/Ltable.cpp": {
   "source": "rebuild/2008-06/native-classes/LuaRobloxLtable.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../../../tools/openrbx/Client/App/lua-5.1.1/src /TP"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../layout/libraries/lua /TP"
   },
   "notes": [
    {
@@ -32930,55 +32690,10 @@
    }
   ]
  },
- "rebuild/2008-06/layout/libraries/lua/Ltablib.cpp": {
-  "source": "rebuild/2008-06/native-classes/Lua54ltablib.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC",
-     "// 2008-06 native Lua54ltablib (inactive): upstream tools/libs/lua-5.1.4/src/ltablib.c, verbatim."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/lua/Ltm.cpp": {
-  "source": "rebuild/2008-06/native-classes/Lua54ltm.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC",
-     "// 2008-06 native Lua54ltm (inactive): upstream tools/libs/lua-5.1.4/src/ltm.c, verbatim."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/lua/Lundump.cpp": {
-  "source": "rebuild/2008-06/native-classes/Lua54lundump.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC",
-     "// 2008-06 native Lua54lundump (inactive): upstream tools/libs/lua-5.1.4/src/lundump.c, verbatim."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/libraries/lua/Lvm.cpp": {
   "source": "rebuild/2008-06/native-classes/LuaRobloxLvm.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../../../tools/openrbx/Client/App/lua-5.1.1/src /TP"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../layout/libraries/lua /TP"
   },
   "notes": [
    {
@@ -32986,21 +32701,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../../../tools/openrbx/Client/App/lua-5.1.1/src /TP",
      "// Roblox Lua 5.1.1 virtual machine; inactive pending reference, provider, ABI and runtime checks."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/lua/Lzio.cpp": {
-  "source": "rebuild/2008-06/native-classes/Lua54lzio.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/lua-5.1.4/src /TC",
-     "// 2008-06 native Lua54lzio (inactive): upstream tools/libs/lua-5.1.4/src/lzio.c, verbatim."
     ]
    }
   ]
@@ -33269,7 +32969,7 @@
  "rebuild/2008-06/layout/client/app/tool/Inferred_006174e0.cpp": {
   "source": "rebuild/2008-06/native-classes/Inferred_006174e0.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
   },
   "notes": [
    {
@@ -33296,7 +32996,7 @@
  "rebuild/2008-06/layout/client/app/util/BoundFuncDescInstances2008.cpp": {
   "source": "rebuild/2008-06/native-classes/BoundFuncDescInstances2008.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -33477,7 +33177,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/Inferred_004a4fa0.cpp": {
   "source": "rebuild/2008-06/native-classes/Inferred_004a4fa0.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
   },
   "notes": [
    {
@@ -33669,7 +33369,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/CPropGrid_recovery.cpp": {
   "source": "rebuild/2008-06/native-classes/CPropGrid_recovery.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/rbxgs/Client/RbxGraphics/include /I{headers}/../../../tools/rbxgs/Client/Network/include /I{headers}/../../../tools/rbxgs/Client/RbxView/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/zlib /I{headers}/../../../tools/rbxgs/Client/Rendering/RenderLib/include /I{headers}/../../../tools/rbxgs/Client/Rendering/AppDraw/include /I{headers}/../../../tools/rbxgs/Client/boost_1_34_1/src /I{headers}/../../../tools/rbxgs/Client/App/lua-5.1.1/src /I{headers}/../../../tools/rbxgs/Client/Rendering/SDL-1.2.6/include /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
   },
   "notes": [
    {
@@ -33796,7 +33496,7 @@
  "rebuild/2008-06/layout/client/network/Server.cpp": {
   "source": "rebuild/2008-06/native-classes/Thunk_004a1d70.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source /I{headers}/../native-classes"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../native-classes"
   },
   "notes": [
    {
@@ -34135,11 +33835,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/libraries/mfc/ atl/atlmfc/src/mfc/afxacceleratorkeyassignctrl.cpp": {
-  "source": "rebuild/2008-06/native-classes/CReflectorWnd.cpp",
-  "build": {},
-  "notes": []
- },
  "rebuild/2008-06/layout/libraries/zlib/adler32.c": {
   "source": "rebuild/2008-06/native-classes/ZlibAdler32.cpp",
   "build": {
@@ -34279,7 +33974,7 @@
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/Inferred_004d71a0.cpp": {
   "source": "rebuild/2008-06/native-classes/Inferred_004d71a0.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
   },
   "notes": [
    {
@@ -34713,7 +34408,7 @@
  "rebuild/2008-06/layout/client/network/Peer.cpp": {
   "source": "rebuild/2008-06/native-classes/NetworkReplicator2008AskAddChild.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -34741,7 +34436,7 @@
    "rebuild/2008-06/native-classes/HuffmanEncodingTree.cpp"
   ],
   "build": {
-   "flags": "/O2 /EHsc /MD /GS- /I{root}\\tools\\rbxgs\\Client\\Network\\raknet30\\Source"
+   "flags": "/O2 /EHsc /MD /GS-"
   },
   "notes": [
    {
@@ -34818,23 +34513,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/libraries/mfc/ atl/atlmfc/src/atl/atl.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_00401de0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00402000.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00413460.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0043a1d0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0044b6b0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00458150.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0045f9f0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0045faf0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004690b0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
  },
  "rebuild/2008-06/layout/client/app/script/CRobloxApp.cpp": {
   "source": "rebuild/2008-06/native-classes/InitializeSettings2008.cpp",
@@ -35115,7 +34793,7 @@
  "rebuild/2008-06/layout/client/app/util/Inferred_004cb3c0.cpp": {
   "source": "rebuild/2008-06/native-classes/Inferred_004cb3c0.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
   },
   "notes": [
    {
@@ -35150,7 +34828,7 @@
  "rebuild/2008-06/layout/client/app/util/SoundService.cpp": {
   "source": "rebuild/2008-06/native-classes/Inferred_005bd330.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
   },
   "notes": [
    {
@@ -35165,7 +34843,7 @@
  "rebuild/2008-06/layout/client/app/util/SoundServiceCountSounds.cpp": {
   "source": "rebuild/2008-06/native-classes/SoundServiceCountSounds.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../layout/libraries/fmod/inc"
   },
   "notes": [
    {
@@ -35558,7 +35236,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/BoundFuncDescPartInstanceVoid.cpp": {
   "source": "rebuild/2008-06/native-classes/BoundFuncDescPartInstanceVoid.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -36285,7 +35963,7 @@
  "rebuild/2008-06/layout/client/network/InitStatics_NetworkClient.cpp": {
   "source": "rebuild/2008-06/native-classes/InitStatics_NetworkClient.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -36332,7 +36010,7 @@
  "rebuild/2008-06/layout/client/network/Inferred_004914f0.cpp": {
   "source": "rebuild/2008-06/native-classes/Inferred_004914f0.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
   },
   "notes": [
    {
@@ -37775,7 +37453,7 @@
  "rebuild/2008-06/layout/client/app/util/CRobloxWnd_4.cpp": {
   "source": "rebuild/2008-06/native-classes/DonorCtx_0045eaa0.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/rbxgs/Client/RbxGraphics/include /I{headers}/../../../tools/rbxgs/Client/Network/include /I{headers}/../../../tools/rbxgs/Client/RbxView/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/zlib /I{headers}/../../../tools/rbxgs/Client/Rendering/RenderLib/include /I{headers}/../../../tools/rbxgs/Client/Rendering/AppDraw/include /I{headers}/../../../tools/rbxgs/Client/boost_1_34_1/src /I{headers}/../../../tools/rbxgs/Client/App/lua-5.1.1/src /I{headers}/../../../tools/rbxgs/Client/Rendering/SDL-1.2.6/include /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
   },
   "notes": [
    {
@@ -37831,7 +37509,7 @@
  "rebuild/2008-06/layout/client/win/Inferred_004178a0.cpp": {
   "source": "rebuild/2008-06/native-classes/Inferred_004178a0.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
   },
   "notes": [
    {
@@ -38205,7 +37883,7 @@
  "rebuild/2008-06/layout/client/app/reflection/Q1Stop_ClassDescriptor.cpp": {
   "source": "rebuild/2008-06/native-classes/Q1Stop_ClassDescriptor.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/App"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": []
  },
@@ -38293,7 +37971,7 @@
  "rebuild/2008-06/layout/client/app/util/Exact_PhysicsSenderRecovery_004cce00.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_util_Exact_PhysicsSenderRecovery_004cce00.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded"
   },
   "notes": [
    {
@@ -38516,7 +38194,7 @@
  "rebuild/2008-06/layout/client/app/v8tree/Inferred_004914b0.cpp": {
   "source": "rebuild/2008-06/native-classes/Inferred_004914b0.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
   },
   "notes": [
    {
@@ -38546,7 +38224,7 @@
  "rebuild/2008-06/layout/client/app/v8world/Inferred_00659460.cpp": {
   "source": "rebuild/2008-06/native-classes/Inferred_00659460.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
   },
   "notes": [
    {
@@ -38575,7 +38253,7 @@
  "rebuild/2008-06/layout/client/network/NetworkClientServer2008Client.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_flags_NetworkClient.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source /I{headers}/boost-noinline-shared-destructor"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boost-noinline-shared-destructor"
   },
   "notes": [
    {
@@ -38801,7 +38479,7 @@
  "rebuild/2008-06/layout/client/win/AutoRecover_004a4830.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_004a4830.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -40078,7 +39756,7 @@
  "rebuild/2008-06/layout/client/app/util/ReplicatorTracking2008.cpp": {
   "source": "rebuild/2008-06/native-classes/ReplicatorTracking2008.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_repl /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_repl"
   },
   "notes": [
    {
@@ -40320,7 +39998,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/DescriptorDictionaryCtors.cpp": {
   "source": "rebuild/2008-06/native-classes/DescriptorDictionaryCtors.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_adorn /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_adorn"
   },
   "notes": [
    {
@@ -40510,7 +40188,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/NMX_ExplosionDoBlast.cpp": {
   "source": "rebuild/2008-06/native-classes/NMX_ExplosionDoBlast.cpp",
   "build": {
-   "flags": "/IC:\\Users\\colin\\RoConstruct\\rebuild\\2008-06\\native-headers\\_scratch_nm2\\tools\\rbxgs\\Client\\Rendering\\g3d\\include /I{headers}/_scratch_misc /O2 /Ob2 /DNMV=11 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boost-function-pod-vtable"
+   "flags": "/I{headers}/_scratch_misc /O2 /Ob2 /DNMV=11 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boost-function-pod-vtable"
   },
   "notes": [
    {
@@ -40678,7 +40356,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/StatsCreateChildItems.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n256_client_app_v8datamodel_StatsCreateChildItems.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include /D__RBXGS_LAST__"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /D__RBXGS_LAST__"
   },
   "notes": [
    {
@@ -40865,7 +40543,7 @@
  "rebuild/2008-06/layout/client/app/v8world/LiveAGridAndRakStatics.cpp": {
   "source": "rebuild/2008-06/native-classes/LiveAGridAndRakStatics.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}"
   },
   "notes": [
    {
@@ -41179,7 +40857,7 @@
  "rebuild/2008-06/layout/client/network/ReplicatorAddReplicationContainer.cpp": {
   "source": "rebuild/2008-06/native-classes/ReplicatorAddReplicationContainer.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_repl /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_repl"
   },
   "notes": [
    {
@@ -41197,7 +40875,7 @@
  "rebuild/2008-06/layout/client/network/ReplicatorOnReceiveTimestamp.cpp": {
   "source": "rebuild/2008-06/native-classes/ReplicatorOnReceiveTimestamp.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_repl /I{headers}/mark-outofline /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_repl /I{headers}/mark-outofline"
   },
   "notes": [
    {
@@ -41214,14 +40892,14 @@
  "rebuild/2008-06/layout/client/network/ReplicatorReadInstanceDelete.cpp": {
   "source": "rebuild/2008-06/native-classes/ReplicatorReadInstanceDelete.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_repl /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_repl"
   },
   "notes": []
  },
  "rebuild/2008-06/layout/client/network/ReplicatorReadInstanceNew.cpp": {
   "source": "rebuild/2008-06/native-classes/ReplicatorReadInstanceNew.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_repl /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_repl"
   },
   "notes": []
  },
@@ -41781,7 +41459,7 @@
  "rebuild/2008-06/layout/client/network/raknet30/source/RakPeerUpstream.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n264_RakPeerUpstream.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /U_RELEASE /I{headers}/../layout/client/network/raknet30/source /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /U_RELEASE /I{headers}/../layout/client/network/raknet30/source"
   },
   "notes": []
  },
@@ -42642,7 +42320,7 @@
  "rebuild/2008-06/layout/client/app/unclassified/ClientProxySendTop.cpp": {
   "source": "rebuild/2008-06/native-classes/ClientProxySendTop.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -42768,7 +42446,7 @@
  "rebuild/2008-06/layout/client/app/unclassified/Inferred_00600f10.cpp": {
   "source": "rebuild/2008-06/native-classes/Inferred_00600f10.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
   },
   "notes": [
    {
@@ -43276,7 +42954,7 @@
  "rebuild/2008-06/layout/client/app/unclassified/ReplicatorOnReceive2008.cpp": {
   "source": "rebuild/2008-06/native-classes/ReplicatorOnReceive2008.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/mark-outofline /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/mark-outofline"
   },
   "notes": [
    {
@@ -43297,7 +42975,7 @@
  "rebuild/2008-06/layout/client/app/unclassified/ReplicatorUpdate2008.cpp": {
   "source": "rebuild/2008-06/native-classes/ReplicatorUpdate2008.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source /U_RELEASEASSERT"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /U_RELEASEASSERT"
   },
   "notes": [
    {
@@ -43342,7 +43020,7 @@
  "rebuild/2008-06/layout/client/app/unclassified/V2_pan_005df0c0.cpp": {
   "source": "rebuild/2008-06/native-classes/V2_pan_005df0c0.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/rbxgs/Client/App"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -43657,7 +43335,7 @@
  "rebuild/2008-06/layout/client/app/unclassified/InterpolatingPhysicsReceiverRecovery_004b6290.cpp": {
   "source": "rebuild/2008-06/native-classes/InterpolatingPhysicsReceiverRecovery_004b6290.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded"
   },
   "notes": [
    {
@@ -43909,14 +43587,14 @@
  "rebuild/2008-06/layout/client/app/unclassified/NetworkReplicator2008Items.cpp": {
   "source": "rebuild/2008-06/native-classes/NetworkReplicator2008Items.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": []
  },
  "rebuild/2008-06/layout/client/app/unclassified/ReplicatorRecovery_004b96b0.cpp": {
   "source": "rebuild/2008-06/native-classes/ReplicatorRecovery_004b96b0.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -44195,7 +43873,7 @@
  "rebuild/2008-06/layout/client/app/unclassified/Nam_00553e60.cpp": {
   "source": "rebuild/2008-06/native-classes/Nam_00553e60.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/rbxgs/Client/boost_1_34_1/src /I{headers}"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}"
   },
   "notes": [
    {
@@ -44210,7 +43888,7 @@
  "rebuild/2008-06/layout/client/app/unclassified/OneBuildPlayersOnReceive.cpp": {
   "source": "work/native-client/one-build-extras/OneBuildPlayersOnReceive.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -44349,7 +44027,7 @@
  "rebuild/2008-06/layout/client/app/unclassified/ReplicatorReportNullBinding.cpp": {
   "source": "rebuild/2008-06/native-classes/ReplicatorReportNullBinding.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_repl /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_repl"
   },
   "notes": [
    {
@@ -44367,7 +44045,7 @@
  "rebuild/2008-06/layout/client/app/unclassified/RoundRobinFindTarget.cpp": {
   "source": "rebuild/2008-06/native-classes/RoundRobinFindTarget.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded"
   },
   "notes": [
    {
@@ -44641,7 +44319,7 @@
  "rebuild/2008-06/layout/client/app/unclassified/L2_WorldStep_005e9fd0.cpp": {
   "source": "rebuild/2008-06/native-classes/L2_WorldStep_005e9fd0.cpp",
   "build": {
-   "flags": "/O2 /GS- /EHsc /MD /fp:fast /Gy /I{headers}/../../../tools/rbxgs/Client/App"
+   "flags": "/O2 /GS- /EHsc /MD /fp:fast /Gy"
   },
   "notes": [
    {
@@ -44700,7 +44378,7 @@
  "rebuild/2008-06/layout/client/app/unclassified/Bdc0_SpatialHashDtor.cpp": {
   "source": "rebuild/2008-06/native-classes/Bdc0_SpatialHashDtor.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/App"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -44752,7 +44430,7 @@
  "rebuild/2008-06/layout/client/app/unclassified/DescriptorDictionarySendRecv2008.cpp": {
   "source": "rebuild/2008-06/native-classes/DescriptorDictionarySendRecv2008.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -44820,7 +44498,7 @@
  "rebuild/2008-06/layout/client/app/unclassified/NetworkClientServer2008Peer.cpp": {
   "source": "rebuild/2008-06/native-classes/NetworkClientServer2008Peer.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -44883,7 +44561,7 @@
  "rebuild/2008-06/layout/client/app/unclassified/V3_bevelFull.cpp": {
   "source": "rebuild/2008-06/native-classes/V3_bevelFull.cpp",
   "build": {
-   "flags": "/I{headers}/../../../tools/rbxgs/Client/RbxView /I{headers}/../../../tools/rbxgs/Client/RbxViewBase /I{headers}/../../../tools/rbxgs/Client/RbxGraphics /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/rbxgs/Client/RbxGraphics/include /I{headers}/../../../tools/rbxgs/Client/Network/include /I{headers}/../../../tools/rbxgs/Client/RbxView/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/zlib /I{headers}/../../../tools/rbxgs/Client/Rendering/RenderLib/include /I{headers}/../../../tools/rbxgs/Client/Rendering/AppDraw/include /I{headers}/../../../tools/rbxgs/Client/boost_1_34_1/src /I{headers}/../../../tools/rbxgs/Client/App/lua-5.1.1/src /I{headers}/../../../tools/rbxgs/Client/Rendering/SDL-1.2.6/include /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include /DNDEBUG /D_MBCS /fp:fast"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -44912,7 +44590,7 @@
  "rebuild/2008-06/layout/client/app/unclassified/V3_bevelPlain.cpp": {
   "source": "rebuild/2008-06/native-classes/V3_bevelPlain.cpp",
   "build": {
-   "flags": "/I{headers}/../../../tools/rbxgs/Client/RbxView /I{headers}/../../../tools/rbxgs/Client/RbxViewBase /I{headers}/../../../tools/rbxgs/Client/RbxGraphics /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/rbxgs/Client/RbxGraphics/include /I{headers}/../../../tools/rbxgs/Client/Network/include /I{headers}/../../../tools/rbxgs/Client/RbxView/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/zlib /I{headers}/../../../tools/rbxgs/Client/Rendering/RenderLib/include /I{headers}/../../../tools/rbxgs/Client/Rendering/AppDraw/include /I{headers}/../../../tools/rbxgs/Client/boost_1_34_1/src /I{headers}/../../../tools/rbxgs/Client/App/lua-5.1.1/src /I{headers}/../../../tools/rbxgs/Client/Rendering/SDL-1.2.6/include /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include /DNDEBUG /D_MBCS /fp:fast"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -45045,7 +44723,7 @@
  "rebuild/2008-06/layout/client/app/unclassified/BoundFuncDescRecovery_00559cb0.cpp": {
   "source": "rebuild/2008-06/native-classes/BoundFuncDescRecovery_00559cb0.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -45106,7 +44784,7 @@
  "rebuild/2008-06/layout/client/app/unclassified/GeneratedInit_Creators.cpp": {
   "source": "rebuild/2008-06/native-classes/GeneratedInit_Creators.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -45482,7 +45160,7 @@
  "rebuild/2008-06/layout/client/app/unclassified/ClientOnReceive_004a1070.cpp": {
   "source": "rebuild/2008-06/native-classes/ClientOnReceive_004a1070.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_onrecv /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source /I{headers}/boost-noinline-shared-destructor"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_onrecv /I{headers}/boost-noinline-shared-destructor"
   },
   "notes": [
    {
@@ -45702,7 +45380,7 @@
  "rebuild/2008-06/layout/client/app/unclassified/AppUnit49C_2008Streaming.cpp": {
   "source": "rebuild/2008-06/native-classes/AppUnit49C_2008Streaming.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -46129,7 +45807,7 @@
  "rebuild/2008-06/layout/client/app/unclassified/NetworkReplicator2008StatsItem.cpp": {
   "source": "rebuild/2008-06/native-classes/NetworkReplicator2008StatsItem.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers} /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}"
   },
   "notes": []
  },
@@ -46521,7 +46199,7 @@
  "rebuild/2008-06/layout/client/app/util/UtilMiscAN.cpp": {
   "source": "out/one-build/native-extras-src/overlay/UtilMiscAN.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded"
   },
   "notes": [
    {
@@ -46624,7 +46302,7 @@
  "rebuild/2008-06/layout/client/app/unclassified/V4_0066eb90.cpp": {
   "source": "rebuild/2008-06/native-classes/V4_0066eb90.cpp",
   "build": {
-   "flags": "/O2 /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/rbxgs/Client/App"
+   "flags": "/O2 /GS- /EHsc /MD /fp:fast"
   },
   "notes": [
    {
@@ -46639,7 +46317,7 @@
  "rebuild/2008-06/layout/client/app/unclassified/SoundChannelBodies2008.cpp": {
   "source": "rebuild/2008-06/native-classes/SoundChannelBodies2008.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../layout/libraries/fmod/inc"
   },
   "notes": [
    {
@@ -46893,7 +46571,7 @@
  "rebuild/2008-06/layout/client/app/unclassified/DescriptorDictionarySendRecv2008Built2008.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_unclassified_DescriptorDictionarySendRecv2008Built2008.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_adorn /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source /D__RBXGS_LAST__"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_adorn /D__RBXGS_LAST__"
   },
   "notes": [
    {
@@ -47323,7 +47001,7 @@
  "rebuild/2008-06/layout/client/app/unclassified/SoundServiceReverb.cpp": {
   "source": "rebuild/2008-06/native-classes/SoundServiceReverb.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc /I{headers}/../../../tools/openrbx/Client/fmod/api/inc"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../layout/libraries/fmod/inc /I{headers}/../layout/libraries/fmod/inc"
   },
   "notes": [
    {
@@ -49060,7 +48738,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/connection.cpp": {
   "source": "rebuild/2008-06/native-classes/Unit_00595370.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../src/2008-06 /I{headers}/../../../tools/rbxgs/Client/App"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../src/2008-06"
   },
   "notes": [
    {
@@ -49222,7 +48900,7 @@
  "rebuild/2008-06/layout/client/rendering/appdraw/const_iterator__Dec.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_0066ff20.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc /I{headers}/../../../tools/openrbx/Client/fmod/api/inc"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /DNDEBUG /D_MBCS /I{headers}/../layout/libraries/fmod/inc /I{headers}/../layout/libraries/fmod/inc"
   },
   "notes": [
    {
@@ -49531,7 +49209,7 @@
  "rebuild/2008-06/layout/client/app/util/_Tree_nod__Buynode_2.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_005b8330.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc /I{headers}/../../../tools/openrbx/Client/fmod/api/inc"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /DNDEBUG /D_MBCS /I{headers}/../layout/libraries/fmod/inc /I{headers}/../layout/libraries/fmod/inc"
   },
   "notes": [
    {
@@ -49546,7 +49224,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/_Vector_iterator_erase.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_00412180.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -49561,7 +49239,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/vector_resize.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_004124c0.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -49778,7 +49456,7 @@
  "rebuild/2008-06/layout/client/win/_List_nod__Buynode.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_00417f00.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -50429,7 +50107,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/Name_callDoDeclare.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_00633520.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -50444,7 +50122,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/Name_callDoDeclare_2.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_00633530.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -50459,7 +50137,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/Name_callDoDeclare_3.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_00633540.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -50474,7 +50152,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/Name_callDoDeclare_4.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_00633550.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -50489,7 +50167,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/Name_callDoDeclare_5.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_00633570.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -50504,7 +50182,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/Name_callDoDeclare_6.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_00633590.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -51687,7 +51365,7 @@
  "rebuild/2008-06/layout/client/app/script/func_006329e0.cpp": {
   "source": "rebuild/2008-06/native-classes/DonorCtx_006329e0.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/rbxgs/Client/RbxGraphics/include /I{headers}/../../../tools/rbxgs/Client/Network/include /I{headers}/../../../tools/rbxgs/Client/RbxView/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/zlib /I{headers}/../../../tools/rbxgs/Client/Rendering/RenderLib/include /I{headers}/../../../tools/rbxgs/Client/Rendering/AppDraw/include /I{headers}/../../../tools/rbxgs/Client/boost_1_34_1/src /I{headers}/../../../tools/rbxgs/Client/App/lua-5.1.1/src /I{headers}/../../../tools/rbxgs/Client/Rendering/SDL-1.2.6/include /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
   },
   "notes": [
    {
@@ -52056,7 +51734,7 @@
    "rebuild/2008-06/native-classes/TwinInst_0045eef0.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/libs/boost_1_35_0"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/libs/boost_1_35_0"
   },
   "notes": []
  },
@@ -52091,7 +51769,7 @@
  "rebuild/2008-06/layout/client/app/util/func_005be040.cpp": {
   "source": "rebuild/2008-06/native-classes/StringConverterRecovery_005be040.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/rbxgs/Client/RbxGraphics/include /I{headers}/../../../tools/rbxgs/Client/Network/include /I{headers}/../../../tools/rbxgs/Client/RbxView/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/zlib /I{headers}/../../../tools/rbxgs/Client/Rendering/RenderLib/include /I{headers}/../../../tools/rbxgs/Client/Rendering/AppDraw/include /I{headers}/../../../tools/rbxgs/Client/boost_1_34_1/src /I{headers}/../../../tools/rbxgs/Client/App/lua-5.1.1/src /I{headers}/../../../tools/rbxgs/Client/Rendering/SDL-1.2.6/include /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include /fp:fast"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /fp:fast"
   },
   "notes": [
    {
@@ -52135,7 +51813,7 @@
  "rebuild/2008-06/layout/client/app/util/BoundFuncDesc_ctor_2.cpp": {
   "source": "rebuild/2008-06/native-classes/TwinInst_004b4170.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
   },
   "notes": [
    {
@@ -52164,7 +51842,7 @@
    "rebuild/2008-06/native-classes/TwinInst_005a4cb0.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/libs/boost_1_35_0"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/libs/boost_1_35_0"
   },
   "notes": []
  },
@@ -52807,7 +52485,7 @@
  "rebuild/2008-06/layout/client/app/v8tree/AddrRange_00558000-00559fff.cpp": {
   "source": "rebuild/2008-06/native-classes/BoundFuncDescRecovery_00559cb0.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -53501,7 +53179,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/Sky_descriptors.cpp": {
   "source": "rebuild/2008-06/native-classes/Unit_007ff320.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_MBCS /I{headers}/../../../rebuild/2008-06/native-classes /I{headers}/../../../tools/rbxgs/Client/App"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_MBCS /I{headers}/../../../rebuild/2008-06/native-classes"
   },
   "notes": [
    {
@@ -53670,7 +53348,7 @@
  "rebuild/2008-06/layout/client/app/humanoid/HumanoidState_detectClimb.cpp": {
   "source": "rebuild/2008-06/native-classes/Unit_00644c80.cpp",
   "build": {
-   "flags": "/O2 /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/g3d-6.09/source /I{headers}/../../../tools/libs/g3d-6.09/source /I{headers}/../../../tools/rbxgs/Client/App"
+   "flags": "/O2 /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/g3d-6.09/source /I{headers}/../../../tools/libs/g3d-6.09/source"
   },
   "notes": [
    {
@@ -53698,7 +53376,7 @@
  "rebuild/2008-06/layout/client/app/script/S.cpp": {
   "source": "rebuild/2008-06/native-classes/Unit_005acbf0.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../src/2008-06 /I{headers}/../../../tools/rbxgs/Client/App"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../src/2008-06"
   },
   "notes": [
    {
@@ -53847,7 +53525,7 @@
  "rebuild/2008-06/layout/client/app/unclassified/GImage_pasteSubImage.cpp": {
   "source": "rebuild/2008-06/native-classes/Unit_0050eef0.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/g3d-image-2008 /I{headers}/../../../tools/libs/g3d-6.09/source/G3Dcpp /I{headers}/../../../tools/libs/g3d-6.09/source /I{headers}/../../../tools/rbxgs/Client/App"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/g3d-image-2008 /I{headers}/../../../tools/libs/g3d-6.09/source/G3Dcpp /I{headers}/../../../tools/libs/g3d-6.09/source"
   },
   "notes": [
    {
@@ -53894,7 +53572,7 @@
  "rebuild/2008-06/layout/client/app/unclassified/S_processEvent.cpp": {
   "source": "rebuild/2008-06/native-classes/Unit_00575ba0.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/rbxgs/Client/App /I{headers}/../../../tools/rbxgs/Client/App"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
   },
   "notes": [
    {
@@ -54032,7 +53710,7 @@
  "rebuild/2008-06/layout/client/app/util/Matrix3_fromAxisAngle.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_util_Unit_005df140.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../src/2008-06 /I{headers}/../../../tools/rbxgs/Client/App /D__RBXGS_LAST__"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../src/2008-06 /D__RBXGS_LAST__"
   },
   "notes": [
    {
@@ -54188,7 +53866,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/S.cpp": {
   "source": "rebuild/2008-06/native-classes/Unit_005a2e30.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../src/2008-06 /I{headers}/../../../tools/rbxgs/Client/App"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../src/2008-06"
   },
   "notes": [
    {
@@ -54209,7 +53887,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/S_2.cpp": {
   "source": "rebuild/2008-06/native-classes/Unit_005a2e90.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../src/2008-06 /I{headers}/../../../tools/rbxgs/Client/App"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../src/2008-06"
   },
   "notes": [
    {
@@ -54261,7 +53939,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/GImage_pasteSubImage.cpp": {
   "source": "rebuild/2008-06/native-classes/Unit_005ef840.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/../../../tools/rbxgs/Client/App /I{headers}/../../../tools/rbxgs/Client/App"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
   },
   "notes": [
    {
@@ -54727,7 +54405,7 @@
  "rebuild/2008-06/layout/client/app/util/Creator_create.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_0049a260.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -54757,7 +54435,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/DebugSettings_singleton.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_005b87a0.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../layout/libraries/fmod/inc"
   },
   "notes": [
    {
@@ -55547,7 +55225,7 @@
  "rebuild/2008-06/layout/client/app/unclassified/Cache.cpp": {
   "source": "C:/Users/colin/RoConstruct/rebuild/2008-06/layout/client/app/unclassified/Cache.cpp",
   "build": {
-   "flags": "/O2 /EHsc /GS- /MD /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/include /I{headers}/../../../tools/rbxgs/Client/boost_1_34_1/src"
+   "flags": "/O2 /EHsc /GS- /MD /I{headers}"
   },
   "notes": [
    {
@@ -55580,6 +55258,11 @@
  },
  "rebuild/2008-06/layout/client/app/util/HttpTransportState.cpp": {
   "source": "rebuild/2008-06/native-classes/HttpTransportState.cpp",
+  "build": {},
+  "notes": []
+ },
+ "rebuild/2008-06/layout/libraries/mfc/atl/atlmfc/src/mfc/afxacceleratorkeyassignctrl.cpp": {
+  "source": "rebuild/2008-06/native-classes/CReflectorWnd.cpp",
   "build": {},
   "notes": []
  }
