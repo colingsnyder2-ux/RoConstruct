@@ -165,11 +165,11 @@ namespace RBX
 		void requestStop();                       // 00554330
 	private:
 		void runProc(boost::shared_ptr<DataModel> dataModel);
-		void sub_00554880(boost::shared_ptr<DataModel> dataModel); // INFERRED: 00554880 placeholder; runProc body measured byte-exact (437 B) with these three callee decls
-		void sub_00554ed0();                                       // INFERRED: 00554ed0 placeholder (same note)
-		void sub_00554e10(double throttle);                        // INFERRED: 00554e10 placeholder (same note)
+		void stepDataModel(boost::shared_ptr<DataModel> dataModel); // INFERRED: 00554880 placeholder; runProc body measured byte-exact (437 B) with these three callee decls
+		void waitForRunViews();                                       // INFERRED: 00554ed0 placeholder (same note)
+		void sleepFor(double throttle);                        // INFERRED: 00554e10 placeholder (same note)
 	public:
-		void sub_005550a0(double throttle);   // INFERRED: 005550a0, placeholder name (identity tier), body byte-proved (Inferred_005550a0.cpp)
+		void adjustThrottle(double throttle);   // INFERRED: 005550a0, placeholder name (identity tier), body byte-proved (Inferred_005550a0.cpp)
 	public:
 		void sub_00554460();   // INFERRED: 00554460, placeholder name (identity tier), body byte-proved (Inferred_00554460.cpp)
 	};

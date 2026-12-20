@@ -40,7 +40,7 @@ public:
     bool queryPlay(std::string&, int);
     void initializeBase();
 	public:
-		void sub_0058c540(std::string name);   // INFERRED: 0058c540, placeholder name (identity tier), body byte-proved (Inferred_0058c540.cpp)
+		void setWaypoint(std::string name);   // INFERRED: 0058c540, placeholder name (identity tier), body byte-proved (Inferred_0058c540.cpp)
 		// INFERRED: 00589d60, BoundFuncDesc N=0 registration at 007f40b0 pushes string "GetCanUndo" (0x8319a0); result Tuple (reflection.h; RTTI .?AUTuple@Reflection@RBX@@)
 		Reflection::Tuple getCanUndo();
 		// INFERRED: 00589ed0, BoundFuncDesc N=0 registration at 007f40e0 pushes string "GetCanRedo" (0x8319ac); result Tuple (reflection.h)
