@@ -68,7 +68,7 @@ client_app_unclassified_BoostThrowException.cpp.
 client_app_unclassified_Boostbarrier.cpp.
 client_app_unclassified_Brickmesh.cpp.
 client_app_unclassified_CBlobProperty.cpp.
-client_app_unclassified_CRobloxReportView_setDataModel.cpp.
+client_win_CRobloxReportView_setDataModel.cpp.
 client_app_unclassified_CXTButtonTheme_DrawButtonThemeBackground.cpp.
 client_app_unclassified_CXTColorBase.cpp.
 client_app_unclassified_CXTPCustomizeCommandsListBox.cpp.
@@ -83,8 +83,8 @@ client_app_unclassified_Exact2_006f5970.cpp.
 client_app_unclassified_InterpolatingPhysicsReceiverRecovery_004b6290.cpp.
 client_app_unclassified_KernelGetPVStub.cpp.
 client_app_unclassified_Local_0054e6b0__Insert.cpp.
-client_app_unclassified_Local_005640a0_fn_005640a0.cpp.
-client_app_unclassified_Local_00778840.cpp.
+client_app_v8datamodel_Local_005640a0_fn_005640a0.cpp.
+client_win_Local_00778840.cpp.
 client_app_unclassified_Lua54lbaselib.cpp.
 client_app_unclassified_MemoryManager_free.cpp.
 client_app_unclassified_MovementKeys.cpp.
@@ -95,7 +95,7 @@ client_app_unclassified_StdInstances.cpp.
 client_app_unclassified_System_free_2.cpp.
 client_app_unclassified_System_malloc_2.cpp.
 client_app_unclassified_V4_005ca3c0.cpp.
-client_app_unclassified_WinRoblox.cpp.
+client_win_WinRoblox.cpp.
 client_app_unclassified_WinSettingsVec.cpp.
 client_app_unclassified_XTPControl.cpp.
 client_app_unclassified_XTPToolTipContext.cpp.
@@ -236,7 +236,7 @@ client_app_v8datamodel_Sky_prop_SkyRt_atexit_4.cpp.
 client_app_v8datamodel_StringConverter_convertToValue.cpp.
 client_app_v8datamodel_StringConverter_convertToValue_2.cpp.
 client_app_v8datamodel_StringConverter_convertToValue_3.cpp.
-client_app_v8datamodel_Thunk_00590020.cpp.
+client_app_v8datamodel_ModelInstanceMethods.cpp.
 client_app_v8datamodel_Value__0042d090.cpp.
 client_app_v8datamodel_VisitServiceLookup.cpp.
 client_app_v8datamodel_Workspace__005a0df0.cpp.
@@ -393,7 +393,7 @@ client_win_ActiveDocView__006a170a.cpp.
 client_win_AutoRecover_00401000.cpp.
 client_win_AutoRecover_00469c60.cpp.
 client_win_AutoRecover_0048dca0.cpp.
-client_win_AutoRecover_00768650.cpp.
+client_win_CRobloxApp_openObjectBrowser.cpp.
 client_win_BadCast.cpp.
 client_win_BrowserViewExternalFactory.cpp.
 client_win_CRobloxDocRecovery_0044f220.cpp.
