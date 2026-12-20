@@ -1,4 +1,4 @@
-client_app_util_AliasBridge_TEMP.cpp.obj
+client_app_util_LinkerAliases.cpp.obj
 client_app_unclassified_KernelDataLifetime2008.cpp.obj
 client_app_unclassified___ftol2_sse.cpp.obj
 client_app_unclassified_Exact2_0044a450.cpp.obj
@@ -106,7 +106,6 @@ client_templates_TmplMachinery_IntTrees.cpp.obj
 client_app_v8tree_Instance.cpp.obj
 client_app_unclassified_EnumPropDescriptorCRenderSettingsMethods.cpp.obj
 client_app_v8kernel_RenderBase_isFinite_isReasonable.cpp.obj
-client_rendering_renderlib_RenderlibMiscH.cpp.obj
 client_app_v8datamodel_EnumPropDescriptorPartInstanceMethods.cpp.obj
 client_app_v8world_PrimitiveParts.cpp.obj
 client_app_script_EnumPropDescriptorSoundServiceMethods.cpp.obj
@@ -913,13 +912,7 @@ client_app_v8datamodel_Name_callDoDeclare_6.cpp.obj
 client_app_v8datamodel_Names.cpp.obj
 client_app_v8datamodel_ClassRegistration.cpp.obj
 client_app_v8datamodel_Creatable_DebrisService_ForceField.cpp.obj
-client_app_v8datamodel_Message_Hint_layoutProbe.cpp.obj
-client_app_v8datamodel_GeometryService_layoutProbe.cpp.obj
-client_app_v8datamodel_Hopper_layoutProbe.cpp.obj
 client_app_v8datamodel_EnumPropertyDescriptor_setVariant_getVariant.cpp.obj
-client_app_v8datamodel_Mouse_layoutProbe.cpp.obj
-client_app_v8datamodel_GameSettings_DebugSettings_layoutProbe.cpp.obj
-client_app_v8datamodel_TimerService_SpawnerService_layoutProbe.cpp.obj
 client_app_util_Notifier_raise_Instance.cpp.obj
 client_app_util_Notifier_raise_Instance_2.cpp.obj
 client_app_util_Notifier_raise_Workspace.cpp.obj
@@ -1287,7 +1280,6 @@ client_network_LogManagerCOM.cpp.obj
 client_network_LoginRenewer.cpp.obj
 client_network_MarkerTemplates.cpp.obj
 client_network_Msvcp90Inf.cpp.obj
-client_network_NetworkPlayers_layoutProbe.cpp.obj
 client_network_NetworkAPI.cpp.obj
 client_network_NetworkApiInit.cpp.obj
 client_network_NetworkCharacterEventsV3.cpp.obj
@@ -1523,7 +1515,7 @@ client_rendering_renderlib_Clusterer.cpp.obj
 client_rendering_renderlib_D_lexical_cast.cpp.obj
 client_rendering_renderlib_DataGaps_Objects.cpp.obj
 client_rendering_renderlib_ElementVector.cpp.obj
-client_rendering_renderlib_M__Unchecked_move_backward.cpp.obj
+client_rendering_renderlib_RenderSceneVertexList.cpp.obj
 client_rendering_renderlib_Material.cpp.obj
 client_rendering_renderlib_Mesh.cpp.obj
 client_rendering_renderlib_MeshDropShadowMesh.cpp.obj
@@ -1632,7 +1624,7 @@ client_win_MyXTPCommandBars.cpp.obj
 client_win_Described_DHTMLWindow.cpp.obj
 client_win_NullDoc.cpp.obj
 client_win_ObjectBrowser.cpp.obj
-client_win_PAUIDREFItem__Uninit_copy.cpp.obj
+client_app_v8datamodel_FactoryProduct_Script_ctor.cpp.obj
 client_win_PropertyGridWriteTrial.cpp.obj
 client_win_RBXImage.cpp.obj
 client_win_RenderSettings.cpp.obj
