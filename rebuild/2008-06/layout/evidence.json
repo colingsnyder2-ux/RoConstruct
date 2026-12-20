@@ -23687,16 +23687,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/AddrRange_0045c000-0045dfff.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_0045c3b0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0045dce0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/AddrRange_004f0000-004f1fff.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_004f0540.cpp",
   "build": {
@@ -23724,21 +23714,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": []
- },
- "rebuild/2008-06/layout/client/network/AddrRange_0049a000-0049bfff.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0049b160.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// Byte match unverified."
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/network/AddrRange_004cc000-004cdfff.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_trim3_client_network_AddrRange_004cc000_004cdfff.cpp",
@@ -23837,20 +23812,6 @@
   ],
   "build": {
    "flags": "/O2 /GS /EHsc /MD /D_AFXDLL /D_XTP_STATICLINK /D_DLL /D_LIB /I{headers}/../../../tools/libs/xtp-11.2.2/Source /I{headers}/../../../tools/libs/mfc-9.0/atlmfc/include /FICommon/XTPDLLExports.h /FIXTToolkitPro.h"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/win/FunctorInst_0042b950.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/FunctorInst_0042b950.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0041a890.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_0041c3e0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0041ae30.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0042b400.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0042b870.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
   },
   "notes": []
  },
@@ -24271,21 +24232,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/win/AutoRecover_0048dca0.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_0048dca0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004692f0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00469360.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00469f50.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0046a100.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00491690.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0056d020.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
  },
  "rebuild/2008-06/layout/client/app/humanoid/HumanoidExtraA.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n257_client_app_humanoid_HumanoidExtraA.cpp",
@@ -30025,21 +29971,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/AutoRecover_004f0920.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_004f0920.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00598710.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00598750.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007f42d0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007f42f0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004e7160.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004e71c0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/MetadataContainersLifetime.cpp": {
   "source": "rebuild/2008-06/native-classes/MetadataContainersLifetime.cpp",
   "build": {},
@@ -30055,21 +29986,6 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Inferred_004a4fa0.cpp": {
-  "source": "rebuild/2008-06/native-classes/Inferred_004a4fa0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include",
-     "// INFERRED: sub_004a4fa0 (placeholder name for 004a4fa0 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)"
     ]
    }
   ]
@@ -31275,21 +31191,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/AutoRecover_00579100.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_00579100.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// Byte match unverified."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/WorkspaceXmlWriter.cpp": {
   "source": "rebuild/2008-06/native-classes/WorkspaceXmlWriter.cpp",
   "build": {
@@ -31914,21 +31815,6 @@
     "text": [
      "// 00970c48 Client::event_ConnectionAccepted (dynamic initializer 007f1bd0: \"ConnectionAccepted\" 00823244,",
      "// \"peer\" 00823258, \"replicator\" 00823260; SignalDesc ctor 004a0020; atexit 007fbb70)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/network/AutoRecover_0049b8e0.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0049b8e0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// Byte match unverified."
     ]
    }
   ]
@@ -32766,22 +32652,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/win/AutoRecover_007f2bf0.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_007f2bf0.cpp",
-   "rebuild/2008-06/native-classes/MarshaledListenerRecovery_004649f0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0045c890.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0045e7a0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00554e10.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007f2bd0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00456400.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00464c60.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/win/CRobloxViewHelp.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/CRobloxViewHelp.cpp",
@@ -32993,21 +32863,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/viewrbx-ctor-profile /I{headers}/variants/partchunk-profile /I{headers}/variants/g3d-image-2008 /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
   },
   "notes": []
- },
- "rebuild/2008-06/layout/client/win/Inferred_004178a0.cpp": {
-  "source": "rebuild/2008-06/native-classes/Inferred_004178a0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include",
-     "// INFERRED: sub_004178a0 (placeholder name for 004178a0 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)"
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/script/scriptcontext_2.cpp": {
   "source": "rebuild/2008-06/native-classes/AppUnit5A8_2008ScriptContext.cpp",
@@ -34072,14 +33927,6 @@
   "build": {
    "profile": "vendor",
    "flags": "/O2 /GS /EHsc /MD"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/win/ChildFrm__00412b80.cpp": {
-  "source": "work/native-client/layout/roclib-units/00412b80.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /GS- /EHsc /MD"
   },
   "notes": []
  },
@@ -37691,24 +37538,6 @@
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
      "// 006a15fd is the CRT ehvecdtr.obj array-unwind helper (_array_unwind@16): destroy `count` elements",
      "// walking backwards by `size`, and terminate() if a destructor throws a C++ exception."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/win/func_00412cf0.cpp": {
-  "source": "rebuild/2008-06/native-classes/Stopgap2_00412cf0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// STOPGAP: functional rewrite from disassembly, not exact",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: 00412cf0 = factory: p = operator new(0xf0); run the MFC window-class base ctor (006a0e24, an mfc90 import thunk named",
-     "//   CMDIChildWnd::CMDIChildWnd in the registry) and set the vtable g_0080e684; returns p (0 if new failed).",
-     "//   0045fe10 = returns the address of the static at 0x81a39c (g_0081a39c)."
     ]
    }
   ]
@@ -42021,20 +41850,6 @@
      "// n29: GuiRoot::askSetParent provider. The 00618a40 roc-lib export defined it",
      "// (canonical obj body: mov al,1; ret 4 -> returns true; ICF-shared with other",
      "// `return true` overrides, e.g. 00565ff0). Trimming that export left it undefined."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/win/Local_00778840.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_00778840.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
     ]
    }
   ]
@@ -52746,6 +52561,191 @@
     "line": 17,
     "text": [
      "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/CRbxChildFrame.cpp": {
+  "source": "work/native-client/layout/roclib-units/00412b80.cpp",
+  "build": {
+   "profile": "vendor",
+   "flags": "/O2 /GS- /EHsc /MD"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Table_TextureArgs.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_0045c3b0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0045dce0.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/WeakReferenceCountedPointer_AggregateChunk.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_004f0920.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00598710.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00598750.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_007f42d0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_007f42f0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004e7160.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004e71c0.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/BoundFuncDesc_DataModel.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_00579100.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// Byte match unverified."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Creator_Hint_create.cpp": {
+  "source": "rebuild/2008-06/native-classes/Inferred_004a4fa0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include",
+     "// INFERRED: sub_004a4fa0 (placeholder name for 004a4fa0 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/network/BoundFuncDesc_Players.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0049b160.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// Byte match unverified."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/network/BoundFuncDesc_Players_2.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0049b8e0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// Byte match unverified."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/holder_Instance.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_0048dca0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004692f0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00469360.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00469f50.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0046a100.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00491690.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0056d020.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/win/EventData_Instance.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_007f2bf0.cpp",
+   "rebuild/2008-06/native-classes/MarshaledListenerRecovery_004649f0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0045c890.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0045e7a0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00554e10.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_007f2bd0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00456400.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00464c60.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/win/holder_PropertyDescriptor.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/FunctorInst_0042b950.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0041a890.cpp",
+   "rebuild/2008-06/native-classes/TwinInst_0041c3e0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0041ae30.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0042b400.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0042b870.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/win/CComContainedObject_CLuaFunction.cpp": {
+  "source": "rebuild/2008-06/native-classes/Inferred_004178a0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include",
+     "// INFERRED: sub_004178a0 (placeholder name for 004178a0 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/CXTPPropertyGridItemMetrics.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_00778840.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/CRobloxWnd_GetMessageMap.cpp": {
+  "source": "rebuild/2008-06/native-classes/Stopgap2_00412cf0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// STOPGAP: functional rewrite from disassembly, not exact",
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: 00412cf0 = factory: p = operator new(0xf0); run the MFC window-class base ctor (006a0e24, an mfc90 import thunk named",
+     "//   CMDIChildWnd::CMDIChildWnd in the registry) and set the vtable g_0080e684; returns p (0 if new failed).",
+     "//   0045fe10 = returns the address of the static at 0x81a39c (g_0081a39c)."
     ]
    }
   ]
