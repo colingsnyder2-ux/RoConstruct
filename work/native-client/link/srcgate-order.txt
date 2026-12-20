@@ -144,7 +144,7 @@ client_app_unclassified_Pla_StlSetNodeAlloc.cpp.obj
 client_rendering_g3d_g3dcpp_ViewRbxGfxConstructor.cpp.obj
 client_rbxview_createClothed.cpp.obj
 client_app_unclassified_G3DSky2008.cpp.obj
-client_app_unclassified_CRobloxWndDraw.cpp.obj
+client_app_util_CRobloxWndDraw.cpp.obj
 client_app_unclassified_sp_counted_impl_pdStatsServiceMethods.cpp.obj
 client_app_v8datamodel_Stg1TextureIdCtor.cpp.obj
 client_rbxview_PartChunkMethods.cpp.obj
@@ -158,7 +158,7 @@ client_rendering_g3d_g3dcpp_G3DGImage_bmp.cpp.obj
 client_win_DxUserInput.cpp.obj
 client_rendering_rbxogre_RenderSceneRender2008.cpp.obj
 client_rendering_rbxogre_OgreVisualEngine.cpp.obj
-client_app_tool_Contact.cpp.obj
+client_app_v8world_Contact.cpp.obj
 client_rendering_renderlib_RenderBaseMeshLevelSubMesh.cpp.obj
 client_network_raknet30_source_RakPeer.cpp.obj
 client_app_unclassified_G3DWin32Window.cpp.obj
@@ -454,7 +454,7 @@ client_app_unclassified_InstanceHandle2008.cpp.obj
 client_app_reflection_Instance_raisePropertyChanged.cpp.obj
 client_app_unclassified_KernelArrays.cpp.obj
 client_app_v8world_ContactManager_stepWorld.cpp.obj
-client_app_v8datamodel_World_step.cpp.obj
+client_app_v8world_World_step.cpp.obj
 client_app_v8datamodel_LaneDummy.cpp.obj
 client_app_util_StandardOutMethods.cpp.obj
 client_network_Players_apply.cpp.obj
@@ -517,7 +517,7 @@ client_app_unclassified_Part_updateMesh.cpp.obj
 client_app_unclassified_PeerClassName.cpp.obj
 client_network_PeerUpdate.cpp.obj
 client_network_raknet30_source_PluginInterface_ctor.cpp.obj
-client_app_unclassified_Constants_worldStepsPerSec.cpp.obj
+client_app_v8datamodel_Constants_worldStepsPerSec.cpp.obj
 libraries_scintilla_CTempBufferMethods.cpp.obj
 client_app_unclassified_R2_RunServiceDescriptor.cpp.obj
 client_app_v8world_RBX_Contact.cpp.obj
@@ -542,7 +542,7 @@ client_app_v8datamodel_ScriptMouseCommandBodies2008.cpp.obj
 client_app_v8tree_ServiceProvider_newIndex.cpp.obj
 client_rendering_g3d_glg3dcpp_G3DShape.cpp.obj
 client_app_unclassified_SignalMap.cpp.obj
-client_app_unclassified_SoundChannelBodies2008.cpp.obj
+client_app_v8datamodel_SoundChannelBodies2008.cpp.obj
 client_app_util_SoundClassNames.cpp.obj
 client_app_util_SoundServiceReverb.cpp.obj
 client_app_v8datamodel_SparklesEffect.cpp.obj
@@ -1540,15 +1540,15 @@ client_rendering_renderlib_mesh_14.cpp.obj
 client_rendering_renderlib_mesh_15.cpp.obj
 client_rendering_renderlib_mesh_2.cpp.obj
 client_rendering_renderlib_mesh_3.cpp.obj
-client_templates_AddrRange_00540000_00541fff.cpp.obj
-client_templates_ClientProxy.cpp.obj
+client_app_v8datamodel_AddrRange_00540000_00541fff.cpp.obj
+client_network_ClientProxy.cpp.obj
 client_v8datamodel_Name_callDoDeclare_sLocalBackpack.cpp.obj
-client_templates_LDrawPart.cpp.obj
+client_win_LDrawPart.cpp.obj
 client_templates_OgreGeometryContext2008.cpp.obj
 client_templates_StdMap_InstancePtr_HistoryItem.cpp.obj
-client_templates_Triangle.cpp.obj
+client_app_v8kernel_Triangle.cpp.obj
 client_templates_func_0054c000.cpp.obj
-client_templates_machinery.cpp.obj
+client_app_v8datamodel_machinery.cpp.obj
 client_win_ActiveDocView.cpp.obj
 client_win_AppDocumentStartup.cpp.obj
 client_win_CIDEDocManager_ctor.cpp.obj
