@@ -8394,23 +8394,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8tree/ServiceFindInstantiations.cpp": {
-  "source": "rebuild/2008-06/native-classes/ServiceFindInstantiations.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// Out-of-line instances of the static ServiceProvider::find<T>(const Instance* context) template the 2008 exe emits:",
-     "// find<Workspace> 00491e50, find<Players> 00491d50 (walk the parent chain with RTDynamicCast to ServiceProvider, then the",
-     "// member find<T>())."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/ServiceProviderSpawnCreate.cpp": {
   "source": "rebuild/2008-06/native-classes/ServiceProviderSpawnCreate.cpp",
   "build": {
@@ -18986,21 +18969,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8kernel/TmplMachinery_SceneTrees.cpp": {
-  "source": "rebuild/2008-06/native-classes/TmplMachinery_SceneTrees.cpp",
-  "build": {
-   "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// client/templates/machinery.cpp: std::_Tree instantiations of AggregatingSceneManager (0054xxxx-00546xxx), explicit instantiation."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8kernel/WmlConvexHull3.cpp": {
   "source": "rebuild/2008-06/native-classes/WmlConvexHull3.cpp",
   "build": {
@@ -23631,36 +23599,6 @@
      "// INFERRED: inline bIsPublic test (bit 0 of the byte at +0x10, 00440e64), the same codegen analog as",
      "// CMemberTreeView::addProperty 004352a0; core reflection/property.h declares isPublic() out of line (proposal:",
      "// \"bool isPublic() const { return bIsPublic; }\"), and no out-of-line isPublic exists in the identity registry."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/Inferred_005641e0.cpp": {
-  "source": "rebuild/2008-06/native-classes/Inferred_005641e0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include",
-     "// INFERRED: RBX::Reflection::Value::sub_005641e0 (placeholder name for 005641e0 from the identity tier; body byte-proved against the native headers by the placeholder lane)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/util/Inferred_005c3e20.cpp": {
-  "source": "rebuild/2008-06/native-classes/Inferred_005c3e20.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include",
-     "// INFERRED: sub_005c3e20 (placeholder name for 005c3e20 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)"
     ]
    }
   ]
@@ -30613,21 +30551,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/tool/Inferred_006174e0.cpp": {
-  "source": "rebuild/2008-06/native-classes/Inferred_006174e0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include",
-     "// INFERRED: sub_006174e0 (placeholder name for 006174e0 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/MetadataClassNames.cpp": {
   "source": "rebuild/2008-06/native-classes/MetadataClassNames.cpp",
   "build": {},
@@ -31446,21 +31369,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/win/WF_std_list_004288f0.cpp": {
-  "source": "rebuild/2008-06/native-classes/WF_std_list_004288f0.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /EHsc /MD",
-     "// NEEDS-DECL: stand-in for the original element type E (sizeof == 320); std::bitset<2560> is used because no types may be defined here"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/win/CPropGrid_enum_recovery.cpp": {
   "source": "rebuild/2008-06/native-classes/CPropGrid_enum_recovery.cpp",
   "build": {
@@ -31471,21 +31379,6 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/win/CRobloxDocRecovery_0044f220.cpp": {
-  "source": "rebuild/2008-06/native-classes/CRobloxDocRecovery_0044f220.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr-strlen /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr-strlen /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string",
-     "// INFERRED: 0044f220 is the ATL inline operator+(PCXSTR, const CStringT&) instantiated for MFC DLL CString (mfc90 imports)."
     ]
    }
   ]
@@ -31798,21 +31691,6 @@
      "// their definition (the pattern of AppUnit400_2008Creators.cpp for Creator::create()). Creator() ends with",
      "// isConstructed = 666: iOS 2013 Object.h asserts Creator::wasConstructed() (isConstructed == 0x29a) and each 2008",
      "// initializer stores 0x29a to its own instantiation. Byte-proved per class by native_creator_gate.py."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/util/Inferred_004cb3c0.cpp": {
-  "source": "rebuild/2008-06/native-classes/Inferred_004cb3c0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include",
-     "// INFERRED: RBX::Network::RoundRobinPhysicsSender::sub_004cb3c0 (placeholder name for 004cb3c0 from the identity tier; body byte-proved against the native headers by the placeholder lane)"
     ]
    }
   ]
@@ -32367,20 +32245,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/AutoRecover_00631280.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_00631280.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/AutoRecover_00800530.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_00800530.cpp",
   "build": {
@@ -32434,32 +32298,6 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/AppUnit42CValueVector.cpp": {
-  "source": "rebuild/2008-06/native-classes/AppUnit42CValueVector.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// Inactive native 2008-06 recovery: the std::vector<RBX::Reflection::Value> (Reflection::ValueCollection) instances",
-     "// of the CLuaFunction unit inside the application range 0042c000..00430000 (tests/record_native_app_unit42c.py,",
-     "// receipt app-unit42c-working.json).",
-     "//",
-     "// LuaArgs::push 0042db20 (native-classes/LuaArgs.cpp, lua-args-trial) appends to a ValueCollection through",
-     "// vector::push_back 0042daa0, whose insert(where, value) 0042d980 calls _Insert_n 0042d6a0 (catch funclet 0042d8aa).",
-     "// CComObject<CLuaFunction>::Invoke 0042e0c0 (vtable 0080ebd8 slot 7) destroys its LuaArgs with ~vector 0042d630 and",
-     "// the std::auto_ptr<ValueCollection> that ScriptContext 005af830 returns; its unwind funclets call",
-     "// auto_ptr::~auto_ptr 0042d960. The remaining rows (_Construct 0042cfc0, Value::operator= 0042d0a0, the backward",
-     "// copies 0042d190 / 0042d500, _Fill 0042d370, allocator::destroy 0042d3d0, _Uninit_fill_n 0042d470 with its catch",
-     "// funclet 0042d4bb, _Ufill 0042d550, _Destroy 0042d590, _Tidy 0042d5c0 and _Umove 0042d600) are what these members",
-     "// emit. Value comes from native-headers/reflection/type.h, included read-only; this unit only instantiates the",
-     "// members explicitly (no helper function).",
-     "// Profile: as native-classes/LuaArgs.cpp (document-swap flags with native-headers/variants/mfc-noinline-pcxstr and",
-     "// std-noinline-string first)."
     ]
    }
   ]
@@ -33259,141 +33097,6 @@
     "line": 184,
     "text": [
      "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/win/MetadataRecovery_00443ab0.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n268_client_win_MetadataRecovery_00443ab0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-    ]
-   },
-   {
-    "line": 23,
-    "text": [
-     "// 0070df10 (5 bytes): `jmp ?GetThisClass@CControlBar@@SGPAUCRuntimeClass@@XZ`.",
-     "// Original assembly (roc native-asm 2008-06 0070df10):",
-     "//     0070df10  jmp 0x7bc814  ; MFC ?GetThisClass@CControlBar@@SGPAUCRuntimeClass@@XZ",
-     "// This is the MFC base-getter pattern already documented for CChildFrame.h:8",
-     "// (\"base getter 00412ae0 = jmp CMDIChildWnd::GetThisClass\"): a GetRuntimeClass",
-     "// override whose whole body tail-jumps to the base class's static GetThisClass.",
-     "// The wrapper's destructor name (??1CControlCustomization@CXTPStatusBar@@UAE@XZ)",
-     "// is an INFERRED label and is inconsistent with a jmp to a static getter; it is",
-     "// not claimed. INFERRED: function name sub_0070df10; identity is carried by the",
-     "// jump relocation to the proven MFC target. No class/struct/union/extern is",
-     "// defined here (owner rule)."
-    ]
-   },
-   {
-    "line": 59,
-    "text": [
-     "// 00546320: Ogre::ConvexBody::getPolygonCount (registry mangling; local decl of real API)."
-    ]
-   },
-   {
-    "line": 61,
-    "text": [
-     "// 004fd410: std::max<unsigned> (registry ??$max@I@std@@YAABIABI0@Z)."
-    ]
-   },
-   {
-    "line": 70,
-    "text": [
-     "// 006a0920: ::operator new(size) (6-byte import thunk jmp [IAT]; ??2@YAPAXI@Z)"
-    ]
-   },
-   {
-    "line": 92,
-    "text": [
-     "// 00402410: validity test - first dword non-null (proven body AutoRecover_00402410.cpp)."
-    ]
-   },
-   {
-    "line": 97,
-    "text": [
-     "// 00545e30: ctor-style helper - field0 = 0, then texture pointer = GetQuantity(arg1)",
-     "// (proven body AutoRecover_00545e30.cpp; the private setPointer call is expressed as the",
-     "// public operator=)."
-    ]
-   },
-   {
-    "line": 108,
-    "text": [
-     "// 005404d0: std::_Tree<_Tset_traits<int,...>> destructor wrapper (body AutoRecover_005404d0.cpp;",
-     "// set member at self+8, registry ??1?$_Tree@V?$_Tset_traits@H...)."
-    ]
-   },
-   {
-    "line": 127,
-    "text": [
-     "// 00540f20: operator!= is !(operator==) (AutoRecover_00540f20.cpp form, registry ??9SortedVertex)."
-    ]
-   },
-   {
-    "line": 135,
-    "text": [
-     "// 00544500: checked vector iterator operator- (proven body AutoRecover_00544500.cpp)."
-    ]
-   },
-   {
-    "line": 163,
-    "text": [
-     "// 005411a0: SortedVertex operator== wrapper (proven body AutoRecover_005411a0.cpp)."
-    ]
-   },
-   {
-    "line": 170,
-    "text": [
-     "// 005410b0: G3D::ReferenceCountedPointer<RBX::RenderNew::TextureProxy> default ctor (registry mangling)."
-    ]
-   },
-   {
-    "line": 174,
-    "text": [
-     "// 00541100: std::set<int> copy ctor (registry ??0?$set@H...@std@@QAE@ABV01@@Z) - placement-new at call.",
-     "// 00540e80: Wml::UnorderedSet<Wml::MTVertex>::GetQuantity (registry mangling ?GetQuantity@",
-     "// ?$UnorderedSet@VMTVertex@Wml@@@Wml@@QBEHXZ; the sketch char* return was wrong - it is int).",
-     "// 00502a70: G3D::ReferenceCountedPointer<VertexAndPixelShader>::zeroPointer (registry mangled",
-     "// name; defined via qualified destructor call - private method)."
-    ]
-   },
-   {
-    "line": 185,
-    "text": [
-     "// 0071f210: RakNet::BitStream::GetWriteOffset (registry ?GetWriteOffset@BitStream@RakNet@@QBEHXZ)."
-    ]
-   },
-   {
-    "line": 200,
-    "text": [
-     "// 004d7db0: SimpleSceneManager::addModel; 004d8320: SceneManager::removeFromScene (registry manglings).",
-     "// (fn_004d7db0: SimpleSceneManager::addModel declared above)"
-    ]
-   },
-   {
-    "line": 295,
-    "text": [
-     "// 00540560: std::vector<Wml::ConvexClipper<float>::Vertex> default ctor (registry + server MATCH)."
-    ]
-   },
-   {
-    "line": 318,
-    "text": [
-     "// 0047d410: RBX::IRenderable::~IRenderable (registry pdb mangling).",
-     "// G3D::ReferenceCountedObject::~ReferenceCountedObject"
-    ]
-   },
-   {
-    "line": 321,
-    "text": [
-     "// 007accf0: G3D::ReferenceCountedObject::~ReferenceCountedObject (registry ??1ReferenceCountedObject@G3D@@UAE@XZ)."
     ]
    }
   ]
@@ -34325,20 +34028,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8xml/WF_range_0055bf20_0055bf20_0055bf20.cpp": {
-  "source": "rebuild/2008-06/native-classes/WF_range_0055bf20_0055bf20_0055bf20.cpp",
-  "build": {
-   "flags": "/O2 /EHsc /MD /GS-"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /EHsc /MD /GS-"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/network/NetworkClientServer2008Client.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_flags_NetworkClient.cpp",
   "build": {
@@ -34556,14 +34245,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/util/Sound__0045f020.cpp": {
-  "source": "work/native-client/layout/roclib-units/0045f020.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /GS- /EHsc /MD"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/Camera__005cc000.cpp": {
   "source": "work/native-client/layout/roclib-units/005cc000.cpp",
   "build": {
@@ -34772,14 +34453,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/v8world/ContactManager__00659370.cpp": {
-  "source": "work/native-client/layout/roclib-units/00659370.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /GS- /EHsc /MD"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/app/v8world/SpatialHash__006595d0.cpp": {
   "source": "work/native-client/layout/roclib-units/006595d0.cpp",
   "build": {
@@ -34878,22 +34551,6 @@
  },
  "rebuild/2008-06/layout/client/network/Streaming__004a6380.cpp": {
   "source": "work/native-client/layout/roclib-units/004a6380.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /GS- /EHsc /MD"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/network/Streaming__004a6560.cpp": {
-  "source": "work/native-client/layout/roclib-units/004a6560.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /GS- /EHsc /MD"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/network/Streaming__004a6610.cpp": {
-  "source": "work/native-client/layout/roclib-units/004a6610.cpp",
   "build": {
    "profile": "vendor",
    "flags": "/O2 /GS- /EHsc /MD"
@@ -35012,14 +34669,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/win/ActiveDocView__006a170a.cpp": {
-  "source": "work/native-client/layout/roclib-units/006a170a.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O1 /GS /MD"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/win/ChildFrm__00412b80.cpp": {
   "source": "work/native-client/layout/roclib-units/00412b80.cpp",
   "build": {
@@ -35030,14 +34679,6 @@
  },
  "rebuild/2008-06/layout/client/win/DHTMLWindow__0042b550.cpp": {
   "source": "work/native-client/layout/roclib-units/0042b550.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /GS- /EHsc /MD"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/win/DxUserInput__00467720.cpp": {
-  "source": "work/native-client/layout/roclib-units/00467720.cpp",
   "build": {
    "profile": "vendor",
    "flags": "/O2 /GS- /EHsc /MD"
@@ -35057,14 +34698,6 @@
   "build": {
    "profile": "vendor",
    "flags": "/O2 /GS- /EHsc /MD"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/win/Scintilladocview__00461350.cpp": {
-  "source": "work/native-client/layout/roclib-units/00461350.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /GS- /MD"
   },
   "notes": []
  },
@@ -35601,21 +35234,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/FamA_VectorUfill_00412140.cpp": {
-  "source": "rebuild/2008-06/native-classes/FamA_VectorUfill_00412140.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// 2008-06 std::vector<boost::shared_ptr<RBX::Instance>>::_Ufill 00412140 (inactive); library COMDAT, emitted by resize()."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/GeneratedInit_LuaPools.cpp": {
   "source": "rebuild/2008-06/native-classes/GeneratedInit_LuaPools.cpp",
   "build": {
@@ -35798,21 +35416,6 @@
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
      "// 005a5710 (369 B) Workspace::verifyCamera (INFERRED name, see Workspace.h): keep currentCamera (+0x3fc) inside this",
      "// workspace, else reuse the first Camera child or clone cameraTemplate (+0x404) under the workspace, then setCamera."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/R2_VecScript_00412240.cpp": {
-  "source": "rebuild/2008-06/native-classes/R2_VecScript_00412240.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}",
-     "// R2: std::vector<boost::shared_ptr<RBX::Script>>::_Insert_n 00412240 (explicit instantiation)."
     ]
    }
   ]
@@ -36348,21 +35951,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
      "// R3 std::map library COMDATs: _Tree::find<string,uchar> 00696f30, pair<iterator,bool> ctor<ushort,uchar> 00550b20."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/rbxogre/StdInst_005424e0.cpp": {
-  "source": "rebuild/2008-06/native-classes/StdInst_005424e0.cpp",
-  "build": {
-   "flags": "/O2 /Ob0 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// STOPGAP: odr-uses of std::less<int>::operator() (005424e0), map<ushort,uchar>::begin (0054f140), map<uchar,string>::const_iterator::_Inc (0068d1a0), list const_iterator!= (004969c0); not exact",
-     "// native-flags: /O2 /Ob0 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
     ]
    }
   ]
@@ -38021,11 +37609,6 @@
   "build": {},
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/unclassified/005bca50.cpp": {
-  "source": "src/2008-06/005bca50.cpp",
-  "build": {},
-  "notes": []
- },
  "rebuild/2008-06/layout/client/app/unclassified/InstanceHandle2008.cpp": {
   "source": "rebuild/2008-06/native-classes/InstanceHandle2008.cpp",
   "build": {
@@ -38804,30 +38387,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/FindDisplayFix2008.cpp": {
-  "source": "rebuild/2008-06/native-classes/FindDisplayFix2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD (bare cl, no forced includes)"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/app/unclassified/AllocateFix2008.cpp": {
-  "source": "rebuild/2008-06/native-classes/AllocateFix2008.cpp",
-  "build": {
-   "flags": "/Ot /Ob2 /Oy- /GF /GS- /EHsc /MD /I{headers}/variants/alloc-exc-shadow"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// AllocateFix2008: server-exact std::_Allocate<int> (2008-06 00546070, 77B, 100% masked).",
-     "// Minimal explicit instantiation. Exact under /Ot /Ob2 /Oy- /GF /GS- /EHsc /MD with the",
-     "// alloc-exc-shadow <exception> (bad_alloc ctors declared-only -> out-of-line throw path).",
-     "// native-flags: /Ot /Ob2 /Oy- /GF /GS- /EHsc /MD /I{headers}/variants/alloc-exc-shadow"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/dead_trap.cpp": {
   "source": "rebuild/2008-06/gated-sources/dead_trap.cpp",
   "build": {},
@@ -39447,21 +39006,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/appdraw/const_iterator__Dec.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0066ff20.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /DNDEBUG /D_MBCS /I{headers}/../layout/libraries/fmod/inc /I{headers}/../layout/libraries/fmod/inc"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc /I{headers}/../../../tools/openrbx/Client/fmod/api/inc",
-     "// 0066ff20 public: void __thiscall std::_Tree<class std::_Tmap_traits<class RBX::Soundscape::SoundId,class boost::shared_ptr<class RBX::Soundscape::Sound>,struct std::less<class RBX::Soundscape::SoundId>,class std::allocator<struct std::pair<class RBX::Soundscape::SoundId const ,class boost::shared_ptr<class RBX::Soundscape::Sound> > >,0> >::const_iterator::_Dec(void) as its own unit (template mode, extract_fn.py; includes from SoundServiceFmod.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/renderlib/RenderNew_stringify.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_007adbe0.cpp",
   "build": {
@@ -39661,36 +39205,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/gui/_Tree_nod__Buynode.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00652270.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 00652270 protected: struct std::_Tree_nod<class std::_Tmap_traits<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::map<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,int,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,int> > >,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class std::map<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,int,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,int> > > > >,0> >::_Node * __thiscall std::_Tree<class std::_Tmap_traits<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::map<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,int,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,int> > >,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class std::map<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,int,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,int> > > > >,0> >::_Buynode(struct std::_Tree_nod<class std::_Tmap_traits<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::map<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,int,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,int> > >,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class std::map<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,int,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,int> > > > >,0> >::_Node *,struct std::_Tree_nod<class std::_Tmap_traits<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::map<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,int,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,int> > >,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class std::map<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,int,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,int> > > > >,0> >::_Node *,struct std::_Tree_nod<class std::_Tmap_traits<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::map<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,int,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,int> > >,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class std::map<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,int,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,int> > > > >,0> >::_Node *,struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class std::map<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,int,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,int> > > > const &,char) as its own unit (template mode, extract_fn.py; includes from ScoreHud.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/gui/vector__Insert_n.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00652e90.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 00652e90 protected: void __thiscall std::vector<class std::vector<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::allocator<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > >,class std::allocator<class std::vector<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::allocator<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > > > >::_Insert_n(class std::_Vector_const_iterator<class std::vector<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::allocator<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > >,class std::allocator<class std::vector<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::allocator<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > > > >,unsigned int,class std::vector<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::allocator<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > > const &) as its own unit (template mode, extract_fn.py; includes from ScoreHud.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/operator_new.cpp": {
   "source": "rebuild/2008-06/native-classes/Stopgap3_006a0920.cpp",
   "build": {
@@ -39703,51 +39217,6 @@
      "// STOPGAP: functional rewrite, not exact. 006a0920 = jmp [IAT 0x803f24] = mfc90 ordinal 798 = ??2@YAPAXI@Z (operator new);",
      "// 005bb320 = jmp 005bb2c0, a function-local static getter (identity CoordinateFrame, 48 bytes) returning its address.",
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/util/_List_nod__Buynode.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0055d8c0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 0055d8c0 protected: struct std::_List_nod<struct RBX::ContentProvider::FailedUrl,class std::allocator<struct RBX::ContentProvider::FailedUrl> >::_Node * __thiscall std::list<struct RBX::ContentProvider::FailedUrl,class std::allocator<struct RBX::ContentProvider::FailedUrl> >::_Buynode(struct std::_List_nod<struct RBX::ContentProvider::FailedUrl,class std::allocator<struct RBX::ContentProvider::FailedUrl> >::_Node *,struct std::_List_nod<struct RBX::ContentProvider::FailedUrl,class std::allocator<struct RBX::ContentProvider::FailedUrl> >::_Node *,struct RBX::ContentProvider::FailedUrl const &) as its own unit (template mode, extract_fn.py; includes from ContentProvider.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/util/_Tree_nod__Buynode.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0055e010.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 0055e010 protected: struct std::_Tree_nod<class std::_Tmap_traits<class RBX::ContentId,struct RBX::ContentProvider::CachedContent,struct std::less<class RBX::ContentId>,class std::allocator<struct std::pair<class RBX::ContentId const ,struct RBX::ContentProvider::CachedContent> >,0> >::_Node * __thiscall std::_Tree<class std::_Tmap_traits<class RBX::ContentId,struct RBX::ContentProvider::CachedContent,struct std::less<class RBX::ContentId>,class std::allocator<struct std::pair<class RBX::ContentId const ,struct RBX::ContentProvider::CachedContent> >,0> >::_Buynode(struct std::_Tree_nod<class std::_Tmap_traits<class RBX::ContentId,struct RBX::ContentProvider::CachedContent,struct std::less<class RBX::ContentId>,class std::allocator<struct std::pair<class RBX::ContentId const ,struct RBX::ContentProvider::CachedContent> >,0> >::_Node *,struct std::_Tree_nod<class std::_Tmap_traits<class RBX::ContentId,struct RBX::ContentProvider::CachedContent,struct std::less<class RBX::ContentId>,class std::allocator<struct std::pair<class RBX::ContentId const ,struct RBX::ContentProvider::CachedContent> >,0> >::_Node *,struct std::_Tree_nod<class std::_Tmap_traits<class RBX::ContentId,struct RBX::ContentProvider::CachedContent,struct std::less<class RBX::ContentId>,class std::allocator<struct std::pair<class RBX::ContentId const ,struct RBX::ContentProvider::CachedContent> >,0> >::_Node *,struct std::pair<class RBX::ContentId const ,struct RBX::ContentProvider::CachedContent> const &,char) as its own unit (template mode, extract_fn.py; includes from ContentProvider.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/util/_Tree_nod__Buynode_2.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_005b8330.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /DNDEBUG /D_MBCS /I{headers}/../layout/libraries/fmod/inc /I{headers}/../layout/libraries/fmod/inc"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc /I{headers}/../../../tools/openrbx/Client/fmod/api/inc",
-     "// 005b8330 protected: struct std::_Tree_nod<class std::_Tmap_traits<class RBX::Soundscape::SoundId,class boost::shared_ptr<class RBX::Soundscape::Sound>,struct std::less<class RBX::Soundscape::SoundId>,class std::allocator<struct std::pair<class RBX::Soundscape::SoundId const ,class boost::shared_ptr<class RBX::Soundscape::Sound> > >,0> >::_Node * __thiscall std::_Tree<class std::_Tmap_traits<class RBX::Soundscape::SoundId,class boost::shared_ptr<class RBX::Soundscape::Sound>,struct std::less<class RBX::Soundscape::SoundId>,class std::allocator<struct std::pair<class RBX::Soundscape::SoundId const ,class boost::shared_ptr<class RBX::Soundscape::Sound> > >,0> >::_Buynode(struct std::_Tree_nod<class std::_Tmap_traits<class RBX::Soundscape::SoundId,class boost::shared_ptr<class RBX::Soundscape::Sound>,struct std::less<class RBX::Soundscape::SoundId>,class std::allocator<struct std::pair<class RBX::Soundscape::SoundId const ,class boost::shared_ptr<class RBX::Soundscape::Sound> > >,0> >::_Node *,struct std::_Tree_nod<class std::_Tmap_traits<class RBX::Soundscape::SoundId,class boost::shared_ptr<class RBX::Soundscape::Sound>,struct std::less<class RBX::Soundscape::SoundId>,class std::allocator<struct std::pair<class RBX::Soundscape::SoundId const ,class boost::shared_ptr<class RBX::Soundscape::Sound> > >,0> >::_Node *,struct std::_Tree_nod<class std::_Tmap_traits<class RBX::Soundscape::SoundId,class boost::shared_ptr<class RBX::Soundscape::Sound>,struct std::less<class RBX::Soundscape::SoundId>,class std::allocator<struct std::pair<class RBX::Soundscape::SoundId const ,class boost::shared_ptr<class RBX::Soundscape::Sound> > >,0> >::_Node *,struct std::pair<class RBX::Soundscape::SoundId const ,class boost::shared_ptr<class RBX::Soundscape::Sound> > const &,char) as its own unit (template mode, extract_fn.py; includes from SoundServiceFmod.cpp), no afx prelude."
     ]
    }
   ]
@@ -39782,36 +39251,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/vector__Tidy.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00445b60.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast",
-     "// 00445b60 hand-written: std::vector<RBX::Reflection::PropertyDescriptor*>::_Tidy instantiation (template mode)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/vector__Insert_n.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00446290.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNATIVE_DEBUGSETTINGS_PENDING /GS- /U_RELEASEASSERT"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNATIVE_DEBUGSETTINGS_PENDING /GS- /U_RELEASEASSERT",
-     "// 00446290 protected: void __thiscall std::vector<enum RBX::DebugSettings::ErrorReporting,class std::allocator<enum RBX::DebugSettings::ErrorReporting> >::_Insert_n(class std::_Vector_const_iterator<enum RBX::DebugSettings::ErrorReporting,class std::allocator<enum RBX::DebugSettings::ErrorReporting> >,unsigned int,enum RBX::DebugSettings::ErrorReporting const &) as its own unit (template mode, extract_fn.py; includes from DebugSettings.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/Array_append.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_00502f50.cpp",
   "build": {
@@ -39827,72 +39266,12 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/vector__Insert_n_2.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00560c20.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 00560c20 protected: void __thiscall std::vector<class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> >,class std::allocator<class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > > >::_Insert_n(class std::_Vector_const_iterator<class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> >,class std::allocator<class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > > >,unsigned int,class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > const &) as its own unit (template mode, extract_fn.py; includes from ContentProvider.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/_Tree_nod__Buynode.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_005717d0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 005717d0 protected: struct std::_Tree_nod<class std::_Tmap_traits<class boost::signals::detail::stored_group,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> >,class boost::function2<bool,class boost::signals::detail::stored_group,class boost::signals::detail::stored_group,class std::allocator<class boost::function_base> >,class std::allocator<struct std::pair<class boost::signals::detail::stored_group const ,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> > > >,0> >::_Node * __thiscall std::_Tree<class std::_Tmap_traits<class boost::signals::detail::stored_group,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> >,class boost::function2<bool,class boost::signals::detail::stored_group,class boost::signals::detail::stored_group,class std::allocator<class boost::function_base> >,class std::allocator<struct std::pair<class boost::signals::detail::stored_group const ,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> > > >,0> >::_Buynode(struct std::_Tree_nod<class std::_Tmap_traits<class boost::signals::detail::stored_group,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> >,class boost::function2<bool,class boost::signals::detail::stored_group,class boost::signals::detail::stored_group,class std::allocator<class boost::function_base> >,class std::allocator<struct std::pair<class boost::signals::detail::stored_group const ,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> > > >,0> >::_Node *,struct std::_Tree_nod<class std::_Tmap_traits<class boost::signals::detail::stored_group,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> >,class boost::function2<bool,class boost::signals::detail::stored_group,class boost::signals::detail::stored_group,class std::allocator<class boost::function_base> >,class std::allocator<struct std::pair<class boost::signals::detail::stored_group const ,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> > > >,0> >::_Node *,struct std::_Tree_nod<class std::_Tmap_traits<class boost::signals::detail::stored_group,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> >,class boost::function2<bool,class boost::signals::detail::stored_group,class boost::signals::detail::stored_group,class std::allocator<class boost::function_base> >,class std::allocator<struct std::pair<class boost::signals::detail::stored_group const ,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> > > >,0> >::_Node *,struct std::pair<class boost::signals::detail::stored_group const ,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> > > const &,char) as its own unit (template mode, extract_fn.py; includes from AppUnit558_2008Instance.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/FilteredSelection_front.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_0057ea40.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /DNDEBUG /D_MBCS /I{headers}/variants/boost-explicit-shared-assignment /I{headers}/variants/selection-front-size"
   },
   "notes": []
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/vector__Construct_n.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_005eb180.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 005eb180 public: void __thiscall std::vector<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::allocator<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > >::_Construct_n(unsigned int,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const &) as its own unit (template mode, extract_fn.py; includes from sky.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/_Tree_nod__Buynode_2.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00670780.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// 00670780 protected: struct std::_Tree_nod<class std::_Tmap_traits<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class Ogre::MeshPtr,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class Ogre::MeshPtr> >,0> >::_Node * __thiscall std::_Tree<class std::_Tmap_traits<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class Ogre::MeshPtr,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class Ogre::MeshPtr> >,0> >::_Buynode(struct std::_Tree_nod<class std::_Tmap_traits<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class Ogre::MeshPtr,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class Ogre::MeshPtr> >,0> >::_Node *,struct std::_Tree_nod<class std::_Tmap_traits<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class Ogre::MeshPtr,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class Ogre::MeshPtr> >,0> >::_Node *,struct std::_Tree_nod<class std::_Tmap_traits<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class Ogre::MeshPtr,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class Ogre::MeshPtr> >,0> >::_Node *,struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class Ogre::MeshPtr> const &,char) as its own unit (template mode, extract_fn.py; includes from AdornRbxGfxShapes.cpp), no afx prelude."
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/network/SignalDescImpl_fire.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_004b5f40.cpp",
@@ -39924,66 +39303,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/rbxogre/vector__Insert_n.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_004ddbc0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// 004ddbc0 protected: void __thiscall std::vector<class Ogre::Vector3,class std::allocator<class Ogre::Vector3> >::_Insert_n(class std::_Vector_const_iterator<class Ogre::Vector3,class std::allocator<class Ogre::Vector3> >,unsigned int,class Ogre::Vector3 const &) as its own unit (template mode, extract_fn.py; includes from RbxSky.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/rbxogre/_Tree_nod__Copy.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00588190.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /GS-"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /GS-",
-     "// 00588190 protected: struct std::_Tree_nod<class std::_Tmap_traits<class RBX::Reflection::PropertyDescriptor const *,class RBX::Reflection::Value,struct std::less<class RBX::Reflection::PropertyDescriptor const *>,class std::allocator<struct std::pair<class RBX::Reflection::PropertyDescriptor const * const,class RBX::Reflection::Value> >,0> >::_Node * __thiscall std::_Tree<class std::_Tmap_traits<class RBX::Reflection::PropertyDescriptor const *,class RBX::Reflection::Value,struct std::less<class RBX::Reflection::PropertyDescriptor const *>,class std::allocator<struct std::pair<class RBX::Reflection::PropertyDescriptor const * const,class RBX::Reflection::Value> >,0> >::_Copy(struct std::_Tree_nod<class std::_Tmap_traits<class RBX::Reflection::PropertyDescriptor const *,class RBX::Reflection::Value,struct std::less<class RBX::Reflection::PropertyDescriptor const *>,class std::allocator<struct std::pair<class RBX::Reflection::PropertyDescriptor const * const,class RBX::Reflection::Value> >,0> >::_Node *,struct std::_Tree_nod<class std::_Tmap_traits<class RBX::Reflection::PropertyDescriptor const *,class RBX::Reflection::Value,struct std::less<class RBX::Reflection::PropertyDescriptor const *>,class std::allocator<struct std::pair<class RBX::Reflection::PropertyDescriptor const * const,class RBX::Reflection::Value> >,0> >::_Node *) as its own unit (template mode, extract_fn.py; includes from AppUnit588_2008ChangeHistory.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/rbxogre/_Tree_nod__Buynode_2.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00690030.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 00690030 protected: struct std::_Tree_nod<class std::_Tmap_traits<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class RBX::LDraw2Lua::LDraw2RobloxPartMap *,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class RBX::LDraw2Lua::LDraw2RobloxPartMap *> >,0> >::_Node * __thiscall std::_Tree<class std::_Tmap_traits<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class RBX::LDraw2Lua::LDraw2RobloxPartMap *,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class RBX::LDraw2Lua::LDraw2RobloxPartMap *> >,0> >::_Buynode(struct std::_Tree_nod<class std::_Tmap_traits<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class RBX::LDraw2Lua::LDraw2RobloxPartMap *,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class RBX::LDraw2Lua::LDraw2RobloxPartMap *> >,0> >::_Node *,struct std::_Tree_nod<class std::_Tmap_traits<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class RBX::LDraw2Lua::LDraw2RobloxPartMap *,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class RBX::LDraw2Lua::LDraw2RobloxPartMap *> >,0> >::_Node *,struct std::_Tree_nod<class std::_Tmap_traits<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class RBX::LDraw2Lua::LDraw2RobloxPartMap *,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class RBX::LDraw2Lua::LDraw2RobloxPartMap *> >,0> >::_Node *,struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class RBX::LDraw2Lua::LDraw2RobloxPartMap *> const &,char) as its own unit (template mode, extract_fn.py; includes from ScoreHud.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/win/_List_nod__Buynode.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00417f00.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
-     "// 00417f00 protected: struct std::_List_nod<struct RBX::Reflection::SignatureDescriptor::Item,class std::allocator<struct RBX::Reflection::SignatureDescriptor::Item> >::_Node * __thiscall std::list<struct RBX::Reflection::SignatureDescriptor::Item,class std::allocator<struct RBX::Reflection::SignatureDescriptor::Item> >::_Buynode(struct std::_List_nod<struct RBX::Reflection::SignatureDescriptor::Item,class std::allocator<struct RBX::Reflection::SignatureDescriptor::Item> >::_Node *,struct std::_List_nod<struct RBX::Reflection::SignatureDescriptor::Item,class std::allocator<struct RBX::Reflection::SignatureDescriptor::Item> >::_Node *,struct RBX::Reflection::SignatureDescriptor::Item const &) as its own unit (template mode, extract_fn.py; includes from ReplicatorRecovery_004b96b0.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/win/MarshaledListener_marshal.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_00464ea0.cpp",
   "build": {
@@ -39999,21 +39318,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/win/vector__Insert_n.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0046e430.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 0046e430 protected: void __thiscall std::vector<struct RBX::LDraw2Lua::NativeRobloxPart,class std::allocator<struct RBX::LDraw2Lua::NativeRobloxPart> >::_Insert_n(class std::_Vector_const_iterator<struct RBX::LDraw2Lua::NativeRobloxPart,class std::allocator<struct RBX::LDraw2Lua::NativeRobloxPart> >,unsigned int,struct RBX::LDraw2Lua::NativeRobloxPart const &) as its own unit (template mode, extract_fn.py; includes from LDrawMapOperations.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/libraries/xtp/Source/DockingPane/CThreadLocal_CreateObject.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_006e5200.cpp",
   "build": {
@@ -40025,21 +39329,6 @@
     "text": [
      "// native-flags: /O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/DockingPane",
      "// hand-written 006e5200 CThreadLocal<CXTPDockingPaneKeyboardHook>::CreateObject: explicit instantiation (afxtls_.h template) with the keyboard-hook unit includes"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/util/PAVValue__Uninit_copy.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0055d6d0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 0055d6d0 class RBX::Reflection::Value * __cdecl std::_Uninit_copy<class RBX::Reflection::Value *,class RBX::Reflection::Value *,class std::allocator<class RBX::Reflection::Value> >(class RBX::Reflection::Value *,class RBX::Reflection::Value *,class RBX::Reflection::Value *,class std::allocator<class RBX::Reflection::Value> &,struct std::_Nonscalar_ptr_iterator_tag,struct std::_Range_checked_iterator_tag) as its own unit (template mode, extract_fn.py; includes from ValueVector.cpp), no afx prelude."
     ]
    }
   ]
@@ -40083,21 +39372,6 @@
      "// ContentProvider is a DescribedNonCreatable: its className() (util/Object.h declares it) is the inline",
      "// Name::declare<sContentProvider>() the target expands (call_once 00557330 on callDoDeclare 0041e0f0, doDeclare",
      "// 0041dfe0); same definition as AppUnit568GlobalSettings.cpp / Feature.cpp."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/PAVValue__Uninit_fill_n.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0042d470.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 0042d470 void __cdecl std::_Uninit_fill_n<class RBX::Reflection::Value *,unsigned int,class RBX::Reflection::Value,class std::allocator<class RBX::Reflection::Value> >(class RBX::Reflection::Value *,unsigned int,class RBX::Reflection::Value const &,class std::allocator<class RBX::Reflection::Value> &,struct std::_Nonscalar_ptr_iterator_tag,struct std::_Range_checked_iterator_tag) as its own unit (template mode, extract_fn.py; includes from ScoreHud.cpp), no afx prelude."
     ]
    }
   ]
@@ -40148,51 +39422,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/RBX__Uninit_copy.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0055ed20.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 0055ed20 class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > * __cdecl std::_Uninit_copy<class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > const *,class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > *,class std::allocator<class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > > >(class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > const *,class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > const *,class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > *,class std::allocator<class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > > &,struct std::_Nonscalar_ptr_iterator_tag,struct std::_Range_checked_iterator_tag) as its own unit (template mode, extract_fn.py; includes from ContentProvider.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/RBX__Uninit_fill_n.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0055f5f0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 0055f5f0 void __cdecl std::_Uninit_fill_n<class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > *,unsigned int,class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> >,class std::allocator<class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > > >(class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > *,unsigned int,class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > const &,class std::allocator<class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > > &,struct std::_Nonscalar_ptr_iterator_tag,struct std::_Range_checked_iterator_tag) as its own unit (template mode, extract_fn.py; includes from ContentProvider.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/H_genericConvert.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0056d410.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 0056d410 genericConvert<int> hand-written own unit; body = AppUnit564_2008GenericConvert.cpp template"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/_N_genericConvert.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_0056d530.cpp",
   "build": {
@@ -40223,36 +39452,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/N_genericConvert.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0056d770.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 0056d770 genericConvert<double> hand-written own unit; body = AppUnit564_2008GenericConvert.cpp template"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/G3D_genericConvert.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0056d890.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 0056d890 genericConvert<G3D::Vector3> hand-written own unit; body = AppUnit564_2008GenericConvert.cpp template"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/G3D_genericConvert_2.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_0056d9b0.cpp",
   "build": {
@@ -40279,51 +39478,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
      "// 0056dae0 genericConvert<G3D::Vector2int16> hand-written own unit; body = AppUnit564_2008GenericConvert.cpp template"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/G3D_genericConvert_4.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0056dc00.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 0056dc00 genericConvert<G3D::Color3> hand-written own unit; body = AppUnit564_2008GenericConvert.cpp template"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/RBX_genericConvert.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0056dd20.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 0056dd20 genericConvert<BrickColor> hand-written own unit; body = AppUnit564_2008GenericConvert.cpp template"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/RBX_genericConvert_2.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0056de80.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 0056de80 hand-written: genericConvert<ContentId> as its own unit (body from AppUnit564_2008GenericConvert.cpp)"
     ]
    }
   ]
@@ -40572,21 +39726,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/network/UMessage__Insert.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00498f00.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 00498f00 public: void __thiscall std::list<struct RBX::Network::AbuseReport::Message,class std::allocator<struct RBX::Network::AbuseReport::Message> >::_Insert<class std::list<struct RBX::Network::AbuseReport::Message,class std::allocator<struct RBX::Network::AbuseReport::Message> >::_Const_iterator<1> >(class std::list<struct RBX::Network::AbuseReport::Message,class std::allocator<struct RBX::Network::AbuseReport::Message> >::_Const_iterator<1>,class std::list<struct RBX::Network::AbuseReport::Message,class std::allocator<struct RBX::Network::AbuseReport::Message> >::_Const_iterator<1>,class std::list<struct RBX::Network::AbuseReport::Message,class std::allocator<struct RBX::Network::AbuseReport::Message> >::_Const_iterator<1>,struct std::forward_iterator_tag) as its own unit (template mode, extract_fn.py; includes from AppUnit48C_2008Services.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/renderlib/D_lexical_cast.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_005018d0.cpp",
   "build": {
@@ -40748,22 +39887,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
      "// hand-written 00561850 std::list<RBX::ContentRequest>::clear(): the original expands an implicit ~ContentRequest inline (vector dtor, then ContentId), so this unit declares ContentRequest without the header's out-of-line destructor"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/script/_Vector_const_iterator_findDescriptor.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0061ba10.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/find-descriptor-loop"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/find-descriptor-loop",
-     "// hand-written (overlay header find-descriptor-loop)",
-     "// 0061ba10 public: class std::_Vector_const_iterator<class RBX::Reflection::PropertyDescriptor *,class std::allocator<class RBX::Reflection::PropertyDescriptor *> > __thiscall RBX::Reflection::MemberDescriptorContainer<class RBX::Reflection::PropertyDescriptor>::findDescriptor(class RBX::Name const &)const  as its own unit (template mode, extract_fn.py; includes from LuaBridge2008Instance.cpp), no afx prelude."
     ]
    }
   ]
@@ -41717,21 +40840,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/rbxogre/_Tree__Lrotate.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0068df50.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: red-black tree left rotate (MSVC std::_Tree::_Lrotate); node layout left,parent,right,color,isnil"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/rbxogre/vector_resize.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_0069b070.cpp",
   "build": {
@@ -41875,50 +40983,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": []
- },
- "rebuild/2008-06/layout/client/templates/_Tree_nod__Buynode.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/TmplInst_0058a310.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004471e0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00540630.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00540f20.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004d7460.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/win/func_00417e20.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_00417e20.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: compares a 16-byte GUID-like value against a global; the function returns true when they differ."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/win/func_0041ce20.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_0041ce20.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// 0041ce20: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)",
-     "// INFERRED: std::allocator<void> (signal path: caller 0041cff0) over the byte-identical [('ctor', 'functionN', 'fb')]"
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/win/PAUIDREFItem__Uninit_copy.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n258_client_win_AddrRange_00444000_00445fff.cpp",
@@ -45563,21 +44627,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/SkyFace_ctor.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_004d9e00.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: partial draft. The disassembly was truncated at 0x4da584, so the tail after the '.raw' append is guessed."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/Workspace_onServiceProvider.cpp": {
   "source": "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n282_client_app_unclassified_OneBuildWorkspaceOnServiceProvider.cpp",
   "build": {
@@ -46370,28 +45419,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/GeneratedInit_Creators.cpp": {
-  "source": "rebuild/2008-06/native-classes/GeneratedInit_Creators.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// STOPGAP: FactoryProduct<C, D, N>::creator dynamic initializers for family 2 (14 classes), not exact",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
-     "// Same pattern as FactoryProductCreators2008Names.cpp: Creator() registers creators[&className()] = this and sets",
-     "// isConstructed = 666 (0x29a); one explicit getCreator() instantiation per class emits the creator object and its",
-     "// .CRT$XCU initializer. Original initializers (73 B each), in ascending address order:",
-     "//   007f59c0 BodyAngularVelocity, 007f5a10 Rocket, 007f5a60 ObjectValue (doDeclare 005bfdb0), 007f5ab0 DebrisService,",
-     "//   007f5b00 Seat (doDeclare 005bfe90), 007f5b50 Sparkles, 007f88e0 IntValue, 007f8930 BoolValue, 007f8980 DoubleValue,",
-     "//   007f89d0 StringValue, 007f8a20 Vector3Value (006332d0), 007f8a70 CFrameValue, 007f8ac0 Color3Value (006333b0),",
-     "//   007f8b10 BrickColorValue."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/network/RoundRobinFindTarget.cpp": {
   "source": "rebuild/2008-06/native-classes/RoundRobinFindTarget.cpp",
   "build": {
@@ -47123,36 +46150,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/script/FactoryProductFunctionsCreator_create.cpp": {
-  "source": "rebuild/2008-06/native-classes/TmplInst_0040d740.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
-     "// 0040d740 ?create@Creator@?$FactoryProduct@VFunctions@Metadata@Reflection@RBX@@VMembers@234@$1?sFunctions@234@3PADA@RBX@@UBE?AV?$s: explicit template instantiation (template_instances.py, byte-proved standalone)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/script/FactoryProductEventsCreator_create.cpp": {
-  "source": "rebuild/2008-06/native-classes/TmplInst_0040d7f0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
-     "// 0040d7f0 ?create@Creator@?$FactoryProduct@VEvents@Metadata@Reflection@RBX@@VMembers@234@$1?sEvents@234@3PADA@RBX@@UBE?AV?$shared_: explicit template instantiation (template_instances.py, byte-proved standalone)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/script/sp_counted_impl_pdMemberMethods.cpp": {
   "source": "rebuild/2008-06/native-classes/TmplInst_0040de90.cpp",
   "build": {
@@ -47284,16 +46281,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/script/FactoryProductExplosionCreator_create.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/TmplInst_005c0e50.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007fd8f0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/app/script/sp_counted_impl_pdGeometryServiceMethods.cpp": {
   "source": "rebuild/2008-06/native-classes/TmplInst_005c1810.cpp",
   "build": {
@@ -47405,11 +46392,6 @@
   "build": {},
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/unclassified/Function_dtor.cpp": {
-  "source": "src/2008-06/005964f0.cpp",
-  "build": {},
-  "notes": []
- },
  "rebuild/2008-06/layout/client/app/unclassified/NavKeys_forwardBackwardASDW.cpp": {
   "source": "src/2008-06/005ca400.cpp",
   "build": {},
@@ -47452,23 +46434,6 @@
      "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
      "// rebuild/2008-06/layout/evidence.json.",
      "// ============================================================================="
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/Deque_const_iteratorstandardoutmessage_deref.cpp": {
-  "source": "rebuild/2008-06/native-classes/AllocateStandardOutMessage_00546070.cpp",
-  "build": {
-   "flags": "/Od /Ob0 /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /Od /Ob0 /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// lane-bdiff3a: dedicated /Od instantiation TU for std::_Allocate<StandardOutMessage*>",
-     "// (target 00546070 is an /Od ebp-frame STL instantiation; provider COutputView.cpp",
-     "//  emits it optimized at /O2 = 36). Includes mirror provider TU headers."
     ]
    }
   ]
@@ -47982,328 +46947,6 @@
      "// deleter inlines as in the original. Winner copies in CreatableSharedCount/ArrowPanel TUs (which only",
      "// declare the deleter) are renamed away in the n50 swap copies.",
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/dispose-shadow"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/AtomicInt32_decrement.cpp": {
-  "source": "rebuild/2008-06/native-classes/EmitFix2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast",
-     "// EmitFix2008: server-exact LevelBuilder::buildFace<4,TorsoBuilder> strip body (src/2008-06/004f9ca0.cpp, 100% masked, stored as emit).",
-     "// Stand-in callees bridged by target call-site identity. Canonical instantiation suppressed in the",
-     "// TorsoMesh unit via buildface-shadow header (decl-only Rect2D overload, evidence-flag include).",
-     "// from server: 100% by colin",
-     "// from server: 100% by EspClaude",
-     "// roc 2008-06 004f66d0  unit: RBX::ViewNew::PBBBuilder  size: 931 bytes",
-     "// Make this compile to the exact bytes below, then: roc check 2008-06 004f66d0",
-     "//",
-     "// 004f66d0  6aff                 push -1",
-     "// 004f66d2  68e8af7c00           push 0x7cafe8",
-     "// 004f66d7  64a100000000         mov eax, dword ptr fs:[0]",
-     "// 004f66dd  50                   push eax",
-     "// 004f66de  64892500000000       mov dword ptr fs:[0], esp",
-     "// 004f66e5  83ec6c               sub esp, 0x6c",
-     "// 004f66e8  53                   push ebx",
-     "// 004f66e9  55                   push ebp",
-     "// 004f66ea  56                   push esi",
-     "// 004f66eb  8be9                 mov ebp, ecx",
-     "// 004f66ed  57                   push edi",
-     "// 004f66ee  896c242c             mov dword ptr [esp + 0x2c], ebp",
-     "// 004f66f2  8d4504               lea eax, [ebp + 4]",
-     "// 004f66f5  50                   push eax",
-     "// 004f66f6  8d4c2474             lea ecx, [esp + 0x74]",
-     "// 004f66fa  33db                 xor ebx, ebx",
-     "// 004f66fc  51                   push ecx",
-     "// 004f66fd  899c248c000000       mov dword ptr [esp + 0x8c], ebx",
-     "// 004f6704  e8c71d1800           call 0x6784d0",
-     "// 004f6709  0fbf8424e0000000     movsx eax, word ptr [esp + 0xe0]",
-     "// 004f6711  89442424             mov dword ptr [esp + 0x24], eax",
-     "// 004f6715  0fbf8c24e2000000     movsx ecx, word ptr [esp + 0xe2]",
-     "// 004f671d  db442424             fild dword ptr [esp + 0x24]",
-     "// 004f6721  d98424c0000000       fld dword ptr [esp + 0xc0]",
-     "// 004f6728  894c2424             mov dword ptr [esp + 0x24], ecx",
-     "// 004f672c  d8a424b8000000       fsub dword ptr [esp + 0xb8]",
-     "// 004f6733  41                   inc ecx",
-     "// 004f6734  40                   inc eax",
-     "// 004f6735  0fafc8               imul ecx, eax",
-     "// 004f6738  d8f1                 fdiv st(1)",
-     "// 004f673a  33c0                 xor eax, eax",
-     "// 004f673c  8bc1                 mov eax, ecx",
-     "// 004f673e  ba04000000           mov edx, 4",
-     "// 004f6743  894c2440             mov dword ptr [esp + 0x40], ecx",
-     "// 004f6747  8bcb                 mov ecx, ebx",
-     "// 004f6749  d95c2438             fstp dword ptr [esp + 0x38]",
-     "// 004f674d  f7e2                 mul edx",
-     "// 004f674f  db442424             fild dword ptr [esp + 0x24]",
-     "// 004f6753  d98424c4000000       fld dword ptr [esp + 0xc4]",
-     "// 004f675a  d8a424bc000000       fsub dword ptr [esp + 0xbc]",
-     "// 004f6761  d8f1                 fdiv st(1)",
-     "// 004f6763  0f90c1               seto cl",
-     "// 004f6766  f7d9                 neg ecx",
-     "// 004f6768  0bc8                 or ecx, eax",
-     "// 004f676a  51                   push ecx",
-     "// 004f676b  d95c2430             fstp dword ptr [esp + 0x30]",
-     "// 004f676f  d98424d8000000       fld dword ptr [esp + 0xd8]",
-     "// 004f6776  def2                 fdivrp st(2)",
-     "// 004f6778  d9c9                 fxch st(1)",
-     "// 004f677a  d95c2440             fstp dword ptr [esp + 0x40]",
-     "// 004f677e  d8bc24dc000000       fdivr dword ptr [esp + 0xdc]",
-     "// 004f6785  d95c2434             fstp dword ptr [esp + 0x34]",
-     "// 004f6789  e8c8a11a00           call 0x6a0956",
-     "// 004f678e  d98424bc000000       fld dword ptr [esp + 0xbc]",
-     "// 004f6795  8b9424e4000000       mov edx, dword ptr [esp + 0xe4]",
-     "// 004f679c  d954241c             fst dword ptr [esp + 0x1c]",
-     "// 004f67a0  d98424d0000000       fld dword ptr [esp + 0xd0]",
-     "// 004f67a7  8bf0                 mov esi, eax",
-     "// 004f67a9  33c0                 xor eax, eax",
-     "// 004f67ab  d95c2420             fstp dword ptr [esp + 0x20]",
-     "// 004f67af  83c40c               add esp, 0xc",
-     "// 004f67b2  663bc2               cmp ax, dx",
-     "// 004f67b5  668b8424da000000     mov ax, word ptr [esp + 0xda]",
-     "// 004f67bd  0f8fc1010000         jg 0x4f6984",
-     "// 004f67c3  d9ee                 fldz",
-     "// 004f67c5  eb02                 jmp 0x4f67c9",
-     "// 004f67c7  d9c9                 fxch st(1)",
-     "// 004f67c9  d98424b4000000       fld dword ptr [esp + 0xb4]",
-     "// 004f67d0  33c9                 xor ecx, ecx",
-     "// 004f67d2  d9542418             fst dword ptr [esp + 0x18]",
-     "// 004f67d6  33ff                 xor edi, edi",
-     "// 004f67d8  663bc8               cmp cx, ax",
-     "// 004f67db  d98424c8000000       fld dword ptr [esp + 0xc8]",
-     "// 004f67e2  d954241c             fst dword ptr [esp + 0x1c]",
-     "// 004f67e6  0f8f6e010000         jg 0x4f695a",
-     "// 004f67ec  8b8424d4000000       mov eax, dword ptr [esp + 0xd4]",
-     "// 004f67f3  03c0                 add eax, eax",
-     "// 004f67f5  03c0                 add eax, eax",
-     "// 004f67f7  8d6c2440             lea ebp, [esp + 0x40]",
-     "// 004f67fb  8d54043c             lea edx, [esp + eax + 0x3c]",
-     "// 004f67ff  2be8                 sub ebp, eax",
-     "// 004f6801  89542420             mov dword ptr [esp + 0x20], edx",
-     "// 004f6805  eb0c                 jmp 0x4f6813",
-     "// 004f6807  d9ee                 fldz",
-     "// 004f6809  d9442410             fld dword ptr [esp + 0x10]",
-     "// 004f680d  d9cb                 fxch st(3)",
-     "// 004f680f  d9c9                 fxch st(1)",
-     "// 004f6811  d9ca                 fxch st(2)",
-     "// 004f6813  d98424c0000000       fld dword ptr [esp + 0xc0]",
-     "// 004f681a  8b442420             mov eax, dword ptr [esp + 0x20]",
-     "// 004f681e  d95c2454             fstp dword ptr [esp + 0x54]",
-     "// 004f6822  d9ca                 fxch st(2)",
-     "// 004f6824  d954243c             fst dword ptr [esp + 0x3c]",
-     "// 004f6828  d9542440             fst dword ptr [esp + 0x40]",
-     "// 004f682c  d9442414             fld dword ptr [esp + 0x14]",
-     "// 004f6830  d95d00               fstp dword ptr [ebp]",
-     "// 004f6833  d9ca                 fxch st(2)",
-     "// 004f6835  d918                 fstp dword ptr [eax]",
-     "// 004f6837  d9c9                 fxch st(1)",
-     "// 004f6839  d9542458             fst dword ptr [esp + 0x58]",
-     "// 004f683d  d954245c             fst dword ptr [esp + 0x5c]",
-     "// 004f6841  d9e8                 fld1",
-     "// 004f6843  d95c2460             fstp dword ptr [esp + 0x60]",
-     "// 004f6847  d8d2                 fcom st(2)",
-     "// 004f6849  dfe0                 fnstsw ax",
-     "// 004f684b  d98424ac000000       fld dword ptr [esp + 0xac]",
-     "// 004f6852  f6c405               test ah, 5",
-     "// 004f6855  7a04                 jp 0x4f685b",
-     "// 004f6857  dceb                 fsub st(3), st(0)",
-     "// 004f6859  eb04                 jmp 0x4f685f",
-     "// 004f685b  d9c0                 fld st(0)",
-     "// 004f685d  dec4                 faddp st(4)",
-     "// 004f685f  d9cb                 fxch st(3)",
-     "// 004f6861  d95c244c             fstp dword ptr [esp + 0x4c]",
-     "// 004f6865  d8d9                 fcomp st(1)",
-     "// 004f6867  dfe0                 fnstsw ax",
-     "// 004f6869  f6c405               test ah, 5",
-     "// 004f686c  7a04                 jp 0x4f6872",
-     "// 004f686e  dee1                 fsubrp st(1)",
-     "// 004f6870  eb02                 jmp 0x4f6874",
-     "// 004f6872  dec1                 faddp st(1)",
-     "// 004f6874  d95c2450             fstp dword ptr [esp + 0x50]",
-     "// 004f6878  e823330100           call 0x509ba0",
-     "// 004f687d  8bc8                 mov ecx, eax",
-     "// 004f687f  d901                 fld dword ptr [ecx]",
-     "// 004f6881  d89c24cc000000       fcomp dword ptr [esp + 0xcc]",
-     "// 004f6888  dfe0                 fnstsw ax",
-     "// 004f688a  f6c444               test ah, 0x44",
-     "// 004f688d  7a21                 jp 0x4f68b0",
-     "// 004f688f  d94104               fld dword ptr [ecx + 4]",
-     "// 004f6892  d89c24d0000000       fcomp dword ptr [esp + 0xd0]",
-     "// 004f6899  dfe0                 fnstsw ax",
-     "// 004f689b  f6c444               test ah, 0x44",
-     "// 004f689e  7a10                 jp 0x4f68b0",
-     "// 004f68a0  d98424c4000000       fld dword ptr [esp + 0xc4]",
-     "// 004f68a7  d98424c8000000       fld dword ptr [esp + 0xc8]",
-     "// 004f68ae  eb08                 jmp 0x4f68b8",
-     "// 004f68b0  d944243c             fld dword ptr [esp + 0x3c]",
-     "// 004f68b4  d9442440             fld dword ptr [esp + 0x40]",
-     "// 004f68b8  d905ac9b8100         fld dword ptr [0x819bac]",
-     "// 004f68be  8d4c2458             lea ecx, [esp + 0x58]",
-     "// 004f68c2  dcca                 fmul st(2), st(0)",
-     "// 004f68c4  51                   push ecx",
-     "// 004f68c5  dec9                 fmulp st(1)",
-     "// 004f68c7  8d542468             lea edx, [esp + 0x68]",
-     "// 004f68cb  d9c9                 fxch st(1)",
-     "// 004f68cd  52                   push edx",
-     "// 004f68ce  d95c244c             fstp dword ptr [esp + 0x4c]",
-     "// 004f68d2  d95c2450             fstp dword ptr [esp + 0x50]",
-     "// 004f68d6  e8f51b1800           call 0x6784d0",
-     "// 004f68db  8d442454             lea eax, [esp + 0x54]",
-     "// 004f68df  50                   push eax",
-     "// 004f68e0  8d4c247c             lea ecx, [esp + 0x7c]",
-     "// 004f68e4  51                   push ecx",
-     "// 004f68e5  e8e61b1800           call 0x6784d0",
-     "// 004f68ea  6a01                 push 1",
-     "// 004f68ec  8d542458             lea edx, [esp + 0x58]",
-     "// 004f68f0  52                   push edx",
-     "// 004f68f1  8d44247c             lea eax, [esp + 0x7c]",
-     "// 004f68f5  50                   push eax",
-     "// 004f68f6  8d8c248c000000       lea ecx, [esp + 0x8c]",
-     "// 004f68fd  51                   push ecx",
-     "// 004f68fe  e8fd160500           call 0x548000",
-     "// 004f6903  d9442444             fld dword ptr [esp + 0x44]",
-     "// 004f6907  0fbf9424fa000000     movsx edx, word ptr [esp + 0xfa]",
-     "// 004f690f  d8442438             fadd dword ptr [esp + 0x38]",
-     "// 004f6913  42                   inc edx",
-     "// 004f6914  0fafd3               imul edx, ebx",
-     "// 004f6917  d9542438             fst dword ptr [esp + 0x38]",
-     "// 004f691b  d9442448             fld dword ptr [esp + 0x48]",
-     "// 004f691f  d844243c             fadd dword ptr [esp + 0x3c]",
-     "// 004f6923  d954243c             fst dword ptr [esp + 0x3c]",
-     "// 004f6927  03d7                 add edx, edi",
-     "// 004f6929  890496               mov dword ptr [esi + edx*4], eax",
-     "// 004f692c  668b8424fa000000     mov ax, word ptr [esp + 0xfa]",
-     "// 004f6934  0fbfc8               movsx ecx, ax",
-     "// 004f6937  47                   inc edi",
-     "// 004f6938  83c420               add esp, 0x20",
-     "// 004f693b  3bf9                 cmp edi, ecx",
-     "// 004f693d  0f8ec4feffff         jle 0x4f6807",
-     "// 004f6943  8b9424d8000000       mov edx, dword ptr [esp + 0xd8]",
-     "// 004f694a  ddd8                 fstp st(0)",
-     "// 004f694c  8b6c242c             mov ebp, dword ptr [esp + 0x2c]",
-     "// 004f6950  ddd8                 fstp st(0)",
-     "// 004f6952  d9442410             fld dword ptr [esp + 0x10]",
-     "// 004f6956  d9ee                 fldz",
-     "// 004f6958  eb04                 jmp 0x4f695e",
-     "// 004f695a  ddd8                 fstp st(0)",
-     "// 004f695c  ddd8                 fstp st(0)",
-     "// 004f695e  d9442430             fld dword ptr [esp + 0x30]",
-     "// 004f6962  0fbfca               movsx ecx, dx",
-     "// 004f6965  dec2                 faddp st(2)",
-     "// 004f6967  43                   inc ebx",
-     "// 004f6968  3bd9                 cmp ebx, ecx",
-     "// 004f696a  d9c9                 fxch st(1)",
-     "// 004f696c  d9542410             fst dword ptr [esp + 0x10]",
-     "// 004f6970  d9442434             fld dword ptr [esp + 0x34]",
-     "// 004f6974  d8442414             fadd dword ptr [esp + 0x14]",
-     "// 004f6978  d95c2414             fstp dword ptr [esp + 0x14]",
-     "// 004f697c  0f8e45feffff         jle 0x4f67c7",
-     "// 004f6982  ddd9                 fstp st(1)",
-     "// 004f6984  33c9                 xor ecx, ecx",
-     "// 004f6986  ddd8                 fstp st(0)",
-     "// 004f6988  33db                 xor ebx, ebx",
-     "// 004f698a  663bca               cmp cx, dx",
-     "// 004f698d  7d49                 jge 0x4f69d8",
-     "// 004f698f  0fbfc8               movsx ecx, ax",
-     "// 004f6992  33ff                 xor edi, edi",
-     "// 004f6994  85c9                 test ecx, ecx",
-     "// 004f6996  7e38                 jle 0x4f69d0",
-     "// 004f6998  8d4101               lea eax, [ecx + 1]",
-     "// 004f699b  0fafc3               imul eax, ebx",
-     "// 004f699e  03c7                 add eax, edi",
-     "// 004f69a0  03c8                 add ecx, eax",
-     "// 004f69a2  8b548e08             mov edx, dword ptr [esi + ecx*4 + 8]",
-     "// 004f69a6  8b4c8e04             mov ecx, dword ptr [esi + ecx*4 + 4]",
-     "// 004f69aa  52                   push edx",
-     "// 004f69ab  8b1486               mov edx, dword ptr [esi + eax*4]",
-     "// 004f69ae  8b448604             mov eax, dword ptr [esi + eax*4 + 4]",
-     "// 004f69b2  51                   push ecx",
-     "// 004f69b3  52                   push edx",
-     "// 004f69b4  50                   push eax",
-     "// 004f69b5  8bcd                 mov ecx, ebp",
-     "// 004f69b7  e8f4a40000           call 0x500eb0",
-     "// 004f69bc  0fbf8c24da000000     movsx ecx, word ptr [esp + 0xda]",
-     "// 004f69c4  47                   inc edi",
-     "// 004f69c5  3bf9                 cmp edi, ecx",
-     "// 004f69c7  7ccf                 jl 0x4f6998",
-     "// 004f69c9  8b9424d8000000       mov edx, dword ptr [esp + 0xd8]",
-     "// 004f69d0  0fbfc2               movsx eax, dx",
-     "// 004f69d3  43                   inc ebx",
-     "// 004f69d4  3bd8                 cmp ebx, eax",
-     "// 004f69d6  7cba                 jl 0x4f6992",
-     "// 004f69d8  8b5c2438             mov ebx, dword ptr [esp + 0x38]",
-     "// 004f69dc  33ff                 xor edi, edi",
-     "// 004f69de  85db                 test ebx, ebx",
-     "// 004f69e0  7611                 jbe 0x4f69f3",
-     "// 004f69e2  8b0cbe               mov ecx, dword ptr [esi + edi*4]",
-     "// 004f69e5  51                   push ecx",
-     "// 004f69e6  e8551c0500           call 0x548640",
-     "// 004f69eb  47                   inc edi",
-     "// 004f69ec  83c404               add esp, 4",
-     "// 004f69ef  3bfb                 cmp edi, ebx",
-     "// 004f69f1  72ef                 jb 0x4f69e2",
-     "// 004f69f3  56                   push esi",
-     "// 004f69f4  e8519f1a00           call 0x6a094a",
-     "// 004f69f9  8b8424a4000000       mov eax, dword ptr [esp + 0xa4]",
-     "// 004f6a00  83c404               add esp, 4",
-     "// 004f6a03  c7842484000000ffffffff mov dword ptr [esp + 0x84], 0xffffffff",
-     "// 004f6a0e  85c0                 test eax, eax",
-     "// 004f6a10  744c                 je 0x4f6a5e",
-     "// 004f6a12  83c004               add eax, 4",
-     "// 004f6a15  50                   push eax",
-     "// 004f6a16  ff15ac218000         call dword ptr [0x8021ac]",
-     "// 004f6a1c  85c0                 test eax, eax",
-     "// 004f6a1e  753e                 jne 0x4f6a5e",
-     "// 004f6a20  8b8c24a0000000       mov ecx, dword ptr [esp + 0xa0]",
-     "// 004f6a27  8b7108               mov esi, dword ptr [ecx + 8]",
-     "// 004f6a2a  85f6                 test esi, esi",
-     "// 004f6a2c  7424                 je 0x4f6a52",
-     "// 004f6a2e  8bff                 mov edi, edi",
-     "// 004f6a30  8b0e                 mov ecx, dword ptr [esi]",
-     "// 004f6a32  8b11                 mov edx, dword ptr [ecx]",
-     "// 004f6a34  8b4204               mov eax, dword ptr [edx + 4]",
-     "// 004f6a37  ffd0                 call eax",
-     "// 004f6a39  8bc6                 mov eax, esi",
-     "// 004f6a3b  8b7604               mov esi, dword ptr [esi + 4]",
-     "// 004f6a3e  50                   push eax",
-     "// 004f6a3f  e8369c1a00           call 0x6a067a",
-     "// 004f6a44  83c404               add esp, 4",
-     "// 004f6a47  85f6                 test esi, esi",
-     "// 004f6a49  75e5                 jne 0x4f6a30",
-     "// 004f6a4b  8b8c24a0000000       mov ecx, dword ptr [esp + 0xa0]",
-     "// 004f6a52  85c9                 test ecx, ecx",
-     "// 004f6a54  7408                 je 0x4f6a5e",
-     "// 004f6a56  8b11                 mov edx, dword ptr [ecx]",
-     "// 004f6a58  8b02                 mov eax, dword ptr [edx]",
-     "// 004f6a5a  6a01                 push 1",
-     "// 004f6a5c  ffd0                 call eax",
-     "// 004f6a5e  8b4c247c             mov ecx, dword ptr [esp + 0x7c]",
-     "// 004f6a62  5f                   pop edi",
-     "// 004f6a63  5e                   pop esi",
-     "// 004f6a64  5d                   pop ebp",
-     "// 004f6a65  5b                   pop ebx",
-     "// 004f6a66  64890d00000000       mov dword ptr fs:[0], ecx",
-     "// 004f6a6d  83c478               add esp, 0x78",
-     "// 004f6a70  c25000               ret 0x50"
-    ]
-   },
-   {
-    "line": 298,
-    "text": [
-     "// from server: 97% by king_originala",
-     "// roc-cl: 21022",
-     "// roc-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast",
-     "// Complete 931-byte owned-builder grid emitter; RTTI proves ViewNew TorsoBuilder/BevelMesh::Builder/LevelBuilder.",
-     "// Native G3D ReferenceCount and the 36-byte by-value builder explain parameter cleanup.",
-     "// RTTI tables8270c8/827088/8270a8 prove the native three-level hierarchy.",
-     "// Native AtomicInt32 imports and weak-list invalidation account for every cleanup call.",
-     "// Remaining local storage/FP differences are retained as partial, not exact."
     ]
    }
   ]
@@ -49240,33 +47883,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/util/TypedStatsItem_update.cpp": {
-  "source": "rebuild/2008-06/native-classes/AppUnit5A4StatsItems.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   },
-   {
-    "line": 3,
-    "text": [
-     "// 2008-06 native rows of the Workspace.cpp unit (application range 005a4000..005a8000): the Stats::TypedStatsItem",
-     "// <double> / <float> update overrides the unit's stats items instantiate (inactive). Built against the committed",
-     "// native stats/Stats.h (read-only). Verified by tests/record_native_app_unit5a4.py.",
-     "//",
-     "// Evidence: slot 16 of the TypedStatsItem<double> vtable 00833b9c holds 005a4020 and slot 16 of the",
-     "// TypedStatsItem<float> vtable 00833c64 holds 005a4160 (RTTI .?AV?$TypedStatsItem@N@Stats@RBX@@ / @M@); both bodies",
-     "// call the boost::function0 at +0x158 (operator() 0042afc0) and pass the result to Item::formatValue<double>",
-     "// 005c90b0 / formatValue<float> 005c90e0."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/VisitMethods.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_util_AppUnit5BC_2008_unsplit.cpp",
   "build": {
@@ -49474,58 +48090,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/app/util/Argument_dtor.cpp": {
-  "source": "rebuild/2008-06/native-classes/WF_range_0055db60_0055db60_0055db60.cpp",
-  "build": {
-   "flags": "/O2 /EHsc /GS-"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /EHsc /GS-"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/TreeMethods.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_005b3860.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// 005b3860 (hand-written) protected: void __thiscall std::_Tree<class std::_Tmap_traits<class Ogre::RbxSubMesh *,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,struct std::less<class Ogre::RbxSubMesh *>,class std::allocator<struct std::pair<class Ogre::RbxSubMesh * const,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > >,0> >::_Erase(struct std::_Tree_nod<class std::_Tmap_traits<class Ogre::RbxSubMesh *,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,struct std::less<class Ogre::RbxSubMesh *>,class std::allocator<struct std::pair<class Ogre::RbxSubMesh * const,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > >,0> >::_Node *) as its own unit (template mode, extract_fn.py; includes from machinery.cpp), no afx prelude. // PARKED: EXACT bytes+thr5; stg call-check miscounts self-recursion (ours 2 vs orig 1); needs owner insert"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/FactoryProductClothingCreator_create.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/TmplInst_0048f780.cpp",
-   "rebuild/2008-06/native-classes/TmplInst_004901e0.cpp",
-   "rebuild/2008-06/native-classes/Inferred_0041e720.cpp",
-   "rebuild/2008-06/native-classes/TmplInst_0041ec30.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/shared_ptrGlue_dtor.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/Inferred_005c10c0.cpp",
-   "rebuild/2008-06/native-classes/TmplInst_005c10c0.cpp",
-   "rebuild/2008-06/native-classes/Inferred_005c1cf0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": []
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/EnumPropDescriptorFeatureMethods.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n260_client_app_v8datamodel_AddrRange_0060a000_0060bfff.cpp",
@@ -49927,25 +48491,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/shared_ptrNetworkSettings_dtor.cpp": {
-  "source": "rebuild/2008-06/native-classes/Exact_NativeServicesLayout.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// Layout and instantiation probe for the inactive native JointsService / PhysicsService / NetworkSettings headers.",
-     "// tests/record_native_services.py checks each size function is `mov eax, imm32; ret` with the allocation size the",
-     "// binary passes to malloc, and compares the instantiated creators (and the inline constructors, destructors and",
-     "// thunks they emit) with the original:",
-     "//   sizeof(JointsService)   0x154  Creatable<Instance>::create<JointsService> 004b0df0",
-     "//   sizeof(PhysicsService)  0x158  Creatable<Instance>::create<PhysicsService> 004cd760",
-     "//   sizeof(NetworkSettings) 0x160  Creatable<Instance>::create<NetworkSettings> 0049e810",
-     "// Field offsets are compile-time asserts (NativeServicesLayout is a friend of each class)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/Array_assign_ctor.cpp": {
   "source": "rebuild/2008-06/native-classes/Q2ArrayInstances.cpp",
   "build": {
@@ -50271,22 +48816,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/v8world/vectorRankedSubIndexMethods.cpp": {
-  "source": "rebuild/2008-06/native-classes/StlPair_0065ac20.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// STOPGAP: functional rewrite from disassembly, not exact",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// 0065ac20 / 0065b430: out-of-line std::vector members for the BallBallContact unit."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/network/setAppearanceParentNull.cpp": {
   "source": "rebuild/2008-06/native-classes/AppUnit480_2008Player.cpp",
   "build": {},
@@ -50496,22 +49025,6 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/network/bind_t_ctor.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_0048e470.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// 0048e470: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)",
-     "// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('manager', '', 'void')]"
     ]
    }
   ]
@@ -51228,26 +49741,6 @@
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
      "// Value<double, sDoubleValue>::defaultValue: the layout Value.cpp object references it (fld qword ptr [defaultValue] in the Value<double> constructor)",
      "// but nothing defined it (abs-0 -> access violation on every NumberValue construction, e.g. the Insert dialog's per-class temp). Zero, like the int/bool/Vector3 defaults."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Creatable_BodyMovers.cpp": {
-  "source": "rebuild/2008-06/native-classes/OneBuildBodyMoverCreate.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// One-build link TU: Creatable<Instance>::create<BodyX>() and its shared_ptr / shared_count instances, compiled against the",
-     "// NATIVE BodyMovers.h. The layout unit script/ScriptMiscC.cpp is built with tools/rbxgs/Client/App/include ahead of native-headers",
-     "// (donor 2007 Gyro.h: BodyMover::part is a PartInstance*, the exe and native header hold a weak_ptr), so ITS copies of these",
-     "// instances malloc 0x148 for BodyForce while the native constructor stores up to 0x154: heap overflow, the object's vptr at +0",
-     "// stays the DescribedCreatable base table and File->New crashes in DataModel::onDescendentAdded (onServiceProvider slot 12).",
-     "// This object precedes the layout objects in objects.json, so its copies of the same COMDAT symbols win."
     ]
    }
   ]
@@ -53339,5 +51832,1110 @@
    "flags": "/O2 /GS- /EHsc /MD"
   },
   "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/gui/StdMap_String_MapStringInt_Buynode.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00652270.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// 00652270 protected: struct std::_Tree_nod<class std::_Tmap_traits<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::map<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,int,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,int> > >,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class std::map<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,int,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,int> > > > >,0> >::_Node * __thiscall std::_Tree<class std::_Tmap_traits<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::map<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,int,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,int> > >,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class std::map<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,int,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,int> > > > >,0> >::_Buynode(struct std::_Tree_nod<class std::_Tmap_traits<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::map<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,int,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,int> > >,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class std::map<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,int,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,int> > > > >,0> >::_Node *,struct std::_Tree_nod<class std::_Tmap_traits<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::map<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,int,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,int> > >,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class std::map<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,int,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,int> > > > >,0> >::_Node *,struct std::_Tree_nod<class std::_Tmap_traits<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::map<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,int,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,int> > >,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class std::map<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,int,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,int> > > > >,0> >::_Node *,struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class std::map<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,int,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,int> > > > const &,char) as its own unit (template mode, extract_fn.py; includes from ScoreHud.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/gui/StdVector_VectorString_insertN.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00652e90.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// 00652e90 protected: void __thiscall std::vector<class std::vector<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::allocator<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > >,class std::allocator<class std::vector<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::allocator<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > > > >::_Insert_n(class std::_Vector_const_iterator<class std::vector<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::allocator<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > >,class std::allocator<class std::vector<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::allocator<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > > > >,unsigned int,class std::vector<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::allocator<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > > const &) as its own unit (template mode, extract_fn.py; includes from ScoreHud.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/StdUninitCopy_ReflectionValue.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_0055d6d0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// 0055d6d0 class RBX::Reflection::Value * __cdecl std::_Uninit_copy<class RBX::Reflection::Value *,class RBX::Reflection::Value *,class std::allocator<class RBX::Reflection::Value> >(class RBX::Reflection::Value *,class RBX::Reflection::Value *,class RBX::Reflection::Value *,class std::allocator<class RBX::Reflection::Value> &,struct std::_Nonscalar_ptr_iterator_tag,struct std::_Range_checked_iterator_tag) as its own unit (template mode, extract_fn.py; includes from ValueVector.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/StdList_FailedUrl_Buynode.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_0055d8c0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// 0055d8c0 protected: struct std::_List_nod<struct RBX::ContentProvider::FailedUrl,class std::allocator<struct RBX::ContentProvider::FailedUrl> >::_Node * __thiscall std::list<struct RBX::ContentProvider::FailedUrl,class std::allocator<struct RBX::ContentProvider::FailedUrl> >::_Buynode(struct std::_List_nod<struct RBX::ContentProvider::FailedUrl,class std::allocator<struct RBX::ContentProvider::FailedUrl> >::_Node *,struct std::_List_nod<struct RBX::ContentProvider::FailedUrl,class std::allocator<struct RBX::ContentProvider::FailedUrl> >::_Node *,struct RBX::ContentProvider::FailedUrl const &) as its own unit (template mode, extract_fn.py; includes from ContentProvider.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/StdMap_ContentId_CachedContent_Buynode.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_0055e010.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// 0055e010 protected: struct std::_Tree_nod<class std::_Tmap_traits<class RBX::ContentId,struct RBX::ContentProvider::CachedContent,struct std::less<class RBX::ContentId>,class std::allocator<struct std::pair<class RBX::ContentId const ,struct RBX::ContentProvider::CachedContent> >,0> >::_Node * __thiscall std::_Tree<class std::_Tmap_traits<class RBX::ContentId,struct RBX::ContentProvider::CachedContent,struct std::less<class RBX::ContentId>,class std::allocator<struct std::pair<class RBX::ContentId const ,struct RBX::ContentProvider::CachedContent> >,0> >::_Buynode(struct std::_Tree_nod<class std::_Tmap_traits<class RBX::ContentId,struct RBX::ContentProvider::CachedContent,struct std::less<class RBX::ContentId>,class std::allocator<struct std::pair<class RBX::ContentId const ,struct RBX::ContentProvider::CachedContent> >,0> >::_Node *,struct std::_Tree_nod<class std::_Tmap_traits<class RBX::ContentId,struct RBX::ContentProvider::CachedContent,struct std::less<class RBX::ContentId>,class std::allocator<struct std::pair<class RBX::ContentId const ,struct RBX::ContentProvider::CachedContent> >,0> >::_Node *,struct std::_Tree_nod<class std::_Tmap_traits<class RBX::ContentId,struct RBX::ContentProvider::CachedContent,struct std::less<class RBX::ContentId>,class std::allocator<struct std::pair<class RBX::ContentId const ,struct RBX::ContentProvider::CachedContent> >,0> >::_Node *,struct std::pair<class RBX::ContentId const ,struct RBX::ContentProvider::CachedContent> const &,char) as its own unit (template mode, extract_fn.py; includes from ContentProvider.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/StdMap_SoundId_SoundPtr_Buynode.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_005b8330.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /DNDEBUG /D_MBCS /I{headers}/../layout/libraries/fmod/inc /I{headers}/../layout/libraries/fmod/inc"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc /I{headers}/../../../tools/openrbx/Client/fmod/api/inc",
+     "// 005b8330 protected: struct std::_Tree_nod<class std::_Tmap_traits<class RBX::Soundscape::SoundId,class boost::shared_ptr<class RBX::Soundscape::Sound>,struct std::less<class RBX::Soundscape::SoundId>,class std::allocator<struct std::pair<class RBX::Soundscape::SoundId const ,class boost::shared_ptr<class RBX::Soundscape::Sound> > >,0> >::_Node * __thiscall std::_Tree<class std::_Tmap_traits<class RBX::Soundscape::SoundId,class boost::shared_ptr<class RBX::Soundscape::Sound>,struct std::less<class RBX::Soundscape::SoundId>,class std::allocator<struct std::pair<class RBX::Soundscape::SoundId const ,class boost::shared_ptr<class RBX::Soundscape::Sound> > >,0> >::_Buynode(struct std::_Tree_nod<class std::_Tmap_traits<class RBX::Soundscape::SoundId,class boost::shared_ptr<class RBX::Soundscape::Sound>,struct std::less<class RBX::Soundscape::SoundId>,class std::allocator<struct std::pair<class RBX::Soundscape::SoundId const ,class boost::shared_ptr<class RBX::Soundscape::Sound> > >,0> >::_Node *,struct std::_Tree_nod<class std::_Tmap_traits<class RBX::Soundscape::SoundId,class boost::shared_ptr<class RBX::Soundscape::Sound>,struct std::less<class RBX::Soundscape::SoundId>,class std::allocator<struct std::pair<class RBX::Soundscape::SoundId const ,class boost::shared_ptr<class RBX::Soundscape::Sound> > >,0> >::_Node *,struct std::_Tree_nod<class std::_Tmap_traits<class RBX::Soundscape::SoundId,class boost::shared_ptr<class RBX::Soundscape::Sound>,struct std::less<class RBX::Soundscape::SoundId>,class std::allocator<struct std::pair<class RBX::Soundscape::SoundId const ,class boost::shared_ptr<class RBX::Soundscape::Sound> > >,0> >::_Node *,struct std::pair<class RBX::Soundscape::SoundId const ,class boost::shared_ptr<class RBX::Soundscape::Sound> > const &,char) as its own unit (template mode, extract_fn.py; includes from SoundServiceFmod.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/StdUninitFillN_ReflectionValue.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_0042d470.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// 0042d470 void __cdecl std::_Uninit_fill_n<class RBX::Reflection::Value *,unsigned int,class RBX::Reflection::Value,class std::allocator<class RBX::Reflection::Value> >(class RBX::Reflection::Value *,unsigned int,class RBX::Reflection::Value const &,class std::allocator<class RBX::Reflection::Value> &,struct std::_Nonscalar_ptr_iterator_tag,struct std::_Range_checked_iterator_tag) as its own unit (template mode, extract_fn.py; includes from ScoreHud.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/StdUninitCopy_FunctionRequestResult.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_0055ed20.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// 0055ed20 class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > * __cdecl std::_Uninit_copy<class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > const *,class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > *,class std::allocator<class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > > >(class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > const *,class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > const *,class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > *,class std::allocator<class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > > &,struct std::_Nonscalar_ptr_iterator_tag,struct std::_Range_checked_iterator_tag) as its own unit (template mode, extract_fn.py; includes from ContentProvider.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/StdUninitFillN_FunctionRequestResult.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_0055f5f0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// 0055f5f0 void __cdecl std::_Uninit_fill_n<class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > *,unsigned int,class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> >,class std::allocator<class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > > >(class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > *,unsigned int,class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > const &,class std::allocator<class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > > &,struct std::_Nonscalar_ptr_iterator_tag,struct std::_Range_checked_iterator_tag) as its own unit (template mode, extract_fn.py; includes from ContentProvider.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/StdMap_StoredGroup_ConnectionSlotList_Buynode.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_005717d0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// 005717d0 protected: struct std::_Tree_nod<class std::_Tmap_traits<class boost::signals::detail::stored_group,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> >,class boost::function2<bool,class boost::signals::detail::stored_group,class boost::signals::detail::stored_group,class std::allocator<class boost::function_base> >,class std::allocator<struct std::pair<class boost::signals::detail::stored_group const ,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> > > >,0> >::_Node * __thiscall std::_Tree<class std::_Tmap_traits<class boost::signals::detail::stored_group,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> >,class boost::function2<bool,class boost::signals::detail::stored_group,class boost::signals::detail::stored_group,class std::allocator<class boost::function_base> >,class std::allocator<struct std::pair<class boost::signals::detail::stored_group const ,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> > > >,0> >::_Buynode(struct std::_Tree_nod<class std::_Tmap_traits<class boost::signals::detail::stored_group,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> >,class boost::function2<bool,class boost::signals::detail::stored_group,class boost::signals::detail::stored_group,class std::allocator<class boost::function_base> >,class std::allocator<struct std::pair<class boost::signals::detail::stored_group const ,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> > > >,0> >::_Node *,struct std::_Tree_nod<class std::_Tmap_traits<class boost::signals::detail::stored_group,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> >,class boost::function2<bool,class boost::signals::detail::stored_group,class boost::signals::detail::stored_group,class std::allocator<class boost::function_base> >,class std::allocator<struct std::pair<class boost::signals::detail::stored_group const ,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> > > >,0> >::_Node *,struct std::_Tree_nod<class std::_Tmap_traits<class boost::signals::detail::stored_group,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> >,class boost::function2<bool,class boost::signals::detail::stored_group,class boost::signals::detail::stored_group,class std::allocator<class boost::function_base> >,class std::allocator<struct std::pair<class boost::signals::detail::stored_group const ,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> > > >,0> >::_Node *,struct std::pair<class boost::signals::detail::stored_group const ,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> > > const &,char) as its own unit (template mode, extract_fn.py; includes from AppUnit558_2008Instance.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/StdMap_String_OgreMeshPtr_Buynode.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00670780.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
+     "// 00670780 protected: struct std::_Tree_nod<class std::_Tmap_traits<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class Ogre::MeshPtr,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class Ogre::MeshPtr> >,0> >::_Node * __thiscall std::_Tree<class std::_Tmap_traits<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class Ogre::MeshPtr,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class Ogre::MeshPtr> >,0> >::_Buynode(struct std::_Tree_nod<class std::_Tmap_traits<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class Ogre::MeshPtr,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class Ogre::MeshPtr> >,0> >::_Node *,struct std::_Tree_nod<class std::_Tmap_traits<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class Ogre::MeshPtr,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class Ogre::MeshPtr> >,0> >::_Node *,struct std::_Tree_nod<class std::_Tmap_traits<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class Ogre::MeshPtr,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class Ogre::MeshPtr> >,0> >::_Node *,struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class Ogre::MeshPtr> const &,char) as its own unit (template mode, extract_fn.py; includes from AdornRbxGfxShapes.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/StdVector_String_constructN.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_005eb180.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// 005eb180 public: void __thiscall std::vector<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::allocator<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > >::_Construct_n(unsigned int,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const &) as its own unit (template mode, extract_fn.py; includes from sky.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/StdVector_ErrorReporting_insertN.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00446290.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNATIVE_DEBUGSETTINGS_PENDING /GS- /U_RELEASEASSERT"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNATIVE_DEBUGSETTINGS_PENDING /GS- /U_RELEASEASSERT",
+     "// 00446290 protected: void __thiscall std::vector<enum RBX::DebugSettings::ErrorReporting,class std::allocator<enum RBX::DebugSettings::ErrorReporting> >::_Insert_n(class std::_Vector_const_iterator<enum RBX::DebugSettings::ErrorReporting,class std::allocator<enum RBX::DebugSettings::ErrorReporting> >,unsigned int,enum RBX::DebugSettings::ErrorReporting const &) as its own unit (template mode, extract_fn.py; includes from DebugSettings.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/StdVector_FunctionRequestResult_insertN.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00560c20.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// 00560c20 protected: void __thiscall std::vector<class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> >,class std::allocator<class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > > >::_Insert_n(class std::_Vector_const_iterator<class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> >,class std::allocator<class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > > >,unsigned int,class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > const &) as its own unit (template mode, extract_fn.py; includes from ContentProvider.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/StdVector_PropertyDescriptorPtr_tidy.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00445b60.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast",
+     "// 00445b60 hand-written: std::vector<RBX::Reflection::PropertyDescriptor*>::_Tidy instantiation (template mode)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/network/StdList_AbuseReportMessage_insert.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00498f00.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// 00498f00 public: void __thiscall std::list<struct RBX::Network::AbuseReport::Message,class std::allocator<struct RBX::Network::AbuseReport::Message> >::_Insert<class std::list<struct RBX::Network::AbuseReport::Message,class std::allocator<struct RBX::Network::AbuseReport::Message> >::_Const_iterator<1> >(class std::list<struct RBX::Network::AbuseReport::Message,class std::allocator<struct RBX::Network::AbuseReport::Message> >::_Const_iterator<1>,class std::list<struct RBX::Network::AbuseReport::Message,class std::allocator<struct RBX::Network::AbuseReport::Message> >::_Const_iterator<1>,class std::list<struct RBX::Network::AbuseReport::Message,class std::allocator<struct RBX::Network::AbuseReport::Message> >::_Const_iterator<1>,struct std::forward_iterator_tag) as its own unit (template mode, extract_fn.py; includes from AppUnit48C_2008Services.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/appdraw/StdMap_SoundId_SoundPtr_constIteratorDec.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_0066ff20.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /DNDEBUG /D_MBCS /I{headers}/../layout/libraries/fmod/inc /I{headers}/../layout/libraries/fmod/inc"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc /I{headers}/../../../tools/openrbx/Client/fmod/api/inc",
+     "// 0066ff20 public: void __thiscall std::_Tree<class std::_Tmap_traits<class RBX::Soundscape::SoundId,class boost::shared_ptr<class RBX::Soundscape::Sound>,struct std::less<class RBX::Soundscape::SoundId>,class std::allocator<struct std::pair<class RBX::Soundscape::SoundId const ,class boost::shared_ptr<class RBX::Soundscape::Sound> > >,0> >::const_iterator::_Dec(void) as its own unit (template mode, extract_fn.py; includes from SoundServiceFmod.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/rbxogre/StdTree_Lrotate.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0068df50.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: red-black tree left rotate (MSVC std::_Tree::_Lrotate); node layout left,parent,right,color,isnil"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/rbxogre/StdMap_String_LDraw2RobloxPartMap_Buynode.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00690030.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// 00690030 protected: struct std::_Tree_nod<class std::_Tmap_traits<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class RBX::LDraw2Lua::LDraw2RobloxPartMap *,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class RBX::LDraw2Lua::LDraw2RobloxPartMap *> >,0> >::_Node * __thiscall std::_Tree<class std::_Tmap_traits<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class RBX::LDraw2Lua::LDraw2RobloxPartMap *,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class RBX::LDraw2Lua::LDraw2RobloxPartMap *> >,0> >::_Buynode(struct std::_Tree_nod<class std::_Tmap_traits<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class RBX::LDraw2Lua::LDraw2RobloxPartMap *,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class RBX::LDraw2Lua::LDraw2RobloxPartMap *> >,0> >::_Node *,struct std::_Tree_nod<class std::_Tmap_traits<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class RBX::LDraw2Lua::LDraw2RobloxPartMap *,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class RBX::LDraw2Lua::LDraw2RobloxPartMap *> >,0> >::_Node *,struct std::_Tree_nod<class std::_Tmap_traits<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class RBX::LDraw2Lua::LDraw2RobloxPartMap *,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class RBX::LDraw2Lua::LDraw2RobloxPartMap *> >,0> >::_Node *,struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class RBX::LDraw2Lua::LDraw2RobloxPartMap *> const &,char) as its own unit (template mode, extract_fn.py; includes from ScoreHud.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/rbxogre/StdMap_PropertyDescriptor_Value_Copy.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00588190.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /GS-"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /GS-",
+     "// 00588190 protected: struct std::_Tree_nod<class std::_Tmap_traits<class RBX::Reflection::PropertyDescriptor const *,class RBX::Reflection::Value,struct std::less<class RBX::Reflection::PropertyDescriptor const *>,class std::allocator<struct std::pair<class RBX::Reflection::PropertyDescriptor const * const,class RBX::Reflection::Value> >,0> >::_Node * __thiscall std::_Tree<class std::_Tmap_traits<class RBX::Reflection::PropertyDescriptor const *,class RBX::Reflection::Value,struct std::less<class RBX::Reflection::PropertyDescriptor const *>,class std::allocator<struct std::pair<class RBX::Reflection::PropertyDescriptor const * const,class RBX::Reflection::Value> >,0> >::_Copy(struct std::_Tree_nod<class std::_Tmap_traits<class RBX::Reflection::PropertyDescriptor const *,class RBX::Reflection::Value,struct std::less<class RBX::Reflection::PropertyDescriptor const *>,class std::allocator<struct std::pair<class RBX::Reflection::PropertyDescriptor const * const,class RBX::Reflection::Value> >,0> >::_Node *,struct std::_Tree_nod<class std::_Tmap_traits<class RBX::Reflection::PropertyDescriptor const *,class RBX::Reflection::Value,struct std::less<class RBX::Reflection::PropertyDescriptor const *>,class std::allocator<struct std::pair<class RBX::Reflection::PropertyDescriptor const * const,class RBX::Reflection::Value> >,0> >::_Node *) as its own unit (template mode, extract_fn.py; includes from AppUnit588_2008ChangeHistory.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/rbxogre/StdVector_OgreVector3_insertN.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_004ddbc0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
+     "// 004ddbc0 protected: void __thiscall std::vector<class Ogre::Vector3,class std::allocator<class Ogre::Vector3> >::_Insert_n(class std::_Vector_const_iterator<class Ogre::Vector3,class std::allocator<class Ogre::Vector3> >,unsigned int,class Ogre::Vector3 const &) as its own unit (template mode, extract_fn.py; includes from RbxSky.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/templates/StdMap_InstancePtr_HistoryItem.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/TmplInst_0058a310.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004471e0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00540630.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00540f20.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004d7460.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/win/StdList_SignatureDescriptorItem_Buynode.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00417f00.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+     "// 00417f00 protected: struct std::_List_nod<struct RBX::Reflection::SignatureDescriptor::Item,class std::allocator<struct RBX::Reflection::SignatureDescriptor::Item> >::_Node * __thiscall std::list<struct RBX::Reflection::SignatureDescriptor::Item,class std::allocator<struct RBX::Reflection::SignatureDescriptor::Item> >::_Buynode(struct std::_List_nod<struct RBX::Reflection::SignatureDescriptor::Item,class std::allocator<struct RBX::Reflection::SignatureDescriptor::Item> >::_Node *,struct std::_List_nod<struct RBX::Reflection::SignatureDescriptor::Item,class std::allocator<struct RBX::Reflection::SignatureDescriptor::Item> >::_Node *,struct RBX::Reflection::SignatureDescriptor::Item const &) as its own unit (template mode, extract_fn.py; includes from ReplicatorRecovery_004b96b0.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/StdVector_NativeRobloxPart_insertN.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_0046e430.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// 0046e430 protected: void __thiscall std::vector<struct RBX::LDraw2Lua::NativeRobloxPart,class std::allocator<struct RBX::LDraw2Lua::NativeRobloxPart> >::_Insert_n(class std::_Vector_const_iterator<struct RBX::LDraw2Lua::NativeRobloxPart,class std::allocator<struct RBX::LDraw2Lua::NativeRobloxPart> >,unsigned int,struct RBX::LDraw2Lua::NativeRobloxPart const &) as its own unit (template mode, extract_fn.py; includes from LDrawMapOperations.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/StdVector_InstancePtr.cpp": {
+  "source": "rebuild/2008-06/native-classes/FamA_VectorUfill_00412140.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// 2008-06 std::vector<boost::shared_ptr<RBX::Instance>>::_Ufill 00412140 (inactive); library COMDAT, emitted by resize()."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/StdVector_ScriptPtr.cpp": {
+  "source": "rebuild/2008-06/native-classes/R2_VecScript_00412240.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}",
+     "// R2: std::vector<boost::shared_ptr<RBX::Script>>::_Insert_n 00412240 (explicit instantiation)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/rbxogre/StdMap_UShortUChar_UCharString.cpp": {
+  "source": "rebuild/2008-06/native-classes/StdInst_005424e0.cpp",
+  "build": {
+   "flags": "/O2 /Ob0 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// STOPGAP: odr-uses of std::less<int>::operator() (005424e0), map<ushort,uchar>::begin (0054f140), map<uchar,string>::const_iterator::_Inc (0068d1a0), list const_iterator!= (004969c0); not exact",
+     "// native-flags: /O2 /Ob0 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/CString_operatorPlus.cpp": {
+  "source": "rebuild/2008-06/native-classes/CRobloxDocRecovery_0044f220.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr-strlen /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr-strlen /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string",
+     "// INFERRED: 0044f220 is the ATL inline operator+(PCXSTR, const CStringT&) instantiated for MFC DLL CString (mfc90 imports)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/DxUserInput_configure.cpp": {
+  "source": "work/native-client/layout/roclib-units/00467720.cpp",
+  "build": {
+   "profile": "vendor",
+   "flags": "/O2 /GS- /EHsc /MD"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/win/Reflection_lookupMetadataMember.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_n268_client_win_MetadataRecovery_00443ab0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+    ]
+   },
+   {
+    "line": 23,
+    "text": [
+     "// 0070df10 (5 bytes): `jmp ?GetThisClass@CControlBar@@SGPAUCRuntimeClass@@XZ`.",
+     "// Original assembly (roc native-asm 2008-06 0070df10):",
+     "//     0070df10  jmp 0x7bc814  ; MFC ?GetThisClass@CControlBar@@SGPAUCRuntimeClass@@XZ",
+     "// This is the MFC base-getter pattern already documented for CChildFrame.h:8",
+     "// (\"base getter 00412ae0 = jmp CMDIChildWnd::GetThisClass\"): a GetRuntimeClass",
+     "// override whose whole body tail-jumps to the base class's static GetThisClass.",
+     "// The wrapper's destructor name (??1CControlCustomization@CXTPStatusBar@@UAE@XZ)",
+     "// is an INFERRED label and is inconsistent with a jmp to a static getter; it is",
+     "// not claimed. INFERRED: function name sub_0070df10; identity is carried by the",
+     "// jump relocation to the proven MFC target. No class/struct/union/extern is",
+     "// defined here (owner rule)."
+    ]
+   },
+   {
+    "line": 59,
+    "text": [
+     "// 00546320: Ogre::ConvexBody::getPolygonCount (registry mangling; local decl of real API)."
+    ]
+   },
+   {
+    "line": 61,
+    "text": [
+     "// 004fd410: std::max<unsigned> (registry ??$max@I@std@@YAABIABI0@Z)."
+    ]
+   },
+   {
+    "line": 70,
+    "text": [
+     "// 006a0920: ::operator new(size) (6-byte import thunk jmp [IAT]; ??2@YAPAXI@Z)"
+    ]
+   },
+   {
+    "line": 92,
+    "text": [
+     "// 00402410: validity test - first dword non-null (proven body AutoRecover_00402410.cpp)."
+    ]
+   },
+   {
+    "line": 97,
+    "text": [
+     "// 00545e30: ctor-style helper - field0 = 0, then texture pointer = GetQuantity(arg1)",
+     "// (proven body AutoRecover_00545e30.cpp; the private setPointer call is expressed as the",
+     "// public operator=)."
+    ]
+   },
+   {
+    "line": 108,
+    "text": [
+     "// 005404d0: std::_Tree<_Tset_traits<int,...>> destructor wrapper (body AutoRecover_005404d0.cpp;",
+     "// set member at self+8, registry ??1?$_Tree@V?$_Tset_traits@H...)."
+    ]
+   },
+   {
+    "line": 127,
+    "text": [
+     "// 00540f20: operator!= is !(operator==) (AutoRecover_00540f20.cpp form, registry ??9SortedVertex)."
+    ]
+   },
+   {
+    "line": 135,
+    "text": [
+     "// 00544500: checked vector iterator operator- (proven body AutoRecover_00544500.cpp)."
+    ]
+   },
+   {
+    "line": 163,
+    "text": [
+     "// 005411a0: SortedVertex operator== wrapper (proven body AutoRecover_005411a0.cpp)."
+    ]
+   },
+   {
+    "line": 170,
+    "text": [
+     "// 005410b0: G3D::ReferenceCountedPointer<RBX::RenderNew::TextureProxy> default ctor (registry mangling)."
+    ]
+   },
+   {
+    "line": 174,
+    "text": [
+     "// 00541100: std::set<int> copy ctor (registry ??0?$set@H...@std@@QAE@ABV01@@Z) - placement-new at call.",
+     "// 00540e80: Wml::UnorderedSet<Wml::MTVertex>::GetQuantity (registry mangling ?GetQuantity@",
+     "// ?$UnorderedSet@VMTVertex@Wml@@@Wml@@QBEHXZ; the sketch char* return was wrong - it is int).",
+     "// 00502a70: G3D::ReferenceCountedPointer<VertexAndPixelShader>::zeroPointer (registry mangled",
+     "// name; defined via qualified destructor call - private method)."
+    ]
+   },
+   {
+    "line": 185,
+    "text": [
+     "// 0071f210: RakNet::BitStream::GetWriteOffset (registry ?GetWriteOffset@BitStream@RakNet@@QBEHXZ)."
+    ]
+   },
+   {
+    "line": 200,
+    "text": [
+     "// 004d7db0: SimpleSceneManager::addModel; 004d8320: SceneManager::removeFromScene (registry manglings).",
+     "// (fn_004d7db0: SimpleSceneManager::addModel declared above)"
+    ]
+   },
+   {
+    "line": 295,
+    "text": [
+     "// 00540560: std::vector<Wml::ConvexClipper<float>::Vertex> default ctor (registry + server MATCH)."
+    ]
+   },
+   {
+    "line": 318,
+    "text": [
+     "// 0047d410: RBX::IRenderable::~IRenderable (registry pdb mangling).",
+     "// G3D::ReferenceCountedObject::~ReferenceCountedObject"
+    ]
+   },
+   {
+    "line": 321,
+    "text": [
+     "// 007accf0: G3D::ReferenceCountedObject::~ReferenceCountedObject (registry ??1ReferenceCountedObject@G3D@@UAE@XZ)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/ScintillaCtrl_Create.cpp": {
+  "source": "work/native-client/layout/roclib-units/00461350.cpp",
+  "build": {
+   "profile": "vendor",
+   "flags": "/O2 /GS- /MD"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/win/StdList_Bitset2560.cpp": {
+  "source": "rebuild/2008-06/native-classes/WF_std_list_004288f0.cpp",
+  "build": {
+   "flags": "/O2 /GS- /EHsc /MD"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /EHsc /MD",
+     "// NEEDS-DECL: stand-in for the original element type E (sizeof == 320); std::bitset<2560> is used because no types may be defined here"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8xml/StringTransform_stripZeroNibbles.cpp": {
+  "source": "rebuild/2008-06/native-classes/WF_range_0055bf20_0055bf20_0055bf20.cpp",
+  "build": {
+   "flags": "/O2 /EHsc /MD /GS-"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /EHsc /MD /GS-"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/CRT_onexit.cpp": {
+  "source": "work/native-client/layout/roclib-units/006a170a.cpp",
+  "build": {
+   "profile": "vendor",
+   "flags": "/O1 /GS /MD"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/v8world/SpatialHash_shiftBounds.cpp": {
+  "source": "work/native-client/layout/roclib-units/00659370.cpp",
+  "build": {
+   "profile": "vendor",
+   "flags": "/O2 /GS- /EHsc /MD"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/network/StdString_ctorCStr.cpp": {
+  "source": "work/native-client/layout/roclib-units/004a6560.cpp",
+  "build": {
+   "profile": "vendor",
+   "flags": "/O2 /GS- /EHsc /MD"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/network/StdString_ctorCStr_2.cpp": {
+  "source": "work/native-client/layout/roclib-units/004a6610.cpp",
+  "build": {
+   "profile": "vendor",
+   "flags": "/O2 /GS- /EHsc /MD"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/SpCountedBase_Control.cpp": {
+  "source": "src/2008-06/005bca50.cpp",
+  "build": {},
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/StdAllocate_int.cpp": {
+  "source": "rebuild/2008-06/native-classes/AllocateFix2008.cpp",
+  "build": {
+   "flags": "/Ot /Ob2 /Oy- /GF /GS- /EHsc /MD /I{headers}/variants/alloc-exc-shadow"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// AllocateFix2008: server-exact std::_Allocate<int> (2008-06 00546070, 77B, 100% masked).",
+     "// Minimal explicit instantiation. Exact under /Ot /Ob2 /Oy- /GF /GS- /EHsc /MD with the",
+     "// alloc-exc-shadow <exception> (bad_alloc ctors declared-only -> out-of-line throw path).",
+     "// native-flags: /Ot /Ob2 /Oy- /GF /GS- /EHsc /MD /I{headers}/variants/alloc-exc-shadow"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/RenderSettings_findDisplayMode.cpp": {
+  "source": "rebuild/2008-06/native-classes/FindDisplayFix2008.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD (bare cl, no forced includes)"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/StdVector_ReflectionValue.cpp": {
+  "source": "rebuild/2008-06/native-classes/AppUnit42CValueVector.cpp",
+  "build": {},
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// Inactive native 2008-06 recovery: the std::vector<RBX::Reflection::Value> (Reflection::ValueCollection) instances",
+     "// of the CLuaFunction unit inside the application range 0042c000..00430000 (tests/record_native_app_unit42c.py,",
+     "// receipt app-unit42c-working.json).",
+     "//",
+     "// LuaArgs::push 0042db20 (native-classes/LuaArgs.cpp, lua-args-trial) appends to a ValueCollection through",
+     "// vector::push_back 0042daa0, whose insert(where, value) 0042d980 calls _Insert_n 0042d6a0 (catch funclet 0042d8aa).",
+     "// CComObject<CLuaFunction>::Invoke 0042e0c0 (vtable 0080ebd8 slot 7) destroys its LuaArgs with ~vector 0042d630 and",
+     "// the std::auto_ptr<ValueCollection> that ScriptContext 005af830 returns; its unwind funclets call",
+     "// auto_ptr::~auto_ptr 0042d960. The remaining rows (_Construct 0042cfc0, Value::operator= 0042d0a0, the backward",
+     "// copies 0042d190 / 0042d500, _Fill 0042d370, allocator::destroy 0042d3d0, _Uninit_fill_n 0042d470 with its catch",
+     "// funclet 0042d4bb, _Ufill 0042d550, _Destroy 0042d590, _Tidy 0042d5c0 and _Umove 0042d600) are what these members",
+     "// emit. Value comes from native-headers/reflection/type.h, included read-only; this unit only instantiates the",
+     "// members explicitly (no helper function).",
+     "// Profile: as native-classes/LuaArgs.cpp (document-swap flags with native-headers/variants/mfc-noinline-pcxstr and",
+     "// std-noinline-string first)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/FactoryProduct_className_instantiations.cpp": {
+  "source": "rebuild/2008-06/native-classes/GeneratedInit_Creators.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// STOPGAP: FactoryProduct<C, D, N>::creator dynamic initializers for family 2 (14 classes), not exact",
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+     "// Same pattern as FactoryProductCreators2008Names.cpp: Creator() registers creators[&className()] = this and sets",
+     "// isConstructed = 666 (0x29a); one explicit getCreator() instantiation per class emits the creator object and its",
+     "// .CRT$XCU initializer. Original initializers (73 B each), in ascending address order:",
+     "//   007f59c0 BodyAngularVelocity, 007f5a10 Rocket, 007f5a60 ObjectValue (doDeclare 005bfdb0), 007f5ab0 DebrisService,",
+     "//   007f5b00 Seat (doDeclare 005bfe90), 007f5b50 Sparkles, 007f88e0 IntValue, 007f8930 BoolValue, 007f8980 DoubleValue,",
+     "//   007f89d0 StringValue, 007f8a20 Vector3Value (006332d0), 007f8a70 CFrameValue, 007f8ac0 Color3Value (006333b0),",
+     "//   007f8b10 BrickColorValue."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Rocket_PropDescriptor_float_ctor.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_00631280.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/BoostSlot_String.cpp": {
+  "source": "rebuild/2008-06/native-classes/FunctorInst_0041ce20.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
+     "// 0041ce20: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)",
+     "// INFERRED: std::allocator<void> (signal path: caller 0041cff0) over the byte-identical [('ctor', 'functionN', 'fb')]"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/IsEqualIID_ILuaFunction.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_00417e20.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: compares a 16-byte GUID-like value against a global; the function returns true when they differ."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/TreeMethods.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_005b3860.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
+     "// 005b3860 (hand-written) protected: void __thiscall std::_Tree<class std::_Tmap_traits<class Ogre::RbxSubMesh *,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,struct std::less<class Ogre::RbxSubMesh *>,class std::allocator<struct std::pair<class Ogre::RbxSubMesh * const,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > >,0> >::_Erase(struct std::_Tree_nod<class std::_Tmap_traits<class Ogre::RbxSubMesh *,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,struct std::less<class Ogre::RbxSubMesh *>,class std::allocator<struct std::pair<class Ogre::RbxSubMesh * const,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > >,0> >::_Node *) as its own unit (template mode, extract_fn.py; includes from machinery.cpp), no afx prelude. // PARKED: EXACT bytes+thr5; stg call-check miscounts self-recursion (ours 2 vs orig 1); needs owner insert"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/script/_Vector_const_iterator_findDescriptor.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_0061ba10.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/find-descriptor-loop"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/find-descriptor-loop",
+     "// hand-written (overlay header find-descriptor-loop)",
+     "// 0061ba10 public: class std::_Vector_const_iterator<class RBX::Reflection::PropertyDescriptor *,class std::allocator<class RBX::Reflection::PropertyDescriptor *> > __thiscall RBX::Reflection::MemberDescriptorContainer<class RBX::Reflection::PropertyDescriptor>::findDescriptor(class RBX::Name const &)const  as its own unit (template mode, extract_fn.py; includes from LuaBridge2008Instance.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/AtomicInt32_decrement.cpp": {
+  "source": "rebuild/2008-06/native-classes/EmitFix2008.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast",
+     "// EmitFix2008: server-exact LevelBuilder::buildFace<4,TorsoBuilder> strip body (src/2008-06/004f9ca0.cpp, 100% masked, stored as emit).",
+     "// Stand-in callees bridged by target call-site identity. Canonical instantiation suppressed in the",
+     "// TorsoMesh unit via buildface-shadow header (decl-only Rect2D overload, evidence-flag include).",
+     "// from server: 100% by colin",
+     "// from server: 100% by EspClaude",
+     "// roc 2008-06 004f66d0  unit: RBX::ViewNew::PBBBuilder  size: 931 bytes",
+     "// Make this compile to the exact bytes below, then: roc check 2008-06 004f66d0",
+     "//",
+     "// 004f66d0  6aff                 push -1",
+     "// 004f66d2  68e8af7c00           push 0x7cafe8",
+     "// 004f66d7  64a100000000         mov eax, dword ptr fs:[0]",
+     "// 004f66dd  50                   push eax",
+     "// 004f66de  64892500000000       mov dword ptr fs:[0], esp",
+     "// 004f66e5  83ec6c               sub esp, 0x6c",
+     "// 004f66e8  53                   push ebx",
+     "// 004f66e9  55                   push ebp",
+     "// 004f66ea  56                   push esi",
+     "// 004f66eb  8be9                 mov ebp, ecx",
+     "// 004f66ed  57                   push edi",
+     "// 004f66ee  896c242c             mov dword ptr [esp + 0x2c], ebp",
+     "// 004f66f2  8d4504               lea eax, [ebp + 4]",
+     "// 004f66f5  50                   push eax",
+     "// 004f66f6  8d4c2474             lea ecx, [esp + 0x74]",
+     "// 004f66fa  33db                 xor ebx, ebx",
+     "// 004f66fc  51                   push ecx",
+     "// 004f66fd  899c248c000000       mov dword ptr [esp + 0x8c], ebx",
+     "// 004f6704  e8c71d1800           call 0x6784d0",
+     "// 004f6709  0fbf8424e0000000     movsx eax, word ptr [esp + 0xe0]",
+     "// 004f6711  89442424             mov dword ptr [esp + 0x24], eax",
+     "// 004f6715  0fbf8c24e2000000     movsx ecx, word ptr [esp + 0xe2]",
+     "// 004f671d  db442424             fild dword ptr [esp + 0x24]",
+     "// 004f6721  d98424c0000000       fld dword ptr [esp + 0xc0]",
+     "// 004f6728  894c2424             mov dword ptr [esp + 0x24], ecx",
+     "// 004f672c  d8a424b8000000       fsub dword ptr [esp + 0xb8]",
+     "// 004f6733  41                   inc ecx",
+     "// 004f6734  40                   inc eax",
+     "// 004f6735  0fafc8               imul ecx, eax",
+     "// 004f6738  d8f1                 fdiv st(1)",
+     "// 004f673a  33c0                 xor eax, eax",
+     "// 004f673c  8bc1                 mov eax, ecx",
+     "// 004f673e  ba04000000           mov edx, 4",
+     "// 004f6743  894c2440             mov dword ptr [esp + 0x40], ecx",
+     "// 004f6747  8bcb                 mov ecx, ebx",
+     "// 004f6749  d95c2438             fstp dword ptr [esp + 0x38]",
+     "// 004f674d  f7e2                 mul edx",
+     "// 004f674f  db442424             fild dword ptr [esp + 0x24]",
+     "// 004f6753  d98424c4000000       fld dword ptr [esp + 0xc4]",
+     "// 004f675a  d8a424bc000000       fsub dword ptr [esp + 0xbc]",
+     "// 004f6761  d8f1                 fdiv st(1)",
+     "// 004f6763  0f90c1               seto cl",
+     "// 004f6766  f7d9                 neg ecx",
+     "// 004f6768  0bc8                 or ecx, eax",
+     "// 004f676a  51                   push ecx",
+     "// 004f676b  d95c2430             fstp dword ptr [esp + 0x30]",
+     "// 004f676f  d98424d8000000       fld dword ptr [esp + 0xd8]",
+     "// 004f6776  def2                 fdivrp st(2)",
+     "// 004f6778  d9c9                 fxch st(1)",
+     "// 004f677a  d95c2440             fstp dword ptr [esp + 0x40]",
+     "// 004f677e  d8bc24dc000000       fdivr dword ptr [esp + 0xdc]",
+     "// 004f6785  d95c2434             fstp dword ptr [esp + 0x34]",
+     "// 004f6789  e8c8a11a00           call 0x6a0956",
+     "// 004f678e  d98424bc000000       fld dword ptr [esp + 0xbc]",
+     "// 004f6795  8b9424e4000000       mov edx, dword ptr [esp + 0xe4]",
+     "// 004f679c  d954241c             fst dword ptr [esp + 0x1c]",
+     "// 004f67a0  d98424d0000000       fld dword ptr [esp + 0xd0]",
+     "// 004f67a7  8bf0                 mov esi, eax",
+     "// 004f67a9  33c0                 xor eax, eax",
+     "// 004f67ab  d95c2420             fstp dword ptr [esp + 0x20]",
+     "// 004f67af  83c40c               add esp, 0xc",
+     "// 004f67b2  663bc2               cmp ax, dx",
+     "// 004f67b5  668b8424da000000     mov ax, word ptr [esp + 0xda]",
+     "// 004f67bd  0f8fc1010000         jg 0x4f6984",
+     "// 004f67c3  d9ee                 fldz",
+     "// 004f67c5  eb02                 jmp 0x4f67c9",
+     "// 004f67c7  d9c9                 fxch st(1)",
+     "// 004f67c9  d98424b4000000       fld dword ptr [esp + 0xb4]",
+     "// 004f67d0  33c9                 xor ecx, ecx",
+     "// 004f67d2  d9542418             fst dword ptr [esp + 0x18]",
+     "// 004f67d6  33ff                 xor edi, edi",
+     "// 004f67d8  663bc8               cmp cx, ax",
+     "// 004f67db  d98424c8000000       fld dword ptr [esp + 0xc8]",
+     "// 004f67e2  d954241c             fst dword ptr [esp + 0x1c]",
+     "// 004f67e6  0f8f6e010000         jg 0x4f695a",
+     "// 004f67ec  8b8424d4000000       mov eax, dword ptr [esp + 0xd4]",
+     "// 004f67f3  03c0                 add eax, eax",
+     "// 004f67f5  03c0                 add eax, eax",
+     "// 004f67f7  8d6c2440             lea ebp, [esp + 0x40]",
+     "// 004f67fb  8d54043c             lea edx, [esp + eax + 0x3c]",
+     "// 004f67ff  2be8                 sub ebp, eax",
+     "// 004f6801  89542420             mov dword ptr [esp + 0x20], edx",
+     "// 004f6805  eb0c                 jmp 0x4f6813",
+     "// 004f6807  d9ee                 fldz",
+     "// 004f6809  d9442410             fld dword ptr [esp + 0x10]",
+     "// 004f680d  d9cb                 fxch st(3)",
+     "// 004f680f  d9c9                 fxch st(1)",
+     "// 004f6811  d9ca                 fxch st(2)",
+     "// 004f6813  d98424c0000000       fld dword ptr [esp + 0xc0]",
+     "// 004f681a  8b442420             mov eax, dword ptr [esp + 0x20]",
+     "// 004f681e  d95c2454             fstp dword ptr [esp + 0x54]",
+     "// 004f6822  d9ca                 fxch st(2)",
+     "// 004f6824  d954243c             fst dword ptr [esp + 0x3c]",
+     "// 004f6828  d9542440             fst dword ptr [esp + 0x40]",
+     "// 004f682c  d9442414             fld dword ptr [esp + 0x14]",
+     "// 004f6830  d95d00               fstp dword ptr [ebp]",
+     "// 004f6833  d9ca                 fxch st(2)",
+     "// 004f6835  d918                 fstp dword ptr [eax]",
+     "// 004f6837  d9c9                 fxch st(1)",
+     "// 004f6839  d9542458             fst dword ptr [esp + 0x58]",
+     "// 004f683d  d954245c             fst dword ptr [esp + 0x5c]",
+     "// 004f6841  d9e8                 fld1",
+     "// 004f6843  d95c2460             fstp dword ptr [esp + 0x60]",
+     "// 004f6847  d8d2                 fcom st(2)",
+     "// 004f6849  dfe0                 fnstsw ax",
+     "// 004f684b  d98424ac000000       fld dword ptr [esp + 0xac]",
+     "// 004f6852  f6c405               test ah, 5",
+     "// 004f6855  7a04                 jp 0x4f685b",
+     "// 004f6857  dceb                 fsub st(3), st(0)",
+     "// 004f6859  eb04                 jmp 0x4f685f",
+     "// 004f685b  d9c0                 fld st(0)",
+     "// 004f685d  dec4                 faddp st(4)",
+     "// 004f685f  d9cb                 fxch st(3)",
+     "// 004f6861  d95c244c             fstp dword ptr [esp + 0x4c]",
+     "// 004f6865  d8d9                 fcomp st(1)",
+     "// 004f6867  dfe0                 fnstsw ax",
+     "// 004f6869  f6c405               test ah, 5",
+     "// 004f686c  7a04                 jp 0x4f6872",
+     "// 004f686e  dee1                 fsubrp st(1)",
+     "// 004f6870  eb02                 jmp 0x4f6874",
+     "// 004f6872  dec1                 faddp st(1)",
+     "// 004f6874  d95c2450             fstp dword ptr [esp + 0x50]",
+     "// 004f6878  e823330100           call 0x509ba0",
+     "// 004f687d  8bc8                 mov ecx, eax",
+     "// 004f687f  d901                 fld dword ptr [ecx]",
+     "// 004f6881  d89c24cc000000       fcomp dword ptr [esp + 0xcc]",
+     "// 004f6888  dfe0                 fnstsw ax",
+     "// 004f688a  f6c444               test ah, 0x44",
+     "// 004f688d  7a21                 jp 0x4f68b0",
+     "// 004f688f  d94104               fld dword ptr [ecx + 4]",
+     "// 004f6892  d89c24d0000000       fcomp dword ptr [esp + 0xd0]",
+     "// 004f6899  dfe0                 fnstsw ax",
+     "// 004f689b  f6c444               test ah, 0x44",
+     "// 004f689e  7a10                 jp 0x4f68b0",
+     "// 004f68a0  d98424c4000000       fld dword ptr [esp + 0xc4]",
+     "// 004f68a7  d98424c8000000       fld dword ptr [esp + 0xc8]",
+     "// 004f68ae  eb08                 jmp 0x4f68b8",
+     "// 004f68b0  d944243c             fld dword ptr [esp + 0x3c]",
+     "// 004f68b4  d9442440             fld dword ptr [esp + 0x40]",
+     "// 004f68b8  d905ac9b8100         fld dword ptr [0x819bac]",
+     "// 004f68be  8d4c2458             lea ecx, [esp + 0x58]",
+     "// 004f68c2  dcca                 fmul st(2), st(0)",
+     "// 004f68c4  51                   push ecx",
+     "// 004f68c5  dec9                 fmulp st(1)",
+     "// 004f68c7  8d542468             lea edx, [esp + 0x68]",
+     "// 004f68cb  d9c9                 fxch st(1)",
+     "// 004f68cd  52                   push edx",
+     "// 004f68ce  d95c244c             fstp dword ptr [esp + 0x4c]",
+     "// 004f68d2  d95c2450             fstp dword ptr [esp + 0x50]",
+     "// 004f68d6  e8f51b1800           call 0x6784d0",
+     "// 004f68db  8d442454             lea eax, [esp + 0x54]",
+     "// 004f68df  50                   push eax",
+     "// 004f68e0  8d4c247c             lea ecx, [esp + 0x7c]",
+     "// 004f68e4  51                   push ecx",
+     "// 004f68e5  e8e61b1800           call 0x6784d0",
+     "// 004f68ea  6a01                 push 1",
+     "// 004f68ec  8d542458             lea edx, [esp + 0x58]",
+     "// 004f68f0  52                   push edx",
+     "// 004f68f1  8d44247c             lea eax, [esp + 0x7c]",
+     "// 004f68f5  50                   push eax",
+     "// 004f68f6  8d8c248c000000       lea ecx, [esp + 0x8c]",
+     "// 004f68fd  51                   push ecx",
+     "// 004f68fe  e8fd160500           call 0x548000",
+     "// 004f6903  d9442444             fld dword ptr [esp + 0x44]",
+     "// 004f6907  0fbf9424fa000000     movsx edx, word ptr [esp + 0xfa]",
+     "// 004f690f  d8442438             fadd dword ptr [esp + 0x38]",
+     "// 004f6913  42                   inc edx",
+     "// 004f6914  0fafd3               imul edx, ebx",
+     "// 004f6917  d9542438             fst dword ptr [esp + 0x38]",
+     "// 004f691b  d9442448             fld dword ptr [esp + 0x48]",
+     "// 004f691f  d844243c             fadd dword ptr [esp + 0x3c]",
+     "// 004f6923  d954243c             fst dword ptr [esp + 0x3c]",
+     "// 004f6927  03d7                 add edx, edi",
+     "// 004f6929  890496               mov dword ptr [esi + edx*4], eax",
+     "// 004f692c  668b8424fa000000     mov ax, word ptr [esp + 0xfa]",
+     "// 004f6934  0fbfc8               movsx ecx, ax",
+     "// 004f6937  47                   inc edi",
+     "// 004f6938  83c420               add esp, 0x20",
+     "// 004f693b  3bf9                 cmp edi, ecx",
+     "// 004f693d  0f8ec4feffff         jle 0x4f6807",
+     "// 004f6943  8b9424d8000000       mov edx, dword ptr [esp + 0xd8]",
+     "// 004f694a  ddd8                 fstp st(0)",
+     "// 004f694c  8b6c242c             mov ebp, dword ptr [esp + 0x2c]",
+     "// 004f6950  ddd8                 fstp st(0)",
+     "// 004f6952  d9442410             fld dword ptr [esp + 0x10]",
+     "// 004f6956  d9ee                 fldz",
+     "// 004f6958  eb04                 jmp 0x4f695e",
+     "// 004f695a  ddd8                 fstp st(0)",
+     "// 004f695c  ddd8                 fstp st(0)",
+     "// 004f695e  d9442430             fld dword ptr [esp + 0x30]",
+     "// 004f6962  0fbfca               movsx ecx, dx",
+     "// 004f6965  dec2                 faddp st(2)",
+     "// 004f6967  43                   inc ebx",
+     "// 004f6968  3bd9                 cmp ebx, ecx",
+     "// 004f696a  d9c9                 fxch st(1)",
+     "// 004f696c  d9542410             fst dword ptr [esp + 0x10]",
+     "// 004f6970  d9442434             fld dword ptr [esp + 0x34]",
+     "// 004f6974  d8442414             fadd dword ptr [esp + 0x14]",
+     "// 004f6978  d95c2414             fstp dword ptr [esp + 0x14]",
+     "// 004f697c  0f8e45feffff         jle 0x4f67c7",
+     "// 004f6982  ddd9                 fstp st(1)",
+     "// 004f6984  33c9                 xor ecx, ecx",
+     "// 004f6986  ddd8                 fstp st(0)",
+     "// 004f6988  33db                 xor ebx, ebx",
+     "// 004f698a  663bca               cmp cx, dx",
+     "// 004f698d  7d49                 jge 0x4f69d8",
+     "// 004f698f  0fbfc8               movsx ecx, ax",
+     "// 004f6992  33ff                 xor edi, edi",
+     "// 004f6994  85c9                 test ecx, ecx",
+     "// 004f6996  7e38                 jle 0x4f69d0",
+     "// 004f6998  8d4101               lea eax, [ecx + 1]",
+     "// 004f699b  0fafc3               imul eax, ebx",
+     "// 004f699e  03c7                 add eax, edi",
+     "// 004f69a0  03c8                 add ecx, eax",
+     "// 004f69a2  8b548e08             mov edx, dword ptr [esi + ecx*4 + 8]",
+     "// 004f69a6  8b4c8e04             mov ecx, dword ptr [esi + ecx*4 + 4]",
+     "// 004f69aa  52                   push edx",
+     "// 004f69ab  8b1486               mov edx, dword ptr [esi + eax*4]",
+     "// 004f69ae  8b448604             mov eax, dword ptr [esi + eax*4 + 4]",
+     "// 004f69b2  51                   push ecx",
+     "// 004f69b3  52                   push edx",
+     "// 004f69b4  50                   push eax",
+     "// 004f69b5  8bcd                 mov ecx, ebp",
+     "// 004f69b7  e8f4a40000           call 0x500eb0",
+     "// 004f69bc  0fbf8c24da000000     movsx ecx, word ptr [esp + 0xda]",
+     "// 004f69c4  47                   inc edi",
+     "// 004f69c5  3bf9                 cmp edi, ecx",
+     "// 004f69c7  7ccf                 jl 0x4f6998",
+     "// 004f69c9  8b9424d8000000       mov edx, dword ptr [esp + 0xd8]",
+     "// 004f69d0  0fbfc2               movsx eax, dx",
+     "// 004f69d3  43                   inc ebx",
+     "// 004f69d4  3bd8                 cmp ebx, eax",
+     "// 004f69d6  7cba                 jl 0x4f6992",
+     "// 004f69d8  8b5c2438             mov ebx, dword ptr [esp + 0x38]",
+     "// 004f69dc  33ff                 xor edi, edi",
+     "// 004f69de  85db                 test ebx, ebx",
+     "// 004f69e0  7611                 jbe 0x4f69f3",
+     "// 004f69e2  8b0cbe               mov ecx, dword ptr [esi + edi*4]",
+     "// 004f69e5  51                   push ecx",
+     "// 004f69e6  e8551c0500           call 0x548640",
+     "// 004f69eb  47                   inc edi",
+     "// 004f69ec  83c404               add esp, 4",
+     "// 004f69ef  3bfb                 cmp edi, ebx",
+     "// 004f69f1  72ef                 jb 0x4f69e2",
+     "// 004f69f3  56                   push esi",
+     "// 004f69f4  e8519f1a00           call 0x6a094a",
+     "// 004f69f9  8b8424a4000000       mov eax, dword ptr [esp + 0xa4]",
+     "// 004f6a00  83c404               add esp, 4",
+     "// 004f6a03  c7842484000000ffffffff mov dword ptr [esp + 0x84], 0xffffffff",
+     "// 004f6a0e  85c0                 test eax, eax",
+     "// 004f6a10  744c                 je 0x4f6a5e",
+     "// 004f6a12  83c004               add eax, 4",
+     "// 004f6a15  50                   push eax",
+     "// 004f6a16  ff15ac218000         call dword ptr [0x8021ac]",
+     "// 004f6a1c  85c0                 test eax, eax",
+     "// 004f6a1e  753e                 jne 0x4f6a5e",
+     "// 004f6a20  8b8c24a0000000       mov ecx, dword ptr [esp + 0xa0]",
+     "// 004f6a27  8b7108               mov esi, dword ptr [ecx + 8]",
+     "// 004f6a2a  85f6                 test esi, esi",
+     "// 004f6a2c  7424                 je 0x4f6a52",
+     "// 004f6a2e  8bff                 mov edi, edi",
+     "// 004f6a30  8b0e                 mov ecx, dword ptr [esi]",
+     "// 004f6a32  8b11                 mov edx, dword ptr [ecx]",
+     "// 004f6a34  8b4204               mov eax, dword ptr [edx + 4]",
+     "// 004f6a37  ffd0                 call eax",
+     "// 004f6a39  8bc6                 mov eax, esi",
+     "// 004f6a3b  8b7604               mov esi, dword ptr [esi + 4]",
+     "// 004f6a3e  50                   push eax",
+     "// 004f6a3f  e8369c1a00           call 0x6a067a",
+     "// 004f6a44  83c404               add esp, 4",
+     "// 004f6a47  85f6                 test esi, esi",
+     "// 004f6a49  75e5                 jne 0x4f6a30",
+     "// 004f6a4b  8b8c24a0000000       mov ecx, dword ptr [esp + 0xa0]",
+     "// 004f6a52  85c9                 test ecx, ecx",
+     "// 004f6a54  7408                 je 0x4f6a5e",
+     "// 004f6a56  8b11                 mov edx, dword ptr [ecx]",
+     "// 004f6a58  8b02                 mov eax, dword ptr [edx]",
+     "// 004f6a5a  6a01                 push 1",
+     "// 004f6a5c  ffd0                 call eax",
+     "// 004f6a5e  8b4c247c             mov ecx, dword ptr [esp + 0x7c]",
+     "// 004f6a62  5f                   pop edi",
+     "// 004f6a63  5e                   pop esi",
+     "// 004f6a64  5d                   pop ebp",
+     "// 004f6a65  5b                   pop ebx",
+     "// 004f6a66  64890d00000000       mov dword ptr fs:[0], ecx",
+     "// 004f6a6d  83c478               add esp, 0x78",
+     "// 004f6a70  c25000               ret 0x50"
+    ]
+   },
+   {
+    "line": 298,
+    "text": [
+     "// from server: 97% by king_originala",
+     "// roc-cl: 21022",
+     "// roc-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast",
+     "// Complete 931-byte owned-builder grid emitter; RTTI proves ViewNew TorsoBuilder/BevelMesh::Builder/LevelBuilder.",
+     "// Native G3D ReferenceCount and the 36-byte by-value builder explain parameter cleanup.",
+     "// RTTI tables8270c8/827088/8270a8 prove the native three-level hierarchy.",
+     "// Native AtomicInt32 imports and weak-list invalidation account for every cleanup call.",
+     "// Remaining local storage/FP differences are retained as partial, not exact."
+    ]
+   }
+  ]
  }
 }
