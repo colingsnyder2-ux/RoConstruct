@@ -180,7 +180,7 @@ extern "C" void __fastcall fn_006a107c(CRobloxWnd* self, int unusedEdx);
 
 // INFERRED: protected members exposed through a derived accessor so the free function can call them
 struct CRobloxWndAccess : CRobloxWnd {
-    using CRobloxWnd::sub_0045beb0;
+    using CRobloxWnd::swapBuffers;
     using CRobloxWnd::shutdownGraphics;
 };
 
@@ -193,7 +193,7 @@ extern "C" void __fastcall fn_0045fd80(CRobloxWnd* self, int unusedEdx)
 {
     char* p = (char*)self;
     CRobloxWndAccess* acc = static_cast<CRobloxWndAccess*>(self);
-    acc->sub_0045beb0();
+    acc->swapBuffers();
     self->setDataModel(0);
     if (*(int*)(p + 0x5c) == 2) {
         acc->shutdownGraphics();

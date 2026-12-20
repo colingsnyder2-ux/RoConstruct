@@ -1,10 +1,10 @@
 // =============================================================================
-// AliasBridge_TEMP.cpp
+// LinkerAliases.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/AliasBridge_TEMP.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/LinkerAliases.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -363,7 +363,7 @@
 #pragma comment(linker, "/alternatename:@fn_004574b0@12=?remove@?$MarshaledListener@VInstance@RBX@@UChildAdded@2@V12@U32@@RBX@@QAEXPAVEventData@12@@Z")
 #pragma comment(linker, "/alternatename:@fn_00457b60@8=??$find@VStatsService@Stats@RBX@@@ServiceProvider@RBX@@QBEPAVStatsService@Stats@1@XZ")
 #pragma comment(linker, "/alternatename:@fn_0045ad50@8=?makeCurrent@GWindow@G3D@@QBEXXZ")
-#pragma comment(linker, "/alternatename:@fn_0045beb0@8=?sub_0045beb0@CRobloxWnd@@QAEXXZ")
+#pragma comment(linker, "/alternatename:@fn_0045beb0@8=?swapBuffers@CRobloxWnd@@QAEXXZ")
 #pragma comment(linker, "/alternatename:@fn_0045c680@8=?freeMemory@?$Table@VTextureArgs@TextureManager@G3D@@V?$ReferenceCountedPointer@VTexture@G3D@@@3@@G3D@@AAEXXZ")
 #pragma comment(linker, "/alternatename:@fn_00467550@8=?createMouse@DxUserInput@RBX@@QAEXXZ")
 #pragma comment(linker, "/alternatename:@fn_004675e0@8=?createKeyboard@DxUserInput@RBX@@QAEXXZ")
@@ -1082,7 +1082,6 @@
 #pragma comment(linker, "/alternatename:?addSubEntity@RbxEntity@Ogre@@QAEPAVRbxSubEntity@2@PAVSubMesh@2@I@Z=?createSubEntity@RbxEntity@Ogre@@QAEPAVSubEntity@2@PAVSubMesh@2@I@Z")
 #pragma comment(linker, "/alternatename:?drawValue@@3MB=__real@42c80000")
 #pragma comment(linker, "/alternatename:?getLodMesh@RbxSubEntity@Ogre@@QAEPAVSubMesh@2@I@Z=?getSubMesh@RbxSubEntity@Ogre@@QAEPAVSubMesh@2@H@Z")
-#pragma comment(linker, "/alternatename:?mergeBounds@RbxEntity@Ogre@@QAEXVAxisAlignedBox@2@@Z=?sub_007a9c40@RbxEntity@Ogre@@QAEXVAxisAlignedBox@2@@Z")
 #pragma comment(linker, "/alternatename:?nativeAssetPath@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ=?originalAssetFolder@LDraw2Lua@RBX@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ")
 #pragma comment(linker, "/alternatename:?nativeBaseMesh@@3VMeshPtr@Ogre@@A=?sharedMesh@Mesh@RenderBase@RBX@@0VMeshPtr@Ogre@@A")
 #pragma comment(linker, "/alternatename:?nativeDebugRender@@3_NA=?g3dVarDirty@RenderBase@RBX@@3_NA")

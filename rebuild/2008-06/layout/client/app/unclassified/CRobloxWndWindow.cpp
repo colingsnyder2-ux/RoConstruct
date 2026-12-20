@@ -92,7 +92,7 @@ void CRobloxWnd::handle(int code)
 {
 	switch (code) {
 		case 0:
-		sub_0045beb0();
+		swapBuffers();
 		applyPendingThrottle();
 		break;
 		case 1:
@@ -106,7 +106,7 @@ void CRobloxWnd::handle(int code)
 	Default();
 }
 
-void CRobloxWnd::sub_0045beb0()
+void CRobloxWnd::swapBuffers()
 {
 	if (f8a) {
 		// INFERRED: 0xb0 holds the RBX::ViewBase (CRobloxView.h types it void*; proposal for its owner).
@@ -320,12 +320,12 @@ void CRobloxWnd::createRenderer(int width, int height)
 void CRobloxWnd::OnWindowPosChanging(WINDOWPOS* lpwndpos)
 {
 	CWnd::OnWindowPosChanging(lpwndpos);
-	sub_0045beb0();
+	swapBuffers();
 }
 
 void CRobloxWnd::OnClose()
 {
-	sub_0045beb0();
+	swapBuffers();
 	CWnd::OnClose();
 }
 
@@ -333,7 +333,7 @@ void CRobloxWnd::OnKillFocus(CWnd* newWnd)
 {
 	if (userInput.get())
 		userInput->setKeyboardWanted(false);
-	sub_0045beb0();
+	swapBuffers();
 	CWnd::OnKillFocus(newWnd);
 }
 

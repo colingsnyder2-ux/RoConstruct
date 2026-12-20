@@ -59,7 +59,7 @@ extern "C" void __fastcall fn_006a0c68(CRobloxWnd* self);
 
 extern "C" void __fastcall fn_0045bf80(CRobloxWnd* self, int unusedEdx)
 {
-	self->sub_0045beb0();
+	self->swapBuffers();
 	fn_006a0c68(self);
 }
 
@@ -69,7 +69,7 @@ extern "C" void __fastcall fn_0045bf80(CRobloxWnd* self, int unusedEdx)
 extern "C" int __fastcall fn_00575820(void* self, int unusedEdx);
 extern "C" int fn_00548cb0(void);
 extern "C" void __fastcall fn_0045ad50(void* self, int unusedEdx);   // GWindow::makeCurrent
-extern "C" void __fastcall fn_0045beb0(void* self, int unusedEdx);   // CRobloxWnd::sub_0045beb0
+extern "C" void __fastcall fn_0045beb0(void* self, int unusedEdx);   // CRobloxWnd::swapBuffers
 extern "C" void __fastcall fn_0045e6c0(void* self, int unusedEdx, void* arg); // CRobloxWnd::draw
 extern "C" void __fastcall fn_005c3f80(void* mark, int unusedEdx, void* profiler, bool b); // Profiling::Mark ctor
 extern "C" void __fastcall fn_005c42d0(void* mark, int unusedEdx);   // Profiling::Mark dtor

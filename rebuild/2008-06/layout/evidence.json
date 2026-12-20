@@ -34232,11 +34232,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/util/AliasBridge_TEMP.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n268_client_app_util_AliasBridge_TEMP.cpp",
-  "build": {},
-  "notes": []
- },
  "rebuild/2008-06/layout/client/app/util/ContentProvider__0055f3b0.cpp": {
   "source": "work/native-client/layout/roclib-units/0055f3b0.cpp",
   "build": {
@@ -37953,37 +37948,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/renderlib/RenderlibMiscH.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_rendering_renderlib_RenderlibMiscH.cpp",
-  "build": {
-   "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// =============================================================================",
-     "// Mesh__RenderBaseMeshShadow2008.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/rendering/renderlib/Mesh__RenderBaseMeshShadow2008.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/SoundChannelBodies2008.cpp": {
   "source": "rebuild/2008-06/native-classes/SoundChannelBodies2008.cpp",
   "build": {
@@ -40854,52 +40818,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/renderlib/M__Unchecked_move_backward.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n257_client_rendering_renderlib_AddrRange_00546000_00547fff.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   },
-   {
-    "line": 33,
-    "text": [
-     "// (00510960: real G3D API declared above)",
-     "// (00514be0: real G3D API declared above)",
-     "// (00483410: real G3D API declared above)"
-    ]
-   },
-   {
-    "line": 42,
-    "text": [
-     "// 00402410: validity test - first dword non-null (proven body AutoRecover_00402410.cpp).",
-     "// 00402400: container getter - first dword of pointee or 0 (proven body AutoRecover_00402400.cpp).",
-     "// 00542990: checked-iterator deref (operator*): validity tests, then ptr at +4",
-     "// (body AutoRecover_00542990.cpp)."
-    ]
-   },
-   {
-    "line": 69,
-    "text": [
-     "// (00518b80: List<V3>::operator[] declared above)",
-     "// (004766a0: real G3D API declared above)",
-     "// (00525e60: real G3D API declared above)",
-     "// (00525e00: real G3D API declared above)"
-    ]
-   },
-   {
-    "line": 131,
-    "text": [
-     "// 0054ae90: element accessor - returns self->data + index (body AutoRecover_0054ae90.cpp)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/renderlib/func_00548cb0.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/AutoRecover_00548cb0.cpp",
@@ -40983,37 +40901,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": []
- },
- "rebuild/2008-06/layout/client/win/PAUIDREFItem__Uninit_copy.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n258_client_win_AddrRange_00444000_00445fff.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// =============================================================================",
-     "// AutoRecover_004454d0.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/win/AddrRange_00444000-00445fff.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/win/func_0046a130.cpp": {
   "sources": [
@@ -50426,129 +50313,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/Message_Hint_layoutProbe.cpp": {
-  "source": "rebuild/2008-06/native-classes/Exact_NativeEffectsLayout.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// Layout probe for the inactive native Message/Hint, Sky and Sparkles/Effect headers;",
-     "// tests/record_native_effects.py checks each function body is `mov eax, imm32; ret` with the binary's value:",
-     "//   sizeof(Message)/sizeof(Hint)  0x15c  create<Message> 004a3850, create<Hint> 004a4d40 allocate 0x15c",
-     "//   sizeof(Sky)                   0x1f8  create<Sky> 004d8c90",
-     "//   sizeof(Sparkles)              0x148  create<Sparkles> 005c32f0",
-     "//   sizeof(Effect)                4      constructor 00665670 / destructor 00665680 only store the vptr",
-     "//   Message: IRenderable base +0x130 (constructor 005dd120 vptr store), text +0x140 (setText 005dd280)",
-     "//   Sky: skyUp..skyDn +0x130..+0x1d0 step 0x20, drawCelestialBodies +0x1f0, numStars +0x1f4 (constructor",
-     "//        005eb640, BoundProp initializers 007f6e80..007f6fd0)",
-     "//   Sparkles: IRenderable +0x130, Effect +0x140 (constructor 0063da90); enabled +0x144 is private, proven by",
-     "//        the exact constructor and prop_Enabled initializer 007f8be0 (member offset 0x144)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/GeometryService_layoutProbe.cpp": {
-  "source": "rebuild/2008-06/native-classes/Exact_NativeGeometryServiceLayout.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// Layout and instantiation probe for the inactive native GeometryService header.",
-     "// tests/record_native_geometry_service.py checks the size function is `mov eax, imm32; ret` with the allocation size",
-     "// the binary passes to malloc, and compares the instantiated creator with the original:",
-     "//   sizeof(GeometryService) 0x140  Creatable<Instance>::create<GeometryService> 005c1790",
-     "// Field offsets are compile-time asserts (NativeGeometryServiceLayout is a friend of the class)."
-    ]
-   },
-   {
-    "line": 20,
-    "text": [
-     "// G3D::Array<PartInstance*> members the original keeps in the GeometryService unit (used by getPartsTouchingExtents",
-     "// 0062db60): resize 0062d9e0 (bytes 00..100 of that function-list row) and append 0062daf0."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Hopper_layoutProbe.cpp": {
-  "source": "rebuild/2008-06/native-classes/Exact_NativeHopperLayout.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// Layout probes for the inactive native Hopper.h / Tool.h; tests/record_native_hopper.py checks each function body is",
-     "// `mov eax, imm32; ret` with the value from the binary (allocation sizes passed to new, constructor field stores)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Mouse_layoutProbe.cpp": {
-  "source": "rebuild/2008-06/native-classes/Exact_NativeMouseLayout.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// Layout probes for the inactive native Mouse.h; tests/record_native_mouse.py checks each function body is",
-     "// `mov eax, imm32; ret` with the value from the binary:",
-     "//   sizeof(Mouse)      0x168  Creatable<Instance>::create<Mouse> 005ff600 pushes 0x168 to operator new",
-     "//   lastEvent          0x130  constructor 005ff3b0 stores eventType / userInput at +0x130 / +0x134; cacheUIEvent",
-     "//                             0064df60 copies five dwords to +0x130..+0x140",
-     "//   icon               0x144  constructor (std::string ctor on +0x144, Name::getNullName() to +0x160), destructor",
-     "//                             005ff520, getIcon 00642f80, setIcon 0064e180",
-     "//   command            0x164  constructor (NULL), checkActive 00642f10, getTarget 0064e020, getOrigin 0064e050",
-     "//   sizeof(UIEvent)    0x14   cacheUIEvent copies 0x14 bytes",
-     "//   sizeof(TextureId)  0x20   std::string (0x1c) + mimeTypePtr (+0x1c, 0064e180 / 00642f80)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/GameSettings_DebugSettings_layoutProbe.cpp": {
-  "source": "rebuild/2008-06/native-classes/Exact_NativeSettingsItemsLayout.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// Layout and instantiation probe for the inactive native GameSettings / DebugSettings headers.",
-     "// tests/record_native_settings_items.py checks each size function is `mov eax, imm32; ret` with the allocation size the",
-     "// binary passes to malloc, and compares the instantiated creator (and the shared_ptr helper it emits) with the original:",
-     "//   sizeof(GameSettings)   0x13c  Creatable<Instance>::create<GameSettings>  0044bdc0 (emitted by native-classes/GameSettings.cpp",
-     "//                                 through GlobalSettingsItem<GameSettings>::singleton 0044bee0)",
-     "//   sizeof(DebugSettings)  0x138  Creatable<Instance>::create<DebugSettings> 00407820",
-     "// Field offsets are compile-time asserts (NativeSettingsItemsLayout is a friend of each class)."
-    ]
-   },
-   {
-    "line": 29,
-    "text": [
-     "// The original emits this creator in the unit that first creates the item (CRobloxApp module, 00407820)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/TimerService_SpawnerService_layoutProbe.cpp": {
-  "source": "rebuild/2008-06/native-classes/Exact_NativeSpawnLayout.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// Layout probe for the inactive native TimerService / SpawnerService / SpawnLocation headers;",
-     "// tests/record_native_spawn.py checks each function body is `mov eax, imm32; ret` with the value from the binary:",
-     "//   sizeof(TimerService)   0x158  constructor 005d71b0 (list ctor on +0x13c; onEvent reads head/size +0x150/+0x154)",
-     "//   sizeof(SpawnerService) 0x14c  Creatable<Instance>::create<SpawnerService> 0048f220 allocates 0x14c",
-     "//   TimerService           runService +0x134, items +0x13c (constructor 005d71b0, onServiceProvider 005d73a0)",
-     "//   SpawnerService         spawners +0x130 (constructor 005d30c0, destructor 005d2410)",
-     "// Field offsets are compile-time asserts (NativeSpawnLayout is a friend of each class).",
-     "// SpawnLocation (0x424, fields +0x3e8..+0x404) is not asserted: the current native PartInstance.h does not have",
-     "// the 2008 non-virtual size 0x3e8, so its asserts stay behind NATIVE_SPAWNLOCATION_LAYOUT until it does."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/Described_GlobalSettings.cpp": {
   "source": "rebuild/2008-06/native-classes/Q3_GlobalSettingsDescriptor.cpp",
   "build": {
@@ -51039,23 +50803,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8world/KernelStages_layoutProbe.cpp": {
-  "source": "rebuild/2008-06/native-classes/Exact_NativeKernelStagesLayout.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// Layout probe for the inactive native kernel / stage headers (native-headers/v8world/{CleanStage,JointStage,",
-     "// SimJobStage,SimJob}2008.h, native-headers/v8kernel/Kernel2008.h). tests/record_native_kernel_stages.py checks each",
-     "// size function is `mov eax, imm32; ret` with the size the binary news (World() 005ea920: CleanStage 0x10;",
-     "// CleanStage() 0064a310: JointStage 0x50; SleepStage() 0064b8e0: SimJobStage 0x2c; SimJobStage() 0064d300: Kernel",
-     "// 0x24; SimJobStage 0064d200: AssemblySimJob 0x28) or that the constructors fill (SimJob 0x24: AssemblySimJob()",
-     "// 005e51e0 writes +0x24 after SimJob()). Field offsets are compile-time asserts (NativeKernelStagesLayout is a friend)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/network/BoostFunction1_InstancePtr.cpp": {
   "source": "rebuild/2008-06/native-classes/FunctorInst_0049c630.cpp",
   "build": {
@@ -51099,23 +50846,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include",
      "// 004914f0: real name from the identity registry; body byte-proved against the native headers (named lane)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/network/NetworkPlayers_layoutProbe.cpp": {
-  "source": "rebuild/2008-06/native-classes/Exact_NativeNetworkPlayersLayout.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// Layout probe for the inactive native Network::Players header; tests/record_native_network_players.py",
-     "// checks each function body is `mov eax, imm32; ret` with the value from the binary:",
-     "//   sizeof(Players) 0x1b0   ServiceProvider::create<Players> 00411fd0 allocates 0x1b0",
-     "//   fields          constructor 0049bdc0 / destructor 00499630 / setConnection 00496510 / setMaxPlayers 0049d450.",
-     "// Field offsets are compile-time asserts (NativeNetworkPlayersLayout is a friend of Players). Built with",
-     "// only native headers."
     ]
    }
   ]
@@ -52934,6 +52664,88 @@
      "// RTTI tables8270c8/827088/8270a8 prove the native three-level hierarchy.",
      "// Native AtomicInt32 imports and weak-list invalidation account for every cleanup call.",
      "// Remaining local storage/FP differences are retained as partial, not exact."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/LinkerAliases.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_n268_client_app_util_AliasBridge_TEMP.cpp",
+  "build": {},
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/rendering/renderlib/RenderSceneVertexList.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_n257_client_rendering_renderlib_AddrRange_00546000_00547fff.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   },
+   {
+    "line": 33,
+    "text": [
+     "// (00510960: real G3D API declared above)",
+     "// (00514be0: real G3D API declared above)",
+     "// (00483410: real G3D API declared above)"
+    ]
+   },
+   {
+    "line": 42,
+    "text": [
+     "// 00402410: validity test - first dword non-null (proven body AutoRecover_00402410.cpp).",
+     "// 00402400: container getter - first dword of pointee or 0 (proven body AutoRecover_00402400.cpp).",
+     "// 00542990: checked-iterator deref (operator*): validity tests, then ptr at +4",
+     "// (body AutoRecover_00542990.cpp)."
+    ]
+   },
+   {
+    "line": 69,
+    "text": [
+     "// (00518b80: List<V3>::operator[] declared above)",
+     "// (004766a0: real G3D API declared above)",
+     "// (00525e60: real G3D API declared above)",
+     "// (00525e00: real G3D API declared above)"
+    ]
+   },
+   {
+    "line": 131,
+    "text": [
+     "// 0054ae90: element accessor - returns self->data + index (body AutoRecover_0054ae90.cpp)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/FactoryProduct_Script_ctor.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_n258_client_win_AddrRange_00444000_00445fff.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// =============================================================================",
+     "// AutoRecover_004454d0.cpp",
+     "// =============================================================================",
+     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
+     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
+     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
+     "//   Path    : rebuild/2008-06/layout/client/win/AddrRange_00444000-00445fff.cpp",
+     "//",
+     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
+     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
+     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
+     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
+     "// server match or a runtime gate.",
+     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
+     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
+     "// rebuild/2008-06/layout/evidence.json.",
+     "// ============================================================================="
     ]
    }
   ]

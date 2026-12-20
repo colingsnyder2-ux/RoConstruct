@@ -53,7 +53,7 @@ bool CRobloxWnd::tryPaint()
 			::DrawTextA(dc.m_hDC, "Roblox can't run with your graphics driver", -1, &rc, 0x8000);
 		} else {
 			void* prof = source_98.get(); ProfilerMark mark(prof, true);
-			sub_0045beb0();
+			swapBuffers();
 			reinterpret_cast<RbxRenderDeviceOps*>(renderDevice.get())->beginFrame();
 			draw(1);
 			drawn = true;
@@ -64,11 +64,11 @@ bool CRobloxWnd::tryPaint()
 				void* arg = s ? s + 0x14 : 0;
 				// STOPGAP: guard g_0096d510 (OneBuildDataZero=0) against WM_PAINT 0xC000041D null deref
 				if (!g_0096d510 || !g_0096d510->slot2(arg) || !reinterpret_cast<RbxDataModelOps*>(dataModelPtr.get())->unknown575820()) {
-					sub_0045beb0();
+					swapBuffers();
 					f8b = false;
 				}
 			} else {
-				sub_0045beb0();
+				swapBuffers();
 				f8b = false;
 			}
 			if (flag_80) {

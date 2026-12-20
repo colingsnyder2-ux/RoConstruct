@@ -21,10 +21,10 @@ int S::sub_005fadd0()
     return (int)sqrt(sqrt((double)(data->count * 6 + data->value + 4))) + 1;
 }
 
-// INFERRED: Ogre::RbxEntity::sub_007a9c40 (placeholder name for 007a9c40 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+// INFERRED: Ogre::RbxEntity::mergeBounds (placeholder name for 007a9c40 from the identity tier; body byte-proved against the native headers by the placeholder lane)
 #include "OgreRbx/RbxEntity2008.h"
 
-void Ogre::RbxEntity::sub_007a9c40(Ogre::AxisAlignedBox box)
+void Ogre::RbxEntity::mergeBounds(Ogre::AxisAlignedBox box)
 {
 	mBounds = box;
 }

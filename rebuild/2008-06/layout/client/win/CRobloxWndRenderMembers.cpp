@@ -45,7 +45,7 @@ LRESULT CRobloxWnd::OnMessage4bb(WPARAM, LPARAM)
 
 void CRobloxWnd::OnDestroy()
 {
-	sub_0045beb0();
+	swapBuffers();
 	setDataModel(0);
 	if (mode_5c == 2) {
 		shutdownGraphics();
