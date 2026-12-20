@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/_scratch_adorn /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/adorn /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
 // NOT BYTE-EXACT: measured 1400 B vs target 1401 B; instruction stream identical except stack-frame layout (locals: MeshPtr mesh at ebp+0x1c and this-save at ebp+0x28 in the target; here str temp 0x1c, mesh 0x38, this 0x44), i.e. 29 differing lines of operand offsets / frame size.
 // 2008-06 native RBX::AdornRbxGfx::AdornRbxGfx(Ogre::VisualEngine*) 00674210 (1401 B), inactive recovery.
 // Strings from the exe: "a3dr%d" 0084d4f8, "opt" 0084d4f4, "rbxdummymesh" 0084d4e4, "loff%d" 0084d4dc, "General" 008163c4,

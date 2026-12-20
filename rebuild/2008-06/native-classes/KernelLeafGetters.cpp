@@ -1,4 +1,4 @@
-// native-flags: /I{headers}/_scratch_reg /I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT
+// native-flags: /I{headers}/variants/reg /I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT
 // 2008-06 native RBX::Kernel leaf getters numLeafBodies 005faa30 and totalKineticEnergy 00575040. Same header setup as
 // KernelStep.cpp; declarations come from the scratch copy _scratch_reg/v8kernel/Kernel2008.h.
 // INFERRED: 005faa30 reads kernelData +0x10 = leafBodies.num (leafBodies +0xc), the 'numLeafBodies' stat; Kernel2008.h's

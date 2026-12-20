@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_repl /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/repl /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
 // 2008-06 native RBX::Network::Replicator::addReplicationContainer 004b5ed0 (inactive; INFERRED name/shape from the
 // disassembly): a non-null container is appended to replicationContainers (+0x2c58), registered through
 // addReplicationData 004b52b0 (shared_from(container), flag) and every descendent is visited with the bound

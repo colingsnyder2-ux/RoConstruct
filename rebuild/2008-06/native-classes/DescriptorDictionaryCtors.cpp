@@ -1,7 +1,7 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_adorn /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/adorn /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
 // 2008-06 native RBX::Network::DescriptorDictionary<ClassDescriptor> 004b1570 / <PropertyDescriptor> 004b1620 (98 B each) and
 // the INFERRED base constructors they call: DescriptorDictionaryBase<ClassDescriptor> 004a8470 (263 B) and
-// <PropertyDescriptor> 004a8580 (299 B). Declarations: native-headers/_scratch_adorn/Network/Replicator2008.h.
+// <PropertyDescriptor> 004a8580 (299 B). Declarations: native-headers/variants/adorn/Network/Replicator2008.h.
 #include "Network/Replicator2008.h"
 #include "reflection/object.h"
 #include "reflection/property.h"

@@ -1,4 +1,4 @@
-// native-flags: /I{headers}/_scratch_nm2 /DNMC=1 /DNMP=2 /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
+// native-flags: /I{headers}/variants/nm2 /DNMC=1 /DNMP=2 /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 // EXACT 0040a530 143 B: scratch (_scratch_nm2) v8tree/PropertyChanged.h inline copy ctor property(o.property) + reflection/property.h inline Property copy ctor ConstProperty(o.getDescriptor(), o.getInstance()) (NMC=1, NMP=2); the unit-local copy-ctor definitions were removed.
 // 2008-06 native Notifier<Class, Event>::raise instances, second batch (inactive); companion of NotifierRaiseTemplates2008.cpp.
 // The bodies are the read-only util/Events.h templates (listener loop with RaiseRange; try/catch of std::exception in the

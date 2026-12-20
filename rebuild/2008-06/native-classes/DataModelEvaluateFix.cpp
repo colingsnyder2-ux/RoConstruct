@@ -1,9 +1,9 @@
 // DataModelEvaluateFix.cpp: unguarded copy of DataModelEvaluate.cpp (that file measured 'missing' because its whole body sits
 // inside #ifdef NATIVE_DATAMODEL_EVALUATE_DECLARATIONS, which no build defines). Declarations needed by the blockers below come
-// from scratch overlays in native-headers/_scratch_adorn (util/RunStateOwner.h getIdleCpuPercent, v8world/Contact.h
+// from scratch overlays in native-headers/variants/adorn (util/RunStateOwner.h getIdleCpuPercent, v8world/Contact.h
 // contactFeatureHitRatio, v8world/World.h getThrottlePercentage (no padding needed: numJoints already lands at +0xe4),
 // v8kernel/Kernel.h numLeafBodies/matrixSize/solverIterations). MEASURED EXACT: 1528 B, 00575d90.
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_adorn /I{headers}/datamodel-2008 /I{headers}/engine-world
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/adorn /I{headers}/datamodel-2008 /I{headers}/engine-world
 // 2008-06 native RBX::DataModel::evaluate 00575d90 (1528 B, Evaluator slot) and its static helper report(double)
 // 00575300 (244 B), rows of the DataModel unit (inactive). GUARDED: the body below is byte-identical to the target in
 // a batch-24 experiment (same flags, plus a scratch include overlay that added the missing declarations listed under

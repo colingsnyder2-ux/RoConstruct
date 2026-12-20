@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_wnd
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/wnd
 // 2008-06 DataModel::renderPass3dAdorn 0057a6c0 (239 B, ret 4) on the real DataModel/Workspace/JointsService headers.
 // DataModel members (renderEnabled +0x259, drawId +0x250, forceArrowCursor +0x230, workspace +0x204) come from DataModel.h.
 #include "v8datamodel/DataModel.h"

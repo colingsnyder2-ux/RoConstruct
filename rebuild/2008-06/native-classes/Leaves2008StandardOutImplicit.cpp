@@ -1,4 +1,4 @@
-// native-flags: /I{headers}/_scratch_sout /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /DNATIVE_STANDARDOUT_PENDING
+// native-flags: /I{headers}/variants/sout /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /DNATIVE_STANDARDOUT_PENDING
 // 2008-06 native RBX::StandardOut (scratch_sout, implicit dtor): the donor util/standardout.h declaration (see
 // native-headers/leaves2008/StandardOut2008.h). Original bodies: Notifier<StandardOut, StandardOutMessage>::raise
 // (event, listener) 00569780, print(type, format, ...) 005693a0, StandardOut() 00569530, ~StandardOut 00569590,

@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_q3 /I{headers}
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/q3 /I{headers}
 // R2: Described<RunService, sRunService, FactoryProduct<RunService, Instance, sRunService>>::classDescriptor() 00556430 (same shape as Z3_CameraDescriptor.cpp).
 #include "util/RunStateOwner.h"
 #include "reflection/reflection.h"

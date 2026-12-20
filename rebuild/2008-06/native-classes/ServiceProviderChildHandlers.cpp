@@ -1,8 +1,8 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_service
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/service
 // 2008-06 native RBX::ServiceProvider::onChildAdded 00572ca0 and onChildRemoving 00572b40 (slots 7 / 8 of the ServiceProvider
 // vtable 0082f1bc). Bodies moved out of the NATIVE_APPUNIT570_PENDING block of AppUnit570_2008ServiceProvider.cpp (batch 32
 // measured them IDENTICAL against a Service.h with ServiceAdded/ServiceRemoving(Instance*)); v8tree/Service.h is read-only, so
-// this unit includes the copy in native-headers/_scratch_service (original + those two constructors).
+// this unit includes the copy in native-headers/variants/service (original + those two constructors).
 #include "v8tree/Service.h"
 
 namespace RBX

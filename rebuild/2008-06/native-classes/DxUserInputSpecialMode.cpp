@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/_scratch_dxinput /I{headers}/std-noinline-string /I{headers}/mfc-noinline-pcxstr
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/dxinput /I{headers}/std-noinline-string /I{headers}/mfc-noinline-pcxstr
 // 2008-06 00467d50 (443 B, cdecl bool, free-function spelling ?sub_00467d50@@YA_NXZ; DxUserInput.h also names it
 // isToolboxEnabled). When the main frame's flag (+0x104) is set and a DataModel exists: under a DataModel lock, look up
 // the "ToggleToolbox" verb (VerbContainer at DataModel +0x1c8, 00583380) and return verb->isChecked() (vtable +0xc);

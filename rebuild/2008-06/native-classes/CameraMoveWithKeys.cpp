@@ -1,6 +1,6 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast /U_RELEASEASSERT /I{headers}/_scratch_adorn
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast /U_RELEASEASSERT /I{headers}/variants/adorn
 // 2008-06 native RBX::Camera::moveWithKeys(const MovementKeys&, int) 005ce6e0 (640 B), inactive recovery.
-// Scratch Camera.h (native-headers/_scratch_adorn/v8datamodel/Camera.h) only turns `private:` into `public:`.
+// Scratch Camera.h (native-headers/variants/adorn/v8datamodel/Camera.h) only turns `private:` into `public:`.
 // Body: any key held -> speed 2 / 4 (count > 0x3c) / 8 (count > 0x78); the camera coordinate frame moves along its look and
 // right vectors (up|w forward, down|s back, right|d right, left|a left); the camera type is forced to FIXED (setCameraType
 // inline), the goal takes the frame (cameraGoal +0x174), goalToCamera 005cdf70, and the focus becomes translation + look * 20

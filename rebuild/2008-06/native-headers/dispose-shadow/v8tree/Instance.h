@@ -1,5 +1,5 @@
 // dispose-shadow: per-unit shadow of v8tree/Instance.h for DisposeFix2008 TU only.
-// Copy of native-headers/_scratch_famA/v8tree/Instance.h (FamA lane): static predelete(Instance*)
+// Copy of native-headers/variants/famA/v8tree/Instance.h (FamA lane): static predelete(Instance*)
 // is public here so Creatable<Instance>::Deleter::operator() can be defined in-unit, letting
 // dispose() inline it (predelete + scalar delete) as in the original 0048ee50 body.
 #pragma once

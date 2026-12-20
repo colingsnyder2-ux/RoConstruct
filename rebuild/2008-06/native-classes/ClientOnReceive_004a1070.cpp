@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_onrecv /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source /I{headers}/boost-noinline-shared-destructor
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/onrecv /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source /I{headers}/boost-noinline-shared-destructor
 // 2008-06 native RBX::Network::Client::OnReceive 004a1070 (inactive). Shape after the donor tools/rbxgs
 // Client/Network/Client.cpp; the original's catch handlers all resume at one label (each catch ends with
 // `return RR_CONTINUE_PROCESSING;`). Scratch headers: Client2008.h + event_ConnectionFailed (00970bb4),

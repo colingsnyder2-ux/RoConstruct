@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_wnd
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/wnd
 // OnMessage4bb: EXACT. OnDestroy: NOT BYTE-EXACT (101 B = target size; only the order of the [esi+0xb8] load vs the [esi+0xb4]=0 store differs).
 // render(bool): NOT BYTE-EXACT (360 B vs 351 B target; ebx register allocation: target keeps bl=1 for EH state restores).
 // 2008-06 CRobloxWnd members on the real CRobloxView.h declarations: render(int) 0045bc80 (351 B, ret 4),

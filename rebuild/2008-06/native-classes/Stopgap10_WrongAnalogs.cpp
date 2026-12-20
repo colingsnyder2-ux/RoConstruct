@@ -1,5 +1,5 @@
 // STOPGAP: functional rewrites of two wrong-analog functions (analog code right, constant data wrong), not exact
-// native-flags: /I{headers}/_scratch_misc /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/_scratch_spatial
+// native-flags: /I{headers}/variants/misc /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/spatial
 // 00659b60 RBX::sub_00659b60 (grid-level search, see SpatialHashSub00659b60.cpp): original data int at 009625b4 is 0x20 (analog had 0).
 // 005ca3c0 NavKeys::leftRightASDW: original float at 0081c3b8 is -1.0f (analog had 0): [this+6] ? 1 : [this+7] ? -1 : 0.
 #include "v8world/SpatialHash2008.h"

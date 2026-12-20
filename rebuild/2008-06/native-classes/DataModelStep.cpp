@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_wnd
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/wnd
 // 2008-06 DataModel::step(float) 00578e50 (155 B, ret 4) and the sub-step it calls, 00578ca0 (428 B, ret 4, INFERRED name doStep).
 // Uses the real DataModel/Workspace headers (scratch DataModel.h adds the two declarations).
 #define RBX_PROFILING_MARK_NOINLINE   // 2008 calls Mark::Mark 005c3f80 / ~Mark 005c42d0 out of line here

@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/_scratch_dxinput /I{headers}/uievent-native
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/dxinput /I{headers}/uievent-native
 // 2008-06 RBX::DxUserInput::processKeyboard 004681b0 (738 B): drain buffered keyboard data under the DataModel lock.
 // While the main frame exists, a key press whose virtual key (MapVirtualKeyEx type 1, else sub_00469c60) is PrintScreen
 // posts WM_COMMAND 0x80fc (and the key event is still posted); for F1, F4, or any key while the main window flag

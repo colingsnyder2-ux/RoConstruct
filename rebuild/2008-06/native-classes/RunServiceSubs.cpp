@@ -1,4 +1,4 @@
-// native-flags: /I{headers}/_scratch_runsvc /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
+// native-flags: /I{headers}/variants/runsvc /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 // RunService per-frame helpers called by runProc 00555190 (names are placeholders; see AppUnit54C_2008RunService.cpp).
 #include "util/RunStateOwner.h"
 #include "v8datamodel/DataModel.h"

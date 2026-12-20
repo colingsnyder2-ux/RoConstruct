@@ -1,6 +1,6 @@
 // 2008-06 native RBX::Render::RenderScene::allocateProxies 00504290 (inactive). Body follows the openrbx RenderLib/RenderScene.cpp analog.
 // INFERRED: Mesh::dropShadowMesh (00502a40) declared in the scratch copy of ViewNew/RenderBaseMesh.h.
-// native-flags: /I{headers}/_scratch_mesh /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
+// native-flags: /I{headers}/variants/mesh /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
 #include "RenderLib/RenderSceneRender2008.h"
 #include "ViewNew/RenderBaseMesh.h"
 #include <GLG3D/RenderDevice.h>

@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_repl /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/repl /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
 // Real 2008-06 Replicator::addReplicationData (004b52b0) and Replicator::onDescendentAdded (004aff70)
 // against Network/Replicator2008.h (replaces ZN_Replicator_004b52b0.obj and ZN_Replicator_004aff70.obj stand-ins).
 #define NATIVE_REPLICATOR_NO_STATS_ITEM

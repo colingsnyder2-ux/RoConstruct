@@ -1,4 +1,4 @@
-// native-flags: /I{headers}/_scratch_reg /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
+// native-flags: /I{headers}/variants/reg /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 // 2008-06 native RBX::RunService::getIdleCpuPercent 00575690 (72 B). Declaration from the scratch RunStateOwner.h copy.
 // INFERRED: idle = max(0, 1 - (1/framePeriod) * (t1d8 + t1d0 + t1c8), 0) * 100 (the dutyCycle() sum, name provisional).
 #include "util/RunStateOwner.h"

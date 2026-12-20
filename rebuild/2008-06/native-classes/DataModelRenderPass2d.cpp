@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_wnd /fp:fast
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/wnd /fp:fast
 // NOT BYTE-EXACT: 1291 B (target size) but frame 0x104 vs 0xf4 (4 extra locals in the text/rect block) and push ebx/esi scheduling differ. 2008-06 RBX::DataModel::renderPass2d 0057a1b0, working copy of AutoRecover_0057a1b0.cpp with header fixes (Hopper.h + LocalBackpack2008.h includes, getLocalPlayer, /fp:fast).
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h"

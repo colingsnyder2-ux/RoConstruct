@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_V3
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/V3
 // 0045ba90 CRobloxWnd::createRenderDevice (INFERRED name; the server unit calls it attach/createRenderDevice).
 // Makes the window current, rejects the "GDI Generic" renderer, creates + inits the G3D RenderDevice (auto_ptr reset
 // at +0xac), flags beginImmediately (+0x88) -> enableAlphaWrite (0045ae70), checks glGetError.

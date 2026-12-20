@@ -1,7 +1,7 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/_scratch_spatial
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/spatial
 // 2008-06 native RBX::helpers of SpatialHash::onPrimitiveExtentsChanged: unionOf 006595d0, floorCells 006592b0, computeMinMax 00659510 (skeletons: mined analogs src/2008-06/0065a950.cpp / 0065a5d0.cpp / 006595d0.cpp).
 // SpatialHash2008.h is read-only and lacks SpatialBox / changeMinMax / computeMinMax, so this unit includes the copy in
-// native-headers/_scratch_spatial (original plus those declarations); drop the /I flag when the owner adds them.
+// native-headers/variants/spatial (original plus those declarations); drop the /I flag when the owner adds them.
 #include "v8world/SpatialHash2008.h"
 #include "v8world/Primitive2008.h"
 #include "v8world/Contact2008.h"
