@@ -1,4 +1,4 @@
-// native-flags: /O2 /EHsc /MD /GS- /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
+// native-flags: /O2 /EHsc /MD /GS-
 // =============================================================================
 // DS_HuffmanEncodingTree.cpp
 // =============================================================================
