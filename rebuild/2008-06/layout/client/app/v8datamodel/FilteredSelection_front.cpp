@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /DNDEBUG /D_MBCS /I{headers}/boost-explicit-shared-assignment /I{headers}/selection-front-size
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /DNDEBUG /D_MBCS /I{headers}/variants/boost-explicit-shared-assignment /I{headers}/variants/selection-front-size
 // 0057ea40 hand-written: FilteredSelection<PVInstance>::front; overlay header selection-front-size tests size() > 0 (original: sar/jbe, not empty())
 #undef _RELEASEASSERT
 #include "tool/ToolsArrow.h"

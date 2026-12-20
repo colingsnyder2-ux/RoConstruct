@@ -114,7 +114,7 @@ namespace RBX
 // 00575060 ?doHttpGet@DataModel@RBX@@CA?AV?$basic_string@...@std@@V34@@Z and 00575120 ?doHttpPost@DataModel@RBX@@CA...V34@0@Z
 // (registry; private statics, the httpGet / httpPost workers of the same DataModel.cpp object). Donor
 // tools/rbxgs/Client/App/v8datamodel/DataModel.cpp doHttpGet / doHttpPost. 2008 shape: the result string, a
-// temporary Http(url.c_str()) (url +0, additionalHeaders +0x1c, both destroyed inline: /I{headers}/http-native has
+// temporary Http(url.c_str()) (url +0, additionalHeaders +0x1c, both destroyed inline: /I{headers}/variants/http-native has
 // the implicit inline ctor/dtor) and Http::get 00569ae0; doHttpPost builds Http(url), an istringstream of data and
 // Http::post(istream&, true, result).
 // BLOCKED: the core v8datamodel/DataModel.h does not declare them. Proposal, in its private section:

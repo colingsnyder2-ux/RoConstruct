@@ -1,4 +1,4 @@
-// native-flags: /I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
+// native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 // 0066f6e0 AssemblyStage::onEdgeRemoving hand-written (shape of the donor AssemblyStage)
 // roc-sym: ?onEdgeRemoving@AssemblyStage@RBX@@UAEXPAVEdge@2@@Z
 // PARKED: bytes exact (100.00) but inlined IPipelined::inStage(IStage*) leaves an extra COMDAT (thr5 fails: defs canonical lacks)

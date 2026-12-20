@@ -1,4 +1,4 @@
-// native-flags: /O2 /GS- /EHsc /MD /fp:fast /I{headers}/pbb-surface-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
+// native-flags: /O2 /GS- /EHsc /MD /fp:fast /I{headers}/variants/pbb-surface-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
 #include "ViewNew/PBBMesh.h"
 #include "ViewNewBrickBuild2008/BrickMeshCache2008.h"
 #include "RenderLib/ViewBase2008.h"

@@ -16,9 +16,9 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded /I{headers}/engine-world
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded /I{headers}/engine-world
 // 2008-06 v8world/Primitive.cpp rows of the application range 005e4000..005e8000 (inactive native unit) declared by the
-// committed part-embedded Primitive declaration (native-headers/part-embedded/v8world/Primitive.h, read-only, put first
+// committed part-embedded Primitive declaration (native-headers/variants/part-embedded/v8world/Primitive.h, read-only, put first
 // on the include path as for the app-unit5ec / app-unit5f0 surface rows) and the engine-world v8world/World.h
 // (read-only). /fp:fast. The bodies follow the bytes (2008 setCanCollide / setCanSleep have no drag test and
 // setCanSleep no world notification). Verified by tests/record_native_app_unit5e4.py.

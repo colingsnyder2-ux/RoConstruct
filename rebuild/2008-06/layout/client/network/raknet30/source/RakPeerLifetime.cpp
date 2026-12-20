@@ -1,4 +1,4 @@
-// native-flags: /O2 /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /U_RELEASE /FImalloc.h /I{headers}/../layout/libraries/raknet30-2008/Source /I{headers}/value-set-inline
+// native-flags: /O2 /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /U_RELEASE /FImalloc.h /I{headers}/../layout/libraries/raknet30-2008/Source /I{headers}/variants/value-set-inline
 // =============================================================================
 // RakPeer__RakPeerLifetime.cpp
 // =============================================================================

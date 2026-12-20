@@ -5,7 +5,7 @@
 //                read by skipWhitespace 0058cac1, removeTag 0058d22f and findNextToken 0058d2f0.
 // TextXmlParser keeps a std::map<std::string, std::string> at +0x28 (declared `entities` by XmlSerializer.h; parse
 // 0058f6c0 fills it with the legacy hash of each embedded binary content and maps <hash> names through it).
-// Built with native-headers/writer-2008 ahead of native-headers (as WorkspaceXmlWriter.cpp is): that variant of the
+// Built with native-headers/variants/writer-2008 ahead of native-headers (as WorkspaceXmlWriter.cpp is): that variant of the
 // read-only v8xml owner header declares the TextXmlWriterWithEmbeddedContent ContentProvider at +0x48, read by
 // serializeNode 0058f3e6 before the getContent call 00561f20.
 //   vtables: TextXmlWriter 0080ea1c (slot 0 serialize 0058e810, slot 1 serializeNode 0058ecb0),

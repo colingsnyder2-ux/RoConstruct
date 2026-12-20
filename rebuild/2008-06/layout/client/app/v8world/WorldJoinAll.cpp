@@ -1,4 +1,4 @@
-// native-flags: /I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /DNDEBUG /D_MBCS /I{headers}/engine-world
+// native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /DNDEBUG /D_MBCS /I{headers}/engine-world
 // RBX::World::joinAll 005ea880 as its own unit, no afx prelude. The mined fresh/AppUnit5E8_2008World unit is the first definer in canonical.
 // Body identical to AppUnit5E8_2008World.cpp (exact at 005ea880).
 #undef _RELEASEASSERT

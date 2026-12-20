@@ -37,9 +37,9 @@
 // Codegen analog: bodies follow the donor tools/rbxgs v8datamodel/ModelInstance.cpp shape; the recorder proves each
 // against the bytes and every call / data target.
 // Prove flags: /U_RELEASEASSERT as stated above (getTypedParent's rbx_static_cast assert otherwise keeps
-// isTopLevelPVInstance out of line in 00584310 / 00584360); {headers}/part-embedded for the 2008 PartInstance /
-// Primitive (005834f0, 00584d80); {headers}/pv-parent for the iterative noinline getTypedRoot<PVInstance> (005836d0).
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT /I{headers}/part-embedded /I{headers}/pv-parent
+// isTopLevelPVInstance out of line in 00584310 / 00584360); {headers}/variants/part-embedded for the 2008 PartInstance /
+// Primitive (005834f0, 00584d80); {headers}/variants/pv-parent for the iterative noinline getTypedRoot<PVInstance> (005836d0).
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT /I{headers}/variants/part-embedded /I{headers}/variants/pv-parent
 #include "v8datamodel/ModelInstance.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8world/Primitive.h"
@@ -175,7 +175,7 @@ namespace RBX
 			modifiers.erase(std::find(modifiers.begin(), modifiers.end(), modifier));
 	}
 
-	// 005834f0: exact only with the 2008 PartInstance (embedded Primitive at +0x228, native-headers/part-embedded).
+	// 005834f0: exact only with the 2008 PartInstance (embedded Primitive at +0x228, native-headers/variants/part-embedded).
 	const Primitive* ModelInstance::getBiggestPrimitive() const
 	{
 		const PartInstance* primaryPart = getPrimaryPartConst();
@@ -340,7 +340,7 @@ namespace RBX
 	// tool/DragUtilities.h has no 2008 declaration of it.
 	void collectPrimitives(const Instance* object, std::vector<Primitive*>& output); // 0060f340
 
-	// 00584d80: exact only with the 2008 Primitive (geometry +0x9c, native-headers/part-embedded) and inline
+	// 00584d80: exact only with the 2008 Primitive (geometry +0x9c, native-headers/variants/part-embedded) and inline
 	// Extents::zero / negativeInfiniteExtents (00583860 / 00583920 are their COMDAT bodies; proposal).
 	// The original fills a vector<Primitive*> through collectPrimitives 0060f340 (cdecl, add esp 8), not the donor
 	// DragUtilities::getPrimitivesConst.

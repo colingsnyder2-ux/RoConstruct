@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded
 // mm 2026-12-13: 2008-06 native RBX::GlueJoint::putInKernel 00647190 alone. Replaces the n55 KernelMimic.obj extract
 // (rbxgs .i with NativePrimitiveBodyView / NativeBodyPVView stand-ins, .debug$F reloc zeroing). That extract called
 // ?updatePV@NativeBodyPVView, which KernelGetPVStub.cpp defines EMPTY, so the shipped body skipped Body::updatePV 00599360.

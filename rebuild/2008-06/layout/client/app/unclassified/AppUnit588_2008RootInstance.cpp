@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /DNOMINMAX /fp:fast /U_RELEASEASSERT /I{headers}/engine-world /I{headers}/part-embedded
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /DNOMINMAX /fp:fast /U_RELEASEASSERT /I{headers}/engine-world /I{headers}/variants/part-embedded
 // Flags: document-swap profile (work/2008-06/shared-layouts/document-swap-current.json), VS2008 RTM 21022, /fp:fast
 // /U_RELEASEASSERT, as tests/record_native_app_unit588_2008.py builds it. The earlier flags line spelled the profile as
 // words, so prove.py compiled this unit with no /O2 (batch 26: 47 -> 131 exact with the explicit flags; 32 /Od-only Wml/STL COMDAT matches lost).
@@ -18,7 +18,7 @@
 //   * RootInstance() 00591580: `new World` allocates 0x114, the size of the 2008 World of
 //     native-headers/engine-world (the donor World is 0xb8), hence /I{headers}/engine-world on the flags line (batch 40).
 //   * insertSpawnLocation 005910a0 reads SpawnLocation::neutral at +0x400, which needs the 2008 PartInstance of
-//     native-headers/part-embedded (pending build only).
+//     native-headers/variants/part-embedded (pending build only).
 //   * insertInstances 005911d0 (decoded 2026-11-19, 825 bytes, ret 0x10): if requestedParent is set and
 //     !contains(requestedParent) 005574b0, only std::for_each 005903f0 with boost::bind(&Instance::setParent 0055a8f0,
 //     _1, requestedParent) and return. Otherwise a local vector<shared_ptr<Instance>> (push_back 00420110, dtor

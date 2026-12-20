@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/writer-2008 /DNATIVE_APPUNIT58C_PENDING
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/variants/writer-2008 /DNATIVE_APPUNIT58C_PENDING
 // XmlNameValuePair::toString after the rbxgs donor (v8xml/XmlElement.cpp).
 #include "v8xml/XmlElement.h"
 #include "v8xml/XmlSerializer.h"

@@ -1,5 +1,5 @@
 // 2008-06 native recovery (inactive): PartInstance property accessors/setters with no other out-of-line definition.
-// Layout from native-headers/part-embedded/v8datamodel/PartInstance.h (Primitive embedded at +0x228, IRenderable at
+// Layout from native-headers/variants/part-embedded/v8datamodel/PartInstance.h (Primitive embedded at +0x228, IRenderable at
 // +0x1cc). Bodies follow the donor tools/rbxgs PartInstance.cpp shape, corrected to the 2008 bytes.
 #undef _RELEASEASSERT
 // The 2008 Body / Contact / ContactConnector / GeoPair path of part-embedded v8world/Primitive.h (render3dAdorn

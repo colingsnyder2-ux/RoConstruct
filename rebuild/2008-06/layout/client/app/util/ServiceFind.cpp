@@ -11,7 +11,7 @@
 //     doDeclare<sC>) and the serviceArray store (shared_count assignment 004025b0).
 //   * The original calls the shared_ptr<Instance> destructor out of line (00600660, twice per row), while the
 //     create<C>() const rows of the same unit (counted by app-unit448) inline it. The recorder therefore compiles this
-//     unit with native-headers/boost-noinline-shared-destructor first on the include path, the profile
+//     unit with native-headers/variants/boost-noinline-shared-destructor first on the include path, the profile
 //     record_native_app_unit454_2008.py and record_native_service_history.py use for their find rows.
 // The template definitions are the ones native-classes/AppUnit448_2008Services.cpp, AppUnit454_2008WndServices.cpp
 // and AppUnit48C_2008Services.cpp use (v8tree/Service.h and util/Object.h declare them without bodies).
@@ -74,7 +74,7 @@ namespace RBX
 //     getClassIndex<Server>() (call_once 00557330 on callDoGetClassIndex<Server> 004a1d00 with the flag 00970d18, then
 //     doGetClassIndex<Server> 004a1760: function-local static newIndex() 00572690), the serviceArray resize 004124c0 /
 //     lookup, else findServiceByClassName(Server::className()) 00572a90 and the serviceArray store.
-//   * Built with native-headers/boost-noinline-shared-destructor first on the include path (the original calls the
+//   * Built with native-headers/variants/boost-noinline-shared-destructor first on the include path (the original calls the
 //     shared_ptr<Instance> destructor out of line), the profile of native-classes/AppUnit450ServiceFind.cpp.
 // The template definitions are the ones native-classes/AppUnit450ServiceFind.cpp uses (v8tree/Service.h and
 // util/Object.h declare them without bodies).

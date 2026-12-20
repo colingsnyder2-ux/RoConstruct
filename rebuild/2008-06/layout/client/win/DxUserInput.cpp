@@ -23,7 +23,7 @@
 #include "util/DxUserInput.h"
 #include "v8datamodel/DataModel.h"
 #include "util/Object.h"
-#include "v8datamodel/Workspace.h"   // processMouse 004685b0 calls Workspace::onWrapMouse 005a0220 (through /I{headers}/uievent-native)
+#include "v8datamodel/Workspace.h"   // processMouse 004685b0 calls Workspace::onWrapMouse 005a0220 (through /I{headers}/variants/uievent-native)
 
 
 // Identity-tier placeholder helpers (bodies byte-proved in Inferred_00469f50.cpp / Inferred_00469360.cpp /
@@ -442,7 +442,7 @@ namespace RBX
 	// goes to Workspace::onWrapMouse 005a0220 (workspace +0x204) and posts MOUSE_DELTA then MOUSE_MOVE; a move without
 	// delta posts MOUSE_MOVE only.
 	// Batch 39: no longer guarded. v8datamodel/Workspace.h (onWrapMouse 005a0220) now compiles here through the
-	// include-path profile /I{headers}/uievent-native, whose util/UIEvent.h forwards to util/UIEvent2008.h, so the
+	// include-path profile /I{headers}/variants/uievent-native, whose util/UIEvent.h forwards to util/UIEvent2008.h, so the
 	// donor gui/GuiEvent.h -> util/UIEvent.h chain no longer redefines RBX::UIEvent (the former C2011). The button
 	// cases use the inline CWnd::PostMessage (openrbx Client/win/DxUserInput.cpp `PostMessage(WM_USER + 0xbb)`; the
 	// target reloads the window pointer into eax as the inline afxwin.inl body does). Remaining difference

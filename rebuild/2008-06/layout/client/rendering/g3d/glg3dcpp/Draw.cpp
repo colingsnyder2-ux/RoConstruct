@@ -13,7 +13,7 @@
 #include "GLG3D/RenderDevice.h"
 #include "GLG3D/GLCaps.h"
 #include "G3D/MeshAlg.h"
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string
 #include "AppDraw/Draw.h"
 #include "AppDraw/DrawAdorn.h"
 #include "AppDraw/HitTest.h"

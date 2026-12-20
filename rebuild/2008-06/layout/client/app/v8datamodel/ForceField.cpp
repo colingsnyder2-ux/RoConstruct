@@ -46,7 +46,7 @@ static void renderPart(boost::shared_ptr<Instance> instance, Adorn* adorn, int c
 	if (PartInstance* part = dynamic_cast<PartInstance*>(instance.get()))
 	{
 		// 0062d241: fld [part+0x328], the part-embedded PartInstance alphaModifier (the native-flags line now selects
-		// /I{headers}/part-embedded, as Explosion's unit does); the original draws when it is non-zero.
+		// /I{headers}/variants/part-embedded, as Explosion's unit does); the original draws when it is non-zero.
 		if (part->getAlphaModifier() != 0.0f)
 		{
 			float a = (cycle < 15 ? cycle : 30 - cycle) * (1.0f / 15.0f);

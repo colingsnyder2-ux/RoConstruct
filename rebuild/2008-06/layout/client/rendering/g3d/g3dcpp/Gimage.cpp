@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/g3d-image-2008 /I{headers}/../../../tools/libs/g3d-6.09/source/png
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/variants/g3d-image-2008 /I{headers}/../../../tools/libs/g3d-6.09/source/png
 // 2008-06 native G3DGImage (inactive): upstream tools/libs/g3d-6.09/source/G3Dcpp/GImage.cpp, verbatim.
 #line 1 ".\\G3Dcpp\\GImage.cpp"
 /**
