@@ -70,8 +70,6 @@ extern "C" int __fastcall fn_00575820(void* self, int unusedEdx);
 extern "C" int fn_00548cb0(void);
 extern "C" void __fastcall fn_0045ad50(void* self, int unusedEdx);   // GWindow::makeCurrent
 extern "C" void __fastcall fn_0045beb0(void* self, int unusedEdx);   // CRobloxWnd::sub_0045beb0
-extern "C" void __fastcall fn_0047ce40(void* self, int unusedEdx);   // RenderDevice::beginFrame
-extern "C" void __fastcall fn_0047cea0(void* self, int unusedEdx);   // RenderDevice::endFrame
 extern "C" void __fastcall fn_0045e6c0(void* self, int unusedEdx, void* arg); // CRobloxWnd::draw
 extern "C" void __fastcall fn_005c3f80(void* mark, int unusedEdx, void* profiler, bool b); // Profiling::Mark ctor
 extern "C" void __fastcall fn_005c42d0(void* mark, int unusedEdx);   // Profiling::Mark dtor
@@ -102,10 +100,10 @@ extern "C" bool __fastcall fn_0045e910(char* self, int unusedEdx)
 		} else {
 			fn_005c3f80(mark, 0, *(void**)(self + 0x98), true);
 			fn_0045beb0(self, 0);
-			fn_0047ce40(*(void**)(self + 0xac), 0);
+			(*(G3D::RenderDevice**)(self + 0xac))->beginFrame();
 			fn_0045e6c0(self, 0, (void*)1);
 			drawn = true;
-			fn_0047cea0(*(void**)(self + 0xac), 0);
+			(*(G3D::RenderDevice**)(self + 0xac))->endFrame();
 			self[0x8a] = 1;
 			if (self[0x8b] == 0) {
 				char* s = (char*)&CRenderSettings::singleton();

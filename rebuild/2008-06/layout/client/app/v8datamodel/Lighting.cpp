@@ -373,7 +373,6 @@ extern "C" void __fastcall fn_0040db00(void* self, StackPtr desc);              
 extern "C" void* __fastcall fn_0056b620(void* self, StackPtr src);                 // SignalDescriptor::findSignalInstance
 extern "C" void __fastcall fn_005e1f00(void* self, StackPtr arg, StackInt zero);   // signal1::operator()
 extern "C" int fn_004651c0(int a1);
-extern "C" void __fastcall fn_00555350(void* self);                                // RunService::invalidateRunViews
 
 
 #include <stdlib.h>

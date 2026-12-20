@@ -20,7 +20,6 @@
 extern "C" char g_0097a630[];
 
 // INFERRED: GettingUp::~GettingUp() (00667ec0). Two polymorphic bases emit the two
-extern "C" void* __fastcall fn_00793d50(void* self);
 extern "C" void __cdecl fn_0056b620();
 extern "C" void __cdecl fn_005e1f00();
 
@@ -38,7 +37,7 @@ struct LocalGettingUp : LocalBase
 {
     __forceinline virtual ~LocalGettingUp()
     {
-        void* p = fn_00793d50(this);
+        void* p = ((RBX::HUMAN::HumanoidState*)this)->getHumanoid();
         void* key = p ? static_cast<char*>(p) + 20 : 0;
         void* found = ((ThisFn_0056b620)(void*)fn_0056b620)(g_0097a630, key);
         if (found)

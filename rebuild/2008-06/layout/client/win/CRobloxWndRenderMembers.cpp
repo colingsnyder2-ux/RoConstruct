@@ -19,9 +19,9 @@
 #include "CRobloxView.h"
 #include "v8datamodel/DataModel.h"
 #include "GLG3D/RenderDevice.h"
+#include "util/RunStateOwner.h"
 #include <G3D/Stopwatch.h>
 
-extern "C" void __fastcall fn_005555e0(void* self, int unusedEdx, void* view);   // RunService::runViewValid(IRunView*) INFERRED
 struct StandardOutOpaque;   // INFERRED: StandardOut singleton 00569620 (cdecl, hidden slot), print 00416e10
 extern "C" boost::shared_ptr<StandardOutOpaque>* fn_00569620(boost::shared_ptr<StandardOutOpaque>* out);
 extern "C" void __fastcall fn_00416e10(StandardOutOpaque* self, int unusedEdx, int type, const std::exception& e);
@@ -81,6 +81,6 @@ void CRobloxWnd::render(bool render2d)   // scratch CRobloxView.h declares rende
 		fn_00416e10(so.get(), 0, 3, e);
 	}
 	if (slot_78)
-		fn_005555e0(slot_78.get(), 0, static_cast<RBX::IRunView*>(this));
+		slot_78->runViewValid(this);
 	renderDevice->popState();
 }
