@@ -28,14 +28,3 @@ extern "C" {
 		out[2] = *(float*)(self + 0x278);
 	}
 }
-#pragma comment(linker, "/alternatename:_fn_004117b0=@fn_004117b0@8")
-#pragma comment(linker, "/alternatename:@fn_004117b0@4=@fn_004117b0@8")
-#pragma comment(linker, "/alternatename:_fn_0045aef0=@fn_0045aef0@8")
-#pragma comment(linker, "/alternatename:@fn_0045aef0@4=@fn_0045aef0@8")
-#pragma comment(linker, "/alternatename:_fn_005834b0=@fn_005834b0@8")
-#pragma comment(linker, "/alternatename:@fn_005834b0@4=@fn_005834b0@8")
-#pragma comment(linker, "/alternatename:_fn_004d6fe0=@fn_004d6fe0@8")
-#pragma comment(linker, "/alternatename:@fn_004d6fe0@4=@fn_004d6fe0@8")
-#pragma comment(linker, "/alternatename:_fn_004d6f80=@fn_004d6f80@12")
-#pragma comment(linker, "/alternatename:@fn_004d6f80@8=@fn_004d6f80@12")
-#pragma comment(linker, "/alternatename:@fn_004d6f80@4=@fn_004d6f80@12")

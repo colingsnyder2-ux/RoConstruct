@@ -29,7 +29,6 @@ extern const char g_vtable_0080b730[];
 
 extern "C" void fn_007fcd10(void);
 
-#pragma comment(linker, "/alternatename:fn_007fcd10=??__F?prop_SkyRt@Sky@RBX@@2V?$BoundProp@VTextureId@RBX@@$00@Reflection@2@A@@YAXXZ")
 
 extern "C" void fn_007fcd10(void)
 {

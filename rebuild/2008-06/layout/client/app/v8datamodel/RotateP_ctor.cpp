@@ -39,7 +39,6 @@ struct Factory {
 };
 
 // INFERRED: thiscall(ecx, 1 stack arg) is ABI-compatible with fastcall(ecx, dummy edx, 1 stack arg)
-#pragma comment(linker, "/alternatename:?fn_005e41d0@Factory@@QAEHPAX@Z=@fn_005e41d0@12")
 
 extern "C" Factory* __fastcall fn_005e4c60(Factory* self, int unusedEdx)
 {

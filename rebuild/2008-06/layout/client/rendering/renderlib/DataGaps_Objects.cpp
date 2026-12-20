@@ -23,13 +23,9 @@
 extern "C" { char raw_g_0097dad4[sizeof(std::string)]; }
 #pragma comment(linker, "/alternatename:?g_0097dad4@@3V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A=_raw_g_0097dad4")
 extern "C" { char raw_g_0097da68[sizeof(std::string)]; }
-#pragma comment(linker, "/alternatename:?g_0097da68@@3V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A=_raw_g_0097da68")
 extern "C" { char raw_g_0097daa0[sizeof(std::string)]; }
-#pragma comment(linker, "/alternatename:?g_0097daa0@@3V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A=_raw_g_0097daa0")
 extern "C" { char raw_g_0097f3b4[sizeof(std::string)]; }
-#pragma comment(linker, "/alternatename:?g_0097f3b4@@3V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A=_raw_g_0097f3b4")
 extern "C" { char raw_g_0097386c[sizeof(G3D::CoordinateFrame)]; }
-#pragma comment(linker, "/alternatename:?g_0097386c@@3VCoordinateFrame@G3D@@A=_raw_g_0097386c")
 extern "C" { char raw_g_973908[sizeof(G3D::VAR)]; }
 #pragma comment(linker, "/alternatename:?g_973908@@3VVAR@G3D@@A=_raw_g_973908")
 extern "C" { char raw_g_973960[sizeof(G3D::VAR)]; }

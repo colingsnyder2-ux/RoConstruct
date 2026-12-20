@@ -32,7 +32,3 @@ extern "C" {
 	void* __cdecl fn_0045fe10() { return g_0081a39c; }
 }
 #pragma comment(linker, "/alternatename:@fn_006a0e24@8=??0CMDIChildWnd@@QAE@XZ")
-#pragma comment(linker, "/alternatename:@fn_00412cf0@4=_fn_00412cf0")
-#pragma comment(linker, "/alternatename:@fn_00412cf0@8=_fn_00412cf0")
-#pragma comment(linker, "/alternatename:@fn_0045fe10@4=_fn_0045fe10")
-#pragma comment(linker, "/alternatename:@fn_0045fe10@8=_fn_0045fe10")

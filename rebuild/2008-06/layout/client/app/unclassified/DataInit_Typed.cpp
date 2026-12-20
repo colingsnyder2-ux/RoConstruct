@@ -54,7 +54,6 @@ extern "C" const float g_00827278 = 1.2f;
 extern "C" const float g_00827298 = 1.4f;
 extern "C" const float g_0082740c = -0.4f;   // exe bytes becccccd = -0.4f (an earlier note said -0.1f)
 extern "C" const float g_0081c3b8 = -1.0f;
-#pragma comment(linker, "/alternatename:?g_0081c3b8@@3MA=_g_0081c3b8")
 extern "C" const char g_0082e320[] = "DontReport";
 extern "C" const char g_0082e32c[] = "ErrorReporting";
 char g_0082e380[] = "IgnoreAssert"; // mangled ?g_0082e380@@3PADA

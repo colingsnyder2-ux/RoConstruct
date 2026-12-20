@@ -29,5 +29,3 @@ extern "C" void* __cdecl fn_005bb320_c() {
 }
 
 // _fn_006a0920 is bound to the real ??2@YAPAXI@Z (mfc90 operator new) by canonical.rsp; the alias to this stopgap conflicted.
-#pragma comment(linker, "/alternatename:@fn_006a0920@12=@fn_006a0920_fc@12")
-#pragma comment(linker, "/alternatename:?G1_func_005bb320@@YAXXZ=_fn_005bb320_c")

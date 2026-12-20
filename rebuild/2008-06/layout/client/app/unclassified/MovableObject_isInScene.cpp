@@ -25,7 +25,6 @@ struct MO {
 };
 }
 
-#pragma comment(linker, "/alternatename:__imp_?isInScene@MO@Imp@@UBE_NXZ=__imp_?isInScene@MovableObject@Ogre@@UBE_NXZ")
 
 namespace Ogre
 {
