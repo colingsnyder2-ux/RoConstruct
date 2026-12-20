@@ -8746,16 +8746,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/ResizeTool.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/ResizeToolDrag.cpp",
-   "rebuild/2008-06/native-classes/ResizeToolCore.cpp"
-  ],
-  "build": {
-   "flags": ""
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/app/util/RunServiceCreate.cpp": {
   "source": "rebuild/2008-06/native-classes/RunServiceCreate.cpp",
   "build": {
@@ -18352,16 +18342,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/util/ServiceProvider.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/ServiceProvider.cpp",
-   "rebuild/2008-06/native-classes/ServiceProviderChildHandlers.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_service"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/app/util/ServiceSelection.cpp": {
   "source": "rebuild/2008-06/native-classes/ServiceSelection.cpp",
   "build": {
@@ -18372,37 +18352,6 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boost-noinline-shared-destructor"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/util/Sparkles.cpp": {
-  "source": "rebuild/2008-06/native-classes/Sparkles.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::Sparkles (inactive); evidence in native-headers/v8datamodel/Sparkles.h.",
-     "// Verified by tests/record_native_effects.py."
-    ]
-   },
-   {
-    "line": 24,
-    "text": [
-     "// Dynamic initializer 007f8be0."
-    ]
-   },
-   {
-    "line": 42,
-    "text": [
-     "// 0063d710 (123 bytes): Adorn slot 19 (+0x4c) is sparkle()."
-    ]
-   },
-   {
-    "line": 54,
-    "text": [
-     "// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client)."
     ]
    }
   ]
@@ -19533,20 +19482,6 @@
   "source": "rebuild/2008-06/native-classes/CWorkspaceSelection.cpp",
   "build": {},
   "notes": []
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/FlatTool.cpp": {
-  "source": "rebuild/2008-06/native-classes/FlatTool.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string"
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/MoveHandleHit.cpp": {
   "source": "rebuild/2008-06/native-classes/MoveHandleHit.cpp",
@@ -31288,16 +31223,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/ShootTool.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/ShootToolShoot.cpp",
-   "rebuild/2008-06/native-classes/SlingshotToolCore.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/part-embedded"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/DecalGetMaterial.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_004ebe70.cpp",
   "build": {
@@ -32726,32 +32651,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": []
- },
- "rebuild/2008-06/layout/client/app/v8tree/Running.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_006448f0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   },
-   {
-    "line": 11,
-    "text": [
-     "// INFERRED: unknown callees and once_flag global mapped from 006448f0 disassembly"
-    ]
-   },
-   {
-    "line": 14,
-    "text": [
-     "// 00643d00 = jmp 0x6434f0: the call_once body, tail-calls the service-index initializer"
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/v8tree/Server.cpp": {
   "source": "rebuild/2008-06/native-classes/NetworkClientServer2008Server.cpp",
@@ -52576,21 +52475,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/AxisMoveTool_onMouseUp.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_006406a0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast",
-     "// 006406a0 RBX::AxisMoveTool::onMouseUp hand-written unit (R3 manual, body from AxisMoveToolMethods.cpp)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/GroupSelectionVerb_doIt.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_00580c00.cpp",
   "build": {
@@ -53129,21 +53013,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/script/Creator_create.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0049a260.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
-     "// hand-written 0049a260 RBX::FactoryProduct<Client,Peer,sClient>::Creator::create"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/RenderBase__GSceneManager.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_004d7350.cpp",
   "build": {
@@ -53294,21 +53163,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
      "// 00652e90 protected: void __thiscall std::vector<class std::vector<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::allocator<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > >,class std::allocator<class std::vector<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::allocator<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > > > >::_Insert_n(class std::_Vector_const_iterator<class std::vector<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::allocator<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > >,class std::allocator<class std::vector<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::allocator<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > > > >,unsigned int,class std::vector<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::allocator<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > > const &) as its own unit (template mode, extract_fn.py; includes from ScoreHud.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/script/TGenericSlotWrapper_execute.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00620310.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 00620310 public: virtual void __thiscall RBX::Reflection::TGenericSlotWrapper<class FunctionScriptSlot>::execute(class std::vector<class boost::any,class std::allocator<class boost::any> > const &) as its own unit (template mode, extract_fn.py; includes from LuaSignalBridge.cpp), no afx prelude."
     ]
    }
   ]
@@ -53708,21 +53562,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/PropDescriptor_getValue.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_005d7b60.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast",
-     "// 005d7b60 public: virtual class G3D::Vector3 __thiscall RBX::Reflection::PropDescriptor<class RBX::Humanoid,class G3D::Vector3>::GetSetImpl<class G3D::Vector3 const & (__thiscall RBX::Humanoid::*)(void)const ,void (__thiscall RBX::Humanoid::*)(class G3D::Vector3 const &)>::getValue(class RBX::Reflection::DescribedBase const *)const  as its own unit (template mode, extract_fn.py; includes from Humanoid2008.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/vector__Construct_n.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_005eb180.cpp",
   "build": {
@@ -53734,36 +53573,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
      "// 005eb180 public: void __thiscall std::vector<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::allocator<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > >::_Construct_n(unsigned int,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const &) as its own unit (template mode, extract_fn.py; includes from sky.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/BoundProp_getValue.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00633490.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /DNDEBUG /D_MBCS /I{headers}-parent"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /DNDEBUG /D_MBCS /I{headers}-parent",
-     "// 00633490 public: virtual double __thiscall RBX::Reflection::BoundProp<double,1>::BoundPropGetSet<class RBX::Value<double,&char * RBX::sDoubleValue> >::getValue(class RBX::Reflection::DescribedBase const *)const  as its own unit (template mode, extract_fn.py; includes from StopgapLuaPush2008.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/BoundProp_setValue.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0063b260.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /DNDEBUG /D_MBCS /I{headers}-parent"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /DNDEBUG /D_MBCS /I{headers}-parent",
-     "// 0063b260 public: virtual void __thiscall RBX::Reflection::BoundProp<double,1>::BoundPropGetSet<class RBX::Value<double,&char * RBX::sDoubleValue> >::setValue(class RBX::Reflection::DescribedBase *,double const &)const  as its own unit (template mode, extract_fn.py; includes from StopgapLuaPush2008.cpp), no afx prelude."
     ]
    }
   ]
@@ -54840,21 +54649,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/FactoryProduct_getClassName.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0059b5b0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 0059b5b0 FactoryProduct<PartInstance,PVInstance,sPart>::getClassName as its own unit (hand-written: local template definition, as Accoutrement.cpp)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/list_clear.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_00561850.cpp",
   "build": {
@@ -55065,51 +54859,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
      "// 00569780 protected: void __thiscall RBX::Notifier<class RBX::StandardOut,struct RBX::StandardOutMessage>::raise(struct RBX::StandardOutMessage,class RBX::Listener<class RBX::StandardOut,struct RBX::StandardOutMessage> *)const  as its own unit (template mode, extract_fn.py; includes from standardout.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Notifier_raise_Instance.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00557780.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 00557780 protected: void __thiscall RBX::Notifier<class RBX::Instance,struct RBX::DescendantAdded>::raise(struct RBX::DescendantAdded,class RBX::Listener<class RBX::Instance,struct RBX::DescendantAdded> *)const  as its own unit (template mode, extract_fn.py; includes from AppUnit558_2008Instance.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Notifier_raise_Instance_2.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00557d60.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 00557d60 protected: void __thiscall RBX::Notifier<class RBX::Instance,struct RBX::AncestorChanged>::raise(struct RBX::AncestorChanged,class RBX::Listener<class RBX::Instance,struct RBX::AncestorChanged> *)const  as its own unit (template mode, extract_fn.py; includes from AppUnit558_2008Instance.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Notifier_raise_Workspace.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00576450.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/_scratch_dxinput /I{headers}/uievent-native"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/_scratch_dxinput /I{headers}/uievent-native",
-     "// 00576450 protected: void __thiscall RBX::Notifier<class RBX::Workspace,class RBX::DrawChanged>::raise(class RBX::DrawChanged,class RBX::Listener<class RBX::Workspace,class RBX::DrawChanged> *)const  as its own unit (template mode, extract_fn.py; includes from DataModelFunc00577460.cpp), no afx prelude."
     ]
    }
   ]
@@ -59416,20 +59165,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/util/DebugSettings_singleton.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_005b87a0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/Matrix3_fromAxisAngle.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_util_Unit_005df140.cpp",
   "build": {
@@ -59547,36 +59282,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Players_findLocalPlayer.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_00578c20.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_0057f310.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007fe040.cpp",
-   "rebuild/2008-06/native-classes/Inferred_0057b040.cpp",
-   "rebuild/2008-06/native-classes/Inferred_005a0e30.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_00579920.cpp",
-   "rebuild/2008-06/native-classes/007f3530_httpgetinit.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/http-native /I{headers} /DRBX_NATIVE_DATAMODEL_HTTPGET"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/System_alignedFree.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_0057ad70.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005a0e30.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007f4ea0.cpp",
-   "rebuild/2008-06/native-classes/BoostBindStringCallRecovery_005772b0.cpp",
-   "rebuild/2008-06/native-classes/DataModelRecovery_00578ca0.cpp",
-   "rebuild/2008-06/native-classes/DataModelRecovery_0057a6c0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00575820.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/BadCast_2.cpp": {
   "sources": [
@@ -59727,20 +59432,6 @@
      "// server-exact (byte-verified) unit copy of tools/rbxgs/Client/App/roc_espclaude_e9f9dfe69397faf1.cpp for 005ef840",
      "// Binary-derived legacy atlas migration; API/layout from authentic headers.",
      "// Coordinates are observed call arguments, not raw target bytes."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Players_backendProcessing.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_00629ac0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
     ]
    }
   ]
@@ -60243,6 +59934,315 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/Creator_create.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_0049a260.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+     "// hand-written 0049a260 RBX::FactoryProduct<Client,Peer,sClient>::Creator::create"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/reflection/TGenericSlotWrapper_execute.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00620310.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// 00620310 public: virtual void __thiscall RBX::Reflection::TGenericSlotWrapper<class FunctionScriptSlot>::execute(class std::vector<class boost::any,class std::allocator<class boost::any> > const &) as its own unit (template mode, extract_fn.py; includes from LuaSignalBridge.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/DebugSettings_singleton.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_005b87a0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8tree/ServiceProvider.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/ServiceProvider.cpp",
+   "rebuild/2008-06/native-classes/ServiceProviderChildHandlers.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_service"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Sparkles.cpp": {
+  "source": "rebuild/2008-06/native-classes/Sparkles.cpp",
+  "build": {},
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// 2008-06 native RBX::Sparkles (inactive); evidence in native-headers/v8datamodel/Sparkles.h.",
+     "// Verified by tests/record_native_effects.py."
+    ]
+   },
+   {
+    "line": 24,
+    "text": [
+     "// Dynamic initializer 007f8be0."
+    ]
+   },
+   {
+    "line": 42,
+    "text": [
+     "// 0063d710 (123 bytes): Adorn slot 19 (+0x4c) is sparkle()."
+    ]
+   },
+   {
+    "line": 54,
+    "text": [
+     "// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/tool/AxisMoveTool_onMouseUp.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_006406a0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast",
+     "// 006406a0 RBX::AxisMoveTool::onMouseUp hand-written unit (R3 manual, body from AxisMoveToolMethods.cpp)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/reflection/BoundProp_getValue.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00633490.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /DNDEBUG /D_MBCS /I{headers}-parent"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /DNDEBUG /D_MBCS /I{headers}-parent",
+     "// 00633490 public: virtual double __thiscall RBX::Reflection::BoundProp<double,1>::BoundPropGetSet<class RBX::Value<double,&char * RBX::sDoubleValue> >::getValue(class RBX::Reflection::DescribedBase const *)const  as its own unit (template mode, extract_fn.py; includes from StopgapLuaPush2008.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/reflection/BoundProp_setValue.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_0063b260.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /DNDEBUG /D_MBCS /I{headers}-parent"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /DNDEBUG /D_MBCS /I{headers}-parent",
+     "// 0063b260 public: virtual void __thiscall RBX::Reflection::BoundProp<double,1>::BoundPropGetSet<class RBX::Value<double,&char * RBX::sDoubleValue> >::setValue(class RBX::Reflection::DescribedBase *,double const &)const  as its own unit (template mode, extract_fn.py; includes from StopgapLuaPush2008.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/FactoryProduct_getClassName.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_0059b5b0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// 0059b5b0 FactoryProduct<PartInstance,PVInstance,sPart>::getClassName as its own unit (hand-written: local template definition, as Accoutrement.cpp)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/tool/FlatTool.cpp": {
+  "source": "rebuild/2008-06/native-classes/FlatTool.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/Notifier_raise_Instance.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00557780.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// 00557780 protected: void __thiscall RBX::Notifier<class RBX::Instance,struct RBX::DescendantAdded>::raise(struct RBX::DescendantAdded,class RBX::Listener<class RBX::Instance,struct RBX::DescendantAdded> *)const  as its own unit (template mode, extract_fn.py; includes from AppUnit558_2008Instance.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/Notifier_raise_Instance_2.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00557d60.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// 00557d60 protected: void __thiscall RBX::Notifier<class RBX::Instance,struct RBX::AncestorChanged>::raise(struct RBX::AncestorChanged,class RBX::Listener<class RBX::Instance,struct RBX::AncestorChanged> *)const  as its own unit (template mode, extract_fn.py; includes from AppUnit558_2008Instance.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/Notifier_raise_Workspace.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00576450.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/_scratch_dxinput /I{headers}/uievent-native"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/_scratch_dxinput /I{headers}/uievent-native",
+     "// 00576450 protected: void __thiscall RBX::Notifier<class RBX::Workspace,class RBX::DrawChanged>::raise(class RBX::DrawChanged,class RBX::Listener<class RBX::Workspace,class RBX::DrawChanged> *)const  as its own unit (template mode, extract_fn.py; includes from DataModelFunc00577460.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/gui/Players_backendProcessing.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_00629ac0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/gui/Players_findLocalPlayer.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_00578c20.cpp",
+   "rebuild/2008-06/native-classes/TwinInst_0057f310.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_007fe040.cpp",
+   "rebuild/2008-06/native-classes/Inferred_0057b040.cpp",
+   "rebuild/2008-06/native-classes/Inferred_005a0e30.cpp",
+   "rebuild/2008-06/native-classes/TwinInst_00579920.cpp",
+   "rebuild/2008-06/native-classes/007f3530_httpgetinit.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/http-native /I{headers} /DRBX_NATIVE_DATAMODEL_HTTPGET"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/reflection/PropDescriptor_getValue.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_005d7b60.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast",
+     "// 005d7b60 public: virtual class G3D::Vector3 __thiscall RBX::Reflection::PropDescriptor<class RBX::Humanoid,class G3D::Vector3>::GetSetImpl<class G3D::Vector3 const & (__thiscall RBX::Humanoid::*)(void)const ,void (__thiscall RBX::Humanoid::*)(class G3D::Vector3 const &)>::getValue(class RBX::Reflection::DescribedBase const *)const  as its own unit (template mode, extract_fn.py; includes from Humanoid2008.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/tool/ResizeTool.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/ResizeToolDrag.cpp",
+   "rebuild/2008-06/native-classes/ResizeToolCore.cpp"
+  ],
+  "build": {
+   "flags": ""
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/tool/ShootTool.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/ShootToolShoot.cpp",
+   "rebuild/2008-06/native-classes/SlingshotToolCore.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/part-embedded"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/util/System_alignedFree.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_0057ad70.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_005a0e30.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_007f4ea0.cpp",
+   "rebuild/2008-06/native-classes/BoostBindStringCallRecovery_005772b0.cpp",
+   "rebuild/2008-06/native-classes/DataModelRecovery_00578ca0.cpp",
+   "rebuild/2008-06/native-classes/DataModelRecovery_0057a6c0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00575820.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/humanoid/Running.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_006448f0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   },
+   {
+    "line": 11,
+    "text": [
+     "// INFERRED: unknown callees and once_flag global mapped from 006448f0 disassembly"
+    ]
+   },
+   {
+    "line": 14,
+    "text": [
+     "// 00643d00 = jmp 0x6434f0: the call_once body, tail-calls the service-index initializer"
     ]
    }
   ]
