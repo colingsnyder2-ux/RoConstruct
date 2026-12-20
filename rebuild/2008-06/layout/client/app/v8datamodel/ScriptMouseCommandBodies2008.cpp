@@ -1,10 +1,10 @@
 // =============================================================================
-// RoundRobinFindTarget.cpp
+// ScriptMouseCommandBodies2008.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/RoundRobinFindTarget.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/ScriptMouseCommandBodies2008.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,33 +16,48 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#define NATIVE_PRIMITIVE_NATIVE_BODY
-#define NATIVE_CLUMP_DECL
-#define NATIVE_REPLICATOR_NO_STATS_ITEM
-#include "Network/PhysicsReplication.h"
-#include "Network/Replicator2008.h"
-#include "Network/Player.h"
-#include "v8datamodel/PartInstance.h"
-#include "v8datamodel/ModelInstance.h"
+#include "v8datamodel/ScriptMouseCommand.h"
+#include "v8datamodel/Mouse.h"
 
 namespace RBX
 {
-	class Primitive;
-	// INFERRED: 005e50c0 ?getMechanismFromPrimitive@Mechanism@RBX@@SAPAV12@PBVPrimitive@2@@Z (static; the 2008 Mechanism is the
-	SimJob* getMechanismFromPrimitive_005e50c0(const Primitive* primitive);
-
-	namespace Network
+	ScriptMouseCommand::~ScriptMouseCommand()
 	{
-		SimJob* RoundRobinPhysicsSender::findTargetPlayerCharacterMechanism()
-		{
-			Player* player = replicator->findTargetPlayer();
-			if (player && player->getCharacter())
-			{
-				PartInstance* part = player->getCharacter()->getPrimaryPart();
-				if (part)
-					return getMechanismFromPrimitive_005e50c0(part->getPrimitive());
-			}
-			return NULL;
-		}
+		mouse->setCommand(NULL);
+
+		mouse->disconnect_all_slots();
+	}
+
+	TextureId ScriptMouseCommand::getCursorId() const
+	{
+		return mouse->getIcon();
+	}
+
+	void ScriptMouseCommand::onMouseHover(const UIEvent& uiEvent)
+	{
+		mouse->update(uiEvent);
+	}
+
+	void ScriptMouseCommand::onMouseIdle(const UIEvent& uiEvent)
+	{
+		mouse->update(uiEvent);
+	}
+
+	MouseCommand* ScriptMouseCommand::onMouseDown(const UIEvent& uiEvent)
+	{
+		mouse->update(uiEvent);
+		return this;
+	}
+
+	MouseCommand* ScriptMouseCommand::onMouseUp(const UIEvent& uiEvent)
+	{
+		mouse->update(uiEvent);
+		return this;
+	}
+
+	MouseCommand* ScriptMouseCommand::onPeekKeyDown(const UIEvent& uiEvent)
+	{
+		mouse->update(uiEvent);
+		return this;
 	}
 }

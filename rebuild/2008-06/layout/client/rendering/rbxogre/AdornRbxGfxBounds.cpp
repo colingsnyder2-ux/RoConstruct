@@ -1,10 +1,10 @@
 // =============================================================================
-// AdornRbxGfxBounds_0066fe30.cpp
+// AdornRbxGfxBounds.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/AdornRbxGfxBounds_0066fe30.cpp
+//   Path    : rebuild/2008-06/layout/client/rendering/rbxogre/AdornRbxGfxBounds.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an

@@ -1,10 +1,10 @@
 // =============================================================================
-// ErrorUploader.cpp
+// CXTPControl_GetDescription.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/ErrorUploader.cpp
+//   Path    : rebuild/2008-06/layout/client/win/CXTPControl_GetDescription.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,8 +16,11 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "CRobloxApp.h"
+#include <afxwin.h>
+#include <XTToolkitPro.h>
 
-ErrorUploader::~ErrorUploader()
-{
-}
+class KeepXTPControl_0042e770 : public CXTPControl {
+public:
+	KeepXTPControl_0042e770() {}
+};
+KeepXTPControl_0042e770* make_KeepXTPControl_0042e770() { return new KeepXTPControl_0042e770(); }

@@ -6182,57 +6182,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/CRobloxWndInitG3DRenderer.cpp": {
-  "source": "rebuild/2008-06/native-classes/CRobloxWndInitG3DRenderer.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// STOPGAP, NOT byte-exact (owner donor-stopgap lane; never census-exact): 0045d280 CRobloxWnd::initG3DRenderer (INFERRED name), member form of",
-     "// the AutoRecover_0045d280 draft (callee fn_ stand-ins resolve by address). Behaviour from the draft, unverified against the exe bytes (548 B vs 563 B)."
-    ]
-   },
-   {
-    "line": 8,
-    "text": [
-     "// 0045d280 CRobloxWnd::initG3DRenderer (INFERRED name); member form of the fn_0045d280 draft. INFERRED: callee signatures follow the disassembly. Header types for G3D, RBX and CRenderSettings are not available here, so opaque pointers are used."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/CRobloxWndInitRbxGfxRenderer.cpp": {
-  "source": "rebuild/2008-06/native-classes/CRobloxWndInitRbxGfxRenderer.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// STOPGAP, NOT byte-exact (owner donor-stopgap lane; never census-exact): 0045cbf0 CRobloxWnd::initRbxGfxRenderer (INFERRED name) as a member",
-     "// form of the AutoRecover_0045cbf0 draft (callee fn_ stand-ins resolve by address). Behaviour from the draft, unverified against the exe bytes."
-    ]
-   },
-   {
-    "line": 42,
-    "text": [
-     "// 0067a7e0 is the native Ogre::VisualEngine::initialize(int api, HWND, int width, int height, int aa, std::string logFile)",
-     "// (thiscall ret 0x30); this fastcall declaration has the same stack layout and is aliased to it in the donor-free link."
-    ]
-   },
-   {
-    "line": 128,
-    "text": [
-     "// 00427b60 returns MainLogManager 0096d0fc; 00428050 is MainLogManager::MakeLogFileName (log_<id>gfx.txt)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/CRobloxWndSetDataModel.cpp": {
   "source": "rebuild/2008-06/native-classes/CRobloxWndSetDataModel.cpp",
   "build": {
@@ -6683,11 +6632,6 @@
  },
  "rebuild/2008-06/layout/client/app/util/DocumentException.cpp": {
   "source": "rebuild/2008-06/native-classes/DocumentException.cpp",
-  "build": {},
-  "notes": []
- },
- "rebuild/2008-06/layout/client/app/unclassified/ErrorUploader.cpp": {
-  "source": "rebuild/2008-06/native-classes/ErrorUploaderLifetime.cpp",
   "build": {},
   "notes": []
  },
@@ -24156,42 +24100,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
      "// 00406020 ?create@Creator@?$FactoryProduct@VRunService@RBX@@VInstance@2@$1?sRunService@2@3PADA@RBX@@UBE?AV?$shared_ptr@VObject@RBX: explicit template instantiation (template_instances.py, byte-proved standalone)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/ViewRbxGfxDescendant.cpp": {
-  "source": "rebuild/2008-06/native-classes/ViewRbxGfxDescendant2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/partchunk-profile /I{headers}/variants/part-embedded /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/partchunk-profile /I{headers}/variants/part-embedded /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// Original 004db7c0: real Workspace descendant -> native render chunk registration."
-    ]
-   },
-   {
-    "line": 27,
-    "text": [
-     "// 004db7c0: ViewG3D vtable 00826e04 slot 8. The identity registry names the folded (ICF) body",
-     "// ?onWorkspaceDescendentAdded@ViewG3D@ViewNew@RBX@@EAEXV?$shared_ptr@VInstance@RBX@@@boost@@@Z; the ViewRbxGfx copy above",
-     "// is the byte-identical sibling in vtable 00826c70 slot 8 (same `ret 8`, new 0xf0 Part 004ebcc0 / Texture 004eafd0 /",
-     "// Decal 004eae10 with `this` as the ViewBase*).",
-     "// Batch 36: follows the 2007 client's shape (openrbx RenderLibNew/View.cpp View::onWorkspaceDescendentAdded 0050b7e0:",
-     "// `if (part) .. else { .. Texture: return; .. Decal: return; }`, 2008 moves the Decal test out of the parent branch and",
-     "// passes pointers), 536 B against 541 B. The Part branch (inlined ~shared_ptr, private `ret 8`) now matches. Remaining:",
-     "// the shared out-of-line ~shared_ptr tail (00600660) is laid out after the Texture branch (target: after the Decal ctor",
-     "// call, 004db9b8, with Texture `jmp`ing forward) and the Decal-null test jumps to the inline Part-path exit (target: to the",
-     "// out-of-line tail). Rejected batch 36: the same shape without the Decal `return` (548 B, the original layout) and with a",
-     "// trailing `return;` at the end of the else block (548 B).",
-     "// Earlier NEAR MISS (parked after 3 trials): the previous shape compiled to 548 B against 541 B. The target gives the Part branch its own",
-     "// epilogue (inlined ~shared_ptr of the shared_from temporary and of `descendent`, `ret 8` at 004db8e3) while the Texture",
-     "// branch `jmp`s to the shared tail 004db9b8 (out-of-line ~shared_ptr 00600660); this spelling puts the private epilogue on",
-     "// the Texture branch instead. Rejected: if/else nesting with no returns (513 B, all branches share the tail); early Part",
-     "// return followed by an `if (parent && texture) .. else if (decal)` chain (513 B)."
     ]
    }
   ]
@@ -41752,18 +41660,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/CClassImages.cpp": {
-  "source": "rebuild/2008-06/native-classes/CClassImages.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 6,
-    "text": [
-     "// Original 00413230: IDB_CLASSIMAGES (133) through the XTP alpha-aware bitmap loader."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/FeatureLocalFrame2008.cpp": {
   "source": "rebuild/2008-06/native-classes/FeatureLocalFrame2008.cpp",
   "build": {
@@ -42280,32 +42176,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/RoundRobinFindTarget.cpp": {
-  "source": "rebuild/2008-06/native-classes/RoundRobinFindTarget.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
-     "// 2008-06 native RBX::Network::RoundRobinPhysicsSender::findTargetPlayerCharacterMechanism 004ca040 (inactive; analog name",
-     "// after the donor Replicator::findTargetPlayerCharacterMechanism): Replicator slot 17 findTargetPlayer (friend access),",
-     "// the player's character (+0x170), its primary part (slot 0 of the PrimaryPart holder, virtual base +0x134), then",
-     "// Mechanism::getMechanismFromPrimitive 005e50c0 of the part's Primitive (+0x228). Declared in Network/PhysicsReplication.h",
-     "// (returns SimJob*); the registry row 005e50c0 is declared locally (cdecl, one argument)."
-    ]
-   },
-   {
-    "line": 19,
-    "text": [
-     "// INFERRED: 005e50c0 ?getMechanismFromPrimitive@Mechanism@RBX@@SAPAV12@PBVPrimitive@2@@Z (static; the 2008 Mechanism is the",
-     "// SimJob analog in v8world/SimJob2008.h, not included here)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/SetParentFix2008.cpp": {
   "source": "rebuild/2008-06/native-classes/SetParentFix2008.cpp",
   "build": {},
@@ -42565,33 +42435,6 @@
     "text": [
      "// native-flags: /O2 /GS- /EHsc /MD /fp:fast /Gy /I{headers}/../../../tools/rbxgs/Client/App",
      "// STOPGAP: server-exact mined unit roc_espclaude_26d965918fecb544 copied for L2 queue"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/AdornRbxGfxRegisterMesh.cpp": {
-  "source": "rebuild/2008-06/native-classes/AdornRbxGfxRegisterMesh.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-    ]
-   },
-   {
-    "line": 30,
-    "text": [
-     "// 006784d0: componentwise copy into the return slot (fld/fstp x,y,z in the client)."
-    ]
-   },
-   {
-    "line": 39,
-    "text": [
-     "// 00671b60: meshes[name] = mesh, then per-submesh bounds on renderNode",
-     "// (disasm: map insert via 006719f0, sphere from getBounds().getCenter() + radius, setSphere loop)."
     ]
    }
   ]
@@ -42859,88 +42702,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/AdornRbxGfxBounds_0066fe30.cpp": {
-  "source": "rebuild/2008-06/native-classes/AdornRbxGfxBounds_0066fe30.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/sparkle-quat-import /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/sparkle-quat-import /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// 0066fe30 (slot 12): AdornRbxGfx::get2DStringBounds -> RbxFont::get2DStringBounds 00684640 on font2d (pRep 00962dac).",
-     "// INFERRED: slot/signature from AdornRbxGfx2008.h; body shape (forward, copy x/y) mirrors drawFont2D 0066fda0."
-    ]
-   },
-   {
-    "line": 36,
-    "text": [
-     "// 00671d60: the sub-entity pool of the 3D primitives (+0x48 free, +0x60 in use; constructor 00685660 with entity +0x98).",
-     "// dedup: RBX::AdornRbxGfx::allocateSubEntity defined in client_rendering_rbxogre_RbxogreMiscA.cpp.obj"
-    ]
-   },
-   {
-    "line": 53,
-    "text": [
-     "// 00671f00: BLOCKED on AppUnit67C_2008/RbxSubEntity2008.h (owner: AppUnit67C / RbxSubEntity family):",
-     "//   * the original calls an out-of-line one-argument SubMesh setter on the sub-entity (`push submesh; call",
-     "//     004208f0`, ICF-folded `mov [ecx+0x54], arg; ret 4` = SubEntity::mSubMesh); RbxSubEntity declares only the",
-     "//     two-argument setSubMesh(int, SubMesh*) 006850b0;",
-     "//   * the 0x40-byte `rep movsd` into +0xf0 writes the protected RbxSubEntity::mTransform, which needs a friend",
-     "//     declaration for RBX::AdornRbxGfx (or an inline public setter) in that header.",
-     "// The body below is the evidence-backed shape for when both land (names INFERRED: setSubMesh / mTransform)."
-    ]
-   },
-   {
-    "line": 73,
-    "text": [
-     "// 0066fe30 neighbourhood ends here; the members below are the sparkle effect of the same original unit."
-    ]
-   },
-   {
-    "line": 75,
-    "text": [
-     "// INFERRED name: 0055d0b0 (folded with RBX::LDraw2Lua::resolveMapPath, native-classes/LDrawPath.cpp) maps an asset",
-     "// path below the content folder; sparkle passes \"textures\\\\sparkle.png\" (0084d578)."
-    ]
-   },
-   {
-    "line": 79,
-    "text": [
-     "// 0097db0c / 0097daf0: file-scope std::string objects built by the dynamic initializers 007f9030 / 007f9050 from the",
-     "// literals 0084d688 / 0084d750 (atexit destructors 00801490 / 008014a0). Names are naming choices."
-    ]
-   },
-   {
-    "line": 145,
-    "text": [
-     "// 00674790 (slot 19): one sparkle emitter per position (key \"%.1f %.1f %.1f\" of the derived position of the current",
-     "// object-to-world frame) in sparkles (+0xf4); emitters live on child nodes of sparkleRoot (+0xd8), pooled in",
-     "// sparkleNodes (+0xdc). Callees: map find 00696f30, erase 00696c50, operator[] 00671910, vector push_back 006740e0."
-    ]
-   },
-   {
-    "line": 244,
-    "text": [
-     "// 0097da84 / 0097daa0 / 0097da5c: built by the dynamic initializers 007f9070 / 007f9090 (literals 0084da30 /",
-     "// 0084daf8) and 007f90b0 (MaterialPtr()), after the sparkle scripts. Names are naming choices."
-    ]
-   },
-   {
-    "line": 325,
-    "text": [
-     "// The quota / velocity / duration block below appears three times in 00675360, twice with a constant 1.0 ratio",
-     "// (atoi(\"400\") without fmul, pow(1.0, 1/3) through _CIpow, atoi(\"1.2\") without the (ratio - 1) * 0.4 term). An",
-     "// out-of-line static helper is not inlined by VS2008 here, so the blocks are written out. The atoi strings repeat",
-     "// the explosion1 script values.",
-     "// 00675360 (slot 18): one explosion emitter per position (key \"%.3f %.3f %.3f\") in explosions (+0xb8); emitters live",
-     "// on child nodes of explosionRoot (+0x9c), pooled in explosionNodes (+0xa0). The ratio is radius * 0.25 capped at 3.",
-     "// explosion body removed: exact copy provided by ExplosionFix2008.obj (server src/2008-06/00675360.cpp)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/BoundFuncDescRecovery_00559cb0.cpp": {
   "source": "rebuild/2008-06/native-classes/BoundFuncDescRecovery_00559cb0.cpp",
   "build": {
@@ -42998,45 +42759,6 @@
      "//   0058aea0 vtable 00831918 BoundFuncDesc<ChangeHistoryService, void(std::string), 1>",
      "// Each constructor calls its class's classDescriptor (Peer 0049ea10, Selection 005671a0, DataModel 005788c0,",
      "// ChangeHistoryService 0058a2a0) before FunctionDescriptor's constructor 00595790."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/GeneratedInit_Creators.cpp": {
-  "source": "rebuild/2008-06/native-classes/GeneratedInit_Creators.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// STOPGAP: FactoryProduct<C, D, N>::creator dynamic initializers for family 2 (14 classes), not exact",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
-     "// Same pattern as FactoryProductCreators2008Names.cpp: Creator() registers creators[&className()] = this and sets",
-     "// isConstructed = 666 (0x29a); one explicit getCreator() instantiation per class emits the creator object and its",
-     "// .CRT$XCU initializer. Original initializers (73 B each), in ascending address order:",
-     "//   007f59c0 BodyAngularVelocity, 007f5a10 Rocket, 007f5a60 ObjectValue (doDeclare 005bfdb0), 007f5ab0 DebrisService,",
-     "//   007f5b00 Seat (doDeclare 005bfe90), 007f5b50 Sparkles, 007f88e0 IntValue, 007f8930 BoolValue, 007f8980 DoubleValue,",
-     "//   007f89d0 StringValue, 007f8a20 Vector3Value (006332d0), 007f8a70 CFrameValue, 007f8ac0 Color3Value (006333b0),",
-     "//   007f8b10 BrickColorValue."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/Native_CreatorsDecalTextureMessage.cpp": {
-  "source": "rebuild/2008-06/native-classes/Native_CreatorsDecalTextureMessage.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// FactoryProduct<C, D, N>::creator statics (and their initializers that register the creator in getCreators()) for Decal, Texture and Message:",
-     "// the layout objects only emit them for Hint/Snap/Weld/... (FactoryProductCreatorsNames.cpp), so these three classes are missing from the",
-     "// Insert dialog's class list (original lists Decal, Message, Texture). Same body as that file."
     ]
    }
   ]
@@ -43174,33 +42896,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/CAppCreateGame004078a0.cpp": {
-  "source": "rebuild/2008-06/native-classes/CAppCreateGame004078a0.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /D_ATL_APARTMENT_THREADED /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /EHsc /MD /D_AFXDLL /D_ATL_APARTMENT_THREADED /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include",
-     "// 004078a0 CApp::CreateGame probe (see IObjectSafetyRobloxImplRecovery_00407690.cpp comment)."
-    ]
-   },
-   {
-    "line": 13,
-    "text": [
-     "// INFERRED: 00406da0, name provisional (placeholder func_00406da0)."
-    ]
-   },
-   {
-    "line": 62,
-    "text": [
-     "// NOT BYTE-EXACT 745 vs 745 B: every instruction equal, only block placement differs (target lays the NoWindowType createWorkspaceObject block after the shared CComPtr tail). The object = NULL initialiser is what restores the 745 B size (742 without). Rejected: play-case first, NoWindowType after the switch, hr/workspace init variants. INFERRED: 0044bbf0 declared as PlayApp::getPlay (thiscall, declaration only), 00406da0 createWorkspaceObject."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/ClientOnReceive_004a1070.cpp": {
   "source": "rebuild/2008-06/native-classes/ClientOnReceive_004a1070.cpp",
   "build": {
@@ -43216,26 +42911,6 @@
      "// Client/Network/Client.cpp; the original's catch handlers all resume at one label (each catch ends with",
      "// `return RR_CONTINUE_PROCESSING;`). Scratch headers: Client2008.h + event_ConnectionFailed (00970bb4),",
      "// signal.h + out-of-line arity-3 fire (004a0f00, body in LiveASignalFire.cpp)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/InsertObjectAction.cpp": {
-  "source": "rebuild/2008-06/native-classes/InsertObjectAction.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-string"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-string"
-    ]
-   },
-   {
-    "line": 46,
-    "text": [
-     "// INFERRED: vtable slot 2 0041f9a0 = call target(); neg; sbb; neg (bool(target()))"
     ]
    }
   ]
@@ -43262,72 +42937,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
   },
   "notes": []
- },
- "rebuild/2008-06/layout/client/app/unclassified/ScriptMouseCommandBodies2008.cpp": {
-  "source": "rebuild/2008-06/native-classes/ScriptMouseCommandBodies2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// 2008-06 native RBX::ScriptMouseCommand destructor (inactive), flags copied from Mouse.cpp (same subsystem).",
-     "// Statement shape from the 2007 openrbx Client/App/v8datamodel/ScriptMouseCommand.cpp."
-    ]
-   },
-   {
-    "line": 9,
-    "text": [
-     "// 00642fc0 (registry func_00642fc0): RTTI of the vtables it stores (0084a894 / 0084a87c) is",
-     "// .?AVScriptMouseCommand@RBX@@; its deleting destructor is 006430c0 (vtable slot 0084a8c4). The inline",
-     "// Mouse::setCommand(NULL) is the +0x164 store, SignalSource::disconnect_all_slots 0056bd60 runs on the Mouse's",
-     "// SignalSource base (+0x14), then ~shared_ptr<Mouse> and ~MouseCommand 00615780."
-    ]
-   },
-   {
-    "line": 20,
-    "text": [
-     "// 00643070 (registry func_00643070; ScriptMouseCommand vtable 0084a894 slot at 0084a8cc, the MouseCommand",
-     "// getCursorId slot beside getCursorName 005a0f80): returns mouse (+0x1c)->getIcon() (Mouse::getIcon 00642f80,",
-     "// called out of line). Statement shape from the 2007 openrbx ScriptMouseCommand.cpp."
-    ]
-   },
-   {
-    "line": 28,
-    "text": [
-     "// 00643090 (registry func_00643090; ScriptMouseCommand vtable 0084a894 slots 2/3, onMouseHover and onMouseIdle fold to",
-     "// it): mov ecx, [ecx+0x1c] (mouse); jmp Mouse::update 0064e660. Statement shape from the 2007 openrbx ScriptMouseCommand.cpp."
-    ]
-   },
-   {
-    "line": 40,
-    "text": [
-     "// 006430a0 (registry func_006430a0; slots 1/5 here and ToolMouseCommand 0084183c slot 5; onMouseDown, onMouseUp and",
-     "// onPeekKeyDown fold to it): mouse->update(uiEvent) (call 0064e660), return this."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/AdornRbxGfxCylX_006726a0.cpp": {
-  "source": "rebuild/2008-06/native-classes/AdornRbxGfxCylX_006726a0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// EXACT shape transplant (2026-12-12 n50): setSphereParam Vector4 tail + cylSceneManager accessor scheduling; 100% masked.",
-     "// 006726a0 AdornRbxGfx::cylinderAlongX recovered from the exe asm (not the old stopgap in AdornRbxGfxShapes.cpp).",
-     "// The exe caches the unit cylinder in a file-level MeshPtr at 0097dabc (not the meshes map) and names the mesh",
-     "// sceneManager name + the \"q0adorn\" string at 0097dad4 (dynamic initializer 007f8fb0). Culling: bounding Sphere vs camera.",
-     "// INFERRED: global names; the 1.4f / 0.5f constants are 00827298 / 00819bac."
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/unclassified/AdornRbxGfxShapes.cpp": {
   "source": "rebuild/2008-06/native-classes/AdornRbxGfxShapes.cpp",
@@ -43646,154 +43255,6 @@
     "text": [
      "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /D_MBCS",
      "// 2008-06 00550c00: std::allocator<std::set<int>::_Node>::allocate (VS2008 xmemory), /Od STL instance (ICF'd with 00545b50, 00550e10)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/ScriptContext2008State.cpp": {
-  "source": "rebuild/2008-06/native-classes/ScriptContext2008State.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-function-pod-vtable",
-     "// 2008-06 native RBX::ScriptContext script bookkeeping rows (inactive): removeScript 005ad030 (with disassociateState",
-     "// inlined, as in the target). Shape after the donor tools/rbxgs ScriptContext.cpp; header script/ScriptContext.h."
-    ]
-   },
-   {
-    "line": 23,
-    "text": [
-     "// INFERRED: the per-type item index of Association<Associated>. openrbx util/Association.h has a private member",
-     "// template `index<U>()` holding `static const unsigned int i = count()++;`, shared by contains/remove/get of one U",
-     "// (005aae90, 005aaf20 and get 005acd70 all use guard 00976be4 / value 00976be0 and bump count() 00971a80). The",
-     "// read-only donor util/Association.h declares no index(), so this file-local helper keeps one static per U and",
-     "// returns it by const reference (the guard is re-tested at every use, as in the target)."
-    ]
-   },
-   {
-    "line": 38,
-    "text": [
-     "// 005aae90 (registry placeholder func_005aae90): Association<Instance>::contains<Lua::ThreadRef::NodePtr>, called by",
-     "// disassociateState 005ad000 on Script::assoc (+0xec). openrbx statement shape."
-    ]
-   },
-   {
-    "line": 47,
-    "text": [
-     "// 005aaf20 (registry placeholder func_005aaf20): Association<Instance>::remove<Lua::ThreadRef::NodePtr> (virtual",
-     "// scalar deleting destructor slot 0 with push 1, then the slot is cleared). openrbx statement shape."
-    ]
-   },
-   {
-    "line": 61,
-    "text": [
-     "// disassociateState (inlined into removeScript 005ad030: ThreadRef node association at Script +0xec)"
-    ]
-   },
-   {
-    "line": 73,
-    "text": [
-     "// INFERRED: the file-static context counter of the original ScriptContext unit (dword 00976b74; decremented by",
-     "// closeState 005ae280, incremented by openState 005aefa0, which keeps its own copy in ScriptContextRecovery_005aefa0.cpp)."
-    ]
-   },
-   {
-    "line": 77,
-    "text": [
-     "// 005ae280 (registry placeholder func_005ae280, 524 B; catch funclet prints the std::exception text): identity from",
-     "// the donor tools/rbxgs ScriptContext::closeState and the target references: globalState +0x138 test, ThreadRef::reset",
-     "// 00594060 on commandLineSandbox +0x13c, ThreadRef::Node::get 00593cb0 + eraseAllRefs 00594210, std::set<Script*> copy",
-     "// 005aca50 of scripts +0x15c, for_each 005ac450 with bind(&disassociateState 005ad000, this, _1), scoped_ptr reset of",
-     "// yieldEvent +0x1a8 (~vector<WaitingThread> 005ad190), \"Exception thrown while cleaning up Lua: %s\" 00834728,",
-     "// lua_close 00623e30, contextCount 00976b74, LuaAllocator::getHeapStats 005c8960 / clearHeapMax 005c8930 on",
-     "// allocator +0x1f0 and \"Script memory leaks...\" 008346fc. 2008 difference: no \"Script Heap Stats\" info line."
-    ]
-   },
-   {
-    "line": 120,
-    "text": [
-     "// 005ad030"
-    ]
-   },
-   {
-    "line": 133,
-    "text": [
-     "// 005ac610 (donor reportError with the 2008 differences: the \"%s\" error line is printed first; with stack tracing off",
-     "// it is printed once more (jump 005ac84f); at most 12 levels, \"%s, line %d[ - %s %s]\" per level, \"   stack end\" only",
-     "// when the walk ran out of levels before the cap)."
-    ]
-   },
-   {
-    "line": 175,
-    "text": [
-     "// 005afd60 (donor onServiceProvider without the Instance::onServiceProvider call: the original has none between the",
-     "// statsItem release (00456e80 at 005afdf5) and the newProvider test (005afdfa), as in Script::onServiceProvider 00586bf0).",
-     "// Calls: removeListener 005e5a80 (+0x170 RunTransition, +0x130 Heartbeat), closeState 005ae280, setParent 0055a8f0,",
-     "// create<StatsService> 00458610, create<Stats::Item, const char*> 005adb70 (\"Lua\" 0083498c),",
-     "// createBoundChildItem<bool> 004b60c0 (\"disabled\" 00834980, scriptsDisabled +0x1ac), createChildItem<int> 005a55a0",
-     "// (\"threads\" 00834978, getThreadCount 005a9120), create<RunService> 004530f0, shared_from 00618a40, addListener 004218a0."
-    ]
-   },
-   {
-    "line": 220,
-    "text": [
-     "// 005abf90 (static pushArguments of the donor; bound by executeInNewThread 005b0480 through function_obj vtable",
-     "// 008345ac): checked vector iteration calling LuaArguments::push 005aba50 per value, summing the pushed counts."
-    ]
-   },
-   {
-    "line": 231,
-    "text": [
-     "// readResults of the donor is the existing native body 005ad6d0 (Inferred_005ad6d0.cpp, placeholder name",
-     "// sub_005ad6d0, bound through function_obj vtable 008345b4); referenced here rather than duplicated."
-    ]
-   },
-   {
-    "line": 238,
-    "text": [
-     "// 005b0480: auto_ptr result cleared first (005b04a9), readResults bound with boost::ref(result) constructed before the",
-     "// pushArguments bind (right-to-left argument order), then executeInNewThread(..., closures) 005af940."
-    ]
-   },
-   {
-    "line": 253,
-    "text": [
-     "// INFERRED: 005b03b0 binds two trivial free functions, identical-code folded in the client: readResults 0047d410",
-     "// (a bare ret, void(lua_State*, size_t), function_obj vtable 00834564) and pushArguments 00416690 (xor eax,eax; ret:",
-     "// size_t(lua_State*) returning 0, function_obj vtable 0083456c). The names are not in the client."
-    ]
-   },
-   {
-    "line": 265,
-    "text": [
-     "// 005b03b0"
-    ]
-   },
-   {
-    "line": 271,
-    "text": [
-     "// 005aeb80 (registry placeholder func_005aeb80, 323 B, ret 0x44 = thread + two boost::function closures by",
-     "// value). Identity: the donor tools/openrbx ScriptContext.cpp ScriptContext::resume(thread, pushArguments, readResults)",
-     "// (lua_gettop 00611c10; PushArgumentsClosure operator() 00595b90; resume(thread, narg) 005ae0d0 compared with Error 2;",
-     "// ReadResultsClosure operator() 005aae30 inside try with a catch(...) funclet that pops and rethrows; lua_settop",
-     "// 00611c20 with -1 - returnCount). 2008 difference: the error text comes from Lua::LuaArguments(thread, -1) 0061c790",
-     "// (script/ScriptContext.h) instead of lua_tostring; then lua_settop(thread, 0) and std::runtime_error 00409d50."
-    ]
-   },
-   {
-    "line": 307,
-    "text": [
-     "// 005af940 (registry placeholder func_005af940, 1049 B, ret 0x4c = identity, script, name + two boost::function closures",
-     "// by value). Donor tools/rbxgs ScriptContext.cpp executeInNewThread(identity, script, name, pushArguments, readResults):",
-     "// openState 005aefa0; CmdLine (3) builds commandLineSandbox (+0x13c, thread at +0x154) from lua_newthread(globalState",
-     "// +0x138) 00612f60 via ThreadRef 00593e40 / operator= 00594100 / ~ThreadRef 00594380, sandboxThread 005a8660,",
-     "// setThreadIdentity 005aeaf0, lua_settop(-2) 00611c20; \"Unable to create ...\" through StandardOut print 005693a0 and",
-     "// std::runtime_error 00409d50; ScopedPopper(L, 1); \"=\" + (name or \"Script\"); luaL_loadbuffer 006114a0; the 2008 error",
-     "// text comes from Lua::LuaArguments(newThread, -1) 0061c790 (as in resume 005aeb80); resume(newThread, closures) 005aeb80."
     ]
    }
   ]
@@ -44412,21 +43873,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/DepthBlurCtor2008.cpp": {
-  "source": "rebuild/2008-06/native-classes/DepthBlurCtor2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// dla 2026-12-13 (inactive): 2008-06 native RBX::Render::DepthBlur::DepthBlur (00507740): the row the link took from the rbxgs RenderLib/DepthBlur.cpp member 00507740.obj of pre5961_pre5871_unplaced.lib (apply/allocateTextures come from the layout DepthBlur.cpp obj). Body: rbxgs DepthBlur.cpp; byte-identical to that member (shader string included)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/GuidReadableString.cpp": {
   "source": "rebuild/2008-06/native-classes/GuidReadableString.cpp",
   "build": {
@@ -44507,13 +43953,6 @@
  "rebuild/2008-06/layout/client/app/unclassified/005ca400.cpp": {
   "source": "src/2008-06/005ca400.cpp",
   "build": {},
-  "notes": []
- },
- "rebuild/2008-06/layout/client/app/unclassified/AppUnit588_2008RootInstance.cpp": {
-  "source": "rebuild/2008-06/native-classes/AppUnit588_2008RootInstance.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /DNOMINMAX /fp:fast /U_RELEASEASSERT /I{headers}/engine-world /I{headers}/variants/part-embedded"
-  },
   "notes": []
  },
  "rebuild/2008-06/layout/client/app/unclassified/GeneratedUnfold.cpp": {
@@ -44642,13 +44081,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/XTPCommandBar.cpp": {
-  "source": "rebuild/2008-06/native-classes/XTPCommandBar.cpp",
-  "build": {
-   "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /D_WIN32_WINNT=0x0400 /D_WIN32_IE=0x0400 /DWINVER=0x0400 /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/CommandBars"
-  },
-  "notes": []
  },
  "rebuild/2008-06/layout/client/app/unclassified/XTPControlGallery.cpp": {
   "source": "rebuild/2008-06/native-classes/XTPControlGallery.cpp",
@@ -45289,27 +44721,6 @@
    "flags": "/O2 /GS- /EHsc /MD /fp:fast"
   },
   "notes": []
- },
- "rebuild/2008-06/layout/client/app/unclassified/CRobloxWndFix2008.cpp": {
-  "source": "rebuild/2008-06/native-classes/CRobloxWndFix2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast",
-     "// CRobloxWndFix2008: server-exact CRobloxWnd::setDataModel (src/2008-06/0045f7b0.cpp, 100% masked,",
-     "// stored as setDocument). Body stripped from CRobloxWndSetDataModel.cpp (live + layout snapshot);",
-     "// stand-in callees bridged to canonical equivalents by target call-site identity.",
-     "// from server: 100% by EspClaude",
-     "// roc-lang: cpp",
-     "// roc-cl: 21022",
-     "// roc-flags: /O2 /GS- /EHsc /MD"
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/util/dead_trap.cpp": {
   "source": "rebuild/2008-06/gated-sources/dead_trap.cpp",
@@ -48233,20 +47644,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": []
- },
- "rebuild/2008-06/layout/client/app/unclassified/CXTPControl_GetDescription.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_exact_0042e770.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_XTP_STATICLINK /D_DLL /I{headers}/variants/mfc-noinline-pcxstr-isempty /I{headers}/../../../tools/libs/xtp-11.2.2/Source"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_XTP_STATICLINK /D_DLL /I{headers}/variants/mfc-noinline-pcxstr-isempty /I{headers}/../../../tools/libs/xtp-11.2.2/Source"
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/unclassified/Part_updateMesh.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_inc_Exact2_004ef930.cpp",
@@ -53771,5 +53168,608 @@
     ]
    }
   ]
+ },
+ "rebuild/2008-06/layout/client/win/CXTPControl_GetDescription.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_exact_0042e770.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_XTP_STATICLINK /D_DLL /I{headers}/variants/mfc-noinline-pcxstr-isempty /I{headers}/../../../tools/libs/xtp-11.2.2/Source"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_XTP_STATICLINK /D_DLL /I{headers}/variants/mfc-noinline-pcxstr-isempty /I{headers}/../../../tools/libs/xtp-11.2.2/Source"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/XTPCommandBar.cpp": {
+  "source": "rebuild/2008-06/native-classes/XTPCommandBar.cpp",
+  "build": {
+   "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /D_WIN32_WINNT=0x0400 /D_WIN32_IE=0x0400 /DWINVER=0x0400 /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/CommandBars"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/rendering/rbxogre/AdornRbxGfxCylX.cpp": {
+  "source": "rebuild/2008-06/native-classes/AdornRbxGfxCylX_006726a0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
+     "// EXACT shape transplant (2026-12-12 n50): setSphereParam Vector4 tail + cylSceneManager accessor scheduling; 100% masked.",
+     "// 006726a0 AdornRbxGfx::cylinderAlongX recovered from the exe asm (not the old stopgap in AdornRbxGfxShapes.cpp).",
+     "// The exe caches the unit cylinder in a file-level MeshPtr at 0097dabc (not the meshes map) and names the mesh",
+     "// sceneManager name + the \"q0adorn\" string at 0097dad4 (dynamic initializer 007f8fb0). Culling: bounding Sphere vs camera.",
+     "// INFERRED: global names; the 1.4f / 0.5f constants are 00827298 / 00819bac."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/rbxogre/AdornRbxGfxRegisterMesh.cpp": {
+  "source": "rebuild/2008-06/native-classes/AdornRbxGfxRegisterMesh.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+    ]
+   },
+   {
+    "line": 30,
+    "text": [
+     "// 006784d0: componentwise copy into the return slot (fld/fstp x,y,z in the client)."
+    ]
+   },
+   {
+    "line": 39,
+    "text": [
+     "// 00671b60: meshes[name] = mesh, then per-submesh bounds on renderNode",
+     "// (disasm: map insert via 006719f0, sphere from getBounds().getCenter() + radius, setSphere loop)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/rbxogre/AdornRbxGfxBounds.cpp": {
+  "source": "rebuild/2008-06/native-classes/AdornRbxGfxBounds_0066fe30.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/sparkle-quat-import /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/sparkle-quat-import /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
+     "// 0066fe30 (slot 12): AdornRbxGfx::get2DStringBounds -> RbxFont::get2DStringBounds 00684640 on font2d (pRep 00962dac).",
+     "// INFERRED: slot/signature from AdornRbxGfx2008.h; body shape (forward, copy x/y) mirrors drawFont2D 0066fda0."
+    ]
+   },
+   {
+    "line": 36,
+    "text": [
+     "// 00671d60: the sub-entity pool of the 3D primitives (+0x48 free, +0x60 in use; constructor 00685660 with entity +0x98).",
+     "// dedup: RBX::AdornRbxGfx::allocateSubEntity defined in client_rendering_rbxogre_RbxogreMiscA.cpp.obj"
+    ]
+   },
+   {
+    "line": 53,
+    "text": [
+     "// 00671f00: BLOCKED on AppUnit67C_2008/RbxSubEntity2008.h (owner: AppUnit67C / RbxSubEntity family):",
+     "//   * the original calls an out-of-line one-argument SubMesh setter on the sub-entity (`push submesh; call",
+     "//     004208f0`, ICF-folded `mov [ecx+0x54], arg; ret 4` = SubEntity::mSubMesh); RbxSubEntity declares only the",
+     "//     two-argument setSubMesh(int, SubMesh*) 006850b0;",
+     "//   * the 0x40-byte `rep movsd` into +0xf0 writes the protected RbxSubEntity::mTransform, which needs a friend",
+     "//     declaration for RBX::AdornRbxGfx (or an inline public setter) in that header.",
+     "// The body below is the evidence-backed shape for when both land (names INFERRED: setSubMesh / mTransform)."
+    ]
+   },
+   {
+    "line": 73,
+    "text": [
+     "// 0066fe30 neighbourhood ends here; the members below are the sparkle effect of the same original unit."
+    ]
+   },
+   {
+    "line": 75,
+    "text": [
+     "// INFERRED name: 0055d0b0 (folded with RBX::LDraw2Lua::resolveMapPath, native-classes/LDrawPath.cpp) maps an asset",
+     "// path below the content folder; sparkle passes \"textures\\\\sparkle.png\" (0084d578)."
+    ]
+   },
+   {
+    "line": 79,
+    "text": [
+     "// 0097db0c / 0097daf0: file-scope std::string objects built by the dynamic initializers 007f9030 / 007f9050 from the",
+     "// literals 0084d688 / 0084d750 (atexit destructors 00801490 / 008014a0). Names are naming choices."
+    ]
+   },
+   {
+    "line": 145,
+    "text": [
+     "// 00674790 (slot 19): one sparkle emitter per position (key \"%.1f %.1f %.1f\" of the derived position of the current",
+     "// object-to-world frame) in sparkles (+0xf4); emitters live on child nodes of sparkleRoot (+0xd8), pooled in",
+     "// sparkleNodes (+0xdc). Callees: map find 00696f30, erase 00696c50, operator[] 00671910, vector push_back 006740e0."
+    ]
+   },
+   {
+    "line": 244,
+    "text": [
+     "// 0097da84 / 0097daa0 / 0097da5c: built by the dynamic initializers 007f9070 / 007f9090 (literals 0084da30 /",
+     "// 0084daf8) and 007f90b0 (MaterialPtr()), after the sparkle scripts. Names are naming choices."
+    ]
+   },
+   {
+    "line": 325,
+    "text": [
+     "// The quota / velocity / duration block below appears three times in 00675360, twice with a constant 1.0 ratio",
+     "// (atoi(\"400\") without fmul, pow(1.0, 1/3) through _CIpow, atoi(\"1.2\") without the (ratio - 1) * 0.4 term). An",
+     "// out-of-line static helper is not inlined by VS2008 here, so the blocks are written out. The atoi strings repeat",
+     "// the explosion1 script values.",
+     "// 00675360 (slot 18): one explosion emitter per position (key \"%.3f %.3f %.3f\") in explosions (+0xb8); emitters live",
+     "// on child nodes of explosionRoot (+0x9c), pooled in explosionNodes (+0xa0). The ratio is radius * 0.25 capped at 3.",
+     "// explosion body removed: exact copy provided by ExplosionFix2008.obj (server src/2008-06/00675360.cpp)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/CRobloxWndInitG3DRenderer.cpp": {
+  "source": "rebuild/2008-06/native-classes/CRobloxWndInitG3DRenderer.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// STOPGAP, NOT byte-exact (owner donor-stopgap lane; never census-exact): 0045d280 CRobloxWnd::initG3DRenderer (INFERRED name), member form of",
+     "// the AutoRecover_0045d280 draft (callee fn_ stand-ins resolve by address). Behaviour from the draft, unverified against the exe bytes (548 B vs 563 B)."
+    ]
+   },
+   {
+    "line": 8,
+    "text": [
+     "// 0045d280 CRobloxWnd::initG3DRenderer (INFERRED name); member form of the fn_0045d280 draft. INFERRED: callee signatures follow the disassembly. Header types for G3D, RBX and CRenderSettings are not available here, so opaque pointers are used."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/CRobloxWndInitRbxGfxRenderer.cpp": {
+  "source": "rebuild/2008-06/native-classes/CRobloxWndInitRbxGfxRenderer.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// STOPGAP, NOT byte-exact (owner donor-stopgap lane; never census-exact): 0045cbf0 CRobloxWnd::initRbxGfxRenderer (INFERRED name) as a member",
+     "// form of the AutoRecover_0045cbf0 draft (callee fn_ stand-ins resolve by address). Behaviour from the draft, unverified against the exe bytes."
+    ]
+   },
+   {
+    "line": 42,
+    "text": [
+     "// 0067a7e0 is the native Ogre::VisualEngine::initialize(int api, HWND, int width, int height, int aa, std::string logFile)",
+     "// (thiscall ret 0x30); this fastcall declaration has the same stack layout and is aliased to it in the donor-free link."
+    ]
+   },
+   {
+    "line": 128,
+    "text": [
+     "// 00427b60 returns MainLogManager 0096d0fc; 00428050 is MainLogManager::MakeLogFileName (log_<id>gfx.txt)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/CRobloxWndFix2008.cpp": {
+  "source": "rebuild/2008-06/native-classes/CRobloxWndFix2008.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast",
+     "// CRobloxWndFix2008: server-exact CRobloxWnd::setDataModel (src/2008-06/0045f7b0.cpp, 100% masked,",
+     "// stored as setDocument). Body stripped from CRobloxWndSetDataModel.cpp (live + layout snapshot);",
+     "// stand-in callees bridged to canonical equivalents by target call-site identity.",
+     "// from server: 100% by EspClaude",
+     "// roc-lang: cpp",
+     "// roc-cl: 21022",
+     "// roc-flags: /O2 /GS- /EHsc /MD"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/CClassImages.cpp": {
+  "source": "rebuild/2008-06/native-classes/CClassImages.cpp",
+  "build": {},
+  "notes": [
+   {
+    "line": 6,
+    "text": [
+     "// Original 00413230: IDB_CLASSIMAGES (133) through the XTP alpha-aware bitmap loader."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/CAppCreateGame.cpp": {
+  "source": "rebuild/2008-06/native-classes/CAppCreateGame004078a0.cpp",
+  "build": {
+   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /D_ATL_APARTMENT_THREADED /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /EHsc /MD /D_AFXDLL /D_ATL_APARTMENT_THREADED /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include",
+     "// 004078a0 CApp::CreateGame probe (see IObjectSafetyRobloxImplRecovery_00407690.cpp comment)."
+    ]
+   },
+   {
+    "line": 13,
+    "text": [
+     "// INFERRED: 00406da0, name provisional (placeholder func_00406da0)."
+    ]
+   },
+   {
+    "line": 62,
+    "text": [
+     "// NOT BYTE-EXACT 745 vs 745 B: every instruction equal, only block placement differs (target lays the NoWindowType createWorkspaceObject block after the shared CComPtr tail). The object = NULL initialiser is what restores the 745 B size (742 without). Rejected: play-case first, NoWindowType after the switch, hr/workspace init variants. INFERRED: 0044bbf0 declared as PlayApp::getPlay (thiscall, declaration only), 00406da0 createWorkspaceObject."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/script/ScriptContext2008State.cpp": {
+  "source": "rebuild/2008-06/native-classes/ScriptContext2008State.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-function-pod-vtable"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-function-pod-vtable",
+     "// 2008-06 native RBX::ScriptContext script bookkeeping rows (inactive): removeScript 005ad030 (with disassociateState",
+     "// inlined, as in the target). Shape after the donor tools/rbxgs ScriptContext.cpp; header script/ScriptContext.h."
+    ]
+   },
+   {
+    "line": 23,
+    "text": [
+     "// INFERRED: the per-type item index of Association<Associated>. openrbx util/Association.h has a private member",
+     "// template `index<U>()` holding `static const unsigned int i = count()++;`, shared by contains/remove/get of one U",
+     "// (005aae90, 005aaf20 and get 005acd70 all use guard 00976be4 / value 00976be0 and bump count() 00971a80). The",
+     "// read-only donor util/Association.h declares no index(), so this file-local helper keeps one static per U and",
+     "// returns it by const reference (the guard is re-tested at every use, as in the target)."
+    ]
+   },
+   {
+    "line": 38,
+    "text": [
+     "// 005aae90 (registry placeholder func_005aae90): Association<Instance>::contains<Lua::ThreadRef::NodePtr>, called by",
+     "// disassociateState 005ad000 on Script::assoc (+0xec). openrbx statement shape."
+    ]
+   },
+   {
+    "line": 47,
+    "text": [
+     "// 005aaf20 (registry placeholder func_005aaf20): Association<Instance>::remove<Lua::ThreadRef::NodePtr> (virtual",
+     "// scalar deleting destructor slot 0 with push 1, then the slot is cleared). openrbx statement shape."
+    ]
+   },
+   {
+    "line": 61,
+    "text": [
+     "// disassociateState (inlined into removeScript 005ad030: ThreadRef node association at Script +0xec)"
+    ]
+   },
+   {
+    "line": 73,
+    "text": [
+     "// INFERRED: the file-static context counter of the original ScriptContext unit (dword 00976b74; decremented by",
+     "// closeState 005ae280, incremented by openState 005aefa0, which keeps its own copy in ScriptContextRecovery_005aefa0.cpp)."
+    ]
+   },
+   {
+    "line": 77,
+    "text": [
+     "// 005ae280 (registry placeholder func_005ae280, 524 B; catch funclet prints the std::exception text): identity from",
+     "// the donor tools/rbxgs ScriptContext::closeState and the target references: globalState +0x138 test, ThreadRef::reset",
+     "// 00594060 on commandLineSandbox +0x13c, ThreadRef::Node::get 00593cb0 + eraseAllRefs 00594210, std::set<Script*> copy",
+     "// 005aca50 of scripts +0x15c, for_each 005ac450 with bind(&disassociateState 005ad000, this, _1), scoped_ptr reset of",
+     "// yieldEvent +0x1a8 (~vector<WaitingThread> 005ad190), \"Exception thrown while cleaning up Lua: %s\" 00834728,",
+     "// lua_close 00623e30, contextCount 00976b74, LuaAllocator::getHeapStats 005c8960 / clearHeapMax 005c8930 on",
+     "// allocator +0x1f0 and \"Script memory leaks...\" 008346fc. 2008 difference: no \"Script Heap Stats\" info line."
+    ]
+   },
+   {
+    "line": 120,
+    "text": [
+     "// 005ad030"
+    ]
+   },
+   {
+    "line": 133,
+    "text": [
+     "// 005ac610 (donor reportError with the 2008 differences: the \"%s\" error line is printed first; with stack tracing off",
+     "// it is printed once more (jump 005ac84f); at most 12 levels, \"%s, line %d[ - %s %s]\" per level, \"   stack end\" only",
+     "// when the walk ran out of levels before the cap)."
+    ]
+   },
+   {
+    "line": 175,
+    "text": [
+     "// 005afd60 (donor onServiceProvider without the Instance::onServiceProvider call: the original has none between the",
+     "// statsItem release (00456e80 at 005afdf5) and the newProvider test (005afdfa), as in Script::onServiceProvider 00586bf0).",
+     "// Calls: removeListener 005e5a80 (+0x170 RunTransition, +0x130 Heartbeat), closeState 005ae280, setParent 0055a8f0,",
+     "// create<StatsService> 00458610, create<Stats::Item, const char*> 005adb70 (\"Lua\" 0083498c),",
+     "// createBoundChildItem<bool> 004b60c0 (\"disabled\" 00834980, scriptsDisabled +0x1ac), createChildItem<int> 005a55a0",
+     "// (\"threads\" 00834978, getThreadCount 005a9120), create<RunService> 004530f0, shared_from 00618a40, addListener 004218a0."
+    ]
+   },
+   {
+    "line": 220,
+    "text": [
+     "// 005abf90 (static pushArguments of the donor; bound by executeInNewThread 005b0480 through function_obj vtable",
+     "// 008345ac): checked vector iteration calling LuaArguments::push 005aba50 per value, summing the pushed counts."
+    ]
+   },
+   {
+    "line": 231,
+    "text": [
+     "// readResults of the donor is the existing native body 005ad6d0 (Inferred_005ad6d0.cpp, placeholder name",
+     "// sub_005ad6d0, bound through function_obj vtable 008345b4); referenced here rather than duplicated."
+    ]
+   },
+   {
+    "line": 238,
+    "text": [
+     "// 005b0480: auto_ptr result cleared first (005b04a9), readResults bound with boost::ref(result) constructed before the",
+     "// pushArguments bind (right-to-left argument order), then executeInNewThread(..., closures) 005af940."
+    ]
+   },
+   {
+    "line": 253,
+    "text": [
+     "// INFERRED: 005b03b0 binds two trivial free functions, identical-code folded in the client: readResults 0047d410",
+     "// (a bare ret, void(lua_State*, size_t), function_obj vtable 00834564) and pushArguments 00416690 (xor eax,eax; ret:",
+     "// size_t(lua_State*) returning 0, function_obj vtable 0083456c). The names are not in the client."
+    ]
+   },
+   {
+    "line": 265,
+    "text": [
+     "// 005b03b0"
+    ]
+   },
+   {
+    "line": 271,
+    "text": [
+     "// 005aeb80 (registry placeholder func_005aeb80, 323 B, ret 0x44 = thread + two boost::function closures by",
+     "// value). Identity: the donor tools/openrbx ScriptContext.cpp ScriptContext::resume(thread, pushArguments, readResults)",
+     "// (lua_gettop 00611c10; PushArgumentsClosure operator() 00595b90; resume(thread, narg) 005ae0d0 compared with Error 2;",
+     "// ReadResultsClosure operator() 005aae30 inside try with a catch(...) funclet that pops and rethrows; lua_settop",
+     "// 00611c20 with -1 - returnCount). 2008 difference: the error text comes from Lua::LuaArguments(thread, -1) 0061c790",
+     "// (script/ScriptContext.h) instead of lua_tostring; then lua_settop(thread, 0) and std::runtime_error 00409d50."
+    ]
+   },
+   {
+    "line": 307,
+    "text": [
+     "// 005af940 (registry placeholder func_005af940, 1049 B, ret 0x4c = identity, script, name + two boost::function closures",
+     "// by value). Donor tools/rbxgs ScriptContext.cpp executeInNewThread(identity, script, name, pushArguments, readResults):",
+     "// openState 005aefa0; CmdLine (3) builds commandLineSandbox (+0x13c, thread at +0x154) from lua_newthread(globalState",
+     "// +0x138) 00612f60 via ThreadRef 00593e40 / operator= 00594100 / ~ThreadRef 00594380, sandboxThread 005a8660,",
+     "// setThreadIdentity 005aeaf0, lua_settop(-2) 00611c20; \"Unable to create ...\" through StandardOut print 005693a0 and",
+     "// std::runtime_error 00409d50; ScopedPopper(L, 1); \"=\" + (name or \"Script\"); luaL_loadbuffer 006114a0; the 2008 error",
+     "// text comes from Lua::LuaArguments(newThread, -1) 0061c790 (as in resume 005aeb80); resume(newThread, closures) 005aeb80."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/ScriptMouseCommandBodies2008.cpp": {
+  "source": "rebuild/2008-06/native-classes/ScriptMouseCommandBodies2008.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
+     "// 2008-06 native RBX::ScriptMouseCommand destructor (inactive), flags copied from Mouse.cpp (same subsystem).",
+     "// Statement shape from the 2007 openrbx Client/App/v8datamodel/ScriptMouseCommand.cpp."
+    ]
+   },
+   {
+    "line": 9,
+    "text": [
+     "// 00642fc0 (registry func_00642fc0): RTTI of the vtables it stores (0084a894 / 0084a87c) is",
+     "// .?AVScriptMouseCommand@RBX@@; its deleting destructor is 006430c0 (vtable slot 0084a8c4). The inline",
+     "// Mouse::setCommand(NULL) is the +0x164 store, SignalSource::disconnect_all_slots 0056bd60 runs on the Mouse's",
+     "// SignalSource base (+0x14), then ~shared_ptr<Mouse> and ~MouseCommand 00615780."
+    ]
+   },
+   {
+    "line": 20,
+    "text": [
+     "// 00643070 (registry func_00643070; ScriptMouseCommand vtable 0084a894 slot at 0084a8cc, the MouseCommand",
+     "// getCursorId slot beside getCursorName 005a0f80): returns mouse (+0x1c)->getIcon() (Mouse::getIcon 00642f80,",
+     "// called out of line). Statement shape from the 2007 openrbx ScriptMouseCommand.cpp."
+    ]
+   },
+   {
+    "line": 28,
+    "text": [
+     "// 00643090 (registry func_00643090; ScriptMouseCommand vtable 0084a894 slots 2/3, onMouseHover and onMouseIdle fold to",
+     "// it): mov ecx, [ecx+0x1c] (mouse); jmp Mouse::update 0064e660. Statement shape from the 2007 openrbx ScriptMouseCommand.cpp."
+    ]
+   },
+   {
+    "line": 40,
+    "text": [
+     "// 006430a0 (registry func_006430a0; slots 1/5 here and ToolMouseCommand 0084183c slot 5; onMouseDown, onMouseUp and",
+     "// onPeekKeyDown fold to it): mouse->update(uiEvent) (call 0064e660), return this."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/InsertObjectAction.cpp": {
+  "source": "rebuild/2008-06/native-classes/InsertObjectAction.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-string"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-string"
+    ]
+   },
+   {
+    "line": 46,
+    "text": [
+     "// INFERRED: vtable slot 2 0041f9a0 = call target(); neg; sbb; neg (bool(target()))"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/RootInstance2008.cpp": {
+  "source": "rebuild/2008-06/native-classes/AppUnit588_2008RootInstance.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /DNOMINMAX /fp:fast /U_RELEASEASSERT /I{headers}/engine-world /I{headers}/variants/part-embedded"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/DepthBlurCtor2008.cpp": {
+  "source": "rebuild/2008-06/native-classes/DepthBlurCtor2008.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// dla 2026-12-13 (inactive): 2008-06 native RBX::Render::DepthBlur::DepthBlur (00507740): the row the link took from the rbxgs RenderLib/DepthBlur.cpp member 00507740.obj of pre5961_pre5871_unplaced.lib (apply/allocateTextures come from the layout DepthBlur.cpp obj). Body: rbxgs DepthBlur.cpp; byte-identical to that member (shader string included)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rbxview/ViewRbxGfxDescendant.cpp": {
+  "source": "rebuild/2008-06/native-classes/ViewRbxGfxDescendant2008.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/partchunk-profile /I{headers}/variants/part-embedded /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/partchunk-profile /I{headers}/variants/part-embedded /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
+     "// Original 004db7c0: real Workspace descendant -> native render chunk registration."
+    ]
+   },
+   {
+    "line": 27,
+    "text": [
+     "// 004db7c0: ViewG3D vtable 00826e04 slot 8. The identity registry names the folded (ICF) body",
+     "// ?onWorkspaceDescendentAdded@ViewG3D@ViewNew@RBX@@EAEXV?$shared_ptr@VInstance@RBX@@@boost@@@Z; the ViewRbxGfx copy above",
+     "// is the byte-identical sibling in vtable 00826c70 slot 8 (same `ret 8`, new 0xf0 Part 004ebcc0 / Texture 004eafd0 /",
+     "// Decal 004eae10 with `this` as the ViewBase*).",
+     "// Batch 36: follows the 2007 client's shape (openrbx RenderLibNew/View.cpp View::onWorkspaceDescendentAdded 0050b7e0:",
+     "// `if (part) .. else { .. Texture: return; .. Decal: return; }`, 2008 moves the Decal test out of the parent branch and",
+     "// passes pointers), 536 B against 541 B. The Part branch (inlined ~shared_ptr, private `ret 8`) now matches. Remaining:",
+     "// the shared out-of-line ~shared_ptr tail (00600660) is laid out after the Texture branch (target: after the Decal ctor",
+     "// call, 004db9b8, with Texture `jmp`ing forward) and the Decal-null test jumps to the inline Part-path exit (target: to the",
+     "// out-of-line tail). Rejected batch 36: the same shape without the Decal `return` (548 B, the original layout) and with a",
+     "// trailing `return;` at the end of the else block (548 B).",
+     "// Earlier NEAR MISS (parked after 3 trials): the previous shape compiled to 548 B against 541 B. The target gives the Part branch its own",
+     "// epilogue (inlined ~shared_ptr of the shared_from temporary and of `descendent`, `ret 8` at 004db8e3) while the Texture",
+     "// branch `jmp`s to the shared tail 004db9b8 (out-of-line ~shared_ptr 00600660); this spelling puts the private epilogue on",
+     "// the Texture branch instead. Rejected: if/else nesting with no returns (513 B, all branches share the tail); early Part",
+     "// return followed by an `if (parent && texture) .. else if (decal)` chain (513 B)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/CreatorsDecalTextureMessage.cpp": {
+  "source": "rebuild/2008-06/native-classes/Native_CreatorsDecalTextureMessage.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
+     "// FactoryProduct<C, D, N>::creator statics (and their initializers that register the creator in getCreators()) for Decal, Texture and Message:",
+     "// the layout objects only emit them for Hint/Snap/Weld/... (FactoryProductCreatorsNames.cpp), so these three classes are missing from the",
+     "// Insert dialog's class list (original lists Decal, Message, Texture). Same body as that file."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/GeneratedInit_Creators.cpp": {
+  "source": "rebuild/2008-06/native-classes/GeneratedInit_Creators.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// STOPGAP: FactoryProduct<C, D, N>::creator dynamic initializers for family 2 (14 classes), not exact",
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+     "// Same pattern as FactoryProductCreators2008Names.cpp: Creator() registers creators[&className()] = this and sets",
+     "// isConstructed = 666 (0x29a); one explicit getCreator() instantiation per class emits the creator object and its",
+     "// .CRT$XCU initializer. Original initializers (73 B each), in ascending address order:",
+     "//   007f59c0 BodyAngularVelocity, 007f5a10 Rocket, 007f5a60 ObjectValue (doDeclare 005bfdb0), 007f5ab0 DebrisService,",
+     "//   007f5b00 Seat (doDeclare 005bfe90), 007f5b50 Sparkles, 007f88e0 IntValue, 007f8930 BoolValue, 007f8980 DoubleValue,",
+     "//   007f89d0 StringValue, 007f8a20 Vector3Value (006332d0), 007f8a70 CFrameValue, 007f8ac0 Color3Value (006333b0),",
+     "//   007f8b10 BrickColorValue."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/network/RoundRobinFindTarget.cpp": {
+  "source": "rebuild/2008-06/native-classes/RoundRobinFindTarget.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+     "// 2008-06 native RBX::Network::RoundRobinPhysicsSender::findTargetPlayerCharacterMechanism 004ca040 (inactive; analog name",
+     "// after the donor Replicator::findTargetPlayerCharacterMechanism): Replicator slot 17 findTargetPlayer (friend access),",
+     "// the player's character (+0x170), its primary part (slot 0 of the PrimaryPart holder, virtual base +0x134), then",
+     "// Mechanism::getMechanismFromPrimitive 005e50c0 of the part's Primitive (+0x228). Declared in Network/PhysicsReplication.h",
+     "// (returns SimJob*); the registry row 005e50c0 is declared locally (cdecl, one argument)."
+    ]
+   },
+   {
+    "line": 19,
+    "text": [
+     "// INFERRED: 005e50c0 ?getMechanismFromPrimitive@Mechanism@RBX@@SAPAV12@PBVPrimitive@2@@Z (static; the 2008 Mechanism is the",
+     "// SimJob analog in v8world/SimJob2008.h, not included here)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/network/ErrorUploader.cpp": {
+  "source": "rebuild/2008-06/native-classes/ErrorUploaderLifetime.cpp",
+  "build": {},
+  "notes": []
  }
 }
