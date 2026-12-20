@@ -299,11 +299,14 @@ public:
     virtual MouseCommand* newMouseCommand();
 };
 class ArrowTool;
-template<> struct NativeToolText<ArrowTool> {static const char* get() {return "Arrow";}};
+extern char sArrowTool[]; // original doDeclare pushes the .data char array (e.g. 005a03ba push 0095a9b0 sArrowTool)
+template<> struct NativeToolText<ArrowTool> {static const char* get() {return sArrowTool;}};
 class ResizeTool;
-template<> struct NativeToolText<ResizeTool> {static const char* get() {return "Resize";}};
+extern char sResizeTool[]; // original doDeclare pushes the .data char array (e.g. 005a03ba push 0095a9b0 sArrowTool)
+template<> struct NativeToolText<ResizeTool> {static const char* get() {return sResizeTool;}};
 class AxisMoveTool;
-template<> struct NativeToolText<AxisMoveTool> {static const char* get() {return "AxisMove";}};
+extern char sAxisMoveTool[]; // original doDeclare pushes the .data char array (e.g. 005a03ba push 0095a9b0 sArrowTool)
+template<> struct NativeToolText<AxisMoveTool> {static const char* get() {return sAxisMoveTool;}};
 class FlatTool;
 template<> struct NativeToolText<FlatTool> {static const char* get() {return "Flat";}};
 class GlueTool;
@@ -323,33 +326,44 @@ template<> struct NativeToolText<LeftMotorTool> {static const char* get() {retur
 class OscillateMotorTool;
 template<> struct NativeToolText<OscillateMotorTool> {static const char* get() {return "OscillateMotor";}};
 class ModelSetFrontTool;
-template<> struct NativeToolText<ModelSetFrontTool> {static const char* get() {return "ModelSetFront";}};
+extern char sModelSetFrontTool[]; // original doDeclare pushes the .data char array (e.g. 005a03ba push 0095a9b0 sArrowTool)
+template<> struct NativeToolText<ModelSetFrontTool> {static const char* get() {return sModelSetFrontTool;}};
 class ModelSetPrimaryPartTool;
-template<> struct NativeToolText<ModelSetPrimaryPartTool> {static const char* get() {return "ModelSetPrimaryPart";}};
+extern char sModelSetPrimaryPartTool[]; // original doDeclare pushes the .data char array (e.g. 005a03ba push 0095a9b0 sArrowTool)
+template<> struct NativeToolText<ModelSetPrimaryPartTool> {static const char* get() {return sModelSetPrimaryPartTool;}};
 class AnchorTool;
 template<> struct NativeToolText<AnchorTool> {static const char* get() {return "Anchor";}};
 class LockTool;
 template<> struct NativeToolText<LockTool> {static const char* get() {return "Lock";}};
 class FillTool;
-template<> struct NativeToolText<FillTool> {static const char* get() {return "Fill";}};
+extern char sFillTool[]; // original doDeclare pushes the .data char array (e.g. 005a03ba push 0095a9b0 sArrowTool)
+template<> struct NativeToolText<FillTool> {static const char* get() {return sFillTool;}};
 class DropperTool;
-template<> struct NativeToolText<DropperTool> {static const char* get() {return "Dropper";}};
+extern char sDropperTool[]; // original doDeclare pushes the .data char array (e.g. 005a03ba push 0095a9b0 sArrowTool)
+template<> struct NativeToolText<DropperTool> {static const char* get() {return sDropperTool;}};
 class NullTool;
 template<> struct NativeToolText<NullTool> {static const char* get() {return "NullTool";}};
 class GameTool;
-template<> struct NativeToolText<GameTool> {static const char* get() {return "GameTool";}};
+extern char sGameTool[]; // original doDeclare pushes the .data char array (e.g. 005a03ba push 0095a9b0 sArrowTool)
+template<> struct NativeToolText<GameTool> {static const char* get() {return sGameTool;}};
 class GrabTool;
-template<> struct NativeToolText<GrabTool> {static const char* get() {return "Grab";}};
+extern char sGrabTool[]; // original doDeclare pushes the .data char array (e.g. 005a03ba push 0095a9b0 sArrowTool)
+template<> struct NativeToolText<GrabTool> {static const char* get() {return sGrabTool;}};
 class CloneTool;
-template<> struct NativeToolText<CloneTool> {static const char* get() {return "Clone";}};
+extern char sCloneTool[]; // original doDeclare pushes the .data char array (e.g. 005a03ba push 0095a9b0 sArrowTool)
+template<> struct NativeToolText<CloneTool> {static const char* get() {return sCloneTool;}};
 class HammerTool;
-template<> struct NativeToolText<HammerTool> {static const char* get() {return "Hammer";}};
+extern char sHammerTool[]; // original doDeclare pushes the .data char array (e.g. 005a03ba push 0095a9b0 sArrowTool)
+template<> struct NativeToolText<HammerTool> {static const char* get() {return sHammerTool;}};
 class SlingshotTool;
-template<> struct NativeToolText<SlingshotTool> {static const char* get() {return "Slingshot";}};
+extern char sSlingshotTool[]; // original doDeclare pushes the .data char array (e.g. 005a03ba push 0095a9b0 sArrowTool)
+template<> struct NativeToolText<SlingshotTool> {static const char* get() {return sSlingshotTool;}};
 class RocketTool;
-template<> struct NativeToolText<RocketTool> {static const char* get() {return "Rocket";}};
+extern char sRocketTool[]; // original doDeclare pushes the .data char array (e.g. 005a03ba push 0095a9b0 sArrowTool)
+template<> struct NativeToolText<RocketTool> {static const char* get() {return sRocketTool;}};
 class LaserTool;
-template<> struct NativeToolText<LaserTool> {static const char* get() {return "Laser";}};
+extern char sLaserTool[]; // original doDeclare pushes the .data char array (e.g. 005a03ba push 0095a9b0 sArrowTool)
+template<> struct NativeToolText<LaserTool> {static const char* get() {return sLaserTool;}};
 
 struct StandardVerbs {
     PlayDeleteSelectionVerb playDelete; // 0x0

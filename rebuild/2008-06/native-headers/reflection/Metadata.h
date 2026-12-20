@@ -83,10 +83,6 @@ public:
     Events();
     virtual ~Events();
 };
-} // namespace Metadata
-} // namespace Reflection
-
-namespace Metadata {
 extern char sReflection[];
 
 // Creator 0040b320 allocates 0x134; constructor 00444c50 clears +0x130, which 00444dd0 fills with
@@ -107,5 +103,11 @@ public:
     RBX::Reflection::Metadata::Member* lookup(const RBX::Reflection::FunctionDescriptor&) const; // 00443b00; name provisional
     RBX::Reflection::Metadata::Member* lookup(const RBX::Reflection::SignalDescriptor&) const;   // 00443b50; name provisional
 };
+} // namespace Metadata
+} // namespace Reflection
+
+namespace Metadata {
+using Reflection::Metadata::sReflection;
+using Reflection::Metadata::Reflection;
 } // namespace Metadata
 } // namespace RBX

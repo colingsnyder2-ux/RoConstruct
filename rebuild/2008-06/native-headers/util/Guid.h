@@ -26,6 +26,7 @@ namespace RBX
 
 	public:
 		Guid();
+		static const RBX::Name& getLocalScope();   // 005a82e0 (registry symbol ?getLocalScope@Guid@RBX@@SAABVName@2@XZ)
 		~Guid() {}
 
 	public:

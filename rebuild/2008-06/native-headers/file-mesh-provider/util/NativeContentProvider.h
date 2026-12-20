@@ -21,7 +21,8 @@ struct ContentRequest {
     bool operator==(const ContentId& other) const { return id.toString() == other.toString(); }
 };
 #endif
-class ContentProvider : public DescribedNonCreatable<ContentProvider, Instance, sContentProvider> {
+class ContentProvider : public DescribedNonCreatable<ContentProvider, Instance, sContentProvider>,
+                        public Service {
 public:
     struct FailedUrl {
         std::string url;

@@ -17,7 +17,7 @@ namespace RBX
 {
 	class Primitive;
 
-	extern char sPVInstance[];
+	extern const char sPVInstance[];
 	class __declspec(novtable) PVInstance : public Reflection::Described<PVInstance, sPVInstance, Instance>,
 					   public IControllable,
 					   public virtual IPrimaryPart,

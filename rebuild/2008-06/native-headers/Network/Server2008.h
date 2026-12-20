@@ -1,4 +1,5 @@
 #pragma once
+#define SERVER_HEADER_DECLARES_START
 // 2008-06 native RBX::Network::Server (inactive). Shape after the donor tools/rbxgs Client/Network/Server.h; every
 // base, field and virtual below is read from the 2008-06 binary:
 //   RTTI       vtable 0082367c .?AVServer@Network@RBX@@ (26 bases) -> DescribedCreatable<Server, Peer, sServer> (name
@@ -67,6 +68,7 @@ namespace RBX
 			// "Port" PropDescriptor<Server, int> (static initializer 007f1cf0, AppUnit4A0ServerDescriptors.cpp).
 			int getPort() const { return outgoingPort; } // 004a1560
 			void stop(int blockDuration);                                           // 004a1880 (donor Server::stop, bound as "Stop")
+			void start(int port, int threadSleepTime);                              // 004a1d80 (donor Server::start, bound as "Start" by 007f1c50)
 			int getClientCount();                                                   // 004a2250 (donor Server::getClientCount)
 			virtual XmlElement* write();                                            // 00416690 (ICF)
 			virtual PluginReceiveResult OnReceive(RakPeerInterface* peer, Packet* packet); // 004a4dc0

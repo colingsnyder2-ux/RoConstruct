@@ -39,7 +39,8 @@ namespace RBX
 	private:
 		JointStage* getJointStage()
 		{
-			return rbx_static_cast<JointStage*>(getDownstream());
+			// STOPGAP: the constructor installs JointStage as downstream; 0064a3e0 reads that pointer directly.
+			return reinterpret_cast<JointStage*>(getDownstream());
 		}
 
 	public:

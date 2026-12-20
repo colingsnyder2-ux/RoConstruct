@@ -142,7 +142,9 @@ def _compiler_flags(source, override=None):
         raise ValueError('profile output/PCH/response flags unsupported in isolated runner')
     if re.search(r'^// native-profile: vendor\s*$', source.read_text(encoding='utf-8-sig'), re.M):
         return flags  # vendor wrappers: only the pinned native-flags, no rbxgs defines/includes/native-headers
-    flags = ['/DBOOST_ALL_NO_LIB'] + ['/D' + v for v in recipe['defines'].split()] + flags
+    # heap4 (2026-12-06): no _RELEASEASSERT. The 2008-06 exe has no assertAction-guarded RBXASSERT crash anywhere (3 unguarded
+    # deliberate crash sites only; e.g. ??_EPoint 0064dc50 / getMetric 0064a3d0 lack the assert our builds had). Mining recipe untouched.
+    flags = ['/DBOOST_ALL_NO_LIB'] + ['/D' + v for v in recipe['defines'].split() if v != '_RELEASEASSERT'] + flags
     # The original exe is MFC-integrated ATL (AtlThrowImpl 00401000 throws via AfxThrowOleException/AfxThrowMemoryException).
     # atlbase.h included before afx*.h would otherwise inline ATL's plain RaiseException copy; /EH only: _AFX forbids _ATL_NO_EXCEPTIONS.
     # Opt-out: sources built on ATL's own CString/path classes (MFC's afx.h remaps them) or defining the MFC AtlThrowImpl themselves.
@@ -196,16 +198,30 @@ def compiler_flags(source, override=None):
         override = layout_evidence_flags(source)
         override = ensure_md(override) if override else None
     flags = _compiler_flags(source, override)
-    # Layout-tree sources: same include setup as work/native-client/layout/compile_layout.py (overlay stage first, vendor
-    # fallback dirs last, donor rbxgs dirs after everything native). Keep in sync with compile_layout.FALLBACK_INCLUDES.
+    # Layout-tree sources: same include setup as work/native-client/layout/compile_layout.py (overlay stage first, vendor fallback dirs
+    # last, then the vendored third-party copies in the layout tree). No tools/rbxgs or tools/openrbx dir is ever searched (2026-12-20):
+    # the headers the layout read from them live in native-headers and layout/libraries (vendor_donor_headers.py).
     x = ROOT / 'tools/libs'
     fallback = [str(p) for p in sorted((x / 'xtp-11.2.2/Source').iterdir()) if p.is_dir()] + [
-        str(x / 'ogre-1.4.5/ogrenew/OgreMain/include'), str(ROOT / 'tools/rbxgs/Client/Network/raknet30/Source'),
+        str(x / 'ogre-1.4.5/ogrenew/OgreMain/include'),
         str(x / 'xtp-11.2.2/Source'), str(x / 'g3d-6.09/source/include'), str(x / 'g3d-6.09/source/GLG3Dcpp'),
         str(x / 'mfc-9.0-rtm/atlmfc/src/mfc')]
-    flags = ['/I' + str(ROOT / 'work/layout-stage/overlay')] + flags + ['/I' + d for d in fallback]
-    donor = [f for f in flags if f.startswith('/I') and 'rbxgs' in f.replace(chr(92), '/').casefold()]
-    return [f for f in flags if f not in donor] + donor
+    lay = ROOT / 'rebuild/2008-06/layout'
+    vendored = [lay / 'libraries/lua', lay / 'libraries/raknet30/Source', lay / 'libraries/sdl/include', lay / 'libraries/fmod/inc',
+                lay / 'libraries/scintilla/include', lay / 'libraries/zlib']
+    flags = ['/I' + str(ROOT / 'work/layout-stage/overlay')] + flags + ['/I' + d for d in fallback] + ['/I' + str(d) for d in vendored]
+    # recipe include dirs: the donor's boost_1_34_1/src is byte-identical to upstream boost 1.34.1 (all 987 headers the layout reads)
+    flags = [re.sub(r'(?i)^/I.*[\\/]tools[\\/]rbxgs[\\/]Client[\\/]boost_1_34_1[\\/]src$', lambda m: '/I' + str(x / 'boost_1_34_1'), f) for f in flags]
+    # a pinned openrbx dir (old flags) kept its place ahead of native-headers: its vendored copy takes the same place
+    inplace = [(r'openrbx[\\/]Client[\\/]Network[\\/]raknet30[\\/]Source', 'libraries/raknet30-2008/Source'),
+               (r'openrbx[\\/]Client[\\/]App[\\/]lua-5\.1\.1[\\/]src', 'libraries/lua'), (r'openrbx[\\/]Client[\\/]fmod[\\/]api[\\/]inc', 'libraries/fmod/inc'),
+               (r'openrbx[\\/]Client[\\/]win$', 'libraries/scintilla'), (r'openrbx[\\/]3rdparty[\\/]scintilla[\\/]include', 'libraries/scintilla/include')]
+
+    def mapped(f):
+        hit = f.startswith('/I') and next((d for pat, d in inplace if re.search('(?i)' + pat, f)), None)
+        return '/I' + str(lay / hit) if hit else f
+    flags = [mapped(f) for f in flags]
+    return [f for f in flags if not (f.startswith('/I') and re.search(r'(?i)tools[\\/](rbxgs|openrbx)', f))]
 
 
 def import_evidence():

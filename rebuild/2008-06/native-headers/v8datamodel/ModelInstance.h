@@ -109,6 +109,9 @@ namespace RBX
 		void breakJoints();
 		float computeTotalMass() const;
 		float computeLargestMoment() const;
+		// INFERRED: registered by initializer 007f4530 (literal 'GetMass', BoundFuncDesc<ModelInstance, void(), 0>, target 00598cc0).
+		// The original mangled signature is void(); the body at 00598cc0 only reads a float (see Stopgap11_ModelInstanceMove.cpp).
+		void getMass();
 	protected:
 		virtual void legacyTraverseState(const G3D::CoordinateFrame& parentState);
 	};

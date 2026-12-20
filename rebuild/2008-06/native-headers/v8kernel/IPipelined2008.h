@@ -62,6 +62,11 @@ namespace RBX
 		{
 			return currentStage != NULL;
 		}
+		// Donor v8world/IPipelined.h inline (no code of its own): AssemblyStage::onEdgeRemoving 0066f6e0 `cmp [contact + 4], this`.
+		bool inStage(IStage* stage) const
+		{
+			return currentStage == stage;
+		}
 		// Donor v8world/IPipelined.h inline (no code of its own): read by BallBallContact::stepContact 00606f93 and
 		// BallBlockContact::stepContact 00607150 (currentStage +0x4, IStage slot 1 getStageType, `cmp eax, 7`).
 		bool inStage(IStage::StageType stageType) const

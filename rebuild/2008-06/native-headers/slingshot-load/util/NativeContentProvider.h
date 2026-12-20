@@ -5,6 +5,7 @@
 #include "util/ContentProvider.h"
 #undef ContentProvider
 #include "v8tree/Instance.h"
+#include "v8tree/Service.h"
 #include <boost/bind.hpp>
 #include <boost/scoped_ptr.hpp>
 #include <cstddef>
@@ -18,7 +19,8 @@ struct ContentRequest {
     std::vector<RequestCallback> callbacks;
     bool operator==(const ContentId& other) const { return id.toString() == other.toString(); }
 };
-class ContentProvider : public DescribedNonCreatable<ContentProvider, Instance, sContentProvider> {
+class ContentProvider : public DescribedNonCreatable<ContentProvider, Instance, sContentProvider>,
+                        public Service {
 public:
     struct FailedUrl {
         std::string url;

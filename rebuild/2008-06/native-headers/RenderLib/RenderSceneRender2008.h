@@ -1,4 +1,5 @@
 #pragma once
+#define RENDERSCENE_HEADER_DECLARES_SHADOW_VOLUME
 // 2008-06 native RBX::Render::RenderSurface / RenderScene (the G3D render scene; inactive). Named *2008.h so it never
 // shadows the donor RenderLib/RenderScene.h or RenderLib/RenderSurface.h (a later source base whose single, non-virtual
 // Render::RenderScene keeps the chunk array, render stats and shading members itself).
@@ -51,6 +52,7 @@ namespace RBX
 			float polygonOffset;                                              // +0x38
 			const RenderBase::Mesh::Level* mesh;                              // +0x3c
 			G3D::ReferenceCountedPointer<RenderBase::Mesh> fullMesh;          // +0x40
+			RenderSurface() : material(NULL), polygonOffset(0), mesh(NULL) {}   // INFERRED inline ctor (batch 47 scratch compile)
 		};
 
 		bool depthPtrSortProc(RenderSurface* const& A, RenderSurface* const& B);           // 00505240
@@ -79,7 +81,7 @@ namespace RBX
 			G3D::ReferenceCountedPointer<G3D::Lighting> lighting;                     // +0x2ec
 			bool shadows;                                                             // +0x2f0
 			float cameraDistance;                                                     // +0x2f4
-			G3D::Array<unsigned int> shadowIndexArray;                                // +0x2f8
+			G3D::Array<int> shadowIndexArray;                                         // +0x2f8 (INFERRED int: index type of Mesh::computeDirectionalShadowVolume 00549050)
 
 			void turnOnLights(G3D::RenderDevice* rd, bool allLights) const;            // 00502100 (private in the donor RenderScene.h)
 
@@ -91,6 +93,10 @@ namespace RBX
 			void computeProxyArrays(G3D::RenderDevice* rd, const G3D::GCamera& camera); // 00504b60 (ret 8)
 			void sendDiffuseProxyMeshGeometry(G3D::RenderDevice* rd) const;           // 00502370
 			void markStencilShadows(G3D::RenderDevice* rd, const G3D::GCamera& camera, const G3D::GLight& light); // 00503fe0
+			// INFERRED names/signatures (donor RenderScene.h private helpers; call sites in markStencilShadows 00503fe0):
+			void renderShadowVolumeGeometry(G3D::RenderDevice* rd, const G3D::GLight& light, bool caps, float shadowVertexDistance); // 00502b00
+			void computeShadowVolumeGeometry(G3D::Array<int>& indexArray, G3D::Array<G3D::Vector3>& shadowVertex, const G3D::GLight& light, bool generateLightCap, float shadowVertexDistance) const; // 005032a0
+			void updateShadowVAR(const G3D::Array<G3D::Vector3>& shadowVertex);       // 005033e0
 			void reflectionPass(G3D::RenderDevice* rd);                               // 00502b90
 			void transparentPass(G3D::RenderDevice* rd);                              // 005023e0
 		public:

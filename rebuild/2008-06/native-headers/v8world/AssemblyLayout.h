@@ -193,6 +193,7 @@ namespace RBX
 	{
 		friend class Assembly; // INFERRED: Assembly::getMotor 005e6400 (registry) calls the private getMotorImp 005e6360
 		friend class SleepStage; // INFERRED: the SleepStage wake pass 0064c6b0 / 0064c470 stores +0x44 / +0x48 directly
+		friend class AssemblyStage; // INFERRED: AssemblyStage::onEdgeAdded 0066f5f0 / onEdgeRemoving 0066f6e0 store externalEdgesDirty +0x14 directly
 
 	private:
 		G3D::Array<Edge*> externalEdges;                 // +0x08 (analog name; Array<T*>: data +0x8, num +0xc, numAllocated

@@ -24,7 +24,7 @@ class Adorn;
 class GuiEvent;
 class GuiResponse;
 class UIEvent;
-extern char sDataModel[];
+extern const char sDataModel[];
 
 // Inactive candidate: RTTI, constructor and recovered 0057a1b0 source define
 // these bases and members. Complete virtual methods and lifetimes remain open.

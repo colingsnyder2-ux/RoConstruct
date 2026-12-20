@@ -7,7 +7,6 @@ libraries_g3d_source_glg3dcpp_GLenumtostring.cpp.obj
 libraries_g3d_source_glg3dcpp_texture.cpp.obj
 libraries_jpeg_Jdatasrc.cpp.obj
 libraries_mfc_atl_atlmfc_src_atl_Atl.cpp.obj
-libraries_mfc__atl_atlmfc_src_atl_atl.cpp.obj
 # n246: 146 COFF-graph-verified safe dup-loser objs (-798 LNK4006)
 libraries_g3d_source_glg3dcpp_AutoRecover_00474c60.cpp.obj
 # n247: 7 all-trivial-win dup-loser objs (-48 LNK4006)
@@ -452,31 +451,13 @@ libraries_libpng_Pngtrans.cpp.
 libraries_libpng_Pngwrite.cpp.
 libraries_libpng_Pngwutil.cpp.
 libraries_lua_AutoRecover_00621920.cpp.
-libraries_lua_Lapi.cpp.
-libraries_lua_Lauxlib.cpp.
-libraries_lua_Lbaselib.cpp.
-libraries_lua_Lcode.cpp.
-libraries_lua_Ldebug.cpp.
 libraries_lua_Ldo.cpp.
 libraries_lua_Ldump.cpp.
-libraries_lua_Lfunc.cpp.
-libraries_lua_Lgc.cpp.
-libraries_lua_Liolib.cpp.
-libraries_lua_Llex.cpp.
 libraries_lua_Lmathlib.cpp.
-libraries_lua_Lmem.cpp.
-libraries_lua_Lobject.cpp.
 libraries_lua_Lopcodes.cpp.
-libraries_lua_Lparser.cpp.
-libraries_lua_Lstate.cpp.
 libraries_lua_Lstring.cpp.
 libraries_lua_Lstrlib.cpp.
 libraries_lua_Ltable.cpp.
-libraries_lua_Ltablib.cpp.
-libraries_lua_Ltm.cpp.
-libraries_lua_Lua54ldo.cpp.
-libraries_lua_Lua54lmathlib.cpp.
-libraries_lua_Lua54lstrlib.cpp.
 libraries_lua_LuaRobloxLapi.cpp.
 libraries_lua_LuaRobloxLauxlib.cpp.
 libraries_lua_LuaRobloxLbaselib.cpp.
@@ -494,10 +475,7 @@ libraries_lua_LuaRobloxLtablib.cpp.
 libraries_lua_LuaRobloxLtm.cpp.
 libraries_lua_LuaRobloxLundump.cpp.
 libraries_lua_LuaRobloxLzio.cpp.
-libraries_lua_Lundump.cpp.
 libraries_lua_Lvm.cpp.
-libraries_lua_Lzio.cpp.
-libraries_mfc__atl_atlmfc_src_atl_atl.cpp.
 libraries_mfc_atl_atlmfc_src_atl_Atl.cpp.
 libraries_xtp_Source_CommandBars_CloneProp.cpp.
 libraries_xtp_Source_CommandBars_CloneProp_2.cpp.

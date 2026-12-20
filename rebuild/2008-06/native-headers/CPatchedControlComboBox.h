@@ -1,4 +1,7 @@
 #pragma once
+#ifndef _XTP_EXCLUDE_CALENDAR
+#define _XTP_EXCLUDE_CALENDAR // only the one Calendar TU needs xtp_wm_* initializers
+#endif
 #include <XTToolkitPro.h>
 
 // Inactive layout recovery. CRuntimeClass 0092ecc8 (writable: IMPLEMENT_SERIAL) gives size 0x1e0,

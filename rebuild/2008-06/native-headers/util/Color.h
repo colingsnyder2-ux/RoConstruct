@@ -21,27 +21,11 @@ namespace RBX
 	public:
 		static const G3D::Color3& black();
 		static const G3D::Color3& darkGray();
-		static const G3D::Color3& red()
-		{
-			static Color c(173.0f, 35.0f, 35.0f);
-			return c.color3();
-		}
-		static const G3D::Color3& blue()
-		{
-			static Color c(42.0f, 75.0f, 215.0f);
-			return c.color3();
-		}
-		static const G3D::Color3& green()
-		{
-			static Color c(29.0f, 105.0f, 20.0f);
-			return c.color3();
-		}
+		static const G3D::Color3& red();
+		static const G3D::Color3& blue();
+		static const G3D::Color3& green();
 		static const G3D::Color3& brown();
-		static const G3D::Color3& purple()
-		{
-			static Color c(129.0f, 38.0f, 192.0f);
-			return c.color3();
-		}
+		static const G3D::Color3& purple();
 		static const G3D::Color3& lightGray();
 		static const G3D::Color3& lightGreen()
 		{
@@ -50,26 +34,14 @@ namespace RBX
 		}
 		static const G3D::Color3& lightBlue();
 		static const G3D::Color3& cyan();
-		static const G3D::Color3& orange()
-		{
-			static Color c(255.0f, 146.0f, 51.0f);
-			return c.color3();
-		}
-		static const G3D::Color3& yellow()
-		{
-			static Color c(255.0f, 238.0f, 51.0f);
-			return c.color3();
-		}
+		static const G3D::Color3& orange();
+		static const G3D::Color3& yellow();
 		static const G3D::Color3& tan()
 		{
 			static Color c(233.0f, 222.0f, 187.0f);
 			return c.color3();
 		}
-		static const G3D::Color3& pink()
-		{
-			static Color c(255.0f, 205.0f, 243.0f);
-			return c.color3();
-		}
+		static const G3D::Color3& pink();
 		static const G3D::Color3& white();
 
 		static const G3D::Color3& colorFromIndex8(int index)

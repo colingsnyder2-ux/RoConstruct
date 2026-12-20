@@ -12,5 +12,5 @@
 // (fromAssets(const std::string&), fromAssets(const char*), fromMD5Hash). When the donor file was already included,
 // the class is the donor's, exactly as those units compiled before util/MeshId.h existed.
 #define fromMD5Hash fromAssets(const char* filePath); static ContentId fromMD5Hash
-#include "../../../../../tools/rbxgs/Client/App/include/util/ContentProvider.h"
+#include "ContentProvider2007.h"     // the 2007 util/ContentProvider.h class this header extends
 #undef fromMD5Hash

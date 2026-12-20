@@ -4,6 +4,9 @@
 #include <afxcmn.h>
 #include <afxext.h>
 #include <afxmt.h>
+#ifndef _XTP_EXCLUDE_CALENDAR
+#define _XTP_EXCLUDE_CALENDAR // only the one Calendar TU needs xtp_wm_* initializers
+#endif
 #include <XTToolkitPro.h>
 #include "util/Events.h"
 

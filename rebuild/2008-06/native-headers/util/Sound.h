@@ -38,7 +38,8 @@ namespace RBX
 #endif
 
 	namespace Soundscape
-	{
+	{
+
 #ifndef RBX_REVERBTYPE_DEFINED // util/Sound.h and SoundChannel/SoundChannel.h both declare it (C2011 when both are included)
 #define RBX_REVERBTYPE_DEFINED
 		enum ReverbType
@@ -231,7 +232,7 @@ public:
 
 class SoundServiceStatsItem : public RBX::Stats::Item
 {
-private:
+public:
 	const RBX::Soundscape::SoundService* service;
 	size_t currentalloced;
 	size_t maxalloced;

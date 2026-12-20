@@ -24,7 +24,7 @@
 //   global 00930668 "AASamples"      Qaulity     445240 / 448ed0
 //   global 00942df8 "_AggregateSize" Performance 445270 / 449120 (clamped to [1, 1000])
 // Enum values from the EnumDesc constructors 00447060..00447800.
-extern char sRenderSettings[];
+extern const char sRenderSettings[];
 
 class CRenderSettings : public RBX::GlobalSettingsItem<CRenderSettings, sRenderSettings> {
 public:
@@ -89,4 +89,8 @@ public:
 
     int getAggregateSize() const { return aggregateSize; }
     void setAggregateSize(int value);
+
+    // 004492d0 (thiscall ret 4; only caller CRobloxWnd::setDataModel 0045fa71 with false). INFERRED: the name
+    // (2007 analog openrbx Client/win/RenderSettings.cpp FUN_0044d1b0). Body: native-classes/CRenderSettings.cpp.
+    void checkProfile(bool force);
 };

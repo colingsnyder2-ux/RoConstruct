@@ -59,10 +59,8 @@ public:
     virtual ~MarshaledListener() { detach(); releaseMarshalWindow(window); }
     virtual void onEvent(const Source* source, Event event) throw()
     {
-        ATL::CCriticalSection& criticalSection = window->criticalSection;
-        criticalSection.Enter();
+        ATL::CCritSecLock lock(window->criticalSection);
         marshal(source, event);
-        criticalSection.Leave();
     }
     virtual void onMarshaledEvent(const Target*, TargetEvent) = 0;
     virtual void marshal(const Source* source, Event event) throw()

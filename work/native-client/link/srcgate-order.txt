@@ -1716,7 +1716,7 @@ libraries_jpeg_Jidctfst.cpp.obj
 libraries_jpeg_Jidctint.cpp.obj
 libraries_jpeg_Jquant1.cpp.obj
 libraries_jpeg_Jquant2.cpp.obj
-libraries_mfc__atl_atlmfc_src_mfc_afxacceleratorkeyassignctrl.cpp.obj
+libraries_mfc_atl_atlmfc_src_mfc_afxacceleratorkeyassignctrl.cpp.obj
 libraries_scintilla_CScintillaViewPrint.cpp.obj
 libraries_scintilla_ScintillaCtrl.cpp.obj
 libraries_scintilla_ScintillaDocView.cpp.obj

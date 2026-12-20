@@ -129,6 +129,8 @@ namespace RBX
 			// RefPropertyDescriptor slot 0x34 setRefValue with NULL-checked +0x14 adjustments). resolvePendingBindings
 			// 004a9250 passes its address to std::for_each 004a7920 through boost::bind.
 			static void setRefValue(WaitItem& wi, Instance* instance);              // 004a6de0
+		public:
+			void sub_004a8b60(RakNet::BitStream& stream, unsigned int* out, RBX::Guid::Data& id);   // INFERRED: 004a8b60, placeholder name (identity tier), body byte-proved (Inferred_004a8b60.cpp)
 		};
 	}
 }
