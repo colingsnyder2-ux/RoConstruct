@@ -37762,11 +37762,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/ATL_AtlThrowImpl.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n265_Exact_00401000.cpp",
-  "build": {},
-  "notes": []
- },
  "rebuild/2008-06/layout/client/rendering/renderlib/RenderNew_stringify.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_007adbe0.cpp",
   "build": {
@@ -37832,13 +37827,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/win/CXTPCommandBar_ProcessSpecialKey.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_006b6fd0.cpp",
-  "build": {
-   "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /D_WIN32_WINNT=0x0400 /D_WIN32_IE=0x0400 /DWINVER=0x0400 /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/CommandBars"
-  },
-  "notes": []
  },
  "rebuild/2008-06/layout/client/win/CScintillaView_PrintFooter.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n274_client_win_Stopgap6_004622e0.cpp",
@@ -43265,13 +43253,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/win/CXTPReportRowsMethods.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_trim_Thunk_006da420.cpp",
-  "build": {
-   "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/ReportControl"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/app/v8tree/Instance_event_ancestryChanged.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_007f2b90.cpp",
   "build": {
@@ -43381,27 +43362,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/win/CXTPControl_GetDescription.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_exact_0042e770.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_XTP_STATICLINK /D_DLL /I{headers}/variants/mfc-noinline-pcxstr-isempty /I{headers}/../../../tools/libs/xtp-11.2.2/Source"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_XTP_STATICLINK /D_DLL /I{headers}/variants/mfc-noinline-pcxstr-isempty /I{headers}/../../../tools/libs/xtp-11.2.2/Source"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/win/XTPCommandBar.cpp": {
-  "source": "rebuild/2008-06/native-classes/XTPCommandBar.cpp",
-  "build": {
-   "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /D_WIN32_WINNT=0x0400 /D_WIN32_IE=0x0400 /DWINVER=0x0400 /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/CommandBars"
-  },
-  "notes": []
  },
  "rebuild/2008-06/layout/client/rendering/rbxogre/AdornRbxGfxCylX.cpp": {
   "source": "rebuild/2008-06/native-classes/AdornRbxGfxCylX_006726a0.cpp",
@@ -45704,16 +45664,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/util/CWin32HeapMethods.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/007a5d44_ATL_CWin32Heap_Free.cpp",
-   "rebuild/2008-06/native-classes/WF_ATL_CWin32Heap_007a5d12.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /GS- /MD /hotpatch"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/app/util/Data_lt.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_GuidLess.cpp",
   "build": {
@@ -46655,49 +46605,6 @@
    "flags": "/O2 /Ob1 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
   },
   "notes": []
- },
- "rebuild/2008-06/layout/client/app/v8tree/AtlFindExtension.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n256_client_app_v8tree_AddrRange_0040c000_0040dfff.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// =============================================================================",
-     "// AddrRange_0040c000-0040dfff.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/v8tree/AddrRange_0040c000-0040dfff.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   },
-   {
-    "line": 29,
-    "text": [
-     "// INFERRED: v8tree/Instance.h only forward-declares ChildRemoved; 00557b20 is byte-identical to the ChildAdded raise, so"
-    ]
-   },
-   {
-    "line": 100,
-    "text": [
-     "// INFERRED: std::allocator<void> (boost default) over the byte-identical [('ctor', 'function', 'fb')]"
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/v8tree/RefPropDescriptorInstance_readValue.cpp": {
   "source": "rebuild/2008-06/native-classes/Inferred_004914b0.cpp",
@@ -48047,20 +47954,6 @@
  },
  "rebuild/2008-06/layout/client/app/script/Creatable_Script_create.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_0045f020.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/util/CSimpleStringT_SetString.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0055d950.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
@@ -49552,14 +49445,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/win/XTPPrintingDialog_SetPos.cpp": {
-  "source": "work/native-client/layout/roclib-units/006f7a70.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /GS- /EHsc /MD"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/network/DataModel_getRenderSettings.cpp": {
   "source": "rebuild/2008-06/native-classes/DataModelGetRenderSettings_00578c20.cpp",
   "build": {
@@ -50027,21 +49912,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/win/CString_operatorPlus.cpp": {
-  "source": "rebuild/2008-06/native-classes/CRobloxDocRecovery_0044f220.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr-strlen /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr-strlen /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string",
-     "// INFERRED: 0044f220 is the ATL inline operator+(PCXSTR, const CStringT&) instantiated for MFC DLL CString (mfc90 imports)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/win/DxUserInput_configure.cpp": {
   "source": "work/native-client/layout/roclib-units/00467720.cpp",
   "build": {
@@ -50221,14 +50091,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/win/CRT_onexit.cpp": {
-  "source": "work/native-client/layout/roclib-units/006a170a.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O1 /GS /MD"
-  },
-  "notes": []
  },
  "rebuild/2008-06/layout/client/app/v8world/SpatialHash_shiftBounds.cpp": {
   "source": "work/native-client/layout/roclib-units/00659370.cpp",
@@ -50927,13 +50789,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/win/XTPImageManager_fr.cpp": {
-  "source": "rebuild/2008-06/native-classes/XTPImageManager_fr.cpp",
-  "build": {
-   "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/variants/xtpim /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/Common"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/ActiveDataModel.cpp": {
   "source": "rebuild/2008-06/native-classes/ActiveDataModel.cpp",
   "build": {},
@@ -51132,20 +50987,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/win/CXTPPropertyGridItemMethods.cpp": {
-  "source": "rebuild/2008-06/native-classes/XTPPropertyGridItem.cpp",
-  "build": {
-   "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/PropertyGrid"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/win/CXTPReportInplaceEditMethods.cpp": {
-  "source": "rebuild/2008-06/native-classes/XTPReportInplaceControls.cpp",
-  "build": {
-   "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/ReportControl"
-  },
-  "notes": []
  },
  "rebuild/2008-06/layout/client/rendering/renderlib/Extents_express.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n256_client_app_unclassified_Exact_0060f9b0.cpp",
@@ -51604,20 +51445,6 @@
  "rebuild/2008-06/layout/client/win/WorkspaceGuids.cpp": {
   "source": "rebuild/2008-06/native-classes/WorkspaceGuids.cpp",
   "build": {},
-  "notes": []
- },
- "rebuild/2008-06/layout/client/win/XTPControlGallery.cpp": {
-  "source": "rebuild/2008-06/native-classes/XTPControlGallery.cpp",
-  "build": {
-   "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/CommandBars"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/win/XTPPropertyGridInplaceEdit.cpp": {
-  "source": "rebuild/2008-06/native-classes/XTPPropertyGridInplaceEdit.cpp",
-  "build": {
-   "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/PropertyGrid"
-  },
   "notes": []
  },
  "rebuild/2008-06/layout/client/app/v8kernel/KernelDataLifetime2008.cpp": {
@@ -52749,5 +52576,178 @@
     ]
    }
   ]
+ },
+ "rebuild/2008-06/layout/libraries/xtp/RobloxBuild/CommandBars/CXTPCommandBar_ProcessSpecialKey.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_006b6fd0.cpp",
+  "build": {
+   "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /D_WIN32_WINNT=0x0400 /D_WIN32_IE=0x0400 /DWINVER=0x0400 /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/CommandBars"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/libraries/xtp/RobloxBuild/CommandBars/CXTPControl_GetDescription.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_exact_0042e770.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_XTP_STATICLINK /D_DLL /I{headers}/variants/mfc-noinline-pcxstr-isempty /I{headers}/../../../tools/libs/xtp-11.2.2/Source"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_XTP_STATICLINK /D_DLL /I{headers}/variants/mfc-noinline-pcxstr-isempty /I{headers}/../../../tools/libs/xtp-11.2.2/Source"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/xtp/RobloxBuild/CommandBars/XTPCommandBar.cpp": {
+  "source": "rebuild/2008-06/native-classes/XTPCommandBar.cpp",
+  "build": {
+   "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /D_WIN32_WINNT=0x0400 /D_WIN32_IE=0x0400 /DWINVER=0x0400 /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/CommandBars"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/libraries/xtp/RobloxBuild/CommandBars/XTPControlGallery.cpp": {
+  "source": "rebuild/2008-06/native-classes/XTPControlGallery.cpp",
+  "build": {
+   "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/CommandBars"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/libraries/xtp/RobloxBuild/PropertyGrid/CXTPPropertyGridItemMethods.cpp": {
+  "source": "rebuild/2008-06/native-classes/XTPPropertyGridItem.cpp",
+  "build": {
+   "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/PropertyGrid"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/libraries/xtp/RobloxBuild/PropertyGrid/XTPPropertyGridInplaceEdit.cpp": {
+  "source": "rebuild/2008-06/native-classes/XTPPropertyGridInplaceEdit.cpp",
+  "build": {
+   "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/PropertyGrid"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/libraries/xtp/RobloxBuild/ReportControl/CXTPReportInplaceEditMethods.cpp": {
+  "source": "rebuild/2008-06/native-classes/XTPReportInplaceControls.cpp",
+  "build": {
+   "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/ReportControl"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/libraries/xtp/RobloxBuild/ReportControl/CXTPReportRowsMethods.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_trim_Thunk_006da420.cpp",
+  "build": {
+   "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/ReportControl"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/libraries/xtp/RobloxBuild/Common/XTPImageManager_fr.cpp": {
+  "source": "rebuild/2008-06/native-classes/XTPImageManager_fr.cpp",
+  "build": {
+   "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/variants/xtpim /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/Common"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/libraries/xtp/RobloxBuild/Common/XTPPrintingDialog_SetPos.cpp": {
+  "source": "work/native-client/layout/roclib-units/006f7a70.cpp",
+  "build": {
+   "profile": "vendor",
+   "flags": "/O2 /GS- /EHsc /MD"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/libraries/mfc/atl/atlmfc/src/atl/AtlThrowImpl.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_n265_Exact_00401000.cpp",
+  "build": {},
+  "notes": []
+ },
+ "rebuild/2008-06/layout/libraries/mfc/atl/atlmfc/src/atl/AtlFindExtension.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_n256_client_app_v8tree_AddrRange_0040c000_0040dfff.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
+     "// =============================================================================",
+     "// AddrRange_0040c000-0040dfff.cpp",
+     "// =============================================================================",
+     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
+     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
+     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
+     "//   Path    : rebuild/2008-06/layout/client/app/v8tree/AddrRange_0040c000-0040dfff.cpp",
+     "//",
+     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
+     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
+     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
+     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
+     "// server match or a runtime gate.",
+     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
+     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
+     "// rebuild/2008-06/layout/evidence.json.",
+     "// ============================================================================="
+    ]
+   },
+   {
+    "line": 29,
+    "text": [
+     "// INFERRED: v8tree/Instance.h only forward-declares ChildRemoved; 00557b20 is byte-identical to the ChildAdded raise, so"
+    ]
+   },
+   {
+    "line": 100,
+    "text": [
+     "// INFERRED: std::allocator<void> (boost default) over the byte-identical [('ctor', 'function', 'fb')]"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/mfc/atl/atlmfc/src/atl/CSimpleStringT_SetString.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0055d950.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/mfc/atl/atlmfc/src/atl/CString_operatorPlus.cpp": {
+  "source": "rebuild/2008-06/native-classes/CRobloxDocRecovery_0044f220.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr-strlen /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr-strlen /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string",
+     "// INFERRED: 0044f220 is the ATL inline operator+(PCXSTR, const CStringT&) instantiated for MFC DLL CString (mfc90 imports)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/mfc/atl/atlmfc/src/atl/CWin32HeapMethods.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/007a5d44_ATL_CWin32Heap_Free.cpp",
+   "rebuild/2008-06/native-classes/WF_ATL_CWin32Heap_007a5d12.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /GS- /MD /hotpatch"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/libraries/crt/onexit.cpp": {
+  "source": "work/native-client/layout/roclib-units/006a170a.cpp",
+  "build": {
+   "profile": "vendor",
+   "flags": "/O1 /GS /MD"
+  },
+  "notes": []
  }
 }
