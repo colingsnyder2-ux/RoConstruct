@@ -86,12 +86,25 @@ def name_for(syms):
     return stem if len(stem) >= 5 and not re.match(r'^(ctor|dtor|f|get|set|assign)(_|$)', stem) else None
 
 
+def real_names():
+    """fn_/sub_ symbol -> real mangled name, from /alternatename:REAL=PLACEHOLDER pragmas in the layout"""
+    rn = {}
+    for p in L.rglob('*.cpp'):
+        t = p.read_bytes().decode('latin-1')
+        if '/alternatename:' in t:
+            for a, b in re.findall(r'/alternatename:([^=\s"]+)=([^"\s]+)"', t):
+                if a.startswith('?') and UNNAMED.search(b.lstrip('?_@').split('@')[0]):
+                    rn.setdefault(b, a)
+    return rn
+
+
 def main(tag, apply):
+    rn = real_names()
     by = collections.defaultdict(list)
     for l in open(ROOT / 'out/one-build/srcgate' / tag / 'srcgate.map', errors='ignore'):
         m = re.match(r'\s*0001:[0-9a-f]{8}\s+(\S+)\s+[0-9a-f]{8}\s+f\s+(i\s+)?(\S+\.obj)\s*$', l)
         if m:
-            by[m[3]].append((m[1], not m[2]))
+            by[m[3]].append((rn.get(m[1], m[1]), not m[2]))
     out, taken = {}, set()
     for p in sorted(L.rglob('*')):
         if p.suffix.lower() not in ('.cpp', '.c') or p.relative_to(L).parts[0] != 'client' or not classify(p.name):
