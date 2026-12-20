@@ -656,16 +656,3 @@ template void RBX::Reflection::SignalDescImpl<2, void(boost::shared_ptr<RBX::Ins
 	boost::shared_ptr<RBX::Instance>,
 	int);
 
-// INFERRED: sub_00440c70 (placeholder name for 00440c70 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-#include "v8datamodel/BodyMovers.h"
-#include "boost/shared_ptr.hpp"
-
-namespace RBX
-{
-
-	boost::shared_ptr<Object> __stdcall sub_00440c70()
-	{
-		return Creatable<Instance>::create<BodyPosition>();
-	}
-
-}

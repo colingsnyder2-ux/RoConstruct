@@ -58,14 +58,6 @@ void __cdecl f(void *a, void *b)
 	fn(b, p[1], p[2]);
 }
 
-// INFERRED: sub_00449d20 (placeholder name for 00449d20 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-#include "CAboutRobloxDialog.h"
-
-void sub_00449d20()
-{
-    CAboutRobloxDialog dlg(NULL);
-    dlg.DoModal();
-}
 
 // 0042a3d0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
 typedef boost::detail::tss_adapter<ThreadLogManager> F;

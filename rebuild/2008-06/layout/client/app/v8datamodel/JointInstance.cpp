@@ -241,30 +241,7 @@ void AggregateChunkTail::sub_004b15e0()
 template class RBX::FactoryProduct<class RBX::Motor,class RBX::JointInstance,RBX::sMotor>;
 namespace RBX { template RBX::FactoryProduct<class RBX::Motor,class RBX::JointInstance,RBX::sMotor>::FactoryProduct(Joint*); }
 
-// INFERRED: sub_004b26a0 (placeholder name for 004b26a0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "util/Name.h"
 
-namespace RBX {
-
-boost::shared_ptr<Object> __stdcall sub_004b26a0()
-{
-	return Creatable<Instance>::create<Weld>();
-}
-
-}
-
-// INFERRED: sub_004b32d0 (placeholder name for 004b32d0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "v8tree/Instance.h"
-#include "V8DataModel/JointInstance.h"
-
-namespace RBX {
-
-boost::shared_ptr<RBX::Object> __stdcall sub_004b32d0()
-{
-    return RBX::Creatable<RBX::Instance>::create<RBX::Motor>();
-}
-
-}
 
 // 005e3b30: explicit instantiation of the class the body at 005e3b30 stores the vftable of (RTTI identity, twin_lane.py, no model)
 template class RBX::FactoryProduct<class RBX::Snap,class RBX::JointInstance,RBX::sSnap>;
@@ -286,16 +263,6 @@ namespace RBX { template RBX::FactoryProduct<class RBX::Rotate,class RBX::JointI
 template class RBX::FactoryProduct<class RBX::RotateP,class RBX::JointInstance,RBX::sRotateP>;
 namespace RBX { template RBX::FactoryProduct<class RBX::RotateP,class RBX::JointInstance,RBX::sRotateP>::FactoryProduct(Joint*); }
 
-// INFERRED: sub_004b2430 (placeholder name for 004b2430 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-
-namespace RBX {
-
-boost::shared_ptr<Object> __stdcall sub_004b2430()
-{
-	return Creatable<Instance>::create<Snap>();
-}
-
-}
 
 // 005e3d60: explicit instantiation of the class the body at 005e3d60 stores the vftable of (RTTI identity, twin_lane.py, no model)
 template class RBX::FactoryProduct<class RBX::RotateV,class RBX::JointInstance,RBX::sRotateV>;
@@ -414,18 +381,6 @@ namespace RBX
 	}
 }
 
-// INFERRED: sub_004a38d0 (placeholder name for 004a38d0 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-#include "v8datamodel/Clothing.h"
-#include "boost/shared_ptr.hpp"
-
-namespace RBX {
-
-boost::shared_ptr<Object> __stdcall sub_004a38d0()
-{
-    return Creatable<Instance>::create<Shirt>();
-}
-
-}
 
 // 005df140: real name from the identity registry; body byte-proved against the native headers (named lane)
 #include "G3D/Matrix3.h"

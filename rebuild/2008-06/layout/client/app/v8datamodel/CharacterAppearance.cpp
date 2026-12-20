@@ -242,15 +242,3 @@ extern "C" void __fastcall fn_005d5690(Local_005d5690* self, int unusedEdx)
     self->~Local_005d5690();
 }
 
-// INFERRED: sub_0048f510 (placeholder name for 0048f510 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "util/Name.h"
-#include "v8datamodel/JointInstance.h"
-
-namespace RBX {
-
-boost::shared_ptr<Object> __stdcall sub_0048f510()
-{
-	return Creatable<Instance>::create<Glue>();
-}
-
-}

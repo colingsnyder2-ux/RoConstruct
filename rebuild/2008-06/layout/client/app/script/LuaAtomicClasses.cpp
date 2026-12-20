@@ -807,22 +807,6 @@ namespace RBX { namespace Lua {
 template int Bridge<G3D::Color3, true>::on_newindex(lua_State*);
 }}
 
-// INFERRED: sub_0061a400 (placeholder name for 0061a400 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "util/Name.h"
-
-namespace RBX {
-
-struct InletArg;
-
-bool __fastcall sub_0061a400(void** self, int /*edx*/, int first, int* argument)
-{
-    if (argument[2] != ((int*)self)[6])
-        return false;
-    typedef bool (__thiscall *DispatchFn)(void*, int, int);
-    return ((DispatchFn)(*(void***)self)[15])(self, first, argument[3]);
-}
-
-}
 
 // 2008-06 Instance Lua function descriptors (file statics of v8tree/Instance.cpp).
 // Initializers (each: push security 0 / push name / push 0, push <member fn> (8-byte member pointer: Instance has

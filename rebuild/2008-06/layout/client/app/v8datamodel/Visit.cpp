@@ -195,20 +195,6 @@ void* sub_007f5c40()
     return sub_005c8b00();
 }
 
-// INFERRED: sub_00452950 (placeholder name for 00452950 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-#include "v8datamodel/Feature.h"
-#include "v8tree/Instance.h"
-#include "boost/shared_ptr.hpp"
-#include "util/Name.h"
-
-namespace RBX {
-
-boost::shared_ptr<Object> __stdcall sub_00452950()
-{
-	return Creatable<Instance>::create<Hole>();
-}
-
-}
 
 // 005c4710: forwarding thunk generated from its proven jump target (thunk_lane.py, no model)
 #include "v8datamodel/Visit.h"  // n23: decls only; Visit defs come from winner TU (lane-nodef)

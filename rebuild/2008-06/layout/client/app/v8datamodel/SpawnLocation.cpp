@@ -332,14 +332,3 @@ extern "C" void __fastcall fn_005d2410(char* self, int unusedEdx)
     fn_005d1cb0(self);
 }
 
-// INFERRED: sub_0048f2a0 (placeholder name for 0048f2a0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "util/Name.h"
-
-namespace RBX {
-
-boost::shared_ptr<Object> __stdcall sub_0048f2a0()
-{
-	return Creatable<Instance>::create<DebrisService>();
-}
-
-}

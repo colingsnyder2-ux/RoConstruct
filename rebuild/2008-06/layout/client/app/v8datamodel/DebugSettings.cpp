@@ -509,15 +509,6 @@ bool DebugSettings::getShowWorldCoordinateFrames() const
 
 template void RBX::Name::callDoDeclare<RBX::sBoxSelectCommand>();
 
-// INFERRED: RBX::Reflection::TypedPropertyDescriptor::sub_00564290 (placeholder name for 00564290 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "reflection/property.h"
-
-template<>
-void RBX::Reflection::TypedPropertyDescriptor<double>::sub_00564290(DescribedBase* instance, const Value& value) const
-{
-	double converted = value.get<double>();
-	getset->setValue(instance, converted);
-}
 
 // 0056e200: real name from the identity registry; body byte-proved against the native headers (named lane)
 #include "reflection/reflection.h"
@@ -670,17 +661,6 @@ extern "C" void fn_007fced0(void)
     g_00974750 = g_0080b730;
 }
 
-// INFERRED: sub_00408ce0 (placeholder name for 00408ce0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "v8datamodel/Teams.h"
-
-namespace RBX {
-
-boost::shared_ptr<Object> __stdcall sub_00408ce0()
-{
-	return Creatable<Instance>::create<Teams>();
-}
-
-}
 
 #include "CRenderSettings.h"
 #include "v8tree/Instance.h"

@@ -116,31 +116,7 @@ template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Guid::Data,R
 template class std::allocator<std::pair<RBX::Guid::Data const ,RBX::Instance *> >;
 template class std::map<RBX::Guid::Data,RBX::Instance *,std::less<RBX::Guid::Data>,std::allocator<std::pair<RBX::Guid::Data const ,RBX::Instance *> > >;
 
-// INFERRED: sub_00449440 (placeholder name for 00449440 from the identity tier; body byte-proved against the native headers by the placeholder lane)
 
-extern int nativeStartupMode; // defined in NativeAppStartupState.cpp (odrdiff: duplicate definition)
-
-int __fastcall sub_00449440(const char* source)
-{
-	if (!nativeStartupMode)
-		nativeStartupMode = *reinterpret_cast<const int*>(source + 0x130);
-	return nativeStartupMode;
-}
-
-// INFERRED: sub_004a5d40 (placeholder name for 004a5d40 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-#include "reflection/object.h"
-#include "reflection/member.h"
-#include "reflection/descriptor.h"
-
-namespace RBX
-{
-
-	std::string __stdcall sub_004a5d40(const Reflection::MemberDescriptor* desc)
-	{
-		return desc->owner.name.toString() + ":" + desc->name.toString();
-	}
-
-}
 
 // INFERRED: global at 0x96d358 caches a value read from this+0x130 on first call
 extern "C" void* g_fn_00449440_cache;

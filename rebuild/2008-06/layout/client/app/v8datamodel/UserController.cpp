@@ -396,28 +396,7 @@ void ResizeTool::findTargetPV(const UIEvent& inputObject) {
 }
 }
 
-// INFERRED: sub_005a0160 (placeholder name for 005a0160 from the identity tier): tests the four WASD flags (+4..+7) of MovementKeys; body byte-proved
-#include "util/MovementKeys.h"
 
-namespace RBX {
-bool MovementKeys::sub_005a0160() const
-{
-    return w || s || a || d;
-}
-}
-
-// INFERRED: sub_0045d950 (placeholder name for 0045d950 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "util/Name.h"
-#include "v8datamodel/ForceField.h"
-
-namespace RBX {
-
-boost::shared_ptr<Object> __stdcall sub_0045d950()
-{
-	return Creatable<Instance>::create<ForceField>();
-}
-
-}
 
 // INFERRED: CWnd::Default is protected, and the flag at +0xa8 is a byte member of the
 // CWnd-derived class. The class is unknown, so the target is a fixed-name extern "C" helper.

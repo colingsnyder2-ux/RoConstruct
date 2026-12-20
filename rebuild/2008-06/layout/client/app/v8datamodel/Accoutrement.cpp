@@ -596,13 +596,3 @@ extern "C" Local_005b13d0** fn_005b13d0(Local_005b13d0** out, int a2, int a3, in
     return out;
 }
 
-// INFERRED: sub_004325a0 (placeholder name for 004325a0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-
-namespace RBX {
-
-boost::shared_ptr<Object> __stdcall sub_004325a0()
-{
-	return Creatable<Instance>::create<Accoutrement>();
-}
-
-}

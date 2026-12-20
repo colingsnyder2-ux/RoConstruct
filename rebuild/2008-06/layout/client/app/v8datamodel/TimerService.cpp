@@ -117,14 +117,3 @@ template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Humanoid, RBX::
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class boost::shared_ptr<RBX::Humanoid>;
 
-// INFERRED: sub_00490580 (placeholder name for 00490580 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "util/Name.h"
-
-namespace RBX {
-
-boost::shared_ptr<Object> __stdcall sub_00490580()
-{
-	return Creatable<Instance>::create<TimerService>();
-}
-
-}

@@ -141,14 +141,3 @@ namespace RBX
 }
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::DebrisService, RBX::Instance, RBX::sDebrisService>::Creator::create() const;
 
-// INFERRED: sub_005c2e90 (placeholder name for 005c2e90 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-
-namespace RBX
-{
-
-	boost::shared_ptr<Object> __stdcall sub_005c2e90()
-	{
-		return Creatable<Instance>::create<Script>();
-	}
-
-}

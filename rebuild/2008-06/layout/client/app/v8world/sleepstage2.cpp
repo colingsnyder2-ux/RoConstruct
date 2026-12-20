@@ -670,41 +670,7 @@ namespace RBX
 	}
 }
 
-// INFERRED: RBX::SleepStage::sub_0064b7f0 (placeholder name for 0064b7f0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
 
-void RBX::SleepStage::sub_0064b7f0(const std::vector<RBX::Joint*>& joints, RBX::Sim::EdgeState state)
-{
-	for (size_t i = 0; i < joints.size(); ++i)
-		changeJointState(joints[i], state);
-}
 
-// INFERRED: RBX::SleepStage::sub_0064b840 (placeholder name for 0064b840 from the identity tier; body byte-proved against the native headers by the placeholder lane)
 
-void RBX::SleepStage::sub_0064b840(const std::vector<Joint*>& joints, Sim::EdgeState state)
-{
-	for (size_t i = 0; i < joints.size(); ++i) {
-		changeJointState(joints[i], state);
-	}
-}
 
-// INFERRED: RBX::SleepStage::sub_0064c230 (placeholder name for 0064c230 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-
-void RBX::SleepStage::sub_0064c230(const std::vector<Joint*>& joints, Sim::EdgeState newState)
-{
-	for (size_t i = 0; i < joints.size(); ++i) {
-		changeContactState(reinterpret_cast<Contact*>(joints[i]), newState);
-	}
-}
-
-// INFERRED: RBX::JointStage::sub_00668d30 (placeholder name for 00668d30 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "v8world/JointStage2008.h"
-#include "AppUnit658/Edge.h"
-
-void RBX::JointStage::sub_00668d30(Edge* e)
-{
-	e->putInStage(this);
-}
-
-// INFERRED: RBX::JointStage::sub_00668d40 (placeholder name for 00668d40 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-
-void RBX::JointStage::sub_00668d40(RBX::Primitive* primitive) { primitive->removeFromStage(this); }

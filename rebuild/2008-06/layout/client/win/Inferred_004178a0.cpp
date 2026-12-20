@@ -16,12 +16,3 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: sub_004178a0 (placeholder name for 004178a0 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-#include "util/Name.h"
-
-typedef void (__thiscall *Fn)(void*);
-
-void sub_004178a0(void* a, void* b)
-{
-    (*(Fn*)a)(b);
-}

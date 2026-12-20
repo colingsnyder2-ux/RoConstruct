@@ -38,63 +38,7 @@ namespace RBX
 }
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<DHTMLWindowService, RBX::Instance, sDHTMLWindowService>::Creator::create() const;
 
-// INFERRED: sub_005802b0 (placeholder name for 005802b0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "util/Name.h"
-#include "v8datamodel/Feature.h"
 
-namespace RBX {
 
-boost::shared_ptr<Object> __stdcall sub_005802b0()
-{
-	return Creatable<Instance>::create<Hole>();
-}
 
-}
 
-// INFERRED: sub_00580520 (placeholder name for 00580520 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-#include "v8tree/Instance.h"
-#include "boost/shared_ptr.hpp"
-
-namespace RBX {
-
-boost::shared_ptr<Object> __stdcall sub_00580520()
-{
-	return Creatable<Instance>::create<VelocityMotor>();
-}
-
-}
-
-// INFERRED: sub_005c1f60 (placeholder name for 005c1f60 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "script/Script.h"
-
-namespace RBX {
-
-boost::shared_ptr<Object> __stdcall sub_005c1f60()
-{
-	return Creatable<Instance>::create<Script>();
-}
-
-}
-
-// INFERRED: sub_005c2440 (placeholder name for 005c2440 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-#include "v8datamodel/BodyMovers.h"
-
-namespace RBX {
-
-boost::shared_ptr<Object> __stdcall sub_005c2440()
-{
-	return Creatable<Instance>::create<BodyPosition>();
-}
-
-}
-
-// INFERRED: sub_005c26b0 (placeholder name for 005c26b0 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-
-namespace RBX {
-
-boost::shared_ptr<Object> __stdcall sub_005c26b0()
-{
-	return Creatable<Instance>::create<BodyPosition>();
-}
-
-}

@@ -17,18 +17,6 @@ template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Clothing, RBX::
 
 template boost::shared_ptr<RBX::Skin> RBX::Creatable<RBX::Instance>::create<RBX::Skin>();
 
-// INFERRED: sub_0041e720 (placeholder name for 0041e720 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "util/Name.h"
-#include "v8datamodel/Decal.h"
-
-namespace RBX {
-
-boost::shared_ptr<Object> __stdcall sub_0041e720()
-{
-	return Creatable<Instance>::create<Decal>();
-}
-
-}
 
 // 0041ec30 ??$create@VSpecialShape@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VSpecialShape@RBX@@@boost@@XZ: explicit template instantiation (template_instances.py, byte-proved standalone)
 #include "v8datamodel/SpecialShape.h"

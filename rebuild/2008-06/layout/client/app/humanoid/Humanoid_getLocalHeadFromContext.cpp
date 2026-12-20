@@ -16,19 +16,6 @@ namespace RBX
 	}
 }
 
-// INFERRED: sub_00643280 (placeholder name for 00643280 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-#include "humanoid/HumanoidStates1.h"
-#include "AppUnit664/HumanoidForceLimits.h"
-#include "util/Name.h"
-
-namespace RBX {
-
-HUMAN::Landed* sub_00643280(Humanoid* humanoid)
-{
-    return new HUMAN::Landed(humanoid);
-}
-
-}
 
 // 00644420: real name from the identity registry; body byte-proved against the native headers (named lane)
 #include "set"

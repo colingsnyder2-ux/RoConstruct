@@ -304,13 +304,6 @@ namespace RBX
 #endif
 
 
-// INFERRED: RBX::RunService::sub_00554460 (placeholder name for 00554460 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-
-void RBX::RunService::sub_00554460()
-{
-    if (runThread)
-        runThread->join();
-}
 
 // 00556a30 ??0?$BoundFuncDesc@VRunService@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@QAE@P8RunService@2@AEXXZPBDW4Security@Functio: explicit template instantiation (generic_templates.py, class form, byte-proved standalone)
 

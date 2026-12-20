@@ -115,21 +115,6 @@ namespace RBX
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class boost::shared_ptr<RBX::JointInstance>;
 
-// INFERRED: sub_004ac550 (placeholder name for 004ac550 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include <boost/shared_ptr.hpp>
-#include "util/Name.h"
-#include "v8tree/Instance.h"
-
-namespace RBX {
-
-typedef bool (Instance::*InstanceBoolSharedFn)(boost::shared_ptr<Instance>);
-
-bool __fastcall sub_004ac550(const InstanceBoolSharedFn* self, int /*edx*/, Instance* p, boost::shared_ptr<Instance> a)
-{
-    return (p->*(*self))(a);
-}
-
-}
 
 // from server: 100% by king_originala
 extern "C" long __cdecl _InterlockedExchangeAdd(volatile long*, long);

@@ -259,12 +259,6 @@ namespace RBX
 		return 1;
 	}
 
-	// INFERRED: sub_005a88d0 (placeholder name for 005a88d0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-
-	boost::shared_ptr<Instance>& sub_005a88d0(lua_State* L, unsigned int index)
-	{
-		return Lua::Bridge<boost::shared_ptr<Instance>, true>::getObject(L, index);
-	}
 
 }
 
@@ -691,27 +685,6 @@ template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<boost::sha
 template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<int>::GetSet>;
 template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<std::string >::GetSet>;
 
-// INFERRED: sub_005a8ec0 (placeholder name for 005a8ec0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include <lua.h>
-
-namespace RBX
-{
-	namespace Lua
-	{
-
-		int sub_005a8ec0(const boost::shared_ptr<RBX::Reflection::DescribedBase>& object, lua_State* L)
-		{
-			if (RBX::Instance* instance = dynamic_cast<RBX::Instance*>(object.get()))
-			{
-				lua_pushstring(L, instance->getName().c_str());
-				return 1;
-			}
-			lua_pushstring(L, object->getDescriptor().name.toString().c_str());
-			return 1;
-		}
-
-	}
-}
 
 #include "Network/API.h"
 
@@ -754,17 +727,6 @@ extern "C" Local_0049eef0* __fastcall fn_0049eef0(Local_0049eef0* self, int unus
 	return self;
 }
 
-// INFERRED: sub_0042dde0 (placeholder name for 0042dde0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-
-namespace RBX
-{
-
-	boost::shared_ptr<Object> __stdcall sub_0042dde0()
-	{
-		return Creatable<Instance>::create<ScriptContext>();
-	}
-
-}
 
 #include "v8datamodel/Selection.h"
 #include "util/Object.h"
@@ -861,17 +823,6 @@ namespace RBX
 }
 #endif
 
-// INFERRED: sub_004096a0 (placeholder name for 004096a0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-
-namespace RBX
-{
-
-	boost::shared_ptr<Object> __stdcall sub_004096a0()
-	{
-		return Creatable<Instance>::create<Selection>();
-	}
-
-}
 
 #include "reflection/Metadata.h"
 
@@ -882,18 +833,6 @@ namespace RBX
 
 }
 
-// INFERRED: sub_005c3370 (placeholder name for 005c3370 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "v8datamodel/BodyColors.h"
-
-namespace RBX
-{
-
-	boost::shared_ptr<Object> __stdcall sub_005c3370()
-	{
-		return Creatable<Instance>::create<BodyColors>();
-	}
-
-}
 
 typedef boost::shared_ptr<RBX::RunService> SA;
 typedef boost::shared_ptr<RBX::DataModel> SB;

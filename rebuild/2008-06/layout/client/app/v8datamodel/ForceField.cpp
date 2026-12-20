@@ -231,18 +231,6 @@ namespace RBX
 template class boost::shared_ptr<RBX::Camera>;
 template class boost::shared_ptr<RBX::ControllerService>;
 
-// INFERRED: sub_005c1810 (placeholder name for 005c1810 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "util/Name.h"
-#include "v8datamodel/GeometryService.h"
-
-namespace RBX {
-
-boost::shared_ptr<Object> __stdcall sub_005c1810()
-{
-	return Creatable<Instance>::create<GeometryService>();
-}
-
-}
 
 // 0045d950 ?create@Creator@?$FactoryProduct@VControllerService@RBX@@VInstance@2@$1?sControllerService@2@3PADA@RBX@@UBE?AV?$shared_p: explicit template instantiation (template_instances.py, byte-proved standalone)
 
@@ -251,14 +239,3 @@ boost::shared_ptr<Object> __stdcall sub_005c1810()
 
 template boost::shared_ptr<RBX::ControllerService> RBX::Creatable<RBX::Instance>::create<RBX::ControllerService>();
 
-// INFERRED: sub_005c15a0 (placeholder name for 005c15a0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "v8datamodel/BodyColors.h"
-
-namespace RBX {
-
-boost::shared_ptr<Object> __stdcall sub_005c15a0()
-{
-	return Creatable<Instance>::create<BodyColors>();
-}
-
-}

@@ -59,13 +59,6 @@ template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Snap, RBX::Join
 // INFERRED: Instructions match with relocations masked; relocation targets remain unverified.
 // removed: prop_SkyRt is initialized by its gated unit.
 
-// INFERRED: sub_004d6fb0 (placeholder name for 004d6fb0 from the identity tier): returns the translation of the camera focus frame; body byte-proved
-namespace RBX {
-G3D::Vector3 Camera::sub_004d6fb0() const
-{
-	return G3D::Vector3(cameraFocus.translation.x, cameraFocus.translation.y, cameraFocus.translation.z);
-}
-}
 
 // 005e1560: explicit instantiation of the class the body at 005e1560 stores the vftable of (RTTI identity, twin_lane.py, no model)
 #include "reflection/reflection.h"

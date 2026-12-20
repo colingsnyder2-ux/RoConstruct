@@ -385,14 +385,3 @@ extern "C" void* __fastcall fn_005cfc30(Service* self, int unusedEdx)
 	return 0;
 }
 
-// INFERRED: sub_0048e810 (placeholder name for 0048e810 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-
-namespace RBX
-{
-
-	boost::shared_ptr<Object> __stdcall sub_0048e810()
-	{
-		return Creatable<Instance>::create<HopperBin>();
-	}
-
-}

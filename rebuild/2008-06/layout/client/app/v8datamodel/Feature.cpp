@@ -503,17 +503,3 @@ template class boost::shared_ptr<RBX::GameSettings>;
 template class boost::shared_ptr<RBX::Soundscape::SoundService>;
 template class boost::shared_ptr<RBX::Visit>;
 
-// INFERRED: sub_00580040 (placeholder name for 00580040 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-#include "v8tree/Instance.h"
-#include "boost/shared_ptr.hpp"
-#include "util/Name.h"
-
-namespace RBX
-{
-
-	boost::shared_ptr<Object> __stdcall sub_00580040()
-	{
-		return Creatable<Instance>::create<Hole>();
-	}
-
-}

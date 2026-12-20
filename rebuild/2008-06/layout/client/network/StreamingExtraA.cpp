@@ -257,13 +257,3 @@ template class std::pair<std::_Tree<std::_Tmap_traits<std::basic_string<char,std
 template class std::reverse_iterator<std::_Vector_const_iterator<RBX::Network::IdSerializer::WaitItem,std::allocator<RBX::Network::IdSerializer::WaitItem> > >;
 template class std::reverse_iterator<std::_Vector_iterator<RBX::Network::IdSerializer::WaitItem,std::allocator<RBX::Network::IdSerializer::WaitItem> > >;
 
-// INFERRED: RBX::Network::IdSerializer::sub_004a8b60 (placeholder name for 004a8b60 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-
-struct Guid;
-bool lookup(const Guid&, unsigned int*);
-
-void RBX::Network::IdSerializer::sub_004a8b60(RakNet::BitStream& stream, unsigned int* out, RBX::Guid::Data& id)
-{
-    deserializeId(stream, id);
-    lookup(*reinterpret_cast<const ::Guid*>(&id), out);
-}

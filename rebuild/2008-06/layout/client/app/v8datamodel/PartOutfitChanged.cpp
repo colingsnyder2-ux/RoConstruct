@@ -23,16 +23,6 @@ template class RBX::Reflection::BoundFuncDesc<class RBX::Lighting,double __cdecl
 
 template boost::shared_ptr<RBX::Accoutrement> RBX::Creatable<RBX::Instance>::create<RBX::Accoutrement>();
 
-// INFERRED: RBX::ToolMouseCommand::sub_0064df30 (placeholder name for 0064df30 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "v8datamodel/ToolMouseCommand.h"
-#include "v8datamodel/Tool.h"
-
-RBX::MouseCommand* RBX::ToolMouseCommand::sub_0064df30(const UIEvent& uiEvent)
-{
-    updateTargetPoint(uiEvent);
-    tool->deactivate();
-    return ScriptMouseCommand::onMouseUp(uiEvent);
-}
 
 // 005c3370 ?create@Creator@?$FactoryProduct@VSparkles@RBX@@VInstance@2@$1?sSparkles@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject@RBX@@@b: explicit template instantiation (template_instances.py, byte-proved standalone)
 #include "v8datamodel/Sparkles.h"

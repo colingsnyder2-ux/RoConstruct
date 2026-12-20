@@ -141,21 +141,6 @@ template<class Class> Class* ServiceProvider::create() const {
 template FilteredSelection<Instance>* ServiceProvider::create<FilteredSelection<Instance> >() const;
 }
 
-// INFERRED: sub_00616320 (placeholder name for 00616320 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include <set>
-#include <boost/ref.hpp>
-#include "util/Name.h"
-
-namespace RBX {
-
-boost::reference_wrapper<Selection> sub_00616320(std::set<PartInstance*>::const_iterator first, std::set<PartInstance*>::const_iterator last, boost::reference_wrapper<Selection> selection)
-{
-	for (; first != last; ++first)
-		selection.get().removeFromSelection(*first);
-	return selection;
-}
-
-}
 
 // 00616400: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
 #include "tool/GroupDragTool.h"

@@ -176,12 +176,6 @@ namespace RBX
 		Soundscape::SoundService::classDescriptor();
 	}
 
-	// INFERRED: sub_005bda60 (placeholder name for 005bda60 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-
-	boost::shared_ptr<Object> __stdcall sub_005bda60()
-	{
-		return Creatable<Instance>::create<BodyPosition>();
-	}
 
 	namespace Soundscape
 	{

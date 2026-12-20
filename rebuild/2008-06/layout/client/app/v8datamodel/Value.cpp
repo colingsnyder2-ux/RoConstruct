@@ -388,13 +388,6 @@ template class boost::shared_ptr<RBX::ScriptContext>;
 template void RBX::Name::callDoDeclare<RBX::sVector3Value>(); // 00633560
 template void RBX::Name::callDoDeclare<RBX::sColor3Value>();  // 00633580
 
-// INFERRED: sub_00637a30 (placeholder name for 00637a30 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-#include "reflection/signal.h"
-
-void sub_00637a30(RBX::Reflection::SignalDescImpl<1, void(G3D::Vector3)>::GenericSlotAdapter* self, G3D::Vector3 v)
-{
-	(*self)(v);
-}
 
 // 006154e0: Value::genericConvert<MeshId> (inactive)
 #include "util/MeshId.h"
@@ -569,66 +562,12 @@ extern "C" int __fastcall fn_004d7c00(void* self, int unusedEdx, int a1, int a2)
     return 0;
 }
 
-// INFERRED: sub_0063a340 (placeholder name for 0063a340 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "v8datamodel/Team.h"
 
-namespace RBX {
-
-boost::shared_ptr<Object> __stdcall sub_0063a340()
-{
-	return Creatable<Instance>::create<Team>();
-}
-
-}
-
-// INFERRED: sub_0063a3f0 (placeholder name for 0063a3f0 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-#include "v8datamodel/Clothing.h"
-#include "boost/shared_ptr.hpp"
-
-namespace RBX {
-
-boost::shared_ptr<Object> __stdcall sub_0063a3f0()
-{
-	return Creatable<Instance>::create<Skin>();
-}
-
-}
 
 // 006154e0: Value::genericConvert<MeshId> (inactive, draft)
 
-// INFERRED: sub_005c2920 (placeholder name for 005c2920 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "v8datamodel/Rocket.h"
 
-namespace RBX {
 
-boost::shared_ptr<Object> __stdcall sub_005c2920()
-{
-	return Creatable<Instance>::create<Rocket>();
-}
-
-}
-
-// INFERRED: sub_00639f20 (placeholder name for 00639f20 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-
-namespace RBX {
-
-boost::shared_ptr<Object> __stdcall sub_00639f20()
-{
-	return Creatable<Instance>::create<Skin>();
-}
-
-}
-
-// INFERRED: sub_00639fd0 (placeholder name for 00639fd0 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-
-namespace RBX {
-
-boost::shared_ptr<Object> __stdcall sub_00639fd0()
-{
-	return Creatable<Instance>::create<Skin>();
-}
-
-}
 
 
 struct SlotResult {
@@ -655,29 +594,7 @@ extern "C" SlotResult* __fastcall fn_004d8390(void* self, int unusedEdx, SlotRes
     return out;
 }
 
-// INFERRED: sub_00637aa0 (placeholder name for 00637aa0 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-#include "AppUnit49C_2008/Streaming2008.h"
 
-namespace RBX {
-void sub_00637aa0(void* function_obj_ptr, G3D::Color3 a0)
-{
-	typedef Reflection::SignalDescImpl<1, void(G3D::Color3)>::GenericSlotAdapter FunctionObj;
-	FunctionObj* f = reinterpret_cast<FunctionObj*>(function_obj_ptr);
-	(*f)(a0);
-}
-}
-
-// INFERRED: sub_0063a080 (placeholder name for 0063a080 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "v8datamodel/Teams.h"
-
-namespace RBX {
-
-boost::shared_ptr<RBX::Object> __stdcall sub_0063a080()
-{
-	return RBX::Creatable<RBX::Instance>::create<RBX::Teams>();
-}
-
-}
 
 // 00563f60: real name from the identity registry; body byte-proved against the native headers (named lane)
 #include "boost/any.hpp"

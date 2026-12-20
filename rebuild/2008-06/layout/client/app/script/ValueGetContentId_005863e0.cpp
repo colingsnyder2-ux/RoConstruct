@@ -42,67 +42,10 @@ template boost::shared_ptr<Reflection::Metadata::Events> Creatable<Instance>::cr
 
 }
 
-// INFERRED: sub_0040d690 (placeholder name for 0040d690 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-#include "v8tree/Instance.h"
-#include "util/Object.h"
 
-namespace RBX {
 
-boost::shared_ptr<Object> __stdcall sub_0040d690()
-{
-	return Creatable<Instance>::create<DHTMLWindowService>();
-}
 
-}
 
-// INFERRED: sub_0040d740 (placeholder name for 0040d740 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#define NATIVE_DEBUGSETTINGS_PENDING
-#include "v8datamodel/DebugSettings.h"
-
-namespace RBX {
-
-boost::shared_ptr<Object> __stdcall sub_0040d740()
-{
-	return Creatable<Instance>::create<DebugSettings>();
-}
-
-}
-
-// INFERRED: sub_0040d8a0 (placeholder name for 0040d8a0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "AuthoringSettings.h"
-
-namespace RBX {
-
-boost::shared_ptr<Object> __stdcall sub_0040d8a0()
-{
-	return Creatable<Instance>::create<AuthoringSettings>();
-}
-
-}
-
-// INFERRED: sub_0040de90 (placeholder name for 0040de90 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-#include "v8datamodel/Feature.h"
-
-namespace RBX {
-
-boost::shared_ptr<Object> __stdcall sub_0040de90()
-{
-	return Creatable<Instance>::create<Hole>();
-}
-
-}
-
-// INFERRED: sub_004149e0 (placeholder name for 004149e0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "v8datamodel/ModelInstance.h"
-
-namespace RBX {
-
-boost::shared_ptr<Object> __stdcall sub_004149e0()
-{
-	return Creatable<Instance>::create<ModelInstance>();
-}
-
-}
 
 // 005bc090: explicit instantiation of the class the body at 005bc090 stores the vftable of (RTTI identity, twin_lane.py, no model)
 #include "reflection/reflection.h"

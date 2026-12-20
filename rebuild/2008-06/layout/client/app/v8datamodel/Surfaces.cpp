@@ -344,18 +344,6 @@ extern "C" int __fastcall fn_005ee310(void* self, int unusedEdx, void* object)
     return -1;
 }
 
-// INFERRED: sub_005eecc0 (placeholder name for 005eecc0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "util/Name.h"
-
-namespace RBX {
-
-void __stdcall sub_005eecc0(Reflection::DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder)
-{
-	Surfaces& s = static_cast<PartInstance*>(instance)->getSurfaces();
-	s.readProperties(element, binder);
-}
-
-}
 
 // 005ed620: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
 #include "reflection/Metadata.h"
