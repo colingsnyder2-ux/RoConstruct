@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boost-count-copy
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-count-copy
 #include "../native-headers/CRobloxView.h"
 #include "../native-headers/v8datamodel/DataModel.h"
 #include "../native-headers/v8tree/Verb.h"

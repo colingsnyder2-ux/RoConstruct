@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT /I{headers}/part-embedded /I{headers}/pv-parent
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT /I{headers}/variants/part-embedded /I{headers}/variants/pv-parent
 // RBX::ModelInstance::computeLocalGridExtents 00584d80 as its own unit. The mined layout-gates unit
 // (client_app_v8datamodel_V8datamodelMiscBY) compiles this function against the donor Primitive (geometry at +0x70); the 2008
 // Primitive keeps geometry at +0x9c (part-embedded layout, bytes `mov eax,[edi+9Ch]`), so the mined body dereferenced a bad

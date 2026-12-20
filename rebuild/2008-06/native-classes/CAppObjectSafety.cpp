@@ -1,4 +1,4 @@
-// native-flags: /O2 /GS- /EHsc /MD /D_AFXDLL /D_ATL_APARTMENT_THREADED /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include
+// native-flags: /O2 /GS- /EHsc /MD /D_AFXDLL /D_ATL_APARTMENT_THREADED /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include
 // IObjectSafetyRobloxImpl<CApp, 1> IObjectSafety slots (2008-06 native, inactive). CApp2008.h declares both members as
 // explicit specializations, so they are defined here as such. Identity: vftable owner unit VCApp (native-asm), the
 // same shape as the CWorkspace instance 00404d20 / 00404db0 (CWorkspaceObjectSafety.cpp) with the CApp layout:

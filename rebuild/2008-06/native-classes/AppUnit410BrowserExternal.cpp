@@ -20,9 +20,9 @@
 // ATL default (CComMultiThreadModel) makes the enumerator 0x38 bytes. _ATL_APARTMENT_THREADED selects it (the ATL
 // wizard default; a probe with _ATL_SINGLE_THREADED gave the same EnumConnectionPoints and enumerator rows, so the
 // two are not distinguished by these bytes).
-// Profile: document-swap flags, VS2008 RTM 21022, native-headers/mfc-noinline-pcxstr first (GetApp calls the imported
+// Profile: document-swap flags, VS2008 RTM 21022, native-headers/variants/mfc-noinline-pcxstr first (GetApp calls the imported
 // CSimpleStringT::operator PCXSTR, as CBrowserView.cpp does).
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/mfc-noinline-pcxstr
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr
 #define _ATL_APARTMENT_THREADED
 #include <afxwin.h>
 #include "CBrowserViewExternal.h"

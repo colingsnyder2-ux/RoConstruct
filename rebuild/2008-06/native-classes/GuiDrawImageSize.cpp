@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/partchunk-profile
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/partchunk-profile
 // 2008-06 native RBX::GuiDrawImage::getImageSize / setImage (inactive): the rows after the Widget unit (00642690,
 // 006426f0 silentGetTextureProxyBase, 00642750). GuiDrawImage layout (donor gui/GuiDraw.h, read-only here):
 // currentTexture +0x00 (TextureId: std::string + Name* +0x1c), normal +0x20, disable +0x24, hover +0x28, down +0x2c,

@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/part-embedded
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded
 // RBX::DragUtilities::anyPartAlive (2008-06 DragUtilities unit, between hitObjectOrPlane and partsToPrimitives 0060eb30).
 // Identity: work/2008-06/identity-registry.json decorated signature; callers MegaDragger 0060dd74 / 0060e7d7.
 // Callees: weak_ptr<Instance>::lock 005cab00 (folded), PartInstance::nonNullInWorkspace 005995f0 (shared_ptr by value).

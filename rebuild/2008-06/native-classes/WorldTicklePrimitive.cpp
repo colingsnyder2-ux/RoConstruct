@@ -1,4 +1,4 @@
-// native-flags: /I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world
+// native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world
 // 2008-06 native RBX::World::ticklePrimitive (005e9410); includes as RBXWorldRecovery_005e9170.cpp.
 #undef _RELEASEASSERT
 #define NATIVE_WORLD_LAYOUT

@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/mfc-noinline-pcxstr
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr
 // 2008-06 native Vector3Item editor row (draft recovery; inactive until proved).
 // 0043d710: OnAfterEdit (primary vftable slot) - parse the edited text into the vector.
 // 0043d790: update (Item vftable slot 0) - forward to the three component rows.

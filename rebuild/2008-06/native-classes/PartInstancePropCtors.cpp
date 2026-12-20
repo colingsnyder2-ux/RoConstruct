@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob0 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/part-embedded /I{headers}/engine-world
+// native-flags: /O2 /Ob0 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded /I{headers}/engine-world
 // Out-of-line reflection helper instances of the PartInstance property initializers (no other native definition; same trick as
 // HumanoidPropCtors.cpp): PropDescriptor<PartInstance, PartType>::getset 0059a5e0 and PropDescriptor<PartInstance, FormFactor>::getset
 // 0059a820 (reached through the EnumPropDescriptor constructors), and the PropDescriptor<PartInstance, CoordinateFrame> constructor

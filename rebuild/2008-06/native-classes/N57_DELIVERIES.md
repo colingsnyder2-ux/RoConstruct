@@ -14,7 +14,7 @@ Found with a preprocess-once variant harness (scratch) and 4 parallel subagent l
   createChildSceneNode and createParticleSystem sites). Raw member reads give the wrong receiver/argument order.
 - Sparkle body in `AdornRbxGfxBounds_0066fe30.cpp` updated to the 99-shape from the prior lane (scoped
   orientation, early return, explicit iterator) plus the accessor.
-- Per-unit shadow `native-headers/sparkle-quat-import/` (codegen analog, see provenance.json): Ogre Quaternion
+- Per-unit shadow `native-headers/variants/sparkle-quat-import/` (codegen analog, see provenance.json): Ogre Quaternion
   4-float ctor out of line (target calls the import); the other files are unmodified copies of quoted includers.
   Without it 77.
 

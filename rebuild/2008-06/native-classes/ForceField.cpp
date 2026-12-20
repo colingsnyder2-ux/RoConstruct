@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boost-function-pod-vtable /I{headers}/engine-world /I{headers}/part-embedded
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-function-pod-vtable /I{headers}/engine-world /I{headers}/variants/part-embedded
 // 2008-06 native RBX::ForceField (inactive); evidence in native-headers/v8datamodel/ForceField.h.
 // Verified by tests/record_native_debris_forcefield.py (built with /fp:fast: renderPart 0062d200 reuses the 0.0f of
 // the transparency compare as the green channel).
@@ -38,7 +38,7 @@ static void renderPart(boost::shared_ptr<Instance> instance, Adorn* adorn, int c
 	if (PartInstance* part = dynamic_cast<PartInstance*>(instance.get()))
 	{
 		// 0062d241: fld [part+0x328], the part-embedded PartInstance alphaModifier (the native-flags line now selects
-		// /I{headers}/part-embedded, as Explosion's unit does); the original draws when it is non-zero.
+		// /I{headers}/variants/part-embedded, as Explosion's unit does); the original draws when it is non-zero.
 		if (part->getAlphaModifier() != 0.0f)
 		{
 			float a = (cycle < 15 ? cycle : 30 - cycle) * (1.0f / 15.0f);

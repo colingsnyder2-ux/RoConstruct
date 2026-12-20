@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/partchunk-profile /I{headers}/part-embedded /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/partchunk-profile /I{headers}/variants/part-embedded /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
 // Original 004ebcc0: PartChunk construction, sleeping queue, listener and outfit signal.
 // NEAR MISS (header blocker, not this unit's file): the target inlines the devirtualized Chunk::getSortValue /
 // setSortValue (fld [esi+0x14] / fstp [esi+0x14]); RenderLib/AggregateChunk2008.h declares them out of line (bodies in

@@ -1,10 +1,10 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/prim /I{headers}/part-embedded
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/prim /I{headers}/variants/part-embedded
 // PartInstance::setName 00598c20 split out of AppUnit598PartInstance.cpp: its Primitive::setUnknown0x14 declaration comes from the scratch header
 // native-headers/variants/prim/v8world/Primitive.h (part-embedded/v8world/Primitive.h lacks it).
 #undef _RELEASEASSERT
 // 2008-06 native recovery (inactive): v8datamodel/PartInstance.cpp rows of the application range 00598000..0059c000.
 // Built by tests/record_native_app_unit598.py against the committed read-only
-// native-headers/part-embedded/v8datamodel/PartInstance.h (Primitive embedded at +0x228, ahead of native-headers on
+// native-headers/variants/part-embedded/v8datamodel/PartInstance.h (Primitive embedded at +0x228, ahead of native-headers on
 // the include path) with document-swap flags, VS2008 RTM 21022, /fp:fast and /U_RELEASEASSERT (the 2008 ~IMoving
 // assert is compiled out: ~PartInstance 0059b970 has no iMovingManager test). Bodies follow the donor
 // tools/rbxgs PartInstance.cpp shape; every offset comes from the shared native headers, none is invented here.

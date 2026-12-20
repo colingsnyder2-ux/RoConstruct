@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/part-embedded /I{headers}/engine-world
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded /I{headers}/engine-world
 // 2008-06 v8datamodel/PartInstance.cpp reflection statics: dynamic initializer 007f48d0 (prop_RenderImportance;
 // prop_Color 007f4630 now lives in PartInstanceProperties.cpp).  Names and arguments from the 2007 donor v8datamodel/PartInstance.cpp; the 2008 initializers
 // pass the same strings, getter / setter pairs and flags 0.

@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boost-noinline-shared-destructor
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor
 // 2008-06 native ServiceProvider::find<Teams>() const 0049a580 (320 B; registry placeholder func_0049a580). Identity:
 // callers create<Teams> 004b3b40 (ServiceProviderTeamsCreate.cpp), find<Teams>(const Instance*) 0049ab50
 // (ServiceProviderStaticFind2008.cpp) and DataModel::clearContents 00578ef0; body: getClassIndex<Teams> (call_once

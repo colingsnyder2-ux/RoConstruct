@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/scintilla-mfc-1.20 /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/scintilla-mfc-1.20 /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string
 // hand-written 00464ea0 public: virtual void __thiscall RBX::MarshaledListener<class RBX::Instance,class RBX::PropertyChanged,class RBX::Instance,class RBX::PropertyChanged>::marshal(class RBX::Instance const *,class RBX::PropertyChanged) as its own unit (template mode, extract_fn.py; includes from CScriptEditor.cpp), no afx prelude.
 #include "CScriptEditor.h"
 #include "script/Script.h"

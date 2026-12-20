@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded
 // 2008-06 RBX::Primitive::setSurfaceData (inactive), v8world/Primitive.cpp (application range 005e4000..005e8000; its
 // siblings getFaceInObject 005e76f0 / setVelocity 005e7760 are in AppUnit5E4PrimitiveParts.cpp and setSurfaceType
 // 005e7850 follows it). Declared by the part-embedded Primitive.h (surfaceData[6] at +0xd0). This unit also emits the

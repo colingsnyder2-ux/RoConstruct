@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable
 // 2008-06 native boost::function / boost::slot instances of RBX::Instance child-signal binds (inactive):
 // function1<void, shared_ptr<Instance>, allocator<void>>::assign_to<bind_t<mf1<void, X, shared_ptr<Instance>>, list2<value<X*>, arg<1>>>>
 // and boost::slot<function<void(shared_ptr<Instance>)>>::slot(const bind_t&) for Accoutrement, Tool, Flag and Seat.

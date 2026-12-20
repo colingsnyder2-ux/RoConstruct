@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/part-embedded
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded
 // 2008-06 native RBX::FlagStandService::FlagStandService 0062ccd0 (inactive), a row of the original FlagStand /
 // FlagStandService unit (0062b8f0..0062cf40). FlagStandService.cpp belongs to another contributor, so this row has
 // its own unit (flags from native-classes/FlagStand.cpp). Identity: the constructor sets the FlagStandService vtable

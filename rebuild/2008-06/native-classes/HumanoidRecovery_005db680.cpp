@@ -1,5 +1,5 @@
 // 2008-06 native RBX::Humanoid recovery: renderMultiplayer 005db680 (734 bytes, byte-exact).
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/draw-handles
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/draw-handles
 #include "humanoid/Humanoid2008.h"
 #include "v8tree/Service.h"
 #include "v8datamodel/PartInstance.h"

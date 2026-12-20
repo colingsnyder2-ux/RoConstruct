@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /Irebuild/2008-06/native-headers/boost-noinline-shared-destructor /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /Irebuild/2008-06/native-headers/variants/boost-noinline-shared-destructor /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
 // 2008-06 native ServiceProvider::find<Network::Server>() const instance of the Network::Server unit (Network/Server.cpp)
 // inside the application range 004a0000..004a4000 (inactive). Verified by tests/record_native_app_unit4a0.py. Every
 // header is a committed native header, read-only here.
@@ -7,7 +7,7 @@
 //     getClassIndex<Server>() (call_once 00557330 on callDoGetClassIndex<Server> 004a1d00 with the flag 00970d18, then
 //     doGetClassIndex<Server> 004a1760: function-local static newIndex() 00572690), the serviceArray resize 004124c0 /
 //     lookup, else findServiceByClassName(Server::className()) 00572a90 and the serviceArray store.
-//   * Built with native-headers/boost-noinline-shared-destructor first on the include path (the original calls the
+//   * Built with native-headers/variants/boost-noinline-shared-destructor first on the include path (the original calls the
 //     shared_ptr<Instance> destructor out of line), the profile of native-classes/AppUnit450ServiceFind.cpp.
 // The template definitions are the ones native-classes/AppUnit450ServiceFind.cpp uses (v8tree/Service.h and
 // util/Object.h declare them without bodies).

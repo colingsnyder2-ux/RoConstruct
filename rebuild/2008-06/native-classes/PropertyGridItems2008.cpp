@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string
 // Flags: the originals call CSimpleStringT::operator PCXSTR (mfc90 #910: 0043d97e, 0043d710, 004384b0, 00438580)
 // and std::string::c_str (0043e3a0, 00437d30) through their imports, hence the two noinline include paths.
 #include "PropertyGridItems2008.h"

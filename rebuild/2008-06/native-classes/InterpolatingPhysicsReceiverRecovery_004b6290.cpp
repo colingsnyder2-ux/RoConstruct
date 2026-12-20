@@ -22,7 +22,7 @@
 // items multi_index hashed find 004c72b0 / insert 004c8da0 of PartItem(part) 004c7a10, PartItem::receive 004c8150 and
 // the ordered-index modify 004c8ef0. Not attempted in batch 29 (1641 B; no analog).
 //
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
 #include "Network/PhysicsSenders2008.h"
 
 namespace RBX

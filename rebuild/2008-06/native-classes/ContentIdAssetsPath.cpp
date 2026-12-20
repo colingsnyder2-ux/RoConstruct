@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/slingshot-load
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/slingshot-load
 // Inactive native 2008-06 recovery: RBX::ContentId::fromAssets(const std::string&) from the original ContentId unit
 // (0055bae0 isAsset, 0055bb50 isHttp, 0055bd80 fromAssets(const char*), 0055c500 this overload). Flags and include
 // path copied from ContentIdAssets.cpp, which holds the const char* overload.

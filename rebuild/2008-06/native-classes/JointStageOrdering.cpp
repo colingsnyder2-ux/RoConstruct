@@ -1,4 +1,4 @@
-// native-flags: /I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
+// native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 #undef _RELEASEASSERT
 // 2008-06 joint ordering helpers of the JointStage / TreeStage object (00668bb0..00668e20; flags and headers copied
 // from AppUnit668TreeStage2.cpp, which declares JointSort::lighterJoint 00668e20, their caller). Identities: registry

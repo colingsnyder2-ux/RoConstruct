@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/part-embedded
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded
 // 2008-06 native RBX::FlagStandService::FindClosestEmptyStandForFlag 0062c2e0 (inactive), a row of the original
 // FlagStand/FlagStandService unit (0062b8f0..0062cf40). FlagStand.cpp / FlagStandService.cpp belong to other
 // contributors, so this row lives in its own unit (flags from native-classes/FlagStand.cpp).

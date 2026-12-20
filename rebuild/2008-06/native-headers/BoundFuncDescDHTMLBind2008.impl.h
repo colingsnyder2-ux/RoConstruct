@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boundfunc-call3 /I{headers}/std-noinline-string
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boundfunc-call3 /I{headers}/variants/std-noinline-string
 // 2008-06 native BoundFuncDesc<DHTMLWindow, void(shared_ptr<Instance>, string, string), 3>::execute 0041c610 (inactive): the
 // "Bind" descriptor's execute with the separate call<void> 0041c560 (boundfunc-call3 overlay of reflection/reflection.h).
 #include "AppLeaves2008/DHTMLWindow2008.h"

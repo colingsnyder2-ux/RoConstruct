@@ -1,5 +1,5 @@
 // INFERRED: method/global names and constructor argument types, evidenced by original calls.
-// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /I{headers}/brickcache-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
+// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /I{headers}/variants/brickcache-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
 #undef OGRE_NONCLIENT_BUILD
 #define NOMINMAX
 #include "ViewNewBrickBuild2008/BrickMeshCache2008.h"

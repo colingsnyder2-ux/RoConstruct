@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/part-embedded
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded
 // 2008-06 native RBX::ICameraOwner (inactive): the original unit 00641d20..00641fef (between the ICharacterSubject
 // unit 00641240..00641d1f and Widget 00641ff0). Bodies after the donor tools/rbxgs v8datamodel/ICameraOwner.cpp on the
 // donor ICameraOwner.h (vtable at +0, cameraIgnoreParts vector at +4). Identities from

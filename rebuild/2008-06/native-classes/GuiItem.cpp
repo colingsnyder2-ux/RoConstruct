@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS- /fp:fast /I{headers}/widget-rect-2008
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS- /fp:fast /I{headers}/variants/widget-rect-2008
 #include "gui/Gui.h"
 namespace RBX {
 GuiItem::GuiItem() : guiSize(0, 0) { setName("Unnamed GuiItem"); }

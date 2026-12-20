@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/part-embedded
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded
 // DragUtilities::moveAndClean (2008-06), between MegaDragger::finishDragging 0060e780 and DragUtilities::pvsToParts
 // 0060e920. Identity: work/2008-06/identity-registry.json ?moveAndClean@DragUtilities@RBX@@SAXPAVPartInstance@2@ABVVector3@G3D@@@Z;
 // the only caller is Dragger::movePrimitives 0060fef0 (via PartInstance::fromPrimitive 00599f80). The inactive

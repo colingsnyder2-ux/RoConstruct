@@ -1,4 +1,4 @@
-// native-flags: /I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT
+// native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT
 // 2008-06 native RBX::Kernel rows of the original Kernel unit (inactive): bodyKineticEnergy 005faa50, insertConnector
 // 005fb160, removeConnector 005fb1f0, removePoint 005fb1a0, newPoint 005fb260, deletePoint 005fb3c0 and stepWorld
 // 005fb3f0. Flags copied from AppUnit5F8KernelArrays.cpp / KernelConnector.cpp (the kernel-stage units are built with
@@ -11,7 +11,7 @@
 // connectors2ndPass +0x30; KernelData 005faff0 / 005fb050, analog names onConnectorAdded / onConnectorRemoved).
 // stepWorld 005fb3f0 is `ret 0x10` and tests a fourth byte argument before anything else (a true value calls 005fae00
 // with worldStepId and returns), so the 2008 IStage slot 2 takes four arguments: this unit opts in to
-// native-headers/kernel-stages (v8kernel/IStage.h with that slot 2 and the 2008 StageType), and Kernel2008.h then
+// native-headers/variants/kernel-stages (v8kernel/IStage.h with that slot 2 and the 2008 StageType), and Kernel2008.h then
 // declares the 4-argument override and 005fae00 (analog name stepMoveBodiesTest).
 // Connector: native-headers/v8kernel/Connector2008.h on the 2008 Body path (NATIVE_PRIMITIVE_NATIVE_BODY: Body2008.h,
 // Point2008.h, GeoPair2008.h, KernelInput2008.h), as ContactUnit2008ConnectorBody.cpp; it is complete before

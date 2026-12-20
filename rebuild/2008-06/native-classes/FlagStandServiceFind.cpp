@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boost-noinline-shared-destructor
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor
 // 2008-06 native ServiceProvider template instances for FlagStandService (inactive), split out of the original Flag
 // unit (00618380..00619a60) the way AppUnit454_2008ReportStats.cpp holds the StatsService ones: compiled inside
 // FlagClone.cpp the unit inlines ~shared_ptr<Instance> (404 B) where the target calls 00600660 (320 B); same

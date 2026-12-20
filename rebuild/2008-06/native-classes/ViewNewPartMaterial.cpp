@@ -1,8 +1,8 @@
-// native-flags: /O2 /GS- /EHsc /MD /fp:fast /I{headers}/partmaterial-profile /I{headers}/file-mesh-provider /I{headers}/part-embedded /I{headers}/partchunk-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
+// native-flags: /O2 /GS- /EHsc /MD /fp:fast /I{headers}/variants/partmaterial-profile /I{headers}/variants/file-mesh-provider /I{headers}/variants/part-embedded /I{headers}/variants/partchunk-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
 // 2008-06 native RBX::ViewNew::Part::getMaterial 004eb190 (inactive; Part vtable 00826f94 slot 5, 2849 bytes, ret 4,
 // EH frame 007caa1c with a catch (const std::exception&) handler 004ebc46). Flags and include profile follow the
 // sibling Decal / Texture::getMaterial unit native-classes/ViewNewSurfaceMaterial2008.cpp (004ebe70 / 004ec070 exact);
-// /I{headers}/partmaterial-profile adds the MaterialFactory lookups 004f1a60 / 004f1c60.
+// /I{headers}/variants/partmaterial-profile adds the MaterialFactory lookups 004f1a60 / 004f1c60.
 // Shape: the byte-exact mining analog work/2008-06/p4-part-material.cpp (stub declarations) rewritten on the native
 // declarations; control flow from the donor tools/openrbx Client/RbxView/Part.cpp Part::getMaterial plus the 2008
 // clothing branch. Evidence (original call sites):

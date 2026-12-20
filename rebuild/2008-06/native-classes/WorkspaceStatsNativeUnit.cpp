@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boost-function-pod-vtable
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-function-pod-vtable
 // WorkspaceStatsItem ctor 005a5c90 on the real native headers (v8tree/Instance.h, v8datamodel/Stats.h Stats::Item). Receiver views below are never-allocated pointer targets (no real Workspace/World/RunService getter declarations exist yet).
 #include "v8tree/Instance.h"
 #include "v8tree/Service.h"

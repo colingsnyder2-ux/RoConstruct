@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/signal-any-direct
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/signal-any-direct
 // 2008-06 native SignalDescImpl<N, S>::GenericSlotAdapter::operator() and ::fire instances (inactive) of the owner
 // units listed per row below. The 1-argument operator() body is the inline one of the native reflection/signal.h; the
 // 2-argument one is declared only, so it is defined here exactly like AppUnit554RunServiceTemplates.cpp /

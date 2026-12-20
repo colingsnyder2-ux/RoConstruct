@@ -7,7 +7,7 @@
 // function managers return) and from the Binder declarations in native-headers/LuaHtmlBinder2008/LuaHtmlBinder2008.h,
 // which this unit includes read-only. The Binder methods that use these templates are recovered by
 // native-classes/LuaHtmlBinder2008.cpp; this unit only instantiates them explicitly (no helper function).
-// Profile: as record_native_luahtml_binder2008.py (document-swap flags with native-headers/mfc-noinline-pcxstr,
+// Profile: as record_native_luahtml_binder2008.py (document-swap flags with native-headers/variants/mfc-noinline-pcxstr,
 // std-noinline-string and boost-function-pod-vtable first).
 #include "LuaHtmlBinder2008/LuaHtmlBinder2008.h"
 #include <algorithm>

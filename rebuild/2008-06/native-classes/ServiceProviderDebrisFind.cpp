@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boost-noinline-shared-destructor
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor
 // 2008-06 native ServiceProvider::find<DebrisService>() const 005d2530 (placeholder func_005d2530; inactive), emitted by
 // the original SpawnLocation unit 005d1ba0..005d39f0 with the boost::shared_ptr<Instance> destructor called out of line
 // (00600660), so it is compiled here with the boost-noinline-shared-destructor variant, the same split as

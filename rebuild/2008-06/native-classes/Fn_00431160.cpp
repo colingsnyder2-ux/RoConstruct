@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string /I{headers}/fillcolor-inline
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/variants/fillcolor-inline
 // was-PARKED (thr5 extra-COMDAT now allowed when unreferenced): body bytes match (247 B); thr5 fails only: 1 extra COMDAT FillToolColor::set (inline/__forceinline both emit it).
 // hand-written: 00431160 CMainFrame::handle_431160 as its own unit (body from CMainFramePropertyGrid.cpp)
 #include "CMainFrame.h"

@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/mfc-noinline-pcxstr-len /I{headers}/std-noinline-string
+// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/std-noinline-string
 // 2008-06 native (inactive): the settings dump CRobloxApp::initializeSettings ends with, 0044c620 (OpenRBX Roblox.cpp
 // FUN_004500e0): log "GlobalSettings ---", visit every child writing "\t<name>" and each string-valued property as
 // "\t\t<category>.<name>: <value>" (callback 0044c4d0, property helper inlined), then "End GlobalSettings ---".

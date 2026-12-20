@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/datamodel-2008 /I{headers}/instance-ancestor-inline /I{headers}/slingshot-load
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/datamodel-2008 /I{headers}/variants/instance-ancestor-inline /I{headers}/variants/slingshot-load
 // 2008-06 DataModel content functions and their reflection descriptors, initializers 007f3470 get, 007f34a0 GetObjects,
 // 007f34d0 Load, 007f3500 Save, 007f3530 HttpGet, 007f35b0 ClearContent, 007f3610 SetMessage, 007f3640 ClearMessage, 007f3670 SetMessageBrickCount (push order right to left = security, "url", name, 8-byte member pointer). AnyCaller = 1.
 // Bodies: 00579f70 get and 00579db0 loadContent from the rbxgs donor units (native-classes/donor_i/rbxgs-dll), 00579c10 save

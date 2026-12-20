@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
 // 2008-06 native RBX::Network::PhysicsSender::PartItem::update (inactive), declared in Network/PhysicsSenders2008.h.
 // It belongs to the PhysicsSender unit (PhysicsSenderRecovery_004cce00.cpp holds resetPhysicsItem 004c9cf0 and the
 // .data float 0093cc40 between this body's tuning floats); it has its own file because that unit was not assigned to

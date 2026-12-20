@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/mfc-noinline-pcxstr /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
+// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
 // CRobloxWnd WM_SIZE path (0045d7c0 -> 0045d650 in G3D mode, 0045b010 otherwise). Layout: native-headers/CRobloxView.h.
 #include "CRobloxView.h"
 #include "GLG3D/GWindow.h"

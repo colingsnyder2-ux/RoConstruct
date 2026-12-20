@@ -3,7 +3,7 @@
 // delete, FamA form) under the dispose-shadow Instance.h, then explicit dispose instantiation, so the
 // deleter inlines as in the original. Winner copies in CreatableSharedCount/ArrowPanel TUs (which only
 // declare the deleter) are renamed away in the n50 swap copies.
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/dispose-shadow
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/dispose-shadow
 #include "gui/ArrowPanel.h"
 #include "util/Object.h"
 #include <boost/shared_ptr.hpp>

@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boost-function-pod-vtable /I{headers}/engine-world /I{headers}/part-embedded
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-function-pod-vtable /I{headers}/engine-world /I{headers}/variants/part-embedded
 // 2008-06 native rows of the RBX::Explosion unit (v8datamodel/Explosion.cpp, original 00629ba0..0062b8ef), inactive.
 // Built against the committed v8datamodel/Explosion.h read-only. sExplosion, the constructor and the FactoryProduct /
 // DescribedCreatable template members are defined by the committed native-classes/Explosion.cpp (another contributor;

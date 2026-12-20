@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/uievent-native
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/uievent-native
 // 2008-06 004672a0..00467497: the out-of-line RBX::UIEvent window-size constructor and three DxUserInput client-rect
 // helpers. Every caller (DxUserInput 00467ad0 / 00467f10 / 004684a0 / 00468b90) calls them out of line, so they come
 // from a translation unit other than DxUserInput.cpp (defined there, /Ob2 would expand them into those callers).

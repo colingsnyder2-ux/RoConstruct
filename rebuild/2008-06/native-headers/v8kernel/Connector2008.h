@@ -27,7 +27,7 @@
 #include <G3D/Vector3.h>
 #include "v8kernel/KernelIndex.h"
 #ifdef NATIVE_PRIMITIVE_NATIVE_BODY
-// The opt-in switch of native-headers/part-embedded/v8world/Primitive.h (undefined by default, so every existing
+// The opt-in switch of native-headers/variants/part-embedded/v8world/Primitive.h (undefined by default, so every existing
 // includer compiles exactly as before): a unit on the 2008 Body (native-headers/v8kernel/Body2008.h: root +0x10, pv
 // +0x94) takes the native Body / Point / GeoPair declarations instead of the donor v8kernel/Body.h / Point.h / Pair.h,
 // which cannot sit next to Body2008.h (C2011). Same Connector layout either way: the connectors hold only Point / Body

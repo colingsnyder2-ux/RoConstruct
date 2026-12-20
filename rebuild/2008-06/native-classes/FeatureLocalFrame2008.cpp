@@ -1,4 +1,4 @@
-// native-flags: /I{headers}/kernel-stages /I{headers}/part-embedded /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT /I{headers}/boost-function-pod-vtable
+// native-flags: /I{headers}/variants/kernel-stages /I{headers}/variants/part-embedded /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT /I{headers}/variants/boost-function-pod-vtable
 // lm 2026-12-13: 2008-06 native RBX::Feature::computeLocalCoordinateFrame 00609da0 alone. Replaces the n55 LocalMimic.obj
 // extract (whole rbxgs roc_trial_5f2510aaf1d0b5ed .i TU compiled without _DLL, plus .CRT$XC reloc zeroing and a
 // getRenderCoord -> getRenderCoorx symbol rename), whose static-STL std::string members and Feature/descriptor copies

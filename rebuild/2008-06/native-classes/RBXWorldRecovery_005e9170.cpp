@@ -1,4 +1,4 @@
-// native-flags: /I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world
+// native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world
 // 2008-06 native RBX::World rows that touch World fields past +0xb8 (inactive): createJoints(Primitive*, set*) 005ea4d0
 // and destroyJoints(Primitive*, set*) 005ea3f0, rows of the World.cpp unit 005e9150..005eaeef.
 // Batch 27 rewrite. The earlier draft of this file (get_78 / get_7c / stepPhysics / processGeometry) did not compile;

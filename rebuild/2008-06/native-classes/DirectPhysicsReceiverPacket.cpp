@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
 // 2008-06 native RBX::Network::DirectPhysicsReceiver::receivePacket 004c83b0 (inactive), declared in
 // Network/PhysicsReplication.h. The body belongs to the physics receiver unit (004c6d30..004c9790: AppUnit4BC_2008Receiver.cpp,
 // InterpolatingPhysicsReceiverRecovery_004b6290.cpp); like PhysicsSenderWriteSnapshot.cpp it has its own file because it

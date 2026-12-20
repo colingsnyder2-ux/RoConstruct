@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/boost-noinline-shared-destructor
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor
 // hand-written 004125d0 RBX::ServiceProvider::find<Network::Players>() const: template body from AppUnit48C_2008Services.cpp (header declares it without a body)
 #include <boost/thread/once.hpp>
 #include "v8tree/Service.h"

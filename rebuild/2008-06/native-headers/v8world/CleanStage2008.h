@@ -18,8 +18,8 @@
 //   2008 StageType (getStageType bodies): CleanStage 0 (00416690), JointStage 1 (007286a0), ClumpStage 2 (0077d810),
 //            TreeStage 3 (005e2790), AssemblyStage 4 (006fa3f0), SleepStage 5 (007359e0), SimJobStage 6 (005cb9d0),
 //            Kernel 7 (0077d800). The donor IStage.h has no CLEAN_STAGE and numbers JOINT_STAGE 0 ... KERNEL_STAGE 8, so
-//            the getStageType bodies are built only in units that opt in to native-headers/kernel-stages
-//            (its v8kernel/IStage.h carries the 2008 values; native-flags /I{headers}/kernel-stages).
+//            the getStageType bodies are built only in units that opt in to native-headers/variants/kernel-stages
+//            (its v8kernel/IStage.h carries the 2008 values; native-flags /I{headers}/variants/kernel-stages).
 #include "v8world/IWorldStage.h"
 
 struct NativeKernelStagesLayout;

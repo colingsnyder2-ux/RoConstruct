@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string
 // 2008-06 native Notifier<FillToolColor, BrickColor>::raise(event, listener) of the CMainFrame translation unit
 // (inactive). Flags: the CMainFrame*.cpp document profile with std-noinline-string: the CMainFrame-unit copy
 // 004305f0 calls the MSVCP90 c_str import inside its catch, where an inline-string build matches only the World

@@ -1,4 +1,4 @@
-// native-flags: /I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 // 2008-06 native RBX::Kernel (inactive); evidence in native-headers/v8kernel/Kernel2008.h.
 // Verified by tests/record_native_kernel_stages.py. Rows: the scalar deleting destructor 005fb0c0 (vtable 0084105c is
 // emitted here), numBodies 005faa20, numPoints 005faa30, numConnectors 005faa40. The constructor 005fb650 and the
@@ -30,7 +30,7 @@ namespace RBX
 		delete kernelData;
 	}
 
-	// 0077d800 (folded `mov eax, 7`): KERNEL_STAGE of the 2008 StageType (opt-in native-headers/kernel-stages v8kernel/IStage.h
+	// 0077d800 (folded `mov eax, 7`): KERNEL_STAGE of the 2008 StageType (opt-in native-headers/variants/kernel-stages v8kernel/IStage.h
 	// through the native-flags line).
 	IStage::StageType Kernel::getStageType()
 	{

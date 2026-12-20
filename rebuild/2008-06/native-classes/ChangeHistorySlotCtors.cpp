@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boost-function-pod-vtable
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-function-pod-vtable
 // 2008-06 native boost::slot constructors built by ChangeHistoryService::start 0058c620 (inactive).
 // Identity: identity-registry decorated names (owner boost::slot<function<...>>), callers ChangeHistoryService::start
 // 0058c620 (Instance::event_descendentAdded / event_itemChanged connects), address range 00588f00..0058ab90 of the

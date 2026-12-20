@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boost-noinline-shared-destructor
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor
 // hand-written 00452dc0 ServiceProvider::find<Soundscape::SoundService>() const: this unit alone, bodies as in AppUnit450ServiceFind.cpp
 #include <boost/thread/once.hpp>
 #include "v8tree/Service.h"

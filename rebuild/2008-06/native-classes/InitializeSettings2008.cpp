@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/mfc-noinline-pcxstr-len /I{headers}/std-noinline-string
+// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/std-noinline-string
 // 2008-06 native CRobloxApp::initializeSettings 0044c760 (inactive). Structure from the 2007 OpenRBX Roblox.cpp
 // FUN_004509e0 (read for evidence), checked against the 2008 disassembly: registry key and profile settings, the Settings
 // XML exchange (AppSettings.xml next to the exe: SilentCrashReport, BaseUrl, ContentFolder with HKLM Software\Roblox

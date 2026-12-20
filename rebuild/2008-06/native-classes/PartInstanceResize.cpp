@@ -1,4 +1,4 @@
-// native-flags: /O2 /Gy /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/part-resize /I{headers}/part-embedded
+// native-flags: /O2 /Gy /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-resize /I{headers}/variants/part-embedded
 #include "v8datamodel/PartInstance.h"
 #include "util/Math.h"
 namespace RBX {

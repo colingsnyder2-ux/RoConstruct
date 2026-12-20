@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable
 // 005c4b20 function0<work_result>(PingF, int) as its own unit (hand-written: typedef + plain explicit instantiation from FunctorInst_00427720.cpp)
 #include <string>
 #include <vector>

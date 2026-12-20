@@ -50,7 +50,7 @@ namespace RBX
 #ifdef NATIVE_KERNEL_STAGE_NUMBERING
 		// First 2008 stage (+0x88): World() 005ea920 news 0x10 and calls CleanStage(NULL, this) 0064a310;
 		// onJointPrimitiveNulling 005e9240 / onJointPrimitiveSet 005e9250 tail-call CleanStage 0064a420 / 0064a460.
-		// Only units that opt in to native-headers/kernel-stages (2008 StageType numbering) see this type.
+		// Only units that opt in to native-headers/variants/kernel-stages (2008 StageType numbering) see this type.
 		CleanStage* jointStage;
 #else
 		JointStage* jointStage;

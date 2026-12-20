@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /Irebuild/2008-06/native-headers/boost-noinline-shared-destructor
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /Irebuild/2008-06/native-headers/variants/boost-noinline-shared-destructor
 // 2008-06 native ServiceProvider::find<C>() const instances of the CRobloxDoc translation unit (RobloxDoc.cpp) in the
 // application range 00450000..00454000, inactive. CRobloxDoc's own members are a maintainer exclusion; only these RBX
 // template instances are built here. Verified by tests/record_native_app_unit450.py. Every header is a committed
@@ -12,7 +12,7 @@
 //     doDeclare<sC>) and the serviceArray store (shared_count assignment 004025b0).
 //   * The original calls the shared_ptr<Instance> destructor out of line (00600660, twice per row), while the
 //     create<C>() const rows of the same unit (counted by app-unit448) inline it. The recorder therefore compiles this
-//     unit with native-headers/boost-noinline-shared-destructor first on the include path, the profile
+//     unit with native-headers/variants/boost-noinline-shared-destructor first on the include path, the profile
 //     record_native_app_unit454_2008.py and record_native_service_history.py use for their find rows.
 // The template definitions are the ones native-classes/AppUnit448_2008Services.cpp, AppUnit454_2008WndServices.cpp
 // and AppUnit48C_2008Services.cpp use (v8tree/Service.h and util/Object.h declare them without bodies).

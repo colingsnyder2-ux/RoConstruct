@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/value-set-inline /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/value-set-inline /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
 // 2008-06 native Reflection::BoundFuncDesc<Class, Function, N> explicit instances with Value::set<T> inlined (value-set-inline
 // overlay of reflection/type.h) (inactive): execute() and the
 // private call<ReturnType>() members of the descriptors whose original bodies sit in the owner units

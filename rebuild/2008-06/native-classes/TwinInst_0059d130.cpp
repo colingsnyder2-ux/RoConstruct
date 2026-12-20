@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable
 // 0059d130: explicit instantiation of the class the body at 0059d130 stores the vftable of (RTTI identity, twin_lane.py, no model)
 #include "ViewNew/PartChunk.h"
 #include "v8datamodel/PartInstance.h"

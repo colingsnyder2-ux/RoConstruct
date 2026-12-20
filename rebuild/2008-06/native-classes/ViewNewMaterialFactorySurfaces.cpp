@@ -1,4 +1,4 @@
-// native-flags: /O2 /GS- /EHsc /MD /I{headers}/materialfactory-surfaces /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
+// native-flags: /O2 /GS- /EHsc /MD /I{headers}/variants/materialfactory-surfaces /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
 // 2008-06 native RBX::ViewNew::MaterialFactory::getSurfacesTexture 004f0a20 (inactive), a row of the original
 // MaterialFactory unit (ctor 004f0920 .. getMaterial 004f1c60). Identity: its only caller getMaterial 004f1c60
 // passes the BrickColor::color3 005b6270 result by value (three fstp into `sub esp, 0xc`) with a hidden result and

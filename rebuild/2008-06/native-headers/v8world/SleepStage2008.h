@@ -2,7 +2,7 @@
 // 2008-06 native RBX::SleepStage (inactive). Declared under a non-colliding name: the original path
 // v8world/SleepStage.h is reached through the donor v8world/World.h (and the native-world 2007 port), so a header at that
 // path would shadow it. A unit must not include both this header and the donor v8world/SleepStage.h (or World.h).
-// Bases IStage / IWorldStage are the donor headers (see CleanStage2008.h); units opt in to native-headers/kernel-stages
+// Bases IStage / IWorldStage are the donor headers (see CleanStage2008.h); units opt in to native-headers/variants/kernel-stages
 // for the 2008 StageType (SLEEP_STAGE 5).
 // Every field below is read from the 2008-06 binary (the 2007 PDB layout has size 0x90; the 2008 class is 0x1ec):
 //   RTTI/vtable  ??_7 0084b088 (stored by the ctor 0064b8e0 and dtor 0064b330): 7 slots like every 2008 stage.

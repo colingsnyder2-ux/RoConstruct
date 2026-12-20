@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/mfc-noinline-pcxstr
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr
 // RBX::DecalTool vtable-slot bodies. Identity: all three are registry placeholders that sit only in the DecalTool
 // INamed vtable 0083387c (slots 0x04 / 0x10 / 0x18), inside the part-tools object range 00619a80..0061a41f next to
 // the SurfaceTool bodies of SurfaceToolInteractions.cpp (render3dAdorn 00619c30, onMouseHover 00619e50,

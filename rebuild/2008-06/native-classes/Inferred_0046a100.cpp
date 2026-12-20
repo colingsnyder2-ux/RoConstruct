@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/widget-rect-2008
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/widget-rect-2008
 // INFERRED: sub_0046a100 (placeholder name for 0046a100 from the identity tier): forwards to sub_0046a010 with count 6 and 0.0f; body byte-proved
 // sub_0046a010 (placeholder 0046a010, DxUserInput unit 004675e0..0046a1f0): flags copied from DxUserInput.cpp (/fp:fast,
 // the x87 values stay in registers) plus the Rect header the binary's unionWith 005cf000 caller needs.

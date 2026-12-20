@@ -1,5 +1,5 @@
 // INFERRED: constructor identity from unique exact candidate, RTTI vtable and original caller.
-// native-flags: /O2 /GS- /EHsc /MD /I{headers}/viewrbx-ctor-profile /I{headers}/partchunk-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
+// native-flags: /O2 /GS- /EHsc /MD /I{headers}/viewrbx-ctor-profile /I{headers}/variants/partchunk-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
 #undef OGRE_NONCLIENT_BUILD
 #define NOMINMAX
 #include "RenderLib/ViewNew2008.h"

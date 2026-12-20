@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/std-noinline-string /I{headers}/boost-function-pod-vtable-memptr
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-string /I{headers}/variants/boost-function-pod-vtable-memptr
 // NonFactoryProduct<Instance, sDHTMLWindow>::getClassName (DHTMLWindow's DescribedNonCreatable base): same template members as
 // ContentProviderClassName.cpp / AppUnit568GlobalSettings.cpp (util/Object.h only declares them).
 // INFERRED: body is `return className()` -> Name::declare<sDHTMLWindow>() like the sibling instantiations.

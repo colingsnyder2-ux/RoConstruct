@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string
 // Inactive native rows of the 2008-06 NativeToolName<Tool>::doDeclare instances (StandardVerbs.h, read-only): 101-byte
 // static const Name& n = Name::declare(NativeToolText<Tool>::get(), -1) behind call_once. Tool name literals come from the
 // committed NativeToolText specializations in StandardVerbs.h (codegen analogs of the 005c5xxx/005a0390 rows).

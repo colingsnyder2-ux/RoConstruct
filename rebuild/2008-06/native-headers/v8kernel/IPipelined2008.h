@@ -88,7 +88,7 @@ namespace RBX
 		virtual void removeFromKernel();               // slot 2 (00645860)
 #ifdef NATIVE_KERNEL_STAGE_NUMBERING
 		// Donor v8world/IPipelined.h inlines (no code of their own). They compare stage types, so they are declared
-		// only in units that opt in to the 2008 StageType (native-headers/kernel-stages v8kernel/IStage.h, KERNEL_STAGE 7).
+		// only in units that opt in to the 2008 StageType (native-headers/variants/kernel-stages v8kernel/IStage.h, KERNEL_STAGE 7).
 		// inKernel: BlockBlockContact::updateConnectors 006087a0 (currentStage +0x4, slot 1, `cmp eax, 7`, no assert).
 		bool inKernel() const
 		{

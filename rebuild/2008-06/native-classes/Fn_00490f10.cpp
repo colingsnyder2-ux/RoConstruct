@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/boost-noinline-shared-destructor
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor
 // 00490f10 hand-written: ServiceProvider templates of AppUnit48C_2008Services.cpp with only find<TimerService>() const instantiated
 // read-only here.
 //

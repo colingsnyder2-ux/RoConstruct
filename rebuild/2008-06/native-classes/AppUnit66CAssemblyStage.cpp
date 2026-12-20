@@ -1,4 +1,4 @@
-// native-flags: /I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
+// native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 #undef _RELEASEASSERT
 // 2008-06 native RBX::AssemblyStage (inactive); layout evidence in native-headers/AppUnit66C/AssemblyStage.h.
 // Verified by tests/record_native_app_unit66c.py. Built here: stepWorld 0066f570, the destructor 0066f790 and the scalar
@@ -18,7 +18,7 @@
 
 namespace RBX
 {
-	// 006fa3f0 (folded `mov eax, 4`): ASSEMBLY_STAGE of the 2008 StageType (opt-in native-headers/kernel-stages v8kernel/IStage.h
+	// 006fa3f0 (folded `mov eax, 4`): ASSEMBLY_STAGE of the 2008 StageType (opt-in native-headers/variants/kernel-stages v8kernel/IStage.h
 	// through the native-flags line).
 	IStage::StageType AssemblyStage::getStageType()
 	{

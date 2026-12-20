@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string
 // Inactive native 2008-06 recovery: RBX::Draw::adornSurfaces / partAdorn (AppDraw/Draw.cpp), RBX::HitTest::hitTest
 // (AppDraw/HitTest.cpp; the three shape tests are in HitTestShapes.cpp) and RBX::DrawAdorn::cylinder / surfaceBorder
 // (AppDraw/DrawAdorn.cpp) of the AdornG3D/AppDraw range 006770b0..00677629.

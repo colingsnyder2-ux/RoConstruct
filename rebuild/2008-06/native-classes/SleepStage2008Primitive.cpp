@@ -1,4 +1,4 @@
-// native-flags: /I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 // 2008-06 native Primitive row called by SleepStage (inactive): kept in its own unit, like the original Primitive.cpp
 // unit, so SleepStage2008.cpp sees only the declaration and keeps the two calls whose results are unused.
 #define NATIVE_CLUMP_DECL

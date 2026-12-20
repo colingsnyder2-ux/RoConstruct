@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string
 // NOT BYTE-EXACT 177 vs 184 B: target loads the Vector4 into x87 before the Color4 constants and keeps the array offset in a stack slot; ~10 spellings tried.
 // Q1 (inactive): RegionRenderer::render(Adorn*) 00608890 (184 B). Identity: registry name only; the class is a debug
 // painter that sets an identity object-to-world frame (Adorn vtable +0x38 setObjectToWorldMatrix) and draws one

@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/mfc-noinline-pcxstr-len /I{headers}/std-noinline-string
+// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/std-noinline-string
 // 2008-06 native (inactive): setAssetFolder 00560590, called with no this pointer from CRobloxApp::initializeSettings.
 // Evidence: LDraw2Lua::originalAssetFolder() 0055c4c0 (result dropped), StandardOut "setAssetFolder %s", CPath checks
 // ("The path '%s' is a relative path" / "does not exist" through G3D::format + std::runtime_error), AddBackslash, then the

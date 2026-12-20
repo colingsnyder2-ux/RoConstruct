@@ -1,4 +1,4 @@
-// native-flags: /I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world
+// native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world
 // 2008-06 native RBX::World::removeJoint 005ea3a0 (inactive; World.cpp unit 005e9150..005eaeef). Flags and the
 // NATIVE_WORLD_LAYOUT include profile are copied from RBXWorldRecovery_005e9170.cpp (same unit, read-only here); the
 // kernel-stages IStage (WorldJoint.cpp) gives IWorldStage::onEdgeRemoving its 2008 slot 5.

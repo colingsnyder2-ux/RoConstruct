@@ -1,4 +1,4 @@
-// native-flags: /I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
+// native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 // 2008-06 RBX::SleepInfo constructor (inactive). It sits in the v8world Assembly unit range (005e5f30, between
 // ??_EMotorJoint 005e5ee0 and Assembly::assemblyPrimEnd 005e5fc0), as in the donor openrbx Assembly.cpp, and is
 // therefore out of line for SleepStage::onAssemblyAdded 0064aff0 (call at 0064b034). Defining it in

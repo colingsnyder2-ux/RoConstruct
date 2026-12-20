@@ -11,7 +11,7 @@
 // the moved vector is finite and the intersection test keeps the same answer; a Gross search hands over to the
 // Fine search in the opposite direction).
 // Codegen analog: the recorder proves each body against the bytes; names follow the donor declarations.
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded
 #include "tool/Dragger.h"
 #include "v8world/ContactManager.h"
 #include "util/Math.h"

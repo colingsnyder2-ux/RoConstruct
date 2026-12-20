@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
 // 2008-06 native RBX::Network::PhysicsSender::writePhysicsSnapshot (inactive), declared (INFERRED name) in
 // Network/PhysicsSenders2008.h. The body belongs to the PhysicsSender unit (NetworkPhysicsSenders2008.cpp); like
 // RoundRobinSendPhysicsData.cpp it has its own file because it needs the native PartInstance / Assembly / Joint

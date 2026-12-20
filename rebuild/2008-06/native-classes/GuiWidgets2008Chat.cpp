@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /DNATIVE_GUIWIDGETS_PENDING /I{headers}/widget-rect-2008
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /DNATIVE_GUIWIDGETS_PENDING /I{headers}/variants/widget-rect-2008
 // 2008-06 native gui widget leaves (inactive): the ChatWidget / ChatButton rows of the Button unit 0064e840..0064eaf0
 // and EquationDisplay::getLabel 00656940, which native-classes/WidgetChat.cpp and EquationDisplay.cpp (verified by
 // tests/record_native_widget.py) do not compile. Classes and layouts in native-headers/gui/WidgetChat.h and

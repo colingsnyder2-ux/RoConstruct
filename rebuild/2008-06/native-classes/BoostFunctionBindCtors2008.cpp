@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
 // 2008-06 native boost::function0 / boost::function constructors from bind_t (inactive), by value plus the SFINAE int:
 //   00618ec0 Flag (boost::bind(&Flag::member, shared_ptr<Flag>), no EH frame in the original, hence throw());
 //   004b44c0 Replicator property-changed slot (function<void(const PropertyDescriptor*)>);

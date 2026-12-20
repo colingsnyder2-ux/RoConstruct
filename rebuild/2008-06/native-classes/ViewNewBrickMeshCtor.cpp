@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/brickcache-profile
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/brickcache-profile
 // 2008-06 native RBX::ViewNew::BrickMesh constructor 004e53c0 (inactive). Same image block as the BrickMesh cache
 // unit (ViewNewBrickMeshBuild2008.cpp: shadow box 004e3570, cache 004e5300..004e5710); the seven-argument
 // constructor is declared by brickcache-profile/ViewNew/BrickMesh.h (INFERRED there from the create calls 004e5574 /

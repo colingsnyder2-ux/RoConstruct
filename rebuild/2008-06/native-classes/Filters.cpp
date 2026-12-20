@@ -2,7 +2,7 @@
 // Verified by tests/record_native_hit_filters.py. The original unit is 006601c0..00660544 (the inline
 // PartInstance::getIsTransparent 006601c0 is emitted first). The PartByLocalCharacter constructor uses
 // Humanoid::getHeadFromCharacter (005d75a0) from the native humanoid/Humanoid.h.
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded
 #include "v8datamodel/Filters2008.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/ModelInstance.h"
@@ -35,7 +35,7 @@ namespace RBX
 	// Parked (hard-leftover lf14): the original calls the head transparency test out of line (006601c0, thiscall on
 	// head, only callers 0066028e and 006602df; fld1/fsub +0x1e8/fmul +0x328/fsubp/fcomp 0.1f), while the native
 	// PartInstance.h getIsTransparent is inline and is expanded here (115 bytes against 73). Trial 1 (kept): the
-	// /I{headers}/part-embedded layout, which moves alphaModifier from +0x230 to the binary's +0x328; the exact set is
+	// /I{headers}/variants/part-embedded layout, which moves alphaModifier from +0x230 to the binary's +0x328; the exact set is
 	// unchanged. The remaining difference is the header definition of 006601c0 (header proposal), not this body.
 	HitTestFilter::Result PartByLocalCharacter::filterResult(const Primitive* testMe) const
 	{

@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/datamodel-2008 /I{headers}/instance-ancestor-inline /I{headers}/slingshot-load
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/datamodel-2008 /I{headers}/variants/instance-ancestor-inline /I{headers}/variants/slingshot-load
 // 2008-06 DataModel::processAccelerators 00575890 as a single-function native unit (real headers; Hat::dropAll(ModelInstance*)). Body from DataModelRecovery_00579c10.cpp.
 #include "v8datamodel/DataModel.h"
 #include "util/ContentProvider.h"

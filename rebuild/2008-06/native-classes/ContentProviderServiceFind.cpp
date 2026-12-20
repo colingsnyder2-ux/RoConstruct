@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boost-noinline-shared-destructor
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor
 // 2008-06 native ServiceProvider::find<ContentProvider>() const 0041ed60 (320 B, inactive). Identity: registry decorated
 // name ??$find@VContentProvider@RBX@@@ServiceProvider@RBX@@QBEPAVContentProvider@1@XZ (reference vote); the body is the
 // generic find<C>() shape of v8tree/Service.h (getClassIndex call_once, serviceArray +0x190 resize / lookup, else

@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast /DNDEBUG /D_MBCS /I{headers}/part-embedded /I{headers}/spawn-touched /I{headers}/boost-function-pod-vtable
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded /I{headers}/spawn-touched /I{headers}/variants/boost-function-pod-vtable
 // 2008-06 native RBX::SpawnLocation touch/registration members of the original SpawnLocation unit 005d1ba0..005d39f0
 // (the rest is native-classes/SpawnLocation.cpp). Flags copied from SpawnLocation.cpp.
 // native-headers/v8datamodel/SpawnLocation.h does not declare the private slot member onEvent_spawnerTouched (005d1ec0,

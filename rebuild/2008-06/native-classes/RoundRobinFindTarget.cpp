@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source
 // 2008-06 native RBX::Network::RoundRobinPhysicsSender::findTargetPlayerCharacterMechanism 004ca040 (inactive; analog name
 // after the donor Replicator::findTargetPlayerCharacterMechanism): Replicator slot 17 findTargetPlayer (friend access),
 // the player's character (+0x170), its primary part (slot 0 of the PrimaryPart holder, virtual base +0x134), then

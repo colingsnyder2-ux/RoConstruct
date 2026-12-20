@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/camera-zoom
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/camera-zoom
 // RBX::Camera control methods (unit RBX::Camera, 005cbf20-005ce430). Layout from the binary (lookAt 005cc010,
 // zoom 005cce80, setCameraSubject 005cde10): gCamera +0x130, cameraGoal +0x174, cameraFocus +0x1a4,
 // cameraType +0x1d4, animationType +0x1d8, cameraSubject +0x1dc (shared_count +0x1e0).

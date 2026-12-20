@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/dxinput /I{headers}/uievent-native
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/dxinput /I{headers}/variants/uievent-native
 // 2008-06 00577460 (75 B, ret 4): real owner is RBX::DataModel (registry/DxUserInput.h mislabel it DxUserInput).
 // While renderEnabled (+0x259): forward a non-empty event to processEvent (00575ba0), then unless the RunService
 // state (+0x1b4) is 1 raise Notifier<Workspace, DrawChanged> (+0x344 in workspace, 00576940).

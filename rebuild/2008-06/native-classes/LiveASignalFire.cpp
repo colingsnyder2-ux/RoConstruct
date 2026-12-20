@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/signal-any-direct
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/signal-any-direct
 // Live-undef providers for signal fires referenced by Replicator::OnReceive 004b.. / Client::OnReceive 004a1070.
 //  * SignalDescImpl<2, void(string,bool)>::fire(SignalSource*, string, bool) (Replicator::event_Disconnection raise).
 //  * the arity-3 fire 004a0f00 (Client::event_ConnectionFailed: string, int, string). native-headers/reflection/signal.h has no

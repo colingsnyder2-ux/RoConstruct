@@ -1,4 +1,4 @@
-// native-flags: /I{headers}/kernel-stages /I{headers}/part-embedded /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT /I{headers}/boost-function-pod-vtable
+// native-flags: /I{headers}/variants/kernel-stages /I{headers}/variants/part-embedded /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT /I{headers}/variants/boost-function-pod-vtable
 // 2008-06 native RBX::Feature, RBX::Hole, RBX::MotorFeature and RBX::VelocityMotor (inactive); evidence in
 // native-headers/v8datamodel/Feature.h. Verified by tests/record_native_feature.py.
 // VelocityMotor::setHole 0060c400 uses the 2008 SignalDesc::connect(source, slot, int group) of reflection/signal.h;
@@ -8,9 +8,9 @@
 // MotorJoint of v8world/Joints2008.h (NATIVE_MOTOR_JOINT_DONOR_BASE: declared over the donor Joint that native
 // JointInstance.h reaches; no polarity, so currentAngle +0x8c / maxVelocity +0x90 / desiredAngle +0x94 as 005e2900,
 // 0060a240, 0060a250, 0060c580, 0060c5c0 and 0060c600 read them).
-// Unit profile: document-swap flags plus /fp:fast (float setters 0060c580..0060c600), /I{headers}/kernel-stages and /U_RELEASEASSERT
+// Unit profile: document-swap flags plus /fp:fast (float setters 0060c580..0060c600), /I{headers}/variants/kernel-stages and /U_RELEASEASSERT
 // (rbx_static_cast without the debug dynamic_cast, so IPipelined::getWorld inlines in 0060a0f0), and
-// /I{headers}/part-embedded (the 2008 PartInstance embeds its Primitive at +0x228: setPart 0060a020 takes
+// /I{headers}/variants/part-embedded (the 2008 PartInstance embeds its Primitive at +0x228: setPart 0060a020 takes
 // `lea edi, [eax + 0x228]` for part->getPrimitive()).
 #include "v8datamodel/Feature.h"
 #include "v8datamodel/PartInstance.h"

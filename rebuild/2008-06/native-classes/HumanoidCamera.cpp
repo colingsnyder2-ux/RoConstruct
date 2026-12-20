@@ -1,6 +1,6 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded
 // 2008-06 native RBX::Humanoid (inactive), camera / Connector rows of the original Humanoid unit (005d74a0..005dccxx)
-// that need the 2008 PartInstance with the Primitive embedded at +0x228 (native-headers/part-embedded): getBody
+// that need the 2008 PartInstance with the Primitive embedded at +0x228 (native-headers/variants/part-embedded): getBody
 // 005d9310, tellCameraNear 005d9df0 (+ its helper collectAllDescendantCharacterPrims 005d9d10) and
 // cameraSetWalkOrientation 005dc7f0, and render3dAdorn 005d9c30 (reads the head's alphaModifier +0x328).
 // Since batch 14 this unit defines NATIVE_PRIMITIVE_NATIVE_BODY: the part-embedded

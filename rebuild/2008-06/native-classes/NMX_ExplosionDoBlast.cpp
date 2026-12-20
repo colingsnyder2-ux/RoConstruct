@@ -1,4 +1,4 @@
-// native-flags: /IC:\Users\colin\RoConstruct\rebuild\2008-06\native-headers\variants/nm2\tools\rbxgs\Client\Rendering\g3d\include /I{headers}/variants/misc /O2 /Ob2 /DNMV=11 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boost-function-pod-vtable
+// native-flags: /IC:\Users\colin\RoConstruct\rebuild\2008-06\native-headers\variants/nm2\tools\rbxgs\Client\Rendering\g3d\include /I{headers}/variants/misc /O2 /Ob2 /DNMV=11 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-function-pod-vtable
 // EXACT 717 B via scratch G3D Vector3.inl direction(): lenSquared = z*z; += y*y; += x*x (_scratch_nm2 header, NMV=11).
 // Shape from the exe: if blastPressure > 0: world = Workspace::getWorldIfInWorkspace (005a0560); pass 1 destroys the joints of every
 // primitive with radius < 2 * blastRadius unless ForceField::isProtected (0062d3d0); World::update (005e9520); pass 2 ticklePrimitive(p, true)

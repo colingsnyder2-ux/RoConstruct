@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string
 // Inactive native 2008-06 recovery: RBX::Draw::selectColor / selectionBox (AppDraw/Draw.cpp) of the AdornG3D/AppDraw
 // range, the rows just before DrawPartAdorn.cpp's adornSurfaces 006770b0 (same object: flags copied from that unit).
 // Declarations: the read-only donor AppDraw/Draw.h. Part layout from the binary (as in DrawPartAdorn.cpp): gridSize +0x04,

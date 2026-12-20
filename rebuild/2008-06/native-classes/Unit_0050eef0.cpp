@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/g3d-image-2008 /I{headers}/../../../tools/libs/g3d-6.09/source/G3Dcpp /I{headers}/../../../tools/libs/g3d-6.09/source /I{headers}/../../../tools/rbxgs/Client/App
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/variants/g3d-image-2008 /I{headers}/../../../tools/libs/g3d-6.09/source/G3Dcpp /I{headers}/../../../tools/libs/g3d-6.09/source /I{headers}/../../../tools/rbxgs/Client/App
 // server-exact (byte-verified) unit copy of tools/libs/g3d-6.09/source/G3Dcpp/roc_claude_gimage_smooth_b6205ab30eea6e87.cpp for 0050eef0
 // Roblox additions to G3D 6.09 GImage.cpp (same TU as 0050d3c0 blend, 0050d530 pasteSubImage,
 // 0050e280 rotateAndPasteSubImage, 0050eea0 GImage ctor). Function name is descriptive.

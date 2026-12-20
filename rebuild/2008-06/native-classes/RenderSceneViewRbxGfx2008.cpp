@@ -5,7 +5,7 @@
 // code and recorded as folded. The ctor / dtor (Lighting and workspace connections, mesh-cache flushes), render (its
 // 004dab50 lighting helper) and onWorkspaceDescendentAdded need declarations owned elsewhere and are not built.
 // suppressSkybox 004d9c90 uses the Lighting2008.h getters and the RenderNew::RenderScene shadowColor (+0x328).
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/partchunk-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/partchunk-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
 #define NOMINMAX
 #include "RenderLib/ViewNew2008.h"
 #include "RenderLib/RenderSceneNew2008.h"

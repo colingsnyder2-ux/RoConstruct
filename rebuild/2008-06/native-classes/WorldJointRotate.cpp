@@ -1,4 +1,4 @@
-// native-flags: /I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
+// native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 // 2008-06 native RBX::RotateJoint / DynamicRotateJoint / RotatePJoint / RotateVJoint (inactive); evidence in
 // native-headers/v8world/Joints2008.h. Verified by tests/record_native_world_joints.py. Rows of the RotateJoint unit
 // (00645a70..00646550): both RotateJoint constructors, the destructor, removeFromKernel, the RotateP / RotateV

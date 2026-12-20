@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded /I{headers}/engine-world
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded /I{headers}/engine-world
 // mm 2026-12-13: 2008-06 native RBX::BodyThrust::computeForce 00630610 alone. Replaces the n55 ThrustMimic.obj extract
 // (rbxgs .i stand-in NativeThrust class compiled whole, NativeThrust -> BodyThrust same-length rename, .debug$F reloc
 // zeroing). Flags and headers as RocketControl.cpp (same original unit 0062e090..00633101).

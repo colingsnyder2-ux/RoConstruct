@@ -1,4 +1,4 @@
-// native-flags: /I{headers}/selection-iterators /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS
+// native-flags: /I{headers}/variants/selection-iterators /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS
 #include "tool/ToolsArrow.h"
 #include "v8datamodel/Selection.h"
 #include "v8datamodel/Workspace.h"

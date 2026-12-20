@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/scintilla-mfc-1.20 /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/scintilla-mfc-1.20 /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string
 // PARKED: 83 vs 77 B; original copies 8-byte PropertyChanged inline, header declares out-of-line copy ctor (see CScriptEditor.cpp notes)
 // 00465110 CScriptEditor::marshal hand-written (body from CScriptEditor.cpp)
 #include "CScriptEditor.h"

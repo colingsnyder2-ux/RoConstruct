@@ -98,6 +98,6 @@ template class boost::shared_ptr<RBX::Reflection::Metadata::Properties>;
 // void(const Reflection::PropertyDescriptor*)> event_propertyChanged;' and reflection/property.h /
 // v8tree/PropertyChanged.h declare the Property / PropertyChanged copy constructors without the inline bodies the
 // by-value raise needs (target: two stores, no call).
-// Rejected trial 1: /I{headers}/partchunk-profile (its Instance.h declares event_propertyChanged) - MSVC resolves
+// Rejected trial 1: /I{headers}/variants/partchunk-profile (its Instance.h declares event_propertyChanged) - MSVC resolves
 // AuthoringSettings.h -> v8datamodel/GlobalSettings.h -> "v8tree/Instance.h" through the includer directory
 // (native-headers/), so both Instance.h copies are included: C2011 'RBX::Instance' redefinition.

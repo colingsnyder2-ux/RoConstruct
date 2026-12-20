@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boost-noinline-shared-destructor
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor
 // 2008-06 native ServiceProvider::find<C>() const rows of the RBX::Network::Player unit (0048c000..00498000) that call
 // the boost::shared_ptr<Instance> destructor out of line (inactive). The rest of that unit (create<TimerService>
 // 00492020, create<RunService> 004530f0, the vector<shared_ptr<Instance>> helpers) inlines the destructor, so these

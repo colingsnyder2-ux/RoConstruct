@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string
 // EXACT (near2, 2026-12-06): outer-loop `it++` (post-increment) fixed the esi/edi reload order that parked it at 99.34%.
 // Rejected: end-before-begin, groupEnd after classes end, inner end hoisted (all worse); `groups` reference + `!= groupEnd` fixed the first swap.
 // 2008-06 ScriptItem::OnInplaceButtonDown 0043e140 (603 B). Body from the guarded draft in PropertyGridItems2008.cpp.

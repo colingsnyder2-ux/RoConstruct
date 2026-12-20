@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/creatable-n-params
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/creatable-n-params
 // 2008-06 native RBX::ArrowPanel / RBX::ArrowButton unit, second part (inactive): 00656c30..00657c00 (the rows that
 // native-classes/ArrowPanel.cpp, verified by tests/record_native_widget.py, does not compile). Classes and layout in
 // native-headers/gui/ArrowPanel.h (read-only here); verified by tests/record_native_gui_widgets2008.py.

@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable
 // 005dbc70: boost::function1<void,bool,std::allocator<void> > constructor from
 // SignalDescImpl<1,void(bool)>::GenericSlotAdapter (signal path, allocator<void>). Evidence: it stores the stored
 // vtable 0083d7c4 = {manager 005da1e0 (functor_manager<GenericSlotAdapter<1,void(bool)>, allocator<void> >, typeid

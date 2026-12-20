@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /DNDEBUG /I{headers}/mfc-noinline-pcxstr-len /I{headers}/../../../tools/openrbx/Client/win /I{headers}/../../../tools/openrbx/3rdparty/scintilla/include
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /DNDEBUG /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/../../../tools/openrbx/Client/win /I{headers}/../../../tools/openrbx/3rdparty/scintilla/include
 // 2008-06 native Scintilla::CScintillaView print/replace members (inactive): ScintillaDocView.cpp subset, variant file.
 #include "stdafx.h"
 #include "ScintillaDocView.h"

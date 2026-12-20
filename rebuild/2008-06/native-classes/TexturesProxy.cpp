@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/partchunk-profile
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/partchunk-profile
 // 2008-06 native RBX::Textures::getTextureProxy (inactive), the AppDraw/Textures.cpp row 00677d30 between
 // DrawAdorn::handles2d 00677b20 and DrawPrimitives::rawSphere 00677de0. Flags and headers copied from
 // GuiDrawImageSize.cpp (its caller silentGetTextureProxyBase 006426f0). Identity: registry

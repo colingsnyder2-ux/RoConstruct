@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/widget-rect-2008
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/widget-rect-2008
 // 2008-06 native RBX::Rect positioning bodies (inactive): the original util/Rect.cpp unit 005cef00..005cf000, apart
 // from the GUI.cpp panels (00573480..00574130) that call them. Moved out of GuiPanels.cpp (batch 36) so the panel
 // callers no longer see these bodies (flags copied from GuiPanels.cpp).

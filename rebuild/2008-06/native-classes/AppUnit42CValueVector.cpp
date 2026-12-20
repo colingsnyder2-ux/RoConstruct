@@ -11,7 +11,7 @@
 // funclet 0042d4bb, _Ufill 0042d550, _Destroy 0042d590, _Tidy 0042d5c0 and _Umove 0042d600) are what these members
 // emit. Value comes from native-headers/reflection/type.h, included read-only; this unit only instantiates the
 // members explicitly (no helper function).
-// Profile: as native-classes/LuaArgs.cpp (document-swap flags with native-headers/mfc-noinline-pcxstr and
+// Profile: as native-classes/LuaArgs.cpp (document-swap flags with native-headers/variants/mfc-noinline-pcxstr and
 // std-noinline-string first).
 #include <memory>
 #include <vector>

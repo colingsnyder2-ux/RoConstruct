@@ -1,4 +1,4 @@
-// native-flags: /I{headers}/mark-outofline /I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT
+// native-flags: /I{headers}/variants/mark-outofline /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT
 // 005fb3f0 Kernel::stepWorld hand-written (body from KernelStep.cpp; Profiling::Mark ctor/dtor out of line via mark-outofline)
 // roc-sym: ?stepWorld@Kernel@RBX@@UAEXHH_N0@Z
 #define NATIVE_PRIMITIVE_NATIVE_BODY

@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boost-noinline-shared-destructor
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor
 // 2008-06 native ServiceProvider::find<ScriptContext>() const 0042de90 (320 B; registry placeholder func_0042de90).
 // Identity: called by ServiceProvider::create<ScriptContext>() const 0042dfd0 (AppUnit424_2008ScriptContextTemplates.cpp,
 // the CLuaFunction unit) and by Script::... 00586bf0 (AppUnit57C_2008Script.cpp note); body: getClassIndex<ScriptContext>,

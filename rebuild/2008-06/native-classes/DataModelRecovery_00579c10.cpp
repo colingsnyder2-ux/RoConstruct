@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/datamodel-2008 /I{headers}/instance-ancestor-inline /I{headers}/slingshot-load
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/datamodel-2008 /I{headers}/variants/instance-ancestor-inline /I{headers}/variants/slingshot-load
 // 2008-06 native RBX::DataModel methods (inactive until proved):
 //   00579c10 save(ContentId)                    - descriptor-ptm, BoundFuncDesc<DataModel,void(ContentId),1> fn #0
 //   00575890 processAccelerators(const GuiEvent&) - callgraph-adjacency, private method

@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/part-embedded
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded
 // RBX::DragUtilities part-array helpers (2008-06 DragUtilities unit, after MegaDragger 0060dd60..0060e8ff).
 // Identities from work/2008-06/identity-registry.json (decorated-signature votes); bodies after the donor
 // tools/rbxgs tool/DragUtilities.cpp (join) and the target bytes (partsToPrimitives has no donor body).

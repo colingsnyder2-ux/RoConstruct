@@ -1,4 +1,4 @@
-// native-flags: /O2 /GS- /EHsc /MD /D_AFXDLL /D_ATL_APARTMENT_THREADED /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include
+// native-flags: /O2 /GS- /EHsc /MD /D_AFXDLL /D_ATL_APARTMENT_THREADED /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include
 // 2008-06 native CApp::get_ID 00406f60 (inactive). Identity: slot 16 of the CComObject<CApp> vtable 0080b50c (and of
 // CComContainedObject<CApp> 0080b5a4), i.e. IApp's get_ID after IUnknown (3), IDispatch (4), CreateGame .. ClearFileCache
 // (CApp2008.h order). Body: the openrbx 2007 Client/win/App.cpp CApp::get_ID (ROBLOX 0x00407fd0): GetAdaptersInfo into

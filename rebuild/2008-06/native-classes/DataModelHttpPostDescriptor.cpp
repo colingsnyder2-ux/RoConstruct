@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boundfunc-call3 /I{headers}/std-noinline-string
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boundfunc-call3 /I{headers}/variants/std-noinline-string
 // 2008-06 native BoundFuncDesc<DataModel, std::string(std::string, std::string, bool), 3> (inactive): the descriptor type
 // of the DataModel.cpp static "HttpPost" (initializer 007f3570: this 00975158, &DataModel::httpPost 0057be10 with a zero
 // adjustor, "HttpPost" 0083047c, "url" 0080f08c, "data" 00827a04, "synchronous" 00830470, default3 false, security 4;

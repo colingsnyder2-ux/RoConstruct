@@ -166,7 +166,7 @@
    "flags": "/nologo /c /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast",
    "defines": "WIN32 BOOST_ALL_NO_LIB WIN32 NDEBUG _LIB _RELEASE _RELEASEASSERT _VC80_UPGRADE=0x0710 _XTP_STATICLINK _XTPLIB_NOAUTOLINK",
    "extra_includes": [
-    "rebuild/2008-06/native-headers/OgreLightInline",
+    "rebuild/2008-06/native-headers/variants/OgreLightInline",
     "tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
     "rebuild/2008-06/native-headers",
     "tools/libs/mfc-9.0-rtm/atlmfc/include",

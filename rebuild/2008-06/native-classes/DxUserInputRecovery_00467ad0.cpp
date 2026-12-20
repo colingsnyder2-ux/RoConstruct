@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/std-noinline-string /I{headers}/mfc-noinline-pcxstr
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/std-noinline-string /I{headers}/variants/mfc-noinline-pcxstr
 // 2008-06 RBX::DxUserInput remaining-source recovery (inactive until each body proves).
 // Real class and layout: rebuild/2008-06/native-headers/util/DxUserInput.h.
 // The older non-exact attempts for 00467ad0/00467880 still live in DxUserInput.cpp (not this file's lease);

@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string
+// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string
 // 2008-06 native verbs created by CRobloxView's initializer (0045a4a0), original unit 00458fd0..00459169 (inactive).
 // Classes in native-headers/ViewVerbs.h. Flags copied from the byte-exact sibling shards Conv2008_*Verb_*.cpp.
 // CMainFrame.h (XTP) needs the windows min/max macros, which later headers remove: include it first.

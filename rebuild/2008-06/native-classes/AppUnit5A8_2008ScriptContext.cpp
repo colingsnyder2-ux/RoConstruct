@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/scriptevent-double
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/scriptevent-double
 // 2008-06 native rows of the ScriptContext translation unit (script/ScriptContext.cpp) in the application range
 // 005a8000..005b0000 (inactive). Verified by tests/record_native_app_unit5a8_2008.py; the unit map is in its receipt.
 //
@@ -66,7 +66,7 @@ int ScriptContext::tick(lua_State* L)
 
 // wait / delay pass the lua_Number to YieldingThreads::queueWaiter(lua_State*, double) 006214e0 unconverted: the
 // read-only donor script/ScriptEvent.h declares float delays, so this unit compiles with the include profile
-// /I{headers}/scriptevent-double (the donor declaration with the 2008-06 double delays).
+// /I{headers}/variants/scriptevent-double (the donor declaration with the 2008-06 double delays).
 // 005a9140 (the "delay" global, pushed by openState 005aefa0 at 005af676): lua_gettop 00611c10 < 2 throws
 // std::runtime_error("delay function requires 2 arguments") 00834454; lua_tonumber 00611f60 of argument 1,
 // lua_newthread 00612f60 held by a ThreadRef (00593e40 / 00594380), lua_pushvalue(2) 00611dd0, lua_xmove 00611ba0,

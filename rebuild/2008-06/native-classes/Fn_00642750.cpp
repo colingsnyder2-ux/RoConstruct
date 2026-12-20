@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/partchunk-profile
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/partchunk-profile
 // 00642750 public: bool __thiscall RBX::GuiDrawImage::setImage(class RBX::Adorn *,class RBX::TextureId const &) as its own unit (hand-written fix of extract_fn.py output from Fn_00642750.cpp), no afx prelude; body identical to the source unit.
 #include "gui/GuiDraw.h"
 #include "AppDraw/Textures.h"

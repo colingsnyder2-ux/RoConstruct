@@ -1,4 +1,4 @@
-// native-flags: /I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
+// native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 // 2008-06 native RBX::Kernel (draft; lease: family:class_RBX_Kernel).
 // Two functions: 005fb650 (rtti-ctor-dtor, 178 bytes) and 005fb3f0 (stepWorld, 502 bytes).
 // stepWorld is slot 2 of the vftable (own-vft tier): tests a fourth bool argument first

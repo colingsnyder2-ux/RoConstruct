@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/std-noinline-string
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-string
 // Inactive 2008-06 recovery of the CPropGrid translation unit rows in 00438000..0043c000
 // (one TU, as the original lays them out: CPropGrid members, CPropGrid::Item, SelectionGroup::remove,
 // the addItem<Editor> attachments and the XItem<T> constructors).

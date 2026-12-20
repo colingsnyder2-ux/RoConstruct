@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string
 // MainLogManager unit (LogManager.cpp) pure-call handler, emitted just before relocateLog 00428310.
 // MainLogManagerRecovery.cpp installs it with _set_purecall_handler and declares it with external linkage, and no
 // other native unit defines it, so it lives in this small unit. The openrbx 2007 analog (Client/win/LogManager.cpp)

@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string /I{headers}/../native-donor-2007
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/../native-donor-2007
 // Inactive native 2008-06 app leftovers: MainLogManager::startCrashReporter, CrashReporter::Start and the
 // Studio property-grid content rows' browse() (SoundItem / TextureItem, slot 62 of ContentItem<T>).
 // Not here (already defined elsewhere or blocked; see the batch report):
