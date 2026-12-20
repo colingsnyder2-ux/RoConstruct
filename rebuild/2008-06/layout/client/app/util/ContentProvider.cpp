@@ -66,9 +66,9 @@ namespace RBX
 		return loadContent(id, 0, 0) != 0;
 	}
 
-	// INFERRED: ContentProvider::sub_00562670 (placeholder name for 00562670 from the identity tier; body from assembly)
+	// 00562670: original name from the requestContentFile alias another unit calls through (identity: iOS 2013 ContentProvider::requestContentFile); body from assembly
 
-	void ContentProvider::sub_00562670(const ContentId& id, ::RBX::RequestResult& result, std::string& filename)
+	void ContentProvider::requestContentFile(const ContentId& id, ::RBX::RequestResult& result, std::string& filename)
 	{
 		CachedContent* content = loadContent(id, 1, NULL);
 		if (!content) {

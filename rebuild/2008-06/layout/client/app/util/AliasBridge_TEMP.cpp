@@ -1459,7 +1459,7 @@
 #pragma comment(linker, "/alternatename:?initialize_type@@YAXXZ=?func_0042d090@@YAXXZ")
 #pragma comment(linker, "/alternatename:?invoke@S@@QAEXABUString@@UFunction@@@Z=?sub_00562530@ContentProvider@RBX@@QAEXABVContentId@2@V?$function@$$A6AXW4RequestResult@RBX@@AAV?$basic_istream@DU?$char_traits@D@std@@@std@@@ZV?$allocator@X@4@@boost@@@Z")
 #pragma comment(linker, "/alternatename:?preparePrimitives@World@RBX@@QAEXI@Z=?sub_005e9550@World@RBX@@AAEXH@Z")
-#pragma comment(linker, "/alternatename:?requestContentFile@ContentProvider@RBX@@QAEXABVContentId@2@PAW4Status@12@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=?sub_00562670@ContentProvider@RBX@@QAEXABVContentId@2@AAW4RequestResult@2@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z")
+#pragma comment(linker, "/alternatename:?requestContentFile@ContentProvider@RBX@@QAEXABVContentId@2@PAW4Status@12@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=?requestContentFile@ContentProvider@RBX@@QAEXABVContentId@2@AAW4RequestResult@2@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z")
 #pragma comment(linker, "/alternatename:?setPixel@G3D@@YAXAAVGImage@1@HHVColor4uint8@1@@Z=_fn_0050d3a0")
 #pragma comment(linker, "/alternatename:?soundChannelCallback@Soundscape@RBX@@YG?AW4FMOD_RESULT@@PAUFMOD_CHANNEL@@W4FMOD_CHANNEL_CALLBACKTYPE@@HII@Z=?sub_005bc6c0@Soundscape@RBX@@YG?AW4FMOD_RESULT@@PAUFMOD_CHANNEL@@W4FMOD_CHANNEL_CALLBACKTYPE@@HII@Z")
 #pragma comment(linker, "/alternatename:?step@SpatialHash@RBX@@QAEXABU?$Array@PAUPrimitive@RBX@@@G3D@@@Z=?onPrimitivesExtentsChanged@SpatialHash@RBX@@QAEXABV?$Array@PAVPrimitive@RBX@@@G3D@@@Z")
