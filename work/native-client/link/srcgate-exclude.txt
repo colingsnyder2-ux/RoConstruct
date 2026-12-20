@@ -29,7 +29,7 @@ client_app_humanoid_Sky_prop_SkyRt_atexit_2.cpp.
 client_app_humanoid_func_007f6330.cpp.
 client_app_humanoid_func_007f6630.cpp.
 client_app_script_AutoRecover_00583850.cpp.
-client_app_script_AutoRecover_005ae6e0.cpp.
+client_app_script_ScriptContext_dtor.cpp.
 client_app_script_Bridge_registerClass.cpp.
 client_app_script_Bridge_registerClass_3.cpp.
 client_app_script_Local_0061aac0_Control_release.cpp.
@@ -45,8 +45,8 @@ client_app_unclassified_004e81d0.cpp.
 client_app_unclassified_0055d0b0.cpp.
 client_app_unclassified_005cb530.cpp.
 client_app_unclassified_0062d9e0.cpp.
-client_app_unclassified_00678880.cpp.
-client_app_unclassified_00678910.cpp.
+client_app_unclassified_sampleMedian.cpp.
+client_app_unclassified_make_heap.cpp.
 client_app_unclassified_00795700.cpp.
 client_app_unclassified_AddrRange_00412000_00413fff.cpp.
 client_app_unclassified_AddrRange_0048a000_0048bfff.cpp.
@@ -181,7 +181,7 @@ client_app_v8datamodel_AddrRange_0045c000_0045dfff.cpp.
 client_app_v8datamodel_AddrRange_004f0000_004f1fff.cpp.
 client_app_v8datamodel_AddrRange_00632000_00633fff.cpp.
 client_app_v8datamodel_AutoRecover_0048f220.cpp.
-client_app_v8datamodel_AutoRecover_004afb60.cpp.
+client_app_v8datamodel_JointsService_dtor.cpp.
 client_app_v8datamodel_AutoRecover_004b19b0.cpp.
 client_app_v8datamodel_AutoRecover_004e7220.cpp.
 client_app_v8datamodel_AutoRecover_00568e70.cpp.
@@ -195,7 +195,7 @@ client_app_v8datamodel_AutoRecover_00637880.cpp.
 client_app_v8datamodel_AutoRecover_007f69b0.cpp.
 client_app_v8datamodel_AutoRecover_007fce10.cpp.
 client_app_v8datamodel_AutoRecover_007fcff0.cpp.
-client_app_v8datamodel_AutoRecover_007fd030.cpp.
+client_app_v8datamodel_PropertyDescriptorBase_dtor.cpp.
 client_app_v8datamodel_AutoRecover_007fdcb0.cpp.
 client_app_v8datamodel_AutoRecover_007fddb0.cpp.
 client_app_v8datamodel_AutoRecover_007fffa0.cpp.
@@ -241,7 +241,7 @@ client_app_v8datamodel_Value__0042d090.cpp.
 client_app_v8datamodel_VisitServiceLookup.cpp.
 client_app_v8datamodel_Workspace__005a0df0.cpp.
 client_app_v8datamodel_Workspace__005a2800.cpp.
-client_app_v8datamodel_func_005a1030.cpp.
+client_app_v8datamodel_ToolImpl_ctor.cpp.
 client_app_v8datamodel_func_0062f780.cpp.
 client_app_v8datamodel_func_006373a0.cpp.
 client_app_v8kernel_AddrRange_0053e000_0053ffff.cpp.
@@ -261,7 +261,7 @@ client_app_v8kernel_func_005458a0.cpp.
 client_app_v8kernel_func_005527f0.cpp.
 client_app_v8tree_AddrRange_00570000_00571fff.cpp.
 client_app_v8tree_AutoRecover_0045b790.cpp.
-client_app_v8tree_AutoRecover_007f2b90.cpp.
+client_app_v8tree_Instance_event_ancestryChanged.cpp.
 client_app_v8tree_DescendantAddedDesc_SignalDesc.cpp.
 client_app_v8tree_func_0045b8c0.cpp.
 client_app_v8world_Assemblystage2__00659920.cpp.
