@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/_scratch_prim /I{headers}/part-embedded
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/prim /I{headers}/part-embedded
 #pragma float_control(precise, off)
 #include "v8datamodel/MouseCommand.h"
 #include "v8datamodel/PartInstance.h"
@@ -69,7 +69,7 @@ bool PartInstance::lockedInPlace() const
 }
 
 // PartInstance::setName 00598c20 split out of AppUnit598PartInstance.cpp: its Primitive::setUnknown0x14 declaration comes from the scratch header
-// native-headers/_scratch_prim/v8world/Primitive.h (part-embedded/v8world/Primitive.h lacks it).
+// native-headers/variants/prim/v8world/Primitive.h (part-embedded/v8world/Primitive.h lacks it).
 #undef _RELEASEASSERT
 // 2008-06 native recovery (inactive): v8datamodel/PartInstance.cpp rows of the application range 00598000..0059c000.
 // Built by tests/record_native_app_unit598.py against the committed read-only

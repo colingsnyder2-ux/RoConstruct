@@ -1,7 +1,7 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_repl
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/repl
 // 2008-06 native RBX::Network::Replicator::readInstanceDelete 004b0800 (inactive). Same body as the guarded one in
 // NetworkReplicator2008Items.cpp; byte-exact with the donor ScopedAssign constructor body from
-// native-headers/_scratch_repl/util/scopedassign.h (core util/scopedassign.h needs the same one-line change).
+// native-headers/variants/repl/util/scopedassign.h (core util/scopedassign.h needs the same one-line change).
 #undef _RELEASEASSERT // 004b6d10 builds its ConstProperty without RBXASSERT(isMemberOf) (as NetworkReplicator2008StatsItem.cpp)
 // 2008-06 native RBX::Network::Replicator item/sender rows (inactive): Replicator::ItemSender::~ItemSender 004aba60,
 // Replicator::MarkerItem::write 004ae9a0, Replicator::remoteDeleteOnDisconnect 004ab960, ChangePropertyItem::write

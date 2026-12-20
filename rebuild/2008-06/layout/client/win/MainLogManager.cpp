@@ -1,4 +1,4 @@
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/_scratch_logfix /I{headers}/mfc-import-length /I{headers}/std-noinline-string /I{headers}
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/logfix /I{headers}/mfc-import-length /I{headers}/std-noinline-string /I{headers}
 #include <afxwin.h>
 namespace RBX { const char* get_thread_name(); }
 #include "../../../native-donor-2007/LogManager.h"
@@ -7,7 +7,7 @@ namespace RBX { const char* get_thread_name(); }
 std::string MoveRelative(const char*, std::string);
 extern MainLogManager* mainLogManager;   // the exe global (MainLogManagerState.cpp), not the donor header's LogManager::mainLogManager static
 
-// INFERRED: ILogProvider is novtable in the original (0042a1c0 has no base vptr store); scratch header _scratch_logfix/util/Log.h; logDirectory has external linkage (00427ba0)
+// INFERRED: ILogProvider is novtable in the original (0042a1c0 has no base vptr store); scratch header variants/logfix/util/Log.h; logDirectory has external linkage (00427ba0)
 CString __stdcall logDirectory()
 {
     std::string directory = RBX::FileSystem::getUserAppDataDirectory(true, "logs");
