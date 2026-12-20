@@ -7320,49 +7320,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/HumanoidState.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8datamodel_HumanoidState.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/part-embedded /I{headers}/engine-world"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/part-embedded /I{headers}/engine-world",
-     "// =============================================================================",
-     "// HumanoidState.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/HumanoidState.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   },
-   {
-    "line": 54,
-    "text": [
-     "// 006439b0 (registry func_006439b0; declared INFERRED in humanoid/HumanoidState.h; callers tipped 00643a30 and"
-    ]
-   },
-   {
-    "line": 86,
-    "text": [
-     "// INFERRED: the donor v8tree/Instance.h defines isDescendentOf inline (first level `ancestor == parent`, then the"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/humanoid/RunningBase.cpp": {
   "source": "rebuild/2008-06/native-classes/HumanoidStates1.cpp",
   "build": {
@@ -56025,17 +55982,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/humanoid/Sky_prop_SkyRt_atexit_2.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_007ff340.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005d8170.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007f62d0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/app/script/Bridge_registerClass.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/TwinInst_005aa860.cpp",
@@ -60228,6 +60174,60 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
      "// 005bf0a0 StringConverter<BrickColor>::convertToValue as its own unit (hand-written)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Sky_prop_SkyRt_atexit_2_2.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_007ff340.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_005d8170.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_007f62d0.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/humanoid/HumanoidState_2.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8datamodel_HumanoidState.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/part-embedded /I{headers}/engine-world"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/part-embedded /I{headers}/engine-world",
+     "// =============================================================================",
+     "// HumanoidState.cpp",
+     "// =============================================================================",
+     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
+     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
+     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
+     "//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/HumanoidState.cpp",
+     "//",
+     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
+     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
+     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
+     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
+     "// server match or a runtime gate.",
+     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
+     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
+     "// rebuild/2008-06/layout/evidence.json.",
+     "// ============================================================================="
+    ]
+   },
+   {
+    "line": 54,
+    "text": [
+     "// 006439b0 (registry func_006439b0; declared INFERRED in humanoid/HumanoidState.h; callers tipped 00643a30 and"
+    ]
+   },
+   {
+    "line": 86,
+    "text": [
+     "// INFERRED: the donor v8tree/Instance.h defines isDescendentOf inline (first level `ancestor == parent`, then the"
     ]
    }
   ]
