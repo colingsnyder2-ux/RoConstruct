@@ -25,7 +25,7 @@ VC = R / 'tools/vc2008rtm/Program Files/Microsoft Visual Studio 9.0'
 VC_BIN, VC_IDE = VC / 'VC/bin', VC / 'Common7/IDE'
 from auto_link_triage import LIB_DIRS  # noqa: E402  same LIB search path as gate.sh's link
 LAYOUT = R / 'work/native-client/layout'
-MODULES = ['zlib', 'zlib-winapi', 'libpng', 'lua', 'lua-cpp-512x-rbxgs', 'boost', 'g3d', 'g3d-gl', 'jpeg', 'xtp', 'raknet', 'scintilla']
+MODULES = ['zlib', 'zlib-winapi', 'libpng', 'lua', 'lua-cpp-512x-roblox', 'boost', 'g3d', 'g3d-gl', 'jpeg', 'xtp', 'raknet', 'scintilla']
 SYSTEM = ('kernel32 user32 gdi32 advapi32 shell32 ole32 oleaut32 comdlg32 comctl32 ws2_32 winmm setupapi winhttp sensapi iphlpapi '
           'dinput8 opengl32 glu32 imagehlp version wininet dbghelp psapi gdiplus uuid shlwapi msimg32 mswsock oledlg urlmon winspool').split()
 MFCRTM = R / 'tools/libs/mfc-9.0-rtm/atlmfc/lib'
