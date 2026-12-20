@@ -1,10 +1,10 @@
 // =============================================================================
-// Fn_00633490.cpp
+// Fn_005e9680.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/BoundProp_getValue.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8world/Notifier_raise_World_2.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,26 +16,15 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "LuaBridge2008/LuaArguments2008.h"
-#include "LuaBridge2008/LuaEnumBridge2008.h"
-#include "LuaBridge2008/LuaInstanceBridge2008.h"
-#include "script/LuaAtomicClasses.h"
-#include "v8datamodel/JointInstance.h"
-#include "v8datamodel/Value.h"
-#include "v8tree/Instance.h"
-#include "v8xml/SerializerV2.h"
-#include "v8xml/XmlElement.h"
-#include "util/ContentId.h"
-#include "util/Name.h"
-#include <boost/weak_ptr.hpp>
-#include <cstring>
-#include "reflection/reflection.h"
-#include <G3D/Vector3.h>
-#include <G3D/CoordinateFrame.h>
-#include <G3D/Color3.h>
-#include <G3D/ReferenceCount.h>
+#include <vector>
+#include <string>
+#include <memory>
+#include <map>
+#include <set>
+#include <algorithm>
+#include <boost/shared_ptr.hpp>
+#include <boost/any.hpp>
+#include "util/Events.h"
+#include "v8world/World.h"
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template double RBX::Reflection::BoundProp<double,1>::BoundPropGetSet<RBX::Value<double,
-    RBX::sDoubleValue> >::getValue(RBX::Reflection::DescribedBase const *)const;
+template void RBX::Notifier<RBX::World,RBX::AutoDestroy>::raise(RBX::AutoDestroy,RBX::Listener<RBX::World,RBX::AutoDestroy> *)const;

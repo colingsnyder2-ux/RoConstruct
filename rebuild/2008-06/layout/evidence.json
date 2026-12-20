@@ -14238,37 +14238,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8world/Contact.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n252_client_app_v8world_Contact.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/g3d-cframe-pt"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/g3d-cframe-pt",
-     "// =============================================================================",
-     "// Contact.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/v8world/Contact.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8world/ContactManager.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_trim_ContactManager.cpp",
   "build": {
@@ -14478,69 +14447,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": []
- },
- "rebuild/2008-06/layout/client/app/v8world/MotorJoint.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AppUnit5E4MotorJoint.cpp",
-   "rebuild/2008-06/native-classes/WorldJointMotor.cpp"
-  ],
-  "build": {
-   "flags": "/I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 v8world/MotorJoint.cpp row MotorJoint::isAligned 005e5d00 (vtable 0083f764 slot 9; inactive native unit),",
-     "// against the native v8world/Joints2008.h and v8world/Primitive2008.h (read-only; both now build on the native 2008",
-     "// Edge / IPipelined2008.h, so no donor-IPipelined switch). /fp:fast. The other MotorJoint rows are in",
-     "// native-classes/WorldJointMotor.cpp (world-joints owner). Verified by tests/record_native_app_unit5e4.py."
-    ]
-   },
-   {
-    "line": 14,
-    "text": [
-     "// 005e5d00: Primitive::getCoordinateFrame 005e82c0 of prim0 (+0xc) / prim1 (+0x10) times jointCoord0 (+0x28) /",
-     "// jointCoord1 (+0x58) (CoordinateFrame::operator* 00476700), Math::fuzzyEq(Vector3, Vector3, float) 005de1d0 on the",
-     "// translations, then on Matrix3::getColumn(2) 00513240; tolerance 1e-5 (0082b3b0)."
-    ]
-   },
-   {
-    "line": 42,
-    "text": [
-     "// 2008-06 native RBX::MotorJoint (inactive); evidence in native-headers/v8world/Joints2008.h.",
-     "// Verified by tests/record_native_world_joints.py. Rows of the MotorJoint unit (005e5bf0..005e5ee0): the constructor",
-     "// 005e5bf0, setCurrentAngle 005e5da0, the destructor 005e5e00, stepUi 005e5e70 and the scalar deleting destructor",
-     "// 005e5ee0 (vtable 0083f764 is emitted here); setCurrentAngle 005e5da0 through the opt-in kernel-stages IStage (KERNEL_STAGE 7). resetLink 005e5c90 and isAligned 005e5d00 read the native Primitive",
-     "// (body, coordinate frame) and are not part of this unit yet."
-    ]
-   },
-   {
-    "line": 50,
-    "text": [
-     "// 005e5bf0: new RevoluteLink (0xd0; Link() 00613d20, RevoluteLink vtable 0083f75c)."
-    ]
-   },
-   {
-    "line": 59,
-    "text": [
-     "// 005e5e00: non-virtual ~Link (0047d410, folded empty body) then operator delete."
-    ]
-   },
-   {
-    "line": 65,
-    "text": [
-     "// 005e5da0: IPipelined::getWorld inline (IPipelined2008.h, the 2008 KERNEL_STAGE 7 of the opt-in kernel-stages",
-     "// IStage: `cmp eax, 7` at 005e5dc8); RevoluteLink::setJointAngle inline (+0xcc, Link::dirty 00613cb0)."
-    ]
-   },
-   {
-    "line": 77,
-    "text": [
-     "// 005e5e70"
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/v8world/Primitive.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8world_Primitive.cpp",
@@ -54863,36 +54769,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8world/Notifier_raise_World.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_005e95c0.cpp",
-  "build": {
-   "flags": "/I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world",
-     "// 005e95c0 protected: void __thiscall RBX::Notifier<class RBX::World,struct RBX::AutoJoin>::raise(struct RBX::AutoJoin,class RBX::Listener<class RBX::World,struct RBX::AutoJoin> *)const  as its own unit (template mode, extract_fn.py; includes from RBXWorldRecovery_005e9170.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8world/Notifier_raise_World_2.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_005e9680.cpp",
-  "build": {
-   "flags": "/I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world",
-     "// 005e9680 protected: void __thiscall RBX::Notifier<class RBX::World,struct RBX::AutoDestroy>::raise(struct RBX::AutoDestroy,class RBX::Listener<class RBX::World,struct RBX::AutoDestroy> *)const  as its own unit (template mode, extract_fn.py; includes from RBXWorldRecovery_005e9170.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/network/Notifier_raise_Player.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_0048af10.cpp",
   "build": {
@@ -57105,20 +56981,6 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8world/Notifier_raise.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_005e95c0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
     ]
    }
   ]
@@ -60243,6 +60105,144 @@
     "line": 14,
     "text": [
      "// 00643d00 = jmp 0x6434f0: the call_once body, tail-calls the service-index initializer"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/tool/Contact.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_n252_client_app_v8world_Contact.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/g3d-cframe-pt"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/g3d-cframe-pt",
+     "// =============================================================================",
+     "// Contact.cpp",
+     "// =============================================================================",
+     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
+     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
+     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
+     "//   Path    : rebuild/2008-06/layout/client/app/v8world/Contact.cpp",
+     "//",
+     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
+     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
+     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
+     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
+     "// server match or a runtime gate.",
+     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
+     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
+     "// rebuild/2008-06/layout/evidence.json.",
+     "// ============================================================================="
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/MotorJoint.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AppUnit5E4MotorJoint.cpp",
+   "rebuild/2008-06/native-classes/WorldJointMotor.cpp"
+  ],
+  "build": {
+   "flags": "/I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// 2008-06 v8world/MotorJoint.cpp row MotorJoint::isAligned 005e5d00 (vtable 0083f764 slot 9; inactive native unit),",
+     "// against the native v8world/Joints2008.h and v8world/Primitive2008.h (read-only; both now build on the native 2008",
+     "// Edge / IPipelined2008.h, so no donor-IPipelined switch). /fp:fast. The other MotorJoint rows are in",
+     "// native-classes/WorldJointMotor.cpp (world-joints owner). Verified by tests/record_native_app_unit5e4.py."
+    ]
+   },
+   {
+    "line": 14,
+    "text": [
+     "// 005e5d00: Primitive::getCoordinateFrame 005e82c0 of prim0 (+0xc) / prim1 (+0x10) times jointCoord0 (+0x28) /",
+     "// jointCoord1 (+0x58) (CoordinateFrame::operator* 00476700), Math::fuzzyEq(Vector3, Vector3, float) 005de1d0 on the",
+     "// translations, then on Matrix3::getColumn(2) 00513240; tolerance 1e-5 (0082b3b0)."
+    ]
+   },
+   {
+    "line": 42,
+    "text": [
+     "// 2008-06 native RBX::MotorJoint (inactive); evidence in native-headers/v8world/Joints2008.h.",
+     "// Verified by tests/record_native_world_joints.py. Rows of the MotorJoint unit (005e5bf0..005e5ee0): the constructor",
+     "// 005e5bf0, setCurrentAngle 005e5da0, the destructor 005e5e00, stepUi 005e5e70 and the scalar deleting destructor",
+     "// 005e5ee0 (vtable 0083f764 is emitted here); setCurrentAngle 005e5da0 through the opt-in kernel-stages IStage (KERNEL_STAGE 7). resetLink 005e5c90 and isAligned 005e5d00 read the native Primitive",
+     "// (body, coordinate frame) and are not part of this unit yet."
+    ]
+   },
+   {
+    "line": 50,
+    "text": [
+     "// 005e5bf0: new RevoluteLink (0xd0; Link() 00613d20, RevoluteLink vtable 0083f75c)."
+    ]
+   },
+   {
+    "line": 59,
+    "text": [
+     "// 005e5e00: non-virtual ~Link (0047d410, folded empty body) then operator delete."
+    ]
+   },
+   {
+    "line": 65,
+    "text": [
+     "// 005e5da0: IPipelined::getWorld inline (IPipelined2008.h, the 2008 KERNEL_STAGE 7 of the opt-in kernel-stages",
+     "// IStage: `cmp eax, 7` at 005e5dc8); RevoluteLink::setJointAngle inline (+0xcc, Link::dirty 00613cb0)."
+    ]
+   },
+   {
+    "line": 77,
+    "text": [
+     "// 005e5e70"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/Notifier_raise.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_005e95c0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/Notifier_raise_World.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_005e95c0.cpp",
+  "build": {
+   "flags": "/I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world",
+     "// 005e95c0 protected: void __thiscall RBX::Notifier<class RBX::World,struct RBX::AutoJoin>::raise(struct RBX::AutoJoin,class RBX::Listener<class RBX::World,struct RBX::AutoJoin> *)const  as its own unit (template mode, extract_fn.py; includes from RBXWorldRecovery_005e9170.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/Notifier_raise_World_2.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_005e9680.cpp",
+  "build": {
+   "flags": "/I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world",
+     "// 005e9680 protected: void __thiscall RBX::Notifier<class RBX::World,struct RBX::AutoDestroy>::raise(struct RBX::AutoDestroy,class RBX::Listener<class RBX::World,struct RBX::AutoDestroy> *)const  as its own unit (template mode, extract_fn.py; includes from RBXWorldRecovery_005e9170.cpp), no afx prelude."
     ]
    }
   ]
