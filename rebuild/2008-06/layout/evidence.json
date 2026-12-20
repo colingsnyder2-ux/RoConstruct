@@ -51440,26 +51440,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/Exact2_0042db20.cpp": {
-  "source": "rebuild/2008-06/native-classes/LuaArgs.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/luaargs-shadow /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/luaargs-shadow /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string"
-    ]
-   },
-   {
-    "line": 25,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/Exact2_006f5970.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_CreateObj.cpp",
   "build": {
@@ -51838,20 +51818,6 @@
     "text": [
      "// native-flags: /O2 /Ob0 /Oy /GF /GS- /EHsc /MD",
      "// Canonicalized exact 0044a450 (std::operator<< <std::char_traits<char>>)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/Exact2_006a17f0.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n264_Exact2_006a17f0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
-  },
-  "notes": [
-   {
-    "line": 147,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
     ]
    }
   ]
@@ -60466,6 +60432,40 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/LuaArgs_push.cpp": {
+  "source": "rebuild/2008-06/native-classes/LuaArgs.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/luaargs-shadow /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/luaargs-shadow /I{headers}/mfc-noinline-pcxstr /I{headers}/std-noinline-string"
+    ]
+   },
+   {
+    "line": 25,
+    "text": [
+     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/__ftol2_sse.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_n264_Exact2_006a17f0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
+  },
+  "notes": [
+   {
+    "line": 147,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
     ]
    }
   ]
