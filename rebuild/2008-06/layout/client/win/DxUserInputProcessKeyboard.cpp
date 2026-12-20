@@ -21,9 +21,9 @@
 // STATUS: near miss, 724 B vs 738 (accelerator loop now matches the target; the target lays the PrintScreen post and the accelerator block out of line after ret, reads dwData/dwOfs through a &data[i].dwData induction pointer, and keeps the virtual key in a stack slot with ebp reused as the ACCEL pointer). Rejected: switch forms, inlined multi-return helper, do/while, goto, by-reference match helper, volatile vk.
 #include "v8datamodel/DataModel.h"
 
-int sub_00469f50(const unsigned char* keys);
-int sub_00469360(int key);
-int __cdecl sub_00469c60(int index);
+int getSDLModState(const unsigned char* keys);
+int dikToSDLKey(int key);
+int __cdecl sdlKeyToVirtualKey(int index);
 
 struct MainFrameFlagView
 {
@@ -50,14 +50,14 @@ namespace RBX
 		{
 			bool down = (data[i].dwData & 0x80) != 0;
 			UINT scanCode = data[i].dwOfs;
-			SDLMod mod = (SDLMod)sub_00469f50(keyState);
-			SDLKey key = (SDLKey)sub_00469360(scanCode);
+			SDLMod mod = (SDLMod)getSDLModState(keyState);
+			SDLKey key = (SDLKey)dikToSDLKey(scanCode);
 			if (down && mainFrame)
 			{
 				static HKL layout = GetKeyboardLayout(0);
 				UINT virtualKey = MapVirtualKeyEx(scanCode, 1, layout);
 				if (!virtualKey)
-					virtualKey = sub_00469c60(key);
+					virtualKey = sdlKeyToVirtualKey(key);
 				if (virtualKey == VK_SNAPSHOT)
 					::PostMessage(mainFrame->m_hWnd, WM_COMMAND, MAKEWPARAM(0x80fc, 1), 0);
 				else if (virtualKey == VK_F1 || virtualKey == VK_F4 || !reinterpret_cast<MainFrameFlagView*>(AfxGetApp()->m_pMainWnd)->state104)

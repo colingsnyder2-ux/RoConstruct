@@ -171,10 +171,10 @@ namespace RBX
 // INFERRED: 004306c0 returns the active DataModel shared_ptr (body byte-proved in Inferred_004306c0.cpp).
 boost::shared_ptr<RBX::DataModel> sub_004306c0();
 // INFERRED: 00469f00 maps a mouse message to its UIEvent event type (body byte-proved in Inferred_00469f00.cpp).
-int __cdecl sub_00469f00(int code);
+int __cdecl mouseMessageToEventType(int code);
 // INFERRED: 00577460 is the DataModel member called by 00467a00 with (const UIEvent&); the
 G3D::Vector2& sub_004672e0(G3D::Vector2& out, const G3D::Vector2& in, int n);  // 004672e0, cdecl
-int sub_004697e0(SDLKey key);                                                   // 004697e0, cdecl
+int sdlKeyToDIK(SDLKey key);                                                   // 004697e0, cdecl
 void sub_00469320(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last);                          // 00469320, cdecl
 void sub_004692f0(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last);                          // 004692f0, cdecl
 void sub_0046a100(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last, const G3D::Vector2& size); // 0046a100, cdecl

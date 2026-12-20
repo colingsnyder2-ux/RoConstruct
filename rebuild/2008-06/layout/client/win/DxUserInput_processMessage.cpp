@@ -71,7 +71,7 @@ namespace RBX
 			}
 			{
 				G3D::Vector2 position((float)(short)(lParam & 0xffff), (float)(short)((unsigned long)lParam >> 16));
-				postMouseEvent(sub_00469f00((int)message), position);
+				postMouseEvent(mouseMessageToEventType((int)message), position);
 				updateMouseWanted(position);
 			}
 			break;

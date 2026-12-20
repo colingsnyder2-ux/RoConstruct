@@ -93,7 +93,7 @@ void CRobloxWnd::handle(int code)
 	switch (code) {
 		case 0:
 		sub_0045beb0();
-		sub_0045c890();
+		applyPendingThrottle();
 		break;
 		case 1:
 		if (dataModelPtr && userInput.get()) {

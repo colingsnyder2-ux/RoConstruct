@@ -23,7 +23,7 @@
 
 namespace RBX
 {
-	void RunService::sub_00554880(boost::shared_ptr<DataModel> dataModel)
+	void RunService::stepDataModel(boost::shared_ptr<DataModel> dataModel)
 	{
 		double start = getRealTime();
 		{
@@ -33,7 +33,7 @@ namespace RBX
 		}
 	}
 
-	bool RunService::sub_00554ed0()
+	bool RunService::waitForRunViews()
 	{
 		double start = getRealTime();
 		boost::xtime xt;
@@ -49,7 +49,7 @@ namespace RBX
 		return result;
 	}
 
-	void RunService::sub_00554e10(double throttle)
+	void RunService::sleepFor(double throttle)
 	{
 		double zero = 0.0;
 		const double& t = (zero > throttle) ? zero : throttle;

@@ -183,16 +183,16 @@ namespace RBX
 				desiredTime = getRealTime();
 			if (stopRequested)
 				return;
-			sub_00554880(dataModel);
+			stepDataModel(dataModel);
 			if (stopRequested)
 				return;
-			sub_00554ed0();
+			waitForRunViews();
 			if (stopRequested)
 				return;
 			throttle = (desiredTime - getRealTime() + throttle) * 0.5;
-			sub_005550a0(throttle);
+			adjustThrottle(throttle);
 			if (throttle > 0.0)
-				sub_00554e10(throttle);
+				sleepFor(throttle);
 			if (stopRequested)
 				return;
 			stopwatch.tock();
@@ -225,8 +225,8 @@ namespace RBX
 
 namespace RBX
 {
-	// 005550a0: RunService::sub_005550a0 (INFERRED name: placeholder from the identity tier, no original symbol).
-	void RunService::sub_005550a0(double throttle)
+	// 005550a0: RunService::adjustThrottle (INFERRED name: placeholder from the identity tier, no original symbol).
+	void RunService::adjustThrottle(double throttle)
 	{
 		boost::mutex::scoped_lock lock(viewMutex);
 		for (std::map<IRunView*, bool>::iterator it = views.begin(); it != views.end(); ++it)

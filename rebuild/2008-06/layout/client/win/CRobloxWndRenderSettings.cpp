@@ -34,7 +34,7 @@
 extern ATL::CCriticalSection throttleCriticalSection;
 namespace RBX { extern bool shadowsEnabled; } // 0096de64 (INFERRED name, pbb-surface-profile/RenderLib/ViewBase2008.h)
 
-void CRobloxWnd::sub_0045c890()
+void CRobloxWnd::applyPendingThrottle()
 {
     throttleCriticalSection.Enter();
     if (pendingThrottle == 666.0) {

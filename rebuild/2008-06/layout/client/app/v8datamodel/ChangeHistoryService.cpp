@@ -64,9 +64,9 @@ namespace RBX
 	static Reflection::BoundFuncDesc<ChangeHistoryService, Reflection::Tuple(), 0> desc_GetCanRedo(&ChangeHistoryService::getCanRedo, "GetCanRedo", Reflection::FunctionDescriptor::AnyCaller);   // 00975b08 (007f40e0)
 }
 
-// INFERRED: RBX::ChangeHistoryService::sub_0058c540 (placeholder name for 0058c540 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+// INFERRED: RBX::ChangeHistoryService::setWaypoint (INFERRED name for 0058c540 from its body; body byte-proved against the native headers by the placeholder lane)
 
-void RBX::ChangeHistoryService::sub_0058c540(std::string name)
+void RBX::ChangeHistoryService::setWaypoint(std::string name)
 {
 	commit(name.c_str());
 }

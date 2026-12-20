@@ -200,12 +200,12 @@ namespace RBX
 // (not the donor timed_wait loop): getRealTime 005f2000; with throttleAt30Fps (bool 00946790, DebugSettings
 // "30FpsThrottle") desiredTime = max(desiredTime, now - framePeriod) + framePeriod, else now; stopRequested +0x248
 // checked after each step; 00554880 (DataModel::Lock 00411b40, DataModel::step(framePeriod) 00578e50, +0x1c8 time),
-// 00554ed0, throttle = (desiredTime - now + throttle) * 0.5 (0081e738) to sub_005550a0 and, when positive, 00554e10;
+// 00554ed0, throttle = (desiredTime - now + throttle) * 0.5 (0081e738) to adjustThrottle and, when positive, 00554e10;
 // stopwatch +0x1e8 tock 00511df0 / tick 00511cf0; +0x1d8 = +0x1e0, +0x1e0 = 0.
 // Blocked on core util/RunStateOwner.h (proposal): runThread belongs at +0x27c (stop 00554460 joins it through
 // boost::thread::join 005a6850; start 00556520 stores it there) in place of the INFERRED `Workspace* workspace`, and
 // the later scoped_ptr is removed, so unknownMutex0x2ac lands at +0x2ac; plus declarations of the three callees
-// (placeholders sub_00554880(shared_ptr<DataModel>), sub_00554ed0(), sub_00554e10(double)). Batch 27 trial with that
+// (placeholders stepDataModel(shared_ptr<DataModel>), waitForRunViews(), sleepFor(double)). Batch 27 trial with that
 // header copy: this body is byte-exact (exact, 437 B) and drainTasks 005559a0, enqueueTask 00555900,
 // invalidateRunViews 00555350, runViewValid 005555e0, ~RunService 00555c00, start 00556520, RunService() 00556b00,
 // 00554510, 005545d0 become exact too, with no baseline exact lost.
@@ -227,16 +227,16 @@ namespace RBX
 				desiredTime = getRealTime();
 			if (stopRequested)
 				return;
-			sub_00554880(dataModel);
+			stepDataModel(dataModel);
 			if (stopRequested)
 				return;
-			sub_00554ed0();
+			waitForRunViews();
 			if (stopRequested)
 				return;
 			throttle = (desiredTime - getRealTime() + throttle) * 0.5;
-			sub_005550a0(throttle);
+			adjustThrottle(throttle);
 			if (throttle > 0.0)
-				sub_00554e10(throttle);
+				sleepFor(throttle);
 			if (stopRequested)
 				return;
 			stopwatch.tock();

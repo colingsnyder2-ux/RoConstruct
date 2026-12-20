@@ -942,7 +942,7 @@
 #pragma comment(linker, "/alternatename:?soundChannelCallback@Soundscape@RBX@@YG?AW4FMOD_RESULT@@PAUFMOD_CHANNEL@@W4FMOD_CHANNEL_CALLBACKTYPE@@HII@Z=?sub_005bc6c0@Soundscape@RBX@@YG?AW4FMOD_RESULT@@PAUFMOD_CHANNEL@@W4FMOD_CHANNEL_CALLBACKTYPE@@HII@Z")
 #pragma comment(linker, "/alternatename:?step@SpatialHash@RBX@@QAEXABU?$Array@PAUPrimitive@RBX@@@G3D@@@Z=?onPrimitivesExtentsChanged@SpatialHash@RBX@@QAEXABV?$Array@PAVPrimitive@RBX@@@G3D@@@Z")
 #pragma comment(linker, "/alternatename:?sub_00469320@@YAXABVVector2@G3D@@AAV12@1@Z=?Add@@YAXPAUDxUserInput@@0@Z")
-#pragma comment(linker, "/alternatename:?sub_004697e0@@YAHW4SDLKey@@@Z=?sub_004697e0@@YAHH@Z")
+#pragma comment(linker, "/alternatename:?sdlKeyToDIK@@YAHW4SDLKey@@@Z=?sdlKeyToDIK@@YAHH@Z")
 #pragma comment(linker, "/alternatename:?testOcclusion@ICharacterSubject@RBX@@QAE_NABVCoordinateFrame@G3D@@0AAM@Z=?testOcclusion@ICharacterSubject@RBX@@AAE_NABVCoordinateFrame@G3D@@0AAM@Z")
 #pragma comment(linker, "/alternatename:?unknown575820@RbxDataModelOps@@QAE_NXZ=@fn_00575820@8")
 #pragma comment(linker, "/alternatename:?worldDt@Constants@RBX@@SAMXZ=?worldDt@Constants@RBX@@SA?BMXZ")
@@ -1068,7 +1068,7 @@
 #pragma comment(linker, "/alternatename:?scaleBy20@@YA?AUVector3@G3D@@ABU12@@Z=?kmsAccelerationToRbx@Units@RBX@@SA?AVVector3@G3D@@ABV34@@Z")
 #pragma comment(linker, "/alternatename:?setupLegacy@CRobloxWnd@@QAEXXZ=?attachRbxGfxAdorn@CRobloxWnd@@QAEXXZ")
 #pragma comment(linker, "/alternatename:?setupOgre@CRobloxWnd@@QAEXXZ=?attachG3DAdorn@CRobloxWnd@@QAEXXZ")
-#pragma comment(linker, "/alternatename:?setupStatsGui@CRobloxWnd@@QAEXXZ=?sub_0045c890@CRobloxWnd@@QAEXXZ")
+#pragma comment(linker, "/alternatename:?setupStatsGui@CRobloxWnd@@QAEXXZ=?applyPendingThrottle@CRobloxWnd@@QAEXXZ")
 #pragma comment(linker, "/alternatename:?singleton@GameSettings@RBX@@SAAAV12@XZ=?singleton@?$GlobalSettingsItem@VCRenderSettings@@$1?sRenderSettings@@3QBDB@RBX@@SAAAVCRenderSettings@@XZ")
 #pragma comment(linker, "/alternatename:?torso@Human@@QAEPAUBody@@XZ=?getRootBody@Humanoid@RBX@@QAEPAVBody@2@XZ")
 // bdiff gated-aliases-t39.txt,canonical-aliases-still-unresolved.txt

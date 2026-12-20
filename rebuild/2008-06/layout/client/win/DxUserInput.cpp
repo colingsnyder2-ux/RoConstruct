@@ -28,9 +28,9 @@
 
 // Identity-tier placeholder helpers (bodies byte-proved in Inferred_00469f50.cpp / Inferred_00469360.cpp /
 // Inferred_00469c60.cpp), all cdecl: keyboard state -> SDLMod, DIK scan code -> SDLKey, SDLKey -> virtual key.
-int sub_00469f50(const unsigned char* keys);
-int sub_00469360(int key);
-int __cdecl sub_00469c60(int index);
+int getSDLModState(const unsigned char* keys);
+int dikToSDLKey(int key);
+int __cdecl sdlKeyToVirtualKey(int index);
 // INFERRED placeholder: 00469340 (cdecl, 30 B, body byte-proved in DonorCtx_00469340.cpp): the X/Y axis record of a
 // buffered mouse read as a delta vector (dwOfs 0 -> x, otherwise y, both from the signed dwData).
 G3D::Vector2 sub_00469340(const DxDeviceObjectData& data);
@@ -200,7 +200,7 @@ namespace RBX
 		CComCritSecLock<DxCriticalSection> lock(mutex);
 		if (heldKey && key == heldKey)
 			return true;
-		if (keyState[sub_004697e0(key)] & 0x80)
+		if (keyState[sdlKeyToDIK(key)] & 0x80)
 			return true;
 		return false;
 	}
@@ -364,7 +364,7 @@ namespace RBX
 
 	// 004681b0 (registry placeholder func_004681b0; called only by the Heartbeat poll 004689c0, which the header names
 	// processKeyboard): drain the buffered keyboard data under the DataModel lock. While the main frame exists, a key
-	// press whose virtual key (MapVirtualKeyEx type 1, else sub_00469c60) is PrintScreen posts WM_COMMAND 0x80fc; for
+	// press whose virtual key (MapVirtualKeyEx type 1, else sdlKeyToVirtualKey) is PrintScreen posts WM_COMMAND 0x80fc; for
 	// F1, F4, or any key while CMainFrame::state104 is clear, a matching ACCEL entry (type 2 character for non-FVIRTKEY
 	// entries, FSHIFT/FCONTROL/FALT from the SDLMod bits) is posted to the frame as WM_COMMAND instead of a key event.
 	// PENDING (NATIVE_DXUSERINPUT_KEYBOARD_PENDING): the XTP min / max failure is fixed by including CMainFrame.h first
@@ -396,14 +396,14 @@ namespace RBX
 		{
 			bool down = (data[i].dwData & 0x80) != 0;
 			UINT scanCode = data[i].dwOfs;
-			SDLMod mod = (SDLMod)sub_00469f50(keyState);
-			SDLKey key = (SDLKey)sub_00469360(scanCode);
+			SDLMod mod = (SDLMod)getSDLModState(keyState);
+			SDLKey key = (SDLKey)dikToSDLKey(scanCode);
 			if (down && mainFrame)
 			{
 				static HKL layout = GetKeyboardLayout(0);
 				UINT virtualKey = MapVirtualKeyEx(scanCode, 1, layout);
 				if (!virtualKey)
-					virtualKey = sub_00469c60(key);
+					virtualKey = sdlKeyToVirtualKey(key);
 				if (virtualKey == VK_SNAPSHOT)
 					::PostMessage(mainFrame->m_hWnd, WM_COMMAND, MAKEWPARAM(0x80fc, 1), 0);
 				else if (virtualKey == VK_F1 || virtualKey == VK_F4 || !static_cast<CMainFrame*>(AfxGetApp()->m_pMainWnd)->state104)
@@ -720,9 +720,9 @@ void __cdecl Add(struct DxUserInput* a, struct DxUserInput* b)
 	pb[1] += pa[1];
 }
 
-// INFERRED: sub_00469360 (placeholder name for 00469360 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+// INFERRED: dikToSDLKey (INFERRED name for 00469360 from its body; body byte-proved against the native headers by the placeholder lane)
 
-int sub_00469360(int key)
+int dikToSDLKey(int key)
 {
     static bool initialized = false;
     static int table[256];
@@ -763,9 +763,9 @@ int sub_00469360(int key)
     return table[key];
 }
 
-// INFERRED: sub_004697e0 (placeholder name for 004697e0 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+// INFERRED: sdlKeyToDIK (INFERRED name for 004697e0 from its body; body byte-proved by the placeholder lane, includes as the lane resolved them)
 
-int sub_004697e0(int key)
+int sdlKeyToDIK(int key)
 {
 	static int table[323];
 	static bool initialized;
@@ -886,9 +886,9 @@ int sub_004697e0(int key)
 	return table[key];
 }
 
-// INFERRED: sub_00469c60 (placeholder name for 00469c60 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+// INFERRED: sdlKeyToVirtualKey (INFERRED name for 00469c60 from its body; body byte-proved against the native headers by the placeholder lane)
 
-int __cdecl sub_00469c60(int index)
+int __cdecl sdlKeyToVirtualKey(int index)
 {
     static int keyMap[0x143];
     static bool initialized = false;
@@ -963,9 +963,9 @@ int __cdecl sub_00469c60(int index)
     return keyMap[index];
 }
 
-// INFERRED: sub_00469f00 (placeholder name for 00469f00 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+// INFERRED: mouseMessageToEventType (INFERRED name for 00469f00 from its body; body byte-proved against the native headers by the placeholder lane)
 
-int __cdecl sub_00469f00(int code)
+int __cdecl mouseMessageToEventType(int code)
 {
     switch (code)
     {
@@ -986,9 +986,9 @@ int __cdecl sub_00469f00(int code)
     }
 }
 
-// INFERRED: sub_00469f50 (placeholder name for 00469f50 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+// INFERRED: getSDLModState (INFERRED name for 00469f50 from its body; body byte-proved against the native headers by the placeholder lane)
 
-int sub_00469f50(const unsigned char* keys)
+int getSDLModState(const unsigned char* keys)
 {
     int result = 0;
     if (keys[0x2a] & 0x80)
