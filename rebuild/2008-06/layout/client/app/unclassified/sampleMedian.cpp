@@ -1,10 +1,10 @@
 // =============================================================================
-// AutoRecover_005ae6e0.cpp
+// sampleMedian.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/script/AutoRecover_005ae6e0.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/sampleMedian.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,31 +16,22 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: no class header was provided, so this is a minimal model of the layout.
+// from server: 100% by king_originala
+extern void __cdecl median3(int*, int*, int*);
 
-namespace RBX
+void __cdecl sampleMedian(int* first, int* middle, int* last)
 {
-
-// INFERRED: primary base occupying 0x14 bytes (vptr + 16 bytes of data)
-struct ScriptContextPrimaryBase {
-    char data[16];
-    virtual ~ScriptContextPrimaryBase() {}
-};
-
-// INFERRED: secondary base located at offset 0x14 with a virtual destructor
-struct ScriptContextSecondaryBase {
-    virtual ~ScriptContextSecondaryBase() {}
-};
-
-class ScriptContext : public ScriptContextPrimaryBase, public ScriptContextSecondaryBase {
-public:
-    virtual ~ScriptContext();
-};
-
-// Out-of-line destructor references the vftable, causing emission of the
-// deleting destructor and its adjustor thunk.
-ScriptContext::~ScriptContext()
-{
+	int count = last - first;
+	if (count > 40)
+	{
+		int step = (count + 1) / 8;
+		median3(first, first + step, first + 2 * step);
+		median3(middle - step, middle, middle + step);
+		median3(last - 2 * step, last - step, last);
+		median3(first + step, middle, last - step);
+	}
+	else
+	{
+		median3(first, middle, last);
+	}
 }
-
-} // namespace RBX

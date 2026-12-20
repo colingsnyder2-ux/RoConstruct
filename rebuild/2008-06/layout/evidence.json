@@ -24287,13 +24287,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/Thunk_006da420.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_trim_Thunk_006da420.cpp",
-  "build": {
-   "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/ReportControl"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/app/unclassified/Inferred_005641e0.cpp": {
   "source": "rebuild/2008-06/native-classes/Inferred_005641e0.cpp",
   "build": {
@@ -26056,23 +26049,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/script/AutoRecover_005ae6e0.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_005ae6e0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: no class header was provided, so this is a minimal model of the layout.",
-     "// The target is a compiler-generated `vector deleting destructor'`adjustor{20}' thunk.",
-     "// It belongs to a secondary base at offset 0x14: sub ecx,0x14; jmp ScriptContext::`vector deleting destructor'."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/AutoRecover_00568e70.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/AutoRecover_00568e70.cpp",
@@ -26416,20 +26392,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable"
   },
   "notes": []
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/AutoRecover_004afb60.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_004afb60.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/rbxview/RenderBaseMeshLifetime2008.cpp": {
   "source": "rebuild/2008-06/native-classes/RenderBaseMeshLifetime2008.cpp",
@@ -35140,20 +35102,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/AutoRecover_007fd030.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_007fd030.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/AutoRecover_007fffa0.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_007fffa0.cpp",
   "build": {
@@ -35523,20 +35471,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": []
- },
- "rebuild/2008-06/layout/client/app/v8tree/AutoRecover_007f2b90.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_007f2b90.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/v8tree/CValueItem.cpp": {
   "source": "rebuild/2008-06/native-classes/CValueItemRecovery_004566f0.cpp",
@@ -36317,23 +36251,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/rendering/rbxogre/AutoRecover_007f9100.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_007f9100.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0068bfe0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0068c410.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0068c480.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0068d120.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0068d210.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0068e0b0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0067f230.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0067f550.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
  },
  "rebuild/2008-06/layout/client/rendering/rbxogre/AutoRecover_0067f7f0.cpp": {
   "sources": [
@@ -37637,21 +37554,6 @@
      "// (+0x14) and a code-page value (+0x44) in the current AFX_MODULE_STATE and, when the flag is 0, switches the CRT to",
      "// the system ANSI multibyte code page (_setmbcp(_MB_CP_ANSI = -3)); always returns TRUE. Function-map says",
      "// util/http.cpp; it is MFC library code. Names/layout INFERRED from the body."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/util/Inferred_005dd820.cpp": {
-  "source": "rebuild/2008-06/native-classes/Inferred_005dd820.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
-     "// INFERRED: sub_005dd820 (placeholder name for 005dd820 from the identity tier; body byte-proved against the native headers by the placeholder lane)"
     ]
    }
   ]
@@ -41854,25 +41756,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/OneBuildFrameMultiply.cpp": {
-  "source": "work/native-client/one-build-extras/OneBuildFrameMultiply.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// One-build link TU: RBX::recoveredFrameMultiply (exe 005989d0). The layout copy (v8kernel/Link_2.cpp) keeps the body",
-     "// behind LINK_MATRIX3_GRANTS_MUL_ACCESS because the exe calls the G3D::Matrix3::_mul static 005137f0 directly with the",
-     "// out-param, which the installed Matrix3.h keeps private. Body is the same as native-classes/accepted/App/v8kernel/Link.cpp.",
-     "// INFERRED: the original translation unit saw Matrix3::_mul (a direct call to the out-of-line static, no operator* wrapper);",
-     "// access is granted here by opening `private` while the G3D headers are read."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/OneBuildGuids.cpp": {
   "source": "work/native-client/one-build-extras/OneBuildGuids.cpp",
   "build": {
@@ -42047,133 +41930,6 @@
      "// 00974fc8: DataModel \"Close\" signal (initializer 007f36a0: SignalDesc ctor 0056bab0 with \"Close\" 0080f0dc)",
      "// event_Closing (\"Close\", exe init 007f36a0) is NOT defined here: constructing SignalDesc<DataModel,void()> inline pulls in ClassDescriptor/SignalDescriptor/boost::signals and",
      "// crashed startup (Described<DataModel>::classDescriptor local static calls an unresolved ctor). It must come from the real DataModel source."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/OneBuildWorkspaceOnServiceProvider.cpp": {
-  "source": "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n282_client_app_unclassified_OneBuildWorkspaceOnServiceProvider.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/creatable-n-params"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/creatable-n-params"
-    ]
-   },
-   {
-    "line": 3,
-    "text": [
-     "// 2008-06 native RBX::Workspace input / heartbeat / render / service-provider members (inactive), original unit",
-     "// v8datamodel/Workspace.cpp (005a01e0..005a66af). Built against the committed native v8datamodel/Workspace.h",
-     "// (read-only); sibling members of the same unit live in AppUnit5A0_2008Workspace.cpp / AppUnit5A4WorkspaceReflection.cpp.",
-     "//",
-     "// Header inline bodies (not repeated here, emitted where Workspace's vtables are emitted):",
-     "//   render3dSelect 00458e90 (`ret 8`, ICF-shared empty body), computeCameraOwnerExtents 005a2c30,",
-     "//   cameraMoved 005a2d90, onExtentsChanged 005a2db0 -- all defined inline in v8datamodel/Workspace.h.",
-     "//",
-     "// Workspace.h now declares verifyCamera() (005a5710, analog name), `int unknown0x3cc` and the three-argument",
-     "// WorkspaceStatsItem ctor (batch 26), so setImageServerView 005a5890, render3dAdorn 005a59e0 and the helpers DrawAdorn",
-     "// 005a0690 / for_each 005a1890 compile here. process 005a20e0 / onEvent 005a3470 (batch 28): v8datamodel/MouseCommand.h",
-     "// declares `friend class Workspace;` (the protected MouseCommand slots are called directly) and v8datamodel/Camera.h",
-     "// declares moveWithKeys 005ce6e0 (analog name) against a forward-declared MovementKeys (defined by util/MovementKeys.h,",
-     "// included here). Still guarded, on a header proposal for a file this unit does not own:",
-     "//   NATIVE_WORKSPACE_STATSCREATE_PENDING (onServiceProvider 005a66b0):",
-     "//     3. util/Object.h (core owner): the three-argument `Creatable<T>::create<Class, P1, P2, P3>` overload",
-     "//        (instance 005a6620 create<WorkspaceStatsItem, Workspace*, World*, RunService*>).",
-     "// Batch 25 trial (private scratch copies of those headers): onEvent 005a3470 and create<WorkspaceStatsItem> 005a6620",
-     "// inactive-exact; onServiceProvider 005a66b0 byte-identical but held by a reference-identity conflict (find<RunService>()",
-     "// const is bound to 004530f0, which the identity registry names create<RunService>; the original calls 00452c80);",
-     "// process 005a20e0 parked (see its comment)."
-    ]
-   },
-   {
-    "line": 41,
-    "text": [
-     "// @005a20e0 ?process@Workspace@RBX@@UAE?AVGuiResponse@2@ABVGuiEvent@2@@Z",
-     "// Entered with the GuiTarget subobject (Workspace+0x2e8): currentCommand +0xc8, idleMouseEvent +0xd0,",
-     "// inMouselookMode +0x110, Notifier<Workspace, DrawChanged> +0x5c. Jump table 005a2250 (event types 1..13).",
-     "// MouseCommand slots: onMouseDown +4, onMouseIdle +8, onMouseHover +0xc, onKeyDown +0x10, onPeekKeyDown +0x14,",
-     "// onMouseMove +0x18, onMouseDelta +0x1c, onMouseUp +0x20. UserInputBase slot +8 is setWrapMode.",
-     "// PARKED (trial): same branch shape and block order as the target, but the target keeps 0 in ebx",
-     "// (push ebx / xor ebx, ebx; `bl` for DrawChanged(), inMouselookMode = false, WRAP_AUTO and the captured tests) while",
-     "// this body uses immediates. Rejected endings: `if (captured) return used(this); return used();` (branchless",
-     "// neg/sbb/and null conversion), `captured ? used(this) : used()` (8-byte temporary), a `GuiTarget* target` local",
-     "// (same as the form kept). Earlier fixes kept: range test 1..7, case 1 after KEY_DOWN, userInput read before the",
-     "// inMouselookMode store."
-    ]
-   },
-   {
-    "line": 54,
-    "text": [
-     "// Range test (cmp 1 / cmp 7), not the donor's seven-way UIEvent::isMouseEvent() chain."
-    ]
-   },
-   {
-    "line": 64,
-    "text": [
-     "// Event types 12 and 13 are past the donor UIEvent enum (KEY_UP = 11); the 2008 enumerator names are not",
-     "// recovered (header proposal for util/UIEvent.h). Both raise DrawChanged and leave mouselook."
-    ]
-   },
-   {
-    "line": 174,
-    "text": [
-     "// 005a3970 (84 B, registry placeholder func_005a3970): ?setInMouselookMode@Workspace@RBX@@QAEX_N@Z. Only caller",
-     "// ICharacterSubject::onHeartBeat 00641cb1 (native ICharacterSubject.cpp calls workspace->setInMouselookMode). Body",
-     "// from the disassembly: find<ControllerService> 005a32e0, hardwareDevice (+0x130), then UserInputBase::centerCursor",
-     "// (slot +0x10) and setWrapMode(WRAP_CENTER) (slot +8) when entering, else setWrapMode(WRAP_AUTO) unless",
-     "// inMouselookMode (+0x3f8) is set. The 2008 body does not store the field."
-    ]
-   },
-   {
-    "line": 215,
-    "text": [
-     "// @005a3470 ?onEvent@Workspace@RBX@@EAEXPBVRunService@2@VHeartbeat@2@@Z",
-     "// Entered with the Listener<RunService, Heartbeat> subobject (Workspace+0x384)."
-    ]
-   },
-   {
-    "line": 264,
-    "text": [
-     "// INFERRED: render3dAdorn's `if (sel)` is a direct createService(true) 00581cc0 call (no out-of-line conversion);",
-     "// v8tree/Service.h (core) only declares ServiceClient<T>::operator T*(), so the Selection instance is defined",
-     "// unit-locally with the shape of the header's own inline operator->() (batch 25 proposal: make it inline there)."
-    ]
-   },
-   {
-    "line": 269,
-    "text": [
-     "// @005a5890 ?setImageServerView@Workspace@RBX@@QAEXABVRect2D@G3D@@@Z"
-    ]
-   },
-   {
-    "line": 324,
-    "text": [
-     "// @005a0690 (unit-local helper of render3dAdorn, bound through boost::bind; for_each instance 005a1890)"
-    ]
-   },
-   {
-    "line": 334,
-    "text": [
-     "// @005a59e0 ?render3dAdorn@Workspace@RBX@@UAEXPAVAdorn@2@@Z"
-    ]
-   },
-   {
-    "line": 383,
-    "text": [
-     "// @005a3d40 (205 B, registry placeholder func_005a3d40; INFERRED name startDecalDrag, later Roblox",
-     "// Workspace::startDecalDrag). Identity: called by RootInstance::insertInstances 005911d0 with the inserted Decal;",
-     "// ServiceClient<Selection> local (createService 00581cc0) then Selection::setSelection 00567770 when decal is set,",
-     "// new DecalTool (0x50, inline ctor 005a19f0 emitted in this unit) and setMouseCommand 005a1fc0."
-    ]
-   },
-   {
-    "line": 402,
-    "text": [
-     "// @005a66b0 ?onServiceProvider@Workspace@RBX@@EAEXPBVServiceProvider@2@0@Z"
     ]
    }
   ]
@@ -43855,134 +43611,6 @@
   "build": {},
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/unclassified/00645060.cpp": {
-  "source": "src/2008-06/00645060.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// from server: 100% by colin",
-     "// from server: 94% by king_originala",
-     "// roc 2008-06 00645060  unit: RBX::HUMAN::Climbing  size: 350 bytes",
-     "// Make this compile to the exact bytes below, then: roc check 2008-06 00645060",
-     "//",
-     "// 00645060  83ec68               sub esp, 0x68",
-     "// 00645063  56                   push esi",
-     "// 00645064  8bf1                 mov esi, ecx",
-     "// 00645066  807e1000             cmp byte ptr [esi + 0x10], 0",
-     "// 0064506a  0f8447010000         je 0x6451b7",
-     "// 00645070  8b4608               mov eax, dword ptr [esi + 8]",
-     "// 00645073  6a01                 push 1",
-     "// 00645075  50                   push eax",
-     "// 00645076  e8350ee5ff           call 0x495eb0",
-     "// 0064507b  83c408               add esp, 8",
-     "// 0064507e  84c0                 test al, al",
-     "// 00645080  0f8431010000         je 0x6451b7",
-     "// 00645086  57                   push edi",
-     "// 00645087  8b7c2474             mov edi, dword ptr [esp + 0x74]",
-     "// 0064508b  57                   push edi",
-     "// 0064508c  8bce                 mov ecx, esi",
-     "// 0064508e  e8edfbffff           call 0x644c80",
-     "// 00645093  837e2400             cmp dword ptr [esi + 0x24], 0",
-     "// 00645097  0f8482000000         je 0x64511f",
-     "// 0064509d  e8bef9ecff           call 0x514a60",
-     "// 006450a2  d900                 fld dword ptr [eax]",
-     "// 006450a4  8b4e24               mov ecx, dword ptr [esi + 0x24]",
-     "// 006450a7  d95c2410             fstp dword ptr [esp + 0x10]",
-     "// 006450ab  d94004               fld dword ptr [eax + 4]",
-     "// 006450ae  8d542410             lea edx, [esp + 0x10]",
-     "// 006450b2  d95c2414             fstp dword ptr [esp + 0x14]",
-     "// 006450b6  52                   push edx",
-     "// 006450b7  d94008               fld dword ptr [eax + 8]",
-     "// 006450ba  57                   push edi",
-     "// 006450bb  d95c2420             fstp dword ptr [esp + 0x20]",
-     "// 006450bf  d9e8                 fld1",
-     "// 006450c1  d95c2424             fstp dword ptr [esp + 0x24]",
-     "// 006450c5  e8c659f5ff           call 0x59aa90",
-     "// 006450ca  50                   push eax",
-     "// 006450cb  e8301d0300           call 0x676e00",
-     "// 006450d0  83c40c               add esp, 0xc",
-     "// 006450d3  e848edecff           call 0x513e20",
-     "// 006450d8  50                   push eax",
-     "// 006450d9  8d4c2444             lea ecx, [esp + 0x44]",
-     "// 006450dd  e83ee1ecff           call 0x513220",
-     "// 006450e2  d9462c               fld dword ptr [esi + 0x2c]",
-     "// 006450e5  d95c2464             fstp dword ptr [esp + 0x64]",
-     "// 006450e9  d94630               fld dword ptr [esi + 0x30]",
-     "// 006450ec  d95c2468             fstp dword ptr [esp + 0x68]",
-     "// 006450f0  d94634               fld dword ptr [esi + 0x34]",
-     "// 006450f3  d95c246c             fstp dword ptr [esp + 0x6c]",
-     "// 006450f7  e864f9ecff           call 0x514a60",
-     "// 006450fc  d9e8                 fld1",
-     "// 006450fe  50                   push eax",
-     "// 006450ff  83ec08               sub esp, 8",
-     "// 00645102  d95c2404             fstp dword ptr [esp + 4]",
-     "// 00645106  d905f8498200         fld dword ptr [0x8249f8]",
-     "// 0064510c  8d44244c             lea eax, [esp + 0x4c]",
-     "// 00645110  d91c24               fstp dword ptr [esp]",
-     "// 00645113  6a01                 push 1",
-     "// 00645115  50                   push eax",
-     "// 00645116  57                   push edi",
-     "// 00645117  e8d4220300           call 0x6773f0",
-     "// 0064511c  83c418               add esp, 0x18",
-     "// 0064511f  8b4e08               mov ecx, dword ptr [esi + 8]",
-     "// 00645122  e8e938f9ff           call 0x5d8a10",
-     "// 00645127  85c0                 test eax, eax",
-     "// 00645129  0f8487000000         je 0x6451b6",
-     "// 0064512f  e8bcf8ecff           call 0x5149f0",
-     "// 00645134  d900                 fld dword ptr [eax]",
-     "// 00645136  d95c2420             fstp dword ptr [esp + 0x20]",
-     "// 0064513a  d94004               fld dword ptr [eax + 4]",
-     "// 0064513d  d95c2424             fstp dword ptr [esp + 0x24]",
-     "// 00645141  d94008               fld dword ptr [eax + 8]",
-     "// 00645144  d95c2428             fstp dword ptr [esp + 0x28]",
-     "// 00645148  d9e8                 fld1",
-     "// 0064514a  d95c242c             fstp dword ptr [esp + 0x2c]",
-     "// 0064514e  e80df9ecff           call 0x514a60",
-     "// 00645153  d900                 fld dword ptr [eax]",
-     "// 00645155  8b16                 mov edx, dword ptr [esi]",
-     "// 00645157  d95c2430             fstp dword ptr [esp + 0x30]",
-     "// 0064515b  d94004               fld dword ptr [eax + 4]",
-     "// 0064515e  8bce                 mov ecx, esi",
-     "// 00645160  d95c2434             fstp dword ptr [esp + 0x34]",
-     "// 00645164  d94008               fld dword ptr [eax + 8]",
-     "// 00645167  8b02                 mov eax, dword ptr [edx]",
-     "// 00645169  d95c2438             fstp dword ptr [esp + 0x38]",
-     "// 0064516d  d9e8                 fld1",
-     "// 0064516f  d95c243c             fstp dword ptr [esp + 0x3c]",
-     "// 00645173  d905a4638100         fld dword ptr [0x8163a4]",
-     "// 00645179  d9542408             fst dword ptr [esp + 8]",
-     "// 0064517d  d95c240c             fstp dword ptr [esp + 0xc]",
-     "// 00645181  ffd0                 call eax",
-     "// 00645183  dd0528ad8400         fld qword ptr [0x84ad28]",
-     "// 00645189  8b17                 mov edx, dword ptr [edi]",
-     "// 0064518b  8b5234               mov edx, dword ptr [edx + 0x34]",
-     "// 0064518e  6a00                 push 0",
-     "// 00645190  6a03                 push 3",
-     "// 00645192  6a01                 push 1",
-     "// 00645194  8d4c242c             lea ecx, [esp + 0x2c]",
-     "// 00645198  51                   push ecx",
-     "// 00645199  8d4c2440             lea ecx, [esp + 0x40]",
-     "// 0064519d  51                   push ecx",
-     "// 0064519e  83ec08               sub esp, 8",
-     "// 006451a1  dd1c24               fstp qword ptr [esp]",
-     "// 006451a4  8d4c2424             lea ecx, [esp + 0x24]",
-     "// 006451a8  51                   push ecx",
-     "// 006451a9  83c004               add eax, 4",
-     "// 006451ac  50                   push eax",
-     "// 006451ad  8d442434             lea eax, [esp + 0x34]",
-     "// 006451b1  50                   push eax",
-     "// 006451b2  8bcf                 mov ecx, edi",
-     "// 006451b4  ffd2                 call edx",
-     "// 006451b6  5f                   pop edi",
-     "// 006451b7  5e                   pop esi",
-     "// 006451b8  83c468               add esp, 0x68",
-     "// 006451bb  c20400               ret 4"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/0066f2c0.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n273_client_app_unclassified_0066f2c0.cpp",
   "build": {
@@ -45461,16 +45089,6 @@
  },
  "rebuild/2008-06/layout/client/app/unclassified/0062d9e0.cpp": {
   "source": "src/2008-06/0062d9e0.cpp",
-  "build": {},
-  "notes": []
- },
- "rebuild/2008-06/layout/client/app/unclassified/00678880.cpp": {
-  "source": "src/2008-06/00678880.cpp",
-  "build": {},
-  "notes": []
- },
- "rebuild/2008-06/layout/client/app/unclassified/00678910.cpp": {
-  "source": "src/2008-06/00678910.cpp",
   "build": {},
   "notes": []
  },
@@ -47529,25 +47147,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/func_005a1030.cpp": {
-  "source": "rebuild/2008-06/native-classes/Stopgap_005a1030.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// EXACT (nc_build 005a1030 ?createImpl 100.00; fresh-class analog, not the original declarations). Former STOPGAP: functional rewrite.",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// 005a1030 (RBX::PartTool): allocate a 0x28-byte object whose vtable is at 0x833840 and which stores two Vec",
-     "// (+8 and +0x18), hand it back through the sret Owner. Fresh local class with its own vtable replaces the",
-     "// private-member vendor header that blocked autofill (C2248); slots other than the destructor are unknown.",
-     "// INFERRED: Owner must be non-POD (sret in the target, which returns the sret pointer in eax); ~Owner is left undefined."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/templates/func_006a15fd.cpp": {
   "source": "rebuild/2008-06/native-classes/Stopgap_006a15fd.cpp",
   "build": {
@@ -49032,21 +48631,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
      "// INFERRED: std::map<SoundType, shared_ptr<SoundChannel>>::insert (unique-key _Tree::insert, MSVC 2008 layout)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/func_004d9e00.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_004d9e00.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: partial draft. The disassembly was truncated at 0x4da584, so the tail after the '.raw' append is guessed."
     ]
    }
   ]
@@ -54315,23 +53899,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/Native_LocalRefIOHandle.cpp": {
-  "source": "rebuild/2008-06/native-classes/Native_LocalRefIOHandle.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD",
-     "// STOPGAP (2026-12-01): the layout object client_app_util_ContentProvider.cpp.obj binds Local_RefIO_Handle::Local_RefIO_Handle(Instance*) to boost's",
-     "// counted_time_system::get_time_rep (stale registry name for original 0x618a40, now shared_from<PartInstance>): InstanceHandle writes (RefProp serialization on Run, e.g.",
-     "// Workspace.CurrentCamera) then fault in XmlNameValuePair::setValue. Forward to the real InstanceHandle ctor until layout-compile regenerates ContentProvider.cpp.obj."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/network/OneBuildGuidRegister.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_OneBuildGuidRegister.cpp",
   "build": {
@@ -55262,6 +54829,439 @@
      "// NEAR MISS (92 of 94 B): target prefix through the (value + 1) sums matches; the target multiplies the three sums by one",
      "// shared `fld st(0)`-duplicated cell (fld st0, fld st0, fmulp st5, fld st0, fmulp st3, fmulp st3) where this form emits",
      "// two fewer dups. Rejected: AABox result (zero-inits the output), named cell float, per-component multiplies."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/Color4_ctor.cpp": {
+  "source": "src/2008-06/00645060.cpp",
+  "build": {},
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// from server: 100% by colin",
+     "// from server: 94% by king_originala",
+     "// roc 2008-06 00645060  unit: RBX::HUMAN::Climbing  size: 350 bytes",
+     "// Make this compile to the exact bytes below, then: roc check 2008-06 00645060",
+     "//",
+     "// 00645060  83ec68               sub esp, 0x68",
+     "// 00645063  56                   push esi",
+     "// 00645064  8bf1                 mov esi, ecx",
+     "// 00645066  807e1000             cmp byte ptr [esi + 0x10], 0",
+     "// 0064506a  0f8447010000         je 0x6451b7",
+     "// 00645070  8b4608               mov eax, dword ptr [esi + 8]",
+     "// 00645073  6a01                 push 1",
+     "// 00645075  50                   push eax",
+     "// 00645076  e8350ee5ff           call 0x495eb0",
+     "// 0064507b  83c408               add esp, 8",
+     "// 0064507e  84c0                 test al, al",
+     "// 00645080  0f8431010000         je 0x6451b7",
+     "// 00645086  57                   push edi",
+     "// 00645087  8b7c2474             mov edi, dword ptr [esp + 0x74]",
+     "// 0064508b  57                   push edi",
+     "// 0064508c  8bce                 mov ecx, esi",
+     "// 0064508e  e8edfbffff           call 0x644c80",
+     "// 00645093  837e2400             cmp dword ptr [esi + 0x24], 0",
+     "// 00645097  0f8482000000         je 0x64511f",
+     "// 0064509d  e8bef9ecff           call 0x514a60",
+     "// 006450a2  d900                 fld dword ptr [eax]",
+     "// 006450a4  8b4e24               mov ecx, dword ptr [esi + 0x24]",
+     "// 006450a7  d95c2410             fstp dword ptr [esp + 0x10]",
+     "// 006450ab  d94004               fld dword ptr [eax + 4]",
+     "// 006450ae  8d542410             lea edx, [esp + 0x10]",
+     "// 006450b2  d95c2414             fstp dword ptr [esp + 0x14]",
+     "// 006450b6  52                   push edx",
+     "// 006450b7  d94008               fld dword ptr [eax + 8]",
+     "// 006450ba  57                   push edi",
+     "// 006450bb  d95c2420             fstp dword ptr [esp + 0x20]",
+     "// 006450bf  d9e8                 fld1",
+     "// 006450c1  d95c2424             fstp dword ptr [esp + 0x24]",
+     "// 006450c5  e8c659f5ff           call 0x59aa90",
+     "// 006450ca  50                   push eax",
+     "// 006450cb  e8301d0300           call 0x676e00",
+     "// 006450d0  83c40c               add esp, 0xc",
+     "// 006450d3  e848edecff           call 0x513e20",
+     "// 006450d8  50                   push eax",
+     "// 006450d9  8d4c2444             lea ecx, [esp + 0x44]",
+     "// 006450dd  e83ee1ecff           call 0x513220",
+     "// 006450e2  d9462c               fld dword ptr [esi + 0x2c]",
+     "// 006450e5  d95c2464             fstp dword ptr [esp + 0x64]",
+     "// 006450e9  d94630               fld dword ptr [esi + 0x30]",
+     "// 006450ec  d95c2468             fstp dword ptr [esp + 0x68]",
+     "// 006450f0  d94634               fld dword ptr [esi + 0x34]",
+     "// 006450f3  d95c246c             fstp dword ptr [esp + 0x6c]",
+     "// 006450f7  e864f9ecff           call 0x514a60",
+     "// 006450fc  d9e8                 fld1",
+     "// 006450fe  50                   push eax",
+     "// 006450ff  83ec08               sub esp, 8",
+     "// 00645102  d95c2404             fstp dword ptr [esp + 4]",
+     "// 00645106  d905f8498200         fld dword ptr [0x8249f8]",
+     "// 0064510c  8d44244c             lea eax, [esp + 0x4c]",
+     "// 00645110  d91c24               fstp dword ptr [esp]",
+     "// 00645113  6a01                 push 1",
+     "// 00645115  50                   push eax",
+     "// 00645116  57                   push edi",
+     "// 00645117  e8d4220300           call 0x6773f0",
+     "// 0064511c  83c418               add esp, 0x18",
+     "// 0064511f  8b4e08               mov ecx, dword ptr [esi + 8]",
+     "// 00645122  e8e938f9ff           call 0x5d8a10",
+     "// 00645127  85c0                 test eax, eax",
+     "// 00645129  0f8487000000         je 0x6451b6",
+     "// 0064512f  e8bcf8ecff           call 0x5149f0",
+     "// 00645134  d900                 fld dword ptr [eax]",
+     "// 00645136  d95c2420             fstp dword ptr [esp + 0x20]",
+     "// 0064513a  d94004               fld dword ptr [eax + 4]",
+     "// 0064513d  d95c2424             fstp dword ptr [esp + 0x24]",
+     "// 00645141  d94008               fld dword ptr [eax + 8]",
+     "// 00645144  d95c2428             fstp dword ptr [esp + 0x28]",
+     "// 00645148  d9e8                 fld1",
+     "// 0064514a  d95c242c             fstp dword ptr [esp + 0x2c]",
+     "// 0064514e  e80df9ecff           call 0x514a60",
+     "// 00645153  d900                 fld dword ptr [eax]",
+     "// 00645155  8b16                 mov edx, dword ptr [esi]",
+     "// 00645157  d95c2430             fstp dword ptr [esp + 0x30]",
+     "// 0064515b  d94004               fld dword ptr [eax + 4]",
+     "// 0064515e  8bce                 mov ecx, esi",
+     "// 00645160  d95c2434             fstp dword ptr [esp + 0x34]",
+     "// 00645164  d94008               fld dword ptr [eax + 8]",
+     "// 00645167  8b02                 mov eax, dword ptr [edx]",
+     "// 00645169  d95c2438             fstp dword ptr [esp + 0x38]",
+     "// 0064516d  d9e8                 fld1",
+     "// 0064516f  d95c243c             fstp dword ptr [esp + 0x3c]",
+     "// 00645173  d905a4638100         fld dword ptr [0x8163a4]",
+     "// 00645179  d9542408             fst dword ptr [esp + 8]",
+     "// 0064517d  d95c240c             fstp dword ptr [esp + 0xc]",
+     "// 00645181  ffd0                 call eax",
+     "// 00645183  dd0528ad8400         fld qword ptr [0x84ad28]",
+     "// 00645189  8b17                 mov edx, dword ptr [edi]",
+     "// 0064518b  8b5234               mov edx, dword ptr [edx + 0x34]",
+     "// 0064518e  6a00                 push 0",
+     "// 00645190  6a03                 push 3",
+     "// 00645192  6a01                 push 1",
+     "// 00645194  8d4c242c             lea ecx, [esp + 0x2c]",
+     "// 00645198  51                   push ecx",
+     "// 00645199  8d4c2440             lea ecx, [esp + 0x40]",
+     "// 0064519d  51                   push ecx",
+     "// 0064519e  83ec08               sub esp, 8",
+     "// 006451a1  dd1c24               fstp qword ptr [esp]",
+     "// 006451a4  8d4c2424             lea ecx, [esp + 0x24]",
+     "// 006451a8  51                   push ecx",
+     "// 006451a9  83c004               add eax, 4",
+     "// 006451ac  50                   push eax",
+     "// 006451ad  8d442434             lea eax, [esp + 0x34]",
+     "// 006451b1  50                   push eax",
+     "// 006451b2  8bcf                 mov ecx, edi",
+     "// 006451b4  ffd2                 call edx",
+     "// 006451b6  5f                   pop edi",
+     "// 006451b7  5e                   pop esi",
+     "// 006451b8  83c468               add esp, 0x68",
+     "// 006451bb  c20400               ret 4"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/sampleMedian.cpp": {
+  "source": "src/2008-06/00678880.cpp",
+  "build": {},
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/make_heap.cpp": {
+  "source": "src/2008-06/00678910.cpp",
+  "build": {},
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/SkyFace_ctor.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_004d9e00.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: partial draft. The disassembly was truncated at 0x4da584, so the tail after the '.raw' append is guessed."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Workspace_onServiceProvider.cpp": {
+  "source": "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n282_client_app_unclassified_OneBuildWorkspaceOnServiceProvider.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/creatable-n-params"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/creatable-n-params"
+    ]
+   },
+   {
+    "line": 3,
+    "text": [
+     "// 2008-06 native RBX::Workspace input / heartbeat / render / service-provider members (inactive), original unit",
+     "// v8datamodel/Workspace.cpp (005a01e0..005a66af). Built against the committed native v8datamodel/Workspace.h",
+     "// (read-only); sibling members of the same unit live in AppUnit5A0_2008Workspace.cpp / AppUnit5A4WorkspaceReflection.cpp.",
+     "//",
+     "// Header inline bodies (not repeated here, emitted where Workspace's vtables are emitted):",
+     "//   render3dSelect 00458e90 (`ret 8`, ICF-shared empty body), computeCameraOwnerExtents 005a2c30,",
+     "//   cameraMoved 005a2d90, onExtentsChanged 005a2db0 -- all defined inline in v8datamodel/Workspace.h.",
+     "//",
+     "// Workspace.h now declares verifyCamera() (005a5710, analog name), `int unknown0x3cc` and the three-argument",
+     "// WorkspaceStatsItem ctor (batch 26), so setImageServerView 005a5890, render3dAdorn 005a59e0 and the helpers DrawAdorn",
+     "// 005a0690 / for_each 005a1890 compile here. process 005a20e0 / onEvent 005a3470 (batch 28): v8datamodel/MouseCommand.h",
+     "// declares `friend class Workspace;` (the protected MouseCommand slots are called directly) and v8datamodel/Camera.h",
+     "// declares moveWithKeys 005ce6e0 (analog name) against a forward-declared MovementKeys (defined by util/MovementKeys.h,",
+     "// included here). Still guarded, on a header proposal for a file this unit does not own:",
+     "//   NATIVE_WORKSPACE_STATSCREATE_PENDING (onServiceProvider 005a66b0):",
+     "//     3. util/Object.h (core owner): the three-argument `Creatable<T>::create<Class, P1, P2, P3>` overload",
+     "//        (instance 005a6620 create<WorkspaceStatsItem, Workspace*, World*, RunService*>).",
+     "// Batch 25 trial (private scratch copies of those headers): onEvent 005a3470 and create<WorkspaceStatsItem> 005a6620",
+     "// inactive-exact; onServiceProvider 005a66b0 byte-identical but held by a reference-identity conflict (find<RunService>()",
+     "// const is bound to 004530f0, which the identity registry names create<RunService>; the original calls 00452c80);",
+     "// process 005a20e0 parked (see its comment)."
+    ]
+   },
+   {
+    "line": 41,
+    "text": [
+     "// @005a20e0 ?process@Workspace@RBX@@UAE?AVGuiResponse@2@ABVGuiEvent@2@@Z",
+     "// Entered with the GuiTarget subobject (Workspace+0x2e8): currentCommand +0xc8, idleMouseEvent +0xd0,",
+     "// inMouselookMode +0x110, Notifier<Workspace, DrawChanged> +0x5c. Jump table 005a2250 (event types 1..13).",
+     "// MouseCommand slots: onMouseDown +4, onMouseIdle +8, onMouseHover +0xc, onKeyDown +0x10, onPeekKeyDown +0x14,",
+     "// onMouseMove +0x18, onMouseDelta +0x1c, onMouseUp +0x20. UserInputBase slot +8 is setWrapMode.",
+     "// PARKED (trial): same branch shape and block order as the target, but the target keeps 0 in ebx",
+     "// (push ebx / xor ebx, ebx; `bl` for DrawChanged(), inMouselookMode = false, WRAP_AUTO and the captured tests) while",
+     "// this body uses immediates. Rejected endings: `if (captured) return used(this); return used();` (branchless",
+     "// neg/sbb/and null conversion), `captured ? used(this) : used()` (8-byte temporary), a `GuiTarget* target` local",
+     "// (same as the form kept). Earlier fixes kept: range test 1..7, case 1 after KEY_DOWN, userInput read before the",
+     "// inMouselookMode store."
+    ]
+   },
+   {
+    "line": 54,
+    "text": [
+     "// Range test (cmp 1 / cmp 7), not the donor's seven-way UIEvent::isMouseEvent() chain."
+    ]
+   },
+   {
+    "line": 64,
+    "text": [
+     "// Event types 12 and 13 are past the donor UIEvent enum (KEY_UP = 11); the 2008 enumerator names are not",
+     "// recovered (header proposal for util/UIEvent.h). Both raise DrawChanged and leave mouselook."
+    ]
+   },
+   {
+    "line": 174,
+    "text": [
+     "// 005a3970 (84 B, registry placeholder func_005a3970): ?setInMouselookMode@Workspace@RBX@@QAEX_N@Z. Only caller",
+     "// ICharacterSubject::onHeartBeat 00641cb1 (native ICharacterSubject.cpp calls workspace->setInMouselookMode). Body",
+     "// from the disassembly: find<ControllerService> 005a32e0, hardwareDevice (+0x130), then UserInputBase::centerCursor",
+     "// (slot +0x10) and setWrapMode(WRAP_CENTER) (slot +8) when entering, else setWrapMode(WRAP_AUTO) unless",
+     "// inMouselookMode (+0x3f8) is set. The 2008 body does not store the field."
+    ]
+   },
+   {
+    "line": 215,
+    "text": [
+     "// @005a3470 ?onEvent@Workspace@RBX@@EAEXPBVRunService@2@VHeartbeat@2@@Z",
+     "// Entered with the Listener<RunService, Heartbeat> subobject (Workspace+0x384)."
+    ]
+   },
+   {
+    "line": 264,
+    "text": [
+     "// INFERRED: render3dAdorn's `if (sel)` is a direct createService(true) 00581cc0 call (no out-of-line conversion);",
+     "// v8tree/Service.h (core) only declares ServiceClient<T>::operator T*(), so the Selection instance is defined",
+     "// unit-locally with the shape of the header's own inline operator->() (batch 25 proposal: make it inline there)."
+    ]
+   },
+   {
+    "line": 269,
+    "text": [
+     "// @005a5890 ?setImageServerView@Workspace@RBX@@QAEXABVRect2D@G3D@@@Z"
+    ]
+   },
+   {
+    "line": 324,
+    "text": [
+     "// @005a0690 (unit-local helper of render3dAdorn, bound through boost::bind; for_each instance 005a1890)"
+    ]
+   },
+   {
+    "line": 334,
+    "text": [
+     "// @005a59e0 ?render3dAdorn@Workspace@RBX@@UAEXPAVAdorn@2@@Z"
+    ]
+   },
+   {
+    "line": 383,
+    "text": [
+     "// @005a3d40 (205 B, registry placeholder func_005a3d40; INFERRED name startDecalDrag, later Roblox",
+     "// Workspace::startDecalDrag). Identity: called by RootInstance::insertInstances 005911d0 with the inserted Decal;",
+     "// ServiceClient<Selection> local (createService 00581cc0) then Selection::setSelection 00567770 when decal is set,",
+     "// new DecalTool (0x50, inline ctor 005a19f0 emitted in this unit) and setMouseCommand 005a1fc0."
+    ]
+   },
+   {
+    "line": 402,
+    "text": [
+     "// @005a66b0 ?onServiceProvider@Workspace@RBX@@EAEXPBVServiceProvider@2@0@Z"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/CXTPReportRowsMethods.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_trim_Thunk_006da420.cpp",
+  "build": {
+   "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/ReportControl"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/unclassified/FrameMultiply.cpp": {
+  "source": "work/native-client/one-build-extras/OneBuildFrameMultiply.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
+     "// One-build link TU: RBX::recoveredFrameMultiply (exe 005989d0). The layout copy (v8kernel/Link_2.cpp) keeps the body",
+     "// behind LINK_MATRIX3_GRANTS_MUL_ACCESS because the exe calls the G3D::Matrix3::_mul static 005137f0 directly with the",
+     "// out-param, which the installed Matrix3.h keeps private. Body is the same as native-classes/accepted/App/v8kernel/Link.cpp.",
+     "// INFERRED: the original translation unit saw Matrix3::_mul (a direct call to the out-of-line static, no operator* wrapper);",
+     "// access is granted here by opening `private` while the G3D headers are read."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Local_RefIO_Handle_ctor.cpp": {
+  "source": "rebuild/2008-06/native-classes/Native_LocalRefIOHandle.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD",
+     "// STOPGAP (2026-12-01): the layout object client_app_util_ContentProvider.cpp.obj binds Local_RefIO_Handle::Local_RefIO_Handle(Instance*) to boost's",
+     "// counted_time_system::get_time_rep (stale registry name for original 0x618a40, now shared_from<PartInstance>): InstanceHandle writes (RefProp serialization on Run, e.g.",
+     "// Workspace.CurrentCamera) then fault in XmlNameValuePair::setValue. Forward to the real InstanceHandle ctor until layout-compile regenerates ContentProvider.cpp.obj."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8tree/Instance_event_ancestryChanged.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_007f2b90.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/PropertyDescriptorBase_dtor.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_007fd030.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/ToolImpl_ctor.cpp": {
+  "source": "rebuild/2008-06/native-classes/Stopgap_005a1030.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// EXACT (nc_build 005a1030 ?createImpl 100.00; fresh-class analog, not the original declarations). Former STOPGAP: functional rewrite.",
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// 005a1030 (RBX::PartTool): allocate a 0x28-byte object whose vtable is at 0x833840 and which stores two Vec",
+     "// (+8 and +0x18), hand it back through the sret Owner. Fresh local class with its own vtable replaces the",
+     "// private-member vendor header that blocked autofill (C2248); slots other than the destructor are unknown.",
+     "// INFERRED: Owner must be non-POD (sret in the target, which returns the sret pointer in eax); ~Owner is left undefined."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/script/ScriptContext_dtor.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_005ae6e0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: no class header was provided, so this is a minimal model of the layout.",
+     "// The target is a compiler-generated `vector deleting destructor'`adjustor{20}' thunk.",
+     "// It belongs to a secondary base at offset 0x14: sub ecx,0x14; jmp ScriptContext::`vector deleting destructor'."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/JointsService_dtor.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_004afb60.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/rbxogre/MeshPtr_isNull.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_007f9100.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0068bfe0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0068c410.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0068c480.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0068d120.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0068d210.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0068e0b0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0067f230.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0067f550.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/util/isDenormal.cpp": {
+  "source": "rebuild/2008-06/native-classes/Inferred_005dd820.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
+     "// INFERRED: sub_005dd820 (placeholder name for 005dd820 from the identity tier; body byte-proved against the native headers by the placeholder lane)"
     ]
    }
   ]

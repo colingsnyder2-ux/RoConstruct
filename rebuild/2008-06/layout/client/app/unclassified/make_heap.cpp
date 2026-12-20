@@ -1,10 +1,10 @@
 // =============================================================================
-// 00678880.cpp
+// make_heap.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/00678880.cpp
+//   Path    : rebuild/2008-06/layout/client/app/unclassified/make_heap.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -17,21 +17,15 @@
 // =============================================================================
 
 // from server: 100% by king_originala
-extern void __cdecl median3(int*, int*, int*);
+extern void __cdecl adjust_heap(float* first, int parent, int count, float value);
 
-void __cdecl sampleMedian(int* first, int* middle, int* last)
+void __cdecl make_heap(float* first, float* last)
 {
 	int count = last - first;
-	if (count > 40)
+	int parent = count / 2;
+	while (parent > 0)
 	{
-		int step = (count + 1) / 8;
-		median3(first, first + step, first + 2 * step);
-		median3(middle - step, middle, middle + step);
-		median3(last - 2 * step, last - step, last);
-		median3(first + step, middle, last - step);
-	}
-	else
-	{
-		median3(first, middle, last);
+		--parent;
+		adjust_heap(first, parent, count, first[parent]);
 	}
 }

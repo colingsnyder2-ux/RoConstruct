@@ -1,10 +1,10 @@
 // =============================================================================
-// 00678910.cpp
+// isDenormal.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/00678910.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/isDenormal.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,16 +16,29 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// from server: 100% by king_originala
-extern void __cdecl adjust_heap(float* first, int parent, int count, float value);
+// INFERRED: sub_005dd820 (placeholder name for 005dd820 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+#include "util/Name.h"
+#include "util/Math.h"
 
-void __cdecl make_heap(float* first, float* last)
+namespace RBX
 {
-	int count = last - first;
-	int parent = count / 2;
-	while (parent > 0)
-	{
-		--parent;
-		adjust_heap(first, parent, count, first[parent]);
-	}
+
+inline bool sub_isDenormal(float value)
+{
+	unsigned int bits = *reinterpret_cast<unsigned int*>(&value);
+	return (bits & 0x7f800000u) == 0 &&
+	       (bits & 0x007fffffu) != 0;
+}
+
+#pragma float_control(precise, off, push)
+
+int __cdecl sub_005dd820(float value)
+{
+	if (Math::isNanInfDenorm(value) || sub_isDenormal(value))
+		return 1;
+	return 0;
+}
+
+#pragma float_control(pop)
+
 }

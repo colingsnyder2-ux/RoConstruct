@@ -1,10 +1,10 @@
 // =============================================================================
-// func_005a1030.cpp
+// ScriptContext_dtor.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/func_005a1030.cpp
+//   Path    : rebuild/2008-06/layout/client/app/script/ScriptContext_dtor.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,23 +16,31 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: Owner must be non-POD (sret in the target, which returns the sret pointer in eax); ~Owner is left undefined.
-struct Vec { float x, y, z; };
-struct Owner {
-	void* p;
-	Owner(void* q) : p(q) {}
-	~Owner();  // INFERRED: owning pointer wrapper; never called here
-};
-struct ToolImpl {  // INFERRED: 0x28 bytes, Vec at +8 and +0x18
-	virtual ~ToolImpl() {}
-	int unk4;
-	Vec a;
-	int unk14;
-	Vec b;
-	int unk24;
-	ToolImpl(const Vec& va, const Vec& vb) : a(va), b(vb) {}
+// INFERRED: no class header was provided, so this is a minimal model of the layout.
+
+namespace RBX
+{
+
+// INFERRED: primary base occupying 0x14 bytes (vptr + 16 bytes of data)
+struct ScriptContextPrimaryBase {
+    char data[16];
+    virtual ~ScriptContextPrimaryBase() {}
 };
 
-Owner __cdecl createImpl(Vec a, Vec b) {
-	return Owner(new ToolImpl(a, b));
+// INFERRED: secondary base located at offset 0x14 with a virtual destructor
+struct ScriptContextSecondaryBase {
+    virtual ~ScriptContextSecondaryBase() {}
+};
+
+class ScriptContext : public ScriptContextPrimaryBase, public ScriptContextSecondaryBase {
+public:
+    virtual ~ScriptContext();
+};
+
+// Out-of-line destructor references the vftable, causing emission of the
+// deleting destructor and its adjustor thunk.
+ScriptContext::~ScriptContext()
+{
 }
+
+} // namespace RBX
