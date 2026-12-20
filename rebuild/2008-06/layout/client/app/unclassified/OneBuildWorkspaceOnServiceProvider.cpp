@@ -41,13 +41,17 @@ namespace RBX
 			idleMouseEvent = event;
 			idleMouseEvent.eventType = UIEvent::MOUSE_IDLE;
 		}
-
-		GuiResponse ret;
 		switch (event.eventType)
 		{
 			case 12:
 			case 13:
 			raiseDrawChanged();
+			{
+				UserInputBase* userInput = event.userInput;
+				inMouselookMode = false;
+				userInput->setWrapMode(UserInputBase::WRAP_AUTO);
+			}
+			break;
 			case UIEvent::MOUSE_RIGHT_BUTTON_UP:
 			{
 				UserInputBase* userInput = event.userInput;
@@ -90,9 +94,8 @@ namespace RBX
 		}
 
 		Workspace* t = currentCommand->captured() ? this : NULL;
-		if (t)
-			return GuiResponse::used(t);
-		return GuiResponse::used(NULL);
+
+		return GuiResponse::used(t);
 	}
 
 	void Workspace::setInMouselookMode(bool value)

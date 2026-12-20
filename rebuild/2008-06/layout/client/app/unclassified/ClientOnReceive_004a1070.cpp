@@ -27,6 +27,14 @@ namespace RBX
 {
 	namespace Network
 	{
+		// INFERRED: the ID_INVALID_PASSWORD case keeps &packet->systemAddress in the dead `peer` slot ([ebp+8]) and
+		// reloads it once after the print; this helper reproduces that store (004a131a).
+		static __forceinline const SystemAddress* stash(const SystemAddress* volatile& slot, const SystemAddress* v)
+		{
+			slot = v;
+			return v;
+		}
+
 		PluginReceiveResult Client::OnReceive(RakPeerInterface* peer, Packet* packet)
 		{
 			PluginReceiveResult result = PluginInterface::OnReceive(peer, packet);
@@ -79,13 +87,11 @@ namespace RBX
 				case ID_INVALID_PASSWORD:
 				try
 				{
-					StandardOut::singleton()->print(MESSAGE_ERROR, "Invalid version from %s", packet->systemAddress.ToString());
-					event_ConnectionFailed.fire(
-						this,
-						packet->systemAddress.ToString(),
-						(int)packet->data[0],
-						Exposer::IDTOString(packet->data[0]));
-					event_ConnectionRejected.fire(this, packet->systemAddress.ToString());
+					const SystemAddress* volatile paddress;
+					StandardOut::singleton()->print(MESSAGE_ERROR, "Invalid version from %s", stash(paddress, &packet->systemAddress)->ToString());
+					const SystemAddress& address = *paddress;
+					event_ConnectionFailed.fire(this, address.ToString(), packet->data[0], Exposer::IDTOString(packet->data[0]));
+					event_ConnectionRejected.fire(this, address.ToString());
 				}
 				catch (std::exception& e)
 				{

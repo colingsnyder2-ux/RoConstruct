@@ -7952,11 +7952,6 @@
   "build": {},
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/unclassified/NativeOutputMode.cpp": {
-  "source": "rebuild/2008-06/native-classes/NativeOutputMode.cpp",
-  "build": {},
-  "notes": []
- },
  "rebuild/2008-06/layout/client/app/unclassified/NativeWorkspaceClassNames.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n267_client_app_unclassified_NativeWorkspaceClassNames.cpp",
   "build": {},
@@ -13204,8 +13199,7 @@
    "rebuild/2008-06/native-classes/RelativePanelLayoutCtor.cpp",
    "rebuild/2008-06/native-classes/GuiHudBuilder2008.cpp",
    "rebuild/2008-06/native-classes/TopMenuBarLifetime.cpp",
-   "rebuild/2008-06/native-classes/OgreAuto_RBX_MenuSpacer.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00409dc0.cpp"
+   "rebuild/2008-06/native-classes/OgreAuto_RBX_MenuSpacer.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /DNATIVE_GUIHUD_PENDING /I{headers}/_scratch_object"
@@ -35816,11 +35810,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/libraries/g3d/source/g3dcpp/debugassert.cpp": {
-  "source": "rebuild/2008-06/native-classes/HttpTransportState.cpp",
-  "build": {},
-  "notes": []
- },
  "rebuild/2008-06/layout/libraries/g3d/source/g3dcpp/textinput.cpp": {
   "source": "rebuild/2008-06/native-classes/G3DTextInput.cpp",
   "build": {
@@ -46240,13 +46229,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/CreateObjFix2008.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_flags_CreateObjFix2008.cpp",
-  "build": {
-   "flags": "/O2 /MD /GS /EHsc /Ob2 /D_AFXDLL /D_XTP_STATICLINK /D_DLL"
-  },
-  "notes": []
  },
  "rebuild/2008-06/layout/client/app/unclassified/DescendantFix2008.cpp": {
   "source": "rebuild/2008-06/native-classes/DescendantFix2008.cpp",
@@ -60479,5 +60461,10 @@
     ]
    }
   ]
+ },
+ "rebuild/2008-06/layout/client/app/util/HttpTransportState.cpp": {
+  "source": "rebuild/2008-06/native-classes/HttpTransportState.cpp",
+  "build": {},
+  "notes": []
  }
 }
