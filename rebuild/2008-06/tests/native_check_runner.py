@@ -207,14 +207,14 @@ def compiler_flags(source, override=None):
         str(x / 'xtp-11.2.2/Source'), str(x / 'g3d-6.09/source/include'), str(x / 'g3d-6.09/source/GLG3Dcpp'),
         str(x / 'mfc-9.0-rtm/atlmfc/src/mfc')]
     lay = ROOT / 'rebuild/2008-06/layout'
-    vendored = [lay / 'libraries/lua', lay / 'libraries/raknet30/Source', lay / 'libraries/sdl/include', lay / 'libraries/fmod/inc',
+    vendored = [lay / 'libraries/lua-5.1.1/src', lay / 'libraries/raknet30/Source', lay / 'libraries/sdl/include', lay / 'libraries/fmod/inc',
                 lay / 'libraries/scintilla/include', lay / 'libraries/zlib']
     flags = ['/I' + str(ROOT / 'work/layout-stage/overlay')] + flags + ['/I' + d for d in fallback] + ['/I' + str(d) for d in vendored]
     # recipe include dirs: the donor's boost_1_34_1/src is byte-identical to upstream boost 1.34.1 (all 987 headers the layout reads)
     flags = [re.sub(r'(?i)^/I.*[\\/]tools[\\/]rbxgs[\\/]Client[\\/]boost_1_34_1[\\/]src$', lambda m: '/I' + str(x / 'boost_1_34_1'), f) for f in flags]
     # a pinned openrbx dir (old flags) kept its place ahead of native-headers: its vendored copy takes the same place
     inplace = [(r'openrbx[\\/]Client[\\/]Network[\\/]raknet30[\\/]Source', 'libraries/raknet30-2008/Source'),
-               (r'openrbx[\\/]Client[\\/]App[\\/]lua-5\.1\.1[\\/]src', 'libraries/lua'), (r'openrbx[\\/]Client[\\/]fmod[\\/]api[\\/]inc', 'libraries/fmod/inc'),
+               (r'openrbx[\\/]Client[\\/]App[\\/]lua-5\.1\.1[\\/]src', 'libraries/lua-5.1.1/src'), (r'openrbx[\\/]Client[\\/]fmod[\\/]api[\\/]inc', 'libraries/fmod/inc'),
                (r'openrbx[\\/]Client[\\/]win$', 'libraries/scintilla'), (r'openrbx[\\/]3rdparty[\\/]scintilla[\\/]include', 'libraries/scintilla/include')]
 
     def mapped(f):

@@ -252,7 +252,7 @@ def _registry_tag():
 
 HERE_NC = Path(__file__).resolve().parents[1]
 REGISTRY_TAG = _registry_tag()
-TOOL_REV = 7        # bump when the compile setup changes meaning (include dirs, overlay rules, flag fallbacks): cached FAILURES from older revs are retried
+TOOL_REV = 8        # bump when the compile setup changes meaning (include dirs, overlay rules, flag fallbacks): cached FAILURES from older revs are retried
 OVERLAY_MEMBERS = {}
 HERE_DIR = Path(__file__).parent
 OVERLAID = {}        # layout rel path -> live source rel path (native source changed since the committed export)
