@@ -36126,18 +36126,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/AutoRecover_004ee030.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_004ee030.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004eea30.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004eef30.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004ef430.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/AutoRecover_004eedb0.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_004eedb0.cpp",
   "build": {
@@ -36212,18 +36200,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/rendering/renderlib/AutoRecover_00478a00.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_00478a00.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007f2760.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007f2720.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007f2740.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
  },
  "rebuild/2008-06/layout/client/templates/AutoRecover_00550f60.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_00550f60.cpp",
@@ -38610,20 +38586,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/AutoRecover_0050ddc0.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_0050ddc0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0050e260.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00471060.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00471590.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00568ed0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_008005b0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/AutoRecover_004dbaa0.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_004dbaa0.cpp",
   "build": {
@@ -38756,36 +38718,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/AutoRecover_004ee530.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_004ee530.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: unknown callees declared via fn_ externs; the structure is guessed from the disassembly and has not been compiled or diffed."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/AutoRecover_004ee750.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_004ee750.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: static cache lookup (map find-or-insert keyed by Vector3+NormalId) creating TorsoMesh"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/AutoRecover_004ee8b0.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_004ee8b0.cpp",
   "build": {
@@ -38811,21 +38743,6 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/AutoRecover_004ef650.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_004ef650.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: structure is a find-or-create in a std::map<Vector3, Texture*> registry guarded by a mutex; exact types unknown."
     ]
    }
   ]
@@ -39125,21 +39042,6 @@
    "rebuild/2008-06/native-classes/AutoRecover_006791e0.cpp",
    "rebuild/2008-06/native-classes/AutoRecover_006798b0.cpp",
    "rebuild/2008-06/native-classes/RBX_World_Recovery_005e9170.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/rendering/rbxogre/AutoRecover_0068b5c0.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_0068b5c0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004e2040.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004c6770.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004c67f0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004c6980.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0067c640.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0067c800.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
@@ -40913,24 +40815,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/partchunk-profile /I{headers}/part-embedded /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
   },
   "notes": []
- },
- "rebuild/2008-06/layout/client/rendering/appdraw/AutoRecover_0045b3a0.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0045b3a0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// 0045b3a0: CRobloxWnd RbxGfx renderer attach (setDataModel calls it unless mode_5c == 2).",
-     "// new 0x4c ViewRbxGfx(dataModelPtr) 004d9990 -> +0xb0, new 0x144 AdornRbxGfx(visualEngine) 00674210 -> +0xb4,",
-     "// each replacing (and deleting) the previous object.",
-     "// INFERRED: name; CRobloxView.h has no declaration yet, so it keeps the fn_<address> C name setDataModel links to."
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/Inferred_00489aa0.cpp": {
   "source": "rebuild/2008-06/native-classes/Inferred_00489aa0.cpp",
@@ -60469,5 +60353,121 @@
     ]
    }
   ]
+ },
+ "rebuild/2008-06/layout/client/rendering/appdraw/CRobloxWnd_setupLegacy.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0045b3a0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
+     "// 0045b3a0: CRobloxWnd RbxGfx renderer attach (setDataModel calls it unless mode_5c == 2).",
+     "// new 0x4c ViewRbxGfx(dataModelPtr) 004d9990 -> +0xb0, new 0x144 AdornRbxGfx(visualEngine) 00674210 -> +0xb4,",
+     "// each replacing (and deleting) the previous object.",
+     "// INFERRED: name; CRobloxView.h has no declaration yet, so it keeps the fn_<address> C name setDataModel links to."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/MeshFactory_create.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_004ee030.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004eea30.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004eef30.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004ef430.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/ViewNew_createWedge.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_004ee530.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: unknown callees declared via fn_ externs; the structure is guessed from the disassembly and has not been compiled or diffed."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/MeshFactory_createDecal.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_004ee750.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: static cache lookup (map find-or-insert keyed by Vector3+NormalId) creating TorsoMesh"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/MeshFactory_createDecal_2.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_004ef650.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: structure is a find-or-create in a std::map<Vector3, Texture*> registry guarded by a mutex; exact types unknown."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/GImage_resolveFormat.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_0050ddc0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0050e260.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00471060.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00471590.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00568ed0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_008005b0.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/rendering/rbxogre/RbxAdornState_disk.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_0068b5c0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004e2040.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004c6770.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004c67f0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004c6980.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0067c640.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0067c800.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/rendering/renderlib/RenderDevice_setLight.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_00478a00.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_007f2760.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_007f2720.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_007f2740.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
  }
 }
