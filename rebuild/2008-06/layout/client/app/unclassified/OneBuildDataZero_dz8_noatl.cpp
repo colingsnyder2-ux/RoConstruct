@@ -247,7 +247,6 @@ __declspec(align(16)) char ti_00940b90[64];
 __declspec(align(16)) char vt_00819ce4[64];
 __declspec(align(16)) char dat_009336b0[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) unsigned int g_0080b716[4] = { 0x68f10000, 0xf8b588e3, 0x75413ee4, 0x726f6874 };   // INFERRED: original data words at VA 0x0080b716
-__declspec(align(16)) char g_0080ee30[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 extern "C" void dz3t_005acaf0(void); extern "C" void fn_0042b870(void); __declspec(align(16)) void* g_00810618[4] = { 0, 0, (void*)fn_0042b870, (void*)dz3t_005acaf0 };   // INFERRED: original words at VA 0x00810618; word2 -> fn_0042b870 (orig 0x0042b870 defined in link); words0-1 (0x42abe0, 0x42b330) not defined, stay 0
 extern "C" int g_008164a8 = (int)0xd5ab3a9cu;   // INFERRED: COM IID dword 0 at VA 0x008164a8
 extern "C" int g_008164ac = 0x48bac462;         // INFERRED: COM IID dword 1 at VA 0x008164ac
@@ -257,7 +256,6 @@ extern "C" int g_008164cc = 0x4379734e;         // INFERRED: COM IID dword 1 at 
 extern "C" int g_008164d0 = (int)0xb06498b1u;   // INFERRED: COM IID dword 2 at VA 0x008164d0
 extern "C" int g_008164d4 = 0x2e006a82;         // INFERRED: COM IID dword 3 at VA 0x008164d4
 extern "C" float g_0081e704 = 0.1f;             // INFERRED: pinned VA 0x0081e704 contains float 0.1f
-__declspec(align(16)) char g_0082175c[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 extern "C" void dz3t_004e8fc0(void); extern "C" void dz3t_0088f404(void); extern "C" void fn_004e71c0(void); __declspec(align(16)) void* g_00826eb8[4] = { (void*)fn_004e71c0, 0, (void*)dz3t_0088f404, (void*)dz3t_004e8fc0 };   // INFERRED: original words at VA 0x00826eb8; word0 -> fn_004e71c0; word1 (0x4e7a10) not defined, stays 0
 extern "C" void dz3t_005acaf0(void); extern "C" void dz3t_004e80a0(void); __declspec(align(16)) void* g_00826f5c[4] = { 0, (void*)dz3t_005acaf0, 0, (void*)dz3t_004e80a0 };   // INFERRED: original words at VA 0x00826f5c; 2 pointer word(s) not defined by the link stay 0
 extern "C" void dz3t_004e80a0(void); extern "C" void dz3t_004e8140(void); __declspec(align(16)) void* g_00826f64[4] = { 0, (void*)dz3t_004e80a0, 0, (void*)dz3t_004e8140 };   // INFERRED: original words at VA 0x00826f64; 2 pointer word(s) not defined by the link stay 0
@@ -281,16 +279,10 @@ extern "C" char dz3t_00848428[]; extern "C" char dz3t_00848504[]; extern "C" cha
 extern "C" char dz3t_00850180[]; __declspec(align(16)) void* g_00962dac[4] = { 0, 0, (void*)dz3t_00850180, 0 };   // INFERRED: original words at VA 0x00962dac
 __declspec(align(16)) char g_0096d448[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_0096ee76[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0096ee88[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0096ee89[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0096ee8a[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0096ee8b[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_0096ef44[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_0096efac[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_0096f804[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_0096faa8[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_00971004[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_00971204[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_00971338[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_00971350[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_00972730[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
@@ -301,16 +293,9 @@ __declspec(align(16)) char g_0097274c[16];   // STOPGAP: untyped zeroed storage,
 __declspec(align(16)) char g_009738fc[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_009745dc[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_009745f4[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0097648c[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_00976ce4[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_00977718[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_00977730[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_00977734[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0097a668[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0097a680[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_0097b11c[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_0097b120[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0097bda8[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_0097bf5c[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_0097bf64[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_0097c800[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
@@ -318,14 +303,12 @@ __declspec(align(16)) char g_0097d320[16];   // STOPGAP: untyped zeroed storage,
 __declspec(align(16)) char g_0097d324[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_0097d328[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_0097d5e8[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0097d878[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_0097da84[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_0097f308[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_0097f30c[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_0097f310[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_009761b4[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_00979cd4[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_00973b40[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_00979cbc[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 extern "C" unsigned dat_00942df8 = 0x28u;       // INFERRED: pinned VA 0x00942df8 contains uint 40
 __declspec(align(16)) char dat_00972890[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
@@ -351,10 +334,8 @@ __declspec(align(16)) char g_009738ac[16];   // STOPGAP: untyped zeroed storage,
 __declspec(align(16)) char g_009738c4[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_009738d0[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_009738f0[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_00973908[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_00973928[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_00973934[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_00973984[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_00973c38[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_00973c6c[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_00973e90[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
@@ -366,7 +347,6 @@ __declspec(align(16)) char g_00975f4c[16];   // STOPGAP: untyped zeroed storage,
 __declspec(align(16)) char g_00975f68[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_00976198[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_009769d8[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_00976ccc[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_0097a26c[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_0097a2d8[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_0097a3ec[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
@@ -378,7 +358,6 @@ __declspec(align(16)) char g_0097a980[16];   // STOPGAP: untyped zeroed storage,
 __declspec(align(16)) char g_0097aa58[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_0097b57c[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_0097bf80[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0097db44[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_00970298[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 extern "C" char g_0080ea2c[] = "NetworkClient"; // INFERRED: pinned VA 0x0080ea2c string literal
 extern "C" char g_0080f0cc[] = "x";             // INFERRED: pinned VA 0x0080f0cc string literal
@@ -388,8 +367,6 @@ extern "C" char g_00810c38[] = "TEX %s";        // INFERRED: pinned VA 0x00810c3
 extern "C" char g_00815620[] = "(Texture)";     // INFERRED: pinned VA 0x00815620 string literal
 extern "C" char g_00819100[] = "LockPlayMode";  // INFERRED: pinned VA 0x00819100 string literal
 extern "C" char dz3t_00850180[]; struct { void* vftable; void* spare; char name[8]; } g_0094c7f0 = { (void*)dz3t_00850180, 0, { '.', '?', 'A', 'V', '?', '$', 'b', 'i' } };   // INFERRED: RTTI TypeDescriptor at VA 0x0094c7f0
-__declspec(align(16)) char g_0096dd6c[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_009751b0[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_0080414c[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 __declspec(align(16)) char g_00804168[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
 extern "C" char g_00823244[] = "ConnectionAccepted"; // INFERRED: pinned VA 0x00823244 string literal
