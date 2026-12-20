@@ -1,4 +1,4 @@
-libraries_xtp_
+libraries_xtp_Source_
 libraries_libpng_
 libraries_boost_
 libraries_lua_
@@ -72,7 +72,7 @@ client_app_util_Unsplit.cpp.
 client_app_util_ZlibWinflate.cpp.
 client_app_script_Creatable_Script_create.cpp.
 client_app_util_func_00555190.cpp.
-client_app_util_CSimpleStringT_SetString.cpp.
+libraries_mfc_atl_atlmfc_src_atl_CSimpleStringT_SetString.cpp.
 client_app_util_func_00597080.cpp.
 client_app_v8datamodel_AddrRange_0045c000_0045dfff.cpp.
 client_app_v8datamodel_AddrRange_004f0000_004f1fff.cpp.
@@ -285,14 +285,14 @@ client_templates_machinery__005423f0.cpp.
 client_templates_machinery__0054c610.cpp.
 client_templates_machinery__0054c630.cpp.
 client_templates_machinery__006a165b.cpp.
-client_win_CRT_onexit.cpp.
+libraries_crt_onexit.cpp.
 client_win_AutoRecover_00401000.cpp.
 client_win_AutoRecover_00469c60.cpp.
 client_win_AutoRecover_0048dca0.cpp.
 client_win_CRobloxApp_openObjectBrowser.cpp.
 client_win_BadCast.cpp.
 client_win_BrowserViewExternalFactory.cpp.
-client_win_CString_operatorPlus.cpp.
+libraries_mfc_atl_atlmfc_src_atl_CString_operatorPlus.cpp.
 client_win_ChildFrm__00412b80.cpp.
 client_win_DocumentUrl.cpp.
 client_win_DxUserInputMath.cpp.
