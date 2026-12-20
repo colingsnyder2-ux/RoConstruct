@@ -1,10 +1,10 @@
 // =============================================================================
-// ClientProxy.cpp
+// Constants_worldStepsPerSec.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/templates/ClientProxy.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Constants_worldStepsPerSec.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,38 +16,17 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "Network/ClientProxy2008.h"
-#include "script/Script.h"
-#include "v8datamodel/Message.h"
-
+// Constants2008.h keeps the donor-only statics commented out. INFERRED: 240 from the binary's immediate.
 namespace RBX
 {
-	namespace Network
+	class Constants
 	{
-		bool Server::ClientProxy::replicates(const Instance* instance) const
-		{
-			if (const Script* script = dynamic_cast<const Script*>(instance))
-			{
-				if (script->getScriptId().isNull())
-					return server->names.find(script->getEmbeddedCode()) != server->names.end();
-				else
-					return server->names.find(script->getScriptId().toString()) != server->names.end();
-			}
-			if (dynamic_cast<const Message*>(instance))
-				return false;
-			return true;
-		}
+	public:
+		static int worldStepsPerSec();
+	};
 
-		// INFERRED: name from the slot; the body returns remotePlayer's stored pointer.
-		Player* Server::ClientProxy::findTargetPlayer()
-		{
-			return remotePlayer.get();
-		}
-
-		// INFERRED: name from the slot; the inherited Replicator::sendPhysicsEnabled flag is set.
-		void Server::ClientProxy::onSentMarker(long id)
-		{
-			sendPhysicsEnabled = true;
-		}
+	int Constants::worldStepsPerSec()
+	{
+		return 240;
 	}
 }
