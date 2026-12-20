@@ -222,7 +222,7 @@ client_clientbase_MetadataReflectionSingleton.cpp.obj
 client_rendering_g3d_glg3dcpp_G3DMD2Model.cpp.obj
 client_app_util_MathRadWrap.cpp.obj
 client_rendering_g3d_g3dcpp_debugAssert.cpp.obj
-client_app_v8datamodel_AutoRecover_004f0920.cpp.obj
+client_app_v8datamodel_WeakReferenceCountedPointer_AggregateChunk.cpp.obj
 client_app_gui_UnifiedWidget_init.cpp.obj
 client_app_gui_ArrowPanel.cpp.obj
 client_app_gui_Button.cpp.obj
@@ -874,7 +874,7 @@ client_app_v8datamodel_Humanoid_renderMultiplayer.cpp.obj
 client_app_v8datamodel_ICameraOwner.cpp.obj
 client_app_v8datamodel_ICharacterSubject.cpp.obj
 client_app_v8datamodel_Iequipable.cpp.obj
-client_app_v8datamodel_Inferred_004a4fa0.cpp.obj
+client_app_v8datamodel_Creator_Hint_create.cpp.obj
 client_app_v8datamodel_FactoryProductFlagCreator_create.cpp.obj
 client_app_v8datamodel_append.cpp.obj
 client_app_v8datamodel_InitStatics_PartInstance.cpp.obj
@@ -1602,10 +1602,10 @@ client_win_FunctorInst_0041a150.cpp.obj
 client_win_FunctorInst_0041b040.cpp.obj
 client_win_CWorkspace_onEvent_FinalConstruct.cpp.obj
 client_win_FunctorInst_0042b8b0.cpp.obj
-client_win_FunctorInst_0042b950.cpp.obj
+client_win_holder_PropertyDescriptor.cpp.obj
 client_win_StringConverterCoordinateFrame_convertToString.cpp.obj
 client_win_IObjectSafetyRobloxImpl.cpp.obj
-client_win_Inferred_004178a0.cpp.obj
+client_win_CComContainedObject_CLuaFunction.cpp.obj
 client_win_InstanceExplorer.cpp.obj
 client_win_LDraw2RobloxMapRoot.cpp.obj
 client_win_LDrawEntityLifetime.cpp.obj
@@ -1647,7 +1647,7 @@ client_win_ViewCommandRouting.cpp.obj
 client_win_ViewVerbs.cpp.obj
 client_win_W5_CArrayInt.cpp.obj
 client_win_StdList_SignatureDescriptorItem_Buynode.cpp.obj
-client_win_func_00412cf0.cpp.obj
+client_win_CRobloxWnd_GetMessageMap.cpp.obj
 client_win_BoostSlot_String.cpp.obj
 client_win_ContentItem_SoundId.cpp.obj
 client_win_func_0045d650.cpp.obj
@@ -1713,4 +1713,4 @@ client_rendering_renderlib_RenderDevice_setLight.cpp.obj
 client_rendering_renderlib_Array_ctor.cpp.obj
 client_templates_AutoRecover_00550f60.cpp.obj
 client_network_BoundFuncDesc_Server_int_execute.cpp.obj
-client_win_AutoRecover_007f2bf0.cpp.obj
+client_win_EventData_Instance.cpp.obj

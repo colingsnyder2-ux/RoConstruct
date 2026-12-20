@@ -46,7 +46,7 @@ client_app_unclassified_AutoRecover_007a8290.cpp.
 client_app_unclassified_AutoRecover_007a8380.cpp.
 client_win_CRobloxReportView_setDataModel.cpp.
 client_app_v8datamodel_Local_005640a0_fn_005640a0.cpp.
-client_win_Local_00778840.cpp.
+client_win_CXTPPropertyGridItemMetrics.cpp.
 client_app_unclassified_MovementKeys.cpp.
 client_app_unclassified_System_free_2.cpp.
 client_app_unclassified_System_malloc_2.cpp.
@@ -74,7 +74,7 @@ client_app_script_Creatable_Script_create.cpp.
 client_app_util_func_00555190.cpp.
 libraries_mfc_atl_atlmfc_src_atl_CSimpleStringT_SetString.cpp.
 client_app_util_func_00597080.cpp.
-client_app_v8datamodel_AddrRange_0045c000_0045dfff.cpp.
+client_app_v8datamodel_Table_TextureArgs.cpp.
 client_app_v8datamodel_AddrRange_004f0000_004f1fff.cpp.
 client_app_v8datamodel_BoostAnyHolder_FunctionInstance_clone.cpp.
 client_app_v8datamodel_AutoRecover_0048f220.cpp.
@@ -82,7 +82,7 @@ client_app_v8datamodel_JointsService_dtor.cpp.
 client_app_v8datamodel_AutoRecover_004b19b0.cpp.
 client_app_v8datamodel_AutoRecover_004e7220.cpp.
 client_app_v8datamodel_GlobalSettings_deletingDtorThunk.cpp.
-client_app_v8datamodel_AutoRecover_00579100.cpp.
+client_app_v8datamodel_BoundFuncDesc_DataModel.cpp.
 client_app_v8datamodel_AutoRecover_005e4c60.cpp.
 client_app_v8datamodel_EnumPropDescriptor_SurfaceType.cpp.
 client_app_v8datamodel_AutoRecover_005eea70.cpp.
@@ -174,8 +174,8 @@ client_app_v8world_W5_VecPairInsertN.cpp.
 client_app_v8world_ZN_SpatialChangeMinMax.cpp.
 client_app_v8world_sleepstage2.cpp.
 client_app_v8xml_StringTransform_stripZeroNibbles.cpp.
-client_network_AddrRange_0049a000_0049bfff.cpp.
-client_network_AutoRecover_0049b8e0.cpp.
+client_network_BoundFuncDesc_Players.cpp.
+client_network_BoundFuncDesc_Players_2.cpp.
 client_network_Bitstream__0071f210.cpp.
 client_network_Client__004968f0.cpp.
 client_network_Item.cpp.
@@ -288,12 +288,12 @@ client_templates_machinery__006a165b.cpp.
 libraries_crt_onexit.cpp.
 client_win_AutoRecover_00401000.cpp.
 client_win_AutoRecover_00469c60.cpp.
-client_win_AutoRecover_0048dca0.cpp.
+client_win_holder_Instance.cpp.
 client_win_CRobloxApp_openObjectBrowser.cpp.
 client_win_BadCast.cpp.
 client_win_BrowserViewExternalFactory.cpp.
 libraries_mfc_atl_atlmfc_src_atl_CString_operatorPlus.cpp.
-client_win_ChildFrm__00412b80.cpp.
+client_win_CRbxChildFrame.cpp.
 client_win_DocumentUrl.cpp.
 client_win_DxUserInputMath.cpp.
 client_win_DxUserInput_configure.cpp.
