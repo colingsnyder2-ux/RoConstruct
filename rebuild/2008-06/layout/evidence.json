@@ -22068,108 +22068,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/libraries/libpng/Png6pngerror.cpp": {
-  "source": "rebuild/2008-06/native-classes/Png6pngerror.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.6 /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.6 /TC"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/libpng/Png6pngget.cpp": {
-  "source": "rebuild/2008-06/native-classes/Png6pngget.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD /DZLIB_WINAPI /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.6 /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD /DZLIB_WINAPI /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.6 /TC",
-     "// libpng 1.2.6; inactive pending reference, provider, ABI and runtime checks."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/libpng/Png6pngrtran.cpp": {
-  "source": "rebuild/2008-06/native-classes/Png6pngrtran.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD /DZLIB_WINAPI /fp:fast /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.6 /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD /DZLIB_WINAPI /fp:fast /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.6 /TC"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/libpng/Png7pngrtran.cpp": {
-  "source": "rebuild/2008-06/native-classes/Png7pngrtran.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD /DZLIB_WINAPI /fp:fast /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.7 /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD /DZLIB_WINAPI /fp:fast /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.7 /TC",
-     "// libpng 1.2.7 read transforms; inactive pending reference, provider, ABI and runtime checks."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/libpng/Png6pngrutil.cpp": {
-  "source": "rebuild/2008-06/native-classes/Png6pngrutil.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD /DZLIB_WINAPI /fp:fast /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.6 /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD /DZLIB_WINAPI /fp:fast /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.6 /TC"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/libpng/Png7pngtrans.cpp": {
-  "source": "rebuild/2008-06/native-classes/Png7pngtrans.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD /DZLIB_WINAPI /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.7 /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD /DZLIB_WINAPI /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.7 /TC",
-     "// libpng 1.2.7 transforms; inactive pending reference, provider, ABI and runtime checks."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/libpng/Png6pngtrans.cpp": {
-  "source": "rebuild/2008-06/native-classes/Png6pngtrans.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD /DZLIB_WINAPI /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.6 /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD /DZLIB_WINAPI /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.6 /TC",
-     "// libpng 1.2.6; inactive pending reference, provider, ABI and runtime checks."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/humanoid/HumanoidExtraA.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n257_client_app_humanoid_HumanoidExtraA.cpp",
   "build": {
@@ -25981,200 +25879,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/libraries/boost/libs/filesystem/src/Operations.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/NativeRegisterNames3.cpp",
-   "rebuild/2008-06/native-classes/RakSleep2008.cpp"
-  ],
-  "build": {
-   "flags": ""
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/libraries/boost/libs/program_options/src/Convert.cpp": {
-  "source": "rebuild/2008-06/native-classes/Boostconvert.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/program_options/src"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/program_options/src",
-     "// Copyright Vladimir Prus 2004.",
-     "// Distributed under the Boost Software License, Version 1.0.",
-     "// (See accompanying file LICENSE_1_0.txt",
-     "// or copy at http://www.boost.org/LICENSE_1_0.txt)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/boost/libs/program_options/src/Options_description.cpp": {
-  "source": "rebuild/2008-06/native-classes/Boostoptions_description.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/program_options/src"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/program_options/src",
-     "// Copyright Vladimir Prus 2002-2004.",
-     "// Copyright Bertolt Mildner 2004.",
-     "// Distributed under the Boost Software License, Version 1.0.",
-     "// (See accompanying file LICENSE_1_0.txt",
-     "// or copy at http://www.boost.org/LICENSE_1_0.txt)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/boost/libs/program_options/src/Value_semantic.cpp": {
-  "source": "rebuild/2008-06/native-classes/Boostvalue_semantic.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/program_options/src"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/program_options/src",
-     "// Copyright Vladimir Prus 2004.",
-     "// Distributed under the Boost Software License, Version 1.0.",
-     "// (See accompanying file LICENSE_1_0.txt",
-     "// or copy at http://www.boost.org/LICENSE_1_0.txt)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/boost/libs/python/src/Tuple.cpp": {
-  "source": "rebuild/2008-06/native-classes/TmplInst_0058b1c0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
-     "// 0058b1c0 is boost::any::holder<RBX::Reflection::Tuple>::clone, not holder<std::vector<Value>> as the identity",
-     "// registry names it: its vtable 0083193c holds type() 0058b1b0, which returns the type descriptor 00946340",
-     "// .?AUTuple@Reflection@RBX@@ (the holder<vector<Value>> twin 005acd10 sits in vtable 008345c8 whose type() 005acd00",
-     "// returns 0092bf60 .?AV?$vector@VValue@...). Its holder constructor 0058b160 copies the Tuple through the",
-     "// vector<Value> copy constructor 0055fed0. Explicit instantiation of the Tuple holder."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/boost/libs/regex/src/Instances.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_005acee0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// 005acee0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)",
-     "// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('assign', 'functionN', 'void')]"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/boost/libs/signals/src/Connection.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/ViewNewPartChunkChildRemoved.cpp",
-   "rebuild/2008-06/native-classes/Boostconnection.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/partchunk-profile /I{headers}/variants/part-embedded /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::ViewNew::PartChunk::onChildRemoved 004e73b0 (inactive), a row of the original ViewNew Part unit.",
-     "// Identity: ViewNew/PartChunk.h (the PartChunk ctor 004eaae0 binds slot 004e73b0 to Instance::event_childRemoved",
-     "// 00973c6c into childRemovedConnection +0x6c, see ViewNewPartChunkRecovery2008.cpp). Thiscall, ret 8 (shared_ptr by",
-     "// value): child.get() against specialShape +0xd4, then scoped_connection +0xa8 disconnect 00595230, specialShape =",
-     "// NULL and invalidateMesh 004e6740. Flags and includes follow ViewNewPartChunkRecovery2008.cpp, which defines the",
-     "// Client/RbxView/Part.cpp PartChunk::onChildRemoved."
-    ]
-   },
-   {
-    "line": 14,
-    "text": [
-     "// 004e73b0"
-    ]
-   },
-   {
-    "line": 25,
-    "text": [
-     "// Boost.Signals library"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/boost/libs/signals/src/Named_slot_map.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/Thunk_0056ab60.cpp",
-   "rebuild/2008-06/native-classes/Boostnamed_slot_map.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/signals/src /I{headers}/../native-classes"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/libraries/boost/libs/signals/src/Signal_base.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_00572230.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: best-effort draft. Layouts guessed from the disassembly; not compiled or diffed.",
-     "// The code looks like a boost::signals named_slot_map clear loop: walk each group, erase its slot list, then erase the group."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/boost/libs/signals/src/Trackable.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/Boosttrackable.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00594ec0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/libraries/boost/libs/thread/src/Exceptions.cpp": {
-  "source": "rebuild/2008-06/native-classes/BoostThreadExceptions.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3",
-     "// Copyright (C) 2001-2003",
-     "// William E. Kempf",
-     "//",
-     "//  Distributed under the Boost Software License, Version 1.0. (See accompanying",
-     "//  file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/boost/libs/thread/src/Mutex.cpp": {
-  "source": "rebuild/2008-06/native-classes/GuidRegistryCriticalSection.cpp",
-  "build": {},
-  "notes": []
- },
  "rebuild/2008-06/layout/libraries/g3d/source/glg3dcpp/GLenumtostring.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_00483a00.cpp",
   "build": {
@@ -26189,162 +25893,6 @@
      "// INFERRED: The disassembly is truncated after GL_TEXTURE_COORD_ARRAY_SIZE_EXT (0x8088). Cases past it, including 0x84f5, are not recovered.",
      "// INFERRED: The default target 0x484719 is not visible. \"UNKNOWN\" is a guess.",
      "// INFERRED: POINT_BIT's value is a guess. 0x0001 is taken by GL_ONE, so 0x0002 is used here."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/libpng/Png.cpp": {
-  "source": "rebuild/2008-06/native-classes/Png5png.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC",
-     "// libpng 1.2.5 core, inactive pending identity and runtime checks."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/libpng/Pngerror.cpp": {
-  "source": "rebuild/2008-06/native-classes/Png5pngerror.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/libpng/Pngget.cpp": {
-  "source": "rebuild/2008-06/native-classes/Png5pngget.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/libpng/Pngmem.cpp": {
-  "source": "rebuild/2008-06/native-classes/Png5pngmem.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/libpng/Pngread.cpp": {
-  "source": "rebuild/2008-06/native-classes/Png5pngread.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/libpng/Pngrtran.cpp": {
-  "source": "rebuild/2008-06/native-classes/Png5pngrtran.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/libpng/Pngrutil.cpp": {
-  "source": "rebuild/2008-06/native-classes/Png5pngrutil.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/libpng/Pngset.cpp": {
-  "source": "rebuild/2008-06/native-classes/Png5pngset.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/libpng/Pngtrans.cpp": {
-  "source": "rebuild/2008-06/native-classes/Png5pngtrans.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/libpng/Pngwrite.cpp": {
-  "source": "rebuild/2008-06/native-classes/Png6pngwrite.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD /DZLIB_WINAPI /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.6 /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD /DZLIB_WINAPI /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.6 /TC",
-     "// libpng 1.2.6 writer; inactive pending reference, provider, ABI and runtime checks."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/libpng/Pngwutil.cpp": {
-  "source": "rebuild/2008-06/native-classes/Png5pngwutil.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
     ]
    }
   ]
@@ -47277,5 +46825,457 @@
     ]
    }
   ]
+ },
+ "rebuild/2008-06/layout/libraries/libpng/png.cpp": {
+  "source": "rebuild/2008-06/native-classes/Png5png.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC",
+     "// libpng 1.2.5 core, inactive pending identity and runtime checks."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/libpng/png6pngerror.cpp": {
+  "source": "rebuild/2008-06/native-classes/Png6pngerror.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.6 /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.6 /TC"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/libpng/png6pngget.cpp": {
+  "source": "rebuild/2008-06/native-classes/Png6pngget.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD /DZLIB_WINAPI /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.6 /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD /DZLIB_WINAPI /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.6 /TC",
+     "// libpng 1.2.6; inactive pending reference, provider, ABI and runtime checks."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/libpng/png6pngrtran.cpp": {
+  "source": "rebuild/2008-06/native-classes/Png6pngrtran.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD /DZLIB_WINAPI /fp:fast /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.6 /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD /DZLIB_WINAPI /fp:fast /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.6 /TC"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/libpng/png6pngrutil.cpp": {
+  "source": "rebuild/2008-06/native-classes/Png6pngrutil.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD /DZLIB_WINAPI /fp:fast /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.6 /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD /DZLIB_WINAPI /fp:fast /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.6 /TC"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/libpng/png6pngtrans.cpp": {
+  "source": "rebuild/2008-06/native-classes/Png6pngtrans.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD /DZLIB_WINAPI /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.6 /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD /DZLIB_WINAPI /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.6 /TC",
+     "// libpng 1.2.6; inactive pending reference, provider, ABI and runtime checks."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/libpng/png7pngrtran.cpp": {
+  "source": "rebuild/2008-06/native-classes/Png7pngrtran.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD /DZLIB_WINAPI /fp:fast /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.7 /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD /DZLIB_WINAPI /fp:fast /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.7 /TC",
+     "// libpng 1.2.7 read transforms; inactive pending reference, provider, ABI and runtime checks."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/libpng/png7pngtrans.cpp": {
+  "source": "rebuild/2008-06/native-classes/Png7pngtrans.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD /DZLIB_WINAPI /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.7 /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD /DZLIB_WINAPI /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.7 /TC",
+     "// libpng 1.2.7 transforms; inactive pending reference, provider, ABI and runtime checks."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/libpng/pngerror.cpp": {
+  "source": "rebuild/2008-06/native-classes/Png5pngerror.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/libpng/pngget.cpp": {
+  "source": "rebuild/2008-06/native-classes/Png5pngget.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/libpng/pngmem.cpp": {
+  "source": "rebuild/2008-06/native-classes/Png5pngmem.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/libpng/pngread.cpp": {
+  "source": "rebuild/2008-06/native-classes/Png5pngread.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/libpng/pngrtran.cpp": {
+  "source": "rebuild/2008-06/native-classes/Png5pngrtran.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/libpng/pngrutil.cpp": {
+  "source": "rebuild/2008-06/native-classes/Png5pngrutil.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/libpng/pngset.cpp": {
+  "source": "rebuild/2008-06/native-classes/Png5pngset.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/libpng/pngtrans.cpp": {
+  "source": "rebuild/2008-06/native-classes/Png5pngtrans.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/libpng/pngwrite.cpp": {
+  "source": "rebuild/2008-06/native-classes/Png6pngwrite.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD /DZLIB_WINAPI /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.6 /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD /DZLIB_WINAPI /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.6 /TC",
+     "// libpng 1.2.6 writer; inactive pending reference, provider, ABI and runtime checks."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/libpng/pngwutil.cpp": {
+  "source": "rebuild/2008-06/native-classes/Png5pngwutil.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/libpng-1.2.5 /TC"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/boost/libs/filesystem/src/operations.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/NativeRegisterNames3.cpp",
+   "rebuild/2008-06/native-classes/RakSleep2008.cpp"
+  ],
+  "build": {
+   "flags": ""
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/libraries/boost/libs/program_options/src/convert.cpp": {
+  "source": "rebuild/2008-06/native-classes/Boostconvert.cpp",
+  "build": {
+   "flags": "/O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/program_options/src"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/program_options/src",
+     "// Copyright Vladimir Prus 2004.",
+     "// Distributed under the Boost Software License, Version 1.0.",
+     "// (See accompanying file LICENSE_1_0.txt",
+     "// or copy at http://www.boost.org/LICENSE_1_0.txt)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/boost/libs/program_options/src/options_description.cpp": {
+  "source": "rebuild/2008-06/native-classes/Boostoptions_description.cpp",
+  "build": {
+   "flags": "/O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/program_options/src"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/program_options/src",
+     "// Copyright Vladimir Prus 2002-2004.",
+     "// Copyright Bertolt Mildner 2004.",
+     "// Distributed under the Boost Software License, Version 1.0.",
+     "// (See accompanying file LICENSE_1_0.txt",
+     "// or copy at http://www.boost.org/LICENSE_1_0.txt)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/boost/libs/program_options/src/value_semantic.cpp": {
+  "source": "rebuild/2008-06/native-classes/Boostvalue_semantic.cpp",
+  "build": {
+   "flags": "/O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/program_options/src"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/program_options/src",
+     "// Copyright Vladimir Prus 2004.",
+     "// Distributed under the Boost Software License, Version 1.0.",
+     "// (See accompanying file LICENSE_1_0.txt",
+     "// or copy at http://www.boost.org/LICENSE_1_0.txt)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/boost/libs/python/src/tuple.cpp": {
+  "source": "rebuild/2008-06/native-classes/TmplInst_0058b1c0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
+     "// 0058b1c0 is boost::any::holder<RBX::Reflection::Tuple>::clone, not holder<std::vector<Value>> as the identity",
+     "// registry names it: its vtable 0083193c holds type() 0058b1b0, which returns the type descriptor 00946340",
+     "// .?AUTuple@Reflection@RBX@@ (the holder<vector<Value>> twin 005acd10 sits in vtable 008345c8 whose type() 005acd00",
+     "// returns 0092bf60 .?AV?$vector@VValue@...). Its holder constructor 0058b160 copies the Tuple through the",
+     "// vector<Value> copy constructor 0055fed0. Explicit instantiation of the Tuple holder."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/boost/libs/regex/src/instances.cpp": {
+  "source": "rebuild/2008-06/native-classes/FunctorInst_005acee0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
+     "// 005acee0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)",
+     "// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('assign', 'functionN', 'void')]"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/boost/libs/signals/src/connection.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/ViewNewPartChunkChildRemoved.cpp",
+   "rebuild/2008-06/native-classes/Boostconnection.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/partchunk-profile /I{headers}/variants/part-embedded /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// 2008-06 native RBX::ViewNew::PartChunk::onChildRemoved 004e73b0 (inactive), a row of the original ViewNew Part unit.",
+     "// Identity: ViewNew/PartChunk.h (the PartChunk ctor 004eaae0 binds slot 004e73b0 to Instance::event_childRemoved",
+     "// 00973c6c into childRemovedConnection +0x6c, see ViewNewPartChunkRecovery2008.cpp). Thiscall, ret 8 (shared_ptr by",
+     "// value): child.get() against specialShape +0xd4, then scoped_connection +0xa8 disconnect 00595230, specialShape =",
+     "// NULL and invalidateMesh 004e6740. Flags and includes follow ViewNewPartChunkRecovery2008.cpp, which defines the",
+     "// Client/RbxView/Part.cpp PartChunk::onChildRemoved."
+    ]
+   },
+   {
+    "line": 14,
+    "text": [
+     "// 004e73b0"
+    ]
+   },
+   {
+    "line": 25,
+    "text": [
+     "// Boost.Signals library"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/boost/libs/signals/src/named_slot_map.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/Thunk_0056ab60.cpp",
+   "rebuild/2008-06/native-classes/Boostnamed_slot_map.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/signals/src /I{headers}/../native-classes"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/libraries/boost/libs/signals/src/signal_base.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_00572230.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: best-effort draft. Layouts guessed from the disassembly; not compiled or diffed.",
+     "// The code looks like a boost::signals named_slot_map clear loop: walk each group, erase its slot list, then erase the group."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/boost/libs/signals/src/trackable.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/Boosttrackable.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00594ec0.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/libraries/boost/libs/thread/src/exceptions.cpp": {
+  "source": "rebuild/2008-06/native-classes/BoostThreadExceptions.cpp",
+  "build": {
+   "flags": "/O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3",
+     "// Copyright (C) 2001-2003",
+     "// William E. Kempf",
+     "//",
+     "//  Distributed under the Boost Software License, Version 1.0. (See accompanying",
+     "//  file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/boost/libs/thread/src/mutex.cpp": {
+  "source": "rebuild/2008-06/native-classes/GuidRegistryCriticalSection.cpp",
+  "build": {},
+  "notes": []
  }
 }

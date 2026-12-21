@@ -1,10 +1,10 @@
 // =============================================================================
-// Mutex.cpp
+// tuple.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/libraries/boost/libs/thread/src/Mutex.cpp
+//   Path    : rebuild/2008-06/layout/libraries/boost/libs/python/src/tuple.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,20 +16,21 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <windows.h>
-#include <boost/thread/exceptions.hpp>
+#include <map>
+#include <set>
+#include <list>
+#include <vector>
+#include <string>
+#include <algorithm>
+#include <functional>
+#include <memory>
+#include <boost/shared_ptr.hpp>
+#include <boost/weak_ptr.hpp>
+#include <boost/function.hpp>
+#include <boost/bind.hpp>
+#include <boost/any.hpp>
+#include "reflection/type.h"
+#include "reflection/reflection.h"
+#include "util/Object.h"
 
-namespace RBX
-{
-void* newGuidRegistryCriticalSection()
-{
-    try {
-        CRITICAL_SECTION* section = new CRITICAL_SECTION;
-        if (section == 0) throw boost::thread_resource_error();
-        InitializeCriticalSection(section);
-        return section;
-    } catch (...) {
-        throw boost::thread_resource_error();
-    }
-}
-}
+template class boost::any::holder<RBX::Reflection::Tuple>;

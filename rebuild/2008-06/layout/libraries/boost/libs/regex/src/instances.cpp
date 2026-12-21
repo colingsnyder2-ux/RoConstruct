@@ -1,10 +1,10 @@
 // =============================================================================
-// Tuple.cpp
+// instances.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/libraries/boost/libs/python/src/Tuple.cpp
+//   Path    : rebuild/2008-06/layout/libraries/boost/libs/regex/src/instances.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,21 +16,14 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <map>
-#include <set>
-#include <list>
-#include <vector>
+// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('assign', 'functionN', 'void')]
 #include <string>
-#include <algorithm>
-#include <functional>
-#include <memory>
+#include <vector>
 #include <boost/shared_ptr.hpp>
-#include <boost/weak_ptr.hpp>
-#include <boost/function.hpp>
 #include <boost/bind.hpp>
-#include <boost/any.hpp>
-#include "reflection/type.h"
-#include "reflection/reflection.h"
-#include "util/Object.h"
-
-template class boost::any::holder<RBX::Reflection::Tuple>;
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "script/ScriptContext.h"
+typedef boost::_bi::bind_t<void,boost::_mfi::mf0<void,RBX::ScriptContext>,boost::_bi::list1<boost::_bi::value<boost::shared_ptr<RBX::ScriptContext> > > > F;
+template void boost::function0<void, std::allocator<boost::function_base> >::assign_to<F>(const F&);
