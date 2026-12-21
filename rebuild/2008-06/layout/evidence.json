@@ -26635,26 +26635,6 @@
   "build": {},
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/util/FactoryProductCreators2008Html.cpp": {
-  "source": "rebuild/2008-06/native-classes/FactoryProductCreators2008Html.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
-     "// 2008-06 native FactoryProduct<C, D, N>::creator static members: their dynamic initializers (??__E?creator@...)",
-     "// and atexit destructors (??__F?creator@...) in 007ee760..007fe8b0 (inactive). The donor 2007 util/Object.h defines",
-     "// Creator()/~Creator() and `creator` in the header; the native util/Object.h only declares them, so this unit is",
-     "// their definition (the pattern of AppUnit400_2008Creators.cpp for Creator::create()). Creator() ends with",
-     "// isConstructed = 666: iOS 2013 Object.h asserts Creator::wasConstructed() (isConstructed == 0x29a) and each 2008",
-     "// initializer stores 0x29a to its own instantiation. Byte-proved per class by native_creator_gate.py."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/SoundClassName.cpp": {
   "source": "rebuild/2008-06/native-classes/SoundClassName.cpp",
   "build": {},
@@ -28110,76 +28090,6 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /GS- /EHsc /MD /fp:fast /D_AFXDLL /GS-"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/network/NetworkClientServer2008Client.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_flags_NetworkClient.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::Network::Client (inactive); evidence in native-headers/Network/Client2008.h.",
-     "// Verified by tests/record_native_network_client_server2008.py. Original bodies: constructor 004a0990,",
-     "// DescribedCreatable<Client> 0049ff10, FactoryProduct<Client> 0049eef0 / ~FactoryProduct 0049edb0, destructor",
-     "// 0049f2e0 (deleting 0049f4e0), classDescriptor 0049eb30 (atexit 007fba60)."
-    ]
-   },
-   {
-    "line": 27,
-    "text": [
-     "// Real Creator::create (beats stand-in 007f18c0.obj which lacked +0x10 RBX::Object upcast)",
-     "// inline (select-any): Fn_0049a260.obj links first and provides the 0049a260 body; a non-inline",
-     "// specialization here was a nodup COMDAT and a duplicate definition (tl lane, 12-13)."
-    ]
-   },
-   {
-    "line": 38,
-    "text": [
-     "// 0049fa40: SignalDescImpl<3, void(std::string, int, std::string)>::GenericSlotAdapter::operator() of",
-     "// event_ConnectionFailed (00970bb4). The binary's RTTI names SignalDescImpl<3, ...>::GenericSlotAdapter",
-     "// (004a0900); its boost::function invoker 0049fd90 (function vtable 00822fa8) calls this body. Same shape as the",
-     "// arity-1 adapter in reflection/signal.h: Arguments(3) (0041b170), any::operator= per argument (string 00417230,",
-     "// int holder vtable 008106cc), then wrapper->execute (GenericSlotWrapper slot 1). The core header declares the",
-     "// operator only; the definition lives here like the FactoryProduct members above."
-    ]
-   },
-   {
-    "line": 63,
-    "text": [
-     "// 0049fd90: the boost::function<void(std::string, int, std::string)> invoker of that adapter (function vtable",
-     "// 00822fa8 slot 1): copies both strings and calls 0049fa40 on the stored functor."
-    ]
-   },
-   {
-    "line": 72,
-    "text": [
-     "// 0049fc50: ServiceProvider::find<Client>() const (320 B), the only callee of Client::clientIsPresent 0049fe20",
-     "// (call at 0049fe33). Same template body as TeamsServiceFind.cpp / WorkspaceServiceFind.cpp: getClassIndex<Client>",
-     "// (call_once 00557330 on callDoGetClassIndex<Client> 0049f200, doGetClassIndex 0049f030), serviceArray.resize",
-     "// 004124c0, then findServiceByClassName 00572a90 with Client::className() inlined to Name::declare<sClient>",
-     "// (call_once on callDoDeclare 004968f0, doDeclare 004961d0 over sClient 00938c88), shared_ptr assign 004025b0 and",
-     "// the out-of-line ~shared_ptr<Instance> 00600660."
-    ]
-   },
-   {
-    "line": 154,
-    "text": [
-     "// INFERRED: the ServiceProvider Closing event, defined exactly as the unit-local class in DataModelClose.cpp",
-     "// (an empty class: RTTI .?AV?$Listener@VServiceProvider@RBX@@VClosing@2@@RBX@@ names it a class; 0049f130",
-     "// receives it by value and never reads it, ret 8 = source pointer + the one-byte event slot)."
-    ]
-   },
-   {
-    "line": 164,
-    "text": [
-     "// 0049f130 (Listener<ServiceProvider, Closing> slot 0, entered through the +0x144 subobject; inlines",
-     "// disconnect 0049f0f0 with 3000). The complete RBX::Closing follows the unit-local definition in",
-     "// DataModelClose.cpp (the native v8tree/Service.h only forward-declares it), defined above."
     ]
    }
   ]
@@ -32696,114 +32606,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8world/ContactUnit2008Manager.cpp": {
-  "source": "rebuild/2008-06/native-classes/ContactUnit2008Manager.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// 2008-06 native rows of the original ContactManager unit (0060cae0..0060dd5f) that need no ContactManager, Primitive",
-     "// or World layout (inactive): getHit(Ray, vector*, ...) 0060db10, intersectingOthers(Array, float) 0060dc10 and",
-     "// intersectingOthers(Primitive*, float) 0060dcd0, plus the G3D::Array<Contact*> resize / append instances 0060cfd0 /",
-     "// 0060d0d0 (used there by onPrimitiveGeometryTypeChanged 0060d8e0), and the World callers getHit(Ray, Array*, ...)",
-     "// 0060d6e0, onNewPair 0060d8b0 and onPrimitiveGeometryTypeChanged 0060d8e0 (World members from World2008.h), against native-headers/v8world/ContactManager2008.h. Verified by tests/record_native_contact_unit2008.py.",
-     "// Contact2008.h builds on the native 2008 Edge (AppUnit658/Edge.h -> IPipelined2008.h), shared with Primitive2008.h."
-    ]
-   },
-   {
-    "line": 14,
-    "text": [
-     "// World::update 005e9520, insertContact 005e9260 and destroyContact 005e9280 (called by getHit 0060d6e0, onNewPair",
-     "// 0060d8b0 and onPrimitiveGeometryTypeChanged 0060d8e0) are declared by the native World2008.h."
-    ]
-   },
-   {
-    "line": 17,
-    "text": [
-     "// SpatialHash::onPrimitiveExtentsChanged 0065abd0 for the 0060cc50 forwarder."
-    ]
-   },
-   {
-    "line": 20,
-    "text": [
-     "// G3D vendor template members the original emits in this unit (evidence names 0060cfd0 / 0060d0d0)."
-    ]
-   },
-   {
-    "line": 26,
-    "text": [
-     "// 0060cc50 (registry func_0060cc50; donor ContactManager::onPrimitiveExtentsChanged): `mov ecx, [ecx]` (spatialHash",
-     "// +0x0) and a tail jump to SpatialHash::onPrimitiveExtentsChanged 0065abd0; callers World 005e91c0 / 005e91d0."
-    ]
-   },
-   {
-    "line": 33,
-    "text": [
-     "// 0060d630"
-    ]
-   },
-   {
-    "line": 44,
-    "text": [
-     "// 0060d6e0. PARKED near miss (141 bytes against 139): the target keeps `stopped` in the dead stack slot of the",
-     "// `inside` argument ([esp+0x20], after `inside` is loaded into ebx), this build adds a push ecx slot ([esp+0xf]);",
-     "// every call, constant and branch agrees. Rejected: declaring `stopped` before world->update() (same 141 bytes);",
-     "// /fp:fast flags line (141; it did make G3D::Array<const Primitive*>::resize 005cc9a0 exact). Three trials: parked."
-    ]
-   },
-   {
-    "line": 72,
-    "text": [
-     "// 0060cc00 (registry placeholder func_0060cc00; `ret 8`, callers SpatialHash 0065a92e / 0065abba, the pair release",
-     "// path beside onNewPair 0060d8b0): donor ContactManager::onReleasePair with the 2008 NULL test: Primitive::getContact",
-     "// 005e7d30, then World::destroyContact 005e9280 through world (+0x4). GUARDED: v8world/ContactManager2008.h does not",
-     "// declare it (header proposal `void onReleasePair(Primitive* p0, Primitive* p1);` after onNewPair). A scratch build",
-     "// with that line is byte-identical (38 bytes, relocs masked)."
-    ]
-   },
-   {
-    "line": 84,
-    "text": [
-     "// 0060d8b0"
-    ]
-   },
-   {
-    "line": 91,
-    "text": [
-     "// 0060d8e0. Same 278 bytes; not counted while identity-registry names 0060cfd0 / 0060d0d0 Array<void const*>",
-     "// resize / append (library replay) and binds Array<Contact*>::resize(int, bool) to 005025c0 (registry proposal)."
-    ]
-   },
-   {
-    "line": 107,
-    "text": [
-     "// 0060db10"
-    ]
-   },
-   {
-    "line": 116,
-    "text": [
-     "// 0060dc10"
-    ]
-   },
-   {
-    "line": 128,
-    "text": [
-     "// 0060dcd0"
-    ]
-   },
-   {
-    "line": 137,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/script/GenericSlotWrapperDtor.cpp": {
   "source": "rebuild/2008-06/native-classes/GenericSlotWrapperDtor.cpp",
   "build": {
@@ -33798,148 +33600,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/script/ScriptContext2008State.cpp": {
-  "source": "rebuild/2008-06/native-classes/ScriptContext2008State.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-function-pod-vtable",
-     "// 2008-06 native RBX::ScriptContext script bookkeeping rows (inactive): removeScript 005ad030 (with disassociateState"
-    ]
-   },
-   {
-    "line": 23,
-    "text": [
-     "// INFERRED: the per-type item index of Association<Associated>. util/Association.h has a private member",
-     "// template `index<U>()` holding `static const unsigned int i = count()++;`, shared by contains/remove/get of one U",
-     "// (005aae90, 005aaf20 and get 005acd70 all use guard 00976be4 / value 00976be0 and bump count() 00971a80). The",
-     "// read-only donor util/Association.h declares no index(), so this file-local helper keeps one static per U and",
-     "// returns it by const reference (the guard is re-tested at every use, as in the target)."
-    ]
-   },
-   {
-    "line": 38,
-    "text": [
-     "// 005aae90 (registry placeholder func_005aae90): Association<Instance>::contains<Lua::ThreadRef::NodePtr>, called by"
-    ]
-   },
-   {
-    "line": 47,
-    "text": [
-     "// 005aaf20 (registry placeholder func_005aaf20): Association<Instance>::remove<Lua::ThreadRef::NodePtr> (virtual"
-    ]
-   },
-   {
-    "line": 61,
-    "text": [
-     "// disassociateState (inlined into removeScript 005ad030: ThreadRef node association at Script +0xec)"
-    ]
-   },
-   {
-    "line": 73,
-    "text": [
-     "// INFERRED: the file-static context counter of the original ScriptContext unit (dword 00976b74; decremented by",
-     "// closeState 005ae280, incremented by openState 005aefa0, which keeps its own copy in ScriptContextRecovery_005aefa0.cpp)."
-    ]
-   },
-   {
-    "line": 77,
-    "text": [
-     "// 005ae280 (registry placeholder func_005ae280, 524 B; catch funclet prints the std::exception text): identity from",
-     "// 00594060 on commandLineSandbox +0x13c, ThreadRef::Node::get 00593cb0 + eraseAllRefs 00594210, std::set<Script*> copy",
-     "// 005aca50 of scripts +0x15c, for_each 005ac450 with bind(&disassociateState 005ad000, this, _1), scoped_ptr reset of",
-     "// yieldEvent +0x1a8 (~vector<WaitingThread> 005ad190), \"Exception thrown while cleaning up Lua: %s\" 00834728,",
-     "// lua_close 00623e30, contextCount 00976b74, LuaAllocator::getHeapStats 005c8960 / clearHeapMax 005c8930 on",
-     "// allocator +0x1f0 and \"Script memory leaks...\" 008346fc. 2008 difference: no \"Script Heap Stats\" info line."
-    ]
-   },
-   {
-    "line": 120,
-    "text": [
-     "// 005ad030"
-    ]
-   },
-   {
-    "line": 133,
-    "text": [
-     "// 005ac610 (donor reportError with the 2008 differences: the \"%s\" error line is printed first; with stack tracing off",
-     "// it is printed once more (jump 005ac84f); at most 12 levels, \"%s, line %d[ - %s %s]\" per level, \"   stack end\" only",
-     "// when the walk ran out of levels before the cap)."
-    ]
-   },
-   {
-    "line": 175,
-    "text": [
-     "// 005afd60 (donor onServiceProvider without the Instance::onServiceProvider call: the original has none between the",
-     "// statsItem release (00456e80 at 005afdf5) and the newProvider test (005afdfa), as in Script::onServiceProvider 00586bf0).",
-     "// Calls: removeListener 005e5a80 (+0x170 RunTransition, +0x130 Heartbeat), closeState 005ae280, setParent 0055a8f0,",
-     "// create<StatsService> 00458610, create<Stats::Item, const char*> 005adb70 (\"Lua\" 0083498c),",
-     "// createBoundChildItem<bool> 004b60c0 (\"disabled\" 00834980, scriptsDisabled +0x1ac), createChildItem<int> 005a55a0",
-     "// (\"threads\" 00834978, getThreadCount 005a9120), create<RunService> 004530f0, shared_from 00618a40, addListener 004218a0."
-    ]
-   },
-   {
-    "line": 220,
-    "text": [
-     "// 005abf90 (static pushArguments of the donor; bound by executeInNewThread 005b0480 through function_obj vtable",
-     "// 008345ac): checked vector iteration calling LuaArguments::push 005aba50 per value, summing the pushed counts."
-    ]
-   },
-   {
-    "line": 231,
-    "text": [
-     "// readResults of the donor is the existing native body 005ad6d0 (Inferred_005ad6d0.cpp, placeholder name",
-     "// sub_005ad6d0, bound through function_obj vtable 008345b4); referenced here rather than duplicated."
-    ]
-   },
-   {
-    "line": 238,
-    "text": [
-     "// 005b0480: auto_ptr result cleared first (005b04a9), readResults bound with boost::ref(result) constructed before the",
-     "// pushArguments bind (right-to-left argument order), then executeInNewThread(..., closures) 005af940."
-    ]
-   },
-   {
-    "line": 253,
-    "text": [
-     "// INFERRED: 005b03b0 binds two trivial free functions, identical-code folded in the client: readResults 0047d410",
-     "// (a bare ret, void(lua_State*, size_t), function_obj vtable 00834564) and pushArguments 00416690 (xor eax,eax; ret:",
-     "// size_t(lua_State*) returning 0, function_obj vtable 0083456c). The names are not in the client."
-    ]
-   },
-   {
-    "line": 265,
-    "text": [
-     "// 005b03b0"
-    ]
-   },
-   {
-    "line": 271,
-    "text": [
-     "// 005aeb80 (registry placeholder func_005aeb80, 323 B, ret 0x44 = thread + two boost::function closures by",
-     "// (lua_gettop 00611c10; PushArgumentsClosure operator() 00595b90; resume(thread, narg) 005ae0d0 compared with Error 2;",
-     "// ReadResultsClosure operator() 005aae30 inside try with a catch(...) funclet that pops and rethrows; lua_settop",
-     "// 00611c20 with -1 - returnCount). 2008 difference: the error text comes from Lua::LuaArguments(thread, -1) 0061c790",
-     "// (script/ScriptContext.h) instead of lua_tostring; then lua_settop(thread, 0) and std::runtime_error 00409d50."
-    ]
-   },
-   {
-    "line": 307,
-    "text": [
-     "// 005af940 (registry placeholder func_005af940, 1049 B, ret 0x4c = identity, script, name + two boost::function closures",
-     "// openState 005aefa0; CmdLine (3) builds commandLineSandbox (+0x13c, thread at +0x154) from lua_newthread(globalState",
-     "// +0x138) 00612f60 via ThreadRef 00593e40 / operator= 00594100 / ~ThreadRef 00594380, sandboxThread 005a8660,",
-     "// setThreadIdentity 005aeaf0, lua_settop(-2) 00611c20; \"Unable to create ...\" through StandardOut print 005693a0 and",
-     "// std::runtime_error 00409d50; ScopedPopper(L, 1); \"=\" + (name or \"Script\"); luaL_loadbuffer 006114a0; the 2008 error",
-     "// text comes from Lua::LuaArguments(newThread, -1) 0061c790 (as in resume 005aeb80); resume(newThread, closures) 005aeb80."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/InsertObjectAction.cpp": {
   "source": "rebuild/2008-06/native-classes/InsertObjectAction.cpp",
   "build": {
@@ -34638,22 +34298,6 @@
      "// RefPropDescriptor<Instance, Instance>::equalValues (live undef from OneBuildLayoutInstance / v8tree Instance descriptors):",
      "// the one RefPropDescriptor instance whose equalValues no unit emitted. Body as in RefPropDescriptorMembers.cpp",
      "// (getValue(a) == getValue(b), the donor reflection.h inline body)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/reflection/LuaArguments2008_get.cpp": {
-  "source": "rebuild/2008-06/native-classes/LuaArguments2008Recovery_005ad380.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// 2008-06 native RBX::Lua::LuaArguments2008::get 005ad380 (static; the 2008 shape of donor script/LuaArguments.h get with",
-     "// a fourth nilIsMissing argument and a bool result). Statement order follows the byte-exact analog src/2008-06/005ad380.cpp."
     ]
    }
   ]
@@ -39681,68 +39325,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/NetworkClientServer2008Peer.cpp": {
-  "source": "rebuild/2008-06/native-classes/NetworkClientServer2008Peer.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::Network::Peer (inactive); evidence in native-headers/Network/Peer2008.h.",
-     "// Verified by tests/record_native_network_client_server2008.py. Original bodies: constructor 004b4640, destructor",
-     "// 004ac830, deleting destructor 004ad7a0, classDescriptor 0049ea10 (atexit 007fba70)."
-    ]
-   },
-   {
-    "line": 29,
-    "text": [
-     "// 00609a30 (identical-code folded; donor Replicator.cpp Peer::peerInterface)"
-    ]
-   },
-   {
-    "line": 37,
-    "text": [
-     "// 004ac9e0 Peer::logPackets (INFERRED name; registry placeholder func_004ac9e0): the setter of the reflected function",
-     "// BoundFuncDesc<Peer, void(bool), 1> \"LogPackets\" (\"value\" 00822468; static init 007f2260 -> 004b4240, descriptor",
-     "// 009716c8). The 2007 OpenRBX analog is Peer::updateLogger (NetworkSettings::logPackets); the 2008 body takes the flag",
-     "// and replaces the logger unconditionally when enabling: new(0x210) FilePacketLogger(this) 004ab630, rakPeer slot 58",
-     "// AttachPlugin (+0xe8); disabling calls slot 59 DetachPlugin (+0xec) before the scoped_ptr reset.",
-     "// Declared in Network/Peer2008.h (b46 hn03); the former PEER_HEADER_DECLARES_LOGPACKETS guard is gone.",
-     "// Unit-local redeclaration of native-headers/Replicator.h FilePacketLogger (that header redefines Peer, so it cannot be",
-     "// included next to Network/Peer2008.h); identical to the Replicator.h declaration."
-    ]
-   },
-   {
-    "line": 55,
-    "text": [
-     "// INFERRED: 004aae00 is the UserIDTOString vftable override identified by class RTTI and link order."
-    ]
-   },
-   {
-    "line": 59,
-    "text": [
-     "// 004ab630 (donor Replicator.cpp FilePacketLogger constructor): PacketLogger() 004baa10, vtable 0082450c, packetLogFile",
-     "// +0x20c = NULL, Log::current() (provider 00976b4c) logFile +0x24 copied, rfind('\\\\') / erase, RakNet::GetTime",
-     "// 004c9910 with \"PacketLog%i.csv\" 00824814, fopen(.., \"wt\" 00818784), StandardOut::print 005693a0 with",
-     "// \"Logging packets to %s\" 008247fc (MESSAGE_INFO) or \"Failed to create log file %s\" 008247dc (MESSAGE_WARNING)."
-    ]
-   },
-   {
-    "line": 113,
-    "text": [
-     "// 009716c8 (static initializer 007f2260: \"LogPackets\", \"value\", ctor 004b4240, AnyCaller). INFERRED: object name."
-    ]
-   },
-   {
-    "line": 118,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/OneBuildDataZero3_noatl.cpp": {
   "source": "rebuild/2008-06/native-classes/OneBuildDataZero3_noatl.cpp",
   "build": {
@@ -41914,63 +41496,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/Humanoid2008Parts.cpp": {
-  "source": "rebuild/2008-06/native-classes/Humanoid2008Parts.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world /I{headers}-parent /U_RELEASEASSERT"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::Humanoid (inactive), second translation unit of the original Humanoid unit: the bodies that",
-     "// need a complete PartInstance. The native v8datamodel/PartInstance.h reaches the donor v8kernel/Connector.h (through",
-     "// v8world/Primitive.h), which cannot share a translation unit with v8kernel/Connector2008.h, so this file selects the",
-     "// donor Connector for the Humanoid base (NATIVE_HUMANOID2008_DONOR_CONNECTOR, see Humanoid2008.h). Only bodies and the",
-     "// four reference-property descriptors live here (no constructor, so no vtable is emitted): the Humanoid layout is the",
-     "// same with either Connector (vptr + KernelIndex), and every vtable is built and checked from Humanoid2008.cpp. The two",
-     "// virtual bodies here (getContactManager, getLocation) do not depend on Connector slot order. The recorder builds this unit",
-     "// with native-headers/engine-world ahead of the donor dirs (the 2008 World: contactManager at +0x84).",
-     "// Verified by tests/record_native_humanoid2008.py.",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world /I{headers}-parent /U_RELEASEASSERT"
-    ]
-   },
-   {
-    "line": 174,
-    "text": [
-     "// 005d79b0: Workspace::findWorkspace 005a3380 / contextInWorkspace 005a33d0 (native v8datamodel/Workspace.h)."
-    ]
-   },
-   {
-    "line": 199,
-    "text": [
-     "// 005d8420. Free helper of the original unit (buildJoints 005d9340 calls it five times); name and linkage after the",
-     "// donor. Batch 27: returns shared_ptr<JointInstance> because v8datamodel/JointInstance.h now derives Motor and Snap",
-     "// from JointInstance (2008 RTTI), so the donor's shared_ptr<AutoJoint> return no longer compiles (the whole unit",
-     "// failed with C2440). The body has no pointer adjustment either way (bases at offset 0); the registry's",
-     "// decorated name ?newJoint@RBX@@YA?AV?$shared_ptr@VAutoJoint@RBX@@@boost@@_N@Z comes from the donor signature."
-    ]
-   },
-   {
-    "line": 226,
-    "text": [
-     "// buildJoints without the RBXASSERTs and without the six Body::setCanThrottle(false) calls (the 2008 body goes from",
-     "// the limb getters 005d8a10 / 005d8b10 / 005d8f10 / 005d8e10 / 005d8d10 / 005d8c10 straight to newJoint 005d8420).",
-     "// getCharacterFromHumanoid 005d7670 is inlined in the target (this != NULL, dynamic_cast of parent +0x104 to",
-     "// ModelInstance) while this header declares it out of line: the inline test below copies that body (INFERRED).",
-     "// newJoint returns shared_ptr<JointInstance> here (batch 27); the target calls AutoJoint::setPart0 005e4450,",
-     "// setPart1 005e4470, setC0 005e4490, setC1 005e44c0 on the same pointers (static_cast, base at offset 0), the",
-     "// virtual setName (Instance slot 1) and Instance::setParent 0055a8f0; normalIdToMatrix3 005ec800 into Matrix3 copies."
-    ]
-   },
-   {
-    "line": 310,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/EnumPropDescriptorCRenderSettingsMethods.cpp": {
   "source": "out/one-build/native-extras-src/overlay/UnclassifiedMiscBA.cpp",
   "build": {
@@ -42011,37 +41536,6 @@
     "line": 40,
     "text": [
      "// 00448b40: explicit instantiation of the class the body at 00448b40 stores the vftable of (RTTI identity, twin_lane.py, no model)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/LuaBridge2008Instance.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n262_client_app_unclassified_LuaBridge2008Instance.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// =============================================================================",
-     "// LuaBridge2008Instance.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/unclassified/LuaBridge2008Instance.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
     ]
    }
   ]
@@ -42393,13 +41887,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/NetworkReplicator2008Items.cpp": {
-  "source": "rebuild/2008-06/native-classes/NetworkReplicator2008Items.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/PartInstance_getPartType.cpp": {
   "source": "work/native-client/one-build-extras/OneBuildPartInstanceProps.cpp",
@@ -43264,13 +42751,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/network/NetworkReplicator2008StatsItem.cpp": {
-  "source": "rebuild/2008-06/native-classes/NetworkReplicator2008StatsItem.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/network/PeerClassName.cpp": {
   "source": "rebuild/2008-06/native-classes/PeerClassName.cpp",
   "build": {},
@@ -43967,26 +43447,6 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/util/FactoryProductCreators2008Sound.cpp": {
-  "source": "rebuild/2008-06/native-classes/FactoryProductCreators2008Sound.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
-     "// 2008-06 native FactoryProduct<C, D, N>::creator static members: their dynamic initializers (??__E?creator@...)",
-     "// and atexit destructors (??__F?creator@...) in 007ee760..007fe8b0 (inactive). The donor 2007 util/Object.h defines",
-     "// Creator()/~Creator() and `creator` in the header; the native util/Object.h only declares them, so this unit is",
-     "// their definition (the pattern of AppUnit400_2008Creators.cpp for Creator::create()). Creator() ends with",
-     "// isConstructed = 666: iOS 2013 Object.h asserts Creator::wasConstructed() (isConstructed == 0x29a) and each 2008",
-     "// initializer stores 0x29a to its own instantiation. Byte-proved per class by native_creator_gate.py."
     ]
    }
   ]
@@ -47277,5 +46737,545 @@
     ]
    }
   ]
+ },
+ "rebuild/2008-06/layout/client/app/reflection/LuaArguments_get.cpp": {
+  "source": "rebuild/2008-06/native-classes/LuaArguments2008Recovery_005ad380.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
+     "// 2008-06 native RBX::Lua::LuaArguments2008::get 005ad380 (static; the 2008 shape of donor script/LuaArguments.h get with",
+     "// a fourth nilIsMissing argument and a bool result). Statement order follows the byte-exact analog src/2008-06/005ad380.cpp."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/script/ScriptContextState.cpp": {
+  "source": "rebuild/2008-06/native-classes/ScriptContext2008State.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-function-pod-vtable"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-function-pod-vtable",
+     "// 2008-06 native RBX::ScriptContext script bookkeeping rows (inactive): removeScript 005ad030 (with disassociateState"
+    ]
+   },
+   {
+    "line": 23,
+    "text": [
+     "// INFERRED: the per-type item index of Association<Associated>. util/Association.h has a private member",
+     "// template `index<U>()` holding `static const unsigned int i = count()++;`, shared by contains/remove/get of one U",
+     "// (005aae90, 005aaf20 and get 005acd70 all use guard 00976be4 / value 00976be0 and bump count() 00971a80). The",
+     "// read-only donor util/Association.h declares no index(), so this file-local helper keeps one static per U and",
+     "// returns it by const reference (the guard is re-tested at every use, as in the target)."
+    ]
+   },
+   {
+    "line": 38,
+    "text": [
+     "// 005aae90 (registry placeholder func_005aae90): Association<Instance>::contains<Lua::ThreadRef::NodePtr>, called by"
+    ]
+   },
+   {
+    "line": 47,
+    "text": [
+     "// 005aaf20 (registry placeholder func_005aaf20): Association<Instance>::remove<Lua::ThreadRef::NodePtr> (virtual"
+    ]
+   },
+   {
+    "line": 61,
+    "text": [
+     "// disassociateState (inlined into removeScript 005ad030: ThreadRef node association at Script +0xec)"
+    ]
+   },
+   {
+    "line": 73,
+    "text": [
+     "// INFERRED: the file-static context counter of the original ScriptContext unit (dword 00976b74; decremented by",
+     "// closeState 005ae280, incremented by openState 005aefa0, which keeps its own copy in ScriptContextRecovery_005aefa0.cpp)."
+    ]
+   },
+   {
+    "line": 77,
+    "text": [
+     "// 005ae280 (registry placeholder func_005ae280, 524 B; catch funclet prints the std::exception text): identity from",
+     "// 00594060 on commandLineSandbox +0x13c, ThreadRef::Node::get 00593cb0 + eraseAllRefs 00594210, std::set<Script*> copy",
+     "// 005aca50 of scripts +0x15c, for_each 005ac450 with bind(&disassociateState 005ad000, this, _1), scoped_ptr reset of",
+     "// yieldEvent +0x1a8 (~vector<WaitingThread> 005ad190), \"Exception thrown while cleaning up Lua: %s\" 00834728,",
+     "// lua_close 00623e30, contextCount 00976b74, LuaAllocator::getHeapStats 005c8960 / clearHeapMax 005c8930 on",
+     "// allocator +0x1f0 and \"Script memory leaks...\" 008346fc. 2008 difference: no \"Script Heap Stats\" info line."
+    ]
+   },
+   {
+    "line": 120,
+    "text": [
+     "// 005ad030"
+    ]
+   },
+   {
+    "line": 133,
+    "text": [
+     "// 005ac610 (donor reportError with the 2008 differences: the \"%s\" error line is printed first; with stack tracing off",
+     "// it is printed once more (jump 005ac84f); at most 12 levels, \"%s, line %d[ - %s %s]\" per level, \"   stack end\" only",
+     "// when the walk ran out of levels before the cap)."
+    ]
+   },
+   {
+    "line": 175,
+    "text": [
+     "// 005afd60 (donor onServiceProvider without the Instance::onServiceProvider call: the original has none between the",
+     "// statsItem release (00456e80 at 005afdf5) and the newProvider test (005afdfa), as in Script::onServiceProvider 00586bf0).",
+     "// Calls: removeListener 005e5a80 (+0x170 RunTransition, +0x130 Heartbeat), closeState 005ae280, setParent 0055a8f0,",
+     "// create<StatsService> 00458610, create<Stats::Item, const char*> 005adb70 (\"Lua\" 0083498c),",
+     "// createBoundChildItem<bool> 004b60c0 (\"disabled\" 00834980, scriptsDisabled +0x1ac), createChildItem<int> 005a55a0",
+     "// (\"threads\" 00834978, getThreadCount 005a9120), create<RunService> 004530f0, shared_from 00618a40, addListener 004218a0."
+    ]
+   },
+   {
+    "line": 220,
+    "text": [
+     "// 005abf90 (static pushArguments of the donor; bound by executeInNewThread 005b0480 through function_obj vtable",
+     "// 008345ac): checked vector iteration calling LuaArguments::push 005aba50 per value, summing the pushed counts."
+    ]
+   },
+   {
+    "line": 231,
+    "text": [
+     "// readResults of the donor is the existing native body 005ad6d0 (Inferred_005ad6d0.cpp, placeholder name",
+     "// sub_005ad6d0, bound through function_obj vtable 008345b4); referenced here rather than duplicated."
+    ]
+   },
+   {
+    "line": 238,
+    "text": [
+     "// 005b0480: auto_ptr result cleared first (005b04a9), readResults bound with boost::ref(result) constructed before the",
+     "// pushArguments bind (right-to-left argument order), then executeInNewThread(..., closures) 005af940."
+    ]
+   },
+   {
+    "line": 253,
+    "text": [
+     "// INFERRED: 005b03b0 binds two trivial free functions, identical-code folded in the client: readResults 0047d410",
+     "// (a bare ret, void(lua_State*, size_t), function_obj vtable 00834564) and pushArguments 00416690 (xor eax,eax; ret:",
+     "// size_t(lua_State*) returning 0, function_obj vtable 0083456c). The names are not in the client."
+    ]
+   },
+   {
+    "line": 265,
+    "text": [
+     "// 005b03b0"
+    ]
+   },
+   {
+    "line": 271,
+    "text": [
+     "// 005aeb80 (registry placeholder func_005aeb80, 323 B, ret 0x44 = thread + two boost::function closures by",
+     "// (lua_gettop 00611c10; PushArgumentsClosure operator() 00595b90; resume(thread, narg) 005ae0d0 compared with Error 2;",
+     "// ReadResultsClosure operator() 005aae30 inside try with a catch(...) funclet that pops and rethrows; lua_settop",
+     "// 00611c20 with -1 - returnCount). 2008 difference: the error text comes from Lua::LuaArguments(thread, -1) 0061c790",
+     "// (script/ScriptContext.h) instead of lua_tostring; then lua_settop(thread, 0) and std::runtime_error 00409d50."
+    ]
+   },
+   {
+    "line": 307,
+    "text": [
+     "// 005af940 (registry placeholder func_005af940, 1049 B, ret 0x4c = identity, script, name + two boost::function closures",
+     "// openState 005aefa0; CmdLine (3) builds commandLineSandbox (+0x13c, thread at +0x154) from lua_newthread(globalState",
+     "// +0x138) 00612f60 via ThreadRef 00593e40 / operator= 00594100 / ~ThreadRef 00594380, sandboxThread 005a8660,",
+     "// setThreadIdentity 005aeaf0, lua_settop(-2) 00611c20; \"Unable to create ...\" through StandardOut print 005693a0 and",
+     "// std::runtime_error 00409d50; ScopedPopper(L, 1); \"=\" + (name or \"Script\"); luaL_loadbuffer 006114a0; the 2008 error",
+     "// text comes from Lua::LuaArguments(newThread, -1) 0061c790 (as in resume 005aeb80); resume(newThread, closures) 005aeb80."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/FactoryProductCreatorsHtml.cpp": {
+  "source": "rebuild/2008-06/native-classes/FactoryProductCreators2008Html.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
+     "// 2008-06 native FactoryProduct<C, D, N>::creator static members: their dynamic initializers (??__E?creator@...)",
+     "// and atexit destructors (??__F?creator@...) in 007ee760..007fe8b0 (inactive). The donor 2007 util/Object.h defines",
+     "// Creator()/~Creator() and `creator` in the header; the native util/Object.h only declares them, so this unit is",
+     "// their definition (the pattern of AppUnit400_2008Creators.cpp for Creator::create()). Creator() ends with",
+     "// isConstructed = 666: iOS 2013 Object.h asserts Creator::wasConstructed() (isConstructed == 0x29a) and each 2008",
+     "// initializer stores 0x29a to its own instantiation. Byte-proved per class by native_creator_gate.py."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/FactoryProductCreatorsSound.cpp": {
+  "source": "rebuild/2008-06/native-classes/FactoryProductCreators2008Sound.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
+     "// 2008-06 native FactoryProduct<C, D, N>::creator static members: their dynamic initializers (??__E?creator@...)",
+     "// and atexit destructors (??__F?creator@...) in 007ee760..007fe8b0 (inactive). The donor 2007 util/Object.h defines",
+     "// Creator()/~Creator() and `creator` in the header; the native util/Object.h only declares them, so this unit is",
+     "// their definition (the pattern of AppUnit400_2008Creators.cpp for Creator::create()). Creator() ends with",
+     "// isConstructed = 666: iOS 2013 Object.h asserts Creator::wasConstructed() (isConstructed == 0x29a) and each 2008",
+     "// initializer stores 0x29a to its own instantiation. Byte-proved per class by native_creator_gate.py."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/HumanoidParts.cpp": {
+  "source": "rebuild/2008-06/native-classes/Humanoid2008Parts.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world /I{headers}-parent /U_RELEASEASSERT"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// 2008-06 native RBX::Humanoid (inactive), second translation unit of the original Humanoid unit: the bodies that",
+     "// need a complete PartInstance. The native v8datamodel/PartInstance.h reaches the donor v8kernel/Connector.h (through",
+     "// v8world/Primitive.h), which cannot share a translation unit with v8kernel/Connector2008.h, so this file selects the",
+     "// donor Connector for the Humanoid base (NATIVE_HUMANOID2008_DONOR_CONNECTOR, see Humanoid2008.h). Only bodies and the",
+     "// four reference-property descriptors live here (no constructor, so no vtable is emitted): the Humanoid layout is the",
+     "// same with either Connector (vptr + KernelIndex), and every vtable is built and checked from Humanoid2008.cpp. The two",
+     "// virtual bodies here (getContactManager, getLocation) do not depend on Connector slot order. The recorder builds this unit",
+     "// with native-headers/engine-world ahead of the donor dirs (the 2008 World: contactManager at +0x84).",
+     "// Verified by tests/record_native_humanoid2008.py.",
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world /I{headers}-parent /U_RELEASEASSERT"
+    ]
+   },
+   {
+    "line": 174,
+    "text": [
+     "// 005d79b0: Workspace::findWorkspace 005a3380 / contextInWorkspace 005a33d0 (native v8datamodel/Workspace.h)."
+    ]
+   },
+   {
+    "line": 199,
+    "text": [
+     "// 005d8420. Free helper of the original unit (buildJoints 005d9340 calls it five times); name and linkage after the",
+     "// donor. Batch 27: returns shared_ptr<JointInstance> because v8datamodel/JointInstance.h now derives Motor and Snap",
+     "// from JointInstance (2008 RTTI), so the donor's shared_ptr<AutoJoint> return no longer compiles (the whole unit",
+     "// failed with C2440). The body has no pointer adjustment either way (bases at offset 0); the registry's",
+     "// decorated name ?newJoint@RBX@@YA?AV?$shared_ptr@VAutoJoint@RBX@@@boost@@_N@Z comes from the donor signature."
+    ]
+   },
+   {
+    "line": 226,
+    "text": [
+     "// buildJoints without the RBXASSERTs and without the six Body::setCanThrottle(false) calls (the 2008 body goes from",
+     "// the limb getters 005d8a10 / 005d8b10 / 005d8f10 / 005d8e10 / 005d8d10 / 005d8c10 straight to newJoint 005d8420).",
+     "// getCharacterFromHumanoid 005d7670 is inlined in the target (this != NULL, dynamic_cast of parent +0x104 to",
+     "// ModelInstance) while this header declares it out of line: the inline test below copies that body (INFERRED).",
+     "// newJoint returns shared_ptr<JointInstance> here (batch 27); the target calls AutoJoint::setPart0 005e4450,",
+     "// setPart1 005e4470, setC0 005e4490, setC1 005e44c0 on the same pointers (static_cast, base at offset 0), the",
+     "// virtual setName (Instance slot 1) and Instance::setParent 0055a8f0; normalIdToMatrix3 005ec800 into Matrix3 copies."
+    ]
+   },
+   {
+    "line": 310,
+    "text": [
+     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/LuaBridgeInstance.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_n262_client_app_unclassified_LuaBridge2008Instance.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
+     "// =============================================================================",
+     "// LuaBridge2008Instance.cpp",
+     "// =============================================================================",
+     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
+     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
+     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
+     "//   Path    : rebuild/2008-06/layout/client/app/unclassified/LuaBridge2008Instance.cpp",
+     "//",
+     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
+     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
+     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
+     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
+     "// server match or a runtime gate.",
+     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
+     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
+     "// rebuild/2008-06/layout/evidence.json.",
+     "// ============================================================================="
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/NetworkClientServerPeer.cpp": {
+  "source": "rebuild/2008-06/native-classes/NetworkClientServer2008Peer.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// 2008-06 native RBX::Network::Peer (inactive); evidence in native-headers/Network/Peer2008.h.",
+     "// Verified by tests/record_native_network_client_server2008.py. Original bodies: constructor 004b4640, destructor",
+     "// 004ac830, deleting destructor 004ad7a0, classDescriptor 0049ea10 (atexit 007fba70)."
+    ]
+   },
+   {
+    "line": 29,
+    "text": [
+     "// 00609a30 (identical-code folded; donor Replicator.cpp Peer::peerInterface)"
+    ]
+   },
+   {
+    "line": 37,
+    "text": [
+     "// 004ac9e0 Peer::logPackets (INFERRED name; registry placeholder func_004ac9e0): the setter of the reflected function",
+     "// BoundFuncDesc<Peer, void(bool), 1> \"LogPackets\" (\"value\" 00822468; static init 007f2260 -> 004b4240, descriptor",
+     "// 009716c8). The 2007 OpenRBX analog is Peer::updateLogger (NetworkSettings::logPackets); the 2008 body takes the flag",
+     "// and replaces the logger unconditionally when enabling: new(0x210) FilePacketLogger(this) 004ab630, rakPeer slot 58",
+     "// AttachPlugin (+0xe8); disabling calls slot 59 DetachPlugin (+0xec) before the scoped_ptr reset.",
+     "// Declared in Network/Peer2008.h (b46 hn03); the former PEER_HEADER_DECLARES_LOGPACKETS guard is gone.",
+     "// Unit-local redeclaration of native-headers/Replicator.h FilePacketLogger (that header redefines Peer, so it cannot be",
+     "// included next to Network/Peer2008.h); identical to the Replicator.h declaration."
+    ]
+   },
+   {
+    "line": 55,
+    "text": [
+     "// INFERRED: 004aae00 is the UserIDTOString vftable override identified by class RTTI and link order."
+    ]
+   },
+   {
+    "line": 59,
+    "text": [
+     "// 004ab630 (donor Replicator.cpp FilePacketLogger constructor): PacketLogger() 004baa10, vtable 0082450c, packetLogFile",
+     "// +0x20c = NULL, Log::current() (provider 00976b4c) logFile +0x24 copied, rfind('\\\\') / erase, RakNet::GetTime",
+     "// 004c9910 with \"PacketLog%i.csv\" 00824814, fopen(.., \"wt\" 00818784), StandardOut::print 005693a0 with",
+     "// \"Logging packets to %s\" 008247fc (MESSAGE_INFO) or \"Failed to create log file %s\" 008247dc (MESSAGE_WARNING)."
+    ]
+   },
+   {
+    "line": 113,
+    "text": [
+     "// 009716c8 (static initializer 007f2260: \"LogPackets\", \"value\", ctor 004b4240, AnyCaller). INFERRED: object name."
+    ]
+   },
+   {
+    "line": 118,
+    "text": [
+     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/NetworkReplicatorItems.cpp": {
+  "source": "rebuild/2008-06/native-classes/NetworkReplicator2008Items.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/v8world/ContactUnitManager.cpp": {
+  "source": "rebuild/2008-06/native-classes/ContactUnit2008Manager.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
+     "// 2008-06 native rows of the original ContactManager unit (0060cae0..0060dd5f) that need no ContactManager, Primitive",
+     "// or World layout (inactive): getHit(Ray, vector*, ...) 0060db10, intersectingOthers(Array, float) 0060dc10 and",
+     "// intersectingOthers(Primitive*, float) 0060dcd0, plus the G3D::Array<Contact*> resize / append instances 0060cfd0 /",
+     "// 0060d0d0 (used there by onPrimitiveGeometryTypeChanged 0060d8e0), and the World callers getHit(Ray, Array*, ...)",
+     "// 0060d6e0, onNewPair 0060d8b0 and onPrimitiveGeometryTypeChanged 0060d8e0 (World members from World2008.h), against native-headers/v8world/ContactManager2008.h. Verified by tests/record_native_contact_unit2008.py.",
+     "// Contact2008.h builds on the native 2008 Edge (AppUnit658/Edge.h -> IPipelined2008.h), shared with Primitive2008.h."
+    ]
+   },
+   {
+    "line": 14,
+    "text": [
+     "// World::update 005e9520, insertContact 005e9260 and destroyContact 005e9280 (called by getHit 0060d6e0, onNewPair",
+     "// 0060d8b0 and onPrimitiveGeometryTypeChanged 0060d8e0) are declared by the native World2008.h."
+    ]
+   },
+   {
+    "line": 17,
+    "text": [
+     "// SpatialHash::onPrimitiveExtentsChanged 0065abd0 for the 0060cc50 forwarder."
+    ]
+   },
+   {
+    "line": 20,
+    "text": [
+     "// G3D vendor template members the original emits in this unit (evidence names 0060cfd0 / 0060d0d0)."
+    ]
+   },
+   {
+    "line": 26,
+    "text": [
+     "// 0060cc50 (registry func_0060cc50; donor ContactManager::onPrimitiveExtentsChanged): `mov ecx, [ecx]` (spatialHash",
+     "// +0x0) and a tail jump to SpatialHash::onPrimitiveExtentsChanged 0065abd0; callers World 005e91c0 / 005e91d0."
+    ]
+   },
+   {
+    "line": 33,
+    "text": [
+     "// 0060d630"
+    ]
+   },
+   {
+    "line": 44,
+    "text": [
+     "// 0060d6e0. PARKED near miss (141 bytes against 139): the target keeps `stopped` in the dead stack slot of the",
+     "// `inside` argument ([esp+0x20], after `inside` is loaded into ebx), this build adds a push ecx slot ([esp+0xf]);",
+     "// every call, constant and branch agrees. Rejected: declaring `stopped` before world->update() (same 141 bytes);",
+     "// /fp:fast flags line (141; it did make G3D::Array<const Primitive*>::resize 005cc9a0 exact). Three trials: parked."
+    ]
+   },
+   {
+    "line": 72,
+    "text": [
+     "// 0060cc00 (registry placeholder func_0060cc00; `ret 8`, callers SpatialHash 0065a92e / 0065abba, the pair release",
+     "// path beside onNewPair 0060d8b0): donor ContactManager::onReleasePair with the 2008 NULL test: Primitive::getContact",
+     "// 005e7d30, then World::destroyContact 005e9280 through world (+0x4). GUARDED: v8world/ContactManager2008.h does not",
+     "// declare it (header proposal `void onReleasePair(Primitive* p0, Primitive* p1);` after onNewPair). A scratch build",
+     "// with that line is byte-identical (38 bytes, relocs masked)."
+    ]
+   },
+   {
+    "line": 84,
+    "text": [
+     "// 0060d8b0"
+    ]
+   },
+   {
+    "line": 91,
+    "text": [
+     "// 0060d8e0. Same 278 bytes; not counted while identity-registry names 0060cfd0 / 0060d0d0 Array<void const*>",
+     "// resize / append (library replay) and binds Array<Contact*>::resize(int, bool) to 005025c0 (registry proposal)."
+    ]
+   },
+   {
+    "line": 107,
+    "text": [
+     "// 0060db10"
+    ]
+   },
+   {
+    "line": 116,
+    "text": [
+     "// 0060dc10"
+    ]
+   },
+   {
+    "line": 128,
+    "text": [
+     "// 0060dcd0"
+    ]
+   },
+   {
+    "line": 137,
+    "text": [
+     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/network/NetworkClientServerClient.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_flags_NetworkClient.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// 2008-06 native RBX::Network::Client (inactive); evidence in native-headers/Network/Client2008.h.",
+     "// Verified by tests/record_native_network_client_server2008.py. Original bodies: constructor 004a0990,",
+     "// DescribedCreatable<Client> 0049ff10, FactoryProduct<Client> 0049eef0 / ~FactoryProduct 0049edb0, destructor",
+     "// 0049f2e0 (deleting 0049f4e0), classDescriptor 0049eb30 (atexit 007fba60)."
+    ]
+   },
+   {
+    "line": 27,
+    "text": [
+     "// Real Creator::create (beats stand-in 007f18c0.obj which lacked +0x10 RBX::Object upcast)",
+     "// inline (select-any): Fn_0049a260.obj links first and provides the 0049a260 body; a non-inline",
+     "// specialization here was a nodup COMDAT and a duplicate definition (tl lane, 12-13)."
+    ]
+   },
+   {
+    "line": 38,
+    "text": [
+     "// 0049fa40: SignalDescImpl<3, void(std::string, int, std::string)>::GenericSlotAdapter::operator() of",
+     "// event_ConnectionFailed (00970bb4). The binary's RTTI names SignalDescImpl<3, ...>::GenericSlotAdapter",
+     "// (004a0900); its boost::function invoker 0049fd90 (function vtable 00822fa8) calls this body. Same shape as the",
+     "// arity-1 adapter in reflection/signal.h: Arguments(3) (0041b170), any::operator= per argument (string 00417230,",
+     "// int holder vtable 008106cc), then wrapper->execute (GenericSlotWrapper slot 1). The core header declares the",
+     "// operator only; the definition lives here like the FactoryProduct members above."
+    ]
+   },
+   {
+    "line": 63,
+    "text": [
+     "// 0049fd90: the boost::function<void(std::string, int, std::string)> invoker of that adapter (function vtable",
+     "// 00822fa8 slot 1): copies both strings and calls 0049fa40 on the stored functor."
+    ]
+   },
+   {
+    "line": 72,
+    "text": [
+     "// 0049fc50: ServiceProvider::find<Client>() const (320 B), the only callee of Client::clientIsPresent 0049fe20",
+     "// (call at 0049fe33). Same template body as TeamsServiceFind.cpp / WorkspaceServiceFind.cpp: getClassIndex<Client>",
+     "// (call_once 00557330 on callDoGetClassIndex<Client> 0049f200, doGetClassIndex 0049f030), serviceArray.resize",
+     "// 004124c0, then findServiceByClassName 00572a90 with Client::className() inlined to Name::declare<sClient>",
+     "// (call_once on callDoDeclare 004968f0, doDeclare 004961d0 over sClient 00938c88), shared_ptr assign 004025b0 and",
+     "// the out-of-line ~shared_ptr<Instance> 00600660."
+    ]
+   },
+   {
+    "line": 154,
+    "text": [
+     "// INFERRED: the ServiceProvider Closing event, defined exactly as the unit-local class in DataModelClose.cpp",
+     "// (an empty class: RTTI .?AV?$Listener@VServiceProvider@RBX@@VClosing@2@@RBX@@ names it a class; 0049f130",
+     "// receives it by value and never reads it, ret 8 = source pointer + the one-byte event slot)."
+    ]
+   },
+   {
+    "line": 164,
+    "text": [
+     "// 0049f130 (Listener<ServiceProvider, Closing> slot 0, entered through the +0x144 subobject; inlines",
+     "// disconnect 0049f0f0 with 3000). The complete RBX::Closing follows the unit-local definition in",
+     "// DataModelClose.cpp (the native v8tree/Service.h only forward-declares it), defined above."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/network/NetworkReplicatorStatsItem.cpp": {
+  "source": "rebuild/2008-06/native-classes/NetworkReplicator2008StatsItem.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}"
+  },
+  "notes": []
  }
 }
