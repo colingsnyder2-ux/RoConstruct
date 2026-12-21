@@ -231,7 +231,7 @@ namespace RBX
 			handleTouched.disconnect();
 	}
 
-	// 005b1620 (registry placeholder func_005b1620; the handleTouched bind target of connectTouchEvent 005b1d70, vtable
+	// 005b1620 (the handleTouched bind target of connectTouchEvent 005b1d70, vtable
 	// part's parent (+0x104) through Humanoid::modelIsCharacter 005d9a20 and getTorso 005d8b10, no Accoutrement child
 	// yet (findFirstChildOfType<Accoutrement> 005b1520) -> setParent 0055a8f0.
 	void Accoutrement::onEvent_HandleTouched(boost::shared_ptr<Instance> other)

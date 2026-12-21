@@ -56,7 +56,7 @@ namespace RBX
 namespace RBX
 {
 	// 005e9170: mov eax, [ecx+0x84] (contactManager); mov ecx, [eax] (spatialHash); mov eax, [ecx+0x78]; ret.
-	// World.cpp order; registry placeholder func_005e9170.
+	// World.cpp order.
 	int World::getNumHashNodes() const
 	{
 		return contactManager->getSpatialHash().getNodesOut();
@@ -174,7 +174,7 @@ namespace RBX
 		rbx_static_cast<ClumpStage*>(jointStage->findStage(IStage::CLUMP_STAGE))->process();
 	}
 
-	// 005e9dd0 (registry placeholder func_005e9dd0; `ret 4`, only caller World::insertJoint 005ea320 at 005ea34e, after
+	// 005e9dd0 (`ret 4`, only caller World::insertJoint 005ea320 at 005ea34e, after
 	// Primitive::getJoint(p0, p1) 005e7ce0 found an existing joint): the private World::destroyJoint(Joint*) that the
 	// engine-world World.h declares (no body elsewhere). Sets inJointNotification (+0xa5), raises AutoDestroy through
 	void World::destroyJoint(Joint* j)

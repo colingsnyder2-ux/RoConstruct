@@ -194,7 +194,7 @@ namespace RBX
 			return type;
 		}
 
-		// 0056bee0 (registry placeholder func_0056bee0, 170 B, ret 8): PropertyDescriptor::write, beside
+		// 0056bee0 (170 B, ret 8): PropertyDescriptor::write, beside
 		// PropertyDescriptor::read 0056be00 of the same reflection unit; caller Instance::writeProperties 00558b80.
 		// isReadOnly (slot +4) and bCanStreamWrite (bit 1 of +0x10) unless ignoreWriteProtection; new XmlElement (0x28)
 		// tagged type.tag (+0x14 -> +0xc); new XmlAttribute (0x18) name_name (00975338) = &name (+4) appended to the

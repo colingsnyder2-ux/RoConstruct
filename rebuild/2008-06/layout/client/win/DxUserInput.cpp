@@ -360,7 +360,7 @@ namespace RBX
 		postEvent(event);
 	}
 
-	// 004681b0 (registry placeholder func_004681b0; called only by the Heartbeat poll 004689c0, which the header names
+	// 004681b0 (called only by the Heartbeat poll 004689c0, which the header names
 	// processKeyboard): drain the buffered keyboard data under the DataModel lock. While the main frame exists, a key
 	// press whose virtual key (MapVirtualKeyEx type 1, else sdlKeyToVirtualKey) is PrintScreen posts WM_COMMAND 0x80fc; for
 	// F1, F4, or any key while CMainFrame::state104 is clear, a matching ACCEL entry (type 2 character for non-FVIRTKEY
@@ -430,7 +430,7 @@ namespace RBX
 	}
 #endif
 
-	// 004685b0 (registry placeholder func_004685b0; header name processMouse, called only by the Heartbeat poll
+	// 004685b0 (header name processMouse, called only by the Heartbeat poll
 	// 004689c0): drain up to 0x800 buffered DirectInput mouse records (readDeviceData 00467880 on the mouse at +0x178;
 	// a failed read clears mouseAcquired +0x192) and dispatch on DIDEVICEOBJECTDATA::dwOfs through the jump table at
 	// 00468990: DIMOFS_X / DIMOFS_Y (0 / 4) accumulate the wrapped delta (00469340, applyMouseDelta 00467f10), DIMOFS_Z
@@ -997,7 +997,7 @@ int getSDLModState(const unsigned char* keys)
     return result;
 }
 
-// 0046a1b0 (registry placeholder func_0046a1b0; caller DxUserInput::applyMouseDelta 00467f10): sub_0046a010 with
+// 0046a1b0 (caller DxUserInput::applyMouseDelta 00467f10): sub_0046a010 with
 // count 20 (0x14) and 0.05f (0081c430), then the vertical delta is dropped and the position keeps a.y + c.y.
 
 void __cdecl sub_0046a010(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d, int n, float f); // 0046a010 (Inferred_0046a100.cpp)

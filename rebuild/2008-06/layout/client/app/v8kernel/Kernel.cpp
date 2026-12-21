@@ -336,7 +336,7 @@ namespace RBX
 
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 
-// 005fa620 (registry placeholder func_005fa620; declared with its INFERRED name in v8kernel/Kernel2008.h):
+// 005fa620 (declared with its INFERRED name in v8kernel/Kernel2008.h):
 int RBX::Kernel::getUnknownKernelData0x28() const
 {
 	return kernelData->connectors.size();

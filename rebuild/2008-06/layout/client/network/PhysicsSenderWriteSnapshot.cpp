@@ -37,7 +37,7 @@ namespace RBX
 {
 	namespace Network
 	{
-		// 004ca980 (registry placeholder func_004ca980; thiscall, ret 8; INFERRED name in PhysicsSenders2008.h). Evidence:
+		// 004ca980 (thiscall, ret 8; INFERRED name in PhysicsSenders2008.h). Evidence:
 		bool PhysicsSender::writePhysicsSnapshot(RakNet::BitStream& bitStream, const PartItem& item)
 		{
 			PartInstance* part = item.part.get();

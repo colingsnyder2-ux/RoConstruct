@@ -209,7 +209,7 @@ namespace RBX
 		}
 	}
 
-	// @005a3d40 (205 B, registry placeholder func_005a3d40; INFERRED name startDecalDrag, later Roblox
+	// @005a3d40 (205 B; INFERRED name startDecalDrag, later Roblox
 	void Workspace::startDecalDrag(Decal* decal)
 	{
 		ServiceClient<Selection> selection(this);

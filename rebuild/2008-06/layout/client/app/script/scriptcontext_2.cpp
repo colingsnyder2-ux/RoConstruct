@@ -116,7 +116,7 @@ static inline void to_time(int milliseconds, boost::xtime& xt)
 	}
 }
 
-// 005ab4b0 (registry placeholder func_005ab4b0, 528 B; INFERRED name watchdog): the "ScriptContext Timeout" thread
+// 005ab4b0 (528 B; INFERRED name watchdog): the "ScriptContext Timeout" thread
 void ScriptContext::watchdog()
 {
 	double timeout = exeTime0;

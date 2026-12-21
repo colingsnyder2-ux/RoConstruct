@@ -211,7 +211,7 @@ namespace RBX
 
 	template void Instance::for_eachChild<void (*)(Instance*)>(void (*)(Instance*)) const;
 
-	// 0045c600 (88 B, registry placeholder func_0045c600; INFERRED name: the original is a file-local helper, its name is
+	// 0045c600 (88 B; INFERRED name: the original is a file-local helper, its name is
 	// not in the binary). Passed to for_eachChild 0045c470 by the CRobloxWnd frame body 0045e3f0 (local character from
 	// Network::Players::findLocalCharacter 0049aca0) and by Humanoid::render3dAdorn 005d9c30 (identical-code folded or
 	// shared): dynamic_cast<PartInstance*> (TypeDescriptor 0092dd50) -> setRenderImportance(1.0f) 0059dd50, otherwise

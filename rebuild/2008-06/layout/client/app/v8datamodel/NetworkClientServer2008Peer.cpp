@@ -47,7 +47,7 @@ namespace RBX
 	}
 }
 
-// 004ac9e0 Peer::logPackets (INFERRED name; registry placeholder func_004ac9e0): the setter of the reflected function
+// 004ac9e0 Peer::logPackets (INFERRED name): the setter of the reflected function
 class FilePacketLogger : public PacketLogger
 {
 private:

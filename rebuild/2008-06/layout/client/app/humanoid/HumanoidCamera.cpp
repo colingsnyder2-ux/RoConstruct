@@ -66,7 +66,7 @@ namespace RBX
 
 namespace RBX
 {
-	// 0045c600: defined in AppUnit454_2008WndServices.cpp (INFERRED name; registry placeholder func_0045c600).
+	// 0045c600: defined in AppUnit454_2008WndServices.cpp (INFERRED name).
 	void setCharacterRenderImportance(Instance* instance);
 
 	void Humanoid::render3dAdorn(Adorn* adorn)

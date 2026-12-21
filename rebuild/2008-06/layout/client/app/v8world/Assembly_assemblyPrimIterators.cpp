@@ -115,7 +115,7 @@ namespace RBX
 		onPrimitivesChanged();
 	}
 
-	// 005e67c0 (registry placeholder func_005e67c0; AssemblyLayout.h INFERRED name addRigidChild, cdecl (parent, joint,
+	// 005e67c0 (AssemblyLayout.h INFERRED name addRigidChild, cdecl (parent, joint,
 	void Clump::addRigidChild(Primitive* parent, Joint* j, Primitive* child)
 	{
 		Clump* clump = parent->getClump();

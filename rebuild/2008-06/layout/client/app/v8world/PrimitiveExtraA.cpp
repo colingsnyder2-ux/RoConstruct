@@ -44,7 +44,7 @@ namespace RBX
 			unknown0x14 = value;
 	}
 
-	// 005e7470 (registry placeholder func_005e7470; declared INFERRED in Primitive2008.h, callers TreeStage 00669b83 /
+	// 005e7470 (declared INFERRED in Primitive2008.h, callers TreeStage 00669b83 /
 	// 00669b9a): the depth of the primitive's body (+0xa0) in its body tree. The first level is inline (body parent
 	// +0x14); the parent's depth comes from the recursive Body body 005e7370 (Body2008.h sub_005e7370, plus one).
 	// NEAR MISS (same 26 bytes, register choice only: the target keeps the body in ecx). A scratch build with the
@@ -82,7 +82,7 @@ namespace RBX
 	}
 #endif
 
-	// 005e7ce0 (74 B, cdecl; registry placeholder func_005e7ce0; declared INFERRED in Primitive2008.h): the joint twin
+	// 005e7ce0 (74 B, cdecl; declared INFERRED in Primitive2008.h): the joint twin
 	// of getContact 005e7d30 below (same shape on joints: size +0x3c, otherPrimitives data +0x44, edges data +0x38).
 	// RBXWorldRecovery_005e9170.cpp. No other native unit defines it.
 

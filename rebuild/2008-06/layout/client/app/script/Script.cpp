@@ -149,7 +149,7 @@ void Script::onServiceProvider(const ServiceProvider* oldProvider, const Service
 		requestCode();	// prefetch the script source when entering a provider
 }
 
-// INFERRED: ContentProvider::requestContentString (00562730, registry placeholder func_00562730, exact) is not declared
+// INFERRED: ContentProvider::requestContentString (00562730, exact) is not declared
 extern "C" boost::shared_ptr<const std::string>* __fastcall fn_00562730(RBX::ContentProvider* self, int unusedEdx,
 	boost::shared_ptr<const std::string>* result, const RBX::ContentId& id);
 

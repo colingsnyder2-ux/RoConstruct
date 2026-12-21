@@ -206,7 +206,7 @@ extern "C" SeatFactoryProduct* __fastcall fn_0063c650(SeatFactoryProduct* self, 
 
 namespace RBX
 {
-	// 005d2320 (registry placeholder func_005d2320; thiscall, plain `ret`; only caller 00578f43 in DataModel 00578ef0, after
+	// 005d2320 (thiscall, plain `ret`; only caller 00578f43 in DataModel 00578ef0, after
 	// ServiceProvider::find<SpawnerService> 00490c30): std::list<SpawnLocation*>::clear inline on spawners (head +0x144,
 	void SpawnerService::ClearSpawners()
 	{

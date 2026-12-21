@@ -54,7 +54,7 @@ namespace RBX
 
 namespace RBX
 {
-	// 006454a0 (registry placeholder func_006454a0, 10 B `mov eax, [esp+4]; mov [ecx+0x20], eax; ret 4`): the jointOwner
+	// 006454a0 (10 B `mov eax, [esp+4]; mov [ecx+0x20], eax; ret 4`): the jointOwner
 	// (+0x20) setter. Callers: JointInstance constructor path 005e393b (setJointOwner(this), IJointOwner base at +0x140)
 	// and ~JointInstance 005e2eac (setJointOwner(NULL)); it sits between ~Joint 00645490 and canBuildJoint 006454b0 in
 	// the Joint unit.

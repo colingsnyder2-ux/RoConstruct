@@ -166,7 +166,7 @@ namespace RBX
 		return state == 3 || state == 1 || state == 2;
 	}
 
-	// 005e9550 (registry placeholder func_005e9550; `ret 4`, caller World::step 005ea193); see World2008.h.
+	// 005e9550 (`ret 4`, caller World::step 005ea193); see World2008.h.
 		void World::sub_005e9550(int unused)
 	{
 		for (int i = 0; i < primitives.size(); i++)
@@ -205,7 +205,7 @@ namespace RBX
 
 
 
-	// 005e9bb0 (registry placeholder func_005e9bb0; caller World::step 005e9fd0 inside a Profiling::Mark); see World2008.h.
+	// 005e9bb0 (caller World::step 005e9fd0 inside a Profiling::Mark); see World2008.h.
 		void World::sub_005e9bb0()
 	{
 		unknownB8.resize(0);
@@ -384,7 +384,7 @@ namespace RBX
 
 
 
-	// 005e9b80 (registry placeholder func_005e9b80; `ret 8`): the assembly root primitive ([[a+0x24]+0x1c]) raised on
+	// 005e9b80 (`ret 8`): the assembly root primitive ([[a+0x24]+0x1c]) raised on
 	// the +0x40 (AssemblyPhysicsOn) or +0x60 (AssemblyPhysicsOff) notifier base. INFERRED name; see World2008.h.
 		void World::notifyAssemblyPhysics(Assembly* a, bool on)
 	{

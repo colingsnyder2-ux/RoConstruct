@@ -486,7 +486,7 @@ namespace RBX
 			peer->Send(&bitStream, MEDIUM_PRIORITY, RELIABLE_ORDERED, 0, remotePlayerId, false);
 		}
 
-		// 004aeba0 (registry placeholder func_004aeba0, 102 B, thiscall ret 8): DescriptorDictionary<Descriptor>::send,
+		// 004aeba0 (102 B, thiscall ret 8): DescriptorDictionary<Descriptor>::send,
 		// declared by Network/Replicator2008.h; called by ChangePropertyItem::write 004b6d10 on propNames (+0x2bf4) and by
 		// 004b8781. Body: map::find 00451600 (COMDAT) keyed by the descriptor address, the checked iterator ->second
 		// (two _invalid_parameter_noinfo tests), then BitStream::WriteBits 004a5600 of `bits` (+0x20), right aligned.

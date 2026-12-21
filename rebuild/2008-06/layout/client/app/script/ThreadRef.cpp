@@ -87,7 +87,7 @@ namespace RBX
 			return *this;
 		}
 
-		// 00594310 (registry placeholder func_00594310, 100 B, ret 4): FunctionRef::operator=, between ThreadRef::operator=
+		// 00594310 (100 B, ret 4): FunctionRef::operator=, between ThreadRef::operator=
 		// 00594100 (which it calls) and ~ThreadRef 00594380. luaL_unref 00611170 / lua_rawgeti 00612530 / luaL_ref 006110c0
 		// with LUA_REGISTRYINDEX (0xffffd8f0) on L +0x18 and functionId +0x20; caller CLuaHtmlView 00417b97. Body: the 2007
 		FunctionRef& FunctionRef::operator=(const FunctionRef& other)
