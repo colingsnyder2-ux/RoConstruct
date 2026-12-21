@@ -5083,9 +5083,7 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
    "status": "merged and tidied (per-symbol identical; link order unproven)",
    "path": "inferred",
-   "left_out": [
-    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_claudesub_dbec07a4b021be47__O2GSEHscMDfp.cpp"
-   ]
+   "left_out": []
   },
   "rebuild/2008-06/layout/client/app/v8tree/Instance.cpp": {
    "sources": [
@@ -6126,13 +6124,7 @@
    "flags": "/I{headers}/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
    "status": "merged and tidied (per-symbol identical; link order unproven)",
    "path": "inferred",
-   "left_out": [
-    "rebuild/2008-06/native-classes/donor_i/rbxgs/roc_sleep_contact_kernel_predicates_da9029bdf43a589f__O2Ob2OyGFGSE.cpp",
-    "rebuild/2008-06/native-classes/donor_i/rbxgs/roc_unit_55a8d705f4093d42__O2Ob2OyGFGSE.cpp",
-    "rebuild/2008-06/native-classes/donor_i/rbxgs/roc_unit_66cef798498ea6c7__O2Ob2OyGFGSE.cpp",
-    "rebuild/2008-06/native-classes/donor_i/rbxgs/roc_unit_e9459ee4124ecd0d__O2Ob2OyGFGSE.cpp",
-    "rebuild/2008-06/native-classes/donor_i/rbxgs/roc_unit_f3d82a98e860a6cd__O2Ob2OyGFGSE.cpp"
-   ]
+   "left_out": []
   },
   "rebuild/2008-06/layout/client/app/v8world/SpatialHash.cpp": {
    "sources": [
@@ -7138,7 +7130,7 @@
     "rebuild/2008-06/native-classes/SocketLayer.cpp",
     "rebuild/2008-06/native-classes/SocketLayerLifetime2008.cpp"
    ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /GS- /IC:\\Users\\colin\\RoConstruct\\tools\\rbxgs\\Client\\Network\\raknet30\\Source",
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /GS-",
    "status": "merged and tidied (per-symbol identical; link order unproven)",
    "path": "inferred"
   },
@@ -7537,13 +7529,6 @@
    "status": "merged and tidied (per-symbol identical; link order unproven)",
    "path": "inferred",
    "left_out": [
-    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_adorn_owner_native_context_snapshote7de5a5d309ab388__O2Ob2OiOtOyG.cpp",
-    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_adorn_owner_native_particle_localb0ade42fadd1538d__O2Ob2OiOtOyG.cpp",
-    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_adorn_ray_native_orientation4aeecbaf163133f1__O2Ob2OiOtOyG.cpp",
-    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_claudeM_854f25b05ca3c1ba__O2Ob2OiOtOyG.cpp",
-    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_codex_alias_55cb3ee98c5c3f01__O2Ob2OiOtOyG.cpp",
-    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_espclaude_369ebbc72e42bae0__O2Ob2OiOtOyG.cpp",
-    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_espclaude_8ec9b5cde1252dbf__O2Ob2OiOtOyG.cpp",
     "rebuild/2008-06/native-classes/AutoRecover_0045b3a0.cpp",
     "rebuild/2008-06/native-classes/AdornRbxGfx.cpp"
    ]
@@ -18256,7 +18241,6 @@
    "status": "merged (per-symbol identical; link order unproven)",
    "path": "inferred",
    "left_out": [
-    "rebuild/2008-06/native-classes/donor_i/rbxgs-dll/roc_camera_fly_native_family_5dba1c85aa68a635__O2Ob2OyGFGSE.cpp",
     "rebuild/2008-06/native-classes/Camera.cpp"
    ]
   },
@@ -19372,7 +19356,7 @@
     "rebuild/2008-06/native-classes/Thunk_004ce270.cpp",
     "rebuild/2008-06/native-classes/HuffmanEncodingTree.cpp"
    ],
-   "flags": "/O2 /EHsc /MD /GS- /IC:\\Users\\colin\\RoConstruct\\tools\\rbxgs\\Client\\Network\\raknet30\\Source",
+   "flags": "/O2 /EHsc /MD /GS-",
    "status": "merged and tidied (per-symbol identical; link order unproven)",
    "path": "inferred"
   },

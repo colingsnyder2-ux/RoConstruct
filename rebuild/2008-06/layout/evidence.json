@@ -3211,7 +3211,7 @@
    {
     "line": 35,
     "text": [
-     "// INFERRED: 0061c790 RBX::Lua::LuaArguments \u00e2\u0080\u0094 lua_tolstring(thread, index, 0); on NULL falls back to",
+     "// INFERRED: 0061c790 RBX::Lua::LuaArguments â lua_tolstring(thread, index, 0); on NULL falls back to",
      "// the char* global at 0x95b1cc (called once by resume 005aeb80 in the error path)"
     ]
    },
@@ -3224,7 +3224,7 @@
    {
     "line": 78,
     "text": [
-     "// INFERRED: volatile \u00e2\u0080\u0094 the watchdog thread (005ab4b0) updates it through InterlockedExchange (005ab66b) and",
+     "// INFERRED: volatile â the watchdog thread (005ab4b0) updates it through InterlockedExchange (005ab66b) and",
      "// resume 005ae0d0 reads it with a plain mov/test; volatile reproduces the ctor 005ae490 store order",
      "// (fstp [0x1c0] before mov [0x1c8]) byte-exactly."
     ]
@@ -6382,7 +6382,7 @@
  "rebuild/2008-06/layout/client/app/v8world/TreeStage.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8world_TreeStage.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /DNATIVE_KERNEL_STAGE_NUMBERING /D__RBXGS_LAST__"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /DNATIVE_KERNEL_STAGE_NUMBERING"
   },
   "notes": []
  },
@@ -13912,14 +13912,14 @@
  "rebuild/2008-06/layout/client/network/Replicator.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_trim_Replicator.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /DREPLICATOR_HEADER_DECLARES_SEND_BY_POINTER /D__RBXGS_LAST__"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /DREPLICATOR_HEADER_DECLARES_SEND_BY_POINTER"
   },
   "notes": []
  },
  "rebuild/2008-06/layout/client/network/Streaming.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_trim_Streaming.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /D__RBXGS_LAST__"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -23029,7 +23029,7 @@
  "rebuild/2008-06/layout/client/network/RoundRobinSendPhysicsData.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_trim_RoundRobinSendPhysicsData.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded /D__RBXGS_LAST__"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
   },
   "notes": [
    {
@@ -28382,7 +28382,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/StatsCreateChildItems.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n256_client_app_v8datamodel_StatsCreateChildItems.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /D__RBXGS_LAST__"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
   },
   "notes": [
    {
@@ -30960,7 +30960,7 @@
  "rebuild/2008-06/layout/client/app/util/Matrix3_fromAxisAngle.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_util_Unit_005df140.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../src/2008-06 /D__RBXGS_LAST__"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../src/2008-06"
   },
   "notes": [
    {
@@ -32685,7 +32685,7 @@
  "rebuild/2008-06/layout/client/app/gui/UnifiedWidget_init.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_trim3_client_app_gui_AddrRange_00572000_00573fff.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /U_RELEASEASSERT /D__RBXGS_LAST__"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /U_RELEASEASSERT"
   },
   "notes": []
  },
@@ -39531,7 +39531,7 @@
     "line": 1,
     "text": [
      "// 2008-06 native RBX::Network::Server::ClientProxy (inactive): vftable slots 17 and 19 proved byte-equal;",
-     "// slot 16 (replicates, 004a3290, 170 bytes) PARKED \u00e2\u0080\u0094 see parking evidence below.",
+     "// slot 16 (replicates, 004a3290, 170 bytes) PARKED â see parking evidence below.",
      "//",
      "// PARKED: 004a3290 slot 16 replicates(const Instance*) const",
      "//   Target disassembly: sub esp,8; push esi/edi; __RTDynamicCast(object,0,&instanceType,&scriptType,0)",
@@ -39544,7 +39544,7 @@
      "//     in rebuild/2008-06/native-headers/script/Script.h. Both headers are owned by another worker",
      "//     and may not be edited by this lease. A clean reproduction needs either friend/access added by",
      "//     the header owner, or raw-offset views (forbidden by project rules: no raw-offset member access,",
-     "//     no __emit/byte blobs/patched target bytes). Not three failed variants \u00e2\u0080\u0094 blocked by private-member",
+     "//     no __emit/byte blobs/patched target bytes). Not three failed variants â blocked by private-member",
      "//     access, not by compilation. Declare only; do not define until unblocked.",
      "//   Identity row present (unverified lead): ?sub_004a3290@ClientProxy@Server@Network@RBX@@QAE_NPAVInstance@4@@Z -> 004a3290",
      "//",
@@ -42654,7 +42654,7 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Oi- /Ob2 /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL",
-     "// 0044a450 (487 B) and 0044a640 (486 B): std::operator<<(basic_ostream<char>&, const char*) and (\u00e2\u0080\u00a6, char), the VC2008",
+     "// 0044a450 (487 B) and 0044a640 (486 B): std::operator<<(basic_ostream<char>&, const char*) and (â¦, char), the VC2008",
      "// <ostream> padding/formatting instantiations emitted for the 2008 client. The target calls strlen through the msvcr90",
      "// import (char_traits<char>::length not expanded as an intrinsic), so /Oi is absent in this unit.",
      "// The addresses are taken so both templates are instantiated out of line."
