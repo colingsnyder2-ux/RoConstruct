@@ -5,7 +5,7 @@ libraries_lua_
 libraries_g3d_source_glg3dcpp_AutoRecover_004690c0.
 libraries_g3d_source_glg3dcpp_GLenumtostring.cpp.obj
 libraries_g3d_source_glg3dcpp_texture.cpp.obj
-libraries_jpeg_Jdatasrc.cpp.obj
+libraries_jpeg_jdatasrc.cpp.obj
 libraries_mfc_atl_atlmfc_src_atl_Atl.cpp.obj
 # n246: 146 COFF-graph-verified safe dup-loser objs (-798 LNK4006)
 # n247: 7 all-trivial-win dup-loser objs (-48 LNK4006)
@@ -48,7 +48,7 @@ libraries_crt_onexit.cpp.
 client_win_AutoRecover_00401000.cpp.
 libraries_mfc_atl_atlmfc_src_atl_CString_operatorPlus.cpp.
 libraries_boost_libs_filesystem_src_Operations.cpp.
-libraries_boost_libs_iostreams_src_Zlib.cpp.
+libraries_boost_libs_iostreams_src_zlib.cpp.
 libraries_boost_libs_program_options_src_Convert.cpp.
 libraries_boost_libs_program_options_src_Options_description.cpp.
 libraries_boost_libs_program_options_src_Value_semantic.cpp.
@@ -62,7 +62,7 @@ libraries_boost_libs_thread_src_Exceptions.cpp.
 libraries_boost_libs_thread_src_Mutex.cpp.
 libraries_g3d_source_glg3dcpp_GLenumtostring.cpp.
 libraries_g3d_source_glg3dcpp_texture.cpp.
-libraries_jpeg_Jdatasrc.cpp.
+libraries_jpeg_jdatasrc.cpp.
 libraries_libpng_Png.cpp.
 libraries_libpng_Png6pngerror.cpp.
 libraries_libpng_Png6pngget.cpp.
