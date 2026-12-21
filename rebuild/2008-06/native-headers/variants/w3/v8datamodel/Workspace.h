@@ -111,7 +111,7 @@ namespace RBX
 		static void operator delete(void* p) { free(p); }   // INFERRED: exe ??_G 005a3050 calls __imp__free (Instance-family class operator delete)
 		virtual ~Workspace();
 		// INFERRED: 005a05c0, placeholder name (identity tier), body byte-proved
-		Camera* sub_005a05c0() const;   // INFERRED: reads currentCamera (+0x3fc, shared_ptr<Camera> px), proved against 005a05c0 asm
+		Camera* getCurrentCamera() const;   // INFERRED: reads currentCamera (+0x3fc, shared_ptr<Camera> px), proved against 005a05c0 asm
 	public:
 		World* getWorld() const
 		{
