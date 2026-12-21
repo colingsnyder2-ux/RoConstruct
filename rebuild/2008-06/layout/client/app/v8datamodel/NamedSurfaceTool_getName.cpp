@@ -8,7 +8,7 @@
 
 namespace RBX
 {
-	char sDecalTool[] = "DecalTool"; // INFERRED: literal from the RTTI name .?AVDecalTool@RBX@@ (native-headers/tool/DecalTool.h)
+	char sDecalTool[] = "DecalTool"; // INFERRED: literal from the RTTI name .?AVDecalTool@RBX@@
 
 	template<> struct NativeToolText<DecalTool>
 	{

@@ -1,6 +1,5 @@
 // 2008-06 native RBX::RelativePanel(const Layout&) (inactive), the out-of-line copy emitted in the GuiBuilder range
 // (neighbours GuiItem::addGuiItem 00600f10, PercentPanel ctor 00601050, shared_ptr<RelativePanel> ctor 00601280).
-// Declaration and layout from native-headers/gui/Gui.h (RelativePanel offset +0x164; init 00573480 lives in GuiPanels.cpp).
 #include "gui/Gui.h"
 
 namespace RBX
@@ -14,14 +13,12 @@ namespace RBX
 }
 
 // 2008-06 native RBX::GuiBuilder unit (inactive): 006023d0..00606100 (the player GUI hud builder).
-// Layout and addresses in native-headers/GuiHud2008/GuiBuilder2008.h; verified by tests/record_native_gui_hud_builder.py.
 // Unit profile + /fp:fast (the Layout / Vector2 x87 stores of every build method).
 //
 // NATIVE_GUIHUD_PENDING bodies need a declaration the core header lacks (the generated overlay under
 // out/native-layouts/gui-hud-builder-pending supplies it; see the recorder):
 //   * util/Object.h  Creatable<T>::create with three parameters (create<ArrowPanel> 00602650, create<PercentPanel>
 //                    006021e0, create<ImageButton> 00601f00 take three by-value arguments).
-// native-headers/gui/Gui.h (pass 2) declares TopMenuBar(const std::string&, Layout::Style, bool = false) (00601fd0 pushes
 // 0 at 00602027) and TextDisplay setFontSize / setFontColor / setBorderColor inline (00604dd8, 00604e16, 00604e2e).
 #include "GuiHud2008/GuiBuilder2008.h"
 #include "gui/HealthHud.h"

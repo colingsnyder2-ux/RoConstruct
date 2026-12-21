@@ -2410,7 +2410,6 @@ extern "C" void fn_004c6710(unsigned int*& x)
     }
 }
 
-// 004c0750: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
 #include "v8datamodel/Backpack.h"
 #include "util/Name.h"
 

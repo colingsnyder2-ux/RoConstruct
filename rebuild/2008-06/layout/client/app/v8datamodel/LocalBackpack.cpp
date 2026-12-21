@@ -70,7 +70,6 @@ namespace RBX
 	}
 
 	// 0097b7e0 is the C-linkage data symbol _prop_BackendToolState (identity registry), defined static in
-	// native-classes/Tool.cpp. extern "C" reproduces that reference name.
 	extern "C" { extern Reflection::PropDescriptor<Tool, int> prop_BackendToolState; }
 
 	// inline empty stand-ins reproduce the inlined-to-nothing switch cases and the original 7/6-entry

@@ -1,7 +1,6 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded
 #undef _RELEASEASSERT
-// NATIVE_PRIMITIVE_NATIVE_BODY (batch 14): the part-embedded Primitive.h reaches native-headers/v8kernel/Body2008.h
 // v8world/Contact2008.h / Joints2008.h (Edge on IPipelined2008.h) for the rbx_static_casts below, and Constants from
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 #include "v8world/Primitive.h"

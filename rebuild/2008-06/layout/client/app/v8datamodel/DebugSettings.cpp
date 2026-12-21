@@ -1,7 +1,5 @@
 // 2008-06 native RBX::DebugSettings (inactive): the "Throttle" / "Profiling" accessors and setShowWorldCoordinateFrames
 // of the original DebugSettings unit (getters 00563170..005631a0, setters 005639f0 / 00563a20 / 00565cb0..00565d10).
-// The rest of the class is native-classes/DebugSettings.cpp and DebugSettingsCoordinateGetters.cpp (read-only); flags
-// follow AppUnit560DebugProfile.cpp without /fp:fast. Evidence for the class in native-headers/v8datamodel/DebugSettings.h.
 //   The setters for the bool properties are `if (value != global) { global = value; raisePropertyChanged(prop); }`
 //   (the tail-jump to Instance::raisePropertyChanged 0040db00 pushes the descriptor), exactly like the sibling
 //   setShowModelCoordinateFrames 00565c80. The double setters clamp at 0.001 (.rdata 00827988) and fire no event.
@@ -11,7 +9,6 @@
 
 namespace RBX
 {
-	// Defined in native-classes/DebugSettings.cpp (dynamic initializers 007f2c30..007f3200).
 	// Proposal: drop `static` there so this unit can link to them.
 	extern Reflection::PropDescriptor<DebugSettings, bool> prop_ShowWorldCoords;      // 009746a8
 	extern Reflection::PropDescriptor<DebugSettings, bool> prop_30FpsThrottle;        // 009746fc
@@ -94,7 +91,6 @@ namespace RBX
 	}
 }
 
-// 2008-06 native RBX::DebugSettings (inactive); evidence in native-headers/v8datamodel/DebugSettings.h.
 // Verified by tests/record_native_settings_items.py (unit profile: document-swap flags). Bodies that need World::EThrottle
 // stay guarded by NATIVE_DEBUGSETTINGS_PENDING and are checked only against a generated header copy (pending-build-only,
 // not counted). Remaining blocker: native v8world/World2008.h now declares EThrottle / environmentalThrottle, but this
@@ -111,7 +107,6 @@ namespace RBX
 {
 	const char sDebugSettings[] = "DebugSettings"; // 0082dfb8
 
-	// Template members the shared headers only declare (same definitions as native-classes/NetworkSettings.cpp).
 	template<class C, class D, const char* N>
 	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
 
@@ -502,7 +497,6 @@ bool DebugSettings::getShowWorldCoordinateFrames() const
 }
 }
 
-// 00565430: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
 #include "tool/ToolsArrow.h"
 #include "util/Name.h"
 
@@ -625,7 +619,6 @@ extern "C" ErrorReportingEnumDesc* __fastcall fn_00564d70(ErrorReportingEnumDesc
     return self;
 }
 
-// 005654a0: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
 #include "v8datamodel/Camera.h"
 
 template void RBX::Name::callDoDeclare<RBX::sCamera>();

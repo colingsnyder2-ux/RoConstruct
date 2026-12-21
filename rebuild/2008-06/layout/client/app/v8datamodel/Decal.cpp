@@ -4,7 +4,6 @@
 // tests/record_native_app_unit594_2008.py (receipt work/2008-06/shared-layouts/app-unit594-2008-working.json).
 // Layout (constructors 00598400 / 00598870, destructor 00597d30): texture +0x144 (TextureId, 0x20), specular +0x164
 // (0.0f), shiny +0x168 (20.0f 008222f0), Texture studsPerTile +0x16c/+0x170 (2.0f 0081c434).
-// The Decal / Texture constructors are the bodies of native-classes/DecalLifetime.cpp (counted by
 // decal-lifetime-trial.json); they are defined here only so this unit emits the Decal / Texture vtables, ??_G and the
 // ??_E adjustor thunks.
 #include "AppUnit594_2008/TextureIdType2008.h"   // Type::singleton<TextureId> = singleton<ContentId> (005978a0)

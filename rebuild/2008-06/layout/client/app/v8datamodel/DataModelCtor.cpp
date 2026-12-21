@@ -16,7 +16,6 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: member names/order follow native-headers/v8datamodel/DataModel.h.
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h"
 #include "gui/Gui.h"

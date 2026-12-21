@@ -73,7 +73,6 @@ void CRobloxWnd::windowCommand()
 }
 
 // CRobloxWnd::finishAttach (0045ead0) - native 2008-06.
-// Layout (native-headers/CRobloxView.h): dataModelPtr at 0x70, adorn (G3D::GWindow*) at 0xa4, slot_b4 at 0xb4.
 // Identities (work/2008-06/identity-registry.json): 0096eff4 = G3D::GWindow::m_current, so the first block is the
 // inline gWindow->makeCurrent() (vtable +0x98 reallyMakeCurrent); 0041eea0 = ServiceProvider::create<ContentProvider>()
 // const (the null test before the call is the inline static create(const ServiceProvider*) of v8tree/Service.h);
@@ -108,7 +107,6 @@ void CRobloxWnd::finishAttach()
 	RBX::guiContentProvider = NULL;
 }
 
-// CRobloxWnd WM_SIZE path (0045d7c0 -> 0045d650 in G3D mode, 0045b010 otherwise). Layout: native-headers/CRobloxView.h.
 #include "GLG3D/glcalls.h"
 
 // 0045d7c0 (WM_SIZE, AfxSig_vwii): sane sizes only (1..0x2000), CWnd::OnSize through Default, then the mode-specific resize.

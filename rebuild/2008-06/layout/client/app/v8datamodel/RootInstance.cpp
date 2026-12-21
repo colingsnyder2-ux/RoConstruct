@@ -15,7 +15,6 @@
 //     product order differs).
 //   * RootInstance() 00591580: `new World` allocates 0x114, the size of the 2008 World of
 //   * insertSpawnLocation 005910a0 reads SpawnLocation::neutral at +0x400, which needs the 2008 PartInstance of
-//     native-headers/variants/part-embedded (pending build only).
 //   * insertInstances 005911d0 (decoded 2026-11-19, 825 bytes, ret 0x10): if requestedParent is set and
 //     !contains(requestedParent) 005574b0, only std::for_each 005903f0 with boost::bind(&Instance::setParent 0055a8f0,
 //     _1, requestedParent) and return. Otherwise a local vector<shared_ptr<Instance>> (push_back 00420110, dtor

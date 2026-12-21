@@ -90,7 +90,6 @@ template class boost::shared_ptr<RBX::FilteredSelection<RBX::Instance> >;
 // shared_ptr elements), resize 004124c0 when too short). Its only caller 006173f0 (create<FilteredSelection<Instance>>:
 // Creatable<Instance>::create 00616ee0 allocating 0x154 and constructing the FilteredSelection<Instance> of vtable
 // 00843b0c (RTTI .?AV?$FilteredSelection@VInstance@RBX@@@RBX@@), then Instance::setParent 0055a8f0). The template bodies
-// are the unit-local definitions of native-classes/FilteredSelectionFactory.cpp (v8tree/Service.h only declares them),
 // which instantiates the ModelInstance / PVInstance copies; no unit instantiated the Instance one.
 // Batch 44: find (174 B), create (228 B), doGetClassIndex (91 B), getClassIndex (23 B) and Creatable::create (120 B) compile
 // byte-identical (relocations masked) but stay uncredited: each has many relocation-masked twins and the references that
@@ -142,7 +141,6 @@ template FilteredSelection<Instance>* ServiceProvider::create<FilteredSelection<
 }
 
 
-// 00616400: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
 #include "tool/GroupDragTool.h"
 
 template void RBX::Name::callDoDeclare<RBX::sGroupDragTool>();
@@ -155,7 +153,6 @@ template class RBX::FilteredSelection<class RBX::Instance>;
 // 00616da0: explicit instantiation of the class the body at 00616da0 stores the vftable of (RTTI identity, twin_lane.py, no model)
 template class RBX::FilteredSelection<class RBX::Instance>;
 
-// 006162a0: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
 #include "v8datamodel/JointInstance.h"
 
 template void RBX::Name::callDoDeclare<RBX::sGlue>();

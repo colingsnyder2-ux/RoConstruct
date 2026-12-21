@@ -24,7 +24,6 @@
 //   unnamed).
 //   normalPerturbation  const float 0.05f at 00826e3c, read by the BrickMesh unit (004de50e..) and by the PBB
 //                       perturbation ctor 004f2030 (fld [00826e3c]).
-//   Static cache (pass 2; definitions and bodies in native-headers/ViewNewBrickBuild2008/BrickMeshCache2008.h):
 //   cache 00972754 (new 0x30 in initCache 004e5360), once flag 00972870 (call_once 00557330), flushCache 004e5670
 //   (called by the ViewG3D / ViewRbxGfx dtors 004dc2c0 / 004db58c), releaseUnused 004e5710. Cache, cache, cacheFlag,
 #include "ViewNew/RenderBaseMesh.h"
@@ -52,7 +51,6 @@ namespace RBX
 		public:
 			static void flushCache();                 // 004e5670
 			// 004dcaa0 (thiscall ret 0x18, `this` unused; only caller the seven-argument bevel builder 004e3720, four
-			// calls). INFERRED: the name. Body: native-classes/ViewNewBrickMeshBuild2008.cpp. Spelled without the
 			// LevelRef typedef, which the partsurface-profile copy of RenderBaseMesh.h does not declare.
 			void appendBevelQuad(G3D::ReferenceCountedPointer<RenderBase::Mesh::Level>& level, int a, int b, int c, int d,
 				int* corners);

@@ -12,7 +12,6 @@ RBX::StandardVerbs::~StandardVerbs()
 // inactive. Verified by tests/record_native_app_unit580.py. Every header is a committed native header, read-only here
 // (StandardVerbs.h, NativeCameraCommands.h, v8datamodel/Workspace.h, Selection.h, util/Sound.h).
 //
-// The bodies are the ones the committed native-classes/DocumentInitialize.cpp carries next to CRobloxDoc code
 // (maintainer exclusion: that file is not compiled here); this unit holds only the verb rows:
 //   * EditSelectionVerb(VerbContainer*, std::string, DataModel*) 00580b50, DeleteBase(VerbContainer*, DataModel*,
 //     std::string) 00581010;

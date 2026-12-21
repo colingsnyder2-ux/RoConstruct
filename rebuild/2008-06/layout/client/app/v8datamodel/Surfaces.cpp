@@ -343,7 +343,6 @@ extern "C" int __fastcall fn_005ee310(void* self, int unusedEdx, void* object)
 }
 
 
-// 005ed620: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
 #include "reflection/Metadata.h"
 
 template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sFunctions>();

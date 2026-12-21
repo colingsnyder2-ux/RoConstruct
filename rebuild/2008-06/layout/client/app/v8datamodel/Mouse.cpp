@@ -1,4 +1,3 @@
-// 2008-06 native RBX::Mouse (inactive); evidence in native-headers/v8datamodel/Mouse.h. Verified by
 // tests/record_native_mouse.py. Original Mouse bodies 0064df60..0064e80f with their descriptor template instances
 // 0064e1e0..0064e5f0, dynamic initializers 007f8c40..007f8f30 and atexit rows 008010c0..008013c0. The class-template
 // instances the original emits in the Tool unit (constructor chain 005fd5c0 / 005ff240 / 005ff3b0, classDescriptor

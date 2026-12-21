@@ -1,5 +1,4 @@
 // 2008-06 native RBX::Seat (inactive): one original unit (0063c430..0063d710; classDescriptor 005c3a40, doDeclare
-// 005bfe90 / callDoDeclare 005c0060, atexit 007fe6a0). Evidence in native-headers/v8datamodel/Seat.h.
 // Verified by tests/record_native_seat.py.
 #include "v8datamodel/Seat.h"
 #include "v8datamodel/JointInstance.h"
@@ -203,7 +202,6 @@ extern "C" SeatFactoryProduct* __fastcall fn_0063c650(SeatFactoryProduct* self, 
 }
 
 // 2008-06 native RBX::SpawnerService member 005d2320 of the original SpawnLocation unit (005d1ba0..005d39f0; the rest is
-// native-classes/SpawnLocation.cpp, not assigned to this batch). Flags copied from SpawnLocation.cpp.
 #include "v8datamodel/SpawnerService.h"
 
 namespace RBX

@@ -178,7 +178,6 @@ namespace RBX { const char sWeld[] = "Weld"; }
 template void RBX::Name::callDoDeclare<RBX::sWeld>();
 
 // 2008-06 native RBX::Network::Peer::onServiceProvider 004b5700 and Peer::updateNetworkSimulator 004ae950 (inactive). The Peer unit (NetworkClientServer2008Peer.cpp)
-// holds the constructor/destructor; this body is kept in its own unit. Declaration in native-headers/Network/Peer2008.h.
 // Statement order follows the server-verified mined analog src/2008-06/004b5700.cpp; callees read from the target:
 // ServiceProvider::find<StatsService>() 00457b60, Instance::findFirstChildByName 00557950, shared_from_polymorphic_downcast
 // 004c7530 (the caller converts to enable_shared_from_this<Instance> +0xe4 with a NULL test), Instance::setParent 0055a8f0,

@@ -74,13 +74,11 @@ template class boost::shared_ptr<RBX::SpawnerService>;
 template class boost::shared_ptr<RBX::StarterPackService>;
 template class boost::shared_ptr<RBX::Teams>;
 
-// 005d0360: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
 #include "v8datamodel/FlagStand.h"
 #include "util/Name.h"
 
 template void RBX::Name::callDoDeclare<RBX::sFlagStand>();
 
-// 005d18b0: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
 #include "v8datamodel/FlagStandService.h"
 
 template void RBX::Name::callDoDeclare<RBX::sFlagStandService>();
@@ -88,12 +86,10 @@ template void RBX::Name::callDoDeclare<RBX::sFlagStandService>();
 // 0048e810 ?create@Creator@?$FactoryProduct@VHopperBin@RBX@@VBackpackItem@2@$1?sHopperBin@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject@R: explicit template instantiation (template_instances.py, byte-proved standalone)
 
 
-// 006cbb90: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
 #include "v8datamodel/JointInstance.h"
 
 template void RBX::Name::callDoDeclare<RBX::sJointInstance>();
 
-// 006d4470: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
 
 template void RBX::Name::callDoDeclare<RBX::sJointInstance>();
 

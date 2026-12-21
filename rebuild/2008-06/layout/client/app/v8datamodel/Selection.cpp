@@ -579,7 +579,6 @@ namespace RBX {
 
 template class RBX::Reflection::BoundFuncDesc<class RBX::Selection,class boost::shared_ptr<class std::vector<class boost::shared_ptr<class RBX::Instance>,class std::allocator<class boost::shared_ptr<class RBX::Instance> > > const > __cdecl(void),0>;
 
-// 0056efe0: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
 #include "util/Name.h"
 
 template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sClasses>();

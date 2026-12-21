@@ -1,4 +1,3 @@
-// 005685f0: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
 #include "v8datamodel/Camera.h"
 #include "util/Name.h"
 

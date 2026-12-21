@@ -106,7 +106,6 @@ extern "C" void __fastcall fn_00476a70(GLState* self, int unusedEdx, const float
     }
 }
 
-// 0079a850: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
 #include "v8datamodel/JointInstance.h"
 #include "util/Name.h"
 

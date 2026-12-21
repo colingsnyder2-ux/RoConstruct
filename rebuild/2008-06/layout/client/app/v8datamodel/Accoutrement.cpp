@@ -1,5 +1,4 @@
 // Inactive native recovery of RBX::Accoutrement and RBX::Hat.
-// Layout and evidence: native-headers/v8datamodel/Accoutrement.h. Verified by tests/record_native_appearance.py.
 #include "v8datamodel/Accoutrement.h"
 #include "v8datamodel/ModelInstance.h"
 #include "v8datamodel/Workspace.h"
@@ -15,7 +14,6 @@ namespace RBX
 	const char sHat[] = "Hat";
 
 	// Factory/reflection template members (the generic definitions are not in the shared headers yet;
-	// same local definitions as native-classes/Clothing.cpp).
 	template<class C, class D, const char* N>
 	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
 

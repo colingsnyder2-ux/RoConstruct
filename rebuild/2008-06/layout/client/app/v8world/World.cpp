@@ -1,10 +1,7 @@
 // 2008-06 native RBX::World rows that touch World fields past +0xb8 (inactive): createJoints(Primitive*, set*) 005ea4d0
 // and destroyJoints(Primitive*, set*) 005ea3f0, rows of the World.cpp unit 005e9150..005eaeef.
 // Batch 27 rewrite. The earlier draft of this file (get_78 / get_7c / stepPhysics / processGeometry) did not compile;
-// and onPrimitiveContactParametersChanged 005e9190) and are built in native-classes/AppUnit5E8_2008World.cpp against
-// native-headers/v8world/SpatialHash2008.h.
 // These two bodies cannot be built against engine-world v8world/World.h: there numLinkCalls / tempPrimitives sit 0xc
-// joints in a linked list. This unit uses the NATIVE_WORLD_LAYOUT view of native-headers/v8world/World2008.h, the 2008
 // Primitive of v8world/Primitive2008.h and the native Joint of v8world/Joints2008.h; ContactManager is the native
 // v8world/ContactManager2008.h (batch 28: getPrimitivesTouchingExtents 0060d140 / onPrimitiveExtentsChanged 0060cc50 declared
 // there) and the assembly is the 2008 Clump-based Assembly of v8world/AssemblyLayout.h (NATIVE_CLUMP_DECL).
@@ -478,7 +475,6 @@ namespace RBX
 
 }
 
-// 00732a10: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
 #include "LocalBackpack2008/LocalBackpack2008.h"
 #include "util/Name.h"
 

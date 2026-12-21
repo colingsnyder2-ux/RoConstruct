@@ -4,7 +4,6 @@
 // 0066c400), workspace +0x10, drag +0x14, dragPointLocal +0x18, snapInfo +0x24 (snap +0x24, surface +0x28 = 6, hitWorld
 // +0x2c, lastDragSnap +0x38 = Vector3::inf()), mouseRay +0x44 (G3D::Ray vtable 008282c4, origin +0x48, direction
 // +0x54), dragSurface +0x60 and dragHitLocal +0x64; checked by tests/record_native_app_unit66c.py).
-// Built with native-headers/variants/part-embedded and native-headers/engine-world first on the include path (the 2008
 // Primitive / PartInstance / World / ContactManager declarations), as AppUnit5E4PrimitiveParts.cpp.
 // Post, init, fallOffPart, snap, snapDragPart, moveDragPart) are written from the target bytes. RBXASSERT is compiled
 #include "tool/RunDragger.h"

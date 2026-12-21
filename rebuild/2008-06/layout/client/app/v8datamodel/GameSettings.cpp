@@ -1,4 +1,3 @@
-// 2008-06 native RBX::GameSettings (inactive); evidence in native-headers/v8datamodel/GameSettings.h.
 // Verified by tests/record_native_settings_items.py (unit profile: document-swap flags).
 #include "v8datamodel/GameSettings.h"
 #include <G3D/format.h>
@@ -9,7 +8,6 @@ namespace RBX
 {
 	const char sGameSettings[] = "GameSettings"; // 00838478
 
-	// Template members the shared headers only declare (same definitions as native-classes/NetworkSettings.cpp).
 	template<class C, class D, const char* N>
 	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
 

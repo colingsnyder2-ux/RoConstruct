@@ -1,6 +1,5 @@
 // 2008-06 native rows of the Network::Server unit (Network/Server.cpp, 004a1570..) inside the application range
 // 004a0000..004a4000 (inactive). Verified by tests/record_native_app_unit4a0.py. All headers are read-only here
-// (Server: native-headers/Network/Server2008.h, network-client-server owner; Replicator: Network/Replicator2008.h,
 // network-replicator owner; descriptors: reflection/reflection.h, core owner).
 //
 // Rows:

@@ -639,7 +639,6 @@ template G3D::Vector3* boost::any_cast<G3D::Vector3>(boost::any*);
 #include "ViewNew/RenderBaseMesh.h"
 #include "ViewNew/PartChunk.h"
 
-// DUPLICATE: PartChunk::~PartChunk 004e8250 is already byte-exact in native-classes/ViewNewPartChunk.cpp (the class's own
 // unit). This conversion copy is kept out of the build and reported for retirement; the Ogre include path above
 // (as ViewNewPartChunk.cpp uses) fixes the C1083 OgreMaterial.h failure of RenderLib/Material2008.h.
 #if defined(PARTCHUNK_CONVERSION_COPY_ENABLED)

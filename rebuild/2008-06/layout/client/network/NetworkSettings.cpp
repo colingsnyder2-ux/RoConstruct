@@ -1,4 +1,3 @@
-// 2008-06 native RBX::NetworkSettings (inactive); evidence in native-headers/Network/NetworkSettings.h.
 // Verified by tests/record_native_services.py (unit profile: document-swap flags).
 #include "Network/NetworkSettings.h"
 #include "reflection/enumconverter.h"

@@ -1,6 +1,4 @@
 // 2008-06 native RBX::ArrowPanel / RBX::ArrowButton unit, second part (inactive): 00656c30..00657c00 (the rows that
-// native-classes/ArrowPanel.cpp, verified by tests/record_native_widget.py, does not compile). Classes and layout in
-// native-headers/gui/ArrowPanel.h (read-only here); verified by tests/record_native_gui_widgets2008.py.
 //
 //   ArrowButton::isEnabled 00657be0 (slot 30 of 0084bffc): dataModel (+0x188) -> ServiceProvider::create<RunService>
 //   004530f0, then RunService::runState (+0x1b4) == RS_RUNNING.
@@ -62,7 +60,6 @@ namespace RBX
 	}
 
 #ifdef NATIVE_GUIWIDGETS_PENDING
-	// 00657780: already defined (and exact) in native-classes/ArrowPanel.cpp; this copy stays guarded off.
 	ArrowPanel::ArrowPanel(Adorn* adorn, DataModel* dataModel, Controller::ControllerType controller)
 		: TopMenuBar("ArrowPanel", Layout::HORIZONTAL)
 	{
@@ -91,7 +88,6 @@ namespace RBX
 template class boost::shared_ptr<RBX::ImageWidget>;
 
 // 2008-06 native RBX::ArrowPanel / RBX::ArrowButton unit (inactive): 00656bf0..00657c00.
-// Layout and addresses in native-headers/gui/ArrowPanel.h; verified by tests/record_native_widget.py.
 
 namespace RBX
 {

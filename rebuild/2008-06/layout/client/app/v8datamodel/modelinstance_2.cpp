@@ -174,7 +174,6 @@ namespace RBX
 			modifiers.erase(std::find(modifiers.begin(), modifiers.end(), modifier));
 	}
 
-	// 005834f0: exact only with the 2008 PartInstance (embedded Primitive at +0x228, native-headers/variants/part-embedded).
 	const Primitive* ModelInstance::getBiggestPrimitive() const
 	{
 		const PartInstance* primaryPart = getPrimaryPartConst();
@@ -332,11 +331,9 @@ namespace RBX
 	}
 #endif
 
-	// Free function of the drag-utilities unit (defined in native-classes/DragPrimitiveBounds.cpp; identity registry
 	// tool/DragUtilities.h has no 2008 declaration of it.
 	void collectPrimitives(const Instance* object, std::vector<Primitive*>& output); // 0060f340
 
-	// 00584d80: exact only with the 2008 Primitive (geometry +0x9c, native-headers/variants/part-embedded) and inline
 	// Extents::zero / negativeInfiniteExtents (00583860 / 00583920 are their COMDAT bodies; proposal).
 	// DragUtilities::getPrimitivesConst.
 #ifndef NATIVE_MODELINSTANCE_SPLIT_DEFS // tl: ModelInstance::computeLocalGridExtents defined in its per-function obj / modelinstance_2.cpp (LNK4006 dup cut)

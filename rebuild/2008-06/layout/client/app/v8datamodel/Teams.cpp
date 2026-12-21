@@ -1,4 +1,3 @@
-// 2008-06 native RBX::Teams (inactive); evidence in native-headers/v8datamodel/Teams.h.
 #include "v8datamodel/Teams.h"
 #include <algorithm>
 #include "Network/Players.h" // native Network::Players (ServiceProvider::find<Players>, 00491d50)

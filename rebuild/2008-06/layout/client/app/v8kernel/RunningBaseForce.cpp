@@ -18,7 +18,6 @@
 
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
 // 2008-06 native RBX::HUMAN::RunningBase::onComputeForce 00666550 (inactive; vtable 0084cc38 slot 8), plus Jumping 00667a40 onComputeForce (below). Not in any build list.
-// Layout and the other RunningBase rows: native-headers/humanoid/HumanoidStates1.h, native-classes/HumanoidStates1.cpp.
 //
 // Evidence (2008-06 Roblox.exe, 00666550..00666975, `ret 4`):
 //   Balancing::onComputeForce 0066e6a0 first; getHumanoid 00793d50 -> Humanoid::getTorsoBody 005d9160 / getRootBody

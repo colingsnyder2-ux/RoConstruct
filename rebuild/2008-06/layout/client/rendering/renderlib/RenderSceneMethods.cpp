@@ -238,7 +238,6 @@ namespace RBX
 }
 
 // 2008-06 native RenderLib Profiler.cpp unit (inactive): RBX::Render::SpecData and its helpers, 00501180..00501c2f.
-// Layout and evidence: native-headers/AppUnit500/RenderSpecData.h. GetCyclesDifference (00501400) is built here with its
 // original rdtsc inline asm. Profile: document-swap flags + /fp:fast (without it the constructor spills the
 // conditional shaderModel through a stack temporary: 333 / 325 B).
 #include "AppUnit500/RenderSpecData.h"

@@ -316,7 +316,6 @@ namespace RBX
 	// @005a4d90 ??0Workspace@RBX@@QAE@PAVIDataState@1@@Z: not a row of this unit (counted by
 	// workspace-lifetime-profiler-notifier-variant.json). Defined here so that the unit emits the Workspace vtables,
 	// their inline virtuals and adjustor thunks and the NonFactoryProduct / DescribedNonCreatable constructors, as the
-	// original unit does. Same body as native-classes/WorkspaceLifetime.cpp.
 	Workspace::Workspace(IDataState* dataState)
 		: VerbContainer(NULL),
 		  dataState(dataState),

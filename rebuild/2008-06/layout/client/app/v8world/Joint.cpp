@@ -1,11 +1,9 @@
 // 2008-06 RBX::Joint members outside the Joint unit rows of WorldJoint.cpp (inactive): getJointOwner 006cb020 and
 // canBuildJoint 006454b0. Joint::joinsFace 005eed40 (`xor al, al; ret 8`, slot 8) is already defined inline in
-// native-headers/v8world/Joints2008.h and is not repeated here.
 //
 // getJointOwner identity: 006cb020 (`mov eax, [ecx+0x20]; ret`) sits in an XTP unit because identical COMDATs fold,
 // but JointsService::onEvent(AutoDestroy) 005e5500 calls it on event.joint and subtracts 0x140 (IJointOwner inside
 // JointInstance) from the result, and Joint() 006456a0 stores jointOwner at +0x20, so the folded body is
-// Joint::getJointOwner. native-headers/v8world/Joints2008.h does not declare getJointOwner, so this unit uses the
 // native-world v8world/Joint.h, which declares it out of line (same Joint fields and canBuildJoint declaration).
 //
 // Primitive is redeclared unit-locally (unit-local redeclaration as in RigidJointAlign.cpp): only the two
@@ -50,7 +48,6 @@ namespace RBX
 }
 
 // 2008-06 native Joint::setJointOwner (inactive). Flags from WorldJoint.cpp (the Joint unit 00645490..00645750) without
-// its kernel-stages include path, which this body does not need. WorldJoint.cpp builds on native-headers/v8world/
 // Joints2008.h, which does not declare setJointOwner yet (header proposal); its callers (JointInstanceAdorn.cpp) use the
 // declaration `void setJointOwner(IJointOwner* value);` of v8world/Joint.h, so the body lives in this small unit on
 // that header (the guarded NATIVE_JOINTS_HEADER_DECLARES_SET_JOINT_OWNER copy in WorldJoint.cpp was moved here).

@@ -21,7 +21,6 @@
 // Bodies that read the stored humanoid call the out-of-line getter 00793d50 (HumanoidState::getHumanoid).
 // Batch 15: the part-embedded PartInstance.h with NATIVE_PRIMITIVE_NATIVE_BODY (the HumanoidCamera.cpp context) reaches
 // setFriction 0059e090) and the Body2008 force body Freefall::onComputeForce 006675d0 share this unit again. The
-// native-headers/v8kernel/Connector2008.h declares it; no Humanoid vtable is emitted here.
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 #include "util/NativeContentProvider.h"
 #include "v8datamodel/PartInstance.h"

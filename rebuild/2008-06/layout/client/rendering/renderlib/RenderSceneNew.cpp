@@ -388,7 +388,6 @@ namespace RBX
 	namespace LDraw2Lua
 	{
 		// 0055c4c0 (cdecl, hidden std::string result; registry ?originalAssetFolder@LDraw2Lua@RBX@@YA?AV?$basic_string@...@XZ).
-		// Body: native-classes/LDrawPath.cpp (declared ad hoc the same way in ImageContentRegistration.cpp).
 		std::string originalAssetFolder();
 	}
 }

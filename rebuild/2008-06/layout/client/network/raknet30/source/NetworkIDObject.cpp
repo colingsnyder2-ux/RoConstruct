@@ -236,7 +236,6 @@ void NetworkIDObject::GenerateID(void)
 // EOF
 //////////////////////////////////////////////////////////////////////
 
-// 007a13d0: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
 #include "v8datamodel/JointInstance.h"
 #include "util/Name.h"
 

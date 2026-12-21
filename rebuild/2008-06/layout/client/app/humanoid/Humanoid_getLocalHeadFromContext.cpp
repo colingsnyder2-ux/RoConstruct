@@ -1,5 +1,4 @@
 // 2008-06 RBX::Humanoid::getLocalHeadFromContext (inactive). The native Humanoid2008.h (Humanoid2008*.cpp, other
-// owners) does not declare it, so this unit takes the declaration from native-headers/humanoid/Humanoid.h (same
 // static cdecl signature, ?getLocalHeadFromContext@Humanoid@RBX@@SAPAVPartInstance@2@PBVInstance@2@@Z) as the
 // MouseCommand / LaserTool / ShootTool callers do. Flags line from Humanoid2008Parts.cpp.
 #include "humanoid/Humanoid.h"

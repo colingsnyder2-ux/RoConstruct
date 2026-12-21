@@ -1,5 +1,4 @@
 // 2008-06 native recovery (inactive): PartInstance property accessors/setters with no other out-of-line definition.
-// Layout from native-headers/variants/part-embedded/v8datamodel/PartInstance.h (Primitive embedded at +0x228, IRenderable at
 #undef _RELEASEASSERT
 // The 2008 Body / Contact / ContactConnector / GeoPair path of part-embedded v8world/Primitive.h (render3dAdorn
 // showContactPoints loop: Contact slots 8 / 9, ContactConnector +0x8, GeoPair::computePosition 00599250).
@@ -121,7 +120,6 @@ namespace RBX
 	}
 
 	// 0059b4f0: Workspace::getWorldIfInWorkspace 005a3390, Array append 0059a190,
-	// Dragger::safeMoveNoDrop 00610930 with World contact manager (+0x84 in the 2008 World: native-headers/engine-world,
 	// as Humanoid::getContactManager 005d77b0 reads), Vector3::zero 0096f044.
 	void PartInstance::safeMove()
 	{
@@ -562,7 +560,6 @@ namespace RBX
 // Template member emitted by this unit (0059bc70 deleting-dtor thunk 0059c0f0, body byte-identical to the 2008-06 client).
 template class RBX::Reflection::EnumDesc<enum RBX::PartInstance::FormFactor>;
 
-// 2008 Body layout (native-headers/v8kernel/Body2008.h, pv +0x94, velocity +0xc4) for the velocity setters 0059da10 / 0059dad0.
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 
 namespace RBX {

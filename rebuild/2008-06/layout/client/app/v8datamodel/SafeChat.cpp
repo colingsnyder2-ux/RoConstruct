@@ -1,5 +1,4 @@
 // 2008-06 native RBX::SafeChat rows (inactive) of the SafeChat unit (00657c40..00658897; its 00658000.. part is in this
-// range) against the read-only gui owner header native-headers/GuiHud2008/GuiBuilder2008.h, which declares ChatOption
 // and SafeChat only by the members GuiBuilder reads. Verified by tests/record_native_app_unit658.py.
 //   sing                     0097d944: boost::scoped_ptr<SafeChat> (SafeChat_singleton 006587e0 swaps the new object in and
 //                            deletes the old one; singleton 00658880 returns *sing)

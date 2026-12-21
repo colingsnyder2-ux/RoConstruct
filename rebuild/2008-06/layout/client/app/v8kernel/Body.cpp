@@ -1,5 +1,4 @@
 // 2008-06 native RBX::Body (inactive): rows of the original Body unit (00613e80..00614bc7) against the Body / Cofm /
-// SimBody layouts of native-headers/v8kernel/Body2008.h (SimBody 0xb4: constructor 00658ae0, step 00658fb0, Kernel
 // insertBody 005fb0e0). Verified by tests/record_native_body_primitive2008.py.
 #undef _RELEASEASSERT
 #include <boost/thread/once.hpp>
@@ -283,11 +282,9 @@ namespace RBX
 	}
 }
 
-// 2008-06 native RBX::Body::updatePV (inactive) against the Body layout of native-headers/v8kernel/Body2008.h.
 // Flags copied from BodyPrimitive2008Body.cpp (the sibling Body rows).
 // The other Body rows of this assignment already have bodies and are not repeated here:
 //   accumulateTorque 006060b0 and getBranchMass 00613f00 are the out-of-line COMDATs of the in-class inline bodies in
-//   native-headers/v8kernel/Body2008.h (Body::accumulateTorque / Body::getBranchMass).
 #include "PVFrameOps.h"
 namespace RBX
 {

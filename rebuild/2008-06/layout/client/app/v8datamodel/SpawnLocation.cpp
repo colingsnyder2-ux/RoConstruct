@@ -1,7 +1,6 @@
 // Flags (lf10): /I{headers}/variants/part-embedded gives PartInstance its 2008 non-virtual size 0x3e8, so teamColor sits at
 // +0x3e8 as getTeamColor 005d1ba0 / setTeamColor 005d37b0 read it (default include path compiled +0x2d0).
 // 2008-06 native RBX::SpawnLocation and RBX::SpawnerService (inactive): one original unit (005d1ba0..005d39f0,
-// initializers 007f5f20..007f5fb0, atexit 007feff0..007ff070). Evidence in native-headers/v8datamodel/
 // SpawnLocation.h and SpawnerService.h. Verified by tests/record_native_spawn.py.
 #include "v8datamodel/SpawnLocation.h"
 #include "v8datamodel/SpawnerService.h"
@@ -137,13 +136,11 @@ template class std::allocator<std::_List_nod<RBX::SpawnLocation *,std::allocator
 template class std::list<RBX::SpawnLocation *,std::allocator<RBX::SpawnLocation *> >;
 
 // Retired staging unit (batch 27). RBX::SpawnerService::SpawnPlayer 005d2b80 now lives in its original unit,
-// native-classes/SpawnLocation.cpp (005d1ba0..005d39f0), where SpawnLocation::getTeamColor 005d1ba0 is defined and
 // inlined as in the target: byte-exact there (with /fp:fast added to that unit; SpawnLocation.cpp kept every baseline
 // exact). Every exact row this unit used to produce is also exact in SpawnLocation.cpp. This file no longer defines
 // anything; it can be removed by the owner.
 
 // 2008-06 native RBX::SpawnLocation touch/registration members of the original SpawnLocation unit 005d1ba0..005d39f0
-// (the rest is native-classes/SpawnLocation.cpp). Flags copied from SpawnLocation.cpp.
 // SpawnLocation.h) since batch 46, so the /I{headers}/spawn-touched overlay is no longer used here (the overlay folder is
 // left for its owner to retire). Proposal: move both bodies into SpawnLocation.cpp, their original unit (getTeamColor
 // 005d1ba0 is then inlined through the accessor as in the original).

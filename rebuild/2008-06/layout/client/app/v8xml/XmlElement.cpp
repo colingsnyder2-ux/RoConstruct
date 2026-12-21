@@ -1,6 +1,5 @@
 // 2008-06 native XmlElement / XmlWriter leaves (inactive).
 // XmlNameValuePair::setValue(InstanceHandle) 004915e0, setValue(ContentId) 0056c9e0 and XmlElement::addChild(const Name&)
-// 00496bc0 are already defined inline in native-headers/v8xml/XmlElement.h; they are not repeated here.
 #include "v8xml/XmlSerializer.h"
 
 // 0057c810 ?isXsiNil@XmlElement@@QBE_NXZ

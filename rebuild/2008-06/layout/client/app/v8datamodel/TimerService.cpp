@@ -1,4 +1,3 @@
-// 2008-06 native RBX::TimerService (inactive); evidence in native-headers/v8datamodel/TimerService.h.
 // Verified by tests/record_native_spawn.py.
 #include "v8datamodel/TimerService.h"
 #include "util/standardout.h"

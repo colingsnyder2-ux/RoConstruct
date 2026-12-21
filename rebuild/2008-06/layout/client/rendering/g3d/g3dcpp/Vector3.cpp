@@ -1,5 +1,4 @@
 // 2008-06 native RBX::Network::serialize<T> / deserialize<T> generic instances of the Replicator unit
-// (004acd30..004ae7d0, inactive). Declarations: native-headers/AppUnit49C_2008/Streaming2008.h (template, body not
 // operator<<(stream, property.getValue<T>()); deserialize = T value; operator>>(stream, value); setValue<T>.
 // The 2008 deserialize guards the setValue with property.getInstance() (cmp [ecx+4],0 in 004adac0), as the
 // BrickColor specialization 004a75b0 does. ConstProperty::getValue<T> / Property::setValue<T> are separate bodies

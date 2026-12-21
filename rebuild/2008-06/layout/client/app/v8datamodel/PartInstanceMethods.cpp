@@ -1,7 +1,6 @@
 #undef _RELEASEASSERT
 // 2008-06 native recovery (inactive): v8datamodel/PartInstance.cpp rows of the application range 00598000..0059c000.
 // Built by tests/record_native_app_unit598.py against the committed read-only
-// native-headers/variants/part-embedded/v8datamodel/PartInstance.h (Primitive embedded at +0x228, ahead of native-headers on
 // the include path) with document-swap flags, VS2008 RTM 21022, /fp:fast and /U_RELEASEASSERT (the 2008 ~IMoving
 // Each definition names the original row it reproduces; the recorder verifies bytes and every call/data target.
 #include "v8datamodel/PartInstance.h"
@@ -343,7 +342,6 @@ namespace RBX
 	// Workspace double getters (registry placeholders func_005a00f0 / func_005a0100 / func_005a0110 / func_005a0120):
 	// `fld qword ptr [ecx + 0x410/0x418/0x420]; ret` and the sum in the order 0x420 + 0x418 + 0x410.
 	// WorkspaceStatsItem::WorkspaceStatsItem 005a5c90 binds 005a00f0 / 005a0100 / 005a0110 (data refs 005a6532,
-	// 005a6569, 005a65b3). Declarations and INFERRED names: native-headers/v8datamodel/Workspace.h. They live in the
 	// Workspace unit (005a....); no Workspace unit is assigned to this batch, so they are drafted here.
 	// 005a00f0
 	double Workspace::getUnknown0x410() const

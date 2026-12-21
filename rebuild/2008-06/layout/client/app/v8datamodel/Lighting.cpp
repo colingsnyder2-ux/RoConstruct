@@ -1,4 +1,3 @@
-// 2008-06 native RBX::Lighting (inactive); evidence in native-headers/v8datamodel/Lighting2008.h.
 // Verified by tests/record_native_lighting2008.py. Original unit 005df0c0..005e2760 (constructor 005e1a40,
 // destructor 005e1d60); classDescriptor 005e1100, doDeclare 004ab0f0.
 #include "v8datamodel/Lighting2008.h"
@@ -167,7 +166,6 @@ namespace RBX
 	}
 
 
-	// getGeographicLatitude / setGeographicLatitude are declared in native-headers/v8datamodel/Lighting2008.h since batch 46.
 	// 0097a9f8, dynamic initializer 007f6a10 (??__Eprop_GeographicLatitude@RBX@@YAXXZ, a namespace-scope static as
 	// prop_Time): PropDescriptor<Lighting, float> ctor, "GeographicLatitude" 0083df64 / "Data" 00822490, getter 005df490,
 	// setter 005e2670, flags 5 (STANDARD).
@@ -266,7 +264,6 @@ G3D::Color3 Lighting::getAmbient() const
 
 }
 
-// 2008-06 native RBX::Lighting setters (inactive); evidence in native-headers/v8datamodel/Lighting2008.h.
 // 005e22c0 and 005e2370 write the ColorShift_Top (+0x270) and ColorShift_Bottom (+0x27c) groups; 005e2490 writes
 // Ambient (+0x28c). The descriptor objects are namespace-scope statics, as in Lighting2008.cpp (prop_Time).
 // The comparison is G3D::Color3::operator!= with the argument on the left, as in setShadowColor 005e2030 (the
@@ -339,7 +336,6 @@ std::string Lighting::getTimeStr() const
 	}
 }
 
-// 005e0150: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
 #include "v8datamodel/Value.h"
 
 template void RBX::Name::callDoDeclare<RBX::sFloatValue>();

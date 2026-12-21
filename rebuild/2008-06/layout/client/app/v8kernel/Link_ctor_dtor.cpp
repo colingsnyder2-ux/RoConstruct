@@ -1,6 +1,5 @@
 // native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 // native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
-// 2008-06 native RBX::Kernel (inactive); evidence in native-headers/v8kernel/Kernel2008.h.
 // Verified by tests/record_native_kernel_stages.py. Rows: the scalar deleting destructor 005fb0c0 (vtable 0084105c is
 // emitted here), numBodies 005faa20, numPoints 005faa30, numConnectors 005faa40. The constructor 005fb650 and the
 // (0x20040) differ from the 2008 ones (0x3c with an out-of-line destructor 005fa970; 0xc048), see PROPOSALS.
@@ -21,7 +20,6 @@ namespace RBX
 		delete kernelData;
 	}
 
-	// 0077d800 (folded `mov eax, 7`): KERNEL_STAGE of the 2008 StageType (opt-in native-headers/variants/kernel-stages v8kernel/IStage.h
 	// through the native-flags line).
 	IStage::StageType Kernel::getStageType()
 	{
@@ -51,7 +49,6 @@ namespace RBX
 #include "v8kernel/Link.h"
 #include "v8kernel/Body.h"
 
-// DUPLICATE: G3D::Matrix3::_mul 005137f0 is the verbatim G3D 6.09 library body (native-classes/G3DMatrix3.cpp line
 // 1641). It compiled byte-exact here too; kept out of the build so the library body is not defined twice.
 #if defined(LINK_DUPLICATE_BODIES_ENABLED)
 // 005137f0
@@ -122,7 +119,6 @@ void recoveredFrameMultiply(const G3D::CoordinateFrame& A, const G3D::Coordinate
 using namespace RBX;
 
 // DUPLICATES kept out of the build: Link() 00613d20 and RevoluteLink::computeChildInParent 00613cc0 are byte-exact in
-// native-classes/Leaves2008RevoluteLink.cpp (also exact here), Link::dirty 00613cb0 is exact in
 #if defined(LINK_DUPLICATE_BODIES_ENABLED)
 // 00613d20
 Link::Link():body(NULL) {stateIndex = Body::getNextStateIndex();}
@@ -146,7 +142,6 @@ void Link::dirty()
 #endif
 
 // 00613d60: DUPLICATE (batch 39). The 2008 body calls Body::updatePV 00599360 on the parent (+0x14) and then reads
-// parent stateIndex +0x90 (native-headers/v8kernel/Body2008.h layout); it is now exact in
 #if defined(LINK_DUPLICATE_BODIES_ENABLED)
 const G3D::CoordinateFrame& Link::getChildInParent() const
 {

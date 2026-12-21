@@ -34,7 +34,6 @@ namespace RBX
 	}
 }
 
-// Inactive native 2008-06 Exposer (native-headers/AppLeaves2008/Exposer2008.h).
 #include "AppLeaves2008/Exposer2008.h"
 
 const char* Exposer::IDTOString(int id)
@@ -45,7 +44,6 @@ const char* Exposer::IDTOString(int id)
 
 // 2008-06 native rows of the event and bound-function descriptor instances of the Network::Client unit
 // (Network/Client.cpp, 0049ed30..004a156f) inside the application range 004a0000..004a4000 (inactive). Verified by
-// tests/record_native_app_unit4a0.py. All headers are read-only here (Client: native-headers/Network/Client2008.h,
 // network-client-server owner; descriptors: reflection/signal.h and reflection/reflection.h, core owner).
 //
 // Original descriptor classes (RTTI of the vtables the constructors store):
@@ -67,7 +65,6 @@ namespace RBX
 	namespace Reflection
 	{
 		// BoundFuncDesc<C, F, 1> constructor with a default reflection/reflection.h declares without a body (same
-		// definition as native-classes/AppLeaves2008DHTMLWindow.cpp): 004a06b0 stores Value(int) for the default.
 		template<typename Class, typename Function>
 		BoundFuncDesc<Class, Function, 1>::BoundFuncDesc(
 			typename BoundFuncDesc<Class, Function, 1>::FunctionSig function,

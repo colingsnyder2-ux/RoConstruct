@@ -81,7 +81,6 @@ namespace RBX
 namespace RBX {
 	namespace Reflection {
 		// BoundFuncDesc<C, F, 1> constructor with a default: reflection/reflection.h declares it without a body (same
-		// definition as native-classes/AppUnit4A0ClientDescriptors.cpp and AppLeaves2008DHTMLWindow.cpp).
 		template<typename Class, typename Function>
 		BoundFuncDesc<Class, Function, 1>::BoundFuncDesc(
 			typename BoundFuncDesc<Class, Function, 1>::FunctionSig function,

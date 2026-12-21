@@ -60,13 +60,11 @@ bool MouseCommand::characterCanReach(const G3D::Vector3& point) const
 }
 }
 
-// 00771680: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
 #include "script/Script.h"
 #include "util/Name.h"
 
 template void RBX::Name::callDoDeclare<RBX::sLocalScript>();
 
-// 00767690: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
 #include "LocalBackpack2008/LocalBackpack2008.h"
 
 template void RBX::Name::callDoDeclare<RBX::sLocalBackpackItem>();

@@ -148,7 +148,6 @@ void PartChunk::onChildAdded(boost::shared_ptr<Instance> child)
 // ?getMesh@PartChunk@ViewNew@RBX@@UAE?AV?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@XZ (PartChunk::getMesh) converted from the exact server analog src/2008-06/004e6b50.cpp; byte-exact vs 2008.
 #include "ViewNew/RenderBaseMesh.h"
 
-// DUPLICATE: PartChunk::getMesh 004e6b50 is already byte-exact in native-classes/ViewNewPartChunk.cpp (the class's own
 // unit). This conversion copy is kept out of the build and reported for retirement; the Ogre include path above
 // (as ViewNewPartChunk.cpp uses) fixes the C1083 OgreMaterial.h failure of RenderLib/Material2008.h.
 #if defined(PARTCHUNK_CONVERSION_COPY_ENABLED)

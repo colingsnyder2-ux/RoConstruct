@@ -1,5 +1,4 @@
 // Inactive native recovery of RBX::CharacterAppearance / Clothing / Shirt / Pants / ShirtGraphic / Skin.
-// Layout and evidence: native-headers/v8datamodel/Clothing.h. Verified by tests/record_native_clothing.py.
 #include "v8datamodel/Clothing.h"
 #include "v8datamodel/PartInstance.h"
 #include "humanoid/Humanoid.h"

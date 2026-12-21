@@ -22,7 +22,6 @@ int nativeDHTMLWindowLockSize() { return DHTMLWindowLayout::lockSize(); }
 int nativeDHTMLWindowMemberPointerSize() { return sizeof(&DHTMLWindow::show); }
 
 // Inactive native 2008-06 DHTMLWindowService and the Marshaller registry
-// (native-headers/AppLeaves2008/DHTMLWindowService2008.h). The DHTMLWindow descriptors and methods of the same
 // original unit (Navigate / SetBody / SetCallback / Resize / Show / Close / Bind / Unbind, DocumentComplete) are not
 // recovered: they need the DHTMLWindow class of the unit around 00416e60.
 #include "AppLeaves2008/DHTMLWindowService2008.h"
@@ -84,7 +83,6 @@ template class std::allocator<std::_Tree_nod<std::_Tmap_traits<unsigned long,Mar
 template class std::allocator<std::pair<unsigned long const ,Marshaller *> >;
 template class std::deque<boost::function0<void,std::allocator<boost::function_base> >,std::allocator<boost::function0<void,std::allocator<boost::function_base> > > >;
 
-// Inactive native 2008-06 Marshaller (native-headers/AppLeaves2008/Marshaller2008.h).
 #include "AppLeaves2008/Marshaller2008.h"
 #include "util/standardout.h"
 
@@ -141,7 +139,6 @@ template class std::_Deque_iterator<boost::function0<void,std::allocator<boost::
 //
 // Only ATL templates whose arguments name CContent (or its IID_IContent / LIBID_RobloxLib interface map) are
 // instantiated here, so no other translation unit can emit them. The class comes from the committed
-// native-headers/CContent.h (included read-only): CComObject<CContent> is 0x94 bytes (CreateInstance pushes 0x94 to
 // operator new at 00416b05), the stringstream is at +0xc, and the vtables are 0080eabc / 0080ea98
 // (CComObject<CContent>), 0080eb4c (CComAggObject<CContent>) and 0080eb38 / 0080eb14 (CComContainedObject<CContent>),
 // each named by its RTTI complete-object locator. CContent::Upload 004166a0 is recovered by CContentUpload.cpp.

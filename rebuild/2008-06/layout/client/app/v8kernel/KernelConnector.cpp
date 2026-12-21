@@ -16,7 +16,6 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// 2008-06 native RBX::Connector family (inactive); evidence in native-headers/v8kernel/Connector2008.h.
 // Verified by tests/record_native_world_joints.py. Rows of the Connector unit (00606150..006062c0): the
 // PointToPointBreakConnector / RotateConnector / ContactConnector getBody slots, RotateConnector's constructor,
 // PointToPointBreakConnector::potentialEnergy and ContactConnector::canThrottle. The computeForce bodies (006064a0,

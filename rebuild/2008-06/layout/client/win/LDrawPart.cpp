@@ -61,12 +61,10 @@ bool LDrawCommand::writeShape(std::ostream& out, const NativeRobloxPart* part) c
 } }
 
 
-// 00793b20: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
 #include "reflection/Metadata.h"
 
 template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sMember>();
 
-// 00793b30: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
 
 template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sMember>();
 

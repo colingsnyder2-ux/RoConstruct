@@ -265,7 +265,6 @@ namespace RBX { template RBX::FactoryProduct<class RBX::RotateP,class RBX::Joint
 template class RBX::FactoryProduct<class RBX::RotateV,class RBX::JointInstance,RBX::sRotateV>;
 namespace RBX { template RBX::FactoryProduct<class RBX::RotateV,class RBX::JointInstance,RBX::sRotateV>::FactoryProduct(Joint*); }
 
-// 2008-06 native RBX::Log (inactive), declared in native-headers/leaves2008/Log2008.h. Original unit 005a6bb0..005a6fa2
 // (setLogProvider, formatMem, formatTime, the file-local timeStamp, Log(), ~Log(), writeEntry) and the scalar
 // deleting destructor 005a6fb0. Verified by tests/record_native_leaves2008.py.
 #define _CRT_SECURE_NO_DEPRECATE
@@ -386,7 +385,6 @@ namespace RBX
 struct Matrix3;
 
 
-// 0076baf0: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
 #include "LocalBackpack2008/LocalBackpack2008.h"
 
 template void RBX::Name::callDoDeclare<RBX::sLocalBackpackItem>();

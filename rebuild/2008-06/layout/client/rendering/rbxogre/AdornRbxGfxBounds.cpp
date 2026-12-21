@@ -64,7 +64,6 @@ namespace RBX
 	}
 #endif
 
-	// INFERRED name: 0055d0b0 (folded with RBX::LDraw2Lua::resolveMapPath, native-classes/LDrawPath.cpp) maps an asset
 	namespace LDraw2Lua { std::string resolveMapPath(const char* path); }
 
 	static std::string sparkleMaterialScript =

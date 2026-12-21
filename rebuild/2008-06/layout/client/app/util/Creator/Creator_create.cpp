@@ -1,10 +1,8 @@
-// 004ac600: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
 #include "v8datamodel/JointInstance.h"
 #include "util/Name.h"
 
 template void RBX::Name::callDoDeclare<RBX::sAutoJoint>();
 
-// 004b1690: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
 #include "v8datamodel/Backpack.h"
 
 template void RBX::Name::callDoDeclare<RBX::sBackpack>();

@@ -45,7 +45,6 @@ namespace RBX
 	}
 }
 
-// 2008-06 native RBX::Network::Players (inactive); evidence in native-headers/Network/Players.h.
 // Verified by tests/record_native_network_players.py. Network::Client / Network::Server come from the native 2008
 // headers Network/Client2008.h / Network/Server2008.h (clientIsPresent 0049fe20, serverIsPresent 004a40d0); they
 // replace the earlier declaration-only stand-ins "Client.h" / "Server.h" (tests/NativeNetworkPlayersPeers.h).

@@ -3,7 +3,6 @@
 // putInKernel 00647190. The other rows of the GlueJoint unit (default constructor 00646b60, getMaxForce 00646c10,
 //
 // The 2008 Body path (batch 16), as in RotateJointChannel.cpp: NATIVE_PRIMITIVE_NATIVE_BODY makes the part-embedded
-// Primitive.h reach native-headers/v8kernel/Body2008.h (pv +0x94), so the unit takes v8world/Joints2008.h (GlueJoint
 // overlapInP0 +0xc0, overlapInP1 +0xf0, size 0x120, private static compatibleSurfaces), v8kernel/Kernel2008.h
 // (newPoint 005fb260) and v8kernel/Connector2008.h (switch half: Body2008.h / Point2008.h / GeoPair2008.h).
 #undef _RELEASEASSERT
@@ -100,7 +99,6 @@ namespace RBX
 	// (580 B, insn 32), so the commutative x87 operand order is not driven by the unit's function order.
 }
 
-// 2008-06 native RBX::GlueJoint (inactive); evidence in native-headers/v8world/Joints2008.h.
 // Verified by tests/record_native_world_joints.py. Rows of the GlueJoint unit (00646b60..00647190): the default
 // constructor 00646b60, getMaxForce 00646c10 and the scalar deleting destructor 00646ca0 (vtable 0084ae7c is emitted
 // here). The face constructor 00646cc0, canBuildJoint 00646f60 and putInKernel 00647190 need the native Primitive /
@@ -127,7 +125,6 @@ namespace RBX
 }
 
 
-// 006ecf60: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)
 #include "v8datamodel/Hopper.h"
 
 template void RBX::Name::callDoDeclare<RBX::sLegacyHopperService>();

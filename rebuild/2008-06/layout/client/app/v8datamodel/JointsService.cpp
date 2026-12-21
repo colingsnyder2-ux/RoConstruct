@@ -1,4 +1,3 @@
-// 2008-06 native RBX::JointsService (inactive); evidence in native-headers/v8datamodel/JointsService.h.
 // Verified by tests/record_native_services.py.
 #include "v8datamodel/JointsService.h"
 #include "v8datamodel/Workspace.h"

@@ -1,5 +1,4 @@
 // 2008-06 native RBX::ControllerService and controllers (inactive); evidence in
-// native-headers/v8datamodel/UserController.h. Verified by tests/record_native_user_controller.py.
 // Unit profile: document-swap flags plus /fp:fast (x87 constant folding in chaseTarget/updateTarget and the keyboard
 // getValue bodies).
 #include "v8datamodel/UserController.h"
