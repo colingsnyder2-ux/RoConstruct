@@ -22102,56 +22102,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/network/AddrRange_004cc000-004cdfff.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_trim3_client_network_AddrRange_004cc000_004cdfff.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// =============================================================================",
-     "// PhysicsSenderRecovery_004cce00.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/network/AddrRange_004cc000-004cdfff.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   },
-   {
-    "line": 20,
-    "text": [
-     "// 2008-06 native RBX::Network::PhysicsSender step/sendPackets recovery (inactive).",
-     "// Layout and virtual identities: native-headers/Network/PhysicsSenders2008.h.",
-     "// Statement order follows the byte-exact mined analogs; all object access uses the native classes."
-    ]
-   },
-   {
-    "line": 43,
-    "text": [
-     "// Mutable .data float 0093cc40 in the client."
-    ]
-   },
-   {
-    "line": 46,
-    "text": [
-     "// 004c9cf0: the modifier bound by sendPackets at 004cd02d."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/AddrRange_004e8000-004e9fff.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_trim3_client_rendering_g3d_g3dcpp_AddrRange_004e8000_004e9fff.cpp",
   "build": {
@@ -31522,21 +31472,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/libraries/xtp/Source/CommandBars/Xtpstatusbar.cpp": {
-  "source": "rebuild/2008-06/native-classes/CloneProp_0070ff10.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-",
-     "// 0070ff10: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/libraries/xtp/Source/Controls/xtwndshadow.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/AutoRecover_007f63f0.cpp",
@@ -40327,21 +40262,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/BoostSlot_Bool.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_004d9610.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// 004d9610: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/BoostSlot_InstancePtr.cpp": {
   "source": "rebuild/2008-06/native-classes/FunctorInst_004d96b0.cpp",
   "build": {
@@ -40353,21 +40273,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
      "// 004d96b0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/BoostSlot_PropertyDescriptorPtr.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_004e9ee0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// 004e9ee0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)"
     ]
    }
   ]
@@ -41363,23 +41268,6 @@
     "line": 49,
     "text": [
      "// 0064a460"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/CreatableSharedCount2008.cpp": {
-  "source": "rebuild/2008-06/native-classes/CreatableSharedCount2008.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// boost::detail::shared_count::shared_count<T*, RBX::Creatable<RBX::Instance>::Deleter>(T*, Deleter) instances (2008-06,",
-     "// inactive). Each original is a 131-byte COMDAT (pinned extent: ret 8 at +0x6b, then the catch(...) funclet that",
-     "// calls the deleter and rethrows) storing the sp_counted_impl_pd<T*, Deleter> vtable named by its RTTI; the",
-     "// expected address and T of every instance are listed in tests/record_native_creatable_shared_count.py.",
-     "// Every T is the complete class of a committed native header (included read-only); nothing is declared here.",
-     "// DHTMLWindowService2008.h includes MFC and must precede the headers that include windows.h (afxv_w32.h C1189)."
     ]
    }
   ]
@@ -45417,66 +45305,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/BoundFuncDescDataModelMethods.cpp": {
-  "source": "rebuild/2008-06/native-classes/BoundFuncDescRecovery_00559cb0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 BoundFuncDesc<RBX::Instance,boost::shared_ptr<RBX::Instance>(std::string,bool),2> ctor at 00559cb0 and",
-     "// BoundFuncDesc<RBX::DataModel,std::string(std::string,bool),2> ctor at 00579360 (both 177 bytes, ret 0x1c).",
-     "// Owner class + declarations recovered from the binary (vftable slots, RTTI, link order); ctor bodies are the",
-     "// // INFERRED: out-of-line definitions declared in reflection/reflection.h (never defined here).",
-     "// Explicit class instantiation emits the constructor; no hand-written bodies here."
-    ]
-   },
-   {
-    "line": 25,
-    "text": [
-     "// 00572fa0 call<shared_ptr<Instance> > (177 B, ret 0xc) and 00573060 execute: the descriptor type of the donor",
-     "// v8tree/Service.cpp statics ServiceProvider::func_service (\"service\") and func_GetService (\"GetService\"),",
-     "// both bound to ServiceProvider::findServiceByClassNameString(std::string). Identity: registry decorated names",
-     "// ??$call@...$?$BoundFuncDesc@VServiceProvider@RBX@@...$00@...ABEXPAVServiceProvider@2@AAVValue@12@1@Z and",
-     "// ?execute@?$BoundFuncDesc@VServiceProvider@RBX@@...; both sit at the end of the Service.cpp object",
-     "// (005726a0..00573130). 00572fa0 calls Value::convert<std::string> 0056f0b0, the member pointer at +0x38/+0x3c,",
-     "// then Value::set<shared_ptr<Instance> > (Type::singleton 0056cae0, any assign 0048dd00)."
-    ]
-   },
-   {
-    "line": 34,
-    "text": [
-     "// N=0 Instance descriptors: RTTI 00943fc0 BoundFuncDesc<Instance, shared_ptr<Instance>(), 0> and 00944030",
-     "// BoundFuncDesc<Instance, void(), 0> (vtables 0082d7d0 / 0082d7dc). 0055a130 execute (84 B, beside 00559cb0 in",
-     "// the Instance object) is the void() one. The shared_ptr<Instance>() execute/call bodies are byte-identical to",
-     "// several registry candidates (0055a060 / 0055a200 and call 004b3fa0 / 00559fc0 / 005d6750): COMDAT-twin",
-     "// identity, registry proposal only."
-    ]
-   },
-   {
-    "line": 42,
-    "text": [
-     "// N=1 descriptors whose 159-byte constructors the registry misnames as BoundFuncDesc<Lighting, void(double), 1>",
-     "// (18 addresses share that one decorated name). Each constructor's vtable store names the real class through",
-     "// its RTTI complete-object locator (vtable-4 -> type descriptor):",
-     "//   004b4240 vtable 00824ccc .?AV?$BoundFuncDesc@VPeer@Network@RBX@@$$A6AX_N@Z$00@...",
-     "//   0055a260 vtable 0082d7f4 BoundFuncDesc<Instance, bool(shared_ptr<Instance>), 1> (instantiated in",
-     "//            BoundFuncDescCallTemplates2008.cpp / BoundFuncDescTemplates2008.cpp, not repeated here)",
-     "//   00567fe0 vtable 0082eed4 BoundFuncDesc<Selection, void(shared_ptr<const Instances>), 1>",
-     "//   00572f00 vtable 0082f810 BoundFuncDesc<ServiceProvider, shared_ptr<Instance>(std::string), 1> (above)",
-     "//   00578fa0 vtable 0083005c BoundFuncDesc<DataModel, shared_ptr<const Instances>(ContentId), 1>",
-     "//   005791d0 vtable 00830068 BoundFuncDesc<DataModel, void(ContentId), 1>",
-     "//   005799f0 vtable 00830098 BoundFuncDesc<DataModel, void(std::string), 1>",
-     "//   0058ad20 vtable 0083190c BoundFuncDesc<ChangeHistoryService, void(bool), 1>",
-     "//   0058aea0 vtable 00831918 BoundFuncDesc<ChangeHistoryService, void(std::string), 1>",
-     "// Each constructor calls its class's classDescriptor (Peer 0049ea10, Selection 005671a0, DataModel 005788c0,",
-     "// ChangeHistoryService 0058a2a0) before FunctionDescriptor's constructor 00595790."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/CRenderSettings_AASamples.cpp": {
   "source": "rebuild/2008-06/native-classes/TwinInst_00448b40.cpp",
   "build": {
@@ -46170,51 +45998,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
      "// 004dba40: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/Decal_functorManager_3.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_004ea260.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// 004ea260: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/Decal_functorManager_4.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_004ea2c0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// 004ea2c0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/Texture_functorManager_2.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_004ea320.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// 004ea320: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)"
     ]
    }
   ]
