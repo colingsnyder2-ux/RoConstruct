@@ -1,7 +1,6 @@
 BrowserView.cpp
 MemberDescriptorContainer_declare.cpp
 Mesh.cpp
-CreatableSharedCount2008.cpp
 CRobloxDoc.cpp
 CClassTreeView.cpp
 PropertyGridItems2008.cpp
