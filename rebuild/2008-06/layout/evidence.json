@@ -43389,54 +43389,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8world/UnnamedFuncsFamilyD.cpp": {
-  "source": "rebuild/2008-06/native-classes/StopgapFuncsD.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 5,
-    "text": [
-     "// ---- scalar deleting destructors (orig: thiscall; push esi; call baseDtor; if(flags&1) free(this); return this; ret 4)",
-     "// STOPGAP: base dtors (005b0da0, 005b6a40) not called: not recovered. Fastcall w/ dummy edx == same ABI as thiscall+1 stack arg."
-    ]
-   },
-   {
-    "line": 15,
-    "text": [
-     "// wanted @fn_005e1de0@8: two-arg fastcall decoration; orig is (this, flags) thiscall deleting dtor (base 005e1d60).",
-     "// STOPGAP-NULL: decoration has no stack arg slot for flags, so no free; returns self."
-    ]
-   },
-   {
-    "line": 18,
-    "text": [
-     "// wanted _fn_005a3050 (cdecl): orig is thiscall deleting dtor of RBX::Workspace-unit class (base 005a28c0).",
-     "// STOPGAP-NULL: does nothing, returns 0."
-    ]
-   },
-   {
-    "line": 22,
-    "text": [
-     "// ---- STOPGAP-NULL: wanted @fn_00699c60@24. Orig: std::vector<12-byte Vec3>::_Insert_n(pos, count, const Vec3& val)",
-     "// (EH frame, grows/relocates buffer via 0068d4b0/68e350/693eb0 helpers; begin=[this+0xc], end=[this+0x10], cap=[this+0x14])."
-    ]
-   },
-   {
-    "line": 26,
-    "text": [
-     "// ---- STOPGAP-NULL: 0065a5d0 (RBX::BallBallContact unit, not an unresolved name). Orig: iterates a 3D integer box",
-     "// ([ax,ay,az]..[bx,by,bz]) and for cells inside/outside two other boxes dispatches to 0065a220 / 659890+65a080. Unbound."
-    ]
-   },
-   {
-    "line": 30,
-    "text": [
-     "// ---- STOPGAP-NULL: static initializers. Orig: SEH frame, call ctor 004199e0 on global (007fb770: 0x96fcb8,",
-     "// 007fcac0: 0x973cb8, 007ff500: 0x97a360), then store vtable 0x80b730 at 0x96fca0 / 0x973ca0 / 0x97a348. Not constructed here."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rbxview/func_004db700.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_004db700.cpp",
   "build": {
@@ -47277,5 +47229,53 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}"
   },
   "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/SkyPropAtexitStubs.cpp": {
+  "source": "rebuild/2008-06/native-classes/StopgapFuncsD.cpp",
+  "build": {},
+  "notes": [
+   {
+    "line": 5,
+    "text": [
+     "// ---- scalar deleting destructors (orig: thiscall; push esi; call baseDtor; if(flags&1) free(this); return this; ret 4)",
+     "// STOPGAP: base dtors (005b0da0, 005b6a40) not called: not recovered. Fastcall w/ dummy edx == same ABI as thiscall+1 stack arg."
+    ]
+   },
+   {
+    "line": 15,
+    "text": [
+     "// wanted @fn_005e1de0@8: two-arg fastcall decoration; orig is (this, flags) thiscall deleting dtor (base 005e1d60).",
+     "// STOPGAP-NULL: decoration has no stack arg slot for flags, so no free; returns self."
+    ]
+   },
+   {
+    "line": 18,
+    "text": [
+     "// wanted _fn_005a3050 (cdecl): orig is thiscall deleting dtor of RBX::Workspace-unit class (base 005a28c0).",
+     "// STOPGAP-NULL: does nothing, returns 0."
+    ]
+   },
+   {
+    "line": 22,
+    "text": [
+     "// ---- STOPGAP-NULL: wanted @fn_00699c60@24. Orig: std::vector<12-byte Vec3>::_Insert_n(pos, count, const Vec3& val)",
+     "// (EH frame, grows/relocates buffer via 0068d4b0/68e350/693eb0 helpers; begin=[this+0xc], end=[this+0x10], cap=[this+0x14])."
+    ]
+   },
+   {
+    "line": 26,
+    "text": [
+     "// ---- STOPGAP-NULL: 0065a5d0 (RBX::BallBallContact unit, not an unresolved name). Orig: iterates a 3D integer box",
+     "// ([ax,ay,az]..[bx,by,bz]) and for cells inside/outside two other boxes dispatches to 0065a220 / 659890+65a080. Unbound."
+    ]
+   },
+   {
+    "line": 30,
+    "text": [
+     "// ---- STOPGAP-NULL: static initializers. Orig: SEH frame, call ctor 004199e0 on global (007fb770: 0x96fcb8,",
+     "// 007fcac0: 0x973cb8, 007ff500: 0x97a360), then store vtable 0x80b730 at 0x96fca0 / 0x973ca0 / 0x97a348. Not constructed here."
+    ]
+   }
+  ]
  }
 }
