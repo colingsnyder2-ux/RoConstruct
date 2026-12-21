@@ -18,7 +18,7 @@
 
 #undef _RELEASEASSERT
 #define NATIVE_PRIMITIVE_NATIVE_BODY
-#include "v8world/Primitive.h"
+#include "v8world/Primitive2008.h"
 #include "v8world/Contact2008.h"
 #include "v8world/Joints2008.h"
 

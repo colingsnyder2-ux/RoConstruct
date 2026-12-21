@@ -23,7 +23,7 @@
 #include "GLG3D/GWindow.h"
 #include "GLG3D/RenderDevice.h"
 #include "RenderLib/ViewBase2008.h"
-#include "RbxGraphics/Adorn.h"
+#include "RbxGraphics/Adorn2008.h"
 
 IMPLEMENT_DYNAMIC(CRobloxWnd, CWnd)   // orig GetRuntimeClass 0045afd0, CRuntimeClass 0x819730
 

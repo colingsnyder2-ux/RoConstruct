@@ -25,7 +25,7 @@
 #include "humanoid/HumanoidStates2.h"
 #define NATIVE_SIMJOB_PENDING  // RunningNoPhysics / StrafingNoPhysics (humanoid/HumanoidStates3.h, v8world/SimJob.h)
 #include "humanoid/HumanoidStates3.h"
-#include "v8world/ContactManager.h"   // onFloorStep 006444f0: intersectingOthers 0060d630 (engine-world header)
+#include "v8world/ContactManager2008.h"   // onFloorStep 006444f0: intersectingOthers 0060d630 (engine-world header)
 
 #define NATIVE_HUMANOID2008_DONOR_CONNECTOR
 #include "v8datamodel/GameSettings.h"

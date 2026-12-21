@@ -16,7 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "PropertyGridItems.h"
+#include "PropertyGridItems2008.h"
 
 template XItem<int, CXTPPropertyGridItemEnum, RBX::Reflection::EnumPropertyDescriptor>::XItem(
     const RBX::Reflection::EnumPropertyDescriptor*,

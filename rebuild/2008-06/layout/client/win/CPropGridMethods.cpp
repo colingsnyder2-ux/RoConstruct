@@ -22,7 +22,7 @@
 
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
-#include "PropertyGridItems.h"
+#include "PropertyGridItems2008.h"
 #include "CPropertyGridItemBrickColor.h"
 #include "v8datamodel/BrickColor.h"
 #include "util/TextureId.h"

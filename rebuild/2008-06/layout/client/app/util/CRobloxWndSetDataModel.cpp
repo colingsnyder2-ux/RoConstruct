@@ -23,7 +23,7 @@
 #include "GLG3D/GWindow.h"
 #include "GLG3D/RenderDevice.h"
 #include "RenderLib/ViewBase2008.h"
-#include "RbxGraphics/Adorn.h"
+#include "RbxGraphics/Adorn2008.h"
 #include "util/Profiling.h"
 #include "util/RunStateOwner.h"
 #include "v8datamodel/DataModel.h"

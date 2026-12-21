@@ -4,7 +4,7 @@
 // This unit calls the real Body::updatePV through Body2008.h getPV(). Flags and headers as GlueJointKernel.cpp.
 #undef _RELEASEASSERT
 #define NATIVE_PRIMITIVE_NATIVE_BODY
-#include "v8world/Primitive.h"
+#include "v8world/Primitive2008.h"
 #include "v8world/Joints2008.h"
 #include "v8kernel/Kernel2008.h"
 #include "v8kernel/Connector2008.h"

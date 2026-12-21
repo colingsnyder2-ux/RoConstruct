@@ -7,7 +7,7 @@
 // (newPoint 005fb260) and v8kernel/Connector2008.h (switch half: Body2008.h / Point2008.h / GeoPair2008.h).
 #undef _RELEASEASSERT
 #define NATIVE_PRIMITIVE_NATIVE_BODY
-#include "v8world/Primitive.h"
+#include "v8world/Primitive2008.h"
 #include "v8world/Joints2008.h"
 #include "v8kernel/Kernel2008.h"
 #include "v8kernel/Connector2008.h"

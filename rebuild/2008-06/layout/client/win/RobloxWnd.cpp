@@ -39,7 +39,7 @@ void CRobloxWnd::InvalidateRunView()
 #include "GLG3D/GWindow.h"
 #include "GLG3D/RenderDevice.h"
 #include "RenderLib/ViewBase2008.h"
-#include "RbxGraphics/Adorn.h"
+#include "RbxGraphics/Adorn2008.h"
 
 extern int nativeStartupMode;   // 0096d358
 

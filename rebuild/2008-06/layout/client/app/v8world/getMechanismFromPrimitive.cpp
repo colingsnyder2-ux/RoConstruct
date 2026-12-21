@@ -17,7 +17,7 @@
 // =============================================================================
 
 // INFERRED: symbol name matches the existing unresolved reference ?getMechanismFromPrimitive_005e50c0@RBX@@YAPAVSimJob@1@PBVPrimitive@1@@Z
-#include "v8world/Primitive.h"
+#include "v8world/Primitive2008.h"
 
 namespace RBX
 {

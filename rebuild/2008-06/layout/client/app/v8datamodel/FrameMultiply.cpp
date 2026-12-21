@@ -27,7 +27,7 @@
 #include <iostream>
 #define private public
 #include "v8kernel/Link.h"
-#include "v8kernel/Body.h"
+#include "v8kernel/Body2008.h"
 #undef private
 
 namespace RBX

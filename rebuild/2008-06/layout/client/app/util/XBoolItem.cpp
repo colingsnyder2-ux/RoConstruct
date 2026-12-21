@@ -16,7 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "PropertyGridItems.h"
+#include "PropertyGridItems2008.h"
 #include "CPropGrid.h"
 
 XBoolItem::XBoolItem(const RBX::Reflection::TypedPropertyDescriptor<bool>* property, CPropGrid* grid)

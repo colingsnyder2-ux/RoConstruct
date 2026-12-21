@@ -18,8 +18,8 @@
 
 #include "v8world/Joints2008.h"
 #include "v8world/World2008.h"
-#include "v8kernel/Kernel.h"
-#include "v8kernel/Connector.h"
+#include "v8kernel/Kernel2008.h"
+#include "v8kernel/Connector2008.h"
 #include "v8kernel/Constants.h"
 
 namespace RBX
