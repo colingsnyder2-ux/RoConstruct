@@ -330,7 +330,7 @@ client_app_tool_NullTool.cpp.obj
 client_app_tool_PartDragTool.cpp.obj
 client_app_tool_ResizeTool_onMouseUp.cpp.obj
 client_app_tool_SurfaceToolOnMouseDown.cpp.obj
-client_app_tool_ToolsArrow.cpp.obj
+client_app_tool_ServiceProvider_classIndexFind.cpp.obj
 client_app_tool_ToolsSurface.cpp.obj
 client_app_tool_Target_apply.cpp.obj
 client_rbxview_reportViewException.cpp.obj
@@ -1422,7 +1422,7 @@ client_rendering_g3d_g3dcpp_Matrix4.cpp.obj
 client_rendering_g3d_g3dcpp_MeshAlg.cpp.obj
 client_rendering_g3d_g3dcpp_MeshAlgAdjacency.cpp.obj
 client_rendering_g3d_g3dcpp_MeshAlgWeld.cpp.obj
-client_rendering_g3d_g3dcpp_shared_count.cpp.obj
+client_win_CRobloxTreeCtrlNode_findChild.cpp.obj
 client_rendering_g3d_g3dcpp_Netaddress.cpp.obj
 client_rendering_g3d_g3dcpp_Plane.cpp.obj
 client_rendering_g3d_g3dcpp_Prompt.cpp.obj
@@ -1480,7 +1480,7 @@ client_rendering_rbxogre_AdornRbxGfxCtor.cpp.obj
 client_app_v8datamodel_Name_callDoDeclare_sMotor.cpp.obj
 client_rendering_rbxogre_OgreClientHeaderInstances.cpp.obj
 client_rendering_rbxogre_OgreRbxEntityCamera.cpp.obj
-client_rendering_rbxogre_Quadric.cpp.obj
+client_rendering_rbxogre_RbxAdornState_shapes.cpp.obj
 client_rendering_rbxogre_R3_StlMap.cpp.obj
 client_rendering_rbxogre_RBXmaterialgenerator.cpp.obj
 client_rendering_rbxogre_RbxEntity.cpp.obj
@@ -1529,7 +1529,7 @@ client_rendering_renderlib_depthblur.cpp.obj
 client_rendering_renderlib_VARAreaRef.cpp.obj
 client_rendering_renderlib_Mesh_0ShadowSurface.cpp.obj
 client_rendering_renderlib_mesh_14.cpp.obj
-client_rendering_renderlib_mesh_15.cpp.obj
+client_rendering_renderlib_Mesh_Level_invalidate.cpp.obj
 client_rendering_renderlib_mesh_2.cpp.obj
 client_rendering_renderlib_G3D_ArrayVector3_clear.cpp.obj
 client_app_v8datamodel_OgreQuaternion_methods.cpp.obj
