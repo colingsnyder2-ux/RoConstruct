@@ -16,7 +16,6 @@ client_rbxview_AtomicInt32_decrement.cpp.obj
 libraries_xtp_RobloxBuild_Common_XTPEnumFontFamExProc.cpp.obj
 client_rendering_appdraw_AdornRbxGfx_explosion.cpp.obj
 client_app_v8datamodel_RenderSettings_findDisplayMode.cpp.obj
-client_app_humanoid_Humanoid_getIntendedMovementVector.cpp.obj
 client_app_v8world_JointStage_onPrimitiveAdded.cpp.obj
 client_rendering_appdraw_AdornRbxGfx_quad.cpp.obj
 client_rendering_appdraw_AdornRbxGfx_ray.cpp.obj
@@ -136,7 +135,6 @@ client_app_v8datamodel_StatsService.cpp.obj
 client_network_NetworkPhysicsSenders.cpp.obj
 client_app_v8kernel_AggregatingSceneManager.cpp.obj
 client_app_util_ContentProviderAssetFolder.cpp.obj
-client_app_util_ContentProvider_loadContentToCallback.cpp.obj
 client_app_util_RunServiceMethods.cpp.obj
 libraries_crt_StdSet_int.cpp.obj
 client_rbxview_ViewRbxGfxConstructor.cpp.obj
@@ -409,7 +407,6 @@ client_app_v8datamodel_CreateRenderDevice.cpp.obj
 client_win_DataGaps_Scalars.cpp.obj
 client_app_v8datamodel_DataInit_Typed.cpp.obj
 client_app_v8datamodel_DataModelContentDescriptors.cpp.obj
-client_app_v8datamodel_DataModel_clearContents.cpp.obj
 client_rendering_g3d_glg3dcpp_DepthBlur.cpp.obj
 client_rendering_g3d_glg3dcpp_DepthBlurCtor.cpp.obj
 client_network_DescriptorDictionarySendRecv.cpp.obj
@@ -475,7 +472,6 @@ client_win_nativeRegisterNames3_2.cpp.obj
 client_app_v8datamodel_WorkspaceClassNames.cpp.obj
 client_app_v8datamodel_CreatorsDecalTextureMessage.cpp.obj
 client_app_v8datamodel_DoubleValue_defaultValue.cpp.obj
-client_app_v8datamodel_LocalBackpack_cycleUp.cpp.obj
 client_app_v8datamodel_InstanceHandle_ctor_RefIO.cpp.obj
 client_app_v8datamodel_NetworkClientServerPeer.cpp.obj
 client_app_v8datamodel_NetworkReplicatorItems.cpp.obj
@@ -614,7 +610,6 @@ client_app_util_ContentRequestLifetime.cpp.obj
 client_app_util_Creators.cpp.obj
 client_app_util_Data_readableString.cpp.obj
 client_app_util_Debug.cpp.obj
-client_app_v8datamodel_DebugSettings_singleton.cpp.obj
 client_app_util_DocumentException.cpp.obj
 client_app_util_RbxEntity_mergeBounds.cpp.obj
 client_network_PhysicsSender_resetPartItem.cpp.obj
@@ -911,7 +906,6 @@ client_app_v8datamodel_PartInstanceLifetime.cpp.obj
 client_app_v8datamodel_PartInstanceLocked.cpp.obj
 client_app_v8datamodel_PartInstancePropCtors.cpp.obj
 client_app_v8datamodel_PartInstanceResize.cpp.obj
-client_app_v8datamodel_PartInstance_2.cpp.obj
 client_app_v8datamodel_PartInstance_FormFactor.cpp.obj
 client_app_v8datamodel_PartOutfitChanged.cpp.obj
 client_app_v8datamodel_PartTool.cpp.obj
