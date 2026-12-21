@@ -26176,20 +26176,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/Inferred_004d71a0.cpp": {
-  "source": "rebuild/2008-06/native-classes/Inferred_004d71a0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// INFERRED: sub_004d71a0 (placeholder name for 004d71a0 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/ViewNewBevelMesh.cpp": {
   "source": "rebuild/2008-06/native-classes/ViewNewBevelMesh.cpp",
   "build": {},
@@ -26624,21 +26610,6 @@
   "source": "rebuild/2008-06/native-classes/FilteredSelectionService.cpp",
   "build": {},
   "notes": []
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/AutoRecover_008001d0.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_008001d0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: minimal local types; layout from disassembly (member pointer at +0x1c deleted, then base vtable restored)."
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/BoundFuncDescPartInstanceVoid.cpp": {
   "source": "rebuild/2008-06/native-classes/BoundFuncDescPartInstanceVoid.cpp",
