@@ -144,7 +144,7 @@ boost::shared_ptr<PartInstance> HumanoidState::floorPartFromRay(const G3D::Ray& 
 // world (Humanoid +0x21c) tested first (shared epilogue); Humanoid::getPrimitives 005d9db0 into a local vector,
 // std::set range constructor 00644420, getTorsoPrimitive 005d90a0 / getHeadPrimitive 005d9100 (each called twice),
 // World contactManager +0x84, ContactManager::intersectingOthers(Primitive*, const set&, float) 0060d630 with 0.0f;
-// set destructor 0064b230 and vector destructor 0067fb10. Donor tools/rbxgs humanoid/HumanoidState.cpp.
+// set destructor 0064b230 and vector destructor 0067fb10.
 bool HumanoidState::onFloorStep()
 {
     if (World* world = humanoid->getWorld())

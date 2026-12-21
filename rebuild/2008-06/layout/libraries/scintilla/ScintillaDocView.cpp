@@ -1,5 +1,4 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr-isempty /I{headers}/../layout/libraries/scintilla /I{headers}/../layout/libraries/scintilla/include
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr-isempty /I{headers}/../../../tools/openrbx/Client/win /I{headers}/../../../tools/openrbx/3rdparty/scintilla/include
 // =============================================================================
 // ScintillaDocView.cpp
 // =============================================================================
@@ -18,7 +17,6 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr-isempty /I{headers}/../../../tools/openrbx/Client/win /I{headers}/../../../tools/openrbx/3rdparty/scintilla/include
 // /D_MBCS restores the original _istlead branch in FindTextSimple (00462af0); relocation-normalized exact.
 /*
 Module : ScintillaDocView.CPP
