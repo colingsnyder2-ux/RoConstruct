@@ -123,14 +123,14 @@ namespace RBX
 	}
 }
 
-// INFERRED: sub_00657c40 (placeholder name for 00657c40 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+// INFERRED: getSafeChatPath (placeholder name for 00657c40 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
 
 namespace RBX {
 namespace LDraw2Lua {
 std::string resolveMapPath(const char* path);
 }
 
-static __declspec(noinline) std::string sub_00657c40()
+static __declspec(noinline) std::string getSafeChatPath()
 {
     return LDraw2Lua::resolveMapPath("Fonts\\safechat.xml");
 }
@@ -139,7 +139,7 @@ void use(const char* path);
 
 void loadSafeChat()
 {
-    std::string path = sub_00657c40();
+    std::string path = getSafeChatPath();
     use(path.c_str());
 }
 }

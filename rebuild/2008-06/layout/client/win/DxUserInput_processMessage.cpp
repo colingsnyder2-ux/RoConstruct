@@ -91,10 +91,10 @@ namespace RBX
 	bool DxUserInput::isToolboxEnabled()
 	{
 		CMainFrame* mainFrame = static_cast<CMainFrame*>(AfxGetApp()->m_pMainWnd);
-		if (mainFrame->state104 && sub_004306c0())
+		if (mainFrame->state104 && getActiveDocDataModel())
 		{
-			DataModel::Lock lock(sub_004306c0());
-			if (Verb* verb = sub_004306c0()->getVerb("ToggleToolbox"))
+			DataModel::Lock lock(getActiveDocDataModel());
+			if (Verb* verb = getActiveDocDataModel()->getVerb("ToggleToolbox"))
 				return verb->isEnabled();
 		}
 		return true;

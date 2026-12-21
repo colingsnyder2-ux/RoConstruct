@@ -33,10 +33,10 @@ bool sub_00467d50()
 	MainFrameFlagView* frame = reinterpret_cast<MainFrameFlagView*>(AfxGetApp()->m_pMainWnd);
 	if (frame->isFlag())
 	{
-		if (sub_004306c0())
+		if (getActiveDocDataModel())
 		{
-			RBX::DataModel::Lock lock(sub_004306c0());
-			RBX::Verb* verb = sub_004306c0()->getVerb("ToggleToolbox");
+			RBX::DataModel::Lock lock(getActiveDocDataModel());
+			RBX::Verb* verb = getActiveDocDataModel()->getVerb("ToggleToolbox");
 			if (verb)
 				return verb->isChecked();
 		}
