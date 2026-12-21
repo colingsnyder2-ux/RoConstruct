@@ -83,6 +83,7 @@ namespace RBX
 // Identity: registry 0060f2d0 ?computeExtents@DragUtilities@RBX@@SA?AVExtents@2@ABV?$vector@V?$weak_ptr@VPartInstance@RBX@@@boost@@...@Z
 // (reference votes); callees partsToPrimitives 0060eb30 and Dragger::computeExtents(Array) 00610070; caller
 #include "tool/Dragger.h"
+#include "v8world/World.h"
 
 namespace RBX
 {
@@ -115,5 +116,55 @@ namespace RBX
 			if (PartInstance::nonNullInWorkspace(part))
 				part->setDragging(true);
 		}
+	}
+}
+
+// ---- merged from DragUtilities_joinToOutsiders.cpp ----
+namespace RBX
+{
+	// 0060ecd0 ?joinToOutsiders@DragUtilities@RBX@@SAXABV?$vector@V?$weak_ptr@VPartInstance@RBX@@@boost@@...@Z
+	void DragUtilities::joinToOutsiders(const std::vector<boost::weak_ptr<PartInstance> >& parts)
+	{
+		G3D::Array<Primitive*> primitives;
+		World* world = partsToPrimitives(parts, primitives);
+
+		if (world)
+			world->createJointsToWorld(primitives);
+	}
+
+	// 0060ef30 ?joinAndStopDragging@DragUtilities@RBX@@SAXABV?$vector@V?$weak_ptr@VPartInstance@RBX@@@boost@@...@Z
+	//. Identity: its first call is joinToOutsiders 0060ecd0 (whose only caller it
+	// is), then per part weak_ptr lock 005cab00, PartInstance::nonNullInWorkspace 005995f0, setDragging(false) 0059dd20
+	// and, for a single part, setLinearVelocity 0059da10 / setRotationalVelocity 0059dad0 with the inline
+	void DragUtilities::joinAndStopDragging(const std::vector<boost::weak_ptr<PartInstance> >& parts)
+	{
+		joinToOutsiders(parts);
+
+		for (size_t i = 0; i < parts.size(); i++)
+		{
+			boost::shared_ptr<PartInstance> part = parts[i].lock();
+			if (PartInstance::nonNullInWorkspace(part))
+			{
+				part->setDragging(false);
+				if (parts.size() == 1)
+				{
+					part->setLinearVelocity(G3D::Vector3::zero());
+					part->setRotationalVelocity(G3D::Vector3::zero());
+				}
+			}
+		}
+	}
+}
+
+// ---- merged from DragUtilities_unJoinFromOutsiders.cpp ----
+namespace RBX
+{
+	void DragUtilities::unJoinFromOutsiders(const std::vector<boost::weak_ptr<PartInstance> >& parts)
+	{
+		G3D::Array<Primitive*> primitives;
+		World* world = partsToPrimitives(parts, primitives);
+
+		if (world)
+			world->destroyJointsToWorld(primitives);
 	}
 }

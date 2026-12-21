@@ -19,6 +19,9 @@
 #include "reflection/property.h"
 #include "v8xml/XmlElement.h"
 #include "util/Sound.h"
+#include "reflection/type.h"
+#include "util/ContentId.h"
+#include "util/TextureId.h"
 
 namespace RBX
 {
@@ -132,5 +135,17 @@ namespace RBX
 			z->setValue(value.z);
 		}
 
+	}
+}
+
+// ---- merged from TypedPropertyDescriptor_TextureId.cpp ----
+namespace RBX
+{
+	namespace Reflection
+	{
+		// INFERRED: TextureId properties are typed as ContentId (original ctor 005978a0 evaluates singleton<ContentId>()).
+		template<> inline const Type& Type::singleton<TextureId>() { return Type::singleton<ContentId>(); }
+		template TypedPropertyDescriptor<TextureId>::TypedPropertyDescriptor(ClassDescriptor&, const char*, const char*,
+			std::auto_ptr<TypedPropertyDescriptor<TextureId>::GetSet>, PropertyDescriptor::Functionality);
 	}
 }

@@ -31775,54 +31775,6 @@
   "source": "src/2008-06/00575890.cpp",
   "build": {}
  },
- "rebuild/2008-06/layout/client/app/tool/DragUtilities_unJoinFromOutsiders.cpp": {
-  "source": "rebuild/2008-06/native-classes/Inferred_0060ec60.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded",
-     "// RBX::DragUtilities::unJoinFromOutsiders (2008-06 DragUtilities unit, flags of DragUtilitiesJoin.cpp).",
-     "// Identity: registry 0060ec60 ?unJoinFromOutsiders@DragUtilities@RBX@@SAXABV?$vector@V?$weak_ptr@VPartInstance@RBX@@@boost@@...@Z;",
-     "// callees partsToPrimitives 0060eb30 and World 005ead30, which calls World::destroyJoints(Primitive*, set*) 005ea3f0",
-     "// tool/DragUtilities.cpp body (RBXASSERT compiled out)."
-    ]
-   },
-   {
-    "line": 13,
-    "text": [
-     "// 0060ec60"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/tool/DragUtilities_joinToOutsiders.cpp": {
-  "source": "rebuild/2008-06/native-classes/Inferred_0060ecd0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded",
-     "// RBX::DragUtilities::joinToOutsiders (2008-06 DragUtilities unit, flags of DragUtilitiesJoin.cpp).",
-     "// Identity: the registry gives 0060ecd0 the same decorated name as 0060ec60 (unJoinFromOutsiders), but 0060ecd0 calls",
-     "// World 005eae10, which calls World::createJoints(Primitive*, set*) 005ea4d0 (so 005eae10 is createJointsToWorld),",
-     "// and its only caller is 0060ef30, the body that clears dragging and zeroes the velocities (joinAndStopDragging,"
-    ]
-   },
-   {
-    "line": 13,
-    "text": [
-     "// 0060ecd0 ?joinToOutsiders@DragUtilities@RBX@@SAXABV?$vector@V?$weak_ptr@VPartInstance@RBX@@@boost@@...@Z"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/Backpack_scriptShouldRun.cpp": {
   "source": "work/native-client/one-build-extras/OneBuildBackpack.cpp",
   "build": {
@@ -32662,21 +32614,6 @@
     "line": 125,
     "text": [
      "// ray body removed: exact copy provided by RayFix2008.obj (2008-06 006735a0)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/humanoid/Jumping_update.cpp": {
-  "source": "rebuild/2008-06/native-classes/JumpingFix2008.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// JumpingFix2008: server-exact Jumping::onComputeForce (2008-06 00667a40, 100% masked).",
-     "// with jumpHeight/jumpScale externs replaced by literals 50.0f/5000.0f (same codegen).",
-     "// #pragma float_control(precise, off) is load-bearing for the x87 scheduling. Stand-in callees",
-     "// bridged by target call-site identity. Body stripped from RunningBaseForce.cpp (live + snapshot Body.cpp)."
     ]
    }
   ]
@@ -38800,28 +38737,6 @@
     "line": 30,
     "text": [
      "// 00565960: shared by every RefPropDescriptor<X,Y> in the original vtables."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/reflection/TypedPropertyDescriptor_TextureId.cpp": {
-  "source": "rebuild/2008-06/native-classes/Stg1TextureIdCtor.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast",
-     "// stg1: TypedPropertyDescriptor<TextureId> protected ctor 005978a0. The original passes Type::singleton<ContentId>()",
-     "// (56cd80) as the property type, evaluated before the base-ctor arguments: TextureId is a ContentId-typed property."
-    ]
-   },
-   {
-    "line": 11,
-    "text": [
-     "// INFERRED: TextureId properties are typed as ContentId (original ctor 005978a0 evaluates singleton<ContentId>())."
     ]
    }
   ]
