@@ -598,7 +598,7 @@ client_app_util_Data_lt.cpp.obj
 client_app_util_BoostFunction_manage.cpp.obj
 client_app_util_VisitMethods.cpp.obj
 client_app_util_Boost.cpp.obj
-client_app_util_Boostmutex.cpp.obj
+libraries_boost_libs_thread_src_mutex.cpp.obj
 client_app_util_BoundFuncDescInstances.cpp.obj
 client_app_util_BoundFuncDesc_ctor.cpp.obj
 client_app_util_BoundFuncDesc_ctor_2.cpp.obj
@@ -1350,7 +1350,7 @@ client_network_raknet30_source_StringTable.cpp.obj
 client_network_raknet30_source_Systemaddresslist.cpp.obj
 client_network_raknet30_source_ds_huffmanencodingtree.cpp.obj
 client_rbxgraphics_rbxgraphics_TextureProxyBase_setIntProperty_setFloatProperty.cpp.obj
-client_rbxview_Boostinstances.cpp.obj
+libraries_boost_libs_regex_src_instances.cpp.obj
 client_rbxview_BrickMesh_ctor.cpp.obj
 client_rbxview_ClassStaticsView.cpp.obj
 client_rbxview_FileMesh.cpp.obj
