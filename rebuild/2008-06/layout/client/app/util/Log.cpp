@@ -18,7 +18,7 @@
 
 #include <windows.h>
 
-double sub_00455d70()
+double getLocalTimeOfDay()
 {
     SYSTEMTIME time;
     GetLocalTime(&time);

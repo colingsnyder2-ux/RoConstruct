@@ -110,7 +110,7 @@ void CRobloxReportView::onMarshaledEvent(const RBX::Instance* source, RBX::Child
 // File-local helpers of the original unit, defined in other native units for now: the timestamp formatter 00456120
 // (CRobloxReportViewTime.cpp) and the wall-clock seconds 00455d70 (WF_range_00455d70_00455d70_00455d70.cpp).
 CString f(bool includeDate);
-double sub_00455d70();
+double getLocalTimeOfDay();
 
 // INFERRED: the benchmark log statics of this unit. Only 00456c30 / 00456820 reference them: 0096dbb1 is a bss bool
 // that no code writes (the log is compiled in but off), 00932028 a .data double initialised to -1.0 (first sample
@@ -132,8 +132,8 @@ void CRobloxReportView::updateStats()
     GetReportCtrl().RedrawControl();
     if (benchmarkEnabled) {
         if (benchmarkStart < 0)
-            benchmarkStart = sub_00455d70();
-        else if (sub_00455d70() - benchmarkStart > benchmarkInterval * 1.01) {
+            benchmarkStart = getLocalTimeOfDay();
+        else if (getLocalTimeOfDay() - benchmarkStart > benchmarkInterval * 1.01) {
             if (!benchmarkFile) {
                 CString name = "c:\\roblox_bench_" + f(false) + ".txt";
                 benchmarkFile = fopen(name, "wt");

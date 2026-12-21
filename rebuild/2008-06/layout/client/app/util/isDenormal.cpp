@@ -16,7 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: sub_005dd820 (placeholder name for 005dd820 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+// INFERRED: isNanInfOrDenormal (placeholder name for 005dd820 from the identity tier; body byte-proved against the native headers by the placeholder lane)
 #include "util/Name.h"
 #include "util/Math.h"
 
@@ -32,7 +32,7 @@ inline bool sub_isDenormal(float value)
 
 #pragma float_control(precise, off, push)
 
-int __cdecl sub_005dd820(float value)
+int __cdecl isNanInfOrDenormal(float value)
 {
 	if (Math::isNanInfDenorm(value) || sub_isDenormal(value))
 		return 1;
