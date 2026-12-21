@@ -5291,20 +5291,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/Boostgreg_month.cpp": {
-  "source": "rebuild/2008-06/native-classes/Boostgreg_month.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/date_time/src/gregorian"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/date_time/src/gregorian"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/win/App.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/CApp2008.cpp",
@@ -20178,23 +20164,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/SubchatC.cpp": {
-  "source": "rebuild/2008-06/native-classes/SubchatRecovery2008C.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor",
-     "// 2008-06 subchat_2 recoveries (inactive). 00457b60: ServiceProvider::find<Stats::StatsService>() const. Same template",
-     "// body as AppUnit454_2008ReportStats.cpp, built with the out-of-line shared_ptr<Instance> destructor (00600660) the",
-     "// original calls, as the find<C>() rows of AppUnit450ServiceFind.cpp are."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/ServiceFind.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/AppUnit450ServiceFind.cpp",
@@ -31693,13 +31662,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/OneBuildDataZero_dz8_noatl.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n276_client_app_unclassified_OneBuildDataZero_dz8_noatl.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/win/CChatPromptWindow.cpp": {
   "source": "rebuild/2008-06/native-classes/CChatPromptWindow.cpp",
   "build": {
@@ -34947,20 +34909,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": []
- },
- "rebuild/2008-06/layout/client/app/unclassified/Cache.cpp": {
-  "source": "C:/Users/colin/RoConstruct/rebuild/2008-06/layout/client/app/unclassified/Cache.cpp",
-  "build": {
-   "flags": "/O2 /EHsc /GS- /MD /I{headers}"
-  },
-  "notes": [
-   {
-    "line": 19,
-    "text": [
-     "// 004f1990: the two map ctors (_Tree ctor 004f0fc0, ICF-shared) at +0 / +0x20, then GuidRegistryMutex 00563070 at +0x40."
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/util/HttpTransportState.cpp": {
   "source": "rebuild/2008-06/native-classes/HttpTransportState.cpp",
@@ -47538,6 +47486,58 @@
     "text": [
      "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /D_MBCS",
      "// 2008-06 00550c00: std::allocator<std::set<int>::_Node>::allocate (VS2008 xmemory), /Od STL instance (ICF'd with 00545b50, 00550e10)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/OneBuildDataZero_dz8_noatl.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_n276_client_app_unclassified_OneBuildDataZero_dz8_noatl.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Boostgreg_month.cpp": {
+  "source": "rebuild/2008-06/native-classes/Boostgreg_month.cpp",
+  "build": {
+   "flags": "/O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/date_time/src/gregorian"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/date_time/src/gregorian"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Cache.cpp": {
+  "source": "C:/Users/colin/RoConstruct/rebuild/2008-06/layout/client/app/unclassified/Cache.cpp",
+  "build": {
+   "flags": "/O2 /EHsc /GS- /MD /I{headers}"
+  },
+  "notes": [
+   {
+    "line": 19,
+    "text": [
+     "// 004f1990: the two map ctors (_Tree ctor 004f0fc0, ICF-shared) at +0 / +0x20, then GuidRegistryMutex 00563070 at +0x40."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/SubchatC.cpp": {
+  "source": "rebuild/2008-06/native-classes/SubchatRecovery2008C.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor",
+     "// 2008-06 subchat_2 recoveries (inactive). 00457b60: ServiceProvider::find<Stats::StatsService>() const. Same template",
+     "// body as AppUnit454_2008ReportStats.cpp, built with the out-of-line shared_ptr<Instance> destructor (00600660) the",
+     "// original calls, as the find<C>() rows of AppUnit450ServiceFind.cpp are."
     ]
    }
   ]
