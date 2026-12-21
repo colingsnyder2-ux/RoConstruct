@@ -27766,24 +27766,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/DataModelFunc00577460.cpp": {
-  "source": "rebuild/2008-06/native-classes/DataModelFunc00577460.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/dxinput /I{headers}/variants/uievent-native"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/dxinput /I{headers}/variants/uievent-native",
-     "// 2008-06 00577460 (75 B, ret 4): real owner is RBX::DataModel (registry/DxUserInput.h mislabel it DxUserInput).",
-     "// While renderEnabled (+0x259): forward a non-empty event to processEvent (00575ba0), then unless the RunService",
-     "// state (+0x1b4) is 1 raise Notifier<Workspace, DrawChanged> (+0x344 in workspace, 00576940).",
-     "// INFERRED: member name/declaration (scratch DataModel.h copy adds it); the DrawChanged notifier choice from +0x344."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/DataModelRenderPass2d.cpp": {
   "source": "rebuild/2008-06/native-classes/DataModelRenderPass2d.cpp",
   "build": {
@@ -28057,12 +28039,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/WorkspaceStep005a2580.cpp": {
-  "source": "rebuild/2008-06/native-classes/WorkspaceStep005a2580.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/wsstep /I{headers}/variants/part-embedded"
-  }
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/Z3_SharedPtrDeleterInst.cpp": {
   "source": "rebuild/2008-06/native-classes/Z3_SharedPtrDeleterInst.cpp",
   "build": {
@@ -28128,12 +28104,6 @@
   "source": "rebuild/2008-06/native-classes/SleepStageStepContacts.cpp",
   "build": {
    "flags": "/I{headers}/variants/repl /I{headers}/variants/runsvc /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  }
- },
- "rebuild/2008-06/layout/client/app/v8world/SleepStageSub0064c8a0.cpp": {
-  "source": "rebuild/2008-06/native-classes/SleepStageSub0064c8a0.cpp",
-  "build": {
-   "flags": "/I{headers}/variants/runsvc /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  },
  "rebuild/2008-06/layout/client/app/v8world/WorldJoinAll.cpp": {
@@ -46647,5 +46617,35 @@
     ]
    }
   ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Workspace_step.cpp": {
+  "source": "rebuild/2008-06/native-classes/WorkspaceStep005a2580.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/wsstep /I{headers}/variants/part-embedded"
+  }
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/DataModel_processUIEvent.cpp": {
+  "source": "rebuild/2008-06/native-classes/DataModelFunc00577460.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/dxinput /I{headers}/variants/uievent-native"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/dxinput /I{headers}/variants/uievent-native",
+     "// 2008-06 00577460 (75 B, ret 4): real owner is RBX::DataModel (registry/DxUserInput.h mislabel it DxUserInput).",
+     "// While renderEnabled (+0x259): forward a non-empty event to processEvent (00575ba0), then unless the RunService",
+     "// state (+0x1b4) is 1 raise Notifier<Workspace, DrawChanged> (+0x344 in workspace, 00576940).",
+     "// INFERRED: member name/declaration (scratch DataModel.h copy adds it); the DrawChanged notifier choice from +0x344."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8world/SleepStage_stepWorldBody.cpp": {
+  "source": "rebuild/2008-06/native-classes/SleepStageSub0064c8a0.cpp",
+  "build": {
+   "flags": "/I{headers}/variants/runsvc /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  }
  }
 }
