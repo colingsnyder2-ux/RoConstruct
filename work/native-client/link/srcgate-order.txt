@@ -85,7 +85,7 @@ client_network_raknet30_source_RakPeerBan.cpp.obj
 client_app_v8datamodel_ToolVerbFactories.cpp.obj
 client_network_Server.cpp.obj
 client_rbxview_ViewG3D2008.cpp.obj
-client_app_unclassified_StdAllocate_int.cpp.obj
+libraries_crt_StdAllocate_int.cpp.obj
 client_rendering_g3d_g3dcpp_BinaryInput.cpp.obj
 client_rendering_g3d_g3dcpp_G3DNetworkDevice.cpp.obj
 client_rendering_g3d_g3dcpp_System.cpp.obj
@@ -140,7 +140,7 @@ client_app_v8kernel_AggregatingSceneManager.cpp.obj
 client_app_util_ContentProviderAssetFolder2008.cpp.obj
 client_app_util_ContentProvider_loadContentToCallback.cpp.obj
 client_app_util_RunServiceMethods.cpp.obj
-client_app_unclassified_Pla_StlSetNodeAlloc.cpp.obj
+libraries_crt_StdSet_int.cpp.obj
 client_rendering_g3d_g3dcpp_ViewRbxGfxConstructor.cpp.obj
 client_rbxview_createClothed.cpp.obj
 client_app_v8datamodel_G3DSky2008.cpp.obj
@@ -460,7 +460,7 @@ client_app_util_StandardOutMethods.cpp.obj
 client_network_Players_apply.cpp.obj
 client_win_CRobloxWnd_getMetric.cpp.obj
 client_app_v8datamodel_NamedSurfaceTool_getName.cpp.obj
-client_app_unclassified_LocaleId.cpp.obj
+libraries_crt_LocaleId.cpp.obj
 client_win_LogArchive.cpp.obj
 client_win_LogManagerState.cpp.obj
 client_app_util_LogPropertyLine.cpp.obj
@@ -578,7 +578,7 @@ client_rbxview_ViewRbxGfxDescendant.cpp.obj
 client_app_util_Visit_ping.cpp.obj
 client_app_util_W2_FactoryDeletingDtors.cpp.obj
 client_app_v8datamodel_W2_FactoryDtor_Model.cpp.obj
-client_app_unclassified_WinOstream.cpp.obj
+libraries_crt_WinOstream.cpp.obj
 client_win_WorkspaceGuids.cpp.obj
 client_app_v8datamodel_WorkspaceServiceAlias.cpp.obj
 client_app_util_WorkspaceStatsNativeUnit.cpp.obj
