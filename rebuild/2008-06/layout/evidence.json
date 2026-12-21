@@ -21277,21 +21277,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/libraries/xtp/Source/CommandBars/CloneProp_2.cpp": {
-  "source": "rebuild/2008-06/native-classes/CloneProp_007716b0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-",
-     "// 007716b0: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/AddrRange_004e8000-004e9fff.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_trim3_client_rendering_g3d_g3dcpp_AddrRange_004e8000_004e9fff.cpp",
   "build": {
@@ -46644,6 +46629,21 @@
     "line": 100,
     "text": [
      "// INFERRED: std::allocator<void> (boost default) over the byte-identical [('ctor', 'function', 'fb')]"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/NameDeclare_sMarker.cpp": {
+  "source": "rebuild/2008-06/native-classes/CloneProp_007716b0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-",
+     "// 007716b0: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)"
     ]
    }
   ]
