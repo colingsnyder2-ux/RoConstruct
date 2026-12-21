@@ -33,6 +33,19 @@ def touched(op):
     return [f[len('rebuild/2008-06/layout/'):] if f.startswith('rebuild/2008-06/layout/') else f for f in op['files']]
 
 
+def shadowed(op):
+    """a move into a folder holding a same-named header changes what the unit's quoted #includes resolve to"""
+    if op['op'] != 'move':
+        return None
+    src, dst = L / op['from'], (L / op['to']).parent
+    if not src.exists() or src.parent == dst:
+        return None
+    for i in re.findall(r'#\s*include\s+"([^"]+)"', src.read_bytes().decode('latin-1')):
+        if (dst / i).exists() and not (src.parent / i).exists():
+            return i
+    return None
+
+
 def apply(op):
     if op['op'] == 'move':
         run(sys.executable, str(HERE / 'layout_move.py'), op['from'], op['to'])
@@ -125,7 +138,10 @@ def main():
         p = fp(t)
         if p.exists():
             (snap / 'files' / t).parent.mkdir(parents=True, exist_ok=True); shutil.copy(p, snap / 'files' / t)
-    live = list(ops)
+    live = [op for op in ops if not shadowed(op)]
+    for op in ops:
+        if op not in live:
+            print('AUTO skip (header shadowed in destination: %s): %s' % (shadowed(op), op['from']))
     for op in live:
         apply(op)
     for r in range(rounds):
