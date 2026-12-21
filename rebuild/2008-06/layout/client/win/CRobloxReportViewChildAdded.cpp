@@ -1,10 +1,10 @@
 // =============================================================================
-// CloneProp.cpp
+// CRobloxReportViewChildAdded.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/libraries/xtp/Source/CommandBars/CloneProp.cpp
+//   Path    : rebuild/2008-06/layout/client/win/CRobloxReportViewChildAdded.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,7 +16,20 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "v8datamodel/Lighting2008.h"
-#include "util/Name.h"
+#include "CRobloxReportView.h"
+#include "v8datamodel/DataModel.h"
+#include "v8datamodel/Stats.h"
+#include "CRobloxDoc.h"
 
-template void RBX::Name::callDoDeclare<RBX::sLighting>();
+namespace RBX { class RunService; }
+
+void CRobloxReportView::onMarshaledEvent(const RBX::Instance*, RBX::ChildAdded event)
+{
+    CXTPReportControl& control = GetReportCtrl();
+    boost::shared_ptr<RBX::Stats::Item> item = boost::shared_dynamic_cast<RBX::Stats::Item>(event.child);
+    if (!item)
+        return;
+    CStatsItemRecord* record = new CStatsItemRecord(item, dataModel);
+    record->SetExpanded(TRUE);
+    control.AddRecord(record);
+}

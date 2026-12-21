@@ -20637,33 +20637,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/libraries/xtp/Source/Controls/XTTreeCtrlOnTimer.cpp": {
-  "source": "rebuild/2008-06/native-classes/Minedxtp1122sharedmfcroccodexpendingvisiblereadonly28fdcf6581cac7d7.cpp",
-  "build": {
-   "flags": "/O2 /GS /EHsc /MD /D_AFXDLL /D_XTP_STATICLINK /D_DLL /I{headers}/../../../tools/libs/xtp-11.2.2/Source /I{headers}/../../../tools/libs/mfc-9.0/atlmfc/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS /EHsc /MD /D_AFXDLL /D_XTP_STATICLINK /D_DLL /I{headers}/../../../tools/libs/xtp-11.2.2/Source /I{headers}/../../../tools/libs/mfc-9.0/atlmfc/include",
-     "// 2008-06 native Minedxtp1122sharedmfcroccodexpendingvisiblereadonly28fdcf6581cac7d7 (inactive): mined exact source xtp-11.2.2-shared-mfc roc_codex_pending_visible_readonly_28fdcf6581cac7d7.cpp, verbatim."
-    ]
-   },
-   {
-    "line": 222,
-    "text": [
-     "// 00426100: metadata filter, mutex-protected child map, construct and create absent child."
-    ]
-   },
-   {
-    "line": 241,
-    "text": [
-     "// 00426780: mutex-protected nodes.find, recursive parent lookup, then 00426100."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/libraries/xtp/Source/DockingPane/XTPDockingPaneDtor.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_00707950.cpp",
   "build": {
@@ -21300,21 +21273,6 @@
     "text": [
      "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
      "// Donor RenderLib method; 2008 original 00548150."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/xtp/Source/CommandBars/CloneProp.cpp": {
-  "source": "rebuild/2008-06/native-classes/CloneProp_0070ff10.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-",
-     "// 0070ff10: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)"
     ]
    }
   ]
@@ -38879,49 +38837,6 @@
   "source": "rebuild/2008-06/gated-sources/layout_n265_Exact_00401000.cpp",
   "build": {}
  },
- "rebuild/2008-06/layout/libraries/mfc/atl/atlmfc/src/atl/AtlFindExtension.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n256_client_app_v8tree_AddrRange_0040c000_0040dfff.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// =============================================================================",
-     "// AddrRange_0040c000-0040dfff.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/v8tree/AddrRange_0040c000-0040dfff.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   },
-   {
-    "line": 29,
-    "text": [
-     "// INFERRED: v8tree/Instance.h only forward-declares ChildRemoved; 00557b20 is byte-identical to the ChildAdded raise, so"
-    ]
-   },
-   {
-    "line": 100,
-    "text": [
-     "// INFERRED: std::allocator<void> (boost default) over the byte-identical [('ctor', 'function', 'fb')]"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/libraries/mfc/atl/atlmfc/src/atl/CSimpleStringT_SetString.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_0055d950.cpp",
   "build": {
@@ -46644,6 +46559,91 @@
      "// Use, modification and distribution are subject to the",
      "// Boost Software License, Version 1.0. (See accompanying file",
      "// LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/CRobloxTreeCtrl_onTimer.cpp": {
+  "source": "rebuild/2008-06/native-classes/Minedxtp1122sharedmfcroccodexpendingvisiblereadonly28fdcf6581cac7d7.cpp",
+  "build": {
+   "flags": "/O2 /GS /EHsc /MD /D_AFXDLL /D_XTP_STATICLINK /D_DLL /I{headers}/../../../tools/libs/xtp-11.2.2/Source /I{headers}/../../../tools/libs/mfc-9.0/atlmfc/include"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS /EHsc /MD /D_AFXDLL /D_XTP_STATICLINK /D_DLL /I{headers}/../../../tools/libs/xtp-11.2.2/Source /I{headers}/../../../tools/libs/mfc-9.0/atlmfc/include",
+     "// 2008-06 native Minedxtp1122sharedmfcroccodexpendingvisiblereadonly28fdcf6581cac7d7 (inactive): mined exact source xtp-11.2.2-shared-mfc roc_codex_pending_visible_readonly_28fdcf6581cac7d7.cpp, verbatim."
+    ]
+   },
+   {
+    "line": 222,
+    "text": [
+     "// 00426100: metadata filter, mutex-protected child map, construct and create absent child."
+    ]
+   },
+   {
+    "line": 241,
+    "text": [
+     "// 00426780: mutex-protected nodes.find, recursive parent lookup, then 00426100."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/NameDeclare_sLighting.cpp": {
+  "source": "rebuild/2008-06/native-classes/CloneProp_0070ff10.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-",
+     "// 0070ff10: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/ServiceEvents_copyCtors.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_n256_client_app_v8tree_AddrRange_0040c000_0040dfff.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
+     "// =============================================================================",
+     "// AddrRange_0040c000-0040dfff.cpp",
+     "// =============================================================================",
+     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
+     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
+     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
+     "//   Path    : rebuild/2008-06/layout/client/app/v8tree/AddrRange_0040c000-0040dfff.cpp",
+     "//",
+     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
+     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
+     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
+     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
+     "// server match or a runtime gate.",
+     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
+     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
+     "// rebuild/2008-06/layout/evidence.json.",
+     "// ============================================================================="
+    ]
+   },
+   {
+    "line": 29,
+    "text": [
+     "// INFERRED: v8tree/Instance.h only forward-declares ChildRemoved; 00557b20 is byte-identical to the ChildAdded raise, so"
+    ]
+   },
+   {
+    "line": 100,
+    "text": [
+     "// INFERRED: std::allocator<void> (boost default) over the byte-identical [('ctor', 'function', 'fb')]"
     ]
    }
   ]
