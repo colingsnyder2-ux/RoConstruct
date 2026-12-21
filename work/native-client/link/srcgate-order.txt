@@ -1,7 +1,7 @@
 client_app_util_LinkerAliases.cpp.obj
 client_app_v8kernel_KernelDataLifetime2008.cpp.obj
 libraries_crt___ftol2_sse.cpp.obj
-client_app_unclassified_Exact2_0044a450.cpp.obj
+client_app_util_Exact2_0044a450.cpp.obj
 client_app_tool_Dragger.cpp.obj
 client_app_util_HumanoidStates2.cpp.obj
 client_win_CLuaHtmlView.cpp.obj
@@ -333,7 +333,7 @@ client_app_tool_ResizeTool_onMouseUp.cpp.obj
 client_app_tool_SurfaceToolOnMouseDown.cpp.obj
 client_app_tool_ToolsArrow.cpp.obj
 client_app_tool_ToolsSurface.cpp.obj
-client_app_unclassified_Target_apply.cpp.obj
+client_app_tool_Target_apply.cpp.obj
 client_rbxview_reportViewException.cpp.obj
 client_network_Player_loadCharacterAppearance.cpp.obj
 client_rendering_renderlib_Chunk_get.cpp.obj
@@ -402,7 +402,7 @@ libraries_xtp_RobloxBuild_Common_CXTShellTreeView.cpp.obj
 libraries_xtp_RobloxBuild_Common_CXTSplitPath.cpp.obj
 libraries_xtp_RobloxBuild_Common_CXTToolbarButtonTheme.cpp.obj
 client_app_v8datamodel_Cache.cpp.obj
-client_app_unclassified_Camera.cpp.obj
+client_app_util_Camera.cpp.obj
 client_app_v8datamodel_CameraConstants.cpp.obj
 client_network_ClassStaticsReflection.cpp.obj
 client_app_v8world_CleanStage2008.cpp.obj
@@ -528,7 +528,7 @@ client_app_reflection_ReflectionRegistry.cpp.obj
 client_app_v8datamodel_ReflectionTypeSingletonLeftovers.cpp.obj
 rbxview_RegionRenderer_render.cpp.obj
 client_win_RegistrationMode.cpp.obj
-client_app_unclassified_RenderDevicePtr.cpp.obj
+client_rendering_renderlib_RenderDevicePtr.cpp.obj
 client_rendering_renderlib_RenderStats.cpp.obj
 client_network_ReplicatorOnReceive2008.cpp.obj
 client_app_v8datamodel_Replicator_dtor_ctor.cpp.obj
@@ -563,10 +563,10 @@ client_app_reflection_TypedPropertyDescriptor.cpp.obj
 client_app_v8datamodel_TypedPropertyNoStringB.cpp.obj
 client_app_v8world_UAEXPAVEdge_AssemblyStage.cpp.obj
 client_app_gui_UnifiedWidgetConstructor.cpp.obj
-client_app_unclassified_UnnamedFuncsFamilyD.cpp.obj
+client_app_v8world_UnnamedFuncsFamilyD.cpp.obj
 client_rbxview_V1RcpControllerDtor.cpp.obj
-client_app_unclassified_V3_bevelFull.cpp.obj
-client_app_unclassified_V3_bevelPlain.cpp.obj
+client_rendering_rbxogre_V3_bevelFull.cpp.obj
+client_rendering_rbxogre_V3_bevelPlain.cpp.obj
 client_app_humanoid_Moving_baseStep.cpp.obj
 client_rendering_g3d_g3dcpp_Vector3Subtract.cpp.obj
 client_rbxview_ViewNewCharacterMeshTables2008.cpp.obj
@@ -592,7 +592,7 @@ libraries_xtp_RobloxBuild_PropertyGrid_XTPPropertyGridInplaceEdit.cpp.obj
 client_app_v8datamodel_Y1_HumanoidPropCtorsGetset.cpp.obj
 client_app_v8tree_func_004490c0.cpp.obj
 client_win_RobloxWnd_drawWithContentProvider.cpp.obj
-client_app_unclassified_func_004db700.cpp.obj
+client_rbxview_func_004db700.cpp.obj
 client_app_util_ViewG3D_functorManager.cpp.obj
 client_rendering_g3d_g3dcpp_func_004e5c10.cpp.obj
 client_rbxview_StringConverter_CoordinateFrame_convertToValue.cpp.obj
