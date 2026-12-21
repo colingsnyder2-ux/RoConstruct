@@ -202,7 +202,7 @@ client_templates_FactoryProductCreators2008Sound.cpp.obj
 client_app_util_ThreadNameState.cpp.obj
 client_app_reflection_MetadataClassNames.cpp.obj
 client_app_util_StaticClassNames.cpp.obj
-client_app_unclassified_OneBuildDataZero_dz8_noatl.cpp.obj
+client_app_v8datamodel_OneBuildDataZero_dz8_noatl.cpp.obj
 client_app_v8datamodel_CWorkspaceMethods.cpp.obj
 client_app_v8datamodel_BrickColor.cpp.obj
 libraries_jpeg_Jerror.cpp.obj
@@ -359,7 +359,7 @@ client_app_v8world_AssemblyAnchored2008.cpp.obj
 client_app_v8world_Bdc0_SpatialHashDtor.cpp.obj
 client_app_v8datamodel_BodyThrustForce2008.cpp.obj
 client_app_v8datamodel_Boostcpp_regex_traits.cpp.obj
-client_app_unclassified_Boostgreg_month.cpp.obj
+client_app_v8datamodel_Boostgreg_month.cpp.obj
 client_app_v8datamodel_Boostoperations.cpp.obj
 client_app_v8datamodel_BoundFuncDescDataModelMethods.cpp.obj
 client_win_BrowserViewExternalGuids.cpp.obj
@@ -401,7 +401,7 @@ libraries_xtp_RobloxBuild_ReportControl_CXTPReportSelectedRows.cpp.obj
 libraries_xtp_RobloxBuild_Common_CXTShellTreeView.cpp.obj
 libraries_xtp_RobloxBuild_Common_CXTSplitPath.cpp.obj
 libraries_xtp_RobloxBuild_Common_CXTToolbarButtonTheme.cpp.obj
-client_app_unclassified_Cache.cpp.obj
+client_app_v8datamodel_Cache.cpp.obj
 client_app_unclassified_Camera.cpp.obj
 client_app_v8datamodel_CameraConstants.cpp.obj
 client_network_ClassStaticsReflection.cpp.obj
@@ -548,7 +548,7 @@ client_app_util_SoundServiceReverb.cpp.obj
 client_app_v8datamodel_SparklesEffect.cpp.obj
 client_app_v8world_SpatialHashGridHelpers.cpp.obj
 client_app_v8world_SpatialHashRemoved2008.cpp.obj
-client_app_unclassified_SubchatC.cpp.obj
+client_app_v8datamodel_SubchatC.cpp.obj
 client_app_util_MoveRelative.cpp.obj
 client_app_util_System_free.cpp.obj
 client_app_util_System_malloc.cpp.obj
