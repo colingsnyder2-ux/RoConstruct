@@ -31796,20 +31796,6 @@
   "source": "src/2008-06/00575890.cpp",
   "build": {}
  },
- "rebuild/2008-06/layout/client/app/gui/GuiItem_addGuiItem.cpp": {
-  "source": "rebuild/2008-06/native-classes/Inferred_00600f10.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 00600f10: real name from the identity registry; body byte-proved against the native headers (named lane)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/tool/DragUtilities_unJoinFromOutsiders.cpp": {
   "source": "rebuild/2008-06/native-classes/Inferred_0060ec60.cpp",
   "build": {

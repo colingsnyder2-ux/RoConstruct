@@ -17,6 +17,7 @@
 // =============================================================================
 
 #include "gui/Gui.h"
+#include "util/Name.h"
 namespace RBX
 {
 	GuiItem::GuiItem() : guiSize(0, 0) { setName("Unnamed GuiItem"); }
@@ -235,5 +236,15 @@ namespace RBX
 			return processShown_InTitle(event);
 
 		return processShown_OutOfTitle(event);
+	}
+}
+
+// ---- merged from GuiItem_addGuiItem.cpp ----
+namespace RBX
+{
+	// Genuine public API, native600f10: attach child to this, release passed owner.
+	// Keep observed out-of-line boundary used by all native panel builders.
+	void GuiItem::addGuiItem(boost::shared_ptr<GuiItem> item) {
+		item->setParent(this);
 	}
 }
