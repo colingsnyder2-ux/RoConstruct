@@ -160,14 +160,14 @@
      {
       "source": "rebuild/2008-06/native-classes/TextDisplay.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/app/gui/GUI.cpp",
        "target_path": "rebuild/2008-06/client/app/gui/GUI.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
@@ -179,7 +179,7 @@
        "target_path": "rebuild/2008-06/client/app/gui/GUI.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines GuiRoot in App/gui/GUI.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines GuiRoot in App/gui/GUI.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -346,7 +346,7 @@
        "target_path": "rebuild/2008-06/client/app/script/ScriptContext.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines ScriptContext in App/script/ScriptContext.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines ScriptContext in App/script/ScriptContext.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -372,7 +372,7 @@
        "target_path": "rebuild/2008-06/client/app/script/ScriptContext.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines ScriptContext in App/script/ScriptContext.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines ScriptContext in App/script/ScriptContext.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -715,14 +715,14 @@
      {
       "source": "rebuild/2008-06/native-classes/ModelTool.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/app/tool/ToolsSurface.cpp",
        "target_path": "rebuild/2008-06/client/app/tool/ToolsSurface.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
@@ -741,105 +741,105 @@
      {
       "source": "rebuild/2008-06/native-classes/ModelToolActions.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/app/tool/ToolsSurface.cpp",
        "target_path": "rebuild/2008-06/client/app/tool/ToolsSurface.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
       "source": "rebuild/2008-06/native-classes/ResizeToolMethods.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/app/tool/ToolsSurface.cpp",
        "target_path": "rebuild/2008-06/client/app/tool/ToolsSurface.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
       "source": "rebuild/2008-06/native-classes/ResizeToolMove.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/app/tool/ToolsSurface.cpp",
        "target_path": "rebuild/2008-06/client/app/tool/ToolsSurface.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
       "source": "rebuild/2008-06/native-classes/ShootToolMethods.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/app/tool/ToolsSurface.cpp",
        "target_path": "rebuild/2008-06/client/app/tool/ToolsSurface.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
       "source": "rebuild/2008-06/native-classes/SurfaceToolInteractions.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/app/tool/ToolsSurface.cpp",
        "target_path": "rebuild/2008-06/client/app/tool/ToolsSurface.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
       "source": "rebuild/2008-06/native-classes/AxisMoveToolDown.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/app/tool/ToolsSurface.cpp",
        "target_path": "rebuild/2008-06/client/app/tool/ToolsSurface.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
       "source": "rebuild/2008-06/native-classes/AxisMoveToolMethods.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/app/tool/ToolsSurface.cpp",
        "target_path": "rebuild/2008-06/client/app/tool/ToolsSurface.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
       "source": "rebuild/2008-06/native-classes/AxisMoveToolMove.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/app/tool/ToolsSurface.cpp",
        "target_path": "rebuild/2008-06/client/app/tool/ToolsSurface.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
@@ -908,7 +908,7 @@
        "target_path": "rebuild/2008-06/client/app/util/Http.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines Http in App/util/Http.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines Http in App/util/Http.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -1113,7 +1113,7 @@
     "rebuild/2008-06/native-classes/Boosttss.cpp",
     "rebuild/2008-06/native-classes/NativeProfilerEnable.cpp"
    ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
    "path": "inferred",
    "status": "merged (per-symbol identical; link order unproven; pieces absorbed)"
   },
@@ -1127,7 +1127,7 @@
     "rebuild/2008-06/native-classes/SoundServiceStock.cpp",
     "rebuild/2008-06/native-classes/SoundRecovery2008.cpp"
    ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc",
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
    "path": "inferred",
    "status": "merged (per-symbol identical; link order unproven; pieces absorbed)"
   },
@@ -1184,7 +1184,7 @@
        "target_path": "rebuild/2008-06/client/app/v8datamodel/Accoutrement.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines Accoutrement in App/v8datamodel/Accoutrement.cpp (80% of this file's class-member definitions); inferred",
+       "association": "curated: defines Accoutrement in App/v8datamodel/Accoutrement.cpp (80% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -1690,209 +1690,209 @@
      {
       "source": "rebuild/2008-06/native-classes/VerbDerivedDtors2008.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/app/v8datamodel/Commands.cpp",
        "target_path": "rebuild/2008-06/client/app/v8datamodel/Commands.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
       "source": "rebuild/2008-06/native-classes/AxisVerbConstructors.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/app/v8datamodel/Commands.cpp",
        "target_path": "rebuild/2008-06/client/app/v8datamodel/Commands.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
       "source": "rebuild/2008-06/native-classes/BasicVerbConstructors.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/app/v8datamodel/Commands.cpp",
        "target_path": "rebuild/2008-06/client/app/v8datamodel/Commands.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
       "source": "rebuild/2008-06/native-classes/ControllerEnabled.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/app/v8datamodel/Commands.cpp",
        "target_path": "rebuild/2008-06/client/app/v8datamodel/Commands.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
       "source": "rebuild/2008-06/native-classes/DuplicateSelectionVerb.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/app/v8datamodel/Commands.cpp",
        "target_path": "rebuild/2008-06/client/app/v8datamodel/Commands.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
       "source": "rebuild/2008-06/native-classes/EditSelectionVerbConstructor.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/app/v8datamodel/Commands.cpp",
        "target_path": "rebuild/2008-06/client/app/v8datamodel/Commands.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
       "source": "rebuild/2008-06/native-classes/JoinCommand.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/app/v8datamodel/Commands.cpp",
        "target_path": "rebuild/2008-06/client/app/v8datamodel/Commands.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
       "source": "rebuild/2008-06/native-classes/RunStateCommands.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/app/v8datamodel/Commands.cpp",
        "target_path": "rebuild/2008-06/client/app/v8datamodel/Commands.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
       "source": "rebuild/2008-06/native-classes/RunStateVerbConstructor.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/app/v8datamodel/Commands.cpp",
        "target_path": "rebuild/2008-06/client/app/v8datamodel/Commands.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
       "source": "rebuild/2008-06/native-classes/SelectionVerbConstructors.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/app/v8datamodel/Commands.cpp",
        "target_path": "rebuild/2008-06/client/app/v8datamodel/Commands.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
       "source": "rebuild/2008-06/native-classes/SelectionVerbStates.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/app/v8datamodel/Commands.cpp",
        "target_path": "rebuild/2008-06/client/app/v8datamodel/Commands.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
       "source": "rebuild/2008-06/native-classes/TiltSelectionAxis.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/app/v8datamodel/Commands.cpp",
        "target_path": "rebuild/2008-06/client/app/v8datamodel/Commands.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
       "source": "rebuild/2008-06/native-classes/VerbQueries.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/app/v8datamodel/Commands.cpp",
        "target_path": "rebuild/2008-06/client/app/v8datamodel/Commands.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
       "source": "rebuild/2008-06/native-classes/BoolPropertyVerb.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/app/v8datamodel/Commands.cpp",
        "target_path": "rebuild/2008-06/client/app/v8datamodel/Commands.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
       "source": "rebuild/2008-06/native-classes/CameraCenterCommand.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/app/v8datamodel/Commands.cpp",
        "target_path": "rebuild/2008-06/client/app/v8datamodel/Commands.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
       "source": "rebuild/2008-06/native-classes/CameraZoomExtentsAction.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/app/v8datamodel/Commands.cpp",
        "target_path": "rebuild/2008-06/client/app/v8datamodel/Commands.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
@@ -1909,14 +1909,14 @@
      {
       "source": "rebuild/2008-06/native-classes/EngineStats.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/app/v8datamodel/Commands.cpp",
        "target_path": "rebuild/2008-06/client/app/v8datamodel/Commands.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      }
     ],
@@ -1969,7 +1969,7 @@
        "target_path": "rebuild/2008-06/client/app/v8datamodel/DataModel.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines DataModel in App/v8datamodel/DataModel.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines DataModel in App/v8datamodel/DataModel.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -2112,7 +2112,7 @@
        "target_path": "rebuild/2008-06/client/app/v8datamodel/DataModel.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines Lock in App/v8datamodel/DataModel.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines Lock in App/v8datamodel/DataModel.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -2259,7 +2259,7 @@
        "target_path": "rebuild/2008-06/client/app/v8datamodel/DataModel.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines DataModel in App/v8datamodel/DataModel.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines DataModel in App/v8datamodel/DataModel.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -3262,7 +3262,7 @@
        "target_path": "rebuild/2008-06/client/app/v8datamodel/Lighting.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines Lighting in App/v8datamodel/Lighting.cpp (93% of this file's class-member definitions); inferred",
+       "association": "curated: defines Lighting in App/v8datamodel/Lighting.cpp (93% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -3536,7 +3536,7 @@
        "target_path": "rebuild/2008-06/client/app/v8datamodel/Selection.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines Selection in App/v8datamodel/Selection.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines Selection in App/v8datamodel/Selection.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -3549,7 +3549,7 @@
        "target_path": "rebuild/2008-06/client/app/v8datamodel/Selection.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines Selection in App/v8datamodel/Selection.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines Selection in App/v8datamodel/Selection.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -3894,7 +3894,7 @@
        "target_path": "rebuild/2008-06/client/app/v8datamodel/Surface.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines Surface in App/v8datamodel/Surface.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines Surface in App/v8datamodel/Surface.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -4168,7 +4168,7 @@
        "target_path": "rebuild/2008-06/client/app/v8datamodel/tool.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines Tool in App/v8datamodel/Tool.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines Tool in App/v8datamodel/Tool.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -4243,7 +4243,7 @@
     "rebuild/2008-06/native-classes/FillToolColor.cpp",
     "rebuild/2008-06/native-classes/InitStatics_Sound.cpp"
    ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc",
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS",
    "path": "inferred",
    "status": "merged (per-symbol identical; link order unproven; pieces absorbed)"
   },
@@ -4715,7 +4715,7 @@
        "target_path": "rebuild/2008-06/client/app/v8kernel/Body.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines Body in App/v8kernel/Body.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines Body in App/v8kernel/Body.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -4789,7 +4789,7 @@
        "target_path": "rebuild/2008-06/client/app/v8kernel/Constants.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines Constants in App/v8kernel/Constants.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines Constants in App/v8kernel/Constants.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -5163,7 +5163,7 @@
        "target_path": "rebuild/2008-06/client/app/v8tree/Instance.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines Instance in App/v8tree/Instance.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines Instance in App/v8tree/Instance.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -5228,7 +5228,7 @@
        "target_path": "rebuild/2008-06/client/app/v8tree/Instance.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines Instance in App/v8tree/Instance.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines Instance in App/v8tree/Instance.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -5267,7 +5267,7 @@
        "target_path": "rebuild/2008-06/client/app/v8tree/Instance.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines Instance in App/v8tree/Instance.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines Instance in App/v8tree/Instance.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -5293,7 +5293,7 @@
        "target_path": "rebuild/2008-06/client/app/v8tree/Instance.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines Instance in App/v8tree/Instance.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines Instance in App/v8tree/Instance.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -5332,7 +5332,7 @@
        "target_path": "rebuild/2008-06/client/app/v8tree/Instance.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines Instance in App/v8tree/Instance.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines Instance in App/v8tree/Instance.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -5345,7 +5345,7 @@
        "target_path": "rebuild/2008-06/client/app/v8tree/Instance.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines Instance in App/v8tree/Instance.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines Instance in App/v8tree/Instance.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -5413,7 +5413,7 @@
        "target_path": "rebuild/2008-06/client/app/v8tree/Instance.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines Instance in App/v8tree/Instance.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines Instance in App/v8tree/Instance.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -5426,7 +5426,7 @@
        "target_path": "rebuild/2008-06/client/app/v8tree/Instance.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines Instance in App/v8tree/Instance.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines Instance in App/v8tree/Instance.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -5452,7 +5452,7 @@
        "target_path": "rebuild/2008-06/client/app/v8tree/Instance.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines Instance in App/v8tree/Instance.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines Instance in App/v8tree/Instance.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -5478,7 +5478,7 @@
        "target_path": "rebuild/2008-06/client/app/v8tree/Instance.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines Instance in App/v8tree/Instance.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines Instance in App/v8tree/Instance.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -5502,7 +5502,7 @@
        "target_path": "rebuild/2008-06/client/app/v8tree/Instance.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines Instance in App/v8tree/Instance.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines Instance in App/v8tree/Instance.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -5515,7 +5515,7 @@
        "target_path": "rebuild/2008-06/client/app/v8tree/Instance.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines Instance in App/v8tree/Instance.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines Instance in App/v8tree/Instance.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -5935,7 +5935,7 @@
        "target_path": "rebuild/2008-06/client/app/v8world/GlueJoint.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines GlueJoint in App/v8world/GlueJoint.cpp (80% of this file's class-member definitions); inferred",
+       "association": "curated: defines GlueJoint in App/v8world/GlueJoint.cpp (80% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -6161,7 +6161,7 @@
        "target_path": "rebuild/2008-06/client/app/v8world/SpatialHash.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines SpatialHash in App/v8world/SpatialHash.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines SpatialHash in App/v8world/SpatialHash.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -6249,7 +6249,7 @@
        "target_path": "rebuild/2008-06/client/app/v8world/world.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines World in App/v8world/World.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines World in App/v8world/World.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -6330,7 +6330,7 @@
        "target_path": "rebuild/2008-06/client/app/v8xml/SerializerV2.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines SerializerV2 in App/v8xml/SerializerV2.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines SerializerV2 in App/v8xml/SerializerV2.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -6419,7 +6419,7 @@
     "rebuild/2008-06/native-classes/XmlNameValuePairValueType.cpp",
     "rebuild/2008-06/native-classes/TypedPropertyContentIdWritersB2008.cpp"
    ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include",
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}",
    "path": "inferred",
    "status": "merged (per-symbol identical; link order unproven; pieces absorbed)",
    "path_basis": {
@@ -6528,7 +6528,7 @@
     "rebuild/2008-06/native-classes/AppUnit4A0ClientDescriptors.cpp",
     "rebuild/2008-06/native-classes/ClientRecovery_004a0a70.cpp"
    ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
    "path": "inferred",
    "status": "merged (per-symbol identical; link order unproven; pieces absorbed)",
    "path_basis": {
@@ -6691,7 +6691,7 @@
        "target_path": "rebuild/2008-06/client/network/Player.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines Player in Network/Player.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines Player in Network/Player.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -6785,7 +6785,7 @@
     "rebuild/2008-06/native-classes/BoundFuncDescCallTemplates2008.cpp",
     "rebuild/2008-06/native-classes/AutoRecover_0049d450.cpp"
    ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/value-set-inline /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/value-set-inline",
    "path": "inferred",
    "status": "merged (per-symbol identical; link order unproven; pieces absorbed)",
    "path_basis": {
@@ -6813,7 +6813,7 @@
        "target_path": "rebuild/2008-06/client/Network/Players.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines Players in Network/Players.cpp (92% of this file's class-member definitions); inferred",
+       "association": "curated: defines Players in Network/Players.cpp (92% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -6839,7 +6839,7 @@
        "target_path": "rebuild/2008-06/client/Network/Players.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines Players in Network/Players.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines Players in Network/Players.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -6886,7 +6886,7 @@
     "rebuild/2008-06/native-classes/CloneProp_004c0750.cpp",
     "rebuild/2008-06/native-classes/RSACryptDtor.cpp"
    ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASE /I{headers}/../../../tools/openrbx/Client/Network/raknet30/Source /I{headers}/../../../tools/openrbx/util",
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASE",
    "path": "inferred",
    "status": "merged (per-symbol identical; link order unproven; pieces absorbed)",
    "path_basis": {
@@ -6901,7 +6901,7 @@
        "target_path": "rebuild/2008-06/client/network/raknet30/source/RakPeer.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines RakPeer in Network/raknet30/Source/RakPeer.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines RakPeer in Network/raknet30/Source/RakPeer.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -6966,7 +6966,7 @@
        "target_path": "rebuild/2008-06/client/network/raknet30/source/RakPeer.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines RakPeer in Network/raknet30/Source/RakPeer.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines RakPeer in Network/raknet30/Source/RakPeer.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -6992,7 +6992,7 @@
        "target_path": "rebuild/2008-06/client/network/raknet30/source/RakPeer.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines RakPeer in Network/raknet30/Source/RakPeer.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines RakPeer in Network/raknet30/Source/RakPeer.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -7077,7 +7077,7 @@
     "rebuild/2008-06/native-classes/ReliabilityLayerStats2008.cpp",
     "rebuild/2008-06/native-classes/RakBPlusTree2008.cpp"
    ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /FImalloc.h /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /FImalloc.h",
    "path": "inferred",
    "status": "merged (per-symbol identical; link order unproven; pieces absorbed)",
    "path_basis": {
@@ -7166,7 +7166,7 @@
     "rebuild/2008-06/native-classes/AppUnit4ACNames.cpp",
     "rebuild/2008-06/native-classes/AutoRecover_00458590.cpp"
    ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source /fp:fast",
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
    "path": "inferred",
    "status": "merged (per-symbol identical; link order unproven; pieces absorbed)",
    "path_basis": {
@@ -7220,7 +7220,7 @@
        "target_path": "rebuild/2008-06/client/network/Replicator.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines Replicator in Network/Replicator.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines Replicator in Network/Replicator.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -7406,7 +7406,7 @@
     "rebuild/2008-06/native-classes/AppUnit4B8IdSerializerTemplates.cpp",
     "rebuild/2008-06/native-classes/AppUnit4ACGuidMap.cpp"
    ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
    "path": "inferred",
    "status": "merged (per-symbol identical; link order unproven; pieces absorbed)",
    "path_basis": {
@@ -7572,7 +7572,7 @@
        "target_path": "rebuild/2008-06/client/rendering/appdraw/HitTest.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines HitTest in Rendering/AppDraw/HitTest.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines HitTest in Rendering/AppDraw/HitTest.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -8160,14 +8160,14 @@
      {
       "source": "rebuild/2008-06/native-classes/OgreRbxEntityRemoveSubEntity2008.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/rendering/appdraw/RbxEntity.cpp",
        "target_path": "rebuild/2008-06/client/rendering/appdraw/RbxEntity.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      }
     ],
@@ -8303,7 +8303,7 @@
     "rebuild/2008-06/native-classes/AutoRecover_00548ec0.cpp",
     "rebuild/2008-06/native-classes/AutoRecover_00548f80.cpp"
    ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc",
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
    "path": "inferred",
    "status": "merged (per-symbol identical; link order unproven; pieces absorbed)",
    "path_basis": {
@@ -8355,7 +8355,7 @@
        "target_path": "rebuild/2008-06/client/rendering/renderlib/RenderScene.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines RenderScene in Rendering/RenderLib/RenderScene.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines RenderScene in Rendering/RenderLib/RenderScene.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -8432,7 +8432,7 @@
        "target_path": "rebuild/2008-06/client/rendering/renderlib/TextureProxy.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines TextureProxy in Rendering/RenderLib/TextureProxy.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines TextureProxy in Rendering/RenderLib/TextureProxy.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -8821,53 +8821,53 @@
      {
       "source": "rebuild/2008-06/native-classes/CMainFrameXtp.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/win/MainFrm.cpp",
        "target_path": "rebuild/2008-06/client/win/MainFrm.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
       "source": "rebuild/2008-06/native-classes/CMainFrameCommands.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/win/MainFrm.cpp",
        "target_path": "rebuild/2008-06/client/win/MainFrm.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
       "source": "rebuild/2008-06/native-classes/CMainFrameColor.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/win/MainFrm.cpp",
        "target_path": "rebuild/2008-06/client/win/MainFrm.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
       "source": "rebuild/2008-06/native-classes/CMainFrameCreate.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/win/MainFrm.cpp",
        "target_path": "rebuild/2008-06/client/win/MainFrm.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
@@ -8988,14 +8988,14 @@
      {
       "source": "rebuild/2008-06/native-classes/CDeclarationView.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/win/ObjectBrowser.cpp",
        "target_path": "rebuild/2008-06/client/win/ObjectBrowser.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
@@ -9040,14 +9040,14 @@
      {
       "source": "rebuild/2008-06/native-classes/PropertyGridItems2008.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/win/PropGrid.cpp",
        "target_path": "rebuild/2008-06/client/win/PropGrid.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
@@ -9125,27 +9125,27 @@
      {
       "source": "rebuild/2008-06/native-classes/CRobloxDHtmlDialog.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/win/Roblox.cpp",
        "target_path": "rebuild/2008-06/client/win/Roblox.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
       "source": "rebuild/2008-06/native-classes/AppLeaves2008IDEDocManager.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/win/Roblox.cpp",
        "target_path": "rebuild/2008-06/client/win/Roblox.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
@@ -9164,14 +9164,14 @@
      {
       "source": "rebuild/2008-06/native-classes/CRobloxCommandLineInfo.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/win/Roblox.cpp",
        "target_path": "rebuild/2008-06/client/win/Roblox.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
@@ -9188,14 +9188,14 @@
      {
       "source": "rebuild/2008-06/native-classes/CRobloxControlColorSelector.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/win/Roblox.cpp",
        "target_path": "rebuild/2008-06/client/win/Roblox.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
@@ -9253,14 +9253,14 @@
      {
       "source": "rebuild/2008-06/native-classes/ExitCommand.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/win/RobloxDoc.cpp",
        "target_path": "rebuild/2008-06/client/win/RobloxDoc.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
@@ -9326,14 +9326,14 @@
      {
       "source": "rebuild/2008-06/native-classes/CRobloxWndThrottle.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/win/RobloxWnd.cpp",
        "target_path": "rebuild/2008-06/client/win/RobloxWnd.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
@@ -9352,14 +9352,14 @@
      {
       "source": "rebuild/2008-06/native-classes/CRobloxWndDtor.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/win/RobloxWnd.cpp",
        "target_path": "rebuild/2008-06/client/win/RobloxWnd.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
@@ -9493,7 +9493,7 @@
        "target_path": "rebuild/2008-06/client/app/humanoid/Humanoid.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines Humanoid in App/humanoid/Humanoid.cpp (93% of this file's class-member definitions); inferred",
+       "association": "curated: defines Humanoid in App/humanoid/Humanoid.cpp (93% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -9674,7 +9674,7 @@
        "target_path": "rebuild/2008-06/client/app/util/ContentProvider.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines ContentProvider in App/util/ContentProvider.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines ContentProvider in App/util/ContentProvider.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -9700,21 +9700,21 @@
        "target_path": "rebuild/2008-06/client/app/util/ContentProvider.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines ContentProvider in App/util/ContentProvider.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines ContentProvider in App/util/ContentProvider.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
      {
       "source": "rebuild/2008-06/native-classes/ContentIdAssets.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/app/util/ContentProvider.cpp",
        "target_path": "rebuild/2008-06/client/app/util/ContentProvider.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
@@ -9874,7 +9874,7 @@
     "rebuild/2008-06/native-classes/InitStatics_NetworkServer.cpp",
     "rebuild/2008-06/native-classes/AutoRecover_004a18c0.cpp"
    ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
    "path": "inferred",
    "status": "merged (per-symbol identical; link order unproven; pieces absorbed)",
    "path_basis": {
@@ -10929,7 +10929,7 @@
     "rebuild/2008-06/native-classes/Inferred_00669f10.cpp",
     "rebuild/2008-06/native-classes/TreeStageRecovery_00669c70.cpp"
    ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include /DNATIVE_KERNEL_STAGE_NUMBERING",
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /DNATIVE_KERNEL_STAGE_NUMBERING",
    "path": "inferred",
    "status": "merged (per-symbol identical; link order unproven; pieces absorbed)",
    "path_basis": {
@@ -11093,14 +11093,14 @@
      {
       "source": "rebuild/2008-06/native-classes/CBrowserView.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/win/BrowserView.cpp",
        "target_path": "rebuild/2008-06/client/win/BrowserView.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
@@ -11197,14 +11197,14 @@
      {
       "source": "rebuild/2008-06/native-classes/CSettingsDialog.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/win/SettingsDialog.cpp",
        "target_path": "rebuild/2008-06/client/win/SettingsDialog.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
@@ -11260,7 +11260,7 @@
     "rebuild/2008-06/native-classes/UnifiedWidgetRecovery_00573570.cpp",
     "rebuild/2008-06/native-classes/test_00573570.cpp"
    ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/rbxgs/Client/RbxGraphics/include /I{headers}/../../../tools/rbxgs/Client/Network/include /I{headers}/../../../tools/rbxgs/Client/RbxView/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/zlib /I{headers}/../../../tools/rbxgs/Client/Rendering/RenderLib/include /I{headers}/../../../tools/rbxgs/Client/Rendering/AppDraw/include /I{headers}/../../../tools/rbxgs/Client/boost_1_34_1/src /I{headers}/../../../tools/rbxgs/Client/App/lua-5.1.1/src /I{headers}/../../../tools/rbxgs/Client/Rendering/SDL-1.2.6/include /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include /U_RELEASEASSERT",
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /U_RELEASEASSERT",
    "path": "inferred",
    "status": "merged (per-symbol identical; link order unproven; pieces absorbed)"
   },
@@ -11282,7 +11282,7 @@
     "rebuild/2008-06/native-classes/TmplInst_0040d290.cpp",
     "rebuild/2008-06/native-classes/TmplInst_0040d390.cpp"
    ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include",
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}",
    "path": "inferred",
    "status": "merged (per-symbol identical; link order unproven; pieces absorbed)"
   },
@@ -11354,7 +11354,7 @@
     "rebuild/2008-06/native-classes/AutoRecover_0045f0a0.cpp",
     "rebuild/2008-06/native-classes/AutoRecover_004af270.cpp"
    ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/libs/boost_1_35_0",
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/libs/boost_1_35_0",
    "path": "inferred",
    "status": "merged (per-symbol identical; link order unproven; pieces absorbed)"
   },
@@ -11367,7 +11367,7 @@
     "rebuild/2008-06/native-classes/TmplInst_005bc090.cpp",
     "rebuild/2008-06/native-classes/CloneProp_005ed690.cpp"
    ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc",
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
    "path": "inferred",
    "status": "merged (per-symbol identical; link order unproven; pieces absorbed)"
   },
@@ -11427,7 +11427,7 @@
     "rebuild/2008-06/native-classes/TwinInst_005e4810.cpp",
     "rebuild/2008-06/native-classes/BoostFunctionBindCtors2008.cpp"
    ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/boost-function-pod-vtable",
    "path": "inferred",
    "status": "merged (per-symbol identical; link order unproven; pieces absorbed)"
   },
@@ -11658,7 +11658,7 @@
     "rebuild/2008-06/native-classes/RakPeerBan2008.cpp",
     "rebuild/2008-06/native-classes/InterpolatingPhysicsReceiverRecovery_004b6290.cpp"
    ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded",
    "path": "inferred",
    "status": "merged (per-symbol identical; link order unproven; pieces absorbed)"
   },
@@ -11667,7 +11667,7 @@
     "rebuild/2008-06/native-classes/AppUnit49C_2008IdSerializerTemplates.cpp",
     "rebuild/2008-06/native-classes/Inferred_004a8b60.cpp"
    ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source /DNATIVE_GUID_REGISTRY_LOOKUP",
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /DNATIVE_GUID_REGISTRY_LOOKUP",
    "path": "inferred",
    "status": "merged (per-symbol identical; link order unproven; pieces absorbed)"
   },
@@ -12107,7 +12107,7 @@
        "target_path": "rebuild/2008-06/client/app/util/Rect.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines Rect in App/util/Rect.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines Rect in App/util/Rect.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -12358,14 +12358,14 @@
      {
       "source": "rebuild/2008-06/native-classes/CChatPrompt.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/win/ChatPrompt.cpp",
        "target_path": "rebuild/2008-06/client/win/ChatPrompt.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
@@ -12830,7 +12830,7 @@
     "rebuild/2008-06/native-classes/TwinInst_004aaae0.cpp",
     "rebuild/2008-06/native-classes/TmplInst_00498270.cpp"
    ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded",
    "path": "inferred",
    "status": "merged (per-symbol identical; link order unproven; pieces absorbed)"
   },
@@ -13329,7 +13329,7 @@
     "rebuild/2008-06/native-classes/TwinInst_0045ecc0.cpp",
     "rebuild/2008-06/native-classes/TwinInst_0045eef0.cpp"
    ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/libs/boost_1_35_0",
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/libs/boost_1_35_0",
    "path": "inferred",
    "status": "merged (per-symbol identical; link order unproven; pieces absorbed)",
    "path_basis": {
@@ -15144,7 +15144,7 @@
     "rebuild/2008-06/native-classes/TwinInst_005bc090.cpp",
     "rebuild/2008-06/native-classes/TwinInst_005bcb60.cpp"
    ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include",
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}",
    "path": "inferred",
    "status": "merged (per-symbol identical; link order unproven; pieces absorbed)"
   },
@@ -15347,79 +15347,79 @@
      {
       "source": "rebuild/2008-06/native-classes/CWorkspaceSave.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/win/Workspace.cpp",
        "target_path": "rebuild/2008-06/client/win/Workspace.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
       "source": "rebuild/2008-06/native-classes/WorkspaceClose.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/win/Workspace.cpp",
        "target_path": "rebuild/2008-06/client/win/Workspace.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
       "source": "rebuild/2008-06/native-classes/WorkspaceInsertUrl.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/win/Workspace.cpp",
        "target_path": "rebuild/2008-06/client/win/Workspace.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
       "source": "rebuild/2008-06/native-classes/WorkspaceWrite.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/win/Workspace.cpp",
        "target_path": "rebuild/2008-06/client/win/Workspace.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
       "source": "rebuild/2008-06/native-classes/CWorkspaceExecScript.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/win/Workspace.cpp",
        "target_path": "rebuild/2008-06/client/win/Workspace.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
       "source": "rebuild/2008-06/native-classes/WorkspaceExecUrl.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/win/Workspace.cpp",
        "target_path": "rebuild/2008-06/client/win/Workspace.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
@@ -15744,7 +15744,7 @@
        "target_path": "rebuild/2008-06/client/rendering/g3d/glg3dcpp/Sky.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines Sky in Rendering/g3d/GLG3Dcpp/Sky.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines Sky in Rendering/g3d/GLG3Dcpp/Sky.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -15889,13 +15889,13 @@
      {
       "source": "rebuild/2008-06/native-classes/ActiveDocView.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/win/ActiveDocView.cpp",
        "target_path": "rebuild/2008-06/client/win/ActiveDocView.cpp",
        "approved": false,
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
@@ -15938,14 +15938,14 @@
      {
       "source": "rebuild/2008-06/native-classes/CContentUpload.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/win/Content.cpp",
        "target_path": "rebuild/2008-06/client/win/Content.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
@@ -16203,27 +16203,27 @@
      {
       "source": "rebuild/2008-06/native-classes/WorkspaceEvents.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/win/Workspace.cpp",
        "target_path": "rebuild/2008-06/client/win/Workspace.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
       "source": "rebuild/2008-06/native-classes/WorkspaceFinalConstruct.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/win/Workspace.cpp",
        "target_path": "rebuild/2008-06/client/win/Workspace.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
@@ -16558,7 +16558,7 @@
     "rebuild/2008-06/native-classes/RunStateOwnerRecovery2008.cpp",
     "rebuild/2008-06/native-classes/SoundServiceReverb.cpp"
    ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc /I{headers}/../../../tools/openrbx/Client/fmod/api/inc",
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS",
    "path": "inferred",
    "status": "merged (per-symbol identical; link order unproven; pieces absorbed)"
   },
@@ -16582,7 +16582,7 @@
        "target_path": "rebuild/2008-06/client/app/v8kernel/Kernel.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines Kernel in App/v8kernel/Kernel.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines Kernel in App/v8kernel/Kernel.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -16595,7 +16595,7 @@
        "target_path": "rebuild/2008-06/client/app/v8kernel/Kernel.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines Kernel in App/v8kernel/Kernel.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines Kernel in App/v8kernel/Kernel.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      }
@@ -17103,7 +17103,7 @@
        "target_path": "rebuild/2008-06/client/app/v8datamodel/flagstand.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines FlagStandService in App/v8datamodel/FlagStand.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines FlagStandService in App/v8datamodel/FlagStand.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -17236,7 +17236,7 @@
        "target_path": "rebuild/2008-06/client/App/v8datamodel/Workspace.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines Workspace in App/v8datamodel/Workspace.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines Workspace in App/v8datamodel/Workspace.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -17478,7 +17478,7 @@
        "target_path": "rebuild/2008-06/client/app/v8kernel/Kernel.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines Kernel in App/v8kernel/Kernel.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines Kernel in App/v8kernel/Kernel.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -17658,7 +17658,7 @@
     "rebuild/2008-06/native-classes/TwinInst_004a2030.cpp",
     "rebuild/2008-06/native-classes/WF_RBX_Reflection_PropDescriptor_RBX_Instance_std_bas_004a2030.cpp"
    ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
    "path": "inferred",
    "status": "merged (per-symbol identical; link order unproven; pieces absorbed)",
    "path_basis": {
@@ -17673,7 +17673,7 @@
        "target_path": "rebuild/2008-06/client/network/server.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines Server in Network/Server.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines Server in Network/Server.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -17723,7 +17723,7 @@
     "rebuild/2008-06/native-classes/Inferred_005e6240.cpp",
     "rebuild/2008-06/native-classes/Inferred_005e6ba0.cpp"
    ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include /DNATIVE_CLUMP_DECL /DNATIVE_CLUMP_DECL",
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /DNATIVE_CLUMP_DECL /DNATIVE_CLUMP_DECL",
    "path": "inferred",
    "status": "merged (per-symbol identical; link order unproven; pieces absorbed)"
   },
@@ -17859,7 +17859,7 @@
        "target_path": "rebuild/2008-06/client/network/raknet30/source/networkidobject.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines NetworkIDObject in Network/raknet30/Source/NetworkIDObject.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines NetworkIDObject in Network/raknet30/Source/NetworkIDObject.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -17915,7 +17915,7 @@
        "target_path": "rebuild/2008-06/client/rendering/g3d/g3dcpp/GImage.cpp",
        "approved": false,
        "reason": "",
-       "association": "curated: 2007 rbxgs donor defines GImage in Rendering/g3d/G3Dcpp/GImage.cpp (100% of this file's class-member definitions); inferred",
+       "association": "curated: defines GImage in Rendering/g3d/G3Dcpp/GImage.cpp (100% of this file's class-member definitions); inferred",
        "basis": "class-rule"
       }
      },
@@ -18076,7 +18076,7 @@
     "rebuild/2008-06/native-classes/DonorCtx_0064db40.cpp",
     "rebuild/2008-06/native-classes/ZlibBaseRecovery_0064dac0.cpp"
    ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/rbxgs/Client/RbxGraphics/include /I{headers}/../../../tools/rbxgs/Client/Network/include /I{headers}/../../../tools/rbxgs/Client/RbxView/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/zlib /I{headers}/../../../tools/rbxgs/Client/Rendering/RenderLib/include /I{headers}/../../../tools/rbxgs/Client/Rendering/AppDraw/include /I{headers}/../../../tools/rbxgs/Client/boost_1_34_1/src /I{headers}/../../../tools/rbxgs/Client/App/lua-5.1.1/src /I{headers}/../../../tools/rbxgs/Client/Rendering/SDL-1.2.6/include /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include",
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}",
    "status": "merged and tidied (per-symbol identical; link order unproven)",
    "path": "inferred",
    "left_out": [
@@ -18153,14 +18153,14 @@
      {
       "source": "rebuild/2008-06/native-classes/Boosttrackable.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/boost_1_34_1/libs/signals/src/trackable.cpp",
        "target_path": "rebuild/2008-06/client/boost_1_34_1/libs/signals/src/trackable.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
@@ -18220,7 +18220,7 @@
     "rebuild/2008-06/native-classes/TwinInst_005a4bd0.cpp",
     "rebuild/2008-06/native-classes/TwinInst_005a4cb0.cpp"
    ],
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/libs/boost_1_35_0",
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/libs/boost_1_35_0",
    "path": "inferred",
    "status": "merged (per-symbol identical; link order unproven; pieces absorbed)",
    "path_basis": {
@@ -19105,27 +19105,27 @@
      {
       "source": "rebuild/2008-06/native-classes/AppLeaves2008DHTMLWindowService.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/win/DHTMLWindow.cpp",
        "target_path": "rebuild/2008-06/client/win/DHTMLWindow.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
       "source": "rebuild/2008-06/native-classes/AppLeaves2008Marshaller.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/win/DHTMLWindow.cpp",
        "target_path": "rebuild/2008-06/client/win/DHTMLWindow.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      },
      {
@@ -19711,14 +19711,14 @@
      {
       "source": "rebuild/2008-06/native-classes/SlingshotToolCore.cpp",
       "path_basis": {
-       "evidence": "census-openrbx",
+       "evidence": "census-analog",
        "inferred_path": true,
        "original_path": "client/app/tool/ToolsSurface.cpp",
        "target_path": "rebuild/2008-06/client/app/tool/ToolsSurface.cpp",
        "approved": false,
        "reason": "no original path evidence",
        "association": "census: every uniquely owned OpenRBX-named function of this unit is in this original file",
-       "basis": "census-openrbx"
+       "basis": "census-analog"
       }
      }
     ],
@@ -39698,7 +39698,7 @@
         "sources": [
          "rebuild/2008-06/native-classes/DonorCtx_005fadd0.cpp"
         ],
-        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/rbxgs/Client/RbxGraphics/include /I{headers}/../../../tools/rbxgs/Client/Network/include /I{headers}/../../../tools/rbxgs/Client/RbxView/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/zlib /I{headers}/../../../tools/rbxgs/Client/Rendering/RenderLib/include /I{headers}/../../../tools/rbxgs/Client/Rendering/AppDraw/include /I{headers}/../../../tools/rbxgs/Client/boost_1_34_1/src /I{headers}/../../../tools/rbxgs/Client/App/lua-5.1.1/src /I{headers}/../../../tools/rbxgs/Client/Rendering/SDL-1.2.6/include /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include",
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}",
         "passed": false,
         "reason": "symbols differ 28/10: ??0CUrl@ATL@@QAE@XZ"
        },
@@ -39706,7 +39706,7 @@
         "sources": [
          "rebuild/2008-06/native-classes/DonorCtx_005fadd0.cpp"
         ],
-        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/rbxgs/Client/RbxGraphics/include /I{headers}/../../../tools/rbxgs/Client/Network/include /I{headers}/../../../tools/rbxgs/Client/RbxView/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/include /I{headers}/../../../tools/rbxgs/Client/Rendering/g3d/zlib /I{headers}/../../../tools/rbxgs/Client/Rendering/RenderLib/include /I{headers}/../../../tools/rbxgs/Client/Rendering/AppDraw/include /I{headers}/../../../tools/rbxgs/Client/boost_1_34_1/src /I{headers}/../../../tools/rbxgs/Client/App/lua-5.1.1/src /I{headers}/../../../tools/rbxgs/Client/Rendering/SDL-1.2.6/include /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include",
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}",
         "passed": false,
         "reason": "symbols differ 16/0: ?szInvalidDateTime@ATL@@3QBDB"
        }
@@ -39823,7 +39823,7 @@
         "sources": [
          "rebuild/2008-06/native-classes/Exact_PhysicsSenderRecovery_004cce00.cpp"
         ],
-        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded",
         "passed": false,
         "reason": "joined unit does not compile"
        },
@@ -39831,7 +39831,7 @@
         "sources": [
          "rebuild/2008-06/native-classes/Exact_PhysicsSenderRecovery_004cce00.cpp"
         ],
-        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded",
         "passed": false,
         "reason": "joined unit does not compile"
        },
@@ -39839,7 +39839,7 @@
         "sources": [
          "rebuild/2008-06/native-classes/Exact_PhysicsSenderRecovery_004cce00.cpp"
         ],
-        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/part-embedded",
         "passed": false,
         "reason": "joined unit does not compile"
        },
@@ -39847,7 +39847,7 @@
         "sources": [
          "rebuild/2008-06/native-classes/Exact_PhysicsSenderRecovery_004cce00.cpp"
         ],
-        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world /I{headers}/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world /I{headers}/part-embedded",
         "passed": false,
         "reason": "joined unit does not compile"
        },
@@ -39855,7 +39855,7 @@
         "sources": [
          "rebuild/2008-06/native-classes/Exact_PhysicsSenderRecovery_004cce00.cpp"
         ],
-        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world /I{headers}/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world /I{headers}/part-embedded",
         "passed": false,
         "reason": "joined unit does not compile"
        },
@@ -39863,7 +39863,7 @@
         "sources": [
          "rebuild/2008-06/native-classes/Exact_PhysicsSenderRecovery_004cce00.cpp"
         ],
-        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world /I{headers}/part-embedded /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world /I{headers}/part-embedded",
         "passed": false,
         "reason": "joined unit does not compile"
        }
@@ -39973,7 +39973,7 @@
          "rebuild/2008-06/native-classes/TwinInst_005a4bd0.cpp",
          "rebuild/2008-06/native-classes/XBoolItemRecovery_0043d330.cpp"
         ],
-        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc",
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
         "passed": false,
         "reason": "joined unit does not compile"
        },
@@ -39982,7 +39982,7 @@
          "rebuild/2008-06/native-classes/AutoRecover_005b87a0.cpp",
          "rebuild/2008-06/native-classes/TwinInst_005a4af0.cpp"
         ],
-        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc",
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
         "passed": false,
         "reason": "joined unit does not compile"
        },
@@ -39990,7 +39990,7 @@
         "sources": [
          "rebuild/2008-06/native-classes/AutoRecover_005b87a0.cpp"
         ],
-        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc",
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
         "passed": false,
         "reason": "symbols differ 6/2: __ehfuncinfo$_fn_005b87a0"
        },
@@ -39998,7 +39998,7 @@
         "sources": [
          "rebuild/2008-06/native-classes/AutoRecover_005b87a0.cpp"
         ],
-        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc",
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
         "passed": false,
         "reason": "symbols differ 1/1: ?soundDisabled@SoundService@Soundscape@RBX@@2_NA"
        }
@@ -40015,7 +40015,7 @@
          "rebuild/2008-06/native-classes/TwinInst_005a4bd0.cpp",
          "rebuild/2008-06/native-classes/XBoolItemRecovery_0043d330.cpp"
         ],
-        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc",
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
         "passed": false,
         "reason": "joined unit does not compile"
        },
@@ -40024,7 +40024,7 @@
          "rebuild/2008-06/native-classes/AutoRecover_005b87a0.cpp",
          "rebuild/2008-06/native-classes/TwinInst_005a4af0.cpp"
         ],
-        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc",
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
         "passed": false,
         "reason": "joined unit does not compile"
        },
@@ -40032,7 +40032,7 @@
         "sources": [
          "rebuild/2008-06/native-classes/TwinInst_005a4af0.cpp"
         ],
-        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc",
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
         "passed": false,
         "reason": "joined unit does not compile"
        },
@@ -40040,7 +40040,7 @@
         "sources": [
          "rebuild/2008-06/native-classes/TwinInst_005a4af0.cpp"
         ],
-        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/libs/boost_1_35_0",
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/libs/boost_1_35_0",
         "passed": false,
         "reason": "joined unit does not compile"
        },
@@ -40048,7 +40048,7 @@
         "sources": [
          "rebuild/2008-06/native-classes/TwinInst_005a4af0.cpp"
         ],
-        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/libs/boost_1_35_0",
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/boost_1_35_0",
         "passed": false,
         "reason": "joined unit does not compile"
        }
@@ -40065,7 +40065,7 @@
          "rebuild/2008-06/native-classes/TwinInst_005a4bd0.cpp",
          "rebuild/2008-06/native-classes/XBoolItemRecovery_0043d330.cpp"
         ],
-        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc",
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
         "passed": false,
         "reason": "joined unit does not compile"
        },
@@ -40073,7 +40073,7 @@
         "sources": [
          "rebuild/2008-06/native-classes/TwinInst_005a4bd0.cpp"
         ],
-        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc",
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
         "passed": false,
         "reason": "joined unit does not compile"
        },
@@ -40081,7 +40081,7 @@
         "sources": [
          "rebuild/2008-06/native-classes/TwinInst_005a4bd0.cpp"
         ],
-        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/libs/boost_1_35_0",
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/libs/boost_1_35_0",
         "passed": false,
         "reason": "joined unit does not compile"
        },
@@ -40089,7 +40089,7 @@
         "sources": [
          "rebuild/2008-06/native-classes/TwinInst_005a4bd0.cpp"
         ],
-        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/libs/boost_1_35_0",
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/boost_1_35_0",
         "passed": false,
         "reason": "joined unit does not compile"
        }
@@ -40106,7 +40106,7 @@
          "rebuild/2008-06/native-classes/TwinInst_005a4bd0.cpp",
          "rebuild/2008-06/native-classes/XBoolItemRecovery_0043d330.cpp"
         ],
-        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc",
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
         "passed": false,
         "reason": "joined unit does not compile"
        },
@@ -40114,7 +40114,7 @@
         "sources": [
          "rebuild/2008-06/native-classes/XBoolItemRecovery_0043d330.cpp"
         ],
-        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc",
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
         "passed": false,
         "reason": "joined unit does not compile"
        },
@@ -40558,7 +40558,7 @@
         "sources": [
          "rebuild/2008-06/native-classes/Inferred_004914b0.cpp"
         ],
-        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include",
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}",
         "passed": false,
         "reason": "joined unit does not compile"
        },
@@ -40566,7 +40566,7 @@
         "sources": [
          "rebuild/2008-06/native-classes/Inferred_004914b0.cpp"
         ],
-        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include",
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}",
         "passed": false,
         "reason": "joined unit does not compile"
        },
@@ -40574,7 +40574,7 @@
         "sources": [
          "rebuild/2008-06/native-classes/Inferred_004914b0.cpp"
         ],
-        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include",
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}",
         "passed": false,
         "reason": "joined unit does not compile"
        },
@@ -40582,7 +40582,7 @@
         "sources": [
          "rebuild/2008-06/native-classes/Inferred_004914b0.cpp"
         ],
-        "flags": " /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include",
+        "flags": " /I{headers}",
         "passed": false,
         "reason": "joined unit does not compile"
        }
@@ -40650,7 +40650,7 @@
         "sources": [
          "rebuild/2008-06/native-classes/Inferred_00659460.cpp"
         ],
-        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/rbxgs/Client/App/include",
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}",
         "passed": false,
         "reason": "joined unit does not compile"
        },
@@ -40658,7 +40658,7 @@
         "sources": [
          "rebuild/2008-06/native-classes/Inferred_00659460.cpp"
         ],
-        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/_scratch_cm /I{headers}/_scratch_spatial /I{headers}/../../../tools/rbxgs/Client/App/include",
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/_scratch_cm /I{headers}/_scratch_spatial",
         "passed": false,
         "reason": "symbols differ 4/4: _floorf"
        }
@@ -40706,7 +40706,7 @@
         "sources": [
          "rebuild/2008-06/native-classes/NetworkClientServer2008Client.cpp"
         ],
-        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
         "passed": false,
         "reason": "symbols differ 14/15: __catch$?_Insert_n@?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_pt"
        }
@@ -40878,7 +40878,7 @@
         "sources": [
          "rebuild/2008-06/native-classes/FilePacketLoggerRecovery_004aae00.cpp"
         ],
-        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source /fp:fast",
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
         "passed": false,
         "reason": "joined unit does not compile"
        },
@@ -41038,7 +41038,7 @@
         "sources": [
          "rebuild/2008-06/native-classes/RenderBaseMeshMethods2008.cpp"
         ],
-        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc",
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
         "passed": false,
         "reason": "joined unit does not compile"
        },
@@ -41046,7 +41046,7 @@
         "sources": [
          "rebuild/2008-06/native-classes/RenderBaseMeshMethods2008.cpp"
         ],
-        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc",
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
         "passed": false,
         "reason": "symbols differ 27/10: ?ReferenceCountedObject_zeroWeakPointers@ReferenceCountedObject@G3D@@QAEXXZ"
        },
@@ -41062,7 +41062,7 @@
         "sources": [
          "rebuild/2008-06/native-classes/RenderBaseMeshMethods2008.cpp"
         ],
-        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
         "passed": false,
         "reason": "joined unit does not compile"
        },
@@ -41070,7 +41070,7 @@
         "sources": [
          "rebuild/2008-06/native-classes/RenderBaseMeshMethods2008.cpp"
         ],
-        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/openrbx/Client/fmod/api/inc /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
         "passed": false,
         "reason": "symbols differ 27/10: ?ReferenceCountedObject_zeroWeakPointers@ReferenceCountedObject@G3D@@QAEXXZ"
        }
@@ -41098,7 +41098,7 @@
         "sources": [
          "rebuild/2008-06/native-classes/AutoRecover_004a4830.cpp"
         ],
-        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+        "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
         "passed": false,
         "reason": "symbols differ 43/58: ?UpdateRegistryFromResourceS@CAtlModule@ATL@@QAGJIHPAU_ATL_REGMAP_ENTRY@2@@Z"
        },
@@ -41106,7 +41106,7 @@
         "sources": [
          "rebuild/2008-06/native-classes/AutoRecover_004a4830.cpp"
         ],
-        "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /D_ATL_APARTMENT_THREADED /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source",
+        "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /D_ATL_APARTMENT_THREADED /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include",
         "passed": false,
         "reason": "symbols differ 5/1: @fn_004a4830@16"
        }
