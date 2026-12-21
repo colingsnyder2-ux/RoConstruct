@@ -264,7 +264,7 @@ client_app_v8datamodel_FilteredSelection_ctor.cpp.obj
 client_app_humanoid_PropDescriptor_Humanoid_ctor.cpp.obj
 client_app_reflection_RefPropDescriptorInstance_equalValues.cpp.obj
 client_app_reflection_LuaArguments2008_get.cpp.obj
-client_app_reflection_MemberDescriptorContainer_recovery.cpp.obj
+client_app_reflection_MemberDescriptorContainer_mergeMembers.cpp.obj
 client_app_reflection_Reflection_function.cpp.obj
 client_app_reflection_Reflection_property.cpp.obj
 client_app_reflection_Signal.cpp.obj
@@ -596,7 +596,7 @@ client_rbxview_StringConverter_CoordinateFrame_convertToValue.cpp.obj
 client_app_util_StaticString_q0adorn_dtor.cpp.obj
 libraries_crt_operator_new.cpp.obj
 client_app_util_Data_lt.cpp.obj
-client_app_util_AliasAbiBoostStubs20261206.cpp.obj
+client_app_util_BoostFunction_manage.cpp.obj
 client_app_util_VisitMethods.cpp.obj
 client_app_util_AtomicInt32.cpp.obj
 client_app_util_Boost.cpp.obj
@@ -716,7 +716,7 @@ client_app_util_ContentIdMap_dtor.cpp.obj
 client_app_util_Timer.cpp.obj
 client_app_v8datamodel_FactoryProductCreator_RunService_create.cpp.obj
 client_app_util_TypedStatsItem_dtor_ctor_2.cpp.obj
-client_app_util_TypedPropertiesBatchB.cpp.obj
+client_app_util_TypedPropertyDescriptor_variants.cpp.obj
 client_app_util_UserInputBase.cpp.obj
 client_app_util_UserInputBase_ctrlKeyDown.cpp.obj
 client_app_util_UserInputBaseLifetime.cpp.obj
@@ -769,7 +769,7 @@ client_app_v8datamodel_CDataModelPropGrid.cpp.obj
 client_app_v8datamodel_CMainFrame.cpp.obj
 client_app_v8datamodel_CMainFrameColorSelection.cpp.obj
 client_app_v8datamodel_CPropGridRefresh.cpp.obj
-client_app_v8datamodel_CPropGrid_recovery.cpp.obj
+client_app_v8datamodel_TypedStatsItem_Stopwatch_ctor.cpp.obj
 client_app_v8datamodel_CRenderSettings_GraphicsMode.cpp.obj
 client_app_v8datamodel_CRobloxWndDoRender.cpp.obj
 client_app_v8datamodel_CSelectionCaption.cpp.obj
@@ -1560,7 +1560,7 @@ client_win_CPatchedControlComboBox.cpp.obj
 client_win_CPropGrid.cpp.obj
 client_win_CPropGridInstances.cpp.obj
 client_win_CPropGrid_2.cpp.obj
-client_win_CPropGrid_enum_recovery.cpp.obj
+client_win_XItem_EnumPropertyDescriptor_ctor.cpp.obj
 client_win_CPropertyGridItemBrickColor.cpp.obj
 client_win_CPropertyGridItemBrickColorName.cpp.obj
 client_win_CRbxDocTemplate.cpp.obj
