@@ -30042,22 +30042,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/humanoid/Humanoid__005d7510.cpp": {
-  "source": "work/native-client/layout/roclib-units/005d7510.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /GS- /EHsc /MD"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/app/humanoid/Humanoid__005d7520.cpp": {
-  "source": "work/native-client/layout/roclib-units/005d7520.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /GS- /MD"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/DebugSettings__00562f70.cpp": {
   "source": "work/native-client/layout/roclib-units/00562f70.cpp",
   "build": {
@@ -30090,22 +30074,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/Vehicleseat__0060a2f0.cpp": {
-  "source": "work/native-client/layout/roclib-units/0060a2f0.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /GS- /EHsc /MD"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/WorkspaceReset__005a05c0.cpp": {
-  "source": "work/native-client/layout/roclib-units/005a05c0.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /GS- /EHsc /MD"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/network/Player__00498e80.cpp": {
   "source": "work/native-client/layout/roclib-units/00498e80.cpp",
   "build": {
@@ -30132,14 +30100,6 @@
  },
  "rebuild/2008-06/layout/client/network/Streaming__00449440.cpp": {
   "source": "work/native-client/layout/roclib-units/00449440.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /GS- /EHsc /MD"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/rendering/rbxogre/RbxSceneManager__005d7500.cpp": {
-  "source": "work/native-client/layout/roclib-units/005d7500.cpp",
   "build": {
    "profile": "vendor",
    "flags": "/O2 /GS- /EHsc /MD"
@@ -47287,5 +47247,45 @@
     ]
    }
   ]
+ },
+ "rebuild/2008-06/layout/client/rendering/rbxogre/RbxSceneManager_getInt452.cpp": {
+  "source": "work/native-client/layout/roclib-units/005d7510.cpp",
+  "build": {
+   "profile": "vendor",
+   "flags": "/O2 /GS- /EHsc /MD"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/rendering/rbxogre/RbxSceneManager_getFlag488.cpp": {
+  "source": "work/native-client/layout/roclib-units/005d7520.cpp",
+  "build": {
+   "profile": "vendor",
+   "flags": "/O2 /GS- /MD"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/rendering/rbxogre/RbxSceneManager_getFloat432.cpp": {
+  "source": "work/native-client/layout/roclib-units/005d7500.cpp",
+  "build": {
+   "profile": "vendor",
+   "flags": "/O2 /GS- /EHsc /MD"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Workspace_getCurrentCameraField.cpp": {
+  "source": "work/native-client/layout/roclib-units/005a05c0.cpp",
+  "build": {
+   "profile": "vendor",
+   "flags": "/O2 /GS- /EHsc /MD"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/VehicleSeat_returnFalse.cpp": {
+  "source": "work/native-client/layout/roclib-units/0060a2f0.cpp",
+  "build": {
+   "profile": "vendor",
+   "flags": "/O2 /GS- /EHsc /MD"
+  },
+  "notes": []
  }
 }
