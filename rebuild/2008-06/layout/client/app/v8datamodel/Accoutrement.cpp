@@ -125,7 +125,6 @@ namespace RBX
 
 	// 005b2510: walk one state per pass toward desiredState (backendAccoutrementState +0x154), the inlined
 	// setBackendAccoutrementState raising prop_BackendAccoutrementState (00976ccc) through 0040db00. serviceProvider is
-	// only read by the donor's RBXASSERT(Network::Players::backendProcessing(...)), absent in this release build.
 	void Accoutrement::setDesiredState(AccoutrementState desiredState, const ServiceProvider* serviceProvider)
 	{
 		do
@@ -175,7 +174,6 @@ namespace RBX
 		} while (desiredState != backendAccoutrementState);
 	}
 
-	// 005b1830 (donor Accoutrement::upTo_Equipped)
 	void Accoutrement::upTo_Equipped()
 	{
 		handleTouched.disconnect();
@@ -193,7 +191,6 @@ namespace RBX
 		buildWeld(head, handle, humanoid->getTopOfHead(), attachmentPoint, "HeadWeld");
 	}
 
-	// 005b1fc0 (donor Accoutrement::downFrom_Equipped)
 	void Accoutrement::downFrom_Equipped()
 	{
 		ModelInstance* character = NULL;
@@ -228,7 +225,6 @@ namespace RBX
 		connectTouchEvent();
 	}
 
-	// 005b1d70 (donor Accoutrement::connectTouchEvent)
 	void Accoutrement::connectTouchEvent()
 	{
 		if (PartInstance* handle = getHandle())
@@ -321,7 +317,6 @@ namespace RBX
 	// Instance::readProperty 00559170
 	// Exact with the public Name::name member read directly: through the inline Name::toString() (marked "guess" in
 	// util/Name.h) the string pointer lands in eax and binder in edx, the original has them in edx / eax.
-	// Rejected: donor nested ifs with name->toString() (eax/edx swap at 005b0873); a single combined
 	// `attrib && getValue && toString() ==` condition (identical codegen, same swap).
 	void Accoutrement::readProperty(const XmlElement* propertyElement, IReferenceBinder& binder)
 	{
@@ -424,7 +419,6 @@ namespace RBX
 		setAttachmentPoint(c);
 	}
 
-	// The state-machine members and writeUnlocked are declared in v8datamodel/Accoutrement.h (donor shape).
 
 	// @005b1480: writeUnlocked 00976cad; new(0x28) XmlElement(tag_External 00975358, InstanceHandle(this) 00594e00)
 	// 00417510; Instance::write 00558c50

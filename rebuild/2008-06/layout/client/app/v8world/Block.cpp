@@ -253,7 +253,6 @@ namespace RBX
 	int Block::getClosestEdge(const G3D::Matrix3& rotation, NormalId normalID, G3D::Vector3& crossAxis)
 	{
 		// crossAxis * rotation (vector to object space). Codegen analog: the original sums the column terms z, y,
-		// x in this order under /fp:fast (00647d1b..00647d69); the donor G3D operator* (x, y, z) reorders them.
 		G3D::Vector3 axisInBody;
 		for (int r = 0; r < 3; ++r)
 		{

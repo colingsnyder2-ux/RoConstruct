@@ -51,7 +51,6 @@ namespace RBX
 		{
 			DataModel::Lock lock(dataModel);
 
-			// INFERRED: the donor calls the DataModel inline raiseClose() here (raise Closing, then fire event_Closing
 			DataModel* model = dataModel.get();
 			model->Notifier<ServiceProvider, Closing>::raise(Closing());
 			event_Closing.fire(model);

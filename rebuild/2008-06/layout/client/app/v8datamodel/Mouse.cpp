@@ -5,7 +5,6 @@
 // 005fe7f0, ~Mouse 005ff520, create<Mouse> 005ff600) come out of this unit as COMDATs: this file is a codegen
 // analog for them, not their original translation unit.
 // Unit profile: document-swap flags plus /fp:fast (getOrigin 0064e050 keeps ray.origin + ray.direction in x87
-// registers). cacheUIEvent is the inline donor member: defined out of line in this file it is compiled before update,
 // whose register allocation then relies on it preserving ecx, unlike the original 0064e660.
 #include "v8datamodel/Mouse.h"
 #include "v8datamodel/MouseCommand.h"

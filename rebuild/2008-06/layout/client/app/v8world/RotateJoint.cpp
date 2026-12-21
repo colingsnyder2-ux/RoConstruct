@@ -147,7 +147,6 @@ namespace RBX
 		G3D::Vector3 otherSize = getHolePrim()->getGeometry()->getGridSize();
 
 		NormalId axleId = getAxleId();
-		// INFERRED: donor RotateJoint.h getHoleId inline (Joints2008.h does not declare it): 006464b8 / 006464be.
 		NormalId holeId = normalIdOpposite(Matrix3ToNormalId(getJointCoord(1).rotation));
 
 		int holeIndex0 = (holeId + 1) % 3;

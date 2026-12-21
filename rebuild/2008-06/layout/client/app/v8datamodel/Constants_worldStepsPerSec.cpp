@@ -16,7 +16,6 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// Constants2008.h keeps the donor-only statics commented out. INFERRED: 240 from the binary's immediate.
 namespace RBX
 {
 	class Constants

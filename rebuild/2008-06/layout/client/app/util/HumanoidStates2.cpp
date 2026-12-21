@@ -20,9 +20,7 @@
 // Inactive native Freefall/Flying/Jumping/GettingUp methods (2008-06). Not in any build list.
 // Bodies that read the stored humanoid call the out-of-line getter 00793d50 (HumanoidState::getHumanoid).
 // Batch 15: the part-embedded PartInstance.h with NATIVE_PRIMITIVE_NATIVE_BODY (the HumanoidCamera.cpp context) reaches
-// native-headers/v8kernel/Body2008.h instead of the donor v8kernel/Body.h, so the constructors (getFriction 00598d50 /
 // setFriction 0059e090) and the Body2008 force body Freefall::onComputeForce 006675d0 share this unit again. The
-// Humanoid base takes the unit-local Connector (Connector2008.h reaches the donor Body.h), exactly as
 // native-headers/v8kernel/Connector2008.h declares it; no Humanoid vtable is emitted here.
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 #include "util/NativeContentProvider.h"

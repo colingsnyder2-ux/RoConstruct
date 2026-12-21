@@ -60,7 +60,6 @@ namespace RBX
 		{
 			spawners.remove(spawner);
 		}
-		// find<SpawnerService> 00490c30): spawners.clear() inline (head +0x144, size +0x148). INFERRED name (no symbol, donor
 		void ClearSpawners();                          // 005d2320
 	};
 }

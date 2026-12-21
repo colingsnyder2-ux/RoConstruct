@@ -3,7 +3,6 @@
 // 2008-06 native RBX::Kernel (inactive); evidence in native-headers/v8kernel/Kernel2008.h.
 // Verified by tests/record_native_kernel_stages.py. Rows: the scalar deleting destructor 005fb0c0 (vtable 0084105c is
 // emitted here), numBodies 005faa20, numPoints 005faa30, numConnectors 005faa40. The constructor 005fb650 and the
-// destructor 005faca0 are built but not exact: the donor KernelData (0x30, inline destructor) and CodeProfiler
 // (0x20040) differ from the 2008 ones (0x3c with an out-of-line destructor 005fa970; 0xc048), see PROPOSALS.
 // stepWorld 005fb3f0 and the insert / remove rows are not built (Body / Point / Connector).
 #include "v8kernel/Kernel2008.h"
@@ -16,7 +15,6 @@ namespace RBX
 
 	// 005fb650 (not exact: KernelData / CodeProfiler sizes)
 
-	// 005faca0 (not exact: the donor ~KernelData is inline)
 	Kernel::~Kernel()
 	{
 		--numKernels;
@@ -125,7 +123,6 @@ using namespace RBX;
 
 // DUPLICATES kept out of the build: Link() 00613d20 and RevoluteLink::computeChildInParent 00613cc0 are byte-exact in
 // native-classes/Leaves2008RevoluteLink.cpp (also exact here), Link::dirty 00613cb0 is exact in
-// native-classes/Inferred_00613cb0.cpp (this donor-Body copy is not: RBXASSERT and the donor Body layout).
 #if defined(LINK_DUPLICATE_BODIES_ENABLED)
 // 00613d20
 Link::Link():body(NULL) {stateIndex = Body::getNextStateIndex();}
@@ -150,7 +147,6 @@ void Link::dirty()
 
 // 00613d60: DUPLICATE (batch 39). The 2008 body calls Body::updatePV 00599360 on the parent (+0x14) and then reads
 // parent stateIndex +0x90 (native-headers/v8kernel/Body2008.h layout); it is now exact in
-// native-classes/Leaves2008RevoluteLink.cpp against Body2008.h getStateIndex. This donor-Body copy had no candidate.
 #if defined(LINK_DUPLICATE_BODIES_ENABLED)
 const G3D::CoordinateFrame& Link::getChildInParent() const
 {

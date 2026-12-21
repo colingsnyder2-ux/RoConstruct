@@ -128,7 +128,6 @@ namespace RBX
 	// (0040ad80, descriptor compare 0056fe10) uses ServiceProvider::find<Workspace> 00491e50 and its world (+0x2e4),
 	// anything else Workspace::getWorldIfInWorkspace 005a3390; then World::removeJoint 005ea3a0 / insertJoint 005ea320.
 	// Built with the 2008 StageType values of the opt-in kernel-stages IStage (native-flags): the donor
-	// v8kernel/IStage.h numbers KERNEL_STAGE 8, while the inline donor getWorld must compare with 7 (005e3aa9
 	// `cmp eax, 7`; ji03 found every other byte and relocation of the default build matching).
 	void JointInstance::onAncestorChanged(const AncestorChanged& event)
 	{

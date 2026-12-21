@@ -27,7 +27,6 @@
 //   Static cache (pass 2; definitions and bodies in native-headers/ViewNewBrickBuild2008/BrickMeshCache2008.h):
 //   cache 00972754 (new 0x30 in initCache 004e5360), once flag 00972870 (call_once 00557330), flushCache 004e5670
 //   (called by the ViewG3D / ViewRbxGfx dtors 004dc2c0 / 004db58c), releaseUnused 004e5710. Cache, cache, cacheFlag,
-//   initCache and releaseUnused are descriptive names (no symbols); flushCache follows the donor BrickMesh.h.
 #include "ViewNew/RenderBaseMesh.h"
 #include <G3D/Vector4.h>
 #include <boost/thread/once.hpp>

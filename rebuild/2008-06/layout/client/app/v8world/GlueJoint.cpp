@@ -17,7 +17,6 @@
 
 namespace RBX
 {
-	// 00646cc0 (`ret 0x10`): donor v8world/GlueJoint.cpp face constructor. MultiJoint(p0, p1, jc0, jc1, 4) 00646920,
 	// the two Faces zeroed (+0xc0 / +0xf0), Matrix3ToNormalId 005ec310 of jointCoord0 (+0x28) / jointCoord1 (+0x58),
 	// normalIdOpposite 005ec180, Primitive::getFaceInObject 005e76f0, Face::toObjectSpace 00649af0 /
 	// projectOverlapOnMe 00649f20 / snapToGrid 006497e0 (0.1f, 0081e704) / toWorldSpace 00649970.
@@ -43,7 +42,6 @@ namespace RBX
 	}
 
 	// No address of its own: inlined into canBuildJoint 00646f60 (00646f93..00646fb1 read surfaceType +0xb8 + 4 * nId
-	// of both primitives, `cmp eax, 1` = GLUE). Defined in this unit so that it can be inlined there, as in the donor.
 	bool GlueJoint::compatibleSurfaces(Primitive* p0, Primitive* p1, NormalId nId0, NormalId nId1)
 	{
 		SurfaceType s0 = p0->getSurfaceType(nId0);
@@ -56,9 +54,7 @@ namespace RBX
 	// 00649970 / cornersAligned 006498b0, getFaceCoordInObject 005e7680, Math::snapToGrid 005deed0, new 0x120 and the
 	// face constructor 00646cc0.
 	// Not exact (batch 25): 559 B both, the only difference is the GLUE constant (00646fa4 / 00646fa9 `cmp eax, 1` /
-	// `cmp ecx, 1`; this build `cmp eax, 4`). The engine's SurfaceType is the donor order (NO_SURFACE, GLUE, WELD,
 	// STUDS, INLET, SPAWN_deprecated, ROTATE ...; RotateJoint::canBuildJoint 00645f84 tests `>= 6` = ROTATE), but the
-	// core native util/SurfaceType.h says GLUE = 4. A trial compile with the donor util/SurfaceType.h shadowing it is
 	// IDENTICAL (559 B). Blocked on the util/SurfaceType.h owner (proposal).
 	GlueJoint* GlueJoint::canBuildJoint(Primitive* p0, Primitive* p1, NormalId nId0, NormalId nId1)
 	{
@@ -98,7 +94,6 @@ namespace RBX
 	// PARKED (x87 operand order). On the 2008 Body path (batch 16; pv +0x94, translation +0xb8) every displacement
 	// matches and the size is 580 B both; the first divergence is insn 32 (006471f9): every x87 product of the two
 	// inline pointToWorldSpace blocks loads its operands in the opposite order (target `fld [esi + 0x98]; fmul [eax + 4]`,
-	// candidate `fld [eax + 4]; fmul [esi + 0x98]`, and so on through both blocks). Rejected: the donor-Body path (wrong
 	// displacements +0x8c/+0xac), without /fp:fast (632 bytes, worse), getCoordinateFrame() for getPV().position (same
 	// diff). Batch 27 (rejected): the whole original GlueJoint unit in one file (default constructor 00646b60 and
 	// getMaxForce 00646c10 defined ahead of these bodies, as in the original object order) leaves the diff unchanged

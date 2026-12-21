@@ -29,7 +29,6 @@ namespace RBX
 {
 	static const IStage::StageType kernelStageType = static_cast<IStage::StageType>(7);
 
-	// Donor v8world/Contact.h inline accessors declared in Contact2008.h (rbx_static_cast of getGeometry; no code of
 	// their own).
 	inline Ball* BallBlockContact::ball()
 	{

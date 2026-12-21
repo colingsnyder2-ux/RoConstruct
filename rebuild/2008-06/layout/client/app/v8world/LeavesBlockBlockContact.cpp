@@ -46,7 +46,6 @@ namespace RBX
 	}
 
 	// 00607e00: from the last connector down; connector i is removed unless matched[i] and its GeoPair test
-	// ContactConnector::isGeoPairWithinTolerance 00606770 holds (the donor removes only !matched[i]). Removal is
 	// G3D::Array::fastRemove on both arrays (resize 006078f0 / 0047ff20 with shrink), then Contact::deleteConnector
 	// 00606d10 inlined as in deleteAllConnectors: Kernel::removeConnector 005fb1f0 and the deleting destructor.
 	void BlockBlockContact::deleteUnmatchedConnectors()
@@ -67,7 +66,6 @@ namespace RBX
 
 // 006087a0: inKernel compares IPipelined::currentStage->getStageType() with 7, the 2008 KERNEL_STAGE, with no assertion:
 // the IPipelined2008.h inKernel inline (no RBXASSERT) under the opt-in kernel-stages IStage (native-flags).
-// Earlier trial (lf11): the donor IPipelined::inKernel emitted its assertion (163 bytes vs 137).
 namespace RBX
 {
 void BlockBlockContact::updateConnectors()

@@ -35,7 +35,6 @@ namespace RBX
 	void IPipelined::removeFromStage(IStage*) { currentStage = currentStage->getUpstream(); }
 	Kernel* IPipelined::getKernel() const
 	{
-		// INFERRED: original 00645850 pushes 7; donor IStage enum has an extra stage.
 		return static_cast<Kernel*>(getStage(static_cast<IStage::StageType>(7)));
 	}
 	void IPipelined::removeFromKernel() { currentStage = currentStage->getUpstream(); }

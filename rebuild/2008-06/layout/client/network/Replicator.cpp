@@ -3,7 +3,6 @@
 // 2008-06 native RBX::Network::Replicator item/sender rows (inactive): Replicator::ItemSender::~ItemSender 004aba60,
 // Replicator::MarkerItem::write 004ae9a0, Replicator::remoteDeleteOnDisconnect 004ab960, ChangePropertyItem::write
 // 004b6d10 (near miss), getPlayer 004ae860, closeConnection 004aafd0, requestCharacter 004b49e0 and the +0x2c38 map
-// members (implicit ReplicationData destructor 004ab8c0). Shapes after the donor
 #include "Network/Replicator2008.h"
 #include "Network/NetworkSettings.h"
 #include "Network/Players.h"
@@ -27,7 +26,6 @@ namespace RBX
 {
 	namespace Network
 	{
-		// INFERRED: Marker::event_Returned is a public static of Marker in the donor header; the native
 		// ReplicatorMarker.h keeps it unit-local, so the signal is redeclared here (same descriptor, "Received").
 		static Reflection::SignalDesc<Marker, void(void)> event_Returned("Received");
 
@@ -49,7 +47,6 @@ namespace RBX
 
 #include "AppUnit4AC/PeerHeartbeat.h"
 
-// 004aaf50: donor Replicator.cpp checkDisconnect (pushed by Peer::onEvent 004add50 for for_eachChild): removes
 // replicators whose +0x2d4d disconnected flag is set (setParent 0055a8f0).
 void checkDisconnect(RBX::Instance* instance)
 {
@@ -103,7 +100,6 @@ namespace RBX
 }
 
 // 2008-06 native RBX::Network::Replicator::readItems 004b8970 (inactive; INFERRED name). Shape from the mined analog of the
-// donor Replicator receive loop: impersonate the Replicator identity (6), then read a 2-bit item type (an out-of-range value
 // 0 or >3 reads a full 32-bit type), dispatch (1 readInstanceDelete, 2 readInstanceNew, 3 readChangedProperty, 4 readMarker,
 // 0 ends the loop) and remember the last type in counter0 (+0x2d5c).
 
@@ -238,7 +234,6 @@ namespace RBX
 {
 	namespace Network
 	{
-		// 004ae950 (donor Replicator.cpp Peer::updateNetworkSimulator; NetworkSettings::singleton 0049e890, rakPeer
 		// slot 0x100 ApplyNetworkSimulator(double, unsigned short, unsigned short))
 		void Peer::updateNetworkSimulator()
 		{

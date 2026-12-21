@@ -1,5 +1,4 @@
 // 2008-06 native RBX::Tool (inactive): event, state and grip members of the original Tool unit 005fd3a0..006004d0
-// (the rest is native-classes/Tool.cpp, read-only). Flags copied from Tool.cpp. Shape after the donor
 // setBackendToolStateNoReplicate). Evidence for the layout in native-headers/v8datamodel/Tool.h.
 #include "v8datamodel/Tool.h"
 #include "v8datamodel/PartInstance.h"
@@ -286,7 +285,6 @@ namespace RBX
 
 	// 005fd3e0: name_name 00975338, findAttribute 0057c2b0, getValue 0057c360, "BackendToolState" 008416e8,
 	// "ActivationState" 008416d8, Instance::readProperty 00559170. Reads the public Name::name member directly, as the
-	// exact sibling Accoutrement::readProperty 005b0840 does. Rejected: donor name->toString() (inline accessor marked
 	// "guess" in util/Name.h): string pointer in eax and binder in edx where the original has edx / ecx.
 	void Tool::readProperty(const XmlElement* propertyElement, IReferenceBinder& binder)
 	{

@@ -1,16 +1,12 @@
 // native-flags: /I{headers}/variants/part-embedded /I{headers}/engine-world /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 #undef _RELEASEASSERT
-// 2008-06 native RBX::RunDragger unit 0066c330..0066e650 (inactive), against the donor tool/RunDragger.h (read-only; no
-// native header declares RunDragger, and its donor layout is the 2008 one: PartDragTool() 00665fc1 news 0x70 before
 // RunDragger() 0066c900, whose stores cover dragPart +0x0 / snapPart +0x8 (weak_ptrs released in reverse by ~RunDragger
 // 0066c400), workspace +0x10, drag +0x14, dragPointLocal +0x18, snapInfo +0x24 (snap +0x24, surface +0x28 = 6, hitWorld
 // +0x2c, lastDragSnap +0x38 = Vector3::inf()), mouseRay +0x44 (G3D::Ray vtable 008282c4, origin +0x48, direction
 // +0x54), dragSurface +0x60 and dragHitLocal +0x64; checked by tests/record_native_app_unit66c.py).
 // Built with native-headers/variants/part-embedded and native-headers/engine-world first on the include path (the 2008
 // Primitive / PartInstance / World / ContactManager declarations), as AppUnit5E4PrimitiveParts.cpp.
-// The donor tool/RunDragger.cpp bodies compile exact as they are; the 2008-only members (findSnap, smartPtrHackPre /
 // Post, init, fallOffPart, snap, snapDragPart, moveDragPart) are written from the target bytes. RBXASSERT is compiled
-// out (/U_RELEASEASSERT): no row of the unit contains assertion code. Codegen analog; names follow the donor header.
 #include "tool/RunDragger.h"
 #include "tool/Dragger.h"
 #include "v8datamodel/PartInstance.h"

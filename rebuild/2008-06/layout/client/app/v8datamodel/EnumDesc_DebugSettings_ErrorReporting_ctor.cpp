@@ -16,7 +16,6 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: RBX::Reflection::EnumDesc<DebugSettings::ErrorReporting>::EnumDesc(); donor ios-2013 RBX/EnumDesc_39.c 00492590.
 #include "v8datamodel/DebugSettings.h"
 #include "reflection/enumconverter.h"
 

@@ -16,7 +16,6 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED differences from the exe: the donor's frustum culling (isVisible / distance) is omitted; the meshes are cached in
 #include "RbxGraphics/AdornRbxGfx2008.h"
 #include "OgreRbx/VisualEngine2008.h"
 #include "OgreRbx/RbxAdornState2008.h"

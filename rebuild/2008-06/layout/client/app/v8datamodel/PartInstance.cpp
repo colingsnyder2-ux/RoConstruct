@@ -22,7 +22,6 @@
 
 namespace RBX
 {
-	// Unit-local redeclaration (pattern of BlockBlockContactStep.cpp): Sim::AssemblyState copied from the donor
 	// next to the 2008 Body2008.h this unit takes through NATIVE_PRIMITIVE_NATIVE_BODY (C2011); the 2008 values are the
 	// same (AssemblyLayout::getSleepStatus, jump tables 0059eb28 / 0059eb3c).
 	namespace Sim
@@ -45,25 +44,19 @@ namespace RBX
 	const Reflection::PropDescriptor<PartInstance, G3D::Color3> PartInstance::prop_Color(
 		"Color", "Appearance", &PartInstance::getColor3, &PartInstance::setColor3, Reflection::PropertyDescriptor::LEGACY);
 	// 009762d0: "BrickColor" descriptor (initializer 007f4690: getter 004e5b90 getColor, setter setColor 0059df40,
-	// strings 0082f710 / 008329ac, flags 5 = the default STANDARD; donor v8datamodel/PartInstance.cpp prop_BrickColor).
 	const Reflection::PropDescriptor<PartInstance, BrickColor> PartInstance::prop_BrickColor(
 		"BrickColor", "Appearance", &PartInstance::getColor, &PartInstance::setColor, Reflection::PropertyDescriptor::STANDARD);
-	// 0094a248: donor `const char* category_Part = "Part";` (a writable pointer in .data, value 008329ec "Part"): the
 	// initializers 007f45d0 / 007f4930 / 007f49f0 / 007f4a50 / 007f4ab0 load the category from it instead of pushing a
 	// literal.
 	const char* category_Part = "Part";
 	// 0097603c: file-local UI "Shape" descriptor (initializer 007f45d0: getter getPartType 005cc410, setter
-	// setPartTypeUi 0059ebe0, EnumPropDescriptor ctor 0059d130, "Shape" 00833148, UI; donor prop_shapeUi).
 	Reflection::EnumPropDescriptor<PartInstance, Part::PartType> prop_shapeUi(
 		"Shape", category_Part, &PartInstance::getPartType, &PartInstance::setPartTypeUi, Reflection::PropertyDescriptor::UI);
-	// 00976250: file-local UI "Size" descriptor raised by setPartSizeXml (initializer 007f4930; donor prop_SizeUi).
 	Reflection::PropDescriptor<PartInstance, G3D::Vector3> prop_SizeUi(
 		"Size", category_Part, &PartInstance::getPartSizeUi, &PartInstance::setPartSizeUi, Reflection::PropertyDescriptor::UI);
-	// 009761b8: file-local "Friction" descriptor raised by setFriction (donor prop_Friction).
 	Reflection::PropDescriptor<PartInstance, float> prop_Friction(
 		"Friction", category_Part, &PartInstance::getFriction, &PartInstance::setFriction, Reflection::PropertyDescriptor::STANDARD);
 	// 009760e8: file-local UI "formFactor" descriptor (initializer 007f49f0: getter 00598bd0, setter setFormFactorUi
-	// 0059dfa0, "formFactor" 008331b0, UI; donor prop_formFactorUi).
 	Reflection::EnumPropDescriptor<PartInstance, PartInstance::FormFactor> prop_formFactorUi(
 		"formFactor", category_Part, &PartInstance::getFormFactor, &PartInstance::setFormFactorUi, Reflection::PropertyDescriptor::UI);
 	// 009762ec: file-local "FormFactor" descriptor (initializer 007f4a50, setter 0059df70, getter 00598bd0, STREAMING).
@@ -143,7 +136,6 @@ namespace RBX
 	// 0059c640 ?findParts@PartInstance@RBX@@SAXPAVInstance@2@AAV?$vector@V?$weak_ptr@VPartInstance@RBX@@@boost@@...@Z
 	// (registry name; self-recursive, PartInstance unit neighbours 0059c3b0 vector<weak_ptr<PartInstance> >::push_back
 	// and setPartSizeXml 0059db90): shared_from 00618a40, weak_ptr temporary, numChildren 0048ae20 per iteration,
-	// inline getChild over children (+0x108). Donor PartInstance.cpp shape.
 	void PartInstance::findParts(Instance* instance, std::vector<boost::weak_ptr<RBX::PartInstance>>& parts)
 	{
 		if (PartInstance* part = dynamic_cast<PartInstance*>(instance))
@@ -187,7 +179,6 @@ namespace RBX
 	}
 
 	// 0059dc70 (registry placeholder func_0059dc70): setter of the UI "Size" descriptor prop_SizeUi (initializer 007f4930).
-	// Donor PartInstance::setPartSizeUi; BRICK y * 5/6 (00826e60), PLATE y * 2.5 (008288c0), uiToXmlSize 00599eb0,
 	// setPartSizeXml 0059db90, safeMove 0059b4f0. INFERRED: destroyJoints 00598c70 / join 00598c90 (AppUnit598PartInstance.cpp)
 	// are expanded inline (getWorldIfInWorkspace 005a3390, World::destroyJoints 005ea4c0 / createJoints 005ea5d0 on the
 	// embedded primitive +0x228), as the original unit inlines its own definitions.
@@ -324,7 +315,6 @@ namespace RBX
 	}
 
 	// 0059dfa0 (registry placeholder func_0059dfa0): setter of the UI "formFactor" descriptor prop_formFactorUi
-	// (initializer 007f49f0). Donor PartInstance::setFormFactorUi: setFormFactorXml 0059df70 inlined, the grid size
 	// (+0x2c4 geometry +4: getPartSizeUi 00598ce0 inlined), G3D::max(1.0, iRound(y)) through fistp/fild, uiToXmlSize
 	// 00599eb0, setPartSizeXml 0059db90, safeMove 0059b4f0. INFERRED: destroyJoints / join expanded inline (see above).
 	void PartInstance::setFormFactorUi(FormFactor value)
@@ -381,7 +371,6 @@ namespace RBX
 	// 00614f80, getPart 0059aa90, Draw::partAdorn 006770f0 / selectionBox(Color4) 00676e00, Primitive::getAssembly
 	// 005e7570 (called twice per sleep block), the 2008 Clump sleep state [[assembly+0x18]] (AssemblyLayout view),
 	// Color3 purple 00514940 / orange 005149b0 / yellow 00514980 / red 005148b0 (2008: AWAKE red, SLEEPING_CHECKING
-	// orange, the donor has them the other way round; jump tables 0059eb28 / 0059eb3c), renderCoordinateFrame 00608aa0,
 	// gray 00514a20, Math::getClosestObjectNormalId 005de560, DrawAdorn::partSurface 00677630, aligned 005994c0,
 	// setAlphaModifier(0.3f) inlined (0059e7f0..0059e821, 0082711c), main primitive [[assembly+0x24]+0x1c],
 	// Adorn slots +0x38 setObjectToWorldMatrix / +0x40 box / +0x44 sphere, Sphere 00501d10, Vector3::zero 004782a0,
@@ -506,7 +495,6 @@ namespace RBX
 	}
 
 	// 0059eb50 (registry placeholder func_0059eb50): setter of prop_shapeXml (009760a8, "shape", initializer 007f4570,
-	// STREAMING); also called by setPartTypeUi 0059ebe0. Donor PartInstance::setPartTypeXml: partType +0x1dc,
 	// Primitive::setPrimitiveType 005e86f0 (BLOCK_PART -> GEOMETRY_BLOCK 2, else GEOMETRY_BALL 1), the inlined
 	// setFormFactorXml(SYMETRIC) (formFactor +0x1e0, prop_formFactor 009762ec), prop_shapeXml then prop_shapeUi
 	// (0097603c), PersistentPart (+0x398) dirty, IRenderable::shouldRenderSetDirty 005dd540 (+0x1cc), onExtentsChanged
@@ -531,7 +519,6 @@ namespace RBX
 	}
 
 	// 0059ebe0 (registry placeholder func_0059ebe0): setter of the UI "Shape" descriptor prop_shapeUi (initializer
-	// 007f45d0). Donor PartInstance::setPartTypeUi: setPartTypeXml 0059eb50, then for a non-block part the grid size
 	// (getPartSizeUi 00598ce0 inlined) through uiToXmlSize 00599eb0 into setPartSizeXml 0059db90 and safeMove 0059b4f0;
 	// safeMove again. INFERRED: destroyJoints / join expanded inline (see setPartSizeUi).
 	void PartInstance::setPartTypeUi(Part::PartType _type)

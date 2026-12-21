@@ -2,7 +2,6 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 // 2008-06 v8world/Primitive.cpp rows of the application range 005e4000..005e8000 (inactive native unit) that the native
 // v8world/Primitive2008.h declares (read-only; the Body/Primitive owner's 0xfc layout). Built next to v8world/Contact2008.h on the
-// native 2008 Edge / IPipelined2008.h (no donor-IPipelined switch since batch 13), and /fp:fast.
 // Verified by tests/record_native_app_unit5e4.py.
 #undef _RELEASEASSERT
 #include "v8world/Contact2008.h"
@@ -73,7 +72,6 @@ namespace RBX
 	// `start` on, walking the joint edges with getNextJoint (inline: edge index + 1 against joints.edges.size()).
 
 #ifdef PRIMITIVE_HEADER_DECLARES_GETFIRSTRIGID
-	// 005e7c80 (registry placeholder func_005e7c80; donor Primitive::getFirstRigid, caller FlagStand::GetFlag 0062b90c):
 	// the inline getFirstJoint (joints.edges size +0x3c > 0 ? data +0x38 [0] : NULL), then getFirstRigidAt 005e7c10
 	// (call + ret, not a tail jump). GUARDED: v8world/Primitive2008.h declares getFirstRigidAt / getNextRigid but not
 	// getFirstRigid (header proposal `RigidJoint* getFirstRigid();` beside them). A scratch build with that one line is
@@ -86,10 +84,8 @@ namespace RBX
 
 	// 005e7ce0 (74 B, cdecl; registry placeholder func_005e7ce0; declared INFERRED in Primitive2008.h): the joint twin
 	// of getContact 005e7d30 below (same shape on joints: size +0x3c, otherPrimitives data +0x44, edges data +0x38).
-	// Donor static Primitive::getJoint(p0, p1); callers World::createJoints 005ea4d0 (005ea573) and
 	// RBXWorldRecovery_005e9170.cpp. No other native unit defines it.
 
-	// 005e7d30: search the smaller contact list's parallel primitive/edge arrays (donor Primitive::getContact).
 	Contact* Primitive::getContact(Primitive* p0, Primitive* p1)
 	{
 		Primitive* least = p0->contacts.edges.size() < p1->contacts.edges.size() ? p0 : p1;

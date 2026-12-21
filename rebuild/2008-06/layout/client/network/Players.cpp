@@ -28,7 +28,6 @@ namespace RBX
 			bitStream << (unsigned char)0x51; // ID_CHAT_ALL (2008 numbering: ID_DATA is 0x4e, ID_PHYSICS 0x50)
 
 			// INFERRED: the target registers the guid (0049bba0) before reading it inline (+8 scope, +0xc index); the
-			// donor reads it through getGuid().extract().
 			Player* player = localPlayer.get();
 			player->registerGuid();
 			Guid::Data data;
@@ -388,7 +387,6 @@ namespace RBX
 	}
 }
 
-// 0049d630 (registry placeholder func_0049d630): Players::addChatMessage (Players.h donor declaration). Identity: callers
 // OnReceive 0049d770 (ID_CHAT_ALL branch) only; thiscall ret 4 (const ChatMessage&). Body read from the target: list
 // insert at begin (_Buynode 00497860, _Incsize 00496ff0) = chatHistory.push_front (+0x178), then while size (+0x190) >
 // (unsigned) GameSettings::singleton() 0044bee0 ->chatHistory (+0x130) erase(--end()) 00498870 (= pop_back), then a

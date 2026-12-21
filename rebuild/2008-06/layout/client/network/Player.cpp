@@ -259,7 +259,6 @@ namespace RBX
 {
 	namespace Network
 	{
-		// INFERRED: name from the 2007 donor declaration static void Player::onLocalPlayerNotIdle(ServiceProvider*);
 		void Player::onLocalPlayerNotIdle(ServiceProvider* serviceProvider)
 		{
 			Players* players = serviceProvider->find<Players>();

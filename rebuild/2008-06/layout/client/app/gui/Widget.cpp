@@ -103,9 +103,7 @@ namespace RBX
 	GuiResponse Widget::process(const GuiEvent& event)
 	{
 		// The 2008 build tests the mouse event range directly (cmp 1 / jl, cmp 7 / jg at 0064222e), not the chain of
-		// equalities in the donor UIEvent::isMouseEvent.
 		// 00642210: exact (batch 41) with two separate tests, each with its own notUsed() return (MSVC tail-merges
-		// them; the merged tail stores [eax+4] before [eax] as the original does). Rejected earlier: (1) the donor
 		// event.isMouseEvent() chain (107 bytes); (2) one combined early return "if (!isEnabled() || out of range)"
 		// and the if/else form (both store [eax] first); (3) "return GuiTarget::process(event);" (same order).
 		if (!isEnabled())

@@ -1,4 +1,3 @@
-// 2008-06 native RBX::Render::RenderScene::turnOnLights 00502100 (inactive). Source: the donor RenderLib/RenderScene.cpp
 #include "RenderLib/RenderSceneRender2008.h"
 #include <GLG3D/RenderDevice.h>
 
@@ -54,7 +53,6 @@ namespace RBX
 // 2008-06 native RBX::Render::RenderScene::computeProxyArrays 00504b60 and render 00504bf0 (vftable 00827454 slot 5;
 // 2008-06 bodies follow call for call: RenderStats Stopwatches at +0x30 + 0x58 * n (sort +0xe0, cpuRenderTotal +0x138,
 // cpuShadow +0x190, computeProxyArrays +0x1e8; tick 00511cf0 / tock 00511df0), diffuseProxyCount +0x250, the int
-// stats +0x240..+0x264, EffectSettings flags +0x2d4..+0x2da. Differences from the donor seen in the binary: the six
 // fastClear calls are the out-of-line clearProxyArrays 00504b00 (RenderSceneClearProxy_00504b00.cpp).
 // Declarations: RenderLib/RenderSceneRender2008.h.
 #include "ViewNew/RenderBaseMesh.h"

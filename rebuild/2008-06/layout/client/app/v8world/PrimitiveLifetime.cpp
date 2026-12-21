@@ -2,9 +2,7 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded
 #undef _RELEASEASSERT
 // NATIVE_PRIMITIVE_NATIVE_BODY (batch 14): the part-embedded Primitive.h reaches native-headers/v8kernel/Body2008.h
-// (0xdc, pv +0x94) instead of the donor v8kernel/Body.h (pv +0x88); Contact / Joint come from the native
 // v8world/Contact2008.h / Joints2008.h (Edge on IPipelined2008.h) for the rbx_static_casts below, and Constants from
-// v8kernel/Constants.h (formerly reached through the donor kernel headers).
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 #include "v8world/Primitive.h"
 #include "v8world/Contact2008.h"
@@ -16,7 +14,6 @@
 namespace RBX {
 void newTouch(Primitive* touch, Primitive* touchOther);
 
-// 0097abc1 (.bss byte, zero-initialised): donor Primitive::disableSleep; readers SleepStage::computeAssemblyState 0064a795
 // and 0064a95a. It sits right before the Primitive-unit statics from 0097abc4.
 bool Primitive::disableSleep = false;
 

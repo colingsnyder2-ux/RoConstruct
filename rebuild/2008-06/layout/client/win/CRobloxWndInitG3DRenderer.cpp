@@ -16,7 +16,6 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// STOPGAP, NOT byte-exact (owner donor-stopgap lane; never census-exact): 0045d280 CRobloxWnd::initG3DRenderer (INFERRED name), member form of
 #include <new>
 #include <GLG3D/GWindow.h>
 #include "v8datamodel/GlobalSettings.h"

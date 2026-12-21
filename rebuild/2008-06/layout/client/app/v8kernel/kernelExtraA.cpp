@@ -31,7 +31,6 @@
 namespace RBX
 {
 
-	// INFERRED: KernelData size 0x3c differs from donor 0x30; CodeProfiler 0x20040 differs from 0xc048.
 	Kernel::Kernel(IStage* upstream)
 		: IStage(upstream, NULL),
 		inStepCode(false),

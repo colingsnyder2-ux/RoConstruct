@@ -339,7 +339,6 @@ namespace RBX
 		setName("Workspace");
 
 		profileWorkspaceStepInner->parent = profileWorkspaceStep.get();
-		// PARKED (donor-free boot): the World profiler member is at a different offset in the exe than this unit's World.h assumes
 		// (members past +0xb8 are off by 0xc); the hookup is profiling-only and dereferenced a null there.
 		// world->getProfileWorldStep().parent = profileWorkspaceStepInner.get();
 		profileWorkspaceAssemble->parent = profileWorkspaceStep.get();
@@ -407,7 +406,6 @@ namespace RBX
 		}
 	}
 
-	// 005a36d0 ?append@RBX@@YAXABV?$shared_ptr@VInstance@RBX@@@boost@@PAV?$vector@...@std@@@Z: the donor file helper
 	// (external linkage there); declared here only, the 2008 insertContent below calls it out of line.
 	void append(const boost::shared_ptr<Instance>& item, std::vector<boost::shared_ptr<Instance> >* values);
 
@@ -478,7 +476,6 @@ template struct boost::detail::function::function_obj_invoker0<boost::_bi::bind_
 // their managers compare (boost::function vtables {manager, invoker}):
 //   005a19e0 (vtable 008338d8 {005a11c0, 005a19e0}, typeid 0094b730
 //     `bind_t<double, double (*)(Profiling::CodeProfiler*), list1<value<Profiling::CodeProfiler*> > >`): the "FPS"
-//     child item, donor Workspace.cpp `boost::bind(&getFPS, workspace->profileWorkspaceStep.get())` (bound at 005a5d87
 //     with Workspace +0x428 and the free function 005a02e0). Body: forward the bound pointer, tail-jump the function.
 //   005a23d0 (vtable 008338f8 {005a12e0, 005a23d0}, typeid 0094b940
 //     `bind_t<int, cmf1<int, World, IWorldStage::MetricType>, list2<value<const World*>, value<MetricType> > >`): the

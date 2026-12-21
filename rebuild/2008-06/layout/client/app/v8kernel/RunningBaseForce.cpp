@@ -59,7 +59,6 @@
 #include "humanoid/HumanoidStates1.h"
 #include "humanoid/HumanoidStates2.h"
 
-// Unit-local Connector, exactly as native-headers/v8kernel/Connector2008.h declares it (that header reaches the donor
 // v8kernel/Body.h, which cannot share this unit with Body2008.h: C2011). Same pattern as BodyGyro.cpp; selected in
 // Humanoid2008.h by NATIVE_HUMANOID_UNIT_CONNECTOR. No Connector or Humanoid vtable is emitted here.
 namespace RBX
@@ -97,7 +96,6 @@ namespace RBX {
 namespace HUMAN {
 
 // 0066e6a0 (Balancing slot 8, `ret 4`; it lies in the GettingUp / MovingNoPhysicsBase unit range, hosted here for the
-// Body2008.h setup). No donor body. getHumanoid 00793d50 -> getTorsoBody 005d9160 / getRootBody 005d9180 (early outs);
 // torso pv.position.rotation getColumn(1) 00513240 crossed into Vector3::unitY() (guarded static 00972898, guard
 // 009728a4) as unitY x up; torso pv.velocity.rotational (+0xd0); root getBranchTorque 0062e2e0; the root CoordinateFrame
 // (updatePV once, pv +0x94 kept) takes the three vectors to object space (Matrix3::transpose 00513510); getBranchIBody

@@ -133,7 +133,6 @@ Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
 // 2008-06 native RBX::CleanStage recovery, addresses 0064a420 / 0064a460 / 0064a510 (inactive draft).
 // Statement order from the byte-exact analogs src/2008-06/0064a420.cpp, 0064a460.cpp, 0064a510.cpp.
 // The 2008 bodies have no rbx_static_cast assertion, so the downstream stage is reached with a plain
-// static_cast<IWorldStage*> rather than the donor IWorldStage::getDownstreamWS() inline.
 #include "v8world/CleanStage2008.h"
 #include "v8world/JointStage2008.h"
 #include "v8world/Joints2008.h"

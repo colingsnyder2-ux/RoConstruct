@@ -22,7 +22,6 @@
 #include "v8world/World2008.h"
 #include "v8kernel/Body2008.h"
 
-// INFERRED: the donor PartInstance.h / ForceField.h / Workspace.h pull in the donor Primitive / World / Body, which collide with the
 namespace RBX
 {
 	class PartInstance : public Instance

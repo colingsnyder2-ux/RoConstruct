@@ -31,7 +31,6 @@
 int getSDLModState(const unsigned char* keys);
 int dikToSDLKey(int key);
 int __cdecl sdlKeyToVirtualKey(int index);
-// INFERRED placeholder: 00469340 (cdecl, 30 B, body byte-proved in DonorCtx_00469340.cpp): the X/Y axis record of a
 // buffered mouse read as a delta vector (dwOfs 0 -> x, otherwise y, both from the signed dwData).
 G3D::Vector2 sub_00469340(const DxDeviceObjectData& data);
 
@@ -442,7 +441,6 @@ namespace RBX
 	// delta posts MOUSE_MOVE only.
 	// Batch 39: no longer guarded. v8datamodel/Workspace.h (onWrapMouse 005a0220) now compiles here through the
 	// include-path profile /I{headers}/variants/uievent-native, whose util/UIEvent.h forwards to util/UIEvent2008.h, so the
-	// donor gui/GuiEvent.h -> util/UIEvent.h chain no longer redefines RBX::UIEvent (the former C2011). The button
 	// target reloads the window pointer into eax as the inline afxwin.inl body does). Remaining difference
 	// (1050 B against 1026): only the two inlined postMouseEvent copies after the loop, which materialize the
 	// Vector2int16(0, 0) delta temporary (see 004684a0 above: the core util/UIEvent2008.h lacks the

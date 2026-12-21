@@ -68,7 +68,6 @@ namespace RBX { namespace ViewNew {
 			}
 			return thisMesh;
 		}
-		// INFERRED: helper name from donor; original uses seven-argument factory at 004e54e0.
 		G3D::ReferenceCountedPointer<RenderBase::Mesh> createSpecialBrick(const G3D::Vector3& size, RenderSurfaceTypes surfaceTypes, BrickColor color, int a, int b, int c, float scale) {
 			G3D::ReferenceCountedPointer<RenderBase::Mesh> result;
 			buildingBevel = false;

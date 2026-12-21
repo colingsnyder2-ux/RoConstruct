@@ -18,7 +18,6 @@
 
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
-// INFERRED: no exe address, so no byte proof; donor shape = EnumPropDescriptor in reflection/reflection.h.
 #include "CRenderSettings.h"
 #include "reflection/reflection.h"
 #include "reflection/property.h"

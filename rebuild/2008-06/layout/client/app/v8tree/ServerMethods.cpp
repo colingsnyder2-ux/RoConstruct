@@ -16,7 +16,6 @@
 #include "Network/Replicator2008.h"
 #include <algorithm>
 
-// Evidence name ?isReplicator@@YA_NV?$shared_ptr@VInstance@RBX@@@boost@@@Z (the donor declares it static; the
 // mangling is the same, and external linkage keeps it emitted in the main build, where getClientCount is pending).
 bool isReplicator(boost::shared_ptr<RBX::Instance> instance)
 {

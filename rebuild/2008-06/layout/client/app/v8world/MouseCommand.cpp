@@ -75,7 +75,6 @@ bool PartInstance::lockedInPlace() const
 // Built by tests/record_native_app_unit598.py against the committed read-only
 // native-headers/variants/part-embedded/v8datamodel/PartInstance.h (Primitive embedded at +0x228, ahead of native-headers on
 // the include path) with document-swap flags, VS2008 RTM 21022, /fp:fast and /U_RELEASEASSERT (the 2008 ~IMoving
-// assert is compiled out: ~PartInstance 0059b970 has no iMovingManager test). Bodies follow the donor
 // Each definition names the original row it reproduces; the recorder verifies bytes and every call/data target.
 #include "v8world/World.h"
 #include "AppDraw/Draw.h"
@@ -84,7 +83,6 @@ bool PartInstance::lockedInPlace() const
 #include "util/Math.h"
 
 // INFERRED: the shared native util/SurfaceType.h currently stops at GLUE = 4 (proposal sent to its owner: add
-// SPAWN_deprecated 5, ROTATE 6, ROTATE_V 7, ROTATE_P 8, NUM_SURF_TYPES, the donor order). The values are read from
 // computeSurfacesNeedAdorn 00599640 (cmp eax, 6 / 8 / 7 for ROTATE / ROTATE_P / ROTATE_V) and WorldJointRotate 00645e40.
 // Unit-local stand-ins at global scope: once RBX::ROTATE.. exist, lookup inside namespace RBX
 

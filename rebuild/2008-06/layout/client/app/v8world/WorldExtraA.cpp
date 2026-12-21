@@ -53,13 +53,11 @@ namespace RBX
 	}
 }
 
-// 2008 SpatialHash layout (nodesOut +0x78, maxBucket +0x7c): 005e9170 / 005e9180; the donor SpatialHash.h is the 2009 one.
 #include "v8world/SpatialHash2008.h"
 #include "v8world/Assembly.h"
 namespace RBX
 {
 	// 005e9170: mov eax, [ecx+0x84] (contactManager); mov ecx, [eax] (spatialHash); mov eax, [ecx+0x78]; ret.
-	// Identity: the slot after getMetric 005e9160 and before onPrimitiveContactParametersChanged 005e9190 in donor
 	// World.cpp order; registry placeholder func_005e9170.
 	int World::getNumHashNodes() const
 	{
@@ -74,7 +72,6 @@ namespace RBX
 
 	// 005e91d0 World::onAssemblyExtentsChanged: built in native-classes/RBXWorldRecovery_005e9170.cpp (batch 28) against
 	// the 2008 Assembly of v8world/AssemblyLayout.h (assemblyPrimBegin 005e5fa0 / assemblyPrimEnd 005e5fc0), which this
-	// unit's donor engine-world headers cannot reach.
 
 	void World::createJoints(Primitive *p)
 	{
@@ -130,7 +127,6 @@ namespace RBX
 		jointStage->onJointPrimitiveSet(j, p);
 	}
 
-	// 005e9260 (donor World::insertContact): the first stage (+0x88) gets the contact as a new edge (slot 4,
 	// vtable +0x10), then numContacts (+0xe8) is incremented. Callers ContactManager::onNewPair 0060d8c8 / getHit.
 	void World::insertContact(Contact* c)
 	{
@@ -138,7 +134,6 @@ namespace RBX
 		numContacts++;
 	}
 
-	// 005e9280 (donor World::destroyContact): onEdgeRemoving (slot 5, vtable +0x14), the virtual deleting destructor
 	// of the contact, then --numContacts. Caller ContactManager::onPrimitiveGeometryTypeChanged 0060d995.
 	void World::destroyContact(Contact* c)
 	{
@@ -159,7 +154,6 @@ namespace RBX
 		return rbx_static_cast<SleepStage*>(jointStage->findStage(IStage::SLEEP_STAGE));
 	}
 
-	// 005e9460: findStage(CLUMP_STAGE 2) walk, then ClumpStage 0064cda0 (donor World.cpp order: onPrimitiveCanCollideChanged; Primitive::setCanCollide 005e75b0 tail-calls it)
 	void World::onPrimitiveCanCollideChanged(Primitive* p)
 	{
 		rbx_static_cast<ClumpStage*>(jointStage->findStage(IStage::CLUMP_STAGE))->onPrimitiveCanSleepChanged(p);
@@ -186,7 +180,6 @@ namespace RBX
 	// 005e9dd0 (registry placeholder func_005e9dd0; `ret 4`, only caller World::insertJoint 005ea320 at 005ea34e, after
 	// Primitive::getJoint(p0, p1) 005e7ce0 found an existing joint): the private World::destroyJoint(Joint*) that the
 	// engine-world World.h declares (no body elsewhere). Sets inJointNotification (+0xa5), raises AutoDestroy through
-	// the +0x20 Notifier base (005e99d0), clears the flag: the donor insertJoint inline block, out of line in 2008.
 	void World::destroyJoint(Joint* j)
 	{
 		inJointNotification = true;

@@ -1,5 +1,4 @@
 // native-flags: /I{headers}/variants/repl /I{headers}/variants/runsvc /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
-// vectors toSleeping +0x58 / toStepping +0x70 / toTouching +0x88 / toTouchingSleeping +0xa0 replace the donor statics and
 // are emptied after the four changeContactState calls (resize(0) 005e6de0). canCollide reads Primitive +0xa8 and +0xab
 // (scratch accessor in variants/repl/v8world/Primitive2008.h), computeContactState is inline.
 #undef _RELEASEASSERT
@@ -13,7 +12,6 @@
 
 namespace RBX
 {
-	// Inline in the target (no code of its own): donor isMoving / atLeastOneAssemblyMoving (bodies as SleepStage2008.cpp).
 	static inline bool isMovingInline(Assembly* a)
 	{
 		SleepInfo* info = a->getSleepInfo();

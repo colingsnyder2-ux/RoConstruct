@@ -3,7 +3,6 @@
 // /U_RELEASEASSERT, as tests/record_native_app_unit588_2008.py builds it. The earlier flags line spelled the profile as
 // words, so prove.py compiled this unit with no /O2 (batch 26: 47 -> 131 exact with the explicit flags; 32 /Od-only Wml/STL COMDAT matches lost).
 // 2008-06 RBX::RootInstance unit 00590030..005917bb (inactive), against the committed native
-// that differs from the donor is read from the 2008-06 bytes:
 //   * RootInstance layout (from the bytes, matched by the native header): ICameraOwner at +0x288 (vtable 00831c94,
 //     its weak_ptr vector destroyed at +0x28c by ~RootInstance 00590630), ControllersUsed ComputeProp +0x2a8..+0x2c7
 //     (dirty flag +0x2b0, object +0x2b4, computeControllersUsed 00590300 at +0x2b8), insertPoint +0x2c8, viewPort
@@ -15,7 +14,6 @@
 //     the zeroed components into named locals fix the x87 schedule of the bytes (without them: 478 B, lookVector
 //     product order differs).
 //   * RootInstance() 00591580: `new World` allocates 0x114, the size of the 2008 World of
-//     native-headers/engine-world (the donor World is 0xb8), hence /I{headers}/engine-world on the flags line (batch 40).
 //   * insertSpawnLocation 005910a0 reads SpawnLocation::neutral at +0x400, which needs the 2008 PartInstance of
 //     native-headers/variants/part-embedded (pending build only).
 //   * insertInstances 005911d0 (decoded 2026-11-19, 825 bytes, ret 0x10): if requestedParent is set and

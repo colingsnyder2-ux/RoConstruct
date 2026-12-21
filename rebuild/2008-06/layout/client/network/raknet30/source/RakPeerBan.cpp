@@ -274,7 +274,6 @@ namespace RBX
 				item.motorAngles[i] = angle;
 			}
 
-			// The donor v8tree/Instance.h defines isDescendentOf inline (first parent compare, then the recursive call);
 			// 004c8300..004c831b expands that one level before calling the out-of-line copy 00422ae0. The native
 			// Instance.h declares it out of line only, so the first level is spelled out here.
 			Instance* parent;

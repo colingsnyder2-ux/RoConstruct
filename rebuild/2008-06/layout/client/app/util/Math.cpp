@@ -81,7 +81,6 @@ bool Math::legalCameraCoord(const G3D::CoordinateFrame& c)                      
 
 const float& segSizeRadians()
 	{
-		// 0x3cc90fda at 0083db40 (005decee / rotationFromByte) is twoPi() / 256, not the donor (pi() - 0.00001f) / 128
 		static float ssr = Math::twoPi() / 256;
 		return ssr;
 	}

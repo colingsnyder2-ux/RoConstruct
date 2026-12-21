@@ -46,7 +46,6 @@ namespace RBX
 	{
 		class MaterialFactory
 		{
-			// INFERRED: four reference-counted fields from destructor 004d7460; names follow donor.
 			G3D::ReferenceCountedPointer<TextureProxyBase> megaTexture;
 			G3D::ReferenceCountedPointer<TextureProxyBase> surfacesTexture;
 			G3D::ReferenceCountedPointer<TextureProxyBase> fileMeshTexture;
@@ -65,7 +64,6 @@ namespace RBX
 			~MaterialFactory();                                          // 004d7460
 			G3D::ReferenceCountedPointer<RenderBase::MaterialBase> getMegaMaterial(Attributes attributes); // 004f1a60
 			G3D::ReferenceCountedPointer<RenderBase::MaterialBase> getMaterial(Attributes attributes);     // 004f1c60
-			// INFERRED: 004f0a20 (thiscall, hidden result, Color3 by value, ret 0x10); name and shape follow the donor
 			G3D::ReferenceCountedPointer<TextureProxyBase> getSurfacesTexture(G3D::Color3 tint);
 		};
 	}
@@ -77,7 +75,6 @@ namespace RBX { namespace ViewNew {
 		static float shiny = 50.0f;
 
 		namespace {
-			// INFERRED: name. The 2007 donor keeps database / megaDatabase as MaterialFactory members; the 2008 lookups instead
 			typedef std::map<MaterialFactory::Attributes, G3D::WeakReferenceCountedPointer<RenderBase::MaterialBase> > Database;
 			struct Databases
 			{
@@ -118,7 +115,6 @@ namespace RBX { namespace ViewNew {
 			}
 		}
 
-		// 004f0a20. INFERRED: a named null base reference (the donor passes a temporary); with the temporary the load of
 		G3D::ReferenceCountedPointer<TextureProxyBase> MaterialFactory::getSurfacesTexture(G3D::Color3 tint)
 		{
 			TextureProxyBaseRef base;

@@ -35,7 +35,6 @@ namespace RBX
 {
 	namespace Network
 	{
-		// 004caaf0 (registry placeholder func_004caaf0; thiscall, ret 8; INFERRED name after the donor
 		void RoundRobinPhysicsSender::sendPhysicsData(RakNet::BitStream& bitStream, const Assembly* assembly)
 		{
 			if (!assembly)

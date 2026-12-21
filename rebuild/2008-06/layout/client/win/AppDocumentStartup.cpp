@@ -1,4 +1,3 @@
-// ThreadLogManager's donor inline constructor needs this original declaration.
 namespace RBX { const char* get_thread_name(); }
 #include "CRobloxApp.h"
 #include "CIDEDocManager.h"

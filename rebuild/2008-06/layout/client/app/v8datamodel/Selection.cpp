@@ -13,7 +13,6 @@ namespace RBX
 	}
 }
 
-// The rest of the unit after the donor Selection.cpp. Other bodies have one owner each and are not repeated here:
 // Selection()/~Selection() 00568180/00566f00 (SelectionLifetime.cpp), raiseAdded 00566ba0, addToSelection 00567420,
 // clearSelection 005675d0, setSelection(Instance*) 00567770 (SelectionMutations.cpp), raiseRemoved 00566d50,
 // removeFromSelection 00567c10 (SelectionRemove.cpp), onEvent 005682e0 (SelectionAncestorListener.cpp; it still needs
@@ -21,7 +20,6 @@ namespace RBX
 // setSelection(shared_ptr<const Instances>) 00568330 (inline in v8datamodel/Selection.h), and sSelection 0082ec58
 // (NativeClassNames.cpp).
 
-// Dynamic initializers 007f3330 / 007f3360: both push security 1 (AnyCaller), not the donor NeedTrustedCaller (0).
 static RBX::Reflection::BoundFuncDesc<RBX::Selection, boost::shared_ptr<const std::vector<boost::shared_ptr<RBX::Instance> > >(void), 0> func_getSelection(&RBX::Selection::getSelection2, "Get", RBX::Reflection::FunctionDescriptor::AnyCaller);
 static RBX::Reflection::BoundFuncDesc<RBX::Selection, void(boost::shared_ptr<const std::vector<boost::shared_ptr<RBX::Instance> > >), 1> func_setSelection(&RBX::Selection::setSelection, "Set", "selection", RBX::Reflection::FunctionDescriptor::AnyCaller);
 
@@ -160,7 +158,6 @@ namespace RBX
 // (RTTI .?AV?$FactoryProduct@VSelection@RBX@@VInstance@2@$1?sSelection@2@3QBDB@RBX@@, string 0082ec58), and the
 // class declares its constructor 00568180, destructor 00566f00, onEvent 005682e0, raiseAdded/raiseRemoved
 // 00566ba0 / 00566d50, toggleSelection 00567210, addFilteredSelection 00567180, getSelection2 00566a80 and
-// setSelection(shared_ptr<const Instances>) 00568330. Bodies after the donor Selection.cpp. onEvent 005682e0 is
 // declared but not built: it calls the non-const Instance::getRootAncestor() 0042a5f0, which the native
 // v8tree/Instance.h does not declare (proposal).
 namespace RBX
@@ -269,7 +266,6 @@ namespace RBX
 		}
 	}
 
-	// 005675d0: the loop test is size() > 0 (sar 3; test; jbe), not the donor's empty() (test 0xfffffff8)
 	void Selection::clearSelection()
 	{
 		while (selection->size() > 0)

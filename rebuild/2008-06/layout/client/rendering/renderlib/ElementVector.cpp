@@ -16,7 +16,6 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: owner type unknown; analog from server donor 0054c120 (S with 12 byte header then first pointer).
 extern "C" void (__cdecl * _imp___invalid_parameter_noinfo)();
 
 struct Element {

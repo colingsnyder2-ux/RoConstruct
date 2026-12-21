@@ -22,7 +22,6 @@ namespace RBX
 {
 	namespace Network
 	{
-		// Donor Streaming.cpp static IdSerializer::setRefValue (cdecl, 004a6de0): RefPropertyDescriptor slot 0x34 with
 		// both Instance pointers converted to DescribedBase (NULL-checked +0x14). Bound by resolvePendingBindings 004a9250.
 		void IdSerializer::setRefValue(WaitItem& wi, Instance* instance)                      // 004a6de0
 		{
@@ -57,7 +56,6 @@ namespace RBX
 			value = &Name::declare(s.c_str(), -1);                                            // 00553f90
 		}
 
-		// 004a70b0 (donor Streaming.cpp IdSerializer::deserializeId; identity: thiscall ret 8, receive(const Name*&)
 		// 004a6f70 on scopeNames' StringReceiver (+0x130 + 0xe24 = +0xf54), Name::getNullName 00554270, then
 		// BitStream::ReadBits 004a5210 (24 bits, right-aligned). 2008 throws on a short read: string 00823e90
 		// "BitStream >> RBX::Guid::Data failed" (std::runtime_error, throw info 008d1bc8).
@@ -97,7 +95,6 @@ namespace RBX
 			}
 		}
 
-		// 2008 differs from the donor: the new entry is inserted with the current lastIndex, the evicted string is
 		// erased afterwards (map erase(key) 004a7d30) and lastIndex advances last.
 		void StringSender::send(RakNet::BitStream& stream, const std::string& value)         // 004a7e20
 		{
@@ -125,7 +122,6 @@ namespace RBX
 			}
 		}
 
-		// Donor Streaming.cpp StringSender::serializeString: the instance goes DescribedBase -> Instance -> DescribedBase
 		// (two NULL-checked +-0x14 adjustments before descriptor slot 0x1c getStringValue), then send 004a7e20.
 		void StringSender::serializeString(const Reflection::ConstProperty& property, RakNet::BitStream& bitStream) // 004a83e0
 		{
@@ -136,7 +132,6 @@ namespace RBX
 			send(bitStream, value);
 		}
 
-		// 004a8ae0 (registry placeholder func_004a8ae0; donor Streaming.cpp IdSerializer::serializeId, declared in
 		// Network/IdSerializer.h). Evidence: thiscall, ret 8; a NULL instance sends Name::getNullName() 00554270 (+4 name
 		// string) through scopeNames (+0x130) StringSender::send 004a7e20; otherwise GuidItem<Instance>::registerGuid
 		// 0049bba0, the Guid::Data copied inline from +8 / +0xc, StringSender::send 004a7e20 with scope->name (+4) and
@@ -158,7 +153,6 @@ namespace RBX
 			}
 		}
 
-		// Donor Streaming.cpp IdSerializer::serializeRef: RefPropertyDescriptor slot 0x30 getRefValue, NULL-checked -0x14
 		// to Instance, then serializeId 004a8ae0.
 		void IdSerializer::serializeRef(const Reflection::ConstProperty& property, RakNet::BitStream& bitStream) // 004a8b90
 		{
@@ -173,7 +167,6 @@ namespace RBX
 		// `static bool lookupByGuid(const Guid::Data& id, T*& item); // INFERRED: 0049ba80` (placeholder name, the
 		// setGuid pattern); this guard's spelling of the call follows that proposal.
 
-		// 004a8b60 (donor Streaming.h IdSerializer::deserializeInstanceRef(stream, Instance*&, Guid::Data&); identity:
 		// ret 0xc, `this` passed through unchanged to deserializeId 004a70b0, then the registry lookup 0049ba80(id,
 		// instance) whose bool is returned; callers Replicator::readChangedProperty 004b7a30 / readInstanceDelete 004b0800).
 		bool IdSerializer::deserializeInstanceRef(RakNet::BitStream& stream, Instance*& instance, Guid::Data& id)
@@ -183,7 +176,6 @@ namespace RBX
 		}
 #endif
 
-		// 004a9250 (donor Streaming.cpp IdSerializer::resolvePendingBindings; identity: waitItems +0x2b54 find 004a7b20,
 		// std::for_each 004a7920 over the WaitItem vector with boost::bind(&setRefValue 004a6de0, _1, instance), then
 		// erase(iterator) 004a8d50; ret 0xc for the by-value Guid::Data).
 		void IdSerializer::resolvePendingBindings(Instance* instance, Guid::Data id)
@@ -197,7 +189,6 @@ namespace RBX
 		}
 
 #ifdef NATIVE_GUID_REGISTRY_LOOKUP
-		// 004a9440 (donor Streaming.h IdSerializer::deserializeRef; identity: caller Replicator::deserializeValue 004b6ab0
 		// (Ref branch), deserializeId 004a70b0, registry lookup 0049ba80, RefPropertyDescriptor slot 0x34 setRefValue,
 		// else a WaitItem {desc, shared_from<Instance> 00618a40} appended to waitItems[id] (operator[] 004a9320,
 		// push_back 004a8790)). BLOCKED on the 0049ba80 declaration (see deserializeInstanceRef above).

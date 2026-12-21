@@ -25,7 +25,6 @@
 
 namespace RBX
 {
-	// INFERRED: native wrapper has priority parameter absent from donor header.
 	boost::function0<void> background_function(const boost::function0<void>& threadfunc, const char* name, int priority);
 
 	void RunService::start()

@@ -1,6 +1,5 @@
 // native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 // 2008-06 native RBX::SleepStage rows (inactive); layout evidence in native-headers/v8world/SleepStage2008.h.
-// Bodies follow the donor v8world/SleepStage2.cpp shape; 2008 differences are listed per function.
 #undef _RELEASEASSERT   // the 2008 bodies carry no release asserts (IndexArray fastAppend / fastRemove)
 #include "v8world/SleepStage2008.h"
 #include "v8world/SimJobStage2008.h"
@@ -12,21 +11,17 @@
 
 namespace RBX
 {
-	// donor getState (inline in the 2008 bodies, e.g. 0064ae90..0064aebf)
 	Sim::AssemblyState SleepStage::getState(Assembly* a)
 	{
 		return a->inPipeline() && a->inOrDownstreamOfStage(this) ? a->getSleepInfo()->state : Sim::ANCHORED;
 	}
 
-	// 0064b330: member destructors only (donor ~SleepStage is empty): the three scoped_ptr profilers (+0x1e8 / +0x1e4 /
 	// +0x1e0, virtual delete through slot 0), steppingJoints +0x1b8 (~_Tree 0064b230), the two IndexArrays +0x1ac /
-	// +0x1a0 (G3D alignedFree 00507d20), the six assembly sets, the eight vectors, then the donor ~IStage (delete
 	// downstream +0x8 through slot 0).
 	SleepStage::~SleepStage()
 	{
 	}
 
-	// 0064a740 (donor SleepStage::preventNeighborSleep; getState inline, okNeighborSleep 0064a660 out of line)
 	bool SleepStage::preventNeighborSleep(Assembly* a)
 	{
 		if (getState(a) == Sim::AWAKE)
@@ -40,7 +35,6 @@ namespace RBX
 		return false;
 	}
 
-	// 0064b890 (donor SleepStage::onWakeUpRequest; 2008 sets externalBodyForceAdded +0x1dc before a recursive wake)
 	void SleepStage::onWakeUpRequest(Assembly* a, bool recursive)
 	{
 		if (a->inPipeline() && a->inOrDownstreamOfStage(this))
@@ -58,7 +52,6 @@ namespace RBX
 	}
 
 	// 0064a550: jump table 0064a598 over state - 1 (1 -> +0xe0, 2 -> +0x100, 4 -> +0x140, 5 -> +0x160, 6 -> +0x180;
-	// 3 shares the default block +0x120, the donor SleepStage2.cpp `default: return &awake`).
 	SleepStage::AssemblySet* SleepStage::stateToSet(Sim::AssemblyState state)
 	{
 		switch (state)
@@ -128,7 +121,6 @@ namespace RBX
 		a->getSleepInfo()->state = newState;
 	}
 
-	// 0064ae10 (donor changeJointState: steppingJoints.erase / insert and the downstream edge notification)
 	void SleepStage::changeJointState(Joint* j, Sim::EdgeState newState)
 	{
 		bool wasStepping = j->getEdgeState() == Sim::STEPPING, isStepping = newState == Sim::STEPPING;
@@ -199,7 +191,6 @@ namespace RBX
 		}
 	}
 
-	// 0064b7c0 (the donor loop calls getPrimitive(0) both times)
 	void SleepStage::touchEvent(Contact* c)
 	{
 		for (int i = 0; i < 2; i++)
@@ -361,7 +352,6 @@ namespace RBX
 
 }
 // Both bodies end in World 005e9b80 (`ret 8`, (Assembly*, bool):
-// raises the +0x40 / +0x60 notifier with assembly +0x24 -> +0x1c, i.e. the donor AssemblyPhysicsOn / AssemblyPhysicsOff
 // events of engine-world v8world/World.h). With a trial World2008.h declaring
 // `void notifyAssemblyPhysics(Assembly* a, bool on);  // 005e9b80` (INFERRED name) onAssemblyAdded 0064aff0 is
 // IDENTICAL (171 B) and onAssemblyRemoving 0064b0a0 is 263 B with only the getState evaluation-order flip of
@@ -398,7 +388,6 @@ namespace RBX
 // Batch 28: the 2008 wake pass and computeAssemblyState (identity: SleepStage unit 0064a550..0064ca5f; callers and
 namespace RBX
 {
-	// 0064c470 (registry func_0064c470; only caller 0064c6b0): donor wakeAssemblyAndNeighbors, breadth-first in 2008.
 	// getState inline, changeAssemblyState 0064ae90 to AWAKE, getExternalEdges 005e6c70, wakeEdge 0064c1d0,
 	// otherAssembly 005e61b0, getState 0064a5b0 out of line for the neighbour, deque push_back 00589330, and
 	// changeAssemblyState(other, SLEEPING_CHECKING) inline at the depth limit.
@@ -484,10 +473,7 @@ namespace RBX
 	}
 }
 
-// 0064a790 (registry func_0064a790; donor SleepStage::computeAssemblyState with computeCanSleep inline): the byte
 // 0097abc1 (only readers 0064a795 and 0064a95a; .bss between the Clump-unit statics 0097abb8 / 0097abbc and the
-// Primitive-unit statics from 0097abc4) is the donor trialDisableSleep, then the canSleep ComputeProp (+0x68).
-// Primitive::disableSleep is declared in native-headers/v8world/Primitive2008.h (batch 29). Batch 28 trial: the donor
 // computeCanSleep spelling is required (written out as `disableSleep || !getCanSleep()` the AWAKE return merges into the
 // tail, 304 B; the ternary return gives setne / add, 293 B).
 namespace RBX
@@ -547,7 +533,6 @@ namespace RBX
 // (+0x50 inline), then SleepInfo +0x8 RunningAverageState update 00668a20 / withinTolerance 00668af0.
 namespace
 {
-	// INFERRED: donor SleepStage.h `static float sleepTolerance() { return 0.02f; }`; .rdata 00827488 holds 0.02f and
 	// 0084b080 holds the folded 2.0f * 0.02f (0.04f) read by 0064a5f0.
 	inline float sleepTolerance()
 	{
@@ -557,7 +542,6 @@ namespace
 
 namespace RBX
 {
-	// 0064a5f0 (donor SleepStage::forceNeighborAwake; only caller computeAssemblyState 0064a790)
 	bool SleepStage::forceNeighborAwake(Assembly* a)
 	{
 		G3D::CoordinateFrame cofm = a->getRootClump()->getRootPrimitive()->getBody()->getBranchCofmCoordinateFrame();
@@ -567,7 +551,6 @@ namespace RBX
 		return !withinTolerance;
 	}
 
-	// 0064a660 (registry func_0064a660; donor SleepStage::okNeighborSleep; only caller preventNeighborSleep 0064a740)
 	bool SleepStage::okNeighborSleep(Assembly* a)
 	{
 		G3D::CoordinateFrame cofm = a->getRootClump()->getRootPrimitive()->getBody()->getBranchCofmCoordinateFrame();
@@ -577,8 +560,6 @@ namespace RBX
 	}
 }
 
-// 0064a6c0 (registry func_0064a6c0; donor SleepStage::computeShouldSleep, RunningAverageState::update 00668a20 then
-// withinTolerance 00668af0) and 0064a950 (registry func_0064a950; donor SleepStage::shouldSleep with computeCanSleep
 // inline (0097abc1, canSleep ComputeProp +0x68), computeShouldSleep 0064a6c0 and preventNeighborSleep 0064a740 out of
 // line, getExternalEdges 005e6c70, otherAssembly 005e61b0). Declared by native-headers/v8world/SleepStage2008.h since
 // batch 46 (measured batch 42 against a scratch header: both bodies byte-exact, 0064a6c0 122 B, 0064a950 194 B). shouldSleep needs the named `other` local (inline call argument 220 B; one combined && test 230 B).
@@ -633,17 +614,13 @@ namespace RBX
 	}
 }
 
-// 0064bc60 (registry func_0064bc60; donor SleepStage::stepJoints), 0064bd80 (func_0064bd80; donor stepAssembliesAwake)
-// and 0064be80 (func_0064be80; donor stepAssembliesSleepingChecking). 2008 keeps the donor function-local static
 // vectors as members and clears them after the change call (resize(0, T()) 005e6de0 last, push_back 004213a0):
 // stepJoints uses the vector at +0xb8 for changeJointState(vector) 0064b7f0 (SLEEPING 2), stepAssembliesAwake +0x40
 // for changeAssemblyState(vector) 0064b840 (SLEEPING_CHECKING 4), stepAssembliesSleepingChecking +0x28 (WAKE_PENDING
 // 2) and +0x10 (SLEEPING_DEEPLY 5). isMoving reads SleepInfo +0x18 behind a NULL test (states 3 / 1 / 2 in that
 // order) and atLeastOneAssemblyMoving takes getAssemblyNoCheck 005e7560 of both primitives. The vector element types
-// and the step passes are declared by native-headers/v8world/SleepStage2008.h since batch 46. Measured batch 42: all three byte-exact (0064bc60 282 B needs the donor `JointSet::iterator it;`
 // declared before the loop: the for-init form swaps ebx / ebp, 281 B), and changeJointState(vector) 0064b7f0 /
 // changeAssemblyState(vector) 0064b840 become credited with the corrected element types. stepContacts 0064c280 is
-// parked: its canCollide test reads Primitive +0xa8 and +0xab (`!dragging && !flag_ab` per primitive, not the donor
 // getCanCollide +0xac), and Primitive2008.h has no accessor for +0xab whose meaning is evidenced (setter 005e75e0).
 namespace RBX
 {

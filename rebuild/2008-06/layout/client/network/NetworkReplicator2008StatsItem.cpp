@@ -33,7 +33,6 @@ namespace RBX
 
 	namespace Network
 	{
-		// 004b4bb0 (donor Replicator::getDefault; Impersonator(Replicator) 0042bc10, map find 00591bd0 and operator[]
 		// 00592610 (both identical-code folded with other pointer-keyed maps), AbstractFactoryProduct<Instance>::create
 		// 00420190, "Replication: Can't create default object of type %s" 00824de4 at MESSAGE_ERROR).
 		const Instance* Replicator::getDefault(const Name& className)
@@ -60,7 +59,6 @@ namespace RBX
 			}
 		}
 
-		// 004b6730 (donor Replicator::getSharedDictionary; strings +0x2b90 find 00591bd0 / operator[] 00592610 (identical-
 		// code folded), new(0x2a24) SharedStringDictionary 004b3d10, shared_count(SharedStringDictionary*) 004b5d20).
 		SharedStringDictionary& Replicator::getSharedDictionary(const Reflection::PropertyDescriptor& descriptor)
 		{
@@ -79,7 +77,6 @@ namespace RBX
 			}
 		}
 
-		// 004b6890 (donor Replicator::serializeValue). StringSender::serializeString 004a83e0 and IdSerializer::serializeRef
 		// 004a8b90 are in AppUnit49C_2008IdSerializerTemplates.cpp. Branch order and callees read from the target:
 		// singleton<std::string> 0056cdf0 -> getSharedDictionary 004b6730 + serializeString; <bool> 0056cc30 ->
 		// getValue<bool> 004ad000 + operator<<(bool) 004a5b10; <int> 0056cbc0 -> 004ad060 + 004a61a0; <float> 0056cca0
@@ -167,7 +164,6 @@ namespace RBX
 			}
 		}
 
-		// 004b6530 (donor Replicator::ReplicatorStatsItem::update without the 2007 bps row): peer slots GetLowestPing
 		// 0x94, GetAveragePing 0x8c, GetLastPing 0x90 (twice), formatValue(double, const char*, ...) 005c8f20 with
 		// "%d avg:%d best:%d" 00825008, formatValue<unsigned int> 005c9140 on waitItems.size() (+0x2b70),
 		// "%.1g%%" 00825000, formatMem 005c8ea0.
@@ -185,7 +181,6 @@ namespace RBX
 
 				waitingRefs->formatValue(replicator->waitItems.size());
 
-				// INFERRED: double holder (the donor has float ratio): the target divides with float conversions (fadd dword
 				// 2^32) but never rounds the quotient to a float before both uses.
 				double ratio = (float)statistics->messagesTotalBitsResent / statistics->totalBitsSent;
 				packetLoss->formatValue(ratio, "%.1g%%", ratio * 100.0);
@@ -194,7 +189,6 @@ namespace RBX
 			}
 		}
 
-		// 004b62c0 (donor Replicator::ReplicatorStatsItem constructor, 2008 profiler tree read from the target): Item()
 		// 0045ebe0, createChildItem 005c9c70 ("Ping" 00824f34, "Packet Loss" 00824f14, "Instance size (In)" 00824f00,
 		// "Waiting Refs" 00824ef0), createBoundChildItem(const Profiler&) 005ca240 on the Replicator profilers
 		// +0x2d1c..+0x2d48 (read through the argument), createBoundChildItem<bool> 004b60c0 ("Bandwidth Exceeded"
@@ -242,7 +236,6 @@ namespace RBX
 //       void readMarker(RakNet::BitStream& inBitstream);                       // 004b8490
 //   Network/ReplicatorMarker.h (Marker, public; #include "reflection/signal.h"):
 //       static Reflection::SignalDesc<Marker, void(void)> event_Returned;     // 00971690
-//   v8tree/Instance.h (public, after setParent): the donor inline
 //       void setParent2(boost::shared_ptr<Instance> instance) { setParent(instance.get()); } // out of line 004ab530
 // Measured with those three lines in scratch header copies: 004b82d0, 004b8490 and 004ab530 byte-identical
 // (relocations masked). The native RakPeerInterface.h (/I{headers} first on the flags line) supplies the 2008
@@ -254,7 +247,6 @@ namespace RBX
 {
 	namespace Network
 	{
-		// 004b82d0 (donor Replicator::createStatsItems): Instance::setParent(NULL) 0055a8f0, shared_ptr reset 00456e80,
 		// findFirstChildByName 00557950 ("Network" 00824384), shared_from_polymorphic_downcast 004c7530 (from the
 		// enable_shared_from_this base +0xe4), shared_from 00618a40, peer->GetStatistics (slot +0x10c),
 		// Creatable<Instance>::create<ReplicatorStatsItem> 004b7e50, setName (slot 1) with the name +0x110,
@@ -281,7 +273,6 @@ namespace RBX
 		}
 
 #ifdef REPLICATOR_STATS_DUPLICATE_READMARKER // readMarker 004b8490 lives in ReplicatorReadMarker_004b8490.cpp
-		// 004b8490 (donor Replicator::readMarker; caller 004b8970): operator>>(BitStream&, long&) 004a61d0,
 		// NetworkSettings::singleton 0049e890 printInstances +0x131, "Received marker %d from %s" 008251c8,
 		// SystemAddress::ToString 004a98b0, SignalDescriptor::findSignalInstance 0056b620 on Marker::event_Returned
 		// 00971690, signal0::operator() 004b5950, deque pop_front 004ae2f0.

@@ -53,7 +53,6 @@ namespace RBX
 	}
 
 	// 00641390 (415 bytes, `ret 0xc`; vtable ICameraSubject slot, registry ?zoom@ICharacterSubject@RBX@@EAE_NMAAVCoordinateFrame@G3D@@0@Z).
-	// The 2008 body differs from the donor: it works on a copy of the goal that starts from goalFromDistance 00641280
 	// (focus, goal, unoccludedDistance +0x40) while wasOccluded (+0x3d) is set (Matrix3 copy 00513220), and at the end
 	// either stores the new distance in unoccludedDistance (occluded) or writes the copy back to cameraGoal.
 	// Camera::getNewZoomDistance 005cc240, Vector3::unitize 00518470.
@@ -85,10 +84,8 @@ namespace RBX
 		return true;
 	}
 
-	// 00641530 (registry placeholder func_00641530). 2008 differences from the donor body, read from the target: an
 	// early `return false` when there is no ContactManager (00641560), and a FilterCharacterOcclusion(0) 00660210
 	// built after the original distance is stored (00641605) and passed to ContactManager::getHit 0060db10 as the
-	// hit-test filter (the donor passes NULL).
 	// PARKED (b45, 718 vs 716 B, was 720 B): frame, EH states, filter and early return now match; the only residual is
 	// the x87 operand order of the x component of `translation + pointOnMan * x` (target `fxch st(1); fadd [t.x]`,
 	// here `fld [t.x]; faddp st(2); fxch st(1)`), y/z identical. Rejected: `pointOnMan * x + translation` (no change),
@@ -161,7 +158,6 @@ bool ICharacterSubject::testOcclusion(const G3D::CoordinateFrame& cameraFocus, c
 		cameraSetWalkOrientation(angle, !cursorLocked);
 	}
 
-	// 00641800 (1085 bytes; vtable 0083d39c, ICameraSubject slot 5). No donor body. Close to the subject (< 2.75, the
 	// constant 0084a5f8 that onHeartBeat also uses) the goal follows the focus; otherwise the focus offset is smoothed
 	// (focusOffsetERA +0x18 pushAndGetAverage 00666290, focusERA +0x8 getAverage 006662d0, movement * 16 /= 30 through
 	// Vector3::operator/= 005183c0), the goal keeps its horizontal distance (Vector3::xz 005185f0, Vector2::direction

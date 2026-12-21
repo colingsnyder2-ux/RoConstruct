@@ -20,7 +20,6 @@
 #define NOMINMAX
 #include <Ogre.h>
 #include "OgreRbx/RbxSceneManager2008.h"
-// INFERRED: fork field names from documented native offsets; source location from exact donor.
 namespace Ogre
 {
 void RbxSceneManager::setSkyBox(bool enable,const String& materialName,Real distance,bool drawFirst,const Quaternion& orientation,const String& groupName) {

@@ -278,7 +278,6 @@ namespace RBX
 
 		for (size_t i = 0; i < pvRoot->numChildren(); i++)
 		{
-			// The donor's Instance::queryTypedChild<PVInstance>((int)i), which the native Instance.h does not declare.
 			const PVInstance* current = dynamic_cast<const PVInstance*>((*pvRoot->children)[(int)i].get());
 
 			if (current && current != pvLock.get() && current->isChaseable() &&
@@ -348,7 +347,6 @@ namespace RBX
 	}
 
 	// 005cb530 PlayerController::onEvent(const RunService*, Heartbeat) (748 bytes, Listener slot, this adjusted by
-	// -0xc, `ret 0xc`): NOT BUILT (parked, header gaps; no donor body). Decoded flow: hardware = getHardwareDevice()
 	// 005caba0; controlledInstance weak_ptr lock 005cab00 (released at once); character test
 	// Players::findLocalCharacter 0049aca0 == locked instance -> Humanoid::modelIsCharacter 005d9a20; Workspace
 	// find 00491e50; camera = workspace +0x288 vtable slot 1; MovementKeys keys; hardware->getMovementKeys 005ce960.

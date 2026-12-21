@@ -19,7 +19,6 @@
 #include <cstring>
 
 // INFERRED: helper names/signatures from server-exact resolve analog; require original reference proof.
-// SGI GLU mipmap helper implementation from donor, without analog noinline/volatile controls.
 #define NDEBUG 1
 #include <assert.h>
 #include <windows.h>
@@ -281,7 +280,6 @@ inline G3D::TextureRef TextureProxy::resolve(G3D::RenderDevice* rd) {
 #include <cmath>
 
 namespace RBX { namespace RenderNew {
-// INFERRED: method declaration from original resolve caller; body from 2008 donor.
 void TextureProxy::shadePixel(const G3D::Color3uint8& base, G3D::Color3uint8& lighting) {
  for (int i = 0; i < 3; i++) {
   const int shade = lighting[i];

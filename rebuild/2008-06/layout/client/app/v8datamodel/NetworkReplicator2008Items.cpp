@@ -3,7 +3,6 @@
 // 2008-06 native RBX::Network::Replicator item/sender rows (inactive): Replicator::ItemSender::~ItemSender 004aba60,
 // Replicator::MarkerItem::write 004ae9a0, Replicator::remoteDeleteOnDisconnect 004ab960, ChangePropertyItem::write
 // 004b6d10 (near miss), getPlayer 004ae860, closeConnection 004aafd0, requestCharacter 004b49e0 and the +0x2c38 map
-// members (implicit ReplicationData destructor 004ab8c0). Shapes after the donor
 #include "Network/Replicator2008.h"
 #include "Network/NetworkSettings.h"
 #include "Network/Players.h"
@@ -47,7 +46,6 @@ namespace RBX
 			bitStream.Reset(); // outside the if in the target (jle lands on the Reset call)
 		}
 
-		// 004ab5d0 (donor Replicator::Item::writeItemType): Delete/New/ChangeProperty are 2-bit codes, every other type is
 		// the 2-bit escape 0 followed by the full 32-bit value.
 		void Replicator::Item::writeItemType(RakNet::BitStream& stream, ItemType value)
 		{
@@ -77,10 +75,8 @@ namespace RBX
 			replicator.onSentMarker(id);
 		}
 
-		// 004ab960 (virtual slot 20): exact with the donor if/else inline isDescendentOf shape (helper above), which lays
 		// the `mov al,1; ret 4` block first. Rejected: raw member comparison with `if (...) return true` (59 B, block
 		// order swapped), locals, single `return a || b` (63 B), direct `return instance == findLocalCharacter` (63 B).
-		// INFERRED: the donor v8tree/Instance.h inline isDescendentOf body (if/else form); the native Instance.h declares
 		// it out of line only (00422ae0), so the inlined first level is spelled here.
 		static inline bool isDescendentOfInline(const Instance* self, const Instance* ancestor)
 		{
@@ -107,9 +103,7 @@ namespace RBX
 			return false;
 		}
 
-		// 004b6d10 (donor Replicator::ChangePropertyItem::write; statement order after the server-verified mined analog
 		// src/2008-06/004b6d10.cpp). The 2008 replication-scope test is a lookup of the instance in the +0x2c38 map
-		// (find 004adfd0) instead of the donor isInReplicationScope; writeItemType 004ab5d0, serializeId 004a8ae0,
 		// propNames.send 004aeba0, NetworkSettings printProperties (+0x132), registerGuid 0049bba0,
 		// Guid::readableString 004aadd0, "Replication: %s:%s.%s >> %s" 0082501c, serializeValue 004b6890.
 		// NEAR MISS (nw04 b23, parked after 3 hypotheses): 491 B vs 490 B. The target loads the instance pointer once into
@@ -142,7 +136,6 @@ namespace RBX
 			}
 		}
 
-		// 004afc70 (donor Replicator::NewInstanceItem constructor; identity: stores vtable 00824b20 whose slot 1 is the
 		// write 004b8620, called from the descendant-added handler 004aff70 after new(0x10)). The 2008 constructor also
 		// records the instance in pendingNewInstances +0x2c90 (set insert 005e8c40, identical-code folded).
 		Replicator::NewInstanceItem::NewInstanceItem(Replicator& replicator, const boost::shared_ptr<Instance>& instance)
@@ -152,8 +145,6 @@ namespace RBX
 			replicator.pendingNewInstances.insert(instance.get());
 		}
 
-		// 004afe90 (donor Replicator::DeleteInstanceItem constructor; vtable 00824b2c, slot 1 write 004b47b0, which
-		// erases the instance from pendingDeleteInstances as the donor DeleteInstanceItem::write does). The 2008
 		// constructor records the instance in pendingDeleteInstances +0x2cb0 (same folded set insert 005e8c40).
 		Replicator::DeleteInstanceItem::DeleteInstanceItem(Replicator& replicator, const boost::shared_ptr<const Instance>& instance)
 			: Item(replicator),
@@ -169,12 +160,10 @@ namespace RBX
 			return instance->getGuid();
 		}
 
-		// 004b47b0 (donor Replicator::DeleteInstanceItem::write, vtable 00824b2c slot 1; catch(std::runtime_error&)
 		// funclet 004b4965 returns to 004b486c). Identity: pendingDeleteInstances +0x2cb0 erase 005e9f60,
 		// "Replication: ~NULL >> %s" 00824d24 (MESSAGE_ERROR), writeItemType 004ab5d0 (ItemTypeDelete), serializeId
 		// 004a8ae0, printInstances +0x131, registerGuid 0049bba0, Guid::readableString 004aadd0,
 		// "Replication: ~%s:%s >> %s" 00824d08, catch print "Replication: ~%s >> %s, %s" 00824cec (MESSAGE_ERROR,
-		// e.what() last); remotePlayerId +0x2d54 ToString(true) 004a98b0. The 2008 strings differ from the donor's.
 		void Replicator::DeleteInstanceItem::write(RakNet::BitStream& bitStream)
 		{
 			if (replicator.pendingDeleteInstances.erase(instance.get()))
@@ -209,7 +198,6 @@ namespace RBX
 			}
 		}
 
-		// INFERRED: donor Replicator.cpp inline helper (no standalone body in the client: onParentChanged 004b01e0
 		// tests the set erase 005e9f60 result through `setne al; test al,al`).
 		inline bool Replicator::removeFromPendingNewInstances(const Instance* instance)
 		{
@@ -217,7 +205,6 @@ namespace RBX
 			return removed;
 		}
 
-		// 004afd00 (donor Replicator::disconnectReplicationData; thiscall, shared_ptr by value, ret 8). Identity: the
 		// containerConnections (+0x2c38) find 004adfd0, the recursive visitChildren instance 004ae690 over a
 		// bind(&Replicator::disconnectReplicationData, this, _1) (the bound pointer is 004afd00 itself), both
 		// connection disconnects 00595230 on node +0x18 / +0x28, the removeOnClose test with setParent(NULL) 0055a8f0
@@ -238,7 +225,6 @@ namespace RBX
 			return true;
 		}
 
-		// 004b01e0 (donor Replicator::onParentChanged; identity: the parent lookup in the +0x2c38 map (find
 		// 004adfd0 on instance +0x104), new(0x14) ChangePropertyItem with Instance::propParent 00973d34 and
 		// shared_ptr<Item> 004ac160, else disconnectReplicationData 004afd00, pendingNewInstances erase and new(0x10)
 		// DeleteInstanceItem 004afe90 with shared_ptr<Item> 004ac1f0; list push_back 004ad860 / 004acb50).
@@ -259,7 +245,6 @@ namespace RBX
 			}
 		}
 
-		// 004b6f00 (donor Replicator::readProperties; identity: the reader twin of writeProperties 004b7f20, strings
 		// "   read %s %s, 1 bit" 00825070, "   read %s %s, 1 bit (default)" 00825050, "   read %s %s, %d bits"
 		// 00825038; operator>>(bool) 004a5b30, setValue<bool> 004ad1e0, deserializeValue 004b6ab0, NetworkSettings
 		// printInstances +0x131 / printProperties +0x132, StandardOut::print 005693a0). Every streamed property except
@@ -308,7 +293,6 @@ namespace RBX
 			}
 		}
 
-		// 004b6ab0 (donor Replicator::deserializeValue; identity: the mirror of serializeValue 004b6890 with the same
 		// Type::singleton order 0056cdf0 .. 0056cd80, reading through operator>> 004a5b30 / 004a6250 and the
 		// deserialize<T> instances 004adac0 (float), 004ae7d0 (double), 004a75b0 (BrickColor), 004adaf0 (Color3),
 		// 004acdb0 (Vector3), 004adb20 (CoordinateFrame), deserializeEnum 004a5a70, StringReceiver::deserializeString
@@ -367,12 +351,10 @@ namespace RBX
 				deserialize<std::string>(property, stream);
 		}
 
-		// 004b7a30 (donor Replicator::readChangedProperty; identity: strings "Replication: %s-%s.%s << %s" 0082515c
 		// and "Replication rejected property: %s-%s.%s << %s" 0082512c, deserializeInstanceRef 004a8b60, the inline
 		// propNames receive (+0x2c30 bits, +0x2c24 descriptors), printProperties +0x132, Guid::Data::readableString
 		// 005a8440, SystemAddress::ToString 004a98b0, virtual slot 16 (replicates) on the instance, deserializeValue
 		// 004b6ab0). The 2008 body reads a rejected property into a property without instance (the value is still
-		// consumed from the stream) instead of the donor skipValue, and records the property name at +0x2d60.
 		void Replicator::readChangedProperty(RakNet::BitStream& stream)
 		{
 			Instance* instance;
@@ -407,7 +389,6 @@ namespace RBX
 		}
 
 #ifdef NATIVE_REPLICATOR_DESERIALIZE_REF
-		// 004b0800 (donor Replicator::readInstanceDelete; identity: strings "Replication: ~%s:%d << %s" 00824b4c,
 		// "NULL" 00824858, "Replication ~??? << %s" 00824b34, deserializeInstanceRef 004a8b60, shared_from<Instance>
 		// 00618a40, printInstances +0x131, disconnectReplicationData 004afd00, pendingNewInstances erase 005e9f60,
 		// ScopedAssign of removingInstance +0x2cd8 around Instance::setParent(NULL) 0055a8f0, then
@@ -419,7 +400,6 @@ namespace RBX
 		// Rejected: (1) pendingNewInstances.erase(instance) instead of the inline helper (608 B); (2) a
 		// `const Instance*` removingInstance with ScopedAssign<const Instance*> (scratch header; still 623 B);
 		// (3) `Instance* instance = NULL` (632 B, prologue differs); (4, nw03 b36) a by-value ScopedAssign newValue
-		// (scratch copy, still 623 B). SOLVED in a scratch measurement (nw03 b36): with the donor ScopedAssign
 		// util/scopedassign.h writes `value = newValue` through the parameter reference) this body is 627 B IDENTICAL and
 		// the unit gains 004b0800 plus its EH handler 007c8659 with no loss. Remaining blocker: that one-line change to
 		// core util/scopedassign.h (proposal). Guarded until it lands.
@@ -456,13 +436,11 @@ namespace RBX
 		}
 #endif
 
-		// 004ae860 (donor Replicator.h inline getPlayer; findTargetPlayer slot 17, shared_from<Player> 00618a40)
 		boost::shared_ptr<Instance> Replicator::getPlayer()
 		{
 			return shared_from(findTargetPlayer());
 		}
 
-		// 004aaf90 (donor Replicator::wantReplicate, vtable 008254fc slot 18; identity: decorated name
 		// ?wantReplicate@Replicator@Network@RBX@@MBE_NPBVInstance@3@@Z, __RTDynamicCast from Instance 0092907c to
 		// Camera 0093ab54, `sete al`, ret 4).
 		bool Replicator::wantReplicate(const Instance* source) const
@@ -470,7 +448,6 @@ namespace RBX
 			return dynamic_cast<const Camera*>(source) == NULL ? true : false;
 		}
 
-		// 004aafd0 (donor Replicator::closeConnection; the 2008 body tests peer first): CloseConnection slot 0x64.
 		void Replicator::closeConnection()
 		{
 			if (peer)
@@ -478,7 +455,6 @@ namespace RBX
 			setParent(NULL);
 		}
 
-		// 004b49e0 (donor Replicator::requestCharacter; the 2008 body first throws without a connection):
 		// "Attempting to send a Character request without a connection" 00824da8 / "... without a local Player"
 		// 00824d68, operator<<(uchar) 004a6350 with 0x4c (2008 ID_REQUEST_CHARACTER), serializeId 004a8ae0,
 		// printInstances (+0x131), registerGuid 0049bba0, Guid::Data::readableString 005a8440,

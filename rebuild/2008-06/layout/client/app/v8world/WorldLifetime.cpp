@@ -9,7 +9,6 @@
 #include "v8world/SpatialHash.h"
 #include "v8world/IWorldStage.h"
 #include "v8world/Assembly.h"
-// (CollisionStage.h omitted: donor header needs COLLISION_STAGE, which the 2008 kernel-stages enum lacks)
 #include "v8world/SleepStage.h"
 #include "v8world/ClumpStage.h"
 #include "v8world/SimJobStage.h"
@@ -38,10 +37,7 @@ World::World() :
             profilingPreStep->parent = profilingWorldStep.get();
             profilingPreStepInner->parent = profilingWorldStep.get();
             profilingBroadphase->parent = profilingWorldStep.get();
-            // INFERRED/PARKED: the donor also hooks the collision (absent in 2008), sleep and kernel profilers under "World Step" here;
             // the exe does it through the 2008 stage/kernel layouts (Kernel2008.h profilingKernel +0x20), which this unit's headers
-            // cannot name yet (kernel-stages and the donor stage headers conflict). Profiling-only; dropped so World() does not
-            // dereference the donor Kernel layout.
         }
 
 World::~World()

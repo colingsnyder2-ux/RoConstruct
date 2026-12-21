@@ -1,5 +1,4 @@
 // Inactive 2008-06 native recovery: RBX::Lua signal bridge and script slots.
-// Body shapes follow the donor reconstruction; counted rows are proven by tests/record_native_lua_bridge2008.py.
 #include <boost/signals/connection.hpp>
 #include "LuaBridge2008/LuaSignalBridge2008.h"
 #include "G3D/format.h"

@@ -45,7 +45,6 @@ namespace RBX
 
 namespace RBX
 {
-	// INFERRED name (no donor counterpart: the 2007 SpatialHash has no tree levels).
 	void SpatialHash::releaseTreeNode(SpatialTreeNode* node)
 	{
 		SpatialTreeNode** temp = &levels[node->level][node->hashId].treeNodes;

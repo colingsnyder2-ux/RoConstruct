@@ -1,7 +1,6 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/wsstep /I{headers}/variants/part-embedded
 // RBX::Workspace::step 005a2580 (?step@Workspace@RBX@@QAEMMH@Z). 2008 signature step(float, int) (ret 8); the int is
 // forwarded to World::step(float, int, bool) 005e9fd0 (INFERRED: scratch World.h declares the 3-arg form from its mangled name).
-// Body shape from the 2007 donor Workspace::step.
 #undef _RELEASEASSERT
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/PartInstance.h"

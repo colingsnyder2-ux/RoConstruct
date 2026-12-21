@@ -17,7 +17,6 @@
 // Each BoundFuncDesc stores the 12-byte member pointer at +0x38..+0x40 (Workspace has virtual bases; the call adjusts
 // through the vbtable at Workspace+0x134). setCamera 005a5200 compares with currentCamera (+0x3fc), assigns
 // shared_from(value) and raises the CurrentCamera property (push 009769d8; Instance::raisePropertyChanged 0040db00);
-// the 2008 body does not reparent the old camera (the donor does).
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/Camera.h"
 

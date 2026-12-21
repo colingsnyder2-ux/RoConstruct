@@ -92,7 +92,6 @@ template class RBX::Reflection::BoundFuncDesc<class RBX::DataModel,void __cdecl(
 //   default2, 177 B, ret 0x1c) / atexit(007fd4e0 ??__FhttpGetFunction@RBX@@YAXXZ).
 // &DataModel::httpGet, "HttpGet", "url", "synchronous"); the 2008-06 binary also passes default2 = false and
 // security 4 (the Visit/Players units cast the same value), so it uses the default2 constructor.
-// 0057bc00 is DataModel::httpGet(std::string url, bool synchronous) (donor DataModel.cpp line 137: it tests
 // synchronous first, then copies url for doHttpGet 00575060).
 //
 // BLOCKED: the core native v8datamodel/DataModel.h does not declare DataModel::httpGet (proposal:
@@ -111,7 +110,6 @@ namespace RBX
 #endif
 
 // 00575060 ?doHttpGet@DataModel@RBX@@CA?AV?$basic_string@...@std@@V34@@Z and 00575120 ?doHttpPost@DataModel@RBX@@CA...V34@0@Z
-// (registry; private statics, the httpGet / httpPost workers of the same DataModel.cpp object). Donor
 // temporary Http(url.c_str()) (url +0, additionalHeaders +0x1c, both destroyed inline: /I{headers}/variants/http-native has
 // the implicit inline ctor/dtor) and Http::get 00569ae0; doHttpPost builds Http(url), an istringstream of data and
 // Http::post(istream&, true, result).

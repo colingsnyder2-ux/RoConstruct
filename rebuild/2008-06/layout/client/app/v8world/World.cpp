@@ -1,11 +1,9 @@
 // 2008-06 native RBX::World rows that touch World fields past +0xb8 (inactive): createJoints(Primitive*, set*) 005ea4d0
 // and destroyJoints(Primitive*, set*) 005ea3f0, rows of the World.cpp unit 005e9150..005eaeef.
 // Batch 27 rewrite. The earlier draft of this file (get_78 / get_7c / stepPhysics / processGeometry) did not compile;
-// 005e9170 / 005e9180 are World::getNumHashNodes / getMaxBucketSize (donor World.cpp order between getMetric 005e9160
 // and onPrimitiveContactParametersChanged 005e9190) and are built in native-classes/AppUnit5E8_2008World.cpp against
 // native-headers/v8world/SpatialHash2008.h.
 // These two bodies cannot be built against engine-world v8world/World.h: there numLinkCalls / tempPrimitives sit 0xc
-// lower (World() 005ea920 zeroes a second G3D::Array at +0xb8 that the header lacks) and the donor Primitive.h keeps
 // joints in a linked list. This unit uses the NATIVE_WORLD_LAYOUT view of native-headers/v8world/World2008.h, the 2008
 // Primitive of v8world/Primitive2008.h and the native Joint of v8world/Joints2008.h; ContactManager is the native
 // v8world/ContactManager2008.h (batch 28: getPrimitivesTouchingExtents 0060d140 / onPrimitiveExtentsChanged 0060cc50 declared
@@ -47,7 +45,6 @@ namespace RBX
 	}
 
 	// 005ea4d0 ?createJoints@World@RBX@@AAEXPAVPrimitive@2@PAV?$set@PAVPrimitive@RBX@@U?$less@PAVPrimitive@RBX@@@std@@V?$allocator@PAVPrimitive@RBX@@@4@@std@@@Z
-	// (registry, reference vote; callers createJoints(Primitive*) 005ea5d0 and createJointsToWorld). Donor World.cpp body:
 	// ++numLinkCalls (+0xec), tempPrimitives (+0xf0) resize(0, false) 00599a70, Primitive::getFastFuzzyExtents 005e7a50,
 	// ContactManager::getPrimitivesTouchingExtents 0060d140, then per found primitive: set find 004ae060 against end(),
 	// Primitive::getJoint(p0, p1) 005e7ce0, JointBuilder::canJoin 0064d410, insertJoint 005ea320 and the AutoJoin raise
@@ -85,7 +82,6 @@ namespace RBX
 
 	// 005ea3f0 ?destroyJoints@World@RBX@@AAEXPAVPrimitive@2@PAV?$set@PAVPrimitive@RBX@@U?$less@PAVPrimitive@RBX@@@std@@V?$allocator@PAVPrimitive@RBX@@@4@@std@@@Z
 	// (registry, reference vote). 2008 walks the joint array backwards by index (+0x3c size, Primitive 005e7ae0 per
-	// index) where the donor follows getFirstJoint / getNextJoint; skips FREE_JOINT (9) and ANCHOR_JOINT (5) through the
 	// virtual getJointType (slot 5), otherPrimitive inline (+0xc / +0x10), set find 004ae060, then the AutoDestroy
 	// raise 005e99d0 on the +0x20 base under inJointNotification (+0xa5).
 	// Batch 28: exact with the inIgnoreGroup helper (batch 27 near miss: end() register choice in the find block).
@@ -108,8 +104,6 @@ namespace RBX
 		}
 	}
 
-	// Moved here from AppUnit5E8_2008World.cpp (batch 28), whose donor engine-world headers cannot see the 2008 Assembly.
-	// 005e91d0 (registry func_005e91d0; donor World::onAssemblyExtentsChanged, only caller
 	// Primitive::setCoordinateFrame 005e8200, call at 005e8287): Assembly::assemblyPrimEnd 005e5fc0, then
 	// assemblyPrimBegin 005e5fa0, each primitive (++ 00647640) passed to
 	// ContactManager::onPrimitiveExtentsChanged 0060cc50 through contactManager (+0x84).
@@ -306,7 +300,6 @@ namespace RBX
 
 
 
-	// insertPrimitive / removePrimitive: declared by v8world/World2008.h (the +0xac member is the donor IndexArray),
 	// v8world/Primitive2008.h (worldIndexFunc, friend World) and v8world/ContactManager2008.h (onPrimitiveAdded 0060cc30
 	// / onPrimitiveRemoved 0060cc40, `mov ecx, [ecx]` spatialHash, tail jumps) since batch 46. Measured batch 44 with
 	// scratch copies: both IDENTICAL (005e98f0 69 B, 005ea8b0 99 B). The first stage (+0x88) is the CleanStage

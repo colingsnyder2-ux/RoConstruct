@@ -1183,7 +1183,6 @@ namespace RBX
 		{
 			SurfaceType type = part.surfaceType[i];
 			// The native util/SurfaceType.h (core header) does not yet declare ROTATE / ROTATE_P.
-			// INFERRED: ROTATE = 6, ROTATE_P = 8 from 006770c7 (add eax,-6; cmp eax,2; ja) and the donor
 			// util/SurfaceType.h order (ROTATE, ROTATE_V, ROTATE_P); header proposal filed.
 			if (type >= 6 && type <= 8)
 			{

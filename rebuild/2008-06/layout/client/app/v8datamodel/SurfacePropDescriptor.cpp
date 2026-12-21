@@ -312,7 +312,6 @@ namespace RBX {
 		getset->setValue(instance, value.get<Enum>());
 	}
 
-	// Dynamic initializers 007f7000..007f7140 (in this order). INFERRED: object names from the donor Surfaces.cpp
 	// (desc_Legacy<face>); the name strings ("Top", "Bottom", "Back", "Front", "Right", "Left") are the target's.
 	static SurfaceDescriptor<NORM_Y> desc_LegacyTop("Top");
 	static SurfaceDescriptor<NORM_Y_NEG> desc_LegacyBottom("Bottom");

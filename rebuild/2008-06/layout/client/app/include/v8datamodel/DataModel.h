@@ -84,7 +84,6 @@ public:
     DataModel();   // 0057b9f0 (DataModelCtor2008.cpp)
     virtual void onChildAdded(Instance*);   // 00575750 (DataModelEvents2008.cpp)
     virtual void onEvent(const RunService*, RunTransition);   // 00575840 (Listener<RunService, RunTransition> override)
-    // INFERRED: 0057ad70 donor destructor and DataModel RTTI/vtable evidence.
     virtual ~DataModel();
     virtual void setDirty(bool value) { dirty = value; }
     virtual bool isDirty() const { return dirty; }
@@ -108,7 +107,6 @@ public:
     void buildGui(Adorn* adorn);   // INFERRED: 005756e0 (DataModelGui)
     void renderPass2d(Adorn* adorn, IMetric* metric);   // 0057a1b0 (AutoRecover_0057a1b0.cpp; called by CRobloxWnd::doRender 0045e3f0)
     void renderPass3dAdorn(Adorn* adorn);   // INFERRED name: 0057a6c0, called after renderPass2d by CRobloxWnd::doRender 0045e3f0 / run 0045bc80
- // INFERRED: 00575ba0 authentic processEvent(const UIEvent&) from donor DataModel.cpp (ret 4, this = DataModel*).
     void processEvent(const UIEvent& event);
     // INFERRED: 00579c10 passes this ? getContentProvider() : 0 as the first argument of the
     ContentProvider* getContentProvider();

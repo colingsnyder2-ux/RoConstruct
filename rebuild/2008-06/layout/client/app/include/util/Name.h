@@ -28,7 +28,6 @@ namespace RBX
 	class Name : boost::noncopyable
 	{
 	private:
-		// Nested class (donor Name.h): its own destructor ~NamMap 00553e60 deletes every Name; the static in namMap() is a NamMap.
 		class NamMap : public std::map<std::string, Name*>
 		{
 		public:

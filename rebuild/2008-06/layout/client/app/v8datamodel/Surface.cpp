@@ -13,9 +13,7 @@ namespace RBX
 	// 005f1690 flat), is a __thiscall with two stack arguments (ret 8, matching v8datamodel/Surface.h), and
 	// calls exactly the Surface setters setSurfaceType 005f13e0, setSurfaceInput 005f1430, setParamA 005f14f0 and
 	// setParamB 005f15c0. Five guarded function-local statics (guard 0097b5b4 bits 1..0x10) are filled by
-	// Name::declare 00553f90 in donor order (Type, SurfaceInput, ParamA, ParamB, Constraint); the child walk uses
 	// XmlElement::isXsiNil 0057c810, findAttribute 0057c2b0 (name_name 00975338) and the XmlNameValuePair getValue
-	// overloads 0057c360 / 0057c210 (string) / 0057c610 (float). Body follows donor v8datamodel/Surface.cpp.
 	// 2008 difference: the string branches look the enum up via Name::lookup(const char*) 00554290 on the
 	// string's c_str (not Name::lookup(const std::string&) 00554180) before EnumDesc::convertToValue(const Name&)
 	// 005ed300. The Constraint branch instead calls an out-of-line EnumDesc<SurfaceType>::convertToValue taking

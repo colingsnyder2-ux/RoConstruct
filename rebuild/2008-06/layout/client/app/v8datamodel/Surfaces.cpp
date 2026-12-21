@@ -252,7 +252,6 @@ namespace RBX
 	}
 }
 
-// 2008-06 native (inactive): Type::singleton<T> instances the donor-free boot reaches.
 //  - Surface 005eccf0 (exact): function-local static Type("Surface", typeid(Surface), "Complex"), atexit 006a17af.
 //  - Tuple and PartInstance::FormFactor have NO Type::singleton in the 2008 exe: the exe registers FormFactor through
 //    EnumPropDescriptor and ChangeHistoryService::GetCanUndo through a different result signature, while the native headers

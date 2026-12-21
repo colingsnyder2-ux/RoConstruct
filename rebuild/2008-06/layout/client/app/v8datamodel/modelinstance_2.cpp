@@ -212,10 +212,8 @@ namespace RBX
 	}
 #endif
 
-	// 00585b30 ?setPrimaryPart@ModelInstance@RBX@@QAEXPAVPartInstance@2@@Z: the original inlines one level of the donor's
 	// inline (tail-recursive) Instance::isDescendentOf (set->parent compared with this as `cmp ebp, ecx`, parent NULL
 	// test, then the out-of-line 00422ae0), reproduced by the file-local helper below.
-	// INFERRED: file-local copy of the donor's inline Instance::isDescendentOf shape (parent == ancestor, NULL parent,
 	// then the out-of-line recursion 00422ae0); core v8tree/Instance.h declares it out of line only.
 	static inline bool isDescendentOfInline(const Instance* instance, const Instance* ancestor)
 	{
@@ -335,13 +333,11 @@ namespace RBX
 #endif
 
 	// Free function of the drag-utilities unit (defined in native-classes/DragPrimitiveBounds.cpp; identity registry
-	// ?collectPrimitives@RBX@@YAXPBVInstance@1@AAV?$vector@PAVPrimitive@RBX@@...@Z). Local declaration: the donor
 	// tool/DragUtilities.h has no 2008 declaration of it.
 	void collectPrimitives(const Instance* object, std::vector<Primitive*>& output); // 0060f340
 
 	// 00584d80: exact only with the 2008 Primitive (geometry +0x9c, native-headers/variants/part-embedded) and inline
 	// Extents::zero / negativeInfiniteExtents (00583860 / 00583920 are their COMDAT bodies; proposal).
-	// The original fills a vector<Primitive*> through collectPrimitives 0060f340 (cdecl, add esp 8), not the donor
 	// DragUtilities::getPrimitivesConst.
 #ifndef NATIVE_MODELINSTANCE_SPLIT_DEFS // tl: ModelInstance::computeLocalGridExtents defined in its per-function obj / modelinstance_2.cpp (LNK4006 dup cut)
 	Extents ModelInstance::computeLocalGridExtents() const

@@ -3,7 +3,6 @@
 // NOT BYTE-EXACT: 2005 of 2006 bytes (target frame 0xa0 / this 0xa4; the target keeps the zero constant in ebx and the class
 // descriptor in ebp, the index local shares the std::string temp slot at +0x50). ~12 variants measured, none closer.
 // 2008-06 native RBX::Network::Replicator::readInstanceNew 004b7250 (inactive; INFERRED name). Shape after the mined
-// server-100% analog src/2008-06/004b7250.cpp and the donor Replicator reader family: read the id (004a70b0) and the
 // class index (classNames bits +0x2bec), look the instance up by guid (0049ba80) or create it, register the guid,
 // addReplicationData 004b52b0, read the "removeOnClose" bit, readProperties 004b6f00, replicates (slot 16), then for a
 // non-service the parent property or, for a service / illegal instance, just the parent id; resolvePendingBindings

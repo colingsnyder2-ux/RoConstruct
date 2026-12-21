@@ -26,7 +26,6 @@ namespace RBX
 	// Dynamic initializer 007f69b0 (the other Lighting descriptors, 007f6a50..007f6c40, are not recovered yet).
 	Reflection::SignalDesc<Lighting, void(bool)> Lighting::event_LightingChanged("LightingChanged", "skyboxChanged");
 
-	// 0097a91c, dynamic initializer 007f69d0 (??__Eprop_Time@RBX@@YAXXZ: a namespace-scope static, as in the donor
 	// Lighting.cpp): PropDescriptor<Lighting, std::string> ctor 005e1170, "TimeOfDay" 0083df58 / "Data" 00822490,
 	// getter getTimeStr 005e0be0, setter setTimeStr 005e2730, flags 5 (STANDARD).
 	Reflection::PropDescriptor<Lighting, std::string> prop_Time("TimeOfDay", "Data", &Lighting::getTimeStr, &Lighting::setTimeStr, Reflection::PropertyDescriptor::STANDARD);
@@ -40,13 +39,11 @@ namespace RBX
 	static Reflection::BoundFuncDesc<Lighting, double(), 0> func_GetMinutesAfterMidnight(&Lighting::getMinutesAfterMidnight, "GetMinutesAfterMidnight", Reflection::FunctionDescriptor::NeedTrustedCaller);   // 0097aa90
 	static Reflection::BoundFuncDesc<Lighting, void(double), 1> func_SetMinutesAfterMidnight(&Lighting::setMinutesAfterMidnight, "SetMinutesAfterMidnight", "minutes", Reflection::FunctionDescriptor::NeedTrustedCaller);   // 0097a938
 
-	// 005df480: fld skyParameters.moonPhase (+0x130 + 0x80). Donor Lighting::getMoonPhase.
 	float Lighting::getMoonPhase()
 	{
 		return skyParameters.moonPhase;
 	}
 
-	// 005e0610: timeOfDay.total_milliseconds() (__alldiv by 1000) * (1/60000) (0083dc60). Donor Lighting::getMinutesAfterMidnight.
 	double Lighting::getMinutesAfterMidnight()
 	{
 		return timeOfDay.total_milliseconds() / 60000.0;
@@ -54,7 +51,6 @@ namespace RBX
 
 	// 0097aa58, dynamic initializer 007f6b40: PropDescriptor<Lighting, G3D::Color3> ctor 005e12d0, "ShadowColor"
 	// 0083dfe4 / "Appearance" 008329ac, getter 005df4a0, setter 005e2540, flags 5 (STANDARD).
-	// INFERRED: the object name (desc_ShadowColor) follows the donor desc_ClearColor pattern; the binary records none.
 	Reflection::PropDescriptor<Lighting, G3D::Color3> desc_ShadowColor("ShadowColor", "Appearance", &Lighting::getShadowColor3, &Lighting::setClearColor3, Reflection::PropertyDescriptor::STANDARD);
 
 	Lighting::Lighting()
@@ -133,7 +129,6 @@ namespace RBX
 
 	// 005e2570: total_seconds() (__alldiv by 1000000), modulo 86400, compared with timeOfDay.total_seconds(); stores
 	// seconds(totalSeconds) as ticks (__allmul 006a16d0) at +0x268, skyParameters.setTime 007b59b0, raises prop_Time
-	// 0097a91c, fires event_LightingChanged(false) and RunService::invalidateRunViews (donor body).
 	void Lighting::setTime(const boost::posix_time::time_duration& value)
 	{
 		int totalSeconds = value.total_seconds();
@@ -282,7 +277,6 @@ G3D::Color3 Lighting::getAmbient() const
 
 namespace RBX
 {
-	// INFERRED: descriptor names and the "Appearance" category follow the donor Lighting pattern; the binary's
 	// initializer strings for ColorShift_Top / ColorShift_Bottom are not recorded in the evidence yet.
 	Reflection::PropDescriptor<Lighting, G3D::Color3> desc_ColorShiftTop("ColorShift_Top", "Appearance", &Lighting::getColorShiftTop, &Lighting::setColorShiftTop, Reflection::PropertyDescriptor::STANDARD);
 	Reflection::PropDescriptor<Lighting, G3D::Color3> desc_ColorShiftBottom("ColorShift_Bottom", "Appearance", &Lighting::getColorShiftBottom, &Lighting::setColorShiftBottom, Reflection::PropertyDescriptor::STANDARD);

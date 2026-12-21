@@ -10,7 +10,6 @@
 namespace RBX
 {
 	// 005cbec0: -pi [0083a318] / pi [0081e378] range test, then floor((rad + pi) * (1 / twoPi) [0083a314]) rounded by
-	// fistp (Math::iRound) and rad - n * twoPi [0082b3b4]. Donor body: util/Math.cpp.
 	float Math::radWrap(float rad)
 	{
 		if (rad >= -pi() && rad < pi())

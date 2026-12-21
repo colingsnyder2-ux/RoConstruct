@@ -16,7 +16,6 @@
 #include <cstdio>
 #include <cstring>
 // INFERRED: helper names/signatures from server-exact resolve analog; require original reference proof.
-// SGI GLU mipmap helper implementation from donor, without analog noinline/volatile controls.
 #define NDEBUG 1
 #include <assert.h>
 #include <windows.h>

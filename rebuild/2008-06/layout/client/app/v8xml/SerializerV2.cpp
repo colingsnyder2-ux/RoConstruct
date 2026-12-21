@@ -3,7 +3,6 @@
 // ArchiveBinder::resolveRefs 00592720 and ArchiveBinder() 00592940; loadInstances 00593250 and load 00593730 follow
 // in SerializerV2Load.cpp, flags copied from it and ArchiveBinder.cpp). Identities: registry
 // ?buildIsolationMap@@YAXPAVXmlElement@@AAV?$map@PAVInstance@RBX@@VInstanceHandle@2@...@std@@@Z (external linkage,
-// self-recursive call at 00592892) and ?isolateHandles@SerializerV2@@SAXPAVXmlElement@@@Z. Body shape: donor
 // XmlNameValuePair::replaceHandles 00591c60), so it is only declared here.
 #include "v8xml/XmlElement.h"
 #include "metadata-load/v8xml/SerializerV2.h"
@@ -119,7 +118,6 @@ void SerializerV2::loadInstances(XmlElement* root, std::vector<boost::shared_ptr
 // 00409d50; non-"RBX_" and final paths call loadXML 00593570; the compound-file loop calls
 // ServiceProvider::create<ContentProvider> 0041eea0 (NULL-checked provider) and ContentProvider 00562a30 (hidden
 // ContentId return, destroyed at once).
-// BLOCKER: the native ContentProvider (core util/NativeContentProvider.h) does not declare the donor
 // `ContentId readContent(const char* id, std::istream& stream, unsigned long dataLength); // 00562a30`. With that line
 // (public, after getContent) in a scratch copy of the header this body compiles to 1142 bytes, IDENTICAL to 00593730
 // kept in edi (rejected); trial 2 (loadXML and return inside the non-"RBX_" branch): exact.

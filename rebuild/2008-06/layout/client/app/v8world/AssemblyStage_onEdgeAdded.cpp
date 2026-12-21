@@ -1,5 +1,4 @@
 // native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
-// 0066f5f0 AssemblyStage::onEdgeAdded hand-written (shape of SleepStage::onEdgeAdded 0064b1b0 and the donor AssemblyStage)
 // roc-sym: ?onEdgeAdded@AssemblyStage@RBX@@UAEXPAVEdge@2@@Z
 #undef _RELEASEASSERT
 #define NATIVE_CLUMP_DECL

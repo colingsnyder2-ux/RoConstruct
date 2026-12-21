@@ -82,7 +82,6 @@ namespace RBX
 			return altitude;
 		}
 
-		// INFERRED: the donor v8tree/Instance.h defines isDescendentOf inline (first level `ancestor == parent`, then the
 		static inline bool donorIsDescendentOf(const Instance* instance, const Instance* ancestor)
 		{
 			Instance* thisParent = instance->getParent();

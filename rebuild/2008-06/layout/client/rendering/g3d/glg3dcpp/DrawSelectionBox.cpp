@@ -67,7 +67,6 @@ namespace RBX
 		adorn->setObjectToWorldMatrix(newObject);
 		adorn->cylinderAlongX(0.2f, 1.0f, G3D::Color3::yellow(), G3D::Color4::clear());
 
-		// INFERRED: ROTATE_V = 7, ROTATE_P = 8 from 00676d9e (cmp ebx,7 / cmp ebx,8) and the donor util/SurfaceType.h order;
 		if (surfaceType == 7 || surfaceType == 8)
 		{
 			adorn->cylinderAlongX(0.4f, 0.25f, controllerColor, G3D::Color4::clear());

@@ -124,7 +124,6 @@ void HumanoidState::setTorsoHeadFlag(bool value)
 
 // 00643f10 (237 bytes, thiscall `ret 0xc`: hidden shared_ptr return, const Ray&, float; registry placeholder
 // func_00643f10, analog name; callers findFloor 00644000 only, same HumanoidState unit). Placed here, not beside
-// findFloor in HumanoidStateFloor.cpp, because that unit's donor-shaped humanoid/Humanoid.h has world at +0x218 (the
 // only diff there); humanoid/Humanoid2008.h has the binary's +0x21c. ContactManager (humanoid
 // world +0x21c, contactManager +0x84) getHitLegacy 0060da00 with this HitTestFilter (+4), hit point into
 // floorTouchInWorld +0x2c, then PartInstance::fromPrimitive 00599f80 and shared_from 00618a40. The distance local
@@ -163,7 +162,6 @@ bool HumanoidState::onFloorStep()
 }
 
 // 006451c0 (472 bytes, thiscall `ret 4`; analog name preStep, declared in humanoid/HumanoidState.h; called by
-// stepState 00645450 and transition 006453a0 in HumanoidStateStep.cpp). Decoded from the target (no donor body):
 // old floorPart pointer kept in esi, floorFound +0x20 = false, floorPart.reset() 00456e80, floorTouchInWorld =
 // Vector3::inf() 00510960, value0c -= dt; setArmsFlag(query3()) 00643c20 (slot 3 +0xc), setLegsFlag(query4())
 // 00643bc0 (slot 4 +0x10), setTorsoHeadFlag(query5()) 00643c80 (slot 5 +0x14); transitionTable 0084a92c columns

@@ -216,7 +216,6 @@ namespace RBX
 	// not in the binary). Passed to for_eachChild 0045c470 by the CRobloxWnd frame body 0045e3f0 (local character from
 	// Network::Players::findLocalCharacter 0049aca0) and by Humanoid::render3dAdorn 005d9c30 (identical-code folded or
 	// shared): dynamic_cast<PartInstance*> (TypeDescriptor 0092dd50) -> setRenderImportance(1.0f) 0059dd50, otherwise
-	// dynamic_cast<ModelInstance*> (TypeDescriptor 00932a40) and recursion through for_eachChild. Generalizes the donor
 	// Humanoid::onLocalHumanoidEnteringWorkspace per-limb setRenderImportance(1.0f) calls to every part of the character.
 	void setCharacterRenderImportance(Instance* instance)
 	{

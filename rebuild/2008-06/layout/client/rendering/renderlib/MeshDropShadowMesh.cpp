@@ -16,7 +16,6 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: name/declaration from scratch ViewNew/RenderBaseMesh.h (donor Mesh::dropShadowMesh).
 #include "ViewNew/RenderBaseMesh.h"
 
 namespace RBX

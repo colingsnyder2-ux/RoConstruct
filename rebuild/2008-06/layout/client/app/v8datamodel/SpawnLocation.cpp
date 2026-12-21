@@ -50,7 +50,6 @@ namespace RBX
 
 	// 005d2b80 (1084 bytes, ret 0xc; moved from SpawnerServiceSpawnPlayer.cpp in batch 27: getTeamColor 005d1ba0 is
 	// defined above in this original unit, so it is inlined as in the target; /fp:fast keeps y + 7 in a register).
-	// Identity: string 0083bda0 "SpawnPlayer couldn't get the workspace"; donor
 	// Player::loadCharacter 004957a0. Callees: find<Workspace> 00491e50, RootInstance::moveToPoint 005909e0
 	// (Vector3(0, 100 [008163a4], 0)), PartInstance::getCoordinateFrame 00598cb0 (+7 [00831db4] on y),
 	// create<ForceField> 005c1520, Instance::setParent 0055a8f0, ServiceProvider::create<DebrisService>(const

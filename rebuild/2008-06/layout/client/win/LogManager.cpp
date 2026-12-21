@@ -8,7 +8,6 @@
 #include "VersionInfo.h"
 
 // 00427a20 inlines the CrashReporter base constructor: its only effect is the store of this to CrashReporter::singleton
-// 009706c0 (00427a3f), with no CrashReporter vptr store and no call. The read-only donor Network/CrashReporter.h
 // declares CrashReporter() out of line and no native header defines it, so this unit supplies the definition as an
 // inline member function (legal for a member declared without inline; it must precede its use). Codegen analog of
 // the original inline base constructor, not a claim about its declaration.

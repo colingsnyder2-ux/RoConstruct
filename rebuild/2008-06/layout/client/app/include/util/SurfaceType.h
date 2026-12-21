@@ -22,7 +22,6 @@ namespace RBX
 {
     enum SurfaceType
     {
-        // Donor order; ROTATE_V == 7 (RightMotorTool::applyToSurface pushes 7).
         NO_SURFACE,
         GLUE,
         WELD,

@@ -73,5 +73,4 @@ namespace RBX { namespace ViewNew {
 		extern bool useBevels;
 		extern bool buildingBevel;
 		extern float currentBevel;
-		// INFERRED: helper name from donor; original uses seven-argument factory at 004e54e0.
 }}

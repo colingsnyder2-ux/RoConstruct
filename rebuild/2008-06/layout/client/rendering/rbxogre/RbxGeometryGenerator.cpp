@@ -23,7 +23,6 @@
 
 namespace Ogre
 {
-// INFERRED: helper name and pointer types from original 0067c020 and indexed geometry donor.
 SubMesh* GeometryBuilder::createIndices(const MeshPtr& mesh, const unsigned short* indices16, const unsigned* indices32, unsigned triangles) {
  boost::call_once(initializeGeometryContext, geometryOnce);
  boost::recursive_mutex::scoped_lock lock(geometryContext->mutex);

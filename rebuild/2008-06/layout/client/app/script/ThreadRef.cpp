@@ -4,7 +4,6 @@
 // constructors and the destructor; ThreadRef::syncSingleton 00975c6c (shared_ptr<mutex> copied into +4/+8);
 // Node::get 00593cb0 called by ThreadRef(lua_State*); boost::mutex lock/unlock 00594ce0 / 00594d00; lua_pushthread 00612430
 // and luaL_ref(L, LUA_REGISTRYINDEX) 006110c0 (addRef). Callers: WaitingThread 00620cd0 (new ThreadRef 0x20),
-// the LuaSignalBridge connection copy (+0x30 cachedSlotThread). Layout: the donor script/ThreadRef.h (read-only; vptr +0,
 // sync +4, node +0xc, previous +0x10, next +0x14, L +0x18, threadId +0x1c, sizeof 0x20).
 #include "script/ThreadRef.h"
 #include "script/ScriptContext.h"
@@ -112,7 +111,6 @@ namespace RBX
 		}
 
 		// 005948f0 ?create@Node@ThreadRef@Lua@RBX@@SA?AV?$shared_ptr@VNode@ThreadRef@Lua@RBX@@@boost@@PAUlua_State@@@Z
-		// (338 B). Donor script/ThreadRef.cpp body: lua_pushlightuserdata 00612410 (RBX_LUA_GLOBAL_THREADREFNODE 0x4e),
 		// NodeBridge::pushNewObject inlined (lua_newuserdata 00612c40 of 8 bytes, getmetatable by className 00949730,
 		// lua_setmetatable 006127f0), lua_settable(LUA_GLOBALSINDEX) 00612680, new Node (0xc, sync = syncSingleton
 		// 00975c6c) into a temporary shared_ptr (shared_count 00594740) assigned through 004025b0. Called by
@@ -200,7 +198,6 @@ namespace RBX {
 // 00594400, ~FunctionRef 00594470. Identity: decorated names in
 // work/2008-06/identity-registry.json (?eraseAllRefs@Node@ThreadRef@Lua@RBX@@QAEXXZ, ??1Node@ThreadRef@Lua@RBX@@QAE@XZ,
 // ??0FunctionRef@Lua@RBX@@QAE@ABV012@@Z); callers ScriptContext::closeState 005ae280 (eraseAllRefs) and the
-// LuaSignalBridge slot copy (FunctionRef copy, +0x0c). Layouts: the donor script/ThreadRef.h (Node: first +0, sync +4;
 // ThreadRef: node +0xc, next +0x14, L +0x18; FunctionRef: vtable 0080ebd0, functionId +0x20).
 
 namespace RBX
@@ -245,7 +242,6 @@ namespace RBX
 		}
 
 		// 00593cb0 ?get@Node@ThreadRef@Lua@RBX@@SA?AV?$shared_ptr@VNode@ThreadRef@Lua@RBX@@@boost@@PAUlua_State@@@Z
-		// (101 B). Donor script/ThreadRef.cpp body: lua_pushlightuserdata 00612410 (RBX_LUA_GLOBAL_THREADREFNODE 0x4e),
 		// lua_gettable(LUA_GLOBALSINDEX) 00612460, NodeBridge::getObject inlined as luaL_checkudata 006115b0 at
 		// lua_gettop 00611c10 with className 00949730, lua_settop(-2) 00611c20, then the shared_ptr copy (lock xadd).
 		// Caller ThreadRef(lua_State*) 00593e40 and ScriptContext::closeState (eraseAllRefs).

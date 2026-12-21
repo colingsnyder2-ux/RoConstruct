@@ -83,7 +83,6 @@ public:
     bool isACompat(std::string className); // additive Lua IsA compatibility; non-virtual
     std::string getFullName() const;   // INFERRED: ?getFullName@Instance@RBX@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ (header gap, header_gap_fill.py proposal)
     Instance* getParent() const { return parent; }
-    // INFERRED: 2007 donor v8tree/Instance.h defines both inline; the recursion keeps an out-of-line copy:
     // ?getRootAncestor@Instance@RBX@@QAEPAV12@XZ at 0042a5f0 (header gap, header_gap_fill.py proposal).
     const Instance* getRootAncestor() const { return parent ? parent->getRootAncestor() : this; }
     Instance* getRootAncestor() { return parent ? parent->getRootAncestor() : this; }
@@ -147,7 +146,6 @@ public:
     template<class T> const T* getTypedParent() const { return rbx_static_cast<const T*>(parent); }
     template<class T> T* getTypedParent() { return rbx_static_cast<T*>(parent); }
     // INFERRED: noinline + iterative body (as pv-parent/v8tree/Instance.h). The original keeps getTypedRoot<PVInstance> out of
-    // line at 005836d0 (registry: decorated-signature + unique-body) as a dynamic_cast loop (mov esi,eax; jne back); the donor's
     // recursive form compiles to a self tail-jmp (0.68 vs original without asserts), this form to 1.00 (heap5 objcmp).
     template<class T> __declspec(noinline) const T* getTypedRoot() const {
         RBXASSERT(dynamic_cast<const T*>(this));

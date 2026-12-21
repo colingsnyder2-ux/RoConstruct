@@ -8,17 +8,14 @@
 //   size       0x138: Creatable<Instance>::create<DebugSettings> 00407820 allocates 0x138 and calls the constructor
 //              00565ac0, which stores +0x130 = true, +0x131 = false, +0x133 = false, +0x134 = 1 (Prompt) and calls
 //              setName("Diagnostics") (string 008243a0). +0x132 is not written by the constructor; the bound properties
-//              push +0x133 for SoundWarnings, so a byte member sits at +0x132 (the donor's validatingDebug, same place).
 //   fields     property initializers 007f2e70..007f2ed0 push the member offsets: +0x130 stackTracingEnabled ("Scripts",
 //              STANDARD), +0x131 ioEnabled ("Scripts", Functionality 4 = STREAMING), +0x133 SoundWarnings ("Errors").
 //   accessors  types from the GetImpl / GetSetImpl RTTI names (.?AV?$GetSetImpl@P8DebugSettings@RBX@@BE_NXZP812@AEX_N@Z
 //              etc.): getters `T () const`, setters `void (T)` by value; addresses are the ones the property
-//              initializers 007f2c30..007f3200 push (noted per member). Getter names follow the donor where it has the
 //              property, otherwise the 2008 property name (osVer / osPlatformId are evidence names).
 //   enums      EnumDesc<ErrorReporting> 00564a60 ("ErrorReporting": DontReport 0, Prompt 1, Report 2);
 //              EnumDesc<Debugable::AssertAction> 00564d70 ("AssertAction"); EnumDesc<World::EThrottle> 00564be0
 //              ("EnviromentalPhysicsThrottle"; NATIVE_DEBUGSETTINGS_PENDING only: World2008.h declares EThrottle, but
-//              DebugSettings.cpp reaches the donor v8world/World.h through v8datamodel/PartInstance.h).
 #include "v8datamodel/GlobalSettings.h"
 #include "util/Debug.h"
 #include <string>

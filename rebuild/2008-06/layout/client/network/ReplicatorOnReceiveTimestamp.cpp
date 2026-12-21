@@ -16,7 +16,6 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// 2008-06 native RBX::Network::Replicator::OnReceive_ID_TIMESTAMP 004b8b60 (inactive; INFERRED name after the donor
 #define NATIVE_REPLICATOR_NO_STATS_ITEM
 #include "Network/Replicator2008.h"
 #include "util/Profiling.h"

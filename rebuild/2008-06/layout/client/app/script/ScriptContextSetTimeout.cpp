@@ -26,7 +26,6 @@
 
 namespace RBX
 {
-	// INFERRED: native wrapper has priority parameter absent from donor header (see AppUnit54C_2008RunService.cpp).
 	boost::function0<void> background_function(const boost::function0<void>& threadfunc, const char* name, int priority);
 
 	void ScriptContext::setTimeout(double seconds)

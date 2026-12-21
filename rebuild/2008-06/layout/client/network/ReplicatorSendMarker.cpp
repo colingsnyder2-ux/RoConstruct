@@ -33,7 +33,6 @@ namespace RBX
 		{
 			boost::shared_ptr<Marker> marker = Marker::newMarker();
 
-			// INFERRED: the donor Marker::id() is `reinterpret_cast<long>(this)` (the target pushes the Marker pointer);
 			long id = reinterpret_cast<long>(marker.get());
 
 			RakNet::BitStream bitStream;

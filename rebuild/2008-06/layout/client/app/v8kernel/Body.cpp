@@ -41,7 +41,6 @@ namespace RBX
 	// 00613f20
 	int Body::getNextStateIndex()
 	{
-		// INFERRED: initializer 1 from the client image, whose .data word at 0095a898 is 01 00 00 00 (the donor has no
 		// initializer; a zero-initialized static would be .bss and fail the referenced-data check).
 		static int p = 1;                        // 0095a898
 		if (++p == INT_MAX)

@@ -51,7 +51,6 @@ namespace RBX
 		}
 	}
 
-	// INFERRED: overload name from the donor getPrimitivesInGrid(grid, found) signature.
 	void SpatialHash::getPrimitivesInGrid(const Vector3int32& grid, G3D::Array<Primitive*>& found)
 	{
 		Vector3int32 levelGrid = grid;

@@ -295,7 +295,6 @@ namespace RBX
 	}
 }
 
-// INFERRED differences from the exe: the donor's frustum culling (isVisible / distance) is omitted; the meshes are cached in
 #include <OgreQuaternion.h>
 #include <OgreMatrix4.h>
 

@@ -1,5 +1,4 @@
 // 2008-06 util/NormalId.cpp (application range 005ec000..005f0000, rows 005ec180..005ec9ef). Inactive native unit.
-// Declarations: the donor util/NormalId.h (read-only) plus native-headers/AppUnit5EC/NormalIdVector.h.
 #include "AppUnit5EC/NormalIdVector.h"
 
 using G3D::Vector3;
@@ -140,7 +139,6 @@ namespace RBX
 
 namespace RBX
 {
-    // INFERRED: no NormalId header was shown, so the enum is declared locally. Values follow the 2007 donor usage (NORM_X_NEG, NORM_UNDEFINED).
 
     NormalId intToNormalId(int value)
     {
@@ -153,6 +151,5 @@ namespace RBX
 #include <G3D/Color4.h>
 
 namespace Ogre {
-// INFERRED name: 2007 donor converts G3D colour for Ogre callers.
 ColourValue toColourValue(const G3D::Color4& colour) { return ColourValue(colour.r, colour.g, colour.b, colour.a); }
 }

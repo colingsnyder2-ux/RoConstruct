@@ -74,7 +74,6 @@ namespace RBX
 }
 
 // 2008-06 Network/Server.cpp reflection static: dynamic initializer 007f1c90 ("Stop", "blockDuration", default 1000,
-// security 1; constructor by RTTI BoundFuncDesc<Network::Server, void(int), 1>).  Object name from the 2007 donor
 // Network/Server.cpp (f_stop); the default argument and the security value are the 2008 initializer's.
 #include "Network/Server2008.h"
 #include "reflection/reflection.h"
@@ -131,7 +130,6 @@ static RBX::Reflection::BoundFuncDesc<RBX::Network::Server, void(int), 1> f_stop
 // INFERRED: object name; the binary records none.
 static RBX::Reflection::BoundFuncDesc<RBX::Network::Server, int(), 0> f_getClientCount(&RBX::Network::Server::getClientCount, "GetClientCount", RBX::Reflection::FunctionDescriptor::AnyCaller);
 
-// 00970ebc Server::event_IncommingConnection (donor Server.cpp): dynamic initializer 007f1d20 ("IncommingConnection"
 // 00823c14, "peer" 00823258, "replicator" 00823260) calls SignalDesc<Server, void(std::string, shared_ptr<Instance>)>
 // constructor 004a4400 (RTTI vtable 008239c8); atexit 007fbcd0.
 RBX::Reflection::SignalDesc<RBX::Network::Server, void(std::string, boost::shared_ptr<RBX::Instance>)> RBX::Network::Server::event_IncommingConnection("IncommingConnection", "peer", "replicator");

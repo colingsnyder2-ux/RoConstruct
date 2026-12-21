@@ -24,7 +24,6 @@ namespace RBX
 }
 
 // RBX::DragUtilities part-array helpers (2008-06 DragUtilities unit, after MegaDragger 0060dd60..0060e8ff).
-// Identities from work/2008-06/identity-registry.json (decorated-signature votes); bodies after the donor
 // Callees: weak_ptr<Instance>::lock 005cab00 (folded), PartInstance::nonNullInWorkspace 005995f0,
 // PartInstance::join 00598c90, G3D::Array<const void*>::append 0059a190 (folded), Workspace::getMyWorldFast 005a0560.
 #include "v8datamodel/Workspace.h"

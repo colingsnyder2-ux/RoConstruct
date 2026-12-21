@@ -16,7 +16,6 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// content of RakNet/Roblox Sky.cpp (formerly included from the donor tree)
 /** 
   @file Sky.cpp
 

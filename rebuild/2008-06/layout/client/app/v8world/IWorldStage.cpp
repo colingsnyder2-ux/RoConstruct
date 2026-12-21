@@ -1,6 +1,5 @@
 // 2008-06 IWorldStage::getMetric (inactive): slot 6 of every 2008 world-stage vtable that does not override it
 // (CleanStage 0084b05c, JointStage 0084cf64, ClumpStage, AssemblyStage, SimJobStage 0084b174) holds 0064a3d0, a tail
-// call of the downstream stage's slot 6. The donor v8world/IWorldStage.h declares getMetric without a body; this unit
 // supplies it (in 2008 the body sits among the CleanStage COMDATs, so it is header-inline there: see PROPOSALS in
 // tests/record_native_kernel_stages.py). Verified by that recorder.
 #include "v8world/IWorldStage.h"
@@ -21,7 +20,6 @@ namespace RBX
 // 00669cf0 onEdgeAdded / 00669d10 onEdgeRemoving) through a qualified non-virtual call. The call order differs per
 // slot: onEdgeAdded forwards to the base first and then maintains the set; onEdgeRemoving erases from the set first
 // and then forwards. The +0x10 set stores the Edge* argument itself (mov [local], esi; lea arg, &local).
-// IWorldStage::onEdgeAdded / onEdgeRemoving come from the donor IWorldStage (included via ClumpStage2008.h); both
 // bodies are built by native-classes/AppUnit668IWorldStage.cpp.
 #include "v8world/ClumpStage2008.h"
 #include "v8world/Joints2008.h"

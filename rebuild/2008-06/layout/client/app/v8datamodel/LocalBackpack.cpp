@@ -73,14 +73,12 @@ namespace RBX
 	// native-classes/Tool.cpp. extern "C" reproduces that reference name.
 	extern "C" { extern Reflection::PropDescriptor<Tool, int> prop_BackendToolState; }
 
-	// The original unit defines these three helpers with empty bodies (donor 139563-139565). Local
 	// inline empty stand-ins reproduce the inlined-to-nothing switch cases and the original 7/6-entry
 	// jump tables without redefining Tool members from the separate Tool.cpp unit.
 	namespace { inline void emptyUpToWorkspace() {} inline void emptyUpToActivated() {}
 	           inline void emptyDownFromWorkspace() {} }
 
 	// 005ff900: walk backendToolState one step at a time toward the desired state.
-	// setBackendToolState is inlined here (it lives in the separate Tool.cpp unit); the donor body is
 	// switch-on-backendToolState with all 7 up / 6 down enum cases.
 	void Tool::setDesiredState(ToolState desiredState, const ServiceProvider* serviceProvider)
 	{
