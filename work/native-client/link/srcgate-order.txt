@@ -802,7 +802,7 @@ client_app_v8datamodel_Creators.cpp.obj
 client_app_v8datamodel_Custommesh.cpp.obj
 client_app_v8datamodel_DataModelCtor.cpp.obj
 client_app_v8datamodel_DataModelEvaluateFix.cpp.obj
-client_app_v8datamodel_DataModelFunc00577460.cpp.obj
+client_app_v8datamodel_DataModel_processUIEvent.cpp.obj
 client_app_v8datamodel_DataModelHttpPostDescriptor.cpp.obj
 client_app_v8datamodel_DataModelRenderPass2d.cpp.obj
 client_app_v8datamodel_DataModelRenderPasses.cpp.obj
@@ -1058,7 +1058,7 @@ client_app_v8datamodel_Workspace_getCurrentCameraField.cpp.obj
 client_app_v8datamodel_WorkspaceSetThrottleEnabled.cpp.obj
 client_app_v8datamodel_WorkspaceSharedFrom.cpp.obj
 client_app_v8datamodel_WorkspaceStatsCreate3V3.cpp.obj
-client_app_v8datamodel_WorkspaceStep005a2580.cpp.obj
+client_app_v8datamodel_Workspace_step.cpp.obj
 client_app_v8datamodel_WorkspaceXmlWriter.cpp.obj
 client_app_v8datamodel_WorldServiceFactories.cpp.obj
 client_app_v8datamodel_World_EThrottle.cpp.obj
@@ -1207,7 +1207,7 @@ client_app_v8world_SimJob.cpp.obj
 client_app_v8world_SimJobStage.cpp.obj
 client_app_v8world_SleepStage.cpp.obj
 client_app_v8world_SleepStageStepContacts.cpp.obj
-client_app_v8world_SleepStageSub0064c8a0.cpp.obj
+client_app_v8world_SleepStage_stepWorldBody.cpp.obj
 client_app_v8world_SpatialBox_unionOf.cpp.obj
 client_app_v8world_SpatialFilter.cpp.obj
 client_app_v8world_SpatialHash.cpp.obj
