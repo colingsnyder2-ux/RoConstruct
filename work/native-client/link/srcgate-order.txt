@@ -112,7 +112,7 @@ client_app_script_EnumPropDescriptorSoundServiceMethods.cpp.obj
 client_app_util_PhysicsSender_sendPackets_step.cpp.obj
 client_network_G3DArrayHelpers_Vec4Rect2D.cpp.obj
 client_rendering_g3d_g3dcpp_CoordinateFrame.cpp.obj
-client_app_unclassified_UnclassifiedMiscBO.cpp.obj
+client_app_util_DerivedException.cpp.obj
 client_app_script_LuaBridgeEnum.cpp.obj
 client_app_unclassified_BoostNullStreams.cpp.obj
 client_win_CRobloxDoc.cpp.obj
@@ -146,7 +146,7 @@ client_rbxview_createClothed.cpp.obj
 client_app_unclassified_G3DSky2008.cpp.obj
 client_app_util_CRobloxWndDraw.cpp.obj
 client_app_unclassified_sp_counted_impl_pdStatsServiceMethods.cpp.obj
-client_app_v8datamodel_Stg1TextureIdCtor.cpp.obj
+client_app_reflection_TypedPropertyDescriptor_TextureId.cpp.obj
 client_rbxview_PartChunkMethods.cpp.obj
 client_win_CPropGridMethods.cpp.obj
 client_network_onAppearanceLoaded.cpp.obj
@@ -468,7 +468,7 @@ client_app_unclassified_Lookup.cpp.obj
 client_app_v8datamodel_LuaPush.cpp.obj
 client_app_v8datamodel_MetadataClassesLifetime.cpp.obj
 client_win_MetadataMemberLookup.cpp.obj
-client_app_unclassified_Minedxtp1122libstrlenrocaboutnativedhtmlhtml79ce9ad77dc69b53.cpp.obj
+client_app_util_FileVersionInfo.cpp.obj
 client_app_v8datamodel_ModelInstance_getCameraIgnorePrimitives.cpp.obj
 client_app_unclassified_MovableObject_isInScene.cpp.obj
 client_app_unclassified_NamMap_dtor.cpp.obj
@@ -549,7 +549,7 @@ client_app_v8datamodel_SparklesEffect.cpp.obj
 client_app_v8world_SpatialHashGridHelpers.cpp.obj
 client_app_v8world_SpatialHashRemoved2008.cpp.obj
 client_app_unclassified_SubchatC.cpp.obj
-client_app_unclassified_SubchatE.cpp.obj
+client_app_util_MoveRelative.cpp.obj
 client_app_util_System_free.cpp.obj
 client_app_util_System_malloc.cpp.obj
 client_win_CWorkspace_FinalRelease.cpp.obj
@@ -991,7 +991,7 @@ client_app_v8datamodel_Stats.cpp.obj
 client_app_v8datamodel_StatsCreateChildItems.cpp.obj
 client_app_v8datamodel_statsFPS.cpp.obj
 client_app_v8datamodel_StatsViewGetters.cpp.obj
-client_app_v8datamodel_Stg1InstanceClone.cpp.obj
+client_app_v8datamodel_Instance_fromXmlRoot.cpp.obj
 client_app_v8datamodel_Surface.cpp.obj
 client_app_v8datamodel_SurfaceEnumPropDescriptor_setIndexValue.cpp.obj
 client_app_v8datamodel_SurfaceEnumPropDescriptor_setIndexValueExtraA.cpp.obj
@@ -1319,8 +1319,8 @@ client_network_Replicator__004af9d0.cpp.obj
 client_network_RoundRobinPhysicsSender.cpp.obj
 client_network_RoundRobinSendPhysicsData.cpp.obj
 client_network_SignalDescImpl_fire.cpp.obj
-client_network_Stg1RefPropJointPart.cpp.obj
-client_network_Stg3RefPropInstances.cpp.obj
+client_app_reflection_RefPropDescriptor_JointPart.cpp.obj
+client_app_reflection_RefPropDescriptor_Instances.cpp.obj
 client_network_Streaming.cpp.obj
 client_network_StreamingExtraA.cpp.obj
 client_network_Streaming__00449440.cpp.obj
@@ -1430,7 +1430,7 @@ client_rendering_g3d_g3dcpp_Matrix4.cpp.obj
 client_rendering_g3d_g3dcpp_MeshAlg.cpp.obj
 client_rendering_g3d_g3dcpp_MeshAlgAdjacency.cpp.obj
 client_rendering_g3d_g3dcpp_MeshAlgWeld.cpp.obj
-client_rendering_g3d_g3dcpp_Minedxtp1122sharedmfcrocclaudeM03fc5222fed44800.cpp.obj
+client_rendering_g3d_g3dcpp_shared_count.cpp.obj
 client_rendering_g3d_g3dcpp_Netaddress.cpp.obj
 client_rendering_g3d_g3dcpp_Plane.cpp.obj
 client_rendering_g3d_g3dcpp_Prompt.cpp.obj
