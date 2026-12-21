@@ -597,7 +597,6 @@ libraries_crt_operator_new.cpp.obj
 client_app_util_Data_lt.cpp.obj
 client_app_util_BoostFunction_manage.cpp.obj
 client_app_util_VisitMethods.cpp.obj
-client_app_util_AtomicInt32.cpp.obj
 client_app_util_Boost.cpp.obj
 client_app_util_Boostmutex.cpp.obj
 client_app_util_BoundFuncDescInstances.cpp.obj
@@ -870,7 +869,6 @@ client_app_v8datamodel_Humanoid_renderMultiplayer.cpp.obj
 client_app_v8datamodel_ICameraOwner.cpp.obj
 client_app_v8datamodel_ICharacterSubject.cpp.obj
 client_app_v8datamodel_Iequipable.cpp.obj
-client_app_v8datamodel_Creator_Hint_create.cpp.obj
 client_app_v8datamodel_FactoryProductFlagCreator_create.cpp.obj
 client_app_v8datamodel_append.cpp.obj
 client_app_v8datamodel_InitStatics_PartInstance.cpp.obj
@@ -1077,7 +1075,6 @@ client_app_v8datamodel_MemberAddressGetters.cpp.obj
 client_app_v8datamodel_Creatable_LegacyHopperService_create.cpp.obj
 client_app_v8datamodel_StdVector_float_insertN.cpp.obj
 client_app_v8datamodel_sp_counted_base.cpp.obj
-client_app_v8datamodel_StatsItem_get.cpp.obj
 client_app_v8datamodel_func_005d2670.cpp.obj
 client_app_v8datamodel_func_005e2420.cpp.obj
 client_app_v8datamodel_DescribedCreatable_Weld.cpp.obj
@@ -1180,7 +1177,6 @@ libraries_xtp_RobloxBuild_Common_XTPPrintingDialog_SetPos.cpp.obj
 client_app_v8world_IMoving.cpp.obj
 client_app_v8world_IWorldStage.cpp.obj
 client_app_v8world_CellRange_shiftLevel.cpp.obj
-client_app_v8world_Vector3int32_floor.cpp.obj
 client_app_v8world_Joint.cpp.obj
 client_app_v8world_JointBuilder.cpp.obj
 client_app_v8world_JointStageEvents.cpp.obj
@@ -1595,7 +1591,6 @@ client_win_Binder_functorManager.cpp.obj
 client_win_holder_PropertyDescriptor.cpp.obj
 client_win_StringConverterCoordinateFrame_convertToString.cpp.obj
 client_win_IObjectSafetyRobloxImpl.cpp.obj
-client_win_CComContainedObject_CLuaFunction.cpp.obj
 client_win_InstanceExplorer.cpp.obj
 client_win_LDraw2RobloxMapRoot.cpp.obj
 client_win_LDrawEntityLifetime.cpp.obj
