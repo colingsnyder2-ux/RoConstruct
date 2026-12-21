@@ -18,7 +18,7 @@
 
 #include <afxwin.h>
 namespace RBX { const char* get_thread_name(); }
-#include "../../../native-donor-2007/LogManager.h"
+#include "MainLogManager.h"
 #include <atltime.h>
 #include <algorithm>
 #include <list>

@@ -1,7 +1,7 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/logfix /I{headers}/variants/mfc-import-length /I{headers}/variants/std-noinline-string /I{headers}
 #include <afxwin.h>
 namespace RBX { const char* get_thread_name(); }
-#include "../../../native-donor-2007/LogManager.h"
+#include "MainLogManager.h"
 #include "util/FileSystem.h"
 #include <G3D/Log.h>
 std::string MoveRelative(const char*, std::string);
