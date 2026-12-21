@@ -1,10 +1,10 @@
 // =============================================================================
-// Notifier_raise_World_2.cpp
+// Notifier_raise_Instance_AncestorChanged.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Notifier_raise_World_2.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Notifier_raise_Instance_AncestorChanged.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -25,6 +25,9 @@
 #include <boost/shared_ptr.hpp>
 #include <boost/any.hpp>
 #include "util/Events.h"
-#include "v8world/World.h"
+#include "v8tree/Instance.h"
 
-template void RBX::Notifier<RBX::World,RBX::AutoDestroy>::raise(RBX::AutoDestroy,RBX::Listener<RBX::World,RBX::AutoDestroy> *)const;
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
+template void RBX::Notifier<RBX::Instance,RBX::AncestorChanged>::raise(RBX::AncestorChanged,
+    RBX::Listener<RBX::Instance,RBX::AncestorChanged> *)const;

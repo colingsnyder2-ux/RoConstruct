@@ -1,10 +1,10 @@
 // =============================================================================
-// Notifier_raise_Instance_2.cpp
+// Primitive_getJoint.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Notifier_raise_Instance_2.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8world/Primitive_getJoint.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,18 +16,19 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <vector>
-#include <string>
-#include <memory>
-#include <map>
-#include <set>
-#include <algorithm>
-#include <boost/shared_ptr.hpp>
-#include <boost/any.hpp>
-#include "util/Events.h"
-#include "v8tree/Instance.h"
+#undef _RELEASEASSERT
+#define NATIVE_PRIMITIVE_NATIVE_BODY
+#include "v8world/Primitive.h"
+#include "v8world/Contact2008.h"
+#include "v8world/Joints2008.h"
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template void RBX::Notifier<RBX::Instance,RBX::AncestorChanged>::raise(RBX::AncestorChanged,
-    RBX::Listener<RBX::Instance,RBX::AncestorChanged> *)const;
+namespace RBX
+{
+
+// 005e7ae0 (INFERRED name, see Primitive2008.h): joints.edges[i] (data at +0x38), cast to Joint.
+Joint* Primitive::getJoint(int i) const
+{
+    return rbx_static_cast<Joint*>(joints.edges[i]);
+}
+
+}

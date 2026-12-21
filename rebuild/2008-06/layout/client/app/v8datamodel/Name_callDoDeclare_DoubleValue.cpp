@@ -1,10 +1,10 @@
 // =============================================================================
-// Notifier_raise_RunService_2.cpp
+// Name_callDoDeclare_DoubleValue.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/Notifier_raise_RunService_2.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Name_callDoDeclare_DoubleValue.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,18 +16,14 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <vector>
-#include <string>
-#include <memory>
-#include <map>
-#include <set>
-#include <algorithm>
-#include <boost/shared_ptr.hpp>
-#include <boost/any.hpp>
-#include "util/Events.h"
-#include "util/RunStateOwner.h"
+#include "v8datamodel/BodyMovers.h"
+#include "v8datamodel/Rocket.h"
+#include "v8datamodel/DebrisService.h"
+#include "v8datamodel/Seat.h"
+#include "v8datamodel/Sparkles.h"
+#include "v8datamodel/Value.h"
+#define CREATOR(C, D, N) template const RBX::ICreator& RBX::FactoryProduct<C, D, N>::getCreator();
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
-template void RBX::Notifier<RBX::RunService,RBX::RunState>::raise(RBX::RunState,RBX::Listener<RBX::RunService,
-    RBX::RunState> *)const;
+template void RBX::Name::callDoDeclare<RBX::sDoubleValue>(void);
