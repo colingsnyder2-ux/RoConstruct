@@ -1,10 +1,10 @@
 // =============================================================================
-// KernelArrays.cpp
+// GuidReadableString.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/KernelArrays.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/GuidReadableString.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,15 +16,15 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <G3D/Array.h>
+#define _CRT_SECURE_NO_DEPRECATE
+#include "util/Guid.h"
+#include <algorithm>
+#include <stdio.h>
 
 namespace RBX
 {
-	class Point;
-	class Connector;
+	std::string Guid::readableString(int scopeLength) const
+	{
+		return this->data.readableString(4);
+	}
 }
-
-template void G3D::Array<RBX::Connector*>::resize(int, bool);
-template void G3D::Array<RBX::Connector*>::append(RBX::Connector* const&);
-template void G3D::Array<RBX::Point*>::resize(int, bool);
-template void G3D::Array<RBX::Point*>::append(RBX::Point* const&);

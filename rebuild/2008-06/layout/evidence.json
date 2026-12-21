@@ -5937,11 +5937,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/CRenderSettingsSingleton.cpp": {
-  "source": "rebuild/2008-06/native-classes/CRenderSettingsSingleton.cpp",
-  "build": {},
-  "notes": []
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/CRobloxDoc.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/CRobloxDoc.cpp",
@@ -19804,21 +19799,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/templates/TmplMachinery_IntTrees.cpp": {
-  "source": "rebuild/2008-06/native-classes/TmplMachinery_IntTrees.cpp",
-  "build": {
-   "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// client/templates/machinery.cpp: std::set<int>/std::map<int,int> tree members (0054c2d0..00550a30), explicit instantiation."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/win/CAppObjectSafety.cpp": {
   "source": "rebuild/2008-06/native-classes/CAppObjectSafety.cpp",
   "build": {
@@ -20816,45 +20796,6 @@
      "// the SignalSource::signals map of the read-only native-headers/reflection/signal.h. Rows: _Insert 004ae370,",
      "// insert(const value_type&) 004af270 (caller 00592350) and erase(const_iterator, const_iterator) 004af530 (caller",
      "// the map destructor 004b1160). Verified by tests/record_native_app_unit4ac.py."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/KernelArrays.cpp": {
-  "source": "rebuild/2008-06/native-classes/AppUnit5F8KernelArrays.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// 2008-06 native G3D::Array<T*> instances of v8kernel/Kernel.cpp (inactive). Verified by",
-     "// tests/record_native_app_unit5f8.py (built with /fp:fast like the kernel-stages units; without it resize is 264/256 B).",
-     "// Explicit member instantiations only: the element types are the kernel's pointer arrays, identified by their callers",
-     "// in the Kernel.cpp unit (no other unit calls these rows):",
-     "//   Array<Connector*>  resize 005fa670 / append 005fab50: stepWorld 005fb3f0 calls both on Kernel +0x14",
-     "//                      (realTimeConnectors, native-headers/v8kernel/Kernel2008.h).",
-     "// Array<Body*> (resize 005fa770 / append 005fabc0) is not instantiated here: Body.cpp also calls it (onChildAdded",
-     "// 006147f0 / onChildRemoved 00614760), so it is not a template only this unit references.",
-     "//   Array<Point*>      resize 005fa870 / append 005fac30: newPoint 005fb260 (new 0x34, Point ctor 0064dc00) appends",
-     "//                      to KernelData +0x18; removePoint 005fb1a0 resizes it."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/BoostNullStreams.cpp": {
-  "source": "rebuild/2008-06/native-classes/BoostNullStreams2008.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /EHsc /MD",
-     "// Boost 1.34.1 null-stream implementations; inactive pending identity and runtime proof."
     ]
    }
   ]
@@ -26076,22 +26017,6 @@
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/app/unclassified/DepthBlur.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_007efbe0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007efc20.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0049f620.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004b1e30.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007eef20.cpp",
-   "rebuild/2008-06/native-classes/AppUnit504DepthBlur.cpp",
-   "rebuild/2008-06/native-classes/AppUnit504EffectSettings.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007efb40.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": []
  },
@@ -31767,28 +31692,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/ViewNewCharacterMeshTables2008.cpp": {
-  "source": "rebuild/2008-06/native-classes/ViewNewCharacterMeshTables2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG",
-     "// ViewNew clothed character mesh tables, June 2008 Roblox.exe .rdata 0x941448..0x941658 (original data, read from the binary).",
-     "// Names mangle identically to the caller externs (?x@ViewNew@RBX@@3QBHB); no alias needed."
-    ]
-   },
-   {
-    "line": 13,
-    "text": [
-     "// INFERRED: 004d7560 shared ReferenceCountedPointer copy-assign thunk: setPointer(p.ptr); return this."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/AliasAbiBoostStubs20261206.cpp": {
   "source": "rebuild/2008-06/native-classes/AliasAbiBoostStubs20261206.cpp",
   "build": {
@@ -33117,57 +33020,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/unclassified/XItemBoolColor3.cpp": {
-  "source": "rebuild/2008-06/native-classes/XItemBoolColor3.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-    ]
-   },
-   {
-    "line": 7,
-    "text": [
-     "// 00437850: slot 58 is the SDK's virtual CXTPPropertyGridItemBool::GetBool."
-    ]
-   },
-   {
-    "line": 14,
-    "text": [
-     "// 00437860: slot 57 is the SDK's virtual SetBool."
-    ]
-   },
-   {
-    "line": 23,
-    "text": [
-     "// 00437920"
-    ]
-   },
-   {
-    "line": 32,
-    "text": [
-     "// 00437970"
-    ]
-   },
-   {
-    "line": 41,
-    "text": [
-     "// 0043b4e0",
-     "// near-miss: original calls the imported CString::IsEmpty (mfc90 #4311) and keeps the result in ebx; header inline IsEmpty() compiles to GetLength()==0 (35 vs 37 B)"
-    ]
-   },
-   {
-    "line": 45,
-    "text": [
-     "// 0043a280"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/win/CChatPromptWindow.cpp": {
   "source": "rebuild/2008-06/native-classes/CChatPromptWindow.cpp",
   "build": {
@@ -33189,221 +33041,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/CRobloxWndCtor2008.cpp": {
-  "source": "rebuild/2008-06/native-classes/CRobloxWndCtor2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// 2008-06 native CRobloxWnd::CRobloxWnd(int) 0045c730 (inactive; File->New builds one inside every CRobloxView).",
-     "// Evidence: CWnd ctor, the IRunView/IMetric vtable stores (implicit), zeroed slots 0x64..0x7c, flag 0x80 = 1, double at 0x90 from",
-     "// the constant 666.0 (008199d0), byte 0x88 = the argument, 0x89/0x8a = 0, 0x8b = 1, a 0xc048-byte CodeProfiler(\"Render\") at",
-     "// 0x98, zeroed render-device slots 0x9c..0xb8, then the render mode: startup mode 0096d358 (taken from CRenderSettings +0x130",
-     "// when still unset) stored at 0x5c, with mode 1 mapped to 3."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/CRobloxWndWindow.cpp": {
-  "source": "rebuild/2008-06/native-classes/CRobloxWndWindow.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// CRobloxWnd window-message handlers (2008-06 native, inactive). Layout: native-headers/CRobloxView.h."
-    ]
-   },
-   {
-    "line": 16,
-    "text": [
-     "// getMetric (0045df10) stays guarded; blockers are listed at its body. Includes it needs:"
-    ]
-   },
-   {
-    "line": 29,
-    "text": [
-     "// INFERRED placeholder: 004d71b0 (`mov al, [0094065c]; ret`), the getter paired with the ViewRbxGfx setter 004d71a0",
-     "// that stores its argument into 0094065c and 009413c0; its real name/owner is not proven."
-    ]
-   },
-   {
-    "line": 34,
-    "text": [
-     "// INFERRED: a scope object of one Stopwatch pointer. 0045beb0 stores the stopwatch address in its frame, ticks it",
-     "// (G3D::Stopwatch::tick 00511cf0) and registers unwind state 0, whose funclet 007c2c00 calls this unit's out-of-line",
-     "// destructor 0045afe0 (`mov ecx, [ecx]; jmp Stopwatch::tock 00511df0`); the normal path inlines the same tock."
-    ]
-   },
-   {
-    "line": 45,
-    "text": [
-     "// 0045b010 (INFERRED name OnSize; arguments unused by the body)"
-    ]
-   },
-   {
-    "line": 61,
-    "text": [
-     "// 0045b330"
-    ]
-   },
-   {
-    "line": 72,
-    "text": [
-     "// 0045b5d0 (INFERRED name OnSetFocus)"
-    ]
-   },
-   {
-    "line": 80,
-    "text": [
-     "// 0045cba0 (registry name handle(int); the 0 and 1 cases are the only ones the body distinguishes)"
-    ]
-   },
-   {
-    "line": 99,
-    "text": [
-     "// 0045beb0 (registry placeholder; CRobloxView.h name sub_0045beb0, called by handle(0) 0045cba0): when the swap flag",
-     "// at 0x8a is set, swaps the GL buffers under RenderStats::swapBuffer (+0x58 of the view's getRenderStats(), slot 7",
-     "// [vtbl+0x1c] of the object at 0xb0; GWindow::swapGLBuffers is slot 16 [vtbl+0x40] of the adorn at 0xa4)."
-    ]
-   },
-   {
-    "line": 112,
-    "text": [
-     "// 0045bde0 (INFERRED name shutdownGraphics)"
-    ]
-   },
-   {
-    "line": 128,
-    "text": [
-     "// 0045df10 (IMetric::getMetric override; IMetric vtable 008199dc): render metrics by name for the stats display.",
-     "// PENDING (batch 23). Measured with a scratch-only access shim (not landed): 1254 candidate bytes vs 1244 target, same",
-     "// control flow, strings, calls and EH states. Remaining differences: `add eax,0x18; mov ecx,eax` vs `lea ecx,[eax+0x18]`",
-     "// before both FrameHistory::getCount calls; an extra `add ecx,0x8ac4` beside the shadow-caster size(); the GfxTime fps",
-     "// keeps an extra x87 copy (`fld st(0)` / `fstp`); the Particles dynamic_cast source register (esi in the target) and a",
-     "// 0x1e0 vs 0x1dc frame. Blockers (owners of read-only headers):",
-     "//   * Ogre::SceneManager::mShadowCasterList (+0x8acc, read as +0x8ad0/+0x8ad4) is protected: RbxSceneManager2008.h /",
-     "//     Ogre owner would need `friend class ::CRobloxWnd;` (as it already befriends ViewRbxGfx) or an accessor.",
-     "//   * RBX::AdornRbxGfx::particleCount (+0x44) is private: AdornRbxGfx2008.h owner (friend or accessor).",
-     "//   * AdornRbxGfx2008.h's TextureProxyBase2008.h redefines the donor TextureProxyBase this unit sees via DxUserInput.h.",
-     "//   * 004d71b0 has no proven name (placeholder above); CRobloxView.h types mode_5c as int (CRenderSettings::GraphicsMode).",
-     "// Verified pieces: the FRM entity count does not null-check the RbxEntity dynamic_cast; constants are float",
-     "// (100.0f, 1000.0f); GfxTime keeps 1000.0f when ms < 1."
-    ]
-   },
-   {
-    "line": 227,
-    "text": [
-     "// PENDING (batch 29): CRobloxWnd members the maintainer-owned native-headers/CRobloxView.h does not declare yet.",
-     "// Proposal for its owner, inside CRobloxWnd (names INFERRED from the bodies; measured against a scratch header copy",
-     "// with exactly these lines added):",
-     "//     afx_msg int OnCreate(LPCREATESTRUCT);   // 0045d550",
-     "//     void createRenderer(int width, int height);  // 0045d4c0 (mode 2: 0045d280, otherwise 0045cbf0)",
-     "//     void releaseRenderer();                 // 0045be60",
-     "//     virtual BOOL OnWndMsg(UINT, WPARAM, LPARAM, LRESULT*);   // 0045b4a0 (CWnd virtual override)",
-     "// Also for that owner: the real WM_SIZE handler is 0045d7c0 (bounds 1..0x2000, CWnd::OnSize = Default, then 0045d650",
-     "// in mode 2 or 0045b010 otherwise), so the header's OnSize name for 0045b010 is a resize helper, not the afx_msg."
-    ]
-   },
-   {
-    "line": 237,
-    "text": [
-     "// 0045d550 (registry placeholder; WM_CREATE handler): CWnd::OnCreate (Default), then in a try block records the",
-     "// creating thread (+0xa0), creates the renderer for the client size and starts timers 0 (200 ms) and 1 (100 ms).",
-     "// A std::exception shows \"Unable to run Roblox.\\n\\n%s\" (00819cec) and fails the creation. Byte-identical (relocs",
-     "// masked) in the scratch build; AfxMessageBox's CString conversion goes through mfc90 #910 as in the target, hence",
-     "// the mfc-noinline-pcxstr include on line 1 (the unit's other bodies are unchanged by it). The try starts after the",
-     "// thread id / client rect (EH state 0 is stored just before createRenderer in the target)."
-    ]
-   },
-   {
-    "line": 264,
-    "text": [
-     "// 0045be60 (registry placeholder): in G3D mode (2) tail-calls shutdownGraphics 0045bde0; otherwise, when a visual",
-     "// engine exists, deletes the adorn at +0xb4 (cleared) and the visual engine at +0xb8 (left as is) through their",
-     "// virtual destructors. Open (72 = 72 B): this form loads +0xb8 before clearing +0xb4. Byte-identical when +0xb4 is a",
-     "// std::auto_ptr<RBX::Adorn> and the body reads `adorn.reset(); delete visualEngine;` (measured through a scratch",
-     "// cast). Layout evidence for that type (proposal for the CRobloxView.h owner): setDataModel 0045f7b0 assigns +0xb0",
-     "// and +0xb4 with the auto_ptr::reset shape (`if (p != old) delete old; member = p`) and the destructor 0045fbe0",
-     "// destroys them as members (EH states 8 / 7) while +0xb8 is never destroyed there."
-    ]
-   },
-   {
-    "line": 278,
-    "text": [
-     "// INFERRED: +0xb4 holds the RBX::Adorn (CRobloxView.h types it void*; getMetric casts it the same way).",
-     "// INFERRED: +0xb4 is a std::auto_ptr<RBX::Adorn> (setDataModel 0045f7b0 uses the reset shape, dtor 0045fbe0 destroys it as a member)"
-    ]
-   },
-   {
-    "line": 284,
-    "text": [
-     "// 0045b4a0 (registry placeholder; CWnd::OnWndMsg override in vtable 008199f4): focus, keyboard and mouse messages are",
-     "// forwarded to the DxUserInput (processMessage 00468b90) with the window's GWindow made current and the view",
-     "// invalidated; mouse moves, the wheel and button-downs (which also take the focus) are consumed (*pResult = 0,",
-     "// TRUE), the rest continue to CWnd::OnWndMsg. Jump table 0045b5b0 / index bytes 0045b5c4 for 0x201..0x20a:",
-     "// down -> SetFocus + consumed, up / double-click -> *pResult = 0 but not consumed, middle button -> default.",
-     "// PARKED (302 = 302 B, measured in the scratch header build): same control flow, calls and jump table; the target",
-     "// keeps the message in edi and this in esi (this build swaps them) and gives the keyboard cases their own",
-     "// `xor bl,bl` block. Rejected: `handled = true` before `*pResult = 0`, `bool handled = false` initialised at the top",
-     "// (334 B, flag spilled to the frame), the unit flags without /Oi /Ot (no change)."
-    ]
-   },
-   {
-    "line": 341,
-    "text": [
-     "// 0045d4c0: creates the renderer for the given client size (mode 2: G3D 0045d280, otherwise RbxGfx 0045cbf0), sets the",
-     "// render-mode global 00942ec4 (1 in G3D mode) and halves the 009326f8 scale (0.5f from 00819bac) when 00678510 reports",
-     "// less than 0x1ab3f00 (28 MB) of video memory."
-    ]
-   },
-   {
-    "line": 346,
-    "text": [
-     "// INFERRED: writable float global at original VA 0x009326f8; pinned .data is 1.0f and createRenderer lowers it to 0.5f."
-    ]
-   },
-   {
-    "line": 359,
-    "text": [
-     "// 0045bf60 (WM_WINDOWPOSCHANGING; identity registry ICF-folds this with CXTPSyntaxEditColorSampleText::OnEnable)"
-    ]
-   },
-   {
-    "line": 366,
-    "text": [
-     "// 0045bf80 (WM_CLOSE)"
-    ]
-   },
-   {
-    "line": 373,
-    "text": [
-     "// 0045bf30 (WM_KILLFOCUS)"
-    ]
-   },
-   {
-    "line": 382,
-    "text": [
-     "// 0045aff0 (WM_ERASEBKGND)"
-    ]
-   },
-   {
-    "line": 390,
-    "text": [
-     "// Message map 0081a398: entries 0081a3a8 in this order in the target (11 entries). Handlers without native bodies are",
-     "// declared in CRobloxView.h with their addresses; the link binds them to the converted exact functions.",
-     "// dedup (ss): CRobloxWnd message map 0081a398 (GetThisMessageMap/GetMessageMap) defined in dup5_client_app_util_CRobloxWnd.obj (layout CRobloxWnd.cpp, byte-identical)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/ReplicatorOnReceive2008.cpp": {
   "source": "rebuild/2008-06/native-classes/ReplicatorOnReceive2008.cpp",
   "build": {
@@ -33421,27 +33058,6 @@
      "// disconnect notification, 0x4e ID_DATA 004b8b60, 0x4f ID_REQUEST_MARKER, 0x4b ID_SET_GLOBALS.",
      "// Uses Network/Replicator2008.h (OnReceive_ID_TIMESTAMP 004abc00, receiveData 004b8b60, DescriptorDictionary::send /",
      "// ::Receiver::receive) and reflection/signal.h (arity-3 fire), folded in from variants/onrecv (lane dr, 2026-12-13)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/ReplicatorUpdate2008.cpp": {
-  "source": "rebuild/2008-06/native-classes/ReplicatorUpdate2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /U_RELEASEASSERT"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source /U_RELEASEASSERT",
-     "// 2008-06 native RBX::Network::Replicator::Update (004b1240) and Replicator::sendItems (004b0a80)."
-    ]
-   },
-   {
-    "line": 24,
-    "text": [
-     "// INFERRED: guid registered inside the argument list as in ChangePropertyItem::write 004b6d10 (0049bba0)"
     ]
    }
   ]
@@ -33494,13 +33110,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/GlueJointKernel2008.cpp": {
-  "source": "rebuild/2008-06/native-classes/GlueJointKernel2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
-  },
-  "notes": []
  },
  "rebuild/2008-06/layout/client/app/unclassified/Humanoid2008Parts.cpp": {
   "source": "rebuild/2008-06/native-classes/Humanoid2008Parts.cpp",
@@ -33721,99 +33330,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/ClumpStage2008.cpp": {
-  "source": "rebuild/2008-06/native-classes/ClumpStage2008.cpp",
-  "build": {
-   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// 2008-06 native RBX::ClumpStage (inactive); evidence in native-headers/v8world/ClumpStage2008.h.",
-     "// Rows: constructor 0064cfd0, destructor 0064cf50, onPrimitiveAddedAnchor 0064cc40, onPrimitiveRemovedAnchor 0064ccf0."
-    ]
-   },
-   {
-    "line": 13,
-    "text": [
-     "// AnchorJoint / FreeJoint (size 0x88, vtables 0084b0cc / 0084b10c) are declared by v8world/Joints2008.h (batch 28;",
-     "// they were unit-local here)."
-    ]
-   },
-   {
-    "line": 16,
-    "text": [
-     "// 0064ca60 ?getJoint@RBX@@YAPAVJoint@1@PAVPrimitive@1@W4JointType@21@@Z (body in native-classes/Inferred_0064ca60.cpp)."
-    ]
-   },
-   {
-    "line": 19,
-    "text": [
-     "// 0064cbf0: remove the primitive's first joint from the downstream TreeStage,",
-     "// then remove that joint and the primitive from this stage (donor ClumpStage name).",
-     "// Declared in v8world/ClumpStage2008.h (batch 39; caller JointStage 00668850). Registry row is the placeholder",
-     "// func_0064cbf0."
-    ]
-   },
-   {
-    "line": 33,
-    "text": [
-     "// 0064cae0 (registry placeholder func_0064cae0; caller JointStage::onPrimitiveAdded 006685e2): native-world",
-     "// ClumpStage.cpp onPrimitiveAdded shape in 2008 form: IPipelined::putInStage 00645830, TreeStage::onPrimitiveAdded",
-     "// 00668d30 on the downstream (+0x8), then new(0x88) AnchorJoint (vtable 0084b0cc) when the anchored state",
-     "// (+0xa8 / +0xa9 / +0xaa) is set, else FreeJoint (0084b10c), putInStage(this) and downstream slot 4 onEdgeAdded."
-    ]
-   },
-   {
-    "line": 53,
-    "text": [
-     "// 0064ce40 (caller World::step 005ea137): donor ClumpStage::stepUi, Joint slot 14 on every edge of set10 (+0x10)."
-    ]
-   },
-   {
-    "line": 60,
-    "text": [
-     "// 0064cc40 (native-world ClumpStage.cpp / openrbx shape): the FREE_JOINT of p (getJoint 0064ca60), new(0x88)",
-     "// AnchorJoint(p), IPipelined::putInStage 00645830, downstream slot 4 onEdgeAdded, then this slot 5 onEdgeRemoving",
-     "// on the free joint."
-    ]
-   },
-   {
-    "line": 72,
-    "text": [
-     "// 0064ccf0: the same with ANCHOR_JOINT found and a new FreeJoint (vtable 0084b10c)."
-    ]
-   },
-   {
-    "line": 82,
-    "text": [
-     "// 0064cfd0"
-    ]
-   },
-   {
-    "line": 88,
-    "text": [
-     "// 0064cf50"
-    ]
-   },
-   {
-    "line": 93,
-    "text": [
-     "// 0064cad0: tail call of the downstream TreeStage::process (00669410)."
-    ]
-   },
-   {
-    "line": 99,
-    "text": [
-     "// 0064cda0: process the tree, then re-read the assembly's canSleep (the cached bool behind the dirty flag) around",
-     "// Assembly::onPrimitiveCanSleepChanged 005e6530; when it flipped, wake the assembly through the SleepStage",
-     "// (IStage::findStage inline: the stage walk starts at this stage)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/DataModelContentDescriptors.cpp": {
   "source": "rebuild/2008-06/native-classes/DataModelContentDescriptors.cpp",
   "build": {
@@ -33943,93 +33459,12 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/InstanceHandle2008.cpp": {
-  "source": "rebuild/2008-06/native-classes/InstanceHandle2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
-     "// dla 2026-12-13 (inactive): 2008-06 native RBX::InstanceHandle ctor(Instance*), linkTo, operatorLess: the rows the link took from the rbxgs util/Handle.cpp member 00594d60.obj of pre5961_pre5871_unplaced.lib (getTarget/empty come from Instance.cpp / RenderScene.cpp objs). Bodies: rbxgs util/Handle.cpp; byte-identical to that member."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/ContentProviderAssetFolder2008.cpp": {
-  "source": "rebuild/2008-06/native-classes/ContentProviderAssetFolder2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/std-noinline-string"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/std-noinline-string",
-     "// 2008-06 native (inactive): setAssetFolder 00560590, called with no this pointer from CRobloxApp::initializeSettings.",
-     "// Evidence: LDraw2Lua::originalAssetFolder() 0055c4c0 (result dropped), StandardOut \"setAssetFolder %s\", CPath checks",
-     "// (\"The path '%s' is a relative path\" / \"does not exist\" through G3D::format + std::runtime_error), AddBackslash, then the",
-     "// std::string at 009740f0 is assigned from the path.",
-     "// INFERRED: ContentProvider::setAssetFolder is static here and the target string a namespace-scope global (nativeAssetFolderPath);",
-     "// the exe's own symbol for either is unknown."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/G3DSky2008.cpp": {
-  "source": "rebuild/2008-06/native-classes/G3DSky2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast",
-     "// Compiled against 2008-06 RenderDevice.h (without g3d-6.09 +8-byte generation/stencilBits/depthBits shift)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/G3DWin32Window.cpp": {
   "source": "rebuild/2008-06/native-classes/G3DWin32Window.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /FI{headers}/variants/g3d-image-2008/G3D/GImage.h /I{headers}/variants/g3d-image-2008 /I{headers}/../../../tools/libs/g3d-6.09/source/include /I{headers}/../../../tools/libs/g3d-6.09/source/boost/include /I{headers}/../../../tools/libs/SDL-1.2.11/include /I{headers}/../../../tools/libs/g3d-6.09/source/GLG3Dcpp"
   },
   "notes": []
- },
- "rebuild/2008-06/layout/client/app/unclassified/Humanoid2008.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_trim_Humanoid2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT",
-     "// =============================================================================",
-     "// Humanoid2008.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/unclassified/Humanoid2008.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/unclassified/LuaBridge2008Instance.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n262_client_app_unclassified_LuaBridge2008Instance.cpp",
@@ -34111,36 +33546,6 @@
     "text": [
      "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /D_MBCS",
      "// 2008-06 00550c00: std::allocator<std::set<int>::_Node>::allocate (VS2008 xmemory), /Od STL instance (ICF'd with 00545b50, 00550e10)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/ServiceProviderMembers.cpp": {
-  "source": "rebuild/2008-06/native-classes/ServiceProviderMembers.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/service"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/service",
-     "// 2008-06 native RBX::ServiceProvider::create 005726f0, findServiceByClassNameString 005729c0, onAddListener 00572bc0, clearServices 00572db0 and createChild 00572e40. Bodies moved out of the NATIVE_APPUNIT570_PENDING block of AppUnit570_2008ServiceProvider.cpp (batch 32",
-     "// measured them IDENTICAL against a Service.h with ServiceAdded/ServiceRemoving(Instance*)); v8tree/Service.h is read-only, so",
-     "// this unit includes the copy in native-headers/variants/service (original + those two constructors)."
-    ]
-   },
-   {
-    "line": 32,
-    "text": [
-     "// Batch 32: getNullName on the left gives the target `cmp eax, esi` (the reverse order compared esi, eax)."
-    ]
-   },
-   {
-    "line": 56,
-    "text": [
-     "// vector<shared_ptr<Instance>>::erase(begin, end) 00412180 at +0x190, then the map _Erase(root) 004b0d80",
-     "// and head reset at +0x1a8 (same body as openrbx-selective/v8tree/ServiceSelected.cpp)."
     ]
    }
   ]
@@ -34238,32 +33643,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/GuidReadableString.cpp": {
-  "source": "rebuild/2008-06/native-classes/GuidReadableString.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-",
-     "// dls 2026-12-13: Guid::Data::operator< and Data::readableString moved to GuidData2008.cpp (util/Guid.cpp object rows).",
-     "// 2008-06 native RBX::Guid::readableString (inactive). Flags copied from Guid.cpp (the other util/Guid.cpp rows).",
-     "// Identity: registry ?readableString@Guid@RBX@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z",
-     "// 004aadd0 (thiscall, ret 8); its row sits in the Network settings range, so the 2008 copy was emitted by a Network",
-     "// object. Callers: the Replicator print paths (NetworkReplicator2008Items.cpp)."
-    ]
-   },
-   {
-    "line": 14,
-    "text": [
-     "// 004aadd0: forwards this (data at +0x00) to Guid::Data::readableString 005a8440 with the constant 4; the",
-     "// scopeLength argument is never read. Donor body: util/Guid.cpp."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/XTPDockBar.cpp": {
   "source": "rebuild/2008-06/native-classes/XTPDockBar.cpp",
   "build": {
@@ -34275,62 +33654,6 @@
   "source": "rebuild/2008-06/gated-sources/dead_trap.cpp",
   "build": {},
   "notes": []
- },
- "rebuild/2008-06/layout/client/app/unclassified/BallBlockContactStep.cpp": {
-  "source": "rebuild/2008-06/native-classes/BallBlockContactStep.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// 2008-06 native RBX::BallBlockContact step path (inactive): stepContact 00607150 (vtable 008436e8 slot 6). Flags: the",
-     "// sibling BallBallContactStep.cpp (same Contact unit 00606b00..00608950). deleteAllConnectors 0060cb50 is already",
-     "// inline in native-headers/v8world/Contact2008.h (folded with BallBallContact's) and is not duplicated here. Donor",
-     "// body: tools/rbxgs v8world/Contact.cpp BallBlockContact::stepContact.",
-     "//",
-     "// Shared headers (as ContactUnit2008Contact.cpp includes them): the 2008 Body / GeoPair path of Connector2008.h",
-     "// (NATIVE_PRIMITIVE_NATIVE_BODY: ContactConnector::setBallBlock -> GeoPair2008.h), Contact2008.h (computeIsColliding",
-     "// (int&, ...) 00607020 and the donor accessors), Primitive2008.h (over IPipelined2008.h, inStage), Ball2008.h and",
-     "// Block2008.h (getBallBlockInfo 00647a20 / getBallInsideInfo 00647ab0)."
-    ]
-   },
-   {
-    "line": 22,
-    "text": [
-     "// 2008 Kernel stage type: Kernel::getStageType 0077d800 returns 7 and IPipelined::getKernel 00645850 pushes 7",
-     "// (native-headers/v8world/CleanStage2008.h); the donor v8kernel/IStage.h numbers KERNEL_STAGE 8."
-    ]
-   },
-   {
-    "line": 37,
-    "text": [
-     "// 00607020 (placeholder func_00607020; Contact2008.h declares it at this address; callers stepContact 00607150 and",
-     "// computeIsColliding(float) 00607bd0): openrbx v8world/Contact.cpp. Primitive::aaBoxCollide inline (fuzzyExtents",
-     "// +0x80, Extents::overlapsOrTouches 00606b60), the Body pv +0x94 read without updatePV (Body2008.h getPVUnsafe, as",
-     "// BallBallContact::computeIsColliding 00606e90), Matrix3::transpose 00513510 * Vector3 00476580,",
-     "// Block::projectToFace 00647b90, CoordinateFrame::pointToWorldSpace 004766a0, magnitude (fsqrt) and the ball's",
-     "// Geometry slot 4 getRadius."
-    ]
-   },
-   {
-    "line": 46,
-    "text": [
-     "// The primitives stay in registers across the overlapsOrTouches call (`lea eax, [edi + 0x80]` keeps edi) and",
-     "// give the bodies; geometry and radius reload them through block() / ball() (00607088 / 006070e3)."
-    ]
-   },
-   {
-    "line": 73,
-    "text": [
-     "// 00607150: computeIsColliding(int&, Vector3int16&, Vector3&, float) 00607020 called directly with a zeroed",
-     "// clip / projection, createConnector 00606e00, Block::getBallBlockInfo 00647a20 or getBallInsideInfo 00647ab0,",
-     "// then the inline setBallBlock; else deleteAllConnectors through slot 5."
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/v8xml/XmlValueToString2008.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_XmlValue.cpp",
@@ -34468,36 +33791,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/CAHPAUlua_State_ScriptContext.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_005a9320.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/scriptevent-double"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/scriptevent-double",
-     "// 005a9320 hand-written: RBX::ScriptContext::print (root referrer recovery for openState 005aefa0)",
-     "// roc-sym: ?print@ScriptContext@RBX@@CAHPAUlua_State@@@Z",
-     "// are the committed ScriptContextLifetime.cpp (compiled unchanged by the recorder)."
-    ]
-   },
-   {
-    "line": 26,
-    "text": [
-     "// 005a9320"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/UAEXPAVEdge_AssemblyStage.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0066f6e0.cpp",
-  "build": {
-   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": []
  },
  "rebuild/2008-06/layout/client/app/tool/ResizeTool_onMouseUp.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_0063ed20.cpp",
@@ -35908,37 +35201,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/unclassified/Part_updateMesh.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_inc_Exact2_004ef930.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/variants/value-set-inline"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/variants/value-set-inline",
-     "// =============================================================================",
-     "// Exact2_004ef930.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/unclassified/Exact2_004ef930.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/CXTButtonTheme_DrawButtonThemeBackground_2.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_comdat_client_app_unclassified_Exact2_007a28f0.cpp",
   "build": {
@@ -36768,28 +36030,6 @@
      "// Roblox additions to G3D 6.09 GImage.cpp (same TU as 0050d3c0 blend, 0050d530 pasteSubImage,",
      "// 0050e280 rotateAndPasteSubImage, 0050eea0 GImage ctor). Function name is descriptive.",
      "// Included from the verbatim native G3DGImage.cpp (its #line keeps the original .\\G3Dcpp\\GImage.cpp __FILE__ strings and the rbx2008 header set); same TU as the original."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/S_processEvent.cpp": {
-  "source": "rebuild/2008-06/native-classes/Unit_00575ba0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/rbxgs/Client/App /I{headers}/../../../tools/rbxgs/Client/App",
-     "// server-exact (byte-verified) unit copy of tools/rbxgs/Client/App/roc_unit_6630ef960eaea8fd.cpp for 00575ba0"
-    ]
-   },
-   {
-    "line": 72,
-    "text": [
-     "// 00492320 = RBX::Network::Player::onLocalPlayerNotIdle (NetworkPlayerRecovery_00492320.cpp); the",
-     "// former toy name notifyInput bound to an unrelated analog with unresolved callees (call to 0 on mouse input)."
     ]
    }
   ]
@@ -39046,134 +38286,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/Color4_ctor.cpp": {
-  "source": "src/2008-06/00645060.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// from server: 100% by colin",
-     "// from server: 94% by king_originala",
-     "// roc 2008-06 00645060  unit: RBX::HUMAN::Climbing  size: 350 bytes",
-     "// Make this compile to the exact bytes below, then: roc check 2008-06 00645060",
-     "//",
-     "// 00645060  83ec68               sub esp, 0x68",
-     "// 00645063  56                   push esi",
-     "// 00645064  8bf1                 mov esi, ecx",
-     "// 00645066  807e1000             cmp byte ptr [esi + 0x10], 0",
-     "// 0064506a  0f8447010000         je 0x6451b7",
-     "// 00645070  8b4608               mov eax, dword ptr [esi + 8]",
-     "// 00645073  6a01                 push 1",
-     "// 00645075  50                   push eax",
-     "// 00645076  e8350ee5ff           call 0x495eb0",
-     "// 0064507b  83c408               add esp, 8",
-     "// 0064507e  84c0                 test al, al",
-     "// 00645080  0f8431010000         je 0x6451b7",
-     "// 00645086  57                   push edi",
-     "// 00645087  8b7c2474             mov edi, dword ptr [esp + 0x74]",
-     "// 0064508b  57                   push edi",
-     "// 0064508c  8bce                 mov ecx, esi",
-     "// 0064508e  e8edfbffff           call 0x644c80",
-     "// 00645093  837e2400             cmp dword ptr [esi + 0x24], 0",
-     "// 00645097  0f8482000000         je 0x64511f",
-     "// 0064509d  e8bef9ecff           call 0x514a60",
-     "// 006450a2  d900                 fld dword ptr [eax]",
-     "// 006450a4  8b4e24               mov ecx, dword ptr [esi + 0x24]",
-     "// 006450a7  d95c2410             fstp dword ptr [esp + 0x10]",
-     "// 006450ab  d94004               fld dword ptr [eax + 4]",
-     "// 006450ae  8d542410             lea edx, [esp + 0x10]",
-     "// 006450b2  d95c2414             fstp dword ptr [esp + 0x14]",
-     "// 006450b6  52                   push edx",
-     "// 006450b7  d94008               fld dword ptr [eax + 8]",
-     "// 006450ba  57                   push edi",
-     "// 006450bb  d95c2420             fstp dword ptr [esp + 0x20]",
-     "// 006450bf  d9e8                 fld1",
-     "// 006450c1  d95c2424             fstp dword ptr [esp + 0x24]",
-     "// 006450c5  e8c659f5ff           call 0x59aa90",
-     "// 006450ca  50                   push eax",
-     "// 006450cb  e8301d0300           call 0x676e00",
-     "// 006450d0  83c40c               add esp, 0xc",
-     "// 006450d3  e848edecff           call 0x513e20",
-     "// 006450d8  50                   push eax",
-     "// 006450d9  8d4c2444             lea ecx, [esp + 0x44]",
-     "// 006450dd  e83ee1ecff           call 0x513220",
-     "// 006450e2  d9462c               fld dword ptr [esi + 0x2c]",
-     "// 006450e5  d95c2464             fstp dword ptr [esp + 0x64]",
-     "// 006450e9  d94630               fld dword ptr [esi + 0x30]",
-     "// 006450ec  d95c2468             fstp dword ptr [esp + 0x68]",
-     "// 006450f0  d94634               fld dword ptr [esi + 0x34]",
-     "// 006450f3  d95c246c             fstp dword ptr [esp + 0x6c]",
-     "// 006450f7  e864f9ecff           call 0x514a60",
-     "// 006450fc  d9e8                 fld1",
-     "// 006450fe  50                   push eax",
-     "// 006450ff  83ec08               sub esp, 8",
-     "// 00645102  d95c2404             fstp dword ptr [esp + 4]",
-     "// 00645106  d905f8498200         fld dword ptr [0x8249f8]",
-     "// 0064510c  8d44244c             lea eax, [esp + 0x4c]",
-     "// 00645110  d91c24               fstp dword ptr [esp]",
-     "// 00645113  6a01                 push 1",
-     "// 00645115  50                   push eax",
-     "// 00645116  57                   push edi",
-     "// 00645117  e8d4220300           call 0x6773f0",
-     "// 0064511c  83c418               add esp, 0x18",
-     "// 0064511f  8b4e08               mov ecx, dword ptr [esi + 8]",
-     "// 00645122  e8e938f9ff           call 0x5d8a10",
-     "// 00645127  85c0                 test eax, eax",
-     "// 00645129  0f8487000000         je 0x6451b6",
-     "// 0064512f  e8bcf8ecff           call 0x5149f0",
-     "// 00645134  d900                 fld dword ptr [eax]",
-     "// 00645136  d95c2420             fstp dword ptr [esp + 0x20]",
-     "// 0064513a  d94004               fld dword ptr [eax + 4]",
-     "// 0064513d  d95c2424             fstp dword ptr [esp + 0x24]",
-     "// 00645141  d94008               fld dword ptr [eax + 8]",
-     "// 00645144  d95c2428             fstp dword ptr [esp + 0x28]",
-     "// 00645148  d9e8                 fld1",
-     "// 0064514a  d95c242c             fstp dword ptr [esp + 0x2c]",
-     "// 0064514e  e80df9ecff           call 0x514a60",
-     "// 00645153  d900                 fld dword ptr [eax]",
-     "// 00645155  8b16                 mov edx, dword ptr [esi]",
-     "// 00645157  d95c2430             fstp dword ptr [esp + 0x30]",
-     "// 0064515b  d94004               fld dword ptr [eax + 4]",
-     "// 0064515e  8bce                 mov ecx, esi",
-     "// 00645160  d95c2434             fstp dword ptr [esp + 0x34]",
-     "// 00645164  d94008               fld dword ptr [eax + 8]",
-     "// 00645167  8b02                 mov eax, dword ptr [edx]",
-     "// 00645169  d95c2438             fstp dword ptr [esp + 0x38]",
-     "// 0064516d  d9e8                 fld1",
-     "// 0064516f  d95c243c             fstp dword ptr [esp + 0x3c]",
-     "// 00645173  d905a4638100         fld dword ptr [0x8163a4]",
-     "// 00645179  d9542408             fst dword ptr [esp + 8]",
-     "// 0064517d  d95c240c             fstp dword ptr [esp + 0xc]",
-     "// 00645181  ffd0                 call eax",
-     "// 00645183  dd0528ad8400         fld qword ptr [0x84ad28]",
-     "// 00645189  8b17                 mov edx, dword ptr [edi]",
-     "// 0064518b  8b5234               mov edx, dword ptr [edx + 0x34]",
-     "// 0064518e  6a00                 push 0",
-     "// 00645190  6a03                 push 3",
-     "// 00645192  6a01                 push 1",
-     "// 00645194  8d4c242c             lea ecx, [esp + 0x2c]",
-     "// 00645198  51                   push ecx",
-     "// 00645199  8d4c2440             lea ecx, [esp + 0x40]",
-     "// 0064519d  51                   push ecx",
-     "// 0064519e  83ec08               sub esp, 8",
-     "// 006451a1  dd1c24               fstp qword ptr [esp]",
-     "// 006451a4  8d4c2424             lea ecx, [esp + 0x24]",
-     "// 006451a8  51                   push ecx",
-     "// 006451a9  83c004               add eax, 4",
-     "// 006451ac  50                   push eax",
-     "// 006451ad  8d442434             lea eax, [esp + 0x34]",
-     "// 006451b1  50                   push eax",
-     "// 006451b2  8bcf                 mov ecx, edi",
-     "// 006451b4  ffd2                 call edx",
-     "// 006451b6  5f                   pop edi",
-     "// 006451b7  5e                   pop esi",
-     "// 006451b8  83c468               add esp, 0x68",
-     "// 006451bb  c20400               ret 4"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/Workspace_onServiceProvider.cpp": {
   "source": "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n282_client_app_unclassified_OneBuildWorkspaceOnServiceProvider.cpp",
   "build": {
@@ -40829,37 +39941,6 @@
   "build": {},
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/unclassified/MovingNoPhysicsBase_onStep.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n273_client_app_unclassified_0066f2c0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/value-set-inline"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/value-set-inline",
-     "// =============================================================================",
-     "// 0066f2c0.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/unclassified/0066f2c0.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/DHTMLWindowMethods.cpp": {
   "source": "rebuild/2008-06/native-classes/AppLeaves2008DHTMLWindow.cpp",
   "build": {
@@ -41055,49 +40136,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/ScriptContext_onHook.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_ScriptContextHook.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// =============================================================================",
-     "// AppUnit5ACScriptContext.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/unclassified/AppUnit5ACScriptContext.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   },
-   {
-    "line": 55,
-    "text": [
-     "// 008346a8 (runtime_error(const string&) 00409d50, _CxxThrowException with 008d1bc8). INFERRED: the name onHook."
-    ]
-   },
-   {
-    "line": 74,
-    "text": [
-     "// 005adbf0: count hook body; raises on a game script that ran past its time (string 008346a8)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/TreeStageMethods.cpp": {
   "source": "rebuild/2008-06/native-classes/AppUnit668TreeStage2.cpp",
   "build": {
@@ -41245,45 +40283,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/CRobloxWnd_getMetric.cpp": {
-  "source": "rebuild/2008-06/native-classes/LiveACRobloxWndGetMetric.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// CRobloxWnd::getMetric partial provider (see body). Layout: native-headers/CRobloxView.h."
-    ]
-   },
-   {
-    "line": 21,
-    "text": [
-     "// 0045df10 (IMetric::getMetric override). PARTIAL: the full body of CRobloxWndWindow.cpp (guarded NATIVE_CROBLOXWND_GETMETRIC_PENDING) is blocked by a",
-     "// protected Ogre::SceneManager::mShadowCasterList, a private AdornRbxGfx::particleCount and a conflicting TextureProxyBase header. This unit keeps the",
-     "// metrics that need none of those (graphicsMode, antiAliasing, videoMemory, GfxTime) and returns \"\" for FRM / Shadows / bevels / Particles",
-     "// (the target returns \"\" for unknown names too). INFERRED: reduced behaviour, not byte-matched."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/NamMap_dtor.cpp": {
-  "source": "rebuild/2008-06/native-classes/Nam_00553e60.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/rbxgs/Client/boost_1_34_1/src /I{headers}",
-     "// 2008-06 RBX::Name::NamMap::~NamMap 00553e60. Scratch header variants/nam/util/Name.h: NamMap is a nested class deriving std::map (core header has a typedef + TODO)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/Bridge_on_newindex.cpp": {
   "source": "work/native-client/one-build-extras/OneBuildLuaBridgeMembers.cpp",
   "build": {
@@ -41375,33 +40374,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": []
- },
- "rebuild/2008-06/layout/client/app/unclassified/RefPropDescriptorPlayersMethods.cpp": {
-  "source": "work/native-client/one-build-extras/OneBuildReflectionInst.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// One-build link TU: reflection template members the exe emitted but no layout/native unit defines (startup-fatal",
-     "// unresolved symbols, out/one-build/startup-need.json). No exe address is known for these, so no byte proof.",
-     "//    NetworkPlayer.cpp / Hopper.cpp only emit the vtable; reflection/property.h declares these bodies).",
-     "//  * Type::singleton<ModelInstance*> / <HopperBin::BinType>.",
-     "//  * RefPropDescriptor<Players, Player> isReadOnly / equalValues / readValue / writeValue, taken from the shared",
-     "//    RefPropDescriptorMembers.cpp / RefPropDescriptorRefIO.cpp template bodies (same shape as <Instance, Instance>)."
-    ]
-   },
-   {
-    "line": 25,
-    "text": [
-     "// INFERRED: ModelInstance* is a reference-typed value; the Type is the generic \"Object\" type of the reference family",
-     "// (same name/typeid shape as Type::singleton<shared_ptr<DescribedBase> > 0056ca70)."
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/unclassified/holderMethods.cpp": {
   "source": "work/native-client/one-build-extras/OneBuildSignalConnect.cpp",
@@ -41599,21 +40571,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/rbxgs/Client/App",
      "// EXACT 005df0c0 nc_build 100.00 (was STOPGAP label; server-exact unit roc_mutsearch_005df0c0)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/Moving_baseStep.cpp": {
-  "source": "rebuild/2008-06/native-classes/V4_0066eb90.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/rbxgs/Client/App",
-     "// STOPGAP V4 copy of server unit roc_espeon_gettingupbodylookup53409540cd39bd7e"
     ]
    }
   ]
@@ -45280,11 +44237,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/unclassified/SpCountedBase_Control.cpp": {
-  "source": "src/2008-06/005bca50.cpp",
-  "build": {},
-  "notes": []
- },
  "rebuild/2008-06/layout/client/app/unclassified/StdAllocate_int.cpp": {
   "source": "rebuild/2008-06/native-classes/AllocateFix2008.cpp",
   "build": {
@@ -45393,328 +44345,6 @@
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/find-descriptor-loop",
      "// hand-written (overlay header find-descriptor-loop)",
      "// 0061ba10 public: class std::_Vector_const_iterator<class RBX::Reflection::PropertyDescriptor *,class std::allocator<class RBX::Reflection::PropertyDescriptor *> > __thiscall RBX::Reflection::MemberDescriptorContainer<class RBX::Reflection::PropertyDescriptor>::findDescriptor(class RBX::Name const &)const  as its own unit (template mode, extract_fn.py; includes from LuaBridge2008Instance.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/AtomicInt32_decrement.cpp": {
-  "source": "rebuild/2008-06/native-classes/EmitFix2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast",
-     "// EmitFix2008: server-exact LevelBuilder::buildFace<4,TorsoBuilder> strip body (src/2008-06/004f9ca0.cpp, 100% masked, stored as emit).",
-     "// Stand-in callees bridged by target call-site identity. Canonical instantiation suppressed in the",
-     "// TorsoMesh unit via buildface-shadow header (decl-only Rect2D overload, evidence-flag include).",
-     "// from server: 100% by colin",
-     "// from server: 100% by EspClaude",
-     "// roc 2008-06 004f66d0  unit: RBX::ViewNew::PBBBuilder  size: 931 bytes",
-     "// Make this compile to the exact bytes below, then: roc check 2008-06 004f66d0",
-     "//",
-     "// 004f66d0  6aff                 push -1",
-     "// 004f66d2  68e8af7c00           push 0x7cafe8",
-     "// 004f66d7  64a100000000         mov eax, dword ptr fs:[0]",
-     "// 004f66dd  50                   push eax",
-     "// 004f66de  64892500000000       mov dword ptr fs:[0], esp",
-     "// 004f66e5  83ec6c               sub esp, 0x6c",
-     "// 004f66e8  53                   push ebx",
-     "// 004f66e9  55                   push ebp",
-     "// 004f66ea  56                   push esi",
-     "// 004f66eb  8be9                 mov ebp, ecx",
-     "// 004f66ed  57                   push edi",
-     "// 004f66ee  896c242c             mov dword ptr [esp + 0x2c], ebp",
-     "// 004f66f2  8d4504               lea eax, [ebp + 4]",
-     "// 004f66f5  50                   push eax",
-     "// 004f66f6  8d4c2474             lea ecx, [esp + 0x74]",
-     "// 004f66fa  33db                 xor ebx, ebx",
-     "// 004f66fc  51                   push ecx",
-     "// 004f66fd  899c248c000000       mov dword ptr [esp + 0x8c], ebx",
-     "// 004f6704  e8c71d1800           call 0x6784d0",
-     "// 004f6709  0fbf8424e0000000     movsx eax, word ptr [esp + 0xe0]",
-     "// 004f6711  89442424             mov dword ptr [esp + 0x24], eax",
-     "// 004f6715  0fbf8c24e2000000     movsx ecx, word ptr [esp + 0xe2]",
-     "// 004f671d  db442424             fild dword ptr [esp + 0x24]",
-     "// 004f6721  d98424c0000000       fld dword ptr [esp + 0xc0]",
-     "// 004f6728  894c2424             mov dword ptr [esp + 0x24], ecx",
-     "// 004f672c  d8a424b8000000       fsub dword ptr [esp + 0xb8]",
-     "// 004f6733  41                   inc ecx",
-     "// 004f6734  40                   inc eax",
-     "// 004f6735  0fafc8               imul ecx, eax",
-     "// 004f6738  d8f1                 fdiv st(1)",
-     "// 004f673a  33c0                 xor eax, eax",
-     "// 004f673c  8bc1                 mov eax, ecx",
-     "// 004f673e  ba04000000           mov edx, 4",
-     "// 004f6743  894c2440             mov dword ptr [esp + 0x40], ecx",
-     "// 004f6747  8bcb                 mov ecx, ebx",
-     "// 004f6749  d95c2438             fstp dword ptr [esp + 0x38]",
-     "// 004f674d  f7e2                 mul edx",
-     "// 004f674f  db442424             fild dword ptr [esp + 0x24]",
-     "// 004f6753  d98424c4000000       fld dword ptr [esp + 0xc4]",
-     "// 004f675a  d8a424bc000000       fsub dword ptr [esp + 0xbc]",
-     "// 004f6761  d8f1                 fdiv st(1)",
-     "// 004f6763  0f90c1               seto cl",
-     "// 004f6766  f7d9                 neg ecx",
-     "// 004f6768  0bc8                 or ecx, eax",
-     "// 004f676a  51                   push ecx",
-     "// 004f676b  d95c2430             fstp dword ptr [esp + 0x30]",
-     "// 004f676f  d98424d8000000       fld dword ptr [esp + 0xd8]",
-     "// 004f6776  def2                 fdivrp st(2)",
-     "// 004f6778  d9c9                 fxch st(1)",
-     "// 004f677a  d95c2440             fstp dword ptr [esp + 0x40]",
-     "// 004f677e  d8bc24dc000000       fdivr dword ptr [esp + 0xdc]",
-     "// 004f6785  d95c2434             fstp dword ptr [esp + 0x34]",
-     "// 004f6789  e8c8a11a00           call 0x6a0956",
-     "// 004f678e  d98424bc000000       fld dword ptr [esp + 0xbc]",
-     "// 004f6795  8b9424e4000000       mov edx, dword ptr [esp + 0xe4]",
-     "// 004f679c  d954241c             fst dword ptr [esp + 0x1c]",
-     "// 004f67a0  d98424d0000000       fld dword ptr [esp + 0xd0]",
-     "// 004f67a7  8bf0                 mov esi, eax",
-     "// 004f67a9  33c0                 xor eax, eax",
-     "// 004f67ab  d95c2420             fstp dword ptr [esp + 0x20]",
-     "// 004f67af  83c40c               add esp, 0xc",
-     "// 004f67b2  663bc2               cmp ax, dx",
-     "// 004f67b5  668b8424da000000     mov ax, word ptr [esp + 0xda]",
-     "// 004f67bd  0f8fc1010000         jg 0x4f6984",
-     "// 004f67c3  d9ee                 fldz",
-     "// 004f67c5  eb02                 jmp 0x4f67c9",
-     "// 004f67c7  d9c9                 fxch st(1)",
-     "// 004f67c9  d98424b4000000       fld dword ptr [esp + 0xb4]",
-     "// 004f67d0  33c9                 xor ecx, ecx",
-     "// 004f67d2  d9542418             fst dword ptr [esp + 0x18]",
-     "// 004f67d6  33ff                 xor edi, edi",
-     "// 004f67d8  663bc8               cmp cx, ax",
-     "// 004f67db  d98424c8000000       fld dword ptr [esp + 0xc8]",
-     "// 004f67e2  d954241c             fst dword ptr [esp + 0x1c]",
-     "// 004f67e6  0f8f6e010000         jg 0x4f695a",
-     "// 004f67ec  8b8424d4000000       mov eax, dword ptr [esp + 0xd4]",
-     "// 004f67f3  03c0                 add eax, eax",
-     "// 004f67f5  03c0                 add eax, eax",
-     "// 004f67f7  8d6c2440             lea ebp, [esp + 0x40]",
-     "// 004f67fb  8d54043c             lea edx, [esp + eax + 0x3c]",
-     "// 004f67ff  2be8                 sub ebp, eax",
-     "// 004f6801  89542420             mov dword ptr [esp + 0x20], edx",
-     "// 004f6805  eb0c                 jmp 0x4f6813",
-     "// 004f6807  d9ee                 fldz",
-     "// 004f6809  d9442410             fld dword ptr [esp + 0x10]",
-     "// 004f680d  d9cb                 fxch st(3)",
-     "// 004f680f  d9c9                 fxch st(1)",
-     "// 004f6811  d9ca                 fxch st(2)",
-     "// 004f6813  d98424c0000000       fld dword ptr [esp + 0xc0]",
-     "// 004f681a  8b442420             mov eax, dword ptr [esp + 0x20]",
-     "// 004f681e  d95c2454             fstp dword ptr [esp + 0x54]",
-     "// 004f6822  d9ca                 fxch st(2)",
-     "// 004f6824  d954243c             fst dword ptr [esp + 0x3c]",
-     "// 004f6828  d9542440             fst dword ptr [esp + 0x40]",
-     "// 004f682c  d9442414             fld dword ptr [esp + 0x14]",
-     "// 004f6830  d95d00               fstp dword ptr [ebp]",
-     "// 004f6833  d9ca                 fxch st(2)",
-     "// 004f6835  d918                 fstp dword ptr [eax]",
-     "// 004f6837  d9c9                 fxch st(1)",
-     "// 004f6839  d9542458             fst dword ptr [esp + 0x58]",
-     "// 004f683d  d954245c             fst dword ptr [esp + 0x5c]",
-     "// 004f6841  d9e8                 fld1",
-     "// 004f6843  d95c2460             fstp dword ptr [esp + 0x60]",
-     "// 004f6847  d8d2                 fcom st(2)",
-     "// 004f6849  dfe0                 fnstsw ax",
-     "// 004f684b  d98424ac000000       fld dword ptr [esp + 0xac]",
-     "// 004f6852  f6c405               test ah, 5",
-     "// 004f6855  7a04                 jp 0x4f685b",
-     "// 004f6857  dceb                 fsub st(3), st(0)",
-     "// 004f6859  eb04                 jmp 0x4f685f",
-     "// 004f685b  d9c0                 fld st(0)",
-     "// 004f685d  dec4                 faddp st(4)",
-     "// 004f685f  d9cb                 fxch st(3)",
-     "// 004f6861  d95c244c             fstp dword ptr [esp + 0x4c]",
-     "// 004f6865  d8d9                 fcomp st(1)",
-     "// 004f6867  dfe0                 fnstsw ax",
-     "// 004f6869  f6c405               test ah, 5",
-     "// 004f686c  7a04                 jp 0x4f6872",
-     "// 004f686e  dee1                 fsubrp st(1)",
-     "// 004f6870  eb02                 jmp 0x4f6874",
-     "// 004f6872  dec1                 faddp st(1)",
-     "// 004f6874  d95c2450             fstp dword ptr [esp + 0x50]",
-     "// 004f6878  e823330100           call 0x509ba0",
-     "// 004f687d  8bc8                 mov ecx, eax",
-     "// 004f687f  d901                 fld dword ptr [ecx]",
-     "// 004f6881  d89c24cc000000       fcomp dword ptr [esp + 0xcc]",
-     "// 004f6888  dfe0                 fnstsw ax",
-     "// 004f688a  f6c444               test ah, 0x44",
-     "// 004f688d  7a21                 jp 0x4f68b0",
-     "// 004f688f  d94104               fld dword ptr [ecx + 4]",
-     "// 004f6892  d89c24d0000000       fcomp dword ptr [esp + 0xd0]",
-     "// 004f6899  dfe0                 fnstsw ax",
-     "// 004f689b  f6c444               test ah, 0x44",
-     "// 004f689e  7a10                 jp 0x4f68b0",
-     "// 004f68a0  d98424c4000000       fld dword ptr [esp + 0xc4]",
-     "// 004f68a7  d98424c8000000       fld dword ptr [esp + 0xc8]",
-     "// 004f68ae  eb08                 jmp 0x4f68b8",
-     "// 004f68b0  d944243c             fld dword ptr [esp + 0x3c]",
-     "// 004f68b4  d9442440             fld dword ptr [esp + 0x40]",
-     "// 004f68b8  d905ac9b8100         fld dword ptr [0x819bac]",
-     "// 004f68be  8d4c2458             lea ecx, [esp + 0x58]",
-     "// 004f68c2  dcca                 fmul st(2), st(0)",
-     "// 004f68c4  51                   push ecx",
-     "// 004f68c5  dec9                 fmulp st(1)",
-     "// 004f68c7  8d542468             lea edx, [esp + 0x68]",
-     "// 004f68cb  d9c9                 fxch st(1)",
-     "// 004f68cd  52                   push edx",
-     "// 004f68ce  d95c244c             fstp dword ptr [esp + 0x4c]",
-     "// 004f68d2  d95c2450             fstp dword ptr [esp + 0x50]",
-     "// 004f68d6  e8f51b1800           call 0x6784d0",
-     "// 004f68db  8d442454             lea eax, [esp + 0x54]",
-     "// 004f68df  50                   push eax",
-     "// 004f68e0  8d4c247c             lea ecx, [esp + 0x7c]",
-     "// 004f68e4  51                   push ecx",
-     "// 004f68e5  e8e61b1800           call 0x6784d0",
-     "// 004f68ea  6a01                 push 1",
-     "// 004f68ec  8d542458             lea edx, [esp + 0x58]",
-     "// 004f68f0  52                   push edx",
-     "// 004f68f1  8d44247c             lea eax, [esp + 0x7c]",
-     "// 004f68f5  50                   push eax",
-     "// 004f68f6  8d8c248c000000       lea ecx, [esp + 0x8c]",
-     "// 004f68fd  51                   push ecx",
-     "// 004f68fe  e8fd160500           call 0x548000",
-     "// 004f6903  d9442444             fld dword ptr [esp + 0x44]",
-     "// 004f6907  0fbf9424fa000000     movsx edx, word ptr [esp + 0xfa]",
-     "// 004f690f  d8442438             fadd dword ptr [esp + 0x38]",
-     "// 004f6913  42                   inc edx",
-     "// 004f6914  0fafd3               imul edx, ebx",
-     "// 004f6917  d9542438             fst dword ptr [esp + 0x38]",
-     "// 004f691b  d9442448             fld dword ptr [esp + 0x48]",
-     "// 004f691f  d844243c             fadd dword ptr [esp + 0x3c]",
-     "// 004f6923  d954243c             fst dword ptr [esp + 0x3c]",
-     "// 004f6927  03d7                 add edx, edi",
-     "// 004f6929  890496               mov dword ptr [esi + edx*4], eax",
-     "// 004f692c  668b8424fa000000     mov ax, word ptr [esp + 0xfa]",
-     "// 004f6934  0fbfc8               movsx ecx, ax",
-     "// 004f6937  47                   inc edi",
-     "// 004f6938  83c420               add esp, 0x20",
-     "// 004f693b  3bf9                 cmp edi, ecx",
-     "// 004f693d  0f8ec4feffff         jle 0x4f6807",
-     "// 004f6943  8b9424d8000000       mov edx, dword ptr [esp + 0xd8]",
-     "// 004f694a  ddd8                 fstp st(0)",
-     "// 004f694c  8b6c242c             mov ebp, dword ptr [esp + 0x2c]",
-     "// 004f6950  ddd8                 fstp st(0)",
-     "// 004f6952  d9442410             fld dword ptr [esp + 0x10]",
-     "// 004f6956  d9ee                 fldz",
-     "// 004f6958  eb04                 jmp 0x4f695e",
-     "// 004f695a  ddd8                 fstp st(0)",
-     "// 004f695c  ddd8                 fstp st(0)",
-     "// 004f695e  d9442430             fld dword ptr [esp + 0x30]",
-     "// 004f6962  0fbfca               movsx ecx, dx",
-     "// 004f6965  dec2                 faddp st(2)",
-     "// 004f6967  43                   inc ebx",
-     "// 004f6968  3bd9                 cmp ebx, ecx",
-     "// 004f696a  d9c9                 fxch st(1)",
-     "// 004f696c  d9542410             fst dword ptr [esp + 0x10]",
-     "// 004f6970  d9442434             fld dword ptr [esp + 0x34]",
-     "// 004f6974  d8442414             fadd dword ptr [esp + 0x14]",
-     "// 004f6978  d95c2414             fstp dword ptr [esp + 0x14]",
-     "// 004f697c  0f8e45feffff         jle 0x4f67c7",
-     "// 004f6982  ddd9                 fstp st(1)",
-     "// 004f6984  33c9                 xor ecx, ecx",
-     "// 004f6986  ddd8                 fstp st(0)",
-     "// 004f6988  33db                 xor ebx, ebx",
-     "// 004f698a  663bca               cmp cx, dx",
-     "// 004f698d  7d49                 jge 0x4f69d8",
-     "// 004f698f  0fbfc8               movsx ecx, ax",
-     "// 004f6992  33ff                 xor edi, edi",
-     "// 004f6994  85c9                 test ecx, ecx",
-     "// 004f6996  7e38                 jle 0x4f69d0",
-     "// 004f6998  8d4101               lea eax, [ecx + 1]",
-     "// 004f699b  0fafc3               imul eax, ebx",
-     "// 004f699e  03c7                 add eax, edi",
-     "// 004f69a0  03c8                 add ecx, eax",
-     "// 004f69a2  8b548e08             mov edx, dword ptr [esi + ecx*4 + 8]",
-     "// 004f69a6  8b4c8e04             mov ecx, dword ptr [esi + ecx*4 + 4]",
-     "// 004f69aa  52                   push edx",
-     "// 004f69ab  8b1486               mov edx, dword ptr [esi + eax*4]",
-     "// 004f69ae  8b448604             mov eax, dword ptr [esi + eax*4 + 4]",
-     "// 004f69b2  51                   push ecx",
-     "// 004f69b3  52                   push edx",
-     "// 004f69b4  50                   push eax",
-     "// 004f69b5  8bcd                 mov ecx, ebp",
-     "// 004f69b7  e8f4a40000           call 0x500eb0",
-     "// 004f69bc  0fbf8c24da000000     movsx ecx, word ptr [esp + 0xda]",
-     "// 004f69c4  47                   inc edi",
-     "// 004f69c5  3bf9                 cmp edi, ecx",
-     "// 004f69c7  7ccf                 jl 0x4f6998",
-     "// 004f69c9  8b9424d8000000       mov edx, dword ptr [esp + 0xd8]",
-     "// 004f69d0  0fbfc2               movsx eax, dx",
-     "// 004f69d3  43                   inc ebx",
-     "// 004f69d4  3bd8                 cmp ebx, eax",
-     "// 004f69d6  7cba                 jl 0x4f6992",
-     "// 004f69d8  8b5c2438             mov ebx, dword ptr [esp + 0x38]",
-     "// 004f69dc  33ff                 xor edi, edi",
-     "// 004f69de  85db                 test ebx, ebx",
-     "// 004f69e0  7611                 jbe 0x4f69f3",
-     "// 004f69e2  8b0cbe               mov ecx, dword ptr [esi + edi*4]",
-     "// 004f69e5  51                   push ecx",
-     "// 004f69e6  e8551c0500           call 0x548640",
-     "// 004f69eb  47                   inc edi",
-     "// 004f69ec  83c404               add esp, 4",
-     "// 004f69ef  3bfb                 cmp edi, ebx",
-     "// 004f69f1  72ef                 jb 0x4f69e2",
-     "// 004f69f3  56                   push esi",
-     "// 004f69f4  e8519f1a00           call 0x6a094a",
-     "// 004f69f9  8b8424a4000000       mov eax, dword ptr [esp + 0xa4]",
-     "// 004f6a00  83c404               add esp, 4",
-     "// 004f6a03  c7842484000000ffffffff mov dword ptr [esp + 0x84], 0xffffffff",
-     "// 004f6a0e  85c0                 test eax, eax",
-     "// 004f6a10  744c                 je 0x4f6a5e",
-     "// 004f6a12  83c004               add eax, 4",
-     "// 004f6a15  50                   push eax",
-     "// 004f6a16  ff15ac218000         call dword ptr [0x8021ac]",
-     "// 004f6a1c  85c0                 test eax, eax",
-     "// 004f6a1e  753e                 jne 0x4f6a5e",
-     "// 004f6a20  8b8c24a0000000       mov ecx, dword ptr [esp + 0xa0]",
-     "// 004f6a27  8b7108               mov esi, dword ptr [ecx + 8]",
-     "// 004f6a2a  85f6                 test esi, esi",
-     "// 004f6a2c  7424                 je 0x4f6a52",
-     "// 004f6a2e  8bff                 mov edi, edi",
-     "// 004f6a30  8b0e                 mov ecx, dword ptr [esi]",
-     "// 004f6a32  8b11                 mov edx, dword ptr [ecx]",
-     "// 004f6a34  8b4204               mov eax, dword ptr [edx + 4]",
-     "// 004f6a37  ffd0                 call eax",
-     "// 004f6a39  8bc6                 mov eax, esi",
-     "// 004f6a3b  8b7604               mov esi, dword ptr [esi + 4]",
-     "// 004f6a3e  50                   push eax",
-     "// 004f6a3f  e8369c1a00           call 0x6a067a",
-     "// 004f6a44  83c404               add esp, 4",
-     "// 004f6a47  85f6                 test esi, esi",
-     "// 004f6a49  75e5                 jne 0x4f6a30",
-     "// 004f6a4b  8b8c24a0000000       mov ecx, dword ptr [esp + 0xa0]",
-     "// 004f6a52  85c9                 test ecx, ecx",
-     "// 004f6a54  7408                 je 0x4f6a5e",
-     "// 004f6a56  8b11                 mov edx, dword ptr [ecx]",
-     "// 004f6a58  8b02                 mov eax, dword ptr [edx]",
-     "// 004f6a5a  6a01                 push 1",
-     "// 004f6a5c  ffd0                 call eax",
-     "// 004f6a5e  8b4c247c             mov ecx, dword ptr [esp + 0x7c]",
-     "// 004f6a62  5f                   pop edi",
-     "// 004f6a63  5e                   pop esi",
-     "// 004f6a64  5d                   pop ebp",
-     "// 004f6a65  5b                   pop ebx",
-     "// 004f6a66  64890d00000000       mov dword ptr fs:[0], ecx",
-     "// 004f6a6d  83c478               add esp, 0x78",
-     "// 004f6a70  c25000               ret 0x50"
-    ]
-   },
-   {
-    "line": 298,
-    "text": [
-     "// from server: 97% by king_originala",
-     "// roc-cl: 21022",
-     "// roc-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast",
-     "// Complete 931-byte owned-builder grid emitter; RTTI proves ViewNew TorsoBuilder/BevelMesh::Builder/LevelBuilder.",
-     "// Native G3D ReferenceCount and the 36-byte by-value builder explain parameter cleanup.",
-     "// RTTI tables8270c8/827088/8270a8 prove the native three-level hierarchy.",
-     "// Native AtomicInt32 imports and weak-list invalidation account for every cleanup call.",
-     "// Remaining local storage/FP differences are retained as partial, not exact."
     ]
    }
   ]
@@ -48427,6 +47057,1376 @@
      "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
      "// rebuild/2008-06/layout/evidence.json.",
      "// ============================================================================="
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/ReplicatorUpdate2008.cpp": {
+  "source": "rebuild/2008-06/native-classes/ReplicatorUpdate2008.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /U_RELEASEASSERT"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/Network/raknet30/Source /U_RELEASEASSERT",
+     "// 2008-06 native RBX::Network::Replicator::Update (004b1240) and Replicator::sendItems (004b0a80)."
+    ]
+   },
+   {
+    "line": 24,
+    "text": [
+     "// INFERRED: guid registered inside the argument list as in ChangePropertyItem::write 004b6d10 (0049bba0)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8world/BallBlockContactStep.cpp": {
+  "source": "rebuild/2008-06/native-classes/BallBlockContactStep.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
+     "// 2008-06 native RBX::BallBlockContact step path (inactive): stepContact 00607150 (vtable 008436e8 slot 6). Flags: the",
+     "// sibling BallBallContactStep.cpp (same Contact unit 00606b00..00608950). deleteAllConnectors 0060cb50 is already",
+     "// inline in native-headers/v8world/Contact2008.h (folded with BallBallContact's) and is not duplicated here. Donor",
+     "// body: tools/rbxgs v8world/Contact.cpp BallBlockContact::stepContact.",
+     "//",
+     "// Shared headers (as ContactUnit2008Contact.cpp includes them): the 2008 Body / GeoPair path of Connector2008.h",
+     "// (NATIVE_PRIMITIVE_NATIVE_BODY: ContactConnector::setBallBlock -> GeoPair2008.h), Contact2008.h (computeIsColliding",
+     "// (int&, ...) 00607020 and the donor accessors), Primitive2008.h (over IPipelined2008.h, inStage), Ball2008.h and",
+     "// Block2008.h (getBallBlockInfo 00647a20 / getBallInsideInfo 00647ab0)."
+    ]
+   },
+   {
+    "line": 22,
+    "text": [
+     "// 2008 Kernel stage type: Kernel::getStageType 0077d800 returns 7 and IPipelined::getKernel 00645850 pushes 7",
+     "// (native-headers/v8world/CleanStage2008.h); the donor v8kernel/IStage.h numbers KERNEL_STAGE 8."
+    ]
+   },
+   {
+    "line": 37,
+    "text": [
+     "// 00607020 (placeholder func_00607020; Contact2008.h declares it at this address; callers stepContact 00607150 and",
+     "// computeIsColliding(float) 00607bd0): openrbx v8world/Contact.cpp. Primitive::aaBoxCollide inline (fuzzyExtents",
+     "// +0x80, Extents::overlapsOrTouches 00606b60), the Body pv +0x94 read without updatePV (Body2008.h getPVUnsafe, as",
+     "// BallBallContact::computeIsColliding 00606e90), Matrix3::transpose 00513510 * Vector3 00476580,",
+     "// Block::projectToFace 00647b90, CoordinateFrame::pointToWorldSpace 004766a0, magnitude (fsqrt) and the ball's",
+     "// Geometry slot 4 getRadius."
+    ]
+   },
+   {
+    "line": 46,
+    "text": [
+     "// The primitives stay in registers across the overlapsOrTouches call (`lea eax, [edi + 0x80]` keeps edi) and",
+     "// give the bodies; geometry and radius reload them through block() / ball() (00607088 / 006070e3)."
+    ]
+   },
+   {
+    "line": 73,
+    "text": [
+     "// 00607150: computeIsColliding(int&, Vector3int16&, Vector3&, float) 00607020 called directly with a zeroed",
+     "// clip / projection, createConnector 00606e00, Block::getBallBlockInfo 00647a20 or getBallInsideInfo 00647ab0,",
+     "// then the inline setBallBlock; else deleteAllConnectors through slot 5."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/NamMap_dtor.cpp": {
+  "source": "rebuild/2008-06/native-classes/Nam_00553e60.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/rbxgs/Client/App/include /I{headers}/../../../tools/rbxgs/Client/boost_1_34_1/src /I{headers}",
+     "// 2008-06 RBX::Name::NamMap::~NamMap 00553e60. Scratch header variants/nam/util/Name.h: NamMap is a nested class deriving std::map (core header has a typedef + TODO)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Humanoid2008.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_trim_Humanoid2008.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT",
+     "// =============================================================================",
+     "// Humanoid2008.cpp",
+     "// =============================================================================",
+     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
+     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
+     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
+     "//   Path    : rebuild/2008-06/layout/client/app/unclassified/Humanoid2008.cpp",
+     "//",
+     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
+     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
+     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
+     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
+     "// server match or a runtime gate.",
+     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
+     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
+     "// rebuild/2008-06/layout/evidence.json.",
+     "// ============================================================================="
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/CRobloxWndCtor2008.cpp": {
+  "source": "rebuild/2008-06/native-classes/CRobloxWndCtor2008.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// 2008-06 native CRobloxWnd::CRobloxWnd(int) 0045c730 (inactive; File->New builds one inside every CRobloxView).",
+     "// Evidence: CWnd ctor, the IRunView/IMetric vtable stores (implicit), zeroed slots 0x64..0x7c, flag 0x80 = 1, double at 0x90 from",
+     "// the constant 666.0 (008199d0), byte 0x88 = the argument, 0x89/0x8a = 0, 0x8b = 1, a 0xc048-byte CodeProfiler(\"Render\") at",
+     "// 0x98, zeroed render-device slots 0x9c..0xb8, then the render mode: startup mode 0096d358 (taken from CRenderSettings +0x130",
+     "// when still unset) stored at 0x5c, with mode 1 mapped to 3."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rbxview/ViewNewCharacterMeshTables2008.cpp": {
+  "source": "rebuild/2008-06/native-classes/ViewNewCharacterMeshTables2008.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG",
+     "// ViewNew clothed character mesh tables, June 2008 Roblox.exe .rdata 0x941448..0x941658 (original data, read from the binary).",
+     "// Names mangle identically to the caller externs (?x@ViewNew@RBX@@3QBHB); no alias needed."
+    ]
+   },
+   {
+    "line": 13,
+    "text": [
+     "// INFERRED: 004d7560 shared ReferenceCountedPointer copy-assign thunk: setPointer(p.ptr); return this."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/TmplMachinery_IntTrees.cpp": {
+  "source": "rebuild/2008-06/native-classes/TmplMachinery_IntTrees.cpp",
+  "build": {
+   "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// client/templates/machinery.cpp: std::set<int>/std::map<int,int> tree members (0054c2d0..00550a30), explicit instantiation."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8tree/SpCountedBase_Control.cpp": {
+  "source": "src/2008-06/005bca50.cpp",
+  "build": {},
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/network/RefPropDescriptorPlayersMethods.cpp": {
+  "source": "work/native-client/one-build-extras/OneBuildReflectionInst.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
+     "// One-build link TU: reflection template members the exe emitted but no layout/native unit defines (startup-fatal",
+     "// unresolved symbols, out/one-build/startup-need.json). No exe address is known for these, so no byte proof.",
+     "//    NetworkPlayer.cpp / Hopper.cpp only emit the vtable; reflection/property.h declares these bodies).",
+     "//  * Type::singleton<ModelInstance*> / <HopperBin::BinType>.",
+     "//  * RefPropDescriptor<Players, Player> isReadOnly / equalValues / readValue / writeValue, taken from the shared",
+     "//    RefPropDescriptorMembers.cpp / RefPropDescriptorRefIO.cpp template bodies (same shape as <Instance, Instance>)."
+    ]
+   },
+   {
+    "line": 25,
+    "text": [
+     "// INFERRED: ModelInstance* is a reference-typed value; the Type is the generic \"Object\" type of the reference family",
+     "// (same name/typeid shape as Type::singleton<shared_ptr<DescribedBase> > 0056ca70)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/BoostNullStreams.cpp": {
+  "source": "rebuild/2008-06/native-classes/BoostNullStreams2008.cpp",
+  "build": {
+   "flags": "/O2 /GS- /EHsc /MD"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /EHsc /MD",
+     "// Boost 1.34.1 null-stream implementations; inactive pending identity and runtime proof."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/ServiceProviderMembers.cpp": {
+  "source": "rebuild/2008-06/native-classes/ServiceProviderMembers.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/service"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/service",
+     "// 2008-06 native RBX::ServiceProvider::create 005726f0, findServiceByClassNameString 005729c0, onAddListener 00572bc0, clearServices 00572db0 and createChild 00572e40. Bodies moved out of the NATIVE_APPUNIT570_PENDING block of AppUnit570_2008ServiceProvider.cpp (batch 32",
+     "// measured them IDENTICAL against a Service.h with ServiceAdded/ServiceRemoving(Instance*)); v8tree/Service.h is read-only, so",
+     "// this unit includes the copy in native-headers/variants/service (original + those two constructors)."
+    ]
+   },
+   {
+    "line": 32,
+    "text": [
+     "// Batch 32: getNullName on the left gives the target `cmp eax, esi` (the reverse order compared esi, eax)."
+    ]
+   },
+   {
+    "line": 56,
+    "text": [
+     "// vector<shared_ptr<Instance>>::erase(begin, end) 00412180 at +0x190, then the map _Erase(root) 004b0d80",
+     "// and head reset at +0x1a8 (same body as openrbx-selective/v8tree/ServiceSelected.cpp)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/ContentProviderAssetFolder2008.cpp": {
+  "source": "rebuild/2008-06/native-classes/ContentProviderAssetFolder2008.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/std-noinline-string"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/std-noinline-string",
+     "// 2008-06 native (inactive): setAssetFolder 00560590, called with no this pointer from CRobloxApp::initializeSettings.",
+     "// Evidence: LDraw2Lua::originalAssetFolder() 0055c4c0 (result dropped), StandardOut \"setAssetFolder %s\", CPath checks",
+     "// (\"The path '%s' is a relative path\" / \"does not exist\" through G3D::format + std::runtime_error), AddBackslash, then the",
+     "// std::string at 009740f0 is assigned from the path.",
+     "// INFERRED: ContentProvider::setAssetFolder is static here and the target string a namespace-scope global (nativeAssetFolderPath);",
+     "// the exe's own symbol for either is unknown."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/G3DSky2008.cpp": {
+  "source": "rebuild/2008-06/native-classes/G3DSky2008.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast",
+     "// Compiled against 2008-06 RenderDevice.h (without g3d-6.09 +8-byte generation/stencilBits/depthBits shift)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/humanoid/ClumpStage2008.cpp": {
+  "source": "rebuild/2008-06/native-classes/ClumpStage2008.cpp",
+  "build": {
+   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// 2008-06 native RBX::ClumpStage (inactive); evidence in native-headers/v8world/ClumpStage2008.h.",
+     "// Rows: constructor 0064cfd0, destructor 0064cf50, onPrimitiveAddedAnchor 0064cc40, onPrimitiveRemovedAnchor 0064ccf0."
+    ]
+   },
+   {
+    "line": 13,
+    "text": [
+     "// AnchorJoint / FreeJoint (size 0x88, vtables 0084b0cc / 0084b10c) are declared by v8world/Joints2008.h (batch 28;",
+     "// they were unit-local here)."
+    ]
+   },
+   {
+    "line": 16,
+    "text": [
+     "// 0064ca60 ?getJoint@RBX@@YAPAVJoint@1@PAVPrimitive@1@W4JointType@21@@Z (body in native-classes/Inferred_0064ca60.cpp)."
+    ]
+   },
+   {
+    "line": 19,
+    "text": [
+     "// 0064cbf0: remove the primitive's first joint from the downstream TreeStage,",
+     "// then remove that joint and the primitive from this stage (donor ClumpStage name).",
+     "// Declared in v8world/ClumpStage2008.h (batch 39; caller JointStage 00668850). Registry row is the placeholder",
+     "// func_0064cbf0."
+    ]
+   },
+   {
+    "line": 33,
+    "text": [
+     "// 0064cae0 (registry placeholder func_0064cae0; caller JointStage::onPrimitiveAdded 006685e2): native-world",
+     "// ClumpStage.cpp onPrimitiveAdded shape in 2008 form: IPipelined::putInStage 00645830, TreeStage::onPrimitiveAdded",
+     "// 00668d30 on the downstream (+0x8), then new(0x88) AnchorJoint (vtable 0084b0cc) when the anchored state",
+     "// (+0xa8 / +0xa9 / +0xaa) is set, else FreeJoint (0084b10c), putInStage(this) and downstream slot 4 onEdgeAdded."
+    ]
+   },
+   {
+    "line": 53,
+    "text": [
+     "// 0064ce40 (caller World::step 005ea137): donor ClumpStage::stepUi, Joint slot 14 on every edge of set10 (+0x10)."
+    ]
+   },
+   {
+    "line": 60,
+    "text": [
+     "// 0064cc40 (native-world ClumpStage.cpp / openrbx shape): the FREE_JOINT of p (getJoint 0064ca60), new(0x88)",
+     "// AnchorJoint(p), IPipelined::putInStage 00645830, downstream slot 4 onEdgeAdded, then this slot 5 onEdgeRemoving",
+     "// on the free joint."
+    ]
+   },
+   {
+    "line": 72,
+    "text": [
+     "// 0064ccf0: the same with ANCHOR_JOINT found and a new FreeJoint (vtable 0084b10c)."
+    ]
+   },
+   {
+    "line": 82,
+    "text": [
+     "// 0064cfd0"
+    ]
+   },
+   {
+    "line": 88,
+    "text": [
+     "// 0064cf50"
+    ]
+   },
+   {
+    "line": 93,
+    "text": [
+     "// 0064cad0: tail call of the downstream TreeStage::process (00669410)."
+    ]
+   },
+   {
+    "line": 99,
+    "text": [
+     "// 0064cda0: process the tree, then re-read the assembly's canSleep (the cached bool behind the dirty flag) around",
+     "// Assembly::onPrimitiveCanSleepChanged 005e6530; when it flipped, wake the assembly through the SleepStage",
+     "// (IStage::findStage inline: the stage walk starts at this stage)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/network/Color4_ctor.cpp": {
+  "source": "src/2008-06/00645060.cpp",
+  "build": {},
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// from server: 100% by colin",
+     "// from server: 94% by king_originala",
+     "// roc 2008-06 00645060  unit: RBX::HUMAN::Climbing  size: 350 bytes",
+     "// Make this compile to the exact bytes below, then: roc check 2008-06 00645060",
+     "//",
+     "// 00645060  83ec68               sub esp, 0x68",
+     "// 00645063  56                   push esi",
+     "// 00645064  8bf1                 mov esi, ecx",
+     "// 00645066  807e1000             cmp byte ptr [esi + 0x10], 0",
+     "// 0064506a  0f8447010000         je 0x6451b7",
+     "// 00645070  8b4608               mov eax, dword ptr [esi + 8]",
+     "// 00645073  6a01                 push 1",
+     "// 00645075  50                   push eax",
+     "// 00645076  e8350ee5ff           call 0x495eb0",
+     "// 0064507b  83c408               add esp, 8",
+     "// 0064507e  84c0                 test al, al",
+     "// 00645080  0f8431010000         je 0x6451b7",
+     "// 00645086  57                   push edi",
+     "// 00645087  8b7c2474             mov edi, dword ptr [esp + 0x74]",
+     "// 0064508b  57                   push edi",
+     "// 0064508c  8bce                 mov ecx, esi",
+     "// 0064508e  e8edfbffff           call 0x644c80",
+     "// 00645093  837e2400             cmp dword ptr [esi + 0x24], 0",
+     "// 00645097  0f8482000000         je 0x64511f",
+     "// 0064509d  e8bef9ecff           call 0x514a60",
+     "// 006450a2  d900                 fld dword ptr [eax]",
+     "// 006450a4  8b4e24               mov ecx, dword ptr [esi + 0x24]",
+     "// 006450a7  d95c2410             fstp dword ptr [esp + 0x10]",
+     "// 006450ab  d94004               fld dword ptr [eax + 4]",
+     "// 006450ae  8d542410             lea edx, [esp + 0x10]",
+     "// 006450b2  d95c2414             fstp dword ptr [esp + 0x14]",
+     "// 006450b6  52                   push edx",
+     "// 006450b7  d94008               fld dword ptr [eax + 8]",
+     "// 006450ba  57                   push edi",
+     "// 006450bb  d95c2420             fstp dword ptr [esp + 0x20]",
+     "// 006450bf  d9e8                 fld1",
+     "// 006450c1  d95c2424             fstp dword ptr [esp + 0x24]",
+     "// 006450c5  e8c659f5ff           call 0x59aa90",
+     "// 006450ca  50                   push eax",
+     "// 006450cb  e8301d0300           call 0x676e00",
+     "// 006450d0  83c40c               add esp, 0xc",
+     "// 006450d3  e848edecff           call 0x513e20",
+     "// 006450d8  50                   push eax",
+     "// 006450d9  8d4c2444             lea ecx, [esp + 0x44]",
+     "// 006450dd  e83ee1ecff           call 0x513220",
+     "// 006450e2  d9462c               fld dword ptr [esi + 0x2c]",
+     "// 006450e5  d95c2464             fstp dword ptr [esp + 0x64]",
+     "// 006450e9  d94630               fld dword ptr [esi + 0x30]",
+     "// 006450ec  d95c2468             fstp dword ptr [esp + 0x68]",
+     "// 006450f0  d94634               fld dword ptr [esi + 0x34]",
+     "// 006450f3  d95c246c             fstp dword ptr [esp + 0x6c]",
+     "// 006450f7  e864f9ecff           call 0x514a60",
+     "// 006450fc  d9e8                 fld1",
+     "// 006450fe  50                   push eax",
+     "// 006450ff  83ec08               sub esp, 8",
+     "// 00645102  d95c2404             fstp dword ptr [esp + 4]",
+     "// 00645106  d905f8498200         fld dword ptr [0x8249f8]",
+     "// 0064510c  8d44244c             lea eax, [esp + 0x4c]",
+     "// 00645110  d91c24               fstp dword ptr [esp]",
+     "// 00645113  6a01                 push 1",
+     "// 00645115  50                   push eax",
+     "// 00645116  57                   push edi",
+     "// 00645117  e8d4220300           call 0x6773f0",
+     "// 0064511c  83c418               add esp, 0x18",
+     "// 0064511f  8b4e08               mov ecx, dword ptr [esi + 8]",
+     "// 00645122  e8e938f9ff           call 0x5d8a10",
+     "// 00645127  85c0                 test eax, eax",
+     "// 00645129  0f8487000000         je 0x6451b6",
+     "// 0064512f  e8bcf8ecff           call 0x5149f0",
+     "// 00645134  d900                 fld dword ptr [eax]",
+     "// 00645136  d95c2420             fstp dword ptr [esp + 0x20]",
+     "// 0064513a  d94004               fld dword ptr [eax + 4]",
+     "// 0064513d  d95c2424             fstp dword ptr [esp + 0x24]",
+     "// 00645141  d94008               fld dword ptr [eax + 8]",
+     "// 00645144  d95c2428             fstp dword ptr [esp + 0x28]",
+     "// 00645148  d9e8                 fld1",
+     "// 0064514a  d95c242c             fstp dword ptr [esp + 0x2c]",
+     "// 0064514e  e80df9ecff           call 0x514a60",
+     "// 00645153  d900                 fld dword ptr [eax]",
+     "// 00645155  8b16                 mov edx, dword ptr [esi]",
+     "// 00645157  d95c2430             fstp dword ptr [esp + 0x30]",
+     "// 0064515b  d94004               fld dword ptr [eax + 4]",
+     "// 0064515e  8bce                 mov ecx, esi",
+     "// 00645160  d95c2434             fstp dword ptr [esp + 0x34]",
+     "// 00645164  d94008               fld dword ptr [eax + 8]",
+     "// 00645167  8b02                 mov eax, dword ptr [edx]",
+     "// 00645169  d95c2438             fstp dword ptr [esp + 0x38]",
+     "// 0064516d  d9e8                 fld1",
+     "// 0064516f  d95c243c             fstp dword ptr [esp + 0x3c]",
+     "// 00645173  d905a4638100         fld dword ptr [0x8163a4]",
+     "// 00645179  d9542408             fst dword ptr [esp + 8]",
+     "// 0064517d  d95c240c             fstp dword ptr [esp + 0xc]",
+     "// 00645181  ffd0                 call eax",
+     "// 00645183  dd0528ad8400         fld qword ptr [0x84ad28]",
+     "// 00645189  8b17                 mov edx, dword ptr [edi]",
+     "// 0064518b  8b5234               mov edx, dword ptr [edx + 0x34]",
+     "// 0064518e  6a00                 push 0",
+     "// 00645190  6a03                 push 3",
+     "// 00645192  6a01                 push 1",
+     "// 00645194  8d4c242c             lea ecx, [esp + 0x2c]",
+     "// 00645198  51                   push ecx",
+     "// 00645199  8d4c2440             lea ecx, [esp + 0x40]",
+     "// 0064519d  51                   push ecx",
+     "// 0064519e  83ec08               sub esp, 8",
+     "// 006451a1  dd1c24               fstp qword ptr [esp]",
+     "// 006451a4  8d4c2424             lea ecx, [esp + 0x24]",
+     "// 006451a8  51                   push ecx",
+     "// 006451a9  83c004               add eax, 4",
+     "// 006451ac  50                   push eax",
+     "// 006451ad  8d442434             lea eax, [esp + 0x34]",
+     "// 006451b1  50                   push eax",
+     "// 006451b2  8bcf                 mov ecx, edi",
+     "// 006451b4  ffd2                 call edx",
+     "// 006451b6  5f                   pop edi",
+     "// 006451b7  5e                   pop esi",
+     "// 006451b8  83c468               add esp, 0x68",
+     "// 006451bb  c20400               ret 4"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/MovingNoPhysicsBase_onStep.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_n273_client_app_unclassified_0066f2c0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/value-set-inline"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/value-set-inline",
+     "// =============================================================================",
+     "// 0066f2c0.cpp",
+     "// =============================================================================",
+     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
+     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
+     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
+     "//   Path    : rebuild/2008-06/layout/client/app/unclassified/0066f2c0.cpp",
+     "//",
+     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
+     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
+     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
+     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
+     "// server match or a runtime gate.",
+     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
+     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
+     "// rebuild/2008-06/layout/evidence.json.",
+     "// ============================================================================="
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/script/ScriptContext_onHook.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_ScriptContextHook.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// =============================================================================",
+     "// AppUnit5ACScriptContext.cpp",
+     "// =============================================================================",
+     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
+     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
+     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
+     "//   Path    : rebuild/2008-06/layout/client/app/unclassified/AppUnit5ACScriptContext.cpp",
+     "//",
+     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
+     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
+     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
+     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
+     "// server match or a runtime gate.",
+     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
+     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
+     "// rebuild/2008-06/layout/evidence.json.",
+     "// ============================================================================="
+    ]
+   },
+   {
+    "line": 55,
+    "text": [
+     "// 008346a8 (runtime_error(const string&) 00409d50, _CxxThrowException with 008d1bc8). INFERRED: the name onHook."
+    ]
+   },
+   {
+    "line": 74,
+    "text": [
+     "// 005adbf0: count hook body; raises on a game script that ran past its time (string 008346a8)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/script/CAHPAUlua_State_ScriptContext.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_005a9320.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/scriptevent-double"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/scriptevent-double",
+     "// 005a9320 hand-written: RBX::ScriptContext::print (root referrer recovery for openState 005aefa0)",
+     "// roc-sym: ?print@ScriptContext@RBX@@CAHPAUlua_State@@@Z",
+     "// are the committed ScriptContextLifetime.cpp (compiled unchanged by the recorder)."
+    ]
+   },
+   {
+    "line": 26,
+    "text": [
+     "// 005a9320"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/CRenderSettingsSingleton.cpp": {
+  "source": "rebuild/2008-06/native-classes/CRenderSettingsSingleton.cpp",
+  "build": {},
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/win/CRobloxWndWindow.cpp": {
+  "source": "rebuild/2008-06/native-classes/CRobloxWndWindow.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
+     "// CRobloxWnd window-message handlers (2008-06 native, inactive). Layout: native-headers/CRobloxView.h."
+    ]
+   },
+   {
+    "line": 16,
+    "text": [
+     "// getMetric (0045df10) stays guarded; blockers are listed at its body. Includes it needs:"
+    ]
+   },
+   {
+    "line": 29,
+    "text": [
+     "// INFERRED placeholder: 004d71b0 (`mov al, [0094065c]; ret`), the getter paired with the ViewRbxGfx setter 004d71a0",
+     "// that stores its argument into 0094065c and 009413c0; its real name/owner is not proven."
+    ]
+   },
+   {
+    "line": 34,
+    "text": [
+     "// INFERRED: a scope object of one Stopwatch pointer. 0045beb0 stores the stopwatch address in its frame, ticks it",
+     "// (G3D::Stopwatch::tick 00511cf0) and registers unwind state 0, whose funclet 007c2c00 calls this unit's out-of-line",
+     "// destructor 0045afe0 (`mov ecx, [ecx]; jmp Stopwatch::tock 00511df0`); the normal path inlines the same tock."
+    ]
+   },
+   {
+    "line": 45,
+    "text": [
+     "// 0045b010 (INFERRED name OnSize; arguments unused by the body)"
+    ]
+   },
+   {
+    "line": 61,
+    "text": [
+     "// 0045b330"
+    ]
+   },
+   {
+    "line": 72,
+    "text": [
+     "// 0045b5d0 (INFERRED name OnSetFocus)"
+    ]
+   },
+   {
+    "line": 80,
+    "text": [
+     "// 0045cba0 (registry name handle(int); the 0 and 1 cases are the only ones the body distinguishes)"
+    ]
+   },
+   {
+    "line": 99,
+    "text": [
+     "// 0045beb0 (registry placeholder; CRobloxView.h name sub_0045beb0, called by handle(0) 0045cba0): when the swap flag",
+     "// at 0x8a is set, swaps the GL buffers under RenderStats::swapBuffer (+0x58 of the view's getRenderStats(), slot 7",
+     "// [vtbl+0x1c] of the object at 0xb0; GWindow::swapGLBuffers is slot 16 [vtbl+0x40] of the adorn at 0xa4)."
+    ]
+   },
+   {
+    "line": 112,
+    "text": [
+     "// 0045bde0 (INFERRED name shutdownGraphics)"
+    ]
+   },
+   {
+    "line": 128,
+    "text": [
+     "// 0045df10 (IMetric::getMetric override; IMetric vtable 008199dc): render metrics by name for the stats display.",
+     "// PENDING (batch 23). Measured with a scratch-only access shim (not landed): 1254 candidate bytes vs 1244 target, same",
+     "// control flow, strings, calls and EH states. Remaining differences: `add eax,0x18; mov ecx,eax` vs `lea ecx,[eax+0x18]`",
+     "// before both FrameHistory::getCount calls; an extra `add ecx,0x8ac4` beside the shadow-caster size(); the GfxTime fps",
+     "// keeps an extra x87 copy (`fld st(0)` / `fstp`); the Particles dynamic_cast source register (esi in the target) and a",
+     "// 0x1e0 vs 0x1dc frame. Blockers (owners of read-only headers):",
+     "//   * Ogre::SceneManager::mShadowCasterList (+0x8acc, read as +0x8ad0/+0x8ad4) is protected: RbxSceneManager2008.h /",
+     "//     Ogre owner would need `friend class ::CRobloxWnd;` (as it already befriends ViewRbxGfx) or an accessor.",
+     "//   * RBX::AdornRbxGfx::particleCount (+0x44) is private: AdornRbxGfx2008.h owner (friend or accessor).",
+     "//   * AdornRbxGfx2008.h's TextureProxyBase2008.h redefines the donor TextureProxyBase this unit sees via DxUserInput.h.",
+     "//   * 004d71b0 has no proven name (placeholder above); CRobloxView.h types mode_5c as int (CRenderSettings::GraphicsMode).",
+     "// Verified pieces: the FRM entity count does not null-check the RbxEntity dynamic_cast; constants are float",
+     "// (100.0f, 1000.0f); GfxTime keeps 1000.0f when ms < 1."
+    ]
+   },
+   {
+    "line": 227,
+    "text": [
+     "// PENDING (batch 29): CRobloxWnd members the maintainer-owned native-headers/CRobloxView.h does not declare yet.",
+     "// Proposal for its owner, inside CRobloxWnd (names INFERRED from the bodies; measured against a scratch header copy",
+     "// with exactly these lines added):",
+     "//     afx_msg int OnCreate(LPCREATESTRUCT);   // 0045d550",
+     "//     void createRenderer(int width, int height);  // 0045d4c0 (mode 2: 0045d280, otherwise 0045cbf0)",
+     "//     void releaseRenderer();                 // 0045be60",
+     "//     virtual BOOL OnWndMsg(UINT, WPARAM, LPARAM, LRESULT*);   // 0045b4a0 (CWnd virtual override)",
+     "// Also for that owner: the real WM_SIZE handler is 0045d7c0 (bounds 1..0x2000, CWnd::OnSize = Default, then 0045d650",
+     "// in mode 2 or 0045b010 otherwise), so the header's OnSize name for 0045b010 is a resize helper, not the afx_msg."
+    ]
+   },
+   {
+    "line": 237,
+    "text": [
+     "// 0045d550 (registry placeholder; WM_CREATE handler): CWnd::OnCreate (Default), then in a try block records the",
+     "// creating thread (+0xa0), creates the renderer for the client size and starts timers 0 (200 ms) and 1 (100 ms).",
+     "// A std::exception shows \"Unable to run Roblox.\\n\\n%s\" (00819cec) and fails the creation. Byte-identical (relocs",
+     "// masked) in the scratch build; AfxMessageBox's CString conversion goes through mfc90 #910 as in the target, hence",
+     "// the mfc-noinline-pcxstr include on line 1 (the unit's other bodies are unchanged by it). The try starts after the",
+     "// thread id / client rect (EH state 0 is stored just before createRenderer in the target)."
+    ]
+   },
+   {
+    "line": 264,
+    "text": [
+     "// 0045be60 (registry placeholder): in G3D mode (2) tail-calls shutdownGraphics 0045bde0; otherwise, when a visual",
+     "// engine exists, deletes the adorn at +0xb4 (cleared) and the visual engine at +0xb8 (left as is) through their",
+     "// virtual destructors. Open (72 = 72 B): this form loads +0xb8 before clearing +0xb4. Byte-identical when +0xb4 is a",
+     "// std::auto_ptr<RBX::Adorn> and the body reads `adorn.reset(); delete visualEngine;` (measured through a scratch",
+     "// cast). Layout evidence for that type (proposal for the CRobloxView.h owner): setDataModel 0045f7b0 assigns +0xb0",
+     "// and +0xb4 with the auto_ptr::reset shape (`if (p != old) delete old; member = p`) and the destructor 0045fbe0",
+     "// destroys them as members (EH states 8 / 7) while +0xb8 is never destroyed there."
+    ]
+   },
+   {
+    "line": 278,
+    "text": [
+     "// INFERRED: +0xb4 holds the RBX::Adorn (CRobloxView.h types it void*; getMetric casts it the same way).",
+     "// INFERRED: +0xb4 is a std::auto_ptr<RBX::Adorn> (setDataModel 0045f7b0 uses the reset shape, dtor 0045fbe0 destroys it as a member)"
+    ]
+   },
+   {
+    "line": 284,
+    "text": [
+     "// 0045b4a0 (registry placeholder; CWnd::OnWndMsg override in vtable 008199f4): focus, keyboard and mouse messages are",
+     "// forwarded to the DxUserInput (processMessage 00468b90) with the window's GWindow made current and the view",
+     "// invalidated; mouse moves, the wheel and button-downs (which also take the focus) are consumed (*pResult = 0,",
+     "// TRUE), the rest continue to CWnd::OnWndMsg. Jump table 0045b5b0 / index bytes 0045b5c4 for 0x201..0x20a:",
+     "// down -> SetFocus + consumed, up / double-click -> *pResult = 0 but not consumed, middle button -> default.",
+     "// PARKED (302 = 302 B, measured in the scratch header build): same control flow, calls and jump table; the target",
+     "// keeps the message in edi and this in esi (this build swaps them) and gives the keyboard cases their own",
+     "// `xor bl,bl` block. Rejected: `handled = true` before `*pResult = 0`, `bool handled = false` initialised at the top",
+     "// (334 B, flag spilled to the frame), the unit flags without /Oi /Ot (no change)."
+    ]
+   },
+   {
+    "line": 341,
+    "text": [
+     "// 0045d4c0: creates the renderer for the given client size (mode 2: G3D 0045d280, otherwise RbxGfx 0045cbf0), sets the",
+     "// render-mode global 00942ec4 (1 in G3D mode) and halves the 009326f8 scale (0.5f from 00819bac) when 00678510 reports",
+     "// less than 0x1ab3f00 (28 MB) of video memory."
+    ]
+   },
+   {
+    "line": 346,
+    "text": [
+     "// INFERRED: writable float global at original VA 0x009326f8; pinned .data is 1.0f and createRenderer lowers it to 0.5f."
+    ]
+   },
+   {
+    "line": 359,
+    "text": [
+     "// 0045bf60 (WM_WINDOWPOSCHANGING; identity registry ICF-folds this with CXTPSyntaxEditColorSampleText::OnEnable)"
+    ]
+   },
+   {
+    "line": 366,
+    "text": [
+     "// 0045bf80 (WM_CLOSE)"
+    ]
+   },
+   {
+    "line": 373,
+    "text": [
+     "// 0045bf30 (WM_KILLFOCUS)"
+    ]
+   },
+   {
+    "line": 382,
+    "text": [
+     "// 0045aff0 (WM_ERASEBKGND)"
+    ]
+   },
+   {
+    "line": 390,
+    "text": [
+     "// Message map 0081a398: entries 0081a3a8 in this order in the target (11 entries). Handlers without native bodies are",
+     "// declared in CRobloxView.h with their addresses; the link binds them to the converted exact functions.",
+     "// dedup (ss): CRobloxWnd message map 0081a398 (GetThisMessageMap/GetMessageMap) defined in dup5_client_app_util_CRobloxWnd.obj (layout CRobloxWnd.cpp, byte-identical)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/DepthBlur.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_007efbe0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_007efc20.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0049f620.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004b1e30.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_007eef20.cpp",
+   "rebuild/2008-06/native-classes/AppUnit504DepthBlur.cpp",
+   "rebuild/2008-06/native-classes/AppUnit504EffectSettings.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_007efb40.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/v8kernel/GlueJointKernel2008.cpp": {
+  "source": "rebuild/2008-06/native-classes/GlueJointKernel2008.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/util/GuidReadableString.cpp": {
+  "source": "rebuild/2008-06/native-classes/GuidReadableString.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-",
+     "// dls 2026-12-13: Guid::Data::operator< and Data::readableString moved to GuidData2008.cpp (util/Guid.cpp object rows).",
+     "// 2008-06 native RBX::Guid::readableString (inactive). Flags copied from Guid.cpp (the other util/Guid.cpp rows).",
+     "// Identity: registry ?readableString@Guid@RBX@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z",
+     "// 004aadd0 (thiscall, ret 8); its row sits in the Network settings range, so the 2008 copy was emitted by a Network",
+     "// object. Callers: the Replicator print paths (NetworkReplicator2008Items.cpp)."
+    ]
+   },
+   {
+    "line": 14,
+    "text": [
+     "// 004aadd0: forwards this (data at +0x00) to Guid::Data::readableString 005a8440 with the constant 4; the",
+     "// scopeLength argument is never read. Donor body: util/Guid.cpp."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8tree/InstanceHandle2008.cpp": {
+  "source": "rebuild/2008-06/native-classes/InstanceHandle2008.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
+     "// dla 2026-12-13 (inactive): 2008-06 native RBX::InstanceHandle ctor(Instance*), linkTo, operatorLess: the rows the link took from the rbxgs util/Handle.cpp member 00594d60.obj of pre5961_pre5871_unplaced.lib (getTarget/empty come from Instance.cpp / RenderScene.cpp objs). Bodies: rbxgs util/Handle.cpp; byte-identical to that member."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8kernel/KernelArrays.cpp": {
+  "source": "rebuild/2008-06/native-classes/AppUnit5F8KernelArrays.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
+     "// 2008-06 native G3D::Array<T*> instances of v8kernel/Kernel.cpp (inactive). Verified by",
+     "// tests/record_native_app_unit5f8.py (built with /fp:fast like the kernel-stages units; without it resize is 264/256 B).",
+     "// Explicit member instantiations only: the element types are the kernel's pointer arrays, identified by their callers",
+     "// in the Kernel.cpp unit (no other unit calls these rows):",
+     "//   Array<Connector*>  resize 005fa670 / append 005fab50: stepWorld 005fb3f0 calls both on Kernel +0x14",
+     "//                      (realTimeConnectors, native-headers/v8kernel/Kernel2008.h).",
+     "// Array<Body*> (resize 005fa770 / append 005fabc0) is not instantiated here: Body.cpp also calls it (onChildAdded",
+     "// 006147f0 / onChildRemoved 00614760), so it is not a template only this unit references.",
+     "//   Array<Point*>      resize 005fa870 / append 005fac30: newPoint 005fb260 (new 0x34, Point ctor 0064dc00) appends",
+     "//                      to KernelData +0x18; removePoint 005fb1a0 resizes it."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/CRobloxWnd_getMetric.cpp": {
+  "source": "rebuild/2008-06/native-classes/LiveACRobloxWndGetMetric.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
+     "// CRobloxWnd::getMetric partial provider (see body). Layout: native-headers/CRobloxView.h."
+    ]
+   },
+   {
+    "line": 21,
+    "text": [
+     "// 0045df10 (IMetric::getMetric override). PARTIAL: the full body of CRobloxWndWindow.cpp (guarded NATIVE_CROBLOXWND_GETMETRIC_PENDING) is blocked by a",
+     "// protected Ogre::SceneManager::mShadowCasterList, a private AdornRbxGfx::particleCount and a conflicting TextureProxyBase header. This unit keeps the",
+     "// metrics that need none of those (graphicsMode, antiAliasing, videoMemory, GfxTime) and returns \"\" for FRM / Shadows / bevels / Particles",
+     "// (the target returns \"\" for unknown names too). INFERRED: reduced behaviour, not byte-matched."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rbxview/Part_updateMesh.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_inc_Exact2_004ef930.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/variants/value-set-inline"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/variants/value-set-inline",
+     "// =============================================================================",
+     "// Exact2_004ef930.cpp",
+     "// =============================================================================",
+     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
+     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
+     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
+     "//   Path    : rebuild/2008-06/layout/client/app/unclassified/Exact2_004ef930.cpp",
+     "//",
+     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
+     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
+     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
+     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
+     "// server match or a runtime gate.",
+     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
+     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
+     "// rebuild/2008-06/layout/evidence.json.",
+     "// ============================================================================="
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/S_processEvent.cpp": {
+  "source": "rebuild/2008-06/native-classes/Unit_00575ba0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/rbxgs/Client/App /I{headers}/../../../tools/rbxgs/Client/App",
+     "// server-exact (byte-verified) unit copy of tools/rbxgs/Client/App/roc_unit_6630ef960eaea8fd.cpp for 00575ba0"
+    ]
+   },
+   {
+    "line": 72,
+    "text": [
+     "// 00492320 = RBX::Network::Player::onLocalPlayerNotIdle (NetworkPlayerRecovery_00492320.cpp); the",
+     "// former toy name notifyInput bound to an unrelated analog with unresolved callees (call to 0 on mouse input)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8world/UAEXPAVEdge_AssemblyStage.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_0066f6e0.cpp",
+  "build": {
+   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/humanoid/Moving_baseStep.cpp": {
+  "source": "rebuild/2008-06/native-classes/V4_0066eb90.cpp",
+  "build": {
+   "flags": "/O2 /GS- /EHsc /MD /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/rbxgs/Client/App",
+     "// STOPGAP V4 copy of server unit roc_espeon_gettingupbodylookup53409540cd39bd7e"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/XItemBoolColor3.cpp": {
+  "source": "rebuild/2008-06/native-classes/XItemBoolColor3.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+    ]
+   },
+   {
+    "line": 7,
+    "text": [
+     "// 00437850: slot 58 is the SDK's virtual CXTPPropertyGridItemBool::GetBool."
+    ]
+   },
+   {
+    "line": 14,
+    "text": [
+     "// 00437860: slot 57 is the SDK's virtual SetBool."
+    ]
+   },
+   {
+    "line": 23,
+    "text": [
+     "// 00437920"
+    ]
+   },
+   {
+    "line": 32,
+    "text": [
+     "// 00437970"
+    ]
+   },
+   {
+    "line": 41,
+    "text": [
+     "// 0043b4e0",
+     "// near-miss: original calls the imported CString::IsEmpty (mfc90 #4311) and keeps the result in ebx; header inline IsEmpty() compiles to GetLength()==0 (35 vs 37 B)"
+    ]
+   },
+   {
+    "line": 45,
+    "text": [
+     "// 0043a280"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rbxview/AtomicInt32_decrement.cpp": {
+  "source": "rebuild/2008-06/native-classes/EmitFix2008.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast",
+     "// EmitFix2008: server-exact LevelBuilder::buildFace<4,TorsoBuilder> strip body (src/2008-06/004f9ca0.cpp, 100% masked, stored as emit).",
+     "// Stand-in callees bridged by target call-site identity. Canonical instantiation suppressed in the",
+     "// TorsoMesh unit via buildface-shadow header (decl-only Rect2D overload, evidence-flag include).",
+     "// from server: 100% by colin",
+     "// from server: 100% by EspClaude",
+     "// roc 2008-06 004f66d0  unit: RBX::ViewNew::PBBBuilder  size: 931 bytes",
+     "// Make this compile to the exact bytes below, then: roc check 2008-06 004f66d0",
+     "//",
+     "// 004f66d0  6aff                 push -1",
+     "// 004f66d2  68e8af7c00           push 0x7cafe8",
+     "// 004f66d7  64a100000000         mov eax, dword ptr fs:[0]",
+     "// 004f66dd  50                   push eax",
+     "// 004f66de  64892500000000       mov dword ptr fs:[0], esp",
+     "// 004f66e5  83ec6c               sub esp, 0x6c",
+     "// 004f66e8  53                   push ebx",
+     "// 004f66e9  55                   push ebp",
+     "// 004f66ea  56                   push esi",
+     "// 004f66eb  8be9                 mov ebp, ecx",
+     "// 004f66ed  57                   push edi",
+     "// 004f66ee  896c242c             mov dword ptr [esp + 0x2c], ebp",
+     "// 004f66f2  8d4504               lea eax, [ebp + 4]",
+     "// 004f66f5  50                   push eax",
+     "// 004f66f6  8d4c2474             lea ecx, [esp + 0x74]",
+     "// 004f66fa  33db                 xor ebx, ebx",
+     "// 004f66fc  51                   push ecx",
+     "// 004f66fd  899c248c000000       mov dword ptr [esp + 0x8c], ebx",
+     "// 004f6704  e8c71d1800           call 0x6784d0",
+     "// 004f6709  0fbf8424e0000000     movsx eax, word ptr [esp + 0xe0]",
+     "// 004f6711  89442424             mov dword ptr [esp + 0x24], eax",
+     "// 004f6715  0fbf8c24e2000000     movsx ecx, word ptr [esp + 0xe2]",
+     "// 004f671d  db442424             fild dword ptr [esp + 0x24]",
+     "// 004f6721  d98424c0000000       fld dword ptr [esp + 0xc0]",
+     "// 004f6728  894c2424             mov dword ptr [esp + 0x24], ecx",
+     "// 004f672c  d8a424b8000000       fsub dword ptr [esp + 0xb8]",
+     "// 004f6733  41                   inc ecx",
+     "// 004f6734  40                   inc eax",
+     "// 004f6735  0fafc8               imul ecx, eax",
+     "// 004f6738  d8f1                 fdiv st(1)",
+     "// 004f673a  33c0                 xor eax, eax",
+     "// 004f673c  8bc1                 mov eax, ecx",
+     "// 004f673e  ba04000000           mov edx, 4",
+     "// 004f6743  894c2440             mov dword ptr [esp + 0x40], ecx",
+     "// 004f6747  8bcb                 mov ecx, ebx",
+     "// 004f6749  d95c2438             fstp dword ptr [esp + 0x38]",
+     "// 004f674d  f7e2                 mul edx",
+     "// 004f674f  db442424             fild dword ptr [esp + 0x24]",
+     "// 004f6753  d98424c4000000       fld dword ptr [esp + 0xc4]",
+     "// 004f675a  d8a424bc000000       fsub dword ptr [esp + 0xbc]",
+     "// 004f6761  d8f1                 fdiv st(1)",
+     "// 004f6763  0f90c1               seto cl",
+     "// 004f6766  f7d9                 neg ecx",
+     "// 004f6768  0bc8                 or ecx, eax",
+     "// 004f676a  51                   push ecx",
+     "// 004f676b  d95c2430             fstp dword ptr [esp + 0x30]",
+     "// 004f676f  d98424d8000000       fld dword ptr [esp + 0xd8]",
+     "// 004f6776  def2                 fdivrp st(2)",
+     "// 004f6778  d9c9                 fxch st(1)",
+     "// 004f677a  d95c2440             fstp dword ptr [esp + 0x40]",
+     "// 004f677e  d8bc24dc000000       fdivr dword ptr [esp + 0xdc]",
+     "// 004f6785  d95c2434             fstp dword ptr [esp + 0x34]",
+     "// 004f6789  e8c8a11a00           call 0x6a0956",
+     "// 004f678e  d98424bc000000       fld dword ptr [esp + 0xbc]",
+     "// 004f6795  8b9424e4000000       mov edx, dword ptr [esp + 0xe4]",
+     "// 004f679c  d954241c             fst dword ptr [esp + 0x1c]",
+     "// 004f67a0  d98424d0000000       fld dword ptr [esp + 0xd0]",
+     "// 004f67a7  8bf0                 mov esi, eax",
+     "// 004f67a9  33c0                 xor eax, eax",
+     "// 004f67ab  d95c2420             fstp dword ptr [esp + 0x20]",
+     "// 004f67af  83c40c               add esp, 0xc",
+     "// 004f67b2  663bc2               cmp ax, dx",
+     "// 004f67b5  668b8424da000000     mov ax, word ptr [esp + 0xda]",
+     "// 004f67bd  0f8fc1010000         jg 0x4f6984",
+     "// 004f67c3  d9ee                 fldz",
+     "// 004f67c5  eb02                 jmp 0x4f67c9",
+     "// 004f67c7  d9c9                 fxch st(1)",
+     "// 004f67c9  d98424b4000000       fld dword ptr [esp + 0xb4]",
+     "// 004f67d0  33c9                 xor ecx, ecx",
+     "// 004f67d2  d9542418             fst dword ptr [esp + 0x18]",
+     "// 004f67d6  33ff                 xor edi, edi",
+     "// 004f67d8  663bc8               cmp cx, ax",
+     "// 004f67db  d98424c8000000       fld dword ptr [esp + 0xc8]",
+     "// 004f67e2  d954241c             fst dword ptr [esp + 0x1c]",
+     "// 004f67e6  0f8f6e010000         jg 0x4f695a",
+     "// 004f67ec  8b8424d4000000       mov eax, dword ptr [esp + 0xd4]",
+     "// 004f67f3  03c0                 add eax, eax",
+     "// 004f67f5  03c0                 add eax, eax",
+     "// 004f67f7  8d6c2440             lea ebp, [esp + 0x40]",
+     "// 004f67fb  8d54043c             lea edx, [esp + eax + 0x3c]",
+     "// 004f67ff  2be8                 sub ebp, eax",
+     "// 004f6801  89542420             mov dword ptr [esp + 0x20], edx",
+     "// 004f6805  eb0c                 jmp 0x4f6813",
+     "// 004f6807  d9ee                 fldz",
+     "// 004f6809  d9442410             fld dword ptr [esp + 0x10]",
+     "// 004f680d  d9cb                 fxch st(3)",
+     "// 004f680f  d9c9                 fxch st(1)",
+     "// 004f6811  d9ca                 fxch st(2)",
+     "// 004f6813  d98424c0000000       fld dword ptr [esp + 0xc0]",
+     "// 004f681a  8b442420             mov eax, dword ptr [esp + 0x20]",
+     "// 004f681e  d95c2454             fstp dword ptr [esp + 0x54]",
+     "// 004f6822  d9ca                 fxch st(2)",
+     "// 004f6824  d954243c             fst dword ptr [esp + 0x3c]",
+     "// 004f6828  d9542440             fst dword ptr [esp + 0x40]",
+     "// 004f682c  d9442414             fld dword ptr [esp + 0x14]",
+     "// 004f6830  d95d00               fstp dword ptr [ebp]",
+     "// 004f6833  d9ca                 fxch st(2)",
+     "// 004f6835  d918                 fstp dword ptr [eax]",
+     "// 004f6837  d9c9                 fxch st(1)",
+     "// 004f6839  d9542458             fst dword ptr [esp + 0x58]",
+     "// 004f683d  d954245c             fst dword ptr [esp + 0x5c]",
+     "// 004f6841  d9e8                 fld1",
+     "// 004f6843  d95c2460             fstp dword ptr [esp + 0x60]",
+     "// 004f6847  d8d2                 fcom st(2)",
+     "// 004f6849  dfe0                 fnstsw ax",
+     "// 004f684b  d98424ac000000       fld dword ptr [esp + 0xac]",
+     "// 004f6852  f6c405               test ah, 5",
+     "// 004f6855  7a04                 jp 0x4f685b",
+     "// 004f6857  dceb                 fsub st(3), st(0)",
+     "// 004f6859  eb04                 jmp 0x4f685f",
+     "// 004f685b  d9c0                 fld st(0)",
+     "// 004f685d  dec4                 faddp st(4)",
+     "// 004f685f  d9cb                 fxch st(3)",
+     "// 004f6861  d95c244c             fstp dword ptr [esp + 0x4c]",
+     "// 004f6865  d8d9                 fcomp st(1)",
+     "// 004f6867  dfe0                 fnstsw ax",
+     "// 004f6869  f6c405               test ah, 5",
+     "// 004f686c  7a04                 jp 0x4f6872",
+     "// 004f686e  dee1                 fsubrp st(1)",
+     "// 004f6870  eb02                 jmp 0x4f6874",
+     "// 004f6872  dec1                 faddp st(1)",
+     "// 004f6874  d95c2450             fstp dword ptr [esp + 0x50]",
+     "// 004f6878  e823330100           call 0x509ba0",
+     "// 004f687d  8bc8                 mov ecx, eax",
+     "// 004f687f  d901                 fld dword ptr [ecx]",
+     "// 004f6881  d89c24cc000000       fcomp dword ptr [esp + 0xcc]",
+     "// 004f6888  dfe0                 fnstsw ax",
+     "// 004f688a  f6c444               test ah, 0x44",
+     "// 004f688d  7a21                 jp 0x4f68b0",
+     "// 004f688f  d94104               fld dword ptr [ecx + 4]",
+     "// 004f6892  d89c24d0000000       fcomp dword ptr [esp + 0xd0]",
+     "// 004f6899  dfe0                 fnstsw ax",
+     "// 004f689b  f6c444               test ah, 0x44",
+     "// 004f689e  7a10                 jp 0x4f68b0",
+     "// 004f68a0  d98424c4000000       fld dword ptr [esp + 0xc4]",
+     "// 004f68a7  d98424c8000000       fld dword ptr [esp + 0xc8]",
+     "// 004f68ae  eb08                 jmp 0x4f68b8",
+     "// 004f68b0  d944243c             fld dword ptr [esp + 0x3c]",
+     "// 004f68b4  d9442440             fld dword ptr [esp + 0x40]",
+     "// 004f68b8  d905ac9b8100         fld dword ptr [0x819bac]",
+     "// 004f68be  8d4c2458             lea ecx, [esp + 0x58]",
+     "// 004f68c2  dcca                 fmul st(2), st(0)",
+     "// 004f68c4  51                   push ecx",
+     "// 004f68c5  dec9                 fmulp st(1)",
+     "// 004f68c7  8d542468             lea edx, [esp + 0x68]",
+     "// 004f68cb  d9c9                 fxch st(1)",
+     "// 004f68cd  52                   push edx",
+     "// 004f68ce  d95c244c             fstp dword ptr [esp + 0x4c]",
+     "// 004f68d2  d95c2450             fstp dword ptr [esp + 0x50]",
+     "// 004f68d6  e8f51b1800           call 0x6784d0",
+     "// 004f68db  8d442454             lea eax, [esp + 0x54]",
+     "// 004f68df  50                   push eax",
+     "// 004f68e0  8d4c247c             lea ecx, [esp + 0x7c]",
+     "// 004f68e4  51                   push ecx",
+     "// 004f68e5  e8e61b1800           call 0x6784d0",
+     "// 004f68ea  6a01                 push 1",
+     "// 004f68ec  8d542458             lea edx, [esp + 0x58]",
+     "// 004f68f0  52                   push edx",
+     "// 004f68f1  8d44247c             lea eax, [esp + 0x7c]",
+     "// 004f68f5  50                   push eax",
+     "// 004f68f6  8d8c248c000000       lea ecx, [esp + 0x8c]",
+     "// 004f68fd  51                   push ecx",
+     "// 004f68fe  e8fd160500           call 0x548000",
+     "// 004f6903  d9442444             fld dword ptr [esp + 0x44]",
+     "// 004f6907  0fbf9424fa000000     movsx edx, word ptr [esp + 0xfa]",
+     "// 004f690f  d8442438             fadd dword ptr [esp + 0x38]",
+     "// 004f6913  42                   inc edx",
+     "// 004f6914  0fafd3               imul edx, ebx",
+     "// 004f6917  d9542438             fst dword ptr [esp + 0x38]",
+     "// 004f691b  d9442448             fld dword ptr [esp + 0x48]",
+     "// 004f691f  d844243c             fadd dword ptr [esp + 0x3c]",
+     "// 004f6923  d954243c             fst dword ptr [esp + 0x3c]",
+     "// 004f6927  03d7                 add edx, edi",
+     "// 004f6929  890496               mov dword ptr [esi + edx*4], eax",
+     "// 004f692c  668b8424fa000000     mov ax, word ptr [esp + 0xfa]",
+     "// 004f6934  0fbfc8               movsx ecx, ax",
+     "// 004f6937  47                   inc edi",
+     "// 004f6938  83c420               add esp, 0x20",
+     "// 004f693b  3bf9                 cmp edi, ecx",
+     "// 004f693d  0f8ec4feffff         jle 0x4f6807",
+     "// 004f6943  8b9424d8000000       mov edx, dword ptr [esp + 0xd8]",
+     "// 004f694a  ddd8                 fstp st(0)",
+     "// 004f694c  8b6c242c             mov ebp, dword ptr [esp + 0x2c]",
+     "// 004f6950  ddd8                 fstp st(0)",
+     "// 004f6952  d9442410             fld dword ptr [esp + 0x10]",
+     "// 004f6956  d9ee                 fldz",
+     "// 004f6958  eb04                 jmp 0x4f695e",
+     "// 004f695a  ddd8                 fstp st(0)",
+     "// 004f695c  ddd8                 fstp st(0)",
+     "// 004f695e  d9442430             fld dword ptr [esp + 0x30]",
+     "// 004f6962  0fbfca               movsx ecx, dx",
+     "// 004f6965  dec2                 faddp st(2)",
+     "// 004f6967  43                   inc ebx",
+     "// 004f6968  3bd9                 cmp ebx, ecx",
+     "// 004f696a  d9c9                 fxch st(1)",
+     "// 004f696c  d9542410             fst dword ptr [esp + 0x10]",
+     "// 004f6970  d9442434             fld dword ptr [esp + 0x34]",
+     "// 004f6974  d8442414             fadd dword ptr [esp + 0x14]",
+     "// 004f6978  d95c2414             fstp dword ptr [esp + 0x14]",
+     "// 004f697c  0f8e45feffff         jle 0x4f67c7",
+     "// 004f6982  ddd9                 fstp st(1)",
+     "// 004f6984  33c9                 xor ecx, ecx",
+     "// 004f6986  ddd8                 fstp st(0)",
+     "// 004f6988  33db                 xor ebx, ebx",
+     "// 004f698a  663bca               cmp cx, dx",
+     "// 004f698d  7d49                 jge 0x4f69d8",
+     "// 004f698f  0fbfc8               movsx ecx, ax",
+     "// 004f6992  33ff                 xor edi, edi",
+     "// 004f6994  85c9                 test ecx, ecx",
+     "// 004f6996  7e38                 jle 0x4f69d0",
+     "// 004f6998  8d4101               lea eax, [ecx + 1]",
+     "// 004f699b  0fafc3               imul eax, ebx",
+     "// 004f699e  03c7                 add eax, edi",
+     "// 004f69a0  03c8                 add ecx, eax",
+     "// 004f69a2  8b548e08             mov edx, dword ptr [esi + ecx*4 + 8]",
+     "// 004f69a6  8b4c8e04             mov ecx, dword ptr [esi + ecx*4 + 4]",
+     "// 004f69aa  52                   push edx",
+     "// 004f69ab  8b1486               mov edx, dword ptr [esi + eax*4]",
+     "// 004f69ae  8b448604             mov eax, dword ptr [esi + eax*4 + 4]",
+     "// 004f69b2  51                   push ecx",
+     "// 004f69b3  52                   push edx",
+     "// 004f69b4  50                   push eax",
+     "// 004f69b5  8bcd                 mov ecx, ebp",
+     "// 004f69b7  e8f4a40000           call 0x500eb0",
+     "// 004f69bc  0fbf8c24da000000     movsx ecx, word ptr [esp + 0xda]",
+     "// 004f69c4  47                   inc edi",
+     "// 004f69c5  3bf9                 cmp edi, ecx",
+     "// 004f69c7  7ccf                 jl 0x4f6998",
+     "// 004f69c9  8b9424d8000000       mov edx, dword ptr [esp + 0xd8]",
+     "// 004f69d0  0fbfc2               movsx eax, dx",
+     "// 004f69d3  43                   inc ebx",
+     "// 004f69d4  3bd8                 cmp ebx, eax",
+     "// 004f69d6  7cba                 jl 0x4f6992",
+     "// 004f69d8  8b5c2438             mov ebx, dword ptr [esp + 0x38]",
+     "// 004f69dc  33ff                 xor edi, edi",
+     "// 004f69de  85db                 test ebx, ebx",
+     "// 004f69e0  7611                 jbe 0x4f69f3",
+     "// 004f69e2  8b0cbe               mov ecx, dword ptr [esi + edi*4]",
+     "// 004f69e5  51                   push ecx",
+     "// 004f69e6  e8551c0500           call 0x548640",
+     "// 004f69eb  47                   inc edi",
+     "// 004f69ec  83c404               add esp, 4",
+     "// 004f69ef  3bfb                 cmp edi, ebx",
+     "// 004f69f1  72ef                 jb 0x4f69e2",
+     "// 004f69f3  56                   push esi",
+     "// 004f69f4  e8519f1a00           call 0x6a094a",
+     "// 004f69f9  8b8424a4000000       mov eax, dword ptr [esp + 0xa4]",
+     "// 004f6a00  83c404               add esp, 4",
+     "// 004f6a03  c7842484000000ffffffff mov dword ptr [esp + 0x84], 0xffffffff",
+     "// 004f6a0e  85c0                 test eax, eax",
+     "// 004f6a10  744c                 je 0x4f6a5e",
+     "// 004f6a12  83c004               add eax, 4",
+     "// 004f6a15  50                   push eax",
+     "// 004f6a16  ff15ac218000         call dword ptr [0x8021ac]",
+     "// 004f6a1c  85c0                 test eax, eax",
+     "// 004f6a1e  753e                 jne 0x4f6a5e",
+     "// 004f6a20  8b8c24a0000000       mov ecx, dword ptr [esp + 0xa0]",
+     "// 004f6a27  8b7108               mov esi, dword ptr [ecx + 8]",
+     "// 004f6a2a  85f6                 test esi, esi",
+     "// 004f6a2c  7424                 je 0x4f6a52",
+     "// 004f6a2e  8bff                 mov edi, edi",
+     "// 004f6a30  8b0e                 mov ecx, dword ptr [esi]",
+     "// 004f6a32  8b11                 mov edx, dword ptr [ecx]",
+     "// 004f6a34  8b4204               mov eax, dword ptr [edx + 4]",
+     "// 004f6a37  ffd0                 call eax",
+     "// 004f6a39  8bc6                 mov eax, esi",
+     "// 004f6a3b  8b7604               mov esi, dword ptr [esi + 4]",
+     "// 004f6a3e  50                   push eax",
+     "// 004f6a3f  e8369c1a00           call 0x6a067a",
+     "// 004f6a44  83c404               add esp, 4",
+     "// 004f6a47  85f6                 test esi, esi",
+     "// 004f6a49  75e5                 jne 0x4f6a30",
+     "// 004f6a4b  8b8c24a0000000       mov ecx, dword ptr [esp + 0xa0]",
+     "// 004f6a52  85c9                 test ecx, ecx",
+     "// 004f6a54  7408                 je 0x4f6a5e",
+     "// 004f6a56  8b11                 mov edx, dword ptr [ecx]",
+     "// 004f6a58  8b02                 mov eax, dword ptr [edx]",
+     "// 004f6a5a  6a01                 push 1",
+     "// 004f6a5c  ffd0                 call eax",
+     "// 004f6a5e  8b4c247c             mov ecx, dword ptr [esp + 0x7c]",
+     "// 004f6a62  5f                   pop edi",
+     "// 004f6a63  5e                   pop esi",
+     "// 004f6a64  5d                   pop ebp",
+     "// 004f6a65  5b                   pop ebx",
+     "// 004f6a66  64890d00000000       mov dword ptr fs:[0], ecx",
+     "// 004f6a6d  83c478               add esp, 0x78",
+     "// 004f6a70  c25000               ret 0x50"
+    ]
+   },
+   {
+    "line": 298,
+    "text": [
+     "// from server: 97% by king_originala",
+     "// roc-cl: 21022",
+     "// roc-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast",
+     "// Complete 931-byte owned-builder grid emitter; RTTI proves ViewNew TorsoBuilder/BevelMesh::Builder/LevelBuilder.",
+     "// Native G3D ReferenceCount and the 36-byte by-value builder explain parameter cleanup.",
+     "// RTTI tables8270c8/827088/8270a8 prove the native three-level hierarchy.",
+     "// Native AtomicInt32 imports and weak-list invalidation account for every cleanup call.",
+     "// Remaining local storage/FP differences are retained as partial, not exact."
     ]
    }
   ]

@@ -1,10 +1,10 @@
 // =============================================================================
-// NamMap_dtor.cpp
+// KernelArrays.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/NamMap_dtor.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8kernel/KernelArrays.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,15 +16,15 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "util/Name.h"
+#include <G3D/Array.h>
 
 namespace RBX
 {
-	Name::NamMap::~NamMap()
-	{
-		for (std::map<std::string, Name*>::iterator iter = this->begin(); iter != this->end(); iter++)
-		{
-			delete iter->second;
-		}
-	}
+	class Point;
+	class Connector;
 }
+
+template void G3D::Array<RBX::Connector*>::resize(int, bool);
+template void G3D::Array<RBX::Connector*>::append(RBX::Connector* const&);
+template void G3D::Array<RBX::Point*>::resize(int, bool);
+template void G3D::Array<RBX::Point*>::append(RBX::Point* const&);
