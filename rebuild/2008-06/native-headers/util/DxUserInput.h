@@ -159,9 +159,9 @@ namespace RBX
 		static bool isToolboxEnabled();
 
 		// Out-of-line helpers outside the 19 recovered bodies (identity-tier placeholder names).
-		G3D::Rect2D sub_004673f0() const;                              // client rect as (0,0)-(width,height)
-		bool sub_00467380() const;                                     // client rect origin equals its screen position
-		G3D::Vector2int16 sub_00467440() const;                        // client size as Vector2int16
+		G3D::Rect2D clientRect() const;                              // client rect as (0,0)-(width,height)
+		bool clientOriginIsScreenOrigin() const;                                     // client rect origin equals its screen position
+		G3D::Vector2int16 getClientSizeInt16() const;                        // client size as Vector2int16
 	};
 
 }
