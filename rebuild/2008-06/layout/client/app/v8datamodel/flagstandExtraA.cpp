@@ -102,7 +102,7 @@ void FlagStand::AffixFlag(Flag* flag)
 		raisePropertyChanged(PartInstance::prop_Color);
 	}
 
-	// INFERRED: the 2007 openrbx FlagStand.h defines RegisterFlagStand / UnregisterFlagStand inline in the class
+	// INFERRED: FlagStand.h defines RegisterFlagStand / UnregisterFlagStand inline in the class
 	inline void FlagStandService::RegisterFlagStand(FlagStand* flagStand)
 	{
 		flagStands.push_back(flagStand);

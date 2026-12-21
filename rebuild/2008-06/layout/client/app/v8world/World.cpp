@@ -39,7 +39,6 @@ namespace RBX
 		static Joint* canJoin(Primitive* p0, Primitive* p1);
 	};
 
-	// File-static helper of the donor World.cpp (tools/openrbx v8world/World.cpp inIgnoreGroup, external-linkage free
 	// function there; inline at every site, no code of its own in the 2008 binary). Batch 28 hypothesis for the register
 	// residuals of 005ea4d0 / 005ea3f0: the ignore-group test as a helper holding its own null check.
 	static bool inIgnoreGroup(std::set<Primitive*>* ignoreGroup, Primitive* p)
@@ -131,7 +130,6 @@ namespace RBX
 
 
 
-	// 005e9e00 (registry placeholder func_005e9e00; openrbx World::doBreakJoints with destroyJoint inline: caller
 	// World::step 005e9fd0): breakableJoints (+0xc4) walked with the iterator advanced before the test (++ 005e9340),
 	// IPipelined::inKernel (currentStage slot 1 == 7, the kernel-stages StageType numbering) and Joint slot 7 isBroken,
 	// then AutoDestroy raised on the +0x20 base (005e99d0) under inJointNotification (+0xa5).
@@ -261,7 +259,6 @@ namespace RBX
 
 
 
-	// 005e9c40 (registry placeholder func_005e9c40; openrbx World::computeFallen, caller Workspace::step 005a2580): IStage
 	// findStage(SLEEP_STAGE 5) from the first stage (+0x88), the awake assemblies (+0x120), the assembly root primitive's
 	// getCoordinateFrame 005e82c0 translation.y (+0x28) against [0083f8a0], then assemblyPrimEnd 005e5fc0 /
 	// assemblyPrimBegin 005e5fa0 / ++ 00647640 and the inline G3D::Array::append.
@@ -315,7 +312,6 @@ namespace RBX
 	// scratch copies: both IDENTICAL (005e98f0 69 B, 005ea8b0 99 B). The first stage (+0x88) is the CleanStage
 	// (CleanStage2008.h: onPrimitiveAdded 0064a3e0 / onPrimitiveRemoving 0064a400, called directly, not through IStage).
 
-	// 005e98f0 (registry placeholder func_005e98f0; openrbx World::insertPrimitive; caller
 	// PartInstance::onAncestorChanged 0059aae0, call at 0059ab3a): primitives.fastAppend (worldIndex +0x50 = size,
 	// Array::append 0059a190), world +0x58 = this, then the first stage and the ContactManager.
 		void World::insertPrimitive(Primitive* p)
@@ -334,7 +330,6 @@ namespace RBX
 
 
 
-	// 005ea8b0 (registry placeholder func_005ea8b0; openrbx World::removePrimitive; caller
 	// PartInstance::onAncestorChanged 0059aae0, call at 0059ab21): destroyJoints(p, NULL) 005ea3f0,
 	// ContactManager 0060cc40, first stage 0064a400, primitives.fastRemove (last element moved into p's slot,
 	// resize 00599a70, worldIndex = -1), world = NULL.
@@ -363,7 +358,6 @@ namespace RBX
 
 
 
-	// 005ea320 (registry placeholder func_005ea320; callers Feature 005..., JointInstance 005e3a80 family): openrbx 2007
 	// World::insertJoint. With both ends set and distinct, an already existing joint between them (Primitive::getJoint
 	// 005e7ce0) is destroyed through destroyJoint 005e9dd0; then the first stage (+0x88) onEdgeAdded (slot 4),
 	// ++numJoints (+0xe4), breakableJoints.insert for a breakable joint.
@@ -380,7 +374,6 @@ namespace RBX
 
 		static_cast<IWorldStage*>(jointStage)->onEdgeAdded(j);
 		numJoints++;
-		// the set insert takes the address of the incoming argument slot (no copy), so the openrbx inline helper is open-coded
 		if (j->isBreakable())
 			breakableJoints.insert(j);
 	}
@@ -446,7 +439,7 @@ namespace RBX
 
 namespace RBX
 {
-	// INFERRED: file-local copy of the openrbx 2007 inline World::removeFromBreakable (World2008.h does not declare it).
+	// INFERRED: file-local copy of inline World::removeFromBreakable (World2008.h does not declare it).
 	// 005ea3a0 stores the joint back into its argument slot before isBreakable, the by-value parameter of an inlined
 	// helper whose address set::erase(const key&) takes.
 	static inline void removeFromBreakable(std::set<Joint*>& breakableJoints, Joint* j)

@@ -16,7 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: fromXmlRoot is the static Instance::fromXmlRoot of openrbx v8tree/Instance.cpp; the core header does not
+// INFERRED: fromXmlRoot is the static Instance::fromXmlRoot of v8tree/Instance.cpp; the core header does not
 #include "v8tree/Instance.h"
 #include "v8xml/SerializerV2.h"
 #include <boost/scoped_ptr.hpp>

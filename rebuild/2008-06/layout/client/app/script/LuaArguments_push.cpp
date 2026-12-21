@@ -101,7 +101,6 @@ namespace RBX
 	namespace Lua
 	{
 		// 005aba50 (registry placeholder; cdecl, the static push called by pushArguments 005abf90, the pushTable
-		// instances 005aa000 / 005ac2f0, itself, and ObjectBridge::callMemberFunction 0061c0e0). The openrbx 2007
 		// LuaArguments.h push with the 2008 Tuple case (cast 005ab1b0, every value pushed and the counts summed) before the
 		// shared_ptr<const Instances> case (cast 005ab9e0 into a local; pushTable 005ac2f0, or lua_createtable(L, 0, 0)).
 		int LuaArguments::push(const Reflection::Value& value, lua_State* const L)

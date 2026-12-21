@@ -92,8 +92,8 @@ namespace RBX
 		AccoutrementState computeDesiredState(Instance* testParent);      // inlined into 005b10a0 (no out-of-line copy survives)
 		AccoutrementState computeDesiredState();                          // inlined into 005b10a0 (no out-of-line copy survives)
 		void updateDesiredState();                                        // 005b10a0
-		void onEvent_AddedBackend(boost::shared_ptr<Instance> child);     // 005b1110 (donor name; openrbx 0x005baec0)
-		void onEvent_RemovedBackend(boost::shared_ptr<Instance> child);   // 005b1190 (donor name; openrbx 0x005baf40)
+		void onEvent_AddedBackend(boost::shared_ptr<Instance> child);
+		void onEvent_RemovedBackend(boost::shared_ptr<Instance> child);
 		void setDesiredState(AccoutrementState desiredState, const ServiceProvider* serviceProvider);   // 005b2510
 	public:
 		static bool writeUnlocked;                                        // 00976cad (read by write 005b1480)
@@ -103,7 +103,7 @@ namespace RBX
 		virtual ~Accoutrement();                                         // 005b0da0
 		virtual XmlElement* write();                                     // 005b1480
 		const PartInstance* getHandleConst() const;                      // 005b08a0 (ICF name Tool)
-		static void dropAllOthers(ModelInstance* model, Accoutrement* accoutrement);   // 005b15e0 (openrbx 0x005bb390)
+		static void dropAllOthers(ModelInstance* model, Accoutrement* accoutrement);
 		void setBackendAccoutrementState(int value);                     // 005b24e0
 		int getBackendAccoutrementState() const                          // 005b0820 (folded getter)
 		{

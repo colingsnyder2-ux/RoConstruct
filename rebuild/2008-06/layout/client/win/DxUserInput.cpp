@@ -339,7 +339,6 @@ namespace RBX
 
 	// 004684a0: mouse button 3 / 4 toggle the drag flag, then the event goes to the DataModel.
 	// The target stores the zero mouseDelta words straight into the event (no Vector2int16 temporary) after the
-	// sub_00467440 window-size call: the shape of the openrbx util/UIEvent.h constructor
 	// UIEvent(userInput, eventType, Vector2int16 position, Vector2int16 size) : ..., mouseDelta(0, 0), windowSize(size).
 	// The core util/UIEvent2008.h does not declare that constructor (proposal to its owner). Measured in batch 39 with
 	// a scratch copy of util/UIEvent2008.h holding it (not kept): postMouseEvent 004684a0 and its two inlined copies in
@@ -444,7 +443,6 @@ namespace RBX
 	// Batch 39: no longer guarded. v8datamodel/Workspace.h (onWrapMouse 005a0220) now compiles here through the
 	// include-path profile /I{headers}/variants/uievent-native, whose util/UIEvent.h forwards to util/UIEvent2008.h, so the
 	// donor gui/GuiEvent.h -> util/UIEvent.h chain no longer redefines RBX::UIEvent (the former C2011). The button
-	// cases use the inline CWnd::PostMessage (openrbx Client/win/DxUserInput.cpp `PostMessage(WM_USER + 0xbb)`; the
 	// target reloads the window pointer into eax as the inline afxwin.inl body does). Remaining difference
 	// (1050 B against 1026): only the two inlined postMouseEvent copies after the loop, which materialize the
 	// Vector2int16(0, 0) delta temporary (see 004684a0 above: the core util/UIEvent2008.h lacks the
@@ -634,7 +632,6 @@ namespace RBX
 namespace RBX
 {
 	// 004672a0 (registry placeholder func_004672a0): eventType +0, userInput +4, mouse position and delta zero
-	// (four 16-bit stores), windowSize +0x10; ret 0xc. Union members in the initialiser list, as the 2007 openrbx
 	// util/UIEvent.h position/size constructor writes them.
 	UIEvent::UIEvent(UserInputBase* userInput, EventType eventType, G3D::Vector2int16 windowSize)
 		: eventType(eventType),
@@ -647,7 +644,6 @@ namespace RBX
 
 	// 00467380 (registry placeholder func_00467380): the client rect's origin equals its screen position, i.e. the
 	// view is not offset on the screen. GetClientRect 00802d84 then ClientToScreen 00802d80 on window (+0x16c,
-	// m_hWnd +0x20); the shape of the 2007 openrbx DxUserInput::FUN_0046b880 (CRect, two CPoint copies, if/return).
 	bool DxUserInput::sub_00467380() const
 	{
 		CRect rect;
@@ -662,7 +658,6 @@ namespace RBX
 		return false;
 	}
 
-	// 004673f0 (registry placeholder func_004673f0): the client rect as (0,0)-(width,height); the 2007 openrbx
 	// FUN_0046bb10 expression G3D::Rect2D(Vector2(rect.Width(), rect.Height())) (fild width, fild height, fldz),
 	// returned instead of cached.
 	G3D::Rect2D DxUserInput::sub_004673f0() const
@@ -673,7 +668,6 @@ namespace RBX
 	}
 
 	// 00467440 (registry placeholder func_00467440): the client size as Vector2int16 (two __ftol2 0x6a17f0
-	// conversions of the float width and height, x first); the 2007 openrbx FUN_0046b8f0 shape over the rect above.
 	G3D::Vector2int16 DxUserInput::sub_00467440() const
 	{
 		G3D::Rect2D rect = sub_004673f0();

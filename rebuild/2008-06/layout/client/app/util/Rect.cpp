@@ -7,7 +7,6 @@
 namespace RBX
 {
 	// 005ceea0 (registry func_005ceea0; caller HealthHud::render2d 006568e8). Statement shape from the 2007
-	// openrbx Client/App/util/Rect.cpp positionPoint(Location, Location): center, then the two switches; the
 	// y switch's `case CENTER: return point;` is the dead `sub edx, 3` compare before the shared ret (005ceee5).
 	G3D::Vector2 Rect::positionPoint(Location xLocation, Location yLocation) const
 	{
@@ -101,7 +100,6 @@ namespace RBX
 		return fromLowSize(newLow, childSize);
 	}
 
-	// 005cf000 (registry func_005cf000; caller 0046a010). openrbx Client/App/util/Rect.cpp unionWith(const Rect&):
 	// std::min/std::max select by reference (the target picks a pointer, then loads it).
 	void Rect::unionWith(const Rect& other)
 	{

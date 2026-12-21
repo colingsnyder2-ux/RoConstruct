@@ -1,5 +1,4 @@
 // native-flags: /O2 /GS- /EHsc /MD /fp:fast /I{headers}/variants/pbb-surface-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
-// 2008-06 native G3DGModule (inactive): upstream tools/libs/g3d-6.09/source/GLG3Dcpp/GModule.cpp, verbatim.
 #line 1 ".\\glg3dcpp\\GModule.cpp"
 /**
  @file GModule.cpp
@@ -193,7 +192,6 @@ bool GModuleManager::onEvent(const GEvent& event, GModuleManagerRef& a, GModuleM
 
 } // G3D
 
-// 2008-06 native G3DRenderbuffer (inactive): upstream tools/libs/g3d-6.09/source/GLG3Dcpp/Renderbuffer.cpp, verbatim.
 #line 1 ".\\glg3dcpp\\Renderbuffer.cpp"
 /**
 @file Renderbuffer.cpp

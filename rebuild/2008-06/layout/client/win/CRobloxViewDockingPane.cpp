@@ -163,7 +163,6 @@ template void MemberDescriptorContainer<FunctionDescriptor>::mergeMembers(const 
 template MemberDescriptorContainer<PropertyDescriptor>::CollectionType::const_iterator MemberDescriptorContainer<PropertyDescriptor>::findDescriptor(const Name&) const;
 }}
 
-// 2008-06 native Minedopenrbxclientdllrocespeonglobalpair31391fc200652c51 (inactive): mined exact source openrbx-client-dll roc_espeon_globalpair_31391fc200652c51.cpp, verbatim.
 #include <boost/shared_ptr.hpp>
 
 typedef boost::shared_ptr<void> Pair;

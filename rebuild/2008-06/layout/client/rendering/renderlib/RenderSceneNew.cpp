@@ -21,7 +21,6 @@
 // flags, /O2, /fp:fast, Ogre 1.4.5 client headers), 007aa770 .. 007ab0a0: setThrottle 007aa770, setLighting 007aa8b0,
 // presetLighting 007aacc0, ??_G 007aae20 and the ctor 007aae40 (all exact), the dtor 007aaa30 and render 007ab0a0
 // (7199 B, ?render@RenderScene@RenderNew@RBX@@UAEXPAVRenderDevice@G3D@@ABVGCamera@5@@Z; near miss, batch 38). render's
-// shape sources: the openrbx 2007 analog tools/openrbx/Client/Rendering/RenderLibNew/RenderScene.cpp RenderScene::render
 // (0052df80) and the 2008 disassembly. Declarations: RenderLib/RenderSceneNew2008.h.
 #define NOMINMAX
 #include "RenderLib/RenderSceneNew2008.h"
@@ -58,7 +57,6 @@ namespace Ogre
 {
 	// 006784f0 (cdecl, hidden ColourValue result, one const G3D::Color4&; copies r, g, b, a). INFERRED name: the
 	// registry has only func_006784f0; it sits just before VisualEngine's getVideoMemory 00678510 and the 2007
-	// openrbx RenderScene stub calls the same converter (FUN_00671cd0) for its fill lights. Body: OgreColourConversion2008.cpp.
 	ColourValue toColourValue(const G3D::Color4& color);
 }
 
@@ -220,7 +218,7 @@ namespace RBX
 	namespace RenderNew
 	{
 		// 007a9d30 (thiscall, ret 8; called once from render 007ab2de as (engine, effectSettings +0x2f6)).
-		// INFERRED name: the registry has only func_007a9d30; the 2007 client's same helper is openrbx
+ // INFERRED name: the registry has only func_007a9d30; the 2007 client's same helper is
 		// RenderLibNew/RenderScene.cpp RenderScene::FUN_0052c9b0(Ogre::VisualEngine*, bool) (shape source).
 		// 2008 evidence: scene manager = engine +0x4; setAmbientLight(ambient +0x354, alpha 1); colour-shift
 		// averages * 0.3333f (008749d4) of +0x344 (bottom) / +0x338 (top); brightness +0x350 clamped to
@@ -398,7 +396,6 @@ namespace RBX
 namespace
 {
 	// 0097f36c: the "m%d" (00874a68) Ogre material name counter (zero-initialised .bss). INFERRED name; the 2007
-	// analog is openrbx RenderLibNew/RenderScene.cpp g_unk0x00958700.
 	int materialCounter;
 }
 
@@ -408,7 +405,6 @@ namespace RBX
 	{
 		// 007ab0a0 ?render@RenderScene@RenderNew@RBX@@UAEXPAVRenderDevice@G3D@@ABVGCamera@5@@Z (vtable 008749dc slot 5,
 		// thiscall ret 8). The RenderDevice argument is the Ogre::VisualEngine (sceneManager +0x4, camera +0x8,
-		// renderTarget +0xc, frameHistory +0x18, +0x7f5 / +0x806 flags), as in the 2007 analog (openrbx
 		// RenderLibNew/RenderScene.cpp RenderScene::render, 0052df80), which gives the statement shapes; 2008 adds the
 		// per-level pass loop, the reflect pass from level 0 and the RbxEntity LOD budget.
 		// NEAR MISS (batch 38): 7345 B against 7199 B, frame 0x2fc vs 0x310; every call, vtable slot and constant

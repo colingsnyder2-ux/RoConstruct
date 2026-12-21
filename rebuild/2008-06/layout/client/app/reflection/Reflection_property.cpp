@@ -198,7 +198,6 @@ namespace RBX
 		// PropertyDescriptor::read 0056be00 of the same reflection unit; caller Instance::writeProperties 00558b80.
 		// isReadOnly (slot +4) and bCanStreamWrite (bit 1 of +0x10) unless ignoreWriteProtection; new XmlElement (0x28)
 		// tagged type.tag (+0x14 -> +0xc); new XmlAttribute (0x18) name_name (00975338) = &name (+4) appended to the
-		// attribute list (+0x20/+0x24); writeValue slot +0x28. Body: the 2007 openrbx reflection_property.cpp.
 		XmlElement* PropertyDescriptor::write(const DescribedBase* instance, bool ignoreWriteProtection) const
 		{
 			if (!ignoreWriteProtection) {
@@ -247,7 +246,6 @@ namespace RBX
 	}
 }
 
-// 2008-06 native Reflection::EnumDescriptor::~EnumDescriptor 0056c080 (donor tools/openrbx reflection_property.cpp:72 for the
 // body; the allItems vector and Type base destruction are inline in the target).
 #include <algorithm>
 

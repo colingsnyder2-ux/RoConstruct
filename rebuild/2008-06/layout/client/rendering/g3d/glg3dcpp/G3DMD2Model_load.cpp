@@ -1,5 +1,4 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
-// 2008-06 native G3DMD2Model_load (inactive): upstream tools/libs/g3d-6.09/source/GLG3Dcpp/MD2Model_load.cpp, verbatim.
 #line 1 ".\\glg3dcpp\\MD2Model_load.cpp"
 /**
  @file MD2Model_load.cpp

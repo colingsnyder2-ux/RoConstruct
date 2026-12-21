@@ -34,7 +34,7 @@ namespace Soundscape
 
 void logFmodResult(FMOD_RESULT result);   // 005b87a0 (non-throwing check)
 
-// 005b6fe0 (placeholder func_005b6fe0, 216 B; INFERRED name, openrbx util/Sound.cpp checkResult): FMOD_ErrorString
+// 005b6fe0 (placeholder func_005b6fe0, 216 B; INFERRED name, util/Sound.cpp checkResult): FMOD_ErrorString
 void checkFmodResult(FMOD_RESULT result)
 {
 	if (result != FMOD_OK)
@@ -59,7 +59,7 @@ void logFmodResult(FMOD_RESULT result)
 	}
 }
 
-// 005b70c0 (placeholder func_005b70c0, 193 B; INFERRED name, openrbx util/Sound.cpp convert): Math::isDenormal 005dd7b0
+// 005b70c0 (placeholder func_005b70c0, 193 B; INFERRED name, util/Sound.cpp convert): Math::isDenormal 005dd7b0
 bool toFmodVector(const G3D::Vector3& src, FMOD_VECTOR& dst)
 {
 	G3D::Vector3 filter = src;

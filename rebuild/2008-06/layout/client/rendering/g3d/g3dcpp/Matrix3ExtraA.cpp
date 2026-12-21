@@ -7,7 +7,6 @@ namespace G3D {
 
 }
 
-// 2008-06 native GImage flip/convert rows at the 2008 binary's line numbers (inactive): upstream tools/libs/g3d-6.09/source/G3Dcpp/GImage.cpp bodies.
 #line 1 ".\\G3Dcpp\\GImage.cpp"
 /**
   @file GImage.cpp

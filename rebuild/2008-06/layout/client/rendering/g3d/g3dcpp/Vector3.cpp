@@ -177,7 +177,6 @@ template class std::allocator<std::pair<RBX::ViewNew::MeshFactory<RBX::ViewNew::
 template class std::allocator<std::pair<RBX::ViewNew::MeshFactory<RBX::ViewNew::WedgeMesh,1>::TextureKey const ,G3D::ReferenceCountedPointer<RBX::RenderBase::Mesh> > >;
 
 
-// 2008-06 native G3DBox (inactive): upstream tools/libs/g3d-6.09/source/G3Dcpp/Box.cpp, verbatim.
 #line 1 ".\\G3Dcpp\\Box.cpp"
 /**
   @file Box.cpp
@@ -571,7 +570,6 @@ void Box::getBounds(class AABox& aabb) const {
 
 } // namespace
 
-// 2008-06 native G3DCone (inactive): upstream tools/libs/g3d-6.09/source/G3Dcpp/Cone.cpp, verbatim.
 #line 1 ".\\G3Dcpp\\Cone.cpp"
 /**
  @file Cone.cpp
@@ -652,7 +650,6 @@ bool Cone::contains(const Vector3& v) const {
 
 }; // namespace
 
-// 2008-06 native G3DCylinder (inactive): upstream tools/libs/g3d-6.09/source/G3Dcpp/Cylinder.cpp, verbatim.
 #line 1 ".\\G3Dcpp\\Cylinder.cpp"
 /**
  @file Cylinder.cpp
@@ -836,7 +833,6 @@ Vector3 Cylinder::randomInteriorPoint() const {
 
 } // namespace
 
-// 2008-06 native G3DMeshBuilder (inactive): upstream tools/libs/g3d-6.09/source/G3Dcpp/MeshBuilder.cpp, verbatim.
 #line 1 ".\\G3Dcpp\\MeshBuilder.cpp"
 /**
   @file MeshBuilder.cpp
@@ -952,7 +948,6 @@ void MeshBuilder::addTriangle(const Triangle& t) {
 
 } // namespace
 
-// 2008-06 native G3DPhysicsFrame (inactive): upstream tools/libs/g3d-6.09/source/G3Dcpp/PhysicsFrame.cpp, verbatim.
 #line 1 ".\\G3Dcpp\\PhysicsFrame.cpp"
 /**
  @file PhysicsFrame.cpp
@@ -1056,7 +1051,6 @@ void PhysicsFrame::serialize(class BinaryOutput& b) const {
 
 }; // namespace
 
-// 2008-06 native G3DRay (inactive): upstream tools/libs/g3d-6.09/source/G3Dcpp/Ray.cpp, verbatim.
 #line 1 ".\\G3Dcpp\\Ray.cpp"
 /**
  @file Ray.cpp 
@@ -1168,7 +1162,6 @@ float Ray::intersectionTime(const class AABox& box) const {
 
 }
 
-// 2008-06 native G3DedgeFeatures (inactive): upstream tools/libs/g3d-6.09/source/GLG3Dcpp/edgeFeatures.cpp, verbatim.
 #line 1 ".\\glg3dcpp\\edgeFeatures.cpp"
 /**
  @file edgeFeatures.cpp

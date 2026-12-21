@@ -37,4 +37,3 @@ namespace RBX {
 		}
 	};
 }
-// compiles to an identical object with it in native-headers (proof: work/donorfree-route/header_port_proof.json).

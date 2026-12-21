@@ -25,7 +25,7 @@
 #ifdef NATIVE_INSTANCE_FROMXMLROOT_DECLARED
 namespace RBX
 {
-	// INFERRED: the donor's inline Instance::toNewXmlRoot(Instance*) (openrbx v8tree/Instance.cpp), file-local because the
+	// INFERRED: the donor's inline Instance::toNewXmlRoot(Instance*) (v8tree/Instance.cpp), file-local because the
 	static inline XmlElement* toNewXmlRoot(Instance* instance)
 	{
 		XmlElement* root = SerializerV2::newRootElement();

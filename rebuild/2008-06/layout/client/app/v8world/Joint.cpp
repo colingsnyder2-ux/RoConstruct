@@ -67,7 +67,6 @@ namespace RBX
 	}
 }
 
-// 2008-06 native Boostcmdline (inactive): upstream tools/libs/boost_1_34_1/libs/program_options/src/cmdline.cpp, verbatim.
 // Copyright Vladimir Prus 2002-2004.
 // Distributed under the Boost Software License, Version 1.0.
 // (See accompanying file LICENSE_1_0.txt

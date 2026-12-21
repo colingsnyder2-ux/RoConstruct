@@ -1,8 +1,6 @@
 // 2008-06 native EnumDesc<T>::EnumDesc() for the seven enums the donor-free link found without a definition (the boot
-// probe work/donorfree-route/make_stubs.py + boot.py hit them first): CRenderSettings AASamples 00447060, GraphicsMode
 // 004471e0, FrameRateManagerMode 00447380, AntialiasingMode 00447500, BevelMode 00447680, ShadowMode 00447800, and
 // SurfaceType 0064d750. Names and values are read from each body's EnumDescriptor ctor 0056c590 / addPair 0064d530 pushes
-// (work/donorfree-route/enum_ctors.py lists every such body in the exe). SurfaceType ends with the legacy name "Bumps" -> 1
 // (Name::declare 00553f90 then a map slot set to 1, i.e. nameToEnumLegacy). Flags line copied from ControllerEnums.cpp.
 #include "CRenderSettings.h"
 #include "util/SurfaceType.h"

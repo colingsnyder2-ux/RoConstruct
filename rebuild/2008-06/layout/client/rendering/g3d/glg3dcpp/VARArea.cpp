@@ -1,5 +1,4 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
-// 2008-06 native G3DVARArea (inactive): upstream tools/libs/g3d-6.09/source/GLG3Dcpp/VARArea.cpp, verbatim.
 #line 1 ".\\glg3dcpp\\VARArea.cpp"
 /**
  @file VARArea.cpp

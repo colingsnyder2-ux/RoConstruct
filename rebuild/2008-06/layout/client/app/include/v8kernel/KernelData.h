@@ -21,4 +21,3 @@ namespace RBX {
 			IndexArray<Connector, &Connector::getKernelIndex> connectors2ndPass;
 	};
 }
-// compiles to an identical object with it in native-headers (proof: work/donorfree-route/header_port_proof.json).

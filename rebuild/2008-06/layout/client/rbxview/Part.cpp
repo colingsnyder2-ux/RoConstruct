@@ -3,7 +3,6 @@
 // sibling Decal / Texture::getMaterial unit native-classes/ViewNewSurfaceMaterial2008.cpp (004ebe70 / 004ec070 exact);
 // /I{headers}/variants/partmaterial-profile adds the MaterialFactory lookups 004f1a60 / 004f1c60.
 // Shape: the byte-exact mining analog work/2008-06/p4-part-material.cpp (stub declarations) rewritten on the native
-// declarations; control flow from the donor tools/openrbx Client/RbxView/Part.cpp Part::getMaterial plus the 2008
 // clothing branch. Evidence (original call sites):
 //   entry      the empty material 00972878 (a global RCP, no guard flag) is created once through 00551730 and given
 //              one level: appendLevel (slot 3) with a NULL texture, Color3 white (00942904..0c) and four 0.0f.

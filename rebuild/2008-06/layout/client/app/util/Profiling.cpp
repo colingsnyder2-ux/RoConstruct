@@ -139,7 +139,6 @@ namespace RBX
 	}
 }
 
-// 2008-06 native Boosttss (inactive): upstream tools/libs/boost_1_34_1/libs/thread/src/tss.cpp, verbatim.
 // Copyright (C) 2001-2003 William E. Kempf
 // Copyright (C) 2006 Roland Schwarz
 //

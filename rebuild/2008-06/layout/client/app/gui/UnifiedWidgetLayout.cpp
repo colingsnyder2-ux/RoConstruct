@@ -43,7 +43,6 @@ namespace RBX
 	}
 
 	// 00573360 (203 B, ret 0x14): ?label2d@GuiItem@RBX@@IBEXPAVAdorn@2@ABV?$basic_string@...@ABVColor4@G3D@@2W4XAlign@32@@Z
-	// (registry). Body of the donor openrbx gui/GUI.cpp GuiItem::label2d: empty label returns; getMyRect 00573310;
 	// size/center (0.5f 00819bac); XALIGN_RIGHT high.x - 0.1f (0081e704) * size.x, XALIGN_LEFT low.x + ...;
 	// getFontSize (slot 0x50), then Adorn::drawFont2D (slot 0x34) with YALIGN_CENTER (2), PROPORTIONAL_SPACING (0).
 	// PARKED after 3 hypotheses (203 B, same size): only the x87 commutative mirror of center().x remains (target
@@ -112,7 +111,6 @@ namespace RBX
 		label2d(adorn, getName(), G3D::Color3::black(), G3D::Color4::clear(), Adorn::XALIGN_CENTER);
 	}
 
-	// 00574280 (func_00574280, 119 B, ret 4): identity from the donor openrbx GUI.cpp UnifiedWidget::render2dChildren
 	// (showChildren, then render2d of every GuiItem child) and its only caller render2d 00574300 below; numChildren
 	// 0048ae20, dynamic_cast Instance 0092907c -> GuiItem 0092b8d8, GuiItem::render2d vtable slot 0x60.
 	void UnifiedWidget::render2dChildren(Adorn* adorn)

@@ -17,7 +17,6 @@
 // =============================================================================
 
 // 2008-06 native TypedPropertiesBatchB2008 (inactive): TypedPropertyDescriptor<T>::isWriteOnly / getVariant / setVariant
-// for value types that no other native unit instantiates (donor-free trial, rebuild/2008-06/out/donorfree/
 // report-all-native.json). Only types the 2008 exe has a TypedPropertyDescriptor<T> RTTI class for: enum and raw
 // pointer properties use EnumPropDescriptor / RefPropDescriptor there, so their TypedPropertyDescriptor references
 // come from the native headers, not from 2008 code. Same generic bodies as G3DTypedProperties2008.cpp / ReflectionTypedProperties2008.cpp.

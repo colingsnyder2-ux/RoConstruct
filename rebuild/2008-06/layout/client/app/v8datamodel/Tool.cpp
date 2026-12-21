@@ -21,7 +21,6 @@ namespace RBX
 	extern Reflection::SignalDesc<Tool, void(void)> event_Activated;                     // 0097b818
 	extern Reflection::SignalDesc<Tool, void(void)> event_Deactivated;                   // 0097b6d4
 
-	// 005fd460 (placeholder func_005fd460; openrbx Tool::computeDesiredState(Instance*)): modelIsCharacter 005d9a20,
 	// getTorso 005d8b10, findRightArm 005d7a90, findRightShoulder 005d9010; returns 2/3/4/5 (IN_WORKSPACE .. EQUIPPED).
 	Tool::ToolState Tool::computeDesiredState(Instance* testParent)
 	{
@@ -94,7 +93,6 @@ namespace RBX
 		}
 	}
 
-	// 005fdfe0 (placeholder func_005fdfe0; openrbx Tool::moveAllToolsToBackpack, called from 005fe0da and
 	// onLocalClicked 005fe198): getCharacter (+0x170), findFirstChildOfType<Tool> 005fdf00, getPlayerBackpack
 	// 0048c470, setParent 0055a8f0.
 	void Tool::moveAllToolsToBackpack(Network::Player* player)
@@ -110,7 +108,6 @@ namespace RBX
 		}
 	}
 
-	// 005fe030 (placeholder func_005fe030; openrbx Tool::onEvent_HandleTouched): backendToolState +0x1c4 ==
 	// IN_WORKSPACE, other->getParent() (+0x104), computeDesiredState 005fd460 == EQUIPPED, inlined
 	// characterCanUnequipTool (dynamic_cast to ModelInstance 00932a40, modelIsCharacter 005d9a20,
 	// findFirstChildOfType<Tool> 005fdf00, canUnequip slot 0x8c), getPlayerFromCharacter 0049acd0,
@@ -136,7 +133,6 @@ namespace RBX
 		}
 	}
 
-	// 005fe6d0 (placeholder func_005fe6d0; openrbx Tool::upTo_Equipped, same shape as Accoutrement::upTo_Equipped
 	// 005b1830): handleTouched +0x204 disconnect 00595230, PartInstance::findParts 0059c640,
 	// DragUtilities::unJoinFromOutsiders 0060ec60, modelIsCharacter 005d9a20, getRightArm 005d8f10, getHandle 005b08a0,
 	// setCanCollide(false) 0059dd80 (2008 addition), "RightGrip" 0083d5c4, getRightArmGrip 005d7a30, buildWeld 00628fd0.

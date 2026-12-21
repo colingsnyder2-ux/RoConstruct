@@ -1,7 +1,6 @@
 // 2008-06 native RBX::WordList / RBX::ProfanityFilter (gui/ProfanityFilter.cpp, inactive), unit 00669fa0..0066a56e in
 // source order: WordList::ContainsProfanity 00669fa0, ~WordList/~ProfanityFilter 0066a060 (folded), WordList()
 // 0066a070, ProfanityFilter() 0066a340, ProfanityFilter::ContainsProfanity 0066a350 (called by ChatOutput::onEvent
-// in VC9: ChatOutput filter +0x154 .. fifo +0x174). Statement shapes: openrbx Client/App/gui/ProfanityFilter.cpp.
 #include "gui/ProfanityFilter.h"
 #include <boost/algorithm/string.hpp>
 #include <fstream>
@@ -12,7 +11,6 @@ namespace RBX
 	namespace LDraw2Lua
 	{
 		// 0055d0b0 (registry name; asset folder + path, the helper LDrawParser.cpp / FontsGetFont.cpp declare). The
-		// openrbx analog calls ContentProvider::singleton().getAssetFile here; 2008 calls this helper (0066a0c1).
 		std::string resolveMapPath(const char*);
 	}
 

@@ -28,7 +28,6 @@ template<class Function> void Instance::visitChildren(Function function) const
 }
 }
 namespace RBX { namespace ViewNew {
-// 004e6520: 2007 openrbx RbxView/Part.cpp PartChunk::onAncestorChanged shape.
 void PartChunk::onAncestorChanged(boost::shared_ptr<Instance> ancestor)
 {
     Workspace* workspace = Workspace::findWorkspace(partInstance.get());
@@ -124,7 +123,6 @@ void Decal::onDecalAncestorChanged(boost::shared_ptr<Instance> ancestor)
     }
 }
 
-// 004ea5e0: 2007 openrbx PartChunk::onChildAdded plus the 2008 Decal child test (dynamic_cast to RBX::Decal 00940dbc,
 // then invalidateMesh 004e6740 / invalidateMaterial 004e68b0).
 void PartChunk::onChildAdded(boost::shared_ptr<Instance> child)
 {

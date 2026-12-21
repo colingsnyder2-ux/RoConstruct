@@ -51,7 +51,6 @@ namespace RBX
 	// 005d2b80 (1084 bytes, ret 0xc; moved from SpawnerServiceSpawnPlayer.cpp in batch 27: getTeamColor 005d1ba0 is
 	// defined above in this original unit, so it is inlined as in the target; /fp:fast keeps y + 7 in a register).
 	// Identity: string 0083bda0 "SpawnPlayer couldn't get the workspace"; donor
-	// tools/openrbx Client/App/v8datamodel/SpawnLocation.cpp SpawnerService::SpawnPlayer; caller
 	// Player::loadCharacter 004957a0. Callees: find<Workspace> 00491e50, RootInstance::moveToPoint 005909e0
 	// (Vector3(0, 100 [008163a4], 0)), PartInstance::getCoordinateFrame 00598cb0 (+7 [00831db4] on y),
 	// create<ForceField> 005c1520, Instance::setParent 0055a8f0, ServiceProvider::create<DebrisService>(const
@@ -146,7 +145,6 @@ template class std::list<RBX::SpawnLocation *,std::allocator<RBX::SpawnLocation 
 
 // 2008-06 native RBX::SpawnLocation touch/registration members of the original SpawnLocation unit 005d1ba0..005d39f0
 // (the rest is native-classes/SpawnLocation.cpp). Flags copied from SpawnLocation.cpp.
-// native-headers/v8datamodel/SpawnLocation.h declares the private slot member onEvent_spawnerTouched (005d1ec0, openrbx
 // SpawnLocation.h) since batch 46, so the /I{headers}/spawn-touched overlay is no longer used here (the overlay folder is
 // left for its owner to retire). Proposal: move both bodies into SpawnLocation.cpp, their original unit (getTeamColor
 // 005d1ba0 is then inlined through the accessor as in the original).
@@ -158,8 +156,7 @@ namespace RBX
 {
 	// 005d1ec0 (placeholder func_005d1ec0): allowTeamChangeOnTouch +0x401, parent +0x104, Humanoid::modelIsCharacter
 	// 005d9a20, Players::getPlayerFromCharacter 0049acd0, Player::setTeamColor 00494600 with teamColor +0x3e8 read
-	// directly (INFERRED: openrbx calls getTeamColor(), which the original unit inlines; it is out of line here),
-	// Player::setNeutral 00494620 (neutral +0x400). openrbx SpawnLocation::onEvent_spawnerTouched.
+	// directly (INFERRED: calls getTeamColor, which the original unit inlines; it is out of line here),
 	// NEAR MISS (190 B vs 222 B): identical instruction stream except that the original keeps a separate partial copy
 	// of the shared_ptr parameter release on the early-return path (laid out first, tail-merged at its lock xadd) where
 	// this build merges both exits. Rejected (batch 42): early return + combined test; nested if with a named Humanoid*;

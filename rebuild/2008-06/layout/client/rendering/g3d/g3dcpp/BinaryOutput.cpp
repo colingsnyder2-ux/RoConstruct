@@ -1,5 +1,4 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/variants/g3d-binary-output-2008
-// 2008-06 native G3DBinaryOutput (inactive): upstream tools/libs/g3d-6.09/source/G3Dcpp/BinaryOutput.cpp, verbatim.
 #line 1 ".\\G3Dcpp\\BinaryOutput.cpp"
 /**
  @file BinaryOutput.cpp

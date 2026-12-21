@@ -28,7 +28,6 @@ namespace RBX
 static const RBX::Name& utterance = RBX::Name::declare("utterance", -1);
 
 // 00657c40 (registry placeholder func_00657c40; file-local, result in esi): the SafeChat tree file. INFERRED name: the
-// 2007 openrbx analog is the unnamed FUN_00660930 (ContentProvider getAssetFile there; resolveMapPath 0055d0b0 here).
 static std::string safeChatFile()
 {
 	return RBX::LDraw2Lua::resolveMapPath("Fonts\\safechat.xml");   // 0084c1f0
@@ -68,7 +67,6 @@ namespace RBX
 	}
 
 	// 00658360 (thiscall, ret 8): one ChatOption per <utterance> child, its trimmed text (boost::algorithm::trim:
-	// is_space 00657c10 / trim helpers 006582b0), then recursion. Statement shape after the 2007 openrbx
 	// SafeChat::loadChildren.
 	void SafeChat::loadChildren(ChatOption* parent, const XmlElement* parentElement)
 	{

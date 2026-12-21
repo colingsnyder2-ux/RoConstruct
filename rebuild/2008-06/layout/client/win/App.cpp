@@ -27,7 +27,6 @@ STDMETHODIMP CApp::get_HasErrorFiles(VARIANT_BOOL* value)
     return S_OK;
 }
 
-// 004061e0 (registry placeholder func_004061e0, 120 B): openrbx FUN_00407300 shape.
 bool CApp::hasErrorFiles()
 {
     AFX_MANAGE_STATE(AfxGetAppModuleState());
@@ -75,7 +74,6 @@ namespace RBX
     void clearFileCache();
 }
 
-// 00406260 (registry placeholder func_00406260, 64 B, ret 4): openrbx CApp::ClearFileCache shape; the 2008 client
 // calls the free function RBX::clearFileCache 0055fa70 instead of ContentProvider::singleton().clearFileCache().
 STDMETHODIMP CApp::ClearFileCache()
 {

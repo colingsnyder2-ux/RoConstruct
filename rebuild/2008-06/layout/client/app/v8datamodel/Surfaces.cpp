@@ -257,7 +257,6 @@ namespace RBX
 //  - Tuple and PartInstance::FormFactor have NO Type::singleton in the 2008 exe: the exe registers FormFactor through
 //    EnumPropDescriptor and ChangeHistoryService::GetCanUndo through a different result signature, while the native headers
 //    still instantiate TypedPropertyDescriptor<FormFactor> / BoundFuncDesc<..., Tuple()> (queued header fix,
-//    work/donorfree-route/QUEUED_FIXES.md). Stand-ins below only let the donor-free link run; delete them with that fix.
 #include "v8datamodel/Surface.h"
 
 namespace RBX

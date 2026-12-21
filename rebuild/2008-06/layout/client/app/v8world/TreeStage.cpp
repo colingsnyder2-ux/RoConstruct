@@ -124,7 +124,6 @@ void sub_00669f10(unsigned int* hash, const unsigned char* data, unsigned int le
 // 2008-06 native RBX::TreeStage member recovery (inactive draft)
 // Lease: family:class_RBX_TreeStage
 // Functions: 00669c70 (onEdgeRemoving), 00669410 (process), 006699a0 (findLightestDownstream)
-// Prove with: python work/native-client/agent_prove.py rebuild/2008-06/native-classes/TreeStageRecovery_00669c70.cpp ADDR=name
 //
 // STATUS:
 // - 00669c70 (onEdgeRemoving): 4 variants tried. Logic matches but compiler code layout differs from target.

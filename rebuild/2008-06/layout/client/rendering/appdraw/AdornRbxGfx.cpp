@@ -197,7 +197,7 @@ namespace RBX
 
 namespace RBX
 {
-	// INFERRED: name and the int parameter's meaning (registry placeholder func_00670400; the openrbx 2007 analog
+	// INFERRED: name and the int parameter's meaning (registry placeholder func_00670400;
 	void AdornRbxGfx::setColorMaterial(const G3D::Color4& color, int variant)
 	{
 		char name[64];

@@ -2422,7 +2422,6 @@ template void RBX::Name::callDoDeclare<RBX::sBackpack>();
 
 template big::RSACrypt<RSA_BIT_SIZE>::~RSACrypt();
 
-// Packet dispatch after the RakNet 3.0 donor (tools/openrbx/3rdparty/RakNet30).
 static const int MAX_OFFLINE_DATA_LENGTH=400;
 using namespace RakNet;
 #ifdef _WIN32

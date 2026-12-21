@@ -88,7 +88,7 @@ void DataModel::initializeContents(bool start) {
     starterPackService = shared_from(ServiceProvider::create<StarterPackService>());
     runService = shared_from(ServiceProvider::create<RunService>());
     ServiceProvider::create<Soundscape::SoundService>();
-    workspace->setDefaultMouseCommand();   // 005a2730 (openrbx DataModel::initializeContents; call 0057ab79)
+    workspace->setDefaultMouseCommand();
     workspace->setVerbParent(this);
     if (start) runService->start();
     Notifier<RunService, RunTransition>::connect(runService, this);

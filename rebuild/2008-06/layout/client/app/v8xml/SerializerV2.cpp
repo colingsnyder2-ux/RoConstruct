@@ -47,7 +47,6 @@ void SerializerV2::isolateHandles(XmlElement* root)
 // rows, SerializerRoot.cpp loadXML; neither is this batch's file, flags copied from them). Identities: registry
 // ?loadInstances@SerializerV2@@QAEXPAVXmlElement@@AAV?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@...@std@@@Z
 // (identity-closure, unique body) and ?load@SerializerV2@@QAEXAAV?$basic_istream@DU?$char_traits@D@std@@@std@@PAVDataModel@RBX@@@Z
-// (identity-closure). Body shape: openrbx v8xml/SerializerV2.cpp (2007 client analog), adjusted to the 2008 bytes.
 //
 // Both bodies are guarded: each needs one declaration that a core header lacks (owner proposals, measured below).
 #ifdef NATIVE_CONTENTPROVIDER_READCONTENT_DECLARED
@@ -63,7 +62,6 @@ void SerializerV2::isolateHandles(XmlElement* root)
 // 00593500 ?load@SerializerV2@@SAXPAVXmlElement@@PAVDataModel@RBX@@@Z (static, registry identity-closure; callers
 // CRobloxDoc::handle_455580 at 00455744 and loadXML 00593570 at 00593690; both are call sites, not functions).
 // Same ArchiveBinder object: ArchiveBinder() 00592940, the data model's Instance::readChildren 0055b6a0 (public in v8tree/Instance.h), resolveRefs 00592720 called directly,
-// ~ArchiveBinder 005931e0 (EH state 0, handler 007d1df8). Body follows openrbx v8xml/SerializerV2.cpp.
 void SerializerV2::load(XmlElement* root, RBX::DataModel* dataModel)
 {
 	ArchiveBinder binder;
@@ -124,7 +122,6 @@ void SerializerV2::loadInstances(XmlElement* root, std::vector<boost::shared_ptr
 // BLOCKER: the native ContentProvider (core util/NativeContentProvider.h) does not declare the donor
 // `ContentId readContent(const char* id, std::istream& stream, unsigned long dataLength); // 00562a30`. With that line
 // (public, after getContent) in a scratch copy of the header this body compiles to 1142 bytes, IDENTICAL to 00593730
-// (relocations masked). Trial 1 (loadXML once after the if/else, openrbx shape): 1121 B, `this` spilled instead of
 // kept in edi (rejected); trial 2 (loadXML and return inside the non-"RBX_" branch): exact.
 void SerializerV2::load(std::istream& stream, RBX::DataModel* dataModel)
 {

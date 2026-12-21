@@ -3,7 +3,6 @@
 // contributors, so this row lives in its own unit (flags from native-classes/FlagStand.cpp).
 // Identity: Flag::onServiceProvider 006194a0 calls 0062c2e0 on the FlagStandService after FindStandWithFlag 0062bfc0
 // (see native-classes/FlagClone.cpp) and AffixFlag 0062bdc0s its result; it sits between FindStandWithFlag 0062bfc0
-// and the FlagStand constructor 0062c9c0. Shape after the donor tools/openrbx v8datamodel/FlagStand.cpp
 // FindClosestEmptyStandForFlag (list walk into a vector, rand() % size).
 #include "v8datamodel/FlagStandService.h"
 #include "v8datamodel/FlagStand.h"
@@ -237,7 +236,6 @@ namespace RBX
 // ??_7FlagStandService@RBX@@6B@ 008461ec at +0 after DescribedCreatable<FlagStandService, Instance,
 // sFlagStandService>() 0062c820, constructs the flagStands list at +0x130 (list ctor 0061a200), then setName
 // (0055af90) with "FlagStandService" (00845f18) and Instance::propArchivable (00973e8c) setValue false (slot 3).
-// Shape: 2007 openrbx v8datamodel/FlagStand.cpp FlagStandService::FlagStandService.
 
 namespace RBX
 {

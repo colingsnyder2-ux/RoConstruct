@@ -35,7 +35,7 @@ using namespace RBX;
 
 namespace RBX
 {
-	// INFERRED: the per-type item index of Association<Associated>. openrbx util/Association.h has a private member
+	// INFERRED: the per-type item index of Association<Associated>. util/Association.h has a private member
 	template<typename Associated, typename U>
 	struct AssociationItemIndex
 	{

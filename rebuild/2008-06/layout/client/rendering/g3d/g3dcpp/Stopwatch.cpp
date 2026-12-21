@@ -1,5 +1,4 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
-// 2008-06 native G3DStopwatch (inactive): upstream tools/libs/g3d-6.09/source/G3Dcpp/Stopwatch.cpp, verbatim.
 #line 1 ".\\g3dcpp\\Stopwatch.cpp"
 /**
  @file Stopwatch.cpp

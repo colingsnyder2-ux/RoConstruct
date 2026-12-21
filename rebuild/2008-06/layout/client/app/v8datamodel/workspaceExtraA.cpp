@@ -408,14 +408,12 @@ namespace RBX
 	}
 
 	// 005a36d0 ?append@RBX@@YAXABV?$shared_ptr@VInstance@RBX@@@boost@@PAV?$vector@...@std@@@Z: the donor file helper
-	// (openrbx Workspace.cpp `static void append`). Its body is defined in native-classes/Inferred_005a36d0.cpp
 	// (external linkage there); declared here only, the 2008 insertContent below calls it out of line.
 	void append(const boost::shared_ptr<Instance>& item, std::vector<boost::shared_ptr<Instance> >* values);
 
 	// 005a39d0 (414 B, `ret 0x24`, registry placeholder func_005a39d0): the "InsertContent" reflection target (static
 	// initializer 007f4d73 pushes it into BoundFuncDesc ctor 005a4420). Calls insertContent(contentId, items, 1, 1)
 	// 005a3540, new vector (0x18, 004293d0), shared_ptr ctor 0049a6c0, then append 005a36d0 per item. Statement shape
-	// of the 2007 analog (openrbx Workspace.cpp 0x005b7650).
 	boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > Workspace::insertContent(ContentId contentId)
 	{
 		std::vector<boost::shared_ptr<Instance> > items;

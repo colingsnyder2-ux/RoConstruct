@@ -17,7 +17,6 @@
 // =============================================================================
 
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
-// 2008-06 native G3DCoordinateFrame (inactive): upstream tools/libs/g3d-6.09/source/G3Dcpp/CoordinateFrame.cpp, verbatim.
 #line 1 ".\\G3Dcpp\\CoordinateFrame.cpp"
 /**
  @file CoordinateFrame.cpp

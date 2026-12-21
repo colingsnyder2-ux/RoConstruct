@@ -1,5 +1,4 @@
 // 2008-06 native (inactive): CrashReporter::ProcessException 0049e290 plus two free functions the donor-free boot reaches.
-// Names and bodies follow the openrbx 2007 analog Network/CrashReporter.cpp (MyDummySetUnhandledExceptionFilter included).
 //  - PreventSetUnhandledExceptionFilter 0049e4a0 (CrashReporter unit): the standard "patch SetUnhandledExceptionFilter with a
 //    jmp to a dummy" hook: LoadLibrary("kernel32.dll"), GetProcAddress("SetUnhandledExceptionFilter"), then write
 //    E9 <rel32 to the dummy> over its entry with WriteProcessMemory(GetCurrentProcess()). The exe's dummy target 005f2310 is a
@@ -12,18 +11,15 @@
 #include <string.h>
 #include "Network/CrashReporter.h"
 
-// raknet30 FileOperations.h (openrbx Network/raknet30/Source): WriteFileWithDirectories 004a9a40, AddSlash 004a9b30.
 bool WriteFileWithDirectories(const char* path, char* data, unsigned dataLength);
 void AddSlash(char* input);
 
-// openrbx Network/include/network/CrashReporter.h: the binary tests actionToTake (+4) with 8 and 4.
 enum
 {
 	AOC_WRITE_TO_DISK = 4,
 	AOC_SILENT_MODE = 8
 };
 
-// 0049e290: CrashReporter::ProcessException (openrbx Network/CrashReporter.cpp; called by
 // RobloxCrashReporter::ProcessException 00427b00). Frame 0x318 = eInfo + three MAX_PATH buffers.
 LONG CrashReporter::ProcessException(_EXCEPTION_POINTERS* ExceptionInfo)
 {

@@ -242,7 +242,7 @@ extern "C" void __fastcall fn_005f1df0(CondImpl* self, int unusedEdx)
 // otherwise _unlink(first) (0x802634) and returns false. Only caller 005ef840 (6698 B, the image converter that
 // handles "image/png" / "image/jpeg" / "image/bmp" / "image/tga" content and the "0xdecafbad" tag; reached from
 // ViewNew::Part::getMaterial 004eb56c / 004eb71e), which calls it with (cachedPath, sourcePath).
-// INFERRED: the function name; the binary records none and no 2007 analog exists (openrbx has no _stat / _unlink use).
+// INFERRED: the function name; the binary records none and no 2007 analog exists (has no _stat / _unlink use).
 #include <string>
 #include <sys/types.h>
 #include <sys/stat.h>

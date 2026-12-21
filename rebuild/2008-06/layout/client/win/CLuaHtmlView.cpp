@@ -133,7 +133,6 @@ void CLuaHtmlView::unbindAll()
     binders.clear();
 }
 
-// 0042a930. Batch 36: exact with the nested form of the openrbx Client/win/LuaHtmlView.cpp FUN_0042dd20 body (one
 // shared `return false` tail, HRESULT hr locals). Rejected earlier (batch 26): early-return chain (540 B), `!= S_OK`
 // return false / return true (547 B), one combined && condition (467 B).
 bool CLuaHtmlView::isSameObject(IUnknown* first, IUnknown* second)
@@ -163,7 +162,6 @@ bool CLuaHtmlView::isSameObject(IUnknown* first, IUnknown* second)
     return false;
 }
 
-// 0042c8c0. Batch 36: exact (1026 B) with the statement form of the openrbx Client/win/LuaHtmlView.cpp
 // FUN_00430c90 body: copy-initialized document, separate iter/end locals and a while loop, raw `.p` interface
 // pointers passed to isSameObject 0042a930 and `(*iter).get()`; the list iterator's operator* 0042a8f0 and the
 // shared_ptr copy for DataModel::Lock 004116f0 are then called out of line as in the target. Rejected earlier:

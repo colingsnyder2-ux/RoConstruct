@@ -1,5 +1,4 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
-// 2008-06 native G3DGLCaps (inactive): upstream tools/openrbx/Client/Rendering/g3d/glg3dcpp/GLCaps.cpp.
 #line 1 ".\\glg3dcpp\\GLCaps.cpp"
 /**
   @file GLCaps.cpp

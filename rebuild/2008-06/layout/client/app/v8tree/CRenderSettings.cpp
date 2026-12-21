@@ -190,7 +190,7 @@ void CRenderSettings::setShadowMode(ShadowMode value)
 	}
 }
 
-// INFERRED name; original 009317fc, a data-initialized pointer to "profiled5" (2007 analog: openrbx
+// INFERRED name; original 009317fc, a data-initialized pointer to "profiled5" (2007 analog:
 static const char* currentProfileName = "profiled5";
 
 // 2007 analog FUN_0044d1b0; prop_profileName.getset +0x18 is 0096d52c. INFERRED: the name (declared in CRenderSettings.h).

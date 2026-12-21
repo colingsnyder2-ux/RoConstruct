@@ -20,7 +20,6 @@
 
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr-isempty /I{headers}/../../../tools/openrbx/Client/win /I{headers}/../../../tools/openrbx/3rdparty/scintilla/include
 // /D_MBCS restores the original _istlead branch in FindTextSimple (00462af0); relocation-normalized exact.
-// 2008-06 native Scintilla::CScintillaDocView (inactive): upstream tools/openrbx/Client/win/ScintillaDocView.cpp, verbatim (the PJN Naughter MFC wrapper in namespace Scintilla, as the exe's unit names show).
 /*
 Module : ScintillaDocView.CPP
 Purpose: Defines the implementation for MFC CView and CDocument derived wrapper classes for the Scintilla 

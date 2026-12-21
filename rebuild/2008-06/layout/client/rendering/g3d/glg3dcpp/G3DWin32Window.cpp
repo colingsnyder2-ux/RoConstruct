@@ -1,5 +1,4 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /FI{headers}/variants/g3d-image-2008/G3D/GImage.h /I{headers}/variants/g3d-image-2008 /I{headers}/../../../tools/libs/g3d-6.09/source/include /I{headers}/../../../tools/libs/g3d-6.09/source/boost/include /I{headers}/../../../tools/libs/SDL-1.2.11/include /I{headers}/../../../tools/libs/g3d-6.09/source/GLG3Dcpp
-// 2008-06 native G3DWin32Window (inactive): upstream tools/libs/g3d-6.09/source/GLG3Dcpp/Win32Window.cpp, verbatim.
 #line 1 ".\\glg3dcpp\\Win32Window.cpp"
 /**
   @file Win32Window.cpp

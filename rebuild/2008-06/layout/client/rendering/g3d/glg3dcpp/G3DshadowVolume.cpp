@@ -1,5 +1,4 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
-// 2008-06 native G3DshadowVolume (inactive): upstream tools/libs/g3d-6.09/source/GLG3Dcpp/shadowVolume.cpp, verbatim.
 #line 1 ".\\glg3dcpp\\shadowVolume.cpp"
 /**
  @file shadowVolume.cpp

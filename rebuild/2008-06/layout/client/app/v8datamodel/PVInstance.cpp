@@ -64,7 +64,6 @@ namespace RBX
 		}
 	}
 
-	// 00609690 (573 B, exact batch 39): the 2007 openrbx statement shape (FUNCTION ROBLOX 0x005f8170): an inline
 	// top-level test (dynamic_cast parent 006a17c6, out-of-line getTypedRoot<PVInstance> 005836d0 compared with the raw
 	// parent +0x104), copy of the ComputeProp<RCP<Controller>>::operator RCP 00608e70 temporary, and the return built
 	// from getPointer() (inline RCP(T*) ctor around setPointer 00598fa0). ControllerService::getController 005cbd10,

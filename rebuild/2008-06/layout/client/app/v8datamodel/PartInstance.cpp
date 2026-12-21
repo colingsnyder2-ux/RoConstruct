@@ -586,7 +586,6 @@ const Reflection::PropDescriptor<PartInstance, G3D::CoordinateFrame> PartInstanc
 Reflection::PropDescriptor<PartInstance, G3D::Vector3> prop_PositionUi(
     "Position", "Data", &PartInstance::getTranslationUi, &PartInstance::setTranslationUi,
     Reflection::PropertyDescriptor::UI);
-// 007f43f0 / 007f4450 (static init, 0x97632c / 0x976310): openrbx PartInstance.cpp prop_Velocity / prop_RotVelocity,
 // flags 5 (STANDARD default), category "Data" 0x822490, getters 00599850 / 00599870.
 Reflection::PropDescriptor<PartInstance, G3D::Vector3> prop_Velocity(
     "Velocity", "Data", &PartInstance::getLinearVelocity, &PartInstance::setLinearVelocity,
@@ -629,7 +628,6 @@ void PartInstance::setTranslationUi(const G3D::Vector3& value)
 // address/value of the 2008 Body (Body2008.h: mass +0x8c, pv +0x94; pv.position.translation +0xb8, pv.velocity
 // linear +0xc4 / rotational +0xd0). Identities: 00599830 is the getter of prop_PositionUi (static init 007f4390
 // stores it), 00599850 / 00599870 the getters of prop_Velocity / prop_RotVelocity (007f43f0 / 007f4450); 00598cc0
-// is the float() BoundFuncDesc target of the static init 007f4530 (descriptor 0x976288; openrbx PartInstance
 // "GetMass" -> getMass). Registry placeholders func_00599830/50/70, func_00598cc0.
 // 00598cc0
 float PartInstance::getMass()
@@ -651,7 +649,6 @@ const G3D::Vector3& PartInstance::getRotationalVelocity() const
 {
     return primitive.getBody()->getVelocity().rotational;
 }
-// 0059da10 (registry func_0059da10): openrbx PartInstance::setLinearVelocity; body +0x2c8 (embedded primitive's
 // body), updatePV 00599360, Body::setVelocity 00614040, raisePropertyChanged(prop_Velocity 0x97632c).
 void PartInstance::setLinearVelocity(const G3D::Vector3& set)
 {
@@ -662,7 +659,6 @@ void PartInstance::setLinearVelocity(const G3D::Vector3& set)
         raisePropertyChanged(prop_Velocity);
     }
 }
-// 0059dad0 (registry func_0059dad0): openrbx PartInstance::setRotationalVelocity (prop_RotVelocity 0x976310).
 void PartInstance::setRotationalVelocity(const G3D::Vector3& set)
 {
     Velocity vel = primitive.getBody()->getVelocity();

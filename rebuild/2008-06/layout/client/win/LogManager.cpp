@@ -295,7 +295,6 @@ RBX::Log* MainLogManager::provideLog()
 
 // MainLogManager unit (LogManager.cpp) pure-call handler, emitted just before relocateLog 00428310.
 // MainLogManagerRecovery.cpp installs it with _set_purecall_handler and declares it with external linkage, and no
-// other native unit defines it, so it lives in this small unit. The openrbx 2007 analog (Client/win/LogManager.cpp)
 // reports through LogManager::ReportEvent; the 2008 client calls reportWorkspaceStatus 00427c20 (push 1 / push msg).
 
 extern void __cdecl reportWorkspaceStatus(unsigned short, const char*);

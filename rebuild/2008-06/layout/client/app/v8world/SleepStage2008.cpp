@@ -88,11 +88,9 @@ namespace RBX
 	// inOrDownstreamOfStage spelled `stage->getStageType() <= currentStage->getStageType()` in a shadow
 	// v8kernel/IPipelined2008.h trial (unchanged: still this first, only the jump sense flips).
 	// Batch 37 (header owner) rejected, all three bodies 325 / 263 / 543 B unchanged: inOrDownstreamOfStage /
-	// downstreamOfStage defined out of class as `inline` after IPipelined (openrbx v8world/IPipelined.h shape), and the
 	// three inlines non-const. The target order is context-dependent (cs first here and in the exact 0064a740 / 0064b890,
 	// this first in 0064b0a0 / 0064c470 and this body's REMOVED test), so a fixed order inside the inline cannot fit all.
 	// Batch 38 rejected (header owner): a plain signed `enum StageType` in kernel-stages v8kernel/IStage.h with the
-	// cast-free openrbx compares in IPipelined2008.h: the object was unchanged (325 / 263 / 543 B, same diffs).
 	void SleepStage::changeAssemblyState(Assembly* a, Sim::AssemblyState newState)
 	{
 		Sim::AssemblyState oldState = getState(a);
@@ -372,7 +370,6 @@ namespace RBX
 #include "v8world/World2008.h"
 namespace RBX
 {
-	// 0064aff0 (donor openrbx SleepStage2.cpp onAssemblyAdded): putInStage 00645830, new 0x24 SleepInfo 005e5f30,
 	// setSleepInfo 005e5fe0, resetAccumulators 00613e80 inline test, wakePending (+0x100) insert 005e8c40, then the
 	// World notification 005e9b80 (world +0xc, true).
 	void SleepStage::onAssemblyAdded(Assembly* a)
@@ -399,7 +396,6 @@ namespace RBX
 }
 
 // Batch 28: the 2008 wake pass and computeAssemblyState (identity: SleepStage unit 0064a550..0064ca5f; callers and
-// callees cited per body; donor tools/openrbx v8world/SleepStage2.cpp shapes).
 namespace RBX
 {
 	// 0064c470 (registry func_0064c470; only caller 0064c6b0): donor wakeAssemblyAndNeighbors, breadth-first in 2008.
@@ -545,7 +541,6 @@ namespace RBX
 	}
 }
 
-// Batch 42: the donor openrbx SleepStage2.cpp tolerance tests (identity: SleepStage unit 0064a550..0064ca5f in source
 // order forceNeighborAwake 0064a5f0, okNeighborSleep 0064a660, computeShouldSleep 0064a6c0, preventNeighborSleep
 // 0064a740, computeAssemblyState 0064a790, shouldSleep 0064a950). Each loads the root body's
 // getBranchCofmCoordinateFrame 006144e0 (Assembly +0x24 -> Clump +0x1c -> Primitive +0xa0), the maxRadius ComputeProp
