@@ -1644,7 +1644,7 @@ client_win_BoostSlot_String.cpp.obj
 client_win_ContentItem_SoundId.cpp.obj
 client_win_CRobloxWnd_notifyResize.cpp.obj
 client_win_RBX_0DxUserInput.cpp.obj
-client_win_func_0046a130.cpp.obj
+client_win_DxUserInput_mouseDeltaFilter.cpp.obj
 client_win_StdVector_NativeRobloxPart_insertN.cpp.obj
 libraries_g3d_source_contrib_ifsbuilder_ifsmodel.cpp.obj
 client_app_util_HttpTransportState.cpp.obj
