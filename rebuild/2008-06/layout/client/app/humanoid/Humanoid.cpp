@@ -41,6 +41,7 @@
 #include "reflection/property.h"
 #include "v8datamodel/JointInstance.h"
 #include "util/Name.h"
+#include <string>
 
 namespace RBX
 {
@@ -638,3 +639,40 @@ template class RBX::Reflection::TSignalDesc<void(float)>;
 template class std::auto_ptr<RBX::HUMAN::HumanoidState>;
 template void RBX::Name::callDoDeclare<RBX::sHumanoid>();
 template void RBX::Name::callDoDeclare<RBX::sJointInstance>();
+
+// ---- merged from HumanoidExtraA.cpp ----
+// INFERRED: The supplied verified analog is empty. This destructor body follows
+// the native class layout, but its byte-exact code generation is unverified.
+
+extern "C" void __fastcall fn_005d7d20(RBX::Humanoid* self, int unusedEdx)
+{
+	self->RBX::Humanoid::~Humanoid();
+}
+
+namespace RBX
+{
+
+	inline RBX::Primitive* Humanoid::getTorsoPrimitive() const
+	{
+		PartInstance* part = getTorso();
+		return part ? part->getPrimitive() : 0;
+	}
+
+}
+
+// INFERRED: owner class is unknown; only the Instance* at offset 0x104 matters.
+struct Fn5d7a90Owner {
+	char pad[0x104];
+	RBX::Instance* instance;
+};
+
+extern "C" RBX::Instance* __fastcall fn_005d7a90(Fn5d7a90Owner* self, int unusedEdx)
+{
+	// INFERRED: the original loads the pointer into a register for the null test and
+	// reloads it from the member after the string temporary is built. A local copy used
+	// only for the test reproduces that load pattern.
+	RBX::Instance* p = self->instance;
+	return p
+		? self->instance->findFirstChildByName(std::string("Right Arm"))
+		: 0;
+}

@@ -21312,37 +21312,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr-isempty /I{headers}/../layout/libraries/scintilla /I{headers}/../layout/libraries/scintilla/include"
   }
  },
- "rebuild/2008-06/layout/client/app/humanoid/HumanoidExtraA.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n257_client_app_humanoid_HumanoidExtraA.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT",
-     "// =============================================================================",
-     "// HumanoidExtraA.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/humanoid/HumanoidExtraA.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/script/BoostThreadStartup.cpp": {
   "source": "rebuild/2008-06/native-classes/BoostThreadStartup2008.cpp",
   "build": {
@@ -38456,12 +38425,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/libraries/xtp/RobloxBuild/CommandBars/CXTPCommandBar_ProcessSpecialKey.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_006b6fd0.cpp",
-  "build": {
-   "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /D_WIN32_WINNT=0x0400 /D_WIN32_IE=0x0400 /DWINVER=0x0400 /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/CommandBars"
-  }
- },
  "rebuild/2008-06/layout/libraries/xtp/RobloxBuild/CommandBars/CXTPControl_GetDescription.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_exact_0042e770.cpp",
   "build": {
@@ -46647,5 +46610,11 @@
     ]
    }
   ]
+ },
+ "rebuild/2008-06/layout/libraries/xtp/Source/CommandBars/CXTPCommandBar_ProcessSpecialKey.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_006b6fd0.cpp",
+  "build": {
+   "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /D_WIN32_WINNT=0x0400 /D_WIN32_IE=0x0400 /DWINVER=0x0400 /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/CommandBars"
+  }
  }
 }
