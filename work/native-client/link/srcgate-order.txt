@@ -79,7 +79,7 @@ client_app_v8datamodel__str_match.cpp.obj
 client_app_v8datamodel_modelinstance_2.cpp.obj
 client_app_v8datamodel_workspaceExtraA.cpp.obj
 libraries_mfc_atl_atlmfc_src_atl_AtlFindExtension.cpp.obj
-client_app_v8world_MouseCommandMethods.cpp.obj
+client_app_v8datamodel_MouseCommandMethods.cpp.obj
 client_win_CRobloxReportView_setDataModel_2.cpp.obj
 client_network_raknet30_source_RakPeerBan.cpp.obj
 client_app_v8datamodel_ToolVerbFactories.cpp.obj
@@ -125,7 +125,7 @@ client_network_serializeEnum.cpp.obj
 client_app_v8datamodel_LocalBackpack_removeBackpackItem.cpp.obj
 client_app_util_CRobloxWndPaint.cpp.obj
 client_rendering_g3d_glg3dcpp_GFont.cpp.obj
-client_app_v8tree_TreeStageMethods.cpp.obj
+client_app_v8world_TreeStageMethods.cpp.obj
 client_app_gui_UnifiedWidget_processShown_OutOfTitle.cpp.obj
 client_rendering_rbxogre_AdornRbxGfxCylX.cpp.obj
 client_rendering_appdraw_AdornRbxGfxShapes.cpp.obj
@@ -174,7 +174,7 @@ client_win_CRobloxReportView.cpp.obj
 client_app_v8datamodel_SpecData.cpp.obj
 client_win_SaveToRobloxDialog.cpp.obj
 client_win_WebToolbox.cpp.obj
-client_app_v8datamodel_NetworkPlayer.cpp.obj
+client_network_NetworkPlayer.cpp.obj
 client_app_v8datamodel_ReplicatorUpdate.cpp.obj
 libraries_jpeg_jmemmgr.cpp.obj
 client_app_util_SoundWorld.cpp.obj
@@ -579,7 +579,7 @@ libraries_crt_WinOstream.cpp.obj
 client_win_WorkspaceGuids.cpp.obj
 client_app_v8datamodel_WorkspaceServiceAlias.cpp.obj
 client_app_util_WorkspaceStatsNativeUnit.cpp.obj
-client_app_v8world_WrongAnalogs.cpp.obj
+client_app_v8world_SpatialHash_computeLevelAndBounds.cpp.obj
 client_app_util_XBoolItem.cpp.obj
 client_win_XItemBoolColor3.cpp.obj
 libraries_xtp_RobloxBuild_CommandBars_XTPCommandBar.cpp.obj
@@ -672,7 +672,7 @@ client_app_util_NormalId.cpp.obj
 client_app_util_Notifier_raise_RunService.cpp.obj
 client_app_util_Notifier_raise_RunService_RunState.cpp.obj
 client_app_util_StdUninitCopy_ReflectionValue.cpp.obj
-client_app_util_PropertyGridNumericValues.cpp.obj
+client_win_PropertyGridNumericValues.cpp.obj
 client_app_util_RunService_raiseHeartbeat.cpp.obj
 client_app_v8datamodel_RunService_raiseStepped.cpp.obj
 client_app_util_Quaternion.cpp.obj
@@ -846,7 +846,7 @@ client_app_v8datamodel_BoostSlot_SignalDescImpl_Color3.cpp.obj
 client_app_v8datamodel_BoostSlot_SignalDescImpl_BrickColor.cpp.obj
 client_app_v8datamodel_G3D_genericConvert_2.cpp.obj
 client_app_v8datamodel_G3D_genericConvert_3.cpp.obj
-client_app_v8datamodel_GImage_decodePCX.cpp.obj
+client_rendering_g3d_g3dcpp_GImage_decodePCX.cpp.obj
 client_app_v8datamodel_GImage_pasteSubImage.cpp.obj
 client_app_v8datamodel_GameSettings.cpp.obj
 client_app_v8datamodel_GameSettingsSingleton.cpp.obj
