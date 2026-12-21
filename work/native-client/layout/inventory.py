@@ -324,7 +324,7 @@ def run():
     print('Mapping source files', flush=True)
     rows, groups = {}, defaultdict(list)
     census = layout_census.targets(funcs, case)
-    census_jobs = json.loads(layout_census.CHECKS.read_text(encoding='utf-8'))['jobs']
+    census_jobs = layout_census.load_jobs()
     ios = {relative(Path(src)): v for src, v in layout_ios.targets(census_jobs).items()}   # iOS Dec 2013 debug-map winners
     areas = {}                                    # include area name -> its original folder, when unique
     for original in paths:
@@ -351,7 +351,7 @@ def run():
         elif vote and choice.get('evidence') != 'pdb':
             # Definitions beat lexical address mentions: the census says which functions this unit emits.
             choice.update(target_path=vote['target'], case_source=vote['case_source'],
-                          evidence={'pdb': 'census', 'openrbx': 'census-openrbx', 'shared': 'census-shared'}[vote['kind']],
+                          evidence={'pdb': 'census', 'openrbx': 'census-analog', 'shared': 'census-shared'}[vote['kind']],
                           inferred_path=True, census_votes=vote['votes'], census_kinds=vote['agreeing_kinds'],
                           association='census: every uniquely owned %s-named function of this unit is in this original file'
                                       % {'pdb': 'PDB', 'openrbx': 'OpenRBX', 'shared': 'PDB (shared with one other piece)'}[vote['kind']])

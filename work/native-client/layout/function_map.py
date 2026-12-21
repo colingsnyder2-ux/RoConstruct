@@ -61,7 +61,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 ROOT = HERE.parents[2]
 TIERS = 'ELPIMNXSUVDQHJFTKBRGCOWYZmA'
-STRONG = {'pdb': 'P', 'census': 'P', 'census-shared': 'P', 'census-openrbx': 'O', 'openrbx': 'O',
+STRONG = {'pdb': 'P', 'census': 'P', 'census-shared': 'P', 'census-analog': 'O', 'openrbx': 'O',
           'ios-debug-map': 'I'}
 STUB_SIZE = 48     # a function this small that starts right after another one is treated as its stub
 GAP = 0x10000      # a range fill never spans more than this many bytes between two functions of the same file
@@ -186,7 +186,7 @@ def build():
                     claims[addr]['M'] = got[0]
 
     # I: iOS 2013 same-named function
-    jobs = json.loads(layout_census.CHECKS.read_text(encoding='utf-8'))['jobs']
+    jobs = layout_census.load_jobs()
     ios = layout_ios.index()
     for job in jobs:
         for check in job['checks']:
