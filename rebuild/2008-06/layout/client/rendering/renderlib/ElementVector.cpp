@@ -28,10 +28,10 @@ struct ElementVector {
     Element* _Myfirst;
 
     unsigned int size() const;
-    Element& sub_0054c120(unsigned int _Pos);
+    Element& at(unsigned int _Pos);
 };
 
-Element& ElementVector::sub_0054c120(unsigned int _Pos)
+Element& ElementVector::at(unsigned int _Pos)
 {
     if (_Pos >= size())
         _imp___invalid_parameter_noinfo();
