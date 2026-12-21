@@ -25991,23 +25991,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/libraries/boost/libs/iostreams/src/Zlib.cpp": {
-  "source": "rebuild/2008-06/native-classes/Boostzlib.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/iostreams/src"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/iostreams/src",
-     "// (C) Copyright Jonathan Turkanis 2003.",
-     "// Distributed under the Boost Software License, Version 1.0. (See accompanying",
-     "// file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt.)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/libraries/boost/libs/program_options/src/Convert.cpp": {
   "source": "rebuild/2008-06/native-classes/Boostconvert.cpp",
   "build": {
@@ -26206,398 +26189,6 @@
      "// INFERRED: The disassembly is truncated after GL_TEXTURE_COORD_ARRAY_SIZE_EXT (0x8088). Cases past it, including 0x84f5, are not recovered.",
      "// INFERRED: The default target 0x484719 is not visible. \"UNKNOWN\" is a guess.",
      "// INFERRED: POINT_BIT's value is a guess. 0x0001 is taken by GL_ONE, so 0x0002 is used here."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/jpeg/Jccoefct.cpp": {
-  "source": "rebuild/2008-06/native-classes/Jpegjccoefct.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC",
-     "// IJG JPEG 6b encoder pipeline; inactive pending reference, provider, ABI and runtime checks."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/jpeg/Jccolor.cpp": {
-  "source": "rebuild/2008-06/native-classes/Jpegjccolor.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC",
-     "// IJG JPEG 6b encoder pipeline; inactive pending reference, provider, ABI and runtime checks."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/jpeg/Jcinit.cpp": {
-  "source": "rebuild/2008-06/native-classes/Jpegjcinit.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC",
-     "// IJG JPEG 6b encoder pipeline; inactive pending reference, provider, ABI and runtime checks."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/jpeg/Jcmainct.cpp": {
-  "source": "rebuild/2008-06/native-classes/Jpegjcmainct.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC",
-     "// IJG JPEG 6b encoder pipeline; inactive pending reference, provider, ABI and runtime checks."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/jpeg/Jcmarker.cpp": {
-  "source": "rebuild/2008-06/native-classes/Jpegjcmarker.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/jpeg/Jcmaster.cpp": {
-  "source": "rebuild/2008-06/native-classes/Jpegjcmaster.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/jpeg/Jcphuff.cpp": {
-  "source": "rebuild/2008-06/native-classes/Jpegjcphuff.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC",
-     "// IJG JPEG 6b encoder pipeline; inactive pending reference, provider, ABI and runtime checks."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/jpeg/Jcprepct.cpp": {
-  "source": "rebuild/2008-06/native-classes/Jpegjcprepct.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC",
-     "// IJG JPEG 6b encoder pipeline; inactive pending reference, provider, ABI and runtime checks."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/jpeg/Jcsample.cpp": {
-  "source": "rebuild/2008-06/native-classes/Jpegjcsample.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC",
-     "// IJG JPEG 6b encoder pipeline; inactive pending reference, provider, ABI and runtime checks."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/jpeg/Jdatasrc.cpp": {
-  "source": "rebuild/2008-06/native-classes/Jpegjdatasrc.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/jpeg/Jdcoefct.cpp": {
-  "source": "rebuild/2008-06/native-classes/Jpegjdcoefct.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/jpeg/Jdcolor.cpp": {
-  "source": "rebuild/2008-06/native-classes/Jpegjdcolor.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/jpeg/Jddctmgr.cpp": {
-  "source": "rebuild/2008-06/native-classes/Jpegjddctmgr.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC",
-     "// IJG JPEG 6b decoder pipeline; inactive pending reference, provider, ABI and runtime checks."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/jpeg/Jdinput.cpp": {
-  "source": "rebuild/2008-06/native-classes/Jpegjdinput.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/jpeg/Jdmainct.cpp": {
-  "source": "rebuild/2008-06/native-classes/Jpegjdmainct.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/jpeg/Jdmerge.cpp": {
-  "source": "rebuild/2008-06/native-classes/Jpegjdmerge.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/jpeg/Jdphuff.cpp": {
-  "source": "rebuild/2008-06/native-classes/Jpegjdphuff.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC",
-     "// IJG JPEG 6b decoder pipeline; inactive pending reference, provider, ABI and runtime checks."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/jpeg/Jdpostct.cpp": {
-  "source": "rebuild/2008-06/native-classes/Jpegjdpostct.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC",
-     "// IJG JPEG 6b decoder pipeline; inactive pending reference, provider, ABI and runtime checks."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/jpeg/Jdsample.cpp": {
-  "source": "rebuild/2008-06/native-classes/Jpegjdsample.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/jpeg/Jerror.cpp": {
-  "source": "rebuild/2008-06/native-classes/Jpegjerror.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/jpeg/Jfdctfst.cpp": {
-  "source": "rebuild/2008-06/native-classes/Jpegjfdctfst.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC",
-     "// IJG JPEG 6b transform; inactive pending reference, provider, ABI and runtime checks."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/jpeg/Jfdctint.cpp": {
-  "source": "rebuild/2008-06/native-classes/Jpegjfdctint.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC",
-     "// IJG JPEG 6b transform; inactive pending reference, provider, ABI and runtime checks."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/jpeg/Jidctfst.cpp": {
-  "source": "rebuild/2008-06/native-classes/Jpegjidctfst.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC",
-     "// IJG JPEG 6b transform; inactive pending reference, provider, ABI and runtime checks."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/jpeg/Jidctint.cpp": {
-  "source": "rebuild/2008-06/native-classes/Jpegjidctint.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC",
-     "// IJG JPEG 6b transform; inactive pending reference, provider, ABI and runtime checks."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/jpeg/Jmemmgr.cpp": {
-  "source": "rebuild/2008-06/native-classes/Jpegjmemmgr.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/jpeg/Jquant1.cpp": {
-  "source": "rebuild/2008-06/native-classes/Jpegjquant1.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/jpeg/Jquant2.cpp": {
-  "source": "rebuild/2008-06/native-classes/Jpegjquant2.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
     ]
    }
   ]
@@ -47274,6 +46865,415 @@
     "text": [
      "// native-flags: /O2 /GS- /MD /DZLIB_WINAPI /I{headers}/../../../tools/libs/zlib-1.2.3 /TC",
      "// zlib 1.2.3 WinAPI support; inactive pending reference, provider, ABI and runtime checks."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/jpeg/jccoefct.cpp": {
+  "source": "rebuild/2008-06/native-classes/Jpegjccoefct.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC",
+     "// IJG JPEG 6b encoder pipeline; inactive pending reference, provider, ABI and runtime checks."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/jpeg/jccolor.cpp": {
+  "source": "rebuild/2008-06/native-classes/Jpegjccolor.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC",
+     "// IJG JPEG 6b encoder pipeline; inactive pending reference, provider, ABI and runtime checks."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/jpeg/jcinit.cpp": {
+  "source": "rebuild/2008-06/native-classes/Jpegjcinit.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC",
+     "// IJG JPEG 6b encoder pipeline; inactive pending reference, provider, ABI and runtime checks."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/jpeg/jcmainct.cpp": {
+  "source": "rebuild/2008-06/native-classes/Jpegjcmainct.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC",
+     "// IJG JPEG 6b encoder pipeline; inactive pending reference, provider, ABI and runtime checks."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/jpeg/jcmarker.cpp": {
+  "source": "rebuild/2008-06/native-classes/Jpegjcmarker.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/jpeg/jcmaster.cpp": {
+  "source": "rebuild/2008-06/native-classes/Jpegjcmaster.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/jpeg/jcphuff.cpp": {
+  "source": "rebuild/2008-06/native-classes/Jpegjcphuff.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC",
+     "// IJG JPEG 6b encoder pipeline; inactive pending reference, provider, ABI and runtime checks."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/jpeg/jcprepct.cpp": {
+  "source": "rebuild/2008-06/native-classes/Jpegjcprepct.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC",
+     "// IJG JPEG 6b encoder pipeline; inactive pending reference, provider, ABI and runtime checks."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/jpeg/jcsample.cpp": {
+  "source": "rebuild/2008-06/native-classes/Jpegjcsample.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC",
+     "// IJG JPEG 6b encoder pipeline; inactive pending reference, provider, ABI and runtime checks."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/jpeg/jdatasrc.cpp": {
+  "source": "rebuild/2008-06/native-classes/Jpegjdatasrc.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/jpeg/jdcoefct.cpp": {
+  "source": "rebuild/2008-06/native-classes/Jpegjdcoefct.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/jpeg/jdcolor.cpp": {
+  "source": "rebuild/2008-06/native-classes/Jpegjdcolor.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/jpeg/jddctmgr.cpp": {
+  "source": "rebuild/2008-06/native-classes/Jpegjddctmgr.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC",
+     "// IJG JPEG 6b decoder pipeline; inactive pending reference, provider, ABI and runtime checks."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/jpeg/jdinput.cpp": {
+  "source": "rebuild/2008-06/native-classes/Jpegjdinput.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/jpeg/jdmainct.cpp": {
+  "source": "rebuild/2008-06/native-classes/Jpegjdmainct.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/jpeg/jdmerge.cpp": {
+  "source": "rebuild/2008-06/native-classes/Jpegjdmerge.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/jpeg/jdphuff.cpp": {
+  "source": "rebuild/2008-06/native-classes/Jpegjdphuff.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC",
+     "// IJG JPEG 6b decoder pipeline; inactive pending reference, provider, ABI and runtime checks."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/jpeg/jdpostct.cpp": {
+  "source": "rebuild/2008-06/native-classes/Jpegjdpostct.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC",
+     "// IJG JPEG 6b decoder pipeline; inactive pending reference, provider, ABI and runtime checks."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/jpeg/jdsample.cpp": {
+  "source": "rebuild/2008-06/native-classes/Jpegjdsample.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/jpeg/jerror.cpp": {
+  "source": "rebuild/2008-06/native-classes/Jpegjerror.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/jpeg/jfdctfst.cpp": {
+  "source": "rebuild/2008-06/native-classes/Jpegjfdctfst.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC",
+     "// IJG JPEG 6b transform; inactive pending reference, provider, ABI and runtime checks."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/jpeg/jfdctint.cpp": {
+  "source": "rebuild/2008-06/native-classes/Jpegjfdctint.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC",
+     "// IJG JPEG 6b transform; inactive pending reference, provider, ABI and runtime checks."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/jpeg/jidctfst.cpp": {
+  "source": "rebuild/2008-06/native-classes/Jpegjidctfst.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC",
+     "// IJG JPEG 6b transform; inactive pending reference, provider, ABI and runtime checks."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/jpeg/jidctint.cpp": {
+  "source": "rebuild/2008-06/native-classes/Jpegjidctint.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD /I{headers}/../../../tools/libs/jpeg-6b /TC",
+     "// IJG JPEG 6b transform; inactive pending reference, provider, ABI and runtime checks."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/jpeg/jmemmgr.cpp": {
+  "source": "rebuild/2008-06/native-classes/Jpegjmemmgr.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/jpeg/jquant1.cpp": {
+  "source": "rebuild/2008-06/native-classes/Jpegjquant1.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/jpeg/jquant2.cpp": {
+  "source": "rebuild/2008-06/native-classes/Jpegjquant2.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD  /I{headers}/../../../tools/libs/jpeg-6b /TC"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/boost/libs/iostreams/src/zlib.cpp": {
+  "source": "rebuild/2008-06/native-classes/Boostzlib.cpp",
+  "build": {
+   "flags": "/O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/iostreams/src"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/iostreams/src",
+     "// (C) Copyright Jonathan Turkanis 2003.",
+     "// Distributed under the Boost Software License, Version 1.0. (See accompanying",
+     "// file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt.)"
     ]
    }
   ]
