@@ -3156,7 +3156,7 @@
    {
     "line": 35,
     "text": [
-     "// INFERRED: 0061c790 RBX::Lua::LuaArguments â lua_tolstring(thread, index, 0); on NULL falls back to",
+     "// INFERRED: 0061c790 RBX::Lua::LuaArguments \u00e2\u0080\u0094 lua_tolstring(thread, index, 0); on NULL falls back to",
      "// the char* global at 0x95b1cc (called once by resume 005aeb80 in the error path)"
     ]
    },
@@ -3169,7 +3169,7 @@
    {
     "line": 78,
     "text": [
-     "// INFERRED: volatile â the watchdog thread (005ab4b0) updates it through InterlockedExchange (005ab66b) and",
+     "// INFERRED: volatile \u00e2\u0080\u0094 the watchdog thread (005ab4b0) updates it through InterlockedExchange (005ab66b) and",
      "// resume 005ae0d0 reads it with a plain mov/test; volatile reproduces the ctor 005ae490 store order",
      "// (fstp [0x1c0] before mov [0x1c8]) byte-exactly."
     ]
@@ -39072,7 +39072,7 @@
     "line": 1,
     "text": [
      "// 2008-06 native RBX::Network::Server::ClientProxy (inactive): vftable slots 17 and 19 proved byte-equal;",
-     "// slot 16 (replicates, 004a3290, 170 bytes) PARKED â see parking evidence below.",
+     "// slot 16 (replicates, 004a3290, 170 bytes) PARKED \u00e2\u0080\u0094 see parking evidence below.",
      "//",
      "// PARKED: 004a3290 slot 16 replicates(const Instance*) const",
      "//   Target disassembly: sub esp,8; push esi/edi; __RTDynamicCast(object,0,&instanceType,&scriptType,0)",
@@ -39085,7 +39085,7 @@
      "//     in rebuild/2008-06/native-headers/script/Script.h. Both headers are owned by another worker",
      "//     and may not be edited by this lease. A clean reproduction needs either friend/access added by",
      "//     the header owner, or raw-offset views (forbidden by project rules: no raw-offset member access,",
-     "//     no __emit/byte blobs/patched target bytes). Not three failed variants â blocked by private-member",
+     "//     no __emit/byte blobs/patched target bytes). Not three failed variants \u00e2\u0080\u0094 blocked by private-member",
      "//     access, not by compilation. Declare only; do not define until unblocked.",
      "//   Identity row present (unverified lead): ?sub_004a3290@ClientProxy@Server@Network@RBX@@QAE_NPAVInstance@4@@Z -> 004a3290",
      "//",
@@ -42159,7 +42159,7 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Oi- /Ob2 /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL",
-     "// 0044a450 (487 B) and 0044a640 (486 B): std::operator<<(basic_ostream<char>&, const char*) and (â¦, char), the VC2008",
+     "// 0044a450 (487 B) and 0044a640 (486 B): std::operator<<(basic_ostream<char>&, const char*) and (\u00e2\u0080\u00a6, char), the VC2008",
      "// <ostream> padding/formatting instantiations emitted for the 2008 client. The target calls strlen through the msvcr90",
      "// import (char_traits<char>::length not expanded as an intrinsic), so /Oi is absent in this unit.",
      "// The addresses are taken so both templates are instantiated out of line."
@@ -42330,22 +42330,6 @@
  "rebuild/2008-06/layout/client/app/tool/Target_apply.cpp": {
   "source": "src/2008-06/0044a9c0.cpp",
   "build": {}
- },
- "rebuild/2008-06/layout/client/app/util/Camera.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_005cdbf0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007ff1c0.cpp",
-   "rebuild/2008-06/native-classes/CleanStageRecovery_0064a420.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00607f90.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0055d670.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0055edd0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00560f00.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005613b0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00562670.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
  },
  "rebuild/2008-06/layout/client/app/util/Exact2_0044a450.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_exact_0044a450.cpp",
@@ -46647,5 +46631,21 @@
     ]
    }
   ]
+ },
+ "rebuild/2008-06/layout/client/app/v8world/CleanStage_edgeHandlers.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_005cdbf0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_007ff1c0.cpp",
+   "rebuild/2008-06/native-classes/CleanStageRecovery_0064a420.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00607f90.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0055d670.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0055edd0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00560f00.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_005613b0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00562670.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  }
  }
 }
