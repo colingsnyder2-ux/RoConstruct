@@ -1,10 +1,10 @@
 // =============================================================================
-// CPropGrid_recovery.cpp
+// XItem_EnumPropertyDescriptor_ctor.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/CPropGrid_recovery.cpp
+//   Path    : rebuild/2008-06/layout/client/win/XItem_EnumPropertyDescriptor_ctor.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,7 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "v8datamodel/Stats.h"
-#include <G3D/Stopwatch.h>
+#include "PropertyGridItems.h"
 
-template RBX::Stats::TypedStatsItem<G3D::Stopwatch>::TypedStatsItem(const G3D::Stopwatch*);
+template XItem<int, CXTPPropertyGridItemEnum, RBX::Reflection::EnumPropertyDescriptor>::XItem(
+    const RBX::Reflection::EnumPropertyDescriptor*,
+    CPropGrid*);

@@ -19962,21 +19962,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/util/TypedPropertiesBatchB.cpp": {
-  "source": "rebuild/2008-06/native-classes/TypedPropertiesBatchB2008.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native TypedPropertiesBatchB2008 (inactive): TypedPropertyDescriptor<T>::isWriteOnly / getVariant / setVariant",
-     "// report-all-native.json). Only types the 2008 exe has a TypedPropertyDescriptor<T> RTTI class for: enum and raw",
-     "// pointer properties use EnumPropDescriptor / RefPropDescriptor there, so their TypedPropertyDescriptor references",
-     "// come from the native headers, not from 2008 code. Same generic bodies as G3DTypedProperties2008.cpp / ReflectionTypedProperties2008.cpp."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/Names.cpp": {
   "source": "rebuild/2008-06/native-classes/AppUnit400_2008Names.cpp",
   "build": {},
@@ -26012,13 +25997,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/CPropGrid_recovery.cpp": {
-  "source": "rebuild/2008-06/native-classes/CPropGrid_recovery.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/ControllerInputTypeStringConverter.cpp": {
   "source": "rebuild/2008-06/native-classes/ControllerInputTypeStringConverter.cpp",
   "build": {
@@ -26404,20 +26382,6 @@
      "//   * 00419ac0 (registry placeholder func_00419ac0, 26 B): CComCreator2<CComCreator<CComObject<CLuaFunction>>,",
      "//     CComCreator<CComAggObject<CLuaFunction>>>::CreateInstance, tail-jumping to 004186d0 for a null outer unknown",
      "//     and to 004191d0 otherwise."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/win/CPropGrid_enum_recovery.cpp": {
-  "source": "rebuild/2008-06/native-classes/CPropGrid_enum_recovery.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
     ]
    }
   ]
@@ -28341,45 +28305,6 @@
     "text": [
      "// 00643a70: floorPart (+0x24) ? floor Primitive body PV at floorTouchInWorld (+0x2c), all six floats scaled by",
      "// world->throttlePercentage (+0x80) : static Velocity::zero() (0097d568)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/util/AliasAbiBoostStubs20261206.cpp": {
-  "source": "rebuild/2008-06/native-classes/AliasAbiBoostStubs20261206.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD",
-     "// 2008-06 native defs for callees that /alternatename bound to a wrong-ABI or wrong-body function (alias-audit \"abi\" rows).",
-     "// Inactive. Each body is read from the original at the address named; no donor/analog names are reused."
-    ]
-   },
-   {
-    "line": 5,
-    "text": [
-     "// 004b3dd0 calls 005a8200 (thiscall, ret 8): [ecx] = a; [ecx+4] = b. The alias to Guid::assign (005a83b0, 140 bytes) was wrong.",
-     "// INFERRED: the owner is a Guid::Data-like pair at this+8 of the BoundFuncDesc; only the two stores are observable."
-    ]
-   },
-   {
-    "line": 18,
-    "text": [
-     "// 005b03b0 (ScriptContext::execute) binds two no-op callbacks: 00416690 (xor eax,eax; ret) and 0047d410 (ret).",
-     "// INFERRED names noArguments/noResults from the existing 005b03b0 unit; bodies are exactly the original bytes' behavior."
-    ]
-   },
-   {
-    "line": 23,
-    "text": [
-     "// 0055db60 (called from 0055e270): ctor taking (first, second, boost::function-like by value). It stores the table at +0 and",
-     "// clones the stored functor into +8 through table->manage(src, dst, 0); the by-value parameter is destroyed on exit",
-     "// (manage(data, data, 1)). The two leading pointers are unused by the body.",
-     "// The alias to ??0S@@QAE@UArgument@@@Z bound this to 004af9d0 (a 0x14-byte-pop ctor), a collision of analog names."
     ]
    }
   ]
@@ -31060,11 +30985,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/app/reflection/MemberDescriptorContainer_recovery.cpp": {
-  "source": "rebuild/2008-06/native-classes/MemberDescriptorContainer_recovery.cpp",
-  "build": {},
-  "notes": []
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/PartByLocalCharacter_filterResult.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_exact_00660260.cpp",
@@ -47274,6 +47194,86 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/date_time/src/gregorian"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/BoostFunction_manage.cpp": {
+  "source": "rebuild/2008-06/native-classes/AliasAbiBoostStubs20261206.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD",
+     "// 2008-06 native defs for callees that /alternatename bound to a wrong-ABI or wrong-body function (alias-audit \"abi\" rows).",
+     "// Inactive. Each body is read from the original at the address named; no donor/analog names are reused."
+    ]
+   },
+   {
+    "line": 5,
+    "text": [
+     "// 004b3dd0 calls 005a8200 (thiscall, ret 8): [ecx] = a; [ecx+4] = b. The alias to Guid::assign (005a83b0, 140 bytes) was wrong.",
+     "// INFERRED: the owner is a Guid::Data-like pair at this+8 of the BoundFuncDesc; only the two stores are observable."
+    ]
+   },
+   {
+    "line": 18,
+    "text": [
+     "// 005b03b0 (ScriptContext::execute) binds two no-op callbacks: 00416690 (xor eax,eax; ret) and 0047d410 (ret).",
+     "// INFERRED names noArguments/noResults from the existing 005b03b0 unit; bodies are exactly the original bytes' behavior."
+    ]
+   },
+   {
+    "line": 23,
+    "text": [
+     "// 0055db60 (called from 0055e270): ctor taking (first, second, boost::function-like by value). It stores the table at +0 and",
+     "// clones the stored functor into +8 through table->manage(src, dst, 0); the by-value parameter is destroyed on exit",
+     "// (manage(data, data, 1)). The two leading pointers are unused by the body.",
+     "// The alias to ??0S@@QAE@UArgument@@@Z bound this to 004af9d0 (a 0x14-byte-pop ctor), a collision of analog names."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/TypedStatsItem_Stopwatch_ctor.cpp": {
+  "source": "rebuild/2008-06/native-classes/CPropGrid_recovery.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/win/XItem_EnumPropertyDescriptor_ctor.cpp": {
+  "source": "rebuild/2008-06/native-classes/CPropGrid_enum_recovery.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/reflection/MemberDescriptorContainer_mergeMembers.cpp": {
+  "source": "rebuild/2008-06/native-classes/MemberDescriptorContainer_recovery.cpp",
+  "build": {},
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/util/TypedPropertyDescriptor_variants.cpp": {
+  "source": "rebuild/2008-06/native-classes/TypedPropertiesBatchB2008.cpp",
+  "build": {},
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// 2008-06 native TypedPropertiesBatchB2008 (inactive): TypedPropertyDescriptor<T>::isWriteOnly / getVariant / setVariant",
+     "// report-all-native.json). Only types the 2008 exe has a TypedPropertyDescriptor<T> RTTI class for: enum and raw",
+     "// pointer properties use EnumPropDescriptor / RefPropDescriptor there, so their TypedPropertyDescriptor references",
+     "// come from the native headers, not from 2008 code. Same generic bodies as G3DTypedProperties2008.cpp / ReflectionTypedProperties2008.cpp."
     ]
    }
   ]
