@@ -15855,21 +15855,6 @@
   "build": {},
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/util/ZlibWzutil.cpp": {
-  "source": "rebuild/2008-06/native-classes/ZlibWzutil.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD /DZLIB_WINAPI /I{headers}/../../../tools/libs/zlib-1.2.3 /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD /DZLIB_WINAPI /I{headers}/../../../tools/libs/zlib-1.2.3 /TC",
-     "// zlib 1.2.3 WinAPI support; inactive pending reference, provider, ABI and runtime checks."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/SlingshotBallistic.cpp": {
   "source": "rebuild/2008-06/native-classes/SlingshotBallistic.cpp",
   "build": {
@@ -26023,16 +26008,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/libraries/boost/libs/iostreams/src/Zlib__zlib.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/DonorCtx_0064db40.cpp",
-   "rebuild/2008-06/native-classes/ZlibBaseRecovery_0064dac0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/libraries/boost/libs/program_options/src/Convert.cpp": {
   "source": "rebuild/2008-06/native-classes/Boostconvert.cpp",
   "build": {
@@ -27432,20 +27407,6 @@
     "line": 8,
     "text": [
      "// Original 004582f0: byte-identical with the record layout from the header (operator new(0xb0))."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/zlib/ZlibWcrc32.cpp": {
-  "source": "rebuild/2008-06/native-classes/ZlibWcrc32.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD /DZLIB_WINAPI /I{headers}/../../../tools/libs/zlib-1.2.3 /TC"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD /DZLIB_WINAPI /I{headers}/../../../tools/libs/zlib-1.2.3 /TC"
     ]
    }
   ]
@@ -47284,6 +47245,35 @@
     "line": 1,
     "text": [
      "// native-flags: /Og /Oy- /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/zlib/crc32.cpp": {
+  "source": "rebuild/2008-06/native-classes/ZlibWcrc32.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD /DZLIB_WINAPI /I{headers}/../../../tools/libs/zlib-1.2.3 /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD /DZLIB_WINAPI /I{headers}/../../../tools/libs/zlib-1.2.3 /TC"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/zlib/zutil.cpp": {
+  "source": "rebuild/2008-06/native-classes/ZlibWzutil.cpp",
+  "build": {
+   "flags": "/O2 /GS- /MD /DZLIB_WINAPI /I{headers}/../../../tools/libs/zlib-1.2.3 /TC"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /MD /DZLIB_WINAPI /I{headers}/../../../tools/libs/zlib-1.2.3 /TC",
+     "// zlib 1.2.3 WinAPI support; inactive pending reference, provider, ABI and runtime checks."
     ]
    }
   ]
