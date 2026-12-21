@@ -215,7 +215,6 @@ libraries_mfc_atl_atlmfc_src_atl_CWin32HeapMethods.cpp.obj
 client_win_AboutRobloxDialog.cpp.obj
 libraries_g3d_source_g3dcpp_textinput.cpp.obj
 client_app_v8datamodel_RotateP.cpp.obj
-client_app_v8datamodel_AutoRecover_008001d0.cpp.obj
 client_rendering_g3d_glg3dcpp_Tonemap.cpp.obj
 client_app_reflection_MetadataReflectionSingleton.cpp.obj
 client_rendering_g3d_glg3dcpp_G3DMD2Model.cpp.obj
@@ -1412,7 +1411,6 @@ client_rendering_g3d_g3dcpp_G3dmath.cpp.obj
 client_rendering_g3d_g3dcpp_GCamera.cpp.obj
 client_rendering_g3d_g3dcpp_GLight.cpp.obj
 client_rendering_g3d_g3dcpp_Gimage.cpp.obj
-client_rendering_g3d_g3dcpp_Inferred_004d71a0.cpp.obj
 client_rendering_g3d_g3dcpp_Line.cpp.obj
 client_rendering_g3d_g3dcpp_LineSegment.cpp.obj
 client_rendering_g3d_g3dcpp_Log.cpp.obj
