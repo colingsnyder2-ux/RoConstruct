@@ -25915,30 +25915,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/libraries/xtp/Source/Common/Xtppropexchange.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_006fe430.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/xtp/Source/ReportControl/Xtpreportcontrol.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/TwinInst_006d06a0.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_006d06f0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /GS /EHsc /MD /D_AFXDLL /D_XTP_STATICLINK /D_DLL /D_LIB /DNDEBUG /I{headers}/../../../tools/libs/xtp-11.2.2/Source /I{headers}/../../../tools/libs/mfc-9.0/atlmfc/include /FICommon/XTPDLLExports.h /FIXTToolkitPro.h"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/app/humanoid/HumanoidState.cpp": {
   "source": "rebuild/2008-06/native-classes/Thunk_0066ea90.cpp",
   "build": {
@@ -47276,6 +47252,30 @@
  "rebuild/2008-06/layout/libraries/boost/libs/thread/src/mutex.cpp": {
   "source": "rebuild/2008-06/native-classes/GuidRegistryCriticalSection.cpp",
   "build": {},
+  "notes": []
+ },
+ "rebuild/2008-06/layout/libraries/xtp/Source/Common/XTPPropExchange.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_006fe430.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/xtp/Source/ReportControl/XTPReportControl.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/TwinInst_006d06a0.cpp",
+   "rebuild/2008-06/native-classes/TwinInst_006d06f0.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /GS /EHsc /MD /D_AFXDLL /D_XTP_STATICLINK /D_DLL /D_LIB /DNDEBUG /I{headers}/../../../tools/libs/xtp-11.2.2/Source /I{headers}/../../../tools/libs/mfc-9.0/atlmfc/include /FICommon/XTPDLLExports.h /FIXTToolkitPro.h"
+  },
   "notes": []
  }
 }
