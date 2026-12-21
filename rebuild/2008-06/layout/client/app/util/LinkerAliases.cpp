@@ -468,7 +468,6 @@
 #pragma comment(linker, "/alternatename:_fn_005ec200=??$uvwToObject@$03@RBX@@YA?AVVector3@G3D@@ABV12@@Z")
 #pragma comment(linker, "/alternatename:_fn_00612200=?lua_pushnumber@@YAXPAUlua_State@@N@Z")
 #pragma comment(linker, "/alternatename:_fn_00612220=?lua_pushinteger@@YAXPAUlua_State@@H@Z")
-#pragma comment(linker, "/alternatename:_fn_006123f0=_lua_pushboolean")
 #pragma comment(linker, "/alternatename:_fn_00678880=??$_Median@PAM@std@@YAXPAM00@Z")
 #pragma comment(linker, "/alternatename:_fn_00678910=??$_Make_heap@PAMHM@std@@YAXPAM0PAH0@Z")
 #pragma comment(linker, "/alternatename:_fn_0067ca50=??$_Median@PAN@std@@YAXPAN00@Z")

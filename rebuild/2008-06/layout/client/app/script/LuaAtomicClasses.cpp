@@ -866,7 +866,6 @@ extern "C" int __fastcall fn_004ad060(void*, int);
 extern "C" float __fastcall fn_004ad0c0(void*, int);
 extern "C" double __fastcall fn_004adc90(void*, int);
 extern "C" void fn_00612220(void*, int);
-extern "C" void fn_006123f0(void*, int);
 extern "C" void fn_00612200(void*, double);
 
 // INFERRED: Partial recovery; not byte-exact. The original uses ESI for
@@ -882,7 +881,7 @@ extern "C" void fn_0061abe0(RBX::Reflection::ConstProperty p, void* state)
     }
     if (&p.getDescriptor().type == &Type::singleton<bool>())
     {
-        fn_006123f0(state, p.getValue<bool>());
+        lua_pushboolean(static_cast<lua_State*>(state), p.getValue<bool>());
         return;
     }
     if (&p.getDescriptor().type == &Type::singleton<float>())
