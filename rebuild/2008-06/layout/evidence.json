@@ -28102,26 +28102,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/templates/FactoryProductCreators2008Sound.cpp": {
-  "source": "rebuild/2008-06/native-classes/FactoryProductCreators2008Sound.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
-     "// 2008-06 native FactoryProduct<C, D, N>::creator static members: their dynamic initializers (??__E?creator@...)",
-     "// and atexit destructors (??__F?creator@...) in 007ee760..007fe8b0 (inactive). The donor 2007 util/Object.h defines",
-     "// Creator()/~Creator() and `creator` in the header; the native util/Object.h only declares them, so this unit is",
-     "// their definition (the pattern of AppUnit400_2008Creators.cpp for Creator::create()). Creator() ends with",
-     "// isConstructed = 666: iOS 2013 Object.h asserts Creator::wasConstructed() (isConstructed == 0x29a) and each 2008",
-     "// initializer stores 0x29a to its own instantiation. Byte-proved per class by native_creator_gate.py."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/win/CBrowserDocManager.cpp": {
   "source": "rebuild/2008-06/native-classes/CBrowserDocManager.cpp",
   "build": {},
@@ -29157,21 +29137,6 @@
     "line": 22,
     "text": [
      "// INFERRED: vtable of the derived builder class (unknown global at 0x00827194)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/templates/OgreGeometryContext2008.cpp": {
-  "source": "rebuild/2008-06/native-classes/OgreGeometryContext2008.cpp",
-  "build": {
-   "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// Original registry initializer 0054ab60; names and types inferred from member accesses."
     ]
    }
   ]
@@ -40937,19 +40902,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/templates/StdMap_InstancePtr_HistoryItem.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/TmplInst_0058a310.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004471e0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00540630.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00540f20.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004d7460.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/win/StdList_SignatureDescriptorItem_Buynode.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_00417f00.cpp",
   "build": {
@@ -47541,5 +47493,53 @@
     ]
    }
   ]
+ },
+ "rebuild/2008-06/layout/client/app/util/FactoryProductCreators2008Sound.cpp": {
+  "source": "rebuild/2008-06/native-classes/FactoryProductCreators2008Sound.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
+     "// 2008-06 native FactoryProduct<C, D, N>::creator static members: their dynamic initializers (??__E?creator@...)",
+     "// and atexit destructors (??__F?creator@...) in 007ee760..007fe8b0 (inactive). The donor 2007 util/Object.h defines",
+     "// Creator()/~Creator() and `creator` in the header; the native util/Object.h only declares them, so this unit is",
+     "// their definition (the pattern of AppUnit400_2008Creators.cpp for Creator::create()). Creator() ends with",
+     "// isConstructed = 666: iOS 2013 Object.h asserts Creator::wasConstructed() (isConstructed == 0x29a) and each 2008",
+     "// initializer stores 0x29a to its own instantiation. Byte-proved per class by native_creator_gate.py."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/rbxogre/OgreGeometryContext2008.cpp": {
+  "source": "rebuild/2008-06/native-classes/OgreGeometryContext2008.cpp",
+  "build": {
+   "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
+     "// Original registry initializer 0054ab60; names and types inferred from member accesses."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/StdMap_InstancePtr_HistoryItem.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/TmplInst_0058a310.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004471e0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00540630.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00540f20.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004d7460.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+  },
+  "notes": []
  }
 }
