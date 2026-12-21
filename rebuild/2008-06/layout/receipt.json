@@ -2535,9 +2535,7 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/boost-function-pod-vtable /I{headers}/engine-world /I{headers}/part-embedded",
    "status": "merged and tidied (per-symbol identical; link order unproven)",
    "path": "inferred",
-   "left_out": [
-    "rebuild/2008-06/native-classes/donor_i/openrbx-client-dll/roc_espeon_explosionsteppedevent_63ada37d19f46ecd__O2GSEHscMD.cpp"
-   ]
+   "left_out": []
   },
   "rebuild/2008-06/layout/client/app/v8datamodel/FaceInstance.cpp": {
    "sources": [
@@ -6129,7 +6127,6 @@
    "status": "merged and tidied (per-symbol identical; link order unproven)",
    "path": "inferred",
    "left_out": [
-    "rebuild/2008-06/native-classes/donor_i/openrbx-client/roc_espclaude_58e17a8beb809e4a__O2Ob2OyGFGSE.cpp",
     "rebuild/2008-06/native-classes/donor_i/rbxgs/roc_sleep_contact_kernel_predicates_da9029bdf43a589f__O2Ob2OyGFGSE.cpp",
     "rebuild/2008-06/native-classes/donor_i/rbxgs/roc_unit_55a8d705f4093d42__O2Ob2OyGFGSE.cpp",
     "rebuild/2008-06/native-classes/donor_i/rbxgs/roc_unit_66cef798498ea6c7__O2Ob2OyGFGSE.cpp",
@@ -9303,7 +9300,6 @@
    "status": "merged and tidied (per-symbol identical; link order unproven)",
    "path": "inferred",
    "left_out": [
-    "rebuild/2008-06/native-classes/donor_i/openrbx-client-dll/roc_espeon_viewchanged_aa6405150c5bf390__O2GSEHscMD.cpp",
     "rebuild/2008-06/native-classes/ViewVerbs.cpp",
     "rebuild/2008-06/native-classes/Conv2008_ToggleFullscreenVerb_isChecked_00459100.cpp"
    ]
@@ -12430,8 +12426,7 @@
     "rebuild/2008-06/native-classes/Inferred_0064a400.cpp",
     "rebuild/2008-06/native-classes/Inferred_0064a4d0.cpp",
     "rebuild/2008-06/native-classes/AutoRecover_004afbf0.cpp",
-    "rebuild/2008-06/native-classes/MemberDescriptorContainer_recovery.cpp",
-    "rebuild/2008-06/native-classes/Minedopenrbxclientdllrocespeonglobalpair31391fc200652c51.cpp"
+    "rebuild/2008-06/native-classes/MemberDescriptorContainer_recovery.cpp"
    ],
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
    "path": "inferred",
@@ -17735,8 +17730,6 @@
    "status": "merged and tidied (per-symbol identical; link order unproven)",
    "path": "inferred",
    "left_out": [
-    "rebuild/2008-06/native-classes/donor_i/openrbx-client/roc_manual_jointstage_f8e4c36ae7205f3f__O2Ob2OyGFGSE.cpp",
-    "rebuild/2008-06/native-classes/donor_i/openrbx-client/roc_unit_367216b06c91c7e0__O2Ob2OyGFGSE.cpp",
     "rebuild/2008-06/native-classes/JointStageEvents.cpp",
     "rebuild/2008-06/native-classes/AutoRecover_00668470.cpp",
     "rebuild/2008-06/native-classes/OgreAuto_RBX_JointStage.cpp"
@@ -28881,11 +28874,6 @@
   },
   "rebuild/2008-06/layout/client/app/unclassified/UnclassifiedMiscJ__MemberDescriptorContainer_recovery.cpp": {
    "source": "rebuild/2008-06/native-classes/MemberDescriptorContainer_recovery.cpp",
-   "status": "dropped",
-   "path": "inferred"
-  },
-  "rebuild/2008-06/layout/client/app/unclassified/UnclassifiedMiscJ__Minedopenrbxclientdllrocespeonglobalpair31391fc200652c51.cpp": {
-   "source": "rebuild/2008-06/native-classes/Minedopenrbxclientdllrocespeonglobalpair31391fc200652c51.cpp",
    "status": "dropped",
    "path": "inferred"
   },
