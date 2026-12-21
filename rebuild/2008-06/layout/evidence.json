@@ -27341,20 +27341,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/templates/AutoRecover_00550f60.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_00550f60.cpp",
-  "build": {
-   "flags": "/Og /Oy- /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /Og /Oy- /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/win/CBrowserDocManager.cpp": {
   "source": "rebuild/2008-06/native-classes/CBrowserDocManager.cpp",
   "build": {},
@@ -47284,6 +47270,20 @@
     "line": 66,
     "text": [
      "// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/crt/StdPair_int_string_copy.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_00550f60.cpp",
+  "build": {
+   "flags": "/Og /Oy- /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /Og /Oy- /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
     ]
    }
   ]
