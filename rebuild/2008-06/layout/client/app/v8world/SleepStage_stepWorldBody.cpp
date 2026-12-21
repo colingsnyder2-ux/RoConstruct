@@ -1,5 +1,5 @@
 // native-flags: /I{headers}/variants/runsvc /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
-// stepWorld wake / collision / sleep sections under three profiler marks; name stays the placeholder sub_0064c8a0.
+// stepWorld wake / collision / sleep sections under three profiler marks; name stays the placeholder stepContactsAndSleep.
 #define RBX_PROFILING_MARK_NOINLINE
 #undef _RELEASEASSERT
 #include "v8world/SleepStage2008.h"
@@ -12,7 +12,7 @@
 
 namespace RBX
 {
-	void SleepStage::sub_0064c8a0(int worldStepId)
+	void SleepStage::stepContactsAndSleep(int worldStepId)
 	{
 		{
 			Profiling::Mark mark(*profilingWake, false);

@@ -25,13 +25,13 @@ namespace RBX
         throttling = newThrottling;
         uiStepId = newUiStepId;
         if (moveBodiesTest)
-            sub_0064c850();
+            wakeAllAssemblies();
         else
-            sub_0064c8a0(worldStepId);
+            stepContactsAndSleep(worldStepId);
         getDownstream()->stepWorld(worldStepId, uiStepId, throttling, moveBodiesTest);
     }
 
-    void SleepStage::sub_0064c850()
+    void SleepStage::wakeAllAssemblies()
     {
         wakeAssemblies(wakePending, 0, Sim::WAKE_PENDING);
         wakeAssemblies(recursiveWakePending, 0, Sim::RECURSIVE_WAKE_PENDING);
