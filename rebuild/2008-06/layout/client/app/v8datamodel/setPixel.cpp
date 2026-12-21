@@ -259,14 +259,14 @@ struct jpeg_decompress_struct_min {
 struct GImageMin { int vtbl_pad; unsigned char* _byte; int width; int height; int channels; };
 struct BinaryInputMin;
 
-extern "C" void* __cdecl fn_0051eb40(void* err);
-extern "C" void  __cdecl fn_0051e280(void* cinfo, int version, int size);
+extern "C" void* __cdecl jpeg_std_error(void* err);
+extern "C" void  __cdecl jpeg_CreateDecompress(void* cinfo, int version, int size);
 extern "C" void  __cdecl fn_0050ad20(void* cinfo, unsigned char* data, int len);
-extern "C" int   __cdecl fn_0051e700(void* cinfo, int require_image);
-extern "C" int   __cdecl fn_0051e8f0(void* cinfo);
-extern "C" unsigned __cdecl fn_0051e850(void* cinfo, unsigned char** rows, unsigned n);
-extern "C" int   __cdecl fn_0051e630(void* cinfo);
-extern "C" int   __cdecl fn_0051e380(int a1);
+extern "C" int   __cdecl jpeg_read_header(void* cinfo, int require_image);
+extern "C" int   __cdecl jpeg_start_decompress(void* cinfo);
+extern "C" unsigned __cdecl jpeg_read_scanlines(void* cinfo, unsigned char** rows, unsigned n);
+extern "C" int   __cdecl jpeg_finish_decompress(void* cinfo);
+extern "C" int   __cdecl jpeg_destroy_compress(int a1);
 extern "C" std::string* __fastcall fn_0050aa30(BinaryInputMin* self, int unusedEdx, std::string* out);
 extern "C" void  __fastcall fn_004728b0(void* self, int unusedEdx, const std::string* a, const std::string* b);
 
@@ -279,8 +279,8 @@ extern "C" void __fastcall fn_0050cb40(GImageMin* self, int unusedEdx, BinaryInp
     int row = 0;
 
     self->channels = 3;
-    cinfo.err = (jpeg_decompress_struct_min::Err*)fn_0051eb40(errmgr);
-    fn_0051e280(&cinfo, 62, 0x1b0);
+    cinfo.err = (jpeg_decompress_struct_min::Err*)jpeg_std_error(errmgr);
+    jpeg_CreateDecompress(&cinfo, 62, 0x1b0);
 
     unsigned hi = *(unsigned*)(in + 0x34);
     int len = *(int*)(in + 0x38);
@@ -288,8 +288,8 @@ extern "C" void __fastcall fn_0050cb40(GImageMin* self, int unusedEdx, BinaryInp
         throw std::exception("Cannot getCArray for a huge file");
     }
     fn_0050ad20(&cinfo, *(unsigned char**)(in + 0x40), len);
-    fn_0051e700(&cinfo, 1);
-    fn_0051e8f0(&cinfo);
+    jpeg_read_header(&cinfo, 1);
+    jpeg_start_decompress(&cinfo);
 
     self->width = cinfo.output_width;
     self->height = cinfo.output_height;
@@ -301,7 +301,7 @@ extern "C" void __fastcall fn_0050cb40(GImageMin* self, int unusedEdx, BinaryInp
     while (cinfo.output_width < cinfo.output_height) {
         switch (cinfo.output_components) {
         case 1: {
-            fn_0051e850(&cinfo, buffer, 1);
+            jpeg_read_scanlines(&cinfo, buffer, 1);
             unsigned char* d = self->_byte + row * 3;
             unsigned char* e = d + self->width * 3;
             unsigned char* s = buffer[0];
@@ -310,11 +310,11 @@ extern "C" void __fastcall fn_0050cb40(GImageMin* self, int unusedEdx, BinaryInp
         }
         case 3: {
             unsigned char* rows[1] = { self->_byte + row };
-            fn_0051e850(&cinfo, rows, 1);
+            jpeg_read_scanlines(&cinfo, rows, 1);
             break;
         }
         case 4: {
-            fn_0051e850(&cinfo, buffer, 1);
+            jpeg_read_scanlines(&cinfo, buffer, 1);
             unsigned char* d = self->_byte + row * 3;
             unsigned char* e = d + self->width * 3;
             unsigned char* s = buffer[0];
@@ -333,8 +333,8 @@ extern "C" void __fastcall fn_0050cb40(GImageMin* self, int unusedEdx, BinaryInp
         row += rowStride;
     }
 
-    fn_0051e630(&cinfo);
-    fn_0051e380((int)&cinfo);
+    jpeg_finish_decompress(&cinfo);
+    jpeg_destroy_compress((int)&cinfo);
 }
 
 // INFERRED: layout from the disassembly; [+4] is a 32-bit element buffer and [+8] is the row stride.
