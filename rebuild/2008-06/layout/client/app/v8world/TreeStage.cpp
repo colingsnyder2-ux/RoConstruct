@@ -103,7 +103,7 @@ namespace RBX
 
 }
 
-// INFERRED: rsHash (placeholder name for 00669f10 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+// INFERRED: rsHash (name for 00669f10 chosen from the function's behavior)
 #include "util/Name.h"
 
 namespace RBX {

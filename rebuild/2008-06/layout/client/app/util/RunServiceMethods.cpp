@@ -224,7 +224,7 @@ namespace RBX
 
 namespace RBX
 {
-	// 005550a0: RunService::adjustThrottle (INFERRED name: placeholder from the identity tier, no original symbol).
+	// 005550a0: RunService::adjustThrottle (INFERRED name, no original symbol).
 	void RunService::adjustThrottle(double throttle)
 	{
 		boost::mutex::scoped_lock lock(viewMutex);

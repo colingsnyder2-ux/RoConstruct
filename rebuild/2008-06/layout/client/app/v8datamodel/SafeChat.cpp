@@ -123,7 +123,7 @@ namespace RBX
 	}
 }
 
-// INFERRED: getSafeChatPath (placeholder name for 00657c40 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+// INFERRED: getSafeChatPath (name for 00657c40 chosen from the function's behavior)
 
 namespace RBX {
 namespace LDraw2Lua {

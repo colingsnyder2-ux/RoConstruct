@@ -219,5 +219,5 @@ namespace RBX
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::SpecialShape, RBX::Instance, RBX::sSpecialShape>::Creator::create() const;
 
 //   double unknown0x410, unknown0x418, unknown0x420;   (INFERRED names; read at +0x410/+0x418/+0x420)
-// Method names are INFERRED placeholders (identity tier); only the body/offset layout is proved here.
+// Method names are INFERRED names; only the body/offset layout is proved here.
 #include "v8datamodel/Workspace.h"

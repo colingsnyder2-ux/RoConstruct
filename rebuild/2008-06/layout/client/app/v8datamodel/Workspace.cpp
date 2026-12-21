@@ -232,7 +232,7 @@ extern "C" void __fastcall fn_005a38f0(TargetClass* self, int unusedEdx, int arg
     }
 }
 
-// INFERRED: destroyJointsInTreeShared (placeholder name for 005a2330 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+// INFERRED: destroyJointsInTreeShared (name for 005a2330 chosen from the function's behavior)
 #include "util/Name.h"
 
 namespace RBX {
@@ -278,7 +278,7 @@ template RBX::Camera* polymorphic_cast<RBX::Camera*, RBX::Reflection::DescribedB
 
 }
 
-// INFERRED: destroyJointsInTree (placeholder name for 005a1950 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+// INFERRED: destroyJointsInTree (name for 005a1950 chosen from the function's behavior)
 
 namespace RBX {
 

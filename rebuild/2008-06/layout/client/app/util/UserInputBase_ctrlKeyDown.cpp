@@ -16,7 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: RBX::UserInputBase::isMovementKeyDown (placeholder name for 004674a0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+// INFERRED: RBX::UserInputBase::isMovementKeyDown (name for 004674a0 chosen from the function's behavior)
 #include "util/UserInputBase.h"
 
 bool RBX::UserInputBase::isMovementKeyDown()

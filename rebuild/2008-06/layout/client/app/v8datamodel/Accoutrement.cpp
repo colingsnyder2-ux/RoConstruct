@@ -534,7 +534,7 @@ namespace RBX {
 
 } // namespace RBX
 
-// INFERRED: getActiveDocDataModel (placeholder name for 004306c0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+// INFERRED: getActiveDocDataModel (name for 004306c0 chosen from the function's behavior)
 #include "v8datamodel/DataModel.h"
 
 namespace RBX { class DataModel; }

@@ -175,7 +175,7 @@ namespace RBX
 		void invalidateRunViews();
 		void runViewValid(IRunView*);
 		virtual void onAncestorChanged(const AncestorChanged& event);
-		// INFERRED: name is a placeholder (identity tier). Body byte-proved: unconditionally set stopRequested
+		// INFERRED: name chosen from the function's behavior. Body byte-proved: unconditionally set stopRequested
 		// (+0x248) and stateChangedCondition.notify_all() (+0x264). Same stop word and condition notify as the
 		// guarded 00554440 sibling; caller 0057b800 (DataModel swaps this->runService shared_ptr +0x20c/+0x210)
 		// stops the old RunService with it.

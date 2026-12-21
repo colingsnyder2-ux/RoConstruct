@@ -23,7 +23,7 @@
 namespace RBX
 {
 
-// INFERRED: 005a05c0, placeholder name (identity tier), body byte-proved
+// INFERRED: 005a05c0, name chosen from the function's behavior, body byte-proved
 Camera* Workspace::getCurrentCamera() const
 {
 	// mov eax, dword ptr [ecx + 0x3fc]   ; currentCamera (shared_ptr<Camera>) px, a real field at +0x3fc

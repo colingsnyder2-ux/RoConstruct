@@ -711,7 +711,7 @@ void __cdecl Add(struct DxUserInput* a, struct DxUserInput* b)
 	pb[1] += pa[1];
 }
 
-// INFERRED: dikToSDLKey (INFERRED name for 00469360 from its body; body byte-proved against the native headers by the placeholder lane)
+// INFERRED: dikToSDLKey (INFERRED name for 00469360 from its body)
 
 int dikToSDLKey(int key)
 {
@@ -754,7 +754,7 @@ int dikToSDLKey(int key)
     return table[key];
 }
 
-// INFERRED: sdlKeyToDIK (INFERRED name for 004697e0 from its body; body byte-proved by the placeholder lane, includes as the lane resolved them)
+// INFERRED: sdlKeyToDIK (INFERRED name for 004697e0 from its body)
 
 int sdlKeyToDIK(int key)
 {
@@ -877,7 +877,7 @@ int sdlKeyToDIK(int key)
 	return table[key];
 }
 
-// INFERRED: sdlKeyToVirtualKey (INFERRED name for 00469c60 from its body; body byte-proved against the native headers by the placeholder lane)
+// INFERRED: sdlKeyToVirtualKey (INFERRED name for 00469c60 from its body)
 
 int __cdecl sdlKeyToVirtualKey(int index)
 {
@@ -954,7 +954,7 @@ int __cdecl sdlKeyToVirtualKey(int index)
     return keyMap[index];
 }
 
-// INFERRED: mouseMessageToEventType (INFERRED name for 00469f00 from its body; body byte-proved against the native headers by the placeholder lane)
+// INFERRED: mouseMessageToEventType (INFERRED name for 00469f00 from its body)
 
 int __cdecl mouseMessageToEventType(int code)
 {
@@ -977,7 +977,7 @@ int __cdecl mouseMessageToEventType(int code)
     }
 }
 
-// INFERRED: getSDLModState (INFERRED name for 00469f50 from its body; body byte-proved against the native headers by the placeholder lane)
+// INFERRED: getSDLModState (INFERRED name for 00469f50 from its body)
 
 int getSDLModState(const unsigned char* keys)
 {

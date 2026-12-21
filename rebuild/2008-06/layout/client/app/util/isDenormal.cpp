@@ -16,7 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: isNanInfOrDenormal (placeholder name for 005dd820 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+// INFERRED: isNanInfOrDenormal (name for 005dd820 chosen from the function's behavior)
 #include "util/Name.h"
 #include "util/Math.h"
 
