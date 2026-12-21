@@ -49,13 +49,13 @@ namespace RBX
 			break;
 			case WM_SETFOCUS:
 			{
-				UIEvent event(this, UIEvent::EVENT_13, sub_00467440());
+				UIEvent event(this, UIEvent::EVENT_13, getClientSizeInt16());
 				postEvent(event);
 			}
 			break;
 			case WM_KILLFOCUS:
 			{
-				UIEvent event(this, UIEvent::EVENT_12, sub_00467440());
+				UIEvent event(this, UIEvent::EVENT_12, getClientSizeInt16());
 				postEvent(event);
 			}
 			break;

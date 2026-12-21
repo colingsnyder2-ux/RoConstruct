@@ -88,7 +88,7 @@ namespace RBX
 		{
 			if (mouse->Acquire() == 0)
 			{
-				G3D::Vector2 offset = position - sub_004673f0().center();
+				G3D::Vector2 offset = position - clientRect().center();
 #ifdef DXUSERINPUT_HEADER_RETURNS_VECTOR2_004672E0
 				// 00467670 pushes (&returnSlot esp+0xc, &offset esp+4, -10) and copies the returned eax into +0x60
 				// without zeroing the slot: 004672e0 returns its Vector2 by value through the hidden pointer (header
@@ -304,21 +304,21 @@ namespace RBX
 		switch (wrapMode)
 		{
 		case WRAP_AUTO:
-			if (sub_004674a0() || dragging)
+			if (isMovementKeyDown() || dragging)
 			{
-				sub_0046a100(input, output, lastPosition, sub_00467440());
+				sub_0046a100(input, output, lastPosition, getClientSizeInt16());
 			}
 			else if (sub_00467d50())
 			{
 				sub_004692f0(input, output, lastPosition);
 			}
-			else if (sub_00467380())
+			else if (clientOriginIsScreenOrigin())
 			{
-				sub_0046a130(input, output, lastPosition, sub_00467440());
+				sub_0046a130(input, output, lastPosition, getClientSizeInt16());
 			}
 			else
 			{
-				sub_0046a1b0(input, output, lastPosition, sub_00467440());
+				sub_0046a1b0(input, output, lastPosition, getClientSizeInt16());
 			}
 			break;
 		case WRAP_CENTER:
@@ -353,9 +353,9 @@ namespace RBX
 			dragging = false;
 		G3D::Vector2int16 mousePosition(position);
 #ifdef UIEVENT_HEADER_DECLARES_POSITION_SIZE_CTOR
-		UIEvent event(this, (UIEvent::EventType)eventType, mousePosition, sub_00467440());
+		UIEvent event(this, (UIEvent::EventType)eventType, mousePosition, getClientSizeInt16());
 #else
-		UIEvent event(this, (UIEvent::EventType)eventType, mousePosition, G3D::Vector2int16(0, 0), sub_00467440());
+		UIEvent event(this, (UIEvent::EventType)eventType, mousePosition, G3D::Vector2int16(0, 0), getClientSizeInt16());
 #endif
 		postEvent(event);
 	}
@@ -642,7 +642,7 @@ namespace RBX
 
 	// 00467380 (registry placeholder func_00467380): the client rect's origin equals its screen position, i.e. the
 	// view is not offset on the screen. GetClientRect 00802d84 then ClientToScreen 00802d80 on window (+0x16c,
-	bool DxUserInput::sub_00467380() const
+	bool DxUserInput::clientOriginIsScreenOrigin() const
 	{
 		CRect rect;
 		window->GetClientRect(&rect);
@@ -658,7 +658,7 @@ namespace RBX
 
 	// FUN_0046bb10 expression G3D::Rect2D(Vector2(rect.Width(), rect.Height())) (fild width, fild height, fldz),
 	// returned instead of cached.
-	G3D::Rect2D DxUserInput::sub_004673f0() const
+	G3D::Rect2D DxUserInput::clientRect() const
 	{
 		CRect rect;
 		window->GetClientRect(&rect);
@@ -666,9 +666,9 @@ namespace RBX
 	}
 
 	// 00467440 (registry placeholder func_00467440): the client size as Vector2int16 (two __ftol2 0x6a17f0
-	G3D::Vector2int16 DxUserInput::sub_00467440() const
+	G3D::Vector2int16 DxUserInput::getClientSizeInt16() const
 	{
-		G3D::Rect2D rect = sub_004673f0();
+		G3D::Rect2D rect = clientRect();
 		return G3D::Vector2int16((G3D::int16)rect.width(), (G3D::int16)rect.height());
 	}
 }
