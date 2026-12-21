@@ -37,7 +37,7 @@ client_rendering_g3d_glg3dcpp_G3DRenderDevice.cpp.obj
 client_win_CRobloxTreeCtrl.cpp.obj
 client_app_v8datamodel_CRobloxDoc.cpp.obj
 client_app_v8datamodel_MachineConfiguration.cpp.obj
-client_app_util_Boostonce.cpp.obj
+libraries_boost_libs_thread_src_once.cpp.obj
 client_network_raknet30_source_BitStream.cpp.obj
 client_app_humanoid_Humanoid.cpp.obj
 client_win_CClassTreeView.cpp.obj
@@ -357,8 +357,8 @@ client_app_tool_NamedMouseCommand_getName.cpp.obj
 client_app_v8world_AssemblyAnchored.cpp.obj
 client_app_v8world_Bdc0_SpatialHashDtor.cpp.obj
 client_app_v8datamodel_BodyThrustForce.cpp.obj
-client_app_v8datamodel_Boostcpp_regex_traits.cpp.obj
-client_app_v8datamodel_Boostgreg_month.cpp.obj
+libraries_boost_libs_regex_src_cpp_regex_traits.cpp.obj
+libraries_boost_libs_date_time_src_gregorian_greg_month.cpp.obj
 client_app_v8datamodel_Boostoperations.cpp.obj
 client_win_BrowserViewExternalGuids.cpp.obj
 client_app_script_CAHPAUlua_State_ScriptContext.cpp.obj
@@ -757,8 +757,8 @@ client_app_v8datamodel_BadCast_2.cpp.obj
 client_app_v8datamodel_BodyColors.cpp.obj
 client_app_v8datamodel_BodyForce_computeForce.cpp.obj
 client_app_v8datamodel_BodyMovers.cpp.obj
-client_app_v8datamodel_Boostcregex.cpp.obj
-client_app_v8datamodel_Boostrecursive_mutex.cpp.obj
+libraries_boost_libs_regex_src_cregex.cpp.obj
+libraries_boost_libs_thread_src_recursive_mutex.cpp.obj
 client_app_v8datamodel_Boosttss_hooks.cpp.obj
 client_app_v8datamodel_BoundFuncDescPartInstanceVoid.cpp.obj
 client_app_v8datamodel_BoundFuncDescTemplates.cpp.obj
