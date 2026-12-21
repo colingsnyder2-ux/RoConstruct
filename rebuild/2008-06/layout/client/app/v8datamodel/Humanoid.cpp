@@ -32,6 +32,7 @@
 #include "v8datamodel/Teams.h"          // native (read only): getTeamColorForHumanoid 005d6180
 #include "util/Color.h"                 // Color::lightGreen 005d7560
 #include "RbxGraphics/Adorn.h"
+#include "util/Rect.h"
 
 namespace RBX
 {
@@ -128,3 +129,46 @@ template class RBX::Reflection::SignalDescImpl<1,void(float)>;
 template class RBX::Reflection::TSignalDesc<void(float)>;
 template class std::auto_ptr<RBX::HUMAN::HumanoidState>;
 template void RBX::Name::callDoDeclare<RBX::sHumanoid>();
+
+// ---- merged from Humanoid_renderMultiplayer.cpp ----
+namespace RBX
+{
+	void Humanoid::renderMultiplayer(Adorn* adorn, const G3D::GCamera& camera)
+	{
+		PartInstance* head = getHead();
+		if (head)
+		{
+			G3D::Vector3 headPosition = head->getCoordinateFrame().translation;
+			headPosition.y += 1.5f;
+			G3D::Vector3 screen = camera.project(headPosition, adorn->getViewport());
+			float distance = (camera.getCoordinateFrame().translation - headPosition).magnitude();
+
+			if (distance < 100.0f && head->getTransparencyXml() < 0.99f)
+			{
+				int fontSize = 8;
+				if (distance < 20.0f)
+					fontSize = 12;
+				else if (distance < 50.0f)
+					fontSize = 10;
+
+				Teams* teams = ServiceProvider::find<Teams>(this);
+				G3D::Color3 color = teams ? teams->getTeamColorForHumanoid(this) : G3D::Color3::white();
+
+				adorn->drawFont2D(getParent()->getName(), screen.xy(), fontSize, G3D::Color4(color, 1.0f),
+								  G3D::Color4(G3D::Color3::black(), 1.0f), Adorn::XALIGN_CENTER, Adorn::YALIGN_BOTTOM,
+								  Adorn::PROPORTIONAL_SPACING);
+
+				float width = (float)(fontSize * 4);
+				G3D::Vector2 low(screen.x - 0.5f * width, screen.y);
+				G3D::Vector2 high = low + G3D::Vector2(width, (float)(fontSize / 2));
+				float healthX = low.x + relativeHealth() * width;
+
+				Rect greenBarRect(low, G3D::Vector2(healthX, high.y));
+				Rect redBarRect(G3D::Vector2(healthX, low.y), high);
+
+				adorn->rect2d(greenBarRect.toRect2D(), Color::lightGreen());
+				adorn->rect2d(redBarRect.toRect2D(), G3D::Color3::red());
+			}
+		}
+	}
+}

@@ -30252,37 +30252,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
   }
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/Humanoid_renderMultiplayer.cpp": {
-  "source": "rebuild/2008-06/native-classes/HumanoidRecovery_005db680.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/draw-handles"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::Humanoid recovery: renderMultiplayer 005db680 (734 bytes, byte-exact).",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/draw-handles"
-    ]
-   },
-   {
-    "line": 13,
-    "text": [
-     "// 005db680 (734 bytes): name tag and health bar of another player's character. Read from the target:",
-     "// getHead 005d8a10, PartInstance::getCoordinateFrame 00598cb0 + 1.5f (0081e37c) up, Adorn::getViewport (slot 4),",
-     "// GCamera::project 00510d00, GCamera::getCoordinateFrame 005107b0; drawn only under 100.0f (008163a4) and head",
-     "// transparency (+0x1e8) under 0.99f (0083d7e0). Font size 12 / 10 / 8 below 20.0f (008222f0) / 50.0f (00819ba4).",
-     "// ServiceProvider::find<Teams> 0049ab50 + Teams::getTeamColorForHumanoid 005d6180, else Color3::white 00514a60;",
-     "// outline Color3::black 005149f0. The parent's name (+0x104 -> +0x110) through Adorn::drawFont2D (slot 13),",
-     "// Vector3::xy (ICF 005185d0). The bar is fontSize * 4 wide and fontSize / 2 high (both int, fild'd), split at",
-     "// health (+0x1a8) / maxHealth (+0x1ac): Rect2D::xyxy 004f35d0 and Adorn::rect2d (slot 11) with RBX::Color::lightGreen",
-     "// 005d7560 then Color3::red 005148b0 (ICF with Vector3::unitX). Each bar is a Rect of two Vector2 corners, and the",
-     "// Color3 -> Color4 temporary is built before the xyxy call, so the call is `rect2d(rect.toRect2D(), Color::x())`",
-     "// with the Color3 implicitly converted (right-to-left argument evaluation)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/GImage_pasteSubImage.cpp": {
   "source": "rebuild/2008-06/native-classes/Unit_005ef840.cpp",
   "build": {
@@ -40607,15 +40576,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Explosion_setBlastRadius.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_0062b5c0.cpp",
-   "rebuild/2008-06/native-classes/FunctorInst_0062b130.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  }
  },
  "rebuild/2008-06/layout/client/app/util/ViewG3D_functorManager.cpp": {
   "source": "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n280_client_app_unclassified_AutoRecover_004db760.cpp",

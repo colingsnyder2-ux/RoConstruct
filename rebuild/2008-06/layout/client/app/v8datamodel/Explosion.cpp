@@ -54,6 +54,15 @@ Thunk_0062a290::~Thunk_0062a290() {}
 #include "v8world/ContactManager.h"
 #include "v8datamodel/Workspace.h"
 #include "RbxGraphics/Adorn.h"
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "reflection/signal.h"
+#include "v8tree/Instance.h"
 
 namespace RBX
 {
@@ -161,3 +170,7 @@ namespace RBX
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
 template void RBX::Name::callDoDeclare<RBX::sExplosion>();
+
+// ---- merged from Explosion_setBlastRadius.cpp ----
+typedef RBX::Reflection::SignalDescImpl<2,void (boost::shared_ptr<RBX::Instance>,float)>::GenericSlotAdapter F;
+template boost::slot<boost::function<void (boost::shared_ptr<RBX::Instance>, float), std::allocator<void> > >::slot(const F&);      // emits the functionN constructor at 0062b130 as its callee
