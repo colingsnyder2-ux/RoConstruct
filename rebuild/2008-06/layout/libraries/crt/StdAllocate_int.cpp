@@ -1,10 +1,10 @@
 // =============================================================================
-// WinOstream.cpp
+// StdAllocate_int.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/WinOstream.cpp
+//   Path    : rebuild/2008-06/layout/libraries/crt/StdAllocate_int.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,7 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <ostream>
+#include <xmemory>
 
-std::ostream& (*volatile const keepCstr)(std::ostream&, const char*) = &std::operator<< <std::char_traits<char> >;
-std::ostream& (*volatile const keepChar)(std::ostream&, char) = &std::operator<< <std::char_traits<char> >;
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
+template int* std::_Allocate<int>(unsigned int, int*);

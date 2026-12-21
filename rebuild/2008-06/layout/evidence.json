@@ -20195,24 +20195,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/WinOstream.cpp": {
-  "source": "rebuild/2008-06/native-classes/WinRecovery2008Ostream.cpp",
-  "build": {
-   "flags": "/O2 /Oi- /Ob2 /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Oi- /Ob2 /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL",
-     "// 0044a450 (487 B) and 0044a640 (486 B): std::operator<<(basic_ostream<char>&, const char*) and (\u00e2\u0080\u00a6, char), the VC2008",
-     "// <ostream> padding/formatting instantiations emitted for the 2008 client. The target calls strlen through the msvcr90",
-     "// import (char_traits<char>::length not expanded as an intrinsic), so /Oi is absent in this unit.",
-     "// The addresses are taken so both templates are instantiated out of line."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/ServiceFind.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/AppUnit450ServiceFind.cpp",
@@ -31802,21 +31784,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/Pla_StlSetNodeAlloc.cpp": {
-  "source": "rebuild/2008-06/native-classes/Pla_StlSetNodeAlloc.cpp",
-  "build": {
-   "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /D_MBCS",
-     "// 2008-06 00550c00: std::allocator<std::set<int>::_Node>::allocate (VS2008 xmemory), /Od STL instance (ICF'd with 00545b50, 00550e10)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/MetadataClassesRegister.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n261_client_app_util_MetadataClassesRegister.cpp",
   "build": {
@@ -41307,23 +41274,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/unclassified/StdAllocate_int.cpp": {
-  "source": "rebuild/2008-06/native-classes/AllocateFix2008.cpp",
-  "build": {
-   "flags": "/Ot /Ob2 /Oy- /GF /GS- /EHsc /MD /I{headers}/variants/alloc-exc-shadow"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// AllocateFix2008: server-exact std::_Allocate<int> (2008-06 00546070, 77B, 100% masked).",
-     "// Minimal explicit instantiation. Exact under /Ot /Ob2 /Oy- /GF /GS- /EHsc /MD with the",
-     "// alloc-exc-shadow <exception> (bad_alloc ctors declared-only -> out-of-line throw path).",
-     "// native-flags: /Ot /Ob2 /Oy- /GF /GS- /EHsc /MD /I{headers}/variants/alloc-exc-shadow"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/StdVector_ReflectionValue.cpp": {
   "source": "rebuild/2008-06/native-classes/AppUnit42CValueVector.cpp",
   "build": {},
@@ -47541,5 +47491,55 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
   },
   "notes": []
+ },
+ "rebuild/2008-06/layout/libraries/crt/WinOstream.cpp": {
+  "source": "rebuild/2008-06/native-classes/WinRecovery2008Ostream.cpp",
+  "build": {
+   "flags": "/O2 /Oi- /Ob2 /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Oi- /Ob2 /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL",
+     "// 0044a450 (487 B) and 0044a640 (486 B): std::operator<<(basic_ostream<char>&, const char*) and (\u00e2\u0080\u00a6, char), the VC2008",
+     "// <ostream> padding/formatting instantiations emitted for the 2008 client. The target calls strlen through the msvcr90",
+     "// import (char_traits<char>::length not expanded as an intrinsic), so /Oi is absent in this unit.",
+     "// The addresses are taken so both templates are instantiated out of line."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/crt/StdAllocate_int.cpp": {
+  "source": "rebuild/2008-06/native-classes/AllocateFix2008.cpp",
+  "build": {
+   "flags": "/Ot /Ob2 /Oy- /GF /GS- /EHsc /MD /I{headers}/variants/alloc-exc-shadow"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// AllocateFix2008: server-exact std::_Allocate<int> (2008-06 00546070, 77B, 100% masked).",
+     "// Minimal explicit instantiation. Exact under /Ot /Ob2 /Oy- /GF /GS- /EHsc /MD with the",
+     "// alloc-exc-shadow <exception> (bad_alloc ctors declared-only -> out-of-line throw path).",
+     "// native-flags: /Ot /Ob2 /Oy- /GF /GS- /EHsc /MD /I{headers}/variants/alloc-exc-shadow"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/crt/StdSet_int.cpp": {
+  "source": "rebuild/2008-06/native-classes/Pla_StlSetNodeAlloc.cpp",
+  "build": {
+   "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /D_MBCS",
+     "// 2008-06 00550c00: std::allocator<std::set<int>::_Node>::allocate (VS2008 xmemory), /Od STL instance (ICF'd with 00545b50, 00550e10)."
+    ]
+   }
+  ]
  }
 }

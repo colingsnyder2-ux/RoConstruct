@@ -1,10 +1,10 @@
 // =============================================================================
-// StdAllocate_int.cpp
+// StdSet_int.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/StdAllocate_int.cpp
+//   Path    : rebuild/2008-06/layout/libraries/crt/StdSet_int.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,8 +16,9 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <xmemory>
+#define _DLL
+#include <set>
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
-template int* std::_Allocate<int>(unsigned int, int*);
+template class std::set<int>;
