@@ -31815,20 +31815,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/humanoid/func_005d8740.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_005d8740.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/script/Bridge_registerClass_2.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/TwinInst_005aa660.cpp",
@@ -47287,5 +47273,19 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/FilteredSelection_ctor.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_005d8740.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
  }
 }
