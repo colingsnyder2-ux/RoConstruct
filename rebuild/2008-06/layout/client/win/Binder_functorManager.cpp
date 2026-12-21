@@ -1,10 +1,10 @@
 // =============================================================================
-// FunctorInst_004ea320.cpp
+// Binder_functorManager.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/FunctorInst_004ea320.cpp
+//   Path    : rebuild/2008-06/layout/client/win/Binder_functorManager.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -23,7 +23,6 @@
 #include <boost/function.hpp>
 #include <boost/signals/slot.hpp>
 #include <boost/thread/tss.hpp>
-#include "ViewNew/PartChunk.h"
-#include "v8tree/Instance.h"
-typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,RBX::ViewNew::Texture,boost::shared_ptr<RBX::Instance> >,boost::_bi::list2<boost::_bi::value<RBX::ViewNew::Texture *>,boost::arg<1> > > F;
-template boost::slot<boost::function<void (boost::shared_ptr<RBX::Instance>), std::allocator<void> > >::slot(const F&);
+#include "LuaHtmlBinder2008/LuaHtmlBinder2008.h"
+typedef boost::_bi::bind_t<void,boost::_mfi::mf0<void,CLuaHtmlView::Binder>,boost::_bi::list1<boost::_bi::value<boost::shared_ptr<CLuaHtmlView::Binder> > > > F;
+template void boost::function0<void, std::allocator<boost::function_base> >::assign_to<F>(const F&);
