@@ -17128,21 +17128,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8tree/Boostsignal_base.cpp": {
-  "source": "rebuild/2008-06/native-classes/Boostsignal_base.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/signals/src"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/signals/src",
-     "// Boost.Signals library"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8tree/CRenderSettings.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8tree_CRenderSettings.cpp",
   "build": {
@@ -46644,6 +46629,21 @@
     "text": [
      "// native-flags: /O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/filesystem/src",
      "//  operations.cpp  ----------------------------------------------------------//"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/boost/libs/signals/src/signal_base.cpp": {
+  "source": "rebuild/2008-06/native-classes/Boostsignal_base.cpp",
+  "build": {
+   "flags": "/O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/signals/src"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/signals/src",
+     "// Boost.Signals library"
     ]
    }
   ]
