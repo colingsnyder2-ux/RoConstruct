@@ -30003,27 +30003,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/script/ScriptContext_loadfile.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_005ade40.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// hand-written: 005ade40 ScriptContext::loadfile as its own unit (body from ScriptFileLoad.cpp)"
-    ]
-   },
-   {
-    "line": 13,
-    "text": [
-     "// dedup (ss): safe_lua_tostring defined in Fn_005adf80.obj (byte-identical)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/Sky_descriptors.cpp": {
   "source": "rebuild/2008-06/native-classes/Unit_007ff320.cpp",
   "build": {
