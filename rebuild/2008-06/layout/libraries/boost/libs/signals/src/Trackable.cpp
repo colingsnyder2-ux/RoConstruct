@@ -1,4 +1,3 @@
-// 2008-06 native Boosttrackable (inactive): upstream tools/libs/boost_1_34_1/libs/signals/src/trackable.cpp, verbatim.
 // Boost.Signals library
 
 // Copyright Douglas Gregor 2001-2004. Use, modification and

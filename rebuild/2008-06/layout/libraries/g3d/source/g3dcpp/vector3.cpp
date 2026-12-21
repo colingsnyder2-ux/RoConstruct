@@ -1,4 +1,3 @@
-// 2008-06 native G3DCrypto_md5 (inactive): upstream tools/libs/g3d-6.09/source/G3Dcpp/Crypto_md5.cpp, verbatim.
 #line 1 ".\\G3Dcpp\\Crypto_md5.cpp"
 /**
  @file Crypto_md5.cpp
@@ -464,7 +463,6 @@ md5_finish(md5_state_t *pms, md5_byte_t digest[16])
 
 }
 
-// 2008-06 native G3DDiscovery (inactive): upstream tools/libs/g3d-6.09/source/G3Dcpp/Discovery.cpp, verbatim.
 #line 1 ".\\G3Dcpp\\Discovery.cpp"
 /**
   @file Discovery.cpp

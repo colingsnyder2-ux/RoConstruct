@@ -1,6 +1,5 @@
 // native-flags: /O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/variants/xtpim /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/Common
 // FIX 12-07: scratch afxv_w32.h makes MFC inline FreeResource noinline (lib-imports recipe: client calls it out of line); STOPGAP-free copy of XTPImageManager.cpp
-// 2008-06 native XTPXTPImageManager (inactive): upstream tools/libs/xtp-11.2.2/Source/Common/XTPImageManager.cpp, verbatim.
 // XTPImageManager.cpp : implementation of the CXTPImageManager class.
 //
 // This file is a part of the XTREME TOOLKIT PRO MFC class library.

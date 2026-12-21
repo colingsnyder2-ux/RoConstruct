@@ -32,7 +32,6 @@ extern "C" void fn_007f63f0(void)
 // 007904c0: forwarding thunk generated from its proven jump target (thunk_lane.py, no model)
 // inlined from native-classes/XTPXTWndShadow.cpp
 // native-flags: /O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/Controls
-// 2008-06 native XTPXTWndShadow (inactive): upstream tools/libs/xtp-11.2.2/Source/Controls/XTWndShadow.cpp, verbatim.
 // XTWndShadow.cpp: implementation of the CXTWndShadow class.
 //
 // This file is a part of the XTREME CONTROLS MFC class library.

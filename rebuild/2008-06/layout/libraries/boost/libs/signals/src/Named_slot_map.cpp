@@ -3,7 +3,6 @@
 struct __declspec(novtable) Thunk_0056ab60 : std::_Tmap_traits<class boost::signals::detail::stored_group,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> >,class boost::function2<bool,class boost::signals::detail::stored_group,class boost::signals::detail::stored_group,class std::allocator<class boost::function_base> >,class std::allocator<struct std::pair<class boost::signals::detail::stored_group const ,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> > > >,0> { ~Thunk_0056ab60(); };
 Thunk_0056ab60::~Thunk_0056ab60() {}
 
-// 2008-06 native Boostnamed_slot_map (inactive): upstream tools/libs/boost_1_34_1/libs/signals/src/named_slot_map.cpp, verbatim.
 // Boost.Signals library
 
 // Copyright Douglas Gregor 2001-2004. Use, modification and

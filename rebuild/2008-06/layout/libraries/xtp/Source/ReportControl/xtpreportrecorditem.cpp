@@ -18,7 +18,6 @@
 
 // inlined from native-classes/XTPReportRecordItem.cpp
 // native-flags: /O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/ReportControl
-// 2008-06 native XTPXTPReportRecordItem (inactive): upstream tools/libs/xtp-11.2.2/Source/ReportControl/XTPReportRecordItem.cpp, verbatim.
 // XTPReportRecordItem.cpp : implementation of the CXTPReportRecordItem class.
 //
 // This file is a part of the XTREME REPORTCONTROL MFC class library.
