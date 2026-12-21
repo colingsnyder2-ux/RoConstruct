@@ -1265,7 +1265,7 @@ client_network_FunctorInst_00490a60.cpp.obj
 client_network_functor_manager_manager_manage.cpp.obj
 client_network_BoostFunction1_InstancePtr.cpp.obj
 client_network_BoostSlot_VoidFunction.cpp.obj
-client_network_Humanoid_getHeadFromCharacter.cpp.obj
+client_app_gui_MapView_followCharacter.cpp.obj
 client_network_IdSerializer.cpp.obj
 client_network_BoostPolymorphicCast.cpp.obj
 client_network_InitStatics_ChangeHistoryService.cpp.obj
