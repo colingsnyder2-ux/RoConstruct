@@ -21109,37 +21109,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/TextureProxyBase.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_rendering_g3d_g3dcpp_TextureProxyBase.cpp",
-  "build": {
-   "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// =============================================================================",
-     "// ReferenceCount__TextureProxyBase2008.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/TextureProxyBase.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/renderlib/mesh_2.cpp": {
   "source": "rebuild/2008-06/native-classes/AggregateChunk2008.cpp",
   "build": {
@@ -25602,22 +25571,6 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /GS- /MD /DZLIB_WINAPI /I{headers}/../../../tools/libs/zlib-1.2.3 /TC"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/TPD_cframe_string.cpp": {
-  "source": "rebuild/2008-06/native-classes/TPD_cframe_string.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
-     "// TypedPropertyDescriptor<G3D::CoordinateFrame>::setStringValue (005eedf0): CoordinateFrame has no string form.",
-     "// INFERRED: the asm only calls vtable slot 6 (no arguments, hasStringValue in the declared order) and returns false."
     ]
    }
   ]
@@ -36439,21 +36392,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/BoostSlot_Void.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_004e9f40.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// 004e9f40: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rbxview/MeshFactory_PBBMesh_get.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/AutoRecover_004ec220.cpp",
@@ -40971,21 +40909,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/Texture_functorManager_3.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_004ea380.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// 004ea380: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/win/DHTMLWindow_functorManager.cpp": {
   "source": "rebuild/2008-06/native-classes/FunctorInst_00419fe0.cpp",
   "build": {
@@ -41682,22 +41605,6 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/RefCounted_releaseSlot.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_004ed2c0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: structure is a loose analog; the real types are nested hash tables of",
-     "// ref-counted pointers plus two std::map-like trees, all cleared under a registry mutex."
     ]
    }
   ]
@@ -43964,21 +43871,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/Globals_stringTables.cpp": {
-  "source": "rebuild/2008-06/native-classes/OneBuildDataGaps_dz4_noatl.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// generated by datagaps.py: data stand-ins named by their 2008 address (see docstring)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/OgreQuaternion_methods.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/AutoRecover_00540660.cpp",
@@ -46223,22 +46115,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/Globals_registryPtr.cpp": {
-  "source": "rebuild/2008-06/native-classes/OneBuildDataZero3_noatl.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// GENERATED by data_zero_audit.py --emit: globals the link left undefined (used only as data, so every access went to address 0).",
-     "// Typed scalar statics and explicitly evidenced address globals use pinned initial values; unknown address globals remain STOPGAP zeroed blocks."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/libraries/boost/libs/filesystem/src/operations.cpp": {
   "source": "rebuild/2008-06/native-classes/Boostoperations.cpp",
   "build": {
@@ -46644,6 +46520,130 @@
      "// roc-lang: cpp",
      "// roc-cl: 21022",
      "// roc-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rbxview/BoostSlot_Void.cpp": {
+  "source": "rebuild/2008-06/native-classes/FunctorInst_004e9f40.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
+     "// 004e9f40: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rbxview/Texture_functorManager_3.cpp": {
+  "source": "rebuild/2008-06/native-classes/FunctorInst_004ea380.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
+     "// 004ea380: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rbxview/TextureProxyBase.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_rendering_g3d_g3dcpp_TextureProxyBase.cpp",
+  "build": {
+   "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
+     "// =============================================================================",
+     "// ReferenceCount__TextureProxyBase2008.cpp",
+     "// =============================================================================",
+     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
+     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
+     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
+     "//   Path    : rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/TextureProxyBase.cpp",
+     "//",
+     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
+     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
+     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
+     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
+     "// server match or a runtime gate.",
+     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
+     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
+     "// rebuild/2008-06/layout/evidence.json.",
+     "// ============================================================================="
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rbxview/RefCounted_releaseSlot.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_004ed2c0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: structure is a loose analog; the real types are nested hash tables of",
+     "// ref-counted pointers plus two std::map-like trees, all cleared under a registry mutex."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/reflection/TPD_cframe_string.cpp": {
+  "source": "rebuild/2008-06/native-classes/TPD_cframe_string.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
+     "// TypedPropertyDescriptor<G3D::CoordinateFrame>::setStringValue (005eedf0): CoordinateFrame has no string form.",
+     "// INFERRED: the asm only calls vtable slot 6 (no arguments, hasStringValue in the declared order) and returns false."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Globals_registryPtr.cpp": {
+  "source": "rebuild/2008-06/native-classes/OneBuildDataZero3_noatl.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
+     "// GENERATED by data_zero_audit.py --emit: globals the link left undefined (used only as data, so every access went to address 0).",
+     "// Typed scalar statics and explicitly evidenced address globals use pinned initial values; unknown address globals remain STOPGAP zeroed blocks."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Globals_stringTables.cpp": {
+  "source": "rebuild/2008-06/native-classes/OneBuildDataGaps_dz4_noatl.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// generated by datagaps.py: data stand-ins named by their 2008 address (see docstring)"
     ]
    }
   ]
