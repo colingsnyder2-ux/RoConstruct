@@ -324,7 +324,6 @@ client_app_tool_ModelToolNames.cpp.obj
 client_app_tool_hitMoveHandlesInFrame.cpp.obj
 client_app_tool_NullTool.cpp.obj
 client_app_tool_PartDragTool.cpp.obj
-client_app_tool_ResizeTool_onMouseUp.cpp.obj
 client_app_tool_SurfaceToolOnMouseDown.cpp.obj
 client_app_tool_ServiceProvider_classIndexFind.cpp.obj
 client_app_tool_ToolsSurface.cpp.obj
@@ -480,7 +479,6 @@ client_app_v8datamodel_LocalBackpack_cycleUp.cpp.obj
 client_app_v8datamodel_InstanceHandle_ctor_RefIO.cpp.obj
 client_app_v8datamodel_NetworkClientServerPeer.cpp.obj
 client_app_v8datamodel_NetworkReplicatorItems.cpp.obj
-client_app_v8datamodel_Backpack_scriptShouldRun.cpp.obj
 client_app_v8datamodel_Globals_stringTables.cpp.obj
 client_app_v8datamodel_Globals_registryAndCaches.cpp.obj
 client_app_v8datamodel_Globals_registryPtr.cpp.obj
@@ -710,7 +708,6 @@ client_app_v8datamodel_FactoryProductCreator_RunService_create.cpp.obj
 client_app_util_TypedStatsItem_dtor_ctor_2.cpp.obj
 client_app_util_TypedPropertyDescriptor_variants.cpp.obj
 client_app_util_UserInputBase.cpp.obj
-client_app_util_UserInputBase_ctrlKeyDown.cpp.obj
 client_app_util_UserInputBaseLifetime.cpp.obj
 client_app_util_UserInputMovement.cpp.obj
 client_app_util_Utilities.cpp.obj
