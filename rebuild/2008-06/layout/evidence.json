@@ -29545,16 +29545,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/AutoRecover_0062b5c0.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_0062b5c0.cpp",
-   "rebuild/2008-06/native-classes/FunctorInst_0062b130.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/FilteredSelectionService.cpp": {
   "source": "rebuild/2008-06/native-classes/FilteredSelectionService.cpp",
   "build": {},
@@ -30081,20 +30071,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/rendering/rbxogre/AutoRecover_0067f7f0.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_0067f7f0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0067f850.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0067fc70.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0067fd60.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004fd960.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00478690.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
  },
  "rebuild/2008-06/layout/client/rendering/rbxogre/AutoRecover_00679920.cpp": {
   "sources": [
@@ -31256,14 +31232,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/rendering/rbxogre/RbxSceneManager__0068b6a0.cpp": {
-  "source": "work/native-client/layout/roclib-units/0068b6a0.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /GS- /EHsc /MD"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/rendering/rbxogre/RbxSceneManager__008015a0.cpp": {
   "source": "work/native-client/layout/roclib-units/008015a0.cpp",
   "build": {
@@ -31757,32 +31725,6 @@
     "line": 63,
     "text": [
      "// 004b1570 / 004b1620: base constructor, then the (checked) vector constructor."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/GeneratedInit_LuaPools.cpp": {
-  "source": "rebuild/2008-06/native-classes/GeneratedInit_LuaPools.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// STOPGAP: dynamic initializers 007f5c30 / 007f5c40 = boost::details::pool::singleton_default<pool_type>::create_object (its body is `jmp instance()`)",
-     "// for the two singleton_pool<LuaAllocator,...> pool types (RequestedSize 16 and 32, NextSize 32, win32_mutex). Explicitly instantiating the",
-     "// static data member makes the compiler emit the ??__E initializer (.CRT$XCU slot) the original has; an alias cannot add a table slot.",
-     "// INFERRED: template args from the exe's mangled instance() names ($0CA@ = 0x20, $0BA@ = 0x10).",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   },
-   {
-    "line": 10,
-    "text": [
-     "// 007f5c30 -> instance() 0050e3b0 ($0CA@ variant), 007f5c40 -> instance() 0050e410 ($0BA@ variant)",
-     "// pool_type and object_creator are private, so neither can be named. singleton_pool::malloc() is public and goes through",
-     "// singleton_default<pool_type>::instance(), which odr-uses create_object and so instantiates the member and its dynamic initializer."
     ]
    }
   ]
@@ -34388,44 +34330,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/func_004db760.cpp": {
-  "source": "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n280_client_app_unclassified_AutoRecover_004db760.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// =============================================================================",
-     "// AutoRecover_004db760.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004db760.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   },
-   {
-    "line": 25,
-    "text": [
-     "// The functor type is the boost::bind expression over RBX::ViewNew::ViewG3D::onWorkspaceDescendentAdded",
-     "// (true R0 name recovered from the original throw site 004db790/004db7ae)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/MovableObject_isInScene.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_0069ffea.cpp",
   "build": {
@@ -34614,20 +34518,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/func_004d81c0.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_004d81c0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/func_005d2670.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_005d2670.cpp",
   "build": {
@@ -34678,36 +34568,6 @@
     "line": 5,
     "text": [
      "// INFERRED: SimBody::update is private; declared as an extern \"C\" fastcall helper (0x00658d20)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8tree/func_0048b690.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0048b690.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/network/func_004a0900.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_004a0900.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// 004a0900: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)",
-     "// INFERRED: std::allocator<void> (signal path: caller 004a0e50) over the byte-identical [('ctor', 'functionN', 'fb')]"
     ]
    }
   ]
@@ -48427,6 +48287,146 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
      "// 0042b8b0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Explosion_setBlastRadius.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_0062b5c0.cpp",
+   "rebuild/2008-06/native-classes/FunctorInst_0062b130.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/util/ViewG3D_functorManager.cpp": {
+  "source": "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n280_client_app_unclassified_AutoRecover_004db760.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// =============================================================================",
+     "// AutoRecover_004db760.cpp",
+     "// =============================================================================",
+     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
+     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
+     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
+     "//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004db760.cpp",
+     "//",
+     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
+     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
+     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
+     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
+     "// server match or a runtime gate.",
+     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
+     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
+     "// rebuild/2008-06/layout/evidence.json.",
+     "// ============================================================================="
+    ]
+   },
+   {
+    "line": 25,
+    "text": [
+     "// The functor type is the boost::bind expression over RBX::ViewNew::ViewG3D::onWorkspaceDescendentAdded",
+     "// (true R0 name recovered from the original throw site 004db790/004db7ae)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/rbxogre/SceneMgrQueuedRenderableVisitor.cpp": {
+  "source": "work/native-client/layout/roclib-units/0068b6a0.cpp",
+  "build": {
+   "profile": "vendor",
+   "flags": "/O2 /GS- /EHsc /MD"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/v8tree/bad_any_cast.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0048b690.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/sp_counted_base.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_004d81c0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/rbxogre/ColourValue.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_0067f7f0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0067f850.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0067fc70.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0067fd60.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004fd960.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00478690.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/LuaAllocatorPools.cpp": {
+  "source": "rebuild/2008-06/native-classes/GeneratedInit_LuaPools.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// STOPGAP: dynamic initializers 007f5c30 / 007f5c40 = boost::details::pool::singleton_default<pool_type>::create_object (its body is `jmp instance()`)",
+     "// for the two singleton_pool<LuaAllocator,...> pool types (RequestedSize 16 and 32, NextSize 32, win32_mutex). Explicitly instantiating the",
+     "// static data member makes the compiler emit the ??__E initializer (.CRT$XCU slot) the original has; an alias cannot add a table slot.",
+     "// INFERRED: template args from the exe's mangled instance() names ($0CA@ = 0x20, $0BA@ = 0x10).",
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   },
+   {
+    "line": 10,
+    "text": [
+     "// 007f5c30 -> instance() 0050e3b0 ($0CA@ variant), 007f5c40 -> instance() 0050e410 ($0BA@ variant)",
+     "// pool_type and object_creator are private, so neither can be named. singleton_pool::malloc() is public and goes through",
+     "// singleton_default<pool_type>::instance(), which odr-uses create_object and so instantiates the member and its dynamic initializer."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/network/SignalDescImpl_slot.cpp": {
+  "source": "rebuild/2008-06/native-classes/FunctorInst_004a0900.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
+     "// 004a0900: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)",
+     "// INFERRED: std::allocator<void> (signal path: caller 004a0e50) over the byte-identical [('ctor', 'functionN', 'fb')]"
     ]
    }
   ]
