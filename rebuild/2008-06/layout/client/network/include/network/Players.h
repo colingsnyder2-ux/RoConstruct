@@ -127,7 +127,7 @@ namespace RBX
 			{
 				return localPlayer.get();
 			}
-			int getNumPlayers() const;                                                // donor declaration; 2008 body not located
+			int getNumPlayers() const;
 			int numPlayers() const                                                    // 00496c10
 			{
 				return (int)players->size();
@@ -144,8 +144,8 @@ namespace RBX
 			void chat(std::string message);                                           // 0049cb30
 			void reportAbuse(boost::shared_ptr<Instance> player, std::string comment); // 0049ca70
 			void reportAbuse(Player* player, std::string comment);                    // 0049c7b0
-			std::list<ChatMessage>::const_iterator chatHistory_begin();               // donor declaration; 2008 body not located
-			std::list<ChatMessage>::const_iterator chatHistory_end();                 // donor declaration; 2008 body not located
+			std::list<ChatMessage>::const_iterator chatHistory_begin();
+			std::list<ChatMessage>::const_iterator chatHistory_end();
 			bool canReportAbuse() const;                                              // 00496390
 			void setAbuseReportUrl(std::string value);                                // 0049e1d0
 			bool OnReceive(RakPeerInterface*, Packet*);                               // 0049d770
@@ -157,10 +157,10 @@ namespace RBX
 			virtual void onChildAdded(Instance* child);                               // 0049dc70
 			virtual void onChildRemoving(Instance* child);                            // 0049daa0
 		private:
-			void addChatMessage(const ChatMessage& message);                          // donor declaration; 2008 body not located
+			void addChatMessage(const ChatMessage& message);
 
 		public:
-			static Player* getPlayerFromCharacter(Instance* character);               // donor declaration; 2008 body not located
+			static Player* getPlayerFromCharacter(Instance* character);
 			static ModelInstance* findLocalCharacter(const Instance* context);        // 0049aca0
 			static Player* findLocalPlayer(const Instance* context);                  // inlined into 0049aca0
 			static bool clientIsPresent(const Instance* context, bool testInDatamodel);   // 00495e60

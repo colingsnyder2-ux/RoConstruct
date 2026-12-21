@@ -49,7 +49,7 @@ void SerializerV2::isolateHandles(XmlElement* root)
 //
 // Both bodies are guarded: each needs one declaration that a core header lacks (owner proposals, measured below).
 #ifdef NATIVE_CONTENTPROVIDER_READCONTENT_DECLARED
-#include "util/NativeContentProvider.h" // first: it renames the donor ContentProvider declaration
+#include "util/NativeContentProvider.h"
 #include "v8datamodel/DataModel.h"
 #endif
 #include "v8xml/XmlSerializer.h"

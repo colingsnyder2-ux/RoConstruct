@@ -186,7 +186,7 @@ namespace RBX
 		PartInstance* head = humanoid->getHead();
 		PartInstance* handle = getHandle();
 		if (handle)
-			handle->setCanCollide(false);   // 0059dd80, 2008 addition to the donor body
+			handle->setCanCollide(false);
 
 		buildWeld(head, handle, humanoid->getTopOfHead(), attachmentPoint, "HeadWeld");
 	}
@@ -215,7 +215,7 @@ namespace RBX
 			PartInstance* handle = getHandle();
 			if (handle)
 			{
-				handle->setCanCollide(true);   // 0059dd80, 2008 addition to the donor body
+				handle->setCanCollide(true);
 				handle->moveToPoint(pos);
 				handle->setRotationalVelocity(G3D::Vector3(1.0f, 1.0f, 1.0f));
 			}

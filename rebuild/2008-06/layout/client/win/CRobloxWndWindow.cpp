@@ -34,7 +34,7 @@
 #include <OgreEntity.h>
 #include "OgreRbxNode/RbxSceneNode2008.h"
 #include "OgreRbx/RbxEntity2008.h"
-#include "RbxGraphics/AdornRbxGfx2008.h"   // conflicts with the donor RbxGraphics/TextureProxyBase.h this unit already sees
+#include "RbxGraphics/AdornRbxGfx2008.h"
 #include "CRenderSettings.h"
 #include "reflection/enumconverter.h"
 #include "util/Utilities.h"

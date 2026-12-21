@@ -48,7 +48,7 @@ namespace RBX
 
 	private:
 		boost::shared_ptr<Instance> evilClone;              // +0x268
-		FlagState state;                                    // +0x270 (donor; not accessed in 2008-06)
+		FlagState state;
 		boost::signals::scoped_connection flagTouched;      // +0x274
 		TimerService* timer;                                // +0x288
 

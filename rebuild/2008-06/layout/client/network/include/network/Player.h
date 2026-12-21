@@ -136,7 +136,7 @@ namespace RBX
 				return userId;
 			}
 			void setUserID(int value);                                // 00494830
-			static void onLocalPlayerNotIdle(ServiceProvider* serviceProvider); // 00492320; INFERRED: name from the 2007 donor Player.h declaration (body: find<Players>, local player, lastActivityTime = getLocalTime)
+			static void onLocalPlayerNotIdle(ServiceProvider* serviceProvider);
 			void setUnder13(bool value)                               // 0048b910 (folded copy outside the unit)
 			{
 				prop_Under13.setValue(this, value);
@@ -146,7 +146,7 @@ namespace RBX
 			{
 				prop_SuperSafeChat.setValue(this, value);
 			}
-			Backpack* getPlayerBackpack() const;                      // donor declaration (used by native ClearBackpack.cpp); 2008 body not located
+			Backpack* getPlayerBackpack() const;
 			void loadCharacter(bool inGame);                          // 004957a0
 			void removeCharacter();                                   // 004947b0
 			void rebuildBackpack();                                   // 004925c0

@@ -17,7 +17,7 @@
 // =============================================================================
 
 #undef _RELEASEASSERT
-#include "Mechanism.h" // donor header: native-headers/v8world/Mechanism.h is a global-class stub that shadows it
+#include "Mechanism.h"
 #include "v8world/Primitive.h"
 #include "v8world/Assembly.h"
 

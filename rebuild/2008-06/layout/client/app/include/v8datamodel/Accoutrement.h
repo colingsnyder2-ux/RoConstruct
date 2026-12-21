@@ -70,8 +70,8 @@ namespace RBX
 		virtual const G3D::CoordinateFrame getLocation() const;          // 005b0b70
 		virtual void render3dSelect(Adorn* adorn, SelectState selectState);                      // 005b1020
 		void downFrom_InCharacter();                                     // 005b0920
-		void onEvent_HandleTouched(boost::shared_ptr<Instance> other);   // 005b1620 bind target (donor name; body not recovered)
-		PartInstance* getHandle()   // donor inline (getHandleConst const_cast)
+		void onEvent_HandleTouched(boost::shared_ptr<Instance> other);
+		PartInstance* getHandle()
 		{
 			return const_cast<PartInstance*>(getHandleConst());
 		}

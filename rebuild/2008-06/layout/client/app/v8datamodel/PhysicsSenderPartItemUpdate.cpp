@@ -16,7 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#define NATIVE_PRIMITIVE_NATIVE_BODY // part-embedded Primitive.h without the donor Clump.h / Edge.h
+#define NATIVE_PRIMITIVE_NATIVE_BODY
 #define NATIVE_CLUMP_DECL            // the 2008 RBX::Clump / RBX::Assembly of v8world/AssemblyLayout.h (getMaxRadius)
 #include "Network/PhysicsSenders2008.h"
 #include "v8datamodel/PartInstance.h"

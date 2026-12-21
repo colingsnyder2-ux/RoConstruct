@@ -6,7 +6,7 @@
 #include "humanoid/Humanoid.h"
 #include "v8world/Primitive.h"
 #include "v8world/Assembly.h"
-#include "v8world/AssemblyLayout.h" // 2008 Assembly +0x24 root clump / Clump +0x1c root primitive (donor offsets differ)
+#include "v8world/AssemblyLayout.h"
 #include <G3D/System.h>
 #include <boost/bind.hpp>
 

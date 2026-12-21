@@ -31,7 +31,7 @@ namespace RBX
 		  guiHooks(Creatable<Instance>::create<GuiRoot>()),
 		  guiTarget(NULL),
 		  forceArrowCursor(true),
-		  drawId(0),   // 0057bb3a stores 0 at +0x250 (drawId; tempMetric is +0x254, see 0057a1fa); 2007 donor DataModel.cpp:715
+		  drawId(0),
 		  dirty(false),
 		  renderEnabled(false),
 		  mutex(new boost::recursive_mutex)

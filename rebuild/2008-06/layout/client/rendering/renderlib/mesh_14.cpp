@@ -18,7 +18,7 @@
 
 #include "ViewNew/RenderBaseMesh.h"
 namespace RBX { namespace RenderBase {
-static bool init; // Original 00973980; donor file-static flag.
+static bool init;
 Mesh::Mesh()
 {
 	if (!init) {

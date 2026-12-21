@@ -75,8 +75,8 @@ namespace RBX
 		class RoundRobinPhysicsSender::JobSender
 		{
 		private:
-			const Assembly* firstA;                                               // +0x0   INFERRED: donor member; zeroed, never read here
-			const SimJob* firstM;                                                 // +0x4   INFERRED: donor member; zeroed, never read here
+			const Assembly* firstA;
+			const SimJob* firstM;
 			RoundRobinPhysicsSender& sender;                                      // +0x8
 			RakPeerInterface* peer;                                               // +0xc
 			bool hasOpenPacket;                                                   // +0x10

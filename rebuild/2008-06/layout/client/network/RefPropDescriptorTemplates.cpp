@@ -16,7 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "util/NativeContentProvider.h"   // first: renames the donor util/ContentProvider.h class (PlayerCharacter.cpp pattern)
+#include "util/NativeContentProvider.h"
 #include <boost/cast.hpp>
 #include "reflection/reflection.h"
 #include "v8tree/Instance.h"

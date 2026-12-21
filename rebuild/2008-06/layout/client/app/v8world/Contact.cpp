@@ -43,7 +43,7 @@
 #include "leaves2008/BlockBlockContact2008.h"
 #include <math.h>
 #include "util/Math.h"
-#include "v8kernel/Kernel2008.h" // the 2008 Kernel (removeConnector 005fb1f0); formerly the donor v8kernel/Kernel.h
+#include "v8kernel/Kernel2008.h"
 #include "v8kernel/Connector.h"
 
 namespace RBX

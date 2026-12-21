@@ -159,7 +159,7 @@ public:
     bool canAddChild(const Instance*) const;
     void setParent(Instance*);
     int findChildIndex(const Instance* child) const;   // INFERRED name (00558ac0): index of child in the children vector
-    void setParent2(boost::shared_ptr<Instance> instance) { setParent(instance.get()); } // INFERRED: donor inline, out of line copy 004ab530
+    void setParent2(boost::shared_ptr<Instance> instance) { setParent(instance.get()); }
     bool isAncestorOf(const Instance*) const;   // 004c9c50
     static void signalDescendentRemoving(const boost::shared_ptr<Instance>&, Instance*, Instance*);   // 00558370
     static void signalDescendentAdded(Instance*, Instance*, Instance*);   // 00558220

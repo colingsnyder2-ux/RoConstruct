@@ -16,7 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "util/NativeContentProvider.h"   // first: renames the donor util/ContentProvider.h class (RocketToolProjectile.cpp pattern)
+#include "util/NativeContentProvider.h"
 #include "Network/Player.h"
 #include "Network/Players.h"
 #include "v8tree/Service.h"

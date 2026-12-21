@@ -258,7 +258,7 @@ namespace RBX
 		if (value != PartInstance::showUnalignedParts)
 		{
 			PartInstance::showUnalignedParts = value;
-			raisePropertyChanged(prop_ShowPartCoords); // 00565c20 pushes prop_ShowPartCoords (009745dc), as the donor
+			raisePropertyChanged(prop_ShowPartCoords);
 		}
 	}
 

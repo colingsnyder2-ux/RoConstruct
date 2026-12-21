@@ -39,9 +39,9 @@ namespace RBX
 		G3D::RealTime parsed = G3D::System::time();
 		workspace->joinAllHack();
 		G3D::RealTime joined = G3D::System::time();
-		workspace->unknown0x410 = loaded - start;   // INFERRED: donor exeLoadTime (+0x410)
-		workspace->unknown0x418 = parsed - loaded;   // INFERRED: donor exeParseTime (+0x418)
-		workspace->unknown0x420 = joined - parsed;   // INFERRED: donor exeJoinTime (+0x420)
+		workspace->unknown0x410 = loaded - start;
+		workspace->unknown0x418 = parsed - loaded;
+		workspace->unknown0x420 = joined - parsed;
 	}
 
 	boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > DataModel::get(ContentId contentId)

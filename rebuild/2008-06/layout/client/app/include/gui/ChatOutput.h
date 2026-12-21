@@ -53,7 +53,7 @@ namespace RBX
 
 	private:
 		void removeOldest();                                         // 0064fd70
-		bool frontIsOld();                                           // inlined into onEvent 0064fe10 (the loop condition; donor: void)
+		bool frontIsOld();
 		bool ParseCommand(Network::ChatMessage);                     // 00650660 (ChatOutputCommands.cpp)
 		virtual void onServiceProvider(const ServiceProvider*, const ServiceProvider*);  // slot 12, 00650c00
 		virtual void onEvent(const Network::Players*, Network::ChatMessage);            // 00650cc0 (not attempted)

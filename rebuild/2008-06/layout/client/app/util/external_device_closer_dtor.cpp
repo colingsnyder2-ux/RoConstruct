@@ -26,7 +26,7 @@
 #include <boost/iostreams/filtering_stream.hpp>
 #include <boost/iostreams/copy.hpp>
 #include <boost/iostreams/filter/gzip.hpp>
-#include "util/ContentProvider.h"   // RBX::MD5Hasher (donor declaration, unchanged in 2008-06)
+#include "util/ContentProvider.h"
 #include <boost/iostreams/stream_buffer.hpp>
 
 // Explicit instantiations: they give this file the same symbols as the original object,

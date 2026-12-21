@@ -5,7 +5,7 @@ namespace RBX { const char* get_thread_name(); }
 #include "util/FileSystem.h"
 #include <G3D/Log.h>
 std::string MoveRelative(const char*, std::string);
-extern MainLogManager* mainLogManager;   // the exe global (MainLogManagerState.cpp), not the donor header's LogManager::mainLogManager static
+extern MainLogManager* mainLogManager;
 
 // INFERRED: ILogProvider is novtable in the original (0042a1c0 has no base vptr store); scratch header variants/logfix/util/Log.h; logDirectory has external linkage (00427ba0)
 CString __stdcall logDirectory()

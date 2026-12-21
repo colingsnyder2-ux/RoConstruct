@@ -27,7 +27,7 @@
 #include <boost/iostreams/filtering_stream.hpp>
 #include <boost/iostreams/copy.hpp>
 #include <boost/iostreams/filter/gzip.hpp>
-#include "util/ContentProvider.h"   // RBX::MD5Hasher (donor declaration, unchanged in 2008-06)
+#include "util/ContentProvider.h"
 
 class WinHttpRequest_source : public boost::iostreams::device<boost::iostreams::input>
 {

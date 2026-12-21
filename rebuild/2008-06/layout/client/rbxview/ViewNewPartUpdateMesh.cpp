@@ -21,7 +21,7 @@
 #define NOMINMAX
 #define NATIVE_HUMANOID2008_DONOR_CONNECTOR
 #include <winsock2.h>
-#include "util/NativeContentProvider.h"   // first: renames the donor ContentProvider (ViewNewSurfaceMaterial2008.cpp pattern)
+#include "util/NativeContentProvider.h"
 #include "ViewNew/PartChunk.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/SpecialShape.h"
