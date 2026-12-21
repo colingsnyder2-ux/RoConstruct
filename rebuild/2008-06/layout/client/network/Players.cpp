@@ -548,6 +548,7 @@ template class std::vector<RBX::Listener<RBX::Network::Players,RBX::SuperSafeCha
 #include "v8datamodel/BodyMovers.h"
 #include "v8datamodel/DataModel.h"
 #include "script/ScriptContext.h"
+#include "v8datamodel/ClickDetector.h"
 
 using namespace RBX;
 using namespace RBX::Reflection;
@@ -574,5 +575,24 @@ extern "C" void __fastcall fn_0049d450(Fn0049d450Self* self, int unusedEdx, int 
         self->value = v;
         // edx is passed through unchanged, so the tail call emits no "xor edx, edx"
         ((RBX::Instance*)self)->raisePropertyChanged(*(const RBX::Reflection::PropertyDescriptor*)(reinterpret_cast<void*>(0x97029c)));
+    }
+}
+
+// ---- merged from Players_backendProcessing.cpp ----
+// INFERRED: unknown globals (property descriptor desc_FrontendMouseClick and signal descriptor event_MouseClick)
+extern "C" char g_0097bf64[];
+extern "C" char g_0097bf80[];
+
+extern "C" void __fastcall fn_00629ac0(RBX::ClickDetector* self, int unusedEdx, RBX::PartInstance* part, float distance)
+{
+    float& maxActivationDistance = *reinterpret_cast<float*>(reinterpret_cast<char*>(self) + 0x144);
+    bool& frontendMouseClick = *reinterpret_cast<bool*>(reinterpret_cast<char*>(self) + 0x148);
+    if (distance < maxActivationDistance) {
+        frontendMouseClick = !frontendMouseClick;
+        self->raisePropertyChanged(
+            *reinterpret_cast<const RBX::Reflection::PropertyDescriptor*>(g_0097bf64));
+        if (RBX::Network::Players::backendProcessing(self, true)) {
+            reinterpret_cast<RBX::Reflection::SignalDesc<RBX::ClickDetector, void(void)>*>(g_0097bf80)->fire(self);
+        }
     }
 }

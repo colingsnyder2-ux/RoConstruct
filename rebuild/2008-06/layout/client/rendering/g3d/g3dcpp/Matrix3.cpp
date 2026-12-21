@@ -1719,3 +1719,21 @@ std::string Matrix3::toString() const {
 }
 
 } // namespace
+
+// ---- merged from Matrix3_fromAxisAngle.cpp ----
+struct Vector3 {
+	float x, y, z;
+	Vector3(float, float, float);
+};
+
+struct Matrix3 {
+	float elements[9];
+	static Matrix3 __cdecl fromAxisAngle(const Vector3&, float);
+	Matrix3 operator*(const Matrix3&) const;
+};
+
+void __cdecl rotate(Matrix3& matrix, float angle) {
+	static const Vector3 axis(0.0f, 1.0f, 0.0f);
+	Matrix3 rotation = Matrix3::fromAxisAngle(axis, angle);
+	matrix = rotation * matrix;
+}

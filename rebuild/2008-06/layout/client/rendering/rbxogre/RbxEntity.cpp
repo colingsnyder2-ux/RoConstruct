@@ -18,6 +18,7 @@ void RbxEntity::func_0067da50(RbxSubEntity* subEntity) { mSubEntityList.push_bac
 #include <OgreTechnique.h>
 #include <OgrePass.h>
 #include <algorithm>
+#include <math.h>
 
 // INFERRED names; initial values and references match original shadow settings.
 // Original runtime writers still require integration.
@@ -290,4 +291,10 @@ void RbxEntity::removeSubEntity(RbxSubEntity* subEntity)
     }
     delete subEntity;
 }
+}
+
+// ---- merged from RbxEntity_mergeBounds.cpp ----
+void Ogre::RbxEntity::mergeBounds(Ogre::AxisAlignedBox box)
+{
+	mBounds = box;
 }
