@@ -260,7 +260,7 @@ client_app_humanoid_HumanoidState_hasCharacterPart.cpp.obj
 client_app_humanoid_Jumping.cpp.obj
 client_app_humanoid_Velocity_ctor.cpp.obj
 client_app_humanoid_RunningBase.cpp.obj
-client_app_humanoid_Running__006434f0.cpp.obj
+client_app_humanoid_Running_staticValue.cpp.obj
 client_app_humanoid_func_005d8740.cpp.obj
 client_app_humanoid_PropDescriptor_Humanoid_ctor.cpp.obj
 client_app_reflection_RefPropDescriptorInstance_equalValues.cpp.obj
@@ -639,7 +639,7 @@ client_app_util_GuiContentProviderState.cpp.obj
 client_app_util_Guid.cpp.obj
 client_app_util_GuidRegistryMutex.cpp.obj
 client_app_util_HandleHitTest.cpp.obj
-client_app_util_HttpRecovery_007bca0b.cpp.obj
+client_app_util_SetCodePage.cpp.obj
 client_app_util_HttpRobloxSite.cpp.obj
 client_app_util_HttpScriptCheck.cpp.obj
 client_app_util_HttpTrustCheck.cpp.obj
@@ -818,7 +818,7 @@ client_app_v8datamodel_DebugSettingsSing.cpp.obj
 client_app_v8datamodel_DebugSettingsSingleton.cpp.obj
 client_app_v8datamodel_DebugSettingsSpecData.cpp.obj
 client_app_v8datamodel_DebugSettings__00562f70.cpp.obj
-client_app_v8datamodel_DebugSettings__00563090.cpp.obj
+client_app_util_MutexLock_lock.cpp.obj
 client_app_v8datamodel_DebugSettings__005630e0.cpp.obj
 client_app_v8datamodel_DecalGetMaterial.cpp.obj
 client_app_v8datamodel_createPartMaterial.cpp.obj
@@ -854,7 +854,7 @@ client_app_v8datamodel_GImage_pasteSubImage.cpp.obj
 client_app_v8datamodel_GameSettings.cpp.obj
 client_app_v8datamodel_GameSettingsSingleton.cpp.obj
 client_app_v8datamodel_GameSettingsStorage.cpp.obj
-client_app_v8datamodel_GameSettings__0044bee0.cpp.obj
+client_app_util_sp_counted_base_release.cpp.obj
 client_app_v8datamodel_LuaAllocatorPools.cpp.obj
 client_app_v8datamodel_GeneratedInit_Reflection.cpp.obj
 client_app_v8datamodel_GeometryService.cpp.obj
@@ -1247,7 +1247,7 @@ client_network_setAppearanceParentNull.cpp.obj
 client_network_BoundFuncDesc_ctor.cpp.obj
 client_network_ClassStaticsCrashReporter.cpp.obj
 client_network_Client.cpp.obj
-client_network_Client__0049f030.cpp.obj
+client_network_Client_staticValue.cpp.obj
 client_network_Source_next.cpp.obj
 client_network_CloneProp.cpp.obj
 client_network_CrashReporter.cpp.obj
@@ -1314,7 +1314,7 @@ client_network_ReplicatorReadInstanceDelete.cpp.obj
 client_network_ReplicatorReadInstanceNew.cpp.obj
 client_network_ReplicatorSendMarker.cpp.obj
 client_network_Replicator__0049f200.cpp.obj
-client_network_Replicator__004aeac0.cpp.obj
+client_app_util_Iterator_notEqual.cpp.obj
 client_network_Replicator__004af9d0.cpp.obj
 client_network_RoundRobinPhysicsSender.cpp.obj
 client_network_RoundRobinSendPhysicsData.cpp.obj
