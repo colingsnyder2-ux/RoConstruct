@@ -1,4 +1,4 @@
-// RenderSceneViewBase2008.cpp
+// ViewBase.cpp
 // 2008-06 native RBX::ViewBase constructor 004d8a20.
 #include "RenderLib/ViewBase2008.h"
 
