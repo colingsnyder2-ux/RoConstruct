@@ -175,7 +175,6 @@
 #pragma comment(linker, "/alternatename:_fn_004d9930=?initCache@?$MeshFactory@VTorsoMesh@ViewNew@RBX@@$00@ViewNew@RBX@@CAXXZ")
 #pragma comment(linker, "/alternatename:_fn_004e6740=?invalidateMesh@PartChunk@ViewNew@RBX@@IAEXXZ")
 #pragma comment(linker, "/alternatename:_fn_004e68b0=?invalidateMaterial@PartChunk@ViewNew@RBX@@IAEXXZ")
-#pragma comment(linker, "/alternatename:_fn_00507d20=?alignedFree@System@G3D@@SAXPAX@Z")
 #pragma comment(linker, "/alternatename:_fn_00545e60=??$unchecked_copy@PAGPAG@stdext@@YAPAGPAG00@Z")
 #pragma comment(linker, "/alternatename:_fn_00553f90=?declare@Name@RBX@@SAABV12@PBDH@Z")
 #pragma comment(linker, "/alternatename:_fn_005690f0=?singleton@GlobalSettings@RBX@@SA?AV?$shared_ptr@VGlobalSettings@RBX@@@boost@@XZ")

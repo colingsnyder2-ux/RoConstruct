@@ -25,12 +25,12 @@
 #include "util/RunStateOwner.h"
 
 extern "C" int __cdecl fn_00574fe0(void* self);                 // run mode 0..4
-extern "C" void __cdecl fn_00507d20(void* p);                   // G3D::System::alignedFree
+#include <G3D/System.h>
 extern bool g_flag_00974e61;                                    // INFERRED: debug global
 struct Fn00578ca0Array {   // INFERRED: G3D::Array<Vector4> copy; copy constructor is 00496ef0, destructor frees the data
 	void* data; char rest[8];
 	Fn00578ca0Array(const Fn00578ca0Array& src);   // 00496ef0
-	~Fn00578ca0Array() { fn_00507d20(data); }
+	~Fn00578ca0Array() { G3D::System::alignedFree(data); }
 };
 struct Fn00578ca0State {   // INFERRED: copy of the shared state (array + two flags), copy constructor inline in 00578ca0
 	Fn00578ca0Array array; bool flagA; bool flagB;

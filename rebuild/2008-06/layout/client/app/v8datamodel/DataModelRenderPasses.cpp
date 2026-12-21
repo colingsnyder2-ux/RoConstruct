@@ -21,7 +21,7 @@
 #include "v8datamodel/JointsService.h"
 #include "v8datamodel/MouseCommand.h"
 
-extern "C" void __cdecl fn_00507d20(void* p);                                  // G3D::System::alignedFree
+#include <G3D/System.h>
 struct Fn0057a6c0Collector { void collect(void* out); };                      // 00578c20 DataModel render-state collector
 extern bool g_flag_00974e61;   // INFERRED: debug globals tested by 0057a6c0
 extern bool g_flag_00974e62;
@@ -29,7 +29,7 @@ extern bool g_flag_00974e62;
 struct Fn0057a6c0Array {   // INFERRED: store order in 0057a6c0 is +4,+8,+0,+0xc,+0xd (G3D::Array<Vector4> + two flags)
 	void* data; int size; int alloc; bool b0; bool b1;
 	Fn0057a6c0Array() { size = 0; alloc = 0; data = 0; b0 = false; b1 = true; }
-	~Fn0057a6c0Array() { fn_00507d20(data); }
+	~Fn0057a6c0Array() { G3D::System::alignedFree(data); }
 	void consume(RBX::Adorn* a);   // 00608890
 };
 
