@@ -22,7 +22,7 @@
 namespace RBX
 {
 	// These classes are only used in ICharacterSubject (found in v8datamodel).
-	// Since the constructors of these classes are completely inlined in all builds of RBXGS, their implementation is guessed.
+	// Since the constructors of these classes are completely inlined in all builds of the client, their implementation is guessed.
 
 	class floatERA
 	{

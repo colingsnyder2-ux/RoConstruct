@@ -63,7 +63,7 @@ namespace RBX
 
 	extern char sNullTool[];
 
-	// this class is completely unused in RBXGS
+	// this class is completely unused in the client
 	class NullTool : public Named<MouseCommand, sNullTool>
 	{
 	private:
