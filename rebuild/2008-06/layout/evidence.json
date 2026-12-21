@@ -27701,27 +27701,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/util/Thunk_00561320.cpp": {
-  "source": "rebuild/2008-06/native-classes/Thunk_00561320.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../native-classes"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../native-classes",
-     "// 00561320: forwarding thunk generated from its proven jump target (thunk_lane.py, no model)"
-    ]
-   },
-   {
-    "line": 4,
-    "text": [
-     "// INFERRED: 00561320 is a 5-byte jump to std::_Tree<class std::_Tmap_traits<class RBX::ContentId,struct RBX::ContentProvider::CachedContent,struct std::less<class RBX::ContentId>,class std::allocator<struct std::pair<class RBX::ContentId const ,struct RBX::ContentProvider::CachedContent> >,0> >::~_Tree<class std::_Tmap_traits<class RBX::ContentId,struct RBX::ContentProvider::CachedContent,struct std::less<class RBX::ContentId>,class std::allocator<struct std::pair<class RBX::ContentId const ,struct RBX::ContentProvider::CachedContent> >,0> >: the destructor of a derived class with nothing of its own to destroy; the class name is a placeholder."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/IostreamsCopyImplReferenceWrapper.cpp": {
   "source": "rebuild/2008-06/native-classes/IostreamsCopyImplReferenceWrapper.cpp",
   "build": {
@@ -41432,20 +41411,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8tree/func_004490c0.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_004490c0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/func_004e5c10.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_004e5c10.cpp",
   "build": {
@@ -47284,6 +47249,41 @@
      "// 00416340 ??$cast@VContentId@RBX@@@Value@Reflection@RBX@@QAE?AVContentId@2@XZ (caller 00416546) calls the",
      "//   any_cast<ContentId>(any&) 004161b0 above.",
      "// Both sit in the same Value / variant run (00415ed0..00416360) as the any_cast<T> instances."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8tree/Instance_setClampedFloat.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_004490c0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/ContentIdMap_dtor.cpp": {
+  "source": "rebuild/2008-06/native-classes/Thunk_00561320.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../native-classes"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../native-classes",
+     "// 00561320: forwarding thunk generated from its proven jump target (thunk_lane.py, no model)"
+    ]
+   },
+   {
+    "line": 4,
+    "text": [
+     "// INFERRED: 00561320 is a 5-byte jump to std::_Tree<class std::_Tmap_traits<class RBX::ContentId,struct RBX::ContentProvider::CachedContent,struct std::less<class RBX::ContentId>,class std::allocator<struct std::pair<class RBX::ContentId const ,struct RBX::ContentProvider::CachedContent> >,0> >::~_Tree<class std::_Tmap_traits<class RBX::ContentId,struct RBX::ContentProvider::CachedContent,struct std::less<class RBX::ContentId>,class std::allocator<struct std::pair<class RBX::ContentId const ,struct RBX::ContentProvider::CachedContent> >,0> >: the destructor of a derived class with nothing of its own to destroy; the class name is a placeholder."
     ]
    }
   ]
