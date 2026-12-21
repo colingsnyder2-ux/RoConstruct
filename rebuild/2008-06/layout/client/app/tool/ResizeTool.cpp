@@ -34,3 +34,19 @@ ResizeTool::ResizeTool(Workspace* w) : Named<ArrowToolBase, sResizeTool>(w), ove
 
 
 }
+
+// ---- merged from ResizeTool_onMouseUp.cpp ----
+namespace RBX
+{
+	void recordCameraHistory(const char*, const Instance*);
+	MouseCommand* ResizeTool::onMouseUp(const UIEvent&) {
+		if (captured()) {
+			releaseCapture();
+			if (!targetPV.expired()) {
+				recordCameraHistory(getName().c_str(), workspace);
+				workspace->getDataState().setDirty(true);
+			}
+		}
+		return NULL;
+	}
+}

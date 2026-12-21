@@ -28505,21 +28505,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/tool/ResizeTool_onMouseUp.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0063ed20.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast",
-     "// 0063ed20 RBX::ResizeTool::onMouseUp hand-written unit (R3 manual, body from ResizeToolMethods.cpp)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/StandardOut_print.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_005693a0.cpp",
   "build": {
@@ -31774,22 +31759,6 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/DataModel_processAccelerators.cpp": {
   "source": "src/2008-06/00575890.cpp",
   "build": {}
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Backpack_scriptShouldRun.cpp": {
-  "source": "work/native-client/one-build-extras/OneBuildBackpack.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-",
-     "// One-build link TU: Backpack::Backpack() and HopperBin::setBinType live only in native-classes/Backpack.cpp, which no",
-     "// layout file carries (the unplaced analog objects of its addresses define stand-in names, not these symbols)."
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/v8world/Primitive_getContact.cpp": {
   "source": "work/native-client/one-build-extras/OneBuildPrimitiveGetContact.cpp",
@@ -43398,21 +43367,6 @@
     "line": 422,
     "text": [
      "// of each edge primitive through getAssemblyNoCheck 005e7560 (the 2008 body has no NULL check), the one that is not this."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/util/UserInputBase_ctrlKeyDown.cpp": {
-  "source": "rebuild/2008-06/native-classes/Inferred_004674a0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
-     "// INFERRED: RBX::UserInputBase::sub_004674a0 (placeholder name for 004674a0 from the identity tier; body byte-proved against the native headers by the placeholder lane)"
     ]
    }
   ]

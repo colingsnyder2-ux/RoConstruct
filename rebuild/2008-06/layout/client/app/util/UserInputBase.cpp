@@ -61,3 +61,24 @@ void UserInputBase::renderGameCursor(Adorn* adorn)
 }
 #pragma float_control(pop)
 }
+
+// ---- merged from UserInputBase_ctrlKeyDown.cpp ----
+bool RBX::UserInputBase::isMovementKeyDown()
+{
+    return keyDown(SDLK_w) ||
+           keyDown(SDLK_s) ||
+           keyDown(SDLK_a) ||
+           keyDown(SDLK_d) ||
+           keyDown(SDLK_UP) ||
+           keyDown(SDLK_DOWN) ||
+           keyDown(SDLK_LEFT) ||
+           keyDown(SDLK_RIGHT);
+}
+
+namespace RBX
+{
+bool UserInputBase::ctrlKeyDown() const
+{
+    return keyDown(SDLK_RCTRL) || keyDown(SDLK_LCTRL);
+}
+}
