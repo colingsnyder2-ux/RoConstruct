@@ -587,7 +587,7 @@ libraries_xtp_RobloxBuild_CommandBars_XTPControlGallery.cpp.obj
 libraries_xtp_RobloxBuild_CommandBars_XTPDockBar.cpp.obj
 libraries_xtp_RobloxBuild_PropertyGrid_XTPPropertyGridInplaceEdit.cpp.obj
 client_app_v8datamodel_Y1_HumanoidPropCtorsGetset.cpp.obj
-client_app_v8tree_func_004490c0.cpp.obj
+client_app_v8tree_Instance_setClampedFloat.cpp.obj
 client_win_RobloxWnd_drawWithContentProvider.cpp.obj
 client_rbxview_func_004db700.cpp.obj
 client_app_util_ViewG3D_functorManager.cpp.obj
@@ -712,7 +712,7 @@ client_app_util_SurfaceTypeValueGenericConvert.cpp.obj
 client_app_util_TextureIdValueGenericConvert.cpp.obj
 client_app_util_ThreadName.cpp.obj
 client_app_v8datamodel_ServiceProvider_callDoGetClassIndex_ScriptContext.cpp.obj
-client_app_util_Thunk_00561320.cpp.obj
+client_app_util_ContentIdMap_dtor.cpp.obj
 client_app_util_Timer.cpp.obj
 client_app_v8datamodel_FactoryProductCreator_RunService_create.cpp.obj
 client_app_util_TypedStatsItem_dtor_ctor_2.cpp.obj
@@ -1642,7 +1642,7 @@ client_win_StdList_SignatureDescriptorItem_Buynode.cpp.obj
 client_win_CRobloxWnd_GetMessageMap.cpp.obj
 client_win_BoostSlot_String.cpp.obj
 client_win_ContentItem_SoundId.cpp.obj
-client_win_func_0045d650.cpp.obj
+client_win_CRobloxWnd_notifyResize.cpp.obj
 client_win_RBX_0DxUserInput.cpp.obj
 client_win_func_0046a130.cpp.obj
 client_win_StdVector_NativeRobloxPart_insertN.cpp.obj
