@@ -40458,21 +40458,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/app/v8datamodel/Name_callDoDeclare_sMotor.cpp": {
-  "source": "rebuild/2008-06/native-classes/CloneProp_00801680.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-",
-     "// 00801680: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/rbxogre/StdMedian_float.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/AutoRecover_006789e0.cpp",
@@ -40550,21 +40535,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/rbxview/RegionRenderer_render.cpp": {
-  "source": "rebuild/2008-06/native-classes/RegionRendererRect2D_00608890.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string",
-     "// STOPGAP-derived from server-exact unit roc_espclaude_4bb330cc49725021.cpp: regions are G3D::Rect2D (not Vector4), local Adorn stub so symbol is ?render@RegionRenderer@@QAEXPAVAdorn@@@Z."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/EnumDesc_DebugSettings_ErrorReporting_ctor.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_00564a60.cpp",
   "build": {
@@ -40595,14 +40565,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/win/XTPPropertyGridItem_SetValue.cpp": {
-  "source": "work/native-client/layout/roclib-units/007120e0.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /GS- /EHsc /MD"
-  },
-  "notes": []
  },
  "rebuild/2008-06/layout/client/app/gui/StdMap_String_MapStringInt_Buynode.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_00652270.cpp",
@@ -47541,5 +47503,35 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
   },
   "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Name_callDoDeclare_sMotor.cpp": {
+  "source": "rebuild/2008-06/native-classes/CloneProp_00801680.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-",
+     "// 00801680: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rbxview/RegionRenderer_render.cpp": {
+  "source": "rebuild/2008-06/native-classes/RegionRendererRect2D_00608890.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string",
+     "// STOPGAP-derived from server-exact unit roc_espclaude_4bb330cc49725021.cpp: regions are G3D::Rect2D (not Vector4), local Adorn stub so symbol is ?render@RegionRenderer@@QAEXPAVAdorn@@@Z."
+    ]
+   }
+  ]
  }
 }
