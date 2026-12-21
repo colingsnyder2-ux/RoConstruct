@@ -611,7 +611,6 @@ client_app_util_Creators.cpp.obj
 client_app_util_Data_readableString.cpp.obj
 client_app_util_Debug.cpp.obj
 client_app_util_DocumentException.cpp.obj
-client_app_util_RbxEntity_mergeBounds.cpp.obj
 client_network_PhysicsSender_resetPartItem.cpp.obj
 client_app_util_Face.cpp.obj
 client_app_util_FactoryProductCreatorsHtml.cpp.obj
@@ -645,7 +644,6 @@ client_app_util_MD5Hasher.cpp.obj
 client_app_util_Math.cpp.obj
 client_app_util_MathAxisRotation.cpp.obj
 client_app_util_MathClosestRay.cpp.obj
-client_app_util_Matrix3_fromAxisAngle.cpp.obj
 client_app_util_MeshIdStringConverter.cpp.obj
 client_app_util_MeshIdValueConvert.cpp.obj
 client_app_util_MetadataClassNames.cpp.obj
@@ -913,7 +911,6 @@ client_app_v8datamodel_PhysicsSenderPartItemUpdate.cpp.obj
 client_app_v8datamodel_PhysicsService.cpp.obj
 client_app_v8datamodel_PlayerController_onEvent.cpp.obj
 client_app_v8datamodel_PlayerServiceFinds.cpp.obj
-client_app_gui_Players_backendProcessing.cpp.obj
 client_app_v8datamodel_DataModel_onDescendentAdded.cpp.obj
 client_app_v8datamodel_PrimaryControllerCommand_doIt.cpp.obj
 client_app_reflection_PropDescriptor_getValue.cpp.obj
@@ -1656,7 +1653,6 @@ libraries_scintilla_ScintillaCtrl.cpp.obj
 libraries_scintilla_ScintillaDocView.cpp.obj
 libraries_zlib_crc32.cpp.obj
 client_rendering_renderlib_EffectSettingsUpdate.cpp.obj
-client_app_util_RenderStats_createChildItems.cpp.obj
 client_app_v8datamodel_Name_doDeclare_sStats.cpp.obj
 client_app_v8datamodel_getDefaults.cpp.obj
 client_app_v8datamodel_Players_consume.cpp.obj
