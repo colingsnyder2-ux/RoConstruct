@@ -18,7 +18,6 @@ client_rendering_appdraw_AdornRbxGfx_explosion.cpp.obj
 client_app_v8datamodel_RenderSettings_findDisplayMode.cpp.obj
 client_app_humanoid_Humanoid_getIntendedMovementVector.cpp.obj
 client_app_v8world_JointStage_onPrimitiveAdded.cpp.obj
-client_app_humanoid_Jumping_update.cpp.obj
 client_rendering_appdraw_AdornRbxGfx_quad.cpp.obj
 client_rendering_appdraw_AdornRbxGfx_ray.cpp.obj
 client_app_v8datamodel_Feature_getRenderCoord.cpp.obj
@@ -145,7 +144,6 @@ client_rbxview_createClothed.cpp.obj
 client_app_v8datamodel_G3DSky.cpp.obj
 client_app_util_CRobloxWndDraw.cpp.obj
 client_app_v8datamodel_sp_counted_impl_pdStatsServiceMethods.cpp.obj
-client_app_reflection_TypedPropertyDescriptor_TextureId.cpp.obj
 client_rbxview_PartChunkMethods.cpp.obj
 client_win_CPropGridMethods.cpp.obj
 client_network_onAppearanceLoaded.cpp.obj
@@ -440,8 +438,6 @@ client_app_util_GuidReadableString.cpp.obj
 client_app_v8tree_GuidRegistryCriticalSection.cpp.obj
 client_app_util_HttpTrustState.cpp.obj
 client_app_v8world_IPipelined.cpp.obj
-client_app_tool_DragUtilities_unJoinFromOutsiders.cpp.obj
-client_app_tool_DragUtilities_joinToOutsiders.cpp.obj
 client_app_v8datamodel_InitStatics_AuthoringSettings.cpp.obj
 client_app_v8datamodel_InsertObjectAction.cpp.obj
 client_app_v8tree_InstanceHandle.cpp.obj
