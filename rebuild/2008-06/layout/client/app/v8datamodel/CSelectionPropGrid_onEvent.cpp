@@ -1,10 +1,10 @@
 // =============================================================================
-// UserInputBaseExtraA.cpp
+// CSelectionPropGrid_onEvent.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/UserInputBaseExtraA.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/CSelectionPropGrid_onEvent.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,25 +16,25 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: RBX::UserInputBase::sub_004674a0 (placeholder name for 004674a0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "util/UserInputBase.h"
+#include "CSelectionPropGrid.h"
+#include "v8datamodel/SelectionChanged.h"
 
-bool RBX::UserInputBase::sub_004674a0()
+IMPLEMENT_DYNAMIC(CSelectionPropGrid, CPropGrid)
+
+CSelectionPropGrid::~CSelectionPropGrid()
 {
-    return keyDown(SDLK_w) ||
-           keyDown(SDLK_s) ||
-           keyDown(SDLK_a) ||
-           keyDown(SDLK_d) ||
-           keyDown(SDLK_UP) ||
-           keyDown(SDLK_DOWN) ||
-           keyDown(SDLK_LEFT) ||
-           keyDown(SDLK_RIGHT);
+    setSelection(NULL);
 }
 
-namespace RBX
+void CSelectionPropGrid::onEvent(const RBX::Selection*, RBX::SelectionChanged change)
 {
-bool UserInputBase::ctrlKeyDown() const
-{
-    return keyDown(SDLK_RCTRL) || keyDown(SDLK_LCTRL);
-}
+    boost::shared_ptr<RBX::Instance>* p = reinterpret_cast<boost::shared_ptr<RBX::Instance>*>(&change);
+    if (p[0])
+        addInstance(p[0]);
+    if (p[1])
+        removeInstance(p[1]);
+    boost::recursive_mutex::scoped_lock lock(mutex);
+    dirty = true;
+    pendingItems.clear();
+    requestUpdate();
 }
