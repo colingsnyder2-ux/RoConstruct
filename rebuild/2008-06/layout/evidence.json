@@ -46310,20 +46310,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/gui/DataModel_onDescendentAdded.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_00578c20.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_0057f310.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007fe040.cpp",
-   "rebuild/2008-06/native-classes/Inferred_0057b040.cpp",
-   "rebuild/2008-06/native-classes/Inferred_005a0e30.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_00579920.cpp",
-   "rebuild/2008-06/native-classes/007f3530_httpgetinit.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/http-native /I{headers} /DRBX_NATIVE_DATAMODEL_HTTPGET"
-  }
- },
  "rebuild/2008-06/layout/client/app/util/Name_compare_SoundService_updateAmbientReverb.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_util_MathRadWrap.cpp",
   "build": {
@@ -46646,6 +46632,20 @@
   "source": "rebuild/2008-06/native-classes/SleepStageSub0064c8a0.cpp",
   "build": {
    "flags": "/I{headers}/variants/runsvc /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  }
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/DataModel_onDescendentAdded.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_00578c20.cpp",
+   "rebuild/2008-06/native-classes/TwinInst_0057f310.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_007fe040.cpp",
+   "rebuild/2008-06/native-classes/Inferred_0057b040.cpp",
+   "rebuild/2008-06/native-classes/Inferred_005a0e30.cpp",
+   "rebuild/2008-06/native-classes/TwinInst_00579920.cpp",
+   "rebuild/2008-06/native-classes/007f3530_httpgetinit.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/http-native /I{headers} /DRBX_NATIVE_DATAMODEL_HTTPGET"
   }
  }
 }
