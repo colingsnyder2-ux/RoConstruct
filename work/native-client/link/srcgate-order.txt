@@ -399,7 +399,7 @@ libraries_xtp_RobloxBuild_Common_CXTShellTreeView.cpp.obj
 libraries_xtp_RobloxBuild_Common_CXTSplitPath.cpp.obj
 libraries_xtp_RobloxBuild_Common_CXTToolbarButtonTheme.cpp.obj
 client_app_v8datamodel_Cache.cpp.obj
-client_app_util_Camera.cpp.obj
+client_app_v8world_CleanStage_edgeHandlers.cpp.obj
 client_app_v8datamodel_CameraConstants.cpp.obj
 client_network_ClassStaticsReflection.cpp.obj
 client_app_v8world_CleanStage.cpp.obj
