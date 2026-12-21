@@ -1703,6 +1703,6 @@ client_rendering_rbxogre_RbxAdornState_disk.cpp.obj
 client_rendering_rbxogre_MeshPtr_isNull.cpp.obj
 client_rendering_renderlib_RenderDevice_setLight.cpp.obj
 client_rendering_renderlib_Array_ctor.cpp.obj
-client_templates_AutoRecover_00550f60.cpp.obj
+libraries_crt_StdPair_int_string_copy.cpp.obj
 client_network_BoundFuncDesc_Server_int_execute.cpp.obj
 client_win_EventData_Instance.cpp.obj
