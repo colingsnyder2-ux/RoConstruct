@@ -27,4 +27,3 @@
 #include "reflection/signal.h"
 #include "G3D/CoordinateFrame.h"
 typedef RBX::Reflection::SignalDescImpl<1,void (G3D::CoordinateFrame)>::GenericSlotAdapter F;
-// STOPGAP: explicit instantiation of boost::function1<void, G3D::CoordinateFrame, std::allocator< ctor removed (VC9 C2770/C3190); see helper at end of unit.

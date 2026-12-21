@@ -26,4 +26,3 @@
 #include <boost/thread/tss.hpp>
 #include "reflection/signal.h"
 typedef RBX::Reflection::SignalDescImpl<2,void (std::basic_string<char,std::char_traits<char>,std::allocator<char> >,bool)>::GenericSlotAdapter F;
-// STOPGAP: explicit instantiation of boost::function2<void, std::basic_string<char,std::char_trai ctor removed (VC9 C2770/C3190); see helper at end of unit.

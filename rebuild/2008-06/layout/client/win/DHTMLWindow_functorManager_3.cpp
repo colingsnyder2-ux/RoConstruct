@@ -26,4 +26,3 @@
 #include <boost/thread/tss.hpp>
 #include "AppLeaves2008/DHTMLWindow2008.h"
 typedef boost::_bi::bind_t<void,boost::_mfi::mf0<void,DHTMLWindow>,boost::_bi::list1<boost::_bi::value<boost::shared_ptr<DHTMLWindow> > > > F;
-// STOPGAP: explicit instantiation of boost::function0<void, std::allocator<boost::function_base>  ctor removed (VC9 C2770/C3190); see helper at end of unit.

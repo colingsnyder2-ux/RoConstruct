@@ -27,4 +27,3 @@
 #include "reflection/signal.h"
 #include "v8tree/Instance.h"
 typedef RBX::Reflection::SignalDescImpl<1,void (boost::shared_ptr<RBX::Instance>)>::GenericSlotAdapter F;
-// STOPGAP: explicit instantiation of boost::function1<void, boost::shared_ptr<RBX::Instance>, std ctor removed (VC9 C2770/C3190); see helper at end of unit.

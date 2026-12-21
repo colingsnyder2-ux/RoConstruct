@@ -25,4 +25,3 @@
 #include <boost/thread/tss.hpp>
 #include "v8tree/Instance.h"
 typedef boost::_bi::bind_t<void,void (*)(boost::shared_ptr<RBX::Instance>,boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > > >),boost::_bi::list2<boost::_bi::value<boost::shared_ptr<RBX::Instance> >,boost::_bi::value<boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > > > > > > F;
-// STOPGAP: explicit instantiation of boost::function0<void, std::allocator<void> > ctor removed (VC9 C2770/C3190); see helper at end of unit.

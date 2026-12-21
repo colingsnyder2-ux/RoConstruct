@@ -107,4 +107,3 @@ extern "C" void __fastcall fn_004930d0(MapView* self, int unusedEdx, void* targe
 #include "v8tree/Instance.h"
 
 typedef RBX::Reflection::SignalDescImpl<2,void (std::basic_string<char,std::char_traits<char>,std::allocator<char> >,boost::shared_ptr<RBX::Instance>)>::GenericSlotAdapter F;
-// STOPGAP: explicit instantiation of boost::function2<void, std::basic_string<char,std::char_trai ctor removed (VC9 C2770/C3190); see helper at end of unit.
