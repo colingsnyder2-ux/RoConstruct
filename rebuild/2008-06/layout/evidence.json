@@ -20136,34 +20136,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/RenderDevicePtr.cpp": {
-  "source": "rebuild/2008-06/native-classes/AppUnit458RenderDevicePtr.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// 2008-06 native recovery (inactive): the CRobloxWnd unit's std::auto_ptr<G3D::RenderDevice> destructor 0045b620.",
-     "// Verified by tests/record_native_app_unit458.py (receipt work/2008-06/shared-layouts/app-unit458-working.json).",
-     "//",
-     "// Evidence (2008-06 Roblox.exe):",
-     "//   0045b620  ~auto_ptr: `if (p) { p->~RenderDevice() (0047bec0, non-virtual, called directly); operator delete(p) }`.",
-     "//             Its only callers are the EH unwind funclets 007c2c9b (unwind map 008da3b8 of the CRobloxWnd constructor",
-     "//             0045c730) and 007c3090 (unwind map 008da94c of the CRobloxWnd destructor 0045fbe0), i.e. a member of",
-     "//             CRobloxWnd (the native CRobloxView.h owner's class; that header is not edited here).",
-     "//   0045bde0  releases the same member: renderDevice->cleanup() (0047c3e0, \"Shutting down RenderDevice.\"), then",
-     "//             `if (p) delete p;` before the store of 0, which is std::auto_ptr::reset(0) (compare, delete, store);",
-     "//             boost::scoped_ptr::reset would store before deleting.",
-     "//   0047bec0  G3D 6.09 RenderDevice::~RenderDevice (destroys members at +0x89c / +0x880 / +0x120, library code; bound",
-     "//             as an external by call-site identification).",
-     "// A matching source is a codegen analog of a Roblox-instantiated STL template that only this unit references."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/ServiceFind.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/AppUnit450ServiceFind.cpp",
@@ -25160,23 +25132,6 @@
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/app/unclassified/Camera.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_005cdbf0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007ff1c0.cpp",
-   "rebuild/2008-06/native-classes/CleanStageRecovery_0064a420.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00607f90.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0055d670.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0055edd0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00560f00.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005613b0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00562670.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": []
  },
@@ -31683,69 +31638,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/V3_bevelFull.cpp": {
-  "source": "rebuild/2008-06/native-classes/V3_bevelFull.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// STOPGAP: copy of server-exact unit roc_espclaude_2b8ffc226453802c (004e3720 BrickMesh::buildBevel)"
-    ]
-   },
-   {
-    "line": 5,
-    "text": [
-     "// V3: header only, same as V3_bevelPlain (donor BrickMesh.cpp create() dead code dropped)."
-    ]
-   },
-   {
-    "line": 133,
-    "text": [
-     "// 004dd2e0 initializes the native 40-byte Level. The older authentic header",
-     "// describes its first 28 bytes; byte 1c and words 20/24 are observed extra storage.",
-     "// Their original names/meaning are unknown. Constructor/destructor remain native."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/V3_bevelPlain.cpp": {
-  "source": "rebuild/2008-06/native-classes/V3_bevelPlain.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// STOPGAP: copy of server-exact unit roc_espclaude_f7a520dca9a7cb3a (004e2c80 BrickMesh::buildBevel), minus the donor BrickMesh.cpp include"
-    ]
-   },
-   {
-    "line": 5,
-    "text": [
-     "// V3: header only. V2 #included the donor BrickMesh.cpp, which also compiled the donor RBX::View::BrickMesh::create/flushCache into this unit;",
-     "// create() calls a View::BrickMesh 3-arg ctor the 2008-06 exe never had (original: RBX::ViewNew::BrickMesh, 7-arg ctor), so that code was dead."
-    ]
-   },
-   {
-    "line": 133,
-    "text": [
-     "// 004dd2e0 initializes the native 40-byte Level. The older authentic header",
-     "// describes its first 28 bytes; byte 1c and words 20/24 are observed extra storage.",
-     "// Their original names/meaning are unknown. Constructor/destructor remain native."
-    ]
-   },
-   {
-    "line": 151,
-    "text": [
-     "// Plain 004e2c80 sibling: same faces, flat UVs on bevel joins."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/MetadataClassesRegister.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n261_client_app_util_MetadataClassesRegister.cpp",
   "build": {
@@ -31835,21 +31727,6 @@
      "// roc-cl: 21022",
      "// roc-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast",
      "// Native G3D 6.09 interface view; unrelated methods omitted."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/Exact2_0044a450.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_exact_0044a450.cpp",
-  "build": {
-   "flags": "/O2 /Ob0 /Oy /GF /GS- /EHsc /MD"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob0 /Oy /GF /GS- /EHsc /MD",
-     "// Canonicalized exact 0044a450 (std::operator<< <std::char_traits<char>>)."
     ]
    }
   ]
@@ -33001,54 +32878,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/UnnamedFuncsFamilyD.cpp": {
-  "source": "rebuild/2008-06/native-classes/StopgapFuncsD.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 5,
-    "text": [
-     "// ---- scalar deleting destructors (orig: thiscall; push esi; call baseDtor; if(flags&1) free(this); return this; ret 4)",
-     "// STOPGAP: base dtors (005b0da0, 005b6a40) not called: not recovered. Fastcall w/ dummy edx == same ABI as thiscall+1 stack arg."
-    ]
-   },
-   {
-    "line": 15,
-    "text": [
-     "// wanted @fn_005e1de0@8: two-arg fastcall decoration; orig is (this, flags) thiscall deleting dtor (base 005e1d60).",
-     "// STOPGAP-NULL: decoration has no stack arg slot for flags, so no free; returns self."
-    ]
-   },
-   {
-    "line": 18,
-    "text": [
-     "// wanted _fn_005a3050 (cdecl): orig is thiscall deleting dtor of RBX::Workspace-unit class (base 005a28c0).",
-     "// STOPGAP-NULL: does nothing, returns 0."
-    ]
-   },
-   {
-    "line": 22,
-    "text": [
-     "// ---- STOPGAP-NULL: wanted @fn_00699c60@24. Orig: std::vector<12-byte Vec3>::_Insert_n(pos, count, const Vec3& val)",
-     "// (EH frame, grows/relocates buffer via 0068d4b0/68e350/693eb0 helpers; begin=[this+0xc], end=[this+0x10], cap=[this+0x14])."
-    ]
-   },
-   {
-    "line": 26,
-    "text": [
-     "// ---- STOPGAP-NULL: 0065a5d0 (RBX::BallBallContact unit, not an unresolved name). Orig: iterates a 3D integer box",
-     "// ([ax,ay,az]..[bx,by,bz]) and for cells inside/outside two other boxes dispatches to 0065a220 / 659890+65a080. Unbound."
-    ]
-   },
-   {
-    "line": 30,
-    "text": [
-     "// ---- STOPGAP-NULL: static initializers. Orig: SEH frame, call ctor 004199e0 on global (007fb770: 0x96fcb8,",
-     "// 007fcac0: 0x973cb8, 007ff500: 0x97a360), then store vtable 0x80b730 at 0x96fca0 / 0x973ca0 / 0x97a348. Not constructed here."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/network/Network_ctor.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_0048e5d0.cpp",
   "build": {
@@ -33135,20 +32964,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}-parent",
      "// 0048b030 protected: void __thiscall RBX::Notifier<class RBX::Network::Player,struct RBX::Network::CharacterRemoving>::raise(struct RBX::Network::CharacterRemoving,class RBX::Listener<class RBX::Network::Player,struct RBX::Network::CharacterRemoving> *)const  as its own unit (template mode, extract_fn.py; includes from NetworkPlayer.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/func_004db700.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_004db700.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
     ]
    }
   ]
@@ -37629,11 +37444,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/app/unclassified/Target_apply.cpp": {
-  "source": "src/2008-06/0044a9c0.cpp",
-  "build": {},
-  "notes": []
  },
  "rebuild/2008-06/layout/client/app/util/Data_lt.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_GuidLess.cpp",
@@ -47538,6 +47348,196 @@
      "// 2008-06 subchat_2 recoveries (inactive). 00457b60: ServiceProvider::find<Stats::StatsService>() const. Same template",
      "// body as AppUnit454_2008ReportStats.cpp, built with the out-of-line shared_ptr<Instance> destructor (00600660) the",
      "// original calls, as the find<C>() rows of AppUnit450ServiceFind.cpp are."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/rbxogre/V3_bevelFull.cpp": {
+  "source": "rebuild/2008-06/native-classes/V3_bevelFull.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// STOPGAP: copy of server-exact unit roc_espclaude_2b8ffc226453802c (004e3720 BrickMesh::buildBevel)"
+    ]
+   },
+   {
+    "line": 5,
+    "text": [
+     "// V3: header only, same as V3_bevelPlain (donor BrickMesh.cpp create() dead code dropped)."
+    ]
+   },
+   {
+    "line": 133,
+    "text": [
+     "// 004dd2e0 initializes the native 40-byte Level. The older authentic header",
+     "// describes its first 28 bytes; byte 1c and words 20/24 are observed extra storage.",
+     "// Their original names/meaning are unknown. Constructor/destructor remain native."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/rbxogre/V3_bevelPlain.cpp": {
+  "source": "rebuild/2008-06/native-classes/V3_bevelPlain.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// STOPGAP: copy of server-exact unit roc_espclaude_f7a520dca9a7cb3a (004e2c80 BrickMesh::buildBevel), minus the donor BrickMesh.cpp include"
+    ]
+   },
+   {
+    "line": 5,
+    "text": [
+     "// V3: header only. V2 #included the donor BrickMesh.cpp, which also compiled the donor RBX::View::BrickMesh::create/flushCache into this unit;",
+     "// create() calls a View::BrickMesh 3-arg ctor the 2008-06 exe never had (original: RBX::ViewNew::BrickMesh, 7-arg ctor), so that code was dead."
+    ]
+   },
+   {
+    "line": 133,
+    "text": [
+     "// 004dd2e0 initializes the native 40-byte Level. The older authentic header",
+     "// describes its first 28 bytes; byte 1c and words 20/24 are observed extra storage.",
+     "// Their original names/meaning are unknown. Constructor/destructor remain native."
+    ]
+   },
+   {
+    "line": 151,
+    "text": [
+     "// Plain 004e2c80 sibling: same faces, flat UVs on bevel joins."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/renderlib/RenderDevicePtr.cpp": {
+  "source": "rebuild/2008-06/native-classes/AppUnit458RenderDevicePtr.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// 2008-06 native recovery (inactive): the CRobloxWnd unit's std::auto_ptr<G3D::RenderDevice> destructor 0045b620.",
+     "// Verified by tests/record_native_app_unit458.py (receipt work/2008-06/shared-layouts/app-unit458-working.json).",
+     "//",
+     "// Evidence (2008-06 Roblox.exe):",
+     "//   0045b620  ~auto_ptr: `if (p) { p->~RenderDevice() (0047bec0, non-virtual, called directly); operator delete(p) }`.",
+     "//             Its only callers are the EH unwind funclets 007c2c9b (unwind map 008da3b8 of the CRobloxWnd constructor",
+     "//             0045c730) and 007c3090 (unwind map 008da94c of the CRobloxWnd destructor 0045fbe0), i.e. a member of",
+     "//             CRobloxWnd (the native CRobloxView.h owner's class; that header is not edited here).",
+     "//   0045bde0  releases the same member: renderDevice->cleanup() (0047c3e0, \"Shutting down RenderDevice.\"), then",
+     "//             `if (p) delete p;` before the store of 0, which is std::auto_ptr::reset(0) (compare, delete, store);",
+     "//             boost::scoped_ptr::reset would store before deleting.",
+     "//   0047bec0  G3D 6.09 RenderDevice::~RenderDevice (destroys members at +0x89c / +0x880 / +0x120, library code; bound",
+     "//             as an external by call-site identification).",
+     "// A matching source is a codegen analog of a Roblox-instantiated STL template that only this unit references."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/tool/Target_apply.cpp": {
+  "source": "src/2008-06/0044a9c0.cpp",
+  "build": {},
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/util/Camera.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_005cdbf0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_007ff1c0.cpp",
+   "rebuild/2008-06/native-classes/CleanStageRecovery_0064a420.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00607f90.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0055d670.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0055edd0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00560f00.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_005613b0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00562670.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/util/Exact2_0044a450.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_exact_0044a450.cpp",
+  "build": {
+   "flags": "/O2 /Ob0 /Oy /GF /GS- /EHsc /MD"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob0 /Oy /GF /GS- /EHsc /MD",
+     "// Canonicalized exact 0044a450 (std::operator<< <std::char_traits<char>>)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8world/UnnamedFuncsFamilyD.cpp": {
+  "source": "rebuild/2008-06/native-classes/StopgapFuncsD.cpp",
+  "build": {},
+  "notes": [
+   {
+    "line": 5,
+    "text": [
+     "// ---- scalar deleting destructors (orig: thiscall; push esi; call baseDtor; if(flags&1) free(this); return this; ret 4)",
+     "// STOPGAP: base dtors (005b0da0, 005b6a40) not called: not recovered. Fastcall w/ dummy edx == same ABI as thiscall+1 stack arg."
+    ]
+   },
+   {
+    "line": 15,
+    "text": [
+     "// wanted @fn_005e1de0@8: two-arg fastcall decoration; orig is (this, flags) thiscall deleting dtor (base 005e1d60).",
+     "// STOPGAP-NULL: decoration has no stack arg slot for flags, so no free; returns self."
+    ]
+   },
+   {
+    "line": 18,
+    "text": [
+     "// wanted _fn_005a3050 (cdecl): orig is thiscall deleting dtor of RBX::Workspace-unit class (base 005a28c0).",
+     "// STOPGAP-NULL: does nothing, returns 0."
+    ]
+   },
+   {
+    "line": 22,
+    "text": [
+     "// ---- STOPGAP-NULL: wanted @fn_00699c60@24. Orig: std::vector<12-byte Vec3>::_Insert_n(pos, count, const Vec3& val)",
+     "// (EH frame, grows/relocates buffer via 0068d4b0/68e350/693eb0 helpers; begin=[this+0xc], end=[this+0x10], cap=[this+0x14])."
+    ]
+   },
+   {
+    "line": 26,
+    "text": [
+     "// ---- STOPGAP-NULL: 0065a5d0 (RBX::BallBallContact unit, not an unresolved name). Orig: iterates a 3D integer box",
+     "// ([ax,ay,az]..[bx,by,bz]) and for cells inside/outside two other boxes dispatches to 0065a220 / 659890+65a080. Unbound."
+    ]
+   },
+   {
+    "line": 30,
+    "text": [
+     "// ---- STOPGAP-NULL: static initializers. Orig: SEH frame, call ctor 004199e0 on global (007fb770: 0x96fcb8,",
+     "// 007fcac0: 0x973cb8, 007ff500: 0x97a360), then store vtable 0x80b730 at 0x96fca0 / 0x973ca0 / 0x97a348. Not constructed here."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rbxview/func_004db700.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_004db700.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
     ]
    }
   ]
