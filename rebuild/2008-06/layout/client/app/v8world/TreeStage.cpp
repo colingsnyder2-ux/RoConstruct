@@ -81,13 +81,13 @@ namespace RBX
 // RBX::stringHash 00669f60 (?stringHash@RBX@@YAIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z,
 // registry name; declared in native gui/ScoreHud.h). Callers: renderFFALeaderboard 0065556e and the ChatLine
 // constructor 0065061e (colour index of a player name). It lies next to its only callee 00669f10 (placeholder
-// sub_00669f10, body in Inferred_00669f10.cpp: seed 0xf8c9, multiplier 0x5c6b7, i.e. the RS string hash).
+// rsHash, body in Inferred_00669f10.cpp: seed 0xf8c9, multiplier 0x5c6b7, i.e. the RS string hash).
 #include <string>
 
 namespace RBX
 {
 	// 00669f10: declared exactly as Inferred_00669f10.cpp defines it (placeholder name from the identity tier).
-	void sub_00669f10(unsigned int* hash, const unsigned char* data, unsigned int length);
+	void rsHash(unsigned int* hash, const unsigned char* data, unsigned int length);
 
 	unsigned int stringHash(const std::string&);
 
@@ -103,12 +103,12 @@ namespace RBX
 
 }
 
-// INFERRED: sub_00669f10 (placeholder name for 00669f10 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+// INFERRED: rsHash (placeholder name for 00669f10 from the identity tier; body byte-proved against the native headers by the placeholder lane)
 #include "util/Name.h"
 
 namespace RBX {
 
-void sub_00669f10(unsigned int* hash, const unsigned char* data, unsigned int length)
+void rsHash(unsigned int* hash, const unsigned char* data, unsigned int length)
 {
     unsigned int a = 63689;
     for (unsigned int i = 0; i < length; ++i)

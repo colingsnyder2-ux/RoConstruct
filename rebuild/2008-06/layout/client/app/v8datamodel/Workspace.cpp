@@ -232,7 +232,7 @@ extern "C" void __fastcall fn_005a38f0(TargetClass* self, int unusedEdx, int arg
     }
 }
 
-// INFERRED: sub_005a2330 (placeholder name for 005a2330 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+// INFERRED: destroyJointsInTreeShared (placeholder name for 005a2330 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
 #include "util/Name.h"
 
 namespace RBX {
@@ -249,7 +249,7 @@ void __cdecl wrapper(Instance* instance)
 		instance->for_eachChild(&wrapper<N>);
 }
 
-void __cdecl sub_005a2330(boost::shared_ptr<Instance> instance)
+void __cdecl destroyJointsInTreeShared(boost::shared_ptr<Instance> instance)
 {
 	Instance* raw = instance.get();
 	PartInstance* part = dynamic_cast<PartInstance*>(raw);
@@ -278,16 +278,16 @@ template RBX::Camera* polymorphic_cast<RBX::Camera*, RBX::Reflection::DescribedB
 
 }
 
-// INFERRED: sub_005a1950 (placeholder name for 005a1950 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+// INFERRED: destroyJointsInTree (placeholder name for 005a1950 from the identity tier; body byte-proved against the native headers by the placeholder lane)
 
 namespace RBX {
 
-void sub_005a1950(Instance* instance)
+void destroyJointsInTree(Instance* instance)
 {
     if (PartInstance* part = dynamic_cast<PartInstance*>(instance))
         part->destroyJoints();
     else
-        instance->for_eachChild(&sub_005a1950);
+        instance->for_eachChild(&destroyJointsInTree);
 }
 
 }
