@@ -19907,21 +19907,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/util/AtomicInt32.cpp": {
-  "source": "rebuild/2008-06/native-classes/Inferred_00505780.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
-     "// INFERRED: sub_00505780 (placeholder name for 00505780 from the identity tier; body byte-proved against the native headers by the placeholder lane)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/Names.cpp": {
   "source": "rebuild/2008-06/native-classes/AppUnit400_2008Names.cpp",
   "build": {},
@@ -31244,16 +31229,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/StatsItem_get.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/Inferred_005ca3e0.cpp",
-   "rebuild/2008-06/native-classes/Inferred_005ca400.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/app/v8world/CXTPControlWindowList_ConstructCaption.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_006f4e60.cpp",
   "build": {
@@ -32773,20 +32748,6 @@
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
      "// 005b17c0: Hat::dropAll(ModelInstance*) = Accoutrement::dropAllOthers(character, 0) (server-exact src/2008-06/005b17c0.cpp",
      "// forwards arg and 0 to 005b15e0). Caller 00575890 passes findLocalCharacter (0049aca0) result."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8world/Vector3int32_floor.cpp": {
-  "source": "rebuild/2008-06/native-classes/Inferred_00659460.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// INFERRED: sub_00659460 (placeholder name for 00659460 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)"
     ]
    }
   ]
@@ -39763,20 +39724,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/Creator_Hint_create.cpp": {
-  "source": "rebuild/2008-06/native-classes/Inferred_004a4fa0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// INFERRED: sub_004a4fa0 (placeholder name for 004a4fa0 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/win/EventData_Instance.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/AutoRecover_007f2bf0.cpp",
@@ -39806,20 +39753,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
   },
   "notes": []
- },
- "rebuild/2008-06/layout/client/win/CComContainedObject_CLuaFunction.cpp": {
-  "source": "rebuild/2008-06/native-classes/Inferred_004178a0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// INFERRED: sub_004178a0 (placeholder name for 004178a0 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)"
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/win/CRobloxWnd_GetMessageMap.cpp": {
   "source": "rebuild/2008-06/native-classes/Stopgap2_00412cf0.cpp",
