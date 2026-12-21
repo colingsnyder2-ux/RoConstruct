@@ -16,13 +16,13 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: RBX::HUMAN::HumanoidState::sub_00643eb0 (placeholder name for 00643eb0 from the identity tier): whether the humanoid's character has a PartInstance child; body byte-proved
+// INFERRED: RBX::HUMAN::HumanoidState::hasCharacterPart (placeholder name for 00643eb0 from the identity tier): whether the humanoid's character has a PartInstance child; body byte-proved
 #include "humanoid/HumanoidState.h"
 #include "v8datamodel/PartInstance.h"
 #include "humanoid/Humanoid.h"
 #include "v8datamodel/ModelInstance.h"
 
-bool RBX::HUMAN::HumanoidState::sub_00643eb0() const
+bool RBX::HUMAN::HumanoidState::hasCharacterPart() const
 {
 	return RBX::Humanoid::getCharacterFromHumanoid(humanoid)->findFirstChildOfType<RBX::PartInstance>() != NULL;
 }
