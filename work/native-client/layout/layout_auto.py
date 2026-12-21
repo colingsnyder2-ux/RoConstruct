@@ -28,6 +28,8 @@ def touched(op):
         return [op['from'], op['to']]
     if op['op'] == 'delete':
         return [op['path']]
+    if op['op'] == 'merge':
+        return [op['into'], op['from']]
     return [f[len('rebuild/2008-06/layout/'):] if f.startswith('rebuild/2008-06/layout/') else f for f in op['files']]
 
 
@@ -36,6 +38,8 @@ def apply(op):
         run(sys.executable, str(HERE / 'layout_move.py'), op['from'], op['to'])
     elif op['op'] == 'delete':
         run(sys.executable, str(HERE / 'layout_delete.py'), op['path'])
+    elif op['op'] == 'merge':
+        run(sys.executable, str(HERE / 'layout_merge.py'), op['into'], op['from'])
     else:
         for f in op['files']:
             p = fp(f)
