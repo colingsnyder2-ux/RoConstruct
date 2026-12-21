@@ -29536,20 +29536,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/libraries/g3d/source/glg3dcpp/AutoRecover_004690c0.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_004690c0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00475510.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0048a650.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004940d0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004dd340.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00540058.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/app/util/Boost.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/ThreadNameStorage.cpp",
@@ -33163,21 +33149,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": []
- },
- "rebuild/2008-06/layout/libraries/xtp/Source/CommandBars/func_007716b0.cpp": {
-  "source": "rebuild/2008-06/native-classes/TmplInst_007716b0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
-     "// 007716b0 ??$callDoDeclare@$1?sMarker@Network@RBX@@3PADA@Name@RBX@@CAXXZ: explicit template instantiation (generic_templates.py, function form, byte-proved standalone)"
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/GlobalSettingsItem.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n267_client_app_unclassified_GlobalSettingsItem.cpp",
