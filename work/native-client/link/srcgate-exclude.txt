@@ -108,8 +108,6 @@ libraries_lua_LuaRobloxLundump.cpp.
 libraries_lua_LuaRobloxLzio.cpp.
 libraries_lua_Lvm.cpp.
 libraries_mfc_atl_atlmfc_src_atl_Atl.cpp.
-client_app_v8datamodel_NameDeclare_sLighting.cpp.
-client_app_v8datamodel_NameDeclare_sMarker.cpp.
 libraries_xtp_Source_CommandBars_XTPCommandBarAnimation.cpp.
 libraries_xtp_Source_CommandBars_XTPCommandBars.cpp.
 libraries_xtp_Source_CommandBars_XTPControlButton.cpp.
