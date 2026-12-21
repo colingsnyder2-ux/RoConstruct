@@ -1,10 +1,10 @@
 // =============================================================================
-// BoostSlot_Bool.cpp
+// Name_callDoDeclare_sRotateP.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/rbxviewbase/BoostSlot_Bool.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Name_callDoDeclare_sRotateP.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,13 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
-#include "RenderLib/ViewNew2008.h"
-typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,RBX::ViewNew::ViewRbxGfx,bool>,boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewRbxGfx *>,boost::arg<1> > > F;
-template boost::slot<boost::function<void (bool), std::allocator<void> > >::slot(const F&);
+#include "v8datamodel/JointInstance.h"
+// INFERRED: sRotateP is declared in v8datamodel/JointInstance.h and defined nowhere in the native tree; its value is read from the image.
+namespace RBX { const char sRotateP[] = "RotateP"; }
+template void RBX::Name::callDoDeclare<RBX::sRotateP>();

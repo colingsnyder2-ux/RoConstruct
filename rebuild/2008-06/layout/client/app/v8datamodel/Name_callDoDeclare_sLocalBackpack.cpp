@@ -1,10 +1,10 @@
 // =============================================================================
-// MetadataReflectionSingleton.cpp
+// Name_callDoDeclare_sLocalBackpack.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/clientbase/MetadataReflectionSingleton.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Name_callDoDeclare_sLocalBackpack.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,25 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+#include "LocalBackpack2008/LocalBackpack2008.h"
+#include "util/Name.h"
 
-#include <afxwin.h>
-#include <afxpriv.h>
-#include <shlwapi.h>
-#include "reflection/Metadata.h"
-namespace RBX { namespace Reflection { namespace Metadata {
-			boost::shared_ptr<Reflection> Reflection::singleton()
-			{
-				static boost::shared_ptr<Reflection> cached;
-				if (!cached) {
-					cached = Creatable<Instance>::create<Reflection>();
-					CString filename;
-					AfxGetModuleShortFileName(AfxGetApp()->m_hInstance, filename);
-					CString directory((const char*)filename);
-					PathRemoveFileSpecA(directory.GetBuffer(directory.GetLength()));
-					directory.ReleaseBuffer();
-					cached->load((const char*)(directory + "\\ReflectionMetadata.xml"));
-				}
-				return cached;
-			}
-}}}
+template void RBX::Name::callDoDeclare<RBX::sLocalBackpack>();

@@ -5148,18 +5148,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/rbxviewbase/ViewBase.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_004d8a20.cpp",
-   "rebuild/2008-06/native-classes/RenderSceneViewBase2008.cpp",
-   "rebuild/2008-06/native-classes/FunctorInst_004d8760.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004db4f0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/LocakBackpack.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8datamodel_LocakBackpack.cpp",
   "build": {
@@ -18080,37 +18068,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/clientbase/MetadataReflectionSingleton.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n268_client_clientbase_MetadataReflectionSingleton.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-metadata"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-metadata",
-     "// =============================================================================",
-     "// reflectionmetadata__MetadataReflectionSingleton.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/clientbase/MetadataReflectionSingleton.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/network/PlayerCharacter.cpp": {
   "source": "rebuild/2008-06/native-classes/PlayerCharacter.cpp",
   "build": {
@@ -25617,26 +25574,6 @@
      "// 0064c850 (registry func_0064c850; only caller stepWorld 0064ca27 on the moveBodiesTest path): wakeAssemblies",
      "// 0064c6b0 over wakePending +0x100 (state 2), recursiveWakePending +0xe0 (1), sleepingChecking +0x140 (4) and",
      "// sleepingDeeply +0x160 (5), all with recurse depth 0, in that order."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/clientbase/Reflectionmetadata.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n268_client_clientbase_Reflectionmetadata.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
-    ]
-   },
-   {
-    "line": 66,
-    "text": [
-     "// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client)."
     ]
    }
   ]
@@ -38884,36 +38821,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/v8datamodel/Name_callDoDeclare_sRotate.cpp": {
-  "source": "rebuild/2008-06/native-classes/Thunk_004ac350.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../native-classes"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../native-classes",
-     "// 004ac350: forwarding thunk generated from its proven jump target (thunk_lane.py, no model)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/v8datamodel/Name_callDoDeclare_sRotateP.cpp": {
-  "source": "rebuild/2008-06/native-classes/Thunk_004ac360.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../native-classes"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../native-classes",
-     "// 004ac360: forwarding thunk generated from its proven jump target (thunk_lane.py, no model)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rbxview/BoostSlot_InstancePtr.cpp": {
   "source": "rebuild/2008-06/native-classes/FunctorInst_004ea720.cpp",
   "build": {
@@ -38940,21 +38847,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
      "// 004ea7c0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rbxviewbase/BoostSlot_Bool.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_004d8700.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// 004d8700: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)"
     ]
    }
   ]
@@ -39105,21 +38997,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": []
- },
- "rebuild/2008-06/layout/client/v8datamodel/Name_callDoDeclare_sLocalBackpack.cpp": {
-  "source": "rebuild/2008-06/native-classes/CloneProp_00754270.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-",
-     "// 00754270: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)"
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/network/BoundFuncDesc_Server_int_execute.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_004a4830.cpp",
@@ -47284,6 +47161,129 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Ob2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Name_callDoDeclare_sLocalBackpack.cpp": {
+  "source": "rebuild/2008-06/native-classes/CloneProp_00754270.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-",
+     "// 00754270: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Name_callDoDeclare_sRotate.cpp": {
+  "source": "rebuild/2008-06/native-classes/Thunk_004ac350.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../native-classes"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../native-classes",
+     "// 004ac350: forwarding thunk generated from its proven jump target (thunk_lane.py, no model)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Name_callDoDeclare_sRotateP.cpp": {
+  "source": "rebuild/2008-06/native-classes/Thunk_004ac360.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../native-classes"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../native-classes",
+     "// 004ac360: forwarding thunk generated from its proven jump target (thunk_lane.py, no model)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rbxview/BoostSlot_Bool.cpp": {
+  "source": "rebuild/2008-06/native-classes/FunctorInst_004d8700.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
+     "// 004d8700: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rbxview/ViewBase.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_004d8a20.cpp",
+   "rebuild/2008-06/native-classes/RenderSceneViewBase2008.cpp",
+   "rebuild/2008-06/native-classes/FunctorInst_004d8760.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004db4f0.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/reflection/MetadataReflectionSingleton.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_n268_client_clientbase_MetadataReflectionSingleton.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-metadata"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-metadata",
+     "// =============================================================================",
+     "// reflectionmetadata__MetadataReflectionSingleton.cpp",
+     "// =============================================================================",
+     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
+     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
+     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
+     "//   Path    : rebuild/2008-06/layout/client/clientbase/MetadataReflectionSingleton.cpp",
+     "//",
+     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
+     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
+     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
+     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
+     "// server match or a runtime gate.",
+     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
+     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
+     "// rebuild/2008-06/layout/evidence.json.",
+     "// ============================================================================="
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/reflection/Reflectionmetadata.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_n268_client_clientbase_Reflectionmetadata.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
+    ]
+   },
+   {
+    "line": 66,
+    "text": [
+     "// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client)."
     ]
    }
   ]
