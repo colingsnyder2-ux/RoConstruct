@@ -89,6 +89,26 @@ def blamed_objs(tag, last):
     return objs
 
 
+def unresolved_owners(tag, last, live):
+    """obj names of deleted units (from the last clean link) that define a symbol listed unresolved in TAG, or its canonical provider"""
+    sys.path.insert(0, str(HERE)); import coff_compare as cc
+    want = set()
+    for l in (SG / tag / 'unresolved.tsv').read_text(errors='ignore').splitlines()[1:]:
+        f = l.split('\t'); want.add(f[0]); f[2:3] and want.add(f[2])
+    rsp = (SG / last / 'srcgate.rsp').read_text(errors='ignore')
+    names = {on(op['path']) for op in live if op['op'] == 'delete'}
+    out = set()
+    for x in re.findall(r'"[^"]+\.obj"|\S+\.obj', rsp):
+        x = x.strip('"')
+        if Path(x).name in names:
+            try:
+                if any(s['name'] in want for s in cc.parse(Path(x))['symbols'] if s['storage'] == 2 and s['section'] > 0):
+                    out.add(Path(x).name)
+            except Exception:
+                pass
+    return out or names
+
+
 def main():
     ops = json.loads(Path(sys.argv[1]).read_text()); tag = sys.argv[2]; msg = sys.argv[3]
     rounds = int(sys.argv[sys.argv.index('--rounds') + 1]) if '--rounds' in sys.argv else 3
@@ -119,10 +139,10 @@ def main():
             print('AUTO done: %d/%d ops kept, gate %s' % (len(live), len(ops), t)); return
         bad = blamed_objs(t, last)
         if v.get('unresolved', '0') != '0':
-            bad |= {on(op['path']) for op in live if op['op'] == 'delete'}
+            bad |= unresolved_owners(t, last, live)
         drop = [op for op in live if any(on(x) in bad for x in touched(op))]
-        if not drop:
-            print('AUTO stop: failure not attributable to any op; tree left applied'); return
+        if not drop:   # not attributable: bisect (revert the later half, keep the earlier half)
+            drop = live[len(live) // 2:] if len(live) > 1 else list(live)
         # revert: restore everything to the snapshot, then re-apply the surviving ops (lists stay consistent)
         for op in reversed(live):
             for x in touched(op):
