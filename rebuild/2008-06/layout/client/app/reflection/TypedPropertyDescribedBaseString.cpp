@@ -1,10 +1,10 @@
 // =============================================================================
-// GuidRegistryCriticalSection.cpp
+// TypedPropertyDescribedBaseString.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/GuidRegistryCriticalSection.cpp
+//   Path    : rebuild/2008-06/layout/client/app/reflection/TypedPropertyDescribedBaseString.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,20 +16,20 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <windows.h>
-#include <boost/thread/exceptions.hpp>
+// INFERRED: a shared_ptr<DescribedBase> has no string form; the body follows the 2008 no-string-form types BrickColor /
+#include "reflection/property.h"
+#include <boost/shared_ptr.hpp>
 
 namespace RBX
 {
-	void* newGuidRegistryCriticalSection()
-	{
-		try {
-			CRITICAL_SECTION* section = new CRITICAL_SECTION;
-			if (section == 0) throw boost::thread_resource_error();
-			InitializeCriticalSection(section);
-			return section;
-		} catch (...) {
-			throw boost::thread_resource_error();
-		}
-	}
+namespace Reflection
+{
+
+template<>
+std::string TypedPropertyDescriptor<boost::shared_ptr<DescribedBase> >::getStringValue(const DescribedBase* instance) const
+{
+	return PropertyDescriptor::getStringValue(instance);
+}
+
+}
 }

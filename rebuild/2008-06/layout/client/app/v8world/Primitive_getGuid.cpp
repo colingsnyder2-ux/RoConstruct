@@ -1,10 +1,10 @@
 // =============================================================================
-// NavKeys_forwardBackwardASDW.cpp
+// Primitive_getGuid.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/NavKeys_forwardBackwardASDW.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8world/Primitive_getGuid.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,19 +16,12 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// from server: 100% by atomic.potato
-float g_value;
-
-struct Item
-{
-	float get() const;
+struct S_func_005e7440 {
+	char pad0[8];
+	int m_x;
+	int* f();
 };
-
-float Item::get() const
+int* S_func_005e7440::f()
 {
-	if (*((unsigned char*)this + 4) != 0)
-		return 1.0f;
-	if (*((unsigned char*)this + 5) != 0)
-		return g_value;
-	return 0.0f;
+	return &m_x;
 }

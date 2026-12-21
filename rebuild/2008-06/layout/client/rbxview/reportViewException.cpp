@@ -1,10 +1,10 @@
 // =============================================================================
-// LogPropertyLine.cpp
+// reportViewException.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/LogPropertyLine.cpp
+//   Path    : rebuild/2008-06/layout/client/rbxview/reportViewException.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,19 +16,47 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "reflection/property.h"
-#include "leaves2008/Log2008.h"
-#include <G3D/format.h>
+typedef unsigned int size_t;
+void* __cdecl operator new(size_t);
+void __cdecl operator delete(void*);
 
-// PARKED: 225 B vs 233 B. The target evaluates getStringValue() first, then c_str() of the name, then the category, then the value
-// into registers before pushing the format arguments. Rejected: inline args (225 B), named locals in that order (231 B),
-// value kept in a named std::string with inline descriptor reads (227 B).
-// INFERRED: name (cdecl, ConstProperty by value = descriptor + instance on the stack).
-void logProperty(RBX::Reflection::ConstProperty property)
-{
-	if (property.getDescriptor().hasStringValue())
+extern void (__thiscall* stringConstruct)(void*, const char*);
+extern void (__thiscall* stringDestroy)(void*);
+
+struct String {
+	char storage[28];
+
+	String(const char* text) { stringConstruct(this, text); }
+	~String() { stringDestroy(this); }
+};
+
+struct Source {
+	virtual void slot0() = 0;
+	virtual const char* text() = 0;
+};
+
+struct Product {
+	virtual ~Product();
+	char storage[36];
+
+	Product(const String&);
+};
+
+struct Holder {
+	Product* value;
+
+	void replace(Product* p)
 	{
-		RBX::Log::current()->writeEntry(RBX::Log::Information,
-			G3D::format("\t\t%s.%s: %s", property.getDescriptor().category.name.c_str(), property.getDescriptor().name.name.c_str(), property.getStringValue().c_str()).c_str());
+		Product* old = value;
+		value = p;
+		if (old)
+			delete old;
 	}
+};
+
+extern Holder current;
+
+void __cdecl update(Source* source)
+{
+	current.replace(new Product(String(source->text())));
 }

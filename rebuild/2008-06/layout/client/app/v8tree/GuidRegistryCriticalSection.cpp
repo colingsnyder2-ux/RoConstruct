@@ -1,10 +1,10 @@
 // =============================================================================
-// ReflectionRegistry.cpp
+// GuidRegistryCriticalSection.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/ReflectionRegistry.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8tree/GuidRegistryCriticalSection.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,35 +16,20 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: shape from asm: accessors have no call_once inside; the property call_once is done by the callers (dictionary ctor).
-#include <vector>
+#include <windows.h>
+#include <boost/thread/exceptions.hpp>
 
-namespace boost { void __cdecl call_once(void (__cdecl *func)(), long& flag); }
-
-namespace RBX { namespace Reflection {
-		class ClassDescriptor;
-		class PropertyDescriptor;
-
-		long propertyRegistryOnce;                       // 00971004
-		static long classRegistryOnce;                   // 00974cb4
-
-		static std::vector<ClassDescriptor*>& classStorage()
-		{
-			static std::vector<ClassDescriptor*> all;
-			return all;
+namespace RBX
+{
+	void* newGuidRegistryCriticalSection()
+	{
+		try {
+			CRITICAL_SECTION* section = new CRITICAL_SECTION;
+			if (section == 0) throw boost::thread_resource_error();
+			InitializeCriticalSection(section);
+			return section;
+		} catch (...) {
+			throw boost::thread_resource_error();
 		}
-		static void __cdecl initClassRegistry() { classStorage(); }
-
-		std::vector<ClassDescriptor*>& allClassDescriptors()
-		{
-			boost::call_once(&initClassRegistry, classRegistryOnce);
-			return classStorage();
-		}
-
-		std::vector<PropertyDescriptor*>& allPropertyDescriptors()
-		{
-			static std::vector<PropertyDescriptor*> all;
-			return all;
-		}
-		void initPropertyRegistry() { allPropertyDescriptors(); }
-}}
+	}
+}

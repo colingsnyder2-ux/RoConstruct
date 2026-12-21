@@ -1,10 +1,10 @@
 // =============================================================================
-// TypedPropertyDescribedBaseString.cpp
+// NavKeys_forwardBackwardASDW.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/TypedPropertyDescribedBaseString.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/NavKeys_forwardBackwardASDW.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,20 +16,19 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: a shared_ptr<DescribedBase> has no string form; the body follows the 2008 no-string-form types BrickColor /
-#include "reflection/property.h"
-#include <boost/shared_ptr.hpp>
+// from server: 100% by atomic.potato
+float g_value;
 
-namespace RBX
+struct Item
 {
-namespace Reflection
-{
+	float get() const;
+};
 
-template<>
-std::string TypedPropertyDescriptor<boost::shared_ptr<DescribedBase> >::getStringValue(const DescribedBase* instance) const
+float Item::get() const
 {
-	return PropertyDescriptor::getStringValue(instance);
-}
-
-}
+	if (*((unsigned char*)this + 4) != 0)
+		return 1.0f;
+	if (*((unsigned char*)this + 5) != 0)
+		return g_value;
+	return 0.0f;
 }

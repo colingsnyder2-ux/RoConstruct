@@ -1,10 +1,10 @@
 // =============================================================================
-// PeerClassName.cpp
+// MovableObject_isInScene.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/unclassified/PeerClassName.cpp
+//   Path    : rebuild/2008-06/layout/client/rendering/rbxogre/MovableObject_isInScene.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,4 +16,23 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-namespace RBX { namespace Network { char sPeer[] = "NetworkPeer"; } }
+// INFERRED: the original at 0x0069ffea is only an import thunk (jmp [IAT]) to
+
+namespace Imp
+{
+struct MO {
+    __declspec(dllimport) virtual bool isInScene(void) const;
+};
+}
+
+
+namespace Ogre
+{
+
+class MovableObject {
+public:
+    virtual bool isInScene(void) const;
+};
+
+// removed: MovableObject::isInScene comes from the rgmain.dll import.
+} // namespace Ogre
