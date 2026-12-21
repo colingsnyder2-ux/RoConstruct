@@ -1,10 +1,10 @@
 // =============================================================================
-// func_004e5c10.cpp
+// Vector3HashTable_get.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/func_004e5c10.cpp
+//   Path    : rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/Vector3HashTable_get.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -26,30 +26,30 @@ struct Vector3 {
 }
 
 // INFERRED: value payload is 16 bytes (node +0x10..+0x20), contents unknown.
-struct Fn4e5c10Value {
+struct Vector3HashValue {
     unsigned int data[4];
 };
 
 // INFERRED: chained hash node layout from the offsets used in the disassembly.
-struct Fn4e5c10Node {
+struct Vector3HashNode {
     unsigned int hash;          // +0x00
     G3D::Vector3 key;           // +0x04
-    Fn4e5c10Value value;        // +0x10
-    Fn4e5c10Node* next;         // +0x20
+    Vector3HashValue value;        // +0x10
+    Vector3HashNode* next;         // +0x20
 };
 
 // INFERRED: table has buckets pointer at +8 and bucket count at +0xc.
-struct Fn4e5c10Table {
+struct Vector3HashTable {
     unsigned int pad0;
     unsigned int pad1;
-    Fn4e5c10Node** buckets;     // +0x08
+    Vector3HashNode** buckets;     // +0x08
     unsigned int numBuckets;    // +0x0c
 };
 
-extern "C" Fn4e5c10Value* __fastcall fn_004e5c10(Fn4e5c10Table* self, int unusedEdx, const G3D::Vector3* key)
+extern "C" Vector3HashValue* __fastcall fn_004e5c10(Vector3HashTable* self, int unusedEdx, const G3D::Vector3* key)
 {
     unsigned int h = key->hashCode();
-    Fn4e5c10Node* n = self->buckets[h % self->numBuckets];
+    Vector3HashNode* n = self->buckets[h % self->numBuckets];
     while (n) {
         if (n->hash == h &&
             key->x == n->key.x &&

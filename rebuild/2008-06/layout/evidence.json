@@ -39400,20 +39400,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/func_004e5c10.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_004e5c10.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rbxview/StringConverter_CoordinateFrame_convertToValue.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_004ea260.cpp",
   "build": {
@@ -47277,5 +47263,19 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../layout/libraries/fmod/inc /I{headers}/../layout/libraries/fmod/inc"
   },
   "notes": []
+ },
+ "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/Vector3HashTable_get.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_004e5c10.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
  }
 }
