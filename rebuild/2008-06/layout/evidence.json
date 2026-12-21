@@ -45816,16 +45816,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/libraries/boost/libs/filesystem/src/operations.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/NativeRegisterNames3.cpp",
-   "rebuild/2008-06/native-classes/RakSleep2008.cpp"
-  ],
-  "build": {
-   "flags": ""
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/libraries/boost/libs/program_options/src/convert.cpp": {
   "source": "rebuild/2008-06/native-classes/Boostconvert.cpp",
   "build": {
@@ -45900,22 +45890,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/libraries/boost/libs/regex/src/instances.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_005acee0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// 005acee0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)",
-     "// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('assign', 'functionN', 'void')]"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/libraries/boost/libs/signals/src/connection.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/ViewNewPartChunkChildRemoved.cpp",
@@ -45960,22 +45934,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/libraries/boost/libs/signals/src/signal_base.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_00572230.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: best-effort draft. Layouts guessed from the disassembly; not compiled or diffed.",
-     "// The code looks like a boost::signals named_slot_map clear loop: walk each group, erase its slot list, then erase the group."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/libraries/boost/libs/signals/src/trackable.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/Boosttrackable.cpp",
@@ -46004,11 +45962,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/libraries/boost/libs/thread/src/mutex.cpp": {
-  "source": "rebuild/2008-06/native-classes/GuidRegistryCriticalSection.cpp",
-  "build": {},
-  "notes": []
  },
  "rebuild/2008-06/layout/libraries/xtp/Source/Common/XTPPropExchange.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_006fe430.cpp",
@@ -47179,6 +47132,53 @@
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/script/BoostFunction_ScriptContext_assign.cpp": {
+  "source": "rebuild/2008-06/native-classes/FunctorInst_005acee0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
+     "// 005acee0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)",
+     "// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('assign', 'functionN', 'void')]"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/GuidRegistry_newCriticalSection.cpp": {
+  "source": "rebuild/2008-06/native-classes/GuidRegistryCriticalSection.cpp",
+  "build": {},
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/v8tree/SignalSlotMap_helpers.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_00572230.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: best-effort draft. Layouts guessed from the disassembly; not compiled or diffed.",
+     "// The code looks like a boost::signals named_slot_map clear loop: walk each group, erase its slot list, then erase the group."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/nativeRegisterNames3.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/NativeRegisterNames3.cpp",
+   "rebuild/2008-06/native-classes/RakSleep2008.cpp"
+  ],
+  "build": {
+   "flags": ""
   },
   "notes": []
  }
