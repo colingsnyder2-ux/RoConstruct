@@ -16162,25 +16162,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/util/Boostonce.cpp": {
-  "source": "rebuild/2008-06/native-classes/Boostonce.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/thread/src"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/thread/src",
-     "// Copyright (C) 2001-2003",
-     "// William E. Kempf",
-     "//",
-     "//  Distributed under the Boost Software License, Version 1.0. (See accompanying",
-     "//  file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/SoundChannel.cpp": {
   "source": "rebuild/2008-06/native-classes/SoundChannelSession.cpp",
   "build": {
@@ -16469,20 +16450,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/Boostcregex.cpp": {
-  "source": "rebuild/2008-06/native-classes/Boostcregex.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/regex/src"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/regex/src"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/MarshalWindowGlobals.cpp": {
   "source": "rebuild/2008-06/native-classes/MarshalWindowGlobals.cpp",
   "build": {
@@ -16696,25 +16663,6 @@
     "line": 88,
     "text": [
      "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Boostrecursive_mutex.cpp": {
-  "source": "rebuild/2008-06/native-classes/Boostrecursive_mutex.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/thread/src"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/thread/src",
-     "// Copyright (C) 2001-2003",
-     "// William E. Kempf",
-     "//",
-     "//  Distributed under the Boost Software License, Version 1.0. (See accompanying",
-     "//  file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)"
     ]
    }
   ]
@@ -42320,20 +42268,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/Boostcpp_regex_traits.cpp": {
-  "source": "rebuild/2008-06/native-classes/Boostcpp_regex_traits.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/regex/src"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/regex/src"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/Boostoperations.cpp": {
   "source": "rebuild/2008-06/native-classes/Boostoperations.cpp",
   "build": {
@@ -43895,20 +43829,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": []
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Boostgreg_month.cpp": {
-  "source": "rebuild/2008-06/native-classes/Boostgreg_month.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/date_time/src/gregorian"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/date_time/src/gregorian"
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Cache.cpp": {
   "source": "C:/Users/colin/RoConstruct/rebuild/2008-06/layout/client/app/unclassified/Cache.cpp",
@@ -47277,5 +47197,85 @@
    "flags": "/O2 /GS /EHsc /MD /D_AFXDLL /D_XTP_STATICLINK /D_DLL /D_LIB /DNDEBUG /I{headers}/../../../tools/libs/xtp-11.2.2/Source /I{headers}/../../../tools/libs/mfc-9.0/atlmfc/include /FICommon/XTPDLLExports.h /FIXTToolkitPro.h"
   },
   "notes": []
+ },
+ "rebuild/2008-06/layout/libraries/boost/libs/thread/src/once.cpp": {
+  "source": "rebuild/2008-06/native-classes/Boostonce.cpp",
+  "build": {
+   "flags": "/O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/thread/src"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/thread/src",
+     "// Copyright (C) 2001-2003",
+     "// William E. Kempf",
+     "//",
+     "//  Distributed under the Boost Software License, Version 1.0. (See accompanying",
+     "//  file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/boost/libs/thread/src/recursive_mutex.cpp": {
+  "source": "rebuild/2008-06/native-classes/Boostrecursive_mutex.cpp",
+  "build": {
+   "flags": "/O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/thread/src"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/thread/src",
+     "// Copyright (C) 2001-2003",
+     "// William E. Kempf",
+     "//",
+     "//  Distributed under the Boost Software License, Version 1.0. (See accompanying",
+     "//  file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/boost/libs/regex/src/cpp_regex_traits.cpp": {
+  "source": "rebuild/2008-06/native-classes/Boostcpp_regex_traits.cpp",
+  "build": {
+   "flags": "/O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/regex/src"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/regex/src"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/boost/libs/regex/src/cregex.cpp": {
+  "source": "rebuild/2008-06/native-classes/Boostcregex.cpp",
+  "build": {
+   "flags": "/O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/regex/src"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/regex/src"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/boost/libs/date_time/src/gregorian/greg_month.cpp": {
+  "source": "rebuild/2008-06/native-classes/Boostgreg_month.cpp",
+  "build": {
+   "flags": "/O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/date_time/src/gregorian"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/date_time/src/gregorian"
+    ]
+   }
+  ]
  }
 }
