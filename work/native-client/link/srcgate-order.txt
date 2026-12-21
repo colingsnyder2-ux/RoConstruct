@@ -728,7 +728,7 @@ client_app_util_W1_NameDeclareLighting.cpp.obj
 client_app_util_WinHttp.cpp.obj
 client_app_util_WorkspaceSiteTrust.cpp.obj
 client_app_util_WorkspaceStatus.cpp.obj
-client_app_util_ZlibWzutil.cpp.obj
+libraries_zlib_zutil.cpp.obj
 client_app_util_StdList_FailedUrl_Buynode.cpp.obj
 client_app_util_StdMap_ContentId_CachedContent_Buynode.cpp.obj
 client_app_util_StdMap_SoundId_SoundPtr_Buynode.cpp.obj
@@ -1677,7 +1677,7 @@ libraries_mfc_atl_atlmfc_src_mfc_afxacceleratorkeyassignctrl.cpp.obj
 libraries_scintilla_CScintillaViewPrint.cpp.obj
 libraries_scintilla_ScintillaCtrl.cpp.obj
 libraries_scintilla_ScintillaDocView.cpp.obj
-libraries_zlib_ZlibWcrc32.cpp.obj
+libraries_zlib_crc32.cpp.obj
 client_rendering_renderlib_EffectSettingsUpdate.cpp.obj
 client_app_util_RenderStats_createChildItems.cpp.obj
 client_app_v8datamodel_Name_doDeclare_sStats.cpp.obj
