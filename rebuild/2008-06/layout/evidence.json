@@ -18239,88 +18239,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/ViewNewCylinderMesh.cpp": {
-  "source": "rebuild/2008-06/native-classes/ViewNewCylinderMesh.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::ViewNew::CylinderBuilder / CylinderAlongXMesh (inactive): the unit 004fd430..004fdaef.",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-    ]
-   },
-   {
-    "line": 12,
-    "text": [
-     "// 004fd4a0: rounds the square end cap (face-local x / y) onto the circle"
-    ]
-   },
-   {
-    "line": 24,
-    "text": [
-     "// G3D 6 Vector2::direction() of the 2008 build: no `lenSquared != 1` shortcut (004fd530 always takes",
-     "// 1 / sqrt and multiplies); the donor G3D header has the shortcut, so the 2008 form is spelled out here."
-    ]
-   },
-   {
-    "line": 32,
-    "text": [
-     "// 004fd530"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/ViewNewHeadMesh.cpp": {
-  "source": "rebuild/2008-06/native-classes/ViewNewHeadMesh.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// INFERRED: buildFace EndcapTransform spelling at004ff1e0; unique714B body and original references verified.",
-     "// 2008-06 native RBX::ViewNew::HeadBuilder / HeadMesh (inactive): the unit 004fdaf0..0050068f.",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-    ]
-   },
-   {
-    "line": 66,
-    "text": [
-     "// 004fdcc0 (2007 RenderLibNew/HeadMesh.cpp shape: ratio *= 1.0 - bevel / radius)"
-    ]
-   },
-   {
-    "line": 106,
-    "text": [
-     "// 00500080 / 005000c0 / 00500100 / 00500140 (with the grid instances 004ff4b0 / 004ff790 / 004ffa60 / 004ffd40):",
-     "// the 2007 RenderLibNew/HeadMesh.cpp shape, CylinderTransform(bevel, elements) halving in its ctor and the",
-     "// two counts passed through the inline (Builder, x, y, purpose) buildFace overload (dword reloads of elements)."
-    ]
-   },
-   {
-    "line": 114,
-    "text": [
-     "// 005000c0"
-    ]
-   },
-   {
-    "line": 120,
-    "text": [
-     "// 00500100"
-    ]
-   },
-   {
-    "line": 126,
-    "text": [
-     "// 00500140"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/G3DVector3.cpp": {
   "source": "rebuild/2008-06/native-classes/G3DVector3.cpp",
   "build": {
@@ -22808,67 +22726,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/ViewRbxGfxConstructor.cpp": {
-  "source": "rebuild/2008-06/native-classes/ViewRbxGfxConstructor2008.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /I{headers}/viewrbx-ctor-profile /I{headers}/variants/partchunk-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// INFERRED: constructor identity from unique exact candidate, RTTI vtable and original caller.",
-     "// native-flags: /O2 /GS- /EHsc /MD /I{headers}/viewrbx-ctor-profile /I{headers}/variants/partchunk-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-    ]
-   },
-   {
-    "line": 26,
-    "text": [
-     "// INFERRED: original relocations 0055d0b0 / 00551920 / 00551a30; descriptive names only."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/ViewRbxGfxLighting.cpp": {
-  "source": "rebuild/2008-06/native-classes/ViewRbxGfxLighting2008.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-    ]
-   },
-   {
-    "line": 15,
-    "text": [
-     "// 004dab50: native field/call recovery; method/access spellings remain inferred."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/ViewRbxGfxSkybox.cpp": {
-  "source": "rebuild/2008-06/native-classes/ViewRbxGfxSkybox2008.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-    ]
-   },
-   {
-    "line": 19,
-    "text": [
-     "// INFERRED: path-helper spellings; original direct callees 0055d0b0/0055c4c0."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/DrawSelectionBox.cpp": {
   "source": "rebuild/2008-06/native-classes/DrawSelectionBox.cpp",
   "build": {
@@ -25761,18 +25618,6 @@
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
      "// TypedPropertyDescriptor<G3D::CoordinateFrame>::setStringValue (005eedf0): CoordinateFrame has no string form.",
      "// INFERRED: the asm only calls vtable slot 6 (no arguments, hasStringValue in the declared order) and returns false."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/ViewNewBevelMesh.cpp": {
-  "source": "rebuild/2008-06/native-classes/ViewNewBevelMesh.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::ViewNew::BevelMesh::Builder (inactive): build 00501040."
     ]
    }
   ]
@@ -40373,25 +40218,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8tree/ViewRbxGfx_onWorkspaceDescendentAdded.cpp": {
-  "source": "rebuild/2008-06/native-classes/DescendantFix2008.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// DescendantFix2008: server-exact ViewRbxGfx::onWorkspaceDescendentAdded (src/2008-06/004db7c0.cpp, 100% masked).",
-     "// Decl made private virtual so the signature mangles canonically (EAE). Body stripped from",
-     "// ViewRbxGfxDescendant2008.cpp (live + layout snapshot UnclassifiedMiscCE).",
-     "// from server: 100% by EspClaude",
-     "// from server: 88% by coldek",
-     "// roc-lang: cpp",
-     "// roc-cl: 21022",
-     "// roc-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/rotateY.cpp": {
   "source": "rebuild/2008-06/native-classes/V2_pan_005df0c0.cpp",
   "build": {
@@ -40923,27 +40749,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/ViewNewQuadVolume.cpp": {
-  "source": "rebuild/2008-06/native-classes/ViewNewQuadVolume.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::ViewNew::LevelBuilder (inactive): the QuadVolume unit 00500ca0..0050103f (+ Array<unsigned>::append 00500690).",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-    ]
-   },
-   {
-    "line": 84,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rbxview/ViewNew_LevelBuilder.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_00500ca0.cpp",
   "build": {
@@ -41162,21 +40967,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
      "// 004ea9a0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/ViewG3D_functorManager.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_004dba40.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// 004dba40: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)"
     ]
    }
   ]
@@ -43907,12 +43697,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/ViewRbxGfx_dtor.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_rendering_g3d_g3dcpp_Matrix3ExtraA.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/viewrbx-ctor-profile /I{headers}/variants/partchunk-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  }
  },
  "rebuild/2008-06/layout/client/app/util/UserInputBase_ctrlKeyDown.cpp": {
   "source": "rebuild/2008-06/native-classes/Inferred_004674a0.cpp",
@@ -46647,5 +46431,221 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/http-native /I{headers} /DRBX_NATIVE_DATAMODEL_HTTPGET"
   }
+ },
+ "rebuild/2008-06/layout/client/rbxview/ViewG3D_functorManager.cpp": {
+  "source": "rebuild/2008-06/native-classes/FunctorInst_004dba40.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
+     "// 004dba40: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rbxview/ViewNewBevelMesh.cpp": {
+  "source": "rebuild/2008-06/native-classes/ViewNewBevelMesh.cpp",
+  "build": {},
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// 2008-06 native RBX::ViewNew::BevelMesh::Builder (inactive): build 00501040."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rbxview/ViewNewCylinderMesh.cpp": {
+  "source": "rebuild/2008-06/native-classes/ViewNewCylinderMesh.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// 2008-06 native RBX::ViewNew::CylinderBuilder / CylinderAlongXMesh (inactive): the unit 004fd430..004fdaef.",
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+    ]
+   },
+   {
+    "line": 12,
+    "text": [
+     "// 004fd4a0: rounds the square end cap (face-local x / y) onto the circle"
+    ]
+   },
+   {
+    "line": 24,
+    "text": [
+     "// G3D 6 Vector2::direction() of the 2008 build: no `lenSquared != 1` shortcut (004fd530 always takes",
+     "// 1 / sqrt and multiplies); the donor G3D header has the shortcut, so the 2008 form is spelled out here."
+    ]
+   },
+   {
+    "line": 32,
+    "text": [
+     "// 004fd530"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rbxview/ViewNewHeadMesh.cpp": {
+  "source": "rebuild/2008-06/native-classes/ViewNewHeadMesh.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// INFERRED: buildFace EndcapTransform spelling at004ff1e0; unique714B body and original references verified.",
+     "// 2008-06 native RBX::ViewNew::HeadBuilder / HeadMesh (inactive): the unit 004fdaf0..0050068f.",
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+    ]
+   },
+   {
+    "line": 66,
+    "text": [
+     "// 004fdcc0 (2007 RenderLibNew/HeadMesh.cpp shape: ratio *= 1.0 - bevel / radius)"
+    ]
+   },
+   {
+    "line": 106,
+    "text": [
+     "// 00500080 / 005000c0 / 00500100 / 00500140 (with the grid instances 004ff4b0 / 004ff790 / 004ffa60 / 004ffd40):",
+     "// the 2007 RenderLibNew/HeadMesh.cpp shape, CylinderTransform(bevel, elements) halving in its ctor and the",
+     "// two counts passed through the inline (Builder, x, y, purpose) buildFace overload (dword reloads of elements)."
+    ]
+   },
+   {
+    "line": 114,
+    "text": [
+     "// 005000c0"
+    ]
+   },
+   {
+    "line": 120,
+    "text": [
+     "// 00500100"
+    ]
+   },
+   {
+    "line": 126,
+    "text": [
+     "// 00500140"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rbxview/ViewNewQuadVolume.cpp": {
+  "source": "rebuild/2008-06/native-classes/ViewNewQuadVolume.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// 2008-06 native RBX::ViewNew::LevelBuilder (inactive): the QuadVolume unit 00500ca0..0050103f (+ Array<unsigned>::append 00500690).",
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+    ]
+   },
+   {
+    "line": 84,
+    "text": [
+     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rbxview/ViewRbxGfxConstructor.cpp": {
+  "source": "rebuild/2008-06/native-classes/ViewRbxGfxConstructor2008.cpp",
+  "build": {
+   "flags": "/O2 /GS- /EHsc /MD /I{headers}/viewrbx-ctor-profile /I{headers}/variants/partchunk-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// INFERRED: constructor identity from unique exact candidate, RTTI vtable and original caller.",
+     "// native-flags: /O2 /GS- /EHsc /MD /I{headers}/viewrbx-ctor-profile /I{headers}/variants/partchunk-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+    ]
+   },
+   {
+    "line": 26,
+    "text": [
+     "// INFERRED: original relocations 0055d0b0 / 00551920 / 00551a30; descriptive names only."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rbxview/ViewRbxGfxLighting.cpp": {
+  "source": "rebuild/2008-06/native-classes/ViewRbxGfxLighting2008.cpp",
+  "build": {
+   "flags": "/O2 /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+    ]
+   },
+   {
+    "line": 15,
+    "text": [
+     "// 004dab50: native field/call recovery; method/access spellings remain inferred."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rbxview/ViewRbxGfxSkybox.cpp": {
+  "source": "rebuild/2008-06/native-classes/ViewRbxGfxSkybox2008.cpp",
+  "build": {
+   "flags": "/O2 /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+    ]
+   },
+   {
+    "line": 19,
+    "text": [
+     "// INFERRED: path-helper spellings; original direct callees 0055d0b0/0055c4c0."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rbxview/ViewRbxGfx_dtor.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_rendering_g3d_g3dcpp_Matrix3ExtraA.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/viewrbx-ctor-profile /I{headers}/variants/partchunk-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+  }
+ },
+ "rebuild/2008-06/layout/client/rbxview/ViewRbxGfx_onWorkspaceDescendentAdded.cpp": {
+  "source": "rebuild/2008-06/native-classes/DescendantFix2008.cpp",
+  "build": {},
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// DescendantFix2008: server-exact ViewRbxGfx::onWorkspaceDescendentAdded (src/2008-06/004db7c0.cpp, 100% masked).",
+     "// Decl made private virtual so the signature mangles canonically (EAE). Body stripped from",
+     "// ViewRbxGfxDescendant2008.cpp (live + layout snapshot UnclassifiedMiscCE).",
+     "// from server: 100% by EspClaude",
+     "// from server: 88% by coldek",
+     "// roc-lang: cpp",
+     "// roc-cl: 21022",
+     "// roc-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
+    ]
+   }
+  ]
  }
 }
