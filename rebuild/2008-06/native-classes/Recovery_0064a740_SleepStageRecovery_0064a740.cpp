@@ -8,9 +8,9 @@ namespace RBX
         throttling = newThrottling;
         uiStepId = newUiStepId;
         if (moveBodiesTest)
-            sub_0064c850();
+            wakeAllAssemblies();
         else
-            sub_0064c8a0(worldStepId);
+            stepContactsAndSleep(worldStepId);
         getDownstream()->stepWorld(worldStepId, uiStepId, throttling, moveBodiesTest);
     }
 

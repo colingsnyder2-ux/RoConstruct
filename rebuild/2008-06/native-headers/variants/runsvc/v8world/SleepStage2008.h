@@ -160,8 +160,8 @@ namespace RBX
 		{
 			a->getSleepInfo()->sleepCount = 0;
 		}
-		void sub_0064c850(); // INFERRED: 0064ca27 call
-		void sub_0064c8a0(int worldStepId); // INFERRED: 0064ca2f call
+		void wakeAllAssemblies(); // INFERRED: 0064ca27 call
+		void stepContactsAndSleep(int worldStepId); // INFERRED: 0064ca2f call
 		AssemblySet* stateToSet(Sim::AssemblyState state);                      // 0064a550
 		bool okNeighborSleep(Assembly* a);                                      // 0064a660 (donor name: RunningAverageState::withinTolerance 00668af0 on SleepInfo +0x8)
 		bool preventNeighborSleep(Assembly* a);                                 // 0064a740 (donor name)

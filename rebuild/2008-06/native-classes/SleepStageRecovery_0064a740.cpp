@@ -8,16 +8,16 @@ namespace RBX
         throttling = newThrottling;
         uiStepId = newUiStepId;
         if (moveBodiesTest)
-            sub_0064c850();
+            wakeAllAssemblies();
         else
-            sub_0064c8a0(worldStepId);
+            stepContactsAndSleep(worldStepId);
         getDownstream()->stepWorld(worldStepId, uiStepId, throttling, moveBodiesTest);
     }
 
     // 0064c850 (registry func_0064c850; only caller stepWorld 0064ca27 on the moveBodiesTest path): wakeAssemblies
     // 0064c6b0 over wakePending +0x100 (state 2), recursiveWakePending +0xe0 (1), sleepingChecking +0x140 (4) and
     // sleepingDeeply +0x160 (5), all with recurse depth 0, in that order.
-    void SleepStage::sub_0064c850()
+    void SleepStage::wakeAllAssemblies()
     {
         wakeAssemblies(wakePending, 0, Sim::WAKE_PENDING);
         wakeAssemblies(recursiveWakePending, 0, Sim::RECURSIVE_WAKE_PENDING);
