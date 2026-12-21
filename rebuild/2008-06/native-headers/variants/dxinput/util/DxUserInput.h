@@ -168,7 +168,7 @@ namespace RBX
 
 // Free helpers called by DxUserInput (identity-tier placeholder names, bodies recovered elsewhere).
 // INFERRED: 004306c0 returns the active DataModel shared_ptr (body byte-proved in Inferred_004306c0.cpp).
-boost::shared_ptr<RBX::DataModel> sub_004306c0() throw();
+boost::shared_ptr<RBX::DataModel> getActiveDocDataModel() throw();
 // INFERRED: 00469f00 maps a mouse message to its UIEvent event type (body byte-proved in Inferred_00469f00.cpp).
 int __cdecl mouseMessageToEventType(int code);
 // INFERRED: 00577460 is the DataModel member called by 00467a00 with (const UIEvent&); the
