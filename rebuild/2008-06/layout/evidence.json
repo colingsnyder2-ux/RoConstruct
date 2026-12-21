@@ -26691,38 +26691,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/util/PropertyGridNumericValues.cpp": {
-  "source": "rebuild/2008-06/native-classes/PropertyGridNumericValues.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
-    ]
-   },
-   {
-    "line": 22,
-    "text": [
-     "// 004380c0: CXTPPropertyGridItem::GetValue temporary -> std::string -> StringConverter<float> (005be790)."
-    ]
-   },
-   {
-    "line": 32,
-    "text": [
-     "// 00438160: same shape through StringConverter<int> (005be5a0)."
-    ]
-   },
-   {
-    "line": 42,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/CDataModelPropGrid.cpp": {
   "source": "rebuild/2008-06/native-classes/CDataModelPropGrid.cpp",
   "build": {
@@ -29538,13 +29506,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/GImage_decodePCX.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0050d800.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/variants/g3d-image-2008"
-  },
-  "notes": []
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/GroupSelectionVerb_doIt.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_00580c00.cpp",
@@ -35622,21 +35583,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8world/MouseCommandMethods.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AnalogConv_00615820.cpp",
-   "rebuild/2008-06/native-classes/MouseGetDecal.cpp",
-   "rebuild/2008-06/native-classes/MouseUnlocked.cpp",
-   "rebuild/2008-06/native-classes/MouseCommandCapture.cpp",
-   "rebuild/2008-06/native-classes/MouseCommandDistance.cpp",
-   "rebuild/2008-06/native-classes/CloneProp_00771680.cpp",
-   "rebuild/2008-06/native-classes/CloneProp_00767690.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/network/setAppearanceParentNull.cpp": {
   "source": "rebuild/2008-06/native-classes/AppUnit480_2008Player.cpp",
   "build": {},
@@ -39630,23 +39576,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8world/WrongAnalogs.cpp": {
-  "source": "rebuild/2008-06/native-classes/Stopgap10_WrongAnalogs.cpp",
-  "build": {
-   "flags": "/I{headers}/variants/misc /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/spatial"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// STOPGAP: functional rewrites of two wrong-analog functions (analog code right, constant data wrong), not exact",
-     "// native-flags: /I{headers}/variants/misc /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/spatial",
-     "// 00659b60 RBX::sub_00659b60 (grid-level search, see SpatialHashSub00659b60.cpp): original data int at 009625b4 is 0x20 (analog had 0).",
-     "// 005ca3c0 NavKeys::leftRightASDW: original float at 0081c3b8 is -1.0f (analog had 0): [this+6] ? 1 : [this+7] ? -1 : 0."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/Y1_HumanoidPropCtorsGetset.cpp": {
   "source": "rebuild/2008-06/native-classes/Y1_HumanoidPropCtorsGetset.cpp",
   "build": {
@@ -41537,86 +41466,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/NetworkPlayer.cpp": {
-  "source": "rebuild/2008-06/native-classes/NetworkPlayer.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}-parent"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::Network::Player (inactive); evidence in native-headers/Network/Player.h.",
-     "// Verified by tests/record_native_network_player.py. Network/Players.h and v8datamodel/ModelInstance.h",
-     "// do not compile against the 2008 const-char-array DescribedCreatable; the recorder supplies",
-     "// declaration-only stand-ins (tests/NativeNetworkPlayerPlayers.h, tests/NativeTeamPendingModel.h).",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}-parent",
-     "// /fp:fast: doPeriodicIdleCheck 00494650 stores the double idle time straight to the float argument (fld 004946ba /",
-     "// fstp dword [esp] 004946c2), without the /fp:precise rounding spill of the explicit float conversion."
-    ]
-   },
-   {
-    "line": 44,
-    "text": [
-     "// Declared (not defined) in reflection/reflection.h; LoadCharacter 004929c0 is its instance."
-    ]
-   },
-   {
-    "line": 64,
-    "text": [
-     "// The 2008 requirePermission calls in this unit (00493da0, 004937c0) push permission 3; the donor",
-     "// security/SecurityContext.h enum only has None = 0 and Administrator = 1 (proposal in the recorder)."
-    ]
-   },
-   {
-    "line": 68,
-    "text": [
-     "// Dynamic initializers 007f0f40..007f12f0, in this order."
-    ]
-   },
-   {
-    "line": 111,
-    "text": [
-     "// 00493da0 converts Vector2::zero() +/- 0.5 to the six DPHYS regions (Vector2int16(const Vector2&)",
-     "// 005122d0, each through its own stack temporary). Open: the x87 order of the four sums differs."
-    ]
-   },
-   {
-    "line": 220,
-    "text": [
-     "// 00494650: exact with /fp:fast (see the flags line). Rejected first: dropping the static_cast<float> (the",
-     "// implicit conversion keeps the same /fp:precise spill)."
-    ]
-   },
-   {
-    "line": 275,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   },
-   {
-    "line": 278,
-    "text": [
-     "// 12-07: no `template class TypedPropertyDescriptor<ModelInstance*>`: the original has only its GetSet RTTI (009350d0), no vtable or members."
-    ]
-   },
-   {
-    "line": 282,
-    "text": [
-     "// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client)."
-    ]
-   },
-   {
-    "line": 286,
-    "text": [
-     "// 004917f0 (registry placeholder func_004917f0): Reflection::Value::get<boost::shared_ptr<DescribedBase> >() const, the",
-     "// only caller RefPropertyDescriptor::setVariant 005da5b0 (OgreAuto_RBX_Reflection_RefPropertyDescriptor.cpp): typeid",
-     "// 00937010 compare, any_cast 00491690, else convert 0056f3b0 on a copy. reflection/type.h declares get<T> only; same",
-     "// template body as Inferred_0056f0b0.cpp / SoundValueGet.cpp / AppUnit57C_2008ModelInstance.cpp."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/EnumDescriptors_CRenderSettings.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/EnumDescCtors2008.cpp",
@@ -42771,13 +42620,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/app/v8tree/TreeStageMethods.cpp": {
-  "source": "rebuild/2008-06/native-classes/AppUnit668TreeStage2.cpp",
-  "build": {
-   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": []
  },
  "rebuild/2008-06/layout/client/app/util/LogPropertyLine.cpp": {
   "source": "rebuild/2008-06/native-classes/LogPropertyLine2008.cpp",
@@ -47277,5 +47119,163 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-function-pod-vtable"
   },
   "notes": []
+ },
+ "rebuild/2008-06/layout/client/network/NetworkPlayer.cpp": {
+  "source": "rebuild/2008-06/native-classes/NetworkPlayer.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}-parent"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// 2008-06 native RBX::Network::Player (inactive); evidence in native-headers/Network/Player.h.",
+     "// Verified by tests/record_native_network_player.py. Network/Players.h and v8datamodel/ModelInstance.h",
+     "// do not compile against the 2008 const-char-array DescribedCreatable; the recorder supplies",
+     "// declaration-only stand-ins (tests/NativeNetworkPlayerPlayers.h, tests/NativeTeamPendingModel.h).",
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}-parent",
+     "// /fp:fast: doPeriodicIdleCheck 00494650 stores the double idle time straight to the float argument (fld 004946ba /",
+     "// fstp dword [esp] 004946c2), without the /fp:precise rounding spill of the explicit float conversion."
+    ]
+   },
+   {
+    "line": 44,
+    "text": [
+     "// Declared (not defined) in reflection/reflection.h; LoadCharacter 004929c0 is its instance."
+    ]
+   },
+   {
+    "line": 64,
+    "text": [
+     "// The 2008 requirePermission calls in this unit (00493da0, 004937c0) push permission 3; the donor",
+     "// security/SecurityContext.h enum only has None = 0 and Administrator = 1 (proposal in the recorder)."
+    ]
+   },
+   {
+    "line": 68,
+    "text": [
+     "// Dynamic initializers 007f0f40..007f12f0, in this order."
+    ]
+   },
+   {
+    "line": 111,
+    "text": [
+     "// 00493da0 converts Vector2::zero() +/- 0.5 to the six DPHYS regions (Vector2int16(const Vector2&)",
+     "// 005122d0, each through its own stack temporary). Open: the x87 order of the four sums differs."
+    ]
+   },
+   {
+    "line": 220,
+    "text": [
+     "// 00494650: exact with /fp:fast (see the flags line). Rejected first: dropping the static_cast<float> (the",
+     "// implicit conversion keeps the same /fp:precise spill)."
+    ]
+   },
+   {
+    "line": 275,
+    "text": [
+     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
+    ]
+   },
+   {
+    "line": 278,
+    "text": [
+     "// 12-07: no `template class TypedPropertyDescriptor<ModelInstance*>`: the original has only its GetSet RTTI (009350d0), no vtable or members."
+    ]
+   },
+   {
+    "line": 282,
+    "text": [
+     "// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client)."
+    ]
+   },
+   {
+    "line": 286,
+    "text": [
+     "// 004917f0 (registry placeholder func_004917f0): Reflection::Value::get<boost::shared_ptr<DescribedBase> >() const, the",
+     "// only caller RefPropertyDescriptor::setVariant 005da5b0 (OgreAuto_RBX_Reflection_RefPropertyDescriptor.cpp): typeid",
+     "// 00937010 compare, any_cast 00491690, else convert 0056f3b0 on a copy. reflection/type.h declares get<T> only; same",
+     "// template body as Inferred_0056f0b0.cpp / SoundValueGet.cpp / AppUnit57C_2008ModelInstance.cpp."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/MouseCommandMethods.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AnalogConv_00615820.cpp",
+   "rebuild/2008-06/native-classes/MouseGetDecal.cpp",
+   "rebuild/2008-06/native-classes/MouseUnlocked.cpp",
+   "rebuild/2008-06/native-classes/MouseCommandCapture.cpp",
+   "rebuild/2008-06/native-classes/MouseCommandDistance.cpp",
+   "rebuild/2008-06/native-classes/CloneProp_00771680.cpp",
+   "rebuild/2008-06/native-classes/CloneProp_00767690.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/v8world/TreeStageMethods.cpp": {
+  "source": "rebuild/2008-06/native-classes/AppUnit668TreeStage2.cpp",
+  "build": {
+   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/win/PropertyGridNumericValues.cpp": {
+  "source": "rebuild/2008-06/native-classes/PropertyGridNumericValues.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+    ]
+   },
+   {
+    "line": 22,
+    "text": [
+     "// 004380c0: CXTPPropertyGridItem::GetValue temporary -> std::string -> StringConverter<float> (005be790)."
+    ]
+   },
+   {
+    "line": 32,
+    "text": [
+     "// 00438160: same shape through StringConverter<int> (005be5a0)."
+    ]
+   },
+   {
+    "line": 42,
+    "text": [
+     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/GImage_decodePCX.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_0050d800.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/variants/g3d-image-2008"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/v8world/SpatialHash_computeLevelAndBounds.cpp": {
+  "source": "rebuild/2008-06/native-classes/Stopgap10_WrongAnalogs.cpp",
+  "build": {
+   "flags": "/I{headers}/variants/misc /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/spatial"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// STOPGAP: functional rewrites of two wrong-analog functions (analog code right, constant data wrong), not exact",
+     "// native-flags: /I{headers}/variants/misc /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/spatial",
+     "// 00659b60 RBX::sub_00659b60 (grid-level search, see SpatialHashSub00659b60.cpp): original data int at 009625b4 is 0x20 (analog had 0).",
+     "// 005ca3c0 NavKeys::leftRightASDW: original float at 0081c3b8 is -1.0f (analog had 0): [this+6] ? 1 : [this+7] ? -1 : 0."
+    ]
+   }
+  ]
  }
 }
