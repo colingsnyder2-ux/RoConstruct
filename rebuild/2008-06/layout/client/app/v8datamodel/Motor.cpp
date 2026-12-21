@@ -18,15 +18,15 @@
 
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
-#define Edge EdgeDonor
-#define EdgeState EdgeStateDonor
-#define UNDEFINED UNDEFINED_DONOR
-#define STEPPING STEPPING_DONOR
-#define SLEEPING SLEEPING_DONOR
-#define TOUCHING TOUCHING_DONOR
-#define TOUCHING_SLEEPING TOUCHING_SLEEPING_DONOR
-#define Joint JointDonor
-#define RigidJoint RigidJointDonor
+#define Edge EdgeAlt
+#define EdgeState EdgeStateAlt
+#define UNDEFINED UNDEFINED_ALT
+#define STEPPING STEPPING_ALT
+#define SLEEPING SLEEPING_ALT
+#define TOUCHING TOUCHING_ALT
+#define TOUCHING_SLEEPING TOUCHING_SLEEPING_ALT
+#define Joint JointAlt
+#define RigidJoint RigidJointAlt
 #include "v8world/Joint.h"
 #include "v8world/RigidJoint.h"
 #undef RigidJoint
