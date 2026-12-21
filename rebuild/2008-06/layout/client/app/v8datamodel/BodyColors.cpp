@@ -18,7 +18,7 @@
 
 #include "v8datamodel/BodyColors.h"
 #include "v8datamodel/PartInstance.h"
-#include "humanoid/Humanoid.h"
+#include "humanoid/Humanoid2008.h"
 #include "v8datamodel/ModelInstance.h"   // findModifierOfType<Skin> 005d4460 (BodyColors::apply 005d4b60)
 
 namespace RBX

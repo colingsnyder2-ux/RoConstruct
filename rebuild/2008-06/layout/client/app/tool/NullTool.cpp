@@ -19,7 +19,7 @@
 #include "tool/NullTool.h"
 #include "v8datamodel/UserController.h"
 #include "Network/Players.h"
-#include "humanoid/Humanoid.h"
+#include "humanoid/Humanoid2008.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/ModelInstance.h"

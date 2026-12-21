@@ -45,7 +45,7 @@ PartInstance* MouseCommand::getUnlockedPartByLocalCharacter(const UIEvent& event
 }
 
 
-#include "humanoid/Humanoid.h"
+#include "humanoid/Humanoid2008.h"
 
 namespace RBX {
 float MouseCommand::distanceFromCharacter(const G3D::Vector3& point) const

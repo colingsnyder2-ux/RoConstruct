@@ -45,7 +45,7 @@
 #include "v8datamodel/Clothing.h"
 #include "v8datamodel/BodyColors.h"
 #include "v8datamodel/Teams.h"
-#include "humanoid/Humanoid.h"
+#include "humanoid/Humanoid2008.h"
 #include "Network/NetworkSettings.h"
 #include "v8datamodel/Message.h"
 #include "v8datamodel/JointsService.h"

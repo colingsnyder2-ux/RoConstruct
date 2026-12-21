@@ -2,7 +2,7 @@
 #include "v8datamodel/ToolMouseCommand.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Tool.h"
-#include "humanoid/Humanoid.h"
+#include "humanoid/Humanoid2008.h"
 
 namespace RBX
 {

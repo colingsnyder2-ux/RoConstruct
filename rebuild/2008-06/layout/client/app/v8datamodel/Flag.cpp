@@ -139,7 +139,7 @@ namespace RBX
 {
 }
 
-#include "humanoid/Humanoid.h"
+#include "humanoid/Humanoid2008.h"
 #include "Network/Players.h"
 #include "util/Name.h"
 

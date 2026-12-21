@@ -25,7 +25,7 @@
 #include "v8datamodel/Filters.h"
 #include "v8world/ContactManager.h"
 #include "v8world/Primitive.h"
-#include "humanoid/Humanoid.h"
+#include "humanoid/Humanoid2008.h"
 
 namespace RBX
 {

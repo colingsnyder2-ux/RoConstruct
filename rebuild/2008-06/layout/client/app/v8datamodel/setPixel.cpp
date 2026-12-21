@@ -134,7 +134,7 @@ extern "C" void fn_0045c410(void** in, void** out, int op)
 #include "v8datamodel/GameSettings.h"
 #include "v8datamodel/GeometryService.h"
 #include "v8datamodel/Feature.h"
-#include "humanoid/Humanoid.h"
+#include "humanoid/Humanoid2008.h"
 #include "v8datamodel/Lighting2008.h"
 #include "script/Script.h"
 #include "v8datamodel/ModelInstance.h"

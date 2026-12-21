@@ -21,7 +21,7 @@
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Decal.h"
 #include "v8datamodel/Clothing.h"
-#include "humanoid/Humanoid.h"
+#include "humanoid/Humanoid2008.h"
 #include "v8datamodel/ModelInstance.h"
 #include "v8datamodel/custommesh.h"
 

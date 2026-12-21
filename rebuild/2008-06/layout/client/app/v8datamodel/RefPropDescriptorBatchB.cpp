@@ -21,7 +21,7 @@
 #include "util/Handle.h"
 #include "v8datamodel/JointInstance.h"
 #include "v8datamodel/Camera.h"
-#include "humanoid/Humanoid.h"
+#include "humanoid/Humanoid2008.h"
 #include "v8datamodel/ModelInstance.h"
 #include "v8datamodel/Mouse.h"
 #include "v8datamodel/Value.h"

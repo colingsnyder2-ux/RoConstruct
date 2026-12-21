@@ -31,7 +31,7 @@
 #include "v8datamodel/GeometryService.h"
 #include "v8datamodel/GlobalSettings.h"
 #include "v8datamodel/Message.h"
-#include "humanoid/Humanoid.h"
+#include "humanoid/Humanoid2008.h"
 #include "v8tree/Instance.h"
 #include "util/RunStateOwner.h"
 #include "v8datamodel/Hopper.h"

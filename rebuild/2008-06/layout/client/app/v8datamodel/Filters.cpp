@@ -24,7 +24,7 @@
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/ModelInstance.h"
 #include "Network/Players.h"
-#include "humanoid/Humanoid.h" // native Humanoid::getHeadFromCharacter 005d75a0 (PartByLocalCharacter 00660380)
+#include "humanoid/Humanoid2008.h" // native Humanoid::getHeadFromCharacter 005d75a0 (PartByLocalCharacter 00660380)
 
 namespace RBX
 {

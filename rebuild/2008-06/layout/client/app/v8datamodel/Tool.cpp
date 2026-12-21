@@ -4,7 +4,7 @@
 #include "v8datamodel/JointInstance.h"
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/Mouse.h"
-#include "humanoid/Humanoid.h"
+#include "humanoid/Humanoid2008.h"
 #include "Network/Players.h"
 #include "Network/Player.h"
 #include "v8datamodel/Backpack.h"

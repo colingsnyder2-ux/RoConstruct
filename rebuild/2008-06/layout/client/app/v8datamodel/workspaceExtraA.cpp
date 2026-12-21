@@ -12,7 +12,7 @@
 #include "script/Script.h"
 #include "script/ScriptContext.h"
 #include "v8datamodel/Flag.h"
-#include "humanoid/Humanoid.h"
+#include "humanoid/Humanoid2008.h"
 #include "v8world/World.h"
 #include "v8xml/SerializerV2.h"
 #include "v8xml/XmlSerializer.h"

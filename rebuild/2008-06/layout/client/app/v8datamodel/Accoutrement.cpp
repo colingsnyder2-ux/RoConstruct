@@ -4,7 +4,7 @@
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/JointInstance.h"
 #include "v8datamodel/PartInstance.h"
-#include "humanoid/Humanoid.h"
+#include "humanoid/Humanoid2008.h"
 #include "tool/DragUtilities.h"
 #include <boost/bind.hpp>
 

@@ -2,7 +2,7 @@
 // Verified by tests/record_native_seat.py.
 #include "v8datamodel/Seat.h"
 #include "v8datamodel/JointInstance.h"
-#include "humanoid/Humanoid.h"
+#include "humanoid/Humanoid2008.h"
 #include "v8world/Primitive.h"
 #include "v8world/Assembly.h"
 #include "v8world/AssemblyLayout.h"

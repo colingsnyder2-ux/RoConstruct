@@ -17,7 +17,7 @@
 // =============================================================================
 
 #include "humanoid/HumanoidStates1.h"
-#include "humanoid/Humanoid.h"
+#include "humanoid/Humanoid2008.h"
 
 namespace RBX
 {

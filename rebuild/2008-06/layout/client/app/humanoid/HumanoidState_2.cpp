@@ -21,7 +21,7 @@
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 #include "v8datamodel/PartInstance.h"
 #include "humanoid/HumanoidState.h"
-#include "humanoid/Humanoid.h"
+#include "humanoid/Humanoid2008.h"
 #include "v8datamodel/GeometryService.h"   // getPartsTouchingExtents 0062db60 (00644a30)
 #include "AppDraw/Draw.h"                   // Draw::selectionBox(const Part&, Adorn*, const Color4&) 00676e00
 #include "AppDraw/DrawAdorn.h"              // DrawAdorn::cylinder 006773f0 (findClimbable 00644c80)

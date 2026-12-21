@@ -3,7 +3,7 @@
 #include "tool/ShootTools.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8world/Primitive.h"
-#include "humanoid/Humanoid.h"
+#include "humanoid/Humanoid2008.h"
 #include "util/Sound.h"
 
 namespace RBX {

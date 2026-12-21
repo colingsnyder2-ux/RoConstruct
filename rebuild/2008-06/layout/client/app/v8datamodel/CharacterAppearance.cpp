@@ -1,7 +1,7 @@
 // Inactive native recovery of RBX::CharacterAppearance / Clothing / Shirt / Pants / ShirtGraphic / Skin.
 #include "v8datamodel/Clothing.h"
 #include "v8datamodel/PartInstance.h"
-#include "humanoid/Humanoid.h"
+#include "humanoid/Humanoid2008.h"
 #include "Network/Players.h"
 #include "v8datamodel/ChangeHistoryService.h"
 

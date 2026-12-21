@@ -19,7 +19,7 @@
 // INFERRED: RBX::HUMAN::HumanoidState::hasCharacterPart (placeholder name for 00643eb0 from the identity tier): whether the humanoid's character has a PartInstance child; body byte-proved
 #include "humanoid/HumanoidState.h"
 #include "v8datamodel/PartInstance.h"
-#include "humanoid/Humanoid.h"
+#include "humanoid/Humanoid2008.h"
 #include "v8datamodel/ModelInstance.h"
 
 bool RBX::HUMAN::HumanoidState::hasCharacterPart() const
