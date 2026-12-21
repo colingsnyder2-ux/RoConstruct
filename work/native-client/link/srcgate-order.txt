@@ -1180,7 +1180,7 @@ client_app_v8world_S_func_005e7760_f.cpp.obj
 libraries_xtp_RobloxBuild_Common_XTPPrintingDialog_SetPos.cpp.obj
 client_app_v8world_IMoving.cpp.obj
 client_app_v8world_IWorldStage.cpp.obj
-client_app_v8world_Inferred_00659370.cpp.obj
+client_app_v8world_CellRange_shiftLevel.cpp.obj
 client_app_v8world_Vector3int32_floor.cpp.obj
 client_app_v8world_Joint.cpp.obj
 client_app_v8world_JointBuilder.cpp.obj
@@ -1679,7 +1679,7 @@ libraries_scintilla_ScintillaCtrl.cpp.obj
 libraries_scintilla_ScintillaDocView.cpp.obj
 libraries_zlib_ZlibWcrc32.cpp.obj
 client_rendering_renderlib_EffectSettingsUpdate.cpp.obj
-client_app_util_AutoRecover_0045f340.cpp.obj
+client_app_util_RenderStats_createChildItems.cpp.obj
 client_app_v8datamodel_Name_doDeclare_sStats.cpp.obj
 client_app_v8datamodel_getDefaults.cpp.obj
 client_app_v8datamodel_Players_consume.cpp.obj
