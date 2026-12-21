@@ -338,7 +338,7 @@ namespace RBX
 	{
 	}
 
-	// 005caba0 (registry placeholder func_005caba0): PlayerController::getHardwareDevice, called by onEvent 005cb530;
+	// 005caba0: PlayerController::getHardwareDevice, called by onEvent 005cb530;
 	// controllerService weak_ptr (+0x20/+0x24) expired test, lock 005cab00, ControllerService +0x130. Openrbx 2007 shape.
 	const UserInputBase* PlayerController::getHardwareDevice() const
 	{

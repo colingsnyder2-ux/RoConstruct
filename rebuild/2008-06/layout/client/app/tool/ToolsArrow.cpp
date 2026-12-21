@@ -123,7 +123,7 @@ template<class Class> Class* ServiceProvider::find() const {
     serviceArray[index] = item;
     return static_cast<Class*>(item.get());
 }
-// 00617340 (registry placeholder func_00617340)
+// 00617340
 template FilteredSelection<Instance>* ServiceProvider::find<FilteredSelection<Instance> >() const;
 template<class Class> Class* ServiceProvider::create() const {
     Class* service = find<Class>();

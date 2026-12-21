@@ -344,7 +344,7 @@ namespace RBX
 	// processMouse 004685b0 are then byte-identical (both exact, with CWnd::PostMessage 004112a0 and the processMouse
 	// EH handler 007c36e1). Until the header has it, the five-argument constructor with a Vector2int16(0, 0)
 	// temporary is used (121 B against 113: the temporary is materialized before the window-size call).
-	// 004684a0 is this body (registry placeholder func_004684a0); processMouse 004685b0 is defined further below.
+	// 004684a0 is this body; processMouse 004685b0 is defined further below.
 	void DxUserInput::postMouseEvent(int eventType, const G3D::Vector2& position)
 	{
 		if (eventType == 3)
@@ -629,7 +629,7 @@ namespace RBX
 
 namespace RBX
 {
-	// 004672a0 (registry placeholder func_004672a0): eventType +0, userInput +4, mouse position and delta zero
+	// 004672a0: eventType +0, userInput +4, mouse position and delta zero
 	// util/UIEvent.h position/size constructor writes them.
 	UIEvent::UIEvent(UserInputBase* userInput, EventType eventType, G3D::Vector2int16 windowSize)
 		: eventType(eventType),
@@ -640,7 +640,7 @@ namespace RBX
 	{
 	}
 
-	// 00467380 (registry placeholder func_00467380): the client rect's origin equals its screen position, i.e. the
+	// 00467380: the client rect's origin equals its screen position, i.e. the
 	// view is not offset on the screen. GetClientRect 00802d84 then ClientToScreen 00802d80 on window (+0x16c,
 	bool DxUserInput::clientOriginIsScreenOrigin() const
 	{
@@ -665,7 +665,7 @@ namespace RBX
 		return G3D::Rect2D(G3D::Vector2(rect.Width(), rect.Height()));
 	}
 
-	// 00467440 (registry placeholder func_00467440): the client size as Vector2int16 (two __ftol2 0x6a17f0
+	// 00467440: the client size as Vector2int16 (two __ftol2 0x6a17f0
 	G3D::Vector2int16 DxUserInput::getClientSizeInt16() const
 	{
 		G3D::Rect2D rect = clientRect();

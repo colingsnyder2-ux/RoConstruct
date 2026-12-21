@@ -78,7 +78,7 @@ namespace RBX
 				Ogre::LogManager::getSingleton().logMessage("RBX makeHWSubMesh: should not be here");
 		}
 
-		// INFERRED: the method name (registry placeholder func_0054a920). INFERRED: the bounds are float[3] like
+		// INFERRED: the method name. INFERRED: the bounds are float[3] like
 		// at /Ob0); the casts only adapt them to the INFERRED Vector3* parameters of createIndexed.
 		void Mesh::makeShadowSubMesh(Ogre::GeometryBuilder* engine)
 		{
@@ -95,7 +95,7 @@ namespace RBX
 		// INFERRED name (the 2007 analog g_unk0x00958798): the sub-mesh name counter 00973998 read by makeSWSubMesh.
 		static int subMeshNameCounter = 0;
 
-		// INFERRED: the method name (registry placeholder func_00549a50); the bounds are float[3] (no Vector3 ctor call,
+		// INFERRED: the method name; the bounds are float[3] (no Vector3 ctor call,
 		// as in makeShadowSubMesh). INFERRED local names: VC9 /Od orders function-scope locals by a hash of their names
 		void Mesh::Level::makeSWSubMesh(Ogre::VisualEngine* engine, Ogre::AxisAlignedBox& bounds)
 		{

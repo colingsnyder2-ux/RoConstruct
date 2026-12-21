@@ -190,7 +190,7 @@ namespace RBX { namespace ViewNew {
 
 namespace RBX
 {
-	// INFERRED: the method name (registry placeholder func_006712e0); the signature is from the call sites.
+	// INFERRED: the method name; the signature is from the call sites.
 	Ogre::MeshPtr AdornRbxGfx::getMesh(std::string name)
 	{
 		std::map<std::string, Ogre::MeshPtr>::iterator it;

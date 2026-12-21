@@ -171,13 +171,13 @@ namespace RBX
 	// setter 005e2670, flags 5 (STANDARD).
 	Reflection::PropDescriptor<Lighting, float> prop_GeographicLatitude("GeographicLatitude", "Data", &Lighting::getGeographicLatitude, &Lighting::setGeographicLatitude, Reflection::PropertyDescriptor::STANDARD);
 
-	// 005df490 (registry placeholder func_005df490): skyParameters.geoLatitude (+0x130 + 0xf4).
+	// 005df490: skyParameters.geoLatitude (+0x130 + 0xf4).
 	float Lighting::getGeographicLatitude() const
 	{
 		return skyParameters.geoLatitude;
 	}
 
-	// 005e2670 (registry placeholder func_005e2670): compares and stores skyParameters.geoLatitude (+0x224), raises
+	// 005e2670: compares and stores skyParameters.geoLatitude (+0x224), raises
 	// prop_GeographicLatitude 0097a9f8, fires event_LightingChanged(false), then RunService::invalidateRunViews 00555350.
 	void Lighting::setGeographicLatitude(float value)
 	{

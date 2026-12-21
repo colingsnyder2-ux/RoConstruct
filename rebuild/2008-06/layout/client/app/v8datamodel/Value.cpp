@@ -493,7 +493,7 @@ template void SignalDescImpl<2, void(std::string, bool)>::GenericSlotAdapter::op
 template void SignalDescImpl<2, void(InstancePtr, const PropertyDescriptor*)>::GenericSlotAdapter::operator()(InstancePtr, const PropertyDescriptor*); // 00578670
 template void SignalDescImpl<2, void(std::string, int)>::fire(SignalSource*, std::string, int);                            // 004b6040
 
-// 004a0c90 (registry placeholder func_004a0c90): boost::signal3<void, std::string, int, std::string>::operator()
+// 004a0c90: boost::signal3<void, std::string, int, std::string>::operator()
 // (thiscall, ret 0x40: hidden unusable result + string, int, string; ecx = TSignalInstance + 0x10). Its only caller is
 // SignalDescImpl<3, void(std::string, int, std::string)>::fire 004a0f00 (Client::event_ConnectionFailed, fired by
 // Client::OnReceive 004a1070), whose body stays blocked: the core reflection/signal.h has no arity-3 fire (proposal).
@@ -601,7 +601,7 @@ extern "C" SlotResult* __fastcall fn_004d8390(void* self, int unusedEdx, SlotRes
 
 template double & __cdecl boost::any_cast<double &>(boost::any & operand);
 
-// 0059b650: Value::get<G3D::Color3>() const (registry placeholder func_0059b650). The file name is historical: the
+// 0059b650: Value::get<G3D::Color3>() const. The file name is historical: the
 // body was first attributed to get<Vector3>, but 0059b650 compares the held type against typeid 009463a4
 // '??_R0?AVColor3@G3D@@@8' and calls any_cast<const Color3&> 0059a880 (typeid 009463a4) and convert<Color3> 0056efd0
 // (jmp genericConvert<Color3> 0056dc00). The exact Value::get<Vector3> 0059b730 (typeid 00946364) lives in

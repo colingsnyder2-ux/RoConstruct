@@ -62,7 +62,7 @@ namespace RBX
 		return contactManager->getSpatialHash().getNodesOut();
 	}
 
-	// 005e9180: same shape, [spatialHash+0x7c] (registry placeholder func_005e9180).
+	// 005e9180: same shape, [spatialHash+0x7c].
 	int World::getMaxBucketSize() const
 	{
 		return contactManager->getSpatialHash().getMaxBucket();

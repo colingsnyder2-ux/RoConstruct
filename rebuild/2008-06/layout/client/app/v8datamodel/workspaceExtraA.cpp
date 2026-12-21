@@ -460,7 +460,7 @@ template boost::shared_ptr<RBX::Flag> RBX::Creatable<RBX::Instance>::create<RBX:
 // vtable 0082144c, atexit 007fe0a0. Its static and guard sit between the other Workspace-unit statics.
 template const RBX::Reflection::RefType& RBX::Reflection::RefType::singleton<RBX::ModelInstance*>();
 
-// 005a23f0 (registry placeholder func_005a23f0): the invoker of boost::function0<double> over
+// 005a23f0: the invoker of boost::function0<double> over
 // bind(&Workspace::<double getter> const, const Workspace*): the boost::function vtable 00833908 {manager 005a1380, invoker
 // 005a23f0}, stored by function0<double>::assign_to 005a2860 (the manager compares typeid 0094ba80
 // `bind_t<double, cmf0<double, Workspace>, list1<value<const Workspace*> > >`). Its real users are the WorkspaceStatsItem

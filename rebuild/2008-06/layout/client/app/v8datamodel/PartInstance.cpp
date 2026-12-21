@@ -176,7 +176,7 @@ namespace RBX
 		}
 	}
 
-	// 0059dc70 (registry placeholder func_0059dc70): setter of the UI "Size" descriptor prop_SizeUi (initializer 007f4930).
+	// 0059dc70: setter of the UI "Size" descriptor prop_SizeUi (initializer 007f4930).
 	// setPartSizeXml 0059db90, safeMove 0059b4f0. INFERRED: destroyJoints 00598c70 / join 00598c90 (AppUnit598PartInstance.cpp)
 	// are expanded inline (getWorldIfInWorkspace 005a3390, World::destroyJoints 005ea4c0 / createJoints 005ea5d0 on the
 	// embedded primitive +0x228), as the original unit inlines its own definitions.
@@ -258,7 +258,7 @@ namespace RBX
 		}
 	}
 
-	// 0059dee0 (registry placeholder func_0059dee0): alphaModifier +0x328, raises prop_Transparency 00976128. Also
+	// 0059dee0: alphaModifier +0x328, raises prop_Transparency 00976128. Also
 	// inlined into onCameraNear 0059e430, render3dAdorn 0059e80d and 0062d241.
 	void PartInstance::setAlphaModifier(float value)
 	{
@@ -312,7 +312,7 @@ namespace RBX
 		}
 	}
 
-	// 0059dfa0 (registry placeholder func_0059dfa0): setter of the UI "formFactor" descriptor prop_formFactorUi
+	// 0059dfa0: setter of the UI "formFactor" descriptor prop_formFactorUi
 	// (+0x2c4 geometry +4: getPartSizeUi 00598ce0 inlined), G3D::max(1.0, iRound(y)) through fistp/fild, uiToXmlSize
 	// 00599eb0, setPartSizeXml 0059db90, safeMove 0059b4f0. INFERRED: destroyJoints / join expanded inline (see above).
 	void PartInstance::setFormFactorUi(FormFactor value)
@@ -492,7 +492,7 @@ namespace RBX
 		}
 	}
 
-	// 0059eb50 (registry placeholder func_0059eb50): setter of prop_shapeXml (009760a8, "shape", initializer 007f4570,
+	// 0059eb50: setter of prop_shapeXml (009760a8, "shape", initializer 007f4570,
 	// Primitive::setPrimitiveType 005e86f0 (BLOCK_PART -> GEOMETRY_BLOCK 2, else GEOMETRY_BALL 1), the inlined
 	// setFormFactorXml(SYMETRIC) (formFactor +0x1e0, prop_formFactor 009762ec), prop_shapeXml then prop_shapeUi
 	// (0097603c), PersistentPart (+0x398) dirty, IRenderable::shouldRenderSetDirty 005dd540 (+0x1cc), onExtentsChanged
@@ -516,7 +516,7 @@ namespace RBX
 		}
 	}
 
-	// 0059ebe0 (registry placeholder func_0059ebe0): setter of the UI "Shape" descriptor prop_shapeUi (initializer
+	// 0059ebe0: setter of the UI "Shape" descriptor prop_shapeUi (initializer
 	// (getPartSizeUi 00598ce0 inlined) through uiToXmlSize 00599eb0 into setPartSizeXml 0059db90 and safeMove 0059b4f0;
 	// safeMove again. INFERRED: destroyJoints / join expanded inline (see setPartSizeUi).
 	void PartInstance::setPartTypeUi(Part::PartType _type)
@@ -543,7 +543,7 @@ namespace RBX
 		}
 	}
 
-	// 0059c4a0 (registry placeholder func_0059c4a0): EnumDesc<PartInstance::FormFactor> constructor, called by its
+	// 0059c4a0: EnumDesc<PartInstance::FormFactor> constructor, called by its
 	// doSingleton 0059c780 (local static 00976490, guard 00976578). EnumDescriptor("FormFactor" 00832df0, typeid
 	// 0094ab60) 0056c590, vtable 00832db8, addPair 0064d530 "Symmetric" 00832de4 / "Brick" 00832ddc / "Plate"
 	// 00832dd4, then the inline addLegacyName("Block" 00832dcc, BRICK): Name::declare 00553f90, map operator[] 005644a0.
