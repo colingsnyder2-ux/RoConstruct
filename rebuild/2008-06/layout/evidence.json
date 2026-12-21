@@ -27744,21 +27744,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/util/AutoRecover_0045f340.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0045f340.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: raw-offset constructor; sub-object vtables written directly (types unknown)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/SoundClassName.cpp": {
   "source": "rebuild/2008-06/native-classes/SoundClassName.cpp",
   "build": {},
@@ -29214,21 +29199,6 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /GS- /EHsc /MD /fp:fast /D_AFXDLL /GS-"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8world/Inferred_00659370.cpp": {
-  "source": "rebuild/2008-06/native-classes/Inferred_00659370.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
-     "// INFERRED: sub_00659370 (placeholder name for 00659370 from the identity tier; body byte-proved against the native headers by the placeholder lane)"
     ]
    }
   ]
@@ -47284,6 +47254,36 @@
     "line": 4,
     "text": [
      "// INFERRED: 00561320 is a 5-byte jump to std::_Tree<class std::_Tmap_traits<class RBX::ContentId,struct RBX::ContentProvider::CachedContent,struct std::less<class RBX::ContentId>,class std::allocator<struct std::pair<class RBX::ContentId const ,struct RBX::ContentProvider::CachedContent> >,0> >::~_Tree<class std::_Tmap_traits<class RBX::ContentId,struct RBX::ContentProvider::CachedContent,struct std::less<class RBX::ContentId>,class std::allocator<struct std::pair<class RBX::ContentId const ,struct RBX::ContentProvider::CachedContent> >,0> >: the destructor of a derived class with nothing of its own to destroy; the class name is a placeholder."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/RenderStats_createChildItems.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_0045f340.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// INFERRED: raw-offset constructor; sub-object vtables written directly (types unknown)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8world/CellRange_shiftLevel.cpp": {
+  "source": "rebuild/2008-06/native-classes/Inferred_00659370.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
+     "// INFERRED: sub_00659370 (placeholder name for 00659370 from the identity tier; body byte-proved against the native headers by the placeholder lane)"
     ]
    }
   ]
