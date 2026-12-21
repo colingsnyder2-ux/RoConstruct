@@ -182,11 +182,11 @@ namespace RBX
 		void requestStop();                       // 00554330
 	private:
 		void runProc(boost::shared_ptr<DataModel> dataModel);
-		void stepDataModel(boost::shared_ptr<DataModel> dataModel); // INFERRED: 00554880 placeholder; runProc body measured byte-exact (437 B) with these three callee decls
-		bool waitForRunViews();                                       // INFERRED: 00554ed0 placeholder (same note); returns bool in the exe (native RunServiceSubs.cpp: ?..AAE_NXZ), runProc ignores it
-		void sleepFor(double throttle);                        // INFERRED: 00554e10 placeholder (same note)
+		void stepDataModel(boost::shared_ptr<DataModel> dataModel);   // INFERRED: name from the function's behavior (00554880)
+		bool waitForRunViews();   // INFERRED: name from the function's behavior (00554ed0)
+		void sleepFor(double throttle);   // INFERRED: name from the function's behavior (00554e10)
 	public:
-		void adjustThrottle(double throttle);   // INFERRED: 005550a0, placeholder name (identity tier), body byte-proved (Inferred_005550a0.cpp)
+		void adjustThrottle(double throttle);   // INFERRED: name from the function's behavior (005550a0)
 	public:
 		void sub_00554460();   // INFERRED: 00554460, placeholder name (identity tier), body byte-proved (Inferred_00554460.cpp)
 	};
