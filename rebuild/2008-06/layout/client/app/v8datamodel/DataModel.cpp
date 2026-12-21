@@ -655,3 +655,28 @@ template void RBX::Reflection::SignalDescImpl<2, void(boost::shared_ptr<RBX::Ins
 	boost::shared_ptr<RBX::Instance>,
 	int);
 
+// ---- merged from DataModel_clearContents.cpp ----
+namespace RBX
+{
+	void DataModel::clearContents()
+	{
+		workspace->setMouseCommand(NULL);
+		workspace->removeAllChildren();
+		workspace->setCamera(NULL);
+		starterPackService->removeAllChildren();
+		if (Teams* teams = find<Teams>())
+			teams->removeAllChildren();
+		if (SpawnerService* spawners = find<SpawnerService>())
+			spawners->ClearSpawners();
+		if (ChangeHistoryService* history = find<ChangeHistoryService>())
+			history->reset();
+		if (Lighting* lighting = find<Lighting>())
+			lighting->removeAllChildren();
+		if (ScriptContext* script = find<ScriptContext>())
+		{
+			script->closeState();
+			ScriptContext::propScriptsDisabled.setValue(script, false);
+		}
+	}
+
+}

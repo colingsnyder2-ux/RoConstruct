@@ -58,6 +58,9 @@ extern "C" void __fastcall fn_005fbff0(PartHolder* self, int unusedEdx, PartArg*
 
 // 2008-06 native RBX::Tool (inactive): state-walk members of the original Tool unit 005fd3a0..006004d0.
 #include "v8datamodel/Tool.h"
+#include "LocalBackpack2008/LocalBackpack2008.h"
+#include "v8datamodel/Backpack.h"
+#include "Network/Players.h"
 
 namespace RBX
 {
@@ -126,4 +129,11 @@ namespace RBX
 		}
 		while ((int)desiredState != (int)backendToolState);
 	}
+}
+
+// ---- merged from LocalBackpack_cycleUp.cpp ----
+namespace RBX
+{
+	void LocalBackpack::cycleUp() {}
+	void LocalBackpack::cycleDown() {}
 }

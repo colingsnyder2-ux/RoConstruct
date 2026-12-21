@@ -676,3 +676,46 @@ extern "C" RBX::Instance* __fastcall fn_005d7a90(Fn5d7a90Owner* self, int unused
 		? self->instance->findFirstChildByName(std::string("Right Arm"))
 		: 0;
 }
+
+// ---- merged from Humanoid_getIntendedMovementVector.cpp ----
+namespace RBX
+{
+	G3D::Vector3 Humanoid::getIntendedMovementVector(bool setWalkMode)
+	{
+		G3D::Vector3 result = G3D::Vector3::zero();
+
+		if (walkMode == DIRECTION_MOVE)
+		{
+			result = walkDirection;
+		}
+		else if (walkMode == CLICK_TO_MOVE)
+		{
+			PartInstance* torso = getTorso();
+			G3D::Vector3 worldPosition;
+
+			if (torso && hasWalkToPoint(worldPosition))
+			{
+				G3D::Vector3 delta = worldPosition - torso->getCoordinateFrame().translation;
+				worldPosition.x = delta.x;
+				worldPosition.y = delta.y + 3.0f;
+				worldPosition.z = delta.z;
+				float distance = (worldPosition.z * worldPosition.z + worldPosition.x * worldPosition.x) + worldPosition.y * worldPosition.y;
+				worldPosition.y = 0.0f;  // 005d9a50 exact: target stores y=0 before the single sqrtf compare
+				if (sqrtf(distance) < 2.0f)
+				{
+					if (setWalkMode)
+						walkMode = DIRECTION_MOVE;
+
+					result = G3D::Vector3::zero();
+				}
+				else
+				{
+					result = worldPosition.unit();
+				}
+			}
+		}
+
+		return result;
+	}
+
+}

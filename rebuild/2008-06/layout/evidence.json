@@ -25131,30 +25131,6 @@
   "source": "rebuild/2008-06/native-classes/MetadataContainersLifetime.cpp",
   "build": {}
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/PartInstance_2.cpp": {
-  "source": "rebuild/2008-06/native-classes/PartInstanceTouchThisStep.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded",
-     "// RBX::PartInstance::onTouchThisStep (placeholder func_0059d7f0, 171 B) of the PartInstance unit 00598000..005a0000.",
-     "// Identity: the only caller is Workspace::step 005a2580 (005a26a2), which walks the touch / touch-other part Arrays",
-     "// and passes touchOtherParts[i] by value to touchParts[i]; the body fires PartInstance::event_Touched (00976164)",
-     "// through SignalDesc fire 0049d200 on the SignalSource subobject (+0x14) with the part converted to"
-    ]
-   },
-   {
-    "line": 11,
-    "text": [
-     "// 0059d7f0"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/RunStateOwner.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_trim_RunStateOwner.cpp",
   "build": {},
@@ -30572,12 +30548,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/DebugSettings_singleton.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_005b87a0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../layout/libraries/fmod/inc"
-  }
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/Sparkles.cpp": {
   "source": "rebuild/2008-06/native-classes/Sparkles.cpp",
   "build": {},
@@ -31535,21 +31505,6 @@
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT",
      "// 00583570 ModelInstance::getCameraIgnorePrimitives: collectPrimitives 0060f340, then the character's",
      "// ICharacterSubject (+0x14c of Humanoid, from Humanoid::modelIsCharacter 005d9a20) getIgnorePrims (vtable slot 7) adds its own."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/LocalBackpack_cycleUp.cpp": {
-  "source": "rebuild/2008-06/native-classes/Native_LocalBackpackCycle_0047d410.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /DNATIVE_LOCAL_BACKPACK_PENDING"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /DNATIVE_LOCAL_BACKPACK_PENDING",
-     "// 2008-06 LocalBackpack::cycleUp/cycleDown: empty bodies (target 0047d410 is a single `ret`; processAccelerators 00575890 calls it for ']' and '[')."
     ]
    }
   ]
@@ -35036,21 +34991,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
   }
  },
- "rebuild/2008-06/layout/client/app/util/ContentProvider_loadContentToCallback.cpp": {
-  "source": "rebuild/2008-06/native-classes/Inferred_00562530.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
-     "// INFERRED: RBX::ContentProvider::sub_00562530 (placeholder name for 00562530 from the identity tier; body byte-proved against the native headers by the placeholder lane)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/win/AppStartupState.cpp": {
   "source": "rebuild/2008-06/native-classes/NativeAppStartupState.cpp",
   "build": {},
@@ -37051,37 +36991,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/DataModel_clearContents.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n256_client_app_unclassified_DataModelRecovery_00578ef0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD",
-     "// =============================================================================",
-     "// DataModelRecovery_00578ef0.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/unclassified/DataModelRecovery_00578ef0.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/renderlib/Extents_express.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n256_client_app_unclassified_Exact_0060f9b0.cpp",
   "build": {
@@ -37510,45 +37419,6 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD (bare cl, no forced includes)"
   }
- },
- "rebuild/2008-06/layout/client/app/humanoid/Humanoid_getIntendedMovementVector.cpp": {
-  "source": "rebuild/2008-06/native-classes/HumanoidMoveFix2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// HumanoidMoveFix2008: single-function TU with the byte-exact getIntendedMovementVector(bool) 005d9a50",
-     "// (y=0 flatten store + single sqrtf compare). Inserted before Humanoid2008.obj so its COMDAT copy wins;",
-     "// the full Humanoid2008 rebuild currently drifts 5 other bodies (equalValues x3, render2d,",
-     "// onLocalHumanoidEnteringWorkspace) from header changes since that obj was built.",
-     "// 2008-06 native RBX::Humanoid (inactive): one original unit (005d74a0..005dccxx; initializers 007f62d0..007f6950,",
-     "// atexit 007ff300..007ff660). Evidence in native-headers/humanoid/Humanoid2008.h; verified by",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT"
-    ]
-   },
-   {
-    "line": 42,
-    "text": [
-     "// Target: the distance test adds 3.0f (0081e380) to the y difference and the flattened delta",
-     "// (y = 0) is stored before the 2.0f (0081c434) comparison; the delta lives in worldPosition's slot.",
-     "// Rejected: donor body (delta.y = 0 before magnitude; separate delta, 308 bytes); separate",
-     "// G3D::Vector3 delta = worldPosition - torsoPosition with y += 3 (335 bytes, extra 12-byte local);",
-     "// in-place `worldPosition -= translation; worldPosition.y += 3.0f` (339 bytes, stores x'/y'/z' as",
-     "// computed). Batch 25: (1) `-=` with `(worldPosition + G3D::Vector3(0, 3, 0)).magnitude()` -> 337",
-     "// bytes, y' no longer stored but x'/z' stored before the subtractions finish; (2) this form",
-     "// (assignment from operator- plus the temporary magnitude) -> 337 bytes, first divergence insn 63",
-     "// (0x5d9b2f): z' is stored before `fadd 3.0f` and the flattened y = 0 store is scheduled before the",
-     "// squares (target: z' stored after the fadd, y = 0 after the sum, sum order z'^2 + x'^2 + Y^2);",
-     "// (3) assignment from operator- with `worldPosition.y += 3.0f; magnitude()` -> 339 bytes (y = 0",
-     "// placed as the target, but sum order Y^2 last via fld st(2)). PARKED after three hypotheses.",
-     "// Batch 36 rejected: `(Vector3(0, 3, 0) + worldPosition).magnitude()` and a named `raised` temporary with",
-     "// y = 0 before the test (both identical, insn 63); y = 0 moved into the else branch (341 bytes)."
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/network/SimBody_step.cpp": {
   "source": "rebuild/2008-06/native-classes/SimBodyFix2008.cpp",

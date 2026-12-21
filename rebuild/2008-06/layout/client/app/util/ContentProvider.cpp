@@ -378,3 +378,22 @@ extern "C" void fn_0055cfa0(const fn_buffer_0055cfa0* in, fn_buffer_0055cfa0* ou
 	else
 		out->obj_ptr = 0;
 }
+
+// ---- merged from ContentProvider_loadContentToCallback.cpp ----
+void RBX::ContentProvider::sub_00562530(const ContentId& id, boost::function<void(::RBX::RequestResult, std::istream&)> callback)
+{
+	CachedContent* content = loadContent(id, 1, &callback);
+	if (content)
+	{
+		if (content->data)
+		{
+			callback((::RBX::RequestResult)1, static_cast<std::istream&>(std::istringstream(*content->data, std::ios_base::in)));
+		}
+		else
+		{
+			callback(
+				(::RBX::RequestResult)1,
+				static_cast<std::istream&>(std::ifstream(content->filename->c_str(), std::ios_base::in | std::ios_base::binary, _SH_DENYNO)));
+		}
+	}
+}

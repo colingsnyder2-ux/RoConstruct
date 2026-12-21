@@ -656,6 +656,12 @@ extern "C" void fn_007fced0(void)
 
 #include "CRenderSettings.h"
 #include "v8tree/Instance.h"
+#include <string.h>
+#include <boost/shared_ptr.hpp>
+#include "util/Object.h"
+#include "util/StandardOut.h"
+#include <fmod.h>
+#include <fmod_errors.h>
 
 // INFERRED: global property descriptor at 0x0096d464 (MaxShadingQuality); the type is abstract, so it is declared as raw storage and cast.
 extern "C" char g_prop_0096d464[];
@@ -678,5 +684,22 @@ extern "C" void __fastcall fn_00448fd0(CRenderSettings* self, int unusedEdx, flo
     if (*maxQ != *q) {
         *maxQ = *q;
         ((RBX::Instance*)self)->raisePropertyChanged(*(RBX::Reflection::PropertyDescriptor*)g_prop_0096d464);
+    }
+}
+
+// ---- merged from DebugSettings_singleton.cpp ----
+// INFERRED: this is the ERRCHECK(FMOD_RESULT) helper from the FMOD vendor code.
+// INFERRED: the settings class is DebugSettings. Its flag byte at +0x133 is read by raw offset.
+extern "C" void fn_005b87a0(FMOD_RESULT result)
+{
+    if (result != FMOD_OK)
+    {
+        char* settings = reinterpret_cast<char*>(&RBX::DebugSettings::singleton());
+        if (settings[0x133])
+        {
+            char buf[512];
+            strncpy(buf, FMOD_ErrorString(result), 512);
+            RBX::StandardOut::singleton()->print(RBX::MESSAGE_WARNING, "FMOD %d: %s", result, buf);
+        }
     }
 }

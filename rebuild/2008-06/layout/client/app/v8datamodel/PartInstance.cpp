@@ -763,3 +763,12 @@ void RBX::recoveredPVLocalFrame(const PV& source, const G3D::CoordinateFrame& lo
     recoveredFrameMultiply(source.position, local, result.position);
     result.velocity = source.velocityAtPoint(result.position.translation);
 }
+
+// ---- merged from PartInstance_2.cpp ----
+namespace RBX
+{
+	void PartInstance::onTouchThisStep(boost::shared_ptr<PartInstance> other)
+	{
+		event_Touched.fire(this, other);
+	}
+}
