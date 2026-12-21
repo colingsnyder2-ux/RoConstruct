@@ -16673,25 +16673,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/Boosttss_hooks.cpp": {
-  "source": "rebuild/2008-06/native-classes/Boosttss_hooks.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/thread/src"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/thread/src",
-     "// Copyright (C) 2004 Michael Glassford",
-     "// Copyright (C) 2006 Roland Schwarz",
-     "// Use, modification and distribution are subject to the",
-     "// Boost Software License, Version 1.0. (See accompanying file",
-     "// LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/AuthoringSettings.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_trim3_client_app_v8datamodel_AuthoringSettings.cpp",
   "build": {
@@ -46644,6 +46625,25 @@
     "text": [
      "// native-flags: /O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/signals/src",
      "// Boost.Signals library"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/libraries/boost/libs/thread/src/tss_hooks.cpp": {
+  "source": "rebuild/2008-06/native-classes/Boosttss_hooks.cpp",
+  "build": {
+   "flags": "/O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/thread/src"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/thread/src",
+     "// Copyright (C) 2004 Michael Glassford",
+     "// Copyright (C) 2006 Roland Schwarz",
+     "// Use, modification and distribution are subject to the",
+     "// Boost Software License, Version 1.0. (See accompanying file",
+     "// LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)"
     ]
    }
   ]
