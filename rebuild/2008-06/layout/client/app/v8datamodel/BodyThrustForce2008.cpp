@@ -22,7 +22,6 @@
 
 namespace RBX
 {
-	// INFERRED: inline home. Donor tools/rbxgs v8kernel/SimBody.h defines accumulateForce in the class; the 2008 binary
 	inline void SimBody::accumulateForce(const G3D::Vector3& _force, const G3D::Vector3& worldPos)
 	{
 		updateIfDirty();

@@ -1,4 +1,3 @@
-// Donor-derived TU (rbxgs v8datamodel/ToolMouseCommand.cpp) on the native headers with the 2008 compiler; exact functions verified by
 // check_native_class.py (inactive range evidence, not identity/layout gated).
 #include "v8datamodel/ToolMouseCommand.h"
 #include "v8datamodel/PartInstance.h"

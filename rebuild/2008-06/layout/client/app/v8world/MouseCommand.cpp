@@ -76,7 +76,6 @@ bool PartInstance::lockedInPlace() const
 // native-headers/variants/part-embedded/v8datamodel/PartInstance.h (Primitive embedded at +0x228, ahead of native-headers on
 // the include path) with document-swap flags, VS2008 RTM 21022, /fp:fast and /U_RELEASEASSERT (the 2008 ~IMoving
 // assert is compiled out: ~PartInstance 0059b970 has no iMovingManager test). Bodies follow the donor
-// tools/rbxgs PartInstance.cpp shape; every offset comes from the shared native headers, none is invented here.
 // Each definition names the original row it reproduces; the recorder verifies bytes and every call/data target.
 #include "v8world/World.h"
 #include "AppDraw/Draw.h"

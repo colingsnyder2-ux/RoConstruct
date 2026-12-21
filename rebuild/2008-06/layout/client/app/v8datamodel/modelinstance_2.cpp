@@ -34,7 +34,6 @@
 //            (FlagHeight).
 // Unit profile: document-swap flags, /fp:fast (x87 order of updatePrimaryPart / getPrimaryPartInternal) and
 // /U_RELEASEASSERT (rbx_static_cast and RBXASSERT compile to nothing, as in Feature.cpp).
-// Codegen analog: bodies follow the donor tools/rbxgs v8datamodel/ModelInstance.cpp shape; the recorder proves each
 // against the bytes and every call / data target.
 // Prove flags: /U_RELEASEASSERT as stated above (getTypedParent's rbx_static_cast assert otherwise keeps
 // isTopLevelPVInstance out of line in 00584310 / 00584360); {headers}/variants/part-embedded for the 2008 PartInstance /

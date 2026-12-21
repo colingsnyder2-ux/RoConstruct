@@ -57,7 +57,6 @@ extern "C" void __fastcall fn_005fbff0(PartHolder* self, int unusedEdx, PartArg*
 }
 
 // 2008-06 native RBX::Tool (inactive): state-walk members of the original Tool unit 005fd3a0..006004d0.
-// Statement order from donor tools/rbxgs v8datamodel/Tool.cpp (roc_espclaude_cc7153d713b9aac6.cpp.i).
 #include "v8datamodel/Tool.h"
 
 namespace RBX

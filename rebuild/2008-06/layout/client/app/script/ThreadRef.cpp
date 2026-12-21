@@ -6,7 +6,6 @@
 // and luaL_ref(L, LUA_REGISTRYINDEX) 006110c0 (addRef). Callers: WaitingThread 00620cd0 (new ThreadRef 0x20),
 // the LuaSignalBridge connection copy (+0x30 cachedSlotThread). Layout: the donor script/ThreadRef.h (read-only; vptr +0,
 // sync +4, node +0xc, previous +0x10, next +0x14, L +0x18, threadId +0x1c, sizeof 0x20).
-// Bodies follow the donor tools/rbxgs script/ThreadRef.cpp.
 #include "script/ThreadRef.h"
 #include "script/ScriptContext.h"
 #include "lua.h"
@@ -139,7 +138,6 @@ namespace RBX
 // and ?removeRef@FunctionRef@Lua@RBX@@MAEXXZ in work/2008-06/identity-registry.json; the generic
 // Bridge<NodePtr,1>::on_index(lua_State*) at 005a9870 (className 00949730 = "shared_ptr<ThreadRef::Node>") calls 00593be0;
 // both removeRef bodies call luaL_unref(L, LUA_REGISTRYINDEX, ref) 00611170. Layout: script/ThreadRef.h (L +0x18,
-// threadId +0x1c, FunctionRef::functionId +0x20). Bodies follow the donor tools/rbxgs script/ThreadRef.cpp.
 #include "G3D/format.h"
 #include <stdexcept>
 
@@ -205,7 +203,6 @@ namespace RBX {
 // ??0FunctionRef@Lua@RBX@@QAE@ABV012@@Z); callers ScriptContext::closeState 005ae280 (eraseAllRefs) and the
 // LuaSignalBridge slot copy (FunctionRef copy, +0x0c). Layouts: the donor script/ThreadRef.h (Node: first +0, sync +4;
 // ThreadRef: node +0xc, next +0x14, L +0x18; FunctionRef: vtable 0080ebd0, functionId +0x20).
-// Bodies follow the donor tools/rbxgs script/ThreadRef.cpp.
 
 namespace RBX
 {

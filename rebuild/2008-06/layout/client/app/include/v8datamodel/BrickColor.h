@@ -16,7 +16,6 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: generated from the 2007 donor header tools/rbxgs/Client/App/include/v8datamodel/BrickColor.h by header_lane.py; layout verified against BrickColorConversions.cpp,BrickColorColor3.cpp
 #pragma once
 #include <vector>
 #include <map>

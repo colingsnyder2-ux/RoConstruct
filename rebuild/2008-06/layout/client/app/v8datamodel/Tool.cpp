@@ -1,6 +1,5 @@
 // 2008-06 native RBX::Tool (inactive): event, state and grip members of the original Tool unit 005fd3a0..006004d0
 // (the rest is native-classes/Tool.cpp, read-only). Flags copied from Tool.cpp. Shape after the donor
-// tools/rbxgs v8datamodel/Tool.cpp, changed where the 2008 bytes differ (no Handle CanCollide toggle in
 // setBackendToolStateNoReplicate). Evidence for the layout in native-headers/v8datamodel/Tool.h.
 #include "v8datamodel/Tool.h"
 #include "v8datamodel/PartInstance.h"

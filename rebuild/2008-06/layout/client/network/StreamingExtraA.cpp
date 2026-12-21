@@ -15,7 +15,6 @@
 #include <stdexcept>
 
 // StringReceiver / StringSender members of the same Network/Streaming.cpp unit, in the original's address order.
-// Shape after the donor tools/rbxgs/Client/Network/Streaming.cpp; 2008 keeps std::string strings[] arrays (see
 // IdSerializer.h). The original's `stream << (unsigned char)x` is the same unit's operator<< 004a6350
 // (AppUnit49C_2008Streaming.cpp), which it inlines to BitStream::Write<unsigned char> (WriteBits(&x, 8, true)); this
 // unit does not define that operator, so the bodies call Write directly (a codegen analog of the inlined operator).

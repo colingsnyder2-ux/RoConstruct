@@ -32,7 +32,6 @@
 
 namespace RBX
 {
-	// Unit-local copy of the donor tools/rbxgs v8world/JointBuilder.h declaration (that header includes the donor
 	// v8world/Primitive.h, which cannot be combined with Primitive2008.h). 0064d410 ?canJoin@JointBuilder@RBX@@SAPAVJoint@2@PAVPrimitive@2@0@Z.
 	class JointBuilder
 	{

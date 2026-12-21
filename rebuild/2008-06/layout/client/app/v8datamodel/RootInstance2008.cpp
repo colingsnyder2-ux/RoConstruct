@@ -3,7 +3,6 @@
 // /U_RELEASEASSERT, as tests/record_native_app_unit588_2008.py builds it. The earlier flags line spelled the profile as
 // words, so prove.py compiled this unit with no /O2 (batch 26: 47 -> 131 exact with the explicit flags; 32 /Od-only Wml/STL COMDAT matches lost).
 // 2008-06 RBX::RootInstance unit 00590030..005917bb (inactive), against the committed native
-// v8datamodel/RootInstance.h (read-only). Bodies follow the donor tools/rbxgs RootInstance.cpp; every spelling below
 // that differs from the donor is read from the 2008-06 bytes:
 //   * RootInstance layout (from the bytes, matched by the native header): ICameraOwner at +0x288 (vtable 00831c94,
 //     its weak_ptr vector destroyed at +0x28c by ~RootInstance 00590630), ControllersUsed ComputeProp +0x2a8..+0x2c7

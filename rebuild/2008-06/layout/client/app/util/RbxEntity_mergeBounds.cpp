@@ -1,4 +1,3 @@
-// 005fadd0: translated from its byte-exact mined analog against the 2007 rbxgs donor headers (donor_translate.py); byte-proved standalone
 #include <math.h>
 #pragma float_control(precise, off)
 #pragma intrinsic(sqrt)

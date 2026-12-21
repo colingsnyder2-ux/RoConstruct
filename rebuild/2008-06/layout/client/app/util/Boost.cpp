@@ -37,7 +37,6 @@ namespace RBX
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class boost::function1<void,std::basic_string<char,std::char_traits<char>,std::allocator<char> > *,std::allocator<boost::function_base> >;
 
-// 2008-06 util/boost.cpp: RBX::ThreadPrioritySetter (a class local to boost.cpp in the donor rbxgs util/boost.cpp) and
 // its only user run_in_background 00596ea0 (inactive). The other util/boost.cpp bodies (SetThreadName 00595a80,
 // worker_thread, set_thread_name 00596db0) live in ReflectionDescriptors.cpp (another owner); flags line copied from it.
 // ??1ThreadPrioritySetter 00595ae0 is out of line only for the EH unwind funclet 007d2319 (lea ecx,[ebp-0x1c]; jmp),
@@ -51,7 +50,6 @@ namespace RBX
 {
 	void set_thread_name(const char* name); // 00596db0 (ReflectionDescriptors.cpp)
 
-	// Donor rbxgs util/boost.cpp shape: old priority +0x0, success flag +0x4 (00596ef6 / 00596f07).
 	class ThreadPrioritySetter
 	{
 	private:

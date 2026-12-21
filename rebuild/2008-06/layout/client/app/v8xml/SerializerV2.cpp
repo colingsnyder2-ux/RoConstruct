@@ -4,7 +4,6 @@
 // in SerializerV2Load.cpp, flags copied from it and ArchiveBinder.cpp). Identities: registry
 // ?buildIsolationMap@@YAXPAVXmlElement@@AAV?$map@PAVInstance@RBX@@VInstanceHandle@2@...@std@@@Z (external linkage,
 // self-recursive call at 00592892) and ?isolateHandles@SerializerV2@@SAXPAVXmlElement@@@Z. Body shape: donor
-// rbxgs v8xml/SerializerV2.cpp. isolate 00591d30 is in the XmlElement object (next to
 // XmlNameValuePair::replaceHandles 00591c60), so it is only declared here.
 #include "v8xml/XmlElement.h"
 #include "metadata-load/v8xml/SerializerV2.h"

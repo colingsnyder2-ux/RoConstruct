@@ -85,7 +85,6 @@ namespace RBX
 
 		// 004dc040 (vtable 00826e04 slot 9). The static Sky factory 005ebbb0 (cdecl, hidden RCP result, one Sky*
 		// argument: `push [lighting+0x2d4]; push &tmp; call; add esp, 8`) is declared in v8datamodel/Sky.h. Donor name and signature:
-		// tools/rbxgs App/include/v8datamodel/Sky.h `static G3D::ReferenceCountedPointer<G3D::Sky> getG3DSky(Sky*);`
 		// (openrbx: ?getG3DSky@Sky@RBX@@SA?AV?$ReferenceCountedPointer@VSky@G3D@@@G3D@@PAV12@@Z). Shape: openrbx
 		// Client/RbxView/View.cpp View::updateLighting; 2008 evidence: lightingValid +0x44, dataModel +0x14 null test
 		// before 004b3870 (as in suppressSkybox 004dbf00), hasSky +0x240 == 0 releases sky +0x48, otherwise a null sky

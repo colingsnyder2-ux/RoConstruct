@@ -20,7 +20,6 @@
 #include "v8world/SpatialHash2008.h"
 #include <math.h>
 
-// INFERRED: layout of RakNet SystemAddress (tools/rbxgs raknet30 RakNetTypes.h): uint32 binaryAddress, uint16 port.
 struct SystemAddress { unsigned int binaryAddress; unsigned short port; };
 extern const SystemAddress UNASSIGNED_SYSTEM_ADDRESS;
 const SystemAddress UNASSIGNED_SYSTEM_ADDRESS = { 0xFFFFFFFF, 0xFFFF };

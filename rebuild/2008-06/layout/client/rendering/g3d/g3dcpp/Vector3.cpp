@@ -1,6 +1,5 @@
 // 2008-06 native RBX::Network::serialize<T> / deserialize<T> generic instances of the Replicator unit
 // (004acd30..004ae7d0, inactive). Declarations: native-headers/AppUnit49C_2008/Streaming2008.h (template, body not
-// in the header). Bodies are the donor tools/rbxgs/Client/Network/Streaming.h generic ones (read-only): serialize =
 // operator<<(stream, property.getValue<T>()); deserialize = T value; operator>>(stream, value); setValue<T>.
 // The 2008 deserialize guards the setValue with property.getInstance() (cmp [ecx+4],0 in 004adac0), as the
 // BrickColor specialization 004a75b0 does. ConstProperty::getValue<T> / Property::setValue<T> are separate bodies
@@ -73,7 +72,6 @@ namespace RBX
 	}
 }
 
-// 004d6f80: translated from its byte-exact mined analog against the 2007 rbxgs donor headers (donor_translate.py); byte-proved standalone
 #include <G3D/Vector3.h>
 
 struct CSHA1 {

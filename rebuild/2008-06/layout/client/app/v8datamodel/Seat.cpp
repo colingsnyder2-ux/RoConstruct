@@ -68,7 +68,6 @@ namespace RBX
 		}
 	}
 
-	// 0063c8a0 (829 bytes; donor tools/rbxgs v8datamodel/Seat.cpp seatCharacter plus the 2008 torso placement).
 	// PartInstance::getCoordinateFrame 00598cb0, CoordinateFrame ctor 004782d0 / lookAt 00518b90 / operator* 00476700 /
 	// inverse 00478330 / toObjectSpace 0060e8f0, Humanoid::getTorsoPrimitive 005d90a0, Primitive::getAssembly 005e7570
 	// then the inline root clump (+0x24) root primitive (+0x1c), Primitive::setCoordinateFrame 005e8200 /

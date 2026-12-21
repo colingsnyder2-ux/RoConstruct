@@ -1,5 +1,4 @@
 #pragma once
-// 2008-06 native RBX::DebugSettings (inactive). Shape after the donor tools/rbxgs v8datamodel/DebugSettings.h; every
 // base, field, accessor and descriptor below is read from the 2008-06 binary:
 //   RTTI       vtable 0082e6e4 .?AVDebugSettings@RBX@@ -> GlobalSettingsItem<DebugSettings, sDebugSettings> (vtable
 //              0082e2ac) -> DescribedCreatable<DebugSettings, GlobalSettings::Item, sDebugSettings> (0082e534) ->

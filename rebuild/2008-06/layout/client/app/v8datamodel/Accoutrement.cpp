@@ -69,7 +69,6 @@ namespace RBX
 	}
 
 	// 005b0920. Only caller setDesiredState 005b2510 calls it out of line (as Tool::setDesiredState 005ff900 calls
-	// the two-disconnect steps 005fd4c0 / 005fd4e0), while VS2008 /Ob2 inlines a plain body; the rbxgs donor marks
 	// it __declspec(noinline) for the same reason. INFERRED: the attribute is not proven to be original source.
 	__declspec(noinline) void Accoutrement::downFrom_InCharacter()
 	{

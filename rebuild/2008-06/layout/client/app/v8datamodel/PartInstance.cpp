@@ -1,6 +1,5 @@
 // 2008-06 native recovery (inactive): PartInstance property accessors/setters with no other out-of-line definition.
 // Layout from native-headers/variants/part-embedded/v8datamodel/PartInstance.h (Primitive embedded at +0x228, IRenderable at
-// +0x1cc). Bodies follow the donor tools/rbxgs PartInstance.cpp shape, corrected to the 2008 bytes.
 #undef _RELEASEASSERT
 // The 2008 Body / Contact / ContactConnector / GeoPair path of part-embedded v8world/Primitive.h (render3dAdorn
 // showContactPoints loop: Contact slots 8 / 9, ContactConnector +0x8, GeoPair::computePosition 00599250).
@@ -24,7 +23,6 @@
 namespace RBX
 {
 	// Unit-local redeclaration (pattern of BlockBlockContactStep.cpp): Sim::AssemblyState copied from the donor
-	// tools/rbxgs v8world/Assembly.h. That header reaches the donor IPipelined -> Kernel -> Body.h, which cannot sit
 	// next to the 2008 Body2008.h this unit takes through NATIVE_PRIMITIVE_NATIVE_BODY (C2011); the 2008 values are the
 	// same (AssemblyLayout::getSleepStatus, jump tables 0059eb28 / 0059eb3c).
 	namespace Sim
@@ -109,7 +107,6 @@ namespace RBX
 		return primitive.getExtentsLocal();
 	}
 
-	// 00975f89: debug flag (rbxgs patch name showContactPoints), the byte before highlightSleepParts 00975f8a in the
 	// 0x975f89..8f run of PartInstance debug bools; tested first by shouldRender3dAdorn 00599fa0 (00599ff6) and by the
 	// contact loop of render3dAdorn 0059e4d0 (0059e99e). Zero-initialized like its neighbours.
 	bool PartInstance::showContactPoints = false;
@@ -380,7 +377,6 @@ namespace RBX
 	// loop) compiles byte-identical to the target, but the proof binder rejects it: its jump-table label $LN10 binds
 	// to 0064373a instead of the original 005992b1 (a tool label-identity limit, no codegen difference).
 
-	// 0059e4d0: IRenderable override (this = PartInstance + 0x1cc, like shouldRender3dAdorn 00599fa0). Donor rbxgs
 	// PartInstance::render3dAdorn with the 2008 callees: getTopPVController 0059a9e0, Controller::controllerTypeToColor
 	// 00614f80, getPart 0059aa90, Draw::partAdorn 006770f0 / selectionBox(Color4) 00676e00, Primitive::getAssembly
 	// 005e7570 (called twice per sleep block), the 2008 Clump sleep state [[assembly+0x18]] (AssemblyLayout view),

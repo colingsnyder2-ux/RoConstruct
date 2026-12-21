@@ -1,5 +1,4 @@
 #pragma once
-// 2008-06 native RBX::Message and RBX::Hint (inactive). Shape after the donor tools/rbxgs Message.h; every
 // field, virtual and descriptor below is read from the 2008-06 binary:
 //   RTTI       Message vtable 0083dad4 .?AVMessage@RBX@@ -> DescribedCreatable<Message, Instance, sMessage>
 //              (22 bases, IRenderable at +0x130); Hint vtable 00823b6c .?AVHint@RBX@@ ->

@@ -25,7 +25,6 @@ namespace RBX
 		return state == 3 || state == 1 || state == 2;
 	}
 
-	// 005e74c0 (registry func_005e74c0; Primitive.cpp file-level function, openrbx / rbxgs newTouch; onNewTouch calls it
 	// twice): both clumps (+0x5c) read first, myOwner (+0xa4) IMoving slot 1 reportTouches, then the awake test of
 	// either clump's assembly and World::onPrimitiveTouched 005e98c0 through world (+0x58).
 	void newTouch(Primitive* touch, Primitive* touchOther)

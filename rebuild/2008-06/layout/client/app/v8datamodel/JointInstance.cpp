@@ -80,7 +80,6 @@ namespace RBX
 	// 005e3870: DescribedNonCreatable() (005e37d0, ICF-shared), IRenderable, the part[] weak_ptr pair (eh vector
 	// constructor 005e27d0 / 005576e0), joint +0x150, Joint::setJointOwner 006454a0 (IJointOwner base at +0x140), then
 	// both parts from the joint primitives (+0xc / +0x10, PartInstance::fromPrimitive 00599f80, shared_from 00618a40).
-	// Donor: tools/rbxgs v8datamodel/JointInstance.cpp JointInstance(Joint*) plus the AutoJoint(Joint*) part setup.
 	JointInstance::JointInstance(Joint* joint)
 		: joint(joint)
 	{
@@ -207,7 +206,6 @@ void AutoJoint::setPart1(PartInstance* value)
 	}
 }
 
-// 004b15e0: translated from its byte-exact mined analog against the 2007 rbxgs donor headers (donor_translate.py); byte-proved standalone
 #include <new>
 
 struct AggregateChunkTail {

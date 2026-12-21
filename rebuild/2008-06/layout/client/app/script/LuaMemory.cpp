@@ -30,19 +30,16 @@ void Stats::Item::formatValue<G3D::Stopwatch>(const G3D::Stopwatch& sw)
 
 // LuaAllocator realloc lane (application range 005c8930..005c8e30, the LuaAllocator unit: clearHeapMax 005c8930,
 // getHeapStats 005c8960, the singleton_pool<LuaAllocator, 16/32> malloc/free helpers 005c8b60 / 005c8ba0 / 005c8bd0 /
-// 005c8c10 that the realloc calls). Bodies follow the rbxgs / openrbx LuaMemory.cpp analog; lua_newstate receives
 // LuaAllocator::alloc (static) from ScriptContext, which forwards to the member below.
 #include <boost/pool/singleton_pool.hpp>
 #include <algorithm>
 
-// 005c8930 (9 B): rbxgs / openrbx LuaMemory.cpp LuaAllocator::clearHeapMax.
 void LuaAllocator::clearHeapMax()
 {
 	maxHeapSize = 0;
 	maxHeapCount = 0;
 }
 
-// 005c8960 (38 B, ret 0x10; caller ScriptContext stats 005aefa0 unit): rbxgs / openrbx LuaMemory.cpp
 // LuaAllocator::getHeapStats, the four fields +0x0 / +0x4 / +0x8 / +0xc in order.
 void LuaAllocator::getHeapStats(size_t& heapSize, size_t& heapCount, size_t& maxHeapSize, size_t& maxHeapCount) const
 {

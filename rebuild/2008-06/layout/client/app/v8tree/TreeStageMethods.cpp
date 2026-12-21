@@ -440,7 +440,6 @@ namespace RBX
 	}
 
 	// 00669d30 ?canBuildJoint@SnapJoint@RBX@@SAPAV12@PAVPrimitive@2@0W4NormalId@2@1@Z (Joints2008.h; registry
-	// func_00669d30; caller JointBuilder::canJoin 0064d410). Donor tools/rbxgs v8world/SnapJoint.cpp: surfaceType
 	// +0xb8 + 4 * face read inline, STUDS 3 against INLET 4 either way round, Joint::canBuildJointTight 00645560,
 	// RigidJoint::faceIdToCoords 00645980 into two CoordinateFrames (004782d0), new(0x88), Joint(p0, p1, c0, c1)
 	// 006455c0 and the SnapJoint vtable 0083e0fc. It lies past the TreeStage rows (00669cf0..) in its own original
@@ -461,7 +460,6 @@ namespace RBX
 	}
 
 	// 00669e20 ?canBuildJoint@WeldJoint@RBX@@SAPAV12@PAVPrimitive@2@0W4NormalId@2@1@Z (Joints2008.h; registry
-	// func_00669e20; caller JointBuilder::canJoin 0064d410). Donor tools/rbxgs v8world/WeldJoint.cpp: either face WELD
 	// (2), canBuildJointTight 00645560, faceIdToCoords 00645980, new(0x88) WeldJoint (vtable 0083e0bc).
 	WeldJoint* WeldJoint::canBuildJoint(Primitive* p0, Primitive* p1, NormalId nId0, NormalId nId1)
 	{

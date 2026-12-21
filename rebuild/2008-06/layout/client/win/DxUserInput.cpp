@@ -681,7 +681,6 @@ namespace RBX
 	}
 }
 
-// 00469340: translated from its byte-exact mined analog against the 2007 rbxgs donor headers (donor_translate.py); byte-proved standalone
 #include <G3D/Vector2.h>
 
 void __cdecl f(G3D::Vector2* result, const int* input)

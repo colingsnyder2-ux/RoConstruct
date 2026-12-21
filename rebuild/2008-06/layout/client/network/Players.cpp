@@ -1,6 +1,5 @@
 // 2008-06 native RBX::Network::Players::chat 0049cb30 (inactive). The Players unit is NetworkPlayers.cpp (its funcChat
 // BoundFuncDesc 009704d8 binds this member); this body is kept in its own unit. Declaration in
-// native-headers/Network/Players.h. Shape after the donor tools/rbxgs Client/Network/Players.cpp Players::chat; callees
 // read from the target: runtime_error 00409d50 ("No local Player to chat from" 00822ad4), BitStream 004a5090,
 // operator<<(uchar) 004a6350 with 0x51 (2008 ID_CHAT_ALL), GuidItem<Instance>::registerGuid 0049bba0, operator<<(const
 // std::string&) 004a6560, operator<<(int) 004a61a0, peer slot 0x34 Send(HIGH_PRIORITY, RELIABLE, channel 2,
@@ -366,7 +365,6 @@ namespace RBX
 		// makeGuidString 005a80d0 fills +0x00 (EH states 1..4 follow the member order).
 		// 0049acd0 (registry placeholder func_0049acd0): static Players::getPlayerFromCharacter (callers include
 		// SpawnLocation touched 005d1ec0 and Inferred_006195b0): find<Players> 00491d50, shared_from 00618a40,
-		// playerFromCharacter 00498030. Donor tools/rbxgs Players.cpp shape.
 		Player* Players::getPlayerFromCharacter(Instance* character)
 		{
 			Players* players = ServiceProvider::find<Players>(character);
@@ -395,7 +393,6 @@ namespace RBX
 // insert at begin (_Buynode 00497860, _Incsize 00496ff0) = chatHistory.push_front (+0x178), then while size (+0x190) >
 // (unsigned) GameSettings::singleton() 0044bee0 ->chatHistory (+0x130) erase(--end()) 00498870 (= pop_back), then a
 // by-value copy 00496480 for Notifier<Players, ChatMessage>::raise 00496d90 (+0x130), then the Player "Chatted" signal
-// 0096fca0 fire 0049d2b0 (source.get() as SignalSource, message, destination). Shape: donor tools/rbxgs Players.cpp.
 // BLOCKED (guard): native Network/Player.h (not this batch's file) does not declare the signal; NetworkPlayer.cpp
 // defines it as a file-static `event_Chatted` (0096fca0). Proposal: declare
 // `static Reflection::SignalDesc<Player, void(std::string, boost::shared_ptr<Instance>)> event_Chatted; // 0096fca0`

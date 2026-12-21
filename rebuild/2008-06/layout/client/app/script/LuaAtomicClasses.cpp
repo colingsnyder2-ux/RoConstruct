@@ -816,7 +816,6 @@ template int Bridge<G3D::Color3, true>::on_newindex(lua_State*);
 //   007f29a0 children -> 00973f08   007f29d0 GetChildren -> 00973db8   (both 005580e0)
 //   007f2a00 IsDescendantOf("ancestor") 00557890 -> 00973df8
 //   007f2a30 IsAncestorOf("descendant") 00557640 -> 00973d70
-// Strings from the original .rdata; donor tools/rbxgs Client/App/v8tree/Instance.cpp lines 15-21 declare the same
 // statics (its 2013 spelling "IsDescendentOf" / "descendent" differs from the 2008-06 literals used here).
 #include "v8tree/Instance.h"
 #include "reflection/function.h"
@@ -854,7 +853,6 @@ const RBX::Name& tag_y_offset = RBX::Name::declare("y_offset", -1);
 //   007f33b0: push security 0 / push "name" 0081c968 / push "service" 0082f818 / push 0, push 005729c0
 //             (findServiceByClassNameString, 8-byte member pointer) / mov ecx, 00974d28 / call BoundFuncDesc ctor 00572f00
 //   007f33e0: the same with "GetService" 0082f820 -> object 00974ce0
-// Donor tools/rbxgs Client/App/v8tree/Service.cpp line 9 declares func_GetService the same way.
 #include "v8tree/Service.h"
 
 namespace RBX

@@ -1,6 +1,5 @@
 // RBX::Constants::getJointK, 2008-06 v8kernel Constants unit (after getKmsMaxJointForce 00649670).
 // Identity: work/2008-06/identity-registry.json decorated-signature ?getJointK@Constants@RBX@@SA?BMABVVector3@G3D@@_N@Z;
-// callers Primitive::computeJointK 005e7580. Body after the donor tools/rbxgs v8kernel/Constants.cpp:
 // Math::sortVector3 005df1b0, the __forceinline getClippedSortedSize (Vector3::max against (1,1,1), inlined),
 // getJointKMultiplier 00649390, scale 960000.0f (0084b038).
 #include "v8kernel/Constants.h"

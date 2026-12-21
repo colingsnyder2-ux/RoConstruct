@@ -178,7 +178,6 @@ public:
     Instance* findFirstChildByNameRecursive(const std::string&) const;   // INFERRED: 005581b0 (header gap; no registry name; called by findFirstChildByName2 00558970)
     Instance* findFirstChildByClassName(std::string) const; // 0046ae30; name provisional.
     // Lua-bound wrappers of the reflection function descriptors (initializers 007f2910..007f2a30). INFERRED names:
-    // donor tools/rbxgs include/v8tree/Instance.h (inline there; the 2008-06 binary has out-of-line bodies).
     boost::shared_ptr<Instance> findFirstChildByName2(std::string findName, bool recursive);   // registry symbol
     boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > getChildren2();   // 005580e0
     bool isDescendentOf2(boost::shared_ptr<Instance> ancestor);   // 00557890

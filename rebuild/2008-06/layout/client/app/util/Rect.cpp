@@ -9,7 +9,6 @@ namespace RBX
 	// 005ceea0 (registry func_005ceea0; caller HealthHud::render2d 006568e8). Statement shape from the 2007
 	// openrbx Client/App/util/Rect.cpp positionPoint(Location, Location): center, then the two switches; the
 	// y switch's `case CENTER: return point;` is the dead `sub edx, 3` compare before the shared ret (005ceee5).
-	// Retires the donor-header copy in OgreAuto_RBX_Rect.cpp (no /Ob2 /Oy /GF flags, rbxgs util/Rect.h).
 	G3D::Vector2 Rect::positionPoint(Location xLocation, Location yLocation) const
 	{
 		G3D::Vector2 point = center();
