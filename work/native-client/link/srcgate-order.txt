@@ -189,7 +189,7 @@ client_app_script_ScriptContext.cpp.obj
 client_app_util_Http.cpp.obj
 client_rendering_g3d_glg3dcpp_Shader.cpp.obj
 client_win_CChatPromptWindow.cpp.obj
-client_clientbase_Reflectionmetadata.cpp.obj
+client_app_reflection_Reflectionmetadata.cpp.obj
 client_app_v8datamodel_CRenderSettingsDescribed.cpp.obj
 client_app_v8datamodel_GlobalSettingsItem.cpp.obj
 client_win_App.cpp.obj
@@ -217,7 +217,7 @@ libraries_g3d_source_g3dcpp_textinput.cpp.obj
 client_app_v8datamodel_RotateP.cpp.obj
 client_app_v8datamodel_AutoRecover_008001d0.cpp.obj
 client_rendering_g3d_glg3dcpp_Tonemap.cpp.obj
-client_clientbase_MetadataReflectionSingleton.cpp.obj
+client_app_reflection_MetadataReflectionSingleton.cpp.obj
 client_rendering_g3d_glg3dcpp_G3DMD2Model.cpp.obj
 client_app_util_MathRadWrap.cpp.obj
 client_rendering_g3d_g3dcpp_debugAssert.cpp.obj
@@ -1321,8 +1321,8 @@ client_app_reflection_RefPropDescriptor_Instances.cpp.obj
 client_network_Streaming.cpp.obj
 client_network_StreamingExtraA.cpp.obj
 client_network_Streaming__00449440.cpp.obj
-client_v8datamodel_Name_callDoDeclare_sRotate.cpp.obj
-client_v8datamodel_Name_callDoDeclare_sRotateP.cpp.obj
+client_app_v8datamodel_Name_callDoDeclare_sRotate.cpp.obj
+client_app_v8datamodel_Name_callDoDeclare_sRotateP.cpp.obj
 client_network_TreeNodeRemoveChildren.cpp.obj
 client_network_StdList_AbuseReportMessage_insert.cpp.obj
 client_network_Vec4Result.cpp.obj
@@ -1378,8 +1378,8 @@ client_rbxview_ViewNewPartUpdateMesh.cpp.obj
 client_rbxview_ViewNewWedgeMesh.cpp.obj
 client_rbxview_SignalSlotWrapper.cpp.obj
 client_rbxview_materialfactory.cpp.obj
-client_rbxviewbase_BoostSlot_Bool.cpp.obj
-client_rbxviewbase_ViewBase.cpp.obj
+client_rbxview_BoostSlot_Bool.cpp.obj
+client_rbxview_ViewBase.cpp.obj
 client_rendering_appdraw_AdornG3D.cpp.obj
 client_rendering_appdraw_AdornRbxGfx.cpp.obj
 client_rendering_appdraw_AdornRbxGfxExtraA.cpp.obj
@@ -1534,7 +1534,7 @@ client_rendering_renderlib_mesh_2.cpp.obj
 client_rendering_renderlib_G3D_ArrayVector3_clear.cpp.obj
 client_app_v8datamodel_OgreQuaternion_methods.cpp.obj
 client_network_ClientProxy.cpp.obj
-client_v8datamodel_Name_callDoDeclare_sLocalBackpack.cpp.obj
+client_app_v8datamodel_Name_callDoDeclare_sLocalBackpack.cpp.obj
 client_win_LDrawPart.cpp.obj
 client_rendering_rbxogre_OgreGeometryContext.cpp.obj
 client_app_v8datamodel_StdMap_InstancePtr_HistoryItem.cpp.obj
