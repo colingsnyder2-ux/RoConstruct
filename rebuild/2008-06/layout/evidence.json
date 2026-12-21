@@ -21550,37 +21550,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/unclassified/SubchatE.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n261_client_app_unclassified_SubchatE.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr-strlen /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr-strlen /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string",
-     "// =============================================================================",
-     "// SubchatRecovery2008E.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/unclassified/SubchatE.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/unclassified/WinOstream.cpp": {
   "source": "rebuild/2008-06/native-classes/WinRecovery2008Ostream.cpp",
   "build": {
@@ -23801,17 +23770,6 @@
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/app/unclassified/Minedxtp1122libstrlenrocaboutnativedhtmlhtml79ce9ad77dc69b53.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/Minedxtp1122libstrlenrocaboutnativedhtmlhtml79ce9ad77dc69b53.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0069ffae.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0069fd02.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /GS /EHsc /MD /D_AFXDLL /D_XTP_STATICLINK /D_DLL /D_LIB /I{headers}/../../../tools/libs/xtp-11.2.2/Source /I{headers}/../../../tools/libs/mfc-9.0/atlmfc/include /FICommon/XTPDLLExports.h /FIXTToolkitPro.h"
   },
   "notes": []
  },
@@ -32116,21 +32074,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/Minedxtp1122sharedmfcrocclaudeM03fc5222fed44800.cpp": {
-  "source": "rebuild/2008-06/native-classes/Minedxtp1122sharedmfcrocclaudeM03fc5222fed44800.cpp",
-  "build": {
-   "flags": "/O2 /GS /EHsc /MD /D_AFXDLL /D_XTP_STATICLINK /D_DLL /I{headers}/../../../tools/libs/xtp-11.2.2/Source /I{headers}/../../../tools/libs/mfc-9.0/atlmfc/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS /EHsc /MD /D_AFXDLL /D_XTP_STATICLINK /D_DLL /I{headers}/../../../tools/libs/xtp-11.2.2/Source /I{headers}/../../../tools/libs/mfc-9.0/atlmfc/include",
-     "// 2008-06 native Minedxtp1122sharedmfcrocclaudeM03fc5222fed44800 (inactive): mined exact source xtp-11.2.2-shared-mfc roc_claudeM_03fc5222fed44800.cpp, verbatim."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/FunctorInst_004dba40.cpp": {
   "source": "rebuild/2008-06/native-classes/FunctorInst_004dba40.cpp",
   "build": {
@@ -34749,32 +34692,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/Stg1InstanceClone.cpp": {
-  "source": "rebuild/2008-06/native-classes/Stg1InstanceClone.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// stg1: RBX::Instance::clone 00559350 from the original bytes (replaces the StopgapLuaPush2008 clone, 41%).",
-     "// clone = toNewXmlRoot(this) (SerializerV2::newRootElement 00591a30 + addChild(write())), then fromXmlRoot(root)",
-     "// 00559250 (SerializerV2::isolateHandles 00593480, loadInstances 00593250 into a vector, front or empty), then",
-     "// `delete root`. The stopgap omitted isolateHandles and tested write()'s result.",
-     "// INFERRED: fromXmlRoot is the static Instance::fromXmlRoot of openrbx v8tree/Instance.cpp; the core header does not",
-     "// declare it, so it is a file-local out-of-line function here (the original keeps it out of line: 00559250)."
-    ]
-   },
-   {
-    "line": 24,
-    "text": [
-     "// 00559350"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/W1_ComputePropExtents.cpp": {
   "source": "rebuild/2008-06/native-classes/W1_ComputePropExtents.cpp",
   "build": {
@@ -35055,49 +34972,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/repl"
   },
   "notes": []
- },
- "rebuild/2008-06/layout/client/network/Stg1RefPropJointPart.cpp": {
-  "source": "rebuild/2008-06/native-classes/Stg1RefPropJointPart.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}-parent"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}-parent",
-     "// stg1: RefPropDescriptor<JointInstance,PartInstance> getVariant 00585420 / setVariant 005da5b0 (vftable 0x0083a4d0).",
-     "// Replaces the RefPropertyDescriptor base drafts that the identity registry's vote-name pointed at (33% / 19%): the",
-     "// original bodies are the template overrides instantiated for <JointInstance, PartInstance> (Part0/Part1 props):",
-     "// getVariant = Value(shared_ptr<Instance>(shared_from<PartInstance>(getset->getValue(instance)))), setVariant =",
-     "// setRefValue(instance, value.cast<shared_ptr<Instance>>().get()) (vtable +0x34)."
-    ]
-   },
-   {
-    "line": 30,
-    "text": [
-     "// 00565960: shared by every RefPropDescriptor<X,Y> in the original vtables."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/network/Stg3RefPropInstances.cpp": {
-  "source": "rebuild/2008-06/native-classes/Stg3RefPropInstances.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}-parent"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}-parent",
-     "// stg3: RefPropDescriptor<X,Y> getVariant 00585420 / setVariant 005da5b0 / isWriteOnly 00565960 for the remaining native",
-     "// vtable TUs (Humanoid2008Parts <Humanoid,PartInstance>, Camera <Camera,Instance>, NetworkPlayers <Players,Player>,",
-     "// NetworkPlayer <Player,ModelInstance>). In the original exe every RefPropDescriptor<X,Y> vftable (13 of them) shares these",
-     "// three bodies (identical code), see Stg1RefPropJointPart.cpp for the evidence of each body."
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/rbxview/ViewNewDecalTextureDtors.cpp": {
   "source": "rebuild/2008-06/native-classes/ViewNewDecalTextureDtors.cpp",
@@ -36667,40 +36541,6 @@
    "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
   },
   "notes": []
- },
- "rebuild/2008-06/layout/client/app/unclassified/UnclassifiedMiscBO.cpp": {
-  "source": "out/one-build/native-extras-src/overlay/UnclassifiedMiscBO.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 005aabf0/005aacc0: the former Bridge<AllEnumDescriptorsPtr/EnumDescriptorPtr, true> explicit instantiations are removed: the original exe only has the false (SingletonBridge) enum bridges, defined in ScriptContextRecovery_005aefa0; registry names both bodies Bridge<shared_ptr<ThreadRef::Node>,true>::registerClass."
-    ]
-   },
-   {
-    "line": 10,
-    "text": [
-     "// 005aacc0: explicit instantiation of the class the body at 005aacc0 stores the vftable of (RTTI identity, twin_lane.py, no model)"
-    ]
-   },
-   {
-    "line": 98,
-    "text": [
-     "// Recovered CComCtlWrapper GetProcAddress_* members (cached comctl32 proc addresses)."
-    ]
-   },
-   {
-    "line": 116,
-    "text": [
-     "// SoundChannel::preloadSound 005bc610 and SoundChannel::setSoundId 005bd360 now live in SoundChannel.cpp, the original",
-     "// util/Sound.cpp unit: setSoundId expands releaseChannel 005b97f0 inline, which needs the same translation unit.",
-     "// The earlier draft here called raw addresses and did not compile into either target; nothing is defined here now."
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/unclassified/ViewNewPartMesh2008.cpp": {
   "source": "rebuild/2008-06/native-classes/ViewNewPartMesh2008.cpp",
@@ -51185,28 +51025,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/Stg1TextureIdCtor.cpp": {
-  "source": "rebuild/2008-06/native-classes/Stg1TextureIdCtor.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast",
-     "// stg1: TypedPropertyDescriptor<TextureId> protected ctor 005978a0. The original passes Type::singleton<ContentId>()",
-     "// (56cd80) as the property type, evaluated before the base-ctor arguments: TextureId is a ContentId-typed property."
-    ]
-   },
-   {
-    "line": 11,
-    "text": [
-     "// INFERRED: TextureId properties are typed as ContentId (original ctor 005978a0 evaluates singleton<ContentId>())."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/Deleter_call.cpp": {
   "source": "rebuild/2008-06/native-classes/DisposeFix2008.cpp",
   "build": {
@@ -52746,6 +52564,188 @@
      "// INFERRED: 00412cf0 = factory: p = operator new(0xf0); run the MFC window-class base ctor (006a0e24, an mfc90 import thunk named",
      "//   CMDIChildWnd::CMDIChildWnd in the registry) and set the vtable g_0080e684; returns p (0 if new failed).",
      "//   0045fe10 = returns the address of the static at 0x81a39c (g_0081a39c)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/reflection/RefPropDescriptor_Instances.cpp": {
+  "source": "rebuild/2008-06/native-classes/Stg3RefPropInstances.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}-parent"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}-parent",
+     "// stg3: RefPropDescriptor<X,Y> getVariant 00585420 / setVariant 005da5b0 / isWriteOnly 00565960 for the remaining native",
+     "// vtable TUs (Humanoid2008Parts <Humanoid,PartInstance>, Camera <Camera,Instance>, NetworkPlayers <Players,Player>,",
+     "// NetworkPlayer <Player,ModelInstance>). In the original exe every RefPropDescriptor<X,Y> vftable (13 of them) shares these",
+     "// three bodies (identical code), see Stg1RefPropJointPart.cpp for the evidence of each body."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/reflection/RefPropDescriptor_JointPart.cpp": {
+  "source": "rebuild/2008-06/native-classes/Stg1RefPropJointPart.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}-parent"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}-parent",
+     "// stg1: RefPropDescriptor<JointInstance,PartInstance> getVariant 00585420 / setVariant 005da5b0 (vftable 0x0083a4d0).",
+     "// Replaces the RefPropertyDescriptor base drafts that the identity registry's vote-name pointed at (33% / 19%): the",
+     "// original bodies are the template overrides instantiated for <JointInstance, PartInstance> (Part0/Part1 props):",
+     "// getVariant = Value(shared_ptr<Instance>(shared_from<PartInstance>(getset->getValue(instance)))), setVariant =",
+     "// setRefValue(instance, value.cast<shared_ptr<Instance>>().get()) (vtable +0x34)."
+    ]
+   },
+   {
+    "line": 30,
+    "text": [
+     "// 00565960: shared by every RefPropDescriptor<X,Y> in the original vtables."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/reflection/TypedPropertyDescriptor_TextureId.cpp": {
+  "source": "rebuild/2008-06/native-classes/Stg1TextureIdCtor.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast",
+     "// stg1: TypedPropertyDescriptor<TextureId> protected ctor 005978a0. The original passes Type::singleton<ContentId>()",
+     "// (56cd80) as the property type, evaluated before the base-ctor arguments: TextureId is a ContentId-typed property."
+    ]
+   },
+   {
+    "line": 11,
+    "text": [
+     "// INFERRED: TextureId properties are typed as ContentId (original ctor 005978a0 evaluates singleton<ContentId>())."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Instance_fromXmlRoot.cpp": {
+  "source": "rebuild/2008-06/native-classes/Stg1InstanceClone.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// stg1: RBX::Instance::clone 00559350 from the original bytes (replaces the StopgapLuaPush2008 clone, 41%).",
+     "// clone = toNewXmlRoot(this) (SerializerV2::newRootElement 00591a30 + addChild(write())), then fromXmlRoot(root)",
+     "// 00559250 (SerializerV2::isolateHandles 00593480, loadInstances 00593250 into a vector, front or empty), then",
+     "// `delete root`. The stopgap omitted isolateHandles and tested write()'s result.",
+     "// INFERRED: fromXmlRoot is the static Instance::fromXmlRoot of openrbx v8tree/Instance.cpp; the core header does not",
+     "// declare it, so it is a file-local out-of-line function here (the original keeps it out of line: 00559250)."
+    ]
+   },
+   {
+    "line": 24,
+    "text": [
+     "// 00559350"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/DerivedException.cpp": {
+  "source": "out/one-build/native-extras-src/overlay/UnclassifiedMiscBO.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// 005aabf0/005aacc0: the former Bridge<AllEnumDescriptorsPtr/EnumDescriptorPtr, true> explicit instantiations are removed: the original exe only has the false (SingletonBridge) enum bridges, defined in ScriptContextRecovery_005aefa0; registry names both bodies Bridge<shared_ptr<ThreadRef::Node>,true>::registerClass."
+    ]
+   },
+   {
+    "line": 10,
+    "text": [
+     "// 005aacc0: explicit instantiation of the class the body at 005aacc0 stores the vftable of (RTTI identity, twin_lane.py, no model)"
+    ]
+   },
+   {
+    "line": 98,
+    "text": [
+     "// Recovered CComCtlWrapper GetProcAddress_* members (cached comctl32 proc addresses)."
+    ]
+   },
+   {
+    "line": 116,
+    "text": [
+     "// SoundChannel::preloadSound 005bc610 and SoundChannel::setSoundId 005bd360 now live in SoundChannel.cpp, the original",
+     "// util/Sound.cpp unit: setSoundId expands releaseChannel 005b97f0 inline, which needs the same translation unit.",
+     "// The earlier draft here called raw addresses and did not compile into either target; nothing is defined here now."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/FileVersionInfo.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/Minedxtp1122libstrlenrocaboutnativedhtmlhtml79ce9ad77dc69b53.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0069ffae.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0069fd02.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /GS /EHsc /MD /D_AFXDLL /D_XTP_STATICLINK /D_DLL /D_LIB /I{headers}/../../../tools/libs/xtp-11.2.2/Source /I{headers}/../../../tools/libs/mfc-9.0/atlmfc/include /FICommon/XTPDLLExports.h /FIXTToolkitPro.h"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/shared_count.cpp": {
+  "source": "rebuild/2008-06/native-classes/Minedxtp1122sharedmfcrocclaudeM03fc5222fed44800.cpp",
+  "build": {
+   "flags": "/O2 /GS /EHsc /MD /D_AFXDLL /D_XTP_STATICLINK /D_DLL /I{headers}/../../../tools/libs/xtp-11.2.2/Source /I{headers}/../../../tools/libs/mfc-9.0/atlmfc/include"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS /EHsc /MD /D_AFXDLL /D_XTP_STATICLINK /D_DLL /I{headers}/../../../tools/libs/xtp-11.2.2/Source /I{headers}/../../../tools/libs/mfc-9.0/atlmfc/include",
+     "// 2008-06 native Minedxtp1122sharedmfcrocclaudeM03fc5222fed44800 (inactive): mined exact source xtp-11.2.2-shared-mfc roc_claudeM_03fc5222fed44800.cpp, verbatim."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/MoveRelative.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_n261_client_app_unclassified_SubchatE.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr-strlen /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr-strlen /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string",
+     "// =============================================================================",
+     "// SubchatRecovery2008E.cpp",
+     "// =============================================================================",
+     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
+     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
+     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
+     "//   Path    : rebuild/2008-06/layout/client/app/unclassified/SubchatE.cpp",
+     "//",
+     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
+     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
+     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
+     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
+     "// server match or a runtime gate.",
+     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
+     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
+     "// rebuild/2008-06/layout/evidence.json.",
+     "// ============================================================================="
     ]
    }
   ]
