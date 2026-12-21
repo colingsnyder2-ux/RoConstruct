@@ -3226,7 +3226,7 @@
    {
     "line": 35,
     "text": [
-     "// INFERRED: 0061c790 RBX::Lua::LuaArguments â lua_tolstring(thread, index, 0); on NULL falls back to",
+     "// INFERRED: 0061c790 RBX::Lua::LuaArguments \u00e2\u0080\u0094 lua_tolstring(thread, index, 0); on NULL falls back to",
      "// the char* global at 0x95b1cc (called once by resume 005aeb80 in the error path)"
     ]
    },
@@ -3239,7 +3239,7 @@
    {
     "line": 78,
     "text": [
-     "// INFERRED: volatile â the watchdog thread (005ab4b0) updates it through InterlockedExchange (005ab66b) and",
+     "// INFERRED: volatile \u00e2\u0080\u0094 the watchdog thread (005ab4b0) updates it through InterlockedExchange (005ab66b) and",
      "// resume 005ae0d0 reads it with a plain mov/test; volatile reproduces the ctor 005ae490 store order",
      "// (fstp [0x1c0] before mov [0x1c8]) byte-exactly."
     ]
@@ -20205,7 +20205,7 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Oi- /Ob2 /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL",
-     "// 0044a450 (487 B) and 0044a640 (486 B): std::operator<<(basic_ostream<char>&, const char*) and (â¦, char), the VC2008",
+     "// 0044a450 (487 B) and 0044a640 (486 B): std::operator<<(basic_ostream<char>&, const char*) and (\u00e2\u0080\u00a6, char), the VC2008",
      "// <ostream> padding/formatting instantiations emitted for the 2008 client. The target calls strlen through the msvcr90",
      "// import (char_traits<char>::length not expanded as an intrinsic), so /Oi is absent in this unit.",
      "// The addresses are taken so both templates are instantiated out of line."
@@ -30107,24 +30107,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/util/HttpRecovery_007bca0b.cpp": {
-  "source": "rebuild/2008-06/native-classes/HttpRecovery_007bca0b.cpp",
-  "build": {
-   "flags": "/O1 /Ob2 /Oy- /GF /GS- /EHsc /MD /hotpatch /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O1 /Ob2 /Oy- /GF /GS- /EHsc /MD /hotpatch /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// 2008-06 007bca0b (42 B, ret 8): statically linked MFC 9.0 helper (CSpinButtonCtrl range) that stores a flag byte",
-     "// (+0x14) and a code-page value (+0x44) in the current AFX_MODULE_STATE and, when the flag is 0, switches the CRT to",
-     "// the system ANSI multibyte code page (_setmbcp(_MB_CP_ANSI = -3)); always returns TRUE. Function-map says",
-     "// util/http.cpp; it is MFC library code. Names/layout INFERRED from the body."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8kernel/AggregateChunkBuild2008.cpp": {
   "source": "rebuild/2008-06/native-classes/AggregateChunkBuild2008.cpp",
   "build": {
@@ -30300,14 +30282,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/humanoid/Running__006434f0.cpp": {
-  "source": "work/native-client/layout/roclib-units/006434f0.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/DebugSettings__00562f70.cpp": {
   "source": "work/native-client/layout/roclib-units/00562f70.cpp",
   "build": {
@@ -30316,24 +30290,8 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/DebugSettings__00563090.cpp": {
-  "source": "work/native-client/layout/roclib-units/00563090.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /GS- /EHsc /MD"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/DebugSettings__005630e0.cpp": {
   "source": "work/native-client/layout/roclib-units/005630e0.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /GS- /EHsc /MD"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/GameSettings__0044bee0.cpp": {
-  "source": "work/native-client/layout/roclib-units/0044bee0.cpp",
   "build": {
    "profile": "vendor",
    "flags": "/O2 /GS- /EHsc /MD"
@@ -30372,14 +30330,6 @@
   },
   "notes": []
  },
- "rebuild/2008-06/layout/client/network/Client__0049f030.cpp": {
-  "source": "work/native-client/layout/roclib-units/0049f030.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
-  },
-  "notes": []
- },
  "rebuild/2008-06/layout/client/network/Player__00498e80.cpp": {
   "source": "work/native-client/layout/roclib-units/00498e80.cpp",
   "build": {
@@ -30390,14 +30340,6 @@
  },
  "rebuild/2008-06/layout/client/network/Replicator__0049f200.cpp": {
   "source": "work/native-client/layout/roclib-units/0049f200.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /GS- /EHsc /MD"
-  },
-  "notes": []
- },
- "rebuild/2008-06/layout/client/network/Replicator__004aeac0.cpp": {
-  "source": "work/native-client/layout/roclib-units/004aeac0.cpp",
   "build": {
    "profile": "vendor",
    "flags": "/O2 /GS- /EHsc /MD"
@@ -43738,7 +43680,7 @@
     "line": 1,
     "text": [
      "// 2008-06 native RBX::Network::Server::ClientProxy (inactive): vftable slots 17 and 19 proved byte-equal;",
-     "// slot 16 (replicates, 004a3290, 170 bytes) PARKED â see parking evidence below.",
+     "// slot 16 (replicates, 004a3290, 170 bytes) PARKED \u00e2\u0080\u0094 see parking evidence below.",
      "//",
      "// PARKED: 004a3290 slot 16 replicates(const Instance*) const",
      "//   Target disassembly: sub esp,8; push esi/edi; __RTDynamicCast(object,0,&instanceType,&scriptType,0)",
@@ -43751,7 +43693,7 @@
      "//     in rebuild/2008-06/native-headers/script/Script.h. Both headers are owned by another worker",
      "//     and may not be edited by this lease. A clean reproduction needs either friend/access added by",
      "//     the header owner, or raw-offset views (forbidden by project rules: no raw-offset member access,",
-     "//     no __emit/byte blobs/patched target bytes). Not three failed variants â blocked by private-member",
+     "//     no __emit/byte blobs/patched target bytes). Not three failed variants \u00e2\u0080\u0094 blocked by private-member",
      "//     access, not by compilation. Declare only; do not define until unblocked.",
      "//   Identity row present (unverified lead): ?sub_004a3290@ClientProxy@Server@Network@RBX@@QAE_NPAVInstance@4@@Z -> 004a3290",
      "//",
@@ -47540,6 +47482,64 @@
  "rebuild/2008-06/layout/client/rbxview/queryClickDetectors.cpp": {
   "source": "src/2008-06/00629b20.cpp",
   "build": {},
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/humanoid/Running_staticValue.cpp": {
+  "source": "work/native-client/layout/roclib-units/006434f0.cpp",
+  "build": {
+   "profile": "vendor",
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/network/Client_staticValue.cpp": {
+  "source": "work/native-client/layout/roclib-units/0049f030.cpp",
+  "build": {
+   "profile": "vendor",
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/util/SetCodePage.cpp": {
+  "source": "rebuild/2008-06/native-classes/HttpRecovery_007bca0b.cpp",
+  "build": {
+   "flags": "/O1 /Ob2 /Oy- /GF /GS- /EHsc /MD /hotpatch /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O1 /Ob2 /Oy- /GF /GS- /EHsc /MD /hotpatch /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// 2008-06 007bca0b (42 B, ret 8): statically linked MFC 9.0 helper (CSpinButtonCtrl range) that stores a flag byte",
+     "// (+0x14) and a code-page value (+0x44) in the current AFX_MODULE_STATE and, when the flag is 0, switches the CRT to",
+     "// the system ANSI multibyte code page (_setmbcp(_MB_CP_ANSI = -3)); always returns TRUE. Function-map says",
+     "// util/http.cpp; it is MFC library code. Names/layout INFERRED from the body."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/MutexLock_lock.cpp": {
+  "source": "work/native-client/layout/roclib-units/00563090.cpp",
+  "build": {
+   "profile": "vendor",
+   "flags": "/O2 /GS- /EHsc /MD"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/util/sp_counted_base_release.cpp": {
+  "source": "work/native-client/layout/roclib-units/0044bee0.cpp",
+  "build": {
+   "profile": "vendor",
+   "flags": "/O2 /GS- /EHsc /MD"
+  },
+  "notes": []
+ },
+ "rebuild/2008-06/layout/client/app/util/Iterator_notEqual.cpp": {
+  "source": "work/native-client/layout/roclib-units/004aeac0.cpp",
+  "build": {
+   "profile": "vendor",
+   "flags": "/O2 /GS- /EHsc /MD"
+  },
   "notes": []
  }
 }
