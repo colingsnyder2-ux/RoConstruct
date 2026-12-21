@@ -5,7 +5,7 @@ client_app_util_Exact2_0044a450.cpp.obj
 client_app_tool_Dragger.cpp.obj
 client_app_util_HumanoidStates2.cpp.obj
 client_win_CLuaHtmlView.cpp.obj
-client_network_NetworkReplicator2008StatsItem.cpp.obj
+client_network_NetworkReplicatorStatsItem.cpp.obj
 client_app_v8datamodel_BackpackItem_render2d.cpp.obj
 client_app_v8datamodel_Balancing_onComputeForce.cpp.obj
 client_app_v8datamodel_BodyGyro_computeBalance.cpp.obj
@@ -54,7 +54,7 @@ client_app_script_ScriptContext_openState.cpp.obj
 client_app_tool_RunDragger.cpp.obj
 client_win_CClassImages.cpp.obj
 client_rendering_g3d_g3dcpp_G3DConvexPolyhedron.cpp.obj
-client_app_v8datamodel_Humanoid2008Parts.cpp.obj
+client_app_v8datamodel_HumanoidParts.cpp.obj
 client_app_v8datamodel_TypedPropertyDescriptorValueOrderMember.cpp.obj
 client_app_util_ContentProviderServiceFind.cpp.obj
 client_app_util_Extents.cpp.obj
@@ -129,9 +129,9 @@ client_app_v8tree_TreeStageMethods.cpp.obj
 client_app_gui_UnifiedWidget_processShown_OutOfTitle.cpp.obj
 client_rendering_rbxogre_AdornRbxGfxCylX.cpp.obj
 client_rendering_appdraw_AdornRbxGfxShapes.cpp.obj
-client_app_script_ScriptContext2008State.cpp.obj
+client_app_script_ScriptContextState.cpp.obj
 client_rbxview_ViewNewPartMesh.cpp.obj
-client_app_v8datamodel_LuaBridge2008Instance.cpp.obj
+client_app_v8datamodel_LuaBridgeInstance.cpp.obj
 client_app_gui_GuiItem.cpp.obj
 client_app_v8datamodel_Humanoid.cpp.obj
 client_app_v8datamodel_StatsService.cpp.obj
@@ -153,7 +153,7 @@ client_network_onAppearanceLoaded.cpp.obj
 client_network_InitStatics_NetworkClient.cpp.obj
 client_network_Network_ctor.cpp.obj
 client_network_ClientProxyOnReceive.cpp.obj
-client_network_NetworkClientServer2008Client.cpp.obj
+client_network_NetworkClientServerClient.cpp.obj
 client_rendering_g3d_g3dcpp_G3DGImage_bmp.cpp.obj
 client_win_DxUserInput.cpp.obj
 client_rendering_rbxogre_RenderSceneRender.cpp.obj
@@ -163,7 +163,7 @@ client_rendering_renderlib_RenderBaseMeshLevelSubMesh.cpp.obj
 client_network_raknet30_source_RakPeer.cpp.obj
 client_rendering_g3d_glg3dcpp_G3DWin32Window.cpp.obj
 client_app_v8world_intersects.cpp.obj
-client_app_v8world_ContactUnit2008Manager.cpp.obj
+client_app_v8world_ContactUnitManager.cpp.obj
 client_app_v8world_ContactManager.cpp.obj
 client_app_v8kernel_LeavesPoint.cpp.obj
 client_rendering_renderlib_RenderSceneMethods.cpp.obj
@@ -197,7 +197,7 @@ client_win_BrowserViewExternalRegistration.cpp.obj
 libraries_xtp_RobloxBuild_Common_XTPImageManager_fr.cpp.obj
 client_win_SettingsDialog.cpp.obj
 client_app_util_NormalIdEnums.cpp.obj
-client_app_util_FactoryProductCreators2008Sound.cpp.obj
+client_app_util_FactoryProductCreatorsSound.cpp.obj
 client_app_util_ThreadNameState.cpp.obj
 client_app_reflection_MetadataClassNames.cpp.obj
 client_app_util_StaticClassNames.cpp.obj
@@ -263,7 +263,7 @@ client_app_humanoid_Running_staticValue.cpp.obj
 client_app_v8datamodel_FilteredSelection_ctor.cpp.obj
 client_app_humanoid_PropDescriptor_Humanoid_ctor.cpp.obj
 client_app_reflection_RefPropDescriptorInstance_equalValues.cpp.obj
-client_app_reflection_LuaArguments2008_get.cpp.obj
+client_app_reflection_LuaArguments_get.cpp.obj
 client_app_reflection_MemberDescriptorContainer_mergeMembers.cpp.obj
 client_app_reflection_Reflection_function.cpp.obj
 client_app_reflection_Reflection_property.cpp.obj
@@ -485,8 +485,8 @@ client_app_v8datamodel_CreatorsDecalTextureMessage.cpp.obj
 client_app_v8datamodel_DoubleValue_defaultValue.cpp.obj
 client_app_v8datamodel_LocalBackpack_cycleUp.cpp.obj
 client_app_v8datamodel_InstanceHandle_ctor_RefIO.cpp.obj
-client_app_v8datamodel_NetworkClientServer2008Peer.cpp.obj
-client_app_v8datamodel_NetworkReplicator2008Items.cpp.obj
+client_app_v8datamodel_NetworkClientServerPeer.cpp.obj
+client_app_v8datamodel_NetworkReplicatorItems.cpp.obj
 client_app_v8datamodel_Backpack_scriptShouldRun.cpp.obj
 client_rendering_g3d_g3dcpp_Globals_stringTables.cpp.obj
 client_app_v8datamodel_Globals_registryAndCaches.cpp.obj
@@ -629,7 +629,7 @@ client_app_util_DocumentException.cpp.obj
 client_app_util_RbxEntity_mergeBounds.cpp.obj
 client_network_PhysicsSender_resetPartItem.cpp.obj
 client_app_util_Face.cpp.obj
-client_app_util_FactoryProductCreators2008Html.cpp.obj
+client_app_util_FactoryProductCreatorsHtml.cpp.obj
 client_app_util_Function.cpp.obj
 client_app_util_BoostSlot_InstancePropertyChanged.cpp.obj
 client_app_util_GuiContentProviderState.cpp.obj
