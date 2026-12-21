@@ -52,7 +52,7 @@ namespace RBX
 					inBitstream >> id.index;
 
 					Instance* player = NULL;
-					GuidItem<Instance>::sub_0049ba80(id, player);
+					GuidItem<Instance>::lookupByGuid(id, player);
 
 					std::string message;
 					inBitstream >> message;

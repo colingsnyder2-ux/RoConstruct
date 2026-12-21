@@ -141,7 +141,7 @@ namespace RBX
 
 namespace RBX { class Instance; }
 
-void RBX::GuidItem<RBX::Instance>::sub_004b3dd0(const RBX::Guid::Data& data)
+void RBX::GuidItem<RBX::Instance>::setGuid(const RBX::Guid::Data& data)
 {
     this->~GuidItem();
     guid.assign(data);

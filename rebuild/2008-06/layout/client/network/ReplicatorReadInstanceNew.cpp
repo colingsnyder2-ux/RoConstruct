@@ -47,7 +47,7 @@ namespace RBX
 
 			boost::shared_ptr<Instance> instance;
 			Instance* existing;
-			if (GuidItem<Instance>::sub_0049ba80(id, existing))
+			if (GuidItem<Instance>::lookupByGuid(id, existing))
 			{
 				if (!existing)
 					reportNullBinding(id, counter0, lastReceivedName);

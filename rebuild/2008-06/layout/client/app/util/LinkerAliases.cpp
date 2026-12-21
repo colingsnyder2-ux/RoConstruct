@@ -637,7 +637,7 @@
 #pragma comment(linker, "/alternatename:?stringConstruct@@3P6EXPAXPBD@ZA=__imp_??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z")
 #pragma comment(linker, "/alternatename:?string_c_str@@3P6EPBDPBUString@@@ZA=__imp_?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ")
 #pragma comment(linker, "/alternatename:?sub_00469340@@YA?AVVector2@G3D@@ABUDxDeviceObjectData@@@Z=?f@@YAXPAVVector2@G3D@@PBH@Z")
-#pragma comment(linker, "/alternatename:?sub_0049ba80@?$GuidItem@VInstance@RBX@@@RBX@@SA_NABUData@Guid@2@AAPAVInstance@2@@Z=?lookup@@YA_NABUGuid@@PAI@Z")
+#pragma comment(linker, "/alternatename:?lookupByGuid@?$GuidItem@VInstance@RBX@@@RBX@@SA_NABUData@Guid@2@AAPAVInstance@2@@Z=?lookup@@YA_NABUGuid@@PAI@Z")
 #pragma comment(linker, "/alternatename:?sub_005c8b00@@YAPAXXZ=?instance@?$singleton_default@Upool_type@?$singleton_pool@VLuaAllocator@@$0BA@Udefault_user_allocator_new_delete@boost@@Vwin32_mutex@pool@details@3@$0CA@@boost@@@pool@details@boost@@SAAAUpool_type@?$singleton_pool@VLuaAllocator@@$0BA@Udefault_user_allocator_new_delete@boost@@Vwin32_mutex@pool@details@3@$0CA@@4@XZ")
 #pragma comment(linker, "/alternatename:?textConstruct@@3Q6EXPAUText@@@ZA=__imp_??0?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@QAE@XZ")
 #pragma comment(linker, "/alternatename:?textData@@3Q6EPBDPBUText@@@ZA=__imp_??B?$CSimpleStringT@D$00@ATL@@QBEPBDXZ")

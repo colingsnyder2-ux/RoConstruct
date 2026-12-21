@@ -43,7 +43,7 @@ namespace RBX
 	}
 	template void GuidItem<Instance>::registerGuid();
 
-	template<class T> bool GuidItem<T>::sub_0049ba80(const Guid::Data& id, T*& item)
+	template<class T> bool GuidItem<T>::lookupByGuid(const Guid::Data& id, T*& item)
 	{
 		if (id.scope == &Name::getNullName()) {
 			item = NULL;
@@ -60,13 +60,13 @@ namespace RBX
 		item = NULL;
 		return false;
 	}
-	template bool GuidItem<Instance>::sub_0049ba80(const Guid::Data& id, Instance*& item);
+	template bool GuidItem<Instance>::lookupByGuid(const Guid::Data& id, Instance*& item);
 }
 
 struct Guid;
 bool lookup(const Guid& key, unsigned int* result)
 {
-	return RBX::GuidItem<RBX::Instance>::sub_0049ba80(
+	return RBX::GuidItem<RBX::Instance>::lookupByGuid(
 		reinterpret_cast<const RBX::Guid::Data&>(key),
 		*reinterpret_cast<RBX::Instance**>(result));
 }

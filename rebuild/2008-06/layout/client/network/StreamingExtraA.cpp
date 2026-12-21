@@ -170,8 +170,8 @@ namespace RBX
 		// BLOCKED: both bodies call the static GuidItem<Instance> registry lookup 0049ba80 (cdecl, ret 0: returns true
 		// with NULL for the null scope Name 00554270, else locks the registry mutex at singleton 009705e8 +0x20 and finds
 		// the Guid::Data), which core util/GuidItem.h does not declare. Proposal: declare it there as
-		// `static bool sub_0049ba80(const Guid::Data& id, T*& item); // INFERRED: 0049ba80` (placeholder name, the
-		// sub_004b3dd0 pattern); this guard's spelling of the call follows that proposal.
+		// `static bool lookupByGuid(const Guid::Data& id, T*& item); // INFERRED: 0049ba80` (placeholder name, the
+		// setGuid pattern); this guard's spelling of the call follows that proposal.
 
 		// 004a8b60 (donor Streaming.h IdSerializer::deserializeInstanceRef(stream, Instance*&, Guid::Data&); identity:
 		// ret 0xc, `this` passed through unchanged to deserializeId 004a70b0, then the registry lookup 0049ba80(id,
@@ -179,7 +179,7 @@ namespace RBX
 		bool IdSerializer::deserializeInstanceRef(RakNet::BitStream& stream, Instance*& instance, Guid::Data& id)
 		{
 			deserializeId(stream, id);
-			return GuidItem<Instance>::sub_0049ba80(id, instance);
+			return GuidItem<Instance>::lookupByGuid(id, instance);
 		}
 #endif
 
@@ -210,7 +210,7 @@ namespace RBX
 			{
 				const Reflection::RefPropertyDescriptor& desc = static_cast<const Reflection::RefPropertyDescriptor&>(property.getDescriptor());
 				Instance* target;
-				if (GuidItem<Instance>::sub_0049ba80(id, target))
+				if (GuidItem<Instance>::lookupByGuid(id, target))
 				{
 					desc.setRefValue(instance, target);
 				}

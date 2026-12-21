@@ -412,7 +412,7 @@ namespace RBX
 // IgnoreBits(8), AbuseReport 00499320, >> submitterID, >> allegedAbuserID, >> comment, AbuseReporter::add 0049c710.
 // Shape: openrbx Client/Network/Players.cpp Players::OnReceive (ROBLOX 0x004b6fc0).
 // BLOCKED (guard): additionally needs the 0049ba80 declaration in core util/GuidItem.h (the NATIVE_GUID_REGISTRY_LOOKUP
-// proposal of AppUnit49C_2008IdSerializerTemplates.cpp: `static bool sub_0049ba80(const Guid::Data& id, T*& item);`).
+// proposal of AppUnit49C_2008IdSerializerTemplates.cpp: `static bool lookupByGuid(const Guid::Data& id, T*& item);`).
 // Measured (batch 45, scratch Player.h + GuidItem.h): 805 B, same instructions; only the frame differs (sub esp 0x68 vs
 // 0x64, one extra 4-byte slot: the original reuses the dead `player` slot +0x60 for the ChatMessage argument's esp save,
 // and the catch-block StandardOut temporaries sit at +0x28/+0x20/+0x34 instead of +0x38/+0x30/+0x1c). Near miss.
@@ -454,7 +454,7 @@ namespace RBX
 					inBitstream >> id.index;
 
 					Instance* player = NULL;
-					GuidItem<Instance>::sub_0049ba80(id, player);
+					GuidItem<Instance>::lookupByGuid(id, player);
 
 					std::string message;
 					inBitstream >> message;
