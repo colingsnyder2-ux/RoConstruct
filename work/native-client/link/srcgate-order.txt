@@ -75,7 +75,7 @@ client_app_v8datamodel_Lighting.cpp.obj
 client_app_v8datamodel_PVInstance.cpp.obj
 client_app_v8datamodel_SurfacePropDescriptor.cpp.obj
 client_app_v8datamodel_Surfaces.cpp.obj
-client_app_v8datamodel__str_match.cpp.obj
+client_app_v8datamodel_ChangeHistoryService_HistoryItem.cpp.obj
 client_app_v8datamodel_modelinstance_2.cpp.obj
 client_app_v8datamodel_workspaceExtraA.cpp.obj
 libraries_mfc_atl_atlmfc_src_atl_AtlFindExtension.cpp.obj
@@ -219,7 +219,7 @@ client_app_v8datamodel_AutoRecover_008001d0.cpp.obj
 client_rendering_g3d_glg3dcpp_Tonemap.cpp.obj
 client_app_reflection_MetadataReflectionSingleton.cpp.obj
 client_rendering_g3d_glg3dcpp_G3DMD2Model.cpp.obj
-client_app_util_MathRadWrap.cpp.obj
+client_app_util_Name_compare_SoundService_updateAmbientReverb.cpp.obj
 client_rendering_g3d_g3dcpp_debugAssert.cpp.obj
 client_app_v8datamodel_WeakReferenceCountedPointer_AggregateChunk.cpp.obj
 client_app_gui_UnifiedWidget_init.cpp.obj
@@ -933,7 +933,7 @@ client_app_v8datamodel_PhysicsService.cpp.obj
 client_app_v8datamodel_PlayerController_onEvent.cpp.obj
 client_app_v8datamodel_PlayerServiceFinds.cpp.obj
 client_app_gui_Players_backendProcessing.cpp.obj
-client_app_gui_Players_findLocalPlayer.cpp.obj
+client_app_gui_DataModel_onDescendentAdded.cpp.obj
 client_app_v8datamodel_PrimaryControllerCommand_doIt.cpp.obj
 client_app_reflection_PropDescriptor_getValue.cpp.obj
 client_app_v8datamodel_Array_assign_ctor.cpp.obj
@@ -1427,7 +1427,7 @@ client_rendering_g3d_g3dcpp_Netaddress.cpp.obj
 client_rendering_g3d_g3dcpp_Plane.cpp.obj
 client_rendering_g3d_g3dcpp_Prompt.cpp.obj
 client_rendering_g3d_g3dcpp_Quat.cpp.obj
-client_rendering_g3d_g3dcpp_ReferenceCount.cpp.obj
+client_rendering_g3d_g3dcpp_GModuleManager.cpp.obj
 client_rendering_g3d_g3dcpp_RegistryUtil.cpp.obj
 client_rendering_g3d_g3dcpp_Sphere.cpp.obj
 client_rendering_g3d_g3dcpp_Stopwatch.cpp.obj
@@ -1544,7 +1544,7 @@ client_app_v8datamodel_machinery.cpp.obj
 client_win_ActiveDocView.cpp.obj
 client_win_AppDocumentStartup.cpp.obj
 client_win_CIDEDocManager_ctor.cpp.obj
-client_win_throwPendingPlayError.cpp.obj
+client_win_CRbxPlayDocTemplate.cpp.obj
 client_win_BinderTemplates.cpp.obj
 client_win_BrowserExternal.cpp.obj
 client_win_BrowserView.cpp.obj
