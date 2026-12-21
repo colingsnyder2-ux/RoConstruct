@@ -28,7 +28,7 @@ bool HumanoidState::canTransition(int event)
     case 13: return !onFloorStep();
     case 15: return value0c <= 0.0f;
     case 14: return flag11;
-    case 16: return sub_00643eb0();
+    case 16: return hasCharacterPart();
     default: return false;
     }
 }
