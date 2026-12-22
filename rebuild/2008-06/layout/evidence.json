@@ -20754,31 +20754,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/renderlib/mesh_2.cpp": {
-  "source": "rebuild/2008-06/native-classes/AggregateChunk2008.cpp",
-  "build": {
-   "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::RenderBase::AggregateChunk leaves (inactive). The RenderBase library is compiled /Od (frame",
-     "// pointer, every local spilled, no inlining), so this unit is built with the /Od profile of the recorder.",
-     "// Rows: cachesShadows 005526d0, castsShadows 00552690, cullable 005526b0, getMesh 00552720, cframe 00552760.",
-     "// ctor 00551f30, dtor 00552160, ??_G 00552780 and getMaterial 005526e0 use the complete RenderBase::MaterialBase from",
-     "// RenderLib/Material2008.h (material owner; Ogre 1.4.5 client include path).",
-     "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-    ]
-   },
-   {
-    "line": 71,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/renderlib/mesh_16.cpp": {
   "source": "rebuild/2008-06/native-classes/RenderBaseMeshShadow2008.cpp",
   "build": {
