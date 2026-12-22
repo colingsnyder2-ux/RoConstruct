@@ -30,6 +30,26 @@
 #include "v8datamodel/DataModel.h"
 #include "script/ScriptContext.h"
 #include "util/StandardOut.h"
+#include <afxdlgs.h>
+#include <afxpriv.h>
+#include "v8xml/XmlElement.h"
+#include "v8xml/SerializerV2.h"
+#include "v8tree/Verb.h"
+#include "v8datamodel/Selection.h"
+#include "v8datamodel/Workspace.h"
+#include "v8datamodel/ChangeHistoryService.h"
+#include "v8datamodel/Visit.h"
+#include "CSaveToRobloxDialog.h"
+#include "StandardVerbs.h"
+#include "util/RunStateOwner.h"
+#include "util/FileSystem.h"
+#include "util/Log.h"
+#include "Network/Players.h"
+#include "CUploadPlaceDialog.h"
+#include <exception>
+#include <fstream>
+#include <shlobj.h>
+#include <shlwapi.h>
 
 void CRobloxDoc::handle_453c30(NMHDR* header, LRESULT* result)
 {
@@ -59,3 +79,25 @@ void CRobloxDoc::handle_453c30(NMHDR* header, LRESULT* result)
 }
 
 template class boost::iostreams::detail::basic_buffer<char,std::allocator<char> >;
+
+// ---- merged from CRobloxDoc_SaveModified.cpp ----
+BOOL CRobloxDoc::SaveModified()
+{
+	if (!workspace || !workspace->getDataModel()) return TRUE;
+	if (!IsModified()) return TRUE;
+	RBX::DataModel::Lock request(getDataModel());
+	bool wasRunning = RBX::ServiceProvider::create<RBX::RunService>(getDataModel().get())->getRunState() == RBX::RS_RUNNING;
+	RBX::ServiceProvider::create<RBX::RunService>(getDataModel().get())->setRunState(RBX::RS_PAUSED);
+	RBX::Visit* visit = RBX::ServiceProvider::find<RBX::Visit>(getDataModel().get());
+	if (!visit || visit->getUploadUrl() == "NoVisit") {
+		SetForegroundWindow(AfxGetMainWnd()->m_hWnd);
+		return CDocument::SaveModified();
+	}
+	if (visit->getUploadUrl().size() == 0) return TRUE;
+	FlashWindow(AfxGetMainWnd()->m_hWnd, FALSE);
+	CPublishAsPlaceDialog dlg(workspace, 0);
+	int result = dlg.DoModal() == IDOK;
+	if (!result && wasRunning)
+		RBX::ServiceProvider::create<RBX::RunService>(workspace->getDataModel().get())->setRunState(RBX::RS_RUNNING);
+	return result;
+}

@@ -28280,21 +28280,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/win/CRobloxDoc_SaveModified.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00455060.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string",
-     "// 00455060 hand-written: single function split from CRobloxDoc.cpp"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/win/CScriptEditor_marshal.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_00465110.cpp",
   "build": {
