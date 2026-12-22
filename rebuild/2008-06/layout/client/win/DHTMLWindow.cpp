@@ -32,6 +32,7 @@
 #include <boost/thread/tss.hpp>
 #include <new>
 #include <afx.h>
+#include "util/Name.h"
 
 // Layout probes (mov eax, imm32; ret) read by tests/record_native_app_leaves2008_dhtml.py.
 
@@ -394,4 +395,16 @@ namespace Reflection {
 template class BoundFuncDesc<RBX::Network::Client, void(int), 1>;
 template class BoundFuncDesc<::DHTMLWindow, void(int), 1>;
 }
+}
+
+// ---- merged from DHTMLWindow_className.cpp ----
+namespace RBX
+{
+	template<class D, const char* N>
+	const Name& NonFactoryProduct<D, N>::className() { return Name::declare<N>(); }
+
+	template<class D, const char* N>
+	const Name& NonFactoryProduct<D, N>::getClassName() const { return className(); }
+
+	template const Name& NonFactoryProduct<Instance, sDHTMLWindow>::getClassName() const;
 }
