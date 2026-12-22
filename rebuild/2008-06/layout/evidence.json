@@ -38407,22 +38407,6 @@
   "source": "rebuild/2008-06/native-classes/Vector3Subtract.cpp",
   "build": {}
  },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/GImage_pasteSubImage.cpp": {
-  "source": "rebuild/2008-06/native-classes/Unit_0050eef0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/variants/g3d-image-2008 /I{headers}/../../../tools/libs/g3d-6.09/source/G3Dcpp /I{headers}/../../../tools/libs/g3d-6.09/source"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// Roblox additions to G3D 6.09 GImage.cpp (same TU as 0050d3c0 blend, 0050d530 pasteSubImage,",
-     "// 0050e280 rotateAndPasteSubImage, 0050eea0 GImage ctor). Function name is descriptive.",
-     "// Included from the verbatim native G3DGImage.cpp (its #line keeps the original .\\G3Dcpp\\GImage.cpp __FILE__ strings and the rbx2008 header set); same TU as the original."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/win/DHTMLWindow_functorManager_3.cpp": {
   "source": "rebuild/2008-06/native-classes/FunctorInst_0041b040.cpp",
   "build": {
@@ -42966,12 +42950,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/GImage_decodePCX.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0050d800.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/variants/g3d-image-2008"
-  }
  },
  "rebuild/2008-06/layout/client/app/tool/ServiceProvider_classIndexFind.cpp": {
   "sources": [
