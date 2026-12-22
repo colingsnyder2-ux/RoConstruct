@@ -7,6 +7,7 @@
 #include "v8world/Joints2008.h"
 #include "v8world/Primitive2008.h"
 #include "util/Profiling.h"
+#include "v8world/World2008.h"
 
 namespace RBX
 {
@@ -355,7 +356,6 @@ namespace RBX
 // `void notifyAssemblyPhysics(Assembly* a, bool on);  // 005e9b80` (INFERRED name) onAssemblyAdded 0064aff0 is
 // IDENTICAL (171 B) and onAssemblyRemoving 0064b0a0 is 263 B with only the getState evaluation-order flip of
 // changeAssemblyState 0064ae90 (target this->getStageType() first, `lea ebp, [edi + 0x180]` hoisted). The declaration
-#include "v8world/World2008.h"
 namespace RBX
 {
 	// setSleepInfo 005e5fe0, resetAccumulators 00613e80 inline test, wakePending (+0x100) insert 005e8c40, then the

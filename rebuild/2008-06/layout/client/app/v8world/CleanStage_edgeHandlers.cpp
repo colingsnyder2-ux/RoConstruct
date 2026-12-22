@@ -100,6 +100,11 @@ extern "C" void __fastcall fn_005cdbf0(Local_005cdbf0* self, int unusedEdx)
 
 // INFERRED: minimal stand-ins; real headers not available.
 #include <new>
+#include "v8world/CleanStage2008.h"
+#include "v8world/JointStage2008.h"
+#include "v8world/Joints2008.h"
+#include <typeinfo>
+#include <string>
 
 namespace RBX {
 struct TextureId {};
@@ -133,9 +138,6 @@ Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
 // 2008-06 native RBX::CleanStage recovery, addresses 0064a420 / 0064a460 / 0064a510 (inactive draft).
 // Statement order from the byte-exact analogs src/2008-06/0064a420.cpp, 0064a460.cpp, 0064a510.cpp.
 // The 2008 bodies have no rbx_static_cast assertion, so the downstream stage is reached with a plain
-#include "v8world/CleanStage2008.h"
-#include "v8world/JointStage2008.h"
-#include "v8world/Joints2008.h"
 
 namespace RBX
 {
@@ -289,8 +291,6 @@ extern "C" void fn_0055edd0(BoundFunctor** self, int a1, int a2)
     f->call(a1, a2, arg);
 }
 
-#include <typeinfo>
-
 // INFERRED: heap-stored functor of size 0x28 (boost::function-style manager)
 struct ManagerVT {
     void (__cdecl *fn)(void* a, void* b, int op);
@@ -349,8 +349,6 @@ extern "C" void __cdecl fn_005613b0(int a, int b, int c)
     }
     *(int*)b = ((int)&g_00944430);
 }
-
-#include <string>
 
 // INFERRED: layout from disassembly (string at 0, int at 0x1c).
 struct ContentId {

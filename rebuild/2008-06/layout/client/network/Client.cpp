@@ -1,5 +1,13 @@
 #include "Network/Client2008.h"
 #include "Network/Players.h"
+#include "AppLeaves2008/Exposer2008.h"
+#include <boost/shared_ptr.hpp>
+#include <string>
+#include <typeinfo>
+#include "Network/API.h"
+#include "security/SecurityContext.h"
+#include "util/standardout.h"
+#include <stdexcept>
 
 namespace RBX
 {
@@ -34,8 +42,6 @@ namespace RBX
 	}
 }
 
-#include "AppLeaves2008/Exposer2008.h"
-
 const char* Exposer::IDTOString(int id)
 {
     Exposer exposer;
@@ -56,9 +62,6 @@ const char* Exposer::IDTOString(int id)
 //     argument, ret 0x18) and execute 004a0780;
 //   * the deleting destructor 004a0690 both BoundFuncDesc vtables share (identical-code folded).
 // The member functions they bind are not needed here: only the descriptor templates are instantiated.
-#include <boost/shared_ptr.hpp>
-#include <string>
-#include <typeinfo>
 
 namespace RBX
 {
@@ -160,10 +163,6 @@ static RBX::Reflection::BoundFuncDesc<NetworkClient, void(std::string, int, int,
 // 00823164, Security::Context::current 00493760 / requirePermission 00489810 (" connect to an extranet game" 00823144),
 // SocketDescriptor(unsigned short, const char*) 004a97e0, rakPeer slot 1 Startup / slot 9 Connect with API::version
 // 00970b8c, runtime_error 00409d50, StandardOut::print "Connecting to %s:%d" 008230f4, updateNetworkSimulator 004ae950.
-#include "Network/API.h"
-#include "security/SecurityContext.h"
-#include "util/standardout.h"
-#include <stdexcept>
 
 namespace RBX
 {

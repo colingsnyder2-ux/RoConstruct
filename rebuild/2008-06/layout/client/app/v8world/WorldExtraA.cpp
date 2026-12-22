@@ -13,6 +13,11 @@
 #include "v8world/IWorldStage.h"
 #include "v8world/JointStage2008.h"
 #include "v8world/CleanStage2008.h"
+#include "v8world/SpatialHash2008.h"
+#include "v8world/Assembly.h"
+#include "v8world/SimJobStage2008.h"
+#include "v8world/SleepStage.h"
+#include "v8world/ClumpStage.h"
 
 namespace RBX
 {
@@ -51,8 +56,6 @@ namespace RBX
 	}
 }
 
-#include "v8world/SpatialHash2008.h"
-#include "v8world/Assembly.h"
 namespace RBX
 {
 	// 005e9170: mov eax, [ecx+0x84] (contactManager); mov ecx, [eax] (spatialHash); mov eax, [ecx+0x78]; ret.
@@ -107,9 +110,6 @@ namespace RBX
 }
 
 // World +0x88 is a CleanStage under the kernel-stages opt-in (first native-flags include; 2008 StageType numbering).
-#include "v8world/SimJobStage2008.h"
-#include "v8world/SleepStage.h"
-#include "v8world/ClumpStage.h"
 namespace RBX
 {
 	// 005e9240: mov ecx, [ecx+0x88]; jmp CleanStage::onJointPrimitiveNulling 0064a420

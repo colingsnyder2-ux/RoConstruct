@@ -26,6 +26,8 @@
 #include "StringCompressor.h"
 #include "RPCMap.h"
 #include "GetTime.h"
+#include <stdio.h>
+#include <string.h>
 char* PacketLogger::UserIDTOString(unsigned char)
 {
 	return "Unknown";
@@ -134,8 +136,6 @@ char* PacketLogger::BaseIDTOString(unsigned char Id)
 /// Software Foundation; either version 2 of the License, or (at your
 /// option) any later version.
 
-#include <stdio.h>
-#include <string.h>
 PacketLogger::PacketLogger()
 {
 	rakPeer=0;

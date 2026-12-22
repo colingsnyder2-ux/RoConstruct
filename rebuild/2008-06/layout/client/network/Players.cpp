@@ -13,6 +13,19 @@
 #include "AppUnit49C_2008/Streaming2008.h"
 #include "BitStream.h"
 #include <stdexcept>
+#include "Network/Client2008.h"
+#include "Network/Server2008.h"
+#include "v8datamodel/ModelInstance.h"
+#include "v8tree/PropertyChanged.h"
+#include "security/SecurityContext.h"
+#include "v8datamodel/Teams.h"
+#include "v8datamodel/Lighting2008.h"
+#include "v8datamodel/PartInstance.h"
+#include "v8datamodel/Workspace.h"
+#include "v8datamodel/BodyMovers.h"
+#include "v8datamodel/DataModel.h"
+#include "script/ScriptContext.h"
+#include "v8datamodel/ClickDetector.h"
 
 namespace RBX
 {
@@ -48,12 +61,6 @@ namespace RBX
 // Verified by tests/record_native_network_players.py. Network::Client / Network::Server come from the native 2008
 // headers Network/Client2008.h / Network/Server2008.h (clientIsPresent 0049fe20, serverIsPresent 004a40d0); they
 // replace the earlier declaration-only stand-ins "Client.h" / "Server.h" (tests/NativeNetworkPlayersPeers.h).
-#include "Network/Client2008.h"
-#include "Network/Server2008.h"
-#include "v8datamodel/ModelInstance.h"
-#include "v8tree/PropertyChanged.h"
-#include "security/SecurityContext.h"
-#include "v8datamodel/Teams.h"
 
 template<class Class>
 class PluginInterfaceAdapter : public PluginInterface
@@ -517,13 +524,10 @@ bool RBX::Network::Players::superSafeOn() const
     return false;
 }
 
-
 namespace RBX
 {
 	namespace Network
 	{
-
-
 
 } }
 
@@ -542,13 +546,6 @@ template class std::vector<RBX::Listener<RBX::Network::Players,RBX::SuperSafeCha
 // private call<ReturnType>() members of the descriptors whose original bodies sit in the owner units
 // (Server 004a49a0, Instance 0055a300, Lighting 005e15d0/005e1700, PartInstance 0059d050, ScriptContext 005ada90,
 // ones of the native reflection/reflection.h (0..2 arguments); explicit class instantiation emits execute + call.
-#include "v8datamodel/Lighting2008.h"
-#include "v8datamodel/PartInstance.h"
-#include "v8datamodel/Workspace.h"
-#include "v8datamodel/BodyMovers.h"
-#include "v8datamodel/DataModel.h"
-#include "script/ScriptContext.h"
-#include "v8datamodel/ClickDetector.h"
 
 using namespace RBX;
 using namespace RBX::Reflection;
@@ -567,7 +564,6 @@ struct Fn0049d450Self {
     char padding[0x1ac];
     int value; // INFERRED: field at +0x1ac compared and stored by target
 };
-
 
 extern "C" void __fastcall fn_0049d450(Fn0049d450Self* self, int unusedEdx, int v)
 {

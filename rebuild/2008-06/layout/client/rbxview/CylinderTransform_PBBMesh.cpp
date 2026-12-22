@@ -6,8 +6,9 @@
 #include "G3D/Vector3.h"
 #include <stddef.h>
 #include <cmath>
-
-
+#include "ViewNew/PBBMesh.h"
+#include "ViewNewBrickBuild2008/BrickMeshCache2008.h"
+#include "RenderLib/ViewBase2008.h"
 
 void CylinderTransform::operator()(G3D::Vector3& vertex,G3D::Vector3& normal,G3D::Vector2& tex,const G3D::Vector3& radius,const G3D::Vector2int16& index)const{
  float angleX=vertex.x/radius.x*0.7853981852531433f;
@@ -25,9 +26,6 @@ void CylinderTransform::operator()(G3D::Vector3& vertex,G3D::Vector3& normal,G3D
 }
 
 // 2008-06 PBBMesh surface constructor; shadow accessor profile inferred from 004f4cb0.
-#include "ViewNew/PBBMesh.h"
-#include "ViewNewBrickBuild2008/BrickMeshCache2008.h"
-#include "RenderLib/ViewBase2008.h"
 
 namespace RBX
 {

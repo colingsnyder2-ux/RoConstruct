@@ -539,7 +539,6 @@ unsigned short SocketLayer::GetLocalPort ( SOCKET s )
  * Refer to the appropriate license agreement for distribution,
  * modification, and warranty rights.
 */
-#include "SocketLayer.h"
 
 bool SocketLayer::socketLayerStarted = false;
 WSADATA SocketLayer::winsockInfo;

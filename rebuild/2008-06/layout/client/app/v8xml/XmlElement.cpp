@@ -1,6 +1,11 @@
 // 2008-06 native XmlElement / XmlWriter leaves (inactive).
 // XmlNameValuePair::setValue(InstanceHandle) 004915e0, setValue(ContentId) 0056c9e0 and XmlElement::addChild(const Name&)
 #include "v8xml/XmlSerializer.h"
+#include "v8xml/XmlElement.h"
+#include "util/TextureId.h"
+#include "util/MeshId.h"
+#include "reflection/reflection.h"
+#include "util/Name.h"
 
 // 0057c810 ?isXsiNil@XmlElement@@QBE_NXZ
 // The attribute walk (first attribute at +0x20, tag reference at +8, sibling link at +0) is findAttribute(name_xsinil)
@@ -35,8 +40,6 @@ int XmlWriter::getHandleIndex(RBX::InstanceHandle h)
 
 	return iter->second;
 }
-
-#include "v8xml/XmlElement.h"
 
 const RBX::Name& value_IDREF_null = RBX::Name::declare("null", 1);     // 007f37c0
 const RBX::Name& value_IDREF_nil = RBX::Name::declare("nil", 2);       // 007f37e0
@@ -226,10 +229,6 @@ bool XmlNameValuePair::isValueType<RBX::ContentId>() const
 // 2008-06 native TypedPropertyDescriptor<T>::writeValue for ContentId, MeshId and TextureId (00615640, identical-code
 // folded across the content-id types; SoundId's is in TypedPropertyContentIdLeftovers.cpp). Flags and includes copied
 // from that sibling unit: with /fp:fast the out-of-line getValue call is inlined away and the body is 37 bytes instead of 124.
-#include "util/TextureId.h"
-#include "util/MeshId.h"
-#include "reflection/reflection.h"
-#include "util/Name.h"
 
 namespace RBX {
 namespace Reflection {

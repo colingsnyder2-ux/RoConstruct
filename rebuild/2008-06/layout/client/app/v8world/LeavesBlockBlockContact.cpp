@@ -5,6 +5,8 @@
 // defined here (see the recorder's blocked list).
 #include "leaves2008/BlockBlockContact2008.h"
 #include "v8kernel/Kernel.h"
+#include "v8world/ContactManager.h"
+#include "v8world/SpatialHash.h"
 
 namespace RBX
 {
@@ -93,8 +95,5 @@ void BlockBlockContact::updateConnectors()
 	}
 }
 }
-
-#include "v8world/ContactManager.h"
-#include "v8world/SpatialHash.h"
 
 void RBX::ContactManager::doStats() { spatialHash->doStats(); }

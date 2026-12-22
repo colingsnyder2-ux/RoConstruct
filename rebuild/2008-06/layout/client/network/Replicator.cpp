@@ -20,7 +20,16 @@
 #include <boost/bind.hpp> // disconnectReplicationData 004afd00 (visitChildren instance 004ae690)
 #include "Network/ReplicatorMarker.h"
 #include "security/SecurityContext.h"
-
+#include "AppUnit4AC/PeerHeartbeat.h"
+#include "Network/Peer2008.h"
+#include <G3D/System.h>
+#include "util/GuidItem.h"
+#include "v8datamodel/Selection.h"
+#include "util/Debug.h"
+#include "v8datamodel/JointInstance.h"
+#include "stats/Stats.h"
+#include "v8tree/Service.h"
+#include <stdlib.h>
 
 namespace RBX
 {
@@ -44,8 +53,6 @@ namespace RBX
 		}
 	}
 }
-
-#include "AppUnit4AC/PeerHeartbeat.h"
 
 // replicators whose +0x2d4d disconnected flag is set (setParent 0055a8f0).
 void checkDisconnect(RBX::Instance* instance)
@@ -71,9 +78,6 @@ Player* Replicator::findTargetPlayer() { return players ? players->getLocalPlaye
 // with the same body this unit held (profilePacketsThread(new CodeProfiler("Packets Thread")), rakPeer.reset(new
 // ProfiledRakPeer(...)), rakPeer->AttachPlugin(this)). The duplicate was removed so the body is kept only once;
 // this unit previously failed to compile (no flags line: ReliabilityLayer.h could not find DS_LinkedList.h).
-
-#include "Network/Peer2008.h"
-#include <G3D/System.h>
 
 namespace RBX
 {
@@ -133,8 +137,6 @@ namespace RBX
 	}
 }
 
-#include "util/GuidItem.h"
-
 namespace RBX { class Instance; }
 
 void RBX::GuidItem<RBX::Instance>::setGuid(const RBX::Guid::Data& data)
@@ -160,9 +162,6 @@ namespace RBX
 	}
 }
 
-#include "v8datamodel/Selection.h"
-#include "util/Debug.h"
-
 namespace RBX {
 // 00568180
 Selection::Selection() : selection(std::vector<boost::shared_ptr<Instance> >()) { setName("Selection"); }
@@ -171,7 +170,6 @@ Selection::Selection() : selection(std::vector<boost::shared_ptr<Instance> >()) 
 }
 
 // 004ac330: forwarding thunk generated from its proven jump target (thunk_lane.py, no model)
-#include "v8datamodel/JointInstance.h"
 
 // INFERRED: sWeld is declared in v8datamodel/JointInstance.h and defined nowhere in the native tree; its value is read from the image.
 namespace RBX { const char sWeld[] = "Weld"; }
@@ -183,8 +181,6 @@ namespace RBX { const char sWeld[] = "Weld"; }
 // ServiceProvider::find<RunService>() 00452c80, Notifier<RunService, Heartbeat>::removeListener 005e5a80 / addListener
 // 004218a0 (identical-code folded), Creatable<Instance>::create<Stats::Item> 004b4e50, "Network" 00824384,
 // Stats::Item::createBoundChildItem(const Profiler&) 005ca240 with profilePacketsThread (+0x13c).
-#include "stats/Stats.h"
-#include "v8tree/Service.h"
 
 namespace RBX
 {
@@ -247,15 +243,7 @@ namespace RBX
 namespace RBX
 {
 
-
-
-
-
-
-
 }
-
-#include <stdlib.h>
 
 // INFERRED: no native headers were provided, so the types below are minimal local stand-ins.
 // The shared_ptr is modelled as a plain {px, pn} pair.

@@ -186,8 +186,6 @@ void RBX::Network::Player::loadCharacterAppearance(bool blocking){
 	}
 }
 
-#include <cstddef>
-
 typedef char appearance_string_size[sizeof(std::string)==28?1:-1];
 typedef char appearance_shared_size[sizeof(boost::shared_ptr<RBX::Instance>)==8?1:-1];
 typedef char appearance_content_size[sizeof(RBX::ContentId)==32?1:-1];

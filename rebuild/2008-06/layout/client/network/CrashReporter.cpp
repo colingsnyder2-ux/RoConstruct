@@ -9,6 +9,11 @@
 #include <stdio.h>
 #include <string.h>
 #include "Network/CrashReporter.h"
+#include <G3D/GImage.h>
+#include "util/ImageContent.h"
+#include <afxwin.h>
+#include <afxdlgs.h>
+#include "CRobloxDoc.h"
 
 bool WriteFileWithDirectories(const char* path, char* data, unsigned dataLength);
 void AddSlash(char* input);
@@ -114,9 +119,6 @@ namespace RBX
     }
 }
 
-#include <G3D/GImage.h>
-#include "util/ImageContent.h"
-
 namespace RBX {
 const Name& getMimeType(const char* filename)
 {
@@ -129,10 +131,6 @@ const Name& getMimeType(const char* filename)
     }
 }
 }
-
-#include <afxwin.h>
-#include <afxdlgs.h>
-#include "CRobloxDoc.h"
 
 void CRobloxDoc::handle_455c30()
 {

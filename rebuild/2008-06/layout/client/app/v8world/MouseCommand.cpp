@@ -8,10 +8,14 @@
 #include "v8world/Primitive.h"
 #include "humanoid/Humanoid2008.h"
 
-
 #undef _RELEASEASSERT
 #include <G3D/AABox.h>
 #include <G3D/CollisionDetection.h>
+#include "v8world/World.h"
+#include "AppDraw/Draw.h"
+#include "AppDraw/HitTest.h"
+#include "tool/Dragger.h"
+#include "util/Math.h"
 
 namespace RBX {
 Surface* PartInstance::getSurface(const G3D::Ray& source, int& faceIndex)
@@ -74,11 +78,6 @@ bool PartInstance::lockedInPlace() const
 // Built by tests/record_native_app_unit598.py against the committed read-only
 // the include path) with document-swap flags, VS2008 RTM 21022, /fp:fast and /U_RELEASEASSERT (the 2008 ~IMoving
 // Each definition names the original row it reproduces; the recorder verifies bytes and every call/data target.
-#include "v8world/World.h"
-#include "AppDraw/Draw.h"
-#include "AppDraw/HitTest.h"
-#include "tool/Dragger.h"
-#include "util/Math.h"
 
 // INFERRED: the shared native util/SurfaceType.h currently stops at GLUE = 4 (proposal sent to its owner: add
 // computeSurfacesNeedAdorn 00599640 (cmp eax, 6 / 8 / 7 for ROTATE / ROTATE_P / ROTATE_V) and WorldJointRotate 00645e40.

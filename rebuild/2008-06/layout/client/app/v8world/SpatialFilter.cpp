@@ -8,7 +8,8 @@
 #include "v8world/Primitive2008.h"
 #define NATIVE_CLUMP_DECL
 #include "v8world/AssemblyLayout.h"
-
+#include "util/Name.h"
+#include "v8world/Contact2008.h"
 
 // 005e6040: real name from the identity registry; body byte-proved against the native headers (named lane)
 
@@ -21,13 +22,8 @@ void __cdecl update(struct Body* a, struct Joint* j, struct Body* c)
 }
 
 // INFERRED: sub_005e7490 (placeholder name for 005e7490 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-#include "util/Name.h"
-#include "v8world/Contact2008.h"
 
 #define NATIVE_PRIMITIVE_NATIVE_BODY
-
-
-
 
 namespace RBX
 {

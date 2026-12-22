@@ -24,6 +24,9 @@
 #define NATIVE_CLUMP_DECL // the native 2008 RBX::Clump / RBX::Assembly (assemblyPrimBegin 005e5fa0 / End 005e5fc0)
 #include "v8world/AssemblyLayout.h"
 #include "v8world/SleepStage2008.h" // SleepStage::getAwakeAssemblies for computeFallen 005e9c40
+#include "LocalBackpack2008/LocalBackpack2008.h"
+#include "util/Name.h"
+#include "v8datamodel/PhysicsService.h"
 
 namespace RBX
 {
@@ -114,13 +117,6 @@ namespace RBX
 		}
 	}
 
-
-
-
-
-
-
-
 	// World::step 005e9fd0): breakableJoints (+0xc4) walked with the iterator advanced before the test (++ 005e9340),
 	// IPipelined::inKernel (currentStage slot 1 == 7, the kernel-stages StageType numbering) and Joint slot 7 isBroken,
 	// then AutoDestroy raised on the +0x20 base (005e99d0) under inJointNotification (+0xa5).
@@ -141,22 +137,6 @@ namespace RBX
 			}
 		}
 	}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 	// INFERRED: file-local helper (no code of its own): the 2008 moving test of an assembly (SleepInfo +0x18 behind a NULL
 	// test, states AWAKE 3 / RECURSIVE_WAKE_PENDING 1 / WAKE_PENDING 2 in that order, as the SleepStage isMoving inline).
@@ -187,24 +167,6 @@ namespace RBX
 		}
 	}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 	// 005e9bb0 (caller World::step 005e9fd0 inside a Profiling::Mark); see World2008.h.
 		void World::sub_005e9bb0()
 	{
@@ -228,27 +190,6 @@ namespace RBX
 			}
 		}
 	}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 	// findStage(SLEEP_STAGE 5) from the first stage (+0x88), the awake assemblies (+0x120), the assembly root primitive's
 	// getCoordinateFrame 005e82c0 translation.y (+0x28) against [0083f8a0], then assemblyPrimEnd 005e5fc0 /
@@ -276,27 +217,6 @@ namespace RBX
 		}
 	}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 	// v8world/Primitive2008.h (worldIndexFunc, friend World) and v8world/ContactManager2008.h (onPrimitiveAdded 0060cc30
 	// / onPrimitiveRemoved 0060cc40, `mov ecx, [ecx]` spatialHash, tail jumps) since batch 46. Measured batch 44 with
 	// scratch copies: both IDENTICAL (005e98f0 69 B, 005ea8b0 99 B). The first stage (+0x88) is the CleanStage
@@ -313,13 +233,6 @@ namespace RBX
 		contactManager->onPrimitiveAdded(p);
 	}
 
-
-
-
-
-
-
-
 	// PartInstance::onAncestorChanged 0059aae0, call at 0059ab21): destroyJoints(p, NULL) 005ea3f0,
 	// ContactManager 0060cc40, first stage 0064a400, primitives.fastRemove (last element moved into p's slot,
 	// resize 00599a70, worldIndex = -1), world = NULL.
@@ -335,18 +248,6 @@ namespace RBX
 
 		p->world = NULL;
 	}
-
-
-
-
-
-
-
-
-
-
-
-
 
 	// World::insertJoint. With both ends set and distinct, an already existing joint between them (Primitive::getJoint
 	// 005e7ce0) is destroyed through destroyJoint 005e9dd0; then the first stage (+0x88) onEdgeAdded (slot 4),
@@ -368,22 +269,6 @@ namespace RBX
 			breakableJoints.insert(j);
 	}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 	// 005e9b80 (`ret 8`): the assembly root primitive ([[a+0x24]+0x1c]) raised on
 	// the +0x40 (AssemblyPhysicsOn) or +0x60 (AssemblyPhysicsOff) notifier base. INFERRED name; see World2008.h.
 		void World::notifyAssemblyPhysics(Assembly* a, bool on)
@@ -403,21 +288,6 @@ namespace RBX
 			Notifier<World, AssemblyPhysicsOff>::raise(e);
 		}
 	}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 }
 
@@ -469,14 +339,7 @@ namespace RBX
 			static_cast<SleepStage*>(jointStage->findStage(IStage::SLEEP_STAGE))->onWakeUpRequest(assembly, value);
 	}
 
-
-
-
-
 }
-
-#include "LocalBackpack2008/LocalBackpack2008.h"
-#include "util/Name.h"
 
 template void RBX::Name::callDoDeclare<RBX::sLocalBackpack>();
 
@@ -488,7 +351,6 @@ template void RBX::Name::callDoDeclare<RBX::sLocalBackpack>();
 // 0, Instance 0092907c, ServiceProvider 0092e15c, 0) succeeds, then tail-jumps to the member create<PhysicsService>()
 // const 004cd7e0 (counted by world-service-actions-secure-trial.json); NULL when no provider is found. Same definition
 // as LocalBackpack2008.cpp / SoundServiceProvider.cpp use for their own service types. Headers are read-only here.
-#include "v8datamodel/PhysicsService.h"
 
 namespace RBX
 {

@@ -17,11 +17,12 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 #include "HuffmanEncodingTree.impl.h"
-struct Thunk_004ce270 : DataStructures::CircularLinkedList<struct HuffmanEncodingTreeNode *> { void sub_004ce270(); };
-void Thunk_004ce270::sub_004ce270() { DataStructures::CircularLinkedList<struct HuffmanEncodingTreeNode *>::Clear(); }
 #include "DS_HuffmanEncodingTree.h"
 #include "DS_Queue.h"
 #include "BitStream.h"
+#include <assert.h>
+struct Thunk_004ce270 : DataStructures::CircularLinkedList<struct HuffmanEncodingTreeNode *> { void sub_004ce270(); };
+void Thunk_004ce270::sub_004ce270() { DataStructures::CircularLinkedList<struct HuffmanEncodingTreeNode *>::Clear(); }
 
 /// \file
 ///
@@ -38,7 +39,5 @@ void Thunk_004ce270::sub_004ce270() { DataStructures::CircularLinkedList<struct 
 /// License as published by the Free
 /// Software Foundation; either version 2 of the License, or (at your
 /// option) any later version.
-
-#include <assert.h>
 
 ////#include <stdio.h>

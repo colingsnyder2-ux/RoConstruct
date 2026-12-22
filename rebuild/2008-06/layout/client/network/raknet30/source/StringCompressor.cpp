@@ -18,6 +18,9 @@
 #include "StringCompressor.h"
 #include "DS_HuffmanEncodingTree.h"
 #include "BitStream.h"
+#include <assert.h>
+#include <string.h>
+#include <memory.h>
 
 StringCompressor* StringCompressor::Instance(void)
 {
@@ -40,9 +43,6 @@ StringCompressor* StringCompressor::Instance(void)
 /// Software Foundation; either version 2 of the License, or (at your
 /// option) any later version.
 
-#include <assert.h>
-#include <string.h>
-#include <memory.h>
 StringCompressor* StringCompressor::instance=0;
 int StringCompressor::referenceCount=0;
 

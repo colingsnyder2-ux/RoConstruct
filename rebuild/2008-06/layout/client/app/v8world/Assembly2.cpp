@@ -2,6 +2,8 @@
 // therefore out of line for SleepStage::onAssemblyAdded 0064aff0 (call at 0064b034). Defining it in
 // SleepStage2008.cpp inlines it there and loses 0064aff0, so it lives in its own unit. Declaration:
 #include "v8world/SleepStage2008.h"
+#include <algorithm>
+#include <G3D/Array.h>
 
 namespace RBX
 {
@@ -23,8 +25,6 @@ namespace RBX
 //  * G3D::Array<Edge*>::resize 005e6540 and append 005e6640 (G3D 6.09 Array.h; EdgeList::insertEdge 005e8990 and the
 //    Assembly rows 005e6ba0 / 005e6c70 call them).
 #undef _RELEASEASSERT
-#include <algorithm>
-#include <G3D/Array.h>
 
 namespace RBX
 {

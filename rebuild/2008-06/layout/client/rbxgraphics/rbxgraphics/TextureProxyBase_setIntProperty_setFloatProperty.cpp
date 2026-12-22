@@ -17,6 +17,7 @@
 // =============================================================================
 
 #include "RbxGraphics/TextureProxyBase2008.h"
+#include "util/Name.h"
 #pragma optimize("", off)
 void RBX::TextureProxyBase::setIntProperty(int v)
 {
@@ -28,8 +29,6 @@ void RBX::TextureProxyBase::setFloatProperty(float value)
 {
     floatProperty = value;
 }
-
-#include "util/Name.h"
 
 #pragma optimize("", off)
 #pragma optimize("", on)

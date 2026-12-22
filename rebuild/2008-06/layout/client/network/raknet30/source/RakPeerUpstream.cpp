@@ -338,7 +338,6 @@ void RakPeer::Ping( const SystemAddress target )
 	PingInternal(target, false, UNRELIABLE);
 }
 
-
 int RakPeer::GetAveragePing( const SystemAddress systemAddress )
 {
 	int sum, quantity;

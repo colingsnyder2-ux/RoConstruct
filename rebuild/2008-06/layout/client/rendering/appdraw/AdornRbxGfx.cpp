@@ -22,6 +22,35 @@
 #include "OgreRbx/VisualEngine2008.h"
 #include "OgreRbx/VRbxFont2008.h"
 #include <OgreViewport.h>
+#include "OgreRbxNode/RbxSceneNode2008.h"
+#include "OgreRbx/RbxEntity2008.h"
+#include "AppUnit67C_2008/RbxSubEntity2008.h"
+#include <OgreSceneManager.h>
+#include <OgreSceneNode.h>
+#include <OgreParticleSystem.h>
+#include <OgreParticleEmitter.h>
+#include <math.h>
+#include <GLG3D/Texture.h>
+#include <OgreTextureManager.h>
+#include <OgreTexture.h>
+#include <OgreMaterialManager.h>
+#include <OgreTechnique.h>
+#include <OgrePass.h>
+#include <stdio.h>
+#include <OgreManualObject.h>
+#include <OgreMesh.h>
+#include <OgreSubMesh.h>
+#include <OgreStringConverter.h>
+#include <OgreResourceGroupManager.h>
+#include <OgreSphere.h>
+#include "OgreRbx/RbxAdornState2008.h"
+#include "CRobloxView.h"
+#include "v8datamodel/DataModel.h"
+#include "RenderLib/ViewNew2008.h"
+#include "OgreRbxNode/TwoDManager2008.h"
+#include <OgreQuaternion.h>
+#include <OgreMatrix4.h>
+#include <new>
 
 namespace RBX
 {
@@ -49,15 +78,6 @@ namespace RBX
 		return G3D::Vector2(bounds.x, bounds.y);
 	}
 }
-
-#include "OgreRbxNode/RbxSceneNode2008.h"
-#include "OgreRbx/RbxEntity2008.h"
-#include "AppUnit67C_2008/RbxSubEntity2008.h"
-#include <OgreSceneManager.h>
-#include <OgreSceneNode.h>
-#include <OgreParticleSystem.h>
-#include <OgreParticleEmitter.h>
-#include <math.h>
 
 namespace RBX
 {
@@ -106,10 +126,6 @@ namespace RBX
 		sparkles.clear();
 	}
 }
-
-#include <GLG3D/Texture.h>
-#include <OgreTextureManager.h>
-#include <OgreTexture.h>
 
 namespace RBX
 {
@@ -190,11 +206,6 @@ namespace RBX
 	}
 }
 
-#include <OgreMaterialManager.h>
-#include <OgreTechnique.h>
-#include <OgrePass.h>
-#include <stdio.h>
-
 namespace RBX
 {
 	// INFERRED: name and the int parameter's meaning (
@@ -216,22 +227,11 @@ namespace RBX
 	}
 }
 
-#include <OgreManualObject.h>
-#include <OgreMesh.h>
-#include <OgreSubMesh.h>
-#include <OgreStringConverter.h>
-#include <OgreResourceGroupManager.h>
-#include <OgreSphere.h>
-#include "OgreRbx/RbxAdornState2008.h"
-
 namespace RBX
 {
 }
 
 // INFERRED: name attachRbxGfxAdorn (CRobloxView.h); member form of AutoRecover_0045b3a0.cpp (was extern "C" fn_0045b3a0).
-#include "CRobloxView.h"
-#include "v8datamodel/DataModel.h"
-#include "RenderLib/ViewNew2008.h"
 
 void CRobloxWnd::attachRbxGfxAdorn()
 {
@@ -241,8 +241,6 @@ void CRobloxWnd::attachRbxGfxAdorn()
 	RBX::AdornRbxGfx* adorn = new RBX::AdornRbxGfx(visualEngine);
 	slot_b4.reset(adorn);
 }
-
-#include "OgreRbxNode/TwoDManager2008.h"
 
 namespace RBX
 {
@@ -295,9 +293,6 @@ namespace RBX
 	}
 }
 
-#include <OgreQuaternion.h>
-#include <OgreMatrix4.h>
-
 namespace RBX
 {
 	namespace
@@ -311,8 +306,6 @@ namespace RBX
 	}
 
 }
-
-#include <new>
 
 namespace RBX
 {

@@ -52,7 +52,6 @@ Edge* Primitive::getFirstEdge() const
     return joints.edges.size() > 0 ? joints.edges[0] : (contacts.edges.size() > 0 ? contacts.edges[0] : NULL);
 }
 
-
 const G3D::CoordinateFrame& Primitive::getCoordinateFrame() const
 {
     return body->getPV().position;
@@ -113,15 +112,7 @@ void Primitive::setController(Controller* _controller)
 // (whose setClump wrote to +0x2c, smashing contacts.otherPrimitives.num and leaving +0x5c clump NULL).
 // dedup: RBX::Primitive::setClump defined in client_app_v8world_V8worldMiscI.cpp.obj
 
-
-
-
-
 // dedup: RBX::Primitive::setCanCollide defined in client_app_v8world_V8worldMiscI.cpp.obj
-
-
-
-
 
 void Primitive::setFriction(float _friction)
 {
@@ -148,9 +139,6 @@ void Primitive::setGuid(const Guid& g)
 }
 
 // dedup: RBX::Primitive::setVelocity defined in client_app_v8world_V8worldMiscI.cpp.obj
-
-
-
 
 }
 

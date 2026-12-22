@@ -12,6 +12,23 @@
 #include "v8world/Joint.h"
 #include "util/Face.h"
 #include "util/Math.h"
+#include <boost/program_options/config.hpp>
+#include <boost/config.hpp>
+#include <boost/program_options/detail/cmdline.hpp>
+#include <boost/program_options/errors.hpp>
+#include <boost/program_options/value_semantic.hpp>
+#include <boost/program_options/options_description.hpp>
+#include <boost/program_options/positional_options.hpp>
+#include <boost/throw_exception.hpp>
+#include <boost/bind.hpp>
+#include <string>
+#include <utility>
+#include <vector>
+#include <cassert>
+#include <cstring>
+#include <cctype>
+#include <cstdio>
+#include <iostream>
 
 namespace RBX
 {
@@ -70,29 +87,6 @@ namespace RBX
 // or copy at http://www.boost.org/LICENSE_1_0.txt)
 
 #define BOOST_PROGRAM_OPTIONS_SOURCE
-#include <boost/program_options/config.hpp>
-
-#include <boost/config.hpp>
-
-#include <boost/program_options/detail/cmdline.hpp>
-#include <boost/program_options/errors.hpp>
-#include <boost/program_options/value_semantic.hpp>
-#include <boost/program_options/options_description.hpp>
-#include <boost/program_options/positional_options.hpp>
-#include <boost/throw_exception.hpp>
-
-#include <boost/bind.hpp>
-
-#include <string>
-#include <utility>
-#include <vector>
-#include <cassert>
-#include <cstring>
-#include <cctype>
-
-#include <cstdio>
-
-#include <iostream>
 
 namespace boost { namespace program_options {
 
@@ -142,9 +136,7 @@ namespace boost { namespace program_options {
         return m_kind;
     }
 
-
 }}
-
 
 namespace boost { namespace program_options { namespace detail {
 
@@ -153,7 +145,6 @@ namespace boost { namespace program_options { namespace detail {
     using namespace std;
     using namespace program_options;
 #endif
-
 
     cmdline::cmdline(const std::vector<std::string>& args)
     {
@@ -235,7 +226,6 @@ namespace boost { namespace program_options { namespace detail {
     {
         m_positional = &positional;
     }
-
 
     vector<option>
     cmdline::run()
@@ -443,7 +433,6 @@ namespace boost { namespace program_options { namespace detail {
         return result;
     }
 
-
     std::vector<option> 
     cmdline::parse_short_option(std::vector<string>& args)
     {
@@ -583,7 +572,5 @@ namespace boost { namespace program_options { namespace detail {
     {
         m_style_parser = s;
     }
-
-
 
 }}}

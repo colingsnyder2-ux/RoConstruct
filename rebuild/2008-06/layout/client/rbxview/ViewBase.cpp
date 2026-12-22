@@ -1,6 +1,15 @@
 // ViewBase.cpp
 // 2008-06 native RBX::ViewBase constructor 004d8a20.
 #include "RenderLib/ViewBase2008.h"
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "RenderLib/ViewNew2008.h"
+#include "v8tree/Instance.h"
 
 namespace RBX
 {
@@ -30,15 +39,6 @@ template class std::auto_ptr<RBX::RenderBase::SceneManager>;
 template class std::auto_ptr<RBX::ViewNew::MaterialFactory>;
 
 // 004d8760: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
-#include "RenderLib/ViewNew2008.h"
-#include "v8tree/Instance.h"
 
 typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,RBX::ViewNew::ViewRbxGfx,boost::shared_ptr<RBX::Instance> >,boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewRbxGfx *>,boost::arg<1> > > F;
 template boost::slot<boost::function<void (boost::shared_ptr<RBX::Instance>), std::allocator<void> > >::slot(const F&);
@@ -57,7 +57,6 @@ struct MatFactory { ~MatFactory(); };
 struct TexTable {
     virtual ~TexTable();
 };
-
 
 extern "C" int __fastcall fn_004b3380(void* self, int unusedEdx);
 extern "C" int fn_004db130(void);

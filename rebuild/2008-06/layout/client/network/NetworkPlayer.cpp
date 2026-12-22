@@ -344,9 +344,6 @@ namespace RBX
 	}
 }
 
-
-
-
 namespace RBX { namespace Reflection {
 		template<class T> T Value::get() const
 		{

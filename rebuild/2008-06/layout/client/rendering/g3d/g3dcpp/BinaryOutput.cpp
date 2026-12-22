@@ -14,6 +14,7 @@
 #include "G3D/fileutils.h"
 #include "G3D/stringutils.h"
 #include "G3D/Array.h"
+#include <exception>
 #ifdef G3D_WIN32
   #include "../zlib/zlib.h"
 #else
@@ -35,7 +36,6 @@ void BinaryOutput::writeBool8(const std::vector<bool>& out, int n) {
     }
 }
 
-
 void BinaryOutput::writeBool8(const Array<bool>& out, int n) {
     writeBool8(out.getCArray(), n);
 }
@@ -49,7 +49,6 @@ void BinaryOutput::write##ucase(const std::vector<lcase>& out, int n) {\
 void BinaryOutput::write##ucase(const Array<lcase>& out, int n) {\
     write##ucase(out.getCArray(), n);\
 }
-
 
 IMPLEMENT_WRITER(UInt8,   uint8)
 IMPLEMENT_WRITER(Int8,    int8)
@@ -83,7 +82,6 @@ IMPLEMENT_WRITER(Int8,    int8)
 
 #undef IMPLEMENT_WRITER
 
-
 #define IMPLEMENT_WRITER(ucase, lcase)\
 void BinaryOutput::write##ucase(const lcase* out, int n) {\
     if (swapBytes) {\
@@ -95,7 +93,6 @@ void BinaryOutput::write##ucase(const lcase* out, int n) {\
     }\
 }
 
-
 IMPLEMENT_WRITER(UInt16,  uint16)
 IMPLEMENT_WRITER(Int16,   int16)
 IMPLEMENT_WRITER(UInt32,  uint32)
@@ -106,7 +103,6 @@ IMPLEMENT_WRITER(Float32, float32)
 IMPLEMENT_WRITER(Float64, float64)    
 
 #undef IMPLEMENT_WRITER
-
 
 void BinaryOutput::reallocBuffer(size_t bytes, size_t oldBufferLen) {
     //debugPrintf("reallocBuffer(%d, %d)\n", bytes, oldBufferLen);
@@ -135,7 +131,6 @@ void BinaryOutput::reallocBuffer(size_t bytes, size_t oldBufferLen) {
         debugAssert(isValidHeapPointer(buffer));
     }
 }
-
 
 void BinaryOutput::reserveBytesWhenOutOfMemory(size_t bytes) {
     if (filename == "<memory>") {
@@ -191,7 +186,6 @@ void BinaryOutput::reserveBytesWhenOutOfMemory(size_t bytes) {
     }
 }
 
-
 BinaryOutput::BinaryOutput() {
     alreadyWritten = 0;
     swapBytes = false;
@@ -205,7 +199,6 @@ BinaryOutput::BinaryOutput() {
     bitPos = 0;
     committed = false;
 }
-
 
 BinaryOutput::BinaryOutput(
     const std::string&  filename,
@@ -224,7 +217,6 @@ BinaryOutput::BinaryOutput(
     committed = false;
 }
 
-
 void BinaryOutput::reset() {
     debugAssert(beginEndBits == 0);
     alwaysAssertM(filename == "<memory>", 
@@ -240,7 +232,6 @@ void BinaryOutput::reset() {
     committed = false;
 }
 
-
 BinaryOutput::~BinaryOutput() {
     debugAssert((buffer == NULL) || isValidHeapPointer(buffer));
     System::free(buffer);
@@ -249,11 +240,9 @@ BinaryOutput::~BinaryOutput() {
     maxBufferLen = 0;
 }
 
-
 void BinaryOutput::setEndian(G3DEndian fileEndian) {
     swapBytes = (fileEndian != System::machineEndian());
 }
-
 
 void BinaryOutput::compress() {
     if (alreadyWritten > 0) {
@@ -296,7 +285,6 @@ void BinaryOutput::compress() {
     System::free(temp);
 }
 
-
 void BinaryOutput::commit(bool flush) {
     debugAssertM(! committed, "Cannot commit twice");
     committed = true;
@@ -328,7 +316,6 @@ void BinaryOutput::commit(bool flush) {
     file = NULL;
 }
 
-
 void BinaryOutput::commit(
     uint8*                  out) {
     debugAssertM(! committed, "Cannot commit twice");
@@ -336,7 +323,6 @@ void BinaryOutput::commit(
 
     System::memcpy(out, buffer, bufferLen);
 }
-
 
 void BinaryOutput::writeUInt16(uint16 u) {
     reserveBytes(2);
@@ -352,7 +338,6 @@ void BinaryOutput::writeUInt16(uint16 u) {
 
     pos += 2;
 }
-
 
 void BinaryOutput::writeUInt32(uint32 u) {
     reserveBytes(4);
@@ -372,7 +357,6 @@ void BinaryOutput::writeUInt32(uint32 u) {
 
     pos += 4;
 }
-
 
 void BinaryOutput::writeUInt64(uint64 u) {
     reserveBytes(8);
@@ -395,7 +379,6 @@ void BinaryOutput::writeUInt64(uint64 u) {
     pos += 8;
 }
 
-
 void BinaryOutput::writeString(const char* s) {
     // +1 is because strlen doesn't count the null
     int len = strlen(s) + 1;
@@ -405,7 +388,6 @@ void BinaryOutput::writeString(const char* s) {
     System::memcpy(buffer + pos, s, len);
     pos += len;
 }
-
 
 void BinaryOutput::writeStringEven(const char* s) {
     // +1 is because strlen doesn't count the null
@@ -421,12 +403,10 @@ void BinaryOutput::writeStringEven(const char* s) {
     }
 }
 
-
 void BinaryOutput::writeString32(const char* s) {
     writeUInt32(strlen(s) + 1);
     writeString(s);
 }
-
 
 void BinaryOutput::writeVector4(const Vector4& v) {
     writeFloat32(v.x);
@@ -435,19 +415,16 @@ void BinaryOutput::writeVector4(const Vector4& v) {
     writeFloat32(v.w);
 }
 
-
 void BinaryOutput::writeVector3(const Vector3& v) {
     writeFloat32(v.x);
     writeFloat32(v.y);
     writeFloat32(v.z);
 }
 
-
 void BinaryOutput::writeVector2(const Vector2& v) {
     writeFloat32(v.x);
     writeFloat32(v.y);
 }
-
 
 void BinaryOutput::writeColor4(const Color4& v) {
     writeFloat32(v.r);
@@ -456,13 +433,11 @@ void BinaryOutput::writeColor4(const Color4& v) {
     writeFloat32(v.a);
 }
 
-
 void BinaryOutput::writeColor3(const Color3& v) {
     writeFloat32(v.r);
     writeFloat32(v.g);
     writeFloat32(v.b);
 }
-
 
 void BinaryOutput::beginBits() {
     debugAssertM(beginEndBits == 0, "Already in beginBits...endBits");
@@ -470,7 +445,6 @@ void BinaryOutput::beginBits() {
     bitPos = 0;
     beginEndBits = 1;
 }
-
 
 void BinaryOutput::writeBits(uint32 value, int numBits) {
 
@@ -491,7 +465,6 @@ void BinaryOutput::writeBits(uint32 value, int numBits) {
     }
 }
 
-
 void BinaryOutput::endBits() {
     debugAssertM(beginEndBits == 1, "Not in beginBits...endBits");
     if (bitPos > 0) {
@@ -504,7 +477,3 @@ void BinaryOutput::endBits() {
 
 }
 
-#include <exception>
-
-namespace G3D {
-}

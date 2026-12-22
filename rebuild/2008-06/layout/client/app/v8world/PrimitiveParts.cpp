@@ -32,10 +32,6 @@ namespace RBX
 	// 005e7450: Guid::assign(Data) 005a8200 on guid +0x8 (Data passed by value), then guidSetExternally +0x10.
 	// dedup: RBX::Primitive::setGuid defined in PrimitiveLifetime.obj
 
-
-
-
-
 	// 005e7550: clump +0x5c.
 	void Primitive::setClump(Clump* set)
 	{
@@ -64,24 +60,8 @@ namespace RBX
 	// 005e7600: friction +0xb0; World::onPrimitiveContactParametersChanged 005e9190 (tail jump).
 	// dedup: RBX::Primitive::setFriction defined in PrimitiveLifetime.obj
 
-
-
-
-
-
-
-
-
 	// 005e7640: elasticity +0xb4; World::onPrimitiveContactParametersChanged 005e9190 (tail jump).
 	// dedup: RBX::Primitive::setElasticity defined in PrimitiveLifetime.obj
-
-
-
-
-
-
-
-
 
 	// 005e7680: normalIdToMatrix3 005ec800, normalIdToVector3 005ec570, gridSize at geometry (+0x9c) +0x4.
 	G3D::CoordinateFrame Primitive::getFaceCoordInObject(NormalId objectFace)

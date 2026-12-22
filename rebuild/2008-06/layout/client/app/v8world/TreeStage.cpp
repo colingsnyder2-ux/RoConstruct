@@ -2,6 +2,13 @@
 // INFERRED: RBX::TreeStage::sub_00669090 (placeholder name for 00669090 from the identity tier; body byte-proved against the native headers by the placeholder lane)
 #define NATIVE_KERNEL_STAGE_NUMBERING
 #include "AppUnit668/TreeStage.h"
+#include "v8kernel/Body2008.h"
+#include "v8world/Joints2008.h"
+#include "v8world/Primitive2008.h"
+#include <string>
+#include "util/Name.h"
+#include "AppUnit658/Edge.h"
+#include "v8kernel/IPipelined2008.h"
 
 void RBX::TreeStage::sub_00669090(Primitive* left, Primitive* right, int leftDepth, int rightDepth, void* context0, void* context1)
 {
@@ -37,9 +44,6 @@ void RBX::TreeStage::sub_00669090(Primitive* left, Primitive* right, int leftDep
 #undef _RELEASEASSERT
 // 2008-06 native RBX::TreeStage::ascend (inactive). Flags and includes copied from AppUnit668TreeStage2.cpp, whose
 // reconcile 00669090 is the only caller (four calls); kept in its own unit so reconcile's /Ob2 build does not see it.
-#include "v8kernel/Body2008.h"
-#include "v8world/Joints2008.h"
-#include "v8world/Primitive2008.h"
 
 namespace RBX
 {
@@ -82,7 +86,6 @@ namespace RBX
 // registry name; declared in native gui/ScoreHud.h). Callers: renderFFALeaderboard 0065556e and the ChatLine
 // constructor 0065061e (colour index of a player name). It lies next to its only callee 00669f10 (placeholder
 // rsHash, body in Inferred_00669f10.cpp: seed 0xf8c9, multiplier 0x5c6b7, i.e. the RS string hash).
-#include <string>
 
 namespace RBX
 {
@@ -95,16 +98,9 @@ namespace RBX
 	// to the cdecl 00669f10; returns the local.
 	// dedup: RBX::stringHash defined in Fn_00669f60.obj
 
-
-
-
-
-
-
 }
 
 // INFERRED: rsHash (name for 00669f10 chosen from the function's behavior)
-#include "util/Name.h"
 
 namespace RBX {
 
@@ -133,9 +129,6 @@ void rsHash(unsigned int* hash, const unsigned char* data, unsigned int length)
 //   Blocker: Target uses explicit _SECURE_SCL iterator validity checks with specific register allocation.
 // - 006699a0 (findLightestDownstream): Already parked (4+ LLM tries). Complex SEH frame and local std::set construction.
 //   Blocker: Target uses full SEH prologue (0x50 stack frame) vs candidate's simplified frame (0x28).
-
-#include "AppUnit658/Edge.h"
-#include "v8kernel/IPipelined2008.h"
 
 // INFERRED: 005e86a0 - Global function that removes edge from primitive's lists
 extern "C" void __cdecl removeEdgeFromPrimitiveLists(RBX::Edge* e);

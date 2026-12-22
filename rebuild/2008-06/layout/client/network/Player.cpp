@@ -26,6 +26,39 @@
 #include "util/RunStateOwner.h"
 #include "Network/Player.h"
 #include "Network/Players.h"
+#include "v8datamodel/ModelInstance.h"
+#include "v8datamodel/Camera.h"
+#include "humanoid/Humanoid2008.h"
+#include "security/SecurityContext.h"
+#include "reflection/signal.h"
+#include <G3D/System.h>
+#include <G3D/Vector2.h>
+#include "G3D/System.h"
+#include "v8xml/XmlElement.h"
+#include "v8xml/XmlSerializer.h"
+#include "util/Http.h"
+#include "util/standardout.h"
+#include <boost/bind.hpp>
+#include <algorithm>
+#include <sstream>
+#include <boost/cast.hpp>
+#include "v8tree/Instance.h"
+#include "v8datamodel/PartInstance.h"
+#include "v8datamodel/Feature.h"
+#include "v8datamodel/ChangeHistoryService.h"
+#include "util/Object.h"
+#include <map>
+#include <set>
+#include <list>
+#include <vector>
+#include <string>
+#include <functional>
+#include <memory>
+#include <boost/shared_ptr.hpp>
+#include <boost/weak_ptr.hpp>
+#include <boost/function.hpp>
+#include <boost/any.hpp>
+#include <new>
 
 namespace RBX
 {
@@ -127,14 +160,6 @@ namespace RBX
 template class boost::shared_ptr<RBX::RunService>;
 template class std::_Vector_iterator<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > >;
 template class std::deque<RBX::Network::AbuseReport,std::allocator<RBX::Network::AbuseReport> >;
-
-#include "v8datamodel/ModelInstance.h"
-#include "v8datamodel/Camera.h"
-#include "humanoid/Humanoid2008.h"
-#include "security/SecurityContext.h"
-#include "reflection/signal.h"
-#include <G3D/System.h>
-#include <G3D/Vector2.h>
 
 namespace RBX
 {
@@ -253,8 +278,6 @@ namespace RBX { namespace Reflection {
 		template boost::shared_ptr<DescribedBase> Value::get<boost::shared_ptr<DescribedBase> >() const;
 	} }
 
-#include "G3D/System.h"
-
 namespace RBX
 {
 	namespace Network
@@ -271,14 +294,6 @@ namespace RBX
 		}
 	}
 }
-
-#include "v8xml/XmlElement.h"
-#include "v8xml/XmlSerializer.h"
-#include "util/Http.h"
-#include "util/standardout.h"
-#include <boost/bind.hpp>
-#include <algorithm>
-#include <sstream>
 
 static void writeMessage(const RBX::Network::AbuseReport::Message& msg, XmlElement* messages)
 {
@@ -347,20 +362,12 @@ namespace RBX
 	}
 }
 
-#include <boost/cast.hpp>
-#include "v8tree/Instance.h"
-#include "v8datamodel/PartInstance.h"
-#include "v8datamodel/Feature.h"
-
 template RBX::Network::Player* boost::polymorphic_cast<RBX::Network::Player*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase*);
 template RBX::Instance* boost::polymorphic_cast<RBX::Instance*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase*);
 template RBX::Camera* boost::polymorphic_cast<RBX::Camera*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase*);
 template RBX::Hole* boost::polymorphic_cast<RBX::Hole*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase*);
 template RBX::ModelInstance* boost::polymorphic_cast<RBX::ModelInstance*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase*);
 template RBX::PartInstance* boost::polymorphic_cast<RBX::PartInstance*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase*);
-
-#include "v8datamodel/ChangeHistoryService.h"
-#include "util/Object.h"
 
 namespace RBX
 {
@@ -372,18 +379,6 @@ namespace RBX
 	}
 }
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::ChangeHistoryService, RBX::Instance, RBX::sChangeHistoryService>::Creator::create() const;
-
-#include <map>
-#include <set>
-#include <list>
-#include <vector>
-#include <string>
-#include <functional>
-#include <memory>
-#include <boost/shared_ptr.hpp>
-#include <boost/weak_ptr.hpp>
-#include <boost/function.hpp>
-#include <boost/any.hpp>
 
 template boost::_bi::bind_t<void,void (__cdecl*)(RBX::Network::AbuseReport::Message const &,XmlElement *),boost::_bi::list2<boost::arg<1>,boost::_bi::value<XmlElement *> > > std::for_each<std::list<RBX::Network::AbuseReport::Message,std::allocator<RBX::Network::AbuseReport::Message> >::_Iterator<1>,boost::_bi::bind_t<void,void (__cdecl*)(RBX::Network::AbuseReport::Message const &,XmlElement *),boost::_bi::list2<boost::arg<1>,boost::_bi::value<XmlElement *> > > >(
 	std::list<RBX::Network::AbuseReport::Message,std::allocator<RBX::Network::AbuseReport::Message> >::_Iterator<1>,
@@ -405,8 +400,6 @@ extern "C" void fn_007f12c0(void)
 	g_0096fca0_obj.run((int)"Chatted", (int)"message", (int)"recipient");
 	atexit(fn_007fb770);
 }
-
-#include <new>
 
 extern "C" long __cdecl _InterlockedIncrement(volatile long*);
 

@@ -23,6 +23,7 @@
 #include "RenderLib/SceneManager2008.h"
 #include <GLG3D/TextureManager.h>
 #include <boost/bind.hpp>
+#include "ViewNewBrickBuild2008/BrickMeshCache2008.h"
 
 namespace RBX
 {
@@ -95,7 +96,6 @@ namespace RBX
 		// !hasSky branch (532 B: it does create the zeroed -0x1c temporary and the ebx zero register, but setPointer
 		// stays out of line). Parked after 3 hypotheses.
 
-
 		void ViewG3D::invalidateLighting(bool updateSkybox)
 		{
 			lightingValid = false;
@@ -111,7 +111,6 @@ template class G3D::ReferenceCountedPointer<G3D::Sky>;
 // 2008-06 native RBX::ViewNew BrickMesh unit (inactive, pass 2): the BrickMesh static cache (Cache ctor 004e5300,
 // initCache 004e5360, flushCache 004e5670, releaseUnused 004e5710) and the shadow box helper 004e3570 with its
 // unit-local appendQuad 004de1d0. Declarations: ViewNew/BrickMesh.h and ViewNewBrickBuild2008/BrickMeshCache2008.h.
-#include "ViewNewBrickBuild2008/BrickMeshCache2008.h"
 
 static int orderedCompare(const G3D::Vector3& a, const G3D::Vector3& b)   // 004dc360
 {

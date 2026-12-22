@@ -19,6 +19,23 @@
 #include "NetworkIDManager.h"
 #include "RakAssert.h"
 #include <string.h>
+#include "Network/PhysicsSenders2008.h"
+#include "Network/NetworkSettings.h"
+#include "AppUnit49C_2008/Streaming2008.h"
+#include "v8datamodel/PartInstance.h"
+#include "v8datamodel/ModelInstance.h"
+#include "util/standardout.h"
+#include "util/Math.h"
+#include "util/Quaternion.h"
+#include <BitStream.h>
+#include <stdexcept>
+#include "Network/Replicator2008.h"
+#include "Network/Player.h"
+#include "util/Object.h"
+#include "v8world/Assembly.h" // Assembly::getAnchored (the 2008 Clump::getAnchored 005e60e0)
+#include <boost/bind.hpp>
+#include "v8world/MotorJoint.h" // MotorJoint::setCurrentAngle 005e5da0
+#include <G3D/g3dmath.h>
 
 void RakPeer::AddToBanList( const char *IP, RakNetTime milliseconds )
 {
@@ -209,7 +226,6 @@ bool RakPeer::IsActive( void ) const
 // items multi_index hashed find 004c72b0 / insert 004c8da0 of PartItem(part) 004c7a10, PartItem::receive 004c8150 and
 // the ordered-index modify 004c8ef0. Not attempted in batch 29 (1641 B; no analog).
 //
-#include "Network/PhysicsSenders2008.h"
 
 namespace RBX
 {
@@ -226,15 +242,6 @@ namespace RBX
 
 // PartItem::receive 004c8150 uses the declarations in Network/PhysicsSenders2008.h (PartItem::receive) and
 // Network/PhysicsReplication.h (IPhysicsSender::readPosition 004ca5c0, error string 008268e8).
-#include "Network/NetworkSettings.h"
-#include "AppUnit49C_2008/Streaming2008.h"
-#include "v8datamodel/PartInstance.h"
-#include "v8datamodel/ModelInstance.h"
-#include "util/standardout.h"
-#include "util/Math.h"
-#include "util/Quaternion.h"
-#include <BitStream.h>
-#include <stdexcept>
 
 namespace RBX
 {
@@ -296,11 +303,6 @@ namespace RBX
 
 // receivePacket 004c9120 additionally reaches the Replicator (findTargetPlayer slot 17, deserializeInstanceRef
 // 004a8b60), Player::getCharacter (+0x170) and the multi_index modify through boost::bind.
-#include "Network/Replicator2008.h"
-#include "Network/Player.h"
-#include "util/Object.h"
-#include "v8world/Assembly.h" // Assembly::getAnchored (the 2008 Clump::getAnchored 005e60e0)
-#include <boost/bind.hpp>
 
 namespace RBX
 {
@@ -385,8 +387,6 @@ namespace RBX
 // registry placeholders between the Association rows 004c6d30.. and PartItem::PartItem 004c7a10 of this unit).
 // The three PartItem members are declared in Network/PhysicsSenders2008.h since batch 46 (measured against a scratch
 // copy in batch 43 nr03).
-#include "v8world/MotorJoint.h" // MotorJoint::setCurrentAngle 005e5da0
-#include <G3D/g3dmath.h>
 
 namespace RBX
 {

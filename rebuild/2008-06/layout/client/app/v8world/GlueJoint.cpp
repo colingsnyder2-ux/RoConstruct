@@ -13,6 +13,9 @@
 #include "v8kernel/Connector2008.h"
 #include "util/Face.h"
 #include "util/Math.h"
+#include "v8kernel/Constants.h"
+#include "util/Units.h"
+#include "v8datamodel/Hopper.h"
 
 namespace RBX
 {
@@ -103,8 +106,6 @@ namespace RBX
 // constructor 00646b60, getMaxForce 00646c10 and the scalar deleting destructor 00646ca0 (vtable 0084ae7c is emitted
 // here). The face constructor 00646cc0, canBuildJoint 00646f60 and putInKernel 00647190 need the native Primitive /
 // Body and are not part of this unit yet.
-#include "v8kernel/Constants.h"
-#include "util/Units.h"
 
 namespace RBX
 {
@@ -123,8 +124,5 @@ namespace RBX
 		return Units::kmsForceToRbx(Constants::getKmsMaxJointForce(size.x, size.y));
 	}
 }
-
-
-#include "v8datamodel/Hopper.h"
 
 template void RBX::Name::callDoDeclare<RBX::sLegacyHopperService>();

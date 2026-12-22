@@ -215,7 +215,6 @@ namespace RBX
 	}
 }
 
-
 template class std::vector<RBX::Network::IdSerializer::WaitItem>;
 template class std::map<RBX::Guid::Data, std::vector<RBX::Network::IdSerializer::WaitItem> >;
 template class std::map<std::string, unsigned char>;

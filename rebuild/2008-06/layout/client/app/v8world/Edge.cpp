@@ -17,6 +17,8 @@
 // =============================================================================
 
 #include "AppUnit658/Edge.h"
+#include "v8world/SpatialHash2008.h"
+#include "v8world/Primitive2008.h"
 
 namespace RBX
 {
@@ -39,8 +41,6 @@ namespace RBX
 	}
 }
 
-#include "v8world/SpatialHash2008.h"
-#include "v8world/Primitive2008.h"
 #ifdef SPATIALHASH_HEADER_DECLARES_NODE_HELPERS
 
 namespace RBX

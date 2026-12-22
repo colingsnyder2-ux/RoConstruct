@@ -17,6 +17,8 @@
 #include "NetworkIDObject.h"
 #include "NetworkIDManager.h"
 #include "RakAssert.h"
+#include "v8datamodel/JointInstance.h"
+#include "util/Name.h"
 
 #ifdef _CONSOLE_1
 #elif defined(_WIN32)
@@ -41,7 +43,6 @@ NetworkIDObject::NetworkIDObject()
 }
 
 //-------------------------------------------------------------------------------------
-
 
 NetworkIDObject::~NetworkIDObject()
 {
@@ -235,8 +236,5 @@ void NetworkIDObject::GenerateID(void)
 //////////////////////////////////////////////////////////////////////
 // EOF
 //////////////////////////////////////////////////////////////////////
-
-#include "v8datamodel/JointInstance.h"
-#include "util/Name.h"
 
 template void RBX::Name::callDoDeclare<RBX::sMotor>();

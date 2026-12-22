@@ -1,5 +1,15 @@
 #include "tool/SurfaceTool.h"
 #include "AppDraw/DrawAdorn.h"
+#include "v8datamodel/DataModel.h"
+#include "v8datamodel/Workspace.h"
+#include "tool/ResizeTool.h"
+#include "v8datamodel/Selection.h"
+#include "v8datamodel/PartInstance.h"
+#include "v8datamodel/ICameraOwner.h"
+#include <AppDraw/DrawAdorn.h>
+#include <AppDraw/HitTest.h>
+#include <G3D/Ray.h>
+#include "util/Rect.h"
 
 namespace RBX {
 // SurfaceTool::onMouseHover (00619e50) and SurfaceTool::render3dAdorn (00619c30) are defined once, in
@@ -20,13 +30,6 @@ void DrawAdorn::partSurface(const Part& part, int surfaceId, Adorn* adorn, const
 }
 
 }
-
-#include "v8datamodel/DataModel.h"
-#include "v8datamodel/Workspace.h"
-#include "tool/ResizeTool.h"
-#include "v8datamodel/Selection.h"
-#include "v8datamodel/PartInstance.h"
-#include "v8datamodel/ICameraOwner.h"
 
 namespace RBX {
 const G3D::Color3& DrawAdorn::resizeColor() {
@@ -54,11 +57,6 @@ void ResizeTool::render2d(Adorn* adorn) {
     }
 }
 }
-
-#include <AppDraw/DrawAdorn.h>
-#include <AppDraw/HitTest.h>
-#include <G3D/Ray.h>
-#include "util/Rect.h"
 
 namespace RBX {
 void DrawAdorn::handles3d(const G3D::Vector3& size, const G3D::CoordinateFrame& frame,

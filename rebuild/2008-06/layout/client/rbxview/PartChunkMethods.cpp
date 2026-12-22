@@ -11,6 +11,7 @@
 #include "v8datamodel/Workspace.h"
 #include <boost/bind.hpp>
 #include <boost/function.hpp>
+#include "ViewNew/RenderBaseMesh.h"
 
 namespace RBX {
 // 004e7ed0 (instance for boost::bind(&PartChunk::onChildAdded, this, _1), called by the PartChunk ctor 004eaae0).
@@ -91,7 +92,6 @@ PartChunk::PartChunk(float polygonOffset, const boost::shared_ptr<PartInstance>&
     if (partInstance) partInstance->visitChildren(boost::bind(&PartChunk::onChildAdded, this, _1));
 }
 
-
 Decal::Decal(RBX::Decal* decal, PartInstance* partInstance, ViewBase* view)
     : PartChunk(-0.2f, shared_from(partInstance), view), decal(shared_from(decal))
 {
@@ -146,7 +146,6 @@ void PartChunk::onChildAdded(boost::shared_ptr<Instance> child)
 } }
 
 // ?getMesh@PartChunk@ViewNew@RBX@@UAE?AV?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@XZ (PartChunk::getMesh) converted from the exact server analog src/2008-06/004e6b50.cpp; byte-exact vs 2008.
-#include "ViewNew/RenderBaseMesh.h"
 
 // unit). This conversion copy is kept out of the build and reported for retirement; the Ogre include path above
 // (as ViewNewPartChunk.cpp uses) fixes the C1083 OgreMaterial.h failure of RenderLib/Material2008.h.

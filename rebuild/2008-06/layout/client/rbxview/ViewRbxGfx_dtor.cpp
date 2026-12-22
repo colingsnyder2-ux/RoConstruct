@@ -1,9 +1,35 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/viewrbx-ctor-profile /I{headers}/variants/partchunk-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
 #include "G3D/Matrix3.h"
+#include "G3D/platform.h"
+#include "G3D/GImage.h"
+#include "G3D/debug.h"
+#include "G3D/stringutils.h"
+#include "G3D/TextInput.h"
+#include "G3D/TextOutput.h"
+#include "G3D/BinaryInput.h"
+#include "G3D/BinaryOutput.h"
+#include "G3D/Log.h"
+#include "../png/png.h"
+#include <sys/stat.h>
+#include <assert.h>
+#include <sys/types.h>
+#include "reflection/signal.h"
+#include <boost/any.hpp>
+#include <boost/function.hpp>
+#include <string>
+#include "RenderLib/ViewNew2008.h"
+#include "RenderLib/RenderSceneNew2008.h"
+#include "v8datamodel/DataModel.h"
+#include "v8datamodel/Lighting2008.h"
+#include "ViewNew/CylinderMesh.h"
+#include "ViewNew/SphereMesh.h"
+#include "ViewNew/PBBMesh.h"
+#include "ViewNew/BrickMesh.h"
+#include "ViewNew/WedgeMesh.h"
+#include "ViewNew/HeadMesh.h"
+#include "ViewNew/TorsoMesh.h"
 
 namespace G3D {
-
-
 
 }
 
@@ -14,20 +40,6 @@ namespace G3D {
   @created 2002-05-27
   @edited  2006-02-10
  */
-#include "G3D/platform.h"
-#include "G3D/GImage.h"
-#include "G3D/debug.h"
-#include "G3D/stringutils.h"
-#include "G3D/TextInput.h"
-#include "G3D/TextOutput.h"
-#include "G3D/BinaryInput.h"
-#include "G3D/BinaryOutput.h"
-#include "G3D/Log.h"
-
-#include "../png/png.h"
-#include <sys/stat.h>
-#include <assert.h>
-#include <sys/types.h>
 
 //////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -51,10 +63,6 @@ namespace G3D {
 //     (the void() pair 004b1c60 / 004b1d50 is counted by humanoid2008);
 //   * SignalDescImpl<0, void()>::fire 004b5f40, SignalDescImpl<2, void(std::string, bool)>::fire 004b6040 and the
 //     signal2 slot_call_iterator caller 004b4fb0.
-#include "reflection/signal.h"
-#include <boost/any.hpp>
-#include <boost/function.hpp>
-#include <string>
 
 template class boost::any::holder<boost::function<void()> >;
 template class boost::any::holder<boost::function<void(std::string, bool)> >;
@@ -70,17 +78,6 @@ template class boost::signal0<void,boost::last_value<void>,int,std::less<int>,bo
 template class boost::signal2<void,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,bool,boost::last_value<void>,int,std::less<int>,boost::function<void __cdecl(std::basic_string<char,std::char_traits<char>,std::allocator<char> >,bool),std::allocator<void> > >;
 
 // Original 004db4f0 (destructor). suppressSkybox 004d9c90 is defined (exact) in RenderSceneViewRbxGfx2008.cpp.
-#include "RenderLib/ViewNew2008.h"
-#include "RenderLib/RenderSceneNew2008.h"
-#include "v8datamodel/DataModel.h"
-#include "v8datamodel/Lighting2008.h"
-#include "ViewNew/CylinderMesh.h"
-#include "ViewNew/SphereMesh.h"
-#include "ViewNew/PBBMesh.h"
-#include "ViewNew/BrickMesh.h"
-#include "ViewNew/WedgeMesh.h"
-#include "ViewNew/HeadMesh.h"
-#include "ViewNew/TorsoMesh.h"
 
 namespace RBX { namespace ViewNew {
 ViewRbxGfx::~ViewRbxGfx()

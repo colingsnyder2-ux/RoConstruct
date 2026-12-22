@@ -1,5 +1,26 @@
 // native-flags: /I{headers}/../layout/client/network/raknet30/source /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASE /I{headers}/../layout/client/network/raknet30/source /I{headers}/../layout/libraries/raknet30-2008/Source /fp:fast /U_RELEASE /I{headers}/../layout/client/network/raknet30/source /I{headers}/../layout/libraries/raknet30-2008/Source
 #include "RakPeer.h"
+#include "RakNetDefines.h"
+#include "RakNetTypes.h"
+#include <ctype.h> // toupper
+#include <string.h>
+#include "GetTime.h"
+#include "MessageIdentifiers.h"
+#include "DS_HuffmanEncodingTree.h"
+#include "Rand.h"
+#include "PluginInterface.h"
+#include "StringCompressor.h"
+#include "StringTable.h"
+#include "NetworkIDManager.h"
+#include "SHA1.h"
+#include "RakSleep.h"
+#include "RouterInterface.h"
+#include "RakAssert.h"
+#include "SocketLayer.h"
+#include "BitStream.h"
+#include "v8datamodel/Backpack.h"
+#include "util/Name.h"
+#include "RSACrypt.h"
 
 void RakPeer::SetPerConnectionOutgoingBandwidthLimit(unsigned maxBitsPerSecond)
 {
@@ -22,9 +43,6 @@ void RakPeer::SetPerConnectionOutgoingBandwidthLimit(unsigned maxBitsPerSecond)
 /// Software Foundation; either version 2 of the License, or (at your
 /// option) any later version.
 
-#include "RakNetDefines.h"
-#include "RakNetTypes.h"
-
 #ifdef _WIN32
 //#include <Shlwapi.h>
 #include <process.h>
@@ -33,20 +51,6 @@ void RakPeer::SetPerConnectionOutgoingBandwidthLimit(unsigned maxBitsPerSecond)
 #include <unistd.h>
 #include <pthread.h>
 #endif
-#include <ctype.h> // toupper
-#include <string.h>
-#include "GetTime.h"
-#include "MessageIdentifiers.h"
-#include "DS_HuffmanEncodingTree.h"
-#include "Rand.h"
-#include "PluginInterface.h"
-#include "StringCompressor.h"
-#include "StringTable.h"
-#include "NetworkIDManager.h"
-#include "SHA1.h"
-#include "RakSleep.h"
-#include "RouterInterface.h"
-#include "RakAssert.h"
 
 #if !defined ( __APPLE__ ) && !defined ( __APPLE_CC__ )
 #include <malloc.h>
@@ -72,7 +76,6 @@ unsigned __stdcall UpdateNetworkLoop( LPVOID arguments );
 void* UpdateNetworkLoop( void* arguments );
 #endif
 
-
 bool RakPeer::RPC( const char* uniqueID, const RakNet::BitStream *bitStream, PacketPriority priority, PacketReliability reliability, char orderingChannel, SystemAddress systemAddress, bool broadcast, RakNetTime *includedTimestamp, NetworkID networkID, RakNet::BitStream *replyFromTarget )
 {
 	if (bitStream)
@@ -96,7 +99,6 @@ bool RakPeer::RPC( const char* uniqueID, const RakNet::BitStream *bitStream, Pac
 /// License as published by the Free
 /// Software Foundation; either version 2 of the License, or (at your
 /// option) any later version.
-
 
 static const unsigned int SYN_COOKIE_OLD_RANDOM_NUMBER_DURATION = 10000;
 
@@ -346,10 +348,6 @@ void RakPeer::GenerateSYNCookieRandomNumber( void )
 /// Software Foundation; either version 2 of the License, or (at your
 /// option) any later version.
 
-
-#include "SocketLayer.h"
-#include "BitStream.h"
-
 void RakPeer::AdvertiseSystem( const char *host, unsigned short remotePort, const char *data, int dataLength, unsigned connectionSocketIndex )
 {
 	if ( IsActive() == false )
@@ -390,8 +388,6 @@ void RakPeer::AdvertiseSystem( const char *host, unsigned short remotePort, cons
 	for (i=0; i < messageHandlerList.Size(); i++)
 		messageHandlerList[i]->OnDirectSocketSend((const char*)bitStream.GetData(), bitStream.GetNumberOfBitsUsed(), systemAddress);
 	SocketLayer::Instance()->SendTo( connectionSockets[connectionSocketIndex], (const char*)bitStream.GetData(), bitStream.GetNumberOfBytesUsed(), ( char* ) host, remotePort );
-
-
 
 	/*
 	// If the host starts with something other than 0, 1, or 2 it's (probably) a domain name.
@@ -634,7 +630,6 @@ void RakPeer::AddPacketToProducer(Packet *p)
 /// Software Foundation; either version 2 of the License, or (at your
 /// option) any later version.
 
-
 #ifdef _WIN32
 //#include <Shlwapi.h>
 #else
@@ -661,7 +656,6 @@ unsigned __stdcall UpdateNetworkLoop( LPVOID arguments );
 #else
 void* UpdateNetworkLoop( void* arguments );
 #endif
-
 
 #ifdef _WIN32
 unsigned __stdcall UpdateNetworkLoop( LPVOID arguments )
@@ -733,7 +727,6 @@ void* UpdateNetworkLoop( void* arguments )
 /// License as published by the Free
 /// Software Foundation; either version 2 of the License, or (at your
 /// option) any later version.
-
 
 #ifdef _WIN32
 //#include <Shlwapi.h>
@@ -959,7 +952,6 @@ bool RakPeer::HandleRPCPacket( const char *data, int length, SystemAddress syste
 #endif
 			userData = new unsigned char[BITS_TO_BYTES(incomingBitStream.GetNumberOfUnreadBits())];
 
-
 		// The false means read out the internal representation of the bitstream data rather than
 		// aligning it as we normally would with user data.  This is so the end user can cast the data received
 		// into a bitstream for reading
@@ -994,7 +986,6 @@ bool RakPeer::HandleRPCPacket( const char *data, int length, SystemAddress syste
 			node->staticFunctionPointer( &rpcParms );
 		}
 
-
 		if (usedAlloca==false)
 			delete [] userData;
 	}
@@ -1026,7 +1017,6 @@ bool RakPeer::HandleRPCPacket( const char *data, int length, SystemAddress syste
 /// Software Foundation; either version 2 of the License, or (at your
 /// option) any later version.
 
-
 #ifdef _WIN32
 //#include <Shlwapi.h>
 #else
@@ -1053,7 +1043,6 @@ unsigned __stdcall UpdateNetworkLoop( LPVOID arguments );
 #else
 void* UpdateNetworkLoop( void* arguments );
 #endif
-
 
 bool RakPeer::RPC( const char* uniqueID, const char *data, unsigned int bitLength, PacketPriority priority, PacketReliability reliability, char orderingChannel, SystemAddress systemAddress, bool broadcast, RakNetTime *includedTimestamp, NetworkID networkID, RakNet::BitStream *replyFromTarget )
 {
@@ -1185,7 +1174,6 @@ bool RakPeer::RPC( const char* uniqueID, const char *data, unsigned int bitLengt
 			outgoingBitStream.Write(networkID);
 		}
 
-
 		if ( bitLength > 0 )
 			outgoingBitStream.WriteBits( (const unsigned char *) data, bitLength, false ); // Last param is false to write the raw data originally from another bitstream, rather than shifting from user data
 		else
@@ -1298,7 +1286,6 @@ bool RakPeer::RPC( const char* uniqueID, const char *data, unsigned int bitLengt
 /// License as published by the Free
 /// Software Foundation; either version 2 of the License, or (at your
 /// option) any later version.
-
 
 #ifdef _WIN32
 //#include <Shlwapi.h>
@@ -1438,7 +1425,6 @@ bool RakPeer::SendImmediate( char *data, int numberOfBitsToSend, PacketPriority 
 /// License as published by the Free
 /// Software Foundation; either version 2 of the License, or (at your
 /// option) any later version.
-
 
 #ifdef _WIN32
 //#include <Shlwapi.h>
@@ -1698,7 +1684,6 @@ bool RakPeer::RunUpdateCycle( void )
 				timeMS = (RakNetTime)(timeNS/(RakNetTimeNS)1000);
 				//printf("timeNS = %I64i timeMS=%i\n", timeNS, timeMS);
 			}
-
 
 			if (timeMS > remoteSystem->lastReliableSend && timeMS-remoteSystem->lastReliableSend > 5000 && remoteSystem->connectMode==RemoteSystemStruct::CONNECTED)
 			{
@@ -2100,7 +2085,6 @@ bool RakPeer::RunUpdateCycle( void )
 							remoteSystem->myExternalSystemAddress = externalID;
 							remoteSystem->connectMode=RemoteSystemStruct::CONNECTED;
 
-
 							if (alreadyConnected==false)
 							{
 								// Use the stored encryption key
@@ -2410,13 +2394,9 @@ extern "C" void fn_004c6710(unsigned int*& x)
     }
 }
 
-#include "v8datamodel/Backpack.h"
-#include "util/Name.h"
-
 template void RBX::Name::callDoDeclare<RBX::sBackpack>();
 
 // 2008-06 native RSACryptDtor (inactive): RakNet 3.0 big::RSACrypt<8> destructor; 004c0750 is the thunk tail-jumping to reset (004bd860).
-#include "RSACrypt.h"
 
 template big::RSACrypt<RSA_BIT_SIZE>::~RSACrypt();
 

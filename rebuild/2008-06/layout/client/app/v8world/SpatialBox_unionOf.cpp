@@ -8,6 +8,10 @@
 #include <algorithm>
 #include <cmath>
 #include <G3D/g3dmath.h>
+#include "v8world/Joints2008.h"
+#include "v8world/SimJobStage2008.h"
+#include "v8world/SimJob2008.h"
+#include "v8kernel/Kernel2008.h"
 
 namespace RBX
 {
@@ -49,7 +53,6 @@ namespace RBX
 // Draft of RBX::Primitive::getJoint (005e7ce0), the joint sibling of Contact rows (005e7d30).
 // Verified via agent_prove.py against the native header; the declaration landed in v8world/Primitive2008.h.
 #undef _RELEASEASSERT
-#include "v8world/Joints2008.h"
 
 namespace RBX
 {
@@ -72,9 +75,6 @@ namespace RBX
 
 // Verified by tests/record_native_kernel_stages.py: the constructor 0064d300 and the scalar deleting destructor
 // 0064d380 (the destructor is inline; vtable 0084b174 is emitted here).
-#include "v8world/SimJobStage2008.h"
-#include "v8world/SimJob2008.h"
-#include "v8kernel/Kernel2008.h"
 
 namespace RBX
 {

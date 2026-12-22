@@ -6,6 +6,10 @@
 // XmlNameValuePair::replaceHandles 00591c60), so it is only declared here.
 #include "v8xml/XmlElement.h"
 #include "metadata-load/v8xml/SerializerV2.h"
+#include "v8xml/XmlSerializer.h"
+#include <G3D/Log.h>
+#include "v8tree/Instance.h"
+#include "reflection/Metadata.h"
 
 void isolate(XmlElement* element, const std::map<RBX::Instance*, RBX::InstanceHandle>& isolationMap); // 00591d30
 
@@ -52,8 +56,6 @@ void SerializerV2::isolateHandles(XmlElement* root)
 #include "util/NativeContentProvider.h"
 #include "v8datamodel/DataModel.h"
 #endif
-#include "v8xml/XmlSerializer.h"
-#include <G3D/Log.h>
 #ifndef NATIVE_CONTENTPROVIDER_READCONTENT_DECLARED
 #include "v8datamodel/DataModel.h" // SerializerV2::load(XmlElement*, DataModel*) converts DataModel* to Instance*
 #endif
@@ -277,8 +279,6 @@ bool ArchiveBinder::processIDREF(const XmlNameValuePair* valueIDREF, RBX::Reflec
 }
 
 // Startup descriptor initialization body at 004448f0.
-#include "v8tree/Instance.h"
-#include "reflection/Metadata.h"
 
 // 004448f0: the first call 00444550 is Described<RBX::Metadata::Reflection, ..., sReflection>::classDescriptor() (registry
 // name; it passes Instance::classDescriptor 0040ad80 as the base), not Instance::classDescriptor itself.
