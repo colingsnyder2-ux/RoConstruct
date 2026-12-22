@@ -29547,15 +29547,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/CRenderSettings_GraphicsMode.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_00448f40.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_00448220.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/BadCast_2.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/AutoRecover_00584590.cpp",
@@ -38297,66 +38288,6 @@
     "line": 43,
     "text": [
      "// 00568460: file-local (no evidence name); the result is returned by value."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/CRenderSettings_AntialiasingMode.cpp": {
-  "source": "rebuild/2008-06/native-classes/TwinInst_00448a30.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
-     "// 00448a30: explicit instantiation of the class the body at 00448a30 stores the vftable of (RTTI identity, twin_lane.py, no model)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/CRenderSettings_BevelMode.cpp": {
-  "source": "rebuild/2008-06/native-classes/TwinInst_00448660.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
-     "// 00448660: explicit instantiation of the class the body at 00448660 stores the vftable of (RTTI identity, twin_lane.py, no model)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/CRenderSettings_FrameRateManagerMode.cpp": {
-  "source": "rebuild/2008-06/native-classes/TwinInst_004484d0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
-     "// 004484d0: explicit instantiation of the class the body at 004484d0 stores the vftable of (RTTI identity, twin_lane.py, no model)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/CRenderSettings_ShadowMode.cpp": {
-  "source": "rebuild/2008-06/native-classes/TwinInst_00448950.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
-     "// 00448950: explicit instantiation of the class the body at 00448950 stores the vftable of (RTTI identity, twin_lane.py, no model)"
     ]
    }
   ]
