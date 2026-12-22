@@ -430,7 +430,6 @@ client_app_v8world_World_step.cpp.obj
 client_app_v8datamodel_LaneDummy.cpp.obj
 client_app_util_StandardOutMethods.cpp.obj
 client_network_Players_apply.cpp.obj
-client_win_CRobloxWnd_getMetric.cpp.obj
 client_app_v8datamodel_NamedSurfaceTool_getName.cpp.obj
 libraries_crt_LocaleId.cpp.obj
 client_win_LogArchive.cpp.obj
