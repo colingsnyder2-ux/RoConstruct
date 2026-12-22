@@ -462,7 +462,6 @@ client_app_v8datamodel_FrameMultiply.cpp.obj
 client_network_TreeMethods.cpp.obj
 client_win_ComGuids.cpp.obj
 client_app_script_Bridge_on_newindex.cpp.obj
-client_network_Players_OnReceive.cpp.obj
 client_app_v8world_Primitive_getContact.cpp.obj
 client_app_v8datamodel_RefPropDescriptorJointInstanceMethods.cpp.obj
 client_app_reflection_TreeMethods.cpp.obj
