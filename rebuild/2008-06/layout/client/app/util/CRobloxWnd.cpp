@@ -33,6 +33,10 @@
 #include <new>
 #include "RenderLib/ViewNew2008.h"
 #include "RbxGraphics/AdornRbxGfx2008.h"
+#include "CRenderSettings.h"
+#include "reflection/enumconverter.h"
+#include "util/Utilities.h"
+#include <stdio.h>
 
 BEGIN_MESSAGE_MAP(CRobloxWnd, CWnd)
 ON_WM_CREATE()
@@ -185,4 +189,48 @@ extern "C" void __fastcall fn_0045b3a0(CRobloxWnd* self, int unusedEdx)
 
     RBX::AdornRbxGfx* adorn = new RBX::AdornRbxGfx(self->visualEngine);
     self->slot_b4.reset(adorn);
+}
+
+// ---- merged from CRobloxWnd_getMetric.cpp ----
+extern bool nativeShadowThrottle;             // 00962f64 (defined in OgreRbxEntity.cpp)
+
+// (the target returns "" for unknown names too). INFERRED: reduced behaviour, not byte-matched.
+std::string CRobloxWnd::getMetric(const std::string& name) const
+{
+    if (name == "graphicsMode")
+        return RBX::Reflection::EnumDesc<CRenderSettings::GraphicsMode>::singleton().convertToString(
+            reinterpret_cast<const CRenderSettings::GraphicsMode&>(mode_5c));
+    if (name == "antiAliasing") {
+        if (!visualEngine)
+            return "N/A";
+        std::string result;
+        switch (visualEngine->antialiasing) {
+        case 1: result = "On"; break;
+        case 2: result = "Off"; break;
+        }
+        return result;
+    }
+    if (name == "videoMemory") {
+        int memory = Ogre::getVideoMemory();
+        return RBX::StringConverter<int>::convertToString(memory);
+    }
+    if (name == "GfxTime") {
+        if (!visualEngine)
+            return "?";
+        float ms;
+        if (nativeShadowThrottle) {
+            if (visualEngine->frameHistory.getCount() == 0)
+                return "??";
+            ms = visualEngine->frameHistory.get(0)->time;
+        } else {
+            ms = (float)slot_b0->getRenderStats().cpuRenderTotal.elapsedTime() * 1000.0f;
+        }
+        float fps = 1000.0f;
+        if (ms >= 1.0f)
+            fps /= ms;
+        char buffer[256];
+        sprintf(buffer, "%.1fms (%.1ffps)", ms, fps);
+        return buffer;
+    }
+    return "";
 }

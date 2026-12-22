@@ -37571,30 +37571,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/win/CRobloxWnd_getMetric.cpp": {
-  "source": "rebuild/2008-06/native-classes/LiveACRobloxWndGetMetric.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// CRobloxWnd::getMetric partial provider (see body). Layout: native-headers/CRobloxView.h."
-    ]
-   },
-   {
-    "line": 21,
-    "text": [
-     "// 0045df10 (IMetric::getMetric override). PARTIAL: the full body of CRobloxWndWindow.cpp (guarded NATIVE_CROBLOXWND_GETMETRIC_PENDING) is blocked by a",
-     "// protected Ogre::SceneManager::mShadowCasterList, a private AdornRbxGfx::particleCount and a conflicting TextureProxyBase header. This unit keeps the",
-     "// metrics that need none of those (graphicsMode, antiAliasing, videoMemory, GfxTime) and returns \"\" for FRM / Shadows / bevels / Particles",
-     "// (the target returns \"\" for unknown names too). INFERRED: reduced behaviour, not byte-matched."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rbxview/Part_updateMesh.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_inc_Exact2_004ef930.cpp",
   "build": {
