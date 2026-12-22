@@ -1,5 +1,5 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/variants/bmp /I{headers}/variants/g3d-image-2008
-// encodeBMP 0050aef0 EXACT (683 B) with scratch BinaryOutput.h (setLength throws std::exception, as in the server-exact unit roc_g3d_bmp_exception); same behaviour as upstream.
+// encodeBMP 0050aef0 EXACT (683 B) with scratch BinaryOutput.h (setLength throws std::exception); same behaviour as upstream.
 #line 1 ".\\G3Dcpp\\GImage_bmp.cpp"
 /**
   @file GImage_bmp.cpp

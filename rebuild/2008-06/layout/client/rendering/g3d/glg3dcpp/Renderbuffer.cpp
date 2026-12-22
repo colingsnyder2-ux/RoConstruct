@@ -89,5 +89,5 @@ RenderbufferRef Renderbuffer::createEmpty(
 
 } // End Namespace G3D
 
-// 2008-06 native CylinderTransform (inactive): bodies of the server-exact analogs 004fdbd0.
+// 2008-06 native CylinderTransform (inactive): bodies at 004fdbd0.
 #undef OGRE_NONCLIENT_BUILD

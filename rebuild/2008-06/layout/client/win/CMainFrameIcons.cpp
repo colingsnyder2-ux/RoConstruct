@@ -47,7 +47,7 @@ static __declspec(noinline) void SetIcon(CXTPImageManager* imageManager, UINT id
 void InitializeIcons(CXTPImageManager* imageManager);
 void InitializeAllIcons(CXTPImageManager* imageManager);
 
-// 0042f0a0 (body shape as the server-exact unit roc_espeon_nativepngrowsource, with RBXImage in place of ATL::CImage)
+// 0042f0a0 (body shape follows the PNG row source, with RBXImage in place of ATL::CImage)
 static __declspec(noinline) bool loadIcon(CXTPImageManager* manager, UINT id, const char* name, XTPImageState state)
 {
 	HINSTANCE module = AfxFindResourceHandle(name, "PNG"); if (!module) return false;
@@ -65,7 +65,7 @@ static __declspec(noinline) bool loadIcon(CXTPImageManager* manager, UINT id, co
 	FreeResource(data); return ok;
 }
 
-// 0042f290 SetIcon, 0042f380 InitializeIcons, 0042f490 InitializeAllIcons: bodies as the server-exact unit roc_claudeM_55bb15a72a4fb4db
+// 0042f290 SetIcon, 0042f380 InitializeIcons, 0042f490 InitializeAllIcons: bodies from the disassembly
 static __declspec(noinline) void SetIcon(CXTPImageManager* manager,UINT id,const char* name,int size){
  CString text;text.Format("\"%s_%d\"",name,size);
  if(loadIcon(manager,id,text.MakeUpper(),xtpImageNormal)){
