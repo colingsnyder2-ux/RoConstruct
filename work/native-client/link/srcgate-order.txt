@@ -1290,7 +1290,6 @@ client_rendering_g3d_g3dcpp_RegistryUtil.cpp.obj
 client_rendering_g3d_g3dcpp_Sphere.cpp.obj
 client_rendering_g3d_g3dcpp_Stopwatch.cpp.obj
 client_rendering_g3d_g3dcpp_Stringutils.cpp.obj
-client_rendering_g3d_g3dcpp_System_alignedMalloc.cpp.obj
 client_rendering_g3d_g3dcpp_System_alignedMalloc_2.cpp.obj
 client_rendering_g3d_g3dcpp_System_malloc.cpp.obj
 client_app_reflection_TPD_cframe_string.cpp.obj
@@ -1307,7 +1306,6 @@ client_rbxview_ViewNewHeadMesh.cpp.obj
 client_rbxview_ViewRbxGfxLighting.cpp.obj
 client_rbxview_ViewRbxGfxSkybox.cpp.obj
 client_rbxview_MeshFactory_PBBMesh_get.cpp.obj
-client_rendering_g3d_g3dcpp_System_init.cpp.obj
 client_rendering_g3d_glg3dcpp_DDSTexture.cpp.obj
 client_rendering_g3d_glg3dcpp_DXCaps.cpp.obj
 client_rendering_g3d_glg3dcpp_DrawSelectionBox.cpp.obj
