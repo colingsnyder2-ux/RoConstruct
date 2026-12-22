@@ -71,7 +71,6 @@ client_app_v8datamodel_Lighting.cpp.obj
 client_app_v8datamodel_PVInstance.cpp.obj
 client_app_v8datamodel_SurfacePropDescriptor.cpp.obj
 client_app_v8datamodel_Surfaces.cpp.obj
-client_app_v8datamodel_ChangeHistoryService_HistoryItem.cpp.obj
 client_app_v8datamodel_modelinstance_2.cpp.obj
 client_app_v8datamodel_workspaceExtraA.cpp.obj
 client_app_v8datamodel_ServiceEvents_copyCtors.cpp.obj
