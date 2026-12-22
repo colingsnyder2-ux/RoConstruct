@@ -27,7 +27,6 @@
 #include "v8kernel/Constants.h"
 #include <math.h>
 #include "axis-vector-negation/G3D/Vector3.h"
-#include "G3D/Vector3.h"
 #include "G3D/g3dmath.h"
 #include "G3D/stringutils.h"
 #include "G3D/TextInput.h"

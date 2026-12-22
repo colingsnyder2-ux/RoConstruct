@@ -20,8 +20,6 @@
 #include "AppUnit668/TreeStage.h"
 #include "v8world/Primitive.h"
 #include "v8world/Joint.h"
-#include <v8world/Joint.h>
-#include <v8world/Primitive.h>
 #include "util/Name.h"
 
 namespace RBX

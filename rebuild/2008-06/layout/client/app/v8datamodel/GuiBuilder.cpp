@@ -14,7 +14,6 @@
 #include "v8datamodel/Workspace.h"
 #include <G3D/Color3.h>
 #include <boost/lexical_cast.hpp>
-#include "gui/GUI.h"
 #include "util/object.h"
 
 namespace RBX

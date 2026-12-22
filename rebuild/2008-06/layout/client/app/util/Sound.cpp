@@ -23,8 +23,6 @@
 #include "v8datamodel/Workspace.h"
 #include "util/standardout.h"
 #include <stdexcept>
-#include "util/StandardOut.h"
-#include "fmod.hpp"
 #include "axis-vector-negation/G3D/Vector3.h"
 #include "v8datamodel/Camera.h"
 #include "v8datamodel/PVInstance.h"

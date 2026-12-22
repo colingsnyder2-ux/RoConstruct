@@ -41,7 +41,6 @@ namespace RBX { extern char sContentProvider[]; }
 #include "v8tree/Service.h"
 #include <boost/iostreams/copy.hpp>
 #include "util/ContentRequest.h"
-#include "util/StandardOut.h"
 #include <string>
 #include <typeinfo>
 #undef isAsset

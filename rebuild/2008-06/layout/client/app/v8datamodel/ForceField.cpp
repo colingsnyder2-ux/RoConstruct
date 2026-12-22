@@ -13,7 +13,6 @@
 #include "v8datamodel/UserController.h"
 #include "v8datamodel/Camera.h"
 #include "util/Object.h"
-#include "v8datamodel/PartInstance.h"     // setRenderImportance 0059dd50 (defined in PartInstanceProperties.cpp)
 #include "v8datamodel/ModelInstance.h"
 
 namespace RBX

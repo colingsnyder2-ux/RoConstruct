@@ -21,7 +21,6 @@
 #include <assert.h>
 #include <sys/types.h>
 #include "G3D/Color4uint8.h"
-#include <G3D/GImage.h>
 #include <util/Name.h>
 #include <string>
 #include "../png/png.h"

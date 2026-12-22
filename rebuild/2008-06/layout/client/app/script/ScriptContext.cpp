@@ -33,7 +33,6 @@
 #include "LuaBridge2008/LuaBridge2008.h"
 #include "LuaBridge2008/LuaInstanceBridge2008.h"
 #include "script/ThreadRef.h"
-#include "util/standardout.h"
 #include "lua/lua.hpp"
 #include "lualib.h"
 #include <stdexcept>
@@ -46,7 +45,6 @@
 #include "util/Sound.h"
 #include "util/TextureId.h"
 #include "v8tree/Instance.h"
-#include "G3D/format.h"
 #include "G3D/Vector3.h"
 #include "Network/API.h"
 #include "reflection/type.h"
@@ -75,7 +73,6 @@
 #include "v8datamodel/GlobalSettings.h"
 #include "G3D/System.h"
 #include "lua.h"
-#include "boost/bind.hpp"
 
 namespace RBX
 {

@@ -33,7 +33,6 @@
 #include "reflection/signal.h"
 #include <G3D/System.h>
 #include <G3D/Vector2.h>
-#include "G3D/System.h"
 #include "v8xml/XmlElement.h"
 #include "v8xml/XmlSerializer.h"
 #include "util/Http.h"

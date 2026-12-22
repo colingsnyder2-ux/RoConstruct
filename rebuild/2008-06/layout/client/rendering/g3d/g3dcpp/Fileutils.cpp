@@ -60,7 +60,6 @@ extern "C" {
 
 #ifdef G3D_WIN32
 	//for _mkdir and _stat
-	#include <direct.h>
 #else
 	#define _stat stat
 #endif

@@ -26,8 +26,6 @@
 #include <sys/time.h>
 #include <unistd.h>
 #else
-#include <sys/time.h>
-#include <unistd.h>
 #endif
 
 static bool initialized=false;

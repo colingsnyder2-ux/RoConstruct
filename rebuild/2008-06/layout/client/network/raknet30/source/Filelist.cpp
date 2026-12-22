@@ -47,8 +47,6 @@
 #include <alloca.h>
 #include <unistd.h>
 #include <stdlib.h>
-#include <sys/stat.h>
-#include "LinuxStrings.h"
 #include "_FindFirst.h"
 #include <stdint.h> //defines intptr_t
 #endif

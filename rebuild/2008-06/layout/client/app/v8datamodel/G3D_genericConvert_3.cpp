@@ -23,7 +23,6 @@
 #include "G3D/Vector3.h"
 #include "G3D/Color3.h"
 #include "G3D/Vector2int16.h"
-#include "G3D/Vector2int16.h"
 #include "v8datamodel/BrickColor.h"
 #include "v8tree/Instance.h"
 #include <stdexcept>

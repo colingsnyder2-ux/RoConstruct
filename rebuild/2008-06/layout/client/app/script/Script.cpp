@@ -34,7 +34,6 @@
 #include "v8datamodel/Feature.h"
 #include "v8datamodel/Explosion.h"
 #include "v8datamodel/Sky.h"
-#include "util/NativeContentProvider.h"
 
 namespace RBX
 {

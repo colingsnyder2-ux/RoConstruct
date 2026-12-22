@@ -34,7 +34,6 @@
 #include "v8datamodel/Teams.h"          // native (read only): getTeamColorForHumanoid 005d6180
 #include "util/Color.h"                 // Color::lightGreen 005d7560
 #include "RbxGraphics/Adorn.h"
-#include "v8datamodel/PartInstance.h"
 #include "humanoid/HumanoidState.h"
 #include <stdlib.h>
 #include <vector>

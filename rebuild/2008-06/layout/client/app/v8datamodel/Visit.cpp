@@ -28,7 +28,6 @@
 #include <string>
 #include "reflection/Metadata.h"
 #include "reflection/reflection.h"
-#include "v8datamodel/Visit.h"  // n23: decls only; Visit defs come from winner TU (lane-nodef)
 
 namespace RBX
 {

@@ -26,11 +26,8 @@
 #include "v8datamodel/BrickColor.h"
 #include "reflection/property.h"
 #include "v8xml/XmlElement.h"
-#include <G3D/Vector3.h>
-#include <G3D/Vector2int16.h>
 #include "util/ContentProvider.h"
 #include "util/MeshId.h"
-#include <G3D/Color3.h>
 #include <G3D/Color3uint8.h>
 #include "util/TextureId.h"
 #include "util/Sound.h"

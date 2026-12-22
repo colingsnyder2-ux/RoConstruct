@@ -35,7 +35,6 @@
 #include <algorithm>
 #include <functional>
 #include <memory>
-#include <boost/shared_ptr.hpp>
 #include <boost/weak_ptr.hpp>
 #include <boost/function.hpp>
 #include <boost/bind.hpp>

@@ -17,7 +17,6 @@
 // =============================================================================
 
 #include <AppDraw/HitTest.h>
-#include "AppDraw/HitTest.h"
 #include "G3D/CollisionDetection.h"
 #include "G3D/AABox.h"
 #include "G3D/Capsule.h"

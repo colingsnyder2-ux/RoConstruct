@@ -57,7 +57,6 @@ void SerializerV2::isolateHandles(XmlElement* root)
 #include "v8datamodel/DataModel.h"
 #endif
 #ifndef NATIVE_CONTENTPROVIDER_READCONTENT_DECLARED
-#include "v8datamodel/DataModel.h" // SerializerV2::load(XmlElement*, DataModel*) converts DataModel* to Instance*
 #endif
 
 // 00593500 ?load@SerializerV2@@SAXPAVXmlElement@@PAVDataModel@RBX@@@Z (static, registry identity-closure; callers

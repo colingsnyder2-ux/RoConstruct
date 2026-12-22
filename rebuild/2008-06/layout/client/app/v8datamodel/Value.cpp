@@ -37,8 +37,6 @@
 #include <atlsafe.h>
 #include "reflection/property.h"
 #include "v8tree/Instance.h"
-#include <G3D/CoordinateFrame.h>
-#include <G3D/Color3.h>
 #include <string>
 #include <vector>
 #include <map>
@@ -54,7 +52,6 @@
 #include <boost/any.hpp>
 #include <new>
 #include <intrin.h>
-#include "boost/any.hpp"
 #include "RenderLib/Material2008.h"
 #include "ViewNew/RenderBaseMesh.h"
 #include "ViewNew/PartChunk.h"

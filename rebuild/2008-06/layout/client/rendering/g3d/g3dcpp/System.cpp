@@ -68,15 +68,6 @@
 
 #elif defined(G3D_OSX)
 
-	#include <stdlib.h>
-	#include <stdio.h>
-	#include <errno.h>
-	#include <sys/types.h>
-	#include <sys/select.h>
-	#include <termios.h>
-	#include <unistd.h>
-	#include <sys/time.h>
-	#include <pthread.h>
 
 	#include <sstream>
 	#include <CoreServices/CoreServices.h>
@@ -84,7 +75,6 @@
 
 #if defined(SSE)
 	#include <xmmintrin.h>
-#include <G3D/System.h>
 #include <string>
 #include <intrin.h>
 #include <boost/bind.hpp>

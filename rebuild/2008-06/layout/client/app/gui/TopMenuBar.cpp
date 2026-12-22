@@ -17,7 +17,6 @@
 // =============================================================================
 
 #include "gui/Gui.h"
-#include "gui/GUI.h"
 #include "util/object.h"
 
 namespace RBX

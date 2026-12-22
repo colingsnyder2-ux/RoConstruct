@@ -6,7 +6,6 @@
 #include "v8datamodel/Selection.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/ICameraOwner.h"
-#include <AppDraw/DrawAdorn.h>
 #include <AppDraw/HitTest.h>
 #include <G3D/Ray.h>
 #include "util/Rect.h"

@@ -44,7 +44,6 @@
 #include <math.h>
 #include "util/Math.h"
 #include "v8kernel/Kernel2008.h"
-#include "v8kernel/Connector2008.h"
 
 namespace RBX
 {

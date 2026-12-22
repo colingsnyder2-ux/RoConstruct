@@ -31,7 +31,6 @@
 #include <cstdio>
 #include <cstring>
 #include <exception>
-#include <deque>
 typedef unsigned long       DWORD;
 typedef long LONG;
 typedef __int64 LONGLONG;
