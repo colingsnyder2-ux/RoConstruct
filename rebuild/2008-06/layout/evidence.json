@@ -28789,21 +28789,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/network/Notifier_raise_Player_2.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0048b030.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}-parent"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}-parent",
-     "// 0048b030 protected: void __thiscall RBX::Notifier<class RBX::Network::Player,struct RBX::Network::CharacterRemoving>::raise(struct RBX::Network::CharacterRemoving,class RBX::Listener<class RBX::Network::Player,struct RBX::Network::CharacterRemoving> *)const  as its own unit (template mode, extract_fn.py; includes from NetworkPlayer.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/last_value_operator.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n256_client_app_util_AutoRecover_00556eb0.cpp",
   "build": {

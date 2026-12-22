@@ -32,3 +32,10 @@
 template void RBX::Notifier<RBX::Network::Player,
     RBX::Network::CharacterAdded>::raise(RBX::Network::CharacterAdded,RBX::Listener<RBX::Network::Player,
     RBX::Network::CharacterAdded> *)const;
+
+// ---- merged from Notifier_raise_Player_2.cpp ----
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
+template void RBX::Notifier<RBX::Network::Player,
+    RBX::Network::CharacterRemoving>::raise(RBX::Network::CharacterRemoving,
+    RBX::Listener<RBX::Network::Player,RBX::Network::CharacterRemoving> *)const;
