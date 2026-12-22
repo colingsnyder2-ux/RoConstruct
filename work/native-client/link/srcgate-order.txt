@@ -297,7 +297,6 @@ client_app_script_sp_counted_impl_pdBodyPositionMethods.cpp.obj
 client_app_script_sp_counted_impl_pdObjectValueMethods.cpp.obj
 client_app_script_YieldingThreadsResume.cpp.obj
 client_app_script_getVersion.cpp.obj
-client_app_script_scriptcontext_2.cpp.obj
 client_app_security_SecurityContext.cpp.obj
 client_app_tool_AxisMoveToolBounds.cpp.obj
 client_app_tool_AxisMoveToolRender3d.cpp.obj
