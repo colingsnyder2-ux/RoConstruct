@@ -71,7 +71,6 @@ namespace RBX
 		return service;
 	}
 
-
 }
 
 template boost::shared_ptr<RBX::Stats::Item> boost::shared_dynamic_cast<RBX::Stats::Item, RBX::Instance>(

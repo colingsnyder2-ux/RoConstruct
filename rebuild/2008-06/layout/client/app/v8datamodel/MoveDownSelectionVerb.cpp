@@ -42,16 +42,4 @@ static __declspec(noinline) void checkRunPermissions(Instance* instance) {
 
 // dedup: RBX::MoveDownSelectionVerb::doIt defined in Fn_00581750.obj
 
-
-
-
-
-
-
-
-
-
-
-
-
 }

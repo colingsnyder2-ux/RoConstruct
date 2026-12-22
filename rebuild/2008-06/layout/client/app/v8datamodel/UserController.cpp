@@ -5,6 +5,19 @@
 #include "v8datamodel/PVInstance.h"
 #include "util/Math.h"
 #include <G3D/Vector3.h>
+#include "v8datamodel/DataModel.h"
+#include "v8datamodel/Workspace.h"
+#include "tool/ResizeTool.h"
+#include "v8datamodel/Selection.h"
+#include "v8datamodel/PartInstance.h"
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "reflection/signal.h"
 
 namespace RBX
 {
@@ -366,12 +379,6 @@ template class boost::weak_ptr<RBX::ControllerService>;
 // Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
 template void RBX::Name::callDoDeclare<RBX::sControllerService>();
 
-#include "v8datamodel/DataModel.h"
-#include "v8datamodel/Workspace.h"
-#include "tool/ResizeTool.h"
-#include "v8datamodel/Selection.h"
-#include "v8datamodel/PartInstance.h"
-
 namespace RBX {
 class HandleHitTest {
 public:
@@ -392,8 +399,6 @@ void ResizeTool::findTargetPV(const UIEvent& inputObject) {
     targetPV.reset();
 }
 }
-
-
 
 // INFERRED: CWnd::Default is protected, and the flag at +0xa8 is a byte member of the
 // CWnd-derived class. The class is unknown, so the target is a fixed-name extern "C" helper.
@@ -444,14 +449,6 @@ extern "C" HolderClone* __fastcall fn_00555f70(HolderClone* self, int unusedEdx)
 
 // 00638d40: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
 // INFERRED: std::allocator<void> (signal path: caller 00639b00) over the byte-identical [('ctor', 'functionN', 'fb')]
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
-#include "reflection/signal.h"
 
 typedef RBX::Reflection::SignalDescImpl<1,void (int)>::GenericSlotAdapter F;
 template boost::function1<void, int, std::allocator<void> >::function1(F, boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);

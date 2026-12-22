@@ -12,6 +12,23 @@
 #include "v8datamodel/Visit.h"
 #include "util/Http.h"
 #include <boost/thread.hpp>
+#include "v8datamodel/ClickDetector.h"
+#include "v8datamodel/Explosion.h"
+#include "v8datamodel/FlagStand.h"
+#include "v8datamodel/FlagStandService.h"
+#include "v8datamodel/ForceField.h"
+#include "v8datamodel/GeometryService.h"
+#include "v8datamodel/BodyMovers.h"
+#include "v8datamodel/Rocket.h"
+#include "v8datamodel/Value.h"
+#include "v8datamodel/DebrisService.h"
+#include "v8datamodel/Seat.h"
+#include "v8datamodel/Sparkles.h"
+#include "util/Object.h"
+#include <string>
+#include "reflection/Metadata.h"
+#include "reflection/reflection.h"
+#include "v8datamodel/Visit.h"  // n23: decls only; Visit defs come from winner TU (lane-nodef)
 
 namespace RBX
 {
@@ -54,42 +71,6 @@ namespace RBX
 	// dedup: RBX::Visit::setPing defined in client_app_v8datamodel_unsplit.cpp.obj
 	// dedup: RBX::Visit::ping defined in client_app_v8datamodel_unsplit.cpp.obj
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
@@ -114,19 +95,6 @@ template class boost::scoped_ptr<RBX::worker_thread>;
 // ObjectValue (shared_ptr 005c2b90, create 005c3da0, Creator 005c3e20). The ForceField, GeometryService and
 // DebrisService shared_ptr / create rows are counted by their own receipts; only their Creator rows are built here.
 // sizeof(C) comes from the native headers and is checked by the malloc size each create<C> passes.
-#include "v8datamodel/ClickDetector.h"
-#include "v8datamodel/Explosion.h"
-#include "v8datamodel/FlagStand.h"
-#include "v8datamodel/FlagStandService.h"
-#include "v8datamodel/ForceField.h"
-#include "v8datamodel/GeometryService.h"
-#include "v8datamodel/BodyMovers.h"
-#include "v8datamodel/Rocket.h"
-#include "v8datamodel/Value.h"
-#include "v8datamodel/DebrisService.h"
-#include "v8datamodel/Seat.h"
-#include "v8datamodel/Sparkles.h"
-#include "util/Object.h"
 
 namespace RBX
 {
@@ -172,9 +140,6 @@ template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Sparkles, RBX::
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::ObjectValue, RBX::Instance, RBX::sObjectValue>::Creator::create() const;
 
 // 005c4f80: explicit instantiation of the class the body at 005c4f80 stores the vftable of (RTTI identity, twin_lane.py, no model)
-#include <string>
-#include "reflection/Metadata.h"
-#include "reflection/reflection.h"
 
 template class RBX::Reflection::BoundFuncDesc<class RBX::Visit,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > __cdecl(void),0>;
 
@@ -195,9 +160,7 @@ void* sub_007f5c40()
     return sub_005c8b00();
 }
 
-
 // 005c4710: forwarding thunk generated from its proven jump target (thunk_lane.py, no model)
-#include "v8datamodel/Visit.h"  // n23: decls only; Visit defs come from winner TU (lane-nodef)
 
 // INFERRED: 005c4710 is a 5-byte jump to RBX::FactoryProduct<class RBX::Visit,class RBX::Instance,RBX::sVisit>::~FactoryProduct<class RBX::Visit,class RBX::Instance,RBX::sVisit>: the destructor of a derived class with nothing of its own to destroy; the class name is a placeholder.
 struct __declspec(novtable) Thunk_005c4710 : RBX::FactoryProduct<class RBX::Visit,class RBX::Instance,RBX::sVisit> { ~Thunk_005c4710(); };

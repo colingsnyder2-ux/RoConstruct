@@ -9,6 +9,7 @@
 #include "v8datamodel/MouseCommand.h"
 #include "v8datamodel/PartInstance.h"
 #include <G3D/Ray.h>
+#include "v8datamodel/Feature.h"
 
 namespace RBX
 {
@@ -126,7 +127,6 @@ namespace RBX
 template void RBX::Name::callDoDeclare<RBX::sMouse>();
 
 // Native template instantiations.
-#include "v8datamodel/Feature.h"
 
 namespace RBX {
 template boost::shared_ptr<Hole> Creatable<Instance>::create<Hole>();

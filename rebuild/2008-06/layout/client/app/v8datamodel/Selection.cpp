@@ -3,6 +3,25 @@
 // v8datamodel/Selection.h (read-only; its layout is proven by tests/NativeSelectionLayout.cpp: size 0x174,
 // selection +0x154, filteredSelections +0x15c).
 #include "v8datamodel/Selection.h"
+#include <algorithm>
+#include "reflection/type.h"
+#include "util/Utilities.h"
+#include "util/ContentProvider.h"
+#include "G3D/format.h"
+#include "G3D/Vector3.h"
+#include "G3D/Color3.h"
+#include "G3D/CoordinateFrame.h"
+#include "G3D/Vector2int16.h"
+#include "v8datamodel/BrickColor.h"
+#include "v8tree/Instance.h"
+#include <stdexcept>
+#include "reflection/reflection.h"
+#include "G3D/g3dmath.h"
+#include "util/Debug.h"
+#include <boost/shared_ptr.hpp>
+#include <vector>
+#include "reflection/Metadata.h"
+#include "util/Name.h"
 
 namespace RBX
 {
@@ -57,8 +76,6 @@ template class std::_Vector_const_iterator<RBX::ISelectionBase *,std::allocator<
 template class std::_Vector_iterator<RBX::ISelectionBase *,std::allocator<RBX::ISelectionBase *> >;
 template class std::vector<RBX::ISelectionBase *,std::allocator<RBX::ISelectionBase *> >;
 
-#include <algorithm>
-
 namespace RBX {
 	// 00424eb0
 	bool Selection::isSelected(const Instance* instance) const
@@ -86,17 +103,6 @@ void Selection::onEvent(const Instance* source, AncestorChanged event) {
 // 2008-06 native Value::genericConvert<T> instances of the reflection unit in 00564000..00570000 (inactive).
 // Same body as the committed SoundValueGenericFloat.cpp (genericConvert<float> 0056d650, counted there): any_cast
 // to T, else a string parsed through StringConverter<T>, else runtime_error("Unable to cast %s to %s").
-#include "reflection/type.h"
-#include "util/Utilities.h"
-#include "util/ContentProvider.h"
-#include "G3D/format.h"
-#include "G3D/Vector3.h"
-#include "G3D/Color3.h"
-#include "G3D/CoordinateFrame.h"
-#include "G3D/Vector2int16.h"
-#include "v8datamodel/BrickColor.h"
-#include "v8tree/Instance.h"
-#include <stdexcept>
 
 namespace RBX
 {
@@ -320,15 +326,12 @@ namespace RBX
 // Type::singleton<T> 0056ca70..0056cfb0: a function-local static Type(name, typeid(T)) built through the out-of-line
 // Type(const char*, const type_info&) 0056bd90 (emitted here as the header-inline COMDAT), destroyed at exit by the
 // atexit stubs 007fd210..007fd2d0. The name strings and type descriptors are read from the pushes of each body.
-#include "reflection/reflection.h"
-
 
 // ---- BEGIN AppUnit564_2008ValueConvert.cpp ----
 // 2008-06 native Value::convert<T> numeric specializations of the reflection unit in 00564000..00570000 (inactive).
 // Built /Ob1 like the committed SoundValueConvertFloat.cpp (convert<float> 0056ed00, counted there): each one checks
 // the held type against the other numeric types in the order the target compares type descriptors, stores the
 // converted value, sets the Type singleton and falls through to genericConvert<T> (tail call).
-#include "G3D/g3dmath.h"
 
 namespace RBX
 {
@@ -490,8 +493,6 @@ Selection::~Selection()
 }
 }
 
-#include "util/Debug.h"
-
 namespace RBX {
 	void Selection::raiseAdded(boost::shared_ptr<Instance> instance)
 	{
@@ -504,7 +505,6 @@ namespace RBX {
 
 		Notifier<Selection, SelectionChanged>::raise(event);
 	}
-
 
 	void Selection::addToSelection(Instance* instance)
 	{
@@ -535,7 +535,6 @@ namespace RBX {
 			raiseRemoved(instance);
 		}
 	}
-
 
 	void Selection::setSelection(Instance* instance)
 	{
@@ -573,13 +572,8 @@ namespace RBX {
 }
 
 // 00567f10: explicit instantiation of the class the body at 00567f10 stores the vftable of (RTTI identity, twin_lane.py, no model)
-#include <boost/shared_ptr.hpp>
-#include <vector>
-#include "reflection/Metadata.h"
 
 template class RBX::Reflection::BoundFuncDesc<class RBX::Selection,class boost::shared_ptr<class std::vector<class boost::shared_ptr<class RBX::Instance>,class std::allocator<class boost::shared_ptr<class RBX::Instance> > > const > __cdecl(void),0>;
-
-#include "util/Name.h"
 
 template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sClasses>();
 

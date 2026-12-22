@@ -7,6 +7,12 @@
 #include "v8kernel/Kernel2008.h"
 #include "v8kernel/KernelData.h"
 #include "util/Profiling.h"
+#include "v8kernel/Link.h"
+#include "v8kernel/Body.h"
+#include <map>
+#include "v8datamodel/BrickColor.h"
+#include "G3D/Color4.h"
+#include "util/GuidRegistry.h"
 
 namespace RBX
 {
@@ -46,8 +52,6 @@ namespace RBX
 }
 
 #pragma float_control(precise, off, push)
-#include "v8kernel/Link.h"
-#include "v8kernel/Body.h"
 
 // 1641). It compiled byte-exact here too; kept out of the build so the library body is not defined twice.
 #if defined(LINK_DUPLICATE_BODIES_ENABLED)
@@ -173,10 +177,6 @@ void RevoluteLink::computeChildInParent(G3D::CoordinateFrame& answer) const
 // INFERRED: Cache member names; member types evidenced by the constructor 004f1990
 // (two std::map<BrickColor::Number, Color4> at +0/+0x20, GuidRegistryMutex at +0x40) and operator new(0x4c).
 // INFERRED: free function name initialize (registry identity-unlock); stores the Cache at 00972880.
-#include <map>
-#include "v8datamodel/BrickColor.h"
-#include "G3D/Color4.h"
-#include "util/GuidRegistry.h"
 
 namespace PlayerNativeMaterial {
 namespace {

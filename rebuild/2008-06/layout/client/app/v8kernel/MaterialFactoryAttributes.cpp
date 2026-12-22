@@ -17,6 +17,8 @@
 // =============================================================================
 
 #include "ViewNew/MaterialFactory2008.h"
+#include "RenderLib/Material2008.h"
+#include <map>
 
 bool RBX::ViewNew::MaterialFactory::Attributes::operator<(const Attributes& other) const
 {
@@ -29,8 +31,6 @@ bool RBX::ViewNew::MaterialFactory::Attributes::operator<(const Attributes& othe
 
 #undef OGRE_NONCLIENT_BUILD
 #define NOMINMAX
-#include "RenderLib/Material2008.h"
-#include <map>
 
 template class std::map<RBX::ViewNew::MaterialFactory::Attributes, G3D::WeakReferenceCountedPointer<RBX::RenderBase::MaterialBase> >;
 template G3D::WeakReferenceCountedPointer<RBX::RenderBase::MaterialBase>::WeakReferenceCountedPointer(const G3D::WeakReferenceCountedPointer<RBX::RenderBase::MaterialBase>&);

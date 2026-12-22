@@ -16,6 +16,9 @@
 #include "v8world/World.h"
 #include "v8xml/SerializerV2.h"
 #include "v8xml/XmlSerializer.h"
+#include <boost/function.hpp>
+#include <boost/bind.hpp>
+#include "util/Profiling.h"
 
 namespace RBX
 {
@@ -467,8 +470,6 @@ template const RBX::Reflection::RefType& RBX::Reflection::RefType::singleton<RBX
 // constructor 005a5c90 child items (FPS ...) of this unit (005a6509 .. 005a65e7 call 005a2860), not recovered yet
 // (stats/WorkspaceStatsItem.h), so the template instance is emitted by explicit instantiation. The member pointer call
 // goes through the Workspace virtual base pointer at +0x134.
-#include <boost/function.hpp>
-#include <boost/bind.hpp>
 template struct boost::detail::function::function_obj_invoker0<boost::_bi::bind_t<double, boost::_mfi::cmf0<double, RBX::Workspace>, boost::_bi::list1<boost::_bi::value<const RBX::Workspace*> > >, double>;
 
 // Batch 51: the two sibling invokers of the same WorkspaceStatsItem constructor 005a5c90, identified by the typeids
@@ -480,7 +481,6 @@ template struct boost::detail::function::function_obj_invoker0<boost::_bi::bind_
 //     `bind_t<int, cmf1<int, World, IWorldStage::MetricType>, list2<value<const World*>, value<MetricType> > >`): the
 //     "CtctStageCtcts" .. "MaxTreeDepth" items, `boost::bind(&World::getMetric, world, IWorldStage::...)` (function0<int>
 //     constructor 005a2f50, called at 005a60e9 / 005a613b / 005a618d / 005a61df).
-#include "util/Profiling.h"
 template struct boost::detail::function::function_obj_invoker0<boost::_bi::bind_t<double, double (*)(RBX::Profiling::CodeProfiler*), boost::_bi::list1<boost::_bi::value<RBX::Profiling::CodeProfiler*> > >, double>;
 template struct boost::detail::function::function_obj_invoker0<boost::_bi::bind_t<int, boost::_mfi::cmf1<int, RBX::World, RBX::IWorldStage::MetricType>, boost::_bi::list2<boost::_bi::value<const RBX::World*>, boost::_bi::value<RBX::IWorldStage::MetricType> > >, int>;
 template struct boost::detail::function::functor_manager<boost::_bi::bind_t<int, boost::_mfi::cmf1<int, RBX::World, RBX::IWorldStage::MetricType>, boost::_bi::list2<boost::_bi::value<const RBX::World*>, boost::_bi::value<RBX::IWorldStage::MetricType> > >, std::allocator<boost::function_base> >;

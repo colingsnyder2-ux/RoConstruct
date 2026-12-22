@@ -8,6 +8,7 @@
 #include "v8world/AssemblyLayout.h"
 #include <G3D/System.h>
 #include <boost/bind.hpp>
+#include "v8datamodel/SpawnerService.h"
 
 namespace RBX
 {
@@ -202,7 +203,6 @@ extern "C" SeatFactoryProduct* __fastcall fn_0063c650(SeatFactoryProduct* self, 
 }
 
 // 2008-06 native RBX::SpawnerService member 005d2320 of the original SpawnLocation unit (005d1ba0..005d39f0; the rest is
-#include "v8datamodel/SpawnerService.h"
 
 namespace RBX
 {

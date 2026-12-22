@@ -18,6 +18,8 @@
 
 #include "v8tree/Verb.h"
 #include "util/Name.h"
+#include "StandardVerbs.h"
+#include "v8tree/VerbContainer.h"
 
 namespace RBX
 {
@@ -51,12 +53,7 @@ namespace RBX
 	}
 }
 
-#include "StandardVerbs.h"
-
 // dedup: RBX::Verb::Verb defined in Fn_005833e0.obj
-
-
-
 
 template class std::_Tmap_traits<RBX::Name const *,RBX::Verb *,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,RBX::Verb *> >,0>;
 template class std::_Tree<std::_Tmap_traits<RBX::Name const *,RBX::Verb *,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,RBX::Verb *> >,0> >;
@@ -68,8 +65,6 @@ RBX::Verb::~Verb()
 }
 
 template class std::pair<std::_Tree<std::_Tmap_traits<RBX::Name const *,RBX::Verb *,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,RBX::Verb *> >,0> >::iterator,std::_Tree<std::_Tmap_traits<RBX::Name const *,RBX::Verb *,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,RBX::Verb *> >,0> >::iterator>;
-
-#include "v8tree/VerbContainer.h"
 
 RBX::VerbContainer::VerbContainer(VerbContainer* parent) : parent(parent) {}
 

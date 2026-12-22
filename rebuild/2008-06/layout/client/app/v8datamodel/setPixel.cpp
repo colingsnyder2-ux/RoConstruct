@@ -1,115 +1,6 @@
 #include <G3D/System.h>
-extern "C" char g_0080b730[];   // INFERRED: unnamed global at 0x0080b730 in the original
-// INFERRED: static BoundProp<TextureId,1> destructor frees a heap pointer member
-// (global at 0x97be78), then resets a vtable pointer (global at 0x97be5c = ((int)&g_0080b730)).
-// Modeled as raw globals since the BoundProp layout is not available here.
-extern "C" void fn_006a067a(void* p);
-
-struct BoundPropTexLayout {
-    void* vtbl;                 // at 0x97be5c
-    char pad[0x18 - 4];
-    void* heapPtr;              // at 0x97be78
-};
-
-extern BoundPropTexLayout g_prop_SkyRt;
-
-static void __cdecl dtor_prop_SkyRt()
-{
-    if (g_prop_SkyRt.heapPtr)
-        fn_006a067a(g_prop_SkyRt.heapPtr);
-    g_prop_SkyRt.vtbl = (void*)((int)&g_0080b730);
-}
-
 #include <windows.h>
-
-// INFERRED: RBX::VistaAPIs::~VistaAPIs (util/FileSystem.cpp); HMODULE handle at offset +4.
-extern "C" void __fastcall fn_005a7770(void* self, int unusedEdx)
-{
-    HMODULE hModule = *reinterpret_cast<HMODULE*>(static_cast<char*>(self) + 4);
-    if (hModule)
-        FreeLibrary(hModule);
-}
-
-
-struct Local_006188e0_Base {};
-struct Local_006188e0_Obj : virtual public Local_006188e0_Base {};
-
-typedef int (Local_006188e0_Obj::*Local_006188e0_GetFn)() const;
-typedef void (Local_006188e0_Obj::*Local_006188e0_SetFn)(int);
-
-struct Local_006188e0_GetSet {
-    virtual bool isReadOnly() const = 0;
-    virtual bool isWriteOnly() const = 0;
-    virtual int getValue(const void*) const = 0;
-    virtual void setValue(void*, const int&) const = 0;
-};
-
-struct Local_006188e0_GetSetImpl : public Local_006188e0_GetSet {
-    Local_006188e0_GetFn get;
-    Local_006188e0_SetFn set;
-
-    Local_006188e0_GetSetImpl(Local_006188e0_GetFn g, Local_006188e0_SetFn s)
-        : Local_006188e0_GetSet(), get(g), set(s) {}
-
-    static void* operator new(unsigned int sz) { return ::operator new(sz); }
-    static void operator delete(void*) {}
-
-    virtual bool isReadOnly() const { return false; }
-    virtual bool isWriteOnly() const { return false; }
-    virtual int getValue(const void* o) const { return (((const Local_006188e0_Obj*)o)->*get)(); }
-    virtual void setValue(void* o, const int& v) const { (((Local_006188e0_Obj*)o)->*set)(v); }
-};
-
-struct Local_006188e0_AutoPtr {
-    Local_006188e0_GetSet* _Myptr;
-    Local_006188e0_AutoPtr* set(Local_006188e0_GetSet* p) { _Myptr = p; return this; }
-};
-
-extern "C" Local_006188e0_AutoPtr* fn_006188e0(Local_006188e0_AutoPtr* __restrict out, Local_006188e0_GetFn get, Local_006188e0_SetFn set)
-{
-    int volatile dummy = 0;
-    return out->set(new Local_006188e0_GetSetImpl(get, set));
-}
-
 #include <typeinfo>
-
-// INFERRED: 0x009329e0 is the type_info object of the stored functor type
-// (boost::function-style functor manager for a trivially copyable 8-byte functor).
-extern "C" const std::type_info g_typeinfo_009329e0;
-
-// INFERRED: arguments are (in, out, op) with op: 0 = clone, 1 = move/no-op,
-// 2 = check type (in holds a type_info*), 3 = get type.
-extern "C" void fn_0045c410(void** in, void** out, int op)
-{
-    if (op == 3)
-    {
-        *(const std::type_info**)out = &g_typeinfo_009329e0;
-        return;
-    }
-    if (op == 0)
-    {
-        if (out)
-        {
-            out[0] = in[0];
-            out[1] = in[1];
-        }
-        return;
-    }
-    if (op == 1)
-        return;
-
-    const std::type_info* t = (const std::type_info*)in[0];
-    if (*t == g_typeinfo_009329e0)
-        in[0] = out;
-    else
-        in[0] = 0;
-}
-
-// 2008-06 native FactoryProduct<C, D, N>::creator static members: their dynamic initializers (??__E?creator@...)
-// Creator()/~Creator() and `creator` in the header; the native util/Object.h only declares them, so this unit is
-// their definition (the pattern of AppUnit400_2008Creators.cpp for Creator::create()). Creator() ends with
-// isConstructed = 666: iOS 2013 Object.h asserts Creator::wasConstructed() (isConstructed == 0x29a) and each 2008
-// initializer stores 0x29a to its own instantiation. Byte-proved per class by native_creator_gate.py.
 #include "v8datamodel/Accoutrement.h"
 #include "v8tree/Instance.h"
 #include "v8datamodel/Backpack.h"
@@ -152,6 +43,114 @@ extern "C" void fn_0045c410(void** in, void** out, int op)
 #include "v8datamodel/Teams.h"
 #include "v8datamodel/TimerService.h"
 #include "v8datamodel/Visit.h"
+#include <string>
+#include <exception>
+extern "C" char g_0080b730[];   // INFERRED: unnamed global at 0x0080b730 in the original
+// INFERRED: static BoundProp<TextureId,1> destructor frees a heap pointer member
+// (global at 0x97be78), then resets a vtable pointer (global at 0x97be5c = ((int)&g_0080b730)).
+// Modeled as raw globals since the BoundProp layout is not available here.
+extern "C" void fn_006a067a(void* p);
+
+struct BoundPropTexLayout {
+    void* vtbl;                 // at 0x97be5c
+    char pad[0x18 - 4];
+    void* heapPtr;              // at 0x97be78
+};
+
+extern BoundPropTexLayout g_prop_SkyRt;
+
+static void __cdecl dtor_prop_SkyRt()
+{
+    if (g_prop_SkyRt.heapPtr)
+        fn_006a067a(g_prop_SkyRt.heapPtr);
+    g_prop_SkyRt.vtbl = (void*)((int)&g_0080b730);
+}
+
+// INFERRED: RBX::VistaAPIs::~VistaAPIs (util/FileSystem.cpp); HMODULE handle at offset +4.
+extern "C" void __fastcall fn_005a7770(void* self, int unusedEdx)
+{
+    HMODULE hModule = *reinterpret_cast<HMODULE*>(static_cast<char*>(self) + 4);
+    if (hModule)
+        FreeLibrary(hModule);
+}
+
+struct Local_006188e0_Base {};
+struct Local_006188e0_Obj : virtual public Local_006188e0_Base {};
+
+typedef int (Local_006188e0_Obj::*Local_006188e0_GetFn)() const;
+typedef void (Local_006188e0_Obj::*Local_006188e0_SetFn)(int);
+
+struct Local_006188e0_GetSet {
+    virtual bool isReadOnly() const = 0;
+    virtual bool isWriteOnly() const = 0;
+    virtual int getValue(const void*) const = 0;
+    virtual void setValue(void*, const int&) const = 0;
+};
+
+struct Local_006188e0_GetSetImpl : public Local_006188e0_GetSet {
+    Local_006188e0_GetFn get;
+    Local_006188e0_SetFn set;
+
+    Local_006188e0_GetSetImpl(Local_006188e0_GetFn g, Local_006188e0_SetFn s)
+        : Local_006188e0_GetSet(), get(g), set(s) {}
+
+    static void* operator new(unsigned int sz) { return ::operator new(sz); }
+    static void operator delete(void*) {}
+
+    virtual bool isReadOnly() const { return false; }
+    virtual bool isWriteOnly() const { return false; }
+    virtual int getValue(const void* o) const { return (((const Local_006188e0_Obj*)o)->*get)(); }
+    virtual void setValue(void* o, const int& v) const { (((Local_006188e0_Obj*)o)->*set)(v); }
+};
+
+struct Local_006188e0_AutoPtr {
+    Local_006188e0_GetSet* _Myptr;
+    Local_006188e0_AutoPtr* set(Local_006188e0_GetSet* p) { _Myptr = p; return this; }
+};
+
+extern "C" Local_006188e0_AutoPtr* fn_006188e0(Local_006188e0_AutoPtr* __restrict out, Local_006188e0_GetFn get, Local_006188e0_SetFn set)
+{
+    int volatile dummy = 0;
+    return out->set(new Local_006188e0_GetSetImpl(get, set));
+}
+
+// INFERRED: 0x009329e0 is the type_info object of the stored functor type
+// (boost::function-style functor manager for a trivially copyable 8-byte functor).
+extern "C" const std::type_info g_typeinfo_009329e0;
+
+// INFERRED: arguments are (in, out, op) with op: 0 = clone, 1 = move/no-op,
+// 2 = check type (in holds a type_info*), 3 = get type.
+extern "C" void fn_0045c410(void** in, void** out, int op)
+{
+    if (op == 3)
+    {
+        *(const std::type_info**)out = &g_typeinfo_009329e0;
+        return;
+    }
+    if (op == 0)
+    {
+        if (out)
+        {
+            out[0] = in[0];
+            out[1] = in[1];
+        }
+        return;
+    }
+    if (op == 1)
+        return;
+
+    const std::type_info* t = (const std::type_info*)in[0];
+    if (*t == g_typeinfo_009329e0)
+        in[0] = out;
+    else
+        in[0] = 0;
+}
+
+// 2008-06 native FactoryProduct<C, D, N>::creator static members: their dynamic initializers (??__E?creator@...)
+// Creator()/~Creator() and `creator` in the header; the native util/Object.h only declares them, so this unit is
+// their definition (the pattern of AppUnit400_2008Creators.cpp for Creator::create()). Creator() ends with
+// isConstructed = 666: iOS 2013 Object.h asserts Creator::wasConstructed() (isConstructed == 0x29a) and each 2008
+// initializer stores 0x29a to its own instantiation. Byte-proved per class by native_creator_gate.py.
 
 namespace RBX
 {
@@ -239,9 +238,6 @@ template const RBX::ICreator& RBX::FactoryProduct<RBX::TimerService, RBX::Instan
 template const RBX::ICreator& RBX::FactoryProduct<RBX::Tool, RBX::BackpackItem, RBX::sTool>::getCreator();
 template const RBX::ICreator& RBX::FactoryProduct<RBX::VelocityMotor, RBX::JointInstance, RBX::sVelocityMotor>::getCreator();
 template const RBX::ICreator& RBX::FactoryProduct<RBX::Visit, RBX::Instance, RBX::sVisit>::getCreator();
-
-#include <string>
-#include <exception>
 
 // INFERRED: minimal libjpeg 6b decompress struct layout; only fields this function touches.
 struct jpeg_decompress_struct_min {

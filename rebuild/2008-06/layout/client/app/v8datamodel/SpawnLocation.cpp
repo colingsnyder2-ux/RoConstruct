@@ -12,6 +12,9 @@
 #include <stdexcept>
 #include <vector>
 #include <stdlib.h>
+#include "humanoid/Humanoid2008.h"
+#include "Network/Players.h"
+#include <boost/bind.hpp>
 
 namespace RBX
 {
@@ -144,9 +147,6 @@ template class std::list<RBX::SpawnLocation *,std::allocator<RBX::SpawnLocation 
 // SpawnLocation.h) since batch 46, so the /I{headers}/spawn-touched overlay is no longer used here (the overlay folder is
 // left for its owner to retire). Proposal: move both bodies into SpawnLocation.cpp, their original unit (getTeamColor
 // 005d1ba0 is then inlined through the accessor as in the original).
-#include "humanoid/Humanoid2008.h"
-#include "Network/Players.h"
-#include <boost/bind.hpp>
 
 namespace RBX
 {

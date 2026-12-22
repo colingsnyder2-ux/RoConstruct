@@ -18,6 +18,9 @@
 
 #include "v8datamodel/ModelInstance.h"
 #include "v8datamodel/PartInstance.h"
+#include "v8datamodel/Stats.h"
+#include "util/Name.h"
+#include "util/Sound.h"
 
 namespace RBX
 {
@@ -57,9 +60,6 @@ namespace RBX
 
 }
 
-#include "v8datamodel/Stats.h"
-#include "util/Name.h"
-
 namespace RBX
 {
 	namespace Stats
@@ -80,8 +80,6 @@ namespace RBX
 
 	}
 }
-
-#include "util/Sound.h"
 
 namespace RBX
 {

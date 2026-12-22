@@ -21,6 +21,40 @@
 #include "v8tree/Instance.h"
 #include "v8xml/SerializerV2.h"
 #include <boost/scoped_ptr.hpp>
+#include "AppUnit558_2008/InstanceDescendantRemoving2008.h"
+#include "v8xml/XmlElement.h"
+#include <boost/bind.hpp>
+#include "v8tree/PropertyChanged.h"
+#include "v8tree/InstanceEvents.h"
+#include <stddef.h>
+#include "v8datamodel/Seat.h"
+#include "v8datamodel/ChangeHistoryService.h"
+#include "v8datamodel/HistoryRecord.h"
+#include "v8datamodel/PartInstance.h"
+#include <windows.h>
+#include "CRobloxApp.h"
+#include "v8datamodel/DebugSettings.h"
+#include "util/Object.h"
+#include "ErrorUploaderState.h"
+#include "util/GuidRegistry.h"
+#include <boost/thread/once.hpp>
+#include "reflection/reflection.h"
+#include "util/Handle.h"
+#include "SelectionGroup.h"
+#include "v8tree/Service.h"
+#include "v8datamodel/Teams.h"
+#include "v8datamodel/JointsService.h"
+#include "reflection/signal.h"
+#include "AuthoringSettings.h"
+#include <new>
+#include <stdlib.h>
+#include <string>
+#include "reflection/Metadata.h"
+#include "humanoid/HumanoidStates3.h"
+#include <boost/shared_ptr.hpp>
+#include <boost/enable_shared_from_this.hpp>
+#include "script/Script.h"
+#include "v8datamodel/Camera.h"
 
 #ifdef NATIVE_INSTANCE_FROMXMLROOT_DECLARED
 namespace RBX
@@ -113,12 +147,9 @@ namespace RBX
 } // namespace RBX
 #endif
 
-#include "AppUnit558_2008/InstanceDescendantRemoving2008.h"
-#include "v8xml/XmlElement.h"
 #ifdef DEFINE_PENDING
 #include "v8datamodel/MergeBinder2008.h"  // IReferenceBinder (announceID slot 0)
 #endif
-#include <boost/bind.hpp>
 
 namespace RBX
 {
@@ -297,9 +328,6 @@ template class std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost
 
 bool RBX::Instance::isDescendentOf(RBX::Instance const * node) const { Instance* p = parent; while (node != p) { if (!p) return false; p = p->parent; } return true; }
 
-#include "v8tree/PropertyChanged.h"
-#include "v8tree/InstanceEvents.h"
-
 namespace RBX
 {
 	struct ChildRemoved
@@ -336,9 +364,6 @@ namespace RBX
 
 }
 
-#include <stddef.h>
-#include "v8datamodel/Seat.h"
-
 struct NativeSeatLayout
 {
 #ifdef NATIVE_SEAT_LAYOUT
@@ -370,9 +395,6 @@ namespace RBX
 	Reflection::SignalDesc<Instance, void(const Reflection::PropertyDescriptor*)>
 		Instance::event_propertyChanged("Changed", "property");
 }
-
-#include "v8datamodel/ChangeHistoryService.h"
-#include "v8datamodel/HistoryRecord.h"
 
 namespace RBX { namespace Reflection {
 		template<class S>
@@ -409,8 +431,6 @@ template class boost::_mfi::mf2<void,RBX::ChangeHistoryService,boost::shared_ptr
 template class boost::function2<void,boost::shared_ptr<RBX::Instance>,RBX::Reflection::PropertyDescriptor const *,std::allocator<void> >;
 template class boost::function<void(boost::shared_ptr<RBX::Instance>,RBX::Reflection::PropertyDescriptor const *),std::allocator<void> >;
 template class boost::signal2<void,boost::shared_ptr<RBX::Instance>,RBX::Reflection::PropertyDescriptor const *,boost::last_value<void>,int,std::less<int>,boost::function<void(boost::shared_ptr<RBX::Instance>,RBX::Reflection::PropertyDescriptor const *),std::allocator<void> > >;
-
-#include "v8datamodel/PartInstance.h"
 
 namespace RBX
 {
@@ -469,8 +489,6 @@ namespace RBX
 	}
 
 }
-
-#include <windows.h>
 
 namespace RBX
 {
@@ -534,8 +552,6 @@ namespace RBX
 		Reflection::PropertyDescriptor::UI);
 }
 
-#include "CRobloxApp.h"
-
 BOOL CRobloxApp::openFiles(std::vector<std::string>::iterator first,
 	std::vector<std::string>::iterator last)
 {
@@ -546,9 +562,6 @@ int CRobloxApp::openFileFailed(std::string file)
 {
 	return !openFile(file);
 }
-
-#include "v8datamodel/DebugSettings.h"
-#include "util/Object.h"
 
 namespace RBX
 {
@@ -569,14 +582,9 @@ template RBX::DebugSettings& RBX::GlobalSettingsItem<RBX::DebugSettings, RBX::sD
 
 template std::map<const RBX::Name*, const RBX::ICreator*>& RBX::AbstractFactoryProduct<RBX::Instance>::getCreators();
 
-#include "ErrorUploaderState.h"
-
 ErrorUploader::data::data()
 {
 }
-
-#include "util/GuidRegistry.h"
-#include <boost/thread/once.hpp>
 
 namespace RBX
 {
@@ -589,7 +597,6 @@ namespace RBX
 		guidRegistry = new GuidRegistry;
 	}
 }
-
 
 namespace RBX
 {
@@ -715,9 +722,6 @@ void RBX::Instance::readProperty(const XmlElement* element, IReferenceBinder& bi
 	}
 }
 
-#include "reflection/reflection.h"
-#include "util/Handle.h"
-
 namespace RBX
 {
 	namespace Reflection
@@ -753,8 +757,6 @@ namespace RBX
 	}
 }
 
-#include "SelectionGroup.h"
-
 namespace RBX
 {
 	void SelectionGroup::add(Instance* instance)
@@ -774,10 +776,6 @@ namespace RBX
 		}
 	}
 }
-
-#include "v8tree/Service.h"
-#include "v8datamodel/Teams.h"
-#include "v8datamodel/JointsService.h"
 
 namespace RBX
 {
@@ -834,14 +832,10 @@ namespace RBX
 	template void ServiceProvider::callDoGetClassIndex<JointsService>();     // 004ac610
 }
 
-#include "reflection/signal.h"
-
 template RBX::Reflection::SignalDesc<RBX::Instance, void(boost::shared_ptr<RBX::Instance>, const RBX::Reflection::PropertyDescriptor*)>::SignalDesc(
 	const char*,
 	const char*,
 	const char*);
-
-#include "AuthoringSettings.h"
 
 namespace RBX
 {
@@ -943,7 +937,6 @@ extern "C" void __cdecl fn_005a1380(int a, int b, int c)
 // INFERRED: fn_0062a360 is the out-of-line holder(const ValueType&) constructor (thiscall).
 // The constructor is declared as a real thiscall member and aliased to fn_0062a360 at link
 // time so no edx dummy load is emitted (original only sets ecx).
-#include <new>
 
 extern "C" int __fastcall fn_0062a360(void* self, int unusedEdx, int a1);
 
@@ -964,8 +957,6 @@ extern "C" FuncHolder* __fastcall fn_0062a3d0(FuncHolder* self, int unusedEdx)
 {
 	return new FuncHolder(self->raw + 8);
 }
-
-#include <stdlib.h>
 
 // INFERRED: stand-in for SignalDesc<RunService, void(float)> constructor (thiscall, 2 args)
 struct DescDummy {
@@ -1000,14 +991,9 @@ unsigned char g_mfcCodePageResult = (unsigned char)Fn007bca0bSetCodePage(0, 0x90
 struct __declspec(novtable) Thunk_00587590 : RBX::FactoryProduct<class RBX::ChangeHistoryService,class RBX::Instance,RBX::sChangeHistoryService> { ~Thunk_00587590(); };
 Thunk_00587590::~Thunk_00587590() {}
 
-#include <string>
-#include "reflection/Metadata.h"
-
 template std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >::GetSet> RBX::Reflection::PropDescriptor<class RBX::Instance,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >::getset<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > (__thiscall RBX::Instance::*)(void)const>(
 	class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > (__thiscall RBX::Instance::*)(void)const,
 	int);
-
-#include "humanoid/HumanoidStates3.h"
 
 template void RBX::Name::callDoDeclare<RBX::HUMAN::sDead>();
 
@@ -1056,10 +1042,6 @@ extern "C" void fn_007fc8e0(void)
 	g_00973d54.vtable = g_0080b730;
 }
 
-#include <boost/shared_ptr.hpp>
-#include <boost/enable_shared_from_this.hpp>
-#include "script/Script.h"
-
 // INFERRED: the header path "script/Script.h" is a guess.
 // The previous attempt used an explicit instantiation of the member template
 // constructor, which crashed the compiler (C1001). This version instead forces an
@@ -1092,8 +1074,6 @@ namespace RBX
 		return getClassName().toString();
 	}
 }
-
-#include "v8datamodel/Camera.h"
 
 template void RBX::Name::callDoDeclare<RBX::sCamera>();
 

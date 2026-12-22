@@ -54,13 +54,4 @@ void RotateAxisCommand::rotateAboutAxis(const G3D::Matrix3& axis, const std::vec
 
 // dedup: RBX::RotateAxisCommand::doIt defined in Fn_005812b0.obj
 
-
-
-
-
-
-
-
-
-
 }

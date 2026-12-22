@@ -9,6 +9,10 @@
 #include "Network/Player.h"
 #include "v8datamodel/Backpack.h"
 #include "tool/DragUtilities.h"
+#include "v8xml/XmlElement.h"
+#include "v8datamodel/ToolMouseCommand.h"
+#include "v8datamodel/ModelInstance.h"
+#include "util/Name.h"
 
 namespace RBX
 {
@@ -242,9 +246,6 @@ namespace RBX
 }
 
 // 2008-06 native RBX::Tool (inactive): the Tool part of the original Tool unit 005fd3a0..006004d0 (dynamic
-#include "v8xml/XmlElement.h"
-#include "v8datamodel/ToolMouseCommand.h"
-#include "v8datamodel/ModelInstance.h"
 
 namespace RBX
 {
@@ -353,7 +354,6 @@ namespace RBX
 			raisePropertyChanged(prop_BackendToolState);
 		}
 	}
-
 
 	// computeDesiredState() has no out-of-line copy in the 2008 image: it is inlined into rebuildBackendState 005fdb70
 	// (getHandleConst 005b08a0, Workspace::contextInWorkspace 005a33d0, computeDesiredState(Instance*) 005fd460).
@@ -537,7 +537,6 @@ namespace RBX
 template void RBX::Name::callDoDeclare<RBX::sTool>();
 
 // 005fdbc0: real name from the identity registry; body byte-proved against the native headers (named lane)
-#include "util/Name.h"
 
 namespace RBX {
 

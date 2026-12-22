@@ -1,4 +1,15 @@
 #include "v8tree/Instance.h"
+#include "v8xml/XmlElement.h"
+#include "v8datamodel/MergeBinder2008.h"  // IReferenceBinder (announceID slot 0)
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "AppLeaves2008/DHTMLWindow2008.h"
+#include "reflection/property.h"
 
 bool RBX::Instance::canAcceptChildren(std::vector<boost::shared_ptr<Instance> >::const_iterator first,
                                       std::vector<boost::shared_ptr<Instance> >::const_iterator last)
@@ -32,8 +43,6 @@ bool Instance::canSetParent(const Instance* newParent) const
 // readProperties 00557920, readChild 0055b5a0, read 0055b6f0 of v8tree/Instance.cpp. Bodies moved out of the
 // NATIVE_APPUNIT558_PENDING block of AppUnit558_2008Instance.cpp (batch 32 measured them IDENTICAL against a header
 // owner adds the declarations, drop the /I flag and delete variants/instance. Without them readChildren's call to readChild is unresolved.
-#include "v8xml/XmlElement.h"
-#include "v8datamodel/MergeBinder2008.h"  // IReferenceBinder (announceID slot 0)
 
 namespace RBX {
 
@@ -144,15 +153,6 @@ Instance* Instance::findFirstChildByNameRecursive(const std::string& findName) c
 
 // 0041cf60: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
 // INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('ctor', 'functionN', 'void')]
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
-#include "AppLeaves2008/DHTMLWindow2008.h"
-#include "reflection/property.h"
 
 typedef boost::_bi::bind_t<void,boost::_mfi::mf3<void,DHTMLWindow,boost::shared_ptr<RBX::Instance>,RBX::Reflection::PropertyDescriptor const &,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,boost::_bi::list4<boost::_bi::value<boost::shared_ptr<DHTMLWindow> >,boost::_bi::value<boost::shared_ptr<RBX::Instance> >,boost::reference_wrapper<RBX::Reflection::PropertyDescriptor const >,boost::_bi::value<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > F;
 template boost::function0<void, std::allocator<boost::function_base> >::function0(F, boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);

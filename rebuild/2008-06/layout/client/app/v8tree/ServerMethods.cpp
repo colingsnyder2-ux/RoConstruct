@@ -14,6 +14,14 @@
 #include "Network/Server2008.h"
 #include "Network/Replicator2008.h"
 #include <algorithm>
+#include "Network/ClientProxy2008.h"
+#include "v8datamodel/Selection.h"
+#include "util/Name.h"
+#include "reflection/reflection.h"
+#include "reflection/Metadata.h"
+#include <memory>
+#include <string>
+#include "v8tree/Instance.h"
 
 // mangling is the same, and external linkage keeps it emitted in the main build, where getClientCount is pending).
 bool isReplicator(boost::shared_ptr<RBX::Instance> instance)
@@ -57,9 +65,6 @@ namespace RBX
 }
 
 // 004a40d0: real name from the identity registry; body byte-proved against the native headers (named lane)
-#include "Network/ClientProxy2008.h"
-#include "v8datamodel/Selection.h"
-#include "util/Name.h"
 
 namespace RBX {
 namespace Network {
@@ -74,14 +79,8 @@ bool __cdecl Server::serverIsPresent(const Instance* context, bool)
 }
 
 // 004a2030: explicit instantiation of the class the body at 004a2030 stores the vftable of (RTTI identity, twin_lane.py, no model)
-#include "reflection/reflection.h"
-#include "reflection/Metadata.h"
 
 template std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<int >::GetSet> RBX::Reflection::PropDescriptor<class RBX::Network::Server,int>::getset<int (__thiscall RBX::Network::Server::*)(void)const>(int (__thiscall RBX::Network::Server::*)(void)const, int);
-
-#include <memory>
-#include <string>
-#include "v8tree/Instance.h"
 
 // Only getset is instantiated explicitly. GetImpl's vtable, getValue and
 // isReadOnly are then instantiated implicitly through getset's `new GetImpl`.

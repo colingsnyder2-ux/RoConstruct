@@ -24,6 +24,20 @@
 #include "G3D/Color3.h"
 #include "G3D/Vector2int16.h"
 #include "v8datamodel/BrickColor.h"
+#include "reflection/property.h"
+#include "v8xml/XmlElement.h"
+#include <G3D/Vector3.h>
+#include <G3D/Vector2int16.h>
+#include "util/ContentProvider.h"
+#include "util/MeshId.h"
+#include <G3D/Color3.h>
+#include <G3D/Color3uint8.h>
+#include "util/TextureId.h"
+#include "util/Sound.h"
+#include "v8tree/Instance.h"
+#include "reflection/reflection.h"
+#include "G3D/CoordinateFrame.h"
+#include <string>
 
 namespace boost { template<> G3D::Vector3 any_cast<G3D::Vector3>(const any&); }
 
@@ -71,11 +85,6 @@ namespace RBX { namespace Reflection {
 		template boost::shared_ptr<DescribedBase> Value::get<boost::shared_ptr<DescribedBase> >() const;   // 004917f0 (typeid 00937010, any_cast 00491690), byte-proved
 
 	} }
-
-#include "reflection/property.h"
-#include "v8xml/XmlElement.h"
-#include <G3D/Vector3.h>
-#include <G3D/Vector2int16.h>
 
 namespace RBX
 {
@@ -264,13 +273,6 @@ namespace RBX
 	}
 }
 
-#include "util/ContentProvider.h"
-#include "util/MeshId.h"
-#include <G3D/Color3.h>
-#include <G3D/Color3uint8.h>
-#include "util/TextureId.h"
-#include "util/Sound.h"
-
 namespace RBX
 {
 	namespace Reflection
@@ -426,8 +428,6 @@ namespace RBX
 	}
 }
 
-#include "v8tree/Instance.h"
-
 namespace RBX { namespace Reflection {
 
 		template<>
@@ -474,8 +474,6 @@ namespace RBX { namespace Reflection {
 			return genericConvert<float>();
 		}
 }}
-
-#include "reflection/reflection.h"
 
 namespace boost
 {
@@ -524,7 +522,6 @@ namespace RBX
 
 	}
 
-
 	namespace Reflection
 	{
 
@@ -542,9 +539,6 @@ namespace RBX
 
 	}
 }
-
-#include "G3D/CoordinateFrame.h"
-#include <string>
 
 namespace RBX
 {

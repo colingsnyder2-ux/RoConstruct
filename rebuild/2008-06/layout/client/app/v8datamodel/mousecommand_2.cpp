@@ -39,7 +39,6 @@ namespace RBX
 	{
 	}
 
-
 	TextureId MouseCommand::getCursorId() const
 	{
 		return TextureId::fromAssets("Textures\\" + getCursorName() + ".png");

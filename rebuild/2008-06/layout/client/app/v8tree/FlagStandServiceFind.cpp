@@ -18,9 +18,9 @@
 
 #include "v8tree/Service.h"
 #include "v8datamodel/FlagStandService.h"
+#include <boost/thread/once.hpp>
 
 extern template boost::shared_ptr<RBX::Instance>::~shared_ptr();
-#include <boost/thread/once.hpp>
 
 namespace RBX
 {

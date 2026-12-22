@@ -43,6 +43,9 @@
 #include "v8datamodel/Sky.h"
 #include "Network/Players.h"
 #include <boost/bind.hpp>
+#include "v8datamodel/Decal.h"
+#include "v8datamodel/Workspace.h"
+#include "v8world/World.h"
 
 namespace RBX
 {
@@ -284,8 +287,6 @@ namespace RBX
 // 005a3d40 (thiscall, Decal*; Selection::setSelection 00567770 on the decal, then setMouseCommand 005a1fc0 with a new
 // 0x50-byte DecalTool 005a19f0(workspace, decal)), declared in v8datamodel/Workspace.h (batch 27) as
 // startDecalDrag(Decal*) (INFERRED name, later Roblox Workspace::startDecalDrag; body in WorkspaceUpdate.cpp).
-#include "v8datamodel/Decal.h"
-#include "v8datamodel/Workspace.h"
 namespace RBX
 {
 	void recordCameraHistory(const char* name, const Instance* context); // 0058c5c0 (CSelectionTreeCtrl.cpp pattern)
@@ -379,7 +380,6 @@ namespace RBX
 		return array;
 	}
 }
-#include "v8world/World.h"
 namespace RBX {
 #pragma warning (push)
 #pragma warning (disable : 4355)

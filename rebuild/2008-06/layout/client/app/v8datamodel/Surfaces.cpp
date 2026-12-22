@@ -9,6 +9,11 @@
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Surfaces.h"
 #include "reflection/reflection.h"
+#include "v8datamodel/Surface.h"
+#include "reflection/Metadata.h"
+#include "util/SurfaceType.h"
+#include "util/Utilities.h"
+#include "reflection/enumconverter.h"
 
 namespace RBX
 {
@@ -256,7 +261,6 @@ namespace RBX
 //  - Tuple and PartInstance::FormFactor have NO Type::singleton in the 2008 exe: the exe registers FormFactor through
 //    EnumPropDescriptor and ChangeHistoryService::GetCanUndo through a different result signature, while the native headers
 //    still instantiate TypedPropertyDescriptor<FormFactor> / BoundFuncDesc<..., Tuple()> (queued header fix,
-#include "v8datamodel/Surface.h"
 
 namespace RBX
 {
@@ -342,17 +346,10 @@ extern "C" int __fastcall fn_005ee310(void* self, int unusedEdx, void* object)
     return -1;
 }
 
-
-#include "reflection/Metadata.h"
-
 template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sFunctions>();
 
 // 2008-06 native StringConverter<SurfaceType>::convertToValue/convertToString (inactive).
 // Uses EnumDesc<SurfaceType>::singleton() for string<->enum conversion.
-
-#include "util/SurfaceType.h"
-#include "util/Utilities.h"
-#include "reflection/enumconverter.h"
 
 namespace RBX
 {

@@ -4,6 +4,10 @@
 #include <boost/thread/once.hpp>
 #include <limits.h>
 #include "v8kernel/Body2008.h"
+#include "PVFrameOps.h"
+#include "util/Controller.h"
+#include "reflection/enumconverter.h"
+#include <typeinfo>
 
 namespace RBX
 {
@@ -285,7 +289,6 @@ namespace RBX
 // Flags copied from BodyPrimitive2008Body.cpp (the sibling Body rows).
 // The other Body rows of this assignment already have bodies and are not repeated here:
 //   accumulateTorque 006060b0 and getBranchMass 00613f00 are the out-of-line COMDATs of the in-class inline bodies in
-#include "PVFrameOps.h"
 namespace RBX
 {
 	// 00599360 (?updatePV@Body@RBX@@ABEXXZ). Evidence from the target body: parent +0x14 tested first; the root
@@ -320,8 +323,6 @@ namespace RBX
 // pushes: InputType 0 "NoInput" .. 4 "Throtle", 6 "UpDown" .. 13 "Sin" (no STRAFE_INPUT entry, as in the 2007 analog);
 // ControllerType 7 "Player", 1 "KeyboardRight" .. 6 "Flee", 0 "None" (00815f14). Flags line copied from the sibling
 // EnumDesc unit PartTypeEnums.cpp. The Controller unit itself has no native home yet.
-#include "util/Controller.h"
-#include "reflection/enumconverter.h"
 
 namespace RBX {
 namespace Reflection {
@@ -370,8 +371,6 @@ int RBX::Body::sub_005e7370() const
         return p->sub_005e7370() + 1;
     return 1;
 }
-
-#include <typeinfo>
 
 // INFERRED: object is RBX::Reflection::EnumDesc<RBX::PartType>; laid out raw here.
 // Base EnumDescriptor occupies [0x00,0x30), two std::map at 0x30/0x50,

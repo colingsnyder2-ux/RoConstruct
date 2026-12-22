@@ -4,6 +4,9 @@
 // getJointKMultiplier 00649390, scale 960000.0f (0084b038).
 #include "v8kernel/Constants.h"
 #include "util/Math.h"
+#include <G3D/Vector3int16.h>
+#include <G3D/g3dmath.h>
+#include <algorithm>
 
 namespace RBX
 {
@@ -30,9 +33,6 @@ namespace RBX
 // RBX::Constants::getJointKMultiplier, 2008-06 v8kernel Constants unit (getElasticMultiplier 00649320,
 // getJointKMultiplier 00649390, getKmsMaxJointForce 00649670). The size is truncated to G3D::Vector3int16
 // (Vector3int16(const Vector3&) 007bbdc0); ball sizes use a jump table on x, blocks switch on x, y and z.
-#include <G3D/Vector3int16.h>
-#include <G3D/g3dmath.h>
-#include <algorithm>
 
 namespace RBX
 {

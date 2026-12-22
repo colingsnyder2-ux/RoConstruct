@@ -2,6 +2,8 @@
 #include "v8datamodel/TimerService.h"
 #include "util/standardout.h"
 #include <G3D/System.h>
+#include "humanoid/Humanoid2008.h"
+#include "util/Object.h"
 
 namespace RBX
 {
@@ -97,8 +99,6 @@ template void RBX::Name::callDoDeclare<RBX::sTimerService>();
 //   * Creatable<Instance>::create<Humanoid>() 00490770 (malloc 0x22c, Humanoid() 005db280);
 //   * boost::shared_ptr<Humanoid>(Humanoid*, Creatable<Instance>::Deleter) 004906c0 (shared_count 00490630, counted
 //     by creatable-shared-count).
-#include "humanoid/Humanoid2008.h"
-#include "util/Object.h"
 
 namespace RBX
 {

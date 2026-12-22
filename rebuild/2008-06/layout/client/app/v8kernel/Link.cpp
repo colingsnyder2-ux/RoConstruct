@@ -19,6 +19,7 @@
 #include "v8kernel/Link.h"
 #include "v8kernel/Body2008.h"
 #include "util/Math.h"
+#include "util/Name.h"
 
 namespace RBX
 {
@@ -62,8 +63,6 @@ namespace RBX
 		recoveredFrameMultiply(rotatedParentCoord, childCoordInverse, answer);
 	}
 }
-
-#include "util/Name.h"
 
 namespace RBX
 {

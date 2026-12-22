@@ -22,6 +22,13 @@
 #include "v8datamodel/Teams.h"
 #include "v8datamodel/TimerService.h"
 #include "util/Object.h"
+#include "v8datamodel/FlagStand.h"
+#include "util/Name.h"
+#include "v8datamodel/FlagStandService.h"
+#include "v8datamodel/JointInstance.h"
+#include "v8datamodel/Selection.h"
+#include "v8datamodel/PartInstance.h"
+#include "v8datamodel/UserController.h"
 
 namespace RBX
 {
@@ -74,28 +81,17 @@ template class boost::shared_ptr<RBX::SpawnerService>;
 template class boost::shared_ptr<RBX::StarterPackService>;
 template class boost::shared_ptr<RBX::Teams>;
 
-#include "v8datamodel/FlagStand.h"
-#include "util/Name.h"
-
 template void RBX::Name::callDoDeclare<RBX::sFlagStand>();
-
-#include "v8datamodel/FlagStandService.h"
 
 template void RBX::Name::callDoDeclare<RBX::sFlagStandService>();
 
 // 0048e810 ?create@Creator@?$FactoryProduct@VHopperBin@RBX@@VBackpackItem@2@$1?sHopperBin@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject@R: explicit template instantiation (template_instances.py, byte-proved standalone)
 
-
-#include "v8datamodel/JointInstance.h"
-
 template void RBX::Name::callDoDeclare<RBX::sJointInstance>();
-
 
 template void RBX::Name::callDoDeclare<RBX::sJointInstance>();
 
 // 005d8740: explicit instantiation of the class the body at 005d8740 stores the vftable of (RTTI identity, twin_lane.py, no model)
-#include "v8datamodel/Selection.h"
-#include "v8datamodel/PartInstance.h"
 
 template class RBX::FilteredSelection<class RBX::PartInstance>;
 
@@ -103,7 +99,6 @@ template class RBX::FilteredSelection<class RBX::PartInstance>;
 template class RBX::FilteredSelection<class RBX::PartInstance>;
 
 // 0045b820: ServiceProvider::callDoGetClassIndex<RBX::ControllerService>, a 5-byte jump to 0045b2b0. The functions that pass this thunk to call_once then declare the class name "ControllerService", the name of RBX::ControllerService (thunk_lane.py, no model)
-#include "v8datamodel/UserController.h"
 
 template void RBX::ServiceProvider::callDoGetClassIndex<RBX::ControllerService>();
 

@@ -19,6 +19,24 @@
 // shared_from(value) and raises the CurrentCamera property (push 009769d8; Instance::raisePropertyChanged 0040db00);
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/Camera.h"
+#include "v8world/World.h"
+#include "v8datamodel/DataModel.h"
+#include "tool/MegaDragger.h"
+#include "tool/AxisMoveTool.h"
+#include "tool/AxisMoveGrid.h"
+#include "StandardVerbs.h"
+#include "tool/ModelTools.h"
+#include "v8datamodel/ToolsPart.h"
+#include "tool/SurfaceTool.h"
+#include "tool/SurfaceTools.h"
+#include "tool/BasicMouseTools.h"
+#include "tool/FlatTool.h"
+#include "v8datamodel/ModelInstance.h"
+#include "v8datamodel/Selection.h"
+#include "v8datamodel/PartInstance.h"
+#include <string>
+#include <cstddef>
+#include "util/Name.h"
 
 namespace RBX
 {
@@ -47,20 +65,10 @@ namespace RBX
 }
 
 // 005a0de0 ?joinAllHack@Workspace@RBX@@QAEXXZ: mechanical analog rewrite (analog_convert2.py), byte-proved standalone
-#include "v8world/World.h"
-
-
-#include "v8datamodel/DataModel.h"
-#include "tool/MegaDragger.h"
-#include "tool/AxisMoveTool.h"
-#include "tool/AxisMoveGrid.h"
-#include "StandardVerbs.h"
 
 namespace RBX {
 char sAxisMoveTool[] = "AxisMove";
 }
-
-#include "tool/ModelTools.h"
 
 namespace RBX {
 template<> MouseCommand* TToolVerb<AnchorTool, RunStateVerb>::newMouseCommand()
@@ -74,22 +82,17 @@ template<> MouseCommand* TToolVerb<LockTool, RunStateVerb>::newMouseCommand()
 }
 }
 
-#include "v8datamodel/ToolsPart.h"
-
 namespace RBX {
 template<> MouseCommand* TToolVerb<FillTool, RunStateVerb>::newMouseCommand() { return new FillTool(dataModel->getWorkspace()); }
 template<> MouseCommand* TToolVerb<DropperTool, RunStateVerb>::newMouseCommand() { return new DropperTool(dataModel->getWorkspace()); }
 template<> MouseCommand* TToolVerb<ModelSetPrimaryPartTool, RunStateVerb>::newMouseCommand() { return new ModelSetPrimaryPartTool(dataModel->getWorkspace()); }
 }
 
-#include "tool/SurfaceTool.h"
-
 namespace RBX {
 SurfaceTool::SurfaceTool(Workspace* workspace) : MouseCommand(workspace), surface(NULL) {}
 }
 
 #undef _RELEASEASSERT
-#include "tool/SurfaceTools.h"
 
 namespace RBX {
 #define RBX_SURFACE_FACTORY(T) \
@@ -107,8 +110,6 @@ RBX_SURFACE_FACTORY(OscillateMotorTool)
 }
 
 #undef _RELEASEASSERT
-#include "tool/BasicMouseTools.h"
-#include "tool/FlatTool.h"
 
 namespace RBX {
 template<> MouseCommand* TToolVerb<CloneTool, RunStateVerb>::newMouseCommand() { return new CloneTool(dataModel->getWorkspace()); }
@@ -117,8 +118,6 @@ template<> MouseCommand* TToolVerb<GrabTool, RunStateVerb>::newMouseCommand() { 
 template<> MouseCommand* TToolVerb<HammerTool, RunStateVerb>::newMouseCommand() { return new HammerTool(dataModel->getWorkspace()); }
 template<> MouseCommand* TToolVerb<LaserTool, RunStateVerb>::newMouseCommand() { return new LaserTool(dataModel->getWorkspace()); }
 }
-
-#include "v8datamodel/ModelInstance.h"
 
 namespace RBX {
 
@@ -133,9 +132,6 @@ boost::shared_ptr<ModelInstance> Workspace::group(std::vector<boost::shared_ptr<
 }
 
 }
-
-#include "v8datamodel/Selection.h"
-#include "v8datamodel/PartInstance.h"
 
 namespace RBX {
 
@@ -169,9 +165,6 @@ extern "C" double __cdecl fn_005a19e0(BoundFunction* f)
 {
     return f->function(reinterpret_cast<const RBX::Profiling::Profiler*>(f->argument));
 }
-
-#include <string>
-#include <cstddef>
 
 // INFERRED: the temporary returned by slot 14 is 0x20 bytes (frame sub esp,0x20) yet destroyed by the plain
 // std::string dtor import: a std::string-derived class with one extra dword (a plain std::string temp is 0x1c).
@@ -233,7 +226,6 @@ extern "C" void __fastcall fn_005a38f0(TargetClass* self, int unusedEdx, int arg
 }
 
 // INFERRED: destroyJointsInTreeShared (name for 005a2330 chosen from the function's behavior)
-#include "util/Name.h"
 
 namespace RBX {
 

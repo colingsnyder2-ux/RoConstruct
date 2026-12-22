@@ -2,6 +2,10 @@
 // true when no slot is still connected. The iterator is a checked-iterator
 // wrapper (0x1c bytes), laid out from the disassembly.
 #include "CRenderSettings.h"
+#include <new>
+#include <string>
+#include <stdlib.h>
+#include "CRobloxView.h"
 struct SlotConnection { char pad[8]; int connected; };
 struct SlotNode { char pad[0xc]; SlotConnection* con; };
 
@@ -34,8 +38,6 @@ extern "C" bool __fastcall fn_0056ab90(char* self, int unusedEdx)
         fn_0040aaa0(&it, 0);
     }
 }
-
-#include <new>
 
 struct SlotList; // INFERRED: boost::signals connection_slot_pair std::list, sentinel head at +0, extra node pointer at +0x14
 
@@ -112,8 +114,6 @@ extern "C" void __cdecl fn_005a1220(int a, int b, int c)
     *(int*)b = (int)g_0094b7c8;
 }
 
-#include <string>
-
 extern "C" int __fastcall fn_004490c0(void* self, int unusedEdx, float a1);
 extern "C" int __fastcall fn_00448fd0(void* self, int unusedEdx, float a1);
 extern "C" int __fastcall fn_00448f40(void* self, int unusedEdx, float a1);
@@ -151,8 +151,6 @@ extern "C" void __fastcall fn_004492d0(void* self, int unusedEdx, bool force)
     g_dispatcher->slot3(sub, s);
 }
 
-#include <stdlib.h>
-
 // INFERRED: this is boost::shared_ptr<Script>::create-style code (Creatable<Instance>::create<Script>(arg)).
 // It returns its hidden result pointer in eax.
 extern "C" int __fastcall fn_0045f340(void* self, int unusedEdx, int a1);
@@ -173,8 +171,6 @@ extern "C" void* fn_0045f730(void* result, int arg)
     fn_0045c0f0(result, 0, obj, deleter);
     return result;
 }
-
-#include "CRobloxView.h"
 
 extern "C" void __fastcall fn_006a107c(CRobloxWnd* self, int unusedEdx);
 

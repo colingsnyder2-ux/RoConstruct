@@ -5,6 +5,12 @@
 #include "v8xml/XmlElement.h"
 #include "reflection/enumconverter.h"
 #include "util/Name.h"
+#include "v8datamodel/Surfaces.h"
+#include <windows.h>
+#include <string>
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <stdio.h>
 
 namespace RBX
 {
@@ -116,7 +122,6 @@ void Surface::flat()
 }
 
 #undef _RELEASEASSERT
-#include "v8datamodel/Surfaces.h"
 
 namespace RBX {
 
@@ -168,8 +173,6 @@ void Surface::setParamB(float value)
 }
 
 }
-
-#include <windows.h>
 
 // INFERRED: semaphore-guarded object; handle at +0, counter at +0x10
 struct SemaphoreGuard {
@@ -241,10 +244,6 @@ extern "C" void __fastcall fn_005f1df0(CondImpl* self, int unusedEdx)
 // handles "image/png" / "image/jpeg" / "image/bmp" / "image/tga" content and the "0xdecafbad" tag; reached from
 // ViewNew::Part::getMaterial 004eb56c / 004eb71e), which calls it with (cachedPath, sourcePath).
 // INFERRED: the function name; the binary records none and no 2007 analog exists (has no _stat / _unlink use).
-#include <string>
-#include <sys/types.h>
-#include <sys/stat.h>
-#include <stdio.h>
 
 namespace RBX
 {
@@ -264,7 +263,6 @@ namespace RBX
 		return current;
 	}
 }
-
 
 // INFERRED: image-like surface; only the fields touched by the code are named.
 struct PixelBuffer {

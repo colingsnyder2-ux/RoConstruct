@@ -37,10 +37,6 @@ void ModelSetFrontTool::applyToSurface(Surface* surface)
 }
 // dedup: RBX::Named<class RBX::SurfaceTool,&char * RBX::sModelSetFrontTool>::getName defined in client_app_v8datamodel_ToolVerbFactories.cpp.obj
 
-
-
 // dedup: RBX::TToolVerb<class RBX::ModelSetFrontTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_ToolVerbFactories.cpp.obj
-
-
 
 }

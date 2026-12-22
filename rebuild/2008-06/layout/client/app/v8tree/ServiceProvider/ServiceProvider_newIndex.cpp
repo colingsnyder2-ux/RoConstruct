@@ -1,6 +1,7 @@
 #include <string>
 #include <windows.h>
 #include <shlobj.h>
+#include "v8tree/Service.h"
 
 // INFERRED: hidden return slot in [esp+0x120] is a std::string NRVO result; arg 2 is the CSIDL.
 extern "C" std::string fn_0045af20(int csidl)
@@ -13,8 +14,6 @@ extern "C" std::string fn_0045af20(int csidl)
         result = path;
     return result;
 }
-
-#include "v8tree/Service.h"
 
 // INFERRED: function-local static initialized from ServiceProvider::newIndex()
 // (the SEH frame and the guard bit in the disassembly come from the static init)

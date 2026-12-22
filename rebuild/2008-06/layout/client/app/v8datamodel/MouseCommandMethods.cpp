@@ -1,5 +1,14 @@
 // 00615820 ?capture@MouseCommand@RBX@@MAEXXZ: mechanical analog rewrite (analog_convert2.py), byte-proved standalone
 #include "v8datamodel/MouseCommand.h"
+#include "v8datamodel/PartInstance.h"
+#include "v8datamodel/Surface.h"
+#include "v8datamodel/Decal.h"
+#include "v8datamodel/Filters.h"
+#include "v8datamodel/Workspace.h"
+#include "humanoid/Humanoid2008.h"
+#include "script/Script.h"
+#include "util/Name.h"
+#include "LocalBackpack2008/LocalBackpack2008.h"
 
 void RBX::MouseCommand::capture()
 {
@@ -7,9 +16,6 @@ void RBX::MouseCommand::capture()
 }
 
 #undef _RELEASEASSERT
-#include "v8datamodel/PartInstance.h"
-#include "v8datamodel/Surface.h"
-#include "v8datamodel/Decal.h"
 
 namespace RBX {
 inline NormalId FaceInstance::getFace() const { return face; }
@@ -30,9 +36,6 @@ Decal* MouseCommand::getDecal(PartInstance* part, const UIEvent& input)
 }
 }
 
-#include "v8datamodel/Filters.h"
-#include "v8datamodel/Workspace.h"
-
 namespace RBX {
 UnlockedPartByLocalCharacter::UnlockedPartByLocalCharacter(Instance* root)
     : PartByLocalCharacter(root) {}
@@ -43,9 +46,6 @@ PartInstance* MouseCommand::getUnlockedPartByLocalCharacter(const UIEvent& event
     return getPart(event, &filter, hitWorld);
 }
 }
-
-
-#include "humanoid/Humanoid2008.h"
 
 namespace RBX {
 float MouseCommand::distanceFromCharacter(const G3D::Vector3& point) const
@@ -60,11 +60,6 @@ bool MouseCommand::characterCanReach(const G3D::Vector3& point) const
 }
 }
 
-#include "script/Script.h"
-#include "util/Name.h"
-
 template void RBX::Name::callDoDeclare<RBX::sLocalScript>();
-
-#include "LocalBackpack2008/LocalBackpack2008.h"
 
 template void RBX::Name::callDoDeclare<RBX::sLocalBackpackItem>();

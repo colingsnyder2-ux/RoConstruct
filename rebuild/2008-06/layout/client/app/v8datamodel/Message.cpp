@@ -22,6 +22,9 @@
 
 #include "v8datamodel/Message.h"
 #include "util/Object.h"
+#include "util/Rect.h"
+#include "Network/Player.h" // native Network::Player (render2d dynamic_casts the parent to it)
+#include "Network/Players.h"
 
 namespace RBX
 {
@@ -35,9 +38,6 @@ namespace RBX
 template boost::shared_ptr<RBX::Message> RBX::Creatable<RBX::Instance>::create<RBX::Message>();
 template boost::shared_ptr<RBX::Hint> RBX::Creatable<RBX::Instance>::create<RBX::Hint>();
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Message, RBX::Instance, RBX::sMessage>::Creator::create() const;
-
-#include "util/Rect.h"
-#include "Network/Player.h" // native Network::Player (render2d dynamic_casts the parent to it)
 
 namespace RBX
 {
@@ -149,8 +149,6 @@ namespace RBX
 
 template void RBX::Name::callDoDeclare<RBX::sMessage>();
 
-#include "Network/Players.h"
-
 // =============================================================================
 // Fn_005dcd90.cpp
 // =============================================================================
@@ -168,7 +166,6 @@ template void RBX::Name::callDoDeclare<RBX::sMessage>();
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
-
 
 namespace RBX
 {

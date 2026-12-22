@@ -10,6 +10,13 @@
 #include "AppDraw/HitTest.h"
 #include "tool/Dragger.h"
 #include "util/Math.h"
+#include "v8datamodel/SpawnerService.h"
+#include "v8datamodel/JointInstance.h"
+#include "reflection/Metadata.h"
+#include "reflection/reflection.h"
+#include "v8datamodel/ChangeHistoryService.h"
+#include "v8datamodel/ClickDetector.h"
+#include "util/Object.h"
 
 // INFERRED: the shared native util/SurfaceType.h currently stops at GLUE = 4 (proposal sent to its owner: add
 // computeSurfacesNeedAdorn 00599640 (cmp eax, 6 / 8 / 7 for ROTATE / ROTATE_P / ROTATE_V) and WorldJointRotate 00645e40.
@@ -366,27 +373,20 @@ namespace RBX
 }
 
 // 0048ad70: ServiceProvider::callDoGetClassIndex<RBX::SpawnerService>, a 5-byte jump to 0048a4c0. The functions that pass this thunk to call_once then declare the class name "SpawnerService", the name of RBX::SpawnerService (thunk_lane.py, no model)
-#include "v8datamodel/SpawnerService.h"
 
 template void RBX::ServiceProvider::callDoGetClassIndex<RBX::SpawnerService>();
 
 // 004ac320: forwarding thunk generated from its proven jump target (thunk_lane.py, no model)
-#include "v8datamodel/JointInstance.h"
 
 // INFERRED: sSnap is declared in v8datamodel/JointInstance.h and defined nowhere in the native tree; its value is read from the image.
 namespace RBX { const char sSnap[] = "Snap"; }
 template void RBX::Name::callDoDeclare<RBX::sSnap>();
 
 // 0058b0f0: explicit instantiation of the class the body at 0058b0f0 stores the vftable of (RTTI identity, twin_lane.py, no model)
-#include "reflection/Metadata.h"
-#include "reflection/reflection.h"
-#include "v8datamodel/ChangeHistoryService.h"
 
 template class RBX::Reflection::BoundFuncDesc<class RBX::ChangeHistoryService,struct RBX::Reflection::Tuple __cdecl(void),0>;
 
 // 005c0be0 ?create@Creator@?$FactoryProduct@VClickDetector@RBX@@VInstance@2@$1?sClickDetector@2@3PADA@RBX@@UBE?AV?$shared_ptr@VObje: explicit template instantiation (template_instances.py, byte-proved standalone)
-#include "v8datamodel/ClickDetector.h"
-#include "util/Object.h"
 
 namespace RBX
 {

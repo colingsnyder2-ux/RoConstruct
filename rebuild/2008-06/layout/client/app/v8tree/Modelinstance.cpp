@@ -6,6 +6,12 @@
 #include "G3D/Stopwatch.h"
 #include <boost/function.hpp>
 #include <boost/shared_ptr.hpp>
+#include "LocalBackpack2008/LocalBackpack2008.h"
+#include "gui/Widget.h"
+#include "gui/Gui.h"
+#include "Network/NetworkSettings.h"
+#include "reflection/enumconverter.h"
+#include <new>
 
 // 005a4af0
 template boost::shared_ptr<RBX::Stats::TypedStatsItem<int> >
@@ -46,9 +52,6 @@ extern "C" Iter* __fastcall fn_00542710(Iter* self, int unusedEdx)
 // their definition (the pattern of AppUnit400_2008Creators.cpp for Creator::create()). Creator() ends with
 // isConstructed = 666: iOS 2013 Object.h asserts Creator::wasConstructed() (isConstructed == 0x29a) and each 2008
 // initializer stores 0x29a to its own instantiation. Byte-proved per class by native_creator_gate.py.
-#include "LocalBackpack2008/LocalBackpack2008.h"
-#include "gui/Widget.h"
-#include "gui/Gui.h"
 
 namespace RBX
 {
@@ -120,16 +123,9 @@ extern "C" void __cdecl fn_004cb170(int a, int b, int c)
     *(int*)b = (int)g_0093cd10;
 }
 
-#include "Network/NetworkSettings.h"
-#include "reflection/enumconverter.h"
-
 namespace RBX {
 namespace Reflection {
 // dedup: RBX::Reflection::EnumDesc<enum RBX::NetworkSettings::PhysicsReceiveMethod>::EnumDesc<enum RBX::NetworkSettings::PhysicsReceiveMethod> defined in client_network_NetworkSettings.cpp.obj
-
-
-
-
 
 }
 }
@@ -167,8 +163,6 @@ extern "C" void fn_007fbed0(void)
         operator delete(g_00971350);
     g_00971338 = &g_0080b730;
 }
-
-#include <new>
 
 // INFERRED: scalar deleting destructor of a class derived from HUMAN::HumanoidState
 // with two vtable pointers (offsets 0 and 4); operator delete is ??3@YAXPAX@Z.

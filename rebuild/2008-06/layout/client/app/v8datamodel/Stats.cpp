@@ -22,6 +22,7 @@
 #include <G3D/format.h>
 #include <stdarg.h>
 #include <stdio.h>
+#include "script/Script.h"
 
 namespace RBX
 {
@@ -73,8 +74,6 @@ extern "C" ScriptDerived* __fastcall fn_005c9f70(ScriptDerived* self, int unused
 	*(void**)((char*)self + 0xc4) = g_00839e8c;
 	return self;
 }
-
-#include "script/Script.h"
 
 // INFERRED: the header path is a guess, since no class header excerpt was provided.
 // INFERRED: the compiler error shows sScript is declared as an array in the header,

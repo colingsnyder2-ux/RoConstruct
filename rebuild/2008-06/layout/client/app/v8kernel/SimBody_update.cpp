@@ -12,6 +12,8 @@
 #include "v8kernel/Cofm.h"
 #include "util/math.h"
 #include "util/debug.h"
+#include "v8kernel/Constants.h"
+#include "util/Units.h"
 namespace RBX {
 	class Body;
 	class SimBody
@@ -274,11 +276,8 @@ namespace RBX {
 			static Body* getWorldBody();
 	};
 }
-#include "v8kernel/Constants.h"
-#include "util/Units.h"
 namespace RBX
 {
-
 
 G3D::Vector3 vecUnkPercent(G3D::Vector3& input)
 {

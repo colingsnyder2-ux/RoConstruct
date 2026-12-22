@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include <typeinfo>
 
 // INFERRED: String stands in for the 28-byte std::string; its destructor is the
 // MSVCP90 import called through the pointer at 0x802468.
@@ -135,8 +136,6 @@ extern "C" void fn_007f42f0()
 {
     g_00976144 = &RBX::Name::declare("CFrame", 1001);
 }
-
-#include <typeinfo>
 
 // INFERRED: 8-byte small functor payload, copied by value for op 0 (boost::function-style manager)
 struct Functor { int a; int b; };

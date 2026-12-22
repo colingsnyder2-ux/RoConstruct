@@ -18,6 +18,13 @@
 #include "util/Math.h"
 #include "v8world/Contact2008.h"     // 2008 Contact slot 8 numConnectors (+0x20) / slot 9 getConnector (+0x24)
 #include "v8kernel/Connector2008.h"  // ContactConnector::getGeoPair (+0x8), GeoPair2008.h computePosition 00599250
+#include "reflection/property.h"
+#include "G3D/CoordinateFrame.h"
+#include "v8xml/XmlElement.h"
+#include "reflection/reflection.h"
+#include "CRenderSettings.h"
+#include "reflection/enumconverter.h"
+#include "PVFrameOps.h"
 
 namespace RBX
 {
@@ -655,9 +662,6 @@ void PartInstance::setRotationalVelocity(const G3D::Vector3& set)
 }
 
 // TypedPropertyDescriptor<G3D::CoordinateFrame>::readValue (0059acb0) / writeValue (0059aeb0)
-#include "reflection/property.h"
-#include "G3D/CoordinateFrame.h"
-#include "v8xml/XmlElement.h"
 
 // INFERRED: 0059aeb0 builds each child in place (tag at +0x10, FLOAT 7 at +0x14, float at +0x18) with no call and no
 // EH frame, so the (tag, float) constructor that v8xml/XmlElement.h only declares was inline in the original header.
@@ -706,7 +710,6 @@ void TypedPropertyDescriptor<G3D::CoordinateFrame>::readValue(DescribedBase* ins
 	}
 }
 
-
 // 0059aeb0
 template<>
 void TypedPropertyDescriptor<G3D::CoordinateFrame>::writeValue(const DescribedBase* instance, XmlElement* element) const
@@ -730,9 +733,6 @@ void TypedPropertyDescriptor<G3D::CoordinateFrame>::writeValue(const DescribedBa
 }
 
 // INFERRED: RBX::Reflection::EnumPropDescriptor::sub_00448c20 (placeholder name for 00448c20 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "reflection/reflection.h"
-#include "CRenderSettings.h"
-#include "reflection/enumconverter.h"
 
 namespace RBX { namespace Reflection {
 
@@ -752,7 +752,6 @@ template bool EnumPropDescriptor<CRenderSettings, CRenderSettings::GraphicsMode>
 }}
 
 #pragma float_control(precise, off)
-#include "PVFrameOps.h"
 // inline in the class, so a second body here was C2084. The compiler keeps the call below out of line and emits the
 // header body as a COMDAT, which is byte-exact against 00598a60 (005991c0 calls it), so no body is written here.
 

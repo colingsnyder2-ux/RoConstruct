@@ -2,6 +2,10 @@
 // from the disassembly. Exception-unwind state (the fs:[0] frame) is not reproduced.
 // INFERRED: the five 0x18-byte members at +0x70..+0xd0 are modelled as a head-node container.
 #include <G3D/System.h>
+#include <stdlib.h>
+#include <windows.h>
+#include <boost/shared_ptr.hpp>
+#include <boost/any.hpp>
 
 struct HeadNode { void* owner; };
 
@@ -111,8 +115,6 @@ extern "C" void fn_007f4310()
     g_009761b4 = &RBX::Name::declare("Position", 0x3ea);
 }
 
-#include <stdlib.h>
-
 // INFERRED: the two by-value 12-byte arguments are small POD structs whose first
 // dword is a constant pointer into .rdata and whose other two dwords are zero.
 struct RocArgA {
@@ -148,7 +150,6 @@ extern "C" void fn_007f4330(void)
 
 // INFERRED: boost::signal emission loop over slot list at this+0x108, then G3D alignedFree of arg3.
 // INFERRED: __thiscall with 8 stack args (ret 0x20) can only be a member function, so the target is a member of a stand-in class.
-#include <windows.h>
 
 struct SlotData {
     struct Item { void* fn; long* refcount; };
@@ -210,9 +211,6 @@ extern "C" Obj498610* __fastcall fn_00498610(Obj498610* self, int unusedEdx, int
     self->f2 = f2;
     return self;
 }
-
-#include <boost/shared_ptr.hpp>
-#include <boost/any.hpp>
 
 // INFERRED: minimal local declarations, since no native headers were shown.
 namespace RBX {

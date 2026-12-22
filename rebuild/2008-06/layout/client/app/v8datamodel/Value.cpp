@@ -13,6 +13,51 @@
 //     sizes are read from the create<T> bodies by the recorder.
 #include "v8datamodel/Value.h"
 #include "util/Object.h"
+#include "reflection/type.h"
+#include "util/Utilities.h"
+#include "G3D/format.h"
+#include "G3D/Vector3.h"
+#include "G3D/Color3.h"
+#include "G3D/CoordinateFrame.h"
+#include "v8datamodel/BrickColor.h"
+#include <stdexcept>
+#include "util/Sound.h"
+#include "LuaHtmlBinder2008/LuaHtmlBinder2008.h"   // first: MFC/ATL before windows.h; CLuaFunction
+#include "LuaArgs.h"
+#include "v8datamodel/DataModel.h"
+#include "util/standardout.h"
+#include "script/ScriptContext.h"
+#include "v8tree/Service.h"
+#include "util/Name.h"
+#include "boost/thread/once.hpp"
+#include "util/MeshId.h"
+#include "util/MeshIdType.h"
+#include "reflection/Metadata.h"
+#include <afxwin.h>
+#include <atlsafe.h>
+#include "reflection/property.h"
+#include "v8tree/Instance.h"
+#include <G3D/CoordinateFrame.h>
+#include <G3D/Color3.h>
+#include <string>
+#include <vector>
+#include <map>
+#include <set>
+#include <list>
+#include <algorithm>
+#include <functional>
+#include <memory>
+#include <boost/shared_ptr.hpp>
+#include <boost/weak_ptr.hpp>
+#include <boost/function.hpp>
+#include <boost/bind.hpp>
+#include <boost/any.hpp>
+#include <new>
+#include <intrin.h>
+#include "boost/any.hpp"
+#include "RenderLib/Material2008.h"
+#include "ViewNew/RenderBaseMesh.h"
+#include "ViewNew/PartChunk.h"
 
 namespace RBX
 {
@@ -211,15 +256,6 @@ ObjectValue::ObjectValue()
 }
 }
 
-#include "reflection/type.h"
-#include "util/Utilities.h"
-#include "G3D/format.h"
-#include "G3D/Vector3.h"
-#include "G3D/Color3.h"
-#include "G3D/CoordinateFrame.h"
-#include "v8datamodel/BrickColor.h"
-#include <stdexcept>
-
 namespace RBX { namespace Reflection {
 template<class T> T& Value::genericConvert() {
     T* id = boost::any_cast<T>(&value);
@@ -236,8 +272,6 @@ template<class T> T& Value::genericConvert() {
 }
 template float& Value::genericConvert<float>();
 }}
-
-#include "util/Sound.h"
 
 namespace RBX { namespace Reflection {
 template<class T> T Value::get() const {
@@ -272,14 +306,6 @@ template Soundscape::SoundId Value::get<Soundscape::SoundId>() const;
 // Object.h only declare the ServiceProvider index / find / create templates and Creator::create, so their template
 // definitions are given below (the same definitions as ServiceProvider.cpp, AppUnit480_2008PlayerTemplates.cpp and
 // AppUnit634_2008Value.cpp).
-#include "LuaHtmlBinder2008/LuaHtmlBinder2008.h"   // first: MFC/ATL before windows.h; CLuaFunction
-#include "LuaArgs.h"
-#include "v8datamodel/DataModel.h"
-#include "util/standardout.h"
-#include "script/ScriptContext.h"
-#include "v8tree/Service.h"
-#include "util/Name.h"
-#include "boost/thread/once.hpp"
 
 namespace RBX
 {
@@ -338,7 +364,6 @@ namespace RBX
 		return service;
 	}
 
-
 	template const Name& Name::declare<sScriptContext>();
 	template ScriptContext* ServiceProvider::create<ScriptContext>() const;
 	template boost::shared_ptr<Object> FactoryProduct<ScriptContext, Instance, sScriptContext>::Creator::create() const;
@@ -388,10 +413,7 @@ template class boost::shared_ptr<RBX::ScriptContext>;
 template void RBX::Name::callDoDeclare<RBX::sVector3Value>(); // 00633560
 template void RBX::Name::callDoDeclare<RBX::sColor3Value>();  // 00633580
 
-
 // 006154e0: Value::genericConvert<MeshId> (inactive)
-#include "util/MeshId.h"
-#include "util/MeshIdType.h"
 
 namespace RBX
 {
@@ -418,8 +440,6 @@ namespace RBX
 	}
 }
 
-#include "reflection/Metadata.h"
-
 namespace RBX {
 namespace Reflection {
 namespace Metadata {
@@ -432,9 +452,6 @@ RBX::Reflection::Metadata::Class* Reflection::lookup(const RBX::Reflection::Clas
 }
 }
 }
-
-#include <afxwin.h>
-#include <atlsafe.h>
 
 extern void __cdecl valueToVariant(RBX::Reflection::Value*, VARIANT*);
 
@@ -453,12 +470,6 @@ template class ATL::CComSafeArray<tagVARIANT,12>;
 // units listed per row below. The 1-argument operator() body is the inline one of the native reflection/signal.h; the
 // 2-argument one is declared only, so it is defined here exactly like AppUnit554RunServiceTemplates.cpp /
 // AppUnit628Explosion.cpp (vector<any>(2), args[0] = a, args[1] = b, wrapper->execute).
-#include "reflection/property.h"
-#include "v8tree/Instance.h"
-#include <G3D/CoordinateFrame.h>
-#include <G3D/Color3.h>
-#include <string>
-#include <vector>
 
 namespace RBX
 {
@@ -501,25 +512,12 @@ template void SignalDescImpl<2, void(std::string, int)>::fire(SignalSource*, std
 template class boost::signal3<void,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,int,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,boost::last_value<void>,int,std::less<int>,boost::function<void __cdecl(std::basic_string<char,std::char_traits<char>,std::allocator<char> >,int,std::basic_string<char,std::char_traits<char>,std::allocator<char> >),std::allocator<void> > >;
 
 // 00563f60 ??$any_cast@AAN@boost@@YAAANAAVany@0@@Z: explicit template instantiation (generic_templates.py, function form, byte-proved standalone)
-#include <map>
-#include <set>
-#include <list>
-#include <algorithm>
-#include <functional>
-#include <memory>
-#include <boost/shared_ptr.hpp>
-#include <boost/weak_ptr.hpp>
-#include <boost/function.hpp>
-#include <boost/bind.hpp>
-#include <boost/any.hpp>
 
 template double & boost::any_cast<double &>(boost::any &);
 
 // 0042d3f0 ??$create@VScriptContext@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VScriptContext@RBX@@@boost@@XZ: explicit template instantiation (template_instances.py, byte-proved standalone)
 
 template boost::shared_ptr<RBX::ScriptContext> RBX::Creatable<RBX::Instance>::create<RBX::ScriptContext>();
-
-#include <new>
 
 // INFERRED: boost::any::holder<function<void(shared_ptr<Instance>)>>::clone() is `new holder(held)`.
 // fn_006a0920 is operator new(size); fn_006343a0 is the holder copy constructor (held = this+8).
@@ -532,8 +530,6 @@ extern "C" void* __fastcall fn_00634410(char* self, int unusedEdx)
         return 0;
     return fn_006343a0(mem, 0, self + 8);
 }
-
-#include <intrin.h>
 
 // INFERRED: slot list layout from disassembly: {begin@+0, end@+0xc/+0x10 of data_t}; vector of 8-byte shared_ptr-like entries.
 struct SpCount { void** vtbl; long use; long weak; };
@@ -562,13 +558,7 @@ extern "C" int __fastcall fn_004d7c00(void* self, int unusedEdx, int a1, int a2)
     return 0;
 }
 
-
-
 // 006154e0: Value::genericConvert<MeshId> (inactive, draft)
-
-
-
-
 
 struct SlotResult {
     int a0;
@@ -594,10 +584,7 @@ extern "C" SlotResult* __fastcall fn_004d8390(void* self, int unusedEdx, SlotRes
     return out;
 }
 
-
-
 // 00563f60: real name from the identity registry; body byte-proved against the native headers (named lane)
-#include "boost/any.hpp"
 
 template double & __cdecl boost::any_cast<double &>(boost::any & operand);
 
@@ -635,9 +622,6 @@ template G3D::Vector3 boost::any_cast<G3D::Vector3>(const boost::any&);
 template G3D::Vector3* boost::any_cast<G3D::Vector3>(boost::any*);
 
 // ??1PartChunk@ViewNew@RBX@@UAE@XZ (PartChunk::~PartChunk) converted from the exact server analog src/2008-06/004e8250.cpp; byte-exact vs 2008.
-#include "RenderLib/Material2008.h"
-#include "ViewNew/RenderBaseMesh.h"
-#include "ViewNew/PartChunk.h"
 
 // unit). This conversion copy is kept out of the build and reported for retirement; the Ogre include path above
 // (as ViewNewPartChunk.cpp uses) fixes the C1083 OgreMaterial.h failure of RenderLib/Material2008.h.

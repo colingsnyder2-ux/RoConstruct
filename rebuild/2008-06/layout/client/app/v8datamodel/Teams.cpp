@@ -7,6 +7,8 @@
 // native 2008 Humanoid (humanoid/Humanoid2008.h only; never together with humanoid/Humanoid.h).
 #include "v8datamodel/ModelInstance.h"
 #include "humanoid/Humanoid2008.h"
+#include "v8datamodel/DebugSettings.h"
+#include "util/Object.h"
 
 namespace RBX
 {
@@ -184,8 +186,6 @@ namespace RBX
 template void RBX::Name::callDoDeclare<RBX::sTeams>();
 
 // 00408ce0 ?create@Creator@?$FactoryProduct@VDebugSettings@RBX@@VItem@GlobalSettings@2@$1?sDebugSettings@2@3QBDB@RBX@@UBE?AV?$share: explicit template instantiation (template_instances.py, byte-proved standalone)
-#include "v8datamodel/DebugSettings.h"
-#include "util/Object.h"
 
 namespace RBX
 {

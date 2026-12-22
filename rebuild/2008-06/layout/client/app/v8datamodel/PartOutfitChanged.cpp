@@ -1,5 +1,16 @@
 // Original descriptor initializer 007f4b90; signal dispatcher 0059e3a0.
 #include "v8datamodel/PartInstance.h"
+#include <G3D/Vector3.h>
+#include "reflection/Metadata.h"
+#include "reflection/reflection.h"
+#include "v8datamodel/Lighting2008.h"
+#include "v8datamodel/Accoutrement.h"
+#include "util/Object.h"
+#include "v8datamodel/Sparkles.h"
+#include "v8tree/Instance.h"
+#include "v8tree/PropertyChanged.h"
+#include "v8datamodel/Selection.h"
+#include "v8datamodel/ToolsPart.h"
 
 namespace RBX {
 Reflection::SignalDesc<PartInstance, void()> PartInstance::event_OutfitChanged("OutfitChanged");
@@ -7,10 +18,6 @@ void PartInstance::outfitChanged() { event_OutfitChanged.fire(this); }
 }
 
 // 005e1690: explicit instantiation of the class the body at 005e1690 stores the vftable of (RTTI identity, twin_lane.py, no model)
-#include <G3D/Vector3.h>
-#include "reflection/Metadata.h"
-#include "reflection/reflection.h"
-#include "v8datamodel/Lighting2008.h"
 
 template class RBX::Reflection::BoundFuncDesc<class RBX::Lighting,class G3D::Vector3 __cdecl(void),0>;
 
@@ -18,14 +25,10 @@ template class RBX::Reflection::BoundFuncDesc<class RBX::Lighting,class G3D::Vec
 template class RBX::Reflection::BoundFuncDesc<class RBX::Lighting,double __cdecl(void),0>;
 
 // 00432520 ??$create@VAccoutrement@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VAccoutrement@RBX@@@boost@@XZ: explicit template instantiation (template_instances.py, byte-proved standalone)
-#include "v8datamodel/Accoutrement.h"
-#include "util/Object.h"
 
 template boost::shared_ptr<RBX::Accoutrement> RBX::Creatable<RBX::Instance>::create<RBX::Accoutrement>();
 
-
 // 005c3370 ?create@Creator@?$FactoryProduct@VSparkles@RBX@@VInstance@2@$1?sSparkles@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject@RBX@@@b: explicit template instantiation (template_instances.py, byte-proved standalone)
-#include "v8datamodel/Sparkles.h"
 
 namespace RBX
 {
@@ -45,10 +48,6 @@ template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Sparkles, RBX::
 //   Notifier<PartInstance, CanAggregateChanged>::raise(event) 0059b220 (122)
 //   Notifier<Selection, SelectionChanged>::raise(event, listener) 00566960 (171)
 //   (Notifier<FillToolColor, BrickColor>::raise(event, listener) 004305f0 moved to FillToolColorRaise.cpp)
-#include "v8tree/Instance.h"
-#include "v8tree/PropertyChanged.h"
-#include "v8datamodel/Selection.h"
-#include "v8datamodel/ToolsPart.h"
 
 namespace RBX
 {

@@ -24,6 +24,18 @@
 #include "v8tree/InstanceEvents.h"
 #include "v8tree/Service.h"
 #include "AppUnit558_2008/InstanceDescendantRemoving2008.h"
+#include "reflection/Metadata.h"
+#include "util/Object.h"
+#include "reflection/reflection.h"
+#include "v8datamodel/DataModel.h"
+#include <boost/shared_ptr.hpp>
+#include <string>
+#include "AppLeaves2008/RobloxModule2008.h"
+#include <vector>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
 
 namespace RBX
 {
@@ -48,9 +60,6 @@ namespace RBX
 	template void Notifier<ServiceProvider, ServiceAdded>::raise(ServiceAdded) const throw(); // 005728f0
 }
 
-#include "reflection/Metadata.h"
-#include "util/Object.h"
-
 namespace RBX
 {
 	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
@@ -61,11 +70,6 @@ namespace RBX
 	}
 }
 
-#include "reflection/reflection.h"
-#include "v8datamodel/DataModel.h"
-#include <boost/shared_ptr.hpp>
-#include <string>
-
 namespace RBX
 {
 	namespace Reflection
@@ -75,8 +79,6 @@ namespace RBX
 		template class BoundFuncDesc<RBX::DataModel, void(), 0>;
 	}
 }
-
-#include "AppLeaves2008/RobloxModule2008.h"
 
 CRobloxModule _AtlModule;   // 0096dbb4: dynamic initializer 007ef7d0, atexit destructor 007fae10
 
@@ -99,11 +101,6 @@ namespace boost
 }
 
 // INFERRED: std::allocator<void> (boost default) over the byte-identical [('ctor', 'function', 'fb')]
-#include <vector>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
 
 typedef boost::_bi::bind_t<void,void (*)(boost::shared_ptr<RBX::Instance>,boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > > >),boost::_bi::list2<boost::_bi::value<boost::shared_ptr<RBX::Instance> >,boost::_bi::value<boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > > > > > > F;
 

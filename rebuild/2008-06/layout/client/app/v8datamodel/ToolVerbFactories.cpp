@@ -26,14 +26,12 @@ template<> MouseCommand* TToolVerb<ArrowTool,RunStateVerb>::newMouseCommand() {
 // from tests/NativeAxisMoveToolMethodsTrial.cpp
 // dedup: RBX::TToolVerb<class RBX::AxisMoveTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
 
-
 // from tests/NativeCloneToolTrial.cpp
 // dedup: RBX::TToolVerb<class RBX::CloneTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
 // from tests/NativeFlatToolTrial.cpp
 // dedup: RBX::TToolVerb<class RBX::FlatTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
 // from tests/NativeGameToolFactoryTrial.cpp
 // dedup: RBX::TToolVerb<class RBX::GameTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
-
 
 // from tests/NativeGlueToolFactoryTrial.cpp
 // dedup: RBX::TToolVerb<class RBX::GlueTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
@@ -81,7 +79,6 @@ template<> MouseCommand* TToolVerb<SlingshotTool,RunStateVerb>::newMouseCommand(
 // dedup: RBX::TToolVerb<class RBX::WeldTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
 // Named<...>::getName for the tool classes (from the same trials).
 // dedup: RBX::Named<class RBX::ArrowToolBase,&char * RBX::sAxisMoveTool>::getName defined in client_app_v8datamodel_workspace.cpp.obj
-
 
 template<> const Name& Named<MouseCommand, sCloneTool>::getName() const { return NativeToolName<CloneTool>::get(); }
 template<> const Name& Named<SurfaceTool, sFlatTool>::getName() const { return NativeToolName<FlatTool>::get(); }
