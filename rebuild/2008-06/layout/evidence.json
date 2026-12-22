@@ -33293,20 +33293,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/network/Players_callback.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_004974f0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/network/functor_manager_manager_manage.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n259_client_network_FunctorInst_00493210.cpp",
   "build": {
