@@ -688,6 +688,10 @@ void __cdecl f(G3D::Vector2* result, const int* input)
 
 // INFERRED: sub_004692f0 (placeholder name for 004692f0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
 #include "util/Name.h"
+#include <afxwin.h>
+#include "util/Events.h"
+#include "v8tree/Verb.h"
+#include "util/standardout.h"
 
 void sub_004692f0(const G3D::Vector2& input, G3D::Vector2& first, G3D::Vector2& second)
 {
@@ -1017,4 +1021,79 @@ void __cdecl sub_0046a010(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& 
 void __cdecl sub_0046a100(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d)
 {
     sub_0046a010(a, b, c, d, 6, 0.0f);
+}
+
+// ---- merged from DxUserInput_processMessage.cpp ----
+#ifdef NATIVE_DXUSERINPUT_TOOLBOX_PENDING
+#endif
+
+namespace RBX
+{
+
+	// tl: RBX::DxUserInput::readDeviceData defined in layout/client/win/DxUserInput.cpp (LNK4006 dup cut)
+
+	void DxUserInput::processMessage(unsigned int message, int wParam, long lParam)
+	{
+		switch (message)
+		{
+			case WM_KEYDOWN:
+			case WM_KEYUP:
+			setKeyboardWanted(true);
+			break;
+			case WM_MOUSEACTIVATE:
+			ignoreNextLeftClick = true;
+			break;
+			case WM_SETFOCUS:
+			{
+				UIEvent event(this, UIEvent::EVENT_13, getClientSizeInt16());
+				postEvent(event);
+			}
+			break;
+			case WM_KILLFOCUS:
+			{
+				UIEvent event(this, UIEvent::EVENT_12, getClientSizeInt16());
+				postEvent(event);
+			}
+			break;
+			case WM_MOUSEMOVE:
+			case WM_LBUTTONDOWN:
+			case WM_LBUTTONUP:
+			case WM_RBUTTONDOWN:
+			case WM_RBUTTONUP:
+			if (ignoreNextLeftClick && message == WM_LBUTTONDOWN)
+			{
+				ignoreNextLeftClick = false;
+				break;
+			}
+			{
+				G3D::Vector2 position((float)(short)(lParam & 0xffff), (float)(short)((unsigned long)lParam >> 16));
+				postMouseEvent(mouseMessageToEventType((int)message), position);
+				updateMouseWanted(position);
+			}
+			break;
+			case WM_MOUSEWHEEL:
+			{
+				G3D::Vector2 position((float)(short)(lParam & 0xffff), (float)(short)((unsigned long)lParam >> 16));
+				postMouseEvent(wParam > 0.0 ? 8 : 9, position);
+			}
+			break;
+			case WM_ENTERMENULOOP:
+			case WM_ENTERSIZEMOVE:
+			return;
+		}
+	}
+
+#ifdef NATIVE_DXUSERINPUT_TOOLBOX_PENDING
+	bool DxUserInput::isToolboxEnabled()
+	{
+		CMainFrame* mainFrame = static_cast<CMainFrame*>(AfxGetApp()->m_pMainWnd);
+		if (mainFrame->state104 && getActiveDocDataModel())
+		{
+			DataModel::Lock lock(getActiveDocDataModel());
+			if (Verb* verb = getActiveDocDataModel()->getVerb("ToggleToolbox"))
+				return verb->isEnabled();
+		}
+		return true;
+	}
+#endif
 }
