@@ -28265,22 +28265,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8kernel/Kernel_stepWorld.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_005fb3f0.cpp",
-  "build": {
-   "flags": "/I{headers}/variants/mark-outofline /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /I{headers}/variants/mark-outofline /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT",
-     "// 005fb3f0 Kernel::stepWorld hand-written (body from KernelStep.cpp; Profiling::Mark ctor/dtor out of line via mark-outofline)",
-     "// roc-sym: ?stepWorld@Kernel@RBX@@UAEXHH_N0@Z"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8world/Ball_getMoment.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_005e7400.cpp",
   "build": {
