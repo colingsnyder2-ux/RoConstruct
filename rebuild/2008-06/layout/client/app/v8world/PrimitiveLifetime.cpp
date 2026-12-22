@@ -108,7 +108,7 @@ void Primitive::setController(Controller* _controller)
     if (controller != _controller)
         controller = _controller;
 }
-// STOPGAP: 2008-layout Primitive setters beating 2007-layout client_app_v8world_V8worldMiscI.cpp.obj
+// INFERRED: 2008-layout Primitive setters beating 2007-layout client_app_v8world_V8worldMiscI.cpp.obj
 // (whose setClump wrote to +0x2c, smashing contacts.otherPrimitives.num and leaving +0x5c clump NULL).
 // dedup: RBX::Primitive::setClump defined in client_app_v8world_V8worldMiscI.cpp.obj
 

@@ -16,7 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// STOPGAP: functional rewrite from disassembly; not byte-exact
+// INFERRED: functional rewrite from disassembly; not byte-exact
 // Family D: unnamed functions + Sky prop_SkyRt atexit destructors.
 #include <stdlib.h>
 

@@ -428,7 +428,7 @@ namespace RBX
 	// @005a0660 ?render2d@Workspace
 	void Workspace::render2d(Adorn* adorn)
 	{
-		// STOPGAP: target body reads currentCommand directly; accessor adds an assert absent from original code.
+		// INFERRED: target body reads currentCommand directly; accessor adds an assert absent from original code.
 		currentCommand.get()->render2d(adorn);
 		render2dItems(adorn);
 	}

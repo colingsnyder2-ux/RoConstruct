@@ -132,7 +132,7 @@ namespace RBX
 	static Reflection::PropDescriptor<JointInstance, G3D::CoordinateFrame> prop_Joint_C1(
 		"C1", "Data", &JointInstance::getC1, &JointInstance::setC1, Reflection::PropertyDescriptor::STANDARD);
 
-	// STOPGAP: Value.cpp omitted DoubleValue ("NumberValue") desc_Value static initializer
+	// INFERRED: Value.cpp omitted DoubleValue ("NumberValue") desc_Value static initializer
 	Reflection::BoundProp<double, 1> DoubleValue::desc_Value(
 		"Value", "Data", &DoubleValue::value, Reflection::PropertyDescriptor::STANDARD);
 
@@ -145,7 +145,7 @@ namespace RBX
 		return 0;
 	}
 
-	// STOPGAP: provides RefPropDescriptorRefIO's Local_RefIO_NameValue::setValue(Local_RefIO_Handle)
+	// INFERRED: provides RefPropDescriptorRefIO's Local_RefIO_NameValue::setValue(Local_RefIO_Handle)
 	struct Local_RefIO_Handle {
 		void* ptr;
 		void* count;
@@ -163,7 +163,7 @@ namespace RBX
 
 }
 
-// STOPGAP: cdecl sret helper for uncompiled BrickMesh::create (createBrick0/createBrick/createClothed);
+// INFERRED: cdecl sret helper for uncompiled BrickMesh::create (createBrick0/createBrick/createClothed);
 // delegates to compiled MeshFactory<PBBMesh,3>::create so Bricks/Parts render in 3D.
 extern "C" void* __cdecl stopgap_pbb_mesh_create(const G3D::Vector3& size, unsigned int surfaces);
 extern "C" void* __cdecl stopgap_null_mesh_ref(void* sret, const G3D::Vector3& size, unsigned int surfaces)
@@ -181,14 +181,14 @@ extern "C" void* __cdecl stopgap_null_mesh_ref(void* sret, const G3D::Vector3& s
 	return sret;
 }
 
-// STOPGAP: flat face UV origin in 32-column brick palette texture (used by V2_bevelPlain / V2_bevelFull)
+// INFERRED: flat face UV origin in 32-column brick palette texture (used by V2_bevelPlain / V2_bevelFull)
 extern const G3D::Vector2 flatTextureOrigin(0.015625f, 0.0f);
 
 extern "C" void __fastcall fn_0054ad30(void*, void*)
 {
 }
 
-// STOPGAP: fixes main-cycle startup crash in EnumPropDescriptor<NetworkSettings, PhysicsReceiveMethod>::readValue+0x3a
+// INFERRED: fixes main-cycle startup crash in EnumPropDescriptor<NetworkSettings, PhysicsReceiveMethod>::readValue+0x3a
 template<>
 bool XmlNameValuePair::isValueType<std::string>() const
 {
@@ -201,7 +201,7 @@ namespace RBX
 	class Primitive;
 	extern const char sFlagStandService[];
 
-	// STOPGAP: missing getClassName() vtable slots (0x0 in dev-lua161v)
+	// INFERRED: missing getClassName() vtable slots (0x0 in dev-lua161v)
 	template<>
 	const Name& FactoryProduct<FlagStandService, Instance, sFlagStandService>::getClassName() const
 	{

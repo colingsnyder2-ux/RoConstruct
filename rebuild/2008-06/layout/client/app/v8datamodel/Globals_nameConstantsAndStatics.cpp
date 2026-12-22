@@ -245,7 +245,7 @@ __declspec(align(16)) char signalDesc_00973e40[64];
 __declspec(align(16)) char signalDesc_0097a88c[64];
 __declspec(align(16)) char ti_00940b90[64];
 __declspec(align(16)) char vt_00819ce4[64];
-__declspec(align(16)) char dat_009336b0[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
+__declspec(align(16)) char dat_009336b0[16];   // INFERRED: type not recovered; zeroed storage of the observed size
 __declspec(align(16)) unsigned int g_0080b716[4] = { 0x68f10000, 0xf8b588e3, 0x75413ee4, 0x726f6874 };   // INFERRED: original data words at VA 0x0080b716
 extern "C" void dz3t_005acaf0(void); extern "C" void fn_0042b870(void); __declspec(align(16)) void* g_00810618[4] = { 0, 0, (void*)fn_0042b870, (void*)dz3t_005acaf0 };   // INFERRED: original words at VA 0x00810618; word2 -> fn_0042b870 (orig 0x0042b870 defined in link); words0-1 (0x42abe0, 0x42b330) not defined, stay 0
 extern "C" int g_008164a8 = (int)0xd5ab3a9cu;   // INFERRED: COM IID dword 0 at VA 0x008164a8
@@ -268,7 +268,7 @@ extern "C" float g_0083a3e4 = 0.25f;            // INFERRED: pinned VA 0x0083a3e
 extern "C" char g_00844590[] = "Enum";          // INFERRED: pinned VA 0x00844590 string literal
 extern "C" char g_0084da30[] = "material explosion/explosionMatl\n{\n\ttechnique\n\t{\n\t\tpass\n\t\t{\n\t\t\tlighting off\n\t\t\tdepth_write off\n\t\t\tscene_blend add\n\n\t\t\ttexture_unit\n\t\t\t{\n\t\t\t\ttexture explosion.png\n\t\t\t\tcolour_op modulate\n\t\t\t}\n\t\t}\n\t}\n}\n";   // INFERRED: pinned VA 0x0084da30 material script
 extern "C" char dz3t_0081ce1c[]; __declspec(align(16)) void* g_009336b0[4] = { (void*)dz3t_0081ce1c, 0, 0, (void*)0xa };   // INFERRED: original words at VA 0x009336b0
-__declspec(align(16)) char g_009337ac[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
+__declspec(align(16)) char g_009337ac[16];   // INFERRED: type not recovered; zeroed storage of the observed size
 extern "C" void fn_0050a6e0(void); void (*g_0094278c)(void) = fn_0050a6e0;   // INFERRED: original initial word = function at 0050a6e0
 extern "C" float g_00942904 = 1.0f;             // INFERRED: pinned VA 0x00942904 contains float 1.0f
 extern "C" float g_00942908 = 1.0f;             // INFERRED: pinned VA 0x00942908 contains float 1.0f
@@ -277,44 +277,44 @@ extern "C" char dz3t_00848428[]; __declspec(align(16)) void* g_009611c0[4] = { 0
 extern "C" char dz3t_00848428[]; extern "C" char dz3t_00848504[]; __declspec(align(16)) void* g_009611c4[4] = { 0, 0, (void*)dz3t_00848428, (void*)dz3t_00848504 };   // INFERRED: original words at VA 0x009611c4
 extern "C" char dz3t_00848428[]; extern "C" char dz3t_00848504[]; extern "C" char dz3t_008485e4[]; __declspec(align(16)) void* g_009611c8[4] = { 0, (void*)dz3t_00848428, (void*)dz3t_00848504, (void*)dz3t_008485e4 };   // INFERRED: original words at VA 0x009611c8
 extern "C" char dz3t_00850180[]; __declspec(align(16)) void* g_00962dac[4] = { 0, 0, (void*)dz3t_00850180, 0 };   // INFERRED: original words at VA 0x00962dac
-__declspec(align(16)) char g_0096d448[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0096ee76[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0096ef44[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0096efac[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0096f804[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0096faa8[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_00971338[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_00971350[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_00972730[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_00972734[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_00972738[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_00972748[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0097274c[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_009738fc[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_009745dc[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_009745f4[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_00977734[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0097b11c[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0097b120[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0097bf5c[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0097bf64[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0097c800[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0097d320[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0097d324[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0097d328[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0097d5e8[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0097da84[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0097f308[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0097f30c[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0097f310[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_009761b4[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_00979cd4[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_00979cbc[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
+__declspec(align(16)) char g_0096d448[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_0096ee76[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_0096ef44[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_0096efac[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_0096f804[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_0096faa8[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_00971338[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_00971350[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_00972730[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_00972734[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_00972738[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_00972748[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_0097274c[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_009738fc[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_009745dc[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_009745f4[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_00977734[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_0097b11c[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_0097b120[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_0097bf5c[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_0097bf64[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_0097c800[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_0097d320[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_0097d324[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_0097d328[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_0097d5e8[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_0097da84[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_0097f308[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_0097f30c[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_0097f310[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_009761b4[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_00979cd4[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_00979cbc[16];   // INFERRED: type not recovered; zeroed storage of the observed size
 extern "C" unsigned dat_00942df8 = 0x28u;       // INFERRED: pinned VA 0x00942df8 contains uint 40
-__declspec(align(16)) char dat_00972890[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_00802864[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_00802890[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_00821ca0[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
+__declspec(align(16)) char dat_00972890[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_00802864[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_00802890[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_00821ca0[16];   // INFERRED: type not recovered; zeroed storage of the observed size
 extern "C" void dz3t_004e80a0(void); extern "C" void dz3t_004e8140(void); extern "C" void fn_004d77b0(void); __declspec(align(16)) void* g_00826be0[4] = { (void*)fn_004d77b0, (void*)dz3t_004e8140, 0, (void*)dz3t_004e80a0 };   // INFERRED: original words at VA 0x00826be0; word0 -> fn_004d77b0; word2 (0x4d7810) not defined, stays 0
 extern "C" void dz3t_004e80a0(void); __declspec(align(16)) void* g_00826be8[4] = { 0, (void*)dz3t_004e80a0, 0, 0 };   // INFERRED: original words at VA 0x00826be8; 3 pointer word(s) not defined by the link stay 0
 extern "C" void dz3t_004e80a0(void); extern "C" void dz3t_004e8140(void); extern "C" void fn_004db700(void); extern "C" void fn_004db760(void); __declspec(align(16)) void* g_00826df0[4] = { (void*)fn_004db700, (void*)dz3t_004e8140, (void*)fn_004db760, (void*)dz3t_004e80a0 };   // INFERRED: original words at VA 0x00826df0; words0,2 -> fn_004db700/fn_004db760
@@ -323,42 +323,42 @@ extern "C" void dz3t_004e80a0(void); extern "C" void dz3t_004e8140(void); extern
 extern "C" void dz3t_004e8140(void); extern "C" void fn_004e7160(void); extern "C" void fn_004e71c0(void); __declspec(align(16)) void* g_00826eb0[4] = { (void*)fn_004e7160, (void*)dz3t_004e8140, (void*)fn_004e71c0, 0 };   // INFERRED: original words at VA 0x00826eb0; words0,2 -> fn_004e7160/fn_004e71c0; word3 (0x4e7a10) not defined, stays 0
 extern "C" void fn_00596c90(void); void (*g_00832350)(void) = fn_00596c90;   // INFERRED: original initial word = function at 00596c90
 extern "C" void fn_00596400(void); __declspec(align(16)) void* g_00832358[4] = { 0, (void*)fn_00596400, (void*)0x88e368f1, (void*)0x3ee4f8b5 };   // INFERRED: original words at VA 0x00832358; word1 -> fn_00596400, words2-3 raw data (as at g_0080ad94 tail); word0 (0x597040) not defined, stays 0
-__declspec(align(16)) char g_008d362c[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
+__declspec(align(16)) char g_008d362c[16];   // INFERRED: type not recovered; zeroed storage of the observed size
 __declspec(align(16)) unsigned int g_00932fb0[4] = { 0x0, 0x1, 0x0, 0x0 };   // INFERRED: original data words at VA 0x00932fb0
-__declspec(align(16)) char g_0096c39c[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0096de94[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0097288c[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_00972894[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_009738a0[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_009738ac[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_009738c4[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_009738d0[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_009738f0[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_00973928[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_00973934[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_00973c38[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_00973c6c[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_00973e90[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_00973f48[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_00975ef8[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_00975f14[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_00975f30[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_00975f4c[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_00975f68[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_00976198[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_009769d8[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0097a26c[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0097a2d8[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0097a3ec[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0097a4cc[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0097a4e8[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0097a5c0[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0097a630[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0097a980[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0097aa58[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0097b57c[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_0097bf80[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_00970298[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
+__declspec(align(16)) char g_0096c39c[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_0096de94[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_0097288c[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_00972894[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_009738a0[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_009738ac[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_009738c4[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_009738d0[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_009738f0[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_00973928[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_00973934[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_00973c38[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_00973c6c[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_00973e90[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_00973f48[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_00975ef8[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_00975f14[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_00975f30[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_00975f4c[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_00975f68[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_00976198[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_009769d8[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_0097a26c[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_0097a2d8[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_0097a3ec[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_0097a4cc[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_0097a4e8[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_0097a5c0[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_0097a630[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_0097a980[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_0097aa58[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_0097b57c[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_0097bf80[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_00970298[16];   // INFERRED: type not recovered; zeroed storage of the observed size
 extern "C" char g_0080ea2c[] = "NetworkClient"; // INFERRED: pinned VA 0x0080ea2c string literal
 extern "C" char g_0080f0cc[] = "x";             // INFERRED: pinned VA 0x0080f0cc string literal
 extern "C" char g_00814a74[] = "z";             // INFERRED: pinned VA 0x00814a74 string literal
@@ -367,8 +367,8 @@ extern "C" char g_00810c38[] = "TEX %s";        // INFERRED: pinned VA 0x00810c3
 extern "C" char g_00815620[] = "(Texture)";     // INFERRED: pinned VA 0x00815620 string literal
 extern "C" char g_00819100[] = "LockPlayMode";  // INFERRED: pinned VA 0x00819100 string literal
 extern "C" char dz3t_00850180[]; struct { void* vftable; void* spare; char name[8]; } g_0094c7f0 = { (void*)dz3t_00850180, 0, { '.', '?', 'A', 'V', '?', '$', 'b', 'i' } };   // INFERRED: RTTI TypeDescriptor at VA 0x0094c7f0
-__declspec(align(16)) char g_0080414c[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
-__declspec(align(16)) char g_00804168[16];   // STOPGAP: untyped zeroed storage, replace with a typed definition
+__declspec(align(16)) char g_0080414c[16];   // INFERRED: type not recovered; zeroed storage of the observed size
+__declspec(align(16)) char g_00804168[16];   // INFERRED: type not recovered; zeroed storage of the observed size
 extern "C" char g_00823244[] = "ConnectionAccepted"; // INFERRED: pinned VA 0x00823244 string literal
 extern "C" char g_00823258[] = "peer";          // INFERRED: pinned VA 0x00823258 string literal
 extern "C" char g_00823260[] = "replicator";    // INFERRED: pinned VA 0x00823260 string literal

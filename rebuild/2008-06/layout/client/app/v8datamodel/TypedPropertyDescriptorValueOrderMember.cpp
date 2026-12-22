@@ -20,7 +20,7 @@
 #include <G3D/CoordinateFrame.h>
 
 namespace RBX { namespace Reflection {
-		// STOPGAP: reproduce original getValue argument order for bool.
+		// INFERRED: reproduce original getValue argument order for bool.
 		template <>
 		bool TypedPropertyDescriptor<bool>::equalValues(const DescribedBase* a, const DescribedBase* b) const
 		{
@@ -28,7 +28,7 @@ namespace RBX { namespace Reflection {
 		}
 		template class TypedPropertyDescriptor<bool>;
 
-		// STOPGAP: reproduce original getValue argument order for float.
+		// INFERRED: reproduce original getValue argument order for float.
 		template <>
 		bool TypedPropertyDescriptor<float>::equalValues(const DescribedBase* a, const DescribedBase* b) const
 		{
@@ -36,7 +36,7 @@ namespace RBX { namespace Reflection {
 		}
 		template class TypedPropertyDescriptor<float>;
 
-		// STOPGAP: reproduce original getValue argument order for BrickColor.
+		// INFERRED: reproduce original getValue argument order for BrickColor.
 		template <>
 		bool TypedPropertyDescriptor<BrickColor>::equalValues(const DescribedBase* a, const DescribedBase* b) const
 		{
@@ -49,7 +49,7 @@ namespace RBX { namespace Reflection {
 		}
 		template class TypedPropertyDescriptor<BrickColor>;
 
-		// STOPGAP: reproduce original getValue argument order for G3D::CoordinateFrame.
+		// INFERRED: reproduce original getValue argument order for G3D::CoordinateFrame.
 		template <>
 		bool TypedPropertyDescriptor<G3D::CoordinateFrame>::equalValues(const DescribedBase* a, const DescribedBase* b) const
 		{

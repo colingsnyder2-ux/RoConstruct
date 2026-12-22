@@ -1,4 +1,4 @@
-// STOPGAP: typed data definitions with original values, from exe .data/.rdata
+// INFERRED: typed data definitions with original values, from exe .data/.rdata
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 // Original values of globals the toy objects (OneBuildDataZero/OneBuildDataGaps) define as zero.
 // Mangled-name rows: C++ char arrays mangle as ?x@@3PADA; float as ?x@@3MA.

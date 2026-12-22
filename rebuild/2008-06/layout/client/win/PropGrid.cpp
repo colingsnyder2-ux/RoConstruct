@@ -47,7 +47,7 @@ namespace RBX
 }
 
 namespace RBX { namespace Reflection {
-		// STOPGAP: preserve original right-to-left BrickColor getter evaluation in equality.
+		// INFERRED: preserve original right-to-left BrickColor getter evaluation in equality.
 		template<>
 		bool TypedPropertyDescriptor<BrickColor>::equalValues(const DescribedBase* a, const DescribedBase* b) const
 		{

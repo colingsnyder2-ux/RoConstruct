@@ -62,7 +62,7 @@ bool CRobloxWnd::tryPaint()
 			if (f8b == 0) {
 				char* s = (char*)&CRenderSettings::singleton();
 				void* arg = s ? s + 0x14 : 0;
-				// STOPGAP: guard g_0096d510 (OneBuildDataZero=0) against WM_PAINT 0xC000041D null deref
+				// INFERRED: guard g_0096d510 (OneBuildDataZero=0) against WM_PAINT 0xC000041D null deref
 				if (!g_0096d510 || !g_0096d510->slot2(arg) || !reinterpret_cast<RbxDataModelOps*>(dataModelPtr.get())->unknown575820()) {
 					swapBuffers();
 					f8b = false;

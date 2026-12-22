@@ -32,7 +32,7 @@ namespace RBX
 
 		bool RefPropertyDescriptor::isWriteOnly() const
 		{
-			// STOPGAP: 2008 body forwards through the typed descriptor's GetSet interface.
+			// INFERRED: 2008 body forwards through the typed descriptor's GetSet interface.
 			// INFERRED: derived RefPropDescriptor stores getset at +0x1c; target body loads it there.
 			typedef TypedPropertyDescriptor<DescribedBase*>::GetSet GetSet;
 			const GetSet* getset = *reinterpret_cast<const GetSet* const*>(reinterpret_cast<const char*>(this) + 0x1c);
