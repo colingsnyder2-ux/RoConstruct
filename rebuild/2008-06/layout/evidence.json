@@ -36237,12 +36237,6 @@
   "source": "rebuild/2008-06/gated-sources/layout_n264_BrickMapFix2008.cpp",
   "build": {}
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/RenderSettings_findDisplayMode.cpp": {
-  "source": "rebuild/2008-06/native-classes/FindDisplayFix2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD (bare cl, no forced includes)"
-  }
- },
  "rebuild/2008-06/layout/client/network/SimBody_step.cpp": {
   "source": "rebuild/2008-06/native-classes/SimBodyFix2008.cpp",
   "build": {
@@ -44654,4 +44648,4 @@
    "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /D_WIN32_WINNT=0x0400 /D_WIN32_IE=0x0400 /DWINVER=0x0400 /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/CommandBars"
   }
  }
-}
+}
