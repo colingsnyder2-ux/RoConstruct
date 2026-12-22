@@ -88,6 +88,18 @@
 #include <string>
 #include <intrin.h>
 #include <boost/bind.hpp>
+#include "util/GuidRegistry.h"
+#include <boost/thread/once.hpp>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "ViewG3D2008/ViewG3D2008.h"
+#include <windows.h>
+#include <string.h>
+#include <math.h>
+#include <time.h>
 #endif
 
 namespace G3D
@@ -2154,4 +2166,178 @@ void Tbl::set(const unsigned* key, const Arr& value) {
     }
     bucket[b] = r;
     ++size;
+}
+
+// ---- merged from System_alignedMalloc.cpp ----
+struct TreeNode {
+    TreeNode* left;
+    TreeNode* parent;
+    TreeNode* right;
+};
+
+struct Tree {
+    int pad[6];
+    TreeNode* head;
+    int size;
+};
+
+struct Registry {
+    int unused0;
+    int count;
+    void* buckets;
+    int capacity;
+    char mutex[12];
+    Tree decals;
+    Tree textures;
+};
+
+extern "C" {
+void fn_004d9810();
+int __fastcall fn_004d8ea0(void* self, int unusedEdx);
+void __fastcall fn_004d83e0(Tree* self, int unusedEdx, TreeNode* root);
+void __fastcall fn_004d8470(Tree* self, int unusedEdx, TreeNode* root);
+extern Registry* g_registry_0097272c;
+extern long g_registryOnce_00972744;
+}
+
+namespace {
+struct Lock {
+    void* m;
+    explicit Lock(void* mutex) : m(mutex) { ((RBX::GuidRegistryMutex*)m)->lock(); }
+    ~Lock() { ((RBX::GuidRegistryMutex*)m)->unlock(); }
+};
+
+void resetTree(Tree* t) {
+    TreeNode* head = t->head;
+    head->parent = head;
+    t->size = 0;
+    head->left = head;
+    t->head->right = t->head;
+}
+}
+
+extern "C" void fn_004db130()
+{
+    boost::call_once(fn_004d9810, g_registryOnce_00972744);
+    Registry* r = g_registry_0097272c;
+    Lock lock(r->mutex);
+
+    fn_004d8ea0(r, 0);
+    r->capacity = 0x14;
+    r->count = 0;
+    r->buckets = G3D::System::alignedMalloc(0x50, 0x10);
+    G3D::System::memset(r->buckets, 0, r->capacity * 4);
+
+    fn_004d83e0(&r->decals, 0, r->decals.head->parent);
+    resetTree(&r->decals);
+
+    fn_004d8470(&r->textures, 0, r->textures.head->parent);
+    resetTree(&r->textures);
+}
+
+// 004db9e0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
+
+typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,RBX::ViewNew::ViewG3D,bool>,boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewG3D *>,boost::arg<1> > > F;
+
+// 004dbaa0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
+typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,RBX::ViewNew::ViewG3D,bool>,boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewG3D *>,boost::arg<1> > > F;
+
+template boost::slot<boost::function<void (bool), std::allocator<void> > >::slot(const F&);
+template boost::slot<boost::function<void (bool), std::allocator<void> > >::slot(const F&);
+
+// ---- merged from System_init.cpp ----
+// INFERRED: G3D::System statics (G3D 6.09 System.cpp), file-local stand-ins
+static bool g_initialized;
+static char g_version[0x100];
+static bool g_rdtsc;
+static int g_cpuIdMax;
+static int g_cpuIdVendor[3];
+static int g_cpuFamily;
+static int g_cpuExt;
+static char g_cpuArch[0x100];
+static char g_osVersion[0x100];
+static int g_one;
+
+extern "C" void fn_00507990();   // G3D::initTime
+extern "C" void fn_00507840();   // G3D::getStandardProcessorExtensions
+
+extern "C" void fn_00508110()
+{
+    if (g_initialized) return;
+    g_initialized = true;
+    sprintf(g_version, "G3D %d.%02d", 6, 9);
+
+    int info[4] = {0, 0, 0, 0};
+    // INFERRED: original used __asm pushfd/cpuid; intrinsic used (no inline asm allowed here)
+    __cpuid(info, 0);
+    g_one = 1;
+    g_rdtsc = info[0] != 0;
+
+    if (g_rdtsc) {
+        g_cpuIdVendor[0] = info[1];
+        g_cpuIdVendor[1] = info[3];
+        g_cpuIdVendor[2] = info[2];
+        g_cpuFamily = info[0] & 0xffff;
+        __cpuid(info, 0x80000000);
+        g_cpuExt = info[0];
+        if (info[1] == 0x68747541)
+            strcpy(g_cpuArch, "AMD Processor");
+        else if (info[1] == 0x69727943)
+            strcpy(g_cpuArch, "Cyrix Processor");
+        else if (info[1] == 0x756e6547)
+            strcpy(g_cpuArch, "Intel Processor");
+        else
+            strcpy(g_cpuArch, "Unknown Processor Vendor");
+    }
+
+    SYSTEM_INFO si;
+    GetSystemInfo(&si);
+    const char* arch;
+    switch (si.wProcessorArchitecture) {
+    case 0: arch = "Intel"; break;
+    case 1: arch = "MIPS"; break;
+    case 2: arch = "Alpha"; break;
+    case 3: arch = "Power PC"; break;
+    default: arch = "Unknown"; break;
+    }
+    double n = (double)si.dwNumberOfProcessors;
+    sprintf(g_cpuArch, "%d x %d-bit %s processor", si.dwNumberOfProcessors,
+            (int)(log(n) / log(2.0) + 0.5), arch);
+
+    OSVERSIONINFOA vi;
+    vi.dwOSVersionInfoSize = sizeof(vi);
+    if (GetVersionExA(&vi))
+        sprintf(g_osVersion, "Windows %d.%d build %d Platform %d %s",
+                vi.dwMajorVersion, vi.dwMinorVersion, vi.dwBuildNumber,
+                vi.dwPlatformId, vi.szCSDVersion);
+    else
+        strcpy(g_osVersion, "Windows");
+
+    fn_00507990();
+    fn_00507840();
+}
+
+// INFERRED: object layout; only the FILE* at +4 is used by this function.
+struct LogFile {
+    int unknown0;
+    FILE* file;
+};
+
+extern "C" int __fastcall fn_00509f30(void* self, int unusedEdx);
+
+extern "C" int __fastcall fn_00509f30(void* self, int unusedEdx)
+{
+    LogFile* me = (LogFile*)self;
+    __time64_t t;
+    if (_time64(&t) == (__time64_t)-1) {
+        std::string msg("[Error getting time]");
+        if (me->file != 0) {
+            // INFERRED: the disassembly calls the function's own address here.
+            fn_00509f30(me, 0);
+            // INFERRED: the format string at 0x827ab4 is assumed to be "%s".
+            fprintf(me->file, "%s", msg.c_str());
+        }
+    }
+    // INFERRED: return value is not used by the code; eax is left as is.
+    return 0;
 }
