@@ -28,5 +28,10 @@ template<class T> T Value::get() const
 	Value copy(*this);
 	return copy.convert<T>();
 }
-template MeshId Value::get<MeshId>() const;
 }}
+
+namespace RBX {
+namespace Reflection {
+template MeshId Value::get<MeshId>() const;
+}
+}

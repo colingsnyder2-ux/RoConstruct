@@ -565,7 +565,6 @@ namespace RBX
 }
 
 // Template member emitted by this unit (0059bc70 deleting-dtor thunk 0059c0f0, body byte-identical to the 2008-06 client).
-template class RBX::Reflection::EnumDesc<enum RBX::PartInstance::FormFactor>;
 
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 
@@ -747,8 +746,6 @@ bool EnumPropDescriptor<Class, Enum>::sub_00448c20(DescribedBase* instance, int 
 	return false;
 }
 
-template bool EnumPropDescriptor<CRenderSettings, CRenderSettings::GraphicsMode>::sub_00448c20(DescribedBase* instance, int intValue) const;
-
 }}
 
 #pragma float_control(precise, off)
@@ -770,4 +767,11 @@ namespace RBX
 	{
 		event_Touched.fire(this, other);
 	}
+}
+
+template class RBX::Reflection::EnumDesc<enum RBX::PartInstance::FormFactor>;
+namespace RBX {
+namespace Reflection {
+template bool EnumPropDescriptor<CRenderSettings, CRenderSettings::GraphicsMode>::sub_00448c20(DescribedBase* instance, int intValue) const;
+}
 }

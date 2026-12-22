@@ -27,11 +27,6 @@
 #include "RefPropDescriptorRefIO.impl.h"
 namespace RBX { namespace Reflection {
 
-template void RefPropDescriptor<Network::Players, Network::Player>::readValue(DescribedBase*, const XmlElement*, IReferenceBinder&) const;
-template void RefPropDescriptor<Network::Players, Network::Player>::writeValue(const DescribedBase*, XmlElement*) const;
-template bool RefPropDescriptor<Network::Players, Network::Player>::isReadOnly() const;
-template bool RefPropDescriptor<Network::Players, Network::Player>::equalValues(const DescribedBase*, const DescribedBase*) const;
-
 // INFERRED: ModelInstance* is a reference-typed value; the Type is the generic "Object" type of the reference family
 template<> const Type& Type::singleton<ModelInstance*>()
 {
@@ -55,3 +50,12 @@ template<> void TypedPropertyDescriptor<E>::readValue(DescribedBase* instance, c
 #undef E
 
 }}
+
+namespace RBX {
+namespace Reflection {
+template void RefPropDescriptor<Network::Players, Network::Player>::readValue(DescribedBase*, const XmlElement*, IReferenceBinder&) const;
+template void RefPropDescriptor<Network::Players, Network::Player>::writeValue(const DescribedBase*, XmlElement*) const;
+template bool RefPropDescriptor<Network::Players, Network::Player>::isReadOnly() const;
+template bool RefPropDescriptor<Network::Players, Network::Player>::equalValues(const DescribedBase*, const DescribedBase*) const;
+}
+}
