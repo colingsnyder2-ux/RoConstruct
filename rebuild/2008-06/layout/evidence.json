@@ -6733,50 +6733,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/rbxogre/RbxSky.cpp": {
-  "source": "rebuild/2008-06/native-classes/OgreRbxSky.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// Ogre::RbxSky as compiled into the June 2008 client (inactive native recovery; Roblox's exe-local sky object for its",
-     "// Ogre 1.4.5 fork, the image block 0067f170..00681190 between VisualEngine and RbxSceneNode).",
-     "//",
-     "// Evidence (original Roblox.exe):",
-     "//   * RTTI vtable 0084e56c .?AVRbxSky@Ogre@@, no base classes, one slot: ??_G 0067fd40 (calls the destructor 0067fb50).",
-     "//   * size 0xd4: RbxSceneManager::setSkyBox 00692a10 pushes 0xd4 to operator new and calls the constructor 0067fd60",
-     "//     (ret 0xc: SceneManager*, const String& path, bool enabled).",
-     "//   * constructor 0067fd60 / destructor 0067fb50: TexturePtr at +0x04 / +0x10 / +0x1c / +0x28 (the ctor loads",
-     "//     path + \"sun.jpg\" into +0x04, \"moon.jpg\" into +0x10 and \"sun-rays.jpg\" into +0x28; +0x1c is constructed and",
-     "//     destroyed only), BillboardSet* sun / moon / sun rays at +0x34 / +0x38 / +0x3c, SceneNode* sun / moon / stars /",
-     "//     sky at +0x40 / +0x44 / +0x48 / +0x4c, MaterialPtr at +0x54 / +0x60 / +0x6c / +0x78 (sunMatl, sunRaysMatl,",
-     "//     moonMatl, starsMatl<n>), bool +0x84 = false (sun rays shown), std::vector<Vector3> +0x88 (star positions) and",
-     "//     std::vector<float> +0xa0 (star intensities), bool +0xb8 = enabled; +0x85 (stars shown) is a bool set by",
-     "//     0067f230 and read by update 0067f850; Vector3 sun / moon positions +0xbc / +0xc8 (0067f550 / 0067f230, read by",
-     "//     update).",
-     "//   * +0x50..+0x53 is NOT derived: no instruction in the client reads, writes, constructs or destroys it (the",
-     "//     constructor initialises the pointers +0x34..+0x4c by assignment and never touches +0x50). The class therefore",
-     "//     has no native declaration yet (no placeholder members); its bodies below are pending-build-only.",
-     "//",
-     "// Built from the current headers (counted): the std::vector<Ogre::Vector3> / std::vector<float> COMDATs of this block,",
-     "// from explicit instantiation (resize 0067fc70, erase 0067fa80, the destructor 0067fb10, _Copy_opt 0067f170,",
-     "// _Copy_backward_opt 0067f1d0, _Fill 0067f7c0).",
-     "// Pending-build-only (NATIVE_OGRE_RBX_SKY_PENDING, with the proposal header that tests/record_native_ogre_rbx_sky.py",
-     "// generates under rebuild/2008-06/out/): the RbxSky members."
-    ]
-   },
-   {
-    "line": 290,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/rbxogre/RbxSubMesh.cpp": {
   "source": "rebuild/2008-06/native-classes/OgreRbxSubMesh.cpp",
   "build": {
@@ -6793,36 +6749,6 @@
     "line": 19,
     "text": [
      "// 00682430"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/rbxogre/RbxFont.cpp": {
-  "source": "rebuild/2008-06/native-classes/OgreVRbxFont.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-    ]
-   },
-   {
-    "line": 4,
-    "text": [
-     "// 2008-06 native Ogre::RbxFont (inactive): G3D 6.09 GFont ctor/fromFile ported to Ogre textures.",
-     "// Body order follows the original 00684b10 / 00684eb0 and upstream GLG3D/GFont.cpp."
-    ]
-   },
-   {
-    "line": 17,
-    "text": [
-     "// Unique texture names \"ft0\", \"ft1\", ... (original counter at 0097dbc8, format \"ft%d\" at 0084e808).",
-     "// External linkage: the original stores the increment after the _snprintf argument pushes, which an",
-     "// internal-linkage static does not reproduce. Name unknown (placeholder).",
-     "// INFERRED: counter spelling; original read/write address0097dbc8."
     ]
    }
   ]
@@ -13850,18 +13776,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  },
- "rebuild/2008-06/layout/client/rendering/rbxogre/RbxEntity.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/OgreRbxEntityAppend2008.cpp",
-   "rebuild/2008-06/native-classes/OgreRbxEntity.cpp",
-   "rebuild/2008-06/native-classes/OgreRbxEntitySetMesh2008.cpp",
-   "rebuild/2008-06/native-classes/OgreRbxEntityClear2008.cpp",
-   "rebuild/2008-06/native-classes/OgreRbxEntityRemoveSubEntity2008.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  }
- },
  "rebuild/2008-06/layout/client/rendering/rbxogre/RbxGeometryGenerator.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/OgreGeometryIndices2008.cpp",
@@ -13905,268 +13819,6 @@
     "line": 141,
     "text": [
      "// INFERRED: method/signature from 0067c130 analog; fields from original allocation and stores."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/rbxogre/RbxSceneManager.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/OgreRbxSceneManager.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/variants/OgreLightInline /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// Ogre::RbxSceneManager / RbxSceneManagerFactory as compiled into the June 2008 client (inactive native recovery).",
-     "//",
-     "// Roblox forked Ogre 1.4.5's OgreSceneManager.cpp into \".\\RbxSceneManager.cpp\" (string 0084e9e8) and overrode every",
-     "// SceneManager virtual. Declarations: native-headers/OgreRbx/RbxSceneManager2008.h. Profile: document-swap flags plus",
-     "// the Ogre 1.4.5 client include path, VS2008 RTM 21022, /fp:fast (the x87 ordering of _setPass 00694680,",
-     "// renderModulativeTextureShadowedQueueGroupObjects 00695420 and _populateLightList 0069e390 only matches with it).",
-     "//",
-     "// Most bodies are the Ogre 1.4.5 OgreSceneManager.cpp bodies unchanged (each is preceded by its line in that file).",
-     "// The fork's edits, each proven by the target bytes:",
-     "//   * exception sites: \"RbxSceneManager::...\" source names and the original file name / line constants (pushed with",
-     "//     the 0084e9e8 file string at every OGRE_EXCEPT site), reproduced with #line;",
-     "//   * _setPass stores pass->getLightingEnabled() at +0x8bb8; renderModulativeTextureShadowedQueueGroupObjects has no",
-     "//     isCustomProjectionMatrixEnabled() test; renderShadowVolumeObjects has no isVisible() test; the bodies after the",
-     "//     \"fork bodies\" marker (cameras, light list, animations, manualRender, the Ogre::Timer-instrumented basic queue",
-     "//     group and _renderScene, the findingShadowCasters guard) follow the fork's versions.",
-     "// Not built (blocked): setSkyBox 00692a10 (constructs RbxSky, new(0xd4), ctor 0067fd60) and renderSingleObject",
-     "// 0069bc50 (dynamic_cast to RbxSubEntity / RbxSceneNode and their cached transforms).",
-     "// _queueSkiesForRendering 0068d7d0 calls RbxSky::update through the minimal OgreRbx/RbxSky2008.h."
-    ]
-   },
-   {
-    "line": 66,
-    "text": [
-     "// Original sort bodies inline the 1.4.5 shadow comparator (006906d0, 00690460)."
-    ]
-   },
-   {
-    "line": 669,
-    "text": [
-     "// fork: remember the pass lighting state (_setPass 00694680 stores it at +0x8bb8)"
-    ]
-   },
-   {
-    "line": 3555,
-    "text": [
-     "// fork: no isVisible() test here (renderShadowVolumeObjects 00693420)"
-    ]
-   },
-   {
-    "line": 4593,
-    "text": [
-     "// Guard of findShadowCastersForLight; _renderScene 00698cc0 clears it (byte 0097dc38)."
-    ]
-   },
-   {
-    "line": 4920,
-    "text": [
-     "// RbxSky::update 0067f850 is declared in OgreRbx/RbxSky2008.h (minimal interface, no layout claimed)."
-    ]
-   },
-   {
-    "line": 4997,
-    "text": [
-     "// 0069bc50: upstream 1.4.5 renderSingleObject with the fork edits marked \"fork:\".",
-     "// Local byte/data exact (2391 B). Fork omits maximum-light clipping in the",
-     "// non-iterated light list and the manual-light type filter. The mutable list",
-     "// reference preserves iterator evaluation order and the original 0x54-byte frame."
-    ]
-   },
-   {
-    "line": 5298,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/rbxogre/RbxSceneNode.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/OgreRbxNodeSceneNode.cpp",
-   "rebuild/2008-06/native-classes/OgreSphereErase2008.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// Ogre::RbxSceneNode method bodies (inactive native recovery, June 2008 client); see OgreRbxNode/RbxSceneNode2008.h.",
-     "// Bodies 00681190..006823ff. Built with the Ogre 1.4.5 client headers; record_native_ogre_rbx_node.py verifies them."
-    ]
-   },
-   {
-    "line": 13,
-    "text": [
-     "// 00681190: the node keeps its local transform as the derived one and a fixed +/-10000 world box."
-    ]
-   },
-   {
-    "line": 22,
-    "text": [
-     "// 006817e0"
-    ]
-   },
-   {
-    "line": 34,
-    "text": [
-     "// 00681560: SceneNode::_findVisibleObjects without the camera visibility test."
-    ]
-   },
-   {
-    "line": 73,
-    "text": [
-     "// 00681f90"
-    ]
-   },
-   {
-    "line": 86,
-    "text": [
-     "// 006818e0: key 0 is the node's own full transform."
-    ]
-   },
-   {
-    "line": 104,
-    "text": [
-     "// 00681a00"
-    ]
-   },
-   {
-    "line": 111,
-    "text": [
-     "// 006822e0"
-    ]
-   },
-   {
-    "line": 118,
-    "text": [
-     "// 00682350"
-    ]
-   },
-   {
-    "line": 132,
-    "text": [
-     "// 00682040"
-    ]
-   },
-   {
-    "line": 141,
-    "text": [
-     "// 00682100"
-    ]
-   },
-   {
-    "line": 148,
-    "text": [
-     "// 006821c0"
-    ]
-   },
-   {
-    "line": 157,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   },
-   {
-    "line": 176,
-    "text": [
-     "// INFERRED: name and pointer type; original 00682150 erases from the sphere map."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/rbxogre/TwoDManager.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/OgreRbxNodeTwoDManager.cpp",
-   "rebuild/2008-06/native-classes/OgreTwoDVertexBuffer2008.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// Ogre::TwoDManager method bodies (inactive native recovery, June 2008 client); see OgreRbxNode/TwoDManager2008.h.",
-     "// Bodies 00682560..006843e6 except render 006832b0. Built with the Ogre 1.4.5 client headers (/fp:fast);",
-     "// record_native_ogre_rbx_node.py verifies them."
-    ]
-   },
-   {
-    "line": 16,
-    "text": [
-     "// 006831d0"
-    ]
-   },
-   {
-    "line": 21,
-    "text": [
-     "// 00683240"
-    ]
-   },
-   {
-    "line": 26,
-    "text": [
-     "// 00682560"
-    ]
-   },
-   {
-    "line": 38,
-    "text": [
-     "// 00682d60"
-    ]
-   },
-   {
-    "line": 83,
-    "text": [
-     "// 00683000"
-    ]
-   },
-   {
-    "line": 100,
-    "text": [
-     "// 006830b0"
-    ]
-   },
-   {
-    "line": 116,
-    "text": [
-     "// 006843b0"
-    ]
-   },
-   {
-    "line": 123,
-    "text": [
-     "// 006843d0"
-    ]
-   },
-   {
-    "line": 129,
-    "text": [
-     "// INFERRED (owner rule 2026-11-11): Batch, createVertexBuffer 006829a0 and prepareRenderState 006825b0 names;",
-     "// bodies follow the server-exact fork analog roc_espclaude_610f7f834b7be5f0.cpp.",
-     "// PARKED drafts: render 4554/4309 B (original calls out-of-line list iterator operator*/++ 0042a8f0/00682ad0; the fork",
-     "// forces them with noinline wrappers, not plausible source). prepareRenderState: body from its own 100% app analog 006825b0 (the fork variant is 999 B)"
-    ]
-   },
-   {
-    "line": 257,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   },
-   {
-    "line": 266,
-    "text": [
-     "// INFERRED: method name from original target 006829a0 and TwoDManager::render caller."
     ]
    }
   ]
@@ -21763,37 +21415,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
   }
  },
- "rebuild/2008-06/layout/client/app/v8tree/ErrorUploader.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_comdat_client_app_v8tree_ErrorUploader.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/variants/boost-function-pod-vtable",
-     "// =============================================================================",
-     "// DebrisService__ErrorUploader2008.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/v8tree/instance_8.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8tree/GlobalSettingsLog.cpp": {
   "source": "rebuild/2008-06/native-classes/GlobalSettingsLog2008.cpp",
   "build": {
@@ -24848,26 +24469,6 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
- },
- "rebuild/2008-06/layout/client/rendering/rbxogre/VisualEngine.cpp": {
-  "source": "rebuild/2008-06/native-classes/OgreSubMeshNames2008.cpp",
-  "build": {
-   "flags": "/Od /Ob0 /GS /EHsc /MD /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /Od /Ob0 /GS /EHsc /MD /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-    ]
-   },
-   {
-    "line": 5,
-    "text": [
-     "// INFERRED: map base, zero-initialized counter and recursive mutex from constructor 0054abe0."
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/rendering/renderlib/Mesh.cpp": {
   "sources": [
@@ -29535,69 +29136,6 @@
     "line": 14,
     "text": [
      "// 00643d00 = jmp 0x6434f0: the call_once body, tail-calls the service-index initializer"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/MotorJoint.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AppUnit5E4MotorJoint.cpp",
-   "rebuild/2008-06/native-classes/WorldJointMotor.cpp"
-  ],
-  "build": {
-   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 v8world/MotorJoint.cpp row MotorJoint::isAligned 005e5d00 (vtable 0083f764 slot 9; inactive native unit),",
-     "// against the native v8world/Joints2008.h and v8world/Primitive2008.h (read-only; both now build on the native 2008",
-     "// Edge / IPipelined2008.h, so no donor-IPipelined switch). /fp:fast. The other MotorJoint rows are in",
-     "// native-classes/WorldJointMotor.cpp (world-joints owner). Verified by tests/record_native_app_unit5e4.py."
-    ]
-   },
-   {
-    "line": 14,
-    "text": [
-     "// 005e5d00: Primitive::getCoordinateFrame 005e82c0 of prim0 (+0xc) / prim1 (+0x10) times jointCoord0 (+0x28) /",
-     "// jointCoord1 (+0x58) (CoordinateFrame::operator* 00476700), Math::fuzzyEq(Vector3, Vector3, float) 005de1d0 on the",
-     "// translations, then on Matrix3::getColumn(2) 00513240; tolerance 1e-5 (0082b3b0)."
-    ]
-   },
-   {
-    "line": 42,
-    "text": [
-     "// 2008-06 native RBX::MotorJoint (inactive); evidence in native-headers/v8world/Joints2008.h.",
-     "// Verified by tests/record_native_world_joints.py. Rows of the MotorJoint unit (005e5bf0..005e5ee0): the constructor",
-     "// 005e5bf0, setCurrentAngle 005e5da0, the destructor 005e5e00, stepUi 005e5e70 and the scalar deleting destructor",
-     "// 005e5ee0 (vtable 0083f764 is emitted here); setCurrentAngle 005e5da0 through the opt-in kernel-stages IStage (KERNEL_STAGE 7). resetLink 005e5c90 and isAligned 005e5d00 read the native Primitive",
-     "// (body, coordinate frame) and are not part of this unit yet."
-    ]
-   },
-   {
-    "line": 50,
-    "text": [
-     "// 005e5bf0: new RevoluteLink (0xd0; Link() 00613d20, RevoluteLink vtable 0083f75c)."
-    ]
-   },
-   {
-    "line": 59,
-    "text": [
-     "// 005e5e00: non-virtual ~Link (0047d410, folded empty body) then operator delete."
-    ]
-   },
-   {
-    "line": 65,
-    "text": [
-     "// 005e5da0: IPipelined::getWorld inline (IPipelined2008.h, the 2008 KERNEL_STAGE 7 of the opt-in kernel-stages",
-     "// IStage: `cmp eax, 7` at 005e5dc8); RevoluteLink::setJointAngle inline (+0xcc, Link::dirty 00613cb0)."
-    ]
-   },
-   {
-    "line": 77,
-    "text": [
-     "// 005e5e70"
     ]
    }
   ]
@@ -42734,5 +42272,467 @@
     ]
    }
   ]
+ },
+ "rebuild/2008-06/layout/client/app/v8world/MotorJoint.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AppUnit5E4MotorJoint.cpp",
+   "rebuild/2008-06/native-classes/WorldJointMotor.cpp"
+  ],
+  "build": {
+   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// 2008-06 v8world/MotorJoint.cpp row MotorJoint::isAligned 005e5d00 (vtable 0083f764 slot 9; inactive native unit),",
+     "// against the native v8world/Joints2008.h and v8world/Primitive2008.h (read-only; both now build on the native 2008",
+     "// Edge / IPipelined2008.h, so no donor-IPipelined switch). /fp:fast. The other MotorJoint rows are in",
+     "// native-classes/WorldJointMotor.cpp (world-joints owner). Verified by tests/record_native_app_unit5e4.py."
+    ]
+   },
+   {
+    "line": 14,
+    "text": [
+     "// 005e5d00: Primitive::getCoordinateFrame 005e82c0 of prim0 (+0xc) / prim1 (+0x10) times jointCoord0 (+0x28) /",
+     "// jointCoord1 (+0x58) (CoordinateFrame::operator* 00476700), Math::fuzzyEq(Vector3, Vector3, float) 005de1d0 on the",
+     "// translations, then on Matrix3::getColumn(2) 00513240; tolerance 1e-5 (0082b3b0)."
+    ]
+   },
+   {
+    "line": 42,
+    "text": [
+     "// 2008-06 native RBX::MotorJoint (inactive); evidence in native-headers/v8world/Joints2008.h.",
+     "// Verified by tests/record_native_world_joints.py. Rows of the MotorJoint unit (005e5bf0..005e5ee0): the constructor",
+     "// 005e5bf0, setCurrentAngle 005e5da0, the destructor 005e5e00, stepUi 005e5e70 and the scalar deleting destructor",
+     "// 005e5ee0 (vtable 0083f764 is emitted here); setCurrentAngle 005e5da0 through the opt-in kernel-stages IStage (KERNEL_STAGE 7). resetLink 005e5c90 and isAligned 005e5d00 read the native Primitive",
+     "// (body, coordinate frame) and are not part of this unit yet."
+    ]
+   },
+   {
+    "line": 50,
+    "text": [
+     "// 005e5bf0: new RevoluteLink (0xd0; Link() 00613d20, RevoluteLink vtable 0083f75c)."
+    ]
+   },
+   {
+    "line": 59,
+    "text": [
+     "// 005e5e00: non-virtual ~Link (0047d410, folded empty body) then operator delete."
+    ]
+   },
+   {
+    "line": 65,
+    "text": [
+     "// 005e5da0: IPipelined::getWorld inline (IPipelined2008.h, the 2008 KERNEL_STAGE 7 of the opt-in kernel-stages",
+     "// IStage: `cmp eax, 7` at 005e5dc8); RevoluteLink::setJointAngle inline (+0xcc, Link::dirty 00613cb0)."
+    ]
+   },
+   {
+    "line": 77,
+    "text": [
+     "// 005e5e70"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/ErrorUploader.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_comdat_client_app_v8tree_ErrorUploader.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/variants/boost-function-pod-vtable"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/variants/boost-function-pod-vtable",
+     "// =============================================================================",
+     "// DebrisService__ErrorUploader2008.cpp",
+     "// =============================================================================",
+     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
+     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
+     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
+     "//   Path    : rebuild/2008-06/layout/client/app/v8tree/instance_8.cpp",
+     "//",
+     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
+     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
+     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
+     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
+     "// server match or a runtime gate.",
+     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
+     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
+     "// rebuild/2008-06/layout/evidence.json.",
+     "// ============================================================================="
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/appdraw/RbxEntity.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/OgreRbxEntityAppend2008.cpp",
+   "rebuild/2008-06/native-classes/OgreRbxEntity.cpp",
+   "rebuild/2008-06/native-classes/OgreRbxEntitySetMesh2008.cpp",
+   "rebuild/2008-06/native-classes/OgreRbxEntityClear2008.cpp",
+   "rebuild/2008-06/native-classes/OgreRbxEntityRemoveSubEntity2008.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+  }
+ },
+ "rebuild/2008-06/layout/client/rendering/appdraw/RbxFont.cpp": {
+  "source": "rebuild/2008-06/native-classes/OgreVRbxFont.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+    ]
+   },
+   {
+    "line": 4,
+    "text": [
+     "// 2008-06 native Ogre::RbxFont (inactive): G3D 6.09 GFont ctor/fromFile ported to Ogre textures.",
+     "// Body order follows the original 00684b10 / 00684eb0 and upstream GLG3D/GFont.cpp."
+    ]
+   },
+   {
+    "line": 17,
+    "text": [
+     "// Unique texture names \"ft0\", \"ft1\", ... (original counter at 0097dbc8, format \"ft%d\" at 0084e808).",
+     "// External linkage: the original stores the increment after the _snprintf argument pushes, which an",
+     "// internal-linkage static does not reproduce. Name unknown (placeholder).",
+     "// INFERRED: counter spelling; original read/write address0097dbc8."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/appdraw/RbxSceneManager.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/OgreRbxSceneManager.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/variants/OgreLightInline /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// Ogre::RbxSceneManager / RbxSceneManagerFactory as compiled into the June 2008 client (inactive native recovery).",
+     "//",
+     "// Roblox forked Ogre 1.4.5's OgreSceneManager.cpp into \".\\RbxSceneManager.cpp\" (string 0084e9e8) and overrode every",
+     "// SceneManager virtual. Declarations: native-headers/OgreRbx/RbxSceneManager2008.h. Profile: document-swap flags plus",
+     "// the Ogre 1.4.5 client include path, VS2008 RTM 21022, /fp:fast (the x87 ordering of _setPass 00694680,",
+     "// renderModulativeTextureShadowedQueueGroupObjects 00695420 and _populateLightList 0069e390 only matches with it).",
+     "//",
+     "// Most bodies are the Ogre 1.4.5 OgreSceneManager.cpp bodies unchanged (each is preceded by its line in that file).",
+     "// The fork's edits, each proven by the target bytes:",
+     "//   * exception sites: \"RbxSceneManager::...\" source names and the original file name / line constants (pushed with",
+     "//     the 0084e9e8 file string at every OGRE_EXCEPT site), reproduced with #line;",
+     "//   * _setPass stores pass->getLightingEnabled() at +0x8bb8; renderModulativeTextureShadowedQueueGroupObjects has no",
+     "//     isCustomProjectionMatrixEnabled() test; renderShadowVolumeObjects has no isVisible() test; the bodies after the",
+     "//     \"fork bodies\" marker (cameras, light list, animations, manualRender, the Ogre::Timer-instrumented basic queue",
+     "//     group and _renderScene, the findingShadowCasters guard) follow the fork's versions.",
+     "// Not built (blocked): setSkyBox 00692a10 (constructs RbxSky, new(0xd4), ctor 0067fd60) and renderSingleObject",
+     "// 0069bc50 (dynamic_cast to RbxSubEntity / RbxSceneNode and their cached transforms).",
+     "// _queueSkiesForRendering 0068d7d0 calls RbxSky::update through the minimal OgreRbx/RbxSky2008.h."
+    ]
+   },
+   {
+    "line": 66,
+    "text": [
+     "// Original sort bodies inline the 1.4.5 shadow comparator (006906d0, 00690460)."
+    ]
+   },
+   {
+    "line": 669,
+    "text": [
+     "// fork: remember the pass lighting state (_setPass 00694680 stores it at +0x8bb8)"
+    ]
+   },
+   {
+    "line": 3555,
+    "text": [
+     "// fork: no isVisible() test here (renderShadowVolumeObjects 00693420)"
+    ]
+   },
+   {
+    "line": 4593,
+    "text": [
+     "// Guard of findShadowCastersForLight; _renderScene 00698cc0 clears it (byte 0097dc38)."
+    ]
+   },
+   {
+    "line": 4920,
+    "text": [
+     "// RbxSky::update 0067f850 is declared in OgreRbx/RbxSky2008.h (minimal interface, no layout claimed)."
+    ]
+   },
+   {
+    "line": 4997,
+    "text": [
+     "// 0069bc50: upstream 1.4.5 renderSingleObject with the fork edits marked \"fork:\".",
+     "// Local byte/data exact (2391 B). Fork omits maximum-light clipping in the",
+     "// non-iterated light list and the manual-light type filter. The mutable list",
+     "// reference preserves iterator evaluation order and the original 0x54-byte frame."
+    ]
+   },
+   {
+    "line": 5298,
+    "text": [
+     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/appdraw/RbxSceneNode.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/OgreRbxNodeSceneNode.cpp",
+   "rebuild/2008-06/native-classes/OgreSphereErase2008.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// Ogre::RbxSceneNode method bodies (inactive native recovery, June 2008 client); see OgreRbxNode/RbxSceneNode2008.h.",
+     "// Bodies 00681190..006823ff. Built with the Ogre 1.4.5 client headers; record_native_ogre_rbx_node.py verifies them."
+    ]
+   },
+   {
+    "line": 13,
+    "text": [
+     "// 00681190: the node keeps its local transform as the derived one and a fixed +/-10000 world box."
+    ]
+   },
+   {
+    "line": 22,
+    "text": [
+     "// 006817e0"
+    ]
+   },
+   {
+    "line": 34,
+    "text": [
+     "// 00681560: SceneNode::_findVisibleObjects without the camera visibility test."
+    ]
+   },
+   {
+    "line": 73,
+    "text": [
+     "// 00681f90"
+    ]
+   },
+   {
+    "line": 86,
+    "text": [
+     "// 006818e0: key 0 is the node's own full transform."
+    ]
+   },
+   {
+    "line": 104,
+    "text": [
+     "// 00681a00"
+    ]
+   },
+   {
+    "line": 111,
+    "text": [
+     "// 006822e0"
+    ]
+   },
+   {
+    "line": 118,
+    "text": [
+     "// 00682350"
+    ]
+   },
+   {
+    "line": 132,
+    "text": [
+     "// 00682040"
+    ]
+   },
+   {
+    "line": 141,
+    "text": [
+     "// 00682100"
+    ]
+   },
+   {
+    "line": 148,
+    "text": [
+     "// 006821c0"
+    ]
+   },
+   {
+    "line": 157,
+    "text": [
+     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
+    ]
+   },
+   {
+    "line": 176,
+    "text": [
+     "// INFERRED: name and pointer type; original 00682150 erases from the sphere map."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/appdraw/RbxSky.cpp": {
+  "source": "rebuild/2008-06/native-classes/OgreRbxSky.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
+     "// Ogre::RbxSky as compiled into the June 2008 client (inactive native recovery; Roblox's exe-local sky object for its",
+     "// Ogre 1.4.5 fork, the image block 0067f170..00681190 between VisualEngine and RbxSceneNode).",
+     "//",
+     "// Evidence (original Roblox.exe):",
+     "//   * RTTI vtable 0084e56c .?AVRbxSky@Ogre@@, no base classes, one slot: ??_G 0067fd40 (calls the destructor 0067fb50).",
+     "//   * size 0xd4: RbxSceneManager::setSkyBox 00692a10 pushes 0xd4 to operator new and calls the constructor 0067fd60",
+     "//     (ret 0xc: SceneManager*, const String& path, bool enabled).",
+     "//   * constructor 0067fd60 / destructor 0067fb50: TexturePtr at +0x04 / +0x10 / +0x1c / +0x28 (the ctor loads",
+     "//     path + \"sun.jpg\" into +0x04, \"moon.jpg\" into +0x10 and \"sun-rays.jpg\" into +0x28; +0x1c is constructed and",
+     "//     destroyed only), BillboardSet* sun / moon / sun rays at +0x34 / +0x38 / +0x3c, SceneNode* sun / moon / stars /",
+     "//     sky at +0x40 / +0x44 / +0x48 / +0x4c, MaterialPtr at +0x54 / +0x60 / +0x6c / +0x78 (sunMatl, sunRaysMatl,",
+     "//     moonMatl, starsMatl<n>), bool +0x84 = false (sun rays shown), std::vector<Vector3> +0x88 (star positions) and",
+     "//     std::vector<float> +0xa0 (star intensities), bool +0xb8 = enabled; +0x85 (stars shown) is a bool set by",
+     "//     0067f230 and read by update 0067f850; Vector3 sun / moon positions +0xbc / +0xc8 (0067f550 / 0067f230, read by",
+     "//     update).",
+     "//   * +0x50..+0x53 is NOT derived: no instruction in the client reads, writes, constructs or destroys it (the",
+     "//     constructor initialises the pointers +0x34..+0x4c by assignment and never touches +0x50). The class therefore",
+     "//     has no native declaration yet (no placeholder members); its bodies below are pending-build-only.",
+     "//",
+     "// Built from the current headers (counted): the std::vector<Ogre::Vector3> / std::vector<float> COMDATs of this block,",
+     "// from explicit instantiation (resize 0067fc70, erase 0067fa80, the destructor 0067fb10, _Copy_opt 0067f170,",
+     "// _Copy_backward_opt 0067f1d0, _Fill 0067f7c0).",
+     "// Pending-build-only (NATIVE_OGRE_RBX_SKY_PENDING, with the proposal header that tests/record_native_ogre_rbx_sky.py",
+     "// generates under rebuild/2008-06/out/): the RbxSky members."
+    ]
+   },
+   {
+    "line": 290,
+    "text": [
+     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/appdraw/TwoDManager.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/OgreRbxNodeTwoDManager.cpp",
+   "rebuild/2008-06/native-classes/OgreTwoDVertexBuffer2008.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// Ogre::TwoDManager method bodies (inactive native recovery, June 2008 client); see OgreRbxNode/TwoDManager2008.h.",
+     "// Bodies 00682560..006843e6 except render 006832b0. Built with the Ogre 1.4.5 client headers (/fp:fast);",
+     "// record_native_ogre_rbx_node.py verifies them."
+    ]
+   },
+   {
+    "line": 16,
+    "text": [
+     "// 006831d0"
+    ]
+   },
+   {
+    "line": 21,
+    "text": [
+     "// 00683240"
+    ]
+   },
+   {
+    "line": 26,
+    "text": [
+     "// 00682560"
+    ]
+   },
+   {
+    "line": 38,
+    "text": [
+     "// 00682d60"
+    ]
+   },
+   {
+    "line": 83,
+    "text": [
+     "// 00683000"
+    ]
+   },
+   {
+    "line": 100,
+    "text": [
+     "// 006830b0"
+    ]
+   },
+   {
+    "line": 116,
+    "text": [
+     "// 006843b0"
+    ]
+   },
+   {
+    "line": 123,
+    "text": [
+     "// 006843d0"
+    ]
+   },
+   {
+    "line": 129,
+    "text": [
+     "// INFERRED (owner rule 2026-11-11): Batch, createVertexBuffer 006829a0 and prepareRenderState 006825b0 names;",
+     "// bodies follow the server-exact fork analog roc_espclaude_610f7f834b7be5f0.cpp.",
+     "// PARKED drafts: render 4554/4309 B (original calls out-of-line list iterator operator*/++ 0042a8f0/00682ad0; the fork",
+     "// forces them with noinline wrappers, not plausible source). prepareRenderState: body from its own 100% app analog 006825b0 (the fork variant is 999 B)"
+    ]
+   },
+   {
+    "line": 257,
+    "text": [
+     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
+    ]
+   },
+   {
+    "line": 266,
+    "text": [
+     "// INFERRED: method name from original target 006829a0 and TwoDManager::render caller."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/appdraw/VisualEngine.cpp": {
+  "source": "rebuild/2008-06/native-classes/OgreSubMeshNames2008.cpp",
+  "build": {
+   "flags": "/Od /Ob0 /GS /EHsc /MD /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /Od /Ob0 /GS /EHsc /MD /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+    ]
+   },
+   {
+    "line": 5,
+    "text": [
+     "// INFERRED: map base, zero-initialized counter and recursive mutex from constructor 0054abe0."
+    ]
+   }
+  ]
  }
-}
+}
