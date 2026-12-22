@@ -498,3 +498,17 @@ template class std::_Vector_iterator<RBX::Listener<RBX::RunService,enum RBX::Run
 template class CArray<int,int>;
 template class RBX::Listener<RBX::Instance,RBX::AncestorChanged>;
 template class RBX::Listener<RBX::RunService,enum RBX::RunState>;
+
+// ---- merged from CScriptEditor_marshal.cpp ----
+namespace RBX
+{
+	// INFERRED: original copies PropertyChanged inline (see Fn_004649f0.cpp); RBXASSERT in ConstProperty(desc, inst) is empty in release flags.
+}
+
+void CScriptEditor::marshal(const RBX::Instance* source, RBX::PropertyChanged event) throw()
+{
+	if (&event.getDescriptor() == &RBX::Script::prop_EmbeddedSourceCode)
+		RBX::MarshaledListener<RBX::Instance, RBX::PropertyChanged>::marshal(source, event);
+	else if (&event.getDescriptor() == &RBX::Instance::desc_Name)
+		RBX::MarshaledListener<RBX::Instance, RBX::PropertyChanged>::marshal(source, event);
+}

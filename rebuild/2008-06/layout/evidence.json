@@ -28280,22 +28280,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/win/CScriptEditor_marshal.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00465110.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/scintilla-mfc-1.20 /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/scintilla-mfc-1.20 /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string",
-     "// PARKED: 83 vs 77 B; original copies 8-byte PropertyChanged inline, header declares out-of-line copy ctor (see CScriptEditor.cpp notes)",
-     "// 00465110 CScriptEditor::marshal hand-written (body from CScriptEditor.cpp)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/win/CScintillaView_PrintFooter.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n274_client_win_Stopgap6_004622e0.cpp",
   "build": {}
