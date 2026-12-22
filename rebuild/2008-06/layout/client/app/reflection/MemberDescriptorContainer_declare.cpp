@@ -5,9 +5,8 @@
 #pragma include_alias("reflection/member.h", "ReflectionMember2008.h")
 #undef _RELEASEASSERT
 #include "reflection/object.h"
-template void RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>::declare(RBX::Reflection::PropertyDescriptor*);
-template void RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::SignalDescriptor>::declare(RBX::Reflection::SignalDescriptor*);
-template void RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::FunctionDescriptor>::declare(RBX::Reflection::FunctionDescriptor*);
+
+
 
 namespace RBX { namespace Reflection {
 static ClassDescriptor::ClassDescriptors& staticData2()

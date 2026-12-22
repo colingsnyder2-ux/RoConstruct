@@ -634,11 +634,10 @@ namespace Ogre
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
-template class RBX::Reflection::SignalDescImpl<1,void(float)>;
-template class RBX::Reflection::TSignalDesc<void(float)>;
-template class std::auto_ptr<RBX::HUMAN::HumanoidState>;
-template void RBX::Name::callDoDeclare<RBX::sHumanoid>();
-template void RBX::Name::callDoDeclare<RBX::sJointInstance>();
+
+
+
+
 
 // ---- merged from HumanoidExtraA.cpp ----
 // INFERRED: The supplied verified analog is empty. This destructor body follows

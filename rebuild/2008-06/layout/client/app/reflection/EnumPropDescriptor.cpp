@@ -35,7 +35,5 @@ namespace RBX
 			return false;
 		}
 
-		template bool EnumPropDescriptor<CRenderSettings, CRenderSettings::GraphicsMode>::sub_00448c20(DescribedBase* instance, int intValue) const;
-
 	}
 }
