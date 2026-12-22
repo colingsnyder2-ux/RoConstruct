@@ -440,7 +440,6 @@ client_app_v8datamodel_LuaPush.cpp.obj
 client_app_v8datamodel_MetadataClassesLifetime.cpp.obj
 client_win_MetadataMemberLookup.cpp.obj
 client_app_util_FileVersionInfo.cpp.obj
-client_app_v8datamodel_ModelInstance_getCameraIgnorePrimitives.cpp.obj
 client_rendering_rbxogre_MovableObject_isInScene.cpp.obj
 client_app_v8datamodel_NamMap_dtor.cpp.obj
 client_app_v8datamodel_NameConstants.cpp.obj
