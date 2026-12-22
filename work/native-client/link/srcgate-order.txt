@@ -1419,7 +1419,6 @@ client_win_CRobloxViewHelp.cpp.obj
 client_win_CRobloxWndRenderMembers.cpp.obj
 client_win_CRobloxWndRenderSettings.cpp.obj
 client_win_CScintillaView_PrintFooter.cpp.obj
-client_win_CScriptEditor_marshal.cpp.obj
 client_win_CSettingsPropGrid.cpp.obj
 client_win_CWorkspace.cpp.obj
 libraries_xtp_Source_CommandBars_CXTPCommandBar_ProcessSpecialKey.cpp.obj
