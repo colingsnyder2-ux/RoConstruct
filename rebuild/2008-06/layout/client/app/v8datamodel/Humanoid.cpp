@@ -125,10 +125,9 @@ namespace RBX
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
-template class RBX::Reflection::SignalDescImpl<1,void(float)>;
-template class RBX::Reflection::TSignalDesc<void(float)>;
-template class std::auto_ptr<RBX::HUMAN::HumanoidState>;
-template void RBX::Name::callDoDeclare<RBX::sHumanoid>();
+
+
+
 
 // ---- merged from Humanoid_renderMultiplayer.cpp ----
 namespace RBX

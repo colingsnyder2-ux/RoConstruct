@@ -245,12 +245,11 @@ namespace RBX
 	}
 
 	// create<Lighting> 004adb60 (ServiceProvider::create<Lighting> reaches it).
-	template boost::shared_ptr<Lighting> Creatable<Instance>::create<Lighting>();
+
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template class boost::token_iterator<boost::char_separator<char,std::char_traits<char> >,std::_String_const_iterator<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >;
-template class std::_String_const_iterator<char,std::char_traits<char>,std::allocator<char> >;
+
 
 // 004d6ff0: real name from the identity registry; body byte-proved against the native headers (named lane)
 #include "util/Name.h"
@@ -337,8 +336,6 @@ std::string Lighting::getTimeStr() const
 }
 
 #include "v8datamodel/Value.h"
-
-template void RBX::Name::callDoDeclare<RBX::sFloatValue>();
 
 // INFERRED: no headers were available, so the Lighting-like object is a local struct
 // with padding to reproduce the member offsets used by the original code.

@@ -571,45 +571,41 @@ namespace RBX { namespace Reflection {
 			typed->setValue(getInstance(), value);
 		}
 
-		template boost::shared_ptr<Instance> ConstProperty::getValue<boost::shared_ptr<Instance> >() const;
-		template boost::shared_ptr<DescribedBase> ConstProperty::getValue<boost::shared_ptr<DescribedBase> >() const;
-		template Lua::FunctionRef ConstProperty::getValue<Lua::FunctionRef>() const;
-		template boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >
-			ConstProperty::getValue<boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > >() const;
+
+
+
 		// Explicit instantiations: they give this file the same symbols as the original object,
 		// where other files used them. Likely removable once the whole client links and those users exist.
-		template void Property::setValue<std::string>(const std::string&);
-		template void Property::setValue<Soundscape::SoundId>(const Soundscape::SoundId&);
-		template void Property::setValue<TextureId>(const TextureId&);
-		template void Property::setValue<Lua::FunctionRef>(const Lua::FunctionRef&);
-		template void Property::setValue<boost::shared_ptr<Instance> >(const boost::shared_ptr<Instance>&);
-		template void Property::setValue<boost::shared_ptr<DescribedBase> >(const boost::shared_ptr<DescribedBase>&);
+
+
+
+
+
+
 }}
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
-template ContentId Reflection::TypedPropertyDescriptor<ContentId>::getValue(const Reflection::DescribedBase*) const;
-template class RBX::Lua::Bridge<G3D::CoordinateFrame,1>;
-template class RBX::Lua::Bridge<G3D::Vector3,1>;
-template class RBX::Lua::Bridge<boost::shared_ptr<RBX::Reflection::SignalInstance>,0>;
-template class RBX::Lua::SharedPtrBridge<RBX::Reflection::SignalInstance>;
-template class RBX::Reflection::TypedPropertyDescriptor<G3D::Color3>;
-template class RBX::Reflection::TypedPropertyDescriptor<G3D::CoordinateFrame>;
-template class RBX::Reflection::TypedPropertyDescriptor<RBX::ContentId>;
-template class RBX::Reflection::TypedPropertyDescriptor<RBX::Soundscape::SoundId>;
-template class RBX::Reflection::TypedPropertyDescriptor<RBX::TextureId>;
-template class RBX::Reflection::TypedPropertyDescriptor<int>;
-template class boost::shared_ptr<RBX::Reflection::DescribedBase>;
-template class boost::shared_ptr<RBX::Reflection::SignalInstance>;
-template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<G3D::Color3>::GetSet>;
-template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<G3D::CoordinateFrame>::GetSet>;
-template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<RBX::ContentId>::GetSet>;
-template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<RBX::Lua::FunctionRef>::GetSet>;
-template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<RBX::Soundscape::SoundId>::GetSet>;
-template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<RBX::TextureId>::GetSet>;
-template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<boost::shared_ptr<RBX::Instance> >::GetSet>;
-template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<boost::shared_ptr<RBX::Reflection::DescribedBase> >::GetSet>;
-template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance>,
-	std::allocator<boost::shared_ptr<RBX::Instance> > > const > >::GetSet>;
-template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<int>::GetSet>;
-template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<std::string >::GetSet>;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

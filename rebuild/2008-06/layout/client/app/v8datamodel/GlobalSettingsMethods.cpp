@@ -85,6 +85,5 @@ namespace RBX
 		return sing;
 	}
 
-	template const Name& NonFactoryProduct<Instance, sServiceProvider>::getClassName() const;
-	template const Name& NonFactoryProduct<ServiceProvider, sGlobalSettings>::getClassName() const;
+
 }
