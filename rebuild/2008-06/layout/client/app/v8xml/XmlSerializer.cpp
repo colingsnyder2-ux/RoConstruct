@@ -270,7 +270,6 @@ bool endsWithClose(const std::string& test)
 // 0058d530).
 template class std::_Tree<std::_Tmap_traits<std::string, std::string, std::less<std::string>,
 	std::allocator<std::pair<const std::string, std::string> >, false> >;
-template class std::map<std::string, std::string>;
 template std::istreambuf_iterator<char> base64<char>::get(std::istreambuf_iterator<char>, std::istreambuf_iterator<char>,
 	std::ostreambuf_iterator<char>, int&) const;
 #else
@@ -638,3 +637,5 @@ hash:
 template std::_Tree<std::_Tmap_traits<RBX::InstanceHandle,int,std::less<RBX::InstanceHandle>,std::allocator<std::pair<RBX::InstanceHandle const ,int> >,0> >::iterator std::_Tree<std::_Tmap_traits<RBX::InstanceHandle,int,std::less<RBX::InstanceHandle>,std::allocator<std::pair<RBX::InstanceHandle const ,int> >,0> >::erase(std::_Tree<std::_Tmap_traits<RBX::InstanceHandle,int,std::less<RBX::InstanceHandle>,std::allocator<std::pair<RBX::InstanceHandle const ,int> >,0> >::const_iterator); // 00413d70
 template void std::_Tree<std::_Tmap_traits<RBX::InstanceHandle,int,std::less<RBX::InstanceHandle>,std::allocator<std::pair<RBX::InstanceHandle const ,int> >,0> >::_Erase(std::_Tree<std::_Tmap_traits<RBX::InstanceHandle,int,std::less<RBX::InstanceHandle>,std::allocator<std::pair<RBX::InstanceHandle const ,int> >,0> >::_Nodeptr); // 00414370
 #endif
+
+template class std::map<std::string, std::string>;

@@ -33,10 +33,6 @@
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
-template class Ogre::SharedPtr<Ogre::Resource>;
-template class Ogre::SharedPtr<Ogre::DataStream>;
-template class Ogre::SharedPtr<Ogre::GpuProgramParameters>;
-template class Ogre::SharedPtr<Ogre::ShadowCameraSetup>;
 template class Ogre::SharedPtr<Ogre::RbxSky>;     // 0068dec0 stores vtable 0084ec3c
 
 // INFERRED: the exe's callers construct and delete these imported classes locally; deleting through the exact
@@ -56,3 +52,8 @@ void ogre_client_delete_box_query(Ogre::DefaultAxisAlignedBoxSceneQuery* query) 
 void ogre_client_delete_sphere_query(Ogre::DefaultSphereSceneQuery* query) { delete query; }
 void ogre_client_delete_volume_query(Ogre::DefaultPlaneBoundedVolumeListSceneQuery* query) { delete query; }
 void ogre_client_delete_intersection_query(Ogre::DefaultIntersectionSceneQuery* query) { delete query; }
+
+template class Ogre::SharedPtr<Ogre::Resource>;
+template class Ogre::SharedPtr<Ogre::DataStream>;
+template class Ogre::SharedPtr<Ogre::GpuProgramParameters>;
+template class Ogre::SharedPtr<Ogre::ShadowCameraSetup>;

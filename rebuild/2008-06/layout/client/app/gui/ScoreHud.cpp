@@ -31,25 +31,17 @@
 #include "util/Name.h"
 #include "LuaBridge2008/LuaArguments2008.h"
 
-template class std::map<RBX::Team*, std::vector<std::string> >;
 template class std::_Tree<std::_Tmap_traits<RBX::Team*, std::vector<std::string>, std::less<RBX::Team*>,
 	std::allocator<std::pair<RBX::Team* const, std::vector<std::string> > >, false> >;
 
-template class std::map<std::string, int>;
 template class std::_Tree<std::_Tmap_traits<std::string, int, std::less<std::string>,
 	std::allocator<std::pair<const std::string, int> >, false> >;
 
-template class std::map<std::string, std::map<std::string, int> >;
 template class std::_Tree<std::_Tmap_traits<std::string, std::map<std::string, int>, std::less<std::string>,
 	std::allocator<std::pair<const std::string, std::map<std::string, int> > >, false> >;
 
-template class std::map<RBX::Team*, std::map<std::string, int> >;
 template class std::_Tree<std::_Tmap_traits<RBX::Team*, std::map<std::string, int>, std::less<RBX::Team*>,
 	std::allocator<std::pair<RBX::Team* const, std::map<std::string, int> > >, false> >;
-
-template class std::vector<std::vector<std::string> >;
-
-template std::string* std::_Find<std::string*, std::string>(std::string*, std::string*, const std::string&);
 
 namespace RBX
 {
@@ -336,28 +328,6 @@ namespace RBX
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Team * const,std::map<std::string,int,std::less<std::string >,std::allocator<std::pair<std::string const ,int> > > > > >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Team * const,std::vector<std::string,std::allocator<std::string > > > > >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<std::string const ,int> > >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<std::string const ,std::map<std::string,int,std::less<std::string >,std::allocator<std::pair<std::string const ,int> > > > > >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::vector<std::string,std::allocator<std::string > > > >;
-template class std::_Tmap_traits<RBX::Team *,std::map<std::string,int,std::less<std::string >,std::allocator<std::pair<std::string const ,int> > >,std::less<RBX::Team *>,std::allocator<std::pair<RBX::Team * const,std::map<std::string,int,std::less<std::string >,std::allocator<std::pair<std::string const ,int> > > > >,0>;
-template class std::_Tmap_traits<RBX::Team *,std::vector<std::string,std::allocator<std::string > >,std::less<RBX::Team *>,std::allocator<std::pair<RBX::Team * const,std::vector<std::string,std::allocator<std::string > > > >,0>;
-template class std::_Tree<std::_Tmap_traits<RBX::Team *,std::map<std::string,int,std::less<std::string >,std::allocator<std::pair<std::string const ,int> > >,std::less<RBX::Team *>,std::allocator<std::pair<RBX::Team * const,std::map<std::string,int,std::less<std::string >,std::allocator<std::pair<std::string const ,int> > > > >,0> >;
-template class std::_Tree<std::_Tmap_traits<RBX::Team *,std::vector<std::string,std::allocator<std::string > >,std::less<RBX::Team *>,std::allocator<std::pair<RBX::Team * const,std::vector<std::string,std::allocator<std::string > > > >,0> >;
-template class std::_Tree<std::_Tmap_traits<std::string,int,std::less<std::string >,std::allocator<std::pair<std::string const ,int> >,0> >;
-template class std::_Tree<std::_Tmap_traits<std::string,std::map<std::string,int,std::less<std::string >,std::allocator<std::pair<std::string const ,int> > >,std::less<std::string >,std::allocator<std::pair<std::string const ,std::map<std::string,int,std::less<std::string >,std::allocator<std::pair<std::string const ,int> > > > >,0> >;
-template class std::_Vector_const_iterator<std::vector<std::string,std::allocator<std::string > >,std::allocator<std::vector<std::string,std::allocator<std::string > > > >;
-template class std::_Vector_iterator<std::vector<std::string,std::allocator<std::string > >,std::allocator<std::vector<std::string,std::allocator<std::string > > > >;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Team *,std::map<std::string,int,std::less<std::string >,std::allocator<std::pair<std::string const ,int> > >,std::less<RBX::Team *>,std::allocator<std::pair<RBX::Team * const,std::map<std::string,int,std::less<std::string >,std::allocator<std::pair<std::string const ,int> > > > >,0> >::_Node *>;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Team *,std::vector<std::string,std::allocator<std::string > >,std::less<RBX::Team *>,std::allocator<std::pair<RBX::Team * const,std::vector<std::string,std::allocator<std::string > > > >,0> >::_Node *>;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<std::string,int,std::less<std::string >,std::allocator<std::pair<std::string const ,int> >,0> >::_Node *>;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<std::string,std::map<std::string,int,std::less<std::string >,std::allocator<std::pair<std::string const ,int> > >,std::less<std::string >,std::allocator<std::pair<std::string const ,std::map<std::string,int,std::less<std::string >,std::allocator<std::pair<std::string const ,int> > > > >,0> >::_Node *>;
-template class std::allocator<std::pair<RBX::Team * const,std::map<std::string,int,std::less<std::string >,std::allocator<std::pair<std::string const ,int> > > > >;
-template class std::allocator<std::pair<RBX::Team * const,std::vector<std::string,std::allocator<std::string > > > >;
-template class std::allocator<std::pair<std::string const ,int> >;
-template class std::allocator<std::pair<std::string const ,std::map<std::string,int,std::less<std::string >,std::allocator<std::pair<std::string const ,int> > > > >;
-template class std::vector<std::vector<std::string,std::allocator<std::string > >,std::allocator<std::vector<std::string,std::allocator<std::string > > > >;
 
 // INFERRED: sub_005ad6d0 (placeholder name for 005ad6d0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
 
@@ -435,3 +405,32 @@ namespace RBX
 		}
 	}
 }
+
+template class std::map<RBX::Team*, std::vector<std::string> >;
+template class std::map<std::string, int>;
+template class std::map<std::string, std::map<std::string, int> >;
+template class std::map<RBX::Team*, std::map<std::string, int> >;
+template class std::vector<std::vector<std::string> >;
+template std::string* std::_Find<std::string*, std::string>(std::string*, std::string*, const std::string&);
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Team * const,std::map<std::string,int,std::less<std::string >,std::allocator<std::pair<std::string const ,int> > > > > >;
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Team * const,std::vector<std::string,std::allocator<std::string > > > > >;
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<std::string const ,int> > >;
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<std::string const ,std::map<std::string,int,std::less<std::string >,std::allocator<std::pair<std::string const ,int> > > > > >;
+template class std::_Container_base_aux_alloc_real<std::allocator<std::vector<std::string,std::allocator<std::string > > > >;
+template class std::_Tmap_traits<RBX::Team *,std::map<std::string,int,std::less<std::string >,std::allocator<std::pair<std::string const ,int> > >,std::less<RBX::Team *>,std::allocator<std::pair<RBX::Team * const,std::map<std::string,int,std::less<std::string >,std::allocator<std::pair<std::string const ,int> > > > >,0>;
+template class std::_Tmap_traits<RBX::Team *,std::vector<std::string,std::allocator<std::string > >,std::less<RBX::Team *>,std::allocator<std::pair<RBX::Team * const,std::vector<std::string,std::allocator<std::string > > > >,0>;
+template class std::_Tree<std::_Tmap_traits<RBX::Team *,std::map<std::string,int,std::less<std::string >,std::allocator<std::pair<std::string const ,int> > >,std::less<RBX::Team *>,std::allocator<std::pair<RBX::Team * const,std::map<std::string,int,std::less<std::string >,std::allocator<std::pair<std::string const ,int> > > > >,0> >;
+template class std::_Tree<std::_Tmap_traits<RBX::Team *,std::vector<std::string,std::allocator<std::string > >,std::less<RBX::Team *>,std::allocator<std::pair<RBX::Team * const,std::vector<std::string,std::allocator<std::string > > > >,0> >;
+template class std::_Tree<std::_Tmap_traits<std::string,int,std::less<std::string >,std::allocator<std::pair<std::string const ,int> >,0> >;
+template class std::_Tree<std::_Tmap_traits<std::string,std::map<std::string,int,std::less<std::string >,std::allocator<std::pair<std::string const ,int> > >,std::less<std::string >,std::allocator<std::pair<std::string const ,std::map<std::string,int,std::less<std::string >,std::allocator<std::pair<std::string const ,int> > > > >,0> >;
+template class std::_Vector_const_iterator<std::vector<std::string,std::allocator<std::string > >,std::allocator<std::vector<std::string,std::allocator<std::string > > > >;
+template class std::_Vector_iterator<std::vector<std::string,std::allocator<std::string > >,std::allocator<std::vector<std::string,std::allocator<std::string > > > >;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Team *,std::map<std::string,int,std::less<std::string >,std::allocator<std::pair<std::string const ,int> > >,std::less<RBX::Team *>,std::allocator<std::pair<RBX::Team * const,std::map<std::string,int,std::less<std::string >,std::allocator<std::pair<std::string const ,int> > > > >,0> >::_Node *>;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Team *,std::vector<std::string,std::allocator<std::string > >,std::less<RBX::Team *>,std::allocator<std::pair<RBX::Team * const,std::vector<std::string,std::allocator<std::string > > > >,0> >::_Node *>;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<std::string,int,std::less<std::string >,std::allocator<std::pair<std::string const ,int> >,0> >::_Node *>;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<std::string,std::map<std::string,int,std::less<std::string >,std::allocator<std::pair<std::string const ,int> > >,std::less<std::string >,std::allocator<std::pair<std::string const ,std::map<std::string,int,std::less<std::string >,std::allocator<std::pair<std::string const ,int> > > > >,0> >::_Node *>;
+template class std::allocator<std::pair<RBX::Team * const,std::map<std::string,int,std::less<std::string >,std::allocator<std::pair<std::string const ,int> > > > >;
+template class std::allocator<std::pair<RBX::Team * const,std::vector<std::string,std::allocator<std::string > > > >;
+template class std::allocator<std::pair<std::string const ,int> >;
+template class std::allocator<std::pair<std::string const ,std::map<std::string,int,std::less<std::string >,std::allocator<std::pair<std::string const ,int> > > > >;
+template class std::vector<std::vector<std::string,std::allocator<std::string > >,std::allocator<std::vector<std::string,std::allocator<std::string > > > >;

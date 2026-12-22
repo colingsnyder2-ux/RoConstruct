@@ -246,10 +246,6 @@ namespace RBX
 	}
 }
 
-template void RBX::Name::callDoDeclare<RBX::sFlagStandService>();
-
-template void RBX::Name::callDoDeclare<RBX::sFlagStandService>();
-
 extern "C" char g_0084616c[];
 extern "C" char g_0084617c[];
 extern "C" char g_0084618c[];
@@ -285,3 +281,6 @@ extern "C" void __fastcall fn_0062c1c0(char* self, int unusedEdx)
     fn_006a067a(*(void**)list);
     fn_0062ba70(self);
 }
+
+template void RBX::Name::callDoDeclare<RBX::sFlagStandService>();
+template void RBX::Name::callDoDeclare<RBX::sFlagStandService>();

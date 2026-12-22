@@ -7,15 +7,7 @@
 #include "reflection/Metadata.h"
 #include <stdlib.h>
 
-template class RBX::Lua::Bridge<boost::signals::connection, true>;
-template bool RBX::Lua::Bridge<boost::signals::connection, true>::getValue<RBX::Reflection::Value>(lua_State*, size_t, RBX::Reflection::Value&);
-
 // 005aad90: explicit instantiation of the class the body at 005aad90 stores the vftable of (RTTI identity, twin_lane.py, no model)
-
-template class RBX::Lua::Bridge<boost::shared_ptr<RBX::Reflection::DescribedBase>, false>;
-template bool RBX::Lua::Bridge<boost::shared_ptr<RBX::Reflection::DescribedBase>, false>::getValue<RBX::Reflection::Value>(lua_State*, size_t, RBX::Reflection::Value&);
-template class RBX::Lua::SharedPtrBridge<RBX::Reflection::DescribedBase>;
-template bool RBX::Lua::SharedPtrBridge<RBX::Reflection::DescribedBase>::getPtr<RBX::Reflection::Value>(lua_State*, size_t, RBX::Reflection::Value&);
 
 struct TreeSelf;
 struct TreeOut;
@@ -104,3 +96,10 @@ extern "C" char* fn_00543640(char* self)
 {
     return self + 0xc;
 }
+
+template class RBX::Lua::Bridge<boost::signals::connection, true>;
+template bool RBX::Lua::Bridge<boost::signals::connection, true>::getValue<RBX::Reflection::Value>(lua_State*, size_t, RBX::Reflection::Value&);
+template class RBX::Lua::Bridge<boost::shared_ptr<RBX::Reflection::DescribedBase>, false>;
+template bool RBX::Lua::Bridge<boost::shared_ptr<RBX::Reflection::DescribedBase>, false>::getValue<RBX::Reflection::Value>(lua_State*, size_t, RBX::Reflection::Value&);
+template class RBX::Lua::SharedPtrBridge<RBX::Reflection::DescribedBase>;
+template bool RBX::Lua::SharedPtrBridge<RBX::Reflection::DescribedBase>::getPtr<RBX::Reflection::Value>(lua_State*, size_t, RBX::Reflection::Value&);

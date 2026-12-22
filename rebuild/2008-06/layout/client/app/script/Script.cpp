@@ -167,12 +167,6 @@ void Script::onServiceProvider(const ServiceProvider* oldProvider, const Service
 extern "C" boost::shared_ptr<const std::string>* __fastcall fn_00562730(RBX::ContentProvider* self, int unusedEdx,
 	boost::shared_ptr<const std::string>* result, const RBX::ContentId& id);
 
-template class boost::function1<void,RBX::Security::Context *,std::allocator<boost::function_base> >;
-template class boost::function1<void,void *,std::allocator<boost::function_base> >;
-template class boost::shared_ptr<std::string const >;
-
-template void RBX::Name::callDoDeclare<RBX::sScript>();
-
 CString applicationBaseUrlText;
 
 CString applicationBaseUrl()
@@ -221,7 +215,6 @@ namespace RBX
 		return Creatable<Instance>::create<Class>();
 	}
 }
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<CRenderSettings, RBX::GlobalSettings::Item, sRenderSettings>::Creator::create() const;
 
 // INFERRED: sub_0049a260 (placeholder name for 0049a260 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
 
@@ -311,3 +304,9 @@ namespace RBX
 		return boost::shared_ptr<const std::string>();
 	}
 }
+
+template class boost::function1<void,RBX::Security::Context *,std::allocator<boost::function_base> >;
+template class boost::function1<void,void *,std::allocator<boost::function_base> >;
+template class boost::shared_ptr<std::string const >;
+template void RBX::Name::callDoDeclare<RBX::sScript>();
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<CRenderSettings, RBX::GlobalSettings::Item, sRenderSettings>::Creator::create() const;

@@ -128,7 +128,6 @@ HRESULT __stdcall CWorkspace::WriteSelection(IContent** result) {
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template class ATL::CComPtrBase<IContent>;
 
 HRESULT __stdcall CWorkspace::ExecScript(BSTR script, VARIANT a, VARIANT b, VARIANT c, VARIANT d, SAFEARRAY** result) {
     AFX_MANAGE_STATE(AfxGetAppModuleState());
@@ -176,3 +175,5 @@ void CWebToolbox::showPage(int page)
     url.Format("%s/IDE/ClientToolbox.aspx?Category=%d", static_cast<LPCSTR>(applicationBaseUrl()), page);
     Navigate(static_cast<LPCSTR>(url));
 }
+
+template class ATL::CComPtrBase<IContent>;

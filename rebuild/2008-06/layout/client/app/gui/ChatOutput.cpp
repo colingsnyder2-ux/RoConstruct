@@ -168,9 +168,6 @@ namespace RBX
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::ChatLine *> >;
-template class std::_Deque_const_iterator<RBX::ChatLine *,std::allocator<RBX::ChatLine *>,1>;
-template class std::_Deque_iterator<RBX::ChatLine *,std::allocator<RBX::ChatLine *>,1>;
 template class std::_Vector_const_iterator<RBX::Listener<RBX::Network::Players,RBX::Network::ChatMessage> *,
 	std::allocator<RBX::Listener<RBX::Network::Players,RBX::Network::ChatMessage> *> >;
 template class std::_Vector_const_iterator<RBX::Listener<RBX::RunService,RBX::Heartbeat> *,
@@ -179,6 +176,10 @@ template class std::_Vector_iterator<RBX::Listener<RBX::Network::Players,RBX::Ne
 	std::allocator<RBX::Listener<RBX::Network::Players,RBX::Network::ChatMessage> *> >;
 template class std::_Vector_iterator<RBX::Listener<RBX::RunService,RBX::Heartbeat> *,
 	std::allocator<RBX::Listener<RBX::RunService,RBX::Heartbeat> *> >;
-template class std::deque<RBX::ChatLine *,std::allocator<RBX::ChatLine *> >;
 template class std::vector<RBX::Listener<RBX::Network::Players,RBX::Network::ChatMessage> *,
 	std::allocator<RBX::Listener<RBX::Network::Players,RBX::Network::ChatMessage> *> >;
+
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::ChatLine *> >;
+template class std::_Deque_const_iterator<RBX::ChatLine *,std::allocator<RBX::ChatLine *>,1>;
+template class std::_Deque_iterator<RBX::ChatLine *,std::allocator<RBX::ChatLine *>,1>;
+template class std::deque<RBX::ChatLine *,std::allocator<RBX::ChatLine *> >;

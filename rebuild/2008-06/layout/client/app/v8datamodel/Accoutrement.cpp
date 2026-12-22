@@ -295,8 +295,6 @@ namespace RBX
 }
 
 // Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
-template void RBX::Name::callDoDeclare<RBX::sAccoutrement>();
-template void RBX::Name::callDoDeclare<RBX::sHat>();
 
 // 2008-06 native RBX::Accoutrement members (inactive), original unit v8datamodel/Accoutrement.cpp, 005b0820..005b2ebf in
 // the application range 005b0000..005bc000. Built against the committed native v8datamodel/Accoutrement.h (read-only).
@@ -479,9 +477,6 @@ namespace RBX
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template class RBX::Notifier<RBX::Workspace,RBX::DrawChanged>;
-template class boost::shared_ptr<RBX::Weld>;
-template class std::vector<RBX::Listener<RBX::Workspace,RBX::DrawChanged> *,std::allocator<RBX::Listener<RBX::Workspace,RBX::DrawChanged> *> >;
 
 namespace RBX
 {
@@ -548,8 +543,6 @@ boost::shared_ptr<RBX::DataModel> getActiveDocDataModel()
 
 // 00432790 ??$create@VHat@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VHat@RBX@@@boost@@XZ: explicit template instantiation (template_instances.py, byte-proved standalone)
 
-template boost::shared_ptr<RBX::Hat> RBX::Creatable<RBX::Instance>::create<RBX::Hat>();
-
 // INFERRED: actual ABI is cdecl, out-pointer first plus 6 value args (ret 0), not thiscall.
 // INFERRED: layout of the 0x28-byte product; vtable at 0x834b20 comes from the disassembly.
 struct Local_005b13d0 {
@@ -581,3 +574,9 @@ extern "C" Local_005b13d0** fn_005b13d0(Local_005b13d0** out, int a2, int a3, in
     return out;
 }
 
+template void RBX::Name::callDoDeclare<RBX::sAccoutrement>();
+template void RBX::Name::callDoDeclare<RBX::sHat>();
+template class RBX::Notifier<RBX::Workspace,RBX::DrawChanged>;
+template class boost::shared_ptr<RBX::Weld>;
+template class std::vector<RBX::Listener<RBX::Workspace,RBX::DrawChanged> *,std::allocator<RBX::Listener<RBX::Workspace,RBX::DrawChanged> *> >;
+template boost::shared_ptr<RBX::Hat> RBX::Creatable<RBX::Instance>::create<RBX::Hat>();

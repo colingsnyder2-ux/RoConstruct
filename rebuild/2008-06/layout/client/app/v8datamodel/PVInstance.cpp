@@ -252,17 +252,6 @@ namespace RBX
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template class G3D::ReferenceCountedPointer<RBX::Controller>;
-template class RBX::Reflection::EnumDesc<enum RBX::Controller::ControllerType>;
-template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::Controller::ControllerType>;
-template class std::_Container_base_aux_alloc_real<std::allocator<enum RBX::Controller::ControllerType> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Name const * const,enum RBX::Controller::ControllerType> > >;
-template class std::_Tmap_traits<RBX::Name const *,enum RBX::Controller::ControllerType,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Controller::ControllerType> >,0>;
-template class std::_Tree<std::_Tmap_traits<RBX::Name const *,enum RBX::Controller::ControllerType,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Controller::ControllerType> >,0> >;
-template class std::_Vector_val<enum RBX::Controller::ControllerType,std::allocator<enum RBX::Controller::ControllerType> >;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Name const *,enum RBX::Controller::ControllerType,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Controller::ControllerType> >,0> >::_Node *>;
-template class std::map<RBX::Name const *,enum RBX::Controller::ControllerType,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Controller::ControllerType> > >;
-template class std::vector<enum RBX::Controller::ControllerType,std::allocator<enum RBX::Controller::ControllerType> >;
 
 namespace RBX
 {
@@ -317,3 +306,15 @@ extern "C" const AABB* fn_00583860()
 }
 
 #pragma float_control(pop)
+
+template class G3D::ReferenceCountedPointer<RBX::Controller>;
+template class RBX::Reflection::EnumDesc<enum RBX::Controller::ControllerType>;
+template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::Controller::ControllerType>;
+template class std::_Container_base_aux_alloc_real<std::allocator<enum RBX::Controller::ControllerType> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Name const * const,enum RBX::Controller::ControllerType> > >;
+template class std::_Tmap_traits<RBX::Name const *,enum RBX::Controller::ControllerType,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Controller::ControllerType> >,0>;
+template class std::_Tree<std::_Tmap_traits<RBX::Name const *,enum RBX::Controller::ControllerType,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Controller::ControllerType> >,0> >;
+template class std::_Vector_val<enum RBX::Controller::ControllerType,std::allocator<enum RBX::Controller::ControllerType> >;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Name const *,enum RBX::Controller::ControllerType,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Controller::ControllerType> >,0> >::_Node *>;
+template class std::map<RBX::Name const *,enum RBX::Controller::ControllerType,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Controller::ControllerType> > >;
+template class std::vector<enum RBX::Controller::ControllerType,std::allocator<enum RBX::Controller::ControllerType> >;

@@ -342,29 +342,8 @@ namespace RBX
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::DebugSettings::ErrorReporting>;
-template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::Debugable::AssertAction>;
-template class std::_Container_base_aux_alloc_real<std::allocator<enum RBX::DebugSettings::ErrorReporting> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<enum RBX::Debugable::AssertAction> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Name const * const,enum RBX::DebugSettings::ErrorReporting> > >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Name const * const,enum RBX::Debugable::AssertAction> > >;
-template class std::_Tmap_traits<RBX::Name const *,enum RBX::DebugSettings::ErrorReporting,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::DebugSettings::ErrorReporting> >,0>;
-template class std::_Tmap_traits<RBX::Name const *,enum RBX::Debugable::AssertAction,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Debugable::AssertAction> >,0>;
-template class std::_Tree<std::_Tmap_traits<RBX::Name const *,enum RBX::DebugSettings::ErrorReporting,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::DebugSettings::ErrorReporting> >,0> >;
-template class std::_Tree<std::_Tmap_traits<RBX::Name const *,enum RBX::Debugable::AssertAction,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Debugable::AssertAction> >,0> >;
-template class std::_Vector_const_iterator<enum RBX::DebugSettings::ErrorReporting,std::allocator<enum RBX::DebugSettings::ErrorReporting> >;
-template class std::_Vector_const_iterator<enum RBX::Debugable::AssertAction,std::allocator<enum RBX::Debugable::AssertAction> >;
-template class std::_Vector_iterator<enum RBX::DebugSettings::ErrorReporting,std::allocator<enum RBX::DebugSettings::ErrorReporting> >;
-template class std::_Vector_iterator<enum RBX::Debugable::AssertAction,std::allocator<enum RBX::Debugable::AssertAction> >;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Name const *,enum RBX::DebugSettings::ErrorReporting,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::DebugSettings::ErrorReporting> >,0> >::_Node *>;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Name const *,enum RBX::Debugable::AssertAction,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Debugable::AssertAction> >,0> >::_Node *>;
-template class std::allocator<std::pair<RBX::Name const * const,enum RBX::DebugSettings::ErrorReporting> >;
-template class std::allocator<std::pair<RBX::Name const * const,enum RBX::Debugable::AssertAction> >;
-template class std::vector<enum RBX::DebugSettings::ErrorReporting,std::allocator<enum RBX::DebugSettings::ErrorReporting> >;
-template class std::vector<enum RBX::Debugable::AssertAction,std::allocator<enum RBX::Debugable::AssertAction> >;
 
 // Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
-template void RBX::Name::callDoDeclare<RBX::sDebugSettings>();
 
 namespace RBX {
 float DebugSettings::shaderModel() const
@@ -508,8 +487,6 @@ bool DebugSettings::getShowWorldCoordinateFrames() const
 }
 }
 
-template void RBX::Name::callDoDeclare<RBX::sBoxSelectCommand>();
-
 // 0056e200: real name from the identity registry; body byte-proved against the native headers (named lane)
 
 namespace RBX {
@@ -623,22 +600,9 @@ extern "C" ErrorReportingEnumDesc* __fastcall fn_00564d70(ErrorReportingEnumDesc
     return self;
 }
 
-template void RBX::Name::callDoDeclare<RBX::sCamera>();
-
 // 00565790: explicit instantiation of the class the body at 00565790 stores the vftable of (RTTI identity, twin_lane.py, no model)
 
-template class RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::Debugable::AssertAction>;
-template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::Debugable::AssertAction>::EnumPropDescriptor(char const*, char const*, RBX::Debugable::AssertAction (RBX::DebugSettings::*)() const, void (RBX::DebugSettings::*)(RBX::Debugable::AssertAction), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::Debugable::AssertAction>::EnumPropDescriptor(char const*, char const*, RBX::Debugable::AssertAction (RBX::DebugSettings::*)() const, void (RBX::DebugSettings::*)(RBX::Debugable::AssertAction const&), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::Debugable::AssertAction>::EnumPropDescriptor(char const*, char const*, RBX::Debugable::AssertAction (RBX::DebugSettings::*)(), void (RBX::DebugSettings::*)(RBX::Debugable::AssertAction), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::Debugable::AssertAction>::EnumPropDescriptor(char const*, char const*, RBX::Debugable::AssertAction (RBX::DebugSettings::*)(), void (RBX::DebugSettings::*)(RBX::Debugable::AssertAction const&), RBX::Reflection::PropertyDescriptor::Functionality);
-
 // 00565870: explicit instantiation of the class the body at 00565870 stores the vftable of (RTTI identity, twin_lane.py, no model)
-template class RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::DebugSettings::ErrorReporting>;
-template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::DebugSettings::ErrorReporting>::EnumPropDescriptor(char const*, char const*, RBX::DebugSettings::ErrorReporting (RBX::DebugSettings::*)() const, void (RBX::DebugSettings::*)(RBX::DebugSettings::ErrorReporting), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::DebugSettings::ErrorReporting>::EnumPropDescriptor(char const*, char const*, RBX::DebugSettings::ErrorReporting (RBX::DebugSettings::*)() const, void (RBX::DebugSettings::*)(RBX::DebugSettings::ErrorReporting const&), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::DebugSettings::ErrorReporting>::EnumPropDescriptor(char const*, char const*, RBX::DebugSettings::ErrorReporting (RBX::DebugSettings::*)(), void (RBX::DebugSettings::*)(RBX::DebugSettings::ErrorReporting), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::DebugSettings::ErrorReporting>::EnumPropDescriptor(char const*, char const*, RBX::DebugSettings::ErrorReporting (RBX::DebugSettings::*)(), void (RBX::DebugSettings::*)(RBX::DebugSettings::ErrorReporting const&), RBX::Reflection::PropertyDescriptor::Functionality);
 
 // INFERRED: header-free model of the compiler-generated atexit destructor
 // for Sky::prop_SkyRt. The static object lives at 0x974750; its member at
@@ -694,3 +658,37 @@ extern "C" void fn_005b87a0(FMOD_RESULT result)
         }
     }
 }
+
+template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::DebugSettings::ErrorReporting>;
+template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::Debugable::AssertAction>;
+template class std::_Container_base_aux_alloc_real<std::allocator<enum RBX::DebugSettings::ErrorReporting> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<enum RBX::Debugable::AssertAction> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Name const * const,enum RBX::DebugSettings::ErrorReporting> > >;
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Name const * const,enum RBX::Debugable::AssertAction> > >;
+template class std::_Tmap_traits<RBX::Name const *,enum RBX::DebugSettings::ErrorReporting,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::DebugSettings::ErrorReporting> >,0>;
+template class std::_Tmap_traits<RBX::Name const *,enum RBX::Debugable::AssertAction,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Debugable::AssertAction> >,0>;
+template class std::_Tree<std::_Tmap_traits<RBX::Name const *,enum RBX::DebugSettings::ErrorReporting,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::DebugSettings::ErrorReporting> >,0> >;
+template class std::_Tree<std::_Tmap_traits<RBX::Name const *,enum RBX::Debugable::AssertAction,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Debugable::AssertAction> >,0> >;
+template class std::_Vector_const_iterator<enum RBX::DebugSettings::ErrorReporting,std::allocator<enum RBX::DebugSettings::ErrorReporting> >;
+template class std::_Vector_const_iterator<enum RBX::Debugable::AssertAction,std::allocator<enum RBX::Debugable::AssertAction> >;
+template class std::_Vector_iterator<enum RBX::DebugSettings::ErrorReporting,std::allocator<enum RBX::DebugSettings::ErrorReporting> >;
+template class std::_Vector_iterator<enum RBX::Debugable::AssertAction,std::allocator<enum RBX::Debugable::AssertAction> >;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Name const *,enum RBX::DebugSettings::ErrorReporting,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::DebugSettings::ErrorReporting> >,0> >::_Node *>;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Name const *,enum RBX::Debugable::AssertAction,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Debugable::AssertAction> >,0> >::_Node *>;
+template class std::allocator<std::pair<RBX::Name const * const,enum RBX::DebugSettings::ErrorReporting> >;
+template class std::allocator<std::pair<RBX::Name const * const,enum RBX::Debugable::AssertAction> >;
+template class std::vector<enum RBX::DebugSettings::ErrorReporting,std::allocator<enum RBX::DebugSettings::ErrorReporting> >;
+template class std::vector<enum RBX::Debugable::AssertAction,std::allocator<enum RBX::Debugable::AssertAction> >;
+template void RBX::Name::callDoDeclare<RBX::sDebugSettings>();
+template void RBX::Name::callDoDeclare<RBX::sBoxSelectCommand>();
+template void RBX::Name::callDoDeclare<RBX::sCamera>();
+template class RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::Debugable::AssertAction>;
+template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::Debugable::AssertAction>::EnumPropDescriptor(char const*, char const*, RBX::Debugable::AssertAction (RBX::DebugSettings::*)() const, void (RBX::DebugSettings::*)(RBX::Debugable::AssertAction), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::Debugable::AssertAction>::EnumPropDescriptor(char const*, char const*, RBX::Debugable::AssertAction (RBX::DebugSettings::*)() const, void (RBX::DebugSettings::*)(RBX::Debugable::AssertAction const&), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::Debugable::AssertAction>::EnumPropDescriptor(char const*, char const*, RBX::Debugable::AssertAction (RBX::DebugSettings::*)(), void (RBX::DebugSettings::*)(RBX::Debugable::AssertAction), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::Debugable::AssertAction>::EnumPropDescriptor(char const*, char const*, RBX::Debugable::AssertAction (RBX::DebugSettings::*)(), void (RBX::DebugSettings::*)(RBX::Debugable::AssertAction const&), RBX::Reflection::PropertyDescriptor::Functionality);
+template class RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::DebugSettings::ErrorReporting>;
+template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::DebugSettings::ErrorReporting>::EnumPropDescriptor(char const*, char const*, RBX::DebugSettings::ErrorReporting (RBX::DebugSettings::*)() const, void (RBX::DebugSettings::*)(RBX::DebugSettings::ErrorReporting), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::DebugSettings::ErrorReporting>::EnumPropDescriptor(char const*, char const*, RBX::DebugSettings::ErrorReporting (RBX::DebugSettings::*)() const, void (RBX::DebugSettings::*)(RBX::DebugSettings::ErrorReporting const&), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::DebugSettings::ErrorReporting>::EnumPropDescriptor(char const*, char const*, RBX::DebugSettings::ErrorReporting (RBX::DebugSettings::*)(), void (RBX::DebugSettings::*)(RBX::DebugSettings::ErrorReporting), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::DebugSettings::ErrorReporting>::EnumPropDescriptor(char const*, char const*, RBX::DebugSettings::ErrorReporting (RBX::DebugSettings::*)(), void (RBX::DebugSettings::*)(RBX::DebugSettings::ErrorReporting const&), RBX::Reflection::PropertyDescriptor::Functionality);

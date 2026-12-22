@@ -78,12 +78,13 @@ inline CPropGrid::Item::Item(const RBX::Reflection::PropertyDescriptor* descript
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
-template class boost::_bi::value<CPropGrid::Item *>;
-template class boost::_mfi::mf1<void,CPropGrid::Item,RBX::Reflection::ClassDescriptor const *>;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Reflection::ClassDescriptor const *> >;
 template class std::_Vector_const_iterator<RBX::Reflection::ClassDescriptor const *,
 	std::allocator<RBX::Reflection::ClassDescriptor const *> >;
 template class std::_Vector_iterator<RBX::Reflection::ClassDescriptor const *,
 	std::allocator<RBX::Reflection::ClassDescriptor const *> >;
 template class std::vector<RBX::Reflection::ClassDescriptor const *,
 	std::allocator<RBX::Reflection::ClassDescriptor const *> >;
+
+template class boost::_bi::value<CPropGrid::Item *>;
+template class boost::_mfi::mf1<void,CPropGrid::Item,RBX::Reflection::ClassDescriptor const *>;
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Reflection::ClassDescriptor const *> >;

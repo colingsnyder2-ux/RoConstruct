@@ -2154,10 +2154,6 @@ bool RakPeer::RunUpdateCycle( void )
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template class DataStructures::List<PluginInterface *>;
-template class DataStructures::SingleProducerConsumer<RakPeer::BufferedCommandStruct>;
-template class DataStructures::SingleProducerConsumer<RakPeer::RequestedConnectionStruct>;
-template class big::RSACrypt<unsigned int [8]>;
 
 void RakPeer::SecuredConnectionConfirmation( RakPeer::RemoteSystemStruct * remoteSystem, char* data )
 {
@@ -2394,11 +2390,7 @@ extern "C" void fn_004c6710(unsigned int*& x)
     }
 }
 
-template void RBX::Name::callDoDeclare<RBX::sBackpack>();
-
 // 2008-06 native RSACryptDtor (inactive): RakNet 3.0 big::RSACrypt<8> destructor; 004c0750 is the thunk tail-jumping to reset (004bd860).
-
-template big::RSACrypt<RSA_BIT_SIZE>::~RSACrypt();
 
 static const int MAX_OFFLINE_DATA_LENGTH=400;
 using namespace RakNet;
@@ -2731,3 +2723,10 @@ void ProcessNetworkPacket( const unsigned int binaryAddress, const unsigned shor
 		}
 	}
 }
+
+template class DataStructures::List<PluginInterface *>;
+template class DataStructures::SingleProducerConsumer<RakPeer::BufferedCommandStruct>;
+template class DataStructures::SingleProducerConsumer<RakPeer::RequestedConnectionStruct>;
+template class big::RSACrypt<unsigned int [8]>;
+template void RBX::Name::callDoDeclare<RBX::sBackpack>();
+template big::RSACrypt<RSA_BIT_SIZE>::~RSACrypt();

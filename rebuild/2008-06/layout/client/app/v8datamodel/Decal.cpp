@@ -99,11 +99,6 @@ namespace RBX
 //   (typeid(TextureId) 00949c78), clone 00597420 (new 0x24), ??_G 0059eff0 (ICF-shared with holder<MeshId>);
 //   any(const TextureId&) 00597620, any::operator=(const TextureId&) 00597700, any_cast<TextureId>(any*) 00597370,
 //   any_cast<const TextureId&>(const any&) 00597a00 (throws bad_any_cast through 0040a3f0).
-template class boost::any::holder<RBX::TextureId>;
-template boost::any::any(const RBX::TextureId&);
-template boost::any& boost::any::operator=(const RBX::TextureId&);
-template RBX::TextureId* boost::any_cast<RBX::TextureId>(boost::any*);
-template const RBX::TextureId& boost::any_cast<const RBX::TextureId&>(const boost::any&);
 
 // 2008-06 native Lua::ThreadRef::syncSingleton: boost::shared_ptr<boost::mutex> at 00975c6c,
 // initialized with new boost::mutex() by CRT initializer 007f4110 (orig 007f4127..007f4156).
@@ -210,3 +205,9 @@ extern "C" void* fn_00551920(G3D::TextureManager& tm, const std::string& name, b
     const char* msg = "Invalid factory type";
     throw std::exception(msg);
 }
+
+template class boost::any::holder<RBX::TextureId>;
+template boost::any::any(const RBX::TextureId&);
+template boost::any& boost::any::operator=(const RBX::TextureId&);
+template RBX::TextureId* boost::any_cast<RBX::TextureId>(boost::any*);
+template const RBX::TextureId& boost::any_cast<const RBX::TextureId&>(const boost::any&);

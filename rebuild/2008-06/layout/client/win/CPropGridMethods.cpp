@@ -54,8 +54,6 @@ namespace RBX
 	inline DataModel::Lock::~Lock() { delete lock; }
 }
 
-template class boost::shared_ptr<boost::recursive_mutex>;
-
 BEGIN_MESSAGE_MAP(CPropGrid, CXTPPropertyGrid)
 ON_WM_CREATE()
 ON_MESSAGE(WM_USER + 101, OnUpdate)
@@ -309,7 +307,6 @@ template PropGridColor3Write std::for_each<PropGridInstanceIterator, PropGridCol
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
-template void CPropGrid::addItem(XBoolItem*);
 template void CPropGrid::addItem(XItem<G3D::Color3, CXTPPropertyGridItemColor,
 	RBX::Reflection::TypedPropertyDescriptor<G3D::Color3> >*);
 template void CPropGrid::addItem(XItem<int, CXTPPropertyGridItemEnum,
@@ -352,3 +349,6 @@ template PropGridStringWriteList::list3(PropGridStringItemValue, PropGridInstanc
 	boost::_bi::value<std::string>);
 template PropGridSoundWriteList::list3(PropGridSoundItemValue, PropGridInstanceGetBind,
 	boost::_bi::value<RBX::Soundscape::SoundId>);
+
+template class boost::shared_ptr<boost::recursive_mutex>;
+template void CPropGrid::addItem(XBoolItem*);

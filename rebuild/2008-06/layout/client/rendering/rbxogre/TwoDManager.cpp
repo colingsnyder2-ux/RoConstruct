@@ -185,10 +185,6 @@ void TwoDManager::prepareRenderState() {
 }
 }
 
-template class std::_Container_base_aux_alloc_real<std::allocator<Ogre::TwoDManager::Quad> >;
-template class std::allocator<Ogre::TwoDManager::Quad>;
-template class std::allocator<std::_List_nod<Ogre::TwoDManager::Quad,std::allocator<Ogre::TwoDManager::Quad> >::_Node *>;
-
 #undef OGRE_NONCLIENT_BUILD
 
 namespace Ogre
@@ -214,3 +210,7 @@ void TwoDManager::createVertexBuffer(unsigned int count) {
  renderOp.operationType = RenderOperation::OT_TRIANGLE_LIST;
 }
 }
+
+template class std::_Container_base_aux_alloc_real<std::allocator<Ogre::TwoDManager::Quad> >;
+template class std::allocator<Ogre::TwoDManager::Quad>;
+template class std::allocator<std::_List_nod<Ogre::TwoDManager::Quad,std::allocator<Ogre::TwoDManager::Quad> >::_Node *>;

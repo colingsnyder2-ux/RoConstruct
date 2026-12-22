@@ -62,14 +62,15 @@ void c2770_AppUnit554RunServiceTemplates_1(RunProcBind g) { boost::function0<voi
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
+template bool boost::condition::timed_wait<boost::mutex::scoped_lock>(boost::mutex::scoped_lock&,
+    const boost::xtime&);
+template RBX::Reflection::SignalDesc<RBX::RunService, void(float, float)>::SignalDesc(const char*,
+    const char*, const char*);
+
 template boost::scoped_ptr<boost::thread>::~scoped_ptr();
 template std::deque<boost::function<void()> >::~deque();
 template boost::function<void()>& boost::function<void()>::operator=(const boost::function<void()>&);
-template bool boost::condition::timed_wait<boost::mutex::scoped_lock>(boost::mutex::scoped_lock&,
-    const boost::xtime&);
 template class RBX::Reflection::SignalDescImpl<2, void(float, float)>;
 template class RBX::Reflection::TSignalDesc<void(float, float)>;
-template RBX::Reflection::SignalDesc<RBX::RunService, void(float, float)>::SignalDesc(const char*,
-    const char*, const char*);
 template RBX::Reflection::SignalDesc<RBX::RunService, void(float)>::SignalDesc(const char*, const char*);
 template class RBX::Reflection::BoundFuncDesc<RBX::RunService, void(), 0>;

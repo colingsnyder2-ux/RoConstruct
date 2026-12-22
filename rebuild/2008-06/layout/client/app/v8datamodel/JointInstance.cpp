@@ -242,31 +242,24 @@ void AggregateChunkTail::sub_004b15e0()
 
 // 005e3dd0: explicit instantiation of the class the body at 005e3dd0 stores the vftable of (RTTI identity, twin_lane.py, no model)
 
-template class RBX::FactoryProduct<class RBX::Motor,class RBX::JointInstance,RBX::sMotor>;
 namespace RBX { template RBX::FactoryProduct<class RBX::Motor,class RBX::JointInstance,RBX::sMotor>::FactoryProduct(Joint*); }
 
 // 005e3b30: explicit instantiation of the class the body at 005e3b30 stores the vftable of (RTTI identity, twin_lane.py, no model)
-template class RBX::FactoryProduct<class RBX::Snap,class RBX::JointInstance,RBX::sSnap>;
 namespace RBX { template RBX::FactoryProduct<class RBX::Snap,class RBX::JointInstance,RBX::sSnap>::FactoryProduct(Joint*); }
 
 // 005e3ba0: explicit instantiation of the class the body at 005e3ba0 stores the vftable of (RTTI identity, twin_lane.py, no model)
-template class RBX::FactoryProduct<class RBX::Weld,class RBX::JointInstance,RBX::sWeld>;
 namespace RBX { template RBX::FactoryProduct<class RBX::Weld,class RBX::JointInstance,RBX::sWeld>::FactoryProduct(Joint*); }
 
 // 005e3c10: explicit instantiation of the class the body at 005e3c10 stores the vftable of (RTTI identity, twin_lane.py, no model)
-template class RBX::FactoryProduct<class RBX::Glue,class RBX::JointInstance,RBX::sGlue>;
 namespace RBX { template RBX::FactoryProduct<class RBX::Glue,class RBX::JointInstance,RBX::sGlue>::FactoryProduct(Joint*); }
 
 // 005e3c80: explicit instantiation of the class the body at 005e3c80 stores the vftable of (RTTI identity, twin_lane.py, no model)
-template class RBX::FactoryProduct<class RBX::Rotate,class RBX::JointInstance,RBX::sRotate>;
 namespace RBX { template RBX::FactoryProduct<class RBX::Rotate,class RBX::JointInstance,RBX::sRotate>::FactoryProduct(Joint*); }
 
 // 005e3cf0: explicit instantiation of the class the body at 005e3cf0 stores the vftable of (RTTI identity, twin_lane.py, no model)
-template class RBX::FactoryProduct<class RBX::RotateP,class RBX::JointInstance,RBX::sRotateP>;
 namespace RBX { template RBX::FactoryProduct<class RBX::RotateP,class RBX::JointInstance,RBX::sRotateP>::FactoryProduct(Joint*); }
 
 // 005e3d60: explicit instantiation of the class the body at 005e3d60 stores the vftable of (RTTI identity, twin_lane.py, no model)
-template class RBX::FactoryProduct<class RBX::RotateV,class RBX::JointInstance,RBX::sRotateV>;
 namespace RBX { template RBX::FactoryProduct<class RBX::RotateV,class RBX::JointInstance,RBX::sRotateV>::FactoryProduct(Joint*); }
 
 // (setLogProvider, formatMem, formatTime, the file-local timeStamp, Log(), ~Log(), writeEntry) and the scalar
@@ -383,11 +376,7 @@ namespace RBX
 
 struct Matrix3;
 
-template void RBX::Name::callDoDeclare<RBX::sLocalBackpackItem>();
-
 // 0040d210 ??$create@VClasses@Metadata@Reflection@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VClasses@Metadata@Reflec: explicit template instantiation (template_instances.py, byte-proved standalone)
-
-template boost::shared_ptr<RBX::Reflection::Metadata::Classes> RBX::Creatable<RBX::Instance>::create<RBX::Reflection::Metadata::Classes>();
 
 // Snap/Weld constructors 005e4600, 005e4710 (Snap) and 005e4810, 005e44f0 (Weld): byte-exact. The DescribedCreatable base
 // has no body of its own in 2008; the class name is set from the ctor (setName(sX)) after the vtable chain.
@@ -397,3 +386,13 @@ namespace RBX {
 Weld::Weld(Joint* joint) : DescribedCreatable<Weld, JointInstance, sWeld>(joint) { setName(sWeld); }  // 005e4710
 Weld::Weld() : DescribedCreatable<Weld, JointInstance, sWeld>(new WeldJoint()) { setName(sWeld); }    // 005e4810
 }
+
+template class RBX::FactoryProduct<class RBX::Motor,class RBX::JointInstance,RBX::sMotor>;
+template class RBX::FactoryProduct<class RBX::Snap,class RBX::JointInstance,RBX::sSnap>;
+template class RBX::FactoryProduct<class RBX::Weld,class RBX::JointInstance,RBX::sWeld>;
+template class RBX::FactoryProduct<class RBX::Glue,class RBX::JointInstance,RBX::sGlue>;
+template class RBX::FactoryProduct<class RBX::Rotate,class RBX::JointInstance,RBX::sRotate>;
+template class RBX::FactoryProduct<class RBX::RotateP,class RBX::JointInstance,RBX::sRotateP>;
+template class RBX::FactoryProduct<class RBX::RotateV,class RBX::JointInstance,RBX::sRotateV>;
+template void RBX::Name::callDoDeclare<RBX::sLocalBackpackItem>();
+template boost::shared_ptr<RBX::Reflection::Metadata::Classes> RBX::Creatable<RBX::Instance>::create<RBX::Reflection::Metadata::Classes>();

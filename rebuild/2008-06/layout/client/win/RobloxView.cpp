@@ -352,9 +352,10 @@ template class std::vector<RBX::Listener<RBX::ServiceProvider,RBX::ServiceAdded>
     std::allocator<RBX::Listener<RBX::ServiceProvider,RBX::ServiceAdded> *> >;
 template class std::vector<RBX::Listener<RBX::ServiceProvider,RBX::ServiceRemoving> *,
     std::allocator<RBX::Listener<RBX::ServiceProvider,RBX::ServiceRemoving> *> >;
+template class std::map<unsigned int,RBX::Name const *,std::less<unsigned int>,
+    std::allocator<std::pair<unsigned int const ,RBX::Name const *> > >;
+
 template class RBX::Listener<RBX::Network::Players,RBX::SuperSafeChanged>;
 template class RBX::Listener<RBX::ServiceProvider,RBX::ServiceAdded>;
 template class RBX::Listener<RBX::ServiceProvider,RBX::ServiceRemoving>;
 template class boost::scoped_ptr<RBX::Verb>;
-template class std::map<unsigned int,RBX::Name const *,std::less<unsigned int>,
-    std::allocator<std::pair<unsigned int const ,RBX::Name const *> > >;

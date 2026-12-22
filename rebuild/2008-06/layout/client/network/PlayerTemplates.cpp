@@ -62,8 +62,6 @@ namespace RBX
 	template size_t ServiceProvider::getClassIndex<StarterPackService>();
 }
 
-template void G3D::Array<G3D::Rect2D>::append(const G3D::Rect2D&);
-
 namespace RBX
 {
 	namespace Reflection
@@ -93,3 +91,5 @@ namespace RBX
 
 template boost::signals::connection RBX::Reflection::SignalDescImpl<2, void(std::string, boost::shared_ptr<RBX::Instance>)>::connectGeneric(
 	RBX::Reflection::SignalInstance*, RBX::Reflection::GenericSlotWrapper*, boost::signals::connect_position) const;
+
+template void G3D::Array<G3D::Rect2D>::append(const G3D::Rect2D&);

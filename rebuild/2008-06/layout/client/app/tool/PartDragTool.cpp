@@ -95,11 +95,6 @@ namespace RBX
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::PVInstance *> >;
-template class std::_Vector_const_iterator<RBX::PVInstance *,std::allocator<RBX::PVInstance *> >;
-template class std::_Vector_iterator<RBX::PVInstance *,std::allocator<RBX::PVInstance *> >;
-template class std::auto_ptr<RBX::RunDragger>;
-template class std::vector<RBX::PVInstance *,std::allocator<RBX::PVInstance *> >;
 
 // =============================================================================
 // Fn_00666100.cpp
@@ -143,3 +138,9 @@ namespace RBX
 		return NULL;
 	}
 }
+
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::PVInstance *> >;
+template class std::_Vector_const_iterator<RBX::PVInstance *,std::allocator<RBX::PVInstance *> >;
+template class std::_Vector_iterator<RBX::PVInstance *,std::allocator<RBX::PVInstance *> >;
+template class std::auto_ptr<RBX::RunDragger>;
+template class std::vector<RBX::PVInstance *,std::allocator<RBX::PVInstance *> >;

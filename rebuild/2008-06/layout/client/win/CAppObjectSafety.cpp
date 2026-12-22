@@ -42,8 +42,6 @@ HRESULT IObjectSafetyRobloxImpl<T, Supported>::getSiteUrl(ATL::CComBSTR& url, DW
     return S_OK;
 }
 
-template HRESULT IObjectSafetyRobloxImpl<CApp, 1>::getSiteUrl(ATL::CComBSTR&, DWORD&);
-
 HRESULT validateWorkspaceSiteZone(const wchar_t*, DWORD);             // 0041dd40
 HRESULT reportWorkspaceSiteError(REFCLSID, const char*, HRESULT);     // 00429330
 extern const CLSID browserAppClass;                                   // 00816508 (CLSID_App bytes)
@@ -109,3 +107,5 @@ HRESULT __stdcall IObjectSafetyRobloxImpl<CApp, 1>::SetInterfaceSafetyOptions(
     currentSafety = (currentSafety & ~mask) | (mask & enabled);
     return S_OK;
 }
+
+template HRESULT IObjectSafetyRobloxImpl<CApp, 1>::getSiteUrl(ATL::CComBSTR&, DWORD&);

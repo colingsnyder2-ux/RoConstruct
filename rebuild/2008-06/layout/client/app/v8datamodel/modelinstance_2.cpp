@@ -449,6 +449,22 @@ namespace RBX
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 // 12-07: no `template class TypedPropertyDescriptor<PartInstance *>`: the original has only its GetSet RTTI (pointer props are RefPropDescriptor), no vtable or members.
+
+// 00584c90 (placeholder func_00584c90, 236 B, `ret 4`): Reflection::Value::get<G3D::CoordinateFrame>() const, the only
+// callee of TypedPropertyDescriptor<CoordinateFrame>::setVariant 00584f70 in this unit's range. The stored value when
+// the type matches (typeid 00946380, any_cast<const CoordinateFrame&> 00584590), else convert<CoordinateFrame>
+// 0056efb0 on a copy; reflection/type.h declares get<T>() only. Same template body as Inferred_0056f0b0.cpp.
+namespace RBX { namespace Reflection {
+	template<class T> T Value::get() const
+	{
+		if (isType<T>())
+			return boost::any_cast<const T&>(value);
+		Value copy(*this);
+		return copy.convert<T>();
+	}
+	template G3D::CoordinateFrame Value::get<G3D::CoordinateFrame>() const;
+} }
+
 template class Vector6<enum RBX::SurfaceType>;
 template class boost::scoped_ptr<G3D::CoordinateFrame>;
 template class boost::scoped_ptr<RBX::Primitive>;
@@ -465,18 +481,3 @@ template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Name const *
 template class std::allocator<std::pair<RBX::Name const * const,RBX::ICreator const *> >;
 template class std::vector<RBX::IModelModifier *,std::allocator<RBX::IModelModifier *> >;
 template class std::vector<RBX::Primitive const *,std::allocator<RBX::Primitive const *> >;
-
-// 00584c90 (placeholder func_00584c90, 236 B, `ret 4`): Reflection::Value::get<G3D::CoordinateFrame>() const, the only
-// callee of TypedPropertyDescriptor<CoordinateFrame>::setVariant 00584f70 in this unit's range. The stored value when
-// the type matches (typeid 00946380, any_cast<const CoordinateFrame&> 00584590), else convert<CoordinateFrame>
-// 0056efb0 on a copy; reflection/type.h declares get<T>() only. Same template body as Inferred_0056f0b0.cpp.
-namespace RBX { namespace Reflection {
-	template<class T> T Value::get() const
-	{
-		if (isType<T>())
-			return boost::any_cast<const T&>(value);
-		Value copy(*this);
-		return copy.convert<T>();
-	}
-	template G3D::CoordinateFrame Value::get<G3D::CoordinateFrame>() const;
-} }

@@ -106,7 +106,6 @@ namespace RBX
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template class G3D::ReferenceCountedPointer<G3D::Sky>;
 
 // 2008-06 native RBX::ViewNew BrickMesh unit (inactive, pass 2): the BrickMesh static cache (Cache ctor 004e5300,
 // initCache 004e5360, flushCache 004e5670, releaseUnused 004e5710) and the shadow box helper 004e3570 with its
@@ -229,9 +228,10 @@ namespace RBX
 	}
 }
 
-template Variations& std::map<Lookup, Variations>::operator[](const Lookup&);
-
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
+
+template class G3D::ReferenceCountedPointer<G3D::Sky>;
+template Variations& std::map<Lookup, Variations>::operator[](const Lookup&);
 template class G3D::ReferenceCountedPointer<RBX::RenderBase::Mesh>;
 template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<Lookup const ,Variations> > >;
 template class std::_Tmap_traits<Lookup,Variations,std::less<Lookup>,std::allocator<std::pair<Lookup const ,Variations> >,0>;

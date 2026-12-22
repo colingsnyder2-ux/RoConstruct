@@ -44,8 +44,6 @@ extern "C" void* __fastcall fn_0041a890(void* self, int unusedEdx)
 
 // 0041c3e0: explicit instantiation of the class the body at 0041c3e0 stores the vftable of (RTTI identity, twin_lane.py, no model)
 
-template class RBX::Reflection::BoundFuncDesc<class DHTMLWindow,void __cdecl(void),0>;
-
 // INFERRED: boost::shared_ptr<T> ctor(T* p): sp_counted_base_impl<T*, checked_deleter<T>> with use=1, weak=1, ptr at +0xc.
 
 struct CountedBase {
@@ -193,3 +191,5 @@ extern "C" void __cdecl fn_0042b870(const void* source, void* destination, int o
         *static_cast<const void**>(destination) = g_0092e9b8;
     }
 }
+
+template class RBX::Reflection::BoundFuncDesc<class DHTMLWindow,void __cdecl(void),0>;

@@ -50,7 +50,6 @@ namespace RBX
 }
 
 // RunService / RunState: ctor 00464b60, dtor 00464ce0, ??_G 00464e00, execute 00464d70 (+ catch 00464dbe).
-template class RBX::MarshaledListener<RBX::RunService, RBX::RunState>::EventData;
 
 // Instance / PropertyChanged: ctor 00464af0, dtor 00464bd0, ??_G 00464de0, execute 00464c60 (+ catch 00464cbd).
 // The ctor and execute copy PropertyChanged inline in the original (unit-local inline copy constructor above).
@@ -58,19 +57,8 @@ template class RBX::MarshaledListener<RBX::RunService, RBX::RunState>::EventData
 // 004649f0 PARKED (3 rejected): the original reserves a slot (`push ecx`), loads both event dwords before `sub esp, 8`
 // and stores the argument temporary's address (`mov [esp+0x10], esp`); rejected: inline Property/PropertyChanged copies
 // (61 B, no slot), header onEvent without throw() (same 61 B), Property copy through getDescriptor()/getInstance() (85 B).
-template class RBX::MarshaledListener<RBX::Instance, RBX::PropertyChanged>::EventData;
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template class RBX::MarshaledListener<RBX::Instance,RBX::PropertyChanged,RBX::Instance,RBX::PropertyChanged>;
-template class RBX::MarshaledListener<RBX::RunService,enum RBX::RunState,RBX::RunService,enum RBX::RunState>;
-template class boost::shared_ptr<RBX::Instance const >;
-template class boost::shared_ptr<RBX::RunService const >;
-template class std::_Vector_const_iterator<RBX::MarshaledListener<RBX::Instance,RBX::PropertyChanged,RBX::Instance,RBX::PropertyChanged>::EventData *,std::allocator<RBX::MarshaledListener<RBX::Instance,RBX::PropertyChanged,RBX::Instance,RBX::PropertyChanged>::EventData *> >;
-template class std::_Vector_const_iterator<RBX::MarshaledListener<RBX::RunService,enum RBX::RunState,RBX::RunService,enum RBX::RunState>::EventData *,std::allocator<RBX::MarshaledListener<RBX::RunService,enum RBX::RunState,RBX::RunService,enum RBX::RunState>::EventData *> >;
-template class std::_Vector_iterator<RBX::MarshaledListener<RBX::Instance,RBX::PropertyChanged,RBX::Instance,RBX::PropertyChanged>::EventData *,std::allocator<RBX::MarshaledListener<RBX::Instance,RBX::PropertyChanged,RBX::Instance,RBX::PropertyChanged>::EventData *> >;
-template class std::_Vector_iterator<RBX::MarshaledListener<RBX::RunService,enum RBX::RunState,RBX::RunService,enum RBX::RunState>::EventData *,std::allocator<RBX::MarshaledListener<RBX::RunService,enum RBX::RunState,RBX::RunService,enum RBX::RunState>::EventData *> >;
-template class std::vector<RBX::MarshaledListener<RBX::Instance,RBX::PropertyChanged,RBX::Instance,RBX::PropertyChanged>::EventData *,std::allocator<RBX::MarshaledListener<RBX::Instance,RBX::PropertyChanged,RBX::Instance,RBX::PropertyChanged>::EventData *> >;
-template class std::vector<RBX::MarshaledListener<RBX::RunService,enum RBX::RunState,RBX::RunService,enum RBX::RunState>::EventData *,std::allocator<RBX::MarshaledListener<RBX::RunService,enum RBX::RunState,RBX::RunService,enum RBX::RunState>::EventData *> >;
 
 // CNullDoc::CNullDoc is inline in the original: CNullDoc::CreateObject 00433310 and CScriptDoc::CreateObject
 // 004647b0 call CDocument::CDocument directly and store only the most-derived vtable. CBrowserDoc.h declares it
@@ -112,3 +100,15 @@ extern "C" void* fn_004651c0(Node* node)
     return 0;
 }
 
+template class RBX::MarshaledListener<RBX::RunService, RBX::RunState>::EventData;
+template class RBX::MarshaledListener<RBX::Instance, RBX::PropertyChanged>::EventData;
+template class RBX::MarshaledListener<RBX::Instance,RBX::PropertyChanged,RBX::Instance,RBX::PropertyChanged>;
+template class RBX::MarshaledListener<RBX::RunService,enum RBX::RunState,RBX::RunService,enum RBX::RunState>;
+template class boost::shared_ptr<RBX::Instance const >;
+template class boost::shared_ptr<RBX::RunService const >;
+template class std::_Vector_const_iterator<RBX::MarshaledListener<RBX::Instance,RBX::PropertyChanged,RBX::Instance,RBX::PropertyChanged>::EventData *,std::allocator<RBX::MarshaledListener<RBX::Instance,RBX::PropertyChanged,RBX::Instance,RBX::PropertyChanged>::EventData *> >;
+template class std::_Vector_const_iterator<RBX::MarshaledListener<RBX::RunService,enum RBX::RunState,RBX::RunService,enum RBX::RunState>::EventData *,std::allocator<RBX::MarshaledListener<RBX::RunService,enum RBX::RunState,RBX::RunService,enum RBX::RunState>::EventData *> >;
+template class std::_Vector_iterator<RBX::MarshaledListener<RBX::Instance,RBX::PropertyChanged,RBX::Instance,RBX::PropertyChanged>::EventData *,std::allocator<RBX::MarshaledListener<RBX::Instance,RBX::PropertyChanged,RBX::Instance,RBX::PropertyChanged>::EventData *> >;
+template class std::_Vector_iterator<RBX::MarshaledListener<RBX::RunService,enum RBX::RunState,RBX::RunService,enum RBX::RunState>::EventData *,std::allocator<RBX::MarshaledListener<RBX::RunService,enum RBX::RunState,RBX::RunService,enum RBX::RunState>::EventData *> >;
+template class std::vector<RBX::MarshaledListener<RBX::Instance,RBX::PropertyChanged,RBX::Instance,RBX::PropertyChanged>::EventData *,std::allocator<RBX::MarshaledListener<RBX::Instance,RBX::PropertyChanged,RBX::Instance,RBX::PropertyChanged>::EventData *> >;
+template class std::vector<RBX::MarshaledListener<RBX::RunService,enum RBX::RunState,RBX::RunService,enum RBX::RunState>::EventData *,std::allocator<RBX::MarshaledListener<RBX::RunService,enum RBX::RunState,RBX::RunService,enum RBX::RunState>::EventData *> >;

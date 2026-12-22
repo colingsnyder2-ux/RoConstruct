@@ -16,8 +16,6 @@
 #include "v8datamodel/HistoryRecord.h"
 #include "util/Object.h"
 
-template class std::_Tree<std::_Tmap_traits<RBX::Instance *,RBX::HistoryItem,std::less<RBX::Instance *>,std::allocator<std::pair<RBX::Instance * const,RBX::HistoryItem> >,0> >;
-
 // INFERRED: no class headers were provided, so the layout is reconstructed from the disassembly offsets.
 // Unwind state numbers and exact byte output have not been checked against the original.
 
@@ -158,3 +156,5 @@ namespace PlayerNativeMaterial
 	{
 	}
 }
+
+template class std::_Tree<std::_Tmap_traits<RBX::Instance *,RBX::HistoryItem,std::less<RBX::Instance *>,std::allocator<std::pair<RBX::Instance * const,RBX::HistoryItem> >,0> >;

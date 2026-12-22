@@ -19,28 +19,29 @@
 #include "reflection/Metadata.h"
 #include "reflection/reflection.h"
 #include "CRenderSettings.h"
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::FrameRateManagerMode>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    CRenderSettings::FrameRateManagerMode (CRenderSettings::*)() const,
+    void (CRenderSettings::*)(CRenderSettings::FrameRateManagerMode),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::FrameRateManagerMode>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    CRenderSettings::FrameRateManagerMode (CRenderSettings::*)() const,
+    void (CRenderSettings::*)(CRenderSettings::FrameRateManagerMode const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::FrameRateManagerMode>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    CRenderSettings::FrameRateManagerMode (CRenderSettings::*)(),
+    void (CRenderSettings::*)(CRenderSettings::FrameRateManagerMode),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::FrameRateManagerMode>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    CRenderSettings::FrameRateManagerMode (CRenderSettings::*)(),
+    void (CRenderSettings::*)(CRenderSettings::FrameRateManagerMode const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+
 template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::FrameRateManagerMode>;
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::FrameRateManagerMode>::EnumPropDescriptor(
-    char const*,
-    char const*,
-    CRenderSettings::FrameRateManagerMode (CRenderSettings::*)() const,
-    void (CRenderSettings::*)(CRenderSettings::FrameRateManagerMode),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::FrameRateManagerMode>::EnumPropDescriptor(
-    char const*,
-    char const*,
-    CRenderSettings::FrameRateManagerMode (CRenderSettings::*)() const,
-    void (CRenderSettings::*)(CRenderSettings::FrameRateManagerMode const&),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::FrameRateManagerMode>::EnumPropDescriptor(
-    char const*,
-    char const*,
-    CRenderSettings::FrameRateManagerMode (CRenderSettings::*)(),
-    void (CRenderSettings::*)(CRenderSettings::FrameRateManagerMode),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::FrameRateManagerMode>::EnumPropDescriptor(
-    char const*,
-    char const*,
-    CRenderSettings::FrameRateManagerMode (CRenderSettings::*)(),
-    void (CRenderSettings::*)(CRenderSettings::FrameRateManagerMode const&),
-    RBX::Reflection::PropertyDescriptor::Functionality);

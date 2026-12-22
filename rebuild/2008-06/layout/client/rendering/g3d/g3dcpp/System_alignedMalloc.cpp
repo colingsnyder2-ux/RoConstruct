@@ -80,8 +80,9 @@ extern "C" void fn_004db130()
 // 004db9e0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
 
 typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,RBX::ViewNew::ViewG3D,bool>,boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewG3D *>,boost::arg<1> > > F;
-template boost::slot<boost::function<void (bool), std::allocator<void> > >::slot(const F&);
 
 // 004dbaa0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
 typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,RBX::ViewNew::ViewG3D,bool>,boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewG3D *>,boost::arg<1> > > F;
+
+template boost::slot<boost::function<void (bool), std::allocator<void> > >::slot(const F&);
 template boost::slot<boost::function<void (bool), std::allocator<void> > >::slot(const F&);

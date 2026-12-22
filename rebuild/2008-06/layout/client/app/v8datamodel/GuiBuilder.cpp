@@ -322,19 +322,6 @@ namespace RBX
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template class boost::shared_ptr<RBX::ChatButton>;
-template class boost::shared_ptr<RBX::ChatOutput>;
-template class boost::shared_ptr<RBX::ChatWidget>;
-template class boost::shared_ptr<RBX::EquationDisplay>;
-template class boost::shared_ptr<RBX::HealthHud>;
-template class boost::shared_ptr<RBX::MenuItem>;
-template class boost::shared_ptr<RBX::MenuSpacer>;
-template class boost::shared_ptr<RBX::RelativePanel>;
-template class boost::shared_ptr<RBX::ScoreHud>;
-template class boost::shared_ptr<RBX::TextDisplay>;
-template class boost::shared_ptr<RBX::TopMenuBar>;
-template class boost::shared_ptr<RBX::UnifiedWidget>;
-template class std::vector<RBX::ChatOption *,std::allocator<RBX::ChatOption *> >;
 
 // RBX::TopMenuBar constructors (2008-06 native, inactive). Sibling methods live in TopMenuBar.cpp.
 
@@ -364,3 +351,17 @@ MenuSpacer::MenuSpacer(float a, float b)
 	setGuiSize(G3D::Vector2(a, b));
 }
 }
+
+template class boost::shared_ptr<RBX::ChatButton>;
+template class boost::shared_ptr<RBX::ChatOutput>;
+template class boost::shared_ptr<RBX::ChatWidget>;
+template class boost::shared_ptr<RBX::EquationDisplay>;
+template class boost::shared_ptr<RBX::HealthHud>;
+template class boost::shared_ptr<RBX::MenuItem>;
+template class boost::shared_ptr<RBX::MenuSpacer>;
+template class boost::shared_ptr<RBX::RelativePanel>;
+template class boost::shared_ptr<RBX::ScoreHud>;
+template class boost::shared_ptr<RBX::TextDisplay>;
+template class boost::shared_ptr<RBX::TopMenuBar>;
+template class boost::shared_ptr<RBX::UnifiedWidget>;
+template class std::vector<RBX::ChatOption *,std::allocator<RBX::ChatOption *> >;

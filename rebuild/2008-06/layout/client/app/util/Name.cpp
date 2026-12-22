@@ -110,13 +110,6 @@ namespace RBX
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::PartInstance *> >;
-template class std::_Tree<std::_Tset_traits<RBX::PartInstance *,std::less<RBX::PartInstance *>,std::allocator<RBX::PartInstance *>,0> >;
-template class std::allocator<RBX::PartInstance *>;
-template class std::allocator<std::_Tree_nod<std::_Tset_traits<RBX::PartInstance *,std::less<RBX::PartInstance *>,std::allocator<RBX::PartInstance *>,0> >::_Node *>;
-template class std::pair<std::_Tree<std::_Tset_traits<RBX::PartInstance *,std::less<RBX::PartInstance *>,std::allocator<RBX::PartInstance *>,0> >::iterator,std::_Tree<std::_Tset_traits<RBX::PartInstance *,std::less<RBX::PartInstance *>,std::allocator<RBX::PartInstance *>,0> >::iterator>;
-
-template void RBX::Name::callDoDeclare<RBX::sPhysicsService>();
 
 // INFERRED: the callee at 0x00401a00 is unnamed, so it is declared with the fn_ convention.
 extern "C" void fn_00401a00();
@@ -281,15 +274,10 @@ namespace RBX
 template boost::shared_ptr<RBX::Stats::Item> boost::shared_dynamic_cast<RBX::Stats::Item, RBX::Instance>(
 	const boost::shared_ptr<RBX::Instance>&);
 
-template class boost::shared_ptr<RBX::Stats::Item>;
-template class boost::shared_ptr<RBX::Stats::StatsService>;
-
 namespace RBX
 {
 	extern const char sDataModel[] = "DataModel";
 }
-
-template void RBX::Name::callDoDeclare<RBX::sDataModel>();
 
 namespace RBX
 {
@@ -310,7 +298,6 @@ namespace RBX
 		return Creatable<Instance>::create<Class>();
 	}
 }
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Reflection::Metadata::Classes, RBX::Instance, RBX::Reflection::Metadata::sClasses>::Creator::create() const;
 
 // INFERRED: the 2008 client's body looks the enum up through enumDescPtr (+0x20) with Name::lookup(const char*) 00554290
 namespace RBX { namespace Reflection {
@@ -345,8 +332,6 @@ namespace RBX { namespace Reflection {
 			}
 		}
 	} }
-
-template class RBX::Reflection::EnumPropDescriptor<CRenderSettings, CRenderSettings::AASamples>;
 
 struct Local_00401ab0_Iface {
 	virtual void slot0() = 0;
@@ -384,3 +369,15 @@ extern "C" void __fastcall fn_00401ab0(Local_00401ab0* self, int unusedEdx)
 	g_0096c268->slot2();
 	fn_0046a9b0(self);
 }
+
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::PartInstance *> >;
+template class std::_Tree<std::_Tset_traits<RBX::PartInstance *,std::less<RBX::PartInstance *>,std::allocator<RBX::PartInstance *>,0> >;
+template class std::allocator<RBX::PartInstance *>;
+template class std::allocator<std::_Tree_nod<std::_Tset_traits<RBX::PartInstance *,std::less<RBX::PartInstance *>,std::allocator<RBX::PartInstance *>,0> >::_Node *>;
+template class std::pair<std::_Tree<std::_Tset_traits<RBX::PartInstance *,std::less<RBX::PartInstance *>,std::allocator<RBX::PartInstance *>,0> >::iterator,std::_Tree<std::_Tset_traits<RBX::PartInstance *,std::less<RBX::PartInstance *>,std::allocator<RBX::PartInstance *>,0> >::iterator>;
+template void RBX::Name::callDoDeclare<RBX::sPhysicsService>();
+template class boost::shared_ptr<RBX::Stats::Item>;
+template class boost::shared_ptr<RBX::Stats::StatsService>;
+template void RBX::Name::callDoDeclare<RBX::sDataModel>();
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Reflection::Metadata::Classes, RBX::Instance, RBX::Reflection::Metadata::sClasses>::Creator::create() const;
+template class RBX::Reflection::EnumPropDescriptor<CRenderSettings, CRenderSettings::AASamples>;

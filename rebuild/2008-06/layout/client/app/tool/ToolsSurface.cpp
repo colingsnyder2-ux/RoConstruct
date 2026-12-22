@@ -141,15 +141,6 @@ namespace RBX
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
-template class RBX::ServiceClient<RBX::FilteredSelection<RBX::PVInstance> >;
-template class RBX::ServiceClient<RBX::Selection>;
-template class boost::function0<unsigned int,std::allocator<boost::function_base> >;
-template class boost::shared_ptr<RBX::FilteredSelection<RBX::PVInstance> >;
-template class boost::shared_ptr<RBX::Selection>;
-template class boost::shared_ptr<RBX::Workspace>;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Primitive *> >;
-template class std::auto_ptr<RBX::MegaDragger>;
-template class std::vector<RBX::Primitive *,std::allocator<RBX::Primitive *> >;
 
 namespace RBX
 {
@@ -367,3 +358,13 @@ namespace RBX
 		return this;
 	}
 }
+
+template class RBX::ServiceClient<RBX::FilteredSelection<RBX::PVInstance> >;
+template class RBX::ServiceClient<RBX::Selection>;
+template class boost::function0<unsigned int,std::allocator<boost::function_base> >;
+template class boost::shared_ptr<RBX::FilteredSelection<RBX::PVInstance> >;
+template class boost::shared_ptr<RBX::Selection>;
+template class boost::shared_ptr<RBX::Workspace>;
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Primitive *> >;
+template class std::auto_ptr<RBX::MegaDragger>;
+template class std::vector<RBX::Primitive *,std::allocator<RBX::Primitive *> >;

@@ -808,7 +808,6 @@ int CoordinateFrameBridge::on_index(const G3D::CoordinateFrame& object, const ch
 // BrickColor 005a9a13 all call 0061ca00, which lies in this unit (after Color3 on_index 0061c8c0). Instantiating the
 // Color3 wrapper emits it here; the symbol is a codegen analog of the folded body, the wrapper is not a row.
 namespace RBX { namespace Lua {
-template int Bridge<G3D::Color3, true>::on_newindex(lua_State*);
 }}
 
 // 2008-06 Instance Lua function descriptors (file statics of v8tree/Instance.cpp).
@@ -894,3 +893,4 @@ extern "C" void fn_0061abe0(RBX::Reflection::ConstProperty p, void* state)
     }
 }
 
+template int Bridge<G3D::Color3, true>::on_newindex(lua_State*);

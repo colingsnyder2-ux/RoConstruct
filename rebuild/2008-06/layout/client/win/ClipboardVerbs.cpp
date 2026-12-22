@@ -92,14 +92,10 @@ void PasteVerb::doIt(IDataState* state)
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
-template class boost::_bi::value<XmlElement *>;
-template class std::_Container_base_aux_alloc_real<std::allocator<XmlElement *> >;
 template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::InstanceHandle const ,
     int> > >;
 template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<std::string const ,
     std::string > > >;
-template class std::_Deque_map<XmlElement *,std::allocator<XmlElement *> >;
-template class std::_Deque_val<XmlElement *,std::allocator<XmlElement *> >;
 template class std::_Tmap_traits<RBX::InstanceHandle,int,std::less<RBX::InstanceHandle>,
     std::allocator<std::pair<RBX::InstanceHandle const ,int> >,0>;
 template class std::_Tree<std::_Tmap_traits<RBX::InstanceHandle,int,std::less<RBX::InstanceHandle>,
@@ -110,8 +106,13 @@ template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::InstanceHand
     std::less<RBX::InstanceHandle>,std::allocator<std::pair<RBX::InstanceHandle const ,int> >,0> >::_Node *>;
 template class std::allocator<std::_Tree_nod<std::_Tmap_traits<std::string,std::string,
     std::less<std::string >,std::allocator<std::pair<std::string const ,std::string > >,0> >::_Node *>;
-template class std::allocator<std::pair<std::string const ,std::string > >;
 template class std::map<RBX::InstanceHandle,int,std::less<RBX::InstanceHandle>,
     std::allocator<std::pair<RBX::InstanceHandle const ,int> > >;
 template class std::map<std::string,std::string,std::less<std::string >,
     std::allocator<std::pair<std::string const ,std::string > > >;
+
+template class boost::_bi::value<XmlElement *>;
+template class std::_Container_base_aux_alloc_real<std::allocator<XmlElement *> >;
+template class std::_Deque_map<XmlElement *,std::allocator<XmlElement *> >;
+template class std::_Deque_val<XmlElement *,std::allocator<XmlElement *> >;
+template class std::allocator<std::pair<std::string const ,std::string > >;

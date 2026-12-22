@@ -25,9 +25,6 @@
 #include "v8world/World2008.h"
 #include "v8world/SpatialHash2008.h"
 
-template void G3D::Array<RBX::Contact*>::resize(int, bool);
-template void G3D::Array<RBX::Contact*>::append(RBX::Contact* const&);
-
 namespace RBX
 {
 	void ContactManager::onPrimitiveExtentsChanged(Primitive* p)
@@ -124,6 +121,9 @@ namespace RBX
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
+
+template void G3D::Array<RBX::Contact*>::resize(int, bool);
+template void G3D::Array<RBX::Contact*>::append(RBX::Contact* const&);
 template class G3D::Array<RBX::Contact *>;
 template class G3D::Array<RBX::Primitive const *>;
 template class std::_Tree<std::_Tset_traits<RBX::Primitive *,std::less<RBX::Primitive *>,std::allocator<RBX::Primitive *>,0> >;

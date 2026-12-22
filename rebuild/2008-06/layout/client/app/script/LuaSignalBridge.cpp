@@ -45,7 +45,6 @@ void SignalBridge::on_newindex(boost::shared_ptr<Reflection::SignalInstance>& ob
 // referenced (it is treated as inline): the __newindex wrapper that calls it (ScriptContext unit) is instantiated here
 // so that 0061f220 is emitted. The wrapper instance itself is not a row.
 namespace RBX { namespace Lua {
-template int Bridge<boost::shared_ptr<Reflection::SignalInstance>, false>::on_newindex(lua_State*);
 }}
 
 static size_t pushArgs(lua_State* L, const Arguments& arguments)
@@ -250,11 +249,6 @@ int SignalConnectionBridge::disconnect(lua_State* L)
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template class RBX::Lua::Bridge<boost::signals::connection,1>;
-template class RBX::Lua::SharedPtrBridge<RBX::Reflection::DescribedBase>;
-template class boost::shared_ptr<boost::mutex>;
-template class boost::shared_ptr<boost::signals::connection>;
-template class std::_Vector_const_iterator<boost::any,std::allocator<boost::any> >;
 
 // INFERRED: layouts guessed from the disassembly; boost::signals internals are reached through fn_ externs.
 extern "C" void __fastcall fn_00591e00(void* list, int unusedEdx);
@@ -323,3 +317,10 @@ extern "C" void __fastcall fn_00595840(Owner* self, int unusedEdx)
     *((char*)self->slots + 0x24) = 1;
     ((boost::signals::scoped_connection*)sc)->~scoped_connection();
 }
+
+template int Bridge<boost::shared_ptr<Reflection::SignalInstance>, false>::on_newindex(lua_State*);
+template class RBX::Lua::Bridge<boost::signals::connection,1>;
+template class RBX::Lua::SharedPtrBridge<RBX::Reflection::DescribedBase>;
+template class boost::shared_ptr<boost::mutex>;
+template class boost::shared_ptr<boost::signals::connection>;
+template class std::_Vector_const_iterator<boost::any,std::allocator<boost::any> >;

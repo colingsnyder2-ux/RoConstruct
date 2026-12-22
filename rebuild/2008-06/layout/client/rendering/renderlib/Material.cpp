@@ -190,7 +190,6 @@ namespace RBX
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template class G3D::ReferenceCountedPointer<RBX::Render::TextureProxy>;
 
 // 2008-06 007ad9b0 (27 B): round a size up to a power of two, minimum 2 (RenderNew::Material unit; argument in ecx, so
 int __fastcall roundUpToPowerOfTwo(int value)
@@ -205,3 +204,5 @@ int __fastcall roundUpToPowerOfTwo(int value)
     }
     return result;
 }
+
+template class G3D::ReferenceCountedPointer<RBX::Render::TextureProxy>;

@@ -67,8 +67,6 @@ template RBX::DescribedCreatable<RBX::ScriptContext, RBX::Instance,
 	RBX::sScriptContext>::DescribedCreatable();
 template const RBX::Name& RBX::FactoryProduct<RBX::ScriptContext, RBX::Instance,
 	RBX::sScriptContext>::getClassName() const;
-template boost::scoped_ptr<RBX::Lua::YieldingThreads>::~scoped_ptr();
-template struct boost::detail::function::void_function_obj_invoker0<ScriptContextSharedBind, void>;
 template struct boost::detail::function::functor_manager<ScriptContextSharedBind,
 	std::allocator<boost::function_base> >;
 
@@ -83,3 +81,6 @@ namespace RBX
 		}
 	}
 }
+
+template boost::scoped_ptr<RBX::Lua::YieldingThreads>::~scoped_ptr();
+template struct boost::detail::function::void_function_obj_invoker0<ScriptContextSharedBind, void>;

@@ -407,9 +407,10 @@ extern "C" void __fastcall fn_0044a3d0(std::ostream::sentry* self, int unusedEdx
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
-template class boost::scoped_ptr<std::exception>;
-template class std::_Container_base_aux_alloc_real<std::allocator<CRobloxControlColorSelector::CColorInfo> >;
 template class std::_Vector_const_iterator<CRobloxControlColorSelector::CColorInfo,
     std::allocator<CRobloxControlColorSelector::CColorInfo> >;
 template class std::_Vector_iterator<CRobloxControlColorSelector::CColorInfo,
     std::allocator<CRobloxControlColorSelector::CColorInfo> >;
+
+template class boost::scoped_ptr<std::exception>;
+template class std::_Container_base_aux_alloc_real<std::allocator<CRobloxControlColorSelector::CColorInfo> >;

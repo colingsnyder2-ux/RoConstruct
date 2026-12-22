@@ -157,10 +157,6 @@ namespace RBX
 	}
 }
 
-template class boost::shared_ptr<RBX::RunService>;
-template class std::_Vector_iterator<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > >;
-template class std::deque<RBX::Network::AbuseReport,std::allocator<RBX::Network::AbuseReport> >;
-
 namespace RBX
 {
 	namespace Network
@@ -259,13 +255,6 @@ namespace RBX
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
-template class RBX::Reflection::SignalDescImpl<2,void(std::string,boost::shared_ptr<RBX::Instance>)>;
-template class RBX::Reflection::TSignalDesc<void(std::string,boost::shared_ptr<RBX::Instance>)>;
-template class RBX::Reflection::TypedPropertyDescriptor<RBX::ModelInstance *>;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterAdded> *> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterRemoving> *> >;
-
-template void RBX::Name::callDoDeclare<RBX::Network::sPlayer>();
 
 namespace RBX { namespace Reflection {
 		template<class T> T Value::get() const
@@ -362,13 +351,6 @@ namespace RBX
 	}
 }
 
-template RBX::Network::Player* boost::polymorphic_cast<RBX::Network::Player*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase*);
-template RBX::Instance* boost::polymorphic_cast<RBX::Instance*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase*);
-template RBX::Camera* boost::polymorphic_cast<RBX::Camera*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase*);
-template RBX::Hole* boost::polymorphic_cast<RBX::Hole*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase*);
-template RBX::ModelInstance* boost::polymorphic_cast<RBX::ModelInstance*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase*);
-template RBX::PartInstance* boost::polymorphic_cast<RBX::PartInstance*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase*);
-
 namespace RBX
 {
 	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
@@ -378,7 +360,6 @@ namespace RBX
 		return Creatable<Instance>::create<Class>();
 	}
 }
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::ChangeHistoryService, RBX::Instance, RBX::sChangeHistoryService>::Creator::create() const;
 
 template boost::_bi::bind_t<void,void (__cdecl*)(RBX::Network::AbuseReport::Message const &,XmlElement *),boost::_bi::list2<boost::arg<1>,boost::_bi::value<XmlElement *> > > std::for_each<std::list<RBX::Network::AbuseReport::Message,std::allocator<RBX::Network::AbuseReport::Message> >::_Iterator<1>,boost::_bi::bind_t<void,void (__cdecl*)(RBX::Network::AbuseReport::Message const &,XmlElement *),boost::_bi::list2<boost::arg<1>,boost::_bi::value<XmlElement *> > > >(
 	std::list<RBX::Network::AbuseReport::Message,std::allocator<RBX::Network::AbuseReport::Message> >::_Iterator<1>,
@@ -479,3 +460,20 @@ struct Vec4Array {
 
 // INFERRED: __thiscall grow helper (resize to newSize, shrink flag 0), callee-clean, args (newSize, 0)
 extern "C" void __fastcall fn_0048a7c0(Vec4Array* self, int unusedEdx, int newSize, int flag);
+
+template class boost::shared_ptr<RBX::RunService>;
+template class std::_Vector_iterator<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > >;
+template class std::deque<RBX::Network::AbuseReport,std::allocator<RBX::Network::AbuseReport> >;
+template class RBX::Reflection::SignalDescImpl<2,void(std::string,boost::shared_ptr<RBX::Instance>)>;
+template class RBX::Reflection::TSignalDesc<void(std::string,boost::shared_ptr<RBX::Instance>)>;
+template class RBX::Reflection::TypedPropertyDescriptor<RBX::ModelInstance *>;
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterAdded> *> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterRemoving> *> >;
+template void RBX::Name::callDoDeclare<RBX::Network::sPlayer>();
+template RBX::Network::Player* boost::polymorphic_cast<RBX::Network::Player*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase*);
+template RBX::Instance* boost::polymorphic_cast<RBX::Instance*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase*);
+template RBX::Camera* boost::polymorphic_cast<RBX::Camera*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase*);
+template RBX::Hole* boost::polymorphic_cast<RBX::Hole*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase*);
+template RBX::ModelInstance* boost::polymorphic_cast<RBX::ModelInstance*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase*);
+template RBX::PartInstance* boost::polymorphic_cast<RBX::PartInstance*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase*);
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::ChangeHistoryService, RBX::Instance, RBX::sChangeHistoryService>::Creator::create() const;

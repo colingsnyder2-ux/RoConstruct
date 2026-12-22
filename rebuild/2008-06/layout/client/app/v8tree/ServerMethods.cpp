@@ -80,8 +80,6 @@ bool __cdecl Server::serverIsPresent(const Instance* context, bool)
 
 // 004a2030: explicit instantiation of the class the body at 004a2030 stores the vftable of (RTTI identity, twin_lane.py, no model)
 
-template std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<int >::GetSet> RBX::Reflection::PropDescriptor<class RBX::Network::Server,int>::getset<int (__thiscall RBX::Network::Server::*)(void)const>(int (__thiscall RBX::Network::Server::*)(void)const, int);
-
 // Only getset is instantiated explicitly. GetImpl's vtable, getValue and
 // isReadOnly are then instantiated implicitly through getset's `new GetImpl`.
 // NEEDS-DECL: template<class Getter> static std::auto_ptr<TypedPropertyDescriptor<std::string>::GetSet> getset(Getter getter, int dummy);
@@ -89,3 +87,5 @@ template std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<int >::GetSet> R
 template std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<std::string>::GetSet>
 RBX::Reflection::PropDescriptor<RBX::Instance, std::string>::getset<std::string (RBX::Instance::*)() const>(
     std::string (RBX::Instance::*)() const, int);
+
+template std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<int >::GetSet> RBX::Reflection::PropDescriptor<class RBX::Network::Server,int>::getset<int (__thiscall RBX::Network::Server::*)(void)const>(int (__thiscall RBX::Network::Server::*)(void)const, int);

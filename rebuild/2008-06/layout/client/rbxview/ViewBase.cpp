@@ -33,15 +33,10 @@ namespace RBX
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template class G3D::ReferenceCountedPointer<G3D::Texture>;
-template class std::auto_ptr<G3D::TextureManager>;
-template class std::auto_ptr<RBX::RenderBase::SceneManager>;
-template class std::auto_ptr<RBX::ViewNew::MaterialFactory>;
 
 // 004d8760: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
 
 typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,RBX::ViewNew::ViewRbxGfx,boost::shared_ptr<RBX::Instance> >,boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewRbxGfx *>,boost::arg<1> > > F;
-template boost::slot<boost::function<void (boost::shared_ptr<RBX::Instance>), std::allocator<void> > >::slot(const F&);
 
 // INFERRED: layout/types from disassembly only; ViewBase dtor is a real virtual dtor so SEH frame appears.
 struct IObj {
@@ -101,3 +96,9 @@ struct ViewNewLike : RBX::ViewBase {
 extern "C" void __fastcall fn_004db4f0(ViewNewLike* self, int unusedEdx) {
     self->~ViewNewLike();
 }
+
+template class G3D::ReferenceCountedPointer<G3D::Texture>;
+template class std::auto_ptr<G3D::TextureManager>;
+template class std::auto_ptr<RBX::RenderBase::SceneManager>;
+template class std::auto_ptr<RBX::ViewNew::MaterialFactory>;
+template boost::slot<boost::function<void (boost::shared_ptr<RBX::Instance>), std::allocator<void> > >::slot(const F&);

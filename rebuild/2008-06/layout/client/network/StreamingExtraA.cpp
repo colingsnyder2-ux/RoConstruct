@@ -215,9 +215,6 @@ namespace RBX
 	}
 }
 
-template class std::vector<RBX::Network::IdSerializer::WaitItem>;
-template class std::map<RBX::Guid::Data, std::vector<RBX::Network::IdSerializer::WaitItem> >;
-template class std::map<std::string, unsigned char>;
 // std::map derives from std::_Tree (VS2008 <xtree>); an explicit instantiation of the map does not instantiate the
 // members of its base, so the trees are instantiated as well.
 template class std::_Tree<std::_Tmap_traits<RBX::Guid::Data, std::vector<RBX::Network::IdSerializer::WaitItem>,
@@ -226,6 +223,10 @@ template class std::_Tree<std::_Tmap_traits<std::string, unsigned char, std::les
 	std::allocator<std::pair<const std::string, unsigned char> >, false> >;
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
+
+template class std::vector<RBX::Network::IdSerializer::WaitItem>;
+template class std::map<RBX::Guid::Data, std::vector<RBX::Network::IdSerializer::WaitItem> >;
+template class std::map<std::string, unsigned char>;
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Network::IdSerializer::WaitItem> >;
 template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Guid::Data const ,std::vector<RBX::Network::IdSerializer::WaitItem,std::allocator<RBX::Network::IdSerializer::WaitItem> > > > >;
 template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,unsigned char> > >;
@@ -244,4 +245,3 @@ template class std::pair<std::_Tree<std::_Tmap_traits<std::basic_string<char,std
 template class std::pair<std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,unsigned char,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,unsigned char> >,0> >::iterator,std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,unsigned char,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,unsigned char> >,0> >::iterator>;
 template class std::reverse_iterator<std::_Vector_const_iterator<RBX::Network::IdSerializer::WaitItem,std::allocator<RBX::Network::IdSerializer::WaitItem> > >;
 template class std::reverse_iterator<std::_Vector_iterator<RBX::Network::IdSerializer::WaitItem,std::allocator<RBX::Network::IdSerializer::WaitItem> > >;
-

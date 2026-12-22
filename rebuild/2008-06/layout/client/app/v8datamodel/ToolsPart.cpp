@@ -61,7 +61,6 @@ FillToolColor FillTool::color;
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::FillToolColor,RBX::BrickColor> *> >;
 
 // 2008-06 util/Sound.cpp reflection statics: dynamic initializers 007f5220, 007f5250, 007f5280 (SoundService), 007f52b0 (AmbientReverb),
 // strings, members, callbacks and flags read from the 2008 initializers (all three SoundService props push 5).
@@ -82,3 +81,5 @@ namespace RBX {
 		static Reflection::BoundFuncDesc<SoundChannel, void(void), 0> sound_stopFunction(&SoundChannel::stop, "Stop", Reflection::FunctionDescriptor::NeedTrustedCaller);
 	}
 }
+
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::FillToolColor,RBX::BrickColor> *> >;

@@ -306,25 +306,6 @@ const float CRenderSettings::defaultMeshDetail = 50.0f;
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
-template CRenderSettings& RBX::GlobalSettingsItem<CRenderSettings, sRenderSettings>::singleton();
-template class RBX::Reflection::EnumDesc<enum CRenderSettings::AASamples>;
-template class RBX::Reflection::EnumDesc<enum CRenderSettings::AntialiasingMode>;
-template class RBX::Reflection::EnumDesc<enum CRenderSettings::BevelMode>;
-template class RBX::Reflection::EnumDesc<enum CRenderSettings::FrameRateManagerMode>;
-template class RBX::Reflection::EnumDesc<enum CRenderSettings::GraphicsMode>;
-template class RBX::Reflection::EnumDesc<enum CRenderSettings::ShadowMode>;
-template class RBX::Reflection::TypedPropertyDescriptor<enum CRenderSettings::AASamples>;
-template class RBX::Reflection::TypedPropertyDescriptor<enum CRenderSettings::AntialiasingMode>;
-template class RBX::Reflection::TypedPropertyDescriptor<enum CRenderSettings::BevelMode>;
-template class RBX::Reflection::TypedPropertyDescriptor<enum CRenderSettings::FrameRateManagerMode>;
-template class RBX::Reflection::TypedPropertyDescriptor<enum CRenderSettings::GraphicsMode>;
-template class RBX::Reflection::TypedPropertyDescriptor<enum CRenderSettings::ShadowMode>;
-template class std::_Container_base_aux_alloc_real<std::allocator<enum CRenderSettings::AASamples> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<enum CRenderSettings::AntialiasingMode> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<enum CRenderSettings::BevelMode> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<enum CRenderSettings::FrameRateManagerMode> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<enum CRenderSettings::GraphicsMode> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<enum CRenderSettings::ShadowMode> >;
 template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Name const * const,
     enum CRenderSettings::AASamples> > >;
 template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Name const * const,
@@ -373,7 +354,6 @@ template class std::_Tree<std::_Tmap_traits<RBX::Name const *,enum CRenderSettin
 template class std::_Tree<std::_Tmap_traits<RBX::Name const *,enum CRenderSettings::ShadowMode,
     std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,
     enum CRenderSettings::ShadowMode> >,0> >;
-template class std::_Vector_val<RBX::Name const *,std::allocator<RBX::Name const *> >;
 template class std::_Vector_val<RBX::Reflection::EnumDescriptor::Item const *,
     std::allocator<RBX::Reflection::EnumDescriptor::Item const *> >;
 template class std::_Vector_val<enum CRenderSettings::AASamples,
@@ -388,8 +368,6 @@ template class std::_Vector_val<enum CRenderSettings::GraphicsMode,
     std::allocator<enum CRenderSettings::GraphicsMode> >;
 template class std::_Vector_val<enum CRenderSettings::ShadowMode,
     std::allocator<enum CRenderSettings::ShadowMode> >;
-template class std::_Vector_val<std::string,std::allocator<std::string > >;
-template class std::_Vector_val<unsigned int,std::allocator<unsigned int> >;
 template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Name const *,
     enum CRenderSettings::AASamples,std::less<RBX::Name const *>,
     std::allocator<std::pair<RBX::Name const * const,enum CRenderSettings::AASamples> >,0> >::_Node *>;
@@ -422,13 +400,36 @@ template class std::map<RBX::Name const *,enum CRenderSettings::GraphicsMode,std
     std::allocator<std::pair<RBX::Name const * const,enum CRenderSettings::GraphicsMode> > >;
 template class std::map<RBX::Name const *,enum CRenderSettings::ShadowMode,std::less<RBX::Name const *>,
     std::allocator<std::pair<RBX::Name const * const,enum CRenderSettings::ShadowMode> > >;
-template class std::vector<enum CRenderSettings::AASamples,std::allocator<enum CRenderSettings::AASamples> >;
 template class std::vector<enum CRenderSettings::AntialiasingMode,
     std::allocator<enum CRenderSettings::AntialiasingMode> >;
-template class std::vector<enum CRenderSettings::BevelMode,std::allocator<enum CRenderSettings::BevelMode> >;
 template class std::vector<enum CRenderSettings::FrameRateManagerMode,
     std::allocator<enum CRenderSettings::FrameRateManagerMode> >;
 template class std::vector<enum CRenderSettings::GraphicsMode,
     std::allocator<enum CRenderSettings::GraphicsMode> >;
 template class std::vector<enum CRenderSettings::ShadowMode,
     std::allocator<enum CRenderSettings::ShadowMode> >;
+
+template CRenderSettings& RBX::GlobalSettingsItem<CRenderSettings, sRenderSettings>::singleton();
+template class RBX::Reflection::EnumDesc<enum CRenderSettings::AASamples>;
+template class RBX::Reflection::EnumDesc<enum CRenderSettings::AntialiasingMode>;
+template class RBX::Reflection::EnumDesc<enum CRenderSettings::BevelMode>;
+template class RBX::Reflection::EnumDesc<enum CRenderSettings::FrameRateManagerMode>;
+template class RBX::Reflection::EnumDesc<enum CRenderSettings::GraphicsMode>;
+template class RBX::Reflection::EnumDesc<enum CRenderSettings::ShadowMode>;
+template class RBX::Reflection::TypedPropertyDescriptor<enum CRenderSettings::AASamples>;
+template class RBX::Reflection::TypedPropertyDescriptor<enum CRenderSettings::AntialiasingMode>;
+template class RBX::Reflection::TypedPropertyDescriptor<enum CRenderSettings::BevelMode>;
+template class RBX::Reflection::TypedPropertyDescriptor<enum CRenderSettings::FrameRateManagerMode>;
+template class RBX::Reflection::TypedPropertyDescriptor<enum CRenderSettings::GraphicsMode>;
+template class RBX::Reflection::TypedPropertyDescriptor<enum CRenderSettings::ShadowMode>;
+template class std::_Container_base_aux_alloc_real<std::allocator<enum CRenderSettings::AASamples> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<enum CRenderSettings::AntialiasingMode> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<enum CRenderSettings::BevelMode> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<enum CRenderSettings::FrameRateManagerMode> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<enum CRenderSettings::GraphicsMode> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<enum CRenderSettings::ShadowMode> >;
+template class std::_Vector_val<RBX::Name const *,std::allocator<RBX::Name const *> >;
+template class std::_Vector_val<std::string,std::allocator<std::string > >;
+template class std::_Vector_val<unsigned int,std::allocator<unsigned int> >;
+template class std::vector<enum CRenderSettings::AASamples,std::allocator<enum CRenderSettings::AASamples> >;
+template class std::vector<enum CRenderSettings::BevelMode,std::allocator<enum CRenderSettings::BevelMode> >;

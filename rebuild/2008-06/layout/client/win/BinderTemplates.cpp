@@ -39,13 +39,13 @@ namespace {
 	typedef std::list<boost::shared_ptr<PropBinding> > Bindings;
 }
 
-template boost::slot<boost::function<void(const PropertyDescriptor*)> >::slot(const PropertyChangedCall&);
-template SetValueCall std::for_each(Bindings::iterator, Bindings::iterator, SetValueCall);
-template boost::detail::shared_count::shared_count(PropBinding*);
-template boost::shared_ptr<Binder>::shared_ptr(Binder*);
-
 void AppUnit428_instantiateFunction0Ctors(const void* onChange, const void* update)
 {
 	boost::function0<bool, std::allocator<boost::function_base> > a(*static_cast<const OnChangeCall*>(onChange));
 	boost::function0<void, std::allocator<boost::function_base> > b(*static_cast<const UpdateCall*>(update));
 }
+
+template boost::slot<boost::function<void(const PropertyDescriptor*)> >::slot(const PropertyChangedCall&);
+template SetValueCall std::for_each(Bindings::iterator, Bindings::iterator, SetValueCall);
+template boost::detail::shared_count::shared_count(PropBinding*);
+template boost::shared_ptr<Binder>::shared_ptr(Binder*);

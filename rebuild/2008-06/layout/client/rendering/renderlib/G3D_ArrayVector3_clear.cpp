@@ -22,15 +22,8 @@
 #include <GLG3D/VARArea.h>
 #include "RenderLib/TextureProxy2008.h"
 
-template void G3D::Array<G3D::Vector3>::clear();
-template void G3D::Array<unsigned int>::clear();
-template void G3D::Array<unsigned short>::clear();
 template void G3D::RenderDevice::sendIndices<unsigned short>(G3D::RenderDevice::Primitive,
                                                              const G3D::Array<unsigned short>&);
-template G3D::Array<G3D::Vector2>::Array();
-template G3D::Array<G3D::MeshAlg::Edge>::~Array();
-template G3D::Array<G3D::MeshAlg::Face>::~Array();
-template G3D::VAR::VAR(const G3D::Array<G3D::Vector2>&, G3D::VARAreaRef);
 
 namespace RBX { extern int renderMode; }   // 00942ec4
 namespace RBX { namespace RenderBase {
@@ -66,3 +59,11 @@ RBX::TextureProxyBase* createStripTexture(G3D::TextureManager* textureManager, c
 	else
 		throw std::exception("Invalid factory type");
 }
+
+template void G3D::Array<G3D::Vector3>::clear();
+template void G3D::Array<unsigned int>::clear();
+template void G3D::Array<unsigned short>::clear();
+template G3D::Array<G3D::Vector2>::Array();
+template G3D::Array<G3D::MeshAlg::Edge>::~Array();
+template G3D::Array<G3D::MeshAlg::Face>::~Array();
+template G3D::VAR::VAR(const G3D::Array<G3D::Vector2>&, G3D::VARAreaRef);

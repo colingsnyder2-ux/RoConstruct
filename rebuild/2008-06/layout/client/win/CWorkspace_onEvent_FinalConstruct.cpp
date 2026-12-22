@@ -41,9 +41,6 @@ HRESULT CWorkspace::FinalConstruct() {
 
 // 2008-06 native LuaFunctionCreator2008 (inactive): ATL CComCreator<CComObjectNoLock<CLuaFunction>>::CreateInstance (004186d0).
 
-template HRESULT WINAPI ATL::CComCreator<ATL::CComObject<CLuaFunction> >::CreateInstance(void*, REFIID, LPVOID*);
-template class ATL::CComObject<CLuaFunction>;
-
 CLuaFunction::CLuaFunction() : identity() {}
 
 // 0042b330: real name from the identity registry; body byte-proved against the native headers (named lane)
@@ -58,4 +55,7 @@ void __cdecl f(void *a, void *b)
 
 // 0042a3d0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
 typedef boost::detail::tss_adapter<ThreadLogManager> F;
+
+template HRESULT WINAPI ATL::CComCreator<ATL::CComObject<CLuaFunction> >::CreateInstance(void*, REFIID, LPVOID*);
+template class ATL::CComObject<CLuaFunction>;
 template boost::thread_specific_ptr<ThreadLogManager >::thread_specific_ptr();

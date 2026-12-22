@@ -258,12 +258,9 @@ void RbxEntity::_notifyCurrentCamera(Camera* camera)
 	}
 }
 
-
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template unsigned char * std::vector<unsigned char,class std::allocator<unsigned char> >::_Ucopy<unsigned char const *>(unsigned char const *,unsigned char const *,unsigned char *);
-template unsigned char * std::vector<unsigned char,class std::allocator<unsigned char> >::_Umove<unsigned char *>(unsigned char *,unsigned char *,unsigned char *);
 
 #undef OGRE_NONCLIENT_BUILD
 namespace Ogre {
@@ -298,3 +295,6 @@ void Ogre::RbxEntity::mergeBounds(Ogre::AxisAlignedBox box)
 {
 	mBounds = box;
 }
+
+template unsigned char * std::vector<unsigned char,class std::allocator<unsigned char> >::_Ucopy<unsigned char const *>(unsigned char const *,unsigned char const *,unsigned char *);
+template unsigned char * std::vector<unsigned char,class std::allocator<unsigned char> >::_Umove<unsigned char *>(unsigned char *,unsigned char *,unsigned char *);

@@ -35,10 +35,6 @@ namespace RBX
 	}
 }
 
-template boost::shared_ptr<RBX::Message> RBX::Creatable<RBX::Instance>::create<RBX::Message>();
-template boost::shared_ptr<RBX::Hint> RBX::Creatable<RBX::Instance>::create<RBX::Hint>();
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Message, RBX::Instance, RBX::sMessage>::Creator::create() const;
-
 namespace RBX
 {
 	char sMessage[] = "Message"; // 009542a0 (classDescriptor 004a3cd0)
@@ -147,8 +143,6 @@ namespace RBX
 	}
 }
 
-template void RBX::Name::callDoDeclare<RBX::sMessage>();
-
 // =============================================================================
 // Fn_005dcd90.cpp
 // =============================================================================
@@ -184,3 +178,8 @@ namespace RBX
 		}
 	}
 }
+
+template boost::shared_ptr<RBX::Message> RBX::Creatable<RBX::Instance>::create<RBX::Message>();
+template boost::shared_ptr<RBX::Hint> RBX::Creatable<RBX::Instance>::create<RBX::Hint>();
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Message, RBX::Instance, RBX::sMessage>::Creator::create() const;
+template void RBX::Name::callDoDeclare<RBX::sMessage>();

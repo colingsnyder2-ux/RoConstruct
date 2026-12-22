@@ -40,7 +40,6 @@ namespace RBX
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template class boost::function1<void,std::basic_string<char,std::char_traits<char>,std::allocator<char> > *,std::allocator<boost::function_base> >;
 
 // its only user run_in_background 00596ea0 (inactive). The other util/boost.cpp bodies (SetThreadName 00595a80,
 // worker_thread, set_thread_name 00596db0) live in ReflectionDescriptors.cpp (another owner); flags line copied from it.
@@ -112,9 +111,7 @@ typedef boost::_bi::bind_t<
 
 // 00577650 ?invoke@?$void_function_obj_invoker0@V?$bind_t@XP6AXABV?$function0@XV?$allocator@Vfunction_base@boost@@@std@@@boost@@W4MessageType@RBX@@_N@Z...
 // (27 B: obj_ptr = buf; push bool +0x30, MessageType +0x28, &function0 +8; call f +0).
-template struct boost::detail::function::void_function_obj_invoker0<PrintExceptionBind, void>;
 // 0057a9b0 functor_manager<PrintExceptionBind, std::allocator<function_base> >::manage (registry name).
-template struct boost::detail::function::functor_manager<PrintExceptionBind, std::allocator<boost::function_base> >;
 
 // 0057b760 function0<void>::function0<PrintExceptionBind>(PrintExceptionBind, int): new 0x38, _Construct 00577b20,
 // stores vtable 008302ec (ret 0x3c = the by-value bind_t plus the enable_if int).
@@ -138,7 +135,6 @@ typedef boost::_bi::bind_t<
 // 00577ae0 functor_manager<StringPairBind, std::allocator<function_base> >::manage (registry name) and its heap
 // manager 005778c0 (registry func_005778c0, called only from 00577ae0: clone = new 0x3c + copy 00577370, destroy =
 // ~list2 00575700 + delete, check_functor_type against typeid(StringPairBind) 00946a70).
-template struct boost::detail::function::functor_manager<StringPairBind, std::allocator<boost::function_base> >;
 // 00578ad0 (registry func_00578ad0) function0<std::string>::function0<StringPairBind>(StringPairBind, int): called
 // from 0057be10 (0057befa); new 0x3c, stores the stored vtable 00830040 (ret 0x40 = the by-value bind_t plus the int).
 void rbxMakeStringPairFn(boost::function0<std::string>* out, StringPairBind b) { new (out) boost::function0<std::string>(b); }
@@ -189,3 +185,8 @@ extern "C" void fn_00596400(fn_00596400_Node** arg)
     fn_00596400_Node* n = *arg;
     n->callback(n->payload, n->name, n->value);
 }
+
+template class boost::function1<void,std::basic_string<char,std::char_traits<char>,std::allocator<char> > *,std::allocator<boost::function_base> >;
+template struct boost::detail::function::void_function_obj_invoker0<PrintExceptionBind, void>;
+template struct boost::detail::function::functor_manager<PrintExceptionBind, std::allocator<boost::function_base> >;
+template struct boost::detail::function::functor_manager<StringPairBind, std::allocator<boost::function_base> >;

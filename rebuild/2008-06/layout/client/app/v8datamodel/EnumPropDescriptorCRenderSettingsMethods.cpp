@@ -288,11 +288,12 @@ extern "C" void fn_004c9930(Local_004c9930_Node* x, Local_004c9930_Node* positio
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
-template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::GraphicsMode>;
 template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
     enum CRenderSettings::FrameRateManagerMode>;
-template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::BevelMode>;
-template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::ShadowMode>;
 template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
     enum CRenderSettings::AntialiasingMode>;
+
+template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::GraphicsMode>;
+template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::BevelMode>;
+template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::ShadowMode>;
 template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AASamples>;

@@ -372,60 +372,9 @@ namespace RBX
 }
 
 typedef boost::_bi::bind_t<void, boost::_mfi::mf0<void, RBX::VelocityMotor>, boost::_bi::list1<boost::_bi::value<RBX::VelocityMotor*> > > VelocityMotorHoleBinder;
-template boost::slot<boost::function<void(boost::shared_ptr<RBX::Instance>)> >::slot(const VelocityMotorHoleBinder&);
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
-template class RBX::Reflection::TypedPropertyDescriptor<RBX::Hole *>;
-template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::Feature::InOut>;
-template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::Feature::LeftRight>;
-template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::Feature::TopBottom>;
-template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::NormalId>;
-template class boost::_bi::list1<boost::_bi::value<RBX::VelocityMotor *> >;
-template class boost::_bi::storage1<boost::_bi::value<RBX::VelocityMotor *> >;
-template class boost::_bi::value<RBX::VelocityMotor *>;
-template class boost::_mfi::mf0<void,RBX::VelocityMotor>;
-template class boost::shared_ptr<RBX::Hole>;
-template class boost::shared_ptr<RBX::VelocityMotor>;
-template class boost::shared_ptr<boost::signals::detail::slot_base::data_t>;
-template class std::_Container_base_aux_alloc_real<std::allocator<enum RBX::Feature::InOut> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<enum RBX::Feature::LeftRight> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<enum RBX::Feature::TopBottom> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<enum RBX::NormalId> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Name const * const,enum RBX::Feature::InOut> > >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Name const * const,enum RBX::Feature::LeftRight> > >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Name const * const,enum RBX::Feature::TopBottom> > >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Name const * const,enum RBX::NormalId> > >;
-template class std::_Tmap_traits<RBX::Name const *,enum RBX::Feature::InOut,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Feature::InOut> >,0>;
-template class std::_Tmap_traits<RBX::Name const *,enum RBX::Feature::LeftRight,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Feature::LeftRight> >,0>;
-template class std::_Tmap_traits<RBX::Name const *,enum RBX::Feature::TopBottom,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Feature::TopBottom> >,0>;
-template class std::_Tmap_traits<RBX::Name const *,enum RBX::NormalId,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::NormalId> >,0>;
-template class std::_Tree<std::_Tmap_traits<RBX::Name const *,enum RBX::Feature::InOut,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Feature::InOut> >,0> >;
-template class std::_Tree<std::_Tmap_traits<RBX::Name const *,enum RBX::Feature::LeftRight,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Feature::LeftRight> >,0> >;
-template class std::_Tree<std::_Tmap_traits<RBX::Name const *,enum RBX::Feature::TopBottom,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Feature::TopBottom> >,0> >;
-template class std::_Tree<std::_Tmap_traits<RBX::Name const *,enum RBX::NormalId,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::NormalId> >,0> >;
-template class std::_Vector_const_iterator<enum RBX::Feature::InOut,std::allocator<enum RBX::Feature::InOut> >;
-template class std::_Vector_const_iterator<enum RBX::Feature::LeftRight,std::allocator<enum RBX::Feature::LeftRight> >;
-template class std::_Vector_const_iterator<enum RBX::Feature::TopBottom,std::allocator<enum RBX::Feature::TopBottom> >;
-template class std::_Vector_iterator<enum RBX::Feature::InOut,std::allocator<enum RBX::Feature::InOut> >;
-template class std::_Vector_iterator<enum RBX::Feature::LeftRight,std::allocator<enum RBX::Feature::LeftRight> >;
-template class std::_Vector_iterator<enum RBX::Feature::TopBottom,std::allocator<enum RBX::Feature::TopBottom> >;
-template class std::_Vector_val<enum RBX::NormalId,std::allocator<enum RBX::NormalId> >;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Name const *,enum RBX::Feature::InOut,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Feature::InOut> >,0> >::_Node *>;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Name const *,enum RBX::Feature::LeftRight,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Feature::LeftRight> >,0> >::_Node *>;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Name const *,enum RBX::Feature::TopBottom,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Feature::TopBottom> >,0> >::_Node *>;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Name const *,enum RBX::NormalId,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::NormalId> >,0> >::_Node *>;
-template class std::allocator<std::pair<RBX::Name const * const,enum RBX::Feature::InOut> >;
-template class std::allocator<std::pair<RBX::Name const * const,enum RBX::Feature::LeftRight> >;
-template class std::allocator<std::pair<RBX::Name const * const,enum RBX::Feature::TopBottom> >;
-template class std::map<RBX::Name const *,enum RBX::NormalId,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::NormalId> > >;
-template class std::vector<enum RBX::Feature::InOut,std::allocator<enum RBX::Feature::InOut> >;
-template class std::vector<enum RBX::Feature::LeftRight,std::allocator<enum RBX::Feature::LeftRight> >;
-template class std::vector<enum RBX::Feature::TopBottom,std::allocator<enum RBX::Feature::TopBottom> >;
-template class std::vector<enum RBX::NormalId,std::allocator<enum RBX::NormalId> >;
-
-template void RBX::Name::callDoDeclare<RBX::sVelocityMotor>();
-template void RBX::Name::callDoDeclare<RBX::sFeature>();
 
 namespace RBX
 {
@@ -491,14 +440,61 @@ namespace RBX
 	template Soundscape::SoundService* ServiceProvider::create<Soundscape::SoundService>() const;
 }
 
+template boost::slot<boost::function<void(boost::shared_ptr<RBX::Instance>)> >::slot(const VelocityMotorHoleBinder&);
+template class RBX::Reflection::TypedPropertyDescriptor<RBX::Hole *>;
+template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::Feature::InOut>;
+template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::Feature::LeftRight>;
+template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::Feature::TopBottom>;
+template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::NormalId>;
+template class boost::_bi::list1<boost::_bi::value<RBX::VelocityMotor *> >;
+template class boost::_bi::storage1<boost::_bi::value<RBX::VelocityMotor *> >;
+template class boost::_bi::value<RBX::VelocityMotor *>;
+template class boost::_mfi::mf0<void,RBX::VelocityMotor>;
+template class boost::shared_ptr<RBX::Hole>;
+template class boost::shared_ptr<RBX::VelocityMotor>;
+template class boost::shared_ptr<boost::signals::detail::slot_base::data_t>;
+template class std::_Container_base_aux_alloc_real<std::allocator<enum RBX::Feature::InOut> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<enum RBX::Feature::LeftRight> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<enum RBX::Feature::TopBottom> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<enum RBX::NormalId> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Name const * const,enum RBX::Feature::InOut> > >;
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Name const * const,enum RBX::Feature::LeftRight> > >;
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Name const * const,enum RBX::Feature::TopBottom> > >;
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Name const * const,enum RBX::NormalId> > >;
+template class std::_Tmap_traits<RBX::Name const *,enum RBX::Feature::InOut,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Feature::InOut> >,0>;
+template class std::_Tmap_traits<RBX::Name const *,enum RBX::Feature::LeftRight,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Feature::LeftRight> >,0>;
+template class std::_Tmap_traits<RBX::Name const *,enum RBX::Feature::TopBottom,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Feature::TopBottom> >,0>;
+template class std::_Tmap_traits<RBX::Name const *,enum RBX::NormalId,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::NormalId> >,0>;
+template class std::_Tree<std::_Tmap_traits<RBX::Name const *,enum RBX::Feature::InOut,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Feature::InOut> >,0> >;
+template class std::_Tree<std::_Tmap_traits<RBX::Name const *,enum RBX::Feature::LeftRight,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Feature::LeftRight> >,0> >;
+template class std::_Tree<std::_Tmap_traits<RBX::Name const *,enum RBX::Feature::TopBottom,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Feature::TopBottom> >,0> >;
+template class std::_Tree<std::_Tmap_traits<RBX::Name const *,enum RBX::NormalId,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::NormalId> >,0> >;
+template class std::_Vector_const_iterator<enum RBX::Feature::InOut,std::allocator<enum RBX::Feature::InOut> >;
+template class std::_Vector_const_iterator<enum RBX::Feature::LeftRight,std::allocator<enum RBX::Feature::LeftRight> >;
+template class std::_Vector_const_iterator<enum RBX::Feature::TopBottom,std::allocator<enum RBX::Feature::TopBottom> >;
+template class std::_Vector_iterator<enum RBX::Feature::InOut,std::allocator<enum RBX::Feature::InOut> >;
+template class std::_Vector_iterator<enum RBX::Feature::LeftRight,std::allocator<enum RBX::Feature::LeftRight> >;
+template class std::_Vector_iterator<enum RBX::Feature::TopBottom,std::allocator<enum RBX::Feature::TopBottom> >;
+template class std::_Vector_val<enum RBX::NormalId,std::allocator<enum RBX::NormalId> >;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Name const *,enum RBX::Feature::InOut,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Feature::InOut> >,0> >::_Node *>;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Name const *,enum RBX::Feature::LeftRight,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Feature::LeftRight> >,0> >::_Node *>;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Name const *,enum RBX::Feature::TopBottom,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Feature::TopBottom> >,0> >::_Node *>;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Name const *,enum RBX::NormalId,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::NormalId> >,0> >::_Node *>;
+template class std::allocator<std::pair<RBX::Name const * const,enum RBX::Feature::InOut> >;
+template class std::allocator<std::pair<RBX::Name const * const,enum RBX::Feature::LeftRight> >;
+template class std::allocator<std::pair<RBX::Name const * const,enum RBX::Feature::TopBottom> >;
+template class std::map<RBX::Name const *,enum RBX::NormalId,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::NormalId> > >;
+template class std::vector<enum RBX::Feature::InOut,std::allocator<enum RBX::Feature::InOut> >;
+template class std::vector<enum RBX::Feature::LeftRight,std::allocator<enum RBX::Feature::LeftRight> >;
+template class std::vector<enum RBX::Feature::TopBottom,std::allocator<enum RBX::Feature::TopBottom> >;
+template class std::vector<enum RBX::NormalId,std::allocator<enum RBX::NormalId> >;
+template void RBX::Name::callDoDeclare<RBX::sVelocityMotor>();
+template void RBX::Name::callDoDeclare<RBX::sFeature>();
 template boost::shared_ptr<RBX::Visit> RBX::Creatable<RBX::Instance>::create<RBX::Visit>();
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Visit, RBX::Instance, RBX::sVisit>::Creator::create() const;
-
 template boost::detail::shared_count::shared_count(RBX::GameSettings*, RBX::Creatable<RBX::Instance>::Deleter);
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::GameSettings, RBX::GlobalSettings::Item, RBX::sGameSettings>::Creator::create() const;
-
 template class boost::shared_ptr<RBX::ChangeHistoryService>;
 template class boost::shared_ptr<RBX::GameSettings>;
 template class boost::shared_ptr<RBX::Soundscape::SoundService>;
 template class boost::shared_ptr<RBX::Visit>;
-

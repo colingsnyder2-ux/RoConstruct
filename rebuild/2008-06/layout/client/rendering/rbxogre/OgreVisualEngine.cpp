@@ -57,9 +57,6 @@
 #include <stdexcept>
 #include <stdio.h>
 
-template class std::vector<float>;
-template void std::sort<float*>(float*, float*);
-
 namespace Ogre
 {
 
@@ -492,6 +489,9 @@ void VisualEngine::initialize(int api, HWND hwnd, int width, int height, int ant
 } // namespace Ogre
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
+
+template class std::vector<float>;
+template void std::sort<float*>(float*, float*);
 template class Ogre::MapIterator<std::map<unsigned long,Ogre::SharedPtr<Ogre::Resource>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const ,Ogre::SharedPtr<Ogre::Resource> > > > >;
 template class std::_Tree<std::_Tmap_traits<unsigned long,Ogre::SharedPtr<Ogre::Resource>,std::less<unsigned long>,std::allocator<std::pair<unsigned long const ,Ogre::SharedPtr<Ogre::Resource> > >,0> >;
 template class std::pair<float *,float *>;

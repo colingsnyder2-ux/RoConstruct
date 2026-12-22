@@ -218,9 +218,6 @@ namespace RBX
 }
 
 // Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
-template void RBX::Name::callDoDeclare<RBX::sShirtGraphic>();
-template void RBX::Name::callDoDeclare<RBX::sClothing>();
-template void RBX::Name::callDoDeclare<RBX::sSkin>();
 
 extern "C" void __fastcall fn_005d3bc0(void* self);
 
@@ -240,3 +237,6 @@ extern "C" void __fastcall fn_005d5690(Local_005d5690* self, int unusedEdx)
     self->~Local_005d5690();
 }
 
+template void RBX::Name::callDoDeclare<RBX::sShirtGraphic>();
+template void RBX::Name::callDoDeclare<RBX::sClothing>();
+template void RBX::Name::callDoDeclare<RBX::sSkin>();

@@ -89,8 +89,9 @@ namespace RBX
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
-template class RBX::Reflection::TSignalDesc<void(double)>;
-template class boost::function<void(double),std::allocator<void> >;
 template class boost::signal1<void,double,boost::last_value<void>,int,std::less<int>,
     boost::function<void(double),std::allocator<void> > >;
+
+template class RBX::Reflection::TSignalDesc<void(double)>;
+template class boost::function<void(double),std::allocator<void> >;
 template void RBX::Name::callDoDeclare<RBX::sDoubleValue>();

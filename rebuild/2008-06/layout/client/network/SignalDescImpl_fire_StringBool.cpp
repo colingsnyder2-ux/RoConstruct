@@ -25,8 +25,6 @@
 using namespace RBX;
 using namespace RBX::Reflection;
 
-template void SignalDescImpl<2, void(std::string, bool)>::fire(SignalSource*, std::string, bool);
-
 namespace
 {
 	typedef void Sig3(std::string, int, std::string);
@@ -45,3 +43,5 @@ extern "C" void __fastcall fire3_004a0f00(TSignalDesc<Sig3>* self, int unusedEdx
 {
 	static_cast<Fire3Access*>(self)->fire3(source, a, b, c);
 }
+
+template void SignalDescImpl<2, void(std::string, bool)>::fire(SignalSource*, std::string, bool);

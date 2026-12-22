@@ -346,8 +346,6 @@ extern "C" int __fastcall fn_005ee310(void* self, int unusedEdx, void* object)
     return -1;
 }
 
-template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sFunctions>();
-
 // 2008-06 native StringConverter<SurfaceType>::convertToValue/convertToString (inactive).
 // Uses EnumDesc<SurfaceType>::singleton() for string<->enum conversion.
 
@@ -365,3 +363,5 @@ namespace RBX
         return Reflection::EnumDesc<SurfaceType>::singleton().convertToString(value);
     }
 }
+
+template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sFunctions>();

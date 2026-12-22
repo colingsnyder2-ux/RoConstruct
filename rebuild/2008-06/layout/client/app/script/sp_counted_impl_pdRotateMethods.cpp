@@ -11,7 +11,6 @@ namespace RBX
 		return Creatable<Instance>::create<Class>();
 	}
 }
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Rotate, RBX::JointInstance, RBX::sRotate>::Creator::create() const;
 
 extern "C" char g_00846144[];   // INFERRED: unnamed global at 0x00846144 in the original
 extern "C" char g_00849d14[];   // INFERRED: unnamed global at 0x00849d14 in the original
@@ -186,3 +185,5 @@ extern "C" Local_005d31b0* __fastcall fn_005d31b0(Local_005d31b0* self, int unus
     cleanup.object = 0;
     return self;
 }
+
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Rotate, RBX::JointInstance, RBX::sRotate>::Creator::create() const;

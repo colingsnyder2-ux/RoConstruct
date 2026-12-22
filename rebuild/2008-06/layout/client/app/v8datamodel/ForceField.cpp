@@ -121,10 +121,8 @@ namespace RBX
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template class boost::_bi::value<RBX::Adorn *>;
 
 // Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
-template void RBX::Name::callDoDeclare<RBX::sForceField>();
 
 // 2008-06 native ServiceProvider / Creatable / FactoryProduct template instances in the CRobloxWnd unit (application
 // range 00454000..00460000, inactive). Verified by tests/record_native_app_unit454_2008.py. All headers are read-only.
@@ -226,12 +224,13 @@ namespace RBX
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template class boost::shared_ptr<RBX::Camera>;
-template class boost::shared_ptr<RBX::ControllerService>;
 
 // 0045d950 ?create@Creator@?$FactoryProduct@VControllerService@RBX@@VInstance@2@$1?sControllerService@2@3PADA@RBX@@UBE?AV?$shared_p: explicit template instantiation (template_instances.py, byte-proved standalone)
 
 // 0045c580 ??$create@VControllerService@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VControllerService@RBX@@@boost@@XZ: explicit template instantiation (template_instances.py, byte-proved standalone)
 
+template class boost::_bi::value<RBX::Adorn *>;
+template void RBX::Name::callDoDeclare<RBX::sForceField>();
+template class boost::shared_ptr<RBX::Camera>;
+template class boost::shared_ptr<RBX::ControllerService>;
 template boost::shared_ptr<RBX::ControllerService> RBX::Creatable<RBX::Instance>::create<RBX::ControllerService>();
-

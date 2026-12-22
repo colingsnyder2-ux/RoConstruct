@@ -87,8 +87,6 @@ inline bool RBX::Reflection::TypedPropertyDescriptor<RBX::BrickColor>::equalValu
 	return getValue(a) == getValue(b);
 }
 
-template class boost::any::holder<RBX::BrickColor>;
-template bool RBX::Reflection::Value::isType<RBX::BrickColor>() const;
 template RBX::Reflection::TypedPropertyDescriptor<RBX::BrickColor>::TypedPropertyDescriptor(
 	RBX::Reflection::ClassDescriptor&, const char*, const char*,
 	std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<RBX::BrickColor>::GetSet>,
@@ -96,21 +94,21 @@ template RBX::Reflection::TypedPropertyDescriptor<RBX::BrickColor>::TypedPropert
 template boost::shared_ptr<RBX::ModelInstance> boost::shared_dynamic_cast<RBX::ModelInstance, RBX::Instance>(
 	const boost::shared_ptr<RBX::Instance>&);
 
-template boost::any& boost::any::operator=<RBX::BrickColor>(const RBX::BrickColor&);
-template const RBX::BrickColor& boost::any_cast<const RBX::BrickColor&>(const boost::any&);
-template RBX::Reflection::Value& RBX::Reflection::Value::operator=<RBX::BrickColor>(const RBX::BrickColor&);
-
-template RBX::Backpack* RBX::Instance::findFirstChildOfType<RBX::Backpack>() const;
-template boost::shared_ptr<RBX::Backpack> RBX::Creatable<RBX::Instance>::create<RBX::Backpack>();
-template boost::shared_ptr<RBX::TimerService> RBX::Creatable<RBX::Instance>::create<RBX::TimerService>();
-
-template class RBX::DescribedCreatable<RBX::Network::Player, RBX::Instance, RBX::Network::sPlayer>;
-
 template class RBX::Reflection::PropDescriptor<RBX::Network::Player, std::string>::GetSetImpl<
 	std::string (RBX::Network::Player::*)() const, void (RBX::Network::Player::*)(const std::string&)>;
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
+
+template class boost::any::holder<RBX::BrickColor>;
+template bool RBX::Reflection::Value::isType<RBX::BrickColor>() const;
+template boost::any& boost::any::operator=<RBX::BrickColor>(const RBX::BrickColor&);
+template const RBX::BrickColor& boost::any_cast<const RBX::BrickColor&>(const boost::any&);
+template RBX::Reflection::Value& RBX::Reflection::Value::operator=<RBX::BrickColor>(const RBX::BrickColor&);
+template RBX::Backpack* RBX::Instance::findFirstChildOfType<RBX::Backpack>() const;
+template boost::shared_ptr<RBX::Backpack> RBX::Creatable<RBX::Instance>::create<RBX::Backpack>();
+template boost::shared_ptr<RBX::TimerService> RBX::Creatable<RBX::Instance>::create<RBX::TimerService>();
+template class RBX::DescribedCreatable<RBX::Network::Player, RBX::Instance, RBX::Network::sPlayer>;
 template class RBX::Reflection::TypedPropertyDescriptor<bool>;
 template class RBX::Reflection::TypedPropertyDescriptor<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >;
 template class boost::function0<void,std::allocator<boost::function_base> >;

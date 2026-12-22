@@ -25,14 +25,10 @@
 #include "util/Utilities.h"
 #include "RenderLib/TextureProxy2008.h"
 
-template class std::map<std::string, Ogre::MeshPtr>;
 template class std::_Tree<std::_Tmap_traits<std::string, Ogre::MeshPtr, std::less<std::string>,
                                             std::allocator<std::pair<const std::string, Ogre::MeshPtr> >, false> >;
-template class std::map<std::string, Ogre::SceneNode*>;
 template class std::_Tree<std::_Tmap_traits<std::string, Ogre::SceneNode*, std::less<std::string>,
                                             std::allocator<std::pair<const std::string, Ogre::SceneNode*> >, false> >;
-template class std::vector<Ogre::RbxSubEntity*>;
-template class std::vector<Ogre::SceneNode*>;
 
 namespace RBX
 {
@@ -95,6 +91,11 @@ namespace RBX
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
+
+template class std::map<std::string, Ogre::MeshPtr>;
+template class std::map<std::string, Ogre::SceneNode*>;
+template class std::vector<Ogre::RbxSubEntity*>;
+template class std::vector<Ogre::SceneNode*>;
 template class std::_Container_base_aux_alloc_real<std::allocator<Ogre::RbxSubEntity *> >;
 template class std::_Container_base_aux_alloc_real<std::allocator<Ogre::SceneNode *> >;
 template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,Ogre::MeshPtr> > >;

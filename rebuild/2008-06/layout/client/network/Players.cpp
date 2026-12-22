@@ -515,7 +515,6 @@ namespace RBX
 
 // 00496ff0: std::list<ChatMessage>::_Incsize (max_size 0x38e38e3 = ~0u / 0x48,
 // "list<T> too long"); its only caller is the chatHistory push 0049d630 (Players::addChatMessage, not built here).
-template void std::list<RBX::Network::ChatMessage>::_Incsize(std::list<RBX::Network::ChatMessage>::size_type);
 
 bool RBX::Network::Players::superSafeOn() const
 {
@@ -532,14 +531,6 @@ namespace RBX
 } }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template class boost::scoped_ptr<RBX::Network::Players::Plugin>;
-template class boost::shared_ptr<RBX::Network::AbuseReporter::data>;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::Network::Players,RBX::Network::ChatMessage> *> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::Network::Players,RBX::SuperSafeChanged> *> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Network::ChatMessage> >;
-template class std::allocator<RBX::Network::ChatMessage>;
-template class std::allocator<std::_List_nod<RBX::Network::ChatMessage,std::allocator<RBX::Network::ChatMessage> >::_Node *>;
-template class std::vector<RBX::Listener<RBX::Network::Players,RBX::SuperSafeChanged> *,std::allocator<RBX::Listener<RBX::Network::Players,RBX::SuperSafeChanged> *> >;
 
 // 2008-06 native Reflection::BoundFuncDesc<Class, Function, N> explicit instances with Value::set<T> inlined (value-set-inline
 // overlay of reflection/type.h) (inactive): execute() and the
@@ -549,16 +540,6 @@ template class std::vector<RBX::Listener<RBX::Network::Players,RBX::SuperSafeCha
 
 using namespace RBX;
 using namespace RBX::Reflection;
-
-template class BoundFuncDesc<Network::Server, int(void), 0>;
-template class BoundFuncDesc<Instance, bool(boost::shared_ptr<Instance>), 1>;
-template class BoundFuncDesc<Lighting, float(void), 0>;
-template class BoundFuncDesc<Lighting, G3D::Vector3(void), 0>;
-template class BoundFuncDesc<PartInstance, float(void), 0>;
-template class BoundFuncDesc<ScriptContext, void(double), 1>;
-template class BoundFuncDesc<Workspace, void(boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >), 1>;
-template class BoundFuncDesc<BodyPosition, G3D::Vector3(void), 0>;
-template class BoundFuncDesc<BodyVelocity, G3D::Vector3(void), 0>;
 
 struct Fn0049d450Self {
     char padding[0x1ac];
@@ -592,3 +573,22 @@ extern "C" void __fastcall fn_00629ac0(RBX::ClickDetector* self, int unusedEdx, 
         }
     }
 }
+
+template void std::list<RBX::Network::ChatMessage>::_Incsize(std::list<RBX::Network::ChatMessage>::size_type);
+template class boost::scoped_ptr<RBX::Network::Players::Plugin>;
+template class boost::shared_ptr<RBX::Network::AbuseReporter::data>;
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::Network::Players,RBX::Network::ChatMessage> *> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::Network::Players,RBX::SuperSafeChanged> *> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Network::ChatMessage> >;
+template class std::allocator<RBX::Network::ChatMessage>;
+template class std::allocator<std::_List_nod<RBX::Network::ChatMessage,std::allocator<RBX::Network::ChatMessage> >::_Node *>;
+template class std::vector<RBX::Listener<RBX::Network::Players,RBX::SuperSafeChanged> *,std::allocator<RBX::Listener<RBX::Network::Players,RBX::SuperSafeChanged> *> >;
+template class BoundFuncDesc<Network::Server, int(void), 0>;
+template class BoundFuncDesc<Instance, bool(boost::shared_ptr<Instance>), 1>;
+template class BoundFuncDesc<Lighting, float(void), 0>;
+template class BoundFuncDesc<Lighting, G3D::Vector3(void), 0>;
+template class BoundFuncDesc<PartInstance, float(void), 0>;
+template class BoundFuncDesc<ScriptContext, void(double), 1>;
+template class BoundFuncDesc<Workspace, void(boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >), 1>;
+template class BoundFuncDesc<BodyPosition, G3D::Vector3(void), 0>;
+template class BoundFuncDesc<BodyVelocity, G3D::Vector3(void), 0>;

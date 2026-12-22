@@ -292,20 +292,6 @@ namespace RBX
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
-template class RBX::Reflection::EnumDesc<enum RBX::HopperBin::BinType>;
-template class RBX::Reflection::SignalDescImpl<0,void(void)>;
-template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::HopperBin::BinType>;
-template class std::_Container_base_aux_alloc_real<std::allocator<enum RBX::HopperBin::BinType> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Name const * const,enum RBX::HopperBin::BinType> > >;
-template class std::_Tmap_traits<RBX::Name const *,enum RBX::HopperBin::BinType,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::HopperBin::BinType> >,0>;
-template class std::_Tree<std::_Tmap_traits<RBX::Name const *,enum RBX::HopperBin::BinType,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::HopperBin::BinType> >,0> >;
-template class std::_Vector_val<enum RBX::HopperBin::BinType,std::allocator<enum RBX::HopperBin::BinType> >;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Name const *,enum RBX::HopperBin::BinType,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::HopperBin::BinType> >,0> >::_Node *>;
-template class std::map<RBX::Name const *,enum RBX::HopperBin::BinType,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::HopperBin::BinType> > >;
-template class std::vector<enum RBX::HopperBin::BinType,std::allocator<enum RBX::HopperBin::BinType> >;
-
-template void RBX::Name::callDoDeclare<RBX::sHopperBin>();
-template void RBX::Name::callDoDeclare<RBX::sBackpackItem>();
 
 // INFERRED: 0x802890 is the import slot for MSVCR90!_invalid_parameter_noinfo,
 // modelled as a function pointer variable, as in the byte-exact analog.
@@ -385,3 +371,16 @@ extern "C" void* __fastcall fn_005cfc30(Service* self, int unusedEdx)
 	return 0;
 }
 
+template class RBX::Reflection::EnumDesc<enum RBX::HopperBin::BinType>;
+template class RBX::Reflection::SignalDescImpl<0,void(void)>;
+template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::HopperBin::BinType>;
+template class std::_Container_base_aux_alloc_real<std::allocator<enum RBX::HopperBin::BinType> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Name const * const,enum RBX::HopperBin::BinType> > >;
+template class std::_Tmap_traits<RBX::Name const *,enum RBX::HopperBin::BinType,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::HopperBin::BinType> >,0>;
+template class std::_Tree<std::_Tmap_traits<RBX::Name const *,enum RBX::HopperBin::BinType,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::HopperBin::BinType> >,0> >;
+template class std::_Vector_val<enum RBX::HopperBin::BinType,std::allocator<enum RBX::HopperBin::BinType> >;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Name const *,enum RBX::HopperBin::BinType,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::HopperBin::BinType> >,0> >::_Node *>;
+template class std::map<RBX::Name const *,enum RBX::HopperBin::BinType,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::HopperBin::BinType> > >;
+template class std::vector<enum RBX::HopperBin::BinType,std::allocator<enum RBX::HopperBin::BinType> >;
+template void RBX::Name::callDoDeclare<RBX::sHopperBin>();
+template void RBX::Name::callDoDeclare<RBX::sBackpackItem>();

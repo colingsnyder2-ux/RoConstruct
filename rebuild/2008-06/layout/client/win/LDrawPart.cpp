@@ -62,10 +62,6 @@ bool LDrawCommand::writeShape(std::ostream& out, const NativeRobloxPart* part) c
 }
 } }
 
-template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sMember>();
-
-template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sMember>();
-
 namespace RBX { namespace LDraw2Lua {
 bool LDrawCommand::writeTransform(std::ostream& out, std::string offset) const
 {
@@ -84,3 +80,6 @@ bool LDrawCommand::writeTransform(std::ostream& out, std::string offset) const
     return false;
 }
 } }
+
+template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sMember>();
+template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sMember>();

@@ -120,6 +120,36 @@ namespace RBX
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
+
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
+
+// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
+
+// INFERRED: object layout unknown; only vtable slots at the offsets the code writes are modeled.
+// INFERRED: original is a __thiscall member (ecx = this, plain ret), so it is modeled as a member function, not a free __fastcall.
+struct Local_004a9d00
+{
+    unsigned long data[50];
+    void fn_004a9d00();
+    void fn_004a9b70();
+};
+
+void Local_004a9d00::fn_004a9d00()
+{
+    data[0] = 0x824074;
+    data[4] = 0x824068;
+    data[5] = 0x824060;
+    data[8] = 0x824058;
+    data[9] = 0x824048;
+    data[17] = 0x824038;
+    data[25] = 0x824028;
+    data[33] = 0x824018;
+    data[41] = 0x824008;
+    data[49] = 0x823ff8;
+    *(unsigned long*)0x9706d0 = 0;
+    fn_004a9b70();
+}
+
 template class RBX::AbstractFactoryProduct<RBX::Instance>;
 template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::NetworkSettings::PhysicsReceiveMethod>;
 template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::NetworkSettings::PhysicsSendMethod>;
@@ -196,8 +226,6 @@ template class std::vector<enum RBX::NetworkSettings::PhysicsReceiveMethod,std::
 template class std::vector<enum RBX::NetworkSettings::PhysicsSendMethod,std::allocator<enum RBX::NetworkSettings::PhysicsSendMethod> >;
 template class std::vector<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >;
 template class std::vector<unsigned int,std::allocator<unsigned int> >;
-
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class std::_Container_base_aux_alloc_real<std::allocator<char> >;
 template class std::_Deque_const_iterator<char,std::allocator<char>,0>;
 template class std::_Deque_iterator<char,std::allocator<char>,0>;
@@ -262,31 +290,4 @@ template class std::reverse_iterator<std::_Vector_iterator<enum RBX::NetworkSett
 template class std::reverse_iterator<std::_Vector_iterator<enum RBX::NetworkSettings::PhysicsSendMethod,std::allocator<enum RBX::NetworkSettings::PhysicsSendMethod> > >;
 template class std::reverse_iterator<std::_Vector_iterator<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >;
 template class std::reverse_iterator<std::_Vector_iterator<unsigned int,std::allocator<unsigned int> > >;
-
-// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
 template void RBX::Name::callDoDeclare<RBX::sNetworkSettings>();
-
-// INFERRED: object layout unknown; only vtable slots at the offsets the code writes are modeled.
-// INFERRED: original is a __thiscall member (ecx = this, plain ret), so it is modeled as a member function, not a free __fastcall.
-struct Local_004a9d00
-{
-    unsigned long data[50];
-    void fn_004a9d00();
-    void fn_004a9b70();
-};
-
-void Local_004a9d00::fn_004a9d00()
-{
-    data[0] = 0x824074;
-    data[4] = 0x824068;
-    data[5] = 0x824060;
-    data[8] = 0x824058;
-    data[9] = 0x824048;
-    data[17] = 0x824038;
-    data[25] = 0x824028;
-    data[33] = 0x824018;
-    data[41] = 0x824008;
-    data[49] = 0x823ff8;
-    *(unsigned long*)0x9706d0 = 0;
-    fn_004a9b70();
-}

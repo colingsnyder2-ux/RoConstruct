@@ -299,11 +299,6 @@ namespace RBX
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
-template class std::_Vector_const_iterator<RBX::BrickColor,std::allocator<RBX::BrickColor> >;
-template class std::_Vector_iterator<RBX::BrickColor,std::allocator<RBX::BrickColor> >;
-template class std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4> >;
-template class std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4uint8> >;
-template class std::allocator<std::pair<enum RBX::BrickColor::Number const ,std::string > >;
 
 namespace RBX
 {
@@ -313,19 +308,6 @@ namespace RBX
 		return map;
 	}
 }
-
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::BrickColor> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4> > >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4uint8> > >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<enum RBX::BrickColor::Number const ,int> > >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<enum RBX::BrickColor::Number const ,std::string > > >;
-template class std::_Vector_val<RBX::BrickColor,std::allocator<RBX::BrickColor> >;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<enum RBX::BrickColor::Number,G3D::Color4,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4> >,0> >::_Node *>;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<enum RBX::BrickColor::Number,G3D::Color4uint8,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4uint8> >,0> >::_Node *>;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<enum RBX::BrickColor::Number,int,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,int> >,0> >::_Node *>;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<enum RBX::BrickColor::Number,std::string,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,std::string > >,0> >::_Node *>;
-template class std::map<enum RBX::BrickColor::Number,G3D::Color4,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4> > >;
-template class std::map<enum RBX::BrickColor::Number,int,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,int> > >;
 
 namespace RBX
 {
@@ -416,13 +398,6 @@ namespace RBX
 
 }
 
-template class std::_Tree<std::_Tmap_traits<enum RBX::BrickColor::Number,G3D::Color4,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4> >,0> >;
-template class std::_Tree<std::_Tmap_traits<enum RBX::BrickColor::Number,G3D::Color4uint8,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4uint8> >,0> >;
-template class std::_Tree<std::_Tmap_traits<enum RBX::BrickColor::Number,int,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,int> >,0> >;
-template class std::_Tree<std::_Tmap_traits<enum RBX::BrickColor::Number,std::string,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,std::string > >,0> >;
-template class std::allocator<std::pair<enum RBX::BrickColor::Number const ,int> >;
-template class std::vector<RBX::BrickColor,std::allocator<RBX::BrickColor> >;
-
 typedef boost::shared_ptr<RBX::Instance> InstancePtr;
 typedef boost::function1<void, InstancePtr, std::allocator<void> > InstanceFn1;
 typedef boost::slot<boost::function<void(InstancePtr)> > InstanceSlot;
@@ -435,14 +410,6 @@ INST(Seat)
 
 // retry
 
-template class boost::_bi::bind_t<std::string,std::string (__cdecl*)(std::string),boost::_bi::list1<boost::_bi::value<std::string > > >;
-
-template class boost::_bi::bind_t<std::string,std::string (__cdecl*)(std::string),boost::_bi::list1<boost::_bi::value<std::string > > >;
-
-template class boost::detail::function::void_function_obj_invoker0<boost::_bi::bind_t<std::string,std::string (__cdecl*)(std::string),boost::_bi::list1<boost::_bi::value<std::string > > >,void>;
-
-template class RBX::Reflection::BoundFuncDesc<RBX::RunService,void(void),0>;
-
 namespace RBX
 {
 
@@ -453,4 +420,31 @@ namespace RBX
 typedef boost::_bi::bind_t<std::string, std::string (__cdecl *)(std::string),
 	boost::_bi::list1<boost::_bi::value<std::string> > > StringBind;
 
+template class std::_Vector_const_iterator<RBX::BrickColor,std::allocator<RBX::BrickColor> >;
+template class std::_Vector_iterator<RBX::BrickColor,std::allocator<RBX::BrickColor> >;
+template class std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4> >;
+template class std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4uint8> >;
+template class std::allocator<std::pair<enum RBX::BrickColor::Number const ,std::string > >;
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::BrickColor> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4> > >;
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4uint8> > >;
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<enum RBX::BrickColor::Number const ,int> > >;
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<enum RBX::BrickColor::Number const ,std::string > > >;
+template class std::_Vector_val<RBX::BrickColor,std::allocator<RBX::BrickColor> >;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<enum RBX::BrickColor::Number,G3D::Color4,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4> >,0> >::_Node *>;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<enum RBX::BrickColor::Number,G3D::Color4uint8,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4uint8> >,0> >::_Node *>;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<enum RBX::BrickColor::Number,int,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,int> >,0> >::_Node *>;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<enum RBX::BrickColor::Number,std::string,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,std::string > >,0> >::_Node *>;
+template class std::map<enum RBX::BrickColor::Number,G3D::Color4,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4> > >;
+template class std::map<enum RBX::BrickColor::Number,int,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,int> > >;
+template class std::_Tree<std::_Tmap_traits<enum RBX::BrickColor::Number,G3D::Color4,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4> >,0> >;
+template class std::_Tree<std::_Tmap_traits<enum RBX::BrickColor::Number,G3D::Color4uint8,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,G3D::Color4uint8> >,0> >;
+template class std::_Tree<std::_Tmap_traits<enum RBX::BrickColor::Number,int,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,int> >,0> >;
+template class std::_Tree<std::_Tmap_traits<enum RBX::BrickColor::Number,std::string,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,std::string > >,0> >;
+template class std::allocator<std::pair<enum RBX::BrickColor::Number const ,int> >;
+template class std::vector<RBX::BrickColor,std::allocator<RBX::BrickColor> >;
+template class boost::_bi::bind_t<std::string,std::string (__cdecl*)(std::string),boost::_bi::list1<boost::_bi::value<std::string > > >;
+template class boost::_bi::bind_t<std::string,std::string (__cdecl*)(std::string),boost::_bi::list1<boost::_bi::value<std::string > > >;
+template class boost::detail::function::void_function_obj_invoker0<boost::_bi::bind_t<std::string,std::string (__cdecl*)(std::string),boost::_bi::list1<boost::_bi::value<std::string > > >,void>;
+template class RBX::Reflection::BoundFuncDesc<RBX::RunService,void(void),0>;
 template void boost::function0<void, std::allocator<void> >::assign_to<StringBind>(const StringBind&);

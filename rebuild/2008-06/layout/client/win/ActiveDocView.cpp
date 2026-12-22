@@ -5,7 +5,6 @@ ActiveDocView::ActiveDocView() { activeDocViews.insert(this); }
 ActiveDocView::~ActiveDocView() { activeDocViews.erase(this); }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template class std::pair<std::_Tree<std::_Tset_traits<ActiveDocView *,std::less<ActiveDocView *>,std::allocator<ActiveDocView *>,0> >::iterator,std::_Tree<std::_Tset_traits<ActiveDocView *,std::less<ActiveDocView *>,std::allocator<ActiveDocView *>,0> >::iterator>;
 
 void ActiveDocView::refresh()
 {
@@ -36,6 +35,8 @@ void setCurrentDocument(bool makeCurrent, CRobloxDoc* document) {
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
+
+template class std::pair<std::_Tree<std::_Tset_traits<ActiveDocView *,std::less<ActiveDocView *>,std::allocator<ActiveDocView *>,0> >::iterator,std::_Tree<std::_Tset_traits<ActiveDocView *,std::less<ActiveDocView *>,std::allocator<ActiveDocView *>,0> >::iterator>;
 template class std::_Container_base_aux_alloc_real<std::allocator<ActiveDocView *> >;
 template class std::allocator<ActiveDocView *>;
 template class std::allocator<std::_Tree_nod<std::_Tset_traits<ActiveDocView *,std::less<ActiveDocView *>,std::allocator<ActiveDocView *>,0> >::_Node *>;

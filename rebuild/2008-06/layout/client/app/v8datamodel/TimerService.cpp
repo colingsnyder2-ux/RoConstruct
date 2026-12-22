@@ -85,12 +85,8 @@ namespace RBX
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::TimerService::Item> >;
-template class std::allocator<RBX::TimerService::Item>;
-template class std::allocator<std::_List_nod<RBX::TimerService::Item,std::allocator<RBX::TimerService::Item> >::_Node *>;
 
 // Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
-template void RBX::Name::callDoDeclare<RBX::sTimerService>();
 
 // 2008-06 native rows of the Humanoid Creatable instances inside the application range 0048c000..00498000 (inactive).
 // Verified by tests/record_native_app_unit48c_2008.py. Built against the native 2008 humanoid/Humanoid2008.h (sizeof
@@ -110,9 +106,12 @@ namespace RBX
 	}
 }
 
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
+
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::TimerService::Item> >;
+template class std::allocator<RBX::TimerService::Item>;
+template class std::allocator<std::_List_nod<RBX::TimerService::Item,std::allocator<RBX::TimerService::Item> >::_Node *>;
+template void RBX::Name::callDoDeclare<RBX::sTimerService>();
 template boost::shared_ptr<RBX::Humanoid> RBX::Creatable<RBX::Instance>::create<RBX::Humanoid>();
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Humanoid, RBX::Instance, RBX::sHumanoid>::Creator::create() const;
-
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class boost::shared_ptr<RBX::Humanoid>;
-

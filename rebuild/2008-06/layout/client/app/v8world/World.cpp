@@ -341,8 +341,6 @@ namespace RBX
 
 }
 
-template void RBX::Name::callDoDeclare<RBX::sLocalBackpack>();
-
 // 2008-06 native row of the physics-replication sender unit inside 004c8000..004d4000 (inactive): the static
 // ServiceProvider::create<PhysicsService>(const Instance*) 004cd8d0 that PhysicsSender::step 004cd920 calls
 // (004cd94f) before shared_from 00618a40. Verified by tests/record_native_app_unit4c8_2008.py.
@@ -367,3 +365,5 @@ namespace RBX
 
 	template PhysicsService* ServiceProvider::create<PhysicsService>(const Instance* context);
 }
+
+template void RBX::Name::callDoDeclare<RBX::sLocalBackpack>();

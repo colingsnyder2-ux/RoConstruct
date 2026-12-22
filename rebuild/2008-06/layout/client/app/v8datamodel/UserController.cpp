@@ -372,12 +372,8 @@ namespace RBX
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template class RBX::ComputeProp<G3D::ReferenceCountedPointer<RBX::Controller>,RBX::PVInstance>;
-template class boost::shared_ptr<RBX::PVInstance const >;
-template class boost::weak_ptr<RBX::ControllerService>;
 
 // Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
-template void RBX::Name::callDoDeclare<RBX::sControllerService>();
 
 namespace RBX {
 class HandleHitTest {
@@ -451,4 +447,9 @@ extern "C" HolderClone* __fastcall fn_00555f70(HolderClone* self, int unusedEdx)
 // INFERRED: std::allocator<void> (signal path: caller 00639b00) over the byte-identical [('ctor', 'functionN', 'fb')]
 
 typedef RBX::Reflection::SignalDescImpl<1,void (int)>::GenericSlotAdapter F;
+
+template class RBX::ComputeProp<G3D::ReferenceCountedPointer<RBX::Controller>,RBX::PVInstance>;
+template class boost::shared_ptr<RBX::PVInstance const >;
+template class boost::weak_ptr<RBX::ControllerService>;
+template void RBX::Name::callDoDeclare<RBX::sControllerService>();
 template boost::function1<void, int, std::allocator<void> >::function1(F, boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);

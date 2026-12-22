@@ -326,11 +326,6 @@ namespace RBX
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
-template class RBX::Listener<RBX::Instance,RBX::DescendantAdded>;
-template class RBX::Listener<RBX::Instance,RBX::DescendantRemoving>;
-template class RBX::Listener<RBX::Network::Player,RBX::Network::CharacterAdded>;
-template class RBX::Listener<RBX::Network::Player,RBX::Network::CharacterRemoving>;
-template class boost::shared_ptr<RBX::LocalBackpackItem>;
 template class std::_Vector_const_iterator<RBX::Listener<RBX::Instance,RBX::DescendantAdded> *,
     std::allocator<RBX::Listener<RBX::Instance,RBX::DescendantAdded> *> >;
 template class std::_Vector_const_iterator<RBX::Listener<RBX::Instance,RBX::DescendantRemoving> *,
@@ -352,3 +347,9 @@ template class std::vector<RBX::Listener<RBX::Network::Player,RBX::Network::Char
     std::allocator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterAdded> *> >;
 template class std::vector<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterRemoving> *,
     std::allocator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterRemoving> *> >;
+
+template class RBX::Listener<RBX::Instance,RBX::DescendantAdded>;
+template class RBX::Listener<RBX::Instance,RBX::DescendantRemoving>;
+template class RBX::Listener<RBX::Network::Player,RBX::Network::CharacterAdded>;
+template class RBX::Listener<RBX::Network::Player,RBX::Network::CharacterRemoving>;
+template class boost::shared_ptr<RBX::LocalBackpackItem>;

@@ -482,9 +482,6 @@ void CScriptEditor::reload()
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
-template class CArray<int,int>;
-template class RBX::Listener<RBX::Instance,RBX::AncestorChanged>;
-template class RBX::Listener<RBX::RunService,enum RBX::RunState>;
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::MarshaledListener<RBX::Instance,
     RBX::PropertyChanged,RBX::Instance,RBX::PropertyChanged>::EventData *> >;
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::MarshaledListener<RBX::RunService,
@@ -497,3 +494,7 @@ template class std::_Vector_iterator<RBX::Listener<RBX::Instance,RBX::AncestorCh
     std::allocator<RBX::Listener<RBX::Instance,RBX::AncestorChanged> *> >;
 template class std::_Vector_iterator<RBX::Listener<RBX::RunService,enum RBX::RunState> *,
     std::allocator<RBX::Listener<RBX::RunService,enum RBX::RunState> *> >;
+
+template class CArray<int,int>;
+template class RBX::Listener<RBX::Instance,RBX::AncestorChanged>;
+template class RBX::Listener<RBX::RunService,enum RBX::RunState>;

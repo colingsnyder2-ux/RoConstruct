@@ -130,13 +130,6 @@ namespace RBX
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::SpawnLocation *> >;
-template class std::_List_nod<RBX::SpawnLocation *,std::allocator<RBX::SpawnLocation *> >;
-template class std::_List_ptr<RBX::SpawnLocation *,std::allocator<RBX::SpawnLocation *> >;
-template class std::_List_val<RBX::SpawnLocation *,std::allocator<RBX::SpawnLocation *> >;
-template class std::allocator<std::_List_nod<RBX::SpawnLocation *,std::allocator<RBX::SpawnLocation *> >::_Node *>;
-template class std::allocator<std::_List_nod<RBX::SpawnLocation *,std::allocator<RBX::SpawnLocation *> >::_Node>;
-template class std::list<RBX::SpawnLocation *,std::allocator<RBX::SpawnLocation *> >;
 
 // Retired staging unit (batch 27). RBX::SpawnerService::SpawnPlayer 005d2b80 now lives in its original unit,
 // inlined as in the target: byte-exact there (with /fp:fast added to that unit; SpawnLocation.cpp kept every baseline
@@ -325,3 +318,10 @@ extern "C" void __fastcall fn_005d2410(char* self, int unusedEdx)
     fn_005d1cb0(self);
 }
 
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::SpawnLocation *> >;
+template class std::_List_nod<RBX::SpawnLocation *,std::allocator<RBX::SpawnLocation *> >;
+template class std::_List_ptr<RBX::SpawnLocation *,std::allocator<RBX::SpawnLocation *> >;
+template class std::_List_val<RBX::SpawnLocation *,std::allocator<RBX::SpawnLocation *> >;
+template class std::allocator<std::_List_nod<RBX::SpawnLocation *,std::allocator<RBX::SpawnLocation *> >::_Node *>;
+template class std::allocator<std::_List_nod<RBX::SpawnLocation *,std::allocator<RBX::SpawnLocation *> >::_Node>;
+template class std::list<RBX::SpawnLocation *,std::allocator<RBX::SpawnLocation *> >;

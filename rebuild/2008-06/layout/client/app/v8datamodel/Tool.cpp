@@ -534,7 +534,6 @@ namespace RBX
 }
 
 // Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
-template void RBX::Name::callDoDeclare<RBX::sTool>();
 
 // 005fdbc0: real name from the identity registry; body byte-proved against the native headers (named lane)
 
@@ -706,3 +705,4 @@ extern "C" DstType* __fastcall fn_005fdf00(Owner* self, int unusedEdx)
     }
 }
 
+template void RBX::Name::callDoDeclare<RBX::sTool>();

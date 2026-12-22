@@ -210,6 +210,21 @@ namespace M = RBX::Reflection::Metadata;
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<M::Classes, RBX::Instance,
+    M::sClasses>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<M::Properties, M::Members,
+    M::sProperties>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<M::Functions, M::Members,
+    M::sFunctions>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<M::Events, M::Members,
+    M::sEvents>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<AuthoringSettings, RBX::GlobalSettings::Item,
+    sAuthoringSettings>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<M::Class, M::Item,
+    M::sClass>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<M::Member, M::Item,
+    M::sMember>::Creator::create() const;
+
 template class RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::NormalId>;
 template class RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::Feature::TopBottom>;
 template class RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::Feature::LeftRight>;
@@ -231,20 +246,6 @@ template boost::shared_ptr<M::Properties> RBX::Creatable<RBX::Instance>::create<
 template boost::shared_ptr<M::Functions> RBX::Creatable<RBX::Instance>::create<M::Functions>();
 template boost::shared_ptr<M::Events> RBX::Creatable<RBX::Instance>::create<M::Events>();
 template boost::shared_ptr<M::Member> RBX::Creatable<RBX::Instance>::create<M::Member>();
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<M::Classes, RBX::Instance,
-    M::sClasses>::Creator::create() const;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<M::Properties, M::Members,
-    M::sProperties>::Creator::create() const;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<M::Functions, M::Members,
-    M::sFunctions>::Creator::create() const;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<M::Events, M::Members,
-    M::sEvents>::Creator::create() const;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<AuthoringSettings, RBX::GlobalSettings::Item,
-    sAuthoringSettings>::Creator::create() const;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<M::Class, M::Item,
-    M::sClass>::Creator::create() const;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<M::Member, M::Item,
-    M::sMember>::Creator::create() const;
 template class boost::shared_ptr<AuthoringSettings>;
 template class boost::shared_ptr<RBX::Object>;
 template class boost::shared_ptr<RBX::Reflection::Metadata::Class>;

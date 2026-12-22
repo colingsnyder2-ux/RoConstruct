@@ -183,7 +183,6 @@ namespace RBX
 }
 
 // Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
-template void RBX::Name::callDoDeclare<RBX::sTeams>();
 
 // 00408ce0 ?create@Creator@?$FactoryProduct@VDebugSettings@RBX@@VItem@GlobalSettings@2@$1?sDebugSettings@2@3QBDB@RBX@@UBE?AV?$share: explicit template instantiation (template_instances.py, byte-proved standalone)
 
@@ -196,4 +195,6 @@ namespace RBX
 		return Creatable<Instance>::create<Class>();
 	}
 }
+
+template void RBX::Name::callDoDeclare<RBX::sTeams>();
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::DebugSettings, RBX::GlobalSettings::Item, RBX::sDebugSettings>::Creator::create() const;

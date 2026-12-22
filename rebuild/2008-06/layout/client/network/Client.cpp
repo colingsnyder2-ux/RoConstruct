@@ -143,7 +143,6 @@ typedef RBX::Network::Client NetworkClient;
 
 template RBX::Reflection::SignalDesc<NetworkClient, void(std::string, boost::shared_ptr<RBX::Instance>)>::SignalDesc(
 	const char*, const char*, const char*);
-template RBX::Reflection::SignalDesc<NetworkClient, void(std::string)>::SignalDesc(const char*, const char*);
 template RBX::Reflection::BoundFuncDesc<NetworkClient, void(std::string, int, int, int), 4>::BoundFuncDesc(
 	void (NetworkClient::*)(std::string, int, int, int), const char*, const char*, const char*, const char*, int,
 	const char*, int, RBX::Reflection::FunctionDescriptor::Security);
@@ -191,3 +190,5 @@ namespace RBX
 		}
 	}
 }
+
+template RBX::Reflection::SignalDesc<NetworkClient, void(std::string)>::SignalDesc(const char*, const char*);

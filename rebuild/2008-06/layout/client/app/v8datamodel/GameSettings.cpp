@@ -74,8 +74,6 @@ namespace RBX
 	}
 }
 
-template RBX::GameSettings& RBX::GlobalSettingsItem<RBX::GameSettings, RBX::sGameSettings>::singleton();
-
 // 0044d560 ?create@Creator@?$FactoryProduct@VGameSettings@RBX@@VItem@GlobalSettings@2@$1?sGameSettings@2@3QBDB@RBX@@UBE?AV?$shared_: explicit template instantiation (template_instances.py, byte-proved standalone)
 
 namespace RBX
@@ -87,7 +85,6 @@ namespace RBX
 		return Creatable<Instance>::create<Class>();
 	}
 }
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::GameSettings, RBX::GlobalSettings::Item, RBX::sGameSettings>::Creator::create() const;
 
 // INFERRED: layout of the BoundProp object as seen by the atexit destructor:
 // vtable at +0x00, a heap-owned pointer at +0x18.
@@ -118,7 +115,6 @@ extern "C" void __cdecl fn_007fe600(void)
 // I assume Team.h declares Creatable<Instance> with that template body, so an
 // explicit instantiation produces this function.
 // The headers were not visible, so this was not compiled or checked against the bytes.
-template boost::shared_ptr<RBX::GameSettings> RBX::Creatable<RBX::Instance>::create<RBX::GameSettings>();
 
 extern "C" char g_00838578[];   // INFERRED: unnamed global at 0x00838578 in the original
 extern "C" char g_00838588[];   // INFERRED: unnamed global at 0x00838588 in the original
@@ -155,3 +151,7 @@ extern "C" void fn_005bf1f0(Local_005bf1f0* self)
     g_0096dd10 = 0;
     fn_005bf0d0(self);
 }
+
+template RBX::GameSettings& RBX::GlobalSettingsItem<RBX::GameSettings, RBX::sGameSettings>::singleton();
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::GameSettings, RBX::GlobalSettings::Item, RBX::sGameSettings>::Creator::create() const;
+template boost::shared_ptr<RBX::GameSettings> RBX::Creatable<RBX::Instance>::create<RBX::GameSettings>();

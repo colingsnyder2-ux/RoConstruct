@@ -429,8 +429,6 @@ namespace RBX
 	inline DataModel::Lock::~Lock() { delete lock; }
 }
 
-template class boost::shared_ptr<boost::recursive_mutex>;
-
 double RBX::DataModel::getGameTime() const { return runService->gameTime(); }
 double RBX::DataModel::getFrameRate() const { return runService->frameRate(); }
 
@@ -505,10 +503,6 @@ namespace RBX
 	template void ServiceProvider::callDoGetClassIndex<LocalBackpack>();
 }
 
-template boost::shared_ptr<RBX::Workspace> RBX::Creatable<RBX::Instance>::create<RBX::Workspace, RBX::DataModel*>(RBX::DataModel*);
-template boost::shared_ptr<RBX::GuiRoot> RBX::Creatable<RBX::Instance>::create<RBX::GuiRoot>();
-template boost::shared_ptr<RBX::LocalBackpack> RBX::Creatable<RBX::Instance>::create<RBX::LocalBackpack>();
-
 #ifdef DATAMODEL_HEADER_DECLARES_SETUIMESSAGEBRICKCOUNT
 #include "reflection/reflection.h"
 
@@ -530,13 +524,9 @@ typedef boost::_bi::bind_t<
 	std::string (__cdecl*)(std::string, std::string),
 	boost::_bi::list2<boost::_bi::value<std::string>, boost::_bi::value<std::string> > > RbxBindStr2;
 
-template struct boost::detail::function::void_function_obj_invoker0<RbxBindStr1, void>;
-template struct boost::detail::function::void_function_obj_invoker0<RbxBindStr2, void>;
-
 #include "v8datamodel/UserController.h"
 
 using namespace RBX;
-template boost::shared_ptr<ControllerService> Creatable<Instance>::create<ControllerService>();
 
 #include <map>
 #include <set>
@@ -548,10 +538,6 @@ template boost::shared_ptr<ControllerService> Creatable<Instance>::create<Contro
 #include <boost/shared_ptr.hpp>
 #include <boost/weak_ptr.hpp>
 #include <boost/any.hpp>
-
-template class boost::detail::function::void_function_obj_invoker0<boost::_bi::bind_t<std::string,std::string (__cdecl*)(std::string),boost::_bi::list1<boost::_bi::value<std::string > > >,void>;
-
-template RBX::DescribedNonCreatable<RBX::DataModel, RBX::ServiceProvider, RBX::sDataModel>::DescribedNonCreatable();
 
 // player, 3-4 = server/standalone). All class and member names below are INFERRED from the call shapes only.
 namespace RBX
@@ -612,8 +598,6 @@ void Fn005a0e30Self::forward() { member->run(); }
 
 #include "v8datamodel/Backpack.h"
 
-template void RBX::Name::callDoDeclare<RBX::sBackpack>();
-
 #include "v8datamodel/Hopper.h"
 #include "v8datamodel/Lighting2008.h"
 #include "script/ScriptContext.h"
@@ -646,7 +630,6 @@ namespace RBX
 		return Creatable<Instance>::create<Class>();
 	}
 }
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::LocalBackpackItem, RBX::Widget, RBX::sLocalBackpackItem>::Creator::create() const;
 
 #include "v8tree/Instance.h"
 
@@ -680,3 +663,15 @@ namespace RBX
 	}
 
 }
+
+template class boost::shared_ptr<boost::recursive_mutex>;
+template boost::shared_ptr<RBX::Workspace> RBX::Creatable<RBX::Instance>::create<RBX::Workspace, RBX::DataModel*>(RBX::DataModel*);
+template boost::shared_ptr<RBX::GuiRoot> RBX::Creatable<RBX::Instance>::create<RBX::GuiRoot>();
+template boost::shared_ptr<RBX::LocalBackpack> RBX::Creatable<RBX::Instance>::create<RBX::LocalBackpack>();
+template struct boost::detail::function::void_function_obj_invoker0<RbxBindStr1, void>;
+template struct boost::detail::function::void_function_obj_invoker0<RbxBindStr2, void>;
+template boost::shared_ptr<ControllerService> Creatable<Instance>::create<ControllerService>();
+template class boost::detail::function::void_function_obj_invoker0<boost::_bi::bind_t<std::string,std::string (__cdecl*)(std::string),boost::_bi::list1<boost::_bi::value<std::string > > >,void>;
+template RBX::DescribedNonCreatable<RBX::DataModel, RBX::ServiceProvider, RBX::sDataModel>::DescribedNonCreatable();
+template void RBX::Name::callDoDeclare<RBX::sBackpack>();
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::LocalBackpackItem, RBX::Widget, RBX::sLocalBackpackItem>::Creator::create() const;

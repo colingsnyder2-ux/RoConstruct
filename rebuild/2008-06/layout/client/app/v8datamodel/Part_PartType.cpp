@@ -20,28 +20,29 @@
 #include "v8datamodel/PartInstance.h"
 #include "reflection/reflection.h"
 #include "reflection/Metadata.h"
+template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,enum RBX::Part::PartType>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    RBX::Part::PartType (RBX::PartInstance::*)() const,
+    void (RBX::PartInstance::*)(RBX::Part::PartType),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,enum RBX::Part::PartType>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    RBX::Part::PartType (RBX::PartInstance::*)() const,
+    void (RBX::PartInstance::*)(RBX::Part::PartType const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,enum RBX::Part::PartType>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    RBX::Part::PartType (RBX::PartInstance::*)(),
+    void (RBX::PartInstance::*)(RBX::Part::PartType),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,enum RBX::Part::PartType>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    RBX::Part::PartType (RBX::PartInstance::*)(),
+    void (RBX::PartInstance::*)(RBX::Part::PartType const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+
 template class RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,enum RBX::Part::PartType>;
-template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,enum RBX::Part::PartType>::EnumPropDescriptor(
-    char const*,
-    char const*,
-    RBX::Part::PartType (RBX::PartInstance::*)() const,
-    void (RBX::PartInstance::*)(RBX::Part::PartType),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,enum RBX::Part::PartType>::EnumPropDescriptor(
-    char const*,
-    char const*,
-    RBX::Part::PartType (RBX::PartInstance::*)() const,
-    void (RBX::PartInstance::*)(RBX::Part::PartType const&),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,enum RBX::Part::PartType>::EnumPropDescriptor(
-    char const*,
-    char const*,
-    RBX::Part::PartType (RBX::PartInstance::*)(),
-    void (RBX::PartInstance::*)(RBX::Part::PartType),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,enum RBX::Part::PartType>::EnumPropDescriptor(
-    char const*,
-    char const*,
-    RBX::Part::PartType (RBX::PartInstance::*)(),
-    void (RBX::PartInstance::*)(RBX::Part::PartType const&),
-    RBX::Reflection::PropertyDescriptor::Functionality);

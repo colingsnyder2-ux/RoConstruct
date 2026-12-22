@@ -267,15 +267,6 @@ RBX::ScriptContext::~ScriptContext() {}
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
-template class boost::date_time::counted_time_rep<boost::posix_time::millisec_posix_time_system_config>;
-template class boost::scoped_ptr<RBX::Lua::YieldingThreads>;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Lua::YieldingThreads::WaitingThread> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Script *> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<boost::shared_ptr<RBX::Script> > >;
-template class std::_Tree<std::_Tset_traits<RBX::Script *,std::less<RBX::Script *>,std::allocator<RBX::Script *>,0> >;
-template class std::_Vector_val<RBX::Lua::YieldingThreads::WaitingThread,std::allocator<RBX::Lua::YieldingThreads::WaitingThread> >;
-template class std::allocator<RBX::Script *>;
-template class std::allocator<std::_Tree_nod<std::_Tset_traits<RBX::Script *,std::less<RBX::Script *>,std::allocator<RBX::Script *>,0> >::_Node *>;
 
 namespace RBX
 {
@@ -650,7 +641,6 @@ namespace RBX { namespace Lua {
 		template bool SharedPtrBridge<Reflection::DescribedBase>::getPtr<boost::shared_ptr<Reflection::DescribedBase> >(
 			lua_State*, size_t, boost::shared_ptr<Reflection::DescribedBase>&);
 }}
-template ContentId Reflection::TypedPropertyDescriptor<ContentId>::getValue(const Reflection::DescribedBase*) const;
 
 namespace RBX { namespace Reflection {
 		template<typename T>
@@ -683,29 +673,6 @@ namespace RBX { namespace Reflection {
 		template void Property::setValue<boost::shared_ptr<Instance> >(const boost::shared_ptr<Instance>&);
 		template void Property::setValue<boost::shared_ptr<DescribedBase> >(const boost::shared_ptr<DescribedBase>&);
 }}
-
-template class RBX::Lua::Bridge<G3D::CoordinateFrame,1>;
-template class RBX::Lua::Bridge<G3D::Vector3,1>;
-template class RBX::Lua::SharedPtrBridge<RBX::Reflection::SignalInstance>;
-template class RBX::Reflection::TypedPropertyDescriptor<G3D::Color3>;
-template class RBX::Reflection::TypedPropertyDescriptor<G3D::CoordinateFrame>;
-template class RBX::Reflection::TypedPropertyDescriptor<RBX::ContentId>;
-template class RBX::Reflection::TypedPropertyDescriptor<RBX::Soundscape::SoundId>;
-template class RBX::Reflection::TypedPropertyDescriptor<RBX::TextureId>;
-template class RBX::Reflection::TypedPropertyDescriptor<int>;
-template class boost::shared_ptr<RBX::Reflection::DescribedBase>;
-template class boost::shared_ptr<RBX::Reflection::SignalInstance>;
-template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<G3D::Color3>::GetSet>;
-template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<G3D::CoordinateFrame>::GetSet>;
-template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<RBX::ContentId>::GetSet>;
-template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<RBX::Lua::FunctionRef>::GetSet>;
-template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<RBX::Soundscape::SoundId>::GetSet>;
-template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<RBX::TextureId>::GetSet>;
-template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<boost::shared_ptr<RBX::Instance> >::GetSet>;
-template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<boost::shared_ptr<RBX::Reflection::DescribedBase> >::GetSet>;
-template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > > const > >::GetSet>;
-template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<int>::GetSet>;
-template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<std::string >::GetSet>;
 
 namespace RBX
 {
@@ -750,7 +717,6 @@ namespace RBX
 		return Creatable<Instance>::create<Class>();
 	}
 }
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Selection, RBX::Instance, RBX::sSelection>::Creator::create() const;
 
 namespace RBX
 {
@@ -758,30 +724,15 @@ namespace RBX
 	template NonFactoryProduct<Instance, sContentProvider>::NonFactoryProduct();
 }
 
-template class std::map<RBX::ContentId, RBX::ContentProvider::CachedContent>;
 template class std::_Tree<std::_Tmap_traits<RBX::ContentId, RBX::ContentProvider::CachedContent,
 	std::less<RBX::ContentId>,
 	std::allocator<std::pair<const RBX::ContentId, RBX::ContentProvider::CachedContent> >, false> >;
 
-template std::list<RBX::ContentProvider::FailedUrl>::list();
-template void std::list<RBX::ContentProvider::FailedUrl>::push_front(const RBX::ContentProvider::FailedUrl&);
 template std::list<RBX::ContentProvider::FailedUrl>::iterator std::list<RBX::ContentProvider::FailedUrl>::erase(
 	std::list<RBX::ContentProvider::FailedUrl>::const_iterator, std::list<RBX::ContentProvider::FailedUrl>::const_iterator);
-template void std::list<RBX::ContentProvider::FailedUrl>::clear();
-template std::list<RBX::ContentProvider::FailedUrl>::~list();
 
-template std::list<RBX::ContentRequest>::list();
-template void std::list<RBX::ContentRequest>::push_back(const RBX::ContentRequest&);
 template std::list<RBX::ContentRequest>::iterator std::list<RBX::ContentRequest>::erase(
 	std::list<RBX::ContentRequest>::const_iterator);
-template void std::list<RBX::ContentRequest>::clear();
-template std::list<RBX::ContentRequest>::~list();
-
-template class std::vector<RBX::RequestCallback>;
-
-template class boost::detail::sp_counted_impl_p<std::string>;
-template boost::shared_ptr<const std::string>::shared_ptr(std::string*);
-template void boost::shared_ptr<const std::string>::reset(std::string*);
 
 namespace RBX
 {
@@ -800,23 +751,15 @@ namespace RBX
 
 namespace R = RBX::Reflection;
 
-template RBX::DescribedCreatable<RBX::ScriptContext, RBX::Instance, RBX::sScriptContext>::DescribedCreatable();
-
 template R::ClassDescriptor& R::Described<RBX::ScriptContext, RBX::sScriptContext,
 	RBX::FactoryProduct<RBX::ScriptContext, RBX::Instance, RBX::sScriptContext> >::classDescriptor();
-
-template const RBX::Name& RBX::FactoryProduct<RBX::ScriptContext, RBX::Instance, RBX::sScriptContext>::getClassName() const;
 
 template R::BoundFuncDesc<RBX::ScriptContext, void(double), 1>::BoundFuncDesc(
 	R::BoundFuncDesc<RBX::ScriptContext, void(double), 1>::FunctionSig, const char*, const char*,
 	R::FunctionDescriptor::Security);
 
-template boost::scoped_ptr<RBX::Lua::YieldingThreads>::~scoped_ptr();
-
 typedef boost::_bi::bind_t<void, boost::_mfi::mf0<void, RBX::ScriptContext>,
 	boost::_bi::list1<boost::_bi::value<boost::shared_ptr<RBX::ScriptContext> > > > ScriptContextSharedBind;
-template struct boost::detail::function::void_function_obj_invoker0<ScriptContextSharedBind, void>;
-template struct boost::detail::function::functor_manager<ScriptContextSharedBind, std::allocator<boost::function_base> >;
 
 #ifdef SCRIPTCONTEXT_HEADER_DECLARES_ONHOOK
 // 008346a8 (runtime_error(const string&) 00409d50, _CxxThrowException with 008d1bc8). INFERRED: the name onHook.
@@ -841,8 +784,6 @@ typedef void (*Fn)(SA, SB, int, int);
 template boost::_bi::bind_t<void, Fn, boost::_bi::list_av_4<SA, SB, boost::arg<1>, boost::arg<2> >::type>
 	boost::bind<void, SA, SB, int, int, SA, SB, boost::arg<1>, boost::arg<2> >(Fn, SA, SB, boost::arg<1>, boost::arg<2>);
 
-template class boost::_bi::bind_t<void,void (__cdecl*)(boost::shared_ptr<void>,boost::shared_ptr<void>),boost::_bi::list2<boost::_bi::value<boost::shared_ptr<void> >,boost::_bi::value<boost::shared_ptr<void> > > >;
-
 namespace RBX
 {
 
@@ -854,9 +795,6 @@ namespace RBX
 	}
 
 }
-
-template class RBX::Lua::Bridge<RBX::BrickColor, true>;
-template bool RBX::Lua::Bridge<RBX::BrickColor, true>::getValue<RBX::Reflection::Value>(lua_State*, size_t, RBX::Reflection::Value&);
 
 using namespace RBX;
 
@@ -884,3 +822,58 @@ namespace RBX
 		return results;
 	}
 }
+
+template class boost::date_time::counted_time_rep<boost::posix_time::millisec_posix_time_system_config>;
+template class boost::scoped_ptr<RBX::Lua::YieldingThreads>;
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Lua::YieldingThreads::WaitingThread> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Script *> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<boost::shared_ptr<RBX::Script> > >;
+template class std::_Tree<std::_Tset_traits<RBX::Script *,std::less<RBX::Script *>,std::allocator<RBX::Script *>,0> >;
+template class std::_Vector_val<RBX::Lua::YieldingThreads::WaitingThread,std::allocator<RBX::Lua::YieldingThreads::WaitingThread> >;
+template class std::allocator<RBX::Script *>;
+template class std::allocator<std::_Tree_nod<std::_Tset_traits<RBX::Script *,std::less<RBX::Script *>,std::allocator<RBX::Script *>,0> >::_Node *>;
+template ContentId Reflection::TypedPropertyDescriptor<ContentId>::getValue(const Reflection::DescribedBase*) const;
+template class RBX::Lua::Bridge<G3D::CoordinateFrame,1>;
+template class RBX::Lua::Bridge<G3D::Vector3,1>;
+template class RBX::Lua::SharedPtrBridge<RBX::Reflection::SignalInstance>;
+template class RBX::Reflection::TypedPropertyDescriptor<G3D::Color3>;
+template class RBX::Reflection::TypedPropertyDescriptor<G3D::CoordinateFrame>;
+template class RBX::Reflection::TypedPropertyDescriptor<RBX::ContentId>;
+template class RBX::Reflection::TypedPropertyDescriptor<RBX::Soundscape::SoundId>;
+template class RBX::Reflection::TypedPropertyDescriptor<RBX::TextureId>;
+template class RBX::Reflection::TypedPropertyDescriptor<int>;
+template class boost::shared_ptr<RBX::Reflection::DescribedBase>;
+template class boost::shared_ptr<RBX::Reflection::SignalInstance>;
+template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<G3D::Color3>::GetSet>;
+template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<G3D::CoordinateFrame>::GetSet>;
+template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<RBX::ContentId>::GetSet>;
+template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<RBX::Lua::FunctionRef>::GetSet>;
+template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<RBX::Soundscape::SoundId>::GetSet>;
+template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<RBX::TextureId>::GetSet>;
+template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<boost::shared_ptr<RBX::Instance> >::GetSet>;
+template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<boost::shared_ptr<RBX::Reflection::DescribedBase> >::GetSet>;
+template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > > const > >::GetSet>;
+template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<int>::GetSet>;
+template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<std::string >::GetSet>;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Selection, RBX::Instance, RBX::sSelection>::Creator::create() const;
+template class std::map<RBX::ContentId, RBX::ContentProvider::CachedContent>;
+template std::list<RBX::ContentProvider::FailedUrl>::list();
+template void std::list<RBX::ContentProvider::FailedUrl>::push_front(const RBX::ContentProvider::FailedUrl&);
+template void std::list<RBX::ContentProvider::FailedUrl>::clear();
+template std::list<RBX::ContentProvider::FailedUrl>::~list();
+template std::list<RBX::ContentRequest>::list();
+template void std::list<RBX::ContentRequest>::push_back(const RBX::ContentRequest&);
+template void std::list<RBX::ContentRequest>::clear();
+template std::list<RBX::ContentRequest>::~list();
+template class std::vector<RBX::RequestCallback>;
+template class boost::detail::sp_counted_impl_p<std::string>;
+template boost::shared_ptr<const std::string>::shared_ptr(std::string*);
+template void boost::shared_ptr<const std::string>::reset(std::string*);
+template RBX::DescribedCreatable<RBX::ScriptContext, RBX::Instance, RBX::sScriptContext>::DescribedCreatable();
+template const RBX::Name& RBX::FactoryProduct<RBX::ScriptContext, RBX::Instance, RBX::sScriptContext>::getClassName() const;
+template boost::scoped_ptr<RBX::Lua::YieldingThreads>::~scoped_ptr();
+template struct boost::detail::function::void_function_obj_invoker0<ScriptContextSharedBind, void>;
+template struct boost::detail::function::functor_manager<ScriptContextSharedBind, std::allocator<boost::function_base> >;
+template class boost::_bi::bind_t<void,void (__cdecl*)(boost::shared_ptr<void>,boost::shared_ptr<void>),boost::_bi::list2<boost::_bi::value<boost::shared_ptr<void> >,boost::_bi::value<boost::shared_ptr<void> > > >;
+template class RBX::Lua::Bridge<RBX::BrickColor, true>;
+template bool RBX::Lua::Bridge<RBX::BrickColor, true>::getValue<RBX::Reflection::Value>(lua_State*, size_t, RBX::Reflection::Value&);
