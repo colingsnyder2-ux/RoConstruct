@@ -40492,20 +40492,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/PVInstance_getTopLevelPVParent.cpp": {
-  "source": "rebuild/2008-06/native-classes/PVInstanceTopParent.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/pv-parent"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/pv-parent"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8world/Primitive_getJoint.cpp": {
   "source": "rebuild/2008-06/native-classes/PrimitiveGetJoint.cpp",
   "build": {

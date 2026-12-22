@@ -318,3 +318,15 @@ template class std::_Vector_val<enum RBX::Controller::ControllerType,std::alloca
 template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Name const *,enum RBX::Controller::ControllerType,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Controller::ControllerType> >,0> >::_Node *>;
 template class std::map<RBX::Name const *,enum RBX::Controller::ControllerType,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Controller::ControllerType> > >;
 template class std::vector<enum RBX::Controller::ControllerType,std::allocator<enum RBX::Controller::ControllerType> >;
+
+// ---- merged from PVInstance_getTopLevelPVParent.cpp ----
+namespace RBX
+{
+PVInstance* PVInstance::getTopLevelPVParent()
+{
+    PVInstance* part = this;
+    while (!part->isTopLevelPVInstance())
+        part = static_cast<PVInstance*>(part->getParent());
+    return part;
+}
+}
