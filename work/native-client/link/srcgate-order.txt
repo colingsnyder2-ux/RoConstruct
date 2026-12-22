@@ -518,8 +518,6 @@ client_app_v8world_SpatialHashGridHelpers.cpp.obj
 client_app_v8world_SpatialHashRemoved.cpp.obj
 client_app_v8datamodel_SubchatC.cpp.obj
 client_app_util_MoveRelative.cpp.obj
-client_app_util_System_free.cpp.obj
-client_app_util_System_malloc.cpp.obj
 client_win_CWorkspace_FinalRelease.cpp.obj
 libraries_xtp_RobloxBuild_ReportControl_CXTPReportRowsMethods.cpp.obj
 client_app_v8datamodel_FactoryProductSoundServiceCreator_create.cpp.obj
