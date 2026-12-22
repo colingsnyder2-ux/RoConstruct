@@ -322,7 +322,6 @@ client_app_tool_ToolsSurface.cpp.obj
 client_app_tool_Target_apply.cpp.obj
 client_rbxview_reportViewException.cpp.obj
 client_network_Player_loadCharacterAppearance.cpp.obj
-client_rendering_renderlib_Chunk_get.cpp.obj
 client_app_v8datamodel_DataModel_processAccelerators.cpp.obj
 client_app_v8tree_SpCountedBase_Control.cpp.obj
 client_app_v8datamodel_NavKeys_forwardBackwardASDW.cpp.obj
