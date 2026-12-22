@@ -511,3 +511,41 @@ extern "C" E* fn_0065a830(E* first, E* last, E* dest)
 		*--dest = *--last;
 	return result;
 }
+
+// ---- merged from SpatialHash_computeLevelAndBounds.cpp ----
+namespace RBX
+{
+	int spatialHashAnchoredSize = 0x20; // 009625b4 INFERRED name; original initial value 0x20 (path_verify DATA_CONTENT)
+
+	void sub_00659b60(int& level, Primitive* prim, const Extents& extents, Vector3int32& lo, Vector3int32& hi)
+	{
+		level = 0;
+		SpatialHash::computeMinMax(0, extents, lo, hi);
+		while ((hi.z - lo.z + 1) * (hi.y - lo.y + 1) * (hi.x - lo.x + 1) > 100)
+		{
+			int l = level;
+			if (l >= spatialHashLevels - 1)
+				break;
+			if (prim->getAnchor() && (float)(SpatialHash::gridSize << l) == (float)spatialHashAnchoredSize)
+				break;
+			level = ++l;
+			SpatialHash::computeMinMax(l, extents, lo, hi);
+		}
+	}
+
+	struct NavKeys
+	{
+		float leftRightASDW() const;
+	};
+	static const float kNavLeft = -1.0f; // 0081c3b8 original data
+	float NavKeys::leftRightASDW() const
+	{
+		if (((const unsigned char*)this)[6]) return 1.0f;
+		if (((const unsigned char*)this)[7]) return kNavLeft;
+		return 0.0f;
+	}
+}
+
+float g_0081c3b8 = -1.0f; // original data at 0081c3b8
+struct S { float f(); };
+// dedup: S::f defined in V4_005ca3c0.obj

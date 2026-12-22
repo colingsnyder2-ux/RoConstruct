@@ -42973,23 +42973,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/variants/g3d-image-2008"
   }
  },
- "rebuild/2008-06/layout/client/app/v8world/SpatialHash_computeLevelAndBounds.cpp": {
-  "source": "rebuild/2008-06/native-classes/Stopgap10_WrongAnalogs.cpp",
-  "build": {
-   "flags": "/I{headers}/variants/misc /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/spatial"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// STOPGAP: functional rewrites of two wrong-analog functions (analog code right, constant data wrong), not exact",
-     "// native-flags: /I{headers}/variants/misc /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/spatial",
-     "// 00659b60 RBX::sub_00659b60 (grid-level search, see SpatialHashSub00659b60.cpp): original data int at 009625b4 is 0x20 (analog had 0).",
-     "// 005ca3c0 NavKeys::leftRightASDW: original float at 0081c3b8 is -1.0f (analog had 0): [this+6] ? 1 : [this+7] ? -1 : 0."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/tool/ServiceProvider_classIndexFind.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/ArrowToolBase.cpp",
