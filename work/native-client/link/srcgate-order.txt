@@ -941,7 +941,6 @@ client_app_v8datamodel_StatsItem_get_2.cpp.obj
 client_app_v8datamodel_VSoundService_find.cpp.obj
 client_app_v8datamodel_ValueConverter.cpp.obj
 client_app_v8datamodel_ValueDouble.cpp.obj
-client_app_v8datamodel_Value_ctor_float.cpp.obj
 client_app_v8datamodel_VehicleSeat_returnFalse.cpp.obj
 client_app_v8datamodel_ViewNewPartSurfaceUpdate.cpp.obj
 client_app_v8datamodel_ViewNewSurfaceMaterial.cpp.obj
