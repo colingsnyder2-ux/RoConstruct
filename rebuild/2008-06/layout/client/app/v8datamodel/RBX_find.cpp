@@ -19,6 +19,11 @@
 #include "util/NativeContentProvider.h"
 #include <boost/thread/once.hpp>
 #include "v8tree/Service.h"
+#include "v8datamodel/ChangeHistoryService.h"
+#include "util/RunStateOwner.h"
+#include "util/Sound.h"
+#include "v8datamodel/Visit.h"
+#include "util/Object.h"
 
 namespace RBX
 {
@@ -61,4 +66,10 @@ namespace RBX
 	}
 
 	template ContentProvider* ServiceProvider::find<ContentProvider>() const; // 0041ed60
+}
+
+// ---- merged from RBX_find_2.cpp ----
+namespace RBX
+{
+	template Visit* ServiceProvider::find<Visit>() const;
 }
