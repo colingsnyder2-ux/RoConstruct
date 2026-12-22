@@ -37,6 +37,7 @@
 #include "reflection/property.h"
 #include "reflection/enumconverter.h"
 #include "v8xml/XmlElement.h"
+#include "v8datamodel/JointInstance.h"
 
 namespace boost { class mutex; }
 boost::mutex& moo2();
@@ -381,3 +382,8 @@ template class boost::shared_ptr<RBX::Stats::StatsService>;
 template void RBX::Name::callDoDeclare<RBX::sDataModel>();
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Reflection::Metadata::Classes, RBX::Instance, RBX::Reflection::Metadata::sClasses>::Creator::create() const;
 template class RBX::Reflection::EnumPropDescriptor<CRenderSettings, CRenderSettings::AASamples>;
+
+// ---- merged from Name_callDoDeclare_sRotate.cpp ----
+// INFERRED: sRotate is declared in v8datamodel/JointInstance.h and defined nowhere in the native tree; its value is read from the image.
+namespace RBX { const char sRotate[] = "Rotate"; }
+template void RBX::Name::callDoDeclare<RBX::sRotate>();
