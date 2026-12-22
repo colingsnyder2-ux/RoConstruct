@@ -550,7 +550,6 @@ client_rbxview_ViewNewQuadVolume.cpp.obj
 client_rbxview_ViewNewSphereMesh.cpp.obj
 client_rbxview_ViewNew_LevelBuilder.cpp.obj
 client_rbxview_ViewRbxGfxDescendant.cpp.obj
-client_app_util_Visit_ping.cpp.obj
 client_app_util_W2_FactoryDeletingDtors.cpp.obj
 libraries_crt_WinOstream.cpp.obj
 client_win_WorkspaceGuids.cpp.obj
@@ -1521,7 +1520,6 @@ client_win_ViewCommandRouting.cpp.obj
 client_win_ViewVerbs.cpp.obj
 client_win_W5_CArrayInt.cpp.obj
 client_win_StdList_SignatureDescriptorItem_Buynode.cpp.obj
-client_win_CRobloxWnd_GetMessageMap.cpp.obj
 client_win_BoostSlot_String.cpp.obj
 client_win_CRobloxWnd_notifyResize.cpp.obj
 client_win_RBX_0DxUserInput.cpp.obj
