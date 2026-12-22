@@ -1429,7 +1429,6 @@ client_win_DxUserInput_processMessage.cpp.obj
 client_win_DxUserInputSpecialMode.cpp.obj
 client_win_FindContentProviderFromInstance.cpp.obj
 client_win_DHTMLWindow_functorManager_3.cpp.obj
-client_win_CWorkspace_onEvent_FinalConstruct.cpp.obj
 client_win_holder_PropertyDescriptor.cpp.obj
 client_win_StringConverterCoordinateFrame_convertToString.cpp.obj
 client_win_IObjectSafetyRobloxImpl.cpp.obj
