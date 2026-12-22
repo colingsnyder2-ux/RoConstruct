@@ -97,6 +97,4 @@ void DataModel::initializeContents(bool start) {
 }
 }
 
-template class boost::shared_ptr<RBX::LocalBackpack>;
-template class std::_Vector_const_iterator<RBX::Listener<RBX::RunService,RBX::RunTransition> *,std::allocator<RBX::Listener<RBX::RunService,RBX::RunTransition> *> >;
-template class std::_Vector_iterator<RBX::Listener<RBX::RunService,RBX::RunTransition> *,std::allocator<RBX::Listener<RBX::RunService,RBX::RunTransition> *> >;
+
