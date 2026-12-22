@@ -592,3 +592,80 @@ template class BoundFuncDesc<ScriptContext, void(double), 1>;
 template class BoundFuncDesc<Workspace, void(boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >), 1>;
 template class BoundFuncDesc<BodyPosition, G3D::Vector3(void), 0>;
 template class BoundFuncDesc<BodyVelocity, G3D::Vector3(void), 0>;
+
+// ---- merged from Players_OnReceive.cpp ----
+namespace RBX
+{
+	namespace Network
+	{
+		bool Players::OnReceive(RakPeerInterface* peer, Packet* packet)
+		{
+			switch (packet->data[0])
+			{
+				case 0x51: // ID_CHAT_ALL (2008 numbering)
+				try
+				{
+					RakNet::BitStream inBitstream(packet->data, packet->length, false);
+					inBitstream.IgnoreBits(8);
+
+					std::string foo;
+					inBitstream >> foo;
+
+					Guid::Data id;
+					id.scope = &Name::lookup(foo);
+					inBitstream >> id.index;
+
+					Instance* player = NULL;
+					GuidItem<Instance>::lookupByGuid(id, player);
+
+					std::string message;
+					inBitstream >> message;
+
+					if (!player)
+					{
+						StandardOut::singleton()->print(MESSAGE_WARNING, "Chat message from unknown Player %s %s",
+							packet->systemAddress.ToString(true), message.c_str());
+					}
+					else if (player->getParent() == this)
+					{
+						ChatMessage event(message.c_str(), shared_from_polymorphic_downcast<Player>(player));
+						addChatMessage(event);
+
+						peer->Send(reinterpret_cast<const char*>(packet->data), packet->length, HIGH_PRIORITY, RELIABLE, 2,
+							packet->systemAddress, true);
+					}
+				}
+				catch (std::exception& e)
+				{
+					StandardOut::singleton()->print(MESSAGE_ERROR, "Players::OnReceive packet %d: %s", packet->data[0], e.what());
+				}
+				return false;
+
+				case 0x52: // abuse report (2008 numbering)
+				try
+				{
+					if (abuseReporter)
+					{
+						RakNet::BitStream inBitstream(packet->data, packet->length, false);
+						inBitstream.IgnoreBits(8);
+
+						AbuseReport r;
+						inBitstream >> r.submitterID;
+						inBitstream >> r.allegedAbuserID;
+						inBitstream >> r.comment;
+
+						abuseReporter->add(r, chatHistory);
+					}
+				}
+				catch (std::exception& e)
+				{
+					StandardOut::singleton()->print(MESSAGE_ERROR, "Players::OnReceive packet %d: %s", packet->data[0], e.what());
+				}
+				return false;
+
+				default:
+				return true;
+			}
+		}
+	}
+}

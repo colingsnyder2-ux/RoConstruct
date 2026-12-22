@@ -30577,22 +30577,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/network/Players_OnReceive.cpp": {
-  "source": "work/native-client/one-build-extras/OneBuildPlayersOnReceive.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// One-build link TU: Players::OnReceive 0049d770 (startup-fatal unresolved). The body is the NATIVE_GUID_REGISTRY_LOOKUP-guarded",
-     "// text of native-classes/NetworkPlayers.cpp (lines 398-end of the function), copied here because that unit also defines the",
-     "// rest of Players, which the layout object already provides. Near miss to the exe (805 B, same instructions, frame 4 bytes larger per NetworkPlayers.cpp). Needs GuidItem<Instance>::sub_0049ba80 from the link."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/ServiceProvider_newIndex.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_unclassified_OneBuildServiceProviderOverrides.cpp",
   "build": {
