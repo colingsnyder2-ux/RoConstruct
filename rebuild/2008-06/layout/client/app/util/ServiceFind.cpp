@@ -20,6 +20,7 @@
 #include "util/Sound.h"
 #include "v8datamodel/Visit.h"
 #include "util/Object.h"
+#include "Network/Server2008.h"
 
 namespace RBX
 {
@@ -73,7 +74,6 @@ namespace RBX
 //     doGetClassIndex<Server> 004a1760: function-local static newIndex() 00572690), the serviceArray resize 004124c0 /
 //     lookup, else findServiceByClassName(Server::className()) 00572a90 and the serviceArray store.
 // util/Object.h declare them without bodies).
-#include "Network/Server2008.h"
 
 namespace RBX
 {

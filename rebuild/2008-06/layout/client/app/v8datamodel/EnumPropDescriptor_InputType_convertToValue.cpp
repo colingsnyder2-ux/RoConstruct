@@ -1,4 +1,15 @@
 #include <boost/thread/once.hpp>   // 00557330 boost::call_once (Boostonce.cpp exact)
+#include "v8datamodel/Sky.h"
+#include "v8datamodel/Value.h"
+#include "util/Object.h"
+#include "v8datamodel/TimerService.h"
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include "v8datamodel/Tool.h"
 extern "C" char g_005ed690[];
 extern "C" char g_0097b120[];
 // INFERRED: layout from analog; self+0x1c is a getset object with vtable slot 3 (setValue).
@@ -32,20 +43,15 @@ extern "C" bool __fastcall fn_005ee970(Local_005ee970_Self* self, int unusedEdx,
     return false;
 }
 
-#include "v8datamodel/Sky.h"
-
 // INFERRED: This definition generates the dynamic atexit destructor.
 // Relocation targets remain unverified.
 // removed: prop_SkyRt is initialized by its gated unit.
 
 // 005c3da0 ??$create@VObjectValue@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VObjectValue@RBX@@@boost@@XZ: explicit template instantiation (template_instances.py, byte-proved standalone)
-#include "v8datamodel/Value.h"
-#include "util/Object.h"
 
 template boost::shared_ptr<RBX::ObjectValue> RBX::Creatable<RBX::Instance>::create<RBX::ObjectValue>();
 
 // 00490580 ?create@Creator@?$FactoryProduct@VTimerService@RBX@@VInstance@2@$1?sTimerService@2@3PADA@RBX@@UBE?AV?$shared_ptr@VObject: explicit template instantiation (template_instances.py, byte-proved standalone)
-#include "v8datamodel/TimerService.h"
 
 namespace RBX
 {
@@ -58,18 +64,10 @@ namespace RBX
 }
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::TimerService, RBX::Instance, RBX::sTimerService>::Creator::create() const;
 
-
 // 005fe440 (placeholder func_005fe440, 84 B): boost::function1<void, shared_ptr<Instance> >::assign_to for the Tool
 // bind_t of boost::bind(&Tool::onEvent_*, this, _1) (onEvent_AddedBackend / onEvent_RemovedBackend / onEvent_HandleTouched,
 // one bind type): has_empty_target 0060a2f0, the 0x18-byte functor copied to +8, stored vtable 00841990. Same
 // pattern as FunctorInst_0042b8b0.cpp.
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include "v8datamodel/Tool.h"
 
 typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,RBX::Tool,boost::shared_ptr<RBX::Instance> >,boost::_bi::list2<boost::_bi::value<RBX::Tool *>,boost::arg<1> > > F;
 // The slot constructor (callers connectTouchEvent / upTo_InCharacter / upTo_HasTorso) emits the assign_to of

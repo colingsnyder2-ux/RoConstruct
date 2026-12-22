@@ -21,6 +21,21 @@
 #include "v8datamodel/Explosion.h"
 
 #include "v8datamodel/Explosion.h"
+#include "v8datamodel/PartInstance.h"
+#include "v8world/Primitive.h"
+#include "v8world/World.h"
+#include "v8world/ContactManager.h"
+#include "v8datamodel/Workspace.h"
+#include "RbxGraphics/Adorn.h"
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "reflection/signal.h"
+#include "v8tree/Instance.h"
 namespace RBX
 {
 	char sExplosion[] = "Explosion";
@@ -47,22 +62,6 @@ namespace RBX
 // INFERRED: 0062a290 is a 5-byte jump to RBX::FactoryProduct<class RBX::Explosion,class RBX::Instance,RBX::sExplosion>::~FactoryProduct<class RBX::Explosion,class RBX::Instance,RBX::sExplosion>: the destructor of a derived class with nothing of its own to destroy; the class name is a placeholder.
 struct __declspec(novtable) Thunk_0062a290 : RBX::FactoryProduct<class RBX::Explosion,class RBX::Instance,RBX::sExplosion> { ~Thunk_0062a290(); };
 Thunk_0062a290::~Thunk_0062a290() {}
-
-#include "v8datamodel/PartInstance.h"
-#include "v8world/Primitive.h"
-#include "v8world/World.h"
-#include "v8world/ContactManager.h"
-#include "v8datamodel/Workspace.h"
-#include "RbxGraphics/Adorn.h"
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
-#include "reflection/signal.h"
-#include "v8tree/Instance.h"
 
 namespace RBX
 {

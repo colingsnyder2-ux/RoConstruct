@@ -3,6 +3,10 @@
 #include "v8datamodel/Lighting2008.h"
 #include "v8datamodel/Sky.h"
 #include "util/RunStateOwner.h"
+#include "util/Name.h"
+#include <boost/date_time/posix_time/time_formatters.hpp>
+#include "v8datamodel/Value.h"
+#include <stdlib.h>
 
 namespace RBX
 {
@@ -165,7 +169,6 @@ namespace RBX
 		setTime(boost::posix_time::seconds(value * 60.0));
 	}
 
-
 	// 0097a9f8, dynamic initializer 007f6a10 (??__Eprop_GeographicLatitude@RBX@@YAXXZ, a namespace-scope static as
 	// prop_Time): PropDescriptor<Lighting, float> ctor, "GeographicLatitude" 0083df64 / "Data" 00822490, getter 005df490,
 	// setter 005e2670, flags 5 (STANDARD).
@@ -250,9 +253,7 @@ namespace RBX
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 
-
 // 004d6ff0: real name from the identity registry; body byte-proved against the native headers (named lane)
-#include "util/Name.h"
 
 namespace RBX {
 
@@ -326,16 +327,12 @@ namespace RBX
 	}
 }
 
-#include <boost/date_time/posix_time/time_formatters.hpp>
-
 namespace RBX {
 std::string Lighting::getTimeStr() const
 	{
 		return boost::posix_time::to_simple_string(timeOfDay);
 	}
 }
-
-#include "v8datamodel/Value.h"
 
 // INFERRED: no headers were available, so the Lighting-like object is a local struct
 // with padding to reproduce the member offsets used by the original code.
@@ -360,9 +357,6 @@ extern "C" void __fastcall fn_0040db00(void* self, StackPtr desc);              
 extern "C" void* __fastcall fn_0056b620(void* self, StackPtr src);                 // SignalDescriptor::findSignalInstance
 extern "C" void __fastcall fn_005e1f00(void* self, StackPtr arg, StackInt zero);   // signal1::operator()
 extern "C" int fn_004651c0(int a1);
-
-
-#include <stdlib.h>
 
 // INFERRED: Creatable<Instance>::create-style helper returning a shared_ptr by hidden pointer (cdecl).
 // 0x5e1a40: RBX::Lighting::Lighting()

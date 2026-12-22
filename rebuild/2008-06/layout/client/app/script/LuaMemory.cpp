@@ -1,5 +1,10 @@
 #include <cstddef>
 #include "script/LuaMemory.h"
+#include "Replicator.h"
+#include "util/Log.h"
+#include "util/Name.h"
+#include <boost/pool/singleton_pool.hpp>
+#include <algorithm>
 
 void LuaAllocator::getHeapStats(size_t& bytes, size_t& blocks) const
 {
@@ -8,9 +13,6 @@ void LuaAllocator::getHeapStats(size_t& bytes, size_t& blocks) const
 }
 
 // 005c8fa0: real name from the identity registry; body byte-proved against the native headers (named lane)
-#include "Replicator.h"
-#include "util/Log.h"
-#include "util/Name.h"
 
 namespace RBX {
 
@@ -31,8 +33,6 @@ void Stats::Item::formatValue<G3D::Stopwatch>(const G3D::Stopwatch& sw)
 // LuaAllocator realloc lane (application range 005c8930..005c8e30, the LuaAllocator unit: clearHeapMax 005c8930,
 // getHeapStats 005c8960, the singleton_pool<LuaAllocator, 16/32> malloc/free helpers 005c8b60 / 005c8ba0 / 005c8bd0 /
 // LuaAllocator::alloc (static) from ScriptContext, which forwards to the member below.
-#include <boost/pool/singleton_pool.hpp>
-#include <algorithm>
 
 void LuaAllocator::clearHeapMax()
 {

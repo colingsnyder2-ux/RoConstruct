@@ -24,6 +24,8 @@
 #include <string>
 #include <new>
 #include <stdlib.h>
+#include <exception>
+#include <afxwin.h>
 
 // INFERRED: global std::string at 0x97da68 holding "q0adorn"; storage defined elsewhere
 extern std::string g_0097dad4;
@@ -36,8 +38,6 @@ extern "C" void __cdecl fn_007f8fb0(void)
 	new (&g_0097dad4) std::string("q0adorn");
 	atexit(fn_00801450);
 }
-
-#include <exception>
 
 // INFERRED: derived std::exception subclass with no extra members; its dtor sets the vtable and tail-jumps to ~exception.
 struct DerivedException : public std::exception {
@@ -104,8 +104,6 @@ extern "C" bool __fastcall fn_004674a0(KeyQuery* self, int unusedEdx)
 		self->isKeyDown(0x111) || self->isKeyDown(0x112) ||
 		self->isKeyDown(0x114) || self->isKeyDown(0x113);
 }
-
-#include <afxwin.h>
 
 int keep_CComCtlWrapperRecovery_00422000() {
 	CComCtlWrapper w;

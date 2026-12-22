@@ -25,10 +25,6 @@ namespace RBX {
 char sArrowTool[] = "Arrow";
 // dedup: RBX::TToolVerb<class RBX::ArrowTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_ToolVerbFactories.cpp.obj
 
-
-
 // dedup: RBX::Named<class RBX::ArrowToolBase,&char * RBX::sArrowTool>::getName defined in client_app_v8datamodel_ToolVerbFactories.cpp.obj
-
-
 
 }

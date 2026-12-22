@@ -2,6 +2,15 @@
 // __thiscall member with one stack arg, written as __fastcall(self, edx, arg) -> ret 4.
 
 #include "Network/Players.h"
+#include "v8datamodel/Selection.h"
+#include "v8datamodel/ModelInstance.h"
+#include "v8datamodel/Sky.h"
+#include "v8datamodel/DataModel.h"
+#include "util/Name.h"
+#include "v8datamodel/Workspace.h"
+#include "v8world/World2008.h"
+#include "reflection/Metadata.h"
+#include "reflection/reflection.h"
 struct ArrayAndFlags {
     unsigned char array[0xc];   // G3D::Array<Vector4>
     unsigned char flagA;        // +0xc
@@ -44,19 +53,13 @@ extern "C" void __fastcall fn_00578c20(void* self, int unusedEdx, ArrayAndFlags*
 }
 
 // 0057f310: explicit instantiation of the class the body at 0057f310 stores the vftable of (RTTI identity, twin_lane.py, no model)
-#include "v8datamodel/Selection.h"
-#include "v8datamodel/ModelInstance.h"
 
 template class RBX::FilteredSelection<class RBX::ModelInstance>;
-
-#include "v8datamodel/Sky.h"
 
 // INFERRED: Static initialization generates the target atexit destructor.
 // removed: prop_SkyRt is initialized by its gated unit.
 
 // 0057b040: real name from the identity registry; body byte-proved against the native headers (named lane)
-#include "v8datamodel/DataModel.h"
-#include "util/Name.h"
 
 namespace RBX {
 
@@ -69,8 +72,6 @@ void __thiscall DataModel::onDescendentAdded(Instance* instance)
 }
 
 // INFERRED: RBX::Workspace::sub_005a0e30 (placeholder name for 005a0e30 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "v8datamodel/Workspace.h"
-#include "v8world/World2008.h"
 
 void RBX::Workspace::sub_005a0e30()
 {
@@ -78,8 +79,6 @@ void RBX::Workspace::sub_005a0e30()
 }
 
 // 00579920: explicit instantiation of the class the body at 00579920 stores the vftable of (RTTI identity, twin_lane.py, no model)
-#include "reflection/Metadata.h"
-#include "reflection/reflection.h"
 
 template class RBX::Reflection::BoundFuncDesc<class RBX::DataModel,void __cdecl(void),0>;
 

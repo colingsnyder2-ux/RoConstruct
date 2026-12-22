@@ -8,6 +8,15 @@
 // ??_E adjustor thunks.
 #include "AppUnit594_2008/TextureIdType2008.h"   // Type::singleton<TextureId> = singleton<ContentId> (005978a0)
 #include "v8datamodel/Decal.h"
+#include "script/ThreadRef.h"
+#include "script/ScriptContext.h"
+#include "util/Sound.h"
+#include "util/Utilities.h"
+#include "reflection/type.h"
+#include <exception>
+#include <string>
+#include <typeinfo>
+#include <new>
 
 namespace RBX
 {
@@ -98,8 +107,6 @@ template const RBX::TextureId& boost::any_cast<const RBX::TextureId&>(const boos
 
 // 2008-06 native Lua::ThreadRef::syncSingleton: boost::shared_ptr<boost::mutex> at 00975c6c,
 // initialized with new boost::mutex() by CRT initializer 007f4110 (orig 007f4127..007f4156).
-#include "script/ThreadRef.h"
-#include "script/ScriptContext.h"
 
 namespace RBX
 {
@@ -109,15 +116,9 @@ namespace RBX
 	}
 }
 
-
-#include "util/Sound.h"
-#include "util/Utilities.h"
-
 namespace RBX {
 template<> bool StringConverter<Soundscape::SoundId>::convertToValue(const std::string& text, Soundscape::SoundId& value) { value = Soundscape::SoundId(text); return true; }
 }
-
-#include "reflection/type.h"
 
 namespace RBX { namespace Reflection {
 template<> Soundscape::SoundId& Value::convert<Soundscape::SoundId>() {
@@ -125,9 +126,6 @@ template<> Soundscape::SoundId& Value::convert<Soundscape::SoundId>() {
  return genericConvert<Soundscape::SoundId>();
 }
 }}
-
-#include <exception>
-#include <string>
 
 // INFERRED: opaque forward declarations; the function only forwards the two arguments.
 namespace G3D { class TextureManager; }
@@ -151,8 +149,6 @@ extern "C" void* fn_00551a30(G3D::TextureManager& mgr, const std::string& name)
     const char* msg = "Invalid factory type";
     throw std::exception(msg);
 }
-
-#include <typeinfo>
 
 // INFERRED: boost::function-style functor manager for a small (8-byte)
 // trivially copyable functor stored in the function buffer.
@@ -187,8 +183,6 @@ extern "C" void fn_004e7100(const FunctionBufferLike* in, FunctionBufferLike* ou
         return;
     }
 }
-
-#include <new>
 
 namespace G3D { class TextureManager; }
 

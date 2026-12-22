@@ -23,6 +23,11 @@
 #include "v8datamodel/TimerService.h"
 #include "util/RunStateOwner.h"
 #include <boost/bind.hpp>
+#include "Network/Player.h"
+#include "humanoid/Humanoid2008.h"
+#include "Network/Players.h"
+#include "util/Name.h"
+#include <new>
 
 namespace RBX
 {
@@ -81,8 +86,6 @@ namespace RBX
 	}
 }
 
-#include "Network/Player.h"
-
 namespace RBX
 {
 	const char sFlag[] = "Flag"; // 00843c90 (doDeclare 005a0320, classDescriptor 005c3880, constructor setName)
@@ -139,10 +142,6 @@ namespace RBX
 {
 }
 
-#include "humanoid/Humanoid2008.h"
-#include "Network/Players.h"
-#include "util/Name.h"
-
 namespace RBX
 {
 	void Flag::onEvent_flagTouched(boost::shared_ptr<Instance> other)
@@ -178,7 +177,6 @@ namespace RBX
 // INFERRED: BoundProp<TextureId,1> object at 0x97bf20 (vptr at +0, owned pointer at +0x18);
 // the dtor deletes the pointer and resets the vptr to the base vtable at 0x80b730.
 // INFERRED: globals are modelled as raw extern slots because no native header declares the object.
-#include <new>
 
 extern void* g_0097bf20;
 extern void* g_0097bf38;

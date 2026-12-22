@@ -1,13 +1,14 @@
 #define RBX_PROFILING_MARK_NOINLINE // 2008 calls Mark::Mark 005c3f80 / ~Mark 005c42d0 out of line here
 #include "ProfiledRakPeer.h"
+#include "util/Profiling.h"
+#include <boost/thread/detail/config.hpp>
+#include <boost/thread/tss.hpp>
 
 bool ProfiledRakPeer::RunUpdateCycle()
 {
     RBX::Profiling::Mark mark(*profiler, false);
     return RakPeer::RunUpdateCycle();
 }
-
-#include "util/Profiling.h"
 
 namespace RBX
 {
@@ -145,9 +146,6 @@ namespace RBX
 //  Distributed under the Boost Software License, Version 1.0. (See accompanying 
 //  file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
 
-#include <boost/thread/detail/config.hpp>
-
-#include <boost/thread/tss.hpp>
 #ifndef BOOST_THREAD_NO_TSS_CLEANUP
 
 #include <boost/thread/once.hpp>

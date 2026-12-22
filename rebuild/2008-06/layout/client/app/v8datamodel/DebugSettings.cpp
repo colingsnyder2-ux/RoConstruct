@@ -6,6 +6,33 @@
 #include "v8datamodel/DebugSettings.h"
 #include "v8datamodel/Workspace.h"
 #include <algorithm>
+#include "v8datamodel/PartInstance.h"
+#include "v8datamodel/ModelInstance.h" // showModelCoord for setShowModelCoordinateFrames (same include as DebugSettingsCoordinateGetters.cpp)
+#include "reflection/enumconverter.h"
+#include <G3D/format.h>
+#include <stdexcept>
+#include "AppUnit500/RenderSpecData.h"
+#include <string>
+#include <G3D/RegistryUtil.h>
+#include <windows.h>
+#include <setupapi.h>
+#include <cstring>
+#include "v8datamodel/ModelInstance.h"
+#include "tool/ToolsArrow.h"
+#include "util/Name.h"
+#include "reflection/reflection.h"
+#include "reflection/Property.h"
+#include "util/Sound.h"
+#include "v8datamodel/Camera.h"
+#include "reflection/Metadata.h"
+#include "CRenderSettings.h"
+#include "v8tree/Instance.h"
+#include <string.h>
+#include <boost/shared_ptr.hpp>
+#include "util/Object.h"
+#include "util/StandardOut.h"
+#include <fmod.h>
+#include <fmod_errors.h>
 
 namespace RBX
 {
@@ -95,13 +122,6 @@ namespace RBX
 // stay guarded by NATIVE_DEBUGSETTINGS_PENDING and are checked only against a generated header copy (pending-build-only,
 // not counted). Remaining blocker: native v8world/World2008.h now declares EThrottle / environmentalThrottle, but this
 // (class RBX::World redefinition, C2011, when World2008.h is also included); PartInstance.h only needs `class World;`.
-#include "v8datamodel/PartInstance.h"
-#include "v8datamodel/ModelInstance.h" // showModelCoord for setShowModelCoordinateFrames (same include as DebugSettingsCoordinateGetters.cpp)
-#include "reflection/enumconverter.h"
-#include <G3D/format.h>
-#include <stdexcept>
-
-#include "AppUnit500/RenderSpecData.h"
 
 namespace RBX
 {
@@ -383,13 +403,6 @@ int DebugSettings::videoMemory() const
 
 // 00565ac0: 2008 RBX::DebugSettings ctor. Base GlobalSettingsItem ctor (005655b0) runs first,
 // then vtables are set, then the members, then setName("Diagnostics") (0055af90).
-#include <string>
-
-
-#include <G3D/RegistryUtil.h>
-#include <windows.h>
-#include <setupapi.h>
-#include <cstring>
 
 namespace RBX {
 std::string DebugSettings::gfxcard() const     // 005634b0
@@ -481,8 +494,6 @@ std::string DebugSettings::osVer() const       // 005632c0
 	}
 }
 
-#include "v8datamodel/ModelInstance.h"
-
 namespace RBX {
 #ifndef NATIVE_DEBUGSETTINGS_PENDING
 bool DebugSettings::getShowModelCoordinateFrames() const
@@ -497,14 +508,9 @@ bool DebugSettings::getShowWorldCoordinateFrames() const
 }
 }
 
-#include "tool/ToolsArrow.h"
-#include "util/Name.h"
-
 template void RBX::Name::callDoDeclare<RBX::sBoxSelectCommand>();
 
-
 // 0056e200: real name from the identity registry; body byte-proved against the native headers (named lane)
-#include "reflection/reflection.h"
 
 namespace RBX {
 namespace Reflection {
@@ -519,7 +525,6 @@ std::string TypedPropertyDescriptor<double>::getStringValue(const DescribedBase*
 }
 
 // 0056e240: real name from the identity registry; body byte-proved against the native headers (named lane)
-#include "reflection/Property.h"
 
 namespace RBX {
 namespace Reflection {
@@ -542,7 +547,6 @@ bool TypedPropertyDescriptor<double>::setStringValue(DescribedBase* instance, co
 // Soundscape::playCountProperty 00977010: PropDescriptor<SoundChannel, int> "PlayCount" / "Data", getter 005b65a0, setter
 // 005bda10, flags 4 (STREAMING); constructed by the static initializer at 007f5370 (ctor 005bbb70) and read by
 // SoundChannel::play/stop/setPlayCount through raisePropertyChanged. External linkage: SoundChannel.cpp declares it extern.
-#include "util/Sound.h"
 
 namespace RBX
 {
@@ -619,12 +623,9 @@ extern "C" ErrorReportingEnumDesc* __fastcall fn_00564d70(ErrorReportingEnumDesc
     return self;
 }
 
-#include "v8datamodel/Camera.h"
-
 template void RBX::Name::callDoDeclare<RBX::sCamera>();
 
 // 00565790: explicit instantiation of the class the body at 00565790 stores the vftable of (RTTI identity, twin_lane.py, no model)
-#include "reflection/Metadata.h"
 
 template class RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::Debugable::AssertAction>;
 template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::Debugable::AssertAction>::EnumPropDescriptor(char const*, char const*, RBX::Debugable::AssertAction (RBX::DebugSettings::*)() const, void (RBX::DebugSettings::*)(RBX::Debugable::AssertAction), RBX::Reflection::PropertyDescriptor::Functionality);
@@ -652,16 +653,6 @@ extern "C" void fn_007fced0(void)
         operator delete(g_00974768);
     g_00974750 = g_0080b730;
 }
-
-
-#include "CRenderSettings.h"
-#include "v8tree/Instance.h"
-#include <string.h>
-#include <boost/shared_ptr.hpp>
-#include "util/Object.h"
-#include "util/StandardOut.h"
-#include <fmod.h>
-#include <fmod_errors.h>
 
 // INFERRED: global property descriptor at 0x0096d464 (MaxShadingQuality); the type is abstract, so it is declared as raw storage and cast.
 extern "C" char g_prop_0096d464[];

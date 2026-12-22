@@ -39,7 +39,6 @@ extern "C" char g_0083bb2c[];   // INFERRED: unnamed global at 0x0083bb2c in the
 extern "C" char g_0083bb3c[];   // INFERRED: unnamed global at 0x0083bb3c in the original
 // INFERRED: class type unknown; target is a destructor-like body that resets vtables then tail-jumps to a shared cleanup.
 
-
 extern "C" void __fastcall fn_005d1bb0(void* self, int unusedEdx)
 {
     char *p = (char *)self;

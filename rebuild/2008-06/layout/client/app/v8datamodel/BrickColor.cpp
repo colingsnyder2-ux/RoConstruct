@@ -19,6 +19,30 @@
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #include "v8datamodel/BrickColor.h"
+#include <cstdlib>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/shared_ptr.hpp>
+#include "util/Name.h"
+#include "v8datamodel/Accoutrement.h"
+#include "v8datamodel/Tool.h"
+#include "v8datamodel/Flag.h"
+#include "v8datamodel/Seat.h"
+#include <map>
+#include <set>
+#include <list>
+#include <vector>
+#include <string>
+#include <algorithm>
+#include <functional>
+#include <memory>
+#include <boost/weak_ptr.hpp>
+#include "util/Object.h"
+#include "reflection/reflection.h"
+#include "util/RunStateOwner.h"
+#include "reflection/function.h"
+#include "reflection/Metadata.h"
 
 namespace RBX
 {
@@ -47,8 +71,6 @@ namespace RBX
 		return BrickMap::singleton().map1.find(number)->second;
 	}
 }
-
-#include <cstdlib>
 
 namespace RBX
 {
@@ -401,16 +423,6 @@ template class std::_Tree<std::_Tmap_traits<enum RBX::BrickColor::Number,std::st
 template class std::allocator<std::pair<enum RBX::BrickColor::Number const ,int> >;
 template class std::vector<RBX::BrickColor,std::allocator<RBX::BrickColor> >;
 
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/shared_ptr.hpp>
-#include "util/Name.h"
-#include "v8datamodel/Accoutrement.h"
-#include "v8datamodel/Tool.h"
-#include "v8datamodel/Flag.h"
-#include "v8datamodel/Seat.h"
-
 typedef boost::shared_ptr<RBX::Instance> InstancePtr;
 typedef boost::function1<void, InstancePtr, std::allocator<void> > InstanceFn1;
 typedef boost::slot<boost::function<void(InstancePtr)> > InstanceSlot;
@@ -423,36 +435,13 @@ INST(Seat)
 
 // retry
 
-
-
-
-
-
-
-#include <map>
-#include <set>
-#include <list>
-#include <vector>
-#include <string>
-#include <algorithm>
-#include <functional>
-#include <memory>
-#include <boost/weak_ptr.hpp>
-#include "util/Object.h"
-
 template class boost::_bi::bind_t<std::string,std::string (__cdecl*)(std::string),boost::_bi::list1<boost::_bi::value<std::string > > >;
 
 template class boost::_bi::bind_t<std::string,std::string (__cdecl*)(std::string),boost::_bi::list1<boost::_bi::value<std::string > > >;
 
 template class boost::detail::function::void_function_obj_invoker0<boost::_bi::bind_t<std::string,std::string (__cdecl*)(std::string),boost::_bi::list1<boost::_bi::value<std::string > > >,void>;
 
-#include "reflection/reflection.h"
-#include "util/RunStateOwner.h"
-#include "reflection/function.h"
-
 template class RBX::Reflection::BoundFuncDesc<RBX::RunService,void(void),0>;
-
-#include "reflection/Metadata.h"
 
 namespace RBX
 {

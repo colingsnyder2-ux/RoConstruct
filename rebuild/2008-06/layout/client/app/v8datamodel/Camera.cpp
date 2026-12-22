@@ -24,6 +24,10 @@
 #include "util/ICameraSubject.h"
 #include "util/Math.h"
 #include "util/Object.h"
+#include "util/Name.h"
+#include "v8datamodel/ICharacterSubject.h"
+#include "G3D/g3dmath.h"
+#include <math.h>
 
 namespace RBX
 {
@@ -224,8 +228,6 @@ namespace RBX
 	}
 }
 
-#include "util/Name.h"
-
 namespace RBX
 {
 
@@ -239,8 +241,6 @@ namespace RBX
 
 }
 
-#include "v8datamodel/ICharacterSubject.h"
-
 namespace RBX
 {
 	bool Camera::isFirstPersonCamera() const
@@ -251,9 +251,6 @@ namespace RBX
 		return false;
 	}
 }
-
-#include "G3D/g3dmath.h"
-#include <math.h>
 
 namespace RBX
 {

@@ -7,6 +7,12 @@
 #include "v8datamodel/Flag.h"
 #include <vector>
 #include <stdlib.h>
+#include <stddef.h>
+#include "reflection/property.h"
+#include <boost/thread/once.hpp>
+#include "v8tree/Service.h"
+#include "v8datamodel/DebrisService.h"
+#include "util/Name.h"
 
 namespace RBX
 {
@@ -45,7 +51,6 @@ namespace RBX
 //   and the class's own fields end 0x18 after the PartInstance base (virtual bases from +0x400 of 0x41c).
 // The absolute offsets are not asserted: the current native PartInstance.h does not have the 2008 non-virtual
 // size 0x3e8, so those asserts stay behind NATIVE_FLAGSTAND_LAYOUT until it does.
-#include <stddef.h>
 
 struct NativeFlagFamilyLayout
 {
@@ -64,8 +69,6 @@ struct NativeFlagFamilyLayout
 size_t nativeFlagStandTeamColorAfterConnection() { return NativeFlagFamilyLayout::teamColorAfterConnection(); }
 size_t nativeFlagStandConnectionSize() { return NativeFlagFamilyLayout::connectionSize(); }
 size_t nativeFlagStandBrickColorSize() { return sizeof(RBX::BrickColor); }
-
-#include "reflection/property.h"
 
 namespace RBX {
 FlagStandService::~FlagStandService() {}
@@ -184,9 +187,6 @@ extern "C" FlagStandFactoryProduct* __fastcall fn_0062bc80(
 // doGetClassIndex 005d1d70 (index 00979d9c); className 005bfe20 (sDebrisService). Its caller create<DebrisService>()
 // const 005d2670 inlines the destructor and lives in ServiceProviderSpawnCreate.cpp. The registry's 548 B for 005d2530
 // also covers create<DebrisService>() const (005d2670 = 005d2530 + 320).
-#include <boost/thread/once.hpp>
-#include "v8tree/Service.h"
-#include "v8datamodel/DebrisService.h"
 
 namespace RBX
 {
@@ -246,10 +246,7 @@ namespace RBX
 	}
 }
 
-#include "util/Name.h"
-
 template void RBX::Name::callDoDeclare<RBX::sFlagStandService>();
-
 
 template void RBX::Name::callDoDeclare<RBX::sFlagStandService>();
 

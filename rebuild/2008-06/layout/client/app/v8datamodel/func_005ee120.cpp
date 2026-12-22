@@ -1,4 +1,8 @@
 #include <boost/thread/once.hpp>   // 00557330 boost::call_once (Boostonce.cpp exact)
+#include "reflection/type.h"
+#include "reflection/reflection.h"
+#include <boost/any.hpp>
+#include "util/SurfaceType.h"
 extern "C" char g_0083fd8c[];
 extern "C" char g_00840034[];
 extern "C" char g_0097b11c[];
@@ -52,10 +56,6 @@ extern "C" Local_005ee120* __fastcall fn_005ee120(Local_005ee120* self, int unus
 
 // 005ef120 = Reflection::Value::operator=<RBX::SurfaceType>: Type::singleton<T>() (call_once 005ed620 / flag
 // 0097b11c) followed by boost::any::operator=<T> storing holder<SurfaceType>'s vftable.
-#include "reflection/type.h"
-#include "reflection/reflection.h"
-#include <boost/any.hpp>
-#include "util/SurfaceType.h"
 
 template boost::any& boost::any::operator=<RBX::SurfaceType>(const RBX::SurfaceType&);
 template RBX::Reflection::Value& RBX::Reflection::Value::operator=<RBX::SurfaceType>(const RBX::SurfaceType&);

@@ -1,5 +1,7 @@
 // INFERRED: structs below are layout analogs derived from the disassembly offsets.
 #include <G3D/System.h>
+#include "G3D/Array.h"
+#include "G3D/Vector4.h"
 namespace RBX { double getRealTime(); }
 
 struct GuiEvent {
@@ -99,9 +101,6 @@ extern "C" void __fastcall fn_00575ba0(void* self, int unusedEdx, const GuiEvent
     void* timer = FIELD(void*, self, 0x20c);
     FIELD(double, timer, 0x1e0) += RBX::getRealTime() - t0;
 }
-
-#include "G3D/Array.h"
-#include "G3D/Vector4.h"
 
 namespace G3D {
 

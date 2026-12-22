@@ -28,6 +28,54 @@
 #include "script/ScriptEvent.h"
 #include "util/RunStateOwner.h"
 #include "util/StandardOut.h"
+#include "util/Name.h"
+#include "script/Script.h"
+#include "LuaBridge2008/LuaBridge2008.h"
+#include "LuaBridge2008/LuaInstanceBridge2008.h"
+#include "script/ThreadRef.h"
+#include "util/standardout.h"
+#include "lua/lua.hpp"
+#include "lualib.h"
+#include <stdexcept>
+#include <G3D/format.h>
+#include "reflection/reflection.h"
+#include <boost/date_time/posix_time/posix_time.hpp>
+#include "LuaBridge2008/LuaSignalBridge2008.h"
+#include "LuaBridge2008/LuaEnumBridge2008.h"
+#include "LuaBridge2008/LuaArguments2008.h"
+#include "util/Sound.h"
+#include "util/TextureId.h"
+#include "v8tree/Instance.h"
+#include "G3D/format.h"
+#include "G3D/Vector3.h"
+#include "Network/API.h"
+#include "reflection/type.h"
+#include <boost/any.hpp>
+#include <boost/shared_ptr.hpp>
+#include <vector>
+#include "v8datamodel/Selection.h"
+#include "util/Object.h"
+#include "content-cache-inline/util/NativeContentProvider.h"
+#include <boost/thread/once.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include "reflection/Metadata.h"
+#include <map>
+#include <set>
+#include <list>
+#include <string>
+#include <algorithm>
+#include <functional>
+#include <memory>
+#include <boost/weak_ptr.hpp>
+#include "lua/LuaBridge.h"
+#include "v8datamodel/BrickColor.h"
+#include "script/LuaAtomicClasses.h"
+#include "v8datamodel/DebugSettings.h"
+#include "v8datamodel/GlobalSettings.h"
+#include "G3D/System.h"
+#include "lua.h"
+#include "boost/bind.hpp"
 
 namespace RBX
 {
@@ -120,8 +168,6 @@ unsigned int RBX::ScriptContext::getThreadCount() const
 	return 0;
 }
 
-#include "util/Name.h"
-
 namespace RBX
 {
 
@@ -135,8 +181,6 @@ namespace RBX
 
 }
 
-#include "script/Script.h"
-
 using namespace RBX;
 
 void ScriptContext::addScript(Script* script)
@@ -147,15 +191,6 @@ void ScriptContext::addScript(Script* script)
 			startScript(shared_from(script));
 	}
 }
-
-#include "LuaBridge2008/LuaBridge2008.h"
-#include "LuaBridge2008/LuaInstanceBridge2008.h"
-#include "script/ThreadRef.h"
-#include "util/standardout.h"
-#include "lua/lua.hpp"
-#include "lualib.h"
-#include <stdexcept>
-#include <G3D/format.h>
 
 using namespace RBX;
 
@@ -216,14 +251,10 @@ void ScriptContext::startScript(boost::shared_ptr<Script> script)
 	lua_settop(thread, 0);
 }
 
-#include "reflection/reflection.h"
-
 namespace RBX
 {
 	Reflection::BoundProp<bool, true> ScriptContext::propScriptsDisabled("ScriptsDisabled", "State", &ScriptContext::scriptsDisabled, &ScriptContext::onChangedScriptEnabled, Reflection::PropertyDescriptor::UI);   // 00976b7c
 }
-
-#include <boost/date_time/posix_time/posix_time.hpp>
 
 RBX::ScriptContext::ScriptContext()
 	: globalState(NULL), scripts(std::less<Script*>()),
@@ -259,7 +290,6 @@ namespace RBX
 		return 1;
 	}
 
-
 }
 
 struct S;
@@ -269,23 +299,15 @@ int __cdecl invoke(S* s, int x)
 	return (*reinterpret_cast<int (__cdecl **)(int)>(s))(x);
 }
 
-#include "LuaBridge2008/LuaSignalBridge2008.h"
-#include "LuaBridge2008/LuaEnumBridge2008.h"
-#include "LuaBridge2008/LuaArguments2008.h"
 #ifdef NATIVE_LUABRIDGE_PENDING
 #include "script/LuaArguments.h"
 #endif
-#include "util/Sound.h"
-#include "util/TextureId.h"
-#include "v8tree/Instance.h"
 #ifdef NATIVE_LUABRIDGE_PENDING
 #include "v8datamodel/DataModel.h"
 #include "gui/Gui.h"
 #include "v8datamodel/Stats.h"
 #include "security/SecurityContext.h"
 #endif
-#include "G3D/format.h"
-#include "G3D/Vector3.h"
 
 using namespace RBX;
 using namespace RBX::Lua;
@@ -685,18 +707,10 @@ template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<boost::sha
 template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<int>::GetSet>;
 template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<std::string >::GetSet>;
 
-
-#include "Network/API.h"
-
 namespace RBX
 {
 
 }
-
-#include "reflection/type.h"
-#include <boost/any.hpp>
-#include <boost/shared_ptr.hpp>
-#include <vector>
 
 namespace RBX { class Instance; }
 
@@ -727,10 +741,6 @@ extern "C" Local_0049eef0* __fastcall fn_0049eef0(Local_0049eef0* self, int unus
 	return self;
 }
 
-
-#include "v8datamodel/Selection.h"
-#include "util/Object.h"
-
 namespace RBX
 {
 	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
@@ -741,8 +751,6 @@ namespace RBX
 	}
 }
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Selection, RBX::Instance, RBX::sSelection>::Creator::create() const;
-
-#include "content-cache-inline/util/NativeContentProvider.h"
 
 namespace RBX
 {
@@ -774,10 +782,6 @@ template class std::vector<RBX::RequestCallback>;
 template class boost::detail::sp_counted_impl_p<std::string>;
 template boost::shared_ptr<const std::string>::shared_ptr(std::string*);
 template void boost::shared_ptr<const std::string>::reset(std::string*);
-
-#include <boost/thread/once.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
 
 namespace RBX
 {
@@ -823,9 +827,6 @@ namespace RBX
 }
 #endif
 
-
-#include "reflection/Metadata.h"
-
 namespace RBX
 {
 
@@ -833,22 +834,12 @@ namespace RBX
 
 }
 
-
 typedef boost::shared_ptr<RBX::RunService> SA;
 typedef boost::shared_ptr<RBX::DataModel> SB;
 typedef void (*Fn)(SA, SB, int, int);
 
 template boost::_bi::bind_t<void, Fn, boost::_bi::list_av_4<SA, SB, boost::arg<1>, boost::arg<2> >::type>
 	boost::bind<void, SA, SB, int, int, SA, SB, boost::arg<1>, boost::arg<2> >(Fn, SA, SB, boost::arg<1>, boost::arg<2>);
-
-#include <map>
-#include <set>
-#include <list>
-#include <string>
-#include <algorithm>
-#include <functional>
-#include <memory>
-#include <boost/weak_ptr.hpp>
 
 template class boost::_bi::bind_t<void,void (__cdecl*)(boost::shared_ptr<void>,boost::shared_ptr<void>),boost::_bi::list2<boost::_bi::value<boost::shared_ptr<void> >,boost::_bi::value<boost::shared_ptr<void> > > >;
 
@@ -864,18 +855,8 @@ namespace RBX
 
 }
 
-#include "lua/LuaBridge.h"
-#include "v8datamodel/BrickColor.h"
-
 template class RBX::Lua::Bridge<RBX::BrickColor, true>;
 template bool RBX::Lua::Bridge<RBX::BrickColor, true>::getValue<RBX::Reflection::Value>(lua_State*, size_t, RBX::Reflection::Value&);
-
-#include "script/LuaAtomicClasses.h"
-#include "v8datamodel/DebugSettings.h"
-#include "v8datamodel/GlobalSettings.h"
-#include "G3D/System.h"
-#include "lua.h"
-#include "boost/bind.hpp"
 
 using namespace RBX;
 
@@ -887,7 +868,6 @@ namespace RBX
 		const char* safe_lua_tostring(lua_State* thread, int index);
 
 	}
-
 
 	int ScriptContext::loadfile(lua_State* thread)
 	{

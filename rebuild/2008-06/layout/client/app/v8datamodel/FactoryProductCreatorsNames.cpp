@@ -27,6 +27,7 @@
 #include "v8datamodel/JointInstance.h"
 #include "v8datamodel/Sparkles.h"
 #include "v8datamodel/Value.h"
+#include "Network/Player.h"
 
 namespace RBX
 {
@@ -71,7 +72,6 @@ CREATOR(RBX::Vector3Value, RBX::Instance, RBX::sVector3Value)
 CREATOR(RBX::Color3Value, RBX::Instance, RBX::sColor3Value)
 template const RBX::Name& RBX::Name::declare<RBX::sHint>();   // callDoDeclare<sHint> 004a1b60 (jmp doDeclare 004a16f0)
 
-#include "Network/Player.h"
 namespace RBX
 {
 	template const ICreator& FactoryProduct<Network::Player, Instance, Network::sPlayer>::getCreator();

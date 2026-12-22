@@ -17,6 +17,14 @@
 // =============================================================================
 
 #include "v8datamodel/PartInstance.h"
+#include "reflection/Metadata.h"
+#include "reflection/reflection.h"
+#include "v8datamodel/Feature.h"
+#include "AuthoringSettings.h"
+#include "util/Object.h"
+#include "v8datamodel/GlobalSettings.h"
+#include "util/Name.h"
+#include "v8datamodel/JointInstance.h"
 extern "C" char g_00845f30[];   // INFERRED: unnamed global at 0x00845f30 in the original
 extern "C" char g_00845f4c[];   // INFERRED: unnamed global at 0x00845f4c in the original
 extern "C" char g_00845f54[];   // INFERRED: unnamed global at 0x00845f54 in the original
@@ -76,10 +84,6 @@ extern "C" void __fastcall fn_0062b970(void* self, int unusedEdx)
 	((RBX::PartInstance*)self)->RBX::PartInstance::~PartInstance();
 }
 
-#include "reflection/Metadata.h"
-#include "reflection/reflection.h"
-#include "v8datamodel/Feature.h"
-
 template RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::NormalId>::EnumPropDescriptor(
 	char const*,
 	char const*,
@@ -179,9 +183,6 @@ template RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::Featur
 	RBX::Feature::InOut (RBX::Feature::*)(),
 	void (RBX::Feature::*)(RBX::Feature::InOut const&),
 	RBX::Reflection::PropertyDescriptor::Functionality);
-
-#include "AuthoringSettings.h"
-#include "util/Object.h"
 
 namespace RBX
 {
@@ -206,11 +207,6 @@ namespace RBX
 }
 
 namespace M = RBX::Reflection::Metadata;
-
-#include "v8datamodel/GlobalSettings.h"
-#include "util/Name.h"
-
-#include "v8datamodel/JointInstance.h"
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.

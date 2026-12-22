@@ -2,6 +2,26 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/selection-front-size /I{headers}/variants/camera-zoom /I{headers}/engine-world
 // ??1StandardVerbs@RBX@@QAE@XZ (StandardVerbs::~StandardVerbs) converted from the exact server analog src/2008-06/00450450.cpp; byte-exact vs 2008.
 #include "StandardVerbs.h"
+#include "v8datamodel/DataModel.h"
+#include "v8datamodel/Workspace.h"
+#include "v8datamodel/Selection.h"
+#include "util/Sound.h"
+#include "NativeCameraCommands.h"
+#include "gui/Gui.h"
+#include "v8tree/Verb.h"
+#include "util/Math.h"
+#include "v8datamodel/PVInstance.h"
+#include "util/RunStateOwner.h"
+#include "v8datamodel/ModelInstance.h"
+#include "Network/Players.h"
+#include "v8xml/SerializerV2.h"
+#include <stdexcept>
+#include <boost/bind.hpp>
+#include "v8datamodel/PartInstance.h"
+#include "v8datamodel/ICameraOwner.h"
+#include "v8world/World.h"
+#include "v8world/ContactManager.h"
+#include "v8world/SpatialHash.h"
 
 RBX::StandardVerbs::~StandardVerbs()
 {
@@ -18,16 +38,11 @@ RBX::StandardVerbs::~StandardVerbs()
 //   * CameraVerb::doIt 005819a0 (SoundService STEP_SOUND, setDirty), CameraPanLeft / PanRight / TiltUp / TiltDown /
 //     ZoomIn / ZoomOut / ModelView doIt 005819d0..00581bc0 (vtable slot 4 of each camera verb vtable);
 //   * CameraCenterCommand::isEnabled 00582300 (slot 2).
-#include "v8datamodel/DataModel.h"
-#include "v8datamodel/Workspace.h"
-#include "v8datamodel/Selection.h"
-#include "util/Sound.h"
 
 namespace RBX
 {
 	inline const G3D::Rect2D& RootInstance::getViewPort() { return viewPort; }
 }
-#include "NativeCameraCommands.h"
 
 namespace RBX
 {
@@ -109,7 +124,6 @@ namespace RBX
 }
 
 // Native StatsCommand methods: 0057d9f0, 0057db00, 0057db90.
-#include "gui/Gui.h"
 
 namespace RBX {
 void StatsCommand::doIt(IDataState*) {
@@ -136,12 +150,9 @@ bool StatsCommand::isChecked() const {
 // They sit beside RunStateVerb's constructor (0057e330) and the stats verbs (0057d9f0..0057db90, Commands.cpp), far
 // from Verb::~Verb (005832c0, v8tree/Verb.cpp). Each calls ~Verb out of line; in a unit that also defines ~Verb MSVC
 // inlines it in every definition order, so they were compiled in a separate original file.
-#include "v8tree/Verb.h"
 
 RBX::RunStateVerb::~RunStateVerb() {}
 RBX::EditSelectionVerb::~EditSelectionVerb() {}
-
-#include "util/Math.h"
 
 namespace RBX {
 RotateAxisCommand::RotateAxisCommand(std::string name, DataModel* model) : EditSelectionVerb(name, model) {}
@@ -173,8 +184,6 @@ MoveUpBrickVerb::MoveUpBrickVerb(DataModel* dm) : MoveUpSelectionVerb(dm, "Selec
 
 }
 
-#include "v8datamodel/PVInstance.h"
-
 namespace RBX {
 static __declspec(noinline) bool controllable(PVInstance* item)
 {
@@ -189,13 +198,6 @@ bool ControllerCommand::isEnabled() const
     return items->findFirst(controllable) != NULL;
 }
 }
-
-#include "util/RunStateOwner.h"
-#include "v8datamodel/ModelInstance.h"
-#include "Network/Players.h"
-#include "v8xml/SerializerV2.h"
-#include <stdexcept>
-#include <boost/bind.hpp>
 
 void __cdecl collectSelection(XmlElement*, boost::shared_ptr<RBX::Instance>);
 
@@ -270,8 +272,6 @@ void JoinCommand::doIt(IDataState*)
 }
 
 }
-
-#include "v8datamodel/PartInstance.h"
 
 namespace RBX {
 
@@ -457,8 +457,6 @@ void CanNotSelectCommand::doIt(IDataState* state) {
 
 }
 
-#include "v8datamodel/ICameraOwner.h"
-
 namespace RBX {
 G3D::Matrix3 TiltSelectionVerb::getRotationAxis()
 {
@@ -562,10 +560,6 @@ template<class T> T* FilteredSelection<T>::findFirst(bool (*predicate)(T*)) {
 template ModelInstance* FilteredSelection<ModelInstance>::findFirst(bool (*)(ModelInstance*));
 template PVInstance* FilteredSelection<PVInstance>::findFirst(bool (*)(PVInstance*));
 }
-
-#include "v8world/World.h"
-#include "v8world/ContactManager.h"
-#include "v8world/SpatialHash.h"
 
 namespace RBX {
 void EngineStatsCommand::doIt(IDataState*) {

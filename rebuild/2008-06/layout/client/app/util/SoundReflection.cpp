@@ -176,7 +176,6 @@ namespace RBX
 		Soundscape::SoundService::classDescriptor();
 	}
 
-
 	namespace Soundscape
 	{
 		inline void SoundService::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)

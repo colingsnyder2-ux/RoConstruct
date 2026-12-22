@@ -1,5 +1,7 @@
 #include "v8datamodel/FaceInstance.h"
 #include "v8datamodel/PartInstance.h"
+#include "AppDraw/DrawAdorn.h"
+#include <G3D/Color4.h>
 
 namespace RBX {
 const char sFaceInstance[] = "FaceInstance";
@@ -15,13 +17,10 @@ bool FaceInstance::askSetParent(const Instance* instance) const {
 // ~FaceInstance 00597500 are counted by work/2008-06/shared-layouts/face-instance-lifetime.json (FaceInstanceLifetime.cpp),
 // not here. setFace: face +0x140 (constructor store `mov [esi+0x140], 5`), then raisePropertyChanged(prop_Face 0097b57c).
 // Verified by tests/record_native_app_unit5e8_2008.py.
-#include "AppDraw/DrawAdorn.h"
-#include <G3D/Color4.h>
 
 namespace RBX
 {
 	const Reflection::EnumPropDescriptor<FaceInstance, NormalId> FaceInstance::prop_Face("Face", "Data", &FaceInstance::getFace, &FaceInstance::setFace, Reflection::PropertyDescriptor::STANDARD);   // 0097b57c (init 007f7600)
-
 
 	// 005ef400 (108 bytes, ret 8; IRenderable subobject +0x130, so getParent() is [this-0x2c] and face [this+0x10]):
 	// __RTDynamicCast Instance (0092907c) -> PartInstance (0092dd50), then G3D::Color3::orange 005149b0 widened to a

@@ -21,6 +21,8 @@
 #include "ViewNew/BrickMesh.h"
 #include <G3D/g3dmath.h>
 #include <algorithm>
+#include "util/Face.h"
+#include "util/Math.h"
 
 namespace RBX
 {
@@ -148,8 +150,6 @@ namespace RBX
 }
 
 #undef _RELEASEASSERT   // the 2008 Face bodies carry no release asserts (fuzzyContainsInExtrusion 00649830, cornersAligned 006498b0, getAxis)
-#include "util/Face.h"
-#include "util/Math.h"
 
 namespace RBX
 {

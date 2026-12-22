@@ -3,6 +3,8 @@
 // MouseCommand / LaserTool / ShootTool callers do. Flags line from Humanoid2008Parts.cpp.
 #include "humanoid/Humanoid2008.h"
 #include "Network/Players.h"
+#include "set"
+#include "v8world/Primitive2008.h"
 
 namespace RBX
 {
@@ -15,10 +17,7 @@ namespace RBX
 	}
 }
 
-
 // 00644420: real name from the identity registry; body byte-proved against the native headers (named lane)
-#include "set"
-#include "v8world/Primitive2008.h"
 
 template std::set<RBX::Primitive*, std::less<RBX::Primitive*>, std::allocator<RBX::Primitive*> >::set(
     std::vector<RBX::Primitive*>::iterator,

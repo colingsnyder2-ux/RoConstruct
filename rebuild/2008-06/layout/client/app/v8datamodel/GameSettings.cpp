@@ -3,6 +3,7 @@
 #include <G3D/format.h>
 #include <boost/thread/recursive_mutex.hpp>
 #include <stdexcept>
+#include "util/Object.h"
 
 namespace RBX
 {
@@ -76,7 +77,6 @@ namespace RBX
 template RBX::GameSettings& RBX::GlobalSettingsItem<RBX::GameSettings, RBX::sGameSettings>::singleton();
 
 // 0044d560 ?create@Creator@?$FactoryProduct@VGameSettings@RBX@@VItem@GlobalSettings@2@$1?sGameSettings@2@3QBDB@RBX@@UBE?AV?$shared_: explicit template instantiation (template_instances.py, byte-proved standalone)
-#include "util/Object.h"
 
 namespace RBX
 {

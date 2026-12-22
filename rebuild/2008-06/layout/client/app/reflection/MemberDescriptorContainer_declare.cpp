@@ -6,8 +6,6 @@
 #undef _RELEASEASSERT
 #include "reflection/object.h"
 
-
-
 namespace RBX { namespace Reflection {
 static ClassDescriptor::ClassDescriptors& staticData2()
 {

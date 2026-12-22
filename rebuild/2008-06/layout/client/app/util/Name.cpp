@@ -19,6 +19,24 @@
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #include <cstddef>
+#include "engine-world/v8world/World.h"
+#include "v8datamodel/PhysicsService.h"
+#include "v8datamodel/PartInstance.h"
+#include "reflection/signal.h"
+#include "v8tree/Service.h"
+#include <boost/thread/once.hpp>
+#include "util/Name.h"
+#include "util/Debug.h"
+#include "stats/Stats.h"
+#include "v8datamodel/DataModel.h"
+#include <boost/thread/mutex.hpp>
+#include "reflection/Metadata.h"
+#include "util/Object.h"
+#include "CRenderSettings.h"
+#include "reflection/reflection.h"
+#include "reflection/property.h"
+#include "reflection/enumconverter.h"
+#include "v8xml/XmlElement.h"
 
 namespace boost { class mutex; }
 boost::mutex& moo2();
@@ -32,13 +50,6 @@ namespace RBX
 }
 
 // dnr: func_007f2bd0 dropped: the n62 Name object has no such body and RenderBase::AggregateChunk is not linked
-
-#include "engine-world/v8world/World.h"
-#include "v8datamodel/PhysicsService.h"
-#include "v8datamodel/PartInstance.h"
-#include "reflection/signal.h"
-#include "v8tree/Service.h"
-#include <boost/thread/once.hpp>
 
 namespace RBX
 {
@@ -107,8 +118,6 @@ template class std::pair<std::_Tree<std::_Tset_traits<RBX::PartInstance *,std::l
 
 template void RBX::Name::callDoDeclare<RBX::sPhysicsService>();
 
-#include "util/Name.h"
-
 // INFERRED: the callee at 0x00401a00 is unnamed, so it is declared with the fn_ convention.
 extern "C" void fn_00401a00();
 
@@ -127,8 +136,6 @@ namespace RBX
 	}
 
 }
-
-#include "util/Debug.h"
 
 // intentionally outside of the RBX namespace
 boost::once_flag flag = BOOST_ONCE_INIT;
@@ -227,8 +234,6 @@ namespace RBX
 	}
 }
 
-#include "stats/Stats.h"
-
 namespace RBX
 {
 
@@ -279,18 +284,12 @@ template boost::shared_ptr<RBX::Stats::Item> boost::shared_dynamic_cast<RBX::Sta
 template class boost::shared_ptr<RBX::Stats::Item>;
 template class boost::shared_ptr<RBX::Stats::StatsService>;
 
-#include "v8datamodel/DataModel.h"
-
 namespace RBX
 {
 	extern const char sDataModel[] = "DataModel";
 }
 
 template void RBX::Name::callDoDeclare<RBX::sDataModel>();
-
-#include <boost/thread/mutex.hpp>
-
-#include "reflection/Metadata.h"
 
 namespace RBX
 {
@@ -302,8 +301,6 @@ namespace RBX
 			Item::Item() : unknown_130(true), unknown_131(false), unknown_132(false) {}
 }}}
 
-#include "util/Object.h"
-
 namespace RBX
 {
 	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
@@ -314,12 +311,6 @@ namespace RBX
 	}
 }
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Reflection::Metadata::Classes, RBX::Instance, RBX::Reflection::Metadata::sClasses>::Creator::create() const;
-
-#include "CRenderSettings.h"
-#include "reflection/reflection.h"
-#include "reflection/property.h"
-#include "reflection/enumconverter.h"
-#include "v8xml/XmlElement.h"
 
 // INFERRED: the 2008 client's body looks the enum up through enumDescPtr (+0x20) with Name::lookup(const char*) 00554290
 namespace RBX { namespace Reflection {

@@ -14,6 +14,16 @@
 #include "v8datamodel/JointInstance.h"
 #include "v8datamodel/Workspace.h"
 #include "v8world/World.h"
+#include <new>
+#include "util/Object.h"
+#include "leaves2008/Log2008.h"
+#include <windows.h>
+#include "G3D/Matrix3.h"
+#include "AppUnit49C_2008/Streaming2008.h"
+#include "LocalBackpack2008/LocalBackpack2008.h"
+#include "reflection/Metadata.h"
+#include "v8world/SnapJoint.h"
+#include "v8world/WeldJoint.h"
 
 namespace RBX
 {
@@ -205,8 +215,6 @@ void AutoJoint::setPart1(PartInstance* value)
 	}
 }
 
-#include <new>
-
 struct AggregateChunkTail {
     char padding0[0x24];
     void* allocation;
@@ -233,12 +241,9 @@ void AggregateChunkTail::sub_004b15e0()
 }
 
 // 005e3dd0: explicit instantiation of the class the body at 005e3dd0 stores the vftable of (RTTI identity, twin_lane.py, no model)
-#include "util/Object.h"
 
 template class RBX::FactoryProduct<class RBX::Motor,class RBX::JointInstance,RBX::sMotor>;
 namespace RBX { template RBX::FactoryProduct<class RBX::Motor,class RBX::JointInstance,RBX::sMotor>::FactoryProduct(Joint*); }
-
-
 
 // 005e3b30: explicit instantiation of the class the body at 005e3b30 stores the vftable of (RTTI identity, twin_lane.py, no model)
 template class RBX::FactoryProduct<class RBX::Snap,class RBX::JointInstance,RBX::sSnap>;
@@ -260,7 +265,6 @@ namespace RBX { template RBX::FactoryProduct<class RBX::Rotate,class RBX::JointI
 template class RBX::FactoryProduct<class RBX::RotateP,class RBX::JointInstance,RBX::sRotateP>;
 namespace RBX { template RBX::FactoryProduct<class RBX::RotateP,class RBX::JointInstance,RBX::sRotateP>::FactoryProduct(Joint*); }
 
-
 // 005e3d60: explicit instantiation of the class the body at 005e3d60 stores the vftable of (RTTI identity, twin_lane.py, no model)
 template class RBX::FactoryProduct<class RBX::RotateV,class RBX::JointInstance,RBX::sRotateV>;
 namespace RBX { template RBX::FactoryProduct<class RBX::RotateV,class RBX::JointInstance,RBX::sRotateV>::FactoryProduct(Joint*); }
@@ -268,8 +272,6 @@ namespace RBX { template RBX::FactoryProduct<class RBX::RotateV,class RBX::Joint
 // (setLogProvider, formatMem, formatTime, the file-local timeStamp, Log(), ~Log(), writeEntry) and the scalar
 // deleting destructor 005a6fb0. Verified by tests/record_native_leaves2008.py.
 #define _CRT_SECURE_NO_DEPRECATE
-#include "leaves2008/Log2008.h"
-#include <windows.h>
 
 // 005a6d10 (file-local; /O2 passes the stream in esi): the timestamp format strings 00834198 / 00834180.
 static void timeStamp(std::ofstream& stream, bool includeDate)
@@ -377,27 +379,18 @@ namespace RBX
 	}
 }
 
-
 // 005df140: real name from the identity registry; body byte-proved against the native headers (named lane)
-#include "G3D/Matrix3.h"
-#include "AppUnit49C_2008/Streaming2008.h"
 
 struct Matrix3;
-
-
-#include "LocalBackpack2008/LocalBackpack2008.h"
 
 template void RBX::Name::callDoDeclare<RBX::sLocalBackpackItem>();
 
 // 0040d210 ??$create@VClasses@Metadata@Reflection@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VClasses@Metadata@Reflec: explicit template instantiation (template_instances.py, byte-proved standalone)
-#include "reflection/Metadata.h"
 
 template boost::shared_ptr<RBX::Reflection::Metadata::Classes> RBX::Creatable<RBX::Instance>::create<RBX::Reflection::Metadata::Classes>();
 
 // Snap/Weld constructors 005e4600, 005e4710 (Snap) and 005e4810, 005e44f0 (Weld): byte-exact. The DescribedCreatable base
 // has no body of its own in 2008; the class name is set from the ctor (setName(sX)) after the vtable chain.
-#include "v8world/SnapJoint.h"
-#include "v8world/WeldJoint.h"
 
 namespace RBX {
 // Template base follows the JointInstance.h declaration (binary RTTI binds DescribedCreatable<Snap, JointInstance, sSnap>).

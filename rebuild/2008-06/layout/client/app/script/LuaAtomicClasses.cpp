@@ -4,6 +4,11 @@
 #include "lua.h"
 #include <float.h>
 #include <limits>
+#include "v8tree/Instance.h"
+#include "reflection/function.h"
+#include <vector>
+#include "v8tree/Service.h"
+#include "reflection/property.h"
 
 using namespace RBX;
 using namespace RBX::Lua;
@@ -806,7 +811,6 @@ namespace RBX { namespace Lua {
 template int Bridge<G3D::Color3, true>::on_newindex(lua_State*);
 }}
 
-
 // 2008-06 Instance Lua function descriptors (file statics of v8tree/Instance.cpp).
 // Initializers (each: push security 0 / push name / push 0, push <member fn> (8-byte member pointer: Instance has
 // several bases) / mov ecx, <object> / call BoundFuncDesc ctor / atexit):
@@ -816,9 +820,6 @@ template int Bridge<G3D::Color3, true>::on_newindex(lua_State*);
 //   007f2a00 IsDescendantOf("ancestor") 00557890 -> 00973df8
 //   007f2a30 IsAncestorOf("descendant") 00557640 -> 00973d70
 // statics (its 2013 spelling "IsDescendentOf" / "descendent" differs from the 2008-06 literals used here).
-#include "v8tree/Instance.h"
-#include "reflection/function.h"
-#include <vector>
 
 namespace RBX
 {
@@ -852,15 +853,12 @@ const RBX::Name& tag_y_offset = RBX::Name::declare("y_offset", -1);
 //   007f33b0: push security 0 / push "name" 0081c968 / push "service" 0082f818 / push 0, push 005729c0
 //             (findServiceByClassNameString, 8-byte member pointer) / mov ecx, 00974d28 / call BoundFuncDesc ctor 00572f00
 //   007f33e0: the same with "GetService" 0082f820 -> object 00974ce0
-#include "v8tree/Service.h"
 
 namespace RBX
 {
 	Reflection::BoundFuncDesc<ServiceProvider, boost::shared_ptr<Instance>(std::string), 1> ServiceProvider::func_service(&ServiceProvider::findServiceByClassNameString, "service", "name", static_cast<Reflection::FunctionDescriptor::Security>(0));
 	Reflection::BoundFuncDesc<ServiceProvider, boost::shared_ptr<Instance>(std::string), 1> ServiceProvider::func_GetService(&ServiceProvider::findServiceByClassNameString, "GetService", "name", static_cast<Reflection::FunctionDescriptor::Security>(0));
 }
-
-#include "reflection/property.h"
 
 extern "C" int __fastcall fn_004ad060(void*, int);
 extern "C" float __fastcall fn_004ad0c0(void*, int);
@@ -895,9 +893,4 @@ extern "C" void fn_0061abe0(RBX::Reflection::ConstProperty p, void* state)
         return;
     }
 }
-
-
-
-
-
 

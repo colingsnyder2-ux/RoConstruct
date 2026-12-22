@@ -7,6 +7,11 @@
 #include "humanoid/Humanoid2008.h"
 #include "tool/DragUtilities.h"
 #include <boost/bind.hpp>
+#include "v8xml/XmlElement.h"
+#include "Network/Players.h"
+#include "util/Name.h"
+#include "v8datamodel/DataModel.h"
+#include "util/Object.h"
 
 namespace RBX
 {
@@ -296,8 +301,6 @@ template void RBX::Name::callDoDeclare<RBX::sHat>();
 // 2008-06 native RBX::Accoutrement members (inactive), original unit v8datamodel/Accoutrement.cpp, 005b0820..005b2ebf in
 // the application range 005b0000..005bc000. Built against the committed native v8datamodel/Accoutrement.h (read-only).
 // Verified by tests/record_native_app_unit5b0_2008.py (receipt app-unit5b0-2008-working.json).
-#include "v8xml/XmlElement.h"
-#include "Network/Players.h"
 
 namespace RBX
 {
@@ -417,7 +420,6 @@ namespace RBX
 		setAttachmentPoint(c);
 	}
 
-
 	// @005b1480: writeUnlocked 00976cad; new(0x28) XmlElement(tag_External 00975358, InstanceHandle(this) 00594e00)
 	// 00417510; Instance::write 00558c50
 	XmlElement* Accoutrement::write()
@@ -489,7 +491,6 @@ namespace RBX
 }
 
 // 005b1e50: real name from the identity registry; body byte-proved against the native headers (named lane)
-#include "util/Name.h"
 
 namespace RBX {
 
@@ -535,7 +536,6 @@ namespace RBX {
 } // namespace RBX
 
 // INFERRED: getActiveDocDataModel (name for 004306c0 chosen from the function's behavior)
-#include "v8datamodel/DataModel.h"
 
 namespace RBX { class DataModel; }
 
@@ -547,7 +547,6 @@ boost::shared_ptr<RBX::DataModel> getActiveDocDataModel()
 }
 
 // 00432790 ??$create@VHat@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VHat@RBX@@@boost@@XZ: explicit template instantiation (template_instances.py, byte-proved standalone)
-#include "util/Object.h"
 
 template boost::shared_ptr<RBX::Hat> RBX::Creatable<RBX::Instance>::create<RBX::Hat>();
 
@@ -561,7 +560,6 @@ struct Local_005b13d0 {
     int a18, a1C, a20;
     int pad24;
 };
-
 
 extern "C" Local_005b13d0** fn_005b13d0(Local_005b13d0** out, int a2, int a3, int a4, int a5, int a6, int a7)
 {

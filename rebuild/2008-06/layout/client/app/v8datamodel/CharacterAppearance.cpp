@@ -7,6 +7,7 @@
 
 #include "v8datamodel/ModelInstance.h"   // complete type for the askSetParent dynamic_cast (005d7640)
 #include "v8datamodel/Decal.h"   // native Decal (ShirtGraphic::apply 005d4240, findFirstChildOfType<Decal> 005d41a0)
+#include <string>
 
 namespace RBX
 {
@@ -220,8 +221,6 @@ namespace RBX
 template void RBX::Name::callDoDeclare<RBX::sShirtGraphic>();
 template void RBX::Name::callDoDeclare<RBX::sClothing>();
 template void RBX::Name::callDoDeclare<RBX::sSkin>();
-
-#include <string>
 
 extern "C" void __fastcall fn_005d3bc0(void* self);
 

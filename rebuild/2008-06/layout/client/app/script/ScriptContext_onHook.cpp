@@ -72,8 +72,6 @@ template struct boost::detail::function::void_function_obj_invoker0<ScriptContex
 template struct boost::detail::function::functor_manager<ScriptContextSharedBind,
 	std::allocator<boost::function_base> >;
 
-#include <stdexcept>
-#include "security/SecurityContext.h"
 namespace RBX
 {
 	void ScriptContext::onHook(lua_State* L, lua_Debug* ar)

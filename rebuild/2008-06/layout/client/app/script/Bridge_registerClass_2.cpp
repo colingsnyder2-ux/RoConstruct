@@ -3,13 +3,14 @@
 #include <boost/signals/connection.hpp>
 #include "reflection/reflection.h"
 #include "LuaBridge2008/LuaInstanceBridge2008.h"
+#include <boost/shared_ptr.hpp>
+#include "reflection/Metadata.h"
+#include <stdlib.h>
 
 template class RBX::Lua::Bridge<boost::signals::connection, true>;
 template bool RBX::Lua::Bridge<boost::signals::connection, true>::getValue<RBX::Reflection::Value>(lua_State*, size_t, RBX::Reflection::Value&);
 
 // 005aad90: explicit instantiation of the class the body at 005aad90 stores the vftable of (RTTI identity, twin_lane.py, no model)
-#include <boost/shared_ptr.hpp>
-#include "reflection/Metadata.h"
 
 template class RBX::Lua::Bridge<boost::shared_ptr<RBX::Reflection::DescribedBase>, false>;
 template bool RBX::Lua::Bridge<boost::shared_ptr<RBX::Reflection::DescribedBase>, false>::getValue<RBX::Reflection::Value>(lua_State*, size_t, RBX::Reflection::Value&);
@@ -52,8 +53,6 @@ extern "C" int __fastcall fn_005423f0(void* self, int unusedEdx)
     void* field = *(void**)((char*)self + 0x18);
     return fn_0054c640(field);
 }
-
-#include <stdlib.h>
 
 // INFERRED: the CRT header did not declare this, so declare it as a dllimport (the call goes through an IAT slot).
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);

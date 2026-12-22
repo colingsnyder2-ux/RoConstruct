@@ -4,6 +4,10 @@
 #include "CRenderSettings.h"
 #include "util/SurfaceType.h"
 #include "reflection/enumconverter.h"
+#include "RenderStatsItem2008/RenderStatsItem2008.h"
+#include <GLG3D/Texture.h>
+#include <GLG3D/VARArea.h>
+#include <GLG3D/DXCaps.h>
 
 namespace RBX {
 namespace Reflection {
@@ -86,10 +90,6 @@ EnumDesc<SurfaceType>::EnumDesc() : EnumDescriptor("SurfaceType", typeid(Surface
 // 2008-06 native CRobloxWnd::RenderStatsItem unit (inactive): the render statistics item that CRobloxWnd
 // (0045f7b0) parents under the Stats service, and the Stats::TypedStatsItem<G3D::Stopwatch> / <int> template
 // instances its constructor binds (original COMDATs 0045c250..0045f730 in the CRobloxWnd unit). Evidence in
-#include "RenderStatsItem2008/RenderStatsItem2008.h"
-#include <GLG3D/Texture.h>
-#include <GLG3D/VARArea.h>
-#include <GLG3D/DXCaps.h>
 
 #ifndef NATIVE_RENDERSTATSITEM_PENDING
 // Without the RenderStatsItem constructor (it needs CRobloxWnd::RenderStatsItem in CRobloxView.h) the bound-item

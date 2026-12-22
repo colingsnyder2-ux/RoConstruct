@@ -1,6 +1,21 @@
 // 2008-06 native RBX::RelativePanel(const Layout&) (inactive), the out-of-line copy emitted in the GuiBuilder range
 // (neighbours GuiItem::addGuiItem 00600f10, PercentPanel ctor 00601050, shared_ptr<RelativePanel> ctor 00601280).
 #include "gui/Gui.h"
+#include "GuiHud2008/GuiBuilder2008.h"
+#include "gui/HealthHud.h"
+#include "gui/ScoreHud.h"
+#include "gui/ChatOutput.h"
+#include "gui/WidgetChat.h"
+#include "gui/WidgetMenuItem.h"
+#include "gui/WidgetButtons.h"
+#include "gui/EquationDisplay.h"
+#include "gui/ArrowPanel.h"
+#include "v8datamodel/DataModel.h"
+#include "v8datamodel/Workspace.h"
+#include <G3D/Color3.h>
+#include <boost/lexical_cast.hpp>
+#include "gui/GUI.h"
+#include "util/object.h"
 
 namespace RBX
 {
@@ -20,19 +35,6 @@ namespace RBX
 //   * util/Object.h  Creatable<T>::create with three parameters (create<ArrowPanel> 00602650, create<PercentPanel>
 //                    006021e0, create<ImageButton> 00601f00 take three by-value arguments).
 // 0 at 00602027) and TextDisplay setFontSize / setFontColor / setBorderColor inline (00604dd8, 00604e16, 00604e2e).
-#include "GuiHud2008/GuiBuilder2008.h"
-#include "gui/HealthHud.h"
-#include "gui/ScoreHud.h"
-#include "gui/ChatOutput.h"
-#include "gui/WidgetChat.h"
-#include "gui/WidgetMenuItem.h"
-#include "gui/WidgetButtons.h"
-#include "gui/EquationDisplay.h"
-#include "gui/ArrowPanel.h"
-#include "v8datamodel/DataModel.h"
-#include "v8datamodel/Workspace.h"
-#include <G3D/Color3.h>
-#include <boost/lexical_cast.hpp>
 
 namespace RBX
 {
@@ -335,8 +337,6 @@ template class boost::shared_ptr<RBX::UnifiedWidget>;
 template class std::vector<RBX::ChatOption *,std::allocator<RBX::ChatOption *> >;
 
 // RBX::TopMenuBar constructors (2008-06 native, inactive). Sibling methods live in TopMenuBar.cpp.
-#include "gui/GUI.h"
-#include "util/object.h"
 
 namespace RBX {
 // 00573cb0 (??0TopMenuBar@RBX@@QAE@ABV?$basic_string...@W4Style@Layout@1@_N@Z): GuiItem base 005739d0, the

@@ -9,20 +9,24 @@
 #include <boost/thread/tss.hpp>
 #include "AppLeaves2008/DHTMLWindow2008.h"
 #include "script/ThreadRef.h"
-
-typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,DHTMLWindow,RBX::Lua::FunctionRef>,boost::_bi::list2<boost::_bi::value<boost::shared_ptr<DHTMLWindow> >,boost::_bi::value<RBX::Lua::FunctionRef> > > F;
-template boost::function0<void, std::allocator<boost::function_base> >::function0(F, boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);
-
 #include "script/Script.h"
 #include "util/Name.h"
-
-template void RBX::Name::callDoDeclare<RBX::sLocalScript>();
-
-// 005a9c70: explicit instantiation of the class the body at 005a9c70 stores the vftable of (RTTI identity, twin_lane.py, no model)
 #include "lua/LuaBridge.h"
 #include "LuaBridge2008/LuaEnumBridge2008.h"
 #include "reflection/reflection.h"
 #include "LuaBridge2008/LuaInstanceBridge2008.h"
+#include "reflection/function.h"
+#include "script/LuaAtomicClasses.h"
+#include "v8tree/Instance.h"
+#include "util/ContentProvider.h"
+#include "lua.h"
+
+typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,DHTMLWindow,RBX::Lua::FunctionRef>,boost::_bi::list2<boost::_bi::value<boost::shared_ptr<DHTMLWindow> >,boost::_bi::value<RBX::Lua::FunctionRef> > > F;
+template boost::function0<void, std::allocator<boost::function_base> >::function0(F, boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);
+
+template void RBX::Name::callDoDeclare<RBX::sLocalScript>();
+
+// 005a9c70: explicit instantiation of the class the body at 005a9c70 stores the vftable of (RTTI identity, twin_lane.py, no model)
 
 template class RBX::Lua::Bridge<RBX::Lua::EnumDescriptorItemPtr, true>;
 template bool RBX::Lua::Bridge<RBX::Lua::EnumDescriptorItemPtr, true>::getValue<RBX::Reflection::Value>(lua_State*, size_t, RBX::Reflection::Value&);
@@ -32,11 +36,6 @@ template bool RBX::Lua::Bridge<RBX::Lua::EnumDescriptorItemPtr, true>::getValue<
 // ...shared_ptr@VInstance...@LuaArguments@Lua@RBX@@SAH... (005ac2f0) and the RTTI .?AVLuaArguments@Lua@RBX@@ of vtable
 // 00844174 name the class RBX::Lua::LuaArguments. The shared LuaBridge2008/LuaArguments2008.h declares the same shape
 // declares the class under its RTTI name, member for member as LuaArguments2008 (header proposal: rename the analog).
-#include "reflection/function.h"
-#include "script/LuaAtomicClasses.h"
-#include "v8tree/Instance.h"
-#include "util/ContentProvider.h"
-#include "lua.h"
 
 namespace RBX
 {

@@ -6,6 +6,13 @@
 // Math::rotationToByte 005ded68 and the Humanoid/Camera bodies. Declaration: util/Math.h (static float radWrap(float)).
 #include "util/Math.h"
 #include <cmath>
+#include "util/Name.h"
+#include "util/RunStateOwner.h"
+#include <boost/thread/thread.hpp>
+#include "util/Sound.h"
+#include <G3D/System.h>
+#include <fmod.hpp>
+#include <stdlib.h>
 
 namespace RBX
 {
@@ -21,11 +28,6 @@ namespace RBX
 	}
 }
 
-namespace RBX {
-}
-
-#include "util/Name.h"
-
 static inline bool isNullName(const RBX::Name* name)
 {
     return !name || name == &RBX::Name::getNullName();
@@ -40,8 +42,6 @@ int RBX::Name::compare(Name& first, Name& second)
 }
 
 // 2008-06 RunService::stop (00554460, 16 B, inactive): joins the run thread (boost::thread::join 005a6850) when RunService::runThread (+0x27c) is set.
-#include "util/RunStateOwner.h"
-#include <boost/thread/thread.hpp>
 
 namespace RBX
 {
@@ -51,11 +51,6 @@ namespace RBX
             runThread->join();
     }
 }
-
-#include "util/Sound.h"
-#include <G3D/System.h>
-#include <fmod.hpp>
-#include <stdlib.h>
 
 namespace RBX {
 namespace Soundscape {
@@ -215,7 +210,6 @@ void SoundService::updateAmbientReverb()
 				}
 			}
 		}
-
 
 }
 }

@@ -5,6 +5,7 @@
 #include "v8world/Primitive.h"
 #include "humanoid/Humanoid2008.h"
 #include "util/Sound.h"
+#include "StandardVerbs.h"
 
 namespace RBX {
 void ShootTool::shoot(const UIEvent& input) {
@@ -20,8 +21,6 @@ void ShootTool::shoot(const UIEvent& input) {
  }
 }
 }
-
-#include "StandardVerbs.h"
 
 namespace RBX {
 char sSlingshotTool[] = "Slingshot";

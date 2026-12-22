@@ -6,6 +6,12 @@
 #include "reflection/type.h"
 #include "util/ContentProvider.h"
 #include <boost/any.hpp>
+#include "AppLeaves2008/DHTMLWindowService2008.h"
+#include "boost/shared_ptr.hpp"
+#include "util/Name.h"
+#include "reflection/Metadata.h"
+#include "reflection/reflection.h"
+#include "util/Sound.h"
 
 namespace RBX { namespace Reflection {
 // 005863e0
@@ -19,9 +25,6 @@ template ContentId Value::get<ContentId>() const;
 }}
 
 // 0040d290: real name from the identity registry; body byte-proved against the native headers (named lane)
-#include "AppLeaves2008/DHTMLWindowService2008.h"
-#include "boost/shared_ptr.hpp"
-#include "util/Name.h"
 
 namespace RBX {
 
@@ -34,7 +37,6 @@ inline boost::shared_ptr<DHTMLWindowService> Creatable<Instance>::create<DHTMLWi
 }
 
 // 0040d390: real name from the identity registry; body byte-proved against the native headers (named lane)
-#include "reflection/Metadata.h"
 
 namespace RBX {
 
@@ -42,14 +44,7 @@ template boost::shared_ptr<Reflection::Metadata::Events> Creatable<Instance>::cr
 
 }
 
-
-
-
-
-
 // 005bc090: explicit instantiation of the class the body at 005bc090 stores the vftable of (RTTI identity, twin_lane.py, no model)
-#include "reflection/reflection.h"
-#include "util/Sound.h"
 
 template class RBX::Reflection::BoundFuncDesc<class RBX::Soundscape::SoundChannel,void __cdecl(void),0>;
 

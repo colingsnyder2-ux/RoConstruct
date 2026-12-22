@@ -5,6 +5,12 @@
 #include <string>
 #include <boost/thread/once.hpp>
 #include <boost/thread/tss.hpp>
+#include <windows.h>
+#include <exception>
+#include "util/boost.hpp"
+#include "util/standardout.h"
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
 
 namespace RBX { namespace boost_detail {
 boost::thread_specific_ptr<std::string>* foo;
@@ -40,10 +46,6 @@ template class boost::function1<void,std::basic_string<char,std::char_traits<cha
 // worker_thread, set_thread_name 00596db0) live in ReflectionDescriptors.cpp (another owner); flags line copied from it.
 // ??1ThreadPrioritySetter 00595ae0 is out of line only for the EH unwind funclet 007d2319 (lea ecx,[ebp-0x1c]; jmp),
 // run_in_background inlines it on the normal path (00596f17..00596f21), so it needs this parent in the same unit.
-#include <windows.h>
-#include <exception>
-#include "util/boost.hpp"
-#include "util/standardout.h"
 
 namespace RBX
 {
@@ -99,8 +101,6 @@ namespace RBX
 // v8datamodel/DataModel.h httpGet declaration blocker), so the boost templates they instantiate are explicit here.
 // boost-function-pod-vtable: 0057b760 stores the constant stored-vtable address 008302ec without a static-local guard;
 // with the stock boost 1.34.1 function_template.hpp the constructor is 177/184 B instead of 154 B.
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
 
 typedef boost::_bi::bind_t<
 	void,

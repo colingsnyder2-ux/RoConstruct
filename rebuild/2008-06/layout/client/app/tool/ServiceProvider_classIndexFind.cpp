@@ -7,6 +7,10 @@
 #include "v8datamodel/Selection.h"
 #include "v8datamodel/Workspace.h"
 #include <G3D/Rect2D.h>
+#include <boost/thread/once.hpp>
+#include "tool/GroupDragTool.h"
+#include "v8tree/Instance.h"
+#include "v8datamodel/JointInstance.h"
 
 namespace RBX
 {
@@ -95,7 +99,6 @@ template class boost::shared_ptr<RBX::FilteredSelection<RBX::Instance> >;
 // byte-identical (relocations masked) but stay uncredited: each has many relocation-masked twins and the references that
 // tell them apart (the once_flag 0097bf00, the index guard 0097bef8, the placeholders 00616240 / 00616400, and 00616ee0,
 // which the registry names create<Glue>) carry no registry names. Registry proposal in the batch 44 notes.
-#include <boost/thread/once.hpp>
 
 namespace RBX {
 template<class Class> size_t ServiceProvider::doGetClassIndex() {
@@ -140,19 +143,13 @@ template<class Class> Class* ServiceProvider::create() const {
 template FilteredSelection<Instance>* ServiceProvider::create<FilteredSelection<Instance> >() const;
 }
 
-
-#include "tool/GroupDragTool.h"
-
 template void RBX::Name::callDoDeclare<RBX::sGroupDragTool>();
 
 // 00616b00: explicit instantiation of the class the body at 00616b00 stores the vftable of (RTTI identity, twin_lane.py, no model)
-#include "v8tree/Instance.h"
 
 template class RBX::FilteredSelection<class RBX::Instance>;
 
 // 00616da0: explicit instantiation of the class the body at 00616da0 stores the vftable of (RTTI identity, twin_lane.py, no model)
 template class RBX::FilteredSelection<class RBX::Instance>;
-
-#include "v8datamodel/JointInstance.h"
 
 template void RBX::Name::callDoDeclare<RBX::sGlue>();

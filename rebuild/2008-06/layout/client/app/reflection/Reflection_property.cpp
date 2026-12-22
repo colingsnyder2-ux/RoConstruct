@@ -7,6 +7,18 @@
 // map<const Name*, const EnumDescriptor*>::operator[] 005644a0 (static at 00974b34, guard 00974b54).
 #include "reflection/enumconverter.h"
 #include <map>
+#include "reflection/reflection.h"
+#include "v8tree/Instance.h"
+#include "util/ContentProvider.h"
+#include "G3D/Vector2int16.h"
+#include "G3D/Color3.h"
+#include "v8datamodel/BrickColor.h"
+#include "reflection/property.h"
+#include "v8xml/XmlElement.h"
+#include "reflection/object.h"
+#include <algorithm>
+#include <string>
+#include "util/Name.h"
 
 namespace RBX
 {
@@ -55,14 +67,6 @@ namespace RBX
 // Type::singleton<T> 0056ca70..0056cfb0: a function-local static Type(name, typeid(T)) built through the out-of-line
 // Type(const char*, const type_info&) 0056bd90 (emitted here as the header-inline COMDAT), destroyed at exit by the
 // atexit stubs 007fd210..007fd2d0. The name strings and type descriptors are read from the pushes of each body.
-#include "reflection/reflection.h"
-#include "v8tree/Instance.h"
-#include "util/ContentProvider.h"
-#include "G3D/Vector2int16.h"
-#include "G3D/Color3.h"
-#include "v8datamodel/BrickColor.h"
-#include "reflection/property.h"
-#include "v8xml/XmlElement.h"
 
 namespace RBX
 {
@@ -228,7 +232,6 @@ namespace RBX
 // a signed shift: the target computes (flags sar 2) & 1, then add/or into bit 1; '!= 0' folds to shr 1 / and 2 and
 // was rejected, as was the same pair assigned in the body), the Type reference at +0x14, and MemberDescriptorContainer<PropertyDescriptor>::declare 0056c170 on the
 // property container at ClassDescriptor+8. The class is __declspec(novtable): no vftable store.
-#include "reflection/object.h"
 
 namespace RBX
 {
@@ -247,7 +250,6 @@ namespace RBX
 }
 
 // body; the allItems vector and Type base destruction are inline in the target).
-#include <algorithm>
 
 namespace RBX { namespace Reflection {
 EnumDescriptor::~EnumDescriptor()
@@ -261,10 +263,7 @@ EnumDescriptor::~EnumDescriptor()
 // reflection/enumconverter.h (core, read-only) declares ~EnumDescriptor out of line; allEnums() 0056bf90 is the
 // out-of-line private static accessor it calls three times.
 
-
 // 00491480: real name from the identity registry; body byte-proved against the native headers (named lane)
-#include <string>
-#include "util/Name.h"
 
 namespace RBX {
 namespace Reflection {

@@ -23,9 +23,9 @@
 #include "v8datamodel/ICameraOwner.h"
 #include "util/Profiling.h"
 #include "util/RunStateOwner.h"
+#include <G3D/System.h>
 
 extern "C" int __cdecl fn_00574fe0(void* self);                 // run mode 0..4
-#include <G3D/System.h>
 extern bool g_flag_00974e61;                                    // INFERRED: debug global
 struct Fn00578ca0Array {   // INFERRED: G3D::Array<Vector4> copy; copy constructor is 00496ef0, destructor frees the data
 	void* data; char rest[8];

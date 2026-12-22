@@ -28,6 +28,14 @@
 #include "v8datamodel/Workspace.h"   // Workspace::getWorldIfInWorkspace 005a3390 (onAncestorChanged 0060a0f0)
 #include "util/NormalId.h"           // objectToUvw / uvwToObject / intToNormalId / normalIdToMatrix3 (00609da0)
 #include "util/Math.h"               // Math::vector3Abs 005de630, Math::sign (00609da0)
+#include <boost/thread/once.hpp>
+#include "v8tree/Service.h"
+#include "v8datamodel/ChangeHistoryService.h"
+#include "util/RunStateOwner.h"
+#include "util/Sound.h"
+#include "v8datamodel/Visit.h"
+#include "v8datamodel/GameSettings.h"
+#include "util/Object.h"
 
 namespace RBX
 {
@@ -418,15 +426,6 @@ template class std::vector<enum RBX::NormalId,std::allocator<enum RBX::NormalId>
 
 template void RBX::Name::callDoDeclare<RBX::sVelocityMotor>();
 template void RBX::Name::callDoDeclare<RBX::sFeature>();
-
-#include <boost/thread/once.hpp>
-#include "v8tree/Service.h"
-#include "v8datamodel/ChangeHistoryService.h"
-#include "util/RunStateOwner.h"
-#include "util/Sound.h"
-#include "v8datamodel/Visit.h"
-#include "v8datamodel/GameSettings.h"
-#include "util/Object.h"
 
 namespace RBX
 {

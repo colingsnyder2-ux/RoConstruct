@@ -19,6 +19,12 @@
 #include "v8datamodel/SpecialShape.h"
 #include "v8datamodel/PartInstance.h"
 #include "reflection/enumconverter.h"
+#include "util/TextureId.h"
+#include "util/ContentProvider.h"
+#include "reflection/reflection.h"
+#include "util/Name.h"
+#include "util/Object.h"
+#include "v8datamodel/Workspace.h"
 
 namespace RBX
 {
@@ -174,11 +180,6 @@ template class std::vector<enum RBX::SpecialShape::MeshType,std::allocator<enum 
 
 template void RBX::Name::callDoDeclare<RBX::sSpecialShape>();
 
-#include "util/TextureId.h"
-#include "util/ContentProvider.h"
-#include "reflection/reflection.h"
-#include "util/Name.h"
-
 namespace RBX
 {
 	namespace Reflection
@@ -205,8 +206,6 @@ namespace RBX
 	}
 }
 
-#include "util/Object.h"
-
 namespace RBX
 {
 	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
@@ -220,4 +219,3 @@ template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::SpecialShape, R
 
 //   double unknown0x410, unknown0x418, unknown0x420;   (INFERRED names; read at +0x410/+0x418/+0x420)
 // Method names are INFERRED names; only the body/offset layout is proved here.
-#include "v8datamodel/Workspace.h"

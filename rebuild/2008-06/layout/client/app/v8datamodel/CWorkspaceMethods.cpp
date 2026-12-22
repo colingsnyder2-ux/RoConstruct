@@ -4,6 +4,16 @@
 #include "CWorkspace.h"
 #include "v8datamodel/DataModel.h"
 #include "v8xml/XmlElement.h"
+#include "util/NativeContentProvider.h"
+#include <afxdisp.h>
+#include "CContent.h"
+#include <atlstr.h>
+#include <string>
+#include "util/ContentProvider.h"
+#include <sstream>
+#include <boost/iostreams/copy.hpp>
+#include <G3D/format.h>
+#include "CWebToolbox.h"
 
 extern HRESULT __cdecl reportWorkspaceSiteError(REFCLSID, const char*, HRESULT);
 extern const CLSID workspaceSiteErrorContext;
@@ -35,8 +45,6 @@ HRESULT __stdcall CWorkspace::Close() {
     return S_OK;
 }
 
-#include "util/NativeContentProvider.h"
-
 extern HRESULT validateWorkspaceSiteUrl(const wchar_t*);
 extern HRESULT __cdecl reportWorkspaceSiteError(REFCLSID, const char*, HRESULT);
 extern const CLSID workspaceSiteErrorContext;
@@ -61,9 +69,6 @@ HRESULT __stdcall CWorkspace::Insert(BSTR url) {
         return reportWorkspaceSiteError(workspaceSiteErrorContext, e.what(), 0);
     }
 }
-
-#include <afxdisp.h>
-#include "CContent.h"
 
 extern const CLSID workspaceSiteErrorContext;
 extern void __cdecl reportWorkspaceHResult(int, HRESULT, const char*, int);
@@ -125,10 +130,6 @@ HRESULT __stdcall CWorkspace::WriteSelection(IContent** result) {
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class ATL::CComPtrBase<IContent>;
 
-#include <atlstr.h>
-#include <string>
-#include "util/ContentProvider.h"
-
 HRESULT __stdcall CWorkspace::ExecScript(BSTR script, VARIANT a, VARIANT b, VARIANT c, VARIANT d, SAFEARRAY** result) {
     AFX_MANAGE_STATE(AfxGetAppModuleState());
     BSTR original = script;
@@ -137,10 +138,6 @@ HRESULT __stdcall CWorkspace::ExecScript(BSTR script, VARIANT a, VARIANT b, VARI
         return ExecUrlScript(original, a, b, c, d, result);
     return execScript(text.c_str(), a, b, c, d, result);
 }
-
-#include <sstream>
-#include <boost/iostreams/copy.hpp>
-#include <G3D/format.h>
 
 extern HRESULT __cdecl reportWorkspaceSiteError(REFCLSID, const char*, HRESULT);
 extern const CLSID workspaceSiteErrorContext;
@@ -170,8 +167,6 @@ HRESULT __stdcall CWorkspace::ExecUrlScript(BSTR url, VARIANT a, VARIANT b, VARI
         return reportWorkspaceSiteError(workspaceSiteErrorContext, "Unexpected exception", 0);
     }
 }
-
-#include "CWebToolbox.h"
 
 CString applicationBaseUrl();
 

@@ -22,6 +22,17 @@
 // Originals preserved.
 
 #include "util/ExponentialRunningAverage.h"
+#include "tool/GroupDragTool.h"
+#include "v8datamodel/Workspace.h"
+#include "util/Math.h"
+#include "tool/Dragger.h"
+#include "StandardVerbs.h"
+#include "tool/PartDragTool.h"
+#include "tool/RunDragger.h"
+#include "tool/MegaDragger.h"
+#include "v8datamodel/PartInstance.h"
+#include "v8datamodel/Selection.h"
+#include "util/Units.h"
 
 namespace RBX
 {
@@ -66,21 +77,7 @@ namespace RBX
 // ---- BEGIN AppUnit660_2008GroupDragTool.cpp ----
 // n79 rw3: GroupDragTool section blanked line-preserving; it links as its own unit (client/app/tool/GroupDragTool.cpp)
 
-#include "tool/GroupDragTool.h"
-#include "v8datamodel/Workspace.h"
-#include "util/Math.h"
-#include "tool/Dragger.h"
-#include "StandardVerbs.h"
-
 // ---- END AppUnit660_2008GroupDragTool.cpp ----
-
-#include "tool/PartDragTool.h"
-#include "tool/RunDragger.h"
-#include "tool/MegaDragger.h"
-#include "v8datamodel/PartInstance.h"
-#include "v8datamodel/Workspace.h"
-#include "v8datamodel/Selection.h"
-#include "StandardVerbs.h"
 
 namespace RBX
 {
@@ -181,8 +178,6 @@ namespace RBX
 	}
 }
 // ---- END AppUnit660_2008PartDragTool.cpp ----
-
-#include "util/Units.h"
 
 namespace RBX
 {

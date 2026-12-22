@@ -1,4 +1,9 @@
 #include "tool/Dragger.h"
+#include "util/Math.h"
+#include "v8world/ContactManager.h"
+#include "v8world/Primitive.h"
+#include "v8datamodel/PartInstance.h"
+#include "tool/DragUtilities.h"
 
 namespace RBX {
 G3D::Vector3 Dragger::safeMoveAlongLine(const G3D::Array<Primitive*>& primitives,
@@ -10,8 +15,6 @@ G3D::Vector3 Dragger::safeMoveAlongLine(const G3D::Array<Primitive*>& primitives
     return result;
 }
 }
-
-#include "util/Math.h"
 
 namespace RBX {
 void Dragger::movePrimitivesGoal(const G3D::Array<Primitive*>& primitives, const G3D::Vector3& goal, G3D::Vector3& previous) {
@@ -44,10 +47,6 @@ void Dragger::safePlaceAlongLine(const G3D::Array<Primitive*>& primitives, const
 // -1.2f 00830b6c; the world floor -0.01f 00843760 and the overlap 0.01f 0082748c (intersectingWorldOrOthers).
 // the moved vector is finite and the intersection test keeps the same answer; a Gross search hands over to the
 // Fine search in the opposite direction).
-#include "v8world/ContactManager.h"
-#include "v8world/Primitive.h"
-#include "v8datamodel/PartInstance.h"
-#include "tool/DragUtilities.h"
 
 namespace RBX
 {

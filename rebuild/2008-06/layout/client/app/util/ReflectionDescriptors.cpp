@@ -18,6 +18,11 @@
 
 #include "reflection/property.h"
 #include "reflection/type.h"
+#include <windows.h>
+#include <boost/thread/once.hpp>
+#include <boost/thread/tss.hpp>
+#include "util/boost.hpp"
+#include <boost/bind.hpp>
 
 namespace RBX
 {
@@ -35,12 +40,6 @@ namespace RBX
 		}
 	}
 }
-
-#include <windows.h>
-#include <boost/thread/once.hpp>
-#include <boost/thread/tss.hpp>
-#include "util/boost.hpp"
-#include <boost/bind.hpp>
 
 namespace RBX
 {

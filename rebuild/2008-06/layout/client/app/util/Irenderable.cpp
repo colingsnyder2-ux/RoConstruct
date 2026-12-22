@@ -17,11 +17,11 @@
 // =============================================================================
 
 #include "v8world/SpatialHash.h"
+#include "util/IRenderable.h"
 
 void RBX::SpatialHash::doStats() const {}
 
 #undef _RELEASEASSERT
-#include "util/IRenderable.h"
 
 namespace RBX
 {

@@ -23,6 +23,10 @@
 #include <fstream>
 #include <shlobj.h>
 #include <shlwapi.h>
+#include <sstream>
+#include "reflection/type.h"
+#include "util/LDrawParser.h"
+#include "util/ContentProvider.h"
 
 IMPLEMENT_DYNCREATE(CRobloxDoc, CDocument)
 
@@ -397,8 +401,6 @@ BOOL CRobloxDoc::OnSaveDocument(LPCTSTR path) {
     return TRUE;
 }
 
-
-
 // 004533f0: reject cached paths, then load and enable history.
 BOOL CRobloxDoc::OnOpenDocument(LPCTSTR path) {
     {
@@ -563,10 +565,6 @@ template class std::allocator<std::pair<unsigned int const ,RBX::Name const *> >
 template class std::auto_ptr<XmlElement>;
 template class std::vector<RBX::Verb *,std::allocator<RBX::Verb *> >;
 
-#include <sstream>
-#include "reflection/type.h"
-#include "util/LDrawParser.h"
-
 void CRobloxDoc::handle_454c90()
 {
     CString filter;
@@ -587,8 +585,6 @@ void CRobloxDoc::handle_454c90()
         }
     }
 }
-
-#include "util/ContentProvider.h"
 
 static RBX::ContentProvider* contentProvider(RBX::DataModel* model)
 {

@@ -38,7 +38,6 @@ namespace G3D {
 
 #define SHORT_TO_FLOAT(x) ((2.0f*x+1.0f)*(1.0f/65535.0f))
 
-
 SkyRef Sky::fromCubeMap(
     RenderDevice*                       rd,
     TextureRef                          _cubeMap,
@@ -80,7 +79,6 @@ SkyRef Sky::fromFile(
     }
     return Sky::fromFile(rd, directory, f, _drawCelestialBodies, quality, scaleDownFactor);
 }
-
 
 SkyRef Sky::fromFile(
     RenderDevice*                       rd,
@@ -176,7 +174,6 @@ SkyRef Sky::fromFile(
     return new Sky(rd, faceTextures, directory, useCubeMap, _drawCelestialBodies, quality);
 }
 
-
 Sky::Sky(
     RenderDevice*                       rd,
     TextureRef                          textures[6],
@@ -255,10 +252,8 @@ Sky::Sky(
     }
 }
 
-
 Sky::~Sky() {
 }
-
 
 /**
  Used to draw the sky, moon, and lens flare
@@ -289,7 +284,6 @@ static void drawCelestialSphere(
 	renderDevice->endPrimitive();
 }
 
-
 static void hackProjectionMatrix(RenderDevice* renderDevice) {
 	
     Matrix4 P = renderDevice->getProjectionMatrix();
@@ -303,7 +297,6 @@ static void hackProjectionMatrix(RenderDevice* renderDevice) {
 
     renderDevice->setProjectionMatrix(P);
 }
-
 
 void Sky::vertex(RenderDevice* renderDevice, 
                  float x, float y, float z, float s, float t) const {
@@ -333,7 +326,6 @@ void Sky::vertex(RenderDevice* renderDevice,
     
     renderDevice->sendVertex(Vector4(x,y,z,w));
 }
-
 
 void Sky::renderBox(RenderDevice* renderDevice) const {
     renderDevice->pushState();
@@ -440,7 +432,6 @@ void Sky::renderBox(RenderDevice* renderDevice) const {
 
 }
 
-
 void Sky::render(
     RenderDevice* renderDevice,
     const LightingParameters&           lighting) {
@@ -462,7 +453,6 @@ void Sky::render(
         renderDevice->disableDepthWrite();
         renderDevice->setDepthTest(RenderDevice::DEPTH_ALWAYS_PASS);
 
-
 	    // Draw the sky box
         renderDevice->resetTextureUnit(0);
         debugAssertGLOk();
@@ -477,7 +467,6 @@ void Sky::render(
 
     renderDevice->popState();
 }
-
 
 void Sky::drawMoonAndStars(
     RenderDevice*               renderDevice, 
@@ -525,7 +514,6 @@ void Sky::drawMoonAndStars(
     drawCelestialSphere(renderDevice, L, X, Y, .06, Color4(lighting.emissiveScale, min(1.0f, max(0.0f, moonPosition.y * 4.0f))));
 }
 
-
 void Sky::drawSun(
     RenderDevice*               renderDevice, 
     const LightingParameters&   lighting) {
@@ -549,7 +537,6 @@ void Sky::drawSun(
 
     drawCelestialSphere(renderDevice, L, X, Y, 0.12f, c);
 }
-
 
 void Sky::renderLensFlare(
     RenderDevice* renderDevice, 
@@ -658,6 +645,4 @@ void Sky::renderLensFlare(
 }
 
 } // namespace
-
-
 

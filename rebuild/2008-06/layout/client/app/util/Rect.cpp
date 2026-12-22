@@ -110,5 +110,3 @@ namespace RBX
 	}
 }
 
-#include "util/Rect.h"
-

@@ -1,6 +1,7 @@
 #include <G3D/System.h>
 #include <string>
 #include <intrin.h>
+#include <boost/bind.hpp>
 
 #pragma intrinsic(_InterlockedDecrement)
 
@@ -167,7 +168,6 @@ extern "C" void __cdecl fn_007f4ea0()
 
 // 005772b0 / 005772e0: boost::bind nullary call operators instantiated by DataModel.cpp
 // (bound std::string(*)(std::string) and std::string(*)(std::string, std::string)).
-#include <boost/bind.hpp>
 
 template std::string boost::_bi::bind_t<
     std::string,

@@ -23,6 +23,27 @@ namespace RBX { extern char sContentProvider[]; }
 #define isAsset isAsset() const; bool unitInlineIsAsset
 #define isHttp isHttp() const; bool unitInlineIsHttp
 #include "util/NativeContentProvider.h"
+#include <fstream>
+#include <sstream>
+#include "util/Name.h"
+#include "util/Http.h"
+#include "util/standardout.h"
+#include <algorithm>
+#include <G3D/format.h>
+#include <stdexcept>
+#include "v8xml/XmlSerializer.h"
+#include "v8xml/SerializerV2.h"
+#include <boost/scoped_ptr.hpp>
+#include <istream>
+#include "util/ImageContent.h"
+#include "util/ContentProvider.h"
+#include <boost/thread/once.hpp>
+#include "v8tree/Service.h"
+#include <boost/iostreams/copy.hpp>
+#include "util/ContentRequest.h"
+#include "util/StandardOut.h"
+#include <string>
+#include <typeinfo>
 #undef isAsset
 #undef isHttp
 
@@ -32,8 +53,6 @@ namespace RBX
 }
 
 // INFERRED: RBX::ContentProvider::sub_00562730 (placeholder name for 00562730 from the identity tier; body from assembly)
-#include <fstream>
-#include <sstream>
 
 namespace RBX
 {
@@ -55,8 +74,6 @@ namespace RBX
 		return content->data;
 	}
 }
-
-#include "util/Name.h"
 
 namespace RBX
 {
@@ -92,10 +109,6 @@ namespace RBX
 		return ContentId(prefix + path);
 	}
 }
-
-#include "util/Http.h"
-#include "util/standardout.h"
-#include <algorithm>
 
 namespace RBX
 {
@@ -206,9 +219,6 @@ template class boost::date_time::date<boost::gregorian::date,boost::gregorian::g
 template class boost::date_time::gregorian_calendar_base<boost::date_time::year_month_day_base<boost::gregorian::greg_year,boost::gregorian::greg_month,boost::gregorian::greg_day>,unsigned long>;
 template class boost::date_time::int_adapter<__int64>;
 
-#include <G3D/format.h>
-#include <stdexcept>
-
 namespace RBX
 {
 	// dd: definition dropped, defined in Fn_00561f20.obj: std::auto_ptr<std::istream> ContentProvider::getContent(ContentId id)
@@ -221,11 +231,6 @@ namespace RBX
 		throw std::runtime_error(G3D::format("Unable to load %s", ticket.c_str()));
 	}
 }
-
-#include "v8xml/XmlSerializer.h"
-#include "v8xml/SerializerV2.h"
-#include <boost/scoped_ptr.hpp>
-#include <istream>
 
 namespace RBX
 {
@@ -241,8 +246,6 @@ namespace RBX
 template class boost::scoped_ptr<XmlElement>;
 template class boost::scoped_ptr<std::basic_istream<char,std::char_traits<char> > >;
 template class std::auto_ptr<std::basic_istream<char,std::char_traits<char> > >;
-
-#include "util/ImageContent.h"
 
 namespace RBX
 {
@@ -266,12 +269,7 @@ namespace RBX
 	}
 }
 
-#include "util/ContentProvider.h"
-
 // dedup: RBX::ContentProvider::isUrl defined in Fn_0055bd10.obj
-
-#include <boost/thread/once.hpp>
-#include "v8tree/Service.h"
 
 namespace RBX
 {
@@ -279,8 +277,6 @@ namespace RBX
 	template<class Class> void ServiceProvider::callDoGetClassIndex() { doGetClassIndex<Class>(); }
 }
 template void RBX::ServiceProvider::callDoGetClassIndex<RBX::ContentProvider>();
-
-#include <boost/iostreams/copy.hpp>
 
 namespace RBX
 {
@@ -300,9 +296,6 @@ namespace RBX
 	}
 }
 
-#include "util/ContentRequest.h"
-#include "util/StandardOut.h"
-
 namespace RBX
 {
 	void readContent(RequestCallback callback, RequestResult result, boost::shared_ptr<const std::string> text)
@@ -315,8 +308,6 @@ namespace RBX
 		}
 	}
 }
-
-#include <string>
 
 namespace RBX { namespace LDraw2Lua {
 		extern boost::once_flag assetFolderOnce;
@@ -336,8 +327,6 @@ namespace RBX { namespace LDraw2Lua {
 			return static_cast<const std::string&>(append(originalAssetFolder(), path));
 		}
 	} }
-
-#include <typeinfo>
 
 // INFERRED: this is a boost::function small-object functor manager
 // (clone / destroy / check-type). The 16-byte buffer is copied on clone.

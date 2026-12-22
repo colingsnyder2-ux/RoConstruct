@@ -47,7 +47,6 @@ RBX_ENUM_TPD(NetworkSettings::PhysicsSendMethod)
 RBX_ENUM_TPD(NormalId)
 RBX_ENUM_TPD(SpecialShape::MeshType)
 
-
 #undef RBX_ENUM_TPD
 #undef RBX_PTR_TPD
 

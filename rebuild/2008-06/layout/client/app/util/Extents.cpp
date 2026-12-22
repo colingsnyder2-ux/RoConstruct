@@ -26,6 +26,11 @@
 
 #include "util/Extents.h"
 #include "util/Math.h"
+#include "tool/DragUtilities.h"
+#include "tool/Dragger.h"
+#include "v8datamodel/MouseCommand.h"
+#include "v8world/ContactManager.h"
+#include <G3D/Plane.h>
 
 namespace RBX
 {
@@ -208,12 +213,6 @@ namespace RBX
 		return G3D::Plane(normal, point);
 	}
 }
-
-#include "tool/DragUtilities.h"
-#include "tool/Dragger.h"
-#include "v8datamodel/MouseCommand.h"
-#include "v8world/ContactManager.h"
-#include <G3D/Plane.h>
 
 namespace RBX
 {

@@ -11,6 +11,7 @@
 #include <boost/iostreams/copy.hpp>
 #include <boost/iostreams/filter/gzip.hpp>
 #include "util/ContentProvider.h"
+#include <boost/iostreams/stream_buffer.hpp>
 
 // Device class names from the RTTI of their boost.iostreams buffers: .?AV?$indirect_streambuf@VWiniInetRequest_source@@ / .?AV?$stream_buffer@VWiniInetRequest_source@@ (sic) and
 // .?AV?$stream_buffer@UString_sink@@. read() shares one failure block for both early exits (hence the goto) and
@@ -233,7 +234,6 @@ namespace RBX
 // Authentic Boost 1.34.1 stream buffers used by the native HTTP transport.
 // Original destructor ranges: 005f73e0 (compressor), 005f75b0 (decompressor).
 // Source identity remains subject to original RTTI/reference verification.
-#include <boost/iostreams/stream_buffer.hpp>
 
 template class boost::iostreams::stream_buffer<boost::iostreams::basic_gzip_compressor<std::allocator<char> >, std::char_traits<char>, std::allocator<char>, boost::iostreams::output>;
 template class boost::iostreams::stream_buffer<boost::iostreams::basic_gzip_decompressor<std::allocator<char> >, std::char_traits<char>, std::allocator<char>, boost::iostreams::input>;

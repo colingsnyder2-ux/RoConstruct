@@ -2,6 +2,7 @@
 #include "humanoid/HumanoidState.h"
 #define NATIVE_SIMJOB_PENDING
 #include "humanoid/HumanoidStates3.h"
+#include <new>
 
 void* RBX::HUMAN::Dead::sub_00666da0(unsigned int flags)
 {
@@ -10,8 +11,6 @@ void* RBX::HUMAN::Dead::sub_00666da0(unsigned int flags)
         operator delete(this);
     return this;
 }
-
-#include <new>
 
 // INFERRED: scalar deleting destructor of a class derived from HUMAN::HumanoidState
 // with two vtable pointers (offsets 0 and 4); operator delete is ??3@YAXPAX@Z.

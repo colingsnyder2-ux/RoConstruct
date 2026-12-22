@@ -1,6 +1,7 @@
 #include <boost/shared_ptr.hpp>
 #include <boost/enable_shared_from_this.hpp>
 #include "script/Script.h"
+#include "SoundChannel/SoundChannel.h"
 
 // The target is boost's own template constructor
 //   boost::shared_ptr<RBX::Script>::shared_ptr<RBX::Script, RBX::Creatable<RBX::Instance>::Deleter>(Script*, Deleter)
@@ -26,7 +27,6 @@ __declspec(noinline) boost::shared_ptr<RBX::Script> RBX_Script_instantiateShared
 #pragma inline_depth()
 
 // 005b7940: real name from the identity registry; body byte-proved against the native headers (named lane)
-#include "SoundChannel/SoundChannel.h"
 
 typedef std::_Tree<std::_Tmap_traits<RBX::Soundscape::SoundId, boost::shared_ptr<RBX::Soundscape::Sound>, std::less<RBX::Soundscape::SoundId>, std::allocator<std::pair<const RBX::Soundscape::SoundId, boost::shared_ptr<RBX::Soundscape::Sound> > >, 0> >::iterator SoundIter;
 typedef void (__cdecl *SoundFn)(const std::pair<RBX::Soundscape::SoundId, boost::shared_ptr<RBX::Soundscape::Sound> >&);

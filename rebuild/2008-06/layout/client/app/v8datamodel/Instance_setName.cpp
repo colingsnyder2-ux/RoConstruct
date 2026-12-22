@@ -1,5 +1,13 @@
 #include "script/Script.h"
 #include "v8datamodel/Value.h"
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "reflection/signal.h"
 
 extern "C" const unsigned int g_0084978c[];
 extern "C" const unsigned int g_00849780[];
@@ -63,14 +71,6 @@ extern "C" RBX::Color3Value* __fastcall fn_006388b0(
 
 // 00638dd0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
 // INFERRED: std::allocator<void> (signal path: caller 00639bb0) over the byte-identical [('ctor', 'functionN', 'fb')]
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
-#include "reflection/signal.h"
 
 typedef RBX::Reflection::SignalDescImpl<1,void (double)>::GenericSlotAdapter F;
 // INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF), see fix_c2770.py

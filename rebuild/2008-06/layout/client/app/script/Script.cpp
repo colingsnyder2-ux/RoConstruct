@@ -21,6 +21,20 @@
 #include "script/ScriptContext.h"
 #include "v8tree/Service.h"
 #include "boost/thread/once.hpp"
+#include <afxwin.h>
+#include <afxstat_.h>
+#include "LuaFunctionCom2008.h"
+#include "reflection/type.h"
+#include "util/TextureId.h"
+#include <boost/any.hpp>
+#include "reflection/reflection.h"
+#include "util/Name.h"
+#include "CRenderSettings.h"
+#include "util/Object.h"
+#include "v8datamodel/Feature.h"
+#include "v8datamodel/Explosion.h"
+#include "v8datamodel/Sky.h"
+#include "util/NativeContentProvider.h"
 
 namespace RBX
 {
@@ -159,17 +173,12 @@ template class boost::shared_ptr<std::string const >;
 
 template void RBX::Name::callDoDeclare<RBX::sScript>();
 
-#include <afxwin.h>
-
 CString applicationBaseUrlText;
 
 CString applicationBaseUrl()
 {
 	return applicationBaseUrlText;
 }
-
-#include <afxstat_.h>
-#include "LuaFunctionCom2008.h"
 
 STDMETHODIMP CLuaFunction::Slot8(DWORD, void** result)
 {
@@ -178,10 +187,6 @@ STDMETHODIMP CLuaFunction::Slot8(DWORD, void** result)
 		*result = makeSafeArray(0);
 	return E_NOTIMPL;
 }
-
-#include "reflection/type.h"
-#include "util/TextureId.h"
-#include <boost/any.hpp>
 
 namespace RBX { namespace Reflection {
 		template<class T> T Value::get() const
@@ -192,9 +197,6 @@ namespace RBX { namespace Reflection {
 		}
 		template TextureId Value::get<TextureId>() const;
 }}
-
-#include "reflection/reflection.h"
-#include "util/Name.h"
 
 namespace RBX
 {
@@ -210,9 +212,6 @@ namespace RBX
 	}
 }
 
-#include "CRenderSettings.h"
-#include "util/Object.h"
-
 namespace RBX
 {
 	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
@@ -224,11 +223,7 @@ namespace RBX
 }
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<CRenderSettings, RBX::GlobalSettings::Item, sRenderSettings>::Creator::create() const;
 
-
-
-
 // INFERRED: sub_0049a260 (placeholder name for 0049a260 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
-#include "v8datamodel/Feature.h"
 
 namespace RBX
 {
@@ -238,14 +233,9 @@ namespace RBX
 		return Creatable<Instance>::create<Hole>();
 	}
 
-
 }
 
-
-
-
 // INFERRED: sub_005c0e50 (placeholder name for 005c0e50 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "v8datamodel/Explosion.h"
 
 namespace RBX
 {
@@ -254,7 +244,6 @@ namespace RBX
 	{
 		return Creatable<Instance>::create<Explosion>();
 	}
-
 
 }
 
@@ -291,10 +280,6 @@ extern "C" void* __fastcall fn_005543b0(void* self, int unusedEdx)
 	return self;
 }
 
-
-
-#include "v8datamodel/Sky.h"
-
 // removed: prop_SkyRt is initialized by its gated unit.
 
 // =============================================================================
@@ -314,8 +299,6 @@ extern "C" void* __fastcall fn_005543b0(void* self, int unusedEdx)
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
-
-#include "util/NativeContentProvider.h"
 
 namespace RBX
 {

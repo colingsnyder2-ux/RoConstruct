@@ -72,7 +72,6 @@ namespace RBX
 		cameraGoal.lookAt(point);
 	}
 
-
 	Camera::Camera()
 		: Base(),
 		  cameraFocus(G3D::Vector3(0, 0, -5)),

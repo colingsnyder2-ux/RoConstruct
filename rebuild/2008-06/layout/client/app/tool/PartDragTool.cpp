@@ -119,7 +119,6 @@ template class std::vector<RBX::PVInstance *,std::allocator<RBX::PVInstance *> >
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-
 namespace RBX
 {
 	void recordCameraHistory(const char*, const Instance*);

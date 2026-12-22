@@ -17,6 +17,19 @@
 // =============================================================================
 
 #include "gui/ScoreHud.h"
+#include "v8tree/Service.h"
+#include "v8tree/InstanceEvents.h"
+#include "Network/Players.h"
+#include "Network/Player.h"
+#include "v8datamodel/Value.h"
+#include "v8datamodel/Teams.h"
+#include "v8datamodel/Team.h"
+#include "util/Color.h"
+#include <boost/lexical_cast.hpp>
+#include <vector>
+#include <memory>
+#include "util/Name.h"
+#include "LuaBridge2008/LuaArguments2008.h"
 
 template class std::map<RBX::Team*, std::vector<std::string> >;
 template class std::_Tree<std::_Tmap_traits<RBX::Team*, std::vector<std::string>, std::less<RBX::Team*>,
@@ -37,11 +50,6 @@ template class std::_Tree<std::_Tmap_traits<RBX::Team*, std::map<std::string, in
 template class std::vector<std::vector<std::string> >;
 
 template std::string* std::_Find<std::string*, std::string>(std::string*, std::string*, const std::string&);
-
-#include "v8tree/Service.h"
-#include "v8tree/InstanceEvents.h"
-#include "Network/Players.h"
-#include "Network/Player.h"
 
 namespace RBX
 {
@@ -120,12 +128,6 @@ namespace RBX
 		}
 	}
 }
-
-#include "v8datamodel/Value.h"
-#include "v8datamodel/Teams.h"
-#include "v8datamodel/Team.h"
-#include "util/Color.h"
-#include <boost/lexical_cast.hpp>
 
 namespace RBX
 {
@@ -358,10 +360,6 @@ template class std::allocator<std::pair<std::string const ,std::map<std::string,
 template class std::vector<std::vector<std::string,std::allocator<std::string > >,std::allocator<std::vector<std::string,std::allocator<std::string > > > >;
 
 // INFERRED: sub_005ad6d0 (placeholder name for 005ad6d0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include <vector>
-#include <memory>
-#include "util/Name.h"
-#include "LuaBridge2008/LuaArguments2008.h"
 
 namespace RBX
 {
@@ -397,7 +395,6 @@ namespace RBX
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
-
 
 namespace RBX
 {

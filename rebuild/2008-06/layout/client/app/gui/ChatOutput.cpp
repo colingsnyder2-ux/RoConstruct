@@ -25,6 +25,13 @@
 #include <boost/tokenizer.hpp>
 #include <boost/algorithm/string/case_conv.hpp>
 #include <algorithm>
+#include "v8datamodel/GameSettings.h"
+#include "v8datamodel/Teams.h"
+#include "v8datamodel/Team.h"
+#include "util/Color.h"
+#include "gui/ScoreHud.h"
+#include "Network/Player.h"
+#include "v8tree/Service.h"
 
 namespace RBX
 {
@@ -132,11 +139,6 @@ namespace RBX
 	}
 }
 
-#include "v8datamodel/GameSettings.h"
-#include "v8datamodel/Teams.h"
-#include "v8datamodel/Team.h"
-#include "util/Color.h"
-
 namespace RBX
 {
 	unsigned int stringHash(const std::string&);
@@ -156,10 +158,6 @@ namespace RBX
 	}
 
 }
-
-#include "gui/ScoreHud.h"
-#include "Network/Player.h"
-#include "v8tree/Service.h"
 
 namespace RBX
 {

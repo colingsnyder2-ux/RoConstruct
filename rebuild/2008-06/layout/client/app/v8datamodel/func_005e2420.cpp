@@ -1,5 +1,7 @@
 #include "v8tree/Instance.h"
 #include "util/RunStateOwner.h"
+#include "reflection/reflection.h"
+#include "v8datamodel/JointInstance.h"
 extern "C" char g_0097a88c[];
 extern "C" char g_0097a980[];
 // INFERRED: no native class header available; file-local layout mirrors the verified analog.
@@ -27,8 +29,6 @@ extern "C" void __fastcall fn_005e2420(Local_005e2420_Instance* self, int unused
 }
 
 // 005e3e60: explicit instantiation of the class the body at 005e3e60 stores the vftable of (RTTI identity, twin_lane.py, no model)
-#include "reflection/reflection.h"
-#include "v8datamodel/JointInstance.h"
 
 template class RBX::DescribedCreatable<class RBX::Snap,class RBX::JointInstance,RBX::sSnap>;
 namespace RBX { template RBX::DescribedCreatable<class RBX::Snap,class RBX::JointInstance,RBX::sSnap>::DescribedCreatable(Joint*); }

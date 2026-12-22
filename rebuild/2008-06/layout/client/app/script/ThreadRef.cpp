@@ -9,6 +9,10 @@
 #include "script/ScriptContext.h"
 #include "lua.h"
 #include "lauxlib.h"
+#include "G3D/format.h"
+#include <stdexcept>
+#include <boost/signals/slot.hpp>
+#include "LuaBridge2008/LuaYieldingThreads2008.h"
 
 namespace RBX
 {
@@ -135,8 +139,6 @@ namespace RBX
 // and ?removeRef@FunctionRef@Lua@RBX@@MAEXXZ in work/2008-06/identity-registry.json; the generic
 // Bridge<NodePtr,1>::on_index(lua_State*) at 005a9870 (className 00949730 = "shared_ptr<ThreadRef::Node>") calls 00593be0;
 // both removeRef bodies call luaL_unref(L, LUA_REGISTRYINDEX, ref) 00611170. Layout: script/ThreadRef.h (L +0x18,
-#include "G3D/format.h"
-#include <stdexcept>
 
 namespace RBX
 {
@@ -284,8 +286,6 @@ namespace RBX
 
 #define BOOST_SIGNALS_SOURCE
 
-#include <boost/signals/slot.hpp>
-
 namespace boost {
   namespace BOOST_SIGNALS_NAMESPACE {
     namespace detail {
@@ -349,7 +349,6 @@ namespace boost {
 // Declarations in LuaBridge2008/LuaYieldingThreads2008.h (2008 double layout); the std::vector<WaitingThread> and
 // shared_ptr<ThreadRef> instances are emitted by this unit. Counted rows are proven by
 // tests/record_native_lua_bridge2008.py.
-#include "LuaBridge2008/LuaYieldingThreads2008.h"
 
 namespace RBX
 {

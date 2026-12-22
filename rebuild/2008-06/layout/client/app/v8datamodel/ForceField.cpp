@@ -8,6 +8,13 @@
 #include "AppDraw/Draw.h"
 #include <boost/bind.hpp>
 #include "v8datamodel/Workspace.h"
+#include <boost/thread/once.hpp>
+#include "v8tree/Service.h"
+#include "v8datamodel/UserController.h"
+#include "v8datamodel/Camera.h"
+#include "util/Object.h"
+#include "v8datamodel/PartInstance.h"     // setRenderImportance 0059dd50 (defined in PartInstanceProperties.cpp)
+#include "v8datamodel/ModelInstance.h"
 
 namespace RBX
 {
@@ -139,13 +146,6 @@ template void RBX::Name::callDoDeclare<RBX::sForceField>();
 //     of v8tree/Instance.h, first emitted here: callers 0045c600 / 0045e3f0 in this unit, 0048c3e0 / 004add50 later).
 // v8tree/Service.h and util/Object.h declare these templates without bodies; the definitions below are the ones
 // AppUnit48C_2008Services.cpp and AppUnit400_2008Creators.cpp use.
-#include <boost/thread/once.hpp>
-#include "v8tree/Service.h"
-#include "v8datamodel/UserController.h"
-#include "v8datamodel/Camera.h"
-#include "util/Object.h"
-#include "v8datamodel/PartInstance.h"     // setRenderImportance 0059dd50 (defined in PartInstanceProperties.cpp)
-#include "v8datamodel/ModelInstance.h"
 
 namespace RBX
 {
@@ -229,9 +229,7 @@ namespace RBX
 template class boost::shared_ptr<RBX::Camera>;
 template class boost::shared_ptr<RBX::ControllerService>;
 
-
 // 0045d950 ?create@Creator@?$FactoryProduct@VControllerService@RBX@@VInstance@2@$1?sControllerService@2@3PADA@RBX@@UBE?AV?$shared_p: explicit template instantiation (template_instances.py, byte-proved standalone)
-
 
 // 0045c580 ??$create@VControllerService@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VControllerService@RBX@@@boost@@XZ: explicit template instantiation (template_instances.py, byte-proved standalone)
 

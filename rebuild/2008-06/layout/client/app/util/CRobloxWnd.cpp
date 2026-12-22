@@ -28,6 +28,8 @@
 #include "GLG3D/RenderDevice.h"
 #include "RenderLib/ViewBase2008.h"
 #include <afxwin.h>
+#include "v8datamodel/DataModel.h"
+#include "GLG3D/glcalls.h"
 
 BEGIN_MESSAGE_MAP(CRobloxWnd, CWnd)
 ON_WM_CREATE()
@@ -83,7 +85,6 @@ void CRobloxWnd::windowCommand()
 // the same with /Oi /Ot /fp:fast (87 B), and `provider = NULL; if (...) provider = ...` (83 B, xor hoisted).
 
 // RBX::ContentProvider: only the name is needed (CRobloxView.h already sees util/ContentProvider.h).
-#include "v8datamodel/DataModel.h"
 
 namespace RBX
 {
@@ -106,8 +107,6 @@ void CRobloxWnd::finishAttach()
 	dataModelPtr->buildGui(slot_b4.get());
 	RBX::guiContentProvider = NULL;
 }
-
-#include "GLG3D/glcalls.h"
 
 // 0045d7c0 (WM_SIZE, AfxSig_vwii): sane sizes only (1..0x2000), CWnd::OnSize through Default, then the mode-specific resize.
 void CRobloxWnd::OnSizeMessage(UINT type, int cx, int cy)

@@ -54,7 +54,6 @@ namespace RBX
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-
 namespace RBX
 {
 	void MenuItem::render2d(Adorn* adorn)

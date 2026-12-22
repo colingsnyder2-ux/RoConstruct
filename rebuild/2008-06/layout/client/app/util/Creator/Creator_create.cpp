@@ -1,13 +1,6 @@
 #include "v8datamodel/JointInstance.h"
 #include "util/Name.h"
-
-template void RBX::Name::callDoDeclare<RBX::sAutoJoint>();
-
 #include "v8datamodel/Backpack.h"
-
-template void RBX::Name::callDoDeclare<RBX::sBackpack>();
-
-// Name::callDoDeclare<sX>() tail-jump thunks (5 B) for names registered by their owner class; native util/Name.h.
 #include "v8datamodel/Hopper.h"
 #include "v8datamodel/Camera.h"
 #include "reflection/Metadata.h"
@@ -20,6 +13,16 @@ template void RBX::Name::callDoDeclare<RBX::sBackpack>();
 #include "v8datamodel/GlobalSettings.h"
 #include "v8datamodel/Accoutrement.h"
 #include "v8datamodel/Value.h"
+#include "util/Object.h"
+#include "v8datamodel/Sky.h"
+#include "reflection/reflection.h"
+#include "v8datamodel/Lighting2008.h"
+
+template void RBX::Name::callDoDeclare<RBX::sAutoJoint>();
+
+template void RBX::Name::callDoDeclare<RBX::sBackpack>();
+
+// Name::callDoDeclare<sX>() tail-jump thunks (5 B) for names registered by their owner class; native util/Name.h.
 
 template void RBX::Name::callDoDeclare<RBX::sBackpack>();
 template void RBX::Name::callDoDeclare<RBX::sBackpackItem>();
@@ -39,7 +42,6 @@ template void RBX::Name::callDoDeclare<RBX::sIntValue>();
 template void RBX::Name::callDoDeclare<RBX::sJointInstance>();
 
 // 004b2430 ?create@Creator@?$FactoryProduct@VSnap@RBX@@VJointInstance@2@$1?sSnap@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject@RBX@@@boos: explicit template instantiation (template_instances.py, byte-proved standalone)
-#include "util/Object.h"
 
 namespace RBX
 {
@@ -52,14 +54,9 @@ namespace RBX
 }
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Snap, RBX::JointInstance, RBX::sSnap>::Creator::create() const;
 
-#include "v8datamodel/Sky.h"
-
 // INFERRED: Instructions match with relocations masked; relocation targets remain unverified.
 // removed: prop_SkyRt is initialized by its gated unit.
 
-
 // 005e1560: explicit instantiation of the class the body at 005e1560 stores the vftable of (RTTI identity, twin_lane.py, no model)
-#include "reflection/reflection.h"
-#include "v8datamodel/Lighting2008.h"
 
 template class RBX::Reflection::BoundFuncDesc<class RBX::Lighting,float __cdecl(void),0>;

@@ -5,6 +5,8 @@
 #include <boost/algorithm/string.hpp>
 #include <fstream>
 #include <vector>
+#include "Network/Server2008.h"
+#include "reflection/reflection.h"
 
 namespace RBX
 {
@@ -75,8 +77,6 @@ namespace RBX
 
 // 2008-06 Network/Server.cpp reflection static: dynamic initializer 007f1c90 ("Stop", "blockDuration", default 1000,
 // Network/Server.cpp (f_stop); the default argument and the security value are the 2008 initializer's.
-#include "Network/Server2008.h"
-#include "reflection/reflection.h"
 
 namespace RBX {
 	namespace Reflection {

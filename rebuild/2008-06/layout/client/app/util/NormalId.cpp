@@ -1,5 +1,7 @@
 // 2008-06 util/NormalId.cpp (application range 005ec000..005f0000, rows 005ec180..005ec9ef). Inactive native unit.
 #include "AppUnit5EC/NormalIdVector.h"
+#include <OgreColourValue.h>
+#include <G3D/Color4.h>
 
 using G3D::Vector3;
 using G3D::Matrix3;
@@ -147,8 +149,6 @@ namespace RBX
 }
 
 #undef OGRE_NONCLIENT_BUILD
-#include <OgreColourValue.h>
-#include <G3D/Color4.h>
 
 namespace Ogre {
 ColourValue toColourValue(const G3D::Color4& colour) { return ColourValue(colour.r, colour.g, colour.b, colour.a); }

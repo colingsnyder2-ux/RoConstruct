@@ -21,12 +21,6 @@ namespace RBX { extern char sChangeHistoryService[]; }
 // Accoutrement::dropAllOthers(model, 0), so the body is just that call.
 // INFERRED: the header path below is a guess at where Accoutrement is declared.
 #include "v8datamodel/Accoutrement.h"
-
-extern "C" void str_match(RBX::ModelInstance* model)
-{
-	RBX::Accoutrement::dropAllOthers(model, 0);
-}
-
 #include "v8datamodel/ChangeHistoryService.h"
 #include "v8datamodel/HistoryRecord.h"
 #include "v8tree/Instance.h"
@@ -36,6 +30,22 @@ extern "C" void str_match(RBX::ModelInstance* model)
 #include <algorithm>
 #include <deque>
 #include <stdexcept>
+#include "v8datamodel/Lighting2008.h"
+#include "util/Name.h"
+#include "AppLeaves2008/DHTMLWindowService2008.h"
+#include "v8datamodel/Decal.h"
+#include "v8datamodel/PartInstance.h"
+#include "v8datamodel/SpecialShape.h"
+#include "util/Object.h"
+#include "v8datamodel/Feature.h"
+#include "v8datamodel/DataModel.h"
+#include "util/Http.h"
+#include <sstream>
+
+extern "C" void str_match(RBX::ModelInstance* model)
+{
+	RBX::Accoutrement::dropAllOthers(model, 0);
+}
 
 typedef std::pair<const RBX::Reflection::PropertyDescriptor*, RBX::Reflection::Value> HistoryPropertyArg;
 
@@ -515,16 +525,7 @@ namespace RBX
 	}
 }
 
-#include "v8datamodel/Lighting2008.h"
-#include "util/Name.h"
-
 template void RBX::Name::callDoDeclare<RBX::sLighting>();
-
-#include "AppLeaves2008/DHTMLWindowService2008.h"
-#include "v8datamodel/Decal.h"
-#include "v8datamodel/PartInstance.h"
-#include "v8datamodel/SpecialShape.h"
-#include "util/Object.h"
 
 namespace RBX
 {
@@ -558,18 +559,12 @@ template class boost::shared_ptr<DHTMLWindowService>;
 template class boost::shared_ptr<RBX::SpecialShape>;
 template class boost::shared_ptr<RBX::Texture>;
 
-#include "v8datamodel/Feature.h"
-
 template boost::shared_ptr<RBX::Hole> RBX::Creatable<RBX::Instance>::create<RBX::Hole>();
 template boost::shared_ptr<RBX::VelocityMotor> RBX::Creatable<RBX::Instance>::create<RBX::VelocityMotor>();
 
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::MotorFeature, RBX::Feature, RBX::sMotorFeature>::Creator::create() const;
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Hole, RBX::Feature, RBX::sHole>::Creator::create() const;
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::VelocityMotor, RBX::JointInstance, RBX::sVelocityMotor>::Creator::create() const;
-
-#include "v8datamodel/DataModel.h"
-#include "util/Http.h"
-#include <sstream>
 
 namespace RBX
 {

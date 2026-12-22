@@ -18,8 +18,8 @@
 
 namespace RBX { extern const char sSnap[]; }
 #include "util/Sound.h"
-namespace RBX { extern const char sSnap[]; }
 #include "reflection/enumconverter.h"
+namespace RBX { extern const char sSnap[]; }
 
 namespace RBX
 {

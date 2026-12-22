@@ -635,10 +635,6 @@ namespace Ogre
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
 
-
-
-
-
 // ---- merged from HumanoidExtraA.cpp ----
 // INFERRED: The supplied verified analog is empty. This destructor body follows
 // the native class layout, but its byte-exact code generation is unverified.

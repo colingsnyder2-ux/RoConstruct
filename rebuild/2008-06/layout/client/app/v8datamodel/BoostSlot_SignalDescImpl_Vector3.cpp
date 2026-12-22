@@ -9,6 +9,7 @@
 #include <boost/thread/tss.hpp>
 #include "reflection/signal.h"
 #include "G3D/Vector3.h"
+#include <typeinfo>
 
 typedef RBX::Reflection::SignalDescImpl<1,void (G3D::Vector3)>::GenericSlotAdapter F;
 // INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF), see fix_c2770.py
@@ -181,8 +182,6 @@ extern "C" ConnectionRet* __fastcall fn_0048e170(SignalType* self, int unusedEdx
     // temporaries (shared_ptr<data_t> release, any delete) are destroyed here by the compiler
     return ret;
 }
-
-#include <typeinfo>
 
 // INFERRED: this looks like a boost::function functor manager for an 8-byte,
 // trivially copyable functor stored in the function buffer.

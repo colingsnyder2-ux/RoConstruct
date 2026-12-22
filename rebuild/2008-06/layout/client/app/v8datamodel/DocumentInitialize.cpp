@@ -12,8 +12,13 @@
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/Selection.h"
 #include "util/Sound.h"
-using namespace RBX;
 #include <atlcom.h>
+#include "NativeExitCommand.h"
+#include "NativeCameraCommands.h"
+#include "ClipboardVerbs.h"
+#include "InsertDecal.h"
+#include "InsertObject.h"
+using namespace RBX;
 class ReportAbuseVerb : public Verb {
     CRobloxDoc* doc;
 public:
@@ -29,14 +34,12 @@ bool ReportAbuseVerb::isEnabled() const {
     DataModel::Lock lock(doc->getDataModel());
     return doc->getDataModel()->create<Network::Players>()->canReportAbuse();
 }
-#include "NativeExitCommand.h"
 namespace RBX {
 inline const Name& Verb::getName() const { return name; }
 inline VerbContainer* Verb::getContainer() const { return container; }
 inline const G3D::Rect2D& RootInstance::getViewPort() { return viewPort; }
 void recordCameraHistory(const char*, const Instance*);
 }
-#include "NativeCameraCommands.h"
 namespace RBX {
 CameraVerb::CameraVerb(std::string name, Workspace* ws)
     : Verb(ws, name), workspace(ws), selection(ws) {}
@@ -71,7 +74,6 @@ bool CameraZoomOutCommand::isEnabled() const {
 }
 // ClipboardObject is an empty nonvirtual native base: RTTI offset is exactly
 //40(Cut)/36(Copy), without increasing those allocation sizes; Paste base12.
-#include "ClipboardVerbs.h"
 namespace RBX { template<> boost::shared_ptr<Workspace> shared_from<Workspace>(Workspace*);
 DeleteSelectionVerb::DeleteSelectionVerb(VerbContainer* container,DataModel* dm,std::string name) : DeleteBase(container,dm,name) {} }
 CutVerb::CutVerb(DataModel* dm) : DeleteSelectionVerb(dm,dm,"Cut") {}
@@ -84,14 +86,12 @@ bool PasteVerb::isEnabled() const {
     return selected->size() == 1;
 }
 PasteVerb::PasteVerb(DataModel* dm, bool into) : Verb(dm, into ? "PasteInto" : "Paste"), dataModel(dm), pasteInto(into) {}
-#include "InsertDecal.h"
 class InsertTexture : public InsertDecal {
 public:
     InsertTexture(DataModel* dm) : InsertDecal(dm,"InsertTexture") {}
 protected:
     virtual boost::shared_ptr<Decal> createInstance();
 };
-#include "InsertObject.h"
 InsertObject::InsertObject(DataModel* dm) : RunStateVerb("Insert Object", dm) {}
 class InsertService : public RunStateVerb {
 public:

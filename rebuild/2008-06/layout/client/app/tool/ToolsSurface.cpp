@@ -30,6 +30,15 @@
 #include "util/Math.h"
 #include "AppDraw/DrawAdorn.h"
 #include <algorithm>
+#include "tool/ModelTool.h"
+#include "v8datamodel/PartInstance.h"
+#include "tool/ModelTools.h"
+#include "util/Sound.h"
+#include "tool/ResizeTool.h"
+#include <cmath>
+#include "tool/ShootTools.h"
+#include "tool/SurfaceTool.h"
+#include "tool/DecalTool.h"
 
 namespace RBX
 {
@@ -142,9 +151,6 @@ template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Primitive
 template class std::auto_ptr<RBX::MegaDragger>;
 template class std::vector<RBX::Primitive *,std::allocator<RBX::Primitive *> >;
 
-#include "tool/ModelTool.h"
-#include "v8datamodel/PartInstance.h"
-
 namespace RBX
 {
 	ModelTool::ModelTool(Workspace* workspace) : MouseCommand(workspace) {}
@@ -165,9 +171,6 @@ namespace RBX
 			renderable->render3dSelect(adorn, SELECT_NORMAL);
 	}
 }
-
-#include "tool/ModelTools.h"
-#include "util/Sound.h"
 
 namespace RBX
 {
@@ -246,8 +249,6 @@ namespace RBX
 	}
 }
 
-#include "tool/ResizeTool.h"
-
 namespace RBX
 {
 	void recordCameraHistory(const char*, const Instance*);
@@ -271,8 +272,6 @@ namespace RBX
 		return this;
 	}
 }
-
-#include <cmath>
 
 namespace RBX
 {
@@ -303,8 +302,6 @@ namespace RBX
 	}
 }
 
-#include "tool/ShootTools.h"
-
 namespace RBX
 {
 	MouseCommand* ShootTool::onMouseDown(const UIEvent& input) { capture(); if (!remaining) shoot(input); return this; }
@@ -314,8 +311,6 @@ namespace RBX
 	const std::string ShootTool::getCursorName() const { if (remaining && delay>10) return "GunWaitCursor"; return "GunCursor"; }
 	MouseCommand* SlingshotTool::isSticky() const { return new SlingshotTool(workspace); }
 }
-
-#include "tool/SurfaceTool.h"
 
 namespace RBX
 {
@@ -332,8 +327,6 @@ namespace RBX
 			DrawAdorn::partSurface(partInstance->getPart(), surfaceId, adorn, G3D::Color4(G3D::Color3::orange(), 1.0f));
 	}
 }
-
-#include "tool/DecalTool.h"
 
 namespace RBX
 {

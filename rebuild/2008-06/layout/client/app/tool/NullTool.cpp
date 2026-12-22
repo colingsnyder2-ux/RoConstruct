@@ -23,6 +23,9 @@
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/ModelInstance.h"
+#include "v8datamodel/DataModel.h"
+#include "StandardVerbs.h"
+#include <new>
 
 namespace RBX
 {
@@ -113,9 +116,6 @@ namespace RBX
 	}
 }
 
-#include "v8datamodel/DataModel.h"
-#include "StandardVerbs.h"
-
 namespace RBX
 {
 	char sNullTool[] = "NullTool";
@@ -135,8 +135,6 @@ namespace RBX
 		return NativeToolName<NullTool>::get();
 	}
 }
-
-#include <new>
 
 // INFERRED: scalar deleting destructor of a class derived from HUMAN::HumanoidState
 // with two vtable pointers (offsets 0 and 4); operator delete is ??3@YAXPAX@Z.

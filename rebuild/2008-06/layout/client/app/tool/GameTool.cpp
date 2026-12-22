@@ -20,6 +20,16 @@
 #include "tool/PartDragTool.h"
 #include "v8datamodel/DataModel.h"
 #include "StandardVerbs.h"
+#include "tool/ToolsArrow.h"
+#include "v8datamodel/Selection.h"
+#include "v8datamodel/Workspace.h"
+#include "v8datamodel/Camera.h"
+#include "v8datamodel/PartInstance.h"
+#include "util/ILocation.h"
+#include "util/ISelectable3d.h"
+#include "RbxGraphics/Adorn.h"
+#include <G3D/Rect2D.h>
+#include <G3D/Color3.h>
 
 namespace RBX
 {
@@ -60,17 +70,6 @@ namespace RBX
 		return !part->getPartLocked() && !part->lockedInPlace() && characterCanReach(hitPoint);
 	}
 }
-
-#include "tool/ToolsArrow.h"
-#include "v8datamodel/Selection.h"
-#include "v8datamodel/Workspace.h"
-#include "v8datamodel/Camera.h"
-#include "v8datamodel/PartInstance.h"
-#include "util/ILocation.h"
-#include "util/ISelectable3d.h"
-#include "RbxGraphics/Adorn.h"
-#include <G3D/Rect2D.h>
-#include <G3D/Color3.h>
 
 namespace RBX
 {

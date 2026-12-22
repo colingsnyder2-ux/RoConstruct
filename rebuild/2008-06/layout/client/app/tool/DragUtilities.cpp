@@ -7,6 +7,9 @@
 #include "tool/DragUtilities.h"
 #include "v8datamodel/PartInstance.h"
 #include "util/Math.h"
+#include "v8datamodel/Workspace.h"
+#include "tool/Dragger.h"
+#include "v8world/World.h"
 
 namespace RBX
 {
@@ -26,7 +29,6 @@ namespace RBX
 // RBX::DragUtilities part-array helpers (2008-06 DragUtilities unit, after MegaDragger 0060dd60..0060e8ff).
 // Callees: weak_ptr<Instance>::lock 005cab00 (folded), PartInstance::nonNullInWorkspace 005995f0,
 // PartInstance::join 00598c90, G3D::Array<const void*>::append 0059a190 (folded), Workspace::getMyWorldFast 005a0560.
-#include "v8datamodel/Workspace.h"
 
 namespace RBX
 {
@@ -82,8 +84,6 @@ namespace RBX
 // RBX::DragUtilities::computeExtents (2008-06 DragUtilities unit, flags of DragUtilitiesJoin.cpp).
 // Identity: registry 0060f2d0 ?computeExtents@DragUtilities@RBX@@SA?AVExtents@2@ABV?$vector@V?$weak_ptr@VPartInstance@RBX@@@boost@@...@Z
 // (reference votes); callees partsToPrimitives 0060eb30 and Dragger::computeExtents(Array) 00610070; caller
-#include "tool/Dragger.h"
-#include "v8world/World.h"
 
 namespace RBX
 {
