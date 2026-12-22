@@ -1378,7 +1378,6 @@ client_rendering_renderlib_W5_od.cpp.obj
 client_rendering_renderlib_depthblur.cpp.obj
 client_rendering_renderlib_VARAreaRef.cpp.obj
 client_rendering_renderlib_Mesh_0ShadowSurface.cpp.obj
-client_rendering_renderlib_mesh_14.cpp.obj
 client_rendering_renderlib_Mesh_Level_invalidate.cpp.obj
 client_rendering_renderlib_mesh_2.cpp.obj
 client_rendering_renderlib_G3D_ArrayVector3_clear.cpp.obj
