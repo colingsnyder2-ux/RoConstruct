@@ -37028,32 +37028,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/Instance_fromXmlRoot.cpp": {
-  "source": "rebuild/2008-06/native-classes/Stg1InstanceClone.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// stg1: RBX::Instance::clone 00559350 from the original bytes (replaces the StopgapLuaPush2008 clone, 41%).",
-     "// clone = toNewXmlRoot(this) (SerializerV2::newRootElement 00591a30 + addChild(write())), then fromXmlRoot(root)",
-     "// 00559250 (SerializerV2::isolateHandles 00593480, loadInstances 00593250 into a vector, front or empty), then",
-     "// `delete root`. The stopgap omitted isolateHandles and tested write()'s result.",
-     "// INFERRED: fromXmlRoot is the static Instance::fromXmlRoot of v8tree/Instance.cpp; the core header does not",
-     "// declare it, so it is a file-local out-of-line function here (the original keeps it out of line: 00559250)."
-    ]
-   },
-   {
-    "line": 24,
-    "text": [
-     "// 00559350"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/DerivedException.cpp": {
   "source": "out/one-build/native-extras-src/overlay/UnclassifiedMiscBO.cpp",
   "build": {

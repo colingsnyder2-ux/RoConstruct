@@ -1079,3 +1079,26 @@ template RBX::Association<RBX::Instance>::~Association();
 template RBX::Reflection::Described<RBX::Instance, RBX::sInstance, RBX::Reflection::DescribedBase>::Described();
 template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sEvents>();
 template void RBX::Name::callDoDeclare<RBX::sCamera>();
+
+// ---- merged from Instance_fromXmlRoot.cpp ----
+namespace RBX
+{
+	inline boost::shared_ptr<Instance> fromXmlRoot(XmlElement* root)
+	{
+		SerializerV2::isolateHandles(root);
+		std::vector<boost::shared_ptr<Instance> > instances;
+		SerializerV2 serializer;
+		serializer.loadInstances(root, instances);
+		if (instances.empty())
+			return boost::shared_ptr<Instance>();
+		return instances.front();
+	}
+
+	boost::shared_ptr<Instance> Instance::clone()
+	{
+		XmlElement* top = SerializerV2::newRootElement();
+		top->addChild(write());
+		boost::scoped_ptr<XmlElement> root(top);
+		return fromXmlRoot(root.get());
+	}
+}
