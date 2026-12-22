@@ -94,3 +94,18 @@ void Mesh::freeVertex(unsigned int index)
 	}
 }
 } }
+
+// ---- merged from mesh_14.cpp ----
+namespace RBX { namespace RenderBase {
+static bool init;
+Mesh::Mesh()
+{
+	if (!init) {
+		initStatics();
+		init = true;
+	}
+	debugBoundingRadius = 0.0f;
+	subMesh = NULL;
+	meshKind = 0;
+}
+} }

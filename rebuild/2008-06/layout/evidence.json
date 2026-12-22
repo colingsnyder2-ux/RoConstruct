@@ -20779,21 +20779,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/renderlib/mesh_14.cpp": {
-  "source": "rebuild/2008-06/native-classes/RenderBaseMeshConstruction2008.cpp",
-  "build": {
-   "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// Donor constructor plus original Ogre fields, matched against 00548570."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/renderlib/mesh_16.cpp": {
   "source": "rebuild/2008-06/native-classes/RenderBaseMeshShadow2008.cpp",
   "build": {
@@ -29625,15 +29610,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/rendering/renderlib/Mesh_0ShadowSurface.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_0054a9f0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0054aca0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
  },
  "rebuild/2008-06/layout/client/win/RBX_0DxUserInput.cpp": {
   "sources": [
