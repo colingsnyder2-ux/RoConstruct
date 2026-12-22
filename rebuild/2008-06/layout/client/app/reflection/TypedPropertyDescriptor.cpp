@@ -22,6 +22,11 @@
 #include "reflection/type.h"
 #include "util/ContentId.h"
 #include "util/TextureId.h"
+#include "util/MeshId.h"
+#include "v8datamodel/BrickColor.h"
+#include "script/ThreadRef.h"
+#include <vector>
+#include <boost/shared_ptr.hpp>
 
 namespace RBX
 {
@@ -149,3 +154,22 @@ namespace RBX
 			std::auto_ptr<TypedPropertyDescriptor<TextureId>::GetSet>, PropertyDescriptor::Functionality);
 	}
 }
+
+// ---- merged from TypedPropertyDescriptor_variants.cpp ----
+namespace RBX { namespace Reflection {
+// Defined in v8datamodel/Custommesh.cpp; declared here so this unit does not instantiate the generic versions.
+template<> void TypedPropertyDescriptor<TextureId>::getVariant(const DescribedBase* instance, Value& value) const;
+template<> void TypedPropertyDescriptor<TextureId>::setVariant(DescribedBase* instance, const Value& value) const;
+template<class T> bool TypedPropertyDescriptor<T>::isWriteOnly() const { return getset->isWriteOnly(); }
+template<class T> void TypedPropertyDescriptor<T>::getVariant(const DescribedBase* instance, Value& value) const { value = getset->getValue(instance); }
+template<class T> void TypedPropertyDescriptor<T>::setVariant(DescribedBase* instance, const Value& value) const { getset->setValue(instance, value.get<T>()); }
+#define INSTANTIATE(T) template bool TypedPropertyDescriptor<T>::isWriteOnly() const; template void TypedPropertyDescriptor<T>::getVariant(const DescribedBase*,Value&) const; template void TypedPropertyDescriptor<T>::setVariant(DescribedBase*,const Value&) const;
+INSTANTIATE(RBX::MeshId)
+INSTANTIATE(RBX::BrickColor)
+// removed: 2008 exe has no vtable for this TPD (RTTI TD only, no COL)
+// removed: 2008 exe has no vtable for this TPD (RTTI TD only, no COL)
+// removed: 2008 exe has no vtable for this TPD (RTTI TD only, no COL)
+typedef boost::shared_ptr<const std::vector<boost::shared_ptr<RBX::Instance> > > InstancesRef;
+// removed: 2008 exe has no vtable for this TPD (RTTI TD only, no COL)
+#undef INSTANTIATE
+}}

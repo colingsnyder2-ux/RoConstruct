@@ -43038,21 +43038,6 @@
   "source": "rebuild/2008-06/native-classes/MemberDescriptorContainer_recovery.cpp",
   "build": {}
  },
- "rebuild/2008-06/layout/client/app/util/TypedPropertyDescriptor_variants.cpp": {
-  "source": "rebuild/2008-06/native-classes/TypedPropertiesBatchB2008.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native TypedPropertiesBatchB2008 (inactive): TypedPropertyDescriptor<T>::isWriteOnly / getVariant / setVariant",
-     "// report-all-native.json). Only types the 2008 exe has a TypedPropertyDescriptor<T> RTTI class for: enum and raw",
-     "// pointer properties use EnumPropDescriptor / RefPropDescriptor there, so their TypedPropertyDescriptor references",
-     "// come from the native headers, not from 2008 code. Same generic bodies as G3DTypedProperties2008.cpp / ReflectionTypedProperties2008.cpp."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/reflection/LuaArguments_get.cpp": {
   "source": "rebuild/2008-06/native-classes/LuaArguments2008Recovery_005ad380.cpp",
   "build": {
