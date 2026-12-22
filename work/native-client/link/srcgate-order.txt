@@ -999,7 +999,6 @@ client_app_v8kernel_GeoPair.cpp.obj
 client_app_v8kernel_Kernel.cpp.obj
 client_app_v8kernel_KernelConnector.cpp.obj
 client_app_v8kernel_KernelLeafGetters.cpp.obj
-client_app_v8kernel_Kernel_stepWorld.cpp.obj
 client_app_v8kernel_Link.cpp.obj
 client_app_v8kernel_MaterialFactoryAttributes.cpp.obj
 client_app_v8kernel_Pair.cpp.obj
