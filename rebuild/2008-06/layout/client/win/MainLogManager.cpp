@@ -44,6 +44,13 @@ MainLogManager::~MainLogManager()
 
 #include "util/Guid.h"
 #include <G3D/debugAssert.h>
+#include "PropertyGridItems2008.h"
+#include <afxdlgs.h>
+#include <fstream>
+#include "v8datamodel/DataModel.h"
+#include "util/ContentProvider.h"
+#include "util/ImageContent.h"
+#include <boost/any.hpp>
 void __cdecl purecallHandler();
 
 MainLogManager::MainLogManager(const char* productName) : LogManager(productName)
@@ -64,3 +71,63 @@ MainLogManager::MainLogManager(const char* productName) : LogManager(productName
     G3D::setFailureHook(handleG3DFailure);
     _set_purecall_handler(purecallHandler);
 }
+
+// ---- merged from MainLogManager_startCrashReporter.cpp ----
+void MainLogManager::startCrashReporter()
+{
+    std::string appName("log_");
+    appName += guid;
+    appName.erase(12, std::string::npos);
+    appName.erase(4, 3);
+    crashReporter.reset(new RobloxCrashReporter(GetLogPath(), appName.c_str(), MiniDumpWithDataSegs));
+    crashReporter->Start();
+}
+
+BOOL PreventSetUnhandledExceptionFilter();
+
+LONG WINAPI CrashExceptionFilter(_EXCEPTION_POINTERS* ExceptionInfo)
+{
+    return CrashReporter::singleton->ProcessException(ExceptionInfo);
+}
+
+#pragma auto_inline(off)
+void CrashReporter::Start()
+{
+    SetUnhandledExceptionFilter(CrashExceptionFilter);
+    PreventSetUnhandledExceptionFilter();
+}
+#pragma auto_inline(on)
+
+void SoundItem::browse()
+{
+    CString filter;
+    filter.LoadString(0x86);
+    CFileDialog dialog(TRUE, NULL, NULL, 0, filter, NULL, 0, TRUE);
+    if (dialog.DoModal() == IDOK) {
+        if (grid->dataModel)
+            RBX::ServiceProvider::create<RBX::ContentProvider>(static_cast<const RBX::ServiceProvider*>(grid->dataModel));
+        RBX::Soundscape::SoundId id = RBX::registerImageContent(
+            std::ifstream(dialog.GetPathName(), std::ios::in | std::ios::binary),
+            RBX::Name::declare("audio/x-wav", -1));
+        applyValue(id);
+    }
+}
+
+void TextureItem::browse()
+{
+    CString filter;
+    filter.LoadString(0x84);
+    CFileDialog dialog(TRUE, NULL, NULL, 0, filter, NULL, 0, TRUE);
+    if (dialog.DoModal() == IDOK) {
+        std::ifstream stream(dialog.GetPathName(), std::ios::in | std::ios::binary);
+        if (grid->dataModel)
+            RBX::ServiceProvider::create<RBX::ContentProvider>(static_cast<const RBX::ServiceProvider*>(grid->dataModel));
+        RBX::TextureId id = RBX::registerImageContent(stream, RBX::getMimeType(dialog.GetPathName()));
+        applyValue(id);
+    }
+}
+
+template RBX::ContentId boost::any_cast<RBX::ContentId>(boost::any&);
+
+template std::string RBX::Reflection::Value::cast<std::string>();
+template RBX::ContentId RBX::Reflection::Value::cast<RBX::ContentId>();
