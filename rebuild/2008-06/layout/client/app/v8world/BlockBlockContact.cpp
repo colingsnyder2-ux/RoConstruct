@@ -37,6 +37,7 @@
 #include "v8world/Contact2008.h"
 #include "v8world/Block2008.h"
 #include "leaves2008/BlockBlockContact2008.h"
+#include <utility>
 
 namespace RBX
 {
@@ -61,4 +62,26 @@ namespace RBX
 			static_cast<Block*>(getPrimitive(planeBody)->getGeometry())->getFaceVertex(planeFaceID, 0));
 	}
 
+}
+
+// ---- merged from BlockBlockContact_loadGeoPairEdgeEdge.cpp ----
+namespace RBX
+{
+
+	// Direct geometry-pointer load: Edge::prim0[i] (+0xc) -> Primitive::geometry (+0x9c).
+	#define GEO_BLOCK(i) ((Block*)(*(char**)(*(char**)((char*)this + 0xc + 4*(i)) + 0x9c)))
+
+	void BlockBlockContact::loadGeoPairEdgeEdge(int b0, int b1, int edge0, int edge1)
+	{
+		NormalId edgeNormal0 = block(b0)->getEdgeNormal(edge0);
+		NormalId edgeNormal1 = block(b1)->getEdgeNormal(edge1);
+
+		Body* body1 = getPrimitive(b1)->getBody();
+		Body* body0 = getPrimitive(b0)->getBody();
+		ContactConnector* matched = matchContactConnector(body0, body1, EDGE_EDGE_PAIR, edgeNormal0, edgeNormal1);
+
+		const G3D::Vector3* offset1 = GEO_BLOCK(b1)->getEdgeVertex(edge1);
+		const G3D::Vector3* offset0 = GEO_BLOCK(b0)->getEdgeVertex(edge0);
+		matched->setEdgeEdge(offset0, offset1, edgeNormal0, edgeNormal1);
+	}
 }

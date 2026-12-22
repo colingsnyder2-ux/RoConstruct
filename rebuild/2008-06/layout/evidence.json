@@ -28280,34 +28280,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8world/BlockBlockContact_loadGeoPairEdgeEdge.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00607ea0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// 00607ea0 BlockBlockContact::loadGeoPairEdgeEdge hand-written unit (R3 manual, body from BlockBlockContactRecovery_00607ea0.cpp)"
-    ]
-   },
-   {
-    "line": 26,
-    "text": [
-     "// donor v8world/Contact.h inline (declared in BlockBlockContact2008.h); needs the complete 2008 Block."
-    ]
-   },
-   {
-    "line": 35,
-    "text": [
-     "// 00607ea0: the analog loads the two bodies (second/b1 then first/b0) into locals before create, then",
-     "// computes mappedSecond (b1) before mappedFirst (b0). Match that statement order with real classes."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/renderlib/RenderNew_stringify.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_007adbe0.cpp",
   "build": {
