@@ -27,6 +27,9 @@
 #include "LocalBackpack2008/LocalBackpack2008.h"
 #include "util/Name.h"
 #include "v8datamodel/PhysicsService.h"
+#include "reflection/Metadata.h"
+#include "reflection/reflection.h"
+#include "v8datamodel/DebugSettings.h"
 
 namespace RBX
 {
@@ -367,3 +370,31 @@ namespace RBX
 }
 
 template void RBX::Name::callDoDeclare<RBX::sLocalBackpack>();
+
+// ---- merged from World_EThrottle.cpp ----
+template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::World::EThrottle>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    RBX::World::EThrottle (RBX::DebugSettings::*)() const,
+    void (RBX::DebugSettings::*)(RBX::World::EThrottle),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::World::EThrottle>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    RBX::World::EThrottle (RBX::DebugSettings::*)() const,
+    void (RBX::DebugSettings::*)(RBX::World::EThrottle const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::World::EThrottle>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    RBX::World::EThrottle (RBX::DebugSettings::*)(),
+    void (RBX::DebugSettings::*)(RBX::World::EThrottle),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::World::EThrottle>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    RBX::World::EThrottle (RBX::DebugSettings::*)(),
+    void (RBX::DebugSettings::*)(RBX::World::EThrottle const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+
+template class RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::World::EThrottle>;

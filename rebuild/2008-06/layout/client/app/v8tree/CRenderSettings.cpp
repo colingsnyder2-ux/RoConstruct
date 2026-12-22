@@ -22,6 +22,8 @@
 #include "reflection/enumconverter.h"
 #include <GLG3D/DXCaps.h>
 #include <boost/thread/recursive_mutex.hpp>
+#include "reflection/Metadata.h"
+#include "reflection/reflection.h"
 
 namespace RBX
 {
@@ -433,3 +435,31 @@ template class std::_Vector_val<std::string,std::allocator<std::string > >;
 template class std::_Vector_val<unsigned int,std::allocator<unsigned int> >;
 template class std::vector<enum CRenderSettings::AASamples,std::allocator<enum CRenderSettings::AASamples> >;
 template class std::vector<enum CRenderSettings::BevelMode,std::allocator<enum CRenderSettings::BevelMode> >;
+
+// ---- merged from CRenderSettings_AASamples.cpp ----
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AASamples>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    CRenderSettings::AASamples (CRenderSettings::*)() const,
+    void (CRenderSettings::*)(CRenderSettings::AASamples),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AASamples>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    CRenderSettings::AASamples (CRenderSettings::*)() const,
+    void (CRenderSettings::*)(CRenderSettings::AASamples const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AASamples>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    CRenderSettings::AASamples (CRenderSettings::*)(),
+    void (CRenderSettings::*)(CRenderSettings::AASamples),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AASamples>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    CRenderSettings::AASamples (CRenderSettings::*)(),
+    void (CRenderSettings::*)(CRenderSettings::AASamples const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+
+template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AASamples>;

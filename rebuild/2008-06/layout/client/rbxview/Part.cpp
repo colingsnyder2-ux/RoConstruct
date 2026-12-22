@@ -44,6 +44,8 @@
 #include <boost/bind.hpp>
 #include <boost/function.hpp>
 #include <boost/thread/tss.hpp>
+#include "reflection/reflection.h"
+#include "reflection/Metadata.h"
 
 // INFERRED: descriptive helper/global names (same externs as ViewNewSurfaceMaterial2008.cpp), target calls
 // 00551920 / 005ef840 and the global RCP 00972878. 00551730 is RBX::RenderBase::createMaterial,
@@ -217,3 +219,31 @@ extern "C" fn_004ea860_Self* __fastcall fn_004ea860(fn_004ea860_Self* self, int 
 // 004ea540: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
 
 typedef boost::_bi::bind_t<void,boost::_mfi::mf0<void,RBX::ViewNew::PartChunk>,boost::_bi::list1<boost::_bi::value<RBX::ViewNew::PartChunk *> > > F;
+
+// ---- merged from Part_PartType.cpp ----
+template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,enum RBX::Part::PartType>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    RBX::Part::PartType (RBX::PartInstance::*)() const,
+    void (RBX::PartInstance::*)(RBX::Part::PartType),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,enum RBX::Part::PartType>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    RBX::Part::PartType (RBX::PartInstance::*)() const,
+    void (RBX::PartInstance::*)(RBX::Part::PartType const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,enum RBX::Part::PartType>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    RBX::Part::PartType (RBX::PartInstance::*)(),
+    void (RBX::PartInstance::*)(RBX::Part::PartType),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,enum RBX::Part::PartType>::EnumPropDescriptor(
+    char const*,
+    char const*,
+    RBX::Part::PartType (RBX::PartInstance::*)(),
+    void (RBX::PartInstance::*)(RBX::Part::PartType const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+
+template class RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,enum RBX::Part::PartType>;

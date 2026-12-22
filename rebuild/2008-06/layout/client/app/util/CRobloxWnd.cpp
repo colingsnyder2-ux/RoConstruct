@@ -31,6 +31,8 @@
 #include "v8datamodel/DataModel.h"
 #include "GLG3D/glcalls.h"
 #include <new>
+#include "RenderLib/ViewNew2008.h"
+#include "RbxGraphics/AdornRbxGfx2008.h"
 
 BEGIN_MESSAGE_MAP(CRobloxWnd, CWnd)
 ON_WM_CREATE()
@@ -174,3 +176,13 @@ extern "C" {
 	void* __cdecl fn_0045fe10() { return g_0081a39c; }
 }
 #pragma comment(linker, "/alternatename:@fn_006a0e24@8=??0CMDIChildWnd@@QAE@XZ")
+
+// ---- merged from CRobloxWnd_setupLegacy.cpp ----
+extern "C" void __fastcall fn_0045b3a0(CRobloxWnd* self, int unusedEdx)
+{
+    RBX::ViewBase* view = new RBX::ViewNew::ViewRbxGfx(self->dataModelPtr);
+    self->slot_b0.reset(view);   // INFERRED: slot_b0/slot_b4 are std::auto_ptr in CRobloxView.h; reset() is the compare/delete/store sequence
+
+    RBX::AdornRbxGfx* adorn = new RBX::AdornRbxGfx(self->visualEngine);
+    self->slot_b4.reset(adorn);
+}

@@ -19,6 +19,8 @@
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #include "RenderLib/TextureProxy2008.h"
+#include "RbxGraphics/TextureProxyBase2008.h"
+#include "util/Name.h"
 
 namespace RBX
 {
@@ -64,3 +66,19 @@ namespace RBX
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
 template class G3D::ReferenceCountedPointer<RBX::RenderNew::TextureProxy>;
+
+// ---- merged from TextureProxyBase_setIntProperty_setFloatProperty.cpp ----
+#pragma optimize("", off)
+void RBX::TextureProxyBase::setIntProperty(int v)
+{
+    intProperty = v;
+}
+
+#pragma optimize("", off)
+void RBX::TextureProxyBase::setFloatProperty(float value)
+{
+    floatProperty = value;
+}
+
+#pragma optimize("", off)
+#pragma optimize("", on)
