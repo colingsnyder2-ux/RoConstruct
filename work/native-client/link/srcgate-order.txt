@@ -1441,7 +1441,6 @@ client_win_LDraw2RobloxMapRoot.cpp.obj
 client_win_LDrawEntityLifetime.cpp.obj
 client_win_LDrawMapOperations.cpp.obj
 client_win_LDrawParser.cpp.obj
-client_win_DHTMLWindow_className.cpp.obj
 client_win_LogManager.cpp.obj
 client_win_LuaFunctionAggCreator.cpp.obj
 client_win_MainFrm.cpp.obj
