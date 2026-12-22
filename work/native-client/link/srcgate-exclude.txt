@@ -47,7 +47,6 @@ client_rendering_rbxogre_func_006892d0.cpp.
 libraries_crt_onexit.cpp.
 client_win_AutoRecover_00401000.cpp.
 libraries_mfc_atl_atlmfc_src_atl_CString_operatorPlus.cpp.
-client_win_nativeRegisterNames3.cpp.
 libraries_boost_libs_iostreams_src_zlib.cpp.
 libraries_boost_libs_program_options_src_convert.cpp.
 libraries_boost_libs_program_options_src_options_description.cpp.

@@ -447,7 +447,7 @@ client_win_CrashReportState.cpp.obj
 client_win_DhtmlDescriptorAliases.cpp.obj
 client_app_util_GlobalSettingsData.cpp.obj
 client_win_MainFrameLocks.cpp.obj
-client_win_nativeRegisterNames3_2.cpp.obj
+client_win_nativeRegisterNames3.cpp.obj
 client_app_v8datamodel_WorkspaceClassNames.cpp.obj
 client_app_v8datamodel_CreatorsDecalTextureMessage.cpp.obj
 client_app_v8datamodel_DoubleValue_defaultValue.cpp.obj
