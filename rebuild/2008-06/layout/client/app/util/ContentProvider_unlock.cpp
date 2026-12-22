@@ -1,4 +1,3 @@
-// from server: 100% by atomic.potato
 extern "C" void __declspec(dllimport) __stdcall LeaveCriticalSection(void *);
 extern "C" int __declspec(dllimport) __stdcall ReleaseMutex(void *);
 

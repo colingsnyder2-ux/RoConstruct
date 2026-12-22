@@ -16,7 +16,6 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// from server: 100% by atomic.potato
 float g_value;
 
 struct Item

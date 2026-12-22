@@ -1,4 +1,3 @@
-// from server: 100% by atomic.potato
 extern "C" void Function_006A067A(void *);
 
 struct SceneMgrQueuedRenderableVisitor

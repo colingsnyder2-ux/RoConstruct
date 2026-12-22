@@ -1,4 +1,3 @@
-// from server: 100% by atomic.potato
 int g_value;
 
 struct S
