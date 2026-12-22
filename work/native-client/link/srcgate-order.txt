@@ -1425,7 +1425,6 @@ client_win_Content.cpp.obj
 client_win_DHTMLWindow.cpp.obj
 client_win_DHTMLWindow__0042b550.cpp.obj
 client_win_DxUserInputProcessKeyboard.cpp.obj
-client_win_DxUserInput_processMessage.cpp.obj
 client_win_DxUserInputSpecialMode.cpp.obj
 client_win_FindContentProviderFromInstance.cpp.obj
 client_win_DHTMLWindow_functorManager_3.cpp.obj
