@@ -71,8 +71,7 @@ namespace RBX
 		return service;
 	}
 
-	template Stats::StatsService* ServiceProvider::find<Stats::StatsService>() const;
-	template Stats::StatsService* ServiceProvider::create<Stats::StatsService>() const;
+
 }
 
 template boost::shared_ptr<RBX::Stats::Item> boost::shared_dynamic_cast<RBX::Stats::Item, RBX::Instance>(
@@ -80,5 +79,4 @@ template boost::shared_ptr<RBX::Stats::Item> boost::shared_dynamic_cast<RBX::Sta
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
-template class boost::shared_ptr<RBX::Stats::Item>;
-template class boost::shared_ptr<RBX::Stats::StatsService>;
+
