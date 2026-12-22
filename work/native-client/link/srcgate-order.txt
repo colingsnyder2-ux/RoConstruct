@@ -1406,7 +1406,6 @@ client_win_COutputView.cpp.obj
 client_win_CPatchedControlComboBox.cpp.obj
 client_win_CPropGrid.cpp.obj
 client_win_CPropGridInstances.cpp.obj
-client_win_CPropGrid_2.cpp.obj
 client_win_XItem_EnumPropertyDescriptor_ctor.cpp.obj
 client_win_CPropertyGridItemBrickColor.cpp.obj
 client_win_CPropertyGridItemBrickColorName.cpp.obj
