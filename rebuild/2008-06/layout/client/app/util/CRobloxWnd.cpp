@@ -30,6 +30,7 @@
 #include <afxwin.h>
 #include "v8datamodel/DataModel.h"
 #include "GLG3D/glcalls.h"
+#include <new>
 
 BEGIN_MESSAGE_MAP(CRobloxWnd, CWnd)
 ON_WM_CREATE()
@@ -157,3 +158,19 @@ void CRobloxWnd::resizeG3D(UINT, int width, int height)
     }
     f8b = true;
 }
+
+// ---- merged from CRobloxWnd_GetMessageMap.cpp ----
+extern "C" {
+	void __fastcall fn_006a0e24(void* self, int edx);
+	extern char g_0080e684[];
+	extern char g_0081a39c[];
+	void* __cdecl fn_00412cf0() {
+		void* p = ::operator new(0xf0);
+		if (!p) return 0;
+		fn_006a0e24(p, 0);
+		*(void**)p = g_0080e684;
+		return p;
+	}
+	void* __cdecl fn_0045fe10() { return g_0081a39c; }
+}
+#pragma comment(linker, "/alternatename:@fn_006a0e24@8=??0CMDIChildWnd@@QAE@XZ")

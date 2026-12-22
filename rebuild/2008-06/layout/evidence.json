@@ -30870,26 +30870,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/util/Visit_ping.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_005c45c0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   },
-   {
-    "line": 32,
-    "text": [
-     "// INFERRED: the 2008 handler is an empty catch(...) that resumes at 005c464b (no failure message)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/network/Players_OnReceive.cpp": {
   "source": "work/native-client/one-build-extras/OneBuildPlayersOnReceive.cpp",
   "build": {
@@ -37320,24 +37300,6 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
   }
- },
- "rebuild/2008-06/layout/client/win/CRobloxWnd_GetMessageMap.cpp": {
-  "source": "rebuild/2008-06/native-classes/Stopgap2_00412cf0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// STOPGAP: functional rewrite from disassembly, not exact",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: 00412cf0 = factory: p = operator new(0xf0); run the MFC window-class base ctor (006a0e24, an mfc90 import thunk named",
-     "//   CMDIChildWnd::CMDIChildWnd in the registry) and set the vtable g_0080e684; returns p (0 if new failed).",
-     "//   0045fe10 = returns the address of the static at 0x81a39c (g_0081a39c)."
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/reflection/RefPropDescriptor_Instances.cpp": {
   "source": "rebuild/2008-06/native-classes/Stg3RefPropInstances.cpp",
