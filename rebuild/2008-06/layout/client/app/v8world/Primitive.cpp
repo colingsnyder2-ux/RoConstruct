@@ -402,3 +402,15 @@ int* S_func_005e7440::f()
 {
 	return &m_x;
 }
+
+// ---- merged from Primitive_getJoint.cpp ----
+namespace RBX
+{
+
+// 005e7ae0 (INFERRED name, see Primitive2008.h): joints.edges[i] (data at +0x38), cast to Joint.
+Joint* Primitive::getJoint(int i) const
+{
+    return rbx_static_cast<Joint*>(joints.edges[i]);
+}
+
+}

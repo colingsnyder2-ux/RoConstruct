@@ -40230,26 +40230,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8world/Primitive_getJoint.cpp": {
-  "source": "rebuild/2008-06/native-classes/PrimitiveGetJoint.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded"
-    ]
-   },
-   {
-    "line": 10,
-    "text": [
-     "// 005e7ae0 (INFERRED name, see Primitive2008.h): joints.edges[i] (data at +0x38), cast to Joint."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/renderlib/G3D_ArrayVector3_clear.cpp": {
   "source": "rebuild/2008-06/native-classes/AppUnit550AggregateChunk.cpp",
   "build": {
