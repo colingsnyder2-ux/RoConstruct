@@ -1193,7 +1193,6 @@ client_network_TreeNodeRemoveChildren.cpp.obj
 client_network_StdList_AbuseReportMessage_insert.cpp.obj
 client_network_Vec4Result.cpp.obj
 client_network_DataModel_getStats.cpp.obj
-client_network_Players_callback.cpp.obj
 client_network_gregorian_calendar_base_end_of_month_day.cpp.obj
 client_network_list_ctor.cpp.obj
 client_network_raknet30_source_CheckSum.cpp.obj
