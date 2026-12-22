@@ -2,6 +2,17 @@
 #include "CRobloxDoc.h"
 #include "CWorkspace.h"
 #include "Network/Players.h"
+#include "v8datamodel/DataModel.h"
+#include "ViewG3D2008/ViewG3D2008.h"
+#include "AppDraw/AdornG3D2008.h"
+#include "v8world/CleanStage2008.h"
+#include "v8world/Primitive2008.h"
+#include "v8world/JointStage2008.h"
+#include "AppUnit658/Edge.h"
+#include "util/Name.h"
+#include "reflection/reflection.h"
+#include "reflection/property.h"
+#include <boost/shared_ptr.hpp>
 
 void CRobloxView::showToolbox(bool show, bool notify)
 {
@@ -40,9 +51,6 @@ void CRobloxView::onEvent(const RBX::ServiceProvider*, RBX::ServiceRemoving even
 // 0045d850: CRobloxWnd G3D renderer attach (mode 2): new 0x6c ViewG3D(dataModelPtr) 004dbbe0 -> +0xb0, new 0x20
 // AdornG3D(renderDevice) -> +0xb4 (its G3D::TextureManager(0xa00000) is the member default), each replacing (and deleting)
 // the previous object. INFERRED: name attachG3DAdorn (CRobloxView.h); member form of AutoRecover_0045d850.cpp.
-#include "v8datamodel/DataModel.h"
-#include "ViewG3D2008/ViewG3D2008.h"
-#include "AppDraw/AdornG3D2008.h"
 
 void CRobloxWnd::attachG3DAdorn()
 {
@@ -86,9 +94,6 @@ public:
 // n80/n81: CXTPDockingPaneTabbedContainer::IsTitleVisible cut; provider is libraries/xtp/Source/DockingPane/XTPDockingPaneTabbedContainer.cpp (XTP lib member)
 
 // INFERRED: RBX::CleanStage::sub_0064a3e0 (placeholder name for 0064a3e0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
-#include "v8world/CleanStage2008.h"
-#include "v8world/Primitive2008.h"
-#include "v8world/JointStage2008.h"
 
 namespace RBX {
 
@@ -109,8 +114,6 @@ void RBX::CleanStage::sub_0064a400(RBX::Primitive* p)
 }
 
 // 0064a4d0: real name from the identity registry; body byte-proved against the native headers (named lane)
-#include "AppUnit658/Edge.h"
-#include "util/Name.h"
 
 namespace RBX {
 
@@ -150,11 +153,7 @@ public:
 // dd: definition dropped, defined in DataModelInitialize.obj: JointsService::JointsService() {}
 // dd: definition dropped, defined in DataModelInitialize.obj: JointsService::~JointsService() {}
 
-
 } // namespace RBX
-
-#include "reflection/reflection.h"
-#include "reflection/property.h"
 
 namespace RBX { namespace Reflection {
 template void MemberDescriptorContainer<PropertyDescriptor>::mergeMembers(const MemberDescriptorContainer<PropertyDescriptor>*);
@@ -162,8 +161,6 @@ template void MemberDescriptorContainer<SignalDescriptor>::mergeMembers(const Me
 template void MemberDescriptorContainer<FunctionDescriptor>::mergeMembers(const MemberDescriptorContainer<FunctionDescriptor>*);
 template MemberDescriptorContainer<PropertyDescriptor>::CollectionType::const_iterator MemberDescriptorContainer<PropertyDescriptor>::findDescriptor(const Name&) const;
 }}
-
-#include <boost/shared_ptr.hpp>
 
 typedef boost::shared_ptr<void> Pair;
 extern Pair global_pair;

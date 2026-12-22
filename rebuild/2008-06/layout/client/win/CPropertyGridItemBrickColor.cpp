@@ -23,12 +23,6 @@
 
 // dd: definition dropped, defined in Fn_00437a20.obj: CString CPropertyGridItemBrickColor::brickColorName(COLORREF clr)
 
-
-
-
-
-
-
 void CPropertyGridItemBrickColor::SetColor(COLORREF clr)
 {
     m_clrValue = clr;

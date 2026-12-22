@@ -1,13 +1,12 @@
 namespace RBX { const char* get_thread_name(); }
 #include "CRobloxApp.h"
 #include "CIDEDocManager.h"
+#include "CRobloxDoc.h"
 
 void CRobloxApp::initializeEmptyDocument()
 {
     static_cast<CIDEDocManager*>(m_pDocManager)->templates[0]->OpenDocumentFile(NULL, TRUE);
 }
-
-#include "CRobloxDoc.h"
 
 BOOL CRobloxApp::openFile(std::string file)
 {

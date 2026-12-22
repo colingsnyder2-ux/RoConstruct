@@ -26,6 +26,10 @@
 #include <boost/bind.hpp>
 #include <algorithm>
 #include <vector>
+#include "CSelectionTreeCtrl.h"
+#include "CRobloxDoc.h"
+#include "util/Object.h"
+#include "v8datamodel/Workspace.h"
 
 // Unit-local redeclaration (exactly as in CRobloxReportView.h): including CRobloxReportView.h pulls in core
 // util/MarshaledListener.h, whose stray '}' stops this unit compiling (batch 26/29/41 core blocker), and no other
@@ -435,16 +439,6 @@ bool CRobloxTreeCtrlNode::hasChildren()
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
-
-#include "CSelectionTreeCtrl.h"
-#include "CRobloxDoc.h"
-#include "v8tree/Instance.h"
-#include "v8datamodel/DataModel.h"
-#include "v8datamodel/Selection.h"
-#include "util/Object.h"
-#include <algorithm>
-#include <boost/bind.hpp>
-#include "v8datamodel/Workspace.h"
 
 extern CRobloxDoc* activeRobloxDoc;   // 0096c238 (ActiveDocumentData.cpp)
 

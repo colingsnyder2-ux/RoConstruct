@@ -27,6 +27,8 @@
 #include "GLG3D/GWindow.h"
 #include "GLG3D/RenderDevice.h"
 #include "RenderLib/ViewBase2008.h"
+#include <memory>
+#include "RbxGraphics/Adorn2008.h"   // complete RBX::Adorn for the virtual delete in releaseRenderer
 
 #ifdef NATIVE_CROBLOXWND_GETMETRIC_PENDING
 #include <OgreSceneManager.h>
@@ -216,8 +218,6 @@ std::string CRobloxWnd::getMetric(const std::string& name) const
 #endif
 
 // (was NATIVE_CROBLOXWND_MEMBER_DECLS_PENDING: CRobloxView.h now declares these members)
-#include <memory>
-#include "RbxGraphics/Adorn2008.h"   // complete RBX::Adorn for the virtual delete in releaseRenderer
 // Proposal for its owner, inside CRobloxWnd (names INFERRED from the bodies; measured against a scratch header copy
 
 int CRobloxWnd::OnCreate(LPCREATESTRUCT cs)

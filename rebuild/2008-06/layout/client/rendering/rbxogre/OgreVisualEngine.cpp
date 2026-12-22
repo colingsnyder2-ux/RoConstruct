@@ -37,6 +37,25 @@
 #include <OgreStringConverter.h>
 #include <OgreString.h>
 #include <OgreLogManager.h>
+#include "OgreRbx/VisualEngine2008.h"
+#include <OgreSceneManager.h>
+#include <OgreRenderTarget.h>
+#include <OgreMaterialManager.h>
+#include <OgreTextureManager.h>
+#include <OgreMeshManager.h>
+#include <OgreMesh.h>
+#include <OgreSubMesh.h>
+#include "OgreRbxNode/RbxSceneNode2008.h"
+#include "OgreRbxNode/TwoDManager2008.h"
+#include "OgreRbx/RbxSceneManager2008.h"
+#include <OgreRenderWindow.h>
+#include <OgreViewport.h>
+#include <OgreCamera.h>
+#include <OgreConfigOptionMap.h>
+#include <OgreRenderSystem.h>
+#include <d3d9.h>
+#include <stdexcept>
+#include <stdio.h>
 
 template class std::vector<float>;
 template void std::sort<float*>(float*, float*);
@@ -140,26 +159,6 @@ void dumpResources(ResourceManager& manager, const String& type)
 
 } // namespace Ogre
 
-#include "OgreRbx/VisualEngine2008.h"
-#include <OgreSceneManager.h>
-#include <OgreRenderTarget.h>
-#include <OgreMaterialManager.h>
-#include <OgreTextureManager.h>
-#include <OgreMeshManager.h>
-#include <OgreMesh.h>
-#include <OgreSubMesh.h>
-#include "OgreRbxNode/RbxSceneNode2008.h"
-#include "OgreRbxNode/TwoDManager2008.h"
-#include "OgreRbx/RbxSceneManager2008.h"
-#include <OgreRenderWindow.h>
-#include <OgreViewport.h>
-#include <OgreCamera.h>
-#include <OgreConfigOptionMap.h>
-#include <OgreRenderSystem.h>
-#include <d3d9.h>
-#include <stdexcept>
-#include <stdio.h>
-
 namespace Ogre
 {
 
@@ -253,7 +252,6 @@ VisualEngine::~VisualEngine()
 	if (RbxSceneNode::spheres)
 		LogManager::getSingleton().logMessage("RBX sm2sph c=" + StringConverter::toString(RbxSceneNode::spheres->size()));
 }
-
 
 	// 0067a7e0 (initialize: INFERRED name), from the server-exact fork analog roc_espclaude_66d95e9814d0fd44.cpp.
 static __forceinline bool has32BitMode(ConfigOptionMap& options)

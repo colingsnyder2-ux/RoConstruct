@@ -1,4 +1,5 @@
 #include "CBrowserFrameWnd.h"
+#include "CBrowserDoc.h"
 
 IMPLEMENT_DYNCREATE(CBrowserFrameWnd, CXTPFrameWnd)
 
@@ -27,12 +28,9 @@ int CBrowserFrameWnd::OnCreate(LPCREATESTRUCT lpCreateStruct)
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class CXTPFrameWndBase<CFrameWnd>;
 
-#include "CBrowserDoc.h"
-
 inline CNullDoc::CNullDoc()
 {
 }
-
 
 IMPLEMENT_DYNCREATE(CNullDoc, CDocument)
 // CBrowserDoc (CRuntimeClass 0080cfac, CreateObject 0040e4f0) is defined in BrowserView.cpp.

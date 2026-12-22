@@ -25,6 +25,7 @@ namespace RBX { const char* get_thread_name(); }
 #include "v8datamodel/DataModel.h"
 #include "util/ContentProvider.h"
 #include "util/ImageContent.h"
+#include <boost/any.hpp>
 
 void MainLogManager::startCrashReporter()
 {
@@ -80,7 +81,6 @@ void TextureItem::browse()
     }
 }
 
-#include <boost/any.hpp>
 template RBX::ContentId boost::any_cast<RBX::ContentId>(boost::any&);
 
 template std::string RBX::Reflection::Value::cast<std::string>();

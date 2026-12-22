@@ -5,6 +5,13 @@
 #include <atlbase.h>
 #include "AppLeaves2008/RobloxCrashReporter2008.h"
 #include "VersionInfo.h"
+#include "CRobloxApp.h"
+#include <exception>
+#include "util/FileSystem.h"
+#include "util/standardout.h"
+#include <direct.h>
+#include <shlwapi.h>
+#include <windows.h>
 
 // 00427a20 inlines the CrashReporter base constructor: its only effect is the store of this to CrashReporter::singleton
 // declares CrashReporter() out of line and no native header defines it, so this unit supplies the definition as an
@@ -42,8 +49,6 @@ LONG RobloxCrashReporter::ProcessException(EXCEPTION_POINTERS* ExceptionInfo)
     return result;
 }
 
-#include "CRobloxApp.h"
-
 std::string archiveFile(const char* path, std::string directory);
 
 LogManager::~LogManager()
@@ -71,8 +76,6 @@ RBX::Log* LogManager::getLog()
     return log;
 }
 
-#include <exception>
-
 extern void __cdecl reportWorkspaceStatus(unsigned short, const char*);
 namespace ATL {
 HRESULT __stdcall AtlReportError(REFCLSID, const char*, DWORD, const char*, REFIID, HRESULT);
@@ -85,9 +88,6 @@ HRESULT __cdecl reportWorkspaceSiteError(REFCLSID context, const std::exception&
 }
 
 // Recovered OpenRBX log manager methods; inactive pending provider and ABI proof.
-#include "util/FileSystem.h"
-#include "util/standardout.h"
-#include <direct.h>
 
 extern MainLogManager* mainLogManager;
 MainLogManager* LogManager::getMainLogManger() { return mainLogManager; }
@@ -116,7 +116,6 @@ bool MainLogManager::hasCrashLogs() const
 	return false;
 }
 
-
 inline std::string MoveRelative(const char* fileName, std::string path)
 {
 	ATL::CPath dir(fileName);
@@ -131,7 +130,6 @@ inline std::string MoveRelative(const char* fileName, std::string path)
 	MoveFile(fileName, dir);
 	return (LPCSTR) dir;
 }
-
 
 std::vector<std::string> MainLogManager::archiveCrashLogs()
 {
@@ -166,7 +164,6 @@ std::vector<std::string> MainLogManager::archiveCrashLogs()
 	return result;
 }
 
-
 std::string MainLogManager::MakeLogFileName(const char* prefix)
 {
 	ATL::CPath path = GetLogPath();
@@ -183,7 +180,6 @@ std::string MainLogManager::MakeLogFileName(const char* prefix)
 
 	return (LPCSTR) path;
 }
-
 
 void LogManager::ReportEvent(WORD type, const char* message)
 {
@@ -205,7 +201,6 @@ void LogManager::ReportEvent(WORD type, const char* message)
 		break;
 	}
 }
-
 
 bool MainLogManager::handleDebugAssert(
 	const char* expression,
@@ -259,7 +254,6 @@ bool MainLogManager::handleG3DFailure(
 }
 
 // getLogPath matches; logDirectory remains an inactive draft.
-#include <shlwapi.h>
 
 static CString __stdcall logDirectory()
 {
@@ -363,8 +357,6 @@ void LogManager::ReportException(const std::exception& error)
 {
     RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, error.what());
 }
-
-#include <windows.h>
 
 extern void __cdecl reportWorkspaceStatus(unsigned short, const char*);
 

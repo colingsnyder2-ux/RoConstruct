@@ -16,7 +16,6 @@
 
 namespace G3D {
 
-
 /////////////////////////////////////////////////////////////////////////////
 
 Renderbuffer::Renderbuffer (	
@@ -34,11 +33,9 @@ Renderbuffer::Renderbuffer (
     // Intentionally empty
 }
 
-
 Renderbuffer::~Renderbuffer () {
     glDeleteRenderbuffersEXT(1, &mImageID);
 }
-
 
 RenderbufferRef Renderbuffer::fromGLRenderbuffer(
     const std::string&			_name, 
@@ -55,7 +52,6 @@ RenderbufferRef Renderbuffer::fromGLRenderbuffer(
     // Create new renderbuffer
     return new Renderbuffer(_name, _imageID, _format, w, h);
 }
-
 
 RenderbufferRef Renderbuffer::createEmpty(
     const std::string&			_name, 

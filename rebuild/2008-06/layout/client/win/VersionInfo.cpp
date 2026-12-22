@@ -1,4 +1,6 @@
 #include "CFileVersionInfo.h"
+#include <afxwin.h>
+#include "VersionInfo.h"
 
 // Create reuses roc_espclaude_43f0d040995d240c.cpp (0046a220).
 CFileVersionInfo::CFileVersionInfo() : m_wLang(0), m_lpVersionData(NULL)
@@ -71,8 +73,6 @@ CString CFileVersionInfo::GetFileVersion()
 }
 
 // Recovered against 2008-06, based on available PJ Naughter/OpenRBX implementation.
-#include <afxwin.h>
-#include "VersionInfo.h"
 
 CVersionInfo::CVersionInfo()
     : m_wLangID(0), m_pVerData(NULL)
@@ -153,11 +153,6 @@ CString CVersionInfo::GetFileVersionAsString()
 // Create(HMODULE) 0046a4f0 (GetModuleFileName into a 500-char buffer, then Create(CString)) is not declared by
 // CFileVersionInfo.h: it is built only with NATIVE_APPUNIT468_PENDING against a generated header copy (proposal).
 // A codegen analog: names follow the native header, not the original source.
-
-
-
-
-
 
 #ifdef NATIVE_APPUNIT468_PENDING
 // @0046a4f0 ?Create@CFileVersionInfo@@QAEHPAUHINSTANCE__@@@Z

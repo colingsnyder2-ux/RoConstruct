@@ -19,7 +19,6 @@
 namespace G3D {
 Vector3 MD2Model::normalTable[162];
 
-
 class MD2ModelHeader {
 public:
     int magic; 
@@ -62,7 +61,6 @@ public:
     }
 };
 
-
 struct MD2Frame {
 public:
    Vector3          scale;
@@ -76,7 +74,6 @@ public:
    }
 };
 
-
 void MD2Model::reset() {
     _textureFilenames.clear();
     keyFrame.clear();
@@ -87,7 +84,6 @@ void MD2Model::reset() {
     vertexArray.clear();
     edgeArray.clear();
 }
-
 
 void MD2Model::load(const std::string& filename, float resize) {
 
@@ -279,7 +275,6 @@ void MD2Model::load(const std::string& filename, float resize) {
         }
     }
 
-
     MeshAlg::computeAdjacency(keyFrame[0].vertexArray, indexArray, faceArray, edgeArray, vertexArray);
     weldedFaceArray = faceArray;
     weldedEdgeArray = edgeArray;
@@ -290,7 +285,6 @@ void MD2Model::load(const std::string& filename, float resize) {
     numWeldedBoundaryEdges = MeshAlg::countBoundaryEdges(weldedEdgeArray);
 }
 
-
 void MD2Model::loadTextureFilenames(BinaryInput& b, int num, int offset) {
 
     _textureFilenames.resize(num);
@@ -299,7 +293,6 @@ void MD2Model::loadTextureFilenames(BinaryInput& b, int num, int offset) {
         _textureFilenames[t] = b.readString();
     }
 }
-
 
 void MD2Model::computeTexCoords(
     const Array<Vector2int16>&   inCoords) {
@@ -372,7 +365,6 @@ void MD2Model::computeTexCoords(
         }
     }
 }
-
 
 void MD2Model::setNormalTable() {
     if (normalTable[0].y != 0) {

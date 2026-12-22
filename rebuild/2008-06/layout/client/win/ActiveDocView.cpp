@@ -1,4 +1,5 @@
 #include "ActiveDocView.h"
+#include "CRobloxDoc.h"
 
 ActiveDocView::ActiveDocView() { activeDocViews.insert(this); }
 ActiveDocView::~ActiveDocView() { activeDocViews.erase(this); }
@@ -10,10 +11,6 @@ void ActiveDocView::refresh()
 {
     update(activeDocDataModel, boost::shared_ptr<RBX::DataModel>());
 }
-
-
-
-#include "CRobloxDoc.h"
 
 CRobloxDoc* currentDocument = 0;
 // Transitional provider for still-linked recovered bodies. currentDocument is

@@ -8,6 +8,10 @@
 #include <boost/signals/slot.hpp>
 #include <boost/thread/tss.hpp>
 #include "LuaHtmlBinder2008/LuaHtmlBinder2008.h"
+#include <new>
+#include "AppLeaves2008/DHTMLWindow2008.h"
+#include "reflection/reflection.h"
+#include "reflection/Metadata.h"
 
 typedef boost::_bi::bind_t<void,boost::_mfi::mf0<void,CLuaHtmlView::Binder>,boost::_bi::list1<boost::_bi::value<boost::shared_ptr<CLuaHtmlView::Binder> > > > F;
 // INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF), see fix_c2770.py
@@ -16,8 +20,6 @@ typedef boost::_bi::bind_t<void,boost::_mfi::mf0<void,CLuaHtmlView::Binder>,boos
 void c2770_FunctorInst_0042b950_1(F g) { boost::function0<void, std::allocator<boost::function_base> > f(g); }
 #pragma inline_depth()
 #pragma auto_inline(on)
-
-#include <new>
 
 extern "C" int __fastcall fn_0041a820(void* self, int unusedEdx, int a1);
 
@@ -41,9 +43,6 @@ extern "C" void* __fastcall fn_0041a890(void* self, int unusedEdx)
 }
 
 // 0041c3e0: explicit instantiation of the class the body at 0041c3e0 stores the vftable of (RTTI identity, twin_lane.py, no model)
-#include "AppLeaves2008/DHTMLWindow2008.h"
-#include "reflection/reflection.h"
-#include "reflection/Metadata.h"
 
 template class RBX::Reflection::BoundFuncDesc<class DHTMLWindow,void __cdecl(void),0>;
 

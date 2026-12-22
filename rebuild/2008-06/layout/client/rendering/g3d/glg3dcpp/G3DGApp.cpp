@@ -33,7 +33,6 @@ static void writeLicense() {
     }
 }
 
-
 GApp::GApp(const Settings& settings, GWindow* window) {
     debugLog          = NULL;
     debugFont         = NULL;
@@ -46,7 +45,6 @@ GApp::GApp(const Settings& settings, GWindow* window) {
     } else {
         dataDir = settings.dataDir;
     }
-
 
     if (settings.writeLicenseFile && ! fileExists("g3d-license.txt")) {
         writeLicense();
@@ -75,7 +73,6 @@ GApp::GApp(const Settings& settings, GWindow* window) {
     } else {
         networkDevice = NULL;
     }
-
 
     {
         TextOutput t;
@@ -127,7 +124,6 @@ GApp::GApp(const Settings& settings, GWindow* window) {
     debugAssertGLOk();
 }
 
-
 void GApp::loadFont(const std::string& fontName) {
     std::string filename = fontName;
     if (! fileExists(filename)) {
@@ -152,11 +148,9 @@ void GApp::loadFont(const std::string& fontName) {
     }
 }
 
-
 bool GApp::debugMode() const {
     return _debugMode;
 }
-
 
 void GApp::setDebugMode(bool b) {
     if (! b) {
@@ -166,7 +160,6 @@ void GApp::setDebugMode(bool b) {
     }
     _debugMode = b;
 }
-
 
 void GApp::debugPrintf(const char* fmt ...) {
     if (debugMode() && debugShowText) {
@@ -179,7 +172,6 @@ void GApp::debugPrintf(const char* fmt ...) {
         debugText.append(s);
     }    
 }
-
 
 GApp::~GApp() {
     if (networkDevice) {
@@ -206,7 +198,6 @@ GApp::~GApp() {
     debugLog = NULL;
 }
 
-
 void GApp::run() {
     if (catchCommonExceptions) {
         try {
@@ -230,7 +221,6 @@ void GApp::run() {
         main();
     }
 }
-
 
 void GApp::renderDebugInfo() {
     if (debugMode() && ! debugFont.isNull()) {
@@ -305,7 +295,6 @@ void GApp::renderDebugInfo() {
                 pos.y += size * 1.5;
             }
 
-
         renderDevice->pop2D();
     }
 }
@@ -314,13 +303,11 @@ void GApp::addModule(const GModuleRef& module, GModuleManager::EventPriority pri
     m_moduleManager->add(module, priority);
 }
 
-
 void GApp::removeModule(const GModuleRef& module) {
     m_moduleManager->remove(module);
 }
 
 //////////////////////////////////////////////
-
 
 GApplet::GApplet(GApp* _app) : 
     app(_app), 
@@ -334,13 +321,11 @@ GApplet::GApplet(GApp* _app) :
     debugAssert(app != NULL);
 }
 
-
 bool GApplet::onEvent(const GEvent& event) {
     processEvent(event); // TODO: Remove when deprecated
 
     return GModuleManager::onEvent(event, app->m_moduleManager, m_moduleManager);
 }
-
 
 void GApplet::getPosedModel(
     Array<PosedModelRef>& posedArray, 
@@ -351,12 +336,10 @@ void GApplet::getPosedModel(
 
 }
 
-
 void GApplet::onGraphics(RenderDevice* rd) {
     (void)rd;
     doGraphics();
 }
-
 
 void GApplet::doGraphics() {
     Array<PosedModelRef>        posedArray;
@@ -391,7 +374,6 @@ void GApplet::doGraphics() {
     }
 }
 
-
 void GApplet::onNetwork() {
     doNetwork();
 }
@@ -401,11 +383,9 @@ void GApplet::addModule(const GModuleRef& module, GModuleManager::EventPriority 
     m_moduleManager->add(module, priority);
 }
 
-
 void GApplet::removeModule(const GModuleRef& module) {
     m_moduleManager->remove(module);
 }
-
 
 void GApplet::beginRun() {
     endApplet = false;
@@ -418,7 +398,6 @@ void GApplet::beginRun() {
 
     now = System::getTick() - 0.001;
 }
-
 
 void GApplet::oneFrame() {
     lastTime = now;
@@ -498,11 +477,9 @@ void GApplet::oneFrame() {
     }
 }
 
-
 void GApplet::onWait(RealTime t, RealTime desiredT) {
     System::sleep(max(0.0, desiredT - t));
 }
-
 
 void GApplet::endRun() {
     onCleanup();
@@ -517,7 +494,6 @@ void GApplet::endRun() {
         exit(0);
     }
 }
-
 
 void GApplet::run() {
 
@@ -536,7 +512,6 @@ void GApplet::run() {
         endRun();
     }
 }
-
 
 void GApplet::doUserInput() {
 

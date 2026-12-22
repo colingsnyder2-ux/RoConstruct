@@ -5,6 +5,8 @@
 // Array<int> value is replaced by a plain 12-byte copy, and the EH registration is omitted.
 #include <boost/signals/connection.hpp>
 #include <G3D/System.h>
+#include <intrin.h>
+#include <stddef.h>
 
 struct V3Node {
     unsigned hash;
@@ -84,8 +86,6 @@ extern "C" void __fastcall fn_004e7630(V3Table* self, int unusedEdx, const float
     self->bucket[idx] = node;
     self->numElements++;
 }
-
-#include <intrin.h>
 
 // INFERRED: layout from disassembly offsets only; no native header found.
 extern "C" void __fastcall fn_004e8250(void* self, int unusedEdx); // PartChunk::~PartChunk
@@ -350,9 +350,6 @@ Obj::Obj(int a1, Arr src, int a6, int a7)
     first = a6;
     f18 = a7;
 }
-
-#include <stddef.h>
-
 
 extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
 extern "C" int __fastcall fn_004e7880(void* self, int unusedEdx, int a1);

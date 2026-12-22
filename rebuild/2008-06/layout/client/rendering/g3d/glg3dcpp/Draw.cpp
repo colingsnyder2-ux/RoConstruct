@@ -283,7 +283,6 @@ void Draw::plane(
             renderDevice->endPrimitive();
         }
 
-
     }
 
     if (wireColor.a > 0) {
@@ -806,7 +805,6 @@ void Draw::box(
                     renderDevice->sendVertex(v);
                 }
 
-
             renderDevice->endPrimitive();
         }
     renderDevice->popState();
@@ -851,7 +849,6 @@ void Draw::wireSphereSection(
             renderDevice->endPrimitive();
         }
 
-
         int a = bottom ? -1 : 0;
         int b = top ? 1 : 0; 
         for (int p = a; p <= b; ++p) {
@@ -885,7 +882,6 @@ void Draw::sphereSection(
     // Auto-normalization will take care of normal length
     cframe.translation += cframe.rotation * sphere.center;
     cframe.rotation = cframe.rotation * sphere.radius;
-
 
     // Track enable bits individually instead of using slow glPush
     bool resetNormalize = false;
@@ -1107,7 +1103,6 @@ void Draw::rect2DBorder(
     const Color4& color,
     float outerBorder,
     float innerBorder) {
-
 
     //
     //

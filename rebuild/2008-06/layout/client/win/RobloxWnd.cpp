@@ -18,6 +18,16 @@
 
 #include "CRobloxView.h"
 #include <atlsync.h>
+#include "CRenderSettings.h"
+#include "util/Profiling.h"
+#include "util/DxUserInput.h"
+#include "GLG3D/GWindow.h"
+#include "GLG3D/RenderDevice.h"
+#include "RenderLib/ViewBase2008.h"
+#include "RbxGraphics/Adorn2008.h"
+#include "v8datamodel/DataModel.h"
+#include <afxwin.h>
+#include <windows.h>
 
 ATL::CCriticalSection throttleCriticalSection;
 
@@ -33,21 +43,11 @@ void CRobloxWnd::InvalidateRunView()
 	::InvalidateRgn(m_hWnd, NULL, FALSE);
 }
 
-#include "CRenderSettings.h"
-#include "util/Profiling.h"
-#include "util/DxUserInput.h"
-#include "GLG3D/GWindow.h"
-#include "GLG3D/RenderDevice.h"
-#include "RenderLib/ViewBase2008.h"
-#include "RbxGraphics/Adorn2008.h"
-
 extern int nativeStartupMode;   // 0096d358
 
 // PARKED at 94.8% (308 = 308 B, EH states 5/6/0xa and every other store now match): only the order of the byte-flag stores against
 // the pendingThrottle fstp / state-5 store differs (target: fstp 0x90, push 0xc048, state 5, flags, new; here flags come first).
 // Rejected: /Oi /Ot /fp:fast flags (no change), flags assigned in the body (extra zero store of 0x98 etc.), per-member flags.
-
-#include "v8datamodel/DataModel.h"
 
 CRobloxWnd::~CRobloxWnd()
 {
@@ -62,8 +62,6 @@ extern "C" void __fastcall fn_0045bf80(CRobloxWnd* self, int unusedEdx)
 	self->swapBuffers();
 	fn_006a0c68(self);
 }
-
-#include <afxwin.h>
 
 // INFERRED: CRobloxWnd layout not available; fields accessed by raw offset.
 extern "C" int __fastcall fn_00575820(void* self, int unusedEdx);
@@ -126,8 +124,6 @@ extern "C" bool __fastcall fn_0045e910(char* self, int unusedEdx)
 	}
 	return drawn;
 }
-
-#include <windows.h>
 
 // INFERRED: AFX_MODULE_STATE is private to MFC sources, so it is forward-declared
 // here and accessed by raw offsets to match the disassembly.

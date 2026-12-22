@@ -17,14 +17,12 @@ PhysicsFrame::PhysicsFrame() {
     rotation    = Quat();
 }
 
-
 PhysicsFrame::PhysicsFrame(
     const CoordinateFrame& coordinateFrame) {
 
     translation = coordinateFrame.translation;
     rotation    = Quat(coordinateFrame.rotation);
 }
-
 
 PhysicsFrame PhysicsFrame::operator*(const PhysicsFrame& other) const {
     PhysicsFrame result;
@@ -35,7 +33,6 @@ PhysicsFrame PhysicsFrame::operator*(const PhysicsFrame& other) const {
     return result;
 }
 
-
 CoordinateFrame PhysicsFrame::toCoordinateFrame() const {
     CoordinateFrame f;
     
@@ -44,7 +41,6 @@ CoordinateFrame PhysicsFrame::toCoordinateFrame() const {
 
     return f;
 }
-
 
 PhysicsFrame PhysicsFrame::lerp(
     const PhysicsFrame&     other,
@@ -58,7 +54,6 @@ PhysicsFrame PhysicsFrame::lerp(
     return result;
 }
 
-
 PhysicsFrame PhysicsFrame::integrate(
     float                   t,
     const PhysicsFrame&     dx) {
@@ -70,7 +65,6 @@ PhysicsFrame PhysicsFrame::integrate(
 
     return result;
 }
-
 
 PhysicsFrame PhysicsFrame::integrate(
     float                   t,
@@ -86,18 +80,15 @@ PhysicsFrame PhysicsFrame::integrate(
     return result;
 }
 
-
 void PhysicsFrame::deserialize(class BinaryInput& b) {
     translation.deserialize(b);
     rotation.deserialize(b);
 }
 
-
 void PhysicsFrame::serialize(class BinaryOutput& b) const {
     translation.serialize(b);
     rotation.serialize(b);
 }
-
 
 }; // namespace
 

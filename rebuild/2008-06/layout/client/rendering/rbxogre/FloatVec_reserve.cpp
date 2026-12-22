@@ -22,6 +22,8 @@ extern "C" void __fastcall fn_00679920(FloatVec* self, int unusedEdx, const floa
 
 #include <windows.h>
 #include <objbase.h>
+#include <string>
+#include "engine-world/v8world/World.h"
 
 // INFERRED: globals at 0x97db4c (result) / 0x97db50 (initialized flag); GUIDs at 0x81e448 / 0x81e458.
 extern void* g_cachedResult;
@@ -75,8 +77,6 @@ extern "C" void fn_00678780(float* first, int hole, int len, float value)
     }
     fn_00678660(first, hole, top, value);
 }
-
-#include <string>
 
 // INFERRED: red-black tree node layout of a std::map<std::string, T> (MSVC 2008 release).
 struct MapNode {
@@ -184,8 +184,6 @@ extern "C" Obj* __fastcall fn_006798b0(Obj* self, int unusedEdx, int arg1)
 }
 
 // Draft file for RBX::World member functions
-
-#include "engine-world/v8world/World.h"
 
 namespace RBX {
 

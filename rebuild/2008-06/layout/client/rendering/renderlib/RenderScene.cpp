@@ -25,6 +25,16 @@
 #include "v8datamodel/Stats.h"
 #include <G3D/System.h>
 #include <fmod.hpp>
+#include "ViewNew/RenderBaseMesh.h"
+#include <exception>
+#include <RenderLib/RenderSceneRender2008.h>
+#include <GLG3D/RenderDevice.h>
+#include <G3D/GCamera.h>
+#include <GLG3D/LightingParameters.h>
+#include <GLG3D/Sky.h>
+#include <GLG3D/VAR.h>
+#include <GLG3D/VARArea.h>
+#include <GLG3D/Texture.h>
 
 namespace RBX
 {
@@ -102,8 +112,6 @@ namespace RBX
 }
 
 // INFERRED: the original most likely had these as header-inline members, emitted out of line where render calls
-#include "ViewNew/RenderBaseMesh.h"
-#include <exception>
 
 namespace RBX
 {
@@ -170,15 +178,6 @@ extern "C" void __fastcall fn_00502370(RenderListOwner* self, int unusedEdx, G3D
 		fn_00548fe0(item->extra, rd);
 	}
 }
-
-#include <RenderLib/RenderSceneRender2008.h>
-#include <GLG3D/RenderDevice.h>
-#include <G3D/GCamera.h>
-#include <GLG3D/LightingParameters.h>
-#include <GLG3D/Sky.h>
-#include <GLG3D/VAR.h>
-#include <GLG3D/VARArea.h>
-#include <GLG3D/Texture.h>
 
 namespace RBX
 {

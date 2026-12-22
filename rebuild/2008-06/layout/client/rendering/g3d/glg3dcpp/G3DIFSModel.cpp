@@ -11,7 +11,6 @@
   @edited  2006-04-30
  */ 
 
-
 #include "GLG3D/RenderDevice.h"
 #include "GLG3D/IFSModel.h"
 #include "GLG3D/VARArea.h"
@@ -29,14 +28,11 @@ VAR         IFSModel::lastVertexVAR;
 VAR         IFSModel::lastNormalVAR;
 VAR         IFSModel::lastTexCoordVAR;
 
-
 IFSModel::IFSModel() {
 }
 
-
 IFSModel::~IFSModel() {
 }
-
 
 void IFSModel::reset() {
     geometry.clear();
@@ -47,18 +43,15 @@ void IFSModel::reset() {
 	texArray.clear();
 }
 
-
 IFSModelRef IFSModel::create(const std::string& filename, double scale, const CoordinateFrame& cframe, const bool weld) {
     return create(filename, Vector3(scale, scale, scale), cframe, weld);
 }
-
 
 IFSModelRef IFSModel::create(const std::string& filename, const Vector3& scale, const CoordinateFrame& cframe, const bool weld) {
     IFSModel* ret = new IFSModel();
     ret->load(filename, scale, cframe, weld);
     return ret;
 }
-
 
 void IFSModel::load(const std::string& filename, const Vector3& scale, const CoordinateFrame& cframe, const bool weld) {
     reset();
@@ -89,7 +82,6 @@ void IFSModel::load(const std::string& filename, const Vector3& scale, const Coo
     numWeldedBoundaryEdges = MeshAlg::countBoundaryEdges(weldedEdgeArray);
 }
 
-
 size_t IFSModel::mainMemorySize() const {
 
     size_t frameSize   = sizeof(MeshAlg::Geometry)  + (sizeof(Vector3) + sizeof(Vector3)) * geometry.vertexArray.size();
@@ -106,7 +98,6 @@ size_t IFSModel::mainMemorySize() const {
 
     return sizeof(IFSModel) + frameSize + indexSize + faceSize + valentSize + edgeSize + texCoordSize;
 }
-
 
 PosedModelRef IFSModel::pose(const CoordinateFrame& cframe, bool perVertexNormals) {
     return new PosedIFSModel(this, cframe, perVertexNormals, GMaterial(), false);
@@ -182,14 +173,12 @@ void IFSModel::save(
 	}
 }
 
-
 void IFSModel::load(
     const std::string&      filename,
     std::string&            name,
     Array<int>&             index, 
     Array<Vector3>&         vertex,
 	Array<Vector2>&			texCoord) {
-
 
 	if (filenameExt(filename) == "ifs" ) {
 		BinaryInput bi(filename, G3D_LITTLE_ENDIAN);
@@ -268,14 +257,12 @@ void IFSModel::load(
 
 			double x,y,z;
 
-
 			for(int i = 0; i < nV; ++i) {
 				x = ti.readNumber();
 				y = ti.readNumber();
 				z = ti.readNumber();
 				vertex[i] = Vector3(x ,y ,z);
 			}
-
 
 			for(int i = 0; i < nF; ++i) {
 				const int three = iFloor(ti.readNumber());
@@ -289,7 +276,6 @@ void IFSModel::load(
 			alwaysAssertM(false,  format("unsupported filename type %s", filenameExt(filename).c_str()));
 		}
 }
-
 
 void GMaterial::configure(class RenderDevice* rd) const {
     rd->setColor(color);
@@ -313,7 +299,6 @@ IFSModel::PosedIFSModel::PosedIFSModel(
      useMaterial(_useMat),
      material(_mat) {
 }
-
 
 void IFSModel::PosedIFSModel::render(RenderDevice* renderDevice) const {
 
@@ -437,51 +422,41 @@ void IFSModel::PosedIFSModel::render(RenderDevice* renderDevice) const {
   //  renderDevice->popState();
 }
 
-
 std::string IFSModel::PosedIFSModel::name() const {
     return model->name;
 }
-
 
 void IFSModel::PosedIFSModel::getCoordinateFrame(CoordinateFrame& c) const {
     c = cframe;
 }
 
-
 const MeshAlg::Geometry& IFSModel::PosedIFSModel::objectSpaceGeometry() const {
     return model->geometry;
 }
-
 
 const Array<int>& IFSModel::PosedIFSModel::triangleIndices() const {
     return model->indexArray;
 }
 
-
 const Array<MeshAlg::Face>& IFSModel::PosedIFSModel::faces() const {
     return model->faceArray;
 }
-
 
 const Array<MeshAlg::Edge>& IFSModel::PosedIFSModel::edges() const {
     return model->edgeArray;
 }
 
-
 const Array<MeshAlg::Vertex>& IFSModel::PosedIFSModel::vertices() const {
     return model->vertexArray;
 }
-
 
 const Array<MeshAlg::Face>& IFSModel::PosedIFSModel::weldedFaces() const {
     return model->weldedFaceArray;
 }
 
-
 const Array<MeshAlg::Edge>& IFSModel::PosedIFSModel::weldedEdges() const {
     return model->weldedEdgeArray;
 }
-
 
 const Array<MeshAlg::Vertex>& IFSModel::PosedIFSModel::weldedVertices() const {
     return model->weldedVertexArray;
@@ -491,32 +466,26 @@ bool IFSModel::PosedIFSModel::hasTexCoords() const {
 	return (model->texArray.size() > 0);
 }
 
-
 const Array<Vector2>&  IFSModel::PosedIFSModel::texCoords() const {
     alwaysAssertM(hasTexCoords(), "Model has no texture coordinates.");
 	return model->texArray;
 }
 
-
 void IFSModel::PosedIFSModel::getObjectSpaceBoundingSphere(Sphere& s) const {
     s = model->boundingSphere;
 }
-
 
 void IFSModel::PosedIFSModel::getObjectSpaceBoundingBox(Box& b) const {
     b = model->boundingBox;
 }
 
-
 int IFSModel::PosedIFSModel::numBoundaryEdges() const {
     return model->numBoundaryEdges;
 }
 
-
 int IFSModel::PosedIFSModel::numWeldedBoundaryEdges() const {
     return model->numWeldedBoundaryEdges;
 }
-
 
 const Array<Vector3>& IFSModel::PosedIFSModel::objectSpaceFaceNormals(bool normalize) const {
     // Normals are always unit length

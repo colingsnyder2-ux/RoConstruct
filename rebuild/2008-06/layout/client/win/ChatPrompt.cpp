@@ -1,6 +1,7 @@
 #include "CChatPrompt.h"
 #include "ChatEnter.h"
 #include "v8datamodel/DataModel.h"
+#include <afxext.h>
 
 IMPLEMENT_DYNCREATE(CChatPrompt, CEditView)
 
@@ -54,4 +55,3 @@ RBX::GuiResponse ChatEnter::process(const RBX::GuiEvent& event)
 }
 
 // 2008-06 exact CChatPrompt destructor.
-#include <afxext.h>

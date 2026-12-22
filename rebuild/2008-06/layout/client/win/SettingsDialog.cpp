@@ -20,6 +20,8 @@
 #include "CSettingsExplorer.h"
 #include "v8datamodel/GlobalSettings.h"
 #include "v8datamodel/Selection.h"
+#include "util/Rect.h"
+#include "util/DxUserInput.h"
 
 IMPLEMENT_DYNCREATE(CSettingsDialog, CDialog)
 IMPLEMENT_DYNCREATE(CSettingsExplorer, CInstanceExplorer)
@@ -66,7 +68,6 @@ BOOL CSettingsDialog::OnInitDialog()
 }
 
 // INFERRED: names sub_<addr> are the registry placeholders the header already uses.
-#include "util/Rect.h"
 
 void __cdecl sub_0046a010(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d, int margin, float f)
 {
@@ -152,8 +153,6 @@ extern "C" Local_0043d560* __fastcall fn_0043d560(Local_0043d560* self, int unus
 	*(void**)((char*)self + 0x118) = (void*)((int)&g_008147a4);
 	return self;
 }
-
-#include "util/DxUserInput.h"
 
 namespace RBX
 {

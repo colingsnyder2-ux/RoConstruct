@@ -25,6 +25,7 @@
 #include <OgreHardwareBufferManager.h>
 #include <OgreTextureUnitState.h>
 #include <OgreMatrix4.h>
+#include <OgreVertexIndexData.h>
 
 namespace Ogre
 {
@@ -141,7 +142,6 @@ namespace Ogre
 #define VERTEXF(X,Y,U,V) out[1]=i->X; out+=2; *out++=i->Y; *out++=-1.0f; col=static_cast<RGBA*>(static_cast<void*>(out)); *col++=i->colour; out=static_cast<float*>(static_cast<void*>(col)); *out++=i->U; *out++=i->V;
 #define VERTEXOF(X,Y,U,V) out[1]=(*i).X; out+=2; *out++=(*i).Y; *out++=-1.0f; col=static_cast<RGBA*>(static_cast<void*>(out)); *col++=(*i).colour; out=static_cast<float*>(static_cast<void*>(col)); *out++=(*i).U; *out++=(*i).V;
 
-
 void TwoDManager::prepareRenderState() {
  LayerBlendModeEx colour,alpha;
  RenderSystem* rs=Root::getSingleton().getRenderSystem();
@@ -190,7 +190,6 @@ template class std::allocator<Ogre::TwoDManager::Quad>;
 template class std::allocator<std::_List_nod<Ogre::TwoDManager::Quad,std::allocator<Ogre::TwoDManager::Quad> >::_Node *>;
 
 #undef OGRE_NONCLIENT_BUILD
-#include <OgreVertexIndexData.h>
 
 namespace Ogre
 {

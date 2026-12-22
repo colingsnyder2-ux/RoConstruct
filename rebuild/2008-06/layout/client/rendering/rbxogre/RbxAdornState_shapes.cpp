@@ -18,6 +18,11 @@
 
 #undef OGRE_NONCLIENT_BUILD
 #include "OgreRbx/RbxAdornState2008.h"
+#include <OgreManualObject.h>
+#include <OgreSceneManager.h>
+#include <OgreMath.h>
+#include <vector>
+#include <cmath>
 
 namespace Ogre
 {
@@ -26,11 +31,6 @@ void RbxAdornState::setOffset(const Vector3& value) { offset = value; }
 }
 
 #undef OGRE_NONCLIENT_BUILD
-#include <OgreManualObject.h>
-#include <OgreSceneManager.h>
-#include <OgreMath.h>
-#include <vector>
-#include <cmath>
 
 namespace Ogre
 {

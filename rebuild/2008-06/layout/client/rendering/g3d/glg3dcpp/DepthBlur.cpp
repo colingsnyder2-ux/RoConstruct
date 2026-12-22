@@ -9,13 +9,18 @@ public:
 // INFERRED: the global is a reference to a declared Name (stored as a pointer at 0x96ee2c).
 extern RBX::Name& tag_roblox_code;
 
-
 // INFERRED: tag_part is a global reference to the interned Name "part" (stored as a pointer at 0x96ee34).
 extern const RBX::Name& tag_part;
 // removed: tag_part is initialized by its gated unit.
 
 #include <new>
 #include <cstddef>
+#include <stddef.h>
+#include <stdlib.h>
+#include "AppUnit504/RenderEffects.h"
+#include <GLG3D/Draw.h>
+#include <GLG3D/GLCaps.h>
+#include <memory>
 
 // INFERRED: the callee at 0x6a0920 is the CRT operator new, called with a single size argument.
 
@@ -48,8 +53,6 @@ extern "C" FuncHolder* __fastcall fn_0049f620(FuncHolder* self, int unusedEdx)
     return new FuncHolder((const char*)self + 8);
 }
 
-#include <stddef.h>
-
 // INFERRED: fn_006a0920 is the CRT allocator (operator new); the disassembly pushes one
 // argument (0x28) and pops 4 bytes afterwards, so it is declared with a single parameter.
 
@@ -74,8 +77,6 @@ extern "C" HolderFn* __fastcall fn_004b1e30(HolderFn* self, int unusedEdx)
     return new HolderFn((const char*)self + 8);
 }
 
-#include <stdlib.h>
-
 // INFERRED: stand-in for RBX::Reflection::SignalDesc<RBX::RunService, void(float)>.
 // Its constructor is a __thiscall member, so ecx = object and edx is never loaded.
 struct SignalDescStub {
@@ -94,10 +95,6 @@ extern "C" void fn_007eef20()
     g_0096ce90.ctor("DocumentComplete", "url");
     atexit(fn_007fa760);
 }
-
-#include "AppUnit504/RenderEffects.h"
-#include <GLG3D/Draw.h>
-#include <GLG3D/GLCaps.h>
 
 namespace RBX {
 namespace Render {
@@ -129,7 +126,6 @@ void DepthBlur::allocateTextures(const G3D::Rect2D& screenRect)
 	shader->args.set("color", color);
 }
 
-
 void DepthBlur::apply(G3D::RenderDevice* rd)
 		{
 			if (!shader.isNull())
@@ -154,7 +150,6 @@ void DepthBlur::apply(G3D::RenderDevice* rd)
 }
 
 // 2008-06 native EffectSettings static accessors (inactive).
-#include <memory>
 
 namespace RBX
 {
@@ -173,7 +168,6 @@ namespace RBX
 		}
 	}
 }
-
 
 // INFERRED: global at 0x96ee18 holds the pointer to the declared Name (LDraw2RobloxMap).
 extern const RBX::Name* g_0096ee18;

@@ -1,4 +1,6 @@
 #include "util/LDrawEntities.h"
+#include "reflection/Metadata.h"
+#include <cstdlib>
 
 namespace RBX { namespace LDraw2Lua {
 bool LDrawCommand::writeLua(std::ostream& out, std::string parent) const
@@ -60,15 +62,9 @@ bool LDrawCommand::writeShape(std::ostream& out, const NativeRobloxPart* part) c
 }
 } }
 
-
-#include "reflection/Metadata.h"
-
 template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sMember>();
 
-
 template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sMember>();
-
-#include <cstdlib>
 
 namespace RBX { namespace LDraw2Lua {
 bool LDrawCommand::writeTransform(std::ostream& out, std::string offset) const

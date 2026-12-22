@@ -1,5 +1,14 @@
 #include "RenderLib/RenderSceneRender2008.h"
 #include <GLG3D/RenderDevice.h>
+#include "ViewNew/RenderBaseMesh.h"
+#include <GLG3D/Sky.h>
+#include "AppUnit500/RenderSpecData.h"
+#include <GLG3D/GLCaps.h>
+#include <GLG3D/DXCaps.h>
+#include <G3D/RegistryUtil.h>
+#include <G3D/format.h>
+#include <boost/lexical_cast.hpp>
+#include <windows.h>
 
 namespace RBX
 {
@@ -55,8 +64,6 @@ namespace RBX
 // cpuShadow +0x190, computeProxyArrays +0x1e8; tick 00511cf0 / tock 00511df0), diffuseProxyCount +0x250, the int
 // fastClear calls are the out-of-line clearProxyArrays 00504b00 (RenderSceneClearProxy_00504b00.cpp).
 // Declarations: RenderLib/RenderSceneRender2008.h.
-#include "ViewNew/RenderBaseMesh.h"
-#include <GLG3D/Sky.h>
 
 namespace RBX
 {
@@ -240,13 +247,6 @@ namespace RBX
 // 2008-06 native RenderLib Profiler.cpp unit (inactive): RBX::Render::SpecData and its helpers, 00501180..00501c2f.
 // original rdtsc inline asm. Profile: document-swap flags + /fp:fast (without it the constructor spills the
 // conditional shaderModel through a stack temporary: 333 / 325 B).
-#include "AppUnit500/RenderSpecData.h"
-#include <GLG3D/GLCaps.h>
-#include <GLG3D/DXCaps.h>
-#include <G3D/RegistryUtil.h>
-#include <G3D/format.h>
-#include <boost/lexical_cast.hpp>
-#include <windows.h>
 
 namespace RBX
 {
@@ -420,16 +420,6 @@ namespace RBX
 		}
 
 		// dedup: RBX::Render::SpecData::SpecData defined in client_rendering_renderlib_Profiler.cpp.obj
-
-
-
-
-
-
-
-
-
-
 
 	}
 }

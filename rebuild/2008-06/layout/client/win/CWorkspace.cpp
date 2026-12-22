@@ -42,23 +42,6 @@ std::auto_ptr<XmlElement> CWorkspace::writeXmlModel() {
 // 0046b0e0: detach typed notifier listeners before releasing owners.
 // dedup: CWorkspace::cleanup defined in Fn_0046b0e0.obj
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class ATL::IDispatchImpl<IWorkspace,&IID_IWorkspace,&LIBID_RobloxLib,1,2,ATL::CComTypeInfoHolder>;
 template class ATL::IObjectWithSiteImpl<CWorkspace>;
@@ -90,7 +73,6 @@ RBX::Workspace* CWorkspace::getWorkspace()
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
-
 
 void CWorkspace::cleanup() {
     if (dataModel) {

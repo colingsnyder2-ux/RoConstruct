@@ -1,6 +1,37 @@
 #include "Network/NetworkSettings.h"
 #include <stddef.h>
 #include "AppLeaves2008/DHTMLWindow2008.h"
+#include "AppLeaves2008/DHTMLWindowService2008.h"
+#include "AppLeaves2008/Marshaller2008.h"
+#include "util/standardout.h"
+#include <afxwin.h>
+#include "CContent.h"
+#include "Network/IdSerializer.h"
+#include "stats/Stats.h"
+#include <boost/shared_ptr.hpp>
+#include <string>
+#include "util/RunStateOwner.h"
+#include "Network/Client2008.h"
+#include "reflection/reflection.h"
+#include "reflection/BoundFuncDesc.h"
+#include <map>
+#include <set>
+#include <list>
+#include <vector>
+#include <algorithm>
+#include <functional>
+#include <memory>
+#include <boost/weak_ptr.hpp>
+#include <boost/function.hpp>
+#include <boost/bind.hpp>
+#include <boost/any.hpp>
+#include "v8tree/Instance.h"
+#include "v8datamodel/HistoryRecord.h"
+#include "util/Object.h"
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include <new>
+#include <afx.h>
 
 // Layout probes (mov eax, imm32; ret) read by tests/record_native_app_leaves2008_dhtml.py.
 
@@ -24,7 +55,6 @@ int nativeDHTMLWindowMemberPointerSize() { return sizeof(&DHTMLWindow::show); }
 // Inactive native 2008-06 DHTMLWindowService and the Marshaller registry
 // original unit (Navigate / SetBody / SetCallback / Resize / Show / Close / Bind / Unbind, DocumentComplete) are not
 // recovered: they need the DHTMLWindow class of the unit around 00416e60.
-#include "AppLeaves2008/DHTMLWindowService2008.h"
 
 char sDHTMLWindowService[] = "HtmlService";   // 0092c1f8
 
@@ -83,9 +113,6 @@ template class std::allocator<std::_Tree_nod<std::_Tmap_traits<unsigned long,Mar
 template class std::allocator<std::pair<unsigned long const ,Marshaller *> >;
 template class std::deque<boost::function0<void,std::allocator<boost::function_base> >,std::allocator<boost::function0<void,std::allocator<boost::function_base> > > >;
 
-#include "AppLeaves2008/Marshaller2008.h"
-#include "util/standardout.h"
-
 Marshaller::Marshaller(DWORD threadId) : useCount(0)
 {
     this->threadId = threadId;
@@ -143,8 +170,6 @@ template class std::_Deque_iterator<boost::function0<void,std::allocator<boost::
 // (CComObject<CContent>), 0080eb4c (CComAggObject<CContent>) and 0080eb38 / 0080eb14 (CComContainedObject<CContent>),
 // each named by its RTTI complete-object locator. CContent::Upload 004166a0 is recovered by CContentUpload.cpp.
 // Profile: document-swap flags, VS2008 RTM 21022 (as tests/record_native_content_factory.py).
-#include <afxwin.h>
-#include "CContent.h"
 
 // Vtables and members: QueryInterface 00416900 (+ adjustor 00416920), Release 004168d0 (+ adjustor 00416930), the
 // AddRef adjustor 00416940, the scalar deleting destructor 00416950, and the IDispatchImpl<IContent> members
@@ -182,9 +207,6 @@ template HRESULT WINAPI ATL::CComCreator2<ATL::CComCreator<ATL::CComObject<CCont
 //   * std::_Tree<map<Guid::Data, std::vector<IdSerializer::WaitItem> > traits>::_Erase 004b7e10 (IdSerializer::waitItems
 //     +0x2b54; ~vector<WaitItem> 004a7fa0), the tree whose erase(first, last) 004b8a80 app-unit4b8 counts.
 // Verified by tests/record_native_app_unit4b4.py.
-#include "Network/IdSerializer.h"
-#include "stats/Stats.h"
-#include <boost/shared_ptr.hpp>
 
 namespace RBX
 {
@@ -225,8 +247,6 @@ void nativeInitializeCom()
                   CFrameWnd::rectDefault, NULL, NULL, 0, NULL);
 }
 
-#include <string>
-
 extern std::string g_00970b88; // INFERRED: global version string at 0x970b88 (std::string, assigned via MSVCP90 operator=(const char*))
 
 extern "C" void fn_0049eb30();
@@ -253,10 +273,6 @@ void __cdecl nativeSetVersion(const char* version)
 // different class/reloc targets. Ctor body is the // INFERRED: definition in reflection/BoundFuncDesc.h.
 // Explicit class instantiation emits the constructor; no hand-written bodies here.
 // MFC/ATL must be included before anything that pulls in windows.h.
-#include "util/RunStateOwner.h"
-#include "Network/Client2008.h"
-#include "reflection/reflection.h"
-#include "reflection/BoundFuncDesc.h"
 
 namespace RBX
 {
@@ -270,32 +286,14 @@ template class BoundFuncDesc<::DHTMLWindow, void(int), 1>;
 }
 
 // 00499050 ??$_Construct@U?$pair@QAVInstance@RBX@@UHistoryItem@2@@std@@U12@@std@@YAXPAU?$pair@QAVInstance@RBX@@UHistoryIt: explicit template instantiation (generic_templates.py, function form, byte-proved standalone)
-#include <map>
-#include <set>
-#include <list>
-#include <vector>
-#include <algorithm>
-#include <functional>
-#include <memory>
-#include <boost/weak_ptr.hpp>
-#include <boost/function.hpp>
-#include <boost/bind.hpp>
-#include <boost/any.hpp>
-#include "v8tree/Instance.h"
-#include "v8datamodel/HistoryRecord.h"
-#include "util/Object.h"
 
 template void std::_Construct<std::pair<RBX::Instance * const,RBX::HistoryItem>,std::pair<RBX::Instance * const,RBX::HistoryItem> >(std::pair<RBX::Instance * const,RBX::HistoryItem> *,std::pair<RBX::Instance * const,RBX::HistoryItem> const &);
 
 // 0041a1d0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
 // INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('manager', '', 'void')]
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
 
 typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,DHTMLWindow,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,boost::_bi::list2<boost::_bi::value<boost::shared_ptr<DHTMLWindow> >,boost::_bi::value<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > F;
 template struct boost::detail::function::functor_manager<F, std::allocator<boost::function_base> >;
-
-#include <new>
 
 // INFERRED: the allocator is called with the size only (cdecl, one pushed arg).
 // INFERRED: fn_0042b010 is the holder copy-constructor (this = new object, a1 = &source.held).
@@ -392,6 +390,5 @@ EventHandler* EventHandler::attach(Triple value, unsigned int unused)
 }
 
 // Content COM object map entry, inactive pending provider and ABI proof.
-#include <afx.h>
 
 OBJECT_ENTRY_AUTO(CLSID_Content, CContent)

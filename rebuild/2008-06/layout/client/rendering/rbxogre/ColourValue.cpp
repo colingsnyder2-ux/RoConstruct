@@ -1,6 +1,8 @@
 // INFERRED: Ogre headers not locatable by include path; minimal dllimport declarations
 // give the same import symbol ?setBackgroundColour@Viewport@Ogre@@QAEXABVColourValue@2@@Z.
 #include <G3D/ReferenceCountedObject.h>
+#include <string>
+#include <stdlib.h>
 namespace Ogre {
 class ColourValue {
 public:
@@ -198,8 +200,6 @@ extern "C" void __fastcall fn_0067fc70(Vec3Vector* self, int unusedEdx, unsigned
 // INFERRED: the Ogre headers are not on the include path (OgreTexture.h failed to
 // open). The Ogre pointer types are therefore local 12-byte opaque stand-ins.
 // INFERRED: the target looks like a sky-object constructor (vtable 0x84e56c).
-#include <string>
-
 
 // INFERRED: Ogre::TexturePtr and Ogre::MaterialPtr are 12 bytes each (stride 0xc in the binary).
 struct OgrePtr12 { void* vtbl; void* pRep; int* pUseCount; };
@@ -313,8 +313,6 @@ extern "C" void* __fastcall fn_004fd960(char* self, int unusedEdx, const V3* siz
     release(ref);
     return self;
 }
-
-#include <stdlib.h>
 
 // INFERRED: this is G3D RenderDevice::setDrawBuffer(Buffer b); RenderDevice layout is not
 // available, so members are accessed by raw offset.

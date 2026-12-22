@@ -17,7 +17,6 @@ void MeshBuilder::setName(const std::string& n) {
     name = n;
 }
 
-
 void MeshBuilder::commit(std::string& n, Array<int>& indexArray, Array<Vector3>& outvertexArray) {
     n = name;
 
@@ -56,7 +55,6 @@ void MeshBuilder::commit(std::string& n, Array<int>& indexArray, Array<Vector3>&
     }
 }
 
-
 void MeshBuilder::centerTriList() {
     // Compute the range of the vertices
     Vector3 vmin, vmax;
@@ -79,7 +77,6 @@ void MeshBuilder::centerTriList() {
     }
 }
 
-
 void MeshBuilder::computeBounds(Vector3& min, Vector3& max) {
     min = Vector3::INF3; 
     max = -min;
@@ -91,7 +88,6 @@ void MeshBuilder::computeBounds(Vector3& min, Vector3& max) {
     }
 }
 
-
 void MeshBuilder::addTriangle(const Vector3& a, const Vector3& b, const Vector3& c) {
     triList.append(a, b, c);
 
@@ -100,12 +96,10 @@ void MeshBuilder::addTriangle(const Vector3& a, const Vector3& b, const Vector3&
 	}
 }
 
-
 void MeshBuilder::addQuad(const Vector3& a, const Vector3& b, const Vector3& c, const Vector3& d) {
     addTriangle(a, b, c);
     addTriangle(a, c, d);
 }
-
 
 void MeshBuilder::addTriangle(const Triangle& t) {
 	addTriangle(t.vertex(0), t.vertex(1), t.vertex(2));

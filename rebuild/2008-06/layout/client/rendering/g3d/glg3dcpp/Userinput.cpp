@@ -26,7 +26,6 @@ UserInput::UserInput(
     init(RenderDevice::lastRenderDeviceCreated->window(), keyMapping);
 }
 
-
 UserInput::UserInput() {
 
     alwaysAssertM(RenderDevice::lastRenderDeviceCreated != NULL, 
@@ -38,13 +37,11 @@ UserInput::UserInput() {
     init(RenderDevice::lastRenderDeviceCreated->window(), NULL);
 }
 
-
 UserInput::UserInput(
     GWindow*                          window,
     Table<KeyCode, UIFunction>* keyMapping) {
     init(window, keyMapping);
 }
-
 
 void UserInput::init(
     GWindow*                    window,
@@ -95,16 +92,13 @@ void UserInput::init(
     appHadFocus = appHasFocus();
 }
 
-
 bool UserInput::appHasFocus() const {
     return _window->hasFocus();
 }
 
-
 GWindow* UserInput::window() const {
     return _window;
 }
-
 
 void UserInput::setKeyMapping(
     Table<KeyCode, UIFunction>* keyMapping) {
@@ -119,10 +113,8 @@ void UserInput::setKeyMapping(
     }
 }
 
-
 UserInput::~UserInput() {
 }
-
 
 void UserInput::processEvent(const SDL_Event& event) {
     
@@ -148,14 +140,12 @@ void UserInput::processEvent(const SDL_Event& event) {
     }
 }
 
-
 void UserInput::beginEvents() {
     debugAssert(! inEventProcessing);
     inEventProcessing = true;
     justPressed.resize(0, DONT_SHRINK_UNDERLYING_ARRAY);
     justReleased.resize(0, DONT_SHRINK_UNDERLYING_ARRAY);
 }
-
 
 void UserInput::endEvents() {
     debugAssert(inEventProcessing);
@@ -217,7 +207,6 @@ void UserInput::endEvents() {
     appHadFocus = focus;
 }
 
-
 float UserInput::getX() const {
 
 	if (left && !right) {
@@ -233,7 +222,6 @@ float UserInput::getX() const {
 	return 0.0f;
 }
 
-
 float UserInput::getY() const {
 	if (down && !up) {
 		return -1.0f;
@@ -247,7 +235,6 @@ float UserInput::getY() const {
 
 	return 0.0f;
 }
-
 
 void UserInput::processKey(KeyCode code, int event) {
 	bool state = (event == SDL_KEYDOWN);
@@ -284,21 +271,17 @@ void UserInput::processKey(KeyCode code, int event) {
     }
 }
 
-
 float UserInput::mouseDX() const {
     return deltaMouse.x;
 }
-
 
 float UserInput::mouseDY() const {
     return deltaMouse.y;
 }
 
-
 Vector2 UserInput::mouseDXY() const {
     return deltaMouse;
 }
-
 
 void UserInput::setMouseXY(float x, float y) {
     mouse.x = x;
@@ -306,11 +289,9 @@ void UserInput::setMouseXY(float x, float y) {
     _window->setRelativeMousePosition(mouse);
 }
 
-
 int UserInput::getNumJoysticks() const {
     return _window->numJoysticks();
 }
-
 
 bool UserInput::keyDown(KeyCode code) const {
     if (code > SDL_CUSTOM_LAST) {
@@ -319,7 +300,6 @@ bool UserInput::keyDown(KeyCode code) const {
         return keyState[code];
     }
 }
-
 
 bool UserInput::keyPressed(KeyCode code) const {
     for (int i = justPressed.size() - 1; i >= 0; --i) {
@@ -331,7 +311,6 @@ bool UserInput::keyPressed(KeyCode code) const {
     return false;
 }
 
-
 bool UserInput::keyReleased(KeyCode code) const {
     for (int i = justReleased.size() - 1; i >= 0; --i) {
         if (code == justReleased[i]) {
@@ -342,28 +321,23 @@ bool UserInput::keyReleased(KeyCode code) const {
     return false;
 }
 
-
 void UserInput::pressedKeys(Array<KeyCode>& code) const {
     code.resize(justPressed.size());
     memcpy(code.getCArray(), justPressed.getCArray(), sizeof(UserInput::KeyCode) * justPressed.size());
 }
-
 
 void UserInput::releasedKeys(Array<KeyCode>& code) const {
     code.resize(justReleased.size());
     memcpy(code.getCArray(), justReleased.getCArray(), sizeof(UserInput::KeyCode) * justReleased.size());
 }
 
-
 bool UserInput::anyKeyPressed() const {
     return (justPressed.size() > 0);
 }
 
-
 bool UserInput::pureDeltaMouse() const {
     return _pureDeltaMouse;
 }
-
 
 void UserInput::grabMouse() {
     uint8 dummy;
@@ -384,7 +358,6 @@ void UserInput::grabMouse() {
     #endif
 }
 
-
 void UserInput::releaseMouse() {
     #ifndef G3D_DEBUG
         // In debug mode, don't grab the cursor because
@@ -399,7 +372,6 @@ void UserInput::releaseMouse() {
     window()->decMouseHideCount();
 }
 
-
 void UserInput::setPureDeltaMouse(bool m) {
     if (_pureDeltaMouse != m) {
         _pureDeltaMouse = m;
@@ -411,7 +383,6 @@ void UserInput::setPureDeltaMouse(bool m) {
         }
     }
 }
-
 
 UserInput::KeyCode UserInput::stringToKeyCode(const std::string& _s) {
     std::string s = trimWhitespace(toLower(_s));    
@@ -426,7 +397,6 @@ UserInput::KeyCode UserInput::stringToKeyCode(const std::string& _s) {
 
     return 0;
 }
-
 
 std::string UserInput::keyCodeToString(KeyCode i) {
     if (i == SDL_LEFT_MOUSE_KEY) {

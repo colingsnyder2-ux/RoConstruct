@@ -20,18 +20,17 @@
 #include <sys/stat.h>
 #include <assert.h>
 #include <sys/types.h>
+#include "G3D/Color4uint8.h"
 
 //////////////////////////////////////////////////////////////////////////////////////////////
 
 namespace G3D {
-
 
 //libpng required function signature
 static void png_read_data(
     png_structp png_ptr,
     png_bytep data,
     png_size_t length) {
-
 
     debugAssert( png_ptr->io_ptr != NULL );
     debugAssert( length >= 0 );
@@ -146,7 +145,6 @@ void GImage::encodePNG(
     png_destroy_write_struct(&png_ptr, &info_ptr);
 }
 
-
 void GImage::decodePNG(
     BinaryInput&        input) {
 
@@ -245,10 +243,7 @@ void GImage::decodePNG(
     png_destroy_read_struct(&png_ptr, &info_ptr, &end_info);
 }
 
-
 }
-
-#include "G3D/Color4uint8.h"
 
 namespace G3D {
 

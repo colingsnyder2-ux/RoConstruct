@@ -51,12 +51,6 @@ namespace RBX
 
 		// dedup: RBX::RenderNew::stringify defined in Fn_007adbe0.obj
 
-
-
-
-
-
-
 		TextureProxy::TextureProxy(const std::string& name)
 			: loaded(false)
 		{

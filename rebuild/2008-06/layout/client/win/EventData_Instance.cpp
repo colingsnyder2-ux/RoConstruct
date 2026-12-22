@@ -25,6 +25,10 @@ extern "C" void fn_007f2bf0()
 
 #include <windows.h>
 #include <math.h>
+#include <afxwin.h>
+#include <boost/thread/mutex.hpp>
+#include <boost/thread/condition.hpp>
+#include <boost/thread/xtime.hpp>
 
 // INFERRED: opaque layouts; only offsets used by the disassembly are modelled.
 struct RenderSettingsLike {
@@ -119,8 +123,6 @@ extern "C" void __fastcall fn_0045c890(ViewSelf* self, int unusedEdx)
     }
 }
 
-#include <afxwin.h>
-
 // INFERRED: CRobloxWnd's real header was not provided; treat it as an opaque CWnd-derived object.
 struct CRobloxWnd;
 
@@ -188,10 +190,6 @@ extern "C" bool __fastcall fn_0045e7a0(CRobloxWnd* self, int unusedEdx)
     fn_0045e6c0(self, 0, (void*)1);
     return true;
 }
-
-#include <boost/thread/mutex.hpp>
-#include <boost/thread/condition.hpp>
-#include <boost/thread/xtime.hpp>
 
 // INFERRED: the owning class is unknown, so the object is taken as a raw pointer.
 // Layout from the disassembly: boost::mutex at +0x240, boost::condition at +0x264.

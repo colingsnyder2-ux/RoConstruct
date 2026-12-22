@@ -14,20 +14,16 @@
 
 namespace G3D {
 
-
 GModuleManagerRef GModuleManager::create() {
     return new GModuleManager();
 }
 
-
 GModuleManager::GModuleManager() : m_locked(false), m_size(0), m_removeAll(false) {
 }
-
 
 int GModuleManager::size() const {
     return m_size;
 }
-
 
 const GModuleRef& GModuleManager::operator[](int i) const {
     debugAssert(i >= 0 && i < m_size);
@@ -45,12 +41,10 @@ const GModuleRef& GModuleManager::operator[](int i) const {
     return tmp;
 }
 
-
 void GModuleManager::beginLock() {
     debugAssert(! m_locked);
     m_locked = true;
 }
-
 
 void GModuleManager::endLock() {
     debugAssert(m_locked);
@@ -74,7 +68,6 @@ void GModuleManager::endLock() {
     }
 }
 
-
 void GModuleManager::remove(const GModuleRef& m) {
     if (m_locked) {
         m_removeList.append(m);
@@ -91,7 +84,6 @@ void GModuleManager::remove(const GModuleRef& m) {
     }
 }
 
-
 void GModuleManager::add(const GModuleRef& m, EventPriority p) {
     debugAssert(p >= LOW_PRIORITY && p <= HIGH_PRIORITY);
     if (m_locked) {
@@ -101,7 +93,6 @@ void GModuleManager::add(const GModuleRef& m, EventPriority p) {
         m_moduleArray[p].append(m);
     }
 }
-
 
 void GModuleManager::clear() {
     if (m_locked) {
@@ -133,7 +124,6 @@ void GModuleManager::getPosedModel(
     ITERATOR(array[i]->getPosedModel(posedArray, posed2DArray));
 }
 
-
 void GModuleManager::onSimulation(RealTime rdt, SimTime sdt, SimTime idt) {
     ITERATOR(array[i]->onSimulation(rdt, sdt, idt));
 }
@@ -157,7 +147,6 @@ void GModuleManager::onLogic() {
 }
 
 #undef ITERATOR
-
 
 bool GModuleManager::onEvent(const GEvent& event, GModuleManagerRef& a, GModuleManagerRef& b) {
     a->beginLock();
@@ -188,7 +177,6 @@ bool GModuleManager::onEvent(const GEvent& event, GModuleManagerRef& a, GModuleM
 
     return false;
 }
-
 
 } // G3D
 

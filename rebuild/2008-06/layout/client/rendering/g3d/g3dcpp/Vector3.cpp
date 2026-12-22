@@ -12,6 +12,48 @@
 #include <G3D/Color3.h>
 #include "reflection/property.h"
 #include <typeinfo>
+#include <G3D/Vector3.h>
+#include "ViewNew/SphereMesh.h"
+#include "ViewNew/CylinderMesh.h"
+#include "ViewNew/HeadMesh.h"
+#include "ViewNew/WedgeMesh.h"
+#include "ViewNew/TorsoMesh.h"
+#include "ViewNew/PBBMesh.h"
+#include "ViewNewPartMesh2008/MeshFactoryCache2008.h"
+#include "v8datamodel/DataModel.h"
+#include "v8datamodel/Workspace.h"
+#include "tool/ShootTools.h"
+#include "util/Units.h"
+#include "v8kernel/Constants.h"
+#include <math.h>
+#include "axis-vector-negation/G3D/Vector3.h"
+#include "G3D/Vector3.h"
+#include "G3D/g3dmath.h"
+#include "G3D/stringutils.h"
+#include "G3D/TextInput.h"
+#include "G3D/TextOutput.h"
+#include "G3D/Vector3int16.h"
+#include "G3D/Matrix3.h"
+#include "G3D/Vector2.h"
+#include "ActiveDocView.h"
+#include "CRobloxDoc.h"
+#include "RenderLib/ViewNew2008.h"
+#include "RenderLib/RenderSceneNew2008.h"
+#include "v8datamodel/Lighting2008.h"
+#include "v8tree/Service.h"
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "ViewNew/PartChunk.h"
+#include "v8tree/Instance.h"
+#include <new>
+#include <intrin.h>
+#include <boost/any.hpp>
+#include <G3D/System.h>
 
 namespace RBX
 {
@@ -71,8 +113,6 @@ namespace RBX
 	}
 }
 
-#include <G3D/Vector3.h>
-
 struct CSHA1 {
     char padding[0x270];
     float x, y, z;
@@ -92,13 +132,6 @@ G3D::Vector3 CSHA1::getVector() const
 // 004d91f0..004d9560, initCache 004d9750..004d9930, flushCache 004daf50..004db400 and the create / createDecal /
 // createTexture / releaseUnused instances 004ec220..004ef7b0 (bodies in ViewNewPartMesh2008/MeshFactoryCache2008.h).
 // PBBMesh::create 004edb20 calls the PBBMesh surface constructor 004f4cb0 declared in ViewNew/PBBMesh.h.
-#include "ViewNew/SphereMesh.h"
-#include "ViewNew/CylinderMesh.h"
-#include "ViewNew/HeadMesh.h"
-#include "ViewNew/WedgeMesh.h"
-#include "ViewNew/TorsoMesh.h"
-#include "ViewNew/PBBMesh.h"
-#include "ViewNewPartMesh2008/MeshFactoryCache2008.h"
 
 namespace RBX
 {
@@ -175,11 +208,6 @@ template class std::allocator<std::pair<RBX::ViewNew::MeshFactory<RBX::ViewNew::
 template class std::allocator<std::pair<RBX::ViewNew::MeshFactory<RBX::ViewNew::WedgeMesh,1>::DecalKey const ,G3D::ReferenceCountedPointer<RBX::RenderBase::Mesh> > >;
 template class std::allocator<std::pair<RBX::ViewNew::MeshFactory<RBX::ViewNew::WedgeMesh,1>::TextureKey const ,G3D::ReferenceCountedPointer<RBX::RenderBase::Mesh> > >;
 
-
-#include "v8datamodel/DataModel.h"
-#include "v8datamodel/Workspace.h"
-#include "tool/ShootTools.h"
-
 namespace RBX {
 PV RocketTool::launch(const UIEvent& event, const G3D::CoordinateFrame& frame) {
     G3D::Vector3 hit;
@@ -194,10 +222,6 @@ PV RocketTool::launch(const UIEvent& event, const G3D::CoordinateFrame& frame) {
     return PV(result, Velocity::zero());
 }
 }
-
-#include "util/Units.h"
-#include "v8kernel/Constants.h"
-#include <math.h>
 
 namespace RBX {
 float __cdecl ballisticAngle(float,float,float,float);
@@ -225,22 +249,9 @@ PV SlingshotTool::launch(const UIEvent& event,const G3D::CoordinateFrame& frame)
 int SlingshotTool::getShootSound() { return 6; }
 }
 
-#include "axis-vector-negation/G3D/Vector3.h"
-#include "G3D/Vector3.h"
-#include "G3D/g3dmath.h"
-#include "G3D/stringutils.h"
-#include "G3D/TextInput.h"
-#include "G3D/TextOutput.h"
-#include "G3D/Vector3int16.h"
-#include "G3D/Matrix3.h"
-#include "G3D/Vector2.h"
-
 namespace G3D {
 // n80/n81: Vector3::xy cut; provider is client/rendering/g3d/g3dcpp/G3DVector3.cpp
 }
-
-#include "ActiveDocView.h"
-#include "CRobloxDoc.h"
 
 // Original 00405aa0, cdecl; historical function name remains unknown.
 extern CRobloxDoc* activeRobloxDoc;
@@ -320,10 +331,6 @@ call_6740:
 // 004dab50 lighting helper) and onWorkspaceDescendentAdded need declarations owned elsewhere and are not built.
 // suppressSkybox 004d9c90 uses the Lighting2008.h getters and the RenderNew::RenderScene shadowColor (+0x328).
 #define NOMINMAX
-#include "RenderLib/ViewNew2008.h"
-#include "RenderLib/RenderSceneNew2008.h"
-#include "v8datamodel/Lighting2008.h"
-#include "v8tree/Service.h"
 
 namespace RBX
 {
@@ -385,15 +392,6 @@ template class std::auto_ptr<RBX::RenderBase::RenderSceneBase>;
 template class std::deque<G3D::Token,std::allocator<G3D::Token> >;
 
 // 004e9e80: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
-#include "ViewNew/PartChunk.h"
-#include "v8tree/Instance.h"
 
 typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,RBX::ViewNew::PartChunk,boost::shared_ptr<RBX::Instance> >,boost::_bi::list2<boost::_bi::value<RBX::ViewNew::PartChunk *>,boost::arg<1> > > F;
 template boost::slot<boost::function<void (boost::shared_ptr<RBX::Instance>), std::allocator<void> > >::slot(const F&);
@@ -402,7 +400,6 @@ template boost::slot<boost::function<void (boost::shared_ptr<RBX::Instance>), st
 struct Pair { int a; int b; };
 struct Obj { int px; int pn; };
 
-#include <string>
 namespace G3D { class CoordinateFrame; }
 namespace RBX {
 template<typename T> class StringConverter;
@@ -433,10 +430,8 @@ extern "C" int __fastcall fn_004d8700(void* self, int unusedEdx, int a, int b, i
     *(int*)self = 0;
     return (int)self;
 }
-#include <new>
 // 006a0920: ::operator new(size) (6-byte import thunk jmp [IAT]; ??2@YAPAXI@Z)
 // 0041ad40: boost::signals::detail::slot_base::data_t ctor (real header type, placement-new at call site).
-#include <boost/shared_ptr.hpp>
 // 0041b0f0: boost::shared_ptr<slot_base::data_t>::reset<data_t> (registry pdb mangling).
 extern "C" int __fastcall fn_00595840(void* self, int unusedEdx);
 
@@ -520,8 +515,6 @@ extern "C" HashIter* __fastcall fn_004e6cf0(HashIter* self, int unusedEdx, HashI
     return out;
 }
 
-#include <intrin.h>
-
 // INFERRED: layout from the disassembly. Only the touched offsets are modeled.
 struct SpCountedBase {
     virtual void dispose() = 0;
@@ -568,14 +561,11 @@ struct SlotImpl_4e8e70 { char pad[0x1c]; SlotData_4e8e70* data; };
 struct Slot_4e8e70 { SlotImpl_4e8e70* impl; int unk4; char function[1]; };
 struct Connection_4e8e70 { int unk0; void* weakPtr; void* weakCnt; bool blocked; };
 struct AnyHolder_4e8e70 { virtual void destroyDeleting(int flags); };
-#include <boost/shared_ptr.hpp>
 // 0042a800: boost::detail::shared_count ctor template<int>(int*) (registry pdb mangling).
 // 0047d410: RBX::IRenderable::~IRenderable (registry pdb mangling; the sketch's p, p
 // arguments are dropped - the real callee is thiscall with no parameters; IRenderable is
 // already declared in this TU).
-#include <boost/any.hpp>
 // 004b1aa0: boost::any ctor from boost::function<void(float,float)> (registry pdb mangling).
-#include <boost/signals/slot.hpp>
 // 004915b0: boost::signals::detail::slot_base::get_data() const (boost 1.34 slot.hpp:36, public).
 extern "C" Connection_4e8e70* __fastcall fn_0056a900(void* self, int unusedEdx, Connection_4e8e70* ret, void* slotData, void* any, void* group);
 // INFERRED: signal connect returning Connection (body AutoRecover_004e8e70.cpp, adapted signature).
@@ -637,7 +627,6 @@ extern "C" Slot* __fastcall fn_004e9020(void* self, int unusedEdx, Slot* out, vo
 // INFERRED: G3D Table<MeshDirectedEdgeKey, Array<int>>::set. Node layout and
 // helper roles are guessed from the disassembly; I did not compile or diff this.
 
-#include <G3D/System.h>
 struct HashTable47880 { int pad0; int count; void** buckets; int numBuckets; };
 extern "C" void __fastcall fn_004e7880(HashTable47880* self, int unusedEdx, HashTable47880* other);
 // 004e6f50: G3D Table Node::clone() chain copy (G3D/Table.h:164 Node::clone; Node layout from

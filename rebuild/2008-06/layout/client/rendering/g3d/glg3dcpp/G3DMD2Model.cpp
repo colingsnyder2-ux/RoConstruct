@@ -55,48 +55,39 @@ const MD2Model::MD2AnimInfo MD2Model::animationTable[MD2Model::MAX_ANIMATIONS] =
     // JUMP is not in the table; it is handled specially
 };
 
-
 MD2ModelRef MD2Model::create(const std::string& filename, float s) {
     MD2Model* model = new MD2Model();
     model->load(filename, s);
     return model;
 }
 
-
 bool MD2Model::Pose::operator==(const MD2Model::Pose& other) const {
     return (animation == other.animation) && fuzzyEq(time, other.time);
 }
-
 
 const Array<MeshAlg::Face>& MD2Model::faces() const {
 	return faceArray;
 }
 
-
 const Array<MeshAlg::Edge>& MD2Model::edges() const {
 	return edgeArray;
 }
-
 
 const Array<MeshAlg::Vertex>& MD2Model::vertices() const {
 	return vertexArray;
 }
 
-
 const Array<MeshAlg::Face>& MD2Model::weldedFaces() const {
 	return weldedFaceArray;
 }
-
 
 const Array<MeshAlg::Edge>& MD2Model::weldedEdges() const {
 	return weldedEdgeArray;
 }
 
-
 const Array<MeshAlg::Vertex>& MD2Model::weldedVertices() const {
 	return weldedVertexArray;
 }
-
 
 void MD2Model::computeFrameNumbers(const MD2Model::Pose& pose, int& kf0, int& kf1, double& alpha) {
 
@@ -127,7 +118,6 @@ void MD2Model::computeFrameNumbers(const MD2Model::Pose& pose, int& kf0, int& kf
 
         return;
     }
-
 
     // Assume time is positive
     if (pose.animation == JUMP) {
@@ -183,7 +173,6 @@ void MD2Model::computeFrameNumbers(const MD2Model::Pose& pose, int& kf0, int& kf
         alpha = frames - iframes;
     }
 }
-
 
 void MD2Model::Pose::doSimulation(
     GameTime dt,
@@ -250,7 +239,6 @@ void MD2Model::Pose::doSimulation(
         (time >= animationLength(animation))) {
         animation = STAND;
     }
-
 
     // Run
     if (movingForward) {
@@ -344,56 +332,45 @@ void MD2Model::Pose::doSimulation(
     }
 }
 
-
 bool MD2Model::animationRun(Animation a) {
     return (iAbs(a) == RUN) || (iAbs(a) == CROUCH_WALK);
 }
-
 
 bool MD2Model::animationRunForward(Animation a) {
     return (a == RUN) || (a == CROUCH_WALK);
 }
 
-
 bool MD2Model::animationRunBackward(Animation a) {
     return (a == RUN_BACKWARD) || (a == CROUCH_WALK_BACKWARD);
 }
-
 
 bool MD2Model::animationStand(Animation a) {
     return (a == STAND) || (a == CROUCH_STAND);
 }
 
-
 bool MD2Model::animationAttack(Animation a) {
     return (a == ATTACK) || (a == CROUCH_ATTACK);
 }
-
 
 bool MD2Model::animationJump(Animation a) {
     return (a == JUMP) || (a == JUMP_UP) || (a == JUMP_DOWN);
 }
 
-
 bool MD2Model::animationInterruptible(Animation a) {
     return (! animationAttack(a)) && (! animationDeath(a)) && (! animationPain(a));
 }
-
 
 bool MD2Model::animationPain(Animation a) {
     return (a == CROUCH_PAIN) || ((a >= PAIN_A) && (a <= PAIN_C));
 }
 
-
 bool MD2Model::animationCrouch(Animation a) {
     return (a >= CROUCH_STAND) && (a <= CROUCH_DEATH);
 }
 
-
 bool MD2Model::animationDeath(Animation a) {
     return (a >= CROUCH_DEATH) && (a <= DEATH_FALLBACKSLOW);
 }
-
 
 bool MD2Model::animationLoops(Animation a) {
     if (a == JUMP) {
@@ -404,7 +381,6 @@ bool MD2Model::animationLoops(Animation a) {
     debugAssert(a < MAX_ANIMATIONS);
     return animationTable[a].loops;
 }
-
 
 GameTime MD2Model::animationLength(Animation a) {
     if (a == JUMP) {
@@ -423,7 +399,6 @@ GameTime MD2Model::animationLength(Animation a) {
     }
 }
 
-
 int MD2Model::getFrameNumber(const Pose& pose) {
     // Return the frame we're about to go to.
     int kf0, kf1;
@@ -431,7 +406,6 @@ int MD2Model::getFrameNumber(const Pose& pose) {
     computeFrameNumbers(pose, kf0, kf1, alpha);
     return kf1;
 }
-
 
 static const uint32 maxVARVerts = 1600; 
 
@@ -452,16 +426,13 @@ void MD2Model::allocateVertexArrays(RenderDevice* renderDevice) {
     nextVarArea = 0;
 }
 
-
 PosedModelRef MD2Model::pose(const CoordinateFrame& cframe, const Pose& pose) {
     return new PosedMD2Model(this, cframe, pose, false, GMaterial());
 }
 
-
 PosedModelRef MD2Model::pose(const CoordinateFrame& cframe, const Pose& pose, const GMaterial& mat) {
     return new PosedMD2Model(this, cframe, pose, true, mat);
 }
-
 
 void MD2Model::render(RenderDevice* renderDevice, const Pose& pose) {
 
@@ -538,7 +509,6 @@ void MD2Model::render(RenderDevice* renderDevice, const Pose& pose) {
     
 }
 
-
 void MD2Model::debugRenderWireframe(RenderDevice* renderDevice, const Pose& pose) {
     getGeometry(pose, interpolatedFrame);
 
@@ -581,7 +551,6 @@ size_t MD2Model::mainMemorySize() const {
 
     return sizeof(MD2Model) + frameSize + indexSize + faceSize + valentSize + primitiveSize + texSize + edgeSize;
 }
-
 
 MeshAlg::Geometry MD2Model::interpolatedFrame;
 
@@ -656,7 +625,6 @@ void MD2Model::getGeometry(const Pose& pose, MeshAlg::Geometry& out) const {
 
         return;
     }
-
 
     // Put this code inside an ifdef because it won't compile
     // on non-SSE compilers otherwise.
@@ -774,7 +742,6 @@ void MD2Model::getGeometry(const Pose& pose, MeshAlg::Geometry& out) const {
     #pragma warning( pop )
 #endif
 
-
 //////////////////////////////////////////////////////////////////////////
 
 MD2Model::PosedMD2Model::PosedMD2Model(
@@ -790,16 +757,13 @@ MD2Model::PosedMD2Model::PosedMD2Model(
      material(_mat) {
 }
 
-
 std::string MD2Model::PosedMD2Model::name() const {
     return model->name();
 }
 
-
 void MD2Model::PosedMD2Model::getCoordinateFrame(CoordinateFrame& c) const {
     c = cframe;
 }
-
 
 const MeshAlg::Geometry& MD2Model::PosedMD2Model::objectSpaceGeometry() const {
     if (geometry.vertexArray.size() == 0) {
@@ -809,61 +773,49 @@ const MeshAlg::Geometry& MD2Model::PosedMD2Model::objectSpaceGeometry() const {
     return geometry;
 }
 
-
 const Array<int>& MD2Model::PosedMD2Model::triangleIndices() const {
     return model->indexArray;
 }
-
 
 const Array<MeshAlg::Face>& MD2Model::PosedMD2Model::faces() const {
     return model->faceArray;
 }
 
-
 const Array<MeshAlg::Edge>& MD2Model::PosedMD2Model::edges() const {
     return model->edgeArray;
 }
-
 
 const Array<MeshAlg::Vertex>& MD2Model::PosedMD2Model::vertices() const {
     return model->vertexArray;
 }
 
-
 const Array<MeshAlg::Face>& MD2Model::PosedMD2Model::weldedFaces() const {
     return model->weldedFaceArray;
 }
-
 
 const Array<MeshAlg::Edge>& MD2Model::PosedMD2Model::weldedEdges() const {
     return model->weldedEdgeArray;
 }
 
-
 const Array<MeshAlg::Vertex>& MD2Model::PosedMD2Model::weldedVertices() const {
     return model->weldedVertexArray;
 }
-
 
 void MD2Model::PosedMD2Model::getObjectSpaceBoundingSphere(Sphere& s) const {
     s = model->animationBoundingSphere[iAbs(pose.animation)];
 }
 
-
 void MD2Model::PosedMD2Model::getObjectSpaceBoundingBox(Box& b) const {
     b = model->animationBoundingBox[iAbs(pose.animation)];
 }
-
 
 int MD2Model::PosedMD2Model::numBoundaryEdges() const {
     return model->numBoundaryEdges;
 }
 
-
 int MD2Model::PosedMD2Model::numWeldedBoundaryEdges() const {
     return model->numWeldedBoundaryEdges;
 }
-
 
 void MD2Model::PosedMD2Model::render(RenderDevice* renderDevice) const {
     renderDevice->pushState();
@@ -875,7 +827,6 @@ void MD2Model::PosedMD2Model::render(RenderDevice* renderDevice) const {
     renderDevice->popState();
 }
 
-
 const Array<Vector3>& MD2Model::PosedMD2Model::objectSpaceFaceNormals(bool normalize) const {
     if (faceNormals.size() == 0) {
         MeshAlg::computeFaceNormals(objectSpaceGeometry().vertexArray, faces(), 
@@ -884,6 +835,5 @@ const Array<Vector3>& MD2Model::PosedMD2Model::objectSpaceFaceNormals(bool norma
 
     return faceNormals;
 }
-
 
 }

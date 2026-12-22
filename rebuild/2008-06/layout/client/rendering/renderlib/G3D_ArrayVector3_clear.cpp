@@ -20,6 +20,7 @@
 #include "RenderLib/Material2008.h"   // completes RenderBase::MaterialBase (needs the Ogre 1.4.5 client headers)
 #include <GLG3D/RenderDevice.h>
 #include <GLG3D/VARArea.h>
+#include "RenderLib/TextureProxy2008.h"
 
 template void G3D::Array<G3D::Vector3>::clear();
 template void G3D::Array<unsigned int>::clear();
@@ -45,7 +46,6 @@ MaterialBase* createMaterial()
 } }
 
 // 1 -> Render, otherwise std::exception("Invalid factory type"), string 0082d0a0). INFERRED: descriptive names, the ones
-#include "RenderLib/TextureProxy2008.h"
 
 RBX::TextureProxyBase* createPartTexture(G3D::TextureManager* textureManager, const std::string& filename, bool tiled)
 {

@@ -1,6 +1,7 @@
 #include "CSelectionCaption.h"
 #include "v8datamodel/Selection.h"
 #include "v8datamodel/SelectionChanged.h"
+#include "v8datamodel/DataModel.h"
 
 IMPLEMENT_DYNAMIC(CSelectionCaption, CXTCaption)
 
@@ -39,8 +40,6 @@ void CSelectionCaption::onMarshaledEvent(const RBX::Selection*, RBX::SelectionCh
 {
     updateCaption();
 }
-
-#include "v8datamodel/DataModel.h"
 
 typedef RBX::Notifier<RBX::Selection, RBX::SelectionChanged> SelectionNotifier;
 

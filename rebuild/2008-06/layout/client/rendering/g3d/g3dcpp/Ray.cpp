@@ -17,18 +17,15 @@ Ray::Ray(class BinaryInput& b) {
 	deserialize(b);
 }
 
-
 void Ray::serialize(class BinaryOutput& b) const {
 	origin.serialize(b);
 	direction.serialize(b);
 }
 
-
 void Ray::deserialize(class BinaryInput& b) {
 	origin.deserialize(b);
 	direction.deserialize(b);
 }
-
 
 Ray Ray::refract(
     const Vector3&  newOrigin,
@@ -41,7 +38,6 @@ Ray Ray::refract(
         newOrigin + (direction + normal * (float)sign(direction.dot(normal))) * 0.001f, D);
 }
 
-
 Ray Ray::reflect(
     const Vector3&  newOrigin,
     const Vector3&  normal) const {
@@ -49,7 +45,6 @@ Ray Ray::reflect(
     Vector3 D = direction.reflectionDirection(normal);
     return Ray::fromOriginAndDirection(newOrigin + (D + normal) * 0.001f, D);
 }
-
 
 Vector3 Ray::intersection(const Plane& plane) const {
     float d;
@@ -66,20 +61,17 @@ Vector3 Ray::intersection(const Plane& plane) const {
     }
 }
 
-
 float Ray::intersectionTime(const class Sphere& sphere) const {
     Vector3 dummy;
     return CollisionDetection::collisionTimeForMovingPointFixedSphere(
             origin, direction, sphere, dummy);
 }
 
-
 float Ray::intersectionTime(const class Plane& plane) const {
     Vector3 dummy;
     return CollisionDetection::collisionTimeForMovingPointFixedPlane(
             origin, direction, plane, dummy);
 }
-
 
 float Ray::intersectionTime(const class Box& box) const {
     Vector3 dummy;
@@ -92,7 +84,6 @@ float Ray::intersectionTime(const class Box& box) const {
         return time;
     }
 }
-
 
 float Ray::intersectionTime(const class AABox& box) const {
     Vector3 dummy;

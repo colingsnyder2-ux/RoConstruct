@@ -21,9 +21,6 @@
 #include "ClipboardVerbs.h"
 #include "StandardVerbs.h"
 #include <string>
-
-void use(){CutVerb x(0);}
-
 #include <afxwin.h>
 #include <sstream>
 #include <algorithm>
@@ -34,6 +31,8 @@ void use(){CutVerb x(0);}
 #include "v8datamodel/Workspace.h"
 #include "v8xml/SerializerV2.h"
 #include "v8xml/XmlSerializer.h"
+
+void use(){CutVerb x(0);}
 
 using namespace RBX;
 void __cdecl collectSelection(XmlElement*, boost::shared_ptr<Instance>);

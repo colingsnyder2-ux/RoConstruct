@@ -19,6 +19,22 @@
 #include <stddef.h>
 #include "AppLeaves2008/DHTMLWindowService2008.h"
 #include "AppLeaves2008/IDEDocManager2008.h"
+#include "CRobloxDHtmlDialog.h"
+#include "util/Http.h"
+#include <exdispid.h>
+#include <afxpriv.h>
+#include <stdexcept>
+#include "AppLeaves2008/RbxDocTemplates2008.h"
+#include "CRobloxApp.h"
+#include "CRobloxCommandLineInfo.h"
+#include "util/standardout.h"
+#include <stdlib.h>
+#include <string>
+#include "CRobloxControlColorSelector.h"
+#include "v8datamodel/BrickColor.h"
+#include <G3D/Color3uint8.h>
+#include <algorithm>
+#include <ostream>
 
 int nativeDHTMLWindowServiceSize() { return sizeof(DHTMLWindowService); }
 int nativeDHTMLWindowServiceInstanceSize() { return sizeof(RBX::Instance); }
@@ -34,10 +50,6 @@ void IDEDocManagerLayout::check()
 	typedef char Objects[offsetof(IDEDocManagerLayout, objectBrowserTemplate) == 0x2c ? 1 : -1];
 }
 int nativeIDEDocManagerSize() { return sizeof(CIDEDocManager); }
-
-#include "CRobloxDHtmlDialog.h"
-#include "util/Http.h"
-#include <exdispid.h>
 
 IMPLEMENT_DYNAMIC(CRobloxDHtmlDialog, CDHtmlDialog)
 
@@ -107,9 +119,6 @@ void CRobloxDHtmlDialog::WindowClosing(BOOL, BOOL* cancel)
 		OnCancel();
 }
 
-#include <afxpriv.h>
-#include <stdexcept>
-
 void reportDocumentException(const std::exception& error);   // 00428850 (DocumentException.cpp)
 
 BOOL CIDEDocManager::DoPromptFileName(CString& fileName, UINT nIDSTitle, DWORD lFlags, BOOL bOpenFileDialog,
@@ -138,8 +147,6 @@ void CIDEDocManager::OnFileNew()
 }
 
 namespace RBX { const char* get_thread_name(); }
-#include "AppLeaves2008/RbxDocTemplates2008.h"
-#include "CRobloxApp.h"
 
 extern CRobloxApp theApp;   // 0096dbe0 (ecx of the 00449bf0 call in 0044a170)
 
@@ -210,10 +217,6 @@ CDocument* CRbxPlayDocTemplate::openDocumentFile(LPCTSTR lpszPathName, BOOL bMak
 	return pDocument;
 }
 
-#include "CRobloxCommandLineInfo.h"
-#include "util/standardout.h"
-#include <stdlib.h>
-
 extern CString applicationBaseUrlText;
 void nativeCommandLineBaseUrl(CString value)
 {
@@ -269,13 +272,6 @@ void destroyCommandLineInfo(CRobloxCommandLineInfo* info)
 {
 	info->CRobloxCommandLineInfo::~CRobloxCommandLineInfo();
 }
-
-#include <string>
-
-#include "CRobloxControlColorSelector.h"
-#include "v8datamodel/BrickColor.h"
-#include <G3D/Color3uint8.h>
-#include <algorithm>
 
 IMPLEMENT_XTP_CONTROL(CRobloxControlColorSelector, CXTPControl)
 
@@ -402,8 +398,6 @@ void CRobloxControlColorSelector::OnLButtonUp(CPoint point)
 	if (GetEnabled() && m_pParent->GetPosition() == xtpBarPopup)
 		OnClick(TRUE, point);
 }
-
-#include <ostream>
 
 // INFERRED: standalone instance of std::basic_ostream<char>::sentry::~sentry (MSVC 2008 STL).
 extern "C" void __fastcall fn_0044a3d0(std::ostream::sentry* self, int unusedEdx)

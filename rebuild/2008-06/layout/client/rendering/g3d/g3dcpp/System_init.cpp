@@ -3,6 +3,8 @@
 #include <string.h>
 #include <math.h>
 #include <intrin.h>
+#include <time.h>
+#include <string>
 
 // INFERRED: G3D::System statics (G3D 6.09 System.cpp), file-local stand-ins
 static bool g_initialized;
@@ -74,9 +76,6 @@ extern "C" void fn_00508110()
     fn_00507990();
     fn_00507840();
 }
-
-#include <time.h>
-#include <string>
 
 // INFERRED: object layout; only the FILE* at +4 is used by this function.
 struct LogFile {

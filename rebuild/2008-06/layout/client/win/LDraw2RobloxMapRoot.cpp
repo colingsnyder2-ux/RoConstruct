@@ -17,6 +17,10 @@
 // =============================================================================
 
 #include "util/LDrawMapRoot.h"
+#include "v8xml/XmlSerializer.h"
+#include <fstream>
+#include <memory>
+#include <cstdlib>
 
 extern "C" int __stdcall g(int);
 int RBX::LDraw2Lua::LDraw2RobloxMapRoot::mapColor(int a)
@@ -26,11 +30,6 @@ int RBX::LDraw2Lua::LDraw2RobloxMapRoot::mapColor(int a)
         return *(int *)((char *)p + 8);
     return 1;
 }
-
-#include "v8xml/XmlSerializer.h"
-#include <fstream>
-#include <memory>
-#include <cstdlib>
 
 static const char* nativeCString(const std::string& value) {
     const char* (std::string::*method)() const = &std::string::c_str;

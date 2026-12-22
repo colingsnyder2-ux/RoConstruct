@@ -28,7 +28,6 @@ namespace G3D {
 Box::Box() {
 }
 
-
 Box::Box(const AABox& b) {
     init(b.low(), b.high());
 }
@@ -36,7 +35,6 @@ Box::Box(const AABox& b) {
 Box::Box(class BinaryInput& b) {
 	deserialize(b);	
 }
-
 
 void Box::serialize(class BinaryOutput& b) const {
 	int i;
@@ -46,7 +44,6 @@ void Box::serialize(class BinaryOutput& b) const {
 
     // Other state can be reconstructed
 }
-
 
 void Box::deserialize(class BinaryInput& b) {
 	int i;
@@ -76,7 +73,6 @@ void Box::deserialize(class BinaryInput& b) {
          _extent.y * _extent.z +
          _extent.z * _extent.x);
 }
-
 
 Box::Box(
     const Vector3& min,
@@ -114,16 +110,13 @@ void Box::init(
     _center = (max + min) / 2;
 }
 
-
 float Box::volume() const {
     return _volume;
 }
 
-
 float Box::surfaceArea() const {
     return _area;
 }
-
 
 void Box::getLocalFrame(CoordinateFrame& frame) const {
 
@@ -135,13 +128,11 @@ void Box::getLocalFrame(CoordinateFrame& frame) const {
     frame.translation = _center;
 }
 
-
 CoordinateFrame Box::localFrame() const {
     CoordinateFrame out;
     getLocalFrame(out);
     return out;
 }
-
 
 void Box::getFaceCorners(int f, Vector3& v0, Vector3& v1, Vector3& v2, Vector3& v3) const {
     switch (f) {
@@ -174,7 +165,6 @@ void Box::getFaceCorners(int f, Vector3& v0, Vector3& v1, Vector3& v2, Vector3& 
     }
 }
 
-
 bool Box::culledBy(
     const Array<Plane>&		plane,
 	int&				    cullingPlaneIndex,
@@ -184,7 +174,6 @@ bool Box::culledBy(
 	return culledBy(plane.getCArray(), plane.size(), cullingPlaneIndex, inMask, outMask);
 }
 
-
 bool Box::culledBy(
     const Array<Plane>&		plane,
 	int&				    cullingPlaneIndex,
@@ -192,7 +181,6 @@ bool Box::culledBy(
 
 	return culledBy(plane.getCArray(), plane.size(), cullingPlaneIndex, inMask);
 }
-
 
 int Box::dummy = 0;
 
@@ -256,7 +244,6 @@ bool Box::culledBy(
     return false;
 }
 
-
 bool Box::culledBy(
     const class Plane*  plane,
     int                 numPlanes,
@@ -301,7 +288,6 @@ bool Box::culledBy(
     return false;
 }
 
-
 bool Box::contains(
     const Vector3&      point) const {
 
@@ -330,7 +316,6 @@ bool Box::contains(
 }
 
 #undef setMany
-
 
 void Box::getRandomSurfacePoint(Vector3& P, Vector3& N) const {
     float aXY = _extent.x * _extent.y;
@@ -362,7 +347,6 @@ void Box::getRandomSurfacePoint(Vector3& P, Vector3& N) const {
     }
 }
 
-
 Vector3 Box::randomInteriorPoint() const {
     Vector3 sum = _center;
 
@@ -372,7 +356,6 @@ Vector3 Box::randomInteriorPoint() const {
 
     return sum;
 }
-
 
 void Box::getBounds(class AABox& aabb) const {
 
@@ -387,7 +370,6 @@ void Box::getBounds(class AABox& aabb) const {
 
     aabb = AABox(lo, hi);
 }
-
 
 } // namespace
 

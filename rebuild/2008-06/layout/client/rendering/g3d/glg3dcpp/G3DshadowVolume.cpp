@@ -52,13 +52,11 @@ void beginMarkShadows(RenderDevice* renderDevice) {
         }
 }
 
-
 void endMarkShadows(RenderDevice* renderDevice) {
         debugAssert(inMarkShadows);
         inMarkShadows = false;
     renderDevice->popState();
 }
-
 
 /**
  Copies the source array over the dest array,
@@ -84,7 +82,6 @@ static void vertexCopy(
     }
 }
 
-
 /**
  Helper for markShadows.  Extrudes source to infinity
  away from L.
@@ -108,7 +105,6 @@ static void vertexExtrude(
         dest[i].w = 0.0f;
     }
 }
-
 
 void markShadows(
     RenderDevice*           renderDevice, 
@@ -248,6 +244,5 @@ void markShadows(
     renderDevice->endIndexedPrimitives();
 
 }
-
 
 }

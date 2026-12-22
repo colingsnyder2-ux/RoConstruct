@@ -1,5 +1,6 @@
 #include "util/MarshalWindow.h"
 #include "util/EventDataBase.h"
+#include <map>
 
 namespace RBX {
 CMarshalWindow::CMarshalWindow(DWORD thread) : references(0)
@@ -47,7 +48,6 @@ LRESULT CMarshalWindow::OnDestroy(UINT, WPARAM, LPARAM, BOOL& handled)
 
 // Narrow include: util/MarshalWindow.h (CMarshalWindow) instead of util/MarshaledListener.h, whose stray '}'
 // (core header, proposal filed) breaks every includer. The two declarations below match MarshaledListener.h exactly.
-#include <map>
 
 namespace RBX {
 CMarshalWindow* __cdecl acquireMarshalWindow();

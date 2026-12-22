@@ -143,7 +143,6 @@ void GImage::encodeBMP(
     }
 }
 
-
 void GImage::decodeBMP(
     BinaryInput&            input) {
 
@@ -434,7 +433,6 @@ void GImage::decodeBMP(
     palette = NULL;
 }
 
-
 void GImage::decodeICO(
     BinaryInput&            input) {
 
@@ -714,6 +712,5 @@ void GImage::decodeICO(
 	}
 
 }
-
 
 }

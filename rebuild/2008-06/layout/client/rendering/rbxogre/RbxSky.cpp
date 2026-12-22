@@ -18,10 +18,6 @@
 
 #include <vector>
 #include <OgreVector3.h>
-
-template class std::vector<Ogre::Vector3>;
-template class std::vector<float>;
-
 #include "OgreRbx/RbxSky2008.h"
 #include "OgreRbx/VisualEngine2008.h"
 #include <OgreSceneManager.h>
@@ -52,6 +48,9 @@ template class std::vector<float>;
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
+
+template class std::vector<Ogre::Vector3>;
+template class std::vector<float>;
 
 namespace Ogre
 {

@@ -2,6 +2,7 @@
 #include "CContent.h"
 #include "LogManager.h"
 #include "util/Http.h"
+#include "util/NativeContentProvider.h"
 
 typedef char HttpSizeCheck[sizeof(RBX::Http) == 0x38 ? 1 : -1];
 
@@ -31,7 +32,6 @@ HRESULT __stdcall CContent::Upload(BSTR url) {
 //   * Creatable<Instance>::create<ContentProvider>() 0041e5d0 (120 B; ServiceProvider::create reaches it, there is no
 //     Creator: ContentProvider is DescribedNonCreatable);
 //   * Name::doDeclare<sContentProvider>() 0041dfe0 and callDoDeclare 0041e0f0.
-#include "util/NativeContentProvider.h"
 
 namespace RBX
 {

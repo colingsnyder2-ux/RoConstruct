@@ -5,6 +5,7 @@
 #pragma float_control(precise, off)
 #include <algorithm>
 #include <utility>
+#include <stdlib.h>
 
 // INFERRED: func_00678880 is std::_Median(first, mid, last) on float*; the
 // 7-arg signature in the prompt is replaced by the 3 args the call site pushes.
@@ -75,8 +76,6 @@ extern "C" void fn_006789e0(std::pair<float*, float*>* out, float* _First, float
             std::iter_swap(_Gfirst++, --_Glast);
     }
 }
-
-#include <stdlib.h>
 
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 

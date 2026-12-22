@@ -25,6 +25,7 @@
 #include "AppLeaves2008/RBXImage2008.h"
 #include <XTToolkitPro.h>
 #include <cstring>
+#include <algorithm>
 // Interface subset of native G3D/GImage.h and Color4uint8.h (as the mined unit roc_espeon_nativepngrowsource). Layout and ctor verified by 005105b0.
 namespace G3D {
 struct Color4uint8 { unsigned char r,g,b,a; };
@@ -38,7 +39,6 @@ public:
  Color4uint8* pixel4(){return reinterpret_cast<Color4uint8*>(_byte);}
 };
 }
-#include <algorithm>
 
 #undef FreeResource
 extern "C" __declspec(dllimport) BOOL WINAPI FreeResource(HGLOBAL);

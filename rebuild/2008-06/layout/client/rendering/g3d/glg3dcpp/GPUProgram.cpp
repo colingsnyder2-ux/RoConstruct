@@ -55,11 +55,9 @@ void GPUProgram::ArgList::set(const std::string& var, const TextureRef& val) {
 
 }
 
-
 void GPUProgram::ArgList::set(const std::string& var, const CoordinateFrame& val) {
     set(var, Matrix4(val));
 }
-
 
 void GPUProgram::ArgList::set(const std::string& var, const Matrix4& val) {
     alwaysAssertM(! argTable.containsKey(var), std::string("Cannot set variable \"") + var + "\" more than once");
@@ -73,7 +71,6 @@ void GPUProgram::ArgList::set(const std::string& var, const Matrix4& val) {
     argTable.set(var, arg);
 }
 
-
 void GPUProgram::ArgList::set(const std::string& var, const Vector4& val) {
     alwaysAssertM(! argTable.containsKey(var), std::string("Cannot set variable \"") + var + "\" more than once");
 
@@ -82,7 +79,6 @@ void GPUProgram::ArgList::set(const std::string& var, const Vector4& val) {
     arg.vector[0] = val;
     argTable.set(var, arg);
 }
-
 
 void GPUProgram::ArgList::set(const std::string& var, const Vector3& val) {
     alwaysAssertM(! argTable.containsKey(var), std::string("Cannot set variable \"") + var + "\" more than once");
@@ -94,7 +90,6 @@ void GPUProgram::ArgList::set(const std::string& var, const Vector3& val) {
 
 }
 
-
 void GPUProgram::ArgList::set(const std::string& var, const Vector2& val) {
     alwaysAssertM(! argTable.containsKey(var), std::string("Cannot set variable \"") + var + "\" more than once");
 
@@ -103,7 +98,6 @@ void GPUProgram::ArgList::set(const std::string& var, const Vector2& val) {
     arg.vector[0] = Vector4(val, 0, 0);
     argTable.set(var, arg);
 }
-
 
 void GPUProgram::ArgList::set(const std::string& var, float          val) {
     alwaysAssertM(! argTable.containsKey(var), std::string("Cannot set variable \"") + var + "\" more than once");
@@ -114,19 +108,16 @@ void GPUProgram::ArgList::set(const std::string& var, float          val) {
     argTable.set(var, arg);
 }
 
-
 void GPUProgram::ArgList::clear() {
     argTable.clear();
 }
 
 ///////////////////////////////////////////////////
 
-
 GPUProgram::GPUProgram(
     const std::string&  _name,
     const std::string&  _filename) : name(_name), filename(_filename) {
 }
-
 
 GLenum GPUProgram::getUnitFromCode(const std::string& code, Extension& extension) {
 
@@ -148,13 +139,11 @@ GLenum GPUProgram::getUnitFromCode(const std::string& code, Extension& extension
 
         return GL_VERTEX_PROGRAM_NV;
 
-
     } if (beginsWith(code, "!!VP1.0")) {
 
 		extension = NVIDIA;
 
         return GL_VERTEX_PROGRAM_NV;
-
 
     } if (beginsWith(code, "!!FP1.0")) {
 
@@ -162,13 +151,11 @@ GLenum GPUProgram::getUnitFromCode(const std::string& code, Extension& extension
 
         return GL_FRAGMENT_PROGRAM_NV;
 
-
     } if (beginsWith(code, "!!FP1.1")) {
 
 		extension = NVIDIA;
 
         return GL_FRAGMENT_PROGRAM_NV;
-
 
     } if (beginsWith(code, "!!FP2.0")) {
 
@@ -176,12 +163,10 @@ GLenum GPUProgram::getUnitFromCode(const std::string& code, Extension& extension
 
         return GL_FRAGMENT_PROGRAM_NV;
 
-
     } else {
         return GL_NONE;
     }
 }
-
 
 void GPUProgram::genPrograms(int num, unsigned int* id) const {
 
@@ -197,7 +182,6 @@ void GPUProgram::genPrograms(int num, unsigned int* id) const {
     }
 }
 
-
 void GPUProgram::deletePrograms(int num, unsigned int* id) const {
 
     switch (extension) {
@@ -210,7 +194,6 @@ void GPUProgram::deletePrograms(int num, unsigned int* id) const {
         break;
     }
 }
-
 
 void GPUProgram::bindProgram(int unit, unsigned int glProgram) const {
     switch (extension) {
@@ -226,7 +209,6 @@ void GPUProgram::bindProgram(int unit, unsigned int glProgram) const {
     }
 }
 
-
 void GPUProgram::loadProgram(const std::string& code) const {
     switch (extension) {
     case NVIDIA:
@@ -239,7 +221,6 @@ void GPUProgram::loadProgram(const std::string& code) const {
     }
 }
 
-
 void GPUProgram::loadConstant(int slot, const Vector4& value) const {
     switch (extension) {
     case NVIDIA:
@@ -251,7 +232,6 @@ void GPUProgram::loadConstant(int slot, const Vector4& value) const {
         break;
     }
 }
-
 
 void GPUProgram::getProgramError(int& pos, const unsigned char*& msg) const {
 
@@ -267,7 +247,6 @@ void GPUProgram::getProgramError(int& pos, const unsigned char*& msg) const {
         break;
     }
 }
-
 
 void GPUProgram::reload(const std::string& _code) {
     std::string code = _code;
@@ -410,28 +389,23 @@ LOADSHADER:
     glPopAttrib();
 }
 
-
 GPUProgram::~GPUProgram() {
     deletePrograms(1, &glProgram);
     glProgram = 0;
 }
 
-
 GLuint GPUProgram::getOpenGLID() const {
     return glProgram;
 }
-
 
 void GPUProgram::bind() {
     glEnable(unit);
     bindProgram(unit, glProgram);
 }
 
-
 void GPUProgram::disable() {
     glDisable(unit);
 }
-
 
 void GPUProgram::setArgs(RenderDevice* renderDevice, const ArgList& args) {
     int numVariables = 0;
@@ -516,14 +490,11 @@ void GPUProgram::setArgs(RenderDevice* renderDevice, const ArgList& args) {
 
 }
 
-
 ////////////////////////////////////////////////////////////////////////////////////////
-
 
 bool GPUProgram::BindingTable::symbolMatch(const Token& t, const std::string& s) {
     return (t.type() == Token::SYMBOL) && (t.string() == s);
 }
-
 
 bool GPUProgram::BindingTable::consumeSymbol(TextInput& ti, const std::string& s) {
     Token t = ti.peek();
@@ -535,7 +506,6 @@ bool GPUProgram::BindingTable::consumeSymbol(TextInput& ti, const std::string& s
     }
 }
 
-
 void GPUProgram::BindingTable::nvBind(GLenum target) const {
     for (int b = 0; b < bindingArray.size(); ++b) {
         const Binding& binding = bindingArray[b];
@@ -546,8 +516,6 @@ void GPUProgram::BindingTable::nvBind(GLenum target) const {
     }
 }
 
-
-
 void GPUProgram::BindingTable::arbBind(GLenum target) const {
     for (int b = 0; b < bindingArray.size(); ++b) {
         const Binding& binding = bindingArray[b];
@@ -557,7 +525,6 @@ void GPUProgram::BindingTable::arbBind(GLenum target) const {
         }
     }
 }
-
 
 bool GPUProgram::CgType(const std::string& s, GPUProgram::Type& t) {
 
@@ -594,8 +561,6 @@ bool GPUProgram::CgType(const std::string& s, GPUProgram::Type& t) {
 	return true;
 }
 
-
-
 std::string GPUProgram::toString(const Type& t) {
 
 	switch (t) {
@@ -628,10 +593,8 @@ std::string GPUProgram::toString(const Type& t) {
 	return "** unknown type**";
 }
 
-
 void GPUProgram::BindingTable::parseVariable(TextInput& ti) {
 	std::string name;
-
 
     // #var float4 osLight :  : c[4] : 1 : 1
     // #var float3 vin.v0 : $vin.POSITION : ATTR0 : 2 : 1
@@ -643,7 +606,6 @@ void GPUProgram::BindingTable::parseVariable(TextInput& ti) {
     // get the binding's type
     ti.readSymbol();
     Type type;
-
 
     if (! CgType(t.string(), type)) {
         alwaysAssertM(false, std::string("Unsupported type: \"") + t.string() + "\"");
@@ -731,7 +693,6 @@ abort:
 	;// Jump here if anything unexpected is encountered during parsing
 }
 
-
 void GPUProgram::BindingTable::parseConstant(TextInput& ti) {
     if (consumeSymbol(ti, "c") && consumeSymbol(ti, "[")) {
         // constant
@@ -755,7 +716,6 @@ void GPUProgram::BindingTable::parseConstant(TextInput& ti) {
         }
     }
 }
-
 
 void GPUProgram::BindingTable::parse(const std::string& code) {
     bindingArray.resize(0);
@@ -787,7 +747,6 @@ void GPUProgram::BindingTable::parse(const std::string& code) {
         }
     }
 }
-
 
 }
 

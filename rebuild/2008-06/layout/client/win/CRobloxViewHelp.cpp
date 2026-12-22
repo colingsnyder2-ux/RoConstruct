@@ -1,5 +1,7 @@
 #include "CRobloxView.h"
 #include <algorithm>
+#include "Network/Players.h"
+#include "v8datamodel/DataModel.h"
 
 // Helpers in the browser-view unit: 004060d0 builds the site address, 0040e160 appends a path,
 // 0040f050 opens the popup window for it.
@@ -18,9 +20,6 @@ void CRobloxView::showHelp() {
     client.bottom = std::min(480, height) - client.top;
     showBrowserPopup(client, &window, applicationBaseUrl() + "/Game/Help.aspx", NULL);
 }
-
-#include "Network/Players.h"
-#include "v8datamodel/DataModel.h"
 
 // onEvent (00459d60) lives in CRobloxViewRecovery.cpp; this unit holds updateReflector only.
 

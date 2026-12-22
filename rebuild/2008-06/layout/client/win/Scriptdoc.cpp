@@ -24,6 +24,11 @@
 #include "v8tree/Instance.h"
 #include "v8tree/PropertyChanged.h"
 #include "util/RunStateOwner.h"
+#include "CScriptDoc.h"
+#include "util/NativeContentProvider.h"
+#include "v8datamodel/DataModel.h"
+#include "v8datamodel/Workspace.h"
+#include "tool/ShootTools.h"
 
 namespace RBX
 {
@@ -67,8 +72,6 @@ template class std::_Vector_iterator<RBX::MarshaledListener<RBX::RunService,enum
 template class std::vector<RBX::MarshaledListener<RBX::Instance,RBX::PropertyChanged,RBX::Instance,RBX::PropertyChanged>::EventData *,std::allocator<RBX::MarshaledListener<RBX::Instance,RBX::PropertyChanged,RBX::Instance,RBX::PropertyChanged>::EventData *> >;
 template class std::vector<RBX::MarshaledListener<RBX::RunService,enum RBX::RunState,RBX::RunService,enum RBX::RunState>::EventData *,std::allocator<RBX::MarshaledListener<RBX::RunService,enum RBX::RunState,RBX::RunService,enum RBX::RunState>::EventData *> >;
 
-#include "CScriptDoc.h"
-
 // CNullDoc::CNullDoc is inline in the original: CNullDoc::CreateObject 00433310 and CScriptDoc::CreateObject
 // 004647b0 call CDocument::CDocument directly and store only the most-derived vtable. CBrowserDoc.h declares it
 // without a body (shared header, not edited), so the empty inline body is supplied here.
@@ -108,9 +111,4 @@ extern "C" void* fn_004651c0(Node* node)
     }
     return 0;
 }
-
-#include "util/NativeContentProvider.h"
-#include "v8datamodel/DataModel.h"
-#include "v8datamodel/Workspace.h"
-#include "tool/ShootTools.h"
 

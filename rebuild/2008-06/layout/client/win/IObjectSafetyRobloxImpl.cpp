@@ -18,6 +18,13 @@
 
 #include <afx.h>
 #include "CApp2008.h"
+#include "CWorkspace.h"
+#include <afxwin.h>
+#include <servprov.h>
+#include <exdisp.h>
+#include <shlguid.h>
+#include <urlmon.h>
+#include <objsafe.h>
 
 #ifdef NATIVE_CAPP_CREATEGAME_PENDING
 #include "CRobloxApp.h"
@@ -77,8 +84,6 @@ STDMETHODIMP CApp::CreateGame(WINDOW_TYPE type, IWorkspace** result)
 }
 #endif
 
-#include "CWorkspace.h"
-
 template<class T, DWORD Supported>
 HRESULT __stdcall IObjectSafetyRobloxImpl<T, Supported>::GetInterfaceSafetyOptions(
 	REFIID iid, DWORD* supported, DWORD* enabled)
@@ -119,8 +124,6 @@ HRESULT __stdcall IObjectSafetyRobloxImpl<T, Supported>::SetInterfaceSafetyOptio
 	return S_OK;
 }
 
-#include <afxwin.h>
-
 HRESULT validateWorkspaceSiteZone(const wchar_t*, DWORD);
 HRESULT reportWorkspaceSiteError(REFCLSID, const char*, HRESULT);
 extern const CLSID workspaceSiteErrorContext;
@@ -146,11 +149,6 @@ HRESULT IObjectSafetyRobloxImpl<T, Supported>::checkSite()
 	return S_OK;
 }
 
-#include <servprov.h>
-#include <exdisp.h>
-#include <shlguid.h>
-#include <urlmon.h>
-
 template<class T, DWORD Supported>
 HRESULT IObjectSafetyRobloxImpl<T, Supported>::getSiteUrl(ATL::CComBSTR& url, DWORD& zone)
 {
@@ -169,8 +167,6 @@ HRESULT IObjectSafetyRobloxImpl<T, Supported>::getSiteUrl(ATL::CComBSTR& url, DW
 	if (FAILED(result)) return result;
 	return S_OK;
 }
-
-#include <objsafe.h>
 
 // Explicit specialization for CApp, Supported=1
 

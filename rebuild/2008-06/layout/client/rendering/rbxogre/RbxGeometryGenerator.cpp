@@ -20,6 +20,18 @@
 #include "OgreRbx/GeometryCreate2008.h"
 #include <OgreSubMesh.h>
 #include <OgreHardwareBufferManager.h>
+#include "OgreRbx/GeometryBuilder2008.h"
+#include <OgreRoot.h>
+#include <OgreRenderSystem.h>
+#include <vector>
+#include <OgreVertexIndexData.h>
+#include <OgreAxisAlignedBox.h>
+#include <cmath>
+#include <OgrePrerequisites.h>
+#include <OgreVector3.h>
+#include "OgreRbx/RbxSubMesh2008.h"
+#include <OgreLogManager.h>
+#include <OgreStringConverter.h>
 
 namespace Ogre
 {
@@ -46,10 +58,6 @@ SubMesh* GeometryBuilder::createIndices(const MeshPtr& mesh, const unsigned shor
 }
 
 #undef OGRE_NONCLIENT_BUILD
-#include "OgreRbx/GeometryBuilder2008.h"
-#include <OgreRoot.h>
-#include <OgreRenderSystem.h>
-#include <vector>
 
 namespace RBX
 {
@@ -118,9 +126,6 @@ Ogre::VertexData* OgreUtil::createVertexData(const Ogre::Vector3* positions, uns
 }
 
 #undef OGRE_NONCLIENT_BUILD
-#include <OgreVertexIndexData.h>
-#include <OgreAxisAlignedBox.h>
-#include <cmath>
 
 namespace Ogre
 {
@@ -162,16 +167,11 @@ void GeometryBuilder::update(MeshPtr& mesh, const float* vertices, unsigned vert
 }
 
 #undef OGRE_NONCLIENT_BUILD
-#include <OgrePrerequisites.h>
-#include <OgreVector3.h>
 
 // INFERRED: 0067c130 inlines box construction but imports Vector3::length (unlike 0067bcc0).
 #pragma push_macro("inline")
 #define inline __forceinline
 #pragma pop_macro("inline")
-#include "OgreRbx/RbxSubMesh2008.h"
-#include <OgreLogManager.h>
-#include <OgreStringConverter.h>
 
 namespace Ogre
 {

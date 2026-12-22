@@ -59,7 +59,6 @@ void GImage::RGBtoRGBA(
     }
 }
 
-
 void GImage::RGBtoBGRA(
     const uint8*    in,
     uint8*          out,
@@ -75,7 +74,6 @@ void GImage::RGBtoBGRA(
         out[i4 + 3] = 255; 
     }
 }
-
 
 void GImage::RGBtoBGR(
     const uint8*    in,
@@ -95,7 +93,6 @@ void GImage::RGBtoBGR(
     }
 }
 
-
 void GImage::RGBxRGBtoRGBA(
     const uint8*            colorRGB,
     const uint8*            alphaRGB,
@@ -113,7 +110,6 @@ void GImage::RGBxRGBtoRGBA(
     }
 }
 
-
 void GImage::RGBtoARGB(
     const uint8*            in,
     uint8*                  out,
@@ -129,7 +125,6 @@ void GImage::RGBtoARGB(
         out[i4 + 3] = in[i3 + 2];
     }
 }
-
 
 void GImage::flipRGBVertical(
     const uint8*            in,
@@ -157,7 +152,6 @@ void GImage::flipRGBVertical(
 
     System::free(temp);
 }
-
 
 void GImage::flipRGBAVertical(
     const uint8*            in,
@@ -235,7 +229,6 @@ void GImage::decode(
     debugAssert(_byte != NULL);
 }
 
-
 // dedup: GImage::decodePCX defined in Fn_0050d800.obj
 GImage::Format GImage::resolveFormat(const std::string&  filename) {
     BinaryInput b(filename, G3D_LITTLE_ENDIAN);
@@ -245,7 +238,6 @@ GImage::Format GImage::resolveFormat(const std::string&  filename) {
 
     return resolveFormat(filename, b.getCArray(), b.size(), AUTODETECT);
 }
-
 
 GImage::Format GImage::resolveFormat(
     const std::string&  filename,
@@ -337,7 +329,6 @@ GImage::Format GImage::resolveFormat(
     return UNKNOWN;
 }
 
-
 GImage::GImage(
     const std::string&  filename,
     Format              format) : 
@@ -348,7 +339,6 @@ GImage::GImage(
     
     load(filename, format);
 }
-
 
 void GImage::load(
     const std::string&  filename,
@@ -368,7 +358,6 @@ void GImage::load(
     }
 }
 
-
 GImage::GImage(
     const uint8*        data,
     int                 length,
@@ -381,7 +370,6 @@ GImage::GImage(
     decode(b, resolveFormat("", data, length, format));
 }
 
-
 GImage::GImage(
     int                 width,
     int                 height,
@@ -390,7 +378,6 @@ GImage::GImage(
     _byte = NULL;
     resize(width, height, channels);
 }
-
 
 void GImage::resize(
     int                 width,
@@ -411,7 +398,6 @@ void GImage::resize(
     debugAssert(isValidHeapPointer(_byte));
 }
 
-
 void GImage::_copy(
     const GImage&       other) {
 
@@ -426,18 +412,15 @@ void GImage::_copy(
     memcpy(_byte, other._byte, s);
 }
 
-
 GImage::GImage(
     const GImage&        other) : _byte(NULL) {
 
     _copy(other);
 }
 
-
 GImage::~GImage() {
     clear();
 }
-
 
 void GImage::clear() {
     width = 0;
@@ -446,12 +429,10 @@ void GImage::clear() {
     _byte = NULL;
 }
 
-
 GImage& GImage::operator=(const GImage& other) {
     _copy(other);
     return *this;
 }
-
 
 bool GImage::copySubImage(
     GImage & dest, const GImage & src,
@@ -472,7 +453,6 @@ bool GImage::copySubImage(
 
     return true;
 }
-
 
 bool GImage::pasteSubImage(
     GImage & dest, const GImage & src,
@@ -502,13 +482,11 @@ bool GImage::pasteSubImage(
     return true;
 }
 
-
 bool GImage::supportedFormat(
     const std::string& format) {
 
     return (stringToFormat(format) != UNKNOWN);
 }
-
 
 GImage::Format GImage::stringToFormat(
     const std::string& format) {
@@ -534,7 +512,6 @@ GImage::Format GImage::stringToFormat(
     }
 }
 
-
 void GImage::save(
     const std::string& filename,
     Format             format) const {
@@ -543,7 +520,6 @@ void GImage::save(
     encode(resolveFormat(filename, NULL, 0, format), b);
     b.commit(false);
 }
-
 
 void GImage::encode(
     Format              format,
@@ -560,7 +536,6 @@ void GImage::encode(
 
     out.commit(outData);
 }
-
 
 void GImage::encode(
     Format              format,
@@ -612,7 +587,6 @@ GImage GImage::insertRedAsAlpha(const GImage& alpha) const {
     return out;
 }
 
-
 GImage GImage::stripAlpha() const {
     GImage out(width, height, 3);
 
@@ -625,11 +599,9 @@ GImage GImage::stripAlpha() const {
     return out;
 }
 
-
 int GImage::sizeInMemory() const {
 	return sizeof(GImage) + width * height * channels;
 }
-
 
 void GImage::computeNormalMap(
     const GImage&       bump,
@@ -654,14 +626,12 @@ void GImage::computeNormalMap(
             // Index into bump map *byte*
             int j = stride * i;
 
-
             Vector3 delta;
 
             // Get a value from B (with wrapping lookup) relative to (x, y)
             // and divide by 255
             #define height(DX, DY) ((B[(((DX + x + w) % w) + \
                                         ((DY + y + h) % h) * w) * stride]) / 255.0)
-
 
             // Sobel filter to compute the normal.  
             //
@@ -680,7 +650,6 @@ void GImage::computeNormalMap(
                         height(-1,  1) * -1 + height( 1,  1) * 1);
 
             delta.z = 1.0;
-
 
             delta = delta.direction();
 
@@ -710,8 +679,6 @@ void GImage::computeNormalMap(
         }
     }
 }
-
-
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -754,7 +721,6 @@ void GImage::convertToL8() {
         alwaysAssertM(false, "Bad number of channels in input image");
     }
 }
-
 
 void GImage::convertToRGBA() {
     switch(channels) {
@@ -801,7 +767,6 @@ void GImage::convertToRGBA() {
     }
 }
 
-
 void GImage::convertToRGB() {
     switch(channels) {
     case 1:
@@ -844,7 +809,6 @@ void GImage::convertToRGB() {
     }
 }
 
-
 void GImage::R8G8B8_to_Y8U8V8(int width, int height, const uint8* _in, uint8* _out) {
     const Color3uint8* in = reinterpret_cast<const Color3uint8*>(_in);
     Color3uint8* out = reinterpret_cast<Color3uint8*>(_out);
@@ -860,8 +824,6 @@ void GImage::R8G8B8_to_Y8U8V8(int width, int height, const uint8* _in, uint8* _o
     }
 }
 
-
-
 void GImage::Y8U8V8_to_R8G8B8(int width, int height, const uint8* _in, uint8* _out) {
     const Color3uint8* in = reinterpret_cast<const Color3uint8*>(_in);
     Color3uint8* out = reinterpret_cast<Color3uint8*>(_out);
@@ -876,7 +838,6 @@ void GImage::Y8U8V8_to_R8G8B8(int width, int height, const uint8* _in, uint8* _o
         ++out;
     }
 }
-
 
 void GImage::makeCheckerboard(GImage& im, int checkerSize, const Color4uint8& A, const Color4uint8& B) {
     for (int y = 0; y < im.height; ++y) {

@@ -21,14 +21,14 @@
 #ifdef NATIVE_DXUSERINPUT_TOOLBOX_PENDING
 #include <afxwin.h>
 #include "util/Events.h"
-using namespace RBX; // MarshaledListener.h names Listener<> unqualified at global scope
 #include "CMainFrame.h"
+#include "v8datamodel/DataModel.h"
+#include "v8tree/Verb.h"
+using namespace RBX; // MarshaledListener.h names Listener<> unqualified at global scope
 #endif
 #include "util/DxUserInput.h"
 #include "util/standardout.h"
 #ifdef NATIVE_DXUSERINPUT_TOOLBOX_PENDING
-#include "v8datamodel/DataModel.h"
-#include "v8tree/Verb.h"
 #endif
 
 namespace RBX

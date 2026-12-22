@@ -10,6 +10,7 @@
 #include <boost/ref.hpp>
 #include <algorithm>
 #include <string>
+#include "reflection/type.h"
 
 IMPLEMENT_DYNCREATE(CDeclarationView, CHtmlView)
 
@@ -200,6 +201,4 @@ void CDeclarationView::showDescriptor(const RBX::Reflection::Descriptor* descrip
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class ATL::CComPtrBase<IHTMLStyle>;
-
-#include "reflection/type.h"
 

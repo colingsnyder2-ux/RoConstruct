@@ -46,6 +46,8 @@ extern "C" void fn_0067cb30(SortElem8* first, SortElem8* last)
 }
 
 #include <algorithm>
+#include <string>
+#include "G3D/BinaryInput.h"
 
 // INFERRED: 8-byte element ordered by the float at +4 (fld dword [e+4]); the
 // callee name says double*, but the compares are 32-bit float loads.
@@ -132,8 +134,6 @@ extern "C" void __fastcall fn_0067da50(char* self, int unusedEdx, void* listener
     fn_004213a0(self + 0xd8, 0, &local);
 }
 
-#include <string>
-
 // INFERRED: font layout from offsets only: char widths at +0, cell size at +0x200/+0x204
 struct FontObj {
     int widths[128];
@@ -203,8 +203,6 @@ extern "C" void __fastcall fn_00684640(char* self, int unusedEdx, float* out,
         out[1] = (float)s;
     }
 }
-
-#include "G3D/BinaryInput.h"
 
 namespace G3D {
 // INFERRED: not declared in the native headers; signature from mangled callee name

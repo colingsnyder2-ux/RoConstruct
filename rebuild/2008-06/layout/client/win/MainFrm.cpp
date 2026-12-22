@@ -1,4 +1,26 @@
 #include "CMainFrame.h"
+#include "CPatchedControlComboBox.h"
+#include "CRobloxControlColorSelector.h"
+#include "CWrapperView.h"
+#include "COutputView.h"
+#include "CRobloxReportView.h"
+#include "CWebToolbox.h"
+#include "CDataModelPropGrid.h"
+#include "util/standardout.h"
+#include "util/boost.hpp"
+#include <G3D/Vector2int16.h>
+#include "CRenderSettings.h"
+#include "v8datamodel/BrickColor.h"
+#include "v8datamodel/ToolsPart.h"
+#include <G3D/Color3uint8.h>
+#include "LoginRenewer.h"
+#include "MyXTPCommandBars.h"
+#include "v8datamodel/DataModel.h"
+#include "v8datamodel/Selection.h"
+#include "v8datamodel/Accoutrement.h"
+#include "util/Object.h"
+#include "CRobloxApp.h"
+#include "util/Name.h"
 
 extern bool nativeLockA, nativeLockB, nativeLockC;
 
@@ -29,14 +51,6 @@ void CMainFrame::handle_430bd0()
         hideEditorChrome();
     }
 }
-
-#include "CPatchedControlComboBox.h"
-#include "CRobloxControlColorSelector.h"
-#include "CWrapperView.h"
-#include "COutputView.h"
-#include "CRobloxReportView.h"
-#include "CWebToolbox.h"
-#include "CDataModelPropGrid.h"
 
 // Report pane view (docking pane 0x8c): only its runtime class is used here.
 class CRobloxReportPaneView : public CRobloxReportView { DECLARE_DYNCREATE(CRobloxReportPaneView) };
@@ -227,9 +241,6 @@ void CMainFrame::handle_42fbf0()
 }
 
 // (OnClose 00431f10 needs CString::operator PCXSTR out of line; hideEditorChrome 004309f0, showEditorChrome 00430f50)
-#include "util/standardout.h"
-#include "util/boost.hpp"
-#include <G3D/Vector2int16.h>
 
 void CMainFrame::showDockPane(int id, CRect bounds, XTPDockingPaneDirection direction)
 {
@@ -323,8 +334,6 @@ void CMainFrame::OnWindowPosChanging(WINDOWPOS* position)
     if (stateF8 && !stateFA) position->flags |= SWP_NOSIZE | SWP_NOMOVE;
 }
 
-#include "CRenderSettings.h"
-
 void CMainFrame::OnGetMinMaxInfo(MINMAXINFO* info)
 {
     Default();
@@ -365,8 +374,6 @@ void CMainFrame::hideEditorChrome()
         state104 = true;
     }
 }
-
-
 
 void CMainFrame::exchangeLayout(CXTPPropExchange* px, int mode)
 {
@@ -418,10 +425,6 @@ void CMainFrame::updateMonitor()
     if (!monitor) RBX::StandardOut::singleton()->print(RBX::MESSAGE_WARNING, "CMainFrameFrameWnd::getMonitorInfo MonitorFromWindow returned NULL");
 }
 
-#include "v8datamodel/BrickColor.h"
-#include "v8datamodel/ToolsPart.h"
-#include <G3D/Color3uint8.h>
-
 IMPLEMENT_DYNAMIC(CMainFrame, CXTPMDIFrameWnd)
 
 void CMainFrame::onEvent(const RBX::FillToolColor*, RBX::BrickColor color)
@@ -451,9 +454,6 @@ void CMainFrame::handle_4300d0(CCmdUI* ui)
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class CArray<CXTPControl *,CXTPControl *>;
-
-#include "LoginRenewer.h"
-#include "MyXTPCommandBars.h"
 
 void InitializeAllIcons(CXTPImageManager*);
 UINT nativeStatusIndicators[] = {0, 0xbb, 0xbe, 0xd1, 0xbc, 0xbd};
@@ -490,9 +490,6 @@ int CMainFrame::OnCreate(LPCREATESTRUCT create)
     keepAlive.reset(new LoginRenewer());
     return 0;
 }
-
-#include "v8datamodel/DataModel.h"
-#include "v8datamodel/Selection.h"
 
 void CDataModelPropGrid::update(boost::shared_ptr<RBX::DataModel> model,
                               boost::shared_ptr<RBX::DataModel>)
@@ -565,8 +562,6 @@ bool CMainFrame::initializeToolbars(bool loadIcons)
 }
 
 // 004325a0 ?create@Creator@?$FactoryProduct@VAccoutrement@RBX@@VInstance@2@$1?sAccoutrement@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject: explicit template instantiation (template_instances.py, byte-proved standalone)
-#include "v8datamodel/Accoutrement.h"
-#include "util/Object.h"
 
 namespace RBX
 {
@@ -578,8 +573,6 @@ namespace RBX
 	}
 }
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Accoutrement, RBX::Instance, RBX::sAccoutrement>::Creator::create() const;
-
-#include "CRobloxApp.h"
 
 void CMainFrame::handle_42ecf0()
 {
@@ -593,10 +586,7 @@ BOOL CMainFrame::showFrame(int command)
     return ShowWindow(command) != FALSE;
 }
 
-
-
 // 00432520: real name from the identity registry; body byte-proved against the native headers (named lane)
-#include "util/Name.h"
 
 namespace RBX {
 

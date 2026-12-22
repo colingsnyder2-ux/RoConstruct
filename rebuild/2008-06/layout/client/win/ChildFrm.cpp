@@ -17,6 +17,8 @@
 // =============================================================================
 
 #include "CChildFrame.h"
+#include "CMainFrame.h"
+#include "CRenderSettings.h"
 
 IMPLEMENT_DYNCREATE(CChildFrame, CMDIChildWnd)
 
@@ -65,9 +67,6 @@ IMPLEMENT_DYNCREATE(CRbxChildFrame, CChildFrame)
 BEGIN_MESSAGE_MAP(CRbxChildFrame, CChildFrame)
     ON_WM_GETMINMAXINFO()
 END_MESSAGE_MAP()
-
-#include "CMainFrame.h"
-#include "CRenderSettings.h"
 
 void CRbxChildFrame::OnGetMinMaxInfo(MINMAXINFO* lpMMI)
 {

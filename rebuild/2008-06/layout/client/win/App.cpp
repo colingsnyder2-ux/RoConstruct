@@ -4,6 +4,7 @@
 #include "CRobloxApp.h"
 #include "ErrorUploaderState.h"
 #include "v8datamodel/DebugSettings.h"
+#include "CWorkspace.h"
 
 extern CRobloxApp theApp;
 
@@ -85,6 +86,5 @@ STDMETHODIMP CApp::ClearFileCache()
 OBJECT_ENTRY_AUTO(CLSID_App, CApp)
 
 // Workspace COM object map entry, inactive pending object-map and provider selection proof.
-#include "CWorkspace.h"
 
 OBJECT_ENTRY_AUTO(CLSID_Workspace, CWorkspace)

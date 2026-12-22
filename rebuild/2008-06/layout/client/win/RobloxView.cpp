@@ -25,13 +25,15 @@
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/ChangeHistoryService.h"
+#include "ViewVerbs.h"
+#include "Network/Players.h"
+#include <afxwin.h>
+#include <G3D/System.h>
 
 // Inline in the original, as in CRobloxDoc.cpp.
 inline const RBX::Name& RBX::Verb::getName() const { return name; }
 
 void reportViewException(const std::exception&);
-
-#include "ViewVerbs.h"
 
 // Inline in the original; same shape as CRobloxDoc::bindExisting.
 inline void CRobloxView::bindName(UINT id, const RBX::Name& source) {
@@ -100,8 +102,6 @@ void CRobloxView::OnInitialUpdate() {
 		reportViewException(error);                                   // 0044aa70
 	}
 }
-
-#include "Network/Players.h"
 
 class CRobloxDoc;
 void setActiveDocument(bool active, CRobloxDoc* document);
@@ -302,9 +302,6 @@ void CRobloxView::onEvent(const RBX::Network::Players *, RBX::SuperSafeChanged)
 {
 	::PostMessageA(m_hWnd, 0x46b, 0, 0);
 }
-
-#include <afxwin.h>
-#include <G3D/System.h>
 
 namespace RBX { namespace Network {
 		class Client { public: static bool clientIsPresent(const Instance*, bool); };
