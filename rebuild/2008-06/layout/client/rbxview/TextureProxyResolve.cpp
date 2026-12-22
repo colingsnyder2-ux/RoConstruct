@@ -15,7 +15,7 @@
 #include <vector>
 #include <cstdio>
 #include <cstring>
-// INFERRED: helper names/signatures from server-exact resolve analog; require original reference proof.
+// INFERRED: helper names/signatures from resolve analog; require original reference proof.
 #define NDEBUG 1
 #include <assert.h>
 #include <windows.h>

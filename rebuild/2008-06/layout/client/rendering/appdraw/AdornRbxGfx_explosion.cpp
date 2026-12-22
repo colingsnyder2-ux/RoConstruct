@@ -1,5 +1,5 @@
 // native-flags: /O2 /GS- /EHsc /MD /fp:fast
-// ExplosionFix2008: server-exact AdornRbxGfx::explosion (src/2008-06/00675360.cpp, 100% masked).
+// ExplosionFix2008: AdornRbxGfx::explosion.
 // Stand-in class ExplosionAdornRecovery bridged to canonical AdornRbxGfx::explosion; statics
 // bridged to the canonical TU statics (_explosionMaterial*). Body stripped from AdornRbxGfxBounds_0066fe30.cpp.
 // roc 2008-06 00675360  unit: RBX::AdornRbxGfx  size: 4379 bytes

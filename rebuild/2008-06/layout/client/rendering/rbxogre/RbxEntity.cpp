@@ -74,7 +74,7 @@ namespace Ogre
 		return subEntity;
 	}
 
-	// 0067e2f0, from the server-exact fork analog (roc_espclaude_3a38bc51a49d03ed.cpp); RankedShadow name INFERRED.
+	// 0067e2f0; RankedShadow name INFERRED.
 struct RankedShadow {
     RbxSubEntity* sub;
     float priority;

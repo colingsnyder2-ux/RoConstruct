@@ -250,7 +250,7 @@ VisualEngine::~VisualEngine()
 		LogManager::getSingleton().logMessage("RBX sm2sph c=" + StringConverter::toString(RbxSceneNode::spheres->size()));
 }
 
-	// 0067a7e0 (initialize: INFERRED name), from the server-exact fork analog roc_espclaude_66d95e9814d0fd44.cpp.
+	// 0067a7e0 (initialize: INFERRED name).
 static __forceinline bool has32BitMode(ConfigOptionMap& options)
 {
     ConfigOptionMap::iterator it = options.find("Video Mode");

@@ -32,7 +32,7 @@
 #include <OgreStringConverter.h>
 namespace Ogre
 {
-// INFERRED: create identity from server-exact analog 0067bcc0; real Ogre classes replace analog views.
+// INFERRED: create identity from 0067bcc0; real Ogre classes replace analog views.
 MeshPtr GeometryBuilder::create(const char*name,const char*group,const float*vertices,unsigned vertexCount,const float*normals,const float*colours,const float*texCoords,const Vector3*minimum,const Vector3*maximum){
  boost::call_once(initializeGeometryContext,geometryOnce);
  boost::recursive_mutex::scoped_lock lock(geometryContext->mutex);
