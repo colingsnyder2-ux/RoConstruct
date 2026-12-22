@@ -29561,16 +29561,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/PartInstance_FormFactor.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/TwinInst_0059d390.cpp",
-   "rebuild/2008-06/native-classes/CloneProp_007052e0.cpp",
-   "rebuild/2008-06/native-classes/FunctorInst_00427720.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  }
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/Instance_setName.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/AutoRecover_006388b0.cpp",
@@ -38200,55 +38190,6 @@
     "text": [
      "// INFERRED: 004a0150 names SignalDesc3 with arity-3 SignalDescImpl; headers stop at arity 2, so supply the arity-3 impl and",
      "// SignalDesc3 locally (only this TU instantiates it)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/PartInstance_getPartType.cpp": {
-  "source": "work/native-client/one-build-extras/OneBuildPartInstanceProps.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded /I{headers}/engine-world"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded /I{headers}/engine-world",
-     "// One-build link TU: the four PartInstance static property descriptors that PartInstance.h declares and that no layout",
-     "// or native unit defines (PartInstance.cpp references them; startup-gaps.json). Each is a dynamic initializer in Roblox.exe",
-     "// seg_007f0000 calling the PropDescriptor / EnumPropDescriptor ctor with (name, category, getter, setter, flags); the",
-     "// category is \"Behavior\" (literal) or the .data pointer category_Part at 0094a248 (\"Part\"). Same shape as the neighbours in",
-     "// InitStatics_PartInstance.cpp (Transparency / Locked) and PartInstance.cpp (prop_Color)."
-    ]
-   },
-   {
-    "line": 10,
-    "text": [
-     "// 009760a8: \"shape\" (initializer 007f4570: getter getPartType 005cc410, setter setPartTypeXml 0059eb50, ctor 0059d130, flags 4 = STREAMING)"
-    ]
-   },
-   {
-    "line": 13,
-    "text": [
-     "// 00976148: \"size\" (initializer 007f4990: getter getPartSizeXml 00598cd0, setter setPartSizeXml 0059db90, flags 4)"
-    ]
-   },
-   {
-    "line": 16,
-    "text": [
-     "// 00975fe4: \"Anchored\" (initializer 007f4810: getter 00598d40, setter 0059ddc0, \"Behavior\" 0082d944, flags 5)"
-    ]
-   },
-   {
-    "line": 19,
-    "text": [
-     "// 00976000: \"CanCollide\" (initializer 007f4870: getter 00598d20, setter 0059dd80, \"Behavior\", flags 5)"
-    ]
-   },
-   {
-    "line": 22,
-    "text": [
-     "// 00976164: event_Touched (initializer 007f4b70: SignalDesc ctor 0059ce10 with \"Touched\" 008331d4 and arg name \"part\" 0081c960)"
     ]
    }
   ]
