@@ -29,6 +29,9 @@ DescribedCreatable<C,D,N>::DescribedCreatable() : Reflection::Described<C,N,Fact
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
+}
+
+namespace RBX {
 template FactoryProduct<Camera,Instance,sCamera>::FactoryProduct();
 template DescribedCreatable<Camera,Instance,sCamera>::DescribedCreatable();
 template FactoryProduct<RunService,Instance,sRunService>::FactoryProduct();

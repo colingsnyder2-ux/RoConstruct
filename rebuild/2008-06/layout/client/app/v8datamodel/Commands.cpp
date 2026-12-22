@@ -505,7 +505,6 @@ bool BoolPropertyVerb::isChecked() const {
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template class boost::_bi::value<RBX::Name const *>;
 
 namespace RBX {
 void CameraCenterCommand::doIt(IDataState* state) {
@@ -557,12 +556,16 @@ template<class T> T* FilteredSelection<T>::findFirst(bool (*predicate)(T*)) {
     return NULL;
 }
 
-template ModelInstance* FilteredSelection<ModelInstance>::findFirst(bool (*)(ModelInstance*));
-template PVInstance* FilteredSelection<PVInstance>::findFirst(bool (*)(PVInstance*));
 }
 
 namespace RBX {
 void EngineStatsCommand::doIt(IDataState*) {
     dataModel->getWorkspace()->getWorld()->getContactManager().doStats();
 }
+}
+
+template class boost::_bi::value<RBX::Name const *>;
+namespace RBX {
+template ModelInstance* FilteredSelection<ModelInstance>::findFirst(bool (*)(ModelInstance*));
+template PVInstance* FilteredSelection<PVInstance>::findFirst(bool (*)(PVInstance*));
 }

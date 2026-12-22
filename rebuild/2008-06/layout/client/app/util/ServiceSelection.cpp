@@ -55,5 +55,8 @@ template<class Class> Class* ServiceProvider::find() const {
     serviceArray[index] = item;
     return service;
 }
+}
+
+namespace RBX {
 template Selection* ServiceProvider::find<Selection>() const;
 }

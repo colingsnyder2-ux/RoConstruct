@@ -42,7 +42,6 @@ template<class Class> Class* ServiceProvider::create() const {
     }
     return service;
 }
-template Selection* ServiceProvider::create<Selection>() const;
 template<class Class> Class* ServiceProvider::create(const Instance* context) {
     while (context) {
         if (const ServiceProvider* provider = dynamic_cast<const ServiceProvider*>(context)) return provider->create<Class>();
@@ -50,6 +49,10 @@ template<class Class> Class* ServiceProvider::create(const Instance* context) {
     }
     return NULL;
 }
-template Selection* ServiceProvider::create<Selection>(const Instance*);
 
+}
+
+namespace RBX {
+template Selection* ServiceProvider::create<Selection>() const;
+template Selection* ServiceProvider::create<Selection>(const Instance*);
 }

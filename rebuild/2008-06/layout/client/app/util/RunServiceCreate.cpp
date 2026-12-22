@@ -41,5 +41,8 @@ template<class Class> Class* ServiceProvider::create() const {
     }
     return service;
 }
+}
+
+namespace RBX {
 template RunService* ServiceProvider::create<RunService>() const;
 }

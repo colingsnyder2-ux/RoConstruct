@@ -30,6 +30,8 @@ Target polymorphic_cast(Source* x)
 	return tmp;
 }
 
-template RBX::ModelInstance* polymorphic_cast<RBX::ModelInstance*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase*);
+}
 
+namespace boost {
+template RBX::ModelInstance* polymorphic_cast<RBX::ModelInstance*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase*);
 }

@@ -106,12 +106,6 @@ DHTMLWindowService::DHTMLWindowService()
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<unsigned long const ,Marshaller *> > >;
-template class std::_Tmap_traits<unsigned long,Marshaller *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const ,Marshaller *> >,0>;
-template class std::_Tree<std::_Tmap_traits<unsigned long,Marshaller *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const ,Marshaller *> >,0> >;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<unsigned long,Marshaller *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const ,Marshaller *> >,0> >::_Node *>;
-template class std::allocator<std::pair<unsigned long const ,Marshaller *> >;
-template class std::deque<boost::function0<void,std::allocator<boost::function_base> >,std::allocator<boost::function0<void,std::allocator<boost::function_base> > > >;
 
 Marshaller::Marshaller(DWORD threadId) : useCount(0)
 {
@@ -157,9 +151,6 @@ void Marshaller::OnFinalMessage(HWND)
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template class std::_Container_base_aux_alloc_real<std::allocator<boost::function0<void,std::allocator<boost::function_base> > > >;
-template class std::_Deque_const_iterator<boost::function0<void,std::allocator<boost::function_base> >,std::allocator<boost::function0<void,std::allocator<boost::function_base> > >,1>;
-template class std::_Deque_iterator<boost::function0<void,std::allocator<boost::function_base> >,std::allocator<boost::function0<void,std::allocator<boost::function_base> > >,1>;
 
 // Inactive native 2008-06 recovery: the ATL template instances of the CContent COM unit inside the application range
 // 00414000..00418000 (tests/record_native_app_unit414.py, receipt app-unit414-working.json).
@@ -175,16 +166,11 @@ template class std::_Deque_iterator<boost::function0<void,std::allocator<boost::
 // AddRef adjustor 00416940, the scalar deleting destructor 00416950, and the IDispatchImpl<IContent> members
 // GetTypeInfo 004169d0, GetIDsOfNames 00416a30, Invoke 00416a60 with ISupportErrorInfoImpl::InterfaceSupportsErrorInfo
 // 00416880 (all through vtable 0080ea98 / 0080eabc).
-template class ATL::CComObject<CContent>;
 // Constructor 00416bb0, QueryInterface 00416c30, destructor 00416ca0, scalar deleting destructor 00416d00.
-template class ATL::CComAggObject<CContent>;
 // The IDispatch adjustor thunks 004169a0 / 004169b0 / 004169c0 of vtable 0080eb14.
-template class ATL::CComContainedObject<CContent>;
 // CComCreator<CComObject<CContent>>::CreateInstance 00416ac0 (+ catch funclet 00416b89),
 // CComCreator<CComAggObject<CContent>>::CreateInstance 00416d20 (+ catch funclet 00416dbe) and the
 // CComCreator2 dispatcher 00416df0 (DECLARE_AGGREGATABLE of CComCoClass<CContent, &CLSID_Content>).
-template HRESULT WINAPI ATL::CComCreator<ATL::CComObject<CContent> >::CreateInstance(void*, REFIID, LPVOID*);
-template HRESULT WINAPI ATL::CComCreator<ATL::CComAggObject<CContent> >::CreateInstance(void*, REFIID, LPVOID*);
 template HRESULT WINAPI ATL::CComCreator2<ATL::CComCreator<ATL::CComObject<CContent> >,
                                           ATL::CComCreator<ATL::CComAggObject<CContent> > >::CreateInstance(void*, REFIID,
                                                                                                           LPVOID*);
@@ -279,21 +265,15 @@ namespace RBX
 	namespace Reflection
 	{
 
-template class BoundFuncDesc<RBX::Network::Client, void(int), 1>;
-template class BoundFuncDesc<::DHTMLWindow, void(int), 1>;
-
 	}
 }
 
 // 00499050 ??$_Construct@U?$pair@QAVInstance@RBX@@UHistoryItem@2@@std@@U12@@std@@YAXPAU?$pair@QAVInstance@RBX@@UHistoryIt: explicit template instantiation (generic_templates.py, function form, byte-proved standalone)
 
-template void std::_Construct<std::pair<RBX::Instance * const,RBX::HistoryItem>,std::pair<RBX::Instance * const,RBX::HistoryItem> >(std::pair<RBX::Instance * const,RBX::HistoryItem> *,std::pair<RBX::Instance * const,RBX::HistoryItem> const &);
-
 // 0041a1d0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
 // INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('manager', '', 'void')]
 
 typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,DHTMLWindow,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,boost::_bi::list2<boost::_bi::value<boost::shared_ptr<DHTMLWindow> >,boost::_bi::value<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > F;
-template struct boost::detail::function::functor_manager<F, std::allocator<boost::function_base> >;
 
 // INFERRED: the allocator is called with the size only (cdecl, one pushed arg).
 // INFERRED: fn_0042b010 is the holder copy-constructor (this = new object, a1 = &source.held).
@@ -392,3 +372,26 @@ EventHandler* EventHandler::attach(Triple value, unsigned int unused)
 // Content COM object map entry, inactive pending provider and ABI proof.
 
 OBJECT_ENTRY_AUTO(CLSID_Content, CContent)
+
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<unsigned long const ,Marshaller *> > >;
+template class std::_Tmap_traits<unsigned long,Marshaller *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const ,Marshaller *> >,0>;
+template class std::_Tree<std::_Tmap_traits<unsigned long,Marshaller *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const ,Marshaller *> >,0> >;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<unsigned long,Marshaller *,std::less<unsigned long>,std::allocator<std::pair<unsigned long const ,Marshaller *> >,0> >::_Node *>;
+template class std::allocator<std::pair<unsigned long const ,Marshaller *> >;
+template class std::deque<boost::function0<void,std::allocator<boost::function_base> >,std::allocator<boost::function0<void,std::allocator<boost::function_base> > > >;
+template class std::_Container_base_aux_alloc_real<std::allocator<boost::function0<void,std::allocator<boost::function_base> > > >;
+template class std::_Deque_const_iterator<boost::function0<void,std::allocator<boost::function_base> >,std::allocator<boost::function0<void,std::allocator<boost::function_base> > >,1>;
+template class std::_Deque_iterator<boost::function0<void,std::allocator<boost::function_base> >,std::allocator<boost::function0<void,std::allocator<boost::function_base> > >,1>;
+template class ATL::CComObject<CContent>;
+template class ATL::CComAggObject<CContent>;
+template class ATL::CComContainedObject<CContent>;
+template HRESULT WINAPI ATL::CComCreator<ATL::CComObject<CContent> >::CreateInstance(void*, REFIID, LPVOID*);
+template HRESULT WINAPI ATL::CComCreator<ATL::CComAggObject<CContent> >::CreateInstance(void*, REFIID, LPVOID*);
+template void std::_Construct<std::pair<RBX::Instance * const,RBX::HistoryItem>,std::pair<RBX::Instance * const,RBX::HistoryItem> >(std::pair<RBX::Instance * const,RBX::HistoryItem> *,std::pair<RBX::Instance * const,RBX::HistoryItem> const &);
+template struct boost::detail::function::functor_manager<F, std::allocator<boost::function_base> >;
+namespace RBX {
+namespace Reflection {
+template class BoundFuncDesc<RBX::Network::Client, void(int), 1>;
+template class BoundFuncDesc<::DHTMLWindow, void(int), 1>;
+}
+}

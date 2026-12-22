@@ -20,5 +20,8 @@
 
 namespace RBX
 {
+}
+
+namespace RBX {
 template boost::shared_ptr<Workspace> shared_from<Workspace>(Workspace*);
 }

@@ -57,8 +57,6 @@ template<class Class> Class* ServiceProvider::find() const {
     serviceArray[index] = item;
     return static_cast<Class*>(item.get());
 }
-template FilteredSelection<ModelInstance>* ServiceProvider::find<FilteredSelection<ModelInstance> >() const;
-template FilteredSelection<PVInstance>* ServiceProvider::find<FilteredSelection<PVInstance> >() const;
 template<class Class> Class* ServiceProvider::create() const {
     Class* service = find<Class>();
     if (!service) {
@@ -70,12 +68,17 @@ template<class Class> Class* ServiceProvider::create() const {
     }
     return service;
 }
-template FilteredSelection<ModelInstance>* ServiceProvider::create<FilteredSelection<ModelInstance> >() const;
-template FilteredSelection<PVInstance>* ServiceProvider::create<FilteredSelection<PVInstance> >() const;
 }
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
+
+namespace RBX {
+template FilteredSelection<ModelInstance>* ServiceProvider::find<FilteredSelection<ModelInstance> >() const;
+template FilteredSelection<PVInstance>* ServiceProvider::find<FilteredSelection<PVInstance> >() const;
+template FilteredSelection<ModelInstance>* ServiceProvider::create<FilteredSelection<ModelInstance> >() const;
+template FilteredSelection<PVInstance>* ServiceProvider::create<FilteredSelection<PVInstance> >() const;
+}
 template class boost::shared_ptr<RBX::FilteredSelection<RBX::ModelInstance> >;
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::ModelInstance *> >;
 template class std::_Vector_const_iterator<RBX::ModelInstance *,std::allocator<RBX::ModelInstance *> >;

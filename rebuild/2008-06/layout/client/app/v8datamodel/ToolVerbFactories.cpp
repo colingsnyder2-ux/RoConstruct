@@ -116,6 +116,11 @@ template<class Tool, class Base> bool TToolVerb<Tool, Base>::isChecked() const {
     if (command) return typeid(Tool) == typeid(*command);
     return false;
 }
+}
+
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
+
+namespace RBX {
 template bool TToolVerb<ArrowTool, RunStateVerb>::isChecked() const;
 template bool TToolVerb<ResizeTool, RunStateVerb>::isChecked() const;
 template bool TToolVerb<AxisMoveTool, RunStateVerb>::isChecked() const;
@@ -143,6 +148,4 @@ template bool TToolVerb<SlingshotTool, RunStateVerb>::isChecked() const;
 template bool TToolVerb<RocketTool, RunStateVerb>::isChecked() const;
 template bool TToolVerb<LaserTool, RunStateVerb>::isChecked() const;
 }
-
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class std::auto_ptr<RBX::MouseCommand>;

@@ -28,8 +28,10 @@ template<class C, class D, const char* N>
 DescribedCreatable<C, D, N>::DescribedCreatable()
     : Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
 
+}
+
+namespace RBX {
 template DescribedCreatable<Soundscape::SoundService, Instance, Soundscape::sSoundService>::DescribedCreatable();
 template DescribedCreatable<Soundscape::SoundChannel, Instance, Soundscape::sSoundChannel>::DescribedCreatable();
 template DescribedCreatable<StockSound, Soundscape::SoundChannel, sStockSound>::DescribedCreatable();
-
 }

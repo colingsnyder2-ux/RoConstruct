@@ -30,6 +30,9 @@ template<class Tool, class Base> bool TToolVerb<Tool, Base>::isChecked() const {
     if (command) return typeid(Tool) == typeid(*command);
     return false;
 }
+}
+
+namespace RBX {
 template bool TToolVerb<RocketTool, RunStateVerb>::isChecked() const;
 template bool TToolVerb<SlingshotTool, RunStateVerb>::isChecked() const;
 }

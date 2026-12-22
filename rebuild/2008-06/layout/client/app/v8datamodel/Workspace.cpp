@@ -266,8 +266,6 @@ Target polymorphic_cast(Source* x)
 	return tmp;
 }
 
-template RBX::Camera* polymorphic_cast<RBX::Camera*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase*);
-
 }
 
 // INFERRED: destroyJointsInTree (name for 005a1950 chosen from the function's behavior)
@@ -282,4 +280,8 @@ void destroyJointsInTree(Instance* instance)
         instance->for_eachChild(&destroyJointsInTree);
 }
 
+}
+
+namespace boost {
+template RBX::Camera* polymorphic_cast<RBX::Camera*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase*);
 }

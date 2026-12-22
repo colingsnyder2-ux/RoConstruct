@@ -29,5 +29,8 @@ Class& GlobalSettingsItem<Class,ClassName>::singleton() {
     }
     return *static_cast<Class*>(sing);
 }
+}
+
+namespace RBX {
 template GameSettings& GlobalSettingsItem<GameSettings,sGameSettings>::singleton();
 }

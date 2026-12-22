@@ -69,6 +69,8 @@ void Notifier<Class, Event>::raise(Event event, Listener<Class, Event>* listener
     }
 }
 
-template void Notifier<World, AutoJoin>::raise(AutoJoin, Listener<World, AutoJoin>*) const;
+}
 
+namespace RBX {
+template void Notifier<World, AutoJoin>::raise(AutoJoin, Listener<World, AutoJoin>*) const;
 }

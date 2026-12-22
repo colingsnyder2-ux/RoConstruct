@@ -52,6 +52,8 @@ ConvexHull2<Real>::SortedVertex::SortedVertex()
     fn_005428f0(this, 0);
 }
 
-template class ConvexHull2<float>::SortedVertex;
+}
 
+namespace Wml {
+template class ConvexHull2<float>::SortedVertex;
 }

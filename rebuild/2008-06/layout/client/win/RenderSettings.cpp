@@ -24,7 +24,6 @@ namespace RBX
 {
 template<class C, class D, const char* N>
 FactoryProduct<C,D,N>::FactoryProduct() : D() {}
-template FactoryProduct<CRenderSettings, GlobalSettings::Item, sRenderSettings>::FactoryProduct();
 
 template<typename Class, const char* ClassName>
 Class& GlobalSettingsItem<Class, ClassName>::singleton()
@@ -36,5 +35,9 @@ Class& GlobalSettingsItem<Class, ClassName>::singleton()
     }
     return *static_cast<Class*>(sing);
 }
+}
+
+namespace RBX {
+template FactoryProduct<CRenderSettings, GlobalSettings::Item, sRenderSettings>::FactoryProduct();
 template NetworkSettings& GlobalSettingsItem<NetworkSettings, sNetworkSettings>::singleton();
 }

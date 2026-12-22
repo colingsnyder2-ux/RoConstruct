@@ -120,15 +120,18 @@ namespace RBX
 
 	// The factory Tool::getMouse 005ff680 and ScriptMouseCommand's constructor call (005ff600); explicitly
 	// instantiated here so the constructor chain, ~Mouse and the shared_ptr instances come out of this unit.
-	template boost::shared_ptr<Mouse> Creatable<Instance>::create<Mouse>();
 }
 
 // Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
-template void RBX::Name::callDoDeclare<RBX::sMouse>();
 
 // Native template instantiations.
 
 namespace RBX {
+}
+
+namespace RBX {
+template boost::shared_ptr<Mouse> Creatable<Instance>::create<Mouse>();
 template boost::shared_ptr<Hole> Creatable<Instance>::create<Hole>();
 template boost::shared_ptr<Mouse> Creatable<Instance>::create<Mouse>();
 }
+template void RBX::Name::callDoDeclare<RBX::sMouse>();

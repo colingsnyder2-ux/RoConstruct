@@ -453,7 +453,6 @@ void CMainFrame::handle_4300d0(CCmdUI* ui)
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template class CArray<CXTPControl *,CXTPControl *>;
 
 void InitializeAllIcons(CXTPImageManager*);
 UINT nativeStatusIndicators[] = {0, 0xbb, 0xbe, 0xd1, 0xbc, 0xbd};
@@ -515,16 +514,6 @@ CMainFrame::~CMainFrame()
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template class CXTPCommandBarsSiteBase<CMDIFrameWnd>;
-template class CXTPFrameWndBase<CMDIFrameWnd>;
-template class RBX::Listener<RBX::FillToolColor,RBX::BrickColor>;
-template class RBX::Notifier<RBX::FillToolColor,RBX::BrickColor>;
-template class boost::scoped_ptr<CDataModelPropGrid>;
-template class boost::scoped_ptr<CSelectionCaption>;
-template class boost::scoped_ptr<CXTSplitterWnd>;
-template class std::_Vector_const_iterator<RBX::Listener<RBX::FillToolColor,RBX::BrickColor> *,std::allocator<RBX::Listener<RBX::FillToolColor,RBX::BrickColor> *> >;
-template class std::_Vector_iterator<RBX::Listener<RBX::FillToolColor,RBX::BrickColor> *,std::allocator<RBX::Listener<RBX::FillToolColor,RBX::BrickColor> *> >;
-template class std::vector<RBX::Listener<RBX::FillToolColor,RBX::BrickColor> *,std::allocator<RBX::Listener<RBX::FillToolColor,RBX::BrickColor> *> >;
 
 // Hidden-command table recovered from original data.
 UINT nativeHiddenCommands[26] = {
@@ -572,7 +561,6 @@ namespace RBX
 		return Creatable<Instance>::create<Class>();
 	}
 }
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Accoutrement, RBX::Instance, RBX::sAccoutrement>::Creator::create() const;
 
 void CMainFrame::handle_42ecf0()
 {
@@ -589,8 +577,6 @@ BOOL CMainFrame::showFrame(int command)
 // 00432520: real name from the identity registry; body byte-proved against the native headers (named lane)
 
 namespace RBX {
-
-template boost::shared_ptr<Accoutrement> Creatable<Instance>::create<Accoutrement>();
 
 }
 
@@ -640,3 +626,19 @@ END_MESSAGE_MAP()
 
 // Original 006c4ce0 is an import thunk to CWnd::Default.
 void CMainFrame::OnPaint() { Default(); }
+
+template class CArray<CXTPControl *,CXTPControl *>;
+template class CXTPCommandBarsSiteBase<CMDIFrameWnd>;
+template class CXTPFrameWndBase<CMDIFrameWnd>;
+template class RBX::Listener<RBX::FillToolColor,RBX::BrickColor>;
+template class RBX::Notifier<RBX::FillToolColor,RBX::BrickColor>;
+template class boost::scoped_ptr<CDataModelPropGrid>;
+template class boost::scoped_ptr<CSelectionCaption>;
+template class boost::scoped_ptr<CXTSplitterWnd>;
+template class std::_Vector_const_iterator<RBX::Listener<RBX::FillToolColor,RBX::BrickColor> *,std::allocator<RBX::Listener<RBX::FillToolColor,RBX::BrickColor> *> >;
+template class std::_Vector_iterator<RBX::Listener<RBX::FillToolColor,RBX::BrickColor> *,std::allocator<RBX::Listener<RBX::FillToolColor,RBX::BrickColor> *> >;
+template class std::vector<RBX::Listener<RBX::FillToolColor,RBX::BrickColor> *,std::allocator<RBX::Listener<RBX::FillToolColor,RBX::BrickColor> *> >;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Accoutrement, RBX::Instance, RBX::sAccoutrement>::Creator::create() const;
+namespace RBX {
+template boost::shared_ptr<Accoutrement> Creatable<Instance>::create<Accoutrement>();
+}

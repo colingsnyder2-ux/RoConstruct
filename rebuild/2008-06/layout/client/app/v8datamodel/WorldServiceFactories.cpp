@@ -44,8 +44,10 @@ template<class Class> Class* ServiceProvider::create() const {
     }
     return service;
 }
+}
+
+namespace RBX {
 template JointsService* ServiceProvider::create<JointsService>() const;
 template PhysicsService* ServiceProvider::create<PhysicsService>() const;
 }
-
 template class boost::shared_ptr<RBX::JointsService>;

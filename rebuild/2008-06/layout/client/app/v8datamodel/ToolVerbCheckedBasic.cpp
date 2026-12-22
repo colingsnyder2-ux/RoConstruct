@@ -33,6 +33,9 @@ template<class Tool, class Base> bool TToolVerb<Tool, Base>::isChecked() const {
 }
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
+}
+
+namespace RBX {
 template bool TToolVerb<CloneTool, RunStateVerb>::isChecked() const;
 template bool TToolVerb<FlatTool, RunStateVerb>::isChecked() const;
 template bool TToolVerb<GameTool, RunStateVerb>::isChecked() const;

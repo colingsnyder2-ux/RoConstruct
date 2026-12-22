@@ -62,6 +62,9 @@ template<class Class> Class* ServiceProvider::create() const {
     return service;
 }
 template<class Class> Class* ServiceProvider::create(const Instance* context) { while (context) { if (const ServiceProvider* provider = dynamic_cast<const ServiceProvider*>(context)) return provider->create<Class>(); context = context->getParent(); } return NULL; }
+}
+
+namespace RBX {
 template Soundscape::SoundService* ServiceProvider::create<Soundscape::SoundService>() const;
 template Soundscape::SoundService* ServiceProvider::create<Soundscape::SoundService>(const Instance*);
 }

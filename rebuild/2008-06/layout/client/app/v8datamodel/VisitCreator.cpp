@@ -26,5 +26,8 @@ boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creato
     return Creatable<Instance>::create<Class>();
 }
 
+}
+
+namespace RBX {
 template boost::shared_ptr<Object> FactoryProduct<Visit, Instance, sVisit>::Creator::create() const;
 }

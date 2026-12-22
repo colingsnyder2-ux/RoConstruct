@@ -83,10 +83,6 @@ namespace RBX
 }
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-template class RBX::FilteredSelection<RBX::Instance>;
-template class RBX::ServiceClient<RBX::FilteredSelection<RBX::Instance> >;
-template class boost::shared_ptr<RBX::Decal>;
-template class boost::shared_ptr<RBX::FilteredSelection<RBX::Instance> >;
 
 // 2008-06 native ServiceProvider::find / create for FilteredSelection<Instance> (inactive). 00617340 (174 B, registry
 // placeholder func_00617340): the service-array lookup (call_once 00557330 with the index initializer 00616400 and its
@@ -127,7 +123,6 @@ template<class Class> Class* ServiceProvider::find() const {
     return static_cast<Class*>(item.get());
 }
 // 00617340
-template FilteredSelection<Instance>* ServiceProvider::find<FilteredSelection<Instance> >() const;
 template<class Class> Class* ServiceProvider::create() const {
     Class* service = find<Class>();
     if (!service) {
@@ -140,16 +135,21 @@ template<class Class> Class* ServiceProvider::create() const {
     return service;
 }
 // 006173f0
-template FilteredSelection<Instance>* ServiceProvider::create<FilteredSelection<Instance> >() const;
 }
-
-template void RBX::Name::callDoDeclare<RBX::sGroupDragTool>();
 
 // 00616b00: explicit instantiation of the class the body at 00616b00 stores the vftable of (RTTI identity, twin_lane.py, no model)
 
-template class RBX::FilteredSelection<class RBX::Instance>;
-
 // 00616da0: explicit instantiation of the class the body at 00616da0 stores the vftable of (RTTI identity, twin_lane.py, no model)
-template class RBX::FilteredSelection<class RBX::Instance>;
 
+template class RBX::FilteredSelection<RBX::Instance>;
+template class RBX::ServiceClient<RBX::FilteredSelection<RBX::Instance> >;
+template class boost::shared_ptr<RBX::Decal>;
+template class boost::shared_ptr<RBX::FilteredSelection<RBX::Instance> >;
+template void RBX::Name::callDoDeclare<RBX::sGroupDragTool>();
+template class RBX::FilteredSelection<class RBX::Instance>;
+template class RBX::FilteredSelection<class RBX::Instance>;
 template void RBX::Name::callDoDeclare<RBX::sGlue>();
+namespace RBX {
+template FilteredSelection<Instance>* ServiceProvider::find<FilteredSelection<Instance> >() const;
+template FilteredSelection<Instance>* ServiceProvider::create<FilteredSelection<Instance> >() const;
+}

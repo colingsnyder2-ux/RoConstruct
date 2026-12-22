@@ -23,5 +23,8 @@ namespace RBX
 template<typename Class, typename DerivedClass, const char* ClassName>
 DescribedCreatable<Class, DerivedClass, ClassName>::DescribedCreatable() {}
 
+}
+
+namespace RBX {
 template DescribedCreatable<CRenderSettings, GlobalSettings::Item, sRenderSettings>::DescribedCreatable();
 }

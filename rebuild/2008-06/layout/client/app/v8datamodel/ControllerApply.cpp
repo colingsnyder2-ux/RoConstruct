@@ -48,8 +48,6 @@ template<class T> T* FilteredSelection<T>::findDifferent(Controller::ControllerT
     return found != filteredSelection.end() ? *found : NULL;
 }
 
-template PVInstance* FilteredSelection<PVInstance>::findDifferent(Controller::ControllerType);
-
 void ControllerCommand::applyController(int type)
 {
     FilteredSelection<PVInstance>* selected = ServiceProvider::create<FilteredSelection<PVInstance> >(
@@ -58,4 +56,8 @@ void ControllerCommand::applyController(int type)
     Controller::ControllerType value = selected->findDifferent(desired) ? desired : Controller::NO_CONTROLLER;
     std::for_each(selected->items().begin(), selected->items().end(), ApplyController(value));
 }
+}
+
+namespace RBX {
+template PVInstance* FilteredSelection<PVInstance>::findDifferent(Controller::ControllerType);
 }
