@@ -1053,7 +1053,6 @@ client_app_v8world_Ball_getMoment.cpp.obj
 client_app_v8world_Block.cpp.obj
 client_app_v8world_BlockBallShape.cpp.obj
 client_app_v8world_BlockBlockContact.cpp.obj
-client_app_v8world_BlockBlockContact_loadGeoPairEdgeEdge.cpp.obj
 client_app_v8world_BlockFaceTables.cpp.obj
 client_app_v8world_ClassStaticsWorld.cpp.obj
 client_app_v8world_Clump2.cpp.obj
