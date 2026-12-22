@@ -540,7 +540,6 @@ libraries_crt_WinOstream.cpp.obj
 client_win_WorkspaceGuids.cpp.obj
 client_app_v8datamodel_WorkspaceServiceAlias.cpp.obj
 client_app_util_WorkspaceStatsNativeUnit.cpp.obj
-client_app_v8world_SpatialHash_computeLevelAndBounds.cpp.obj
 client_app_util_XBoolItem.cpp.obj
 client_win_XItemBoolColor3.cpp.obj
 libraries_xtp_RobloxBuild_CommandBars_XTPCommandBar.cpp.obj
