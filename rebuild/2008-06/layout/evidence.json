@@ -26126,13 +26126,6 @@
    "flags": "/O2 /GS- /EHsc /MD"
   }
  },
- "rebuild/2008-06/layout/client/rendering/rbxogre/RbxSceneManager__008015a0.cpp": {
-  "source": "work/native-client/layout/roclib-units/008015a0.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /GS- /EHsc /MD"
-  }
- },
  "rebuild/2008-06/layout/client/win/DHTMLWindow__0042b550.cpp": {
   "source": "work/native-client/layout/roclib-units/0042b550.cpp",
   "build": {
@@ -31092,12 +31085,6 @@
   "source": "rebuild/2008-06/native-classes/SimBodyUpdateFix2008.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast (bare cl, no forced includes)"
-  }
- },
- "rebuild/2008-06/layout/client/rendering/rbxogre/TwoDManager_render.cpp": {
-  "source": "rebuild/2008-06/native-classes/TwoDManagerRenderFix2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
   }
  },
  "rebuild/2008-06/layout/client/rbxview/ViewG3D_updateLighting.cpp": {
@@ -38019,27 +38006,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/rbxogre/RbxSceneManager_getInt452.cpp": {
-  "source": "work/native-client/layout/roclib-units/005d7510.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /GS- /EHsc /MD"
-  }
- },
- "rebuild/2008-06/layout/client/rendering/rbxogre/RbxSceneManager_getFlag488.cpp": {
-  "source": "work/native-client/layout/roclib-units/005d7520.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /GS- /MD"
-  }
- },
- "rebuild/2008-06/layout/client/rendering/rbxogre/RbxSceneManager_getFloat432.cpp": {
-  "source": "work/native-client/layout/roclib-units/005d7500.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /GS- /EHsc /MD"
-  }
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/Workspace_getCurrentCameraField.cpp": {
   "source": "work/native-client/layout/roclib-units/005a05c0.cpp",
   "build": {
@@ -42734,5 +42700,39 @@
     ]
    }
   ]
+ },
+ "rebuild/2008-06/layout/client/rendering/appdraw/RbxSceneManager__008015a0.cpp": {
+  "source": "work/native-client/layout/roclib-units/008015a0.cpp",
+  "build": {
+   "profile": "vendor",
+   "flags": "/O2 /GS- /EHsc /MD"
+  }
+ },
+ "rebuild/2008-06/layout/client/rendering/appdraw/RbxSceneManager_getFlag488.cpp": {
+  "source": "work/native-client/layout/roclib-units/005d7520.cpp",
+  "build": {
+   "profile": "vendor",
+   "flags": "/O2 /GS- /MD"
+  }
+ },
+ "rebuild/2008-06/layout/client/rendering/appdraw/RbxSceneManager_getFloat432.cpp": {
+  "source": "work/native-client/layout/roclib-units/005d7500.cpp",
+  "build": {
+   "profile": "vendor",
+   "flags": "/O2 /GS- /EHsc /MD"
+  }
+ },
+ "rebuild/2008-06/layout/client/rendering/appdraw/RbxSceneManager_getInt452.cpp": {
+  "source": "work/native-client/layout/roclib-units/005d7510.cpp",
+  "build": {
+   "profile": "vendor",
+   "flags": "/O2 /GS- /EHsc /MD"
+  }
+ },
+ "rebuild/2008-06/layout/client/rendering/appdraw/TwoDManager_render.cpp": {
+  "source": "rebuild/2008-06/native-classes/TwoDManagerRenderFix2008.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
+  }
  }
 }
