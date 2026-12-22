@@ -1118,7 +1118,6 @@ client_app_v8xml_XmlElement.cpp.obj
 client_app_v8xml_XmlNameValuePair.cpp.obj
 client_app_v8xml_XmlSerializer.cpp.obj
 client_app_v8xml_XmlValueToString.cpp.obj
-client_win_MainLogManager_startCrashReporter.cpp.obj
 client_network_setAppearanceParentNull.cpp.obj
 client_network_ClassStaticsCrashReporter.cpp.obj
 client_network_Client.cpp.obj
