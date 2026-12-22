@@ -1411,7 +1411,6 @@ client_win_CPropertyGridItemBrickColor.cpp.obj
 client_win_CPropertyGridItemBrickColorName.cpp.obj
 client_win_CRbxDocTemplate.cpp.obj
 client_win_CRobloxApp.cpp.obj
-client_win_CRobloxDoc_SaveModified.cpp.obj
 client_win_CRobloxReportSubViews.cpp.obj
 client_win_CRobloxReportViewChildRemovedV3.cpp.obj
 client_win_CRobloxReportViewStatsItemRecord.cpp.obj
