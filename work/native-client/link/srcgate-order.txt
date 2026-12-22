@@ -1148,7 +1148,6 @@ client_network_NetworkApiInit.cpp.obj
 client_network_NetworkCharacterEventsV3.cpp.obj
 client_network_NetworkSettings.cpp.obj
 client_network_Notifier_raise_Player.cpp.obj
-client_network_Notifier_raise_Player_2.cpp.obj
 client_network_PartItem.cpp.obj
 client_network_Peer.cpp.obj
 client_network_PhysicsSenderReadPosition.cpp.obj
