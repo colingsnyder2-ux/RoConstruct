@@ -6,3 +6,7 @@ template boost::shared_ptr<RBX::Stats::TypedStatsItem<float>> RBX::Creatable<RBX
 // 005a4cb0: explicit instantiation of the class the body at 005a4cb0 stores the vftable of (RTTI identity)
 template class RBX::Stats::TypedStatsItem<int>;
 template boost::shared_ptr<RBX::Stats::TypedStatsItem<int>> RBX::Creatable<RBX::Instance>::create<RBX::Stats::TypedStatsItem<int>, boost::function0<int, std::allocator<boost::function_base> >>(boost::function0<int, std::allocator<boost::function_base> >);
+
+// ---- merged from TypedStatsItem_dtor_ctor_2.cpp ----
+template class RBX::Stats::TypedStatsItem<double>;
+template boost::shared_ptr<RBX::Stats::TypedStatsItem<double>> RBX::Creatable<RBX::Instance>::create<RBX::Stats::TypedStatsItem<double>, boost::function0<double, std::allocator<boost::function_base> >>(boost::function0<double, std::allocator<boost::function_base> >);
