@@ -607,3 +607,9 @@ template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderS
     RBX::Reflection::PropertyDescriptor::Functionality);
 
 template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::ShadowMode>;
+
+// ---- merged from CRenderSettings_getFullscreenSize.cpp ----
+G3D::Vector2int16 CRenderSettings::getFullscreenSize() const
+{
+    return fullscreenSize;
+}
