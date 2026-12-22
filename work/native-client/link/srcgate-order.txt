@@ -1084,7 +1084,6 @@ client_app_v8world_PrimitiveGetFirstContact.cpp.obj
 client_app_v8world_PrimitiveLifetime.cpp.obj
 client_app_v8world_PrimitiveNewGeometry.cpp.obj
 client_app_v8world_PrimitiveSurfaceData.cpp.obj
-client_app_v8world_Primitive_getJoint.cpp.obj
 client_app_v8world_RigidJoint.cpp.obj
 client_app_v8world_RotateJoint.cpp.obj
 client_app_v8world_SimJob.cpp.obj
