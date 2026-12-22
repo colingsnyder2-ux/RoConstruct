@@ -1,10 +1,10 @@
 // =============================================================================
-// StdVector_float_insertN.cpp
+// StdVector.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/StdVector_float_insertN.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/StdVector.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,10 +16,42 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: this is the MSVC 2008 std::vector<T>::_Insert_n(where, count, val)
-// with a 4-byte element type. The value is copied through the x87 stack
-// (fld/fstp), so T is modelled as float. The first stack argument is unused.
-// INFERRED: layout is 0xc bytes of allocator/proxy data, then _Myfirst, _Mylast, _Myend.
+#include "v8datamodel/DebugSettings.h"
+#include "v8datamodel/PartInstance.h"
+#include "v8datamodel/ModelInstance.h" // showModelCoord for setShowModelCoordinateFrames (same include as DebugSettingsCoordinateGetters.cpp)
+#include "reflection/enumconverter.h"
+#include <G3D/format.h>
+#include <stdexcept>
+#include "AppUnit500/RenderSpecData.h"
+#include "util/NativeContentProvider.h"
+#include "util/Http.h"
+#include "util/standardout.h"
+#include <algorithm>
+#include <vector>
+#include <string>
+#include <memory>
+#include <map>
+#include <set>
+#include <boost/shared_ptr.hpp>
+#include <boost/any.hpp>
+
+template void std::vector<RBX::DebugSettings::ErrorReporting,std::allocator<RBX::DebugSettings::ErrorReporting> >::_Insert_n(
+	std::_Vector_const_iterator<RBX::DebugSettings::ErrorReporting,std::allocator<RBX::DebugSettings::ErrorReporting> >,
+	unsigned int,
+	RBX::DebugSettings::ErrorReporting const &);
+
+// ---- merged from StdVector_FunctionRequestResult_insertN.cpp ----
+template void std::vector<boost::function<void (RBX::RequestResult,std::basic_istream<char,std::char_traits<char> > &),std::allocator<void> >,std::allocator<boost::function<void (RBX::RequestResult,std::basic_istream<char,std::char_traits<char> > &),std::allocator<void> > > >::_Insert_n(
+	std::_Vector_const_iterator<boost::function<void (RBX::RequestResult,std::basic_istream<char,std::char_traits<char> > &),std::allocator<void> >,std::allocator<boost::function<void (RBX::RequestResult,std::basic_istream<char,std::char_traits<char> > &),std::allocator<void> > > >,
+	unsigned int,
+	boost::function<void (RBX::RequestResult,std::basic_istream<char,std::char_traits<char> > &),std::allocator<void> > const &);
+
+// ---- merged from StdVector_String_constructN.cpp ----
+template void std::vector<std::string,std::allocator<std::string > >::_Construct_n(
+	unsigned int,
+	std::string const &);
+
+// ---- merged from StdVector_float_insertN.cpp ----
 struct FloatVec {
     int pad[3];
     float* first;

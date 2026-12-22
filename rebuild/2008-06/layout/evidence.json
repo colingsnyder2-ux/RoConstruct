@@ -33836,20 +33836,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/StdVector_float_insertN.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_004c7a90.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8tree/BoostSignals_SignalBaseImpl_empty.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/AutoRecover_0056ab90.cpp",
@@ -34256,51 +34242,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/StdVector_String_constructN.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_005eb180.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 005eb180 public: void __thiscall std::vector<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class std::allocator<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > >::_Construct_n(unsigned int,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const &) as its own unit (template mode, extract_fn.py; includes from sky.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/StdVector_ErrorReporting_insertN.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00446290.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNATIVE_DEBUGSETTINGS_PENDING /GS- /U_RELEASEASSERT"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNATIVE_DEBUGSETTINGS_PENDING /GS- /U_RELEASEASSERT",
-     "// 00446290 protected: void __thiscall std::vector<enum RBX::DebugSettings::ErrorReporting,class std::allocator<enum RBX::DebugSettings::ErrorReporting> >::_Insert_n(class std::_Vector_const_iterator<enum RBX::DebugSettings::ErrorReporting,class std::allocator<enum RBX::DebugSettings::ErrorReporting> >,unsigned int,enum RBX::DebugSettings::ErrorReporting const &) as its own unit (template mode, extract_fn.py; includes from DebugSettings.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/StdVector_FunctionRequestResult_insertN.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00560c20.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 00560c20 protected: void __thiscall std::vector<class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> >,class std::allocator<class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > > >::_Insert_n(class std::_Vector_const_iterator<class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> >,class std::allocator<class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > > >,unsigned int,class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > const &) as its own unit (template mode, extract_fn.py; includes from ContentProvider.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/network/StdList_AbuseReportMessage_insert.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_00498f00.cpp",
   "build": {
@@ -34326,36 +34267,6 @@
     "line": 1,
     "text": [
      "// 0066ff20 public: void __thiscall std::_Tree<class std::_Tmap_traits<class RBX::Soundscape::SoundId,class boost::shared_ptr<class RBX::Soundscape::Sound>,struct std::less<class RBX::Soundscape::SoundId>,class std::allocator<struct std::pair<class RBX::Soundscape::SoundId const ,class boost::shared_ptr<class RBX::Soundscape::Sound> > >,0> >::const_iterator::_Dec(void) as its own unit (template mode, extract_fn.py; includes from SoundServiceFmod.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/rbxogre/StdMap_String_LDraw2RobloxPartMap_Buynode.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00690030.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 00690030 protected: struct std::_Tree_nod<class std::_Tmap_traits<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class RBX::LDraw2Lua::LDraw2RobloxPartMap *,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class RBX::LDraw2Lua::LDraw2RobloxPartMap *> >,0> >::_Node * __thiscall std::_Tree<class std::_Tmap_traits<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class RBX::LDraw2Lua::LDraw2RobloxPartMap *,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class RBX::LDraw2Lua::LDraw2RobloxPartMap *> >,0> >::_Buynode(struct std::_Tree_nod<class std::_Tmap_traits<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class RBX::LDraw2Lua::LDraw2RobloxPartMap *,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class RBX::LDraw2Lua::LDraw2RobloxPartMap *> >,0> >::_Node *,struct std::_Tree_nod<class std::_Tmap_traits<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class RBX::LDraw2Lua::LDraw2RobloxPartMap *,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class RBX::LDraw2Lua::LDraw2RobloxPartMap *> >,0> >::_Node *,struct std::_Tree_nod<class std::_Tmap_traits<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,class RBX::LDraw2Lua::LDraw2RobloxPartMap *,struct std::less<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > >,class std::allocator<struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class RBX::LDraw2Lua::LDraw2RobloxPartMap *> >,0> >::_Node *,struct std::pair<class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const ,class RBX::LDraw2Lua::LDraw2RobloxPartMap *> const &,char) as its own unit (template mode, extract_fn.py; includes from ScoreHud.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/rbxogre/StdMap_PropertyDescriptor_Value_Copy.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00588190.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /GS-"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /GS-",
-     "// 00588190 protected: struct std::_Tree_nod<class std::_Tmap_traits<class RBX::Reflection::PropertyDescriptor const *,class RBX::Reflection::Value,struct std::less<class RBX::Reflection::PropertyDescriptor const *>,class std::allocator<struct std::pair<class RBX::Reflection::PropertyDescriptor const * const,class RBX::Reflection::Value> >,0> >::_Node * __thiscall std::_Tree<class std::_Tmap_traits<class RBX::Reflection::PropertyDescriptor const *,class RBX::Reflection::Value,struct std::less<class RBX::Reflection::PropertyDescriptor const *>,class std::allocator<struct std::pair<class RBX::Reflection::PropertyDescriptor const * const,class RBX::Reflection::Value> >,0> >::_Copy(struct std::_Tree_nod<class std::_Tmap_traits<class RBX::Reflection::PropertyDescriptor const *,class RBX::Reflection::Value,struct std::less<class RBX::Reflection::PropertyDescriptor const *>,class std::allocator<struct std::pair<class RBX::Reflection::PropertyDescriptor const * const,class RBX::Reflection::Value> >,0> >::_Node *,struct std::_Tree_nod<class std::_Tmap_traits<class RBX::Reflection::PropertyDescriptor const *,class RBX::Reflection::Value,struct std::less<class RBX::Reflection::PropertyDescriptor const *>,class std::allocator<struct std::pair<class RBX::Reflection::PropertyDescriptor const * const,class RBX::Reflection::Value> >,0> >::_Node *) as its own unit (template mode, extract_fn.py; includes from AppUnit588_2008ChangeHistory.cpp), no afx prelude."
     ]
    }
   ]
@@ -34400,21 +34311,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
      "// 0046e430 protected: void __thiscall std::vector<struct RBX::LDraw2Lua::NativeRobloxPart,class std::allocator<struct RBX::LDraw2Lua::NativeRobloxPart> >::_Insert_n(class std::_Vector_const_iterator<struct RBX::LDraw2Lua::NativeRobloxPart,class std::allocator<struct RBX::LDraw2Lua::NativeRobloxPart> >,unsigned int,struct RBX::LDraw2Lua::NativeRobloxPart const &) as its own unit (template mode, extract_fn.py; includes from LDrawMapOperations.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/rbxogre/StdMap_UShortUChar_UCharString.cpp": {
-  "source": "rebuild/2008-06/native-classes/StdInst_005424e0.cpp",
-  "build": {
-   "flags": "/O2 /Ob0 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// STOPGAP: odr-uses of std::less<int>::operator() (005424e0), map<ushort,uchar>::begin (0054f140), map<uchar,string>::const_iterator::_Inc (0068d1a0), list const_iterator!= (004969c0); not exact",
-     "// native-flags: /O2 /Ob0 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
     ]
    }
   ]
@@ -42805,6 +42701,36 @@
     "line": 1,
     "text": [
      "// Startup marshaller initialization body at 0041bc40."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/StdVector.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00446290.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNATIVE_DEBUGSETTINGS_PENDING /GS- /U_RELEASEASSERT"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNATIVE_DEBUGSETTINGS_PENDING /GS- /U_RELEASEASSERT",
+     "// 00446290 protected: void __thiscall std::vector<enum RBX::DebugSettings::ErrorReporting,class std::allocator<enum RBX::DebugSettings::ErrorReporting> >::_Insert_n(class std::_Vector_const_iterator<enum RBX::DebugSettings::ErrorReporting,class std::allocator<enum RBX::DebugSettings::ErrorReporting> >,unsigned int,enum RBX::DebugSettings::ErrorReporting const &) as its own unit (template mode, extract_fn.py; includes from DebugSettings.cpp), no afx prelude."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/rbxogre/StdMap.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00588190.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /GS-"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /GS-",
+     "// 00588190 protected: struct std::_Tree_nod<class std::_Tmap_traits<class RBX::Reflection::PropertyDescriptor const *,class RBX::Reflection::Value,struct std::less<class RBX::Reflection::PropertyDescriptor const *>,class std::allocator<struct std::pair<class RBX::Reflection::PropertyDescriptor const * const,class RBX::Reflection::Value> >,0> >::_Node * __thiscall std::_Tree<class std::_Tmap_traits<class RBX::Reflection::PropertyDescriptor const *,class RBX::Reflection::Value,struct std::less<class RBX::Reflection::PropertyDescriptor const *>,class std::allocator<struct std::pair<class RBX::Reflection::PropertyDescriptor const * const,class RBX::Reflection::Value> >,0> >::_Copy(struct std::_Tree_nod<class std::_Tmap_traits<class RBX::Reflection::PropertyDescriptor const *,class RBX::Reflection::Value,struct std::less<class RBX::Reflection::PropertyDescriptor const *>,class std::allocator<struct std::pair<class RBX::Reflection::PropertyDescriptor const * const,class RBX::Reflection::Value> >,0> >::_Node *,struct std::_Tree_nod<class std::_Tmap_traits<class RBX::Reflection::PropertyDescriptor const *,class RBX::Reflection::Value,struct std::less<class RBX::Reflection::PropertyDescriptor const *>,class std::allocator<struct std::pair<class RBX::Reflection::PropertyDescriptor const * const,class RBX::Reflection::Value> >,0> >::_Node *) as its own unit (template mode, extract_fn.py; includes from AppUnit588_2008ChangeHistory.cpp), no afx prelude."
     ]
    }
   ]
