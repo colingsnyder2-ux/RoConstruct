@@ -33653,20 +33653,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/win/CWorkspace_onEvent_FinalConstruct.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/FunctorInst_0042a330.cpp",
-   "rebuild/2008-06/native-classes/WorkspaceEvents.cpp",
-   "rebuild/2008-06/native-classes/WorkspaceFinalConstruct.cpp",
-   "rebuild/2008-06/native-classes/LuaFunctionCreator2008.cpp",
-   "rebuild/2008-06/native-classes/Inferred_0042b330.cpp",
-   "rebuild/2008-06/native-classes/Inferred_00449d20.cpp",
-   "rebuild/2008-06/native-classes/FunctorInst_0042a3d0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  }
- },
  "rebuild/2008-06/layout/client/win/StringConverterCoordinateFrame_convertToString.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_trim_FunctorInst_005ad140.cpp",
   "build": {

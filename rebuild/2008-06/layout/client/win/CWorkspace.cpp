@@ -24,6 +24,18 @@
 #include "v8xml/XmlElement.h"
 #include "v8xml/SerializerV2.h"
 #include "security/SecurityContext.h"
+#include <string>
+#include <vector>
+#include <boost/shared_ptr.hpp>
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "LogManager.h"
+#include "v8datamodel/SelectionChanged.h"
+#include "util/RunStateOwner.h"
+#include "LuaFunctionCom2008.h"
+#include "util/Name.h"
 
 // 0046ab60: ATL/base constructors and both shared owners initialize themselves.
 CWorkspace::CWorkspace() {}
@@ -96,3 +108,47 @@ template class std::_Vector_iterator<RBX::Listener<RBX::Workspace,RBX::DrawChang
 // ---- merged from CWorkspace_FinalRelease.cpp ----
 // declares ("INFERRED: 0046b740 tail-jumps to cleanup 0046b0e0") and no unit defined: the ATL FinalRelease hook a
 void CWorkspace::FinalRelease() { cleanup(); }
+
+// ---- merged from CWorkspace_onEvent_FinalConstruct.cpp ----
+typedef boost::detail::tss_adapter<ThreadLogManager> F;
+// INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF), see fix_c2770.py
+void c2770_FunctorInst_0042a330_1(F g) { boost::function1<void, void *, std::allocator<boost::function_base> > f(g); }
+
+void CWorkspace::onEvent(const RBX::Workspace*, RBX::DrawChanged) {
+    runService->invalidateRunViews();
+}
+
+void CWorkspace::onEvent(const RBX::Selection*, RBX::SelectionChanged) {
+    runService->invalidateRunViews();
+}
+
+HRESULT CWorkspace::FinalConstruct() {
+    dataModel = RBX::DataModel::createDataModel(true);
+    RBX::DataModel::Lock lock(dataModel);
+    runService = RBX::shared_from(dataModel->create<RBX::RunService>());
+    RBX::Notifier<RBX::Workspace, RBX::DrawChanged>::connect(dataModel->getWorkspace(), this);
+    // 0046b5c0 calls ServiceProvider::create<Selection>, not find.
+    RBX::Notifier<RBX::Selection, RBX::SelectionChanged>::connect(dataModel->create<RBX::Selection>(), this);
+    return S_OK;
+}
+
+// 2008-06 native LuaFunctionCreator2008 (inactive): ATL CComCreator<CComObjectNoLock<CLuaFunction>>::CreateInstance (004186d0).
+
+CLuaFunction::CLuaFunction() : identity() {}
+
+// 0042b330: real name from the identity registry; body byte-proved against the native headers (named lane)
+
+void __cdecl f(void *a, void *b)
+{
+	typedef void (__cdecl *Fn)(void *, void *, void *);
+	void **p = (void **)a;
+	Fn fn = (Fn)p[0];
+	fn(b, p[1], p[2]);
+}
+
+// 0042a3d0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
+typedef boost::detail::tss_adapter<ThreadLogManager> F;
+
+template HRESULT WINAPI ATL::CComCreator<ATL::CComObject<CLuaFunction> >::CreateInstance(void*, REFIID, LPVOID*);
+template class ATL::CComObject<CLuaFunction>;
+template boost::thread_specific_ptr<ThreadLogManager >::thread_specific_ptr();
