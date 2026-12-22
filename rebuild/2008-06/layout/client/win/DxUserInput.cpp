@@ -1008,3 +1008,13 @@ void sub_0046a1b0(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const
 	b.y = 0.0f;
 	c.y = y;
 }
+
+// ---- merged from DxUserInput_mouseDeltaFilter.cpp ----
+// INFERRED: signature spelled as DxUserInput.h declares it (callers 00467f10..: input, output, last, size); the four cdecl stack
+// dwords are identical to the former (int, int, int, int) spelling, only the decorated name differed (one-build link: unresolved).
+void __cdecl sub_0046a010(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d, int n, float f); // 0046a010 (Inferred_0046a010.cpp)
+
+void __cdecl sub_0046a100(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d)
+{
+    sub_0046a010(a, b, c, d, 6, 0.0f);
+}

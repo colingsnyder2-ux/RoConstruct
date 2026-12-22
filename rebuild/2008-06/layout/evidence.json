@@ -42923,15 +42923,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/win/DxUserInput_mouseDeltaFilter.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_0046a130.cpp",
-   "rebuild/2008-06/native-classes/Inferred_0046a100.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
  "rebuild/2008-06/layout/client/app/util/GuidRegistry_newCriticalSection.cpp": {
   "source": "rebuild/2008-06/native-classes/GuidRegistryCriticalSection.cpp",
   "build": {}
