@@ -12,6 +12,8 @@
 #include "Network/NetworkSettings.h"
 #include "reflection/enumconverter.h"
 #include <new>
+#include "humanoid/Humanoid2008.h"
+#include "v8datamodel/ModelInstance.h"
 
 // 005a4af0
 template boost::shared_ptr<RBX::Stats::TypedStatsItem<int> >
@@ -189,3 +191,16 @@ extern "C" Obj666da0* __fastcall fn_00666520(Obj666da0* self, int unusedEdx, uns
 
 template const RBX::ICreator& RBX::FactoryProduct<RBX::LocalBackpackItem, RBX::Widget, RBX::sLocalBackpackItem>::getCreator();
 template const RBX::ICreator& RBX::FactoryProduct<RBX::LocalBackpack, RBX::RelativePanel, RBX::sLocalBackpack>::getCreator();
+
+// ---- merged from ModelInstance_getCameraIgnorePrimitives.cpp ----
+namespace RBX
+{
+	void collectPrimitives(const Instance* object, std::vector<Primitive*>& output); // 0060f340
+
+	void ModelInstance::getCameraIgnorePrimitives(std::vector<const Primitive*>& primitives)
+	{
+		collectPrimitives(this, reinterpret_cast<std::vector<Primitive*>&>(primitives));
+		if (Humanoid* humanoid = Humanoid::modelIsCharacter(this))
+			static_cast<ICharacterSubject*>(humanoid)->getIgnorePrims(primitives);
+	}
+}
