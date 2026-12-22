@@ -344,12 +344,8 @@ namespace RBX
 	}
 }
 
-template class RBX::Reflection::SignalDescImpl<2,void(std::string,boost::shared_ptr<RBX::Instance>)>;
-template class RBX::Reflection::TSignalDesc<void(std::string,boost::shared_ptr<RBX::Instance>)>;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterAdded> *> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterRemoving> *> >;
 
-template void RBX::Name::callDoDeclare<RBX::Network::sPlayer>();
+
 
 namespace RBX { namespace Reflection {
 		template<class T> T Value::get() const
@@ -359,5 +355,5 @@ namespace RBX { namespace Reflection {
 			Value copy(*this);
 			return copy.convert<T>();
 		}
-		template boost::shared_ptr<DescribedBase> Value::get<boost::shared_ptr<DescribedBase> >() const;
+
 	} }

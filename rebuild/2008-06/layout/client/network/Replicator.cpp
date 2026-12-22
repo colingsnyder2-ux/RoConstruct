@@ -175,7 +175,6 @@ Selection::Selection() : selection(std::vector<boost::shared_ptr<Instance> >()) 
 
 // INFERRED: sWeld is declared in v8datamodel/JointInstance.h and defined nowhere in the native tree; its value is read from the image.
 namespace RBX { const char sWeld[] = "Weld"; }
-template void RBX::Name::callDoDeclare<RBX::sWeld>();
 
 // 2008-06 native RBX::Network::Peer::onServiceProvider 004b5700 and Peer::updateNetworkSimulator 004ae950 (inactive). The Peer unit (NetworkClientServer2008Peer.cpp)
 // Statement order follows the server-verified mined analog src/2008-06/004b5700.cpp; callees read from the target:
@@ -247,13 +246,13 @@ namespace RBX
 
 namespace RBX
 {
-	template const Name& Name::declare<sSnap>();
-	template const Name& Name::declare<sWeld>();
-	template const Name& Name::declare<sGlue>();
-	template const Name& Name::declare<sRotate>();
-	template const Name& Name::declare<sRotateP>();
-	template const Name& Name::declare<sRotateV>();
-	template const Name& Name::declare<sMotor>();
+
+
+
+
+
+
+
 }
 
 #include <stdlib.h>

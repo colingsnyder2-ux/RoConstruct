@@ -123,4 +123,3 @@ template class boost::_bi::value<int const *>;
 template class boost::function0<G3D::Stopwatch,std::allocator<boost::function_base> >;
 template class boost::function0<int,std::allocator<boost::function_base> >;
 template class boost::shared_ptr<RBX::Stats::TypedStatsItem<G3D::Stopwatch> >;
-template class boost::shared_ptr<RBX::Stats::TypedStatsItem<int> >;

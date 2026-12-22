@@ -218,4 +218,3 @@ extern "C" fn_004ea860_Self* __fastcall fn_004ea860(fn_004ea860_Self* self, int 
 #include <boost/thread/tss.hpp>
 
 typedef boost::_bi::bind_t<void,boost::_mfi::mf0<void,RBX::ViewNew::PartChunk>,boost::_bi::list1<boost::_bi::value<RBX::ViewNew::PartChunk *> > > F;
-template boost::slot<boost::function<void (), std::allocator<void> > >::slot(const F&);
