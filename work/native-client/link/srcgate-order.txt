@@ -356,7 +356,6 @@ client_win_CMainFrameSettingsCommand.cpp.obj
 client_win_CNullDoc.cpp.obj
 client_win_CObjectBrowser_OnSize.cpp.obj
 client_app_v8tree_CRenderSettingsDefaults.cpp.obj
-client_app_v8tree_CRenderSettings_getFullscreenSize.cpp.obj
 client_app_v8datamodel_CRenderSettingsSingleton.cpp.obj
 client_app_v8tree_CRenderSettingsSingletonState.cpp.obj
 client_win_CRobloxAppInstance.cpp.obj
