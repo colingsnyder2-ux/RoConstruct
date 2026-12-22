@@ -37911,22 +37911,6 @@
   "source": "rebuild/2008-06/native-classes/Vector3Subtract.cpp",
   "build": {}
  },
- "rebuild/2008-06/layout/client/win/DHTMLWindow_functorManager_3.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_0041b040.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// 0041b040: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)",
-     "// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('ctor', 'functionN', 'void')]"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/ViewG3D_functorManager.cpp": {
   "source": "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n280_client_app_unclassified_AutoRecover_004db760.cpp",
   "build": {
