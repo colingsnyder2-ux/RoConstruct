@@ -30713,30 +30713,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/win/CWorkspace_FinalRelease.cpp": {
-  "source": "rebuild/2008-06/native-classes/Thunk_0046b740.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-",
-     "// 0046b740: forwarding thunk generated from its proven jump target (thunk_lane.py, no model)"
-    ]
-   },
-   {
-    "line": 4,
-    "text": [
-     "// Batch 51: 0046b740 (5 B, registry placeholder func_0046b740) is CWorkspace::FinalRelease, which native CWorkspace.h",
-     "// declares (\"INFERRED: 0046b740 tail-jumps to cleanup 0046b0e0\") and no unit defined: the ATL FinalRelease hook a",
-     "// CComObject<CWorkspace> destructor calls (callers 00401ab0 / 00403410, both `call 0046b740`), a tail jump to",
-     "// CWorkspace::cleanup 0046b0e0. This replaces the earlier placeholder forwarder struct."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/gui/UnifiedWidget_init.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_trim3_client_app_gui_AddrRange_00572000_00573fff.cpp",
   "build": {

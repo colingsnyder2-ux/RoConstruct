@@ -92,3 +92,7 @@ template class ATL::IObjectWithSiteImpl<CWorkspace>;
 template class RBX::Listener<RBX::Workspace,RBX::DrawChanged>;
 template class std::_Vector_const_iterator<RBX::Listener<RBX::Workspace,RBX::DrawChanged> *,std::allocator<RBX::Listener<RBX::Workspace,RBX::DrawChanged> *> >;
 template class std::_Vector_iterator<RBX::Listener<RBX::Workspace,RBX::DrawChanged> *,std::allocator<RBX::Listener<RBX::Workspace,RBX::DrawChanged> *> >;
+
+// ---- merged from CWorkspace_FinalRelease.cpp ----
+// declares ("INFERRED: 0046b740 tail-jumps to cleanup 0046b0e0") and no unit defined: the ATL FinalRelease hook a
+void CWorkspace::FinalRelease() { cleanup(); }
