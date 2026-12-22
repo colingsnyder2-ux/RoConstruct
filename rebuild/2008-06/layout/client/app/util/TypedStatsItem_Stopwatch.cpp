@@ -46,11 +46,10 @@ extern "C" void* __fastcall fn_0045eef0(void* self, int unusedEdx, int arg)
     return self;
 }
 
-// 0045ecc0: explicit instantiation of the class the body at 0045ecc0 stores the vftable of (RTTI identity, twin_lane.py, no model)
 #include <G3D/Stopwatch.h>
 #include "stats/Stats.h"
 
 template class RBX::Stats::TypedStatsItem<class G3D::Stopwatch>;
 
-// 0045eef0: explicit instantiation of the class the body at 0045eef0 stores the vftable of (RTTI identity, twin_lane.py, no model)
+// 0045eef0: explicit instantiation of the class the body at 0045eef0 stores the vftable of (RTTI identity)
 template class RBX::Stats::TypedStatsItem<int>;

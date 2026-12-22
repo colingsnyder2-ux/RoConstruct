@@ -623,7 +623,7 @@ namespace RBX
 // 2008-06 004672a0..00467497: the out-of-line RBX::UIEvent window-size constructor and three DxUserInput client-rect
 // helpers. Every caller (DxUserInput 00467ad0 / 00467f10 / 004684a0 / 00468b90) calls them out of line, so they come
 // from a translation unit other than DxUserInput.cpp (defined there, /Ob2 would expand them into those callers).
-// Formerly this file held a mined analog of 004672a0 (a volatile-field struct named CSettingsDialog); it is replaced
+// Formerly this file held a analog of 004672a0 (a volatile-field struct named CSettingsDialog); it is replaced
 // by the real constructor, identified from util/UIEvent2008.h (0x14-byte event, windowSize +0x10) and its callers.
 
 namespace RBX

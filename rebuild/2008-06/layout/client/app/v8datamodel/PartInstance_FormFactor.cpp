@@ -1,4 +1,3 @@
-// 0059d390: explicit instantiation of the class the body at 0059d390 stores the vftable of (RTTI identity, twin_lane.py, no model)
 #include "reflection/Metadata.h"
 #include "reflection/reflection.h"
 #include "v8datamodel/PartInstance.h"

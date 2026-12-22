@@ -42,7 +42,6 @@ extern "C" void* __fastcall fn_0041a890(void* self, int unusedEdx)
     return new HolderFn((const char*)self + 8);
 }
 
-// 0041c3e0: explicit instantiation of the class the body at 0041c3e0 stores the vftable of (RTTI identity, twin_lane.py, no model)
 
 // INFERRED: boost::shared_ptr<T> ctor(T* p): sp_counted_base_impl<T*, checked_deleter<T>> with use=1, weak=1, ptr at +0xc.
 

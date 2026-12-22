@@ -103,7 +103,7 @@ namespace RBX
 	}
 }
 
-// 2008-06 native RBX::Network::Replicator::readItems 004b8970 (inactive; INFERRED name). Shape from the mined analog of the
+// 2008-06 native RBX::Network::Replicator::readItems 004b8970 (inactive; INFERRED name). Shape from the analog of the
 // 0 or >3 reads a full 32-bit type), dispatch (1 readInstanceDelete, 2 readInstanceNew, 3 readChangedProperty, 4 readMarker,
 // 0 ends the loop) and remember the last type in counter0 (+0x2d5c).
 
@@ -175,7 +175,7 @@ Selection::Selection() : selection(std::vector<boost::shared_ptr<Instance> >()) 
 namespace RBX { const char sWeld[] = "Weld"; }
 
 // 2008-06 native RBX::Network::Peer::onServiceProvider 004b5700 and Peer::updateNetworkSimulator 004ae950 (inactive). The Peer unit (NetworkClientServer2008Peer.cpp)
-// Statement order follows the server-verified mined analog src/2008-06/004b5700.cpp; callees read from the target:
+// Statement order follows the server-verified analog src/2008-06/004b5700.cpp; callees read from the target:
 // ServiceProvider::find<StatsService>() 00457b60, Instance::findFirstChildByName 00557950, shared_from_polymorphic_downcast
 // 004c7530 (the caller converts to enable_shared_from_this<Instance> +0xe4 with a NULL test), Instance::setParent 0055a8f0,
 // ServiceProvider::find<RunService>() 00452c80, Notifier<RunService, Heartbeat>::removeListener 005e5a80 / addListener

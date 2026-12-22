@@ -28,7 +28,6 @@ extern "C" void __fastcall fn_005e2420(Local_005e2420_Instance* self, int unused
     }
 }
 
-// 005e3e60: explicit instantiation of the class the body at 005e3e60 stores the vftable of (RTTI identity, twin_lane.py, no model)
 
 namespace RBX { template RBX::DescribedCreatable<class RBX::Snap,class RBX::JointInstance,RBX::sSnap>::DescribedCreatable(Joint*); }
 

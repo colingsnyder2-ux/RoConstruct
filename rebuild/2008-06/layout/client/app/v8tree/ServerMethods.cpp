@@ -78,7 +78,6 @@ bool __cdecl Server::serverIsPresent(const Instance* context, bool)
 }
 }
 
-// 004a2030: explicit instantiation of the class the body at 004a2030 stores the vftable of (RTTI identity, twin_lane.py, no model)
 
 // Only getset is instantiated explicitly. GetImpl's vtable, getValue and
 // isReadOnly are then instantiated implicitly through getset's `new GetImpl`.

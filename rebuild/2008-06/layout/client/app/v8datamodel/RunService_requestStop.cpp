@@ -16,7 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// The mined Emscripten-ish Tail/dirty-owner stand-in is not used. Method name is an INFERRED placeholder
+// The Tail/dirty-owner stand-in is not used. Method name is an INFERRED placeholder
 #include "util/RunStateOwner.h"
 
 namespace RBX

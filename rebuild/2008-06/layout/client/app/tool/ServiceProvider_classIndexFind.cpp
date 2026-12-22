@@ -137,9 +137,8 @@ template<class Class> Class* ServiceProvider::create() const {
 // 006173f0
 }
 
-// 00616b00: explicit instantiation of the class the body at 00616b00 stores the vftable of (RTTI identity, twin_lane.py, no model)
 
-// 00616da0: explicit instantiation of the class the body at 00616da0 stores the vftable of (RTTI identity, twin_lane.py, no model)
+// 00616da0: explicit instantiation of the class the body at 00616da0 stores the vftable of (RTTI identity)
 
 template class RBX::FilteredSelection<RBX::Instance>;
 template class RBX::ServiceClient<RBX::FilteredSelection<RBX::Instance> >;

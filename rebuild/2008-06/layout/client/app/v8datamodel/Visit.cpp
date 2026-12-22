@@ -103,7 +103,6 @@ namespace RBX
 	}
 }
 
-// 005c4f80: explicit instantiation of the class the body at 005c4f80 stores the vftable of (RTTI identity, twin_lane.py, no model)
 
 // 007f5c40 (5 bytes): `jmp fn_005c8b00`.
 // Original assembly (roc native-asm 2008-06 007f5c40):

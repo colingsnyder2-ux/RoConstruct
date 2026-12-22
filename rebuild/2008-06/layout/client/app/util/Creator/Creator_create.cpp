@@ -35,7 +35,7 @@ namespace RBX
 // INFERRED: Instructions match with relocations masked; relocation targets remain unverified.
 // removed: prop_SkyRt is initialized by its gated unit.
 
-// 005e1560: explicit instantiation of the class the body at 005e1560 stores the vftable of (RTTI identity, twin_lane.py, no model)
+// 005e1560: explicit instantiation of the class the body at 005e1560 stores the vftable of (RTTI identity)
 
 template void RBX::Name::callDoDeclare<RBX::sAutoJoint>();
 template void RBX::Name::callDoDeclare<RBX::sBackpack>();

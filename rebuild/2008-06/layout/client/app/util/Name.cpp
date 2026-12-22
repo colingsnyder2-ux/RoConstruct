@@ -121,7 +121,7 @@ namespace RBX
 	extern char* sRunService;
 
 	// INFERRED: Name::callDoDeclare is assumed to be declared in the header as a private static template member.
-	// dsw: inline = select-any COMDAT; the strong explicit specialization was the dup-row loser
+	// inline = select-any COMDAT; the strong explicit specialization was the dup-row loser
 	template<>
 	inline void Name::callDoDeclare<&sRunService>()
 	{

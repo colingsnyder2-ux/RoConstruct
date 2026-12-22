@@ -600,9 +600,7 @@ extern "C" ErrorReportingEnumDesc* __fastcall fn_00564d70(ErrorReportingEnumDesc
     return self;
 }
 
-// 00565790: explicit instantiation of the class the body at 00565790 stores the vftable of (RTTI identity, twin_lane.py, no model)
 
-// 00565870: explicit instantiation of the class the body at 00565870 stores the vftable of (RTTI identity, twin_lane.py, no model)
 
 // INFERRED: header-free model of the compiler-generated atexit destructor
 // for Sky::prop_SkyRt. The static object lives at 0x974750; its member at

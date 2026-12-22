@@ -91,11 +91,11 @@ template void RBX::Name::callDoDeclare<RBX::sJointInstance>();
 
 template void RBX::Name::callDoDeclare<RBX::sJointInstance>();
 
-// 005d8740: explicit instantiation of the class the body at 005d8740 stores the vftable of (RTTI identity, twin_lane.py, no model)
+// 005d8740: explicit instantiation of the class the body at 005d8740 stores the vftable of (RTTI identity)
 
 template class RBX::FilteredSelection<class RBX::PartInstance>;
 
-// 005d88d0: explicit instantiation of the class the body at 005d88d0 stores the vftable of (RTTI identity, twin_lane.py, no model)
+// 005d88d0: explicit instantiation of the class the body at 005d88d0 stores the vftable of (RTTI identity)
 template class RBX::FilteredSelection<class RBX::PartInstance>;
 
 // 0045b820: ServiceProvider::callDoGetClassIndex<RBX::ControllerService>, a 5-byte jump to 0045b2b0. The functions that pass this thunk to call_once then declare the class name "ControllerService", the name of RBX::ControllerService (thunk_lane.py, no model)

@@ -52,7 +52,6 @@ extern "C" void __fastcall fn_00578c20(void* self, int unusedEdx, ArrayAndFlags*
     }
 }
 
-// 0057f310: explicit instantiation of the class the body at 0057f310 stores the vftable of (RTTI identity, twin_lane.py, no model)
 
 // INFERRED: Static initialization generates the target atexit destructor.
 // removed: prop_SkyRt is initialized by its gated unit.
@@ -76,7 +75,6 @@ void RBX::Workspace::sub_005a0e30()
     world->update();
 }
 
-// 00579920: explicit instantiation of the class the body at 00579920 stores the vftable of (RTTI identity, twin_lane.py, no model)
 
 // 2008-06 DataModel "HttpGet" function descriptor of the v8datamodel/DataModel.cpp object (inactive).
 //

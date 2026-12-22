@@ -41,9 +41,7 @@ namespace RBX {
 
 }
 
-// 005bc090: explicit instantiation of the class the body at 005bc090 stores the vftable of (RTTI identity, twin_lane.py, no model)
 
-// 005bcb60: explicit instantiation of the class the body at 005bcb60 stores the vftable of (RTTI identity, twin_lane.py, no model)
 
 namespace RBX {
 namespace Reflection {

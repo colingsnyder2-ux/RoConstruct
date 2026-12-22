@@ -1,4 +1,3 @@
-// 005aa660: explicit instantiation of the class the body at 005aa660 stores the vftable of (RTTI identity, twin_lane.py, no model)
 #include "lua/LuaBridge.h"
 #include <boost/signals/connection.hpp>
 #include "reflection/reflection.h"
@@ -7,7 +6,6 @@
 #include "reflection/Metadata.h"
 #include <stdlib.h>
 
-// 005aad90: explicit instantiation of the class the body at 005aad90 stores the vftable of (RTTI identity, twin_lane.py, no model)
 
 struct TreeSelf;
 struct TreeOut;

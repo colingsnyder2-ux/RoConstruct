@@ -17,9 +17,7 @@ Reflection::SignalDesc<PartInstance, void()> PartInstance::event_OutfitChanged("
 void PartInstance::outfitChanged() { event_OutfitChanged.fire(this); }
 }
 
-// 005e1690: explicit instantiation of the class the body at 005e1690 stores the vftable of (RTTI identity, twin_lane.py, no model)
 
-// 005e1780: explicit instantiation of the class the body at 005e1780 stores the vftable of (RTTI identity, twin_lane.py, no model)
 
 // 00432520 ??$create@VAccoutrement@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VAccoutrement@RBX@@@boost@@XZ: explicit template instantiation (template_instances.py, byte-proved standalone)
 

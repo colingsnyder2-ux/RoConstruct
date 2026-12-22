@@ -16,7 +16,6 @@ namespace RBX
 	}
 }
 
-// 005ef690: explicit instantiation of the class the body at 005ef690 stores the vftable of (RTTI identity, twin_lane.py, no model)
 
 // INFERRED: the function is the compiler-generated atexit destructor for this
 // static, so I define the static. The destructor body deletes a heap pointer
