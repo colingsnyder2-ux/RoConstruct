@@ -7468,41 +7468,6 @@
   "source": "rebuild/2008-06/native-classes/SoundValueGenericSoundId.cpp",
   "build": {}
  },
- "rebuild/2008-06/layout/client/app/util/SoundscapeNameDeclare.cpp": {
-  "source": "rebuild/2008-06/native-classes/SoundscapeNameDeclare.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// 2008-06 native Name::doDeclare / callDoDeclare instances for the Soundscape class names (inactive). Flags copied from",
-     "// Rocket.cpp (the same explicit callDoDeclare instantiation pattern). Identity (registry, the only copies in the image):",
-     "//   00437f20 ??$doDeclare@$1?sSoundService@Soundscape@RBX@@3PADA@Name@RBX@@CAABV01@XZ   (guard 0096d1a8, n 0096d1a4)",
-     "//   00437f90 ??$doDeclare@$1?sSoundChannel@Soundscape@RBX@@3PADA@Name@RBX@@CAABV01@XZ   (guard 0096d1b0, n 0096d1ac)",
-     "//   00438830 ??$callDoDeclare@$1?sSoundService@...  5 B `jmp 00437f20`",
-     "//   00438840 ??$callDoDeclare@$1?sSoundChannel@...  5 B `jmp 00437f90`",
-     "// Their rows sit in the CPropGrid / XItem range (the SoundId property grid item emitted them); the util/Sound.cpp unit",
-     "// (AppUnit5B4SoundReflection.cpp) cannot compile here (fmod.hpp missing). The names are char arrays (3PADA) at",
-     "// 0094d2f4 / 0094d310, declared here as util/Sound.h declares them without pulling in FMOD."
-    ]
-   },
-   {
-    "line": 22,
-    "text": [
-     "// 00438830 / 00437f20"
-    ]
-   },
-   {
-    "line": 24,
-    "text": [
-     "// 00438840 / 00437f90"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8world/SpatialHashChangeMinMax_WIP.cpp": {
   "source": "rebuild/2008-06/native-classes/SpatialHashChangeMinMax_WIP.cpp",
   "build": {
@@ -19533,30 +19498,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/BoundFuncDescTemplates.cpp": {
-  "source": "rebuild/2008-06/native-classes/BoundFuncDescTemplates2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native Reflection::BoundFuncDesc<Class, Function, N> explicit instances (inactive): execute() and the",
-     "// private call<ReturnType>() members of the descriptors whose original bodies sit in the owner units",
-     "// (Server 004a49a0, Instance 0055a300, Lighting 005e15d0/005e1700, PartInstance 0059d050, ScriptContext 005ada90,",
-     "// ones of the native reflection/reflection.h (0..2 arguments); explicit class instantiation emits execute + call."
-    ]
-   },
-   {
-    "line": 27,
-    "text": [
-     "// 00568080 execute (the Selection \"Set\" descriptor of AppUnit564_2008Selection.cpp, RTTI dynamic_cast to Selection",
-     "// 009459f8; Workspace-shaped void(shared_ptr<const vector<shared_ptr<Instance> > >) argument, call through +0x38/+0x3c)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/ClassStaticsPart.cpp": {
   "source": "rebuild/2008-06/native-classes/ClassStaticsPart2008.cpp",
   "build": {
@@ -19568,40 +19509,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
      "// 2008-06 native PartInstance / Workspace debug-flag statics (inactive). All .bss (read as 0 from the exe image)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/CreatableSharedCount.cpp": {
-  "source": "rebuild/2008-06/native-classes/CreatableSharedCount2008.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// boost::detail::shared_count::shared_count<T*, RBX::Creatable<RBX::Instance>::Deleter>(T*, Deleter) instances (2008-06,",
-     "// inactive). Each original is a 131-byte COMDAT (pinned extent: ret 8 at +0x6b, then the catch(...) funclet that",
-     "// calls the deleter and rethrows) storing the sp_counted_impl_pd<T*, Deleter> vtable named by its RTTI; the",
-     "// expected address and T of every instance are listed in tests/record_native_creatable_shared_count.py.",
-     "// Every T is the complete class of a committed native header (included read-only); nothing is declared here.",
-     "// DHTMLWindowService2008.h includes MFC and must precede the headers that include windows.h (afxv_w32.h C1189)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/CreatableSharedCountLighting.cpp": {
-  "source": "rebuild/2008-06/native-classes/CreatableSharedCount2008Lighting.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// boost::detail::shared_count::shared_count<T*, RBX::Creatable<RBX::Instance>::Deleter>(T*, Deleter) instances (2008-06,",
-     "// inactive). Each original is a 131-byte COMDAT (pinned extent: ret 8 at +0x6b, then the catch(...) funclet that",
-     "// calls the deleter and rethrows) storing the sp_counted_impl_pd<T*, Deleter> vtable named by its RTTI; the",
-     "// expected address and T of every instance are listed in tests/record_native_creatable_shared_count.py.",
-     "// Separate unit: T = RBX::Lighting comes from the native v8datamodel/Lighting2008.h (G3D LightingParameters and",
-     "// boost date_time), kept apart from the main unit's header set; nothing is declared here."
     ]
    }
   ]
@@ -19621,12 +19528,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/BoundFunctionLists.cpp": {
-  "source": "rebuild/2008-06/native-classes/Exact_BoundFunctionLists.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/FactoryProductCreatorsNames.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_CreatorsNames.cpp",
@@ -23701,22 +23602,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8tree/DHTMLwindow.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_0041b520.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// 0041b520: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)",
-     "// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('manager', '', 'void')]"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8tree/Enumproperty.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_trim_Enumproperty.cpp",
   "build": {
@@ -24954,22 +24839,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/network/FunctorInst_0048d5b0.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_0048d5b0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// 0048d5b0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)",
-     "// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('manager', '', 'void')]"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/network/Server.cpp": {
   "source": "rebuild/2008-06/native-classes/Thunk_004a1d70.cpp",
   "build": {
@@ -25634,33 +25503,6 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/FilteredSelectionService.cpp": {
   "source": "rebuild/2008-06/native-classes/FilteredSelectionService.cpp",
   "build": {}
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/BoundFuncDescPartInstanceVoid.cpp": {
-  "source": "rebuild/2008-06/native-classes/BoundFuncDescPartInstanceVoid.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native Reflection::BoundFuncDesc<PartInstance, void(void), 0> explicit instance (inactive); flags and includes",
-     "// copied from BoundFuncDescTemplates2008.cpp, which already instantiates the PartInstance float(void) sibling.",
-     "// Identity: the constructor at 0059cee0 stores vftable 00832f58, whose RTTI complete-object locator 0089a9dc names",
-     "// .?AV?$BoundFuncDesc@VPartInstance@RBX@@$$A6AXXZ$0A@@Reflection@RBX@@ (the registry gives 0059cee0 and the float(void)",
-     "// constructor 0059cfd0, vftable 00832f64, the ModelInstance void(void) constructor name; registry proposal). It pushes",
-     "// Described<PartInstance>::classDescriptor (0059c7f0), FunctionDescriptor(ClassDescriptor&, const char*, Security)",
-     "// 00595790, keeps a 12-byte member-function pointer at +0x38..+0x40 and sets resultType = Type::singleton<void>()",
-     "// 00594a50 (+0x14), ret 0x14."
-    ]
-   },
-   {
-    "line": 16,
-    "text": [
-     "// 0059cee0 constructor (and the execute / call members of the same instance)"
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/CollectDragParts.cpp": {
   "source": "rebuild/2008-06/native-classes/CollectDragParts.cpp",
@@ -29176,16 +29018,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
   }
  },
- "rebuild/2008-06/layout/client/app/util/BoundFuncDesc_ctor_3.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/TwinInst_00559f50.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_0055a0c0.cpp",
-   "rebuild/2008-06/native-classes/FunctorInst_004dbb40.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  }
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/CMainFrame.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n261_client_app_v8datamodel_AddrRange_00432000_00433fff.cpp",
   "build": {
@@ -30009,21 +29841,6 @@
     "line": 1,
     "text": [
      "// hand-written 0049a260 RBX::FactoryProduct<Client,Peer,sClient>::Creator::create"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/reflection/TGenericSlotWrapper_execute.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00620310.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 00620310 public: virtual void __thiscall RBX::Reflection::TGenericSlotWrapper<class FunctionScriptSlot>::execute(class std::vector<class boost::any,class std::allocator<class boost::any> > const &) as its own unit (template mode, extract_fn.py; includes from LuaSignalBridge.cpp), no afx prelude."
     ]
    }
   ]
@@ -33318,15 +33135,6 @@
    "flags": "/O2 /GS- /EHsc /MD"
   }
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/shared_ptrArrowPanel_dtor.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/CloneProp_005685f0.cpp",
-   "rebuild/2008-06/native-classes/CreatableGuiTemplates2008.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/creatable-n-params"
-  }
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/createPartMaterial.cpp": {
   "source": "work/native-client/layout/roclib-units/00551730.cpp",
   "build": {
@@ -34676,22 +34484,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/util/BoostSlot_InstancePropertyChanged.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_0057a870.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// 0057a870: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)",
-     "// INFERRED: std::allocator<void> (signal path: caller 0057a900) over the byte-identical [('ctor', 'functionN', 'fb')]"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/RunService_raiseStepped.cpp": {
   "source": "rebuild/2008-06/native-classes/Q5_RaiseStepped.cpp",
   "build": {
@@ -35179,22 +34971,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/network/BoostSlot_VoidFunction.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_004b45b0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// 004b45b0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)",
-     "// INFERRED: std::allocator<void> (signal path: caller 004b5050) over the byte-identical [('ctor', 'functionN', 'fb')]"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/network/BoostPolymorphicCast.cpp": {
   "source": "rebuild/2008-06/native-classes/Inferred_004914f0.cpp",
   "build": {
@@ -35205,36 +34981,6 @@
     "line": 1,
     "text": [
      "// 004914f0: real name from the identity registry; body byte-proved against the native headers (named lane)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rbxview/BoostSlot_InstancePtr.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_004ea720.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// 004ea720: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rbxview/BoostSlot_PropertyDescriptorPtr.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_004ea7c0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// 004ea7c0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)"
     ]
    }
   ]
@@ -35300,21 +35046,6 @@
      "// INFERRED: no native headers were visible, so all types and callees are declared locally.",
      "// INFERRED: this is a Mesh-derived constructor that builds one Level via a LevelBuilder.",
      "// INFERRED: the exact LevelBuilder layout and the mapToUvw_Legacy signature are guesses."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/BoostSlot_InstancePtr.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_004d96b0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// 004d96b0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)"
     ]
    }
   ]
@@ -35753,32 +35484,6 @@
    "profile": "vendor",
    "flags": "/O2 /GS- /MD"
   }
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/StdVector_ReflectionValue.cpp": {
-  "source": "rebuild/2008-06/native-classes/AppUnit42CValueVector.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// Inactive native 2008-06 recovery: the std::vector<RBX::Reflection::Value> (Reflection::ValueCollection) instances",
-     "// of the CLuaFunction unit inside the application range 0042c000..00430000 (tests/record_native_app_unit42c.py,",
-     "// receipt app-unit42c-working.json).",
-     "//",
-     "// LuaArgs::push 0042db20 (native-classes/LuaArgs.cpp, lua-args-trial) appends to a ValueCollection through",
-     "// vector::push_back 0042daa0, whose insert(where, value) 0042d980 calls _Insert_n 0042d6a0 (catch funclet 0042d8aa).",
-     "// CComObject<CLuaFunction>::Invoke 0042e0c0 (vtable 0080ebd8 slot 7) destroys its LuaArgs with ~vector 0042d630 and",
-     "// the std::auto_ptr<ValueCollection> that ScriptContext 005af830 returns; its unwind funclets call",
-     "// auto_ptr::~auto_ptr 0042d960. The remaining rows (_Construct 0042cfc0, Value::operator= 0042d0a0, the backward",
-     "// copies 0042d190 / 0042d500, _Fill 0042d370, allocator::destroy 0042d3d0, _Uninit_fill_n 0042d470 with its catch",
-     "// funclet 0042d4bb, _Ufill 0042d550, _Destroy 0042d590, _Tidy 0042d5c0 and _Umove 0042d600) are what these members",
-     "// emit. Value comes from native-headers/reflection/type.h, included read-only; this unit only instantiates the",
-     "// members explicitly (no helper function).",
-     "// Profile: as native-classes/LuaArgs.cpp (document-swap flags with native-headers/variants/mfc-noinline-pcxstr and",
-     "// std-noinline-string first)."
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/FactoryProduct_className_instantiations.cpp": {
   "source": "rebuild/2008-06/native-classes/GeneratedInit_Creators.cpp",
@@ -38408,30 +38113,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8kernel/KernelArrays.cpp": {
-  "source": "rebuild/2008-06/native-classes/AppUnit5F8KernelArrays.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// 2008-06 native G3D::Array<T*> instances of v8kernel/Kernel.cpp (inactive). Verified by",
-     "// tests/record_native_app_unit5f8.py (built with /fp:fast like the kernel-stages units; without it resize is 264/256 B).",
-     "// Explicit member instantiations only: the element types are the kernel's pointer arrays, identified by their callers",
-     "// in the Kernel.cpp unit (no other unit calls these rows):",
-     "//   Array<Connector*>  resize 005fa670 / append 005fab50: stepWorld 005fb3f0 calls both on Kernel +0x14",
-     "//                      (realTimeConnectors, native-headers/v8kernel/Kernel2008.h).",
-     "// Array<Body*> (resize 005fa770 / append 005fabc0) is not instantiated here: Body.cpp also calls it (onChildAdded",
-     "// 006147f0 / onChildRemoved 00614760), so it is not a template only this unit references.",
-     "//   Array<Point*>      resize 005fa870 / append 005fac30: newPoint 005fb260 (new 0x34, Point ctor 0064dc00) appends",
-     "//                      to KernelData +0x18; removePoint 005fb1a0 resizes it."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/win/CRobloxWnd_getMetric.cpp": {
   "source": "rebuild/2008-06/native-classes/LiveACRobloxWndGetMetric.cpp",
   "build": {
@@ -39105,30 +38786,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/CreatableSharedCountStats.cpp": {
-  "source": "rebuild/2008-06/native-classes/CreatableSharedCount2008Stats.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// boost::detail::shared_count::shared_count<T*, RBX::Creatable<RBX::Instance>::Deleter>(T*, Deleter) instances (2008-06,",
-     "// inactive). Each original is a 131-byte COMDAT (pinned extent: ret 8 at +0x6b, then the catch(...) funclet that",
-     "// calls the deleter and rethrows) storing the sp_counted_impl_pd<T*, Deleter> vtable named by its RTTI; the",
-     "// expected address and T of every instance are listed in tests/record_native_creatable_shared_count.py.",
-     "// Every T is the complete class of a committed native header (included read-only); nothing is declared here.",
-     "// Separate unit: stats/Stats.h (and stats/WorkspaceStatsItem.h, which includes it) and v8datamodel/Stats.h, which the",
-     "// main unit reaches through util/Sound.h, both define RBX::Stats::Item (C2011 in either include order)."
-    ]
-   },
-   {
-    "line": 20,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/CreateRenderDevice.cpp": {
   "source": "rebuild/2008-06/native-classes/StopgapCreateRenderDevice2008.cpp",
   "build": {
@@ -39579,92 +39236,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/network/Player_functorManager.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/FunctorInst_0048e3b0.cpp",
-   "rebuild/2008-06/native-classes/FunctorInst_0048e5d0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  }
- },
- "rebuild/2008-06/layout/client/rbxview/Decal_functorManager.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_004ea860.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// 004ea860: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rbxview/Decal_functorManager_2.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_004ea900.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// 004ea900: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rbxview/Texture_functorManager.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_004ea9a0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// 004ea9a0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/win/DHTMLWindow_functorManager.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_00419fe0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// 00419fe0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)",
-     "// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('assign', 'functionN', 'void')]"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/win/DHTMLWindow_functorManager_2.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_0041a150.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// 0041a150: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)",
-     "// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('manager', '', 'void')]"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/win/DHTMLWindow_functorManager_3.cpp": {
   "source": "rebuild/2008-06/native-classes/FunctorInst_0041b040.cpp",
   "build": {
@@ -39677,21 +39248,6 @@
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
      "// 0041b040: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)",
      "// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('ctor', 'functionN', 'void')]"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/win/Binder_functorManager.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_0042b8b0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// 0042b8b0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)"
     ]
    }
   ]
@@ -39804,22 +39360,6 @@
      "// 007f5c30 -> instance() 0050e3b0 ($0CA@ variant), 007f5c40 -> instance() 0050e410 ($0BA@ variant)",
      "// pool_type and object_creator are private, so neither can be named. singleton_pool::malloc() is public and goes through",
      "// singleton_default<pool_type>::instance(), which odr-uses create_object and so instantiates the member and its dynamic initializer."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/network/SignalDescImpl_slot.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_004a0900.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// 004a0900: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)",
-     "// INFERRED: std::allocator<void> (signal path: caller 004a0e50) over the byte-identical [('ctor', 'functionN', 'fb')]"
     ]
    }
   ]
@@ -40956,22 +40496,6 @@
     "text": [
      "// STOPGAP: reconstructed 2008-06 YieldingThreads body; original func_00621590 identity remains unresolved.",
      "// Masked native check matched the original range 00621590-006217ca (573 bytes); owner link/runtime proof remains open."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/util/BoundFuncDescInstances.cpp": {
-  "source": "rebuild/2008-06/native-classes/BoundFuncDescInstances2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native Reflection::BoundFuncDesc explicit instances for the RunService void(void) 0-argument descriptor",
-     "// (ctors 0041c3e0, 0058b020, 005c4f80).",
-     "// Explicit class instantiation emits the constructor, execute and call members; no hand-written bodies."
     ]
    }
   ]
@@ -42477,21 +42001,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../native-classes",
      "// 004ac360: forwarding thunk generated from its proven jump target (thunk_lane.py, no model)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rbxview/BoostSlot_Bool.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_004d8700.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// 004d8700: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)"
     ]
    }
   ]
@@ -44551,22 +44060,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
- "rebuild/2008-06/layout/client/app/script/BoostFunction_ScriptContext_assign.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_005acee0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// 005acee0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)",
-     "// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('assign', 'functionN', 'void')]"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/GuidRegistry_newCriticalSection.cpp": {
   "source": "rebuild/2008-06/native-classes/GuidRegistryCriticalSection.cpp",
   "build": {}
@@ -44814,21 +44307,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/http-native /I{headers} /DRBX_NATIVE_DATAMODEL_HTTPGET"
   }
  },
- "rebuild/2008-06/layout/client/rbxview/ViewG3D_functorManager.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_004dba40.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// 004dba40: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rbxview/ViewNewBevelMesh.cpp": {
   "source": "rebuild/2008-06/native-classes/ViewNewBevelMesh.cpp",
   "build": {},
@@ -45026,36 +44504,6 @@
      "// roc-lang: cpp",
      "// roc-cl: 21022",
      "// roc-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rbxview/BoostSlot_Void.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_004e9f40.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// 004e9f40: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rbxview/Texture_functorManager_3.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_004ea380.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// 004ea380: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)"
     ]
    }
   ]
