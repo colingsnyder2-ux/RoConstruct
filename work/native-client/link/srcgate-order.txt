@@ -858,7 +858,6 @@ client_app_v8datamodel_SafeChat.cpp.obj
 client_app_v8datamodel_ScriptMouseCommand.cpp.obj
 client_app_v8datamodel_ScriptMouseCommandCtor.cpp.obj
 client_app_v8datamodel_Seat.cpp.obj
-client_app_v8datamodel_SeatTouched.cpp.obj
 client_app_v8datamodel_SecondaryControllerCommand_doIt.cpp.obj
 client_app_v8datamodel_Selection.cpp.obj
 client_app_v8datamodel_SelectionBase.cpp.obj
