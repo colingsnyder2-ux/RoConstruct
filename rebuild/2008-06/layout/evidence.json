@@ -19414,169 +19414,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/modelinstance_2.cpp": {
-  "source": "rebuild/2008-06/native-classes/AppUnit57C_2008ModelInstance.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT /I{headers}/variants/part-embedded /I{headers}/variants/pv-parent"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// Inactive native 2008-06 recovery: the RBX::ModelInstance unit (v8datamodel/ModelInstance.cpp) of the application",
-     "// range 0057c000..00588000, 005834b0..00585c56 (after Verb.cpp's VerbContainer rows, before the Script unit that starts",
-     "// with ~FactoryProduct<Script> 00585c60). Verified by tests/record_native_app_unit57c_2008.py.",
-     "// Layout: the committed native v8datamodel/ModelInstance.h (read-only here). Its constructor 00585630 and destructor",
-     "// 00584790 are already counted by model-vector-lifetime-trial.json; they are compiled here (same bodies) only because",
-     "// the unit emits the FactoryProduct / DescribedCreatable / ComputeProp instantiations they call.",
-     "//   RTTI     vtable 00830dc4 .?AVModelInstance@RBX@@: FactoryProduct<ModelInstance, PVInstance, sModel> with sModel a",
-     "//            non-const char array (mangled $1?sModel@2@3PADA); IRenderable +0x1a0; virtual bases through the vbptr",
-     "//            at +0x134 (vtables of the IPrimaryPart / ILocation / ICameraSubject subobjects at +0x28c / +0x294 /",
-     "//            +0x29c: getPrimaryPart thunk 00584b20, getLocation thunk 00584af0, ??_E vtordisp thunk 005849f0).",
-     "//   size     0x2a4: Creatable<Instance>::create<ModelInstance> 00414960 mallocs 0x2a4 and calls 00585630.",
-     "//   fields   modelInPrimary +0x1b0 (getModelInPrimary 005834b0), primaryPart +0x1e0 (updatePrimaryPart 00583a40),",
-     "//            candidatePrimaryPart +0x1e4 (onDescendentAdded 00584620), modifiers +0x1ec (00585050 / 00584fc0),",
-     "//            LocalGridExtents +0x228 (computeWorldGridExtents 00583c90); the ComputeProp dirty flags that",
-     "//            onExtentsChanged 00583a20 sets are +0x240 (LocalGridExtents), +0x270 (WorldGridExtents) and +0x20c",
-     "//            (FlagHeight).",
-     "// Unit profile: document-swap flags, /fp:fast (x87 order of updatePrimaryPart / getPrimaryPartInternal) and",
-     "// /U_RELEASEASSERT (rbx_static_cast and RBXASSERT compile to nothing, as in Feature.cpp).",
-     "// against the bytes and every call / data target.",
-     "// Prove flags: /U_RELEASEASSERT as stated above (getTypedParent's rbx_static_cast assert otherwise keeps",
-     "// isTopLevelPVInstance out of line in 00584310 / 00584360); {headers}/variants/part-embedded for the 2008 PartInstance /",
-     "// Primitive (005834f0, 00584d80); {headers}/variants/pv-parent for the iterative noinline getTypedRoot<PVInstance> (005836d0).",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT /I{headers}/variants/part-embedded /I{headers}/variants/pv-parent"
-    ]
-   },
-   {
-    "line": 46,
-    "text": [
-     "// DescribedCreatable(Arg0Type) 00585520 is defined inline by reflection/reflection.h (an out-of-line copy here is C2995)."
-    ]
-   },
-   {
-    "line": 50,
-    "text": [
-     "// PropDescriptor ctor 00585170 (getModelInPrimary 005834b0 / setModelInPrimary 005834c0 out of line),",
-     "// RefPropDescriptor ctor 00585240 (primaryPartProp is the raisePropertyChanged argument of setPrimaryPart)."
-    ]
-   },
-   {
-    "line": 54,
-    "text": [
-     "// BoundFuncDesc<void()> ctor 00585890 / execute 00585910; BoundFuncDesc<void(Vector3)> ctor 00585980 / execute 00585a30."
-    ]
-   },
-   {
-    "line": 92,
-    "text": [
-     "// 00583860 (placeholder func_00583860) ?zero@Extents@RBX@@SAABV12@XZ and 00583920",
-     "// ?negativeInfiniteExtents@Extents@RBX@@SAABV12@XZ: function-local statics (guards 00975568 / 00975584) emitted in",
-     "// this unit; util/Extents.h declares both without a body and no native file defines them. zero() inlines",
-     "// G3D::Vector3::zero (guard 0096f050); negativeInfiniteExtents() calls Vector3::inf 00510960 twice (the default",
-     "// Extents ctor: low = inf, high = -inf)."
-    ]
-   },
-   {
-    "line": 142,
-    "text": [
-     "// 00585050 / 00584fc0: vtable slots 7 / 8 of 00830dc4 (dynamic_cast to IModelModifier 00936908, modifiers +0x1ec,",
-     "// push_back 004213a0 / erase 00459830)."
-    ]
-   },
-   {
-    "line": 156,
-    "text": [
-     "// 005834f0: exact only with the 2008 PartInstance (embedded Primitive at +0x228, native-headers/variants/part-embedded)."
-    ]
-   },
-   {
-    "line": 192,
-    "text": [
-     "// 00585b30 ?setPrimaryPart@ModelInstance@RBX@@QAEXPAVPartInstance@2@@Z: the original inlines one level of the donor's",
-     "// inline (tail-recursive) Instance::isDescendentOf (set->parent compared with this as `cmp ebp, ecx`, parent NULL",
-     "// test, then the out-of-line 00422ae0), reproduced by the file-local helper below.",
-     "// INFERRED: file-local copy of the donor's inline Instance::isDescendentOf shape (parent == ancestor, NULL parent,",
-     "// then the out-of-line recursion 00422ae0); core v8tree/Instance.h declares it out of line only."
-    ]
-   },
-   {
-    "line": 268,
-    "text": [
-     "// INFERRED: Extents::areaXZ is inline in the 2008 header (no out-of-line copy; 00584192..0058419d computes",
-     "// the x extent then the z extent in place). The read-only util/Extents.h only declares it, so this unit gives the",
-     "// declared member that inline body (same pattern as the unit-local Property copy constructor of",
-     "// AppUnit460_2008MarshaledEventData.cpp); proposal: make it inline in util/Extents.h."
-    ]
-   },
-   {
-    "line": 279,
-    "text": [
-     "// 00584100 (placeholder func_00584100; primaryPartProp getter of the initializer 007f3dd0, IPrimaryPart thunk",
-     "// 00584b10 jumps here)."
-    ]
-   },
-   {
-    "line": 312,
-    "text": [
-     "// Free function of the drag-utilities unit (defined in native-classes/DragPrimitiveBounds.cpp; identity registry",
-     "// ?collectPrimitives@RBX@@YAXPBVInstance@1@AAV?$vector@PAVPrimitive@RBX@@...@Z). Local declaration: the donor",
-     "// tool/DragUtilities.h has no 2008 declaration of it."
-    ]
-   },
-   {
-    "line": 317,
-    "text": [
-     "// 00584d80: exact only with the 2008 Primitive (geometry +0x9c, native-headers/variants/part-embedded) and inline",
-     "// Extents::zero / negativeInfiniteExtents (00583860 / 00583920 are their COMDAT bodies; proposal).",
-     "// The original fills a vector<Primitive*> through collectPrimitives 0060f340 (cdecl, add esp 8), not the donor",
-     "// DragUtilities::getPrimitivesConst."
-    ]
-   },
-   {
-    "line": 390,
-    "text": [
-     "// 00584310 / 00584360: exact only with the 2008 isTopLevelPVInstance inlined (an iterative getTypedRoot<PVInstance>,",
-     "// out of line at 005836d0; isTopLevelPVInstance itself out of line at 005840a0): generated v8tree/Instance.h copy."
-    ]
-   },
-   {
-    "line": 428,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   },
-   {
-    "line": 447,
-    "text": [
-     "// 00584c90 (placeholder func_00584c90, 236 B, `ret 4`): Reflection::Value::get<G3D::CoordinateFrame>() const, the only",
-     "// callee of TypedPropertyDescriptor<CoordinateFrame>::setVariant 00584f70 in this unit's range. The stored value when",
-     "// the type matches (typeid 00946380, any_cast<const CoordinateFrame&> 00584590), else convert<CoordinateFrame>",
-     "// 0056efb0 on a copy; reflection/type.h declares get<T>() only. Same template body as Inferred_0056f0b0.cpp."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/camera_2.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_trim_camera_2.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /U_RELEASEASSERT"
-  }
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/mousecommand_2.cpp": {
-  "source": "rebuild/2008-06/native-classes/MouseCommand.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world /I{headers}/variants/part-embedded"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world /I{headers}/variants/part-embedded"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/DebugSettingsSpecData.cpp": {
   "source": "rebuild/2008-06/native-classes/DebugSettingsSpecData.cpp",
   "build": {}
@@ -42655,5 +42492,168 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/CameraMethods.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_trim_camera_2.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /U_RELEASEASSERT"
+  }
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/ModelInstanceMethods.cpp": {
+  "source": "rebuild/2008-06/native-classes/AppUnit57C_2008ModelInstance.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT /I{headers}/variants/part-embedded /I{headers}/variants/pv-parent"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// Inactive native 2008-06 recovery: the RBX::ModelInstance unit (v8datamodel/ModelInstance.cpp) of the application",
+     "// range 0057c000..00588000, 005834b0..00585c56 (after Verb.cpp's VerbContainer rows, before the Script unit that starts",
+     "// with ~FactoryProduct<Script> 00585c60). Verified by tests/record_native_app_unit57c_2008.py.",
+     "// Layout: the committed native v8datamodel/ModelInstance.h (read-only here). Its constructor 00585630 and destructor",
+     "// 00584790 are already counted by model-vector-lifetime-trial.json; they are compiled here (same bodies) only because",
+     "// the unit emits the FactoryProduct / DescribedCreatable / ComputeProp instantiations they call.",
+     "//   RTTI     vtable 00830dc4 .?AVModelInstance@RBX@@: FactoryProduct<ModelInstance, PVInstance, sModel> with sModel a",
+     "//            non-const char array (mangled $1?sModel@2@3PADA); IRenderable +0x1a0; virtual bases through the vbptr",
+     "//            at +0x134 (vtables of the IPrimaryPart / ILocation / ICameraSubject subobjects at +0x28c / +0x294 /",
+     "//            +0x29c: getPrimaryPart thunk 00584b20, getLocation thunk 00584af0, ??_E vtordisp thunk 005849f0).",
+     "//   size     0x2a4: Creatable<Instance>::create<ModelInstance> 00414960 mallocs 0x2a4 and calls 00585630.",
+     "//   fields   modelInPrimary +0x1b0 (getModelInPrimary 005834b0), primaryPart +0x1e0 (updatePrimaryPart 00583a40),",
+     "//            candidatePrimaryPart +0x1e4 (onDescendentAdded 00584620), modifiers +0x1ec (00585050 / 00584fc0),",
+     "//            LocalGridExtents +0x228 (computeWorldGridExtents 00583c90); the ComputeProp dirty flags that",
+     "//            onExtentsChanged 00583a20 sets are +0x240 (LocalGridExtents), +0x270 (WorldGridExtents) and +0x20c",
+     "//            (FlagHeight).",
+     "// Unit profile: document-swap flags, /fp:fast (x87 order of updatePrimaryPart / getPrimaryPartInternal) and",
+     "// /U_RELEASEASSERT (rbx_static_cast and RBXASSERT compile to nothing, as in Feature.cpp).",
+     "// against the bytes and every call / data target.",
+     "// Prove flags: /U_RELEASEASSERT as stated above (getTypedParent's rbx_static_cast assert otherwise keeps",
+     "// isTopLevelPVInstance out of line in 00584310 / 00584360); {headers}/variants/part-embedded for the 2008 PartInstance /",
+     "// Primitive (005834f0, 00584d80); {headers}/variants/pv-parent for the iterative noinline getTypedRoot<PVInstance> (005836d0).",
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT /I{headers}/variants/part-embedded /I{headers}/variants/pv-parent"
+    ]
+   },
+   {
+    "line": 46,
+    "text": [
+     "// DescribedCreatable(Arg0Type) 00585520 is defined inline by reflection/reflection.h (an out-of-line copy here is C2995)."
+    ]
+   },
+   {
+    "line": 50,
+    "text": [
+     "// PropDescriptor ctor 00585170 (getModelInPrimary 005834b0 / setModelInPrimary 005834c0 out of line),",
+     "// RefPropDescriptor ctor 00585240 (primaryPartProp is the raisePropertyChanged argument of setPrimaryPart)."
+    ]
+   },
+   {
+    "line": 54,
+    "text": [
+     "// BoundFuncDesc<void()> ctor 00585890 / execute 00585910; BoundFuncDesc<void(Vector3)> ctor 00585980 / execute 00585a30."
+    ]
+   },
+   {
+    "line": 92,
+    "text": [
+     "// 00583860 (placeholder func_00583860) ?zero@Extents@RBX@@SAABV12@XZ and 00583920",
+     "// ?negativeInfiniteExtents@Extents@RBX@@SAABV12@XZ: function-local statics (guards 00975568 / 00975584) emitted in",
+     "// this unit; util/Extents.h declares both without a body and no native file defines them. zero() inlines",
+     "// G3D::Vector3::zero (guard 0096f050); negativeInfiniteExtents() calls Vector3::inf 00510960 twice (the default",
+     "// Extents ctor: low = inf, high = -inf)."
+    ]
+   },
+   {
+    "line": 142,
+    "text": [
+     "// 00585050 / 00584fc0: vtable slots 7 / 8 of 00830dc4 (dynamic_cast to IModelModifier 00936908, modifiers +0x1ec,",
+     "// push_back 004213a0 / erase 00459830)."
+    ]
+   },
+   {
+    "line": 156,
+    "text": [
+     "// 005834f0: exact only with the 2008 PartInstance (embedded Primitive at +0x228, native-headers/variants/part-embedded)."
+    ]
+   },
+   {
+    "line": 192,
+    "text": [
+     "// 00585b30 ?setPrimaryPart@ModelInstance@RBX@@QAEXPAVPartInstance@2@@Z: the original inlines one level of the donor's",
+     "// inline (tail-recursive) Instance::isDescendentOf (set->parent compared with this as `cmp ebp, ecx`, parent NULL",
+     "// test, then the out-of-line 00422ae0), reproduced by the file-local helper below.",
+     "// INFERRED: file-local copy of the donor's inline Instance::isDescendentOf shape (parent == ancestor, NULL parent,",
+     "// then the out-of-line recursion 00422ae0); core v8tree/Instance.h declares it out of line only."
+    ]
+   },
+   {
+    "line": 268,
+    "text": [
+     "// INFERRED: Extents::areaXZ is inline in the 2008 header (no out-of-line copy; 00584192..0058419d computes",
+     "// the x extent then the z extent in place). The read-only util/Extents.h only declares it, so this unit gives the",
+     "// declared member that inline body (same pattern as the unit-local Property copy constructor of",
+     "// AppUnit460_2008MarshaledEventData.cpp); proposal: make it inline in util/Extents.h."
+    ]
+   },
+   {
+    "line": 279,
+    "text": [
+     "// 00584100 (placeholder func_00584100; primaryPartProp getter of the initializer 007f3dd0, IPrimaryPart thunk",
+     "// 00584b10 jumps here)."
+    ]
+   },
+   {
+    "line": 312,
+    "text": [
+     "// Free function of the drag-utilities unit (defined in native-classes/DragPrimitiveBounds.cpp; identity registry",
+     "// ?collectPrimitives@RBX@@YAXPBVInstance@1@AAV?$vector@PAVPrimitive@RBX@@...@Z). Local declaration: the donor",
+     "// tool/DragUtilities.h has no 2008 declaration of it."
+    ]
+   },
+   {
+    "line": 317,
+    "text": [
+     "// 00584d80: exact only with the 2008 Primitive (geometry +0x9c, native-headers/variants/part-embedded) and inline",
+     "// Extents::zero / negativeInfiniteExtents (00583860 / 00583920 are their COMDAT bodies; proposal).",
+     "// The original fills a vector<Primitive*> through collectPrimitives 0060f340 (cdecl, add esp 8), not the donor",
+     "// DragUtilities::getPrimitivesConst."
+    ]
+   },
+   {
+    "line": 390,
+    "text": [
+     "// 00584310 / 00584360: exact only with the 2008 isTopLevelPVInstance inlined (an iterative getTypedRoot<PVInstance>,",
+     "// out of line at 005836d0; isTopLevelPVInstance itself out of line at 005840a0): generated v8tree/Instance.h copy."
+    ]
+   },
+   {
+    "line": 428,
+    "text": [
+     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
+    ]
+   },
+   {
+    "line": 447,
+    "text": [
+     "// 00584c90 (placeholder func_00584c90, 236 B, `ret 4`): Reflection::Value::get<G3D::CoordinateFrame>() const, the only",
+     "// callee of TypedPropertyDescriptor<CoordinateFrame>::setVariant 00584f70 in this unit's range. The stored value when",
+     "// the type matches (typeid 00946380, any_cast<const CoordinateFrame&> 00584590), else convert<CoordinateFrame>",
+     "// 0056efb0 on a copy; reflection/type.h declares get<T>() only. Same template body as Inferred_0056f0b0.cpp."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/MouseCommandPicking.cpp": {
+  "source": "rebuild/2008-06/native-classes/MouseCommand.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world /I{headers}/variants/part-embedded"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world /I{headers}/variants/part-embedded"
+    ]
+   }
+  ]
  }
 }
