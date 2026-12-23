@@ -300,7 +300,6 @@ client_app_security_SecurityContext.cpp.obj
 client_app_tool_AxisMoveToolBounds.cpp.obj
 client_app_tool_AxisMoveToolRender3d.cpp.obj
 client_app_tool_CloneTool.cpp.obj
-client_app_tool_DragPrimitiveBounds.cpp.obj
 client_app_tool_DragTool.cpp.obj
 client_app_tool_DragUtilities.cpp.obj
 client_app_tool_GameTool.cpp.obj
@@ -885,7 +884,6 @@ client_app_v8datamodel_StatsViewGetters.cpp.obj
 client_app_v8datamodel_Surface.cpp.obj
 client_app_v8datamodel_SurfaceEnumPropDescriptor_setIndexValue.cpp.obj
 client_app_v8datamodel_SurfaceEnumPropDescriptor_setIndexValueExtraA.cpp.obj
-client_app_v8datamodel_SurfaceGetInput.cpp.obj
 client_app_v8datamodel_SurfaceToolSiblings.cpp.obj
 client_app_v8datamodel_SurfaceVisitors.cpp.obj
 client_app_v8datamodel_Surfaces__005ed620.cpp.obj
@@ -1016,7 +1014,6 @@ client_app_v8tree_bad_any_cast.cpp.obj
 client_app_v8world_IWorldStage_onEdgeAdded_onEdgeRemoving.cpp.obj
 client_app_v8world_Assembly.cpp.obj
 client_app_v8world_Assembly_assemblyPrimIterators.cpp.obj
-client_app_v8world_AssemblyStage_onEdgeAdded.cpp.obj
 client_app_v8world_AssemblyStage.cpp.obj
 client_app_v8world_Ball.cpp.obj
 client_app_v8world_Ball_getMoment.cpp.obj
@@ -1070,7 +1067,6 @@ client_app_v8world_SleepStage_stepWorldBody.cpp.obj
 client_app_v8world_SpatialBox_unionOf.cpp.obj
 client_app_v8world_SpatialFilter.cpp.obj
 client_app_v8world_SpatialHash.cpp.obj
-client_app_v8world_SpatialHash_changeMinMax.cpp.obj
 client_app_v8world_SpatialHashGetNextGrid.cpp.obj
 client_app_v8world_SpatialHashGridQueries.cpp.obj
 client_app_v8world_SpatialHashNewTreeNode.cpp.obj
@@ -1329,10 +1325,7 @@ client_rendering_renderlib_Material.cpp.obj
 client_rendering_renderlib_Mesh.cpp.obj
 client_rendering_renderlib_MeshDropShadowMesh.cpp.obj
 client_rendering_renderlib_PlayerLighting.cpp.obj
-client_rendering_renderlib_RenderBaseMeshBounds.cpp.obj
 client_rendering_renderlib_RenderBaseMeshMethods.cpp.obj
-client_rendering_renderlib_RenderBaseMeshUpdate.cpp.obj
-client_rendering_renderlib_RenderBaseMeshVAR.cpp.obj
 client_rendering_renderlib_RenderMaterialNew.cpp.obj
 client_rendering_renderlib_RenderNew_stringify.cpp.obj
 client_rendering_renderlib_RenderScene.cpp.obj
@@ -1377,7 +1370,6 @@ client_win_CPropertyGridItemBrickColorName.cpp.obj
 client_win_CRbxDocTemplate.cpp.obj
 client_win_CRobloxApp.cpp.obj
 client_win_CRobloxReportSubViews.cpp.obj
-client_win_CRobloxReportViewChildRemovedV3.cpp.obj
 client_win_CRobloxReportViewStatsItemRecord.cpp.obj
 client_win_CRobloxTreeCtrlDblClk.cpp.obj
 client_win_CRobloxViewHelp.cpp.obj
