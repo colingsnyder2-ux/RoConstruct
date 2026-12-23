@@ -114,3 +114,33 @@ namespace RBX
 		}
 	}
 }
+
+#undef _RELEASEASSERT
+#define NATIVE_CLUMP_DECL
+
+namespace RBX
+{
+	void AssemblyStage::onEdgeRemoving(Edge* e)
+	{
+		Assembly* a0 = e->getPrimitive(0)->getAssemblyNoCheck();
+		Assembly* a1 = e->getPrimitive(1)->getAssemblyNoCheck();
+		a0->externalEdgesDirty = true;
+		a1->externalEdgesDirty = true;
+
+		if (e->downstreamOfStage(this))
+			getDownstreamWS()->onEdgeRemoving(e);
+
+		if (e->getEdgeType() != Edge::CONTACT)
+		{
+			Joint* j = static_cast<Joint*>(e);
+			joints.erase(j);
+			j->canStepWorld();   // INFERRED: slot 11 is called and its result unused
+
+			Contact* c = Primitive::getContact(e->getPrimitive(0), e->getPrimitive(1));
+			if (c && c->inStage(this))
+				getDownstreamWS()->onEdgeAdded(c);
+		}
+
+		e->removeFromStage(this);
+	}
+}

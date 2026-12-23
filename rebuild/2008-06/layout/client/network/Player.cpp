@@ -16,6 +16,8 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+#include "util/NativeContentProvider.h"
+#include <stdexcept>
 #include <boost/thread/once.hpp>
 #include "v8tree/Service.h"
 #include "v8datamodel/Workspace.h"
@@ -58,6 +60,9 @@
 #include <boost/function.hpp>
 #include <boost/any.hpp>
 #include <new>
+#include "reflection/property.h"
+#include "reflection/type.h"
+#include "reflection/reflection.h"
 
 namespace RBX
 {
@@ -476,3 +481,139 @@ template RBX::Hole* boost::polymorphic_cast<RBX::Hole*, RBX::Reflection::Describ
 template RBX::ModelInstance* boost::polymorphic_cast<RBX::ModelInstance*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase*);
 template RBX::PartInstance* boost::polymorphic_cast<RBX::PartInstance*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase*);
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::ChangeHistoryService, RBX::Instance, RBX::sChangeHistoryService>::Creator::create() const;
+
+namespace { void probe0048q2(boost::shared_ptr<RBX::Instance> v) { boost::any a; a = v; } }
+
+namespace RBX
+{
+	namespace Reflection
+	{
+
+		bool RefPropertyDescriptor::isWriteOnly() const
+		{
+			// INFERRED: 2008 body forwards through the typed descriptor's GetSet interface.
+			// INFERRED: derived RefPropDescriptor stores getset at +0x1c; target body loads it there.
+			typedef TypedPropertyDescriptor<DescribedBase*>::GetSet GetSet;
+			const GetSet* getset = *reinterpret_cast<const GetSet* const*>(reinterpret_cast<const char*>(this) + 0x1c);
+			return getset->isWriteOnly();
+		}
+
+		void RefPropertyDescriptor::getVariant(const DescribedBase* instance, Value& value) const
+		{
+			value = getRefValue(instance);
+		}
+
+		std::string RefPropertyDescriptor::getStringValue(const DescribedBase* instance) const
+		{
+			return PropertyDescriptor::getStringValue(instance);
+		}
+
+		bool RefPropertyDescriptor::setStringValue(DescribedBase* instance, const std::string& value) const
+		{
+			hasStringValue();
+			return false;
+		}
+
+	}
+}
+
+void addChild(const boost::shared_ptr<RBX::ModelInstance>& parent, const boost::shared_ptr<RBX::Instance>& child);
+void setAppearanceParentNull(RBX::Instance* instance);
+void setAppearanceParent(boost::shared_ptr<RBX::Instance> parent, boost::shared_ptr<RBX::Instance> instance);
+
+typedef boost::_bi::bind_t<void, void (*)(boost::shared_ptr<RBX::Instance>, boost::shared_ptr<RBX::Instance>),
+	boost::_bi::list2<boost::_bi::value<boost::shared_ptr<RBX::ModelInstance> >, boost::arg<1> > > SetAppearanceParentBinder;
+template SetAppearanceParentBinder std::for_each(std::vector<boost::shared_ptr<RBX::Instance> >::iterator,
+	std::vector<boost::shared_ptr<RBX::Instance> >::iterator, SetAppearanceParentBinder);
+
+namespace RBX
+{
+	namespace Network
+	{
+		void Player::rebuildBackpack()
+		{
+			if (!Players::backendProcessing(this, true))
+				throw std::runtime_error("rebuildBackpack can only be called by the backend server");
+
+			while (Backpack* r = findFirstChildOfType<Backpack>())
+			{
+				r->setParent(NULL);
+			}
+
+			boost::shared_ptr<Instance> backpack = Creatable<Instance>::create<Backpack>();
+			backpack->setParent(this);
+
+			if (StarterPackService* starterPack = ServiceProvider::find<StarterPackService>(this))
+			{
+				for (size_t i = 0; i < starterPack->numChildren(); i++)
+				{
+					boost::shared_ptr<Instance> copy = starterPack->getChild(i)->clone();
+					copy->setParent(backpack.get());
+				}
+			}
+		}
+
+		void Player::loadCharacter(bool inGame)
+		{
+			Workspace* workspace = ServiceProvider::find<Workspace>(this);
+			if (!workspace)
+				throw std::runtime_error("LoadCharacter can only be called when Player is in the world");
+
+			if (!Players::backendProcessing(this, true))
+				throw std::runtime_error("LoadCharacter can only be called by the backend server");
+
+			std::vector<boost::shared_ptr<Instance> > instances;
+			ServiceProvider::create<ContentProvider>(this)->load(ContentId::fromAssets("fonts\\character.rbxm"), instances);
+
+			if (instances.size() != 1)
+				throw std::runtime_error("character.rbxm should contain a Character model");
+
+			boost::shared_ptr<ModelInstance> model = boost::shared_dynamic_cast<ModelInstance>(instances.front());
+			if (!model)
+				throw std::runtime_error("character.rbxm should contain a Character model");
+
+			Humanoid* humanoid = Humanoid::modelIsCharacter(model.get());
+			if (!humanoid)
+				throw std::runtime_error("character.rbxm should contain a humanoid");
+
+			{
+				std::vector<boost::shared_ptr<Instance> > extraSound;
+				ServiceProvider::create<ContentProvider>(this)->load(ContentId::fromAssets("fonts\\humanoidSound.rbxm"), extraSound);
+				std::for_each(extraSound.begin(), extraSound.end(), boost::bind(&addChild, model, _1));
+			}
+			{
+				std::vector<boost::shared_ptr<Instance> > extraHealth;
+				ServiceProvider::create<ContentProvider>(this)->load(ContentId::fromAssets("fonts\\humanoidHealth.rbxm"), extraHealth);
+				std::for_each(extraHealth.begin(), extraHealth.end(), boost::bind(&addChild, model, _1));
+			}
+			{
+				std::vector<boost::shared_ptr<Instance> > extraAnimate;
+				ServiceProvider::create<ContentProvider>(this)->load(ContentId::fromAssets("fonts\\humanoidAnimate.rbxm"), extraAnimate);
+				std::for_each(extraAnimate.begin(), extraAnimate.end(), boost::bind(&addChild, model, _1));
+			}
+
+			model->setName(getName());
+			if (inGame)
+				humanoid->buildJoints();
+			Instance::propArchivable.setValue(model.get(), false);
+			setCharacter(model.get());
+			model->setParent(workspace);
+			loadCharacterAppearance(!inGame);
+
+			if (SpawnerService* spawnerService = ServiceProvider::find<SpawnerService>(this))
+				spawnerService->SpawnPlayer(model, this);   // 005d2b80 (declared in v8datamodel/SpawnerService.h)
+			else
+				workspace->moveToPoint(model.get(), G3D::Vector3(0.0f, 20.0f, 25.0f));
+		}
+
+		void Player::removeCharacterAppearance()
+		{
+			if (!Players::backendProcessing(this, true))
+				throw std::runtime_error("RemoveCharacterAppearance can only be called by the backend server");
+
+			if (character)
+				character->for_eachChild(&setAppearanceParentNull);
+		}
+
+	}
+}

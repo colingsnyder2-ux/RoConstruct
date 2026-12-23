@@ -576,10 +576,6 @@ BOOL CMainFrame::showFrame(int command)
 
 // 00432520
 
-namespace RBX {
-
-}
-
 // Native map at 00811624. Address-named handlers remain unresolved.
 BEGIN_MESSAGE_MAP(CMainFrame, CXTPMDIFrameWnd)
     ON_WM_ACTIVATE()
@@ -641,4 +637,11 @@ template class std::vector<RBX::Listener<RBX::FillToolColor,RBX::BrickColor> *,s
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Accoutrement, RBX::Instance, RBX::sAccoutrement>::Creator::create() const;
 namespace RBX {
 template boost::shared_ptr<Accoutrement> Creatable<Instance>::create<Accoutrement>();
+}
+
+void showSettingsDialog(CWnd* parent);
+
+void CMainFrame::handle_42ee80()
+{
+    showSettingsDialog(this);
 }

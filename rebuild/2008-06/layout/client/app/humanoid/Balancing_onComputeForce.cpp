@@ -25,7 +25,8 @@
 #include <stddef.h>
 namespace G3D
 {
-	struct Vector3 {
+	class Vector3 {
+	public:
 		float x,y,z;
 		Vector3():x(0),y(0),z(0){}Vector3(float a,float b,float c):x(a),y(b),z(c){}Vector3(float a,float b,float c,int){x=a;z=0;y=b;z=c;}Vector3(const Vector3&v):x(v.x),y(v.y),z(v.z){}
 		const float&operator[](int i)const{return ((float*)this)[i];}float&operator[](int i){return ((float*)this)[i];}

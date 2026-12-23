@@ -22,6 +22,7 @@
 #define NATIVE_CLUMP_DECL // the native 2008 RBX::Clump / RBX::Assembly (getCanSleep inline, onPrimitiveCanSleepChanged 005e6530)
 #include "v8world/AssemblyLayout.h"
 #include "v8world/SleepStage2008.h"
+#include "v8world/IWorldStage.h"
 
 namespace RBX
 {
@@ -102,5 +103,49 @@ namespace RBX
 
 		if (before != assembly->getCanSleep())
 			static_cast<SleepStage*>(findStage(IStage::SLEEP_STAGE))->onWakeUpRequest(assembly, false);
+	}
+}
+
+namespace RBX
+{
+	// 0064a3d0
+	int IWorldStage::getMetric(MetricType metricType)
+	{
+		return getDownstreamWS()->getMetric(metricType);
+	}
+}
+
+// 2008-06 native RBX::ClumpStage::onEdgeAdded 0064cec0 and onEdgeRemoving 0064cf10. Evidence in
+// (Edge::getEdgeType, JOINT == 0) and, for joints, the edge's slot 12 (Joint::canStepUi, offset 0x30), maintain the
+// 00669cf0 onEdgeAdded / 00669d10 onEdgeRemoving) through a qualified non-virtual call. The call order differs per
+// slot: onEdgeAdded forwards to the base first and then maintains the set; onEdgeRemoving erases from the set first
+// and then forwards. The +0x10 set stores the Edge* argument itself (mov [local], esi; lea arg, &local).
+
+namespace RBX
+{
+	// 0064cec0
+	void ClumpStage::onEdgeAdded(Edge* e)
+	{
+		IWorldStage::onEdgeAdded(e);
+		if (e->getEdgeType() == Edge::JOINT)
+		{
+			Joint* joint = static_cast<Joint*>(e);
+			Edge* entry = e;
+			if (joint->canStepUi())
+				set10.insert(entry);
+		}
+	}
+
+	// 0064cf10
+	void ClumpStage::onEdgeRemoving(Edge* e)
+	{
+		if (e->getEdgeType() == Edge::JOINT)
+		{
+			Joint* joint = static_cast<Joint*>(e);
+			Edge* entry = e;
+			if (joint->canStepUi())
+				set10.erase(entry);
+		}
+		IWorldStage::onEdgeRemoving(e);
 	}
 }

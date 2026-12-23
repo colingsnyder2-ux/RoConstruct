@@ -7,6 +7,10 @@
 #include <G3D/CollisionDetection.h>
 #include <functional>
 #include <map>
+#include "v8world/Geometry2008.h"
+#include "util/NormalId.h"
+#include <G3D/Vector2.h>
+#include <G3D/Vector3int16.h>
 
 namespace RBX
 {
@@ -390,3 +394,31 @@ template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<G3D:
 template class std::_Tree<std::_Tmap_traits<G3D::Vector3,RBX::BlockTemplate *,RBX::myLess,std::allocator<std::pair<G3D::Vector3 const ,RBX::BlockTemplate *> >,0> >;
 template class std::allocator<std::_Tree_nod<std::_Tmap_traits<G3D::Vector3,RBX::BlockTemplate *,RBX::myLess,std::allocator<std::pair<G3D::Vector3 const ,RBX::BlockTemplate *> >,0> >::_Node *>;
 template class std::allocator<std::pair<G3D::Vector3 const ,RBX::BlockTemplate *> >;
+
+namespace RBX
+{
+
+	// INFERRED: name; the binary keeps no symbol for this table.
+	static const int faceVertex[6][4] =
+	{
+		{0, 2, 3, 1},
+		{0, 1, 5, 4},
+		{0, 4, 6, 2},
+		{4, 5, 7, 6},
+		{2, 6, 7, 3},
+		{1, 3, 7, 5},
+	};
+
+	const G3D::Vector3* Block::getEdgeVertex(int edgeId) const
+	{
+		if (edgeId < 12)
+		{
+			return &vertices[faceVertex[edgeId / 4][edgeId % 4]];
+		}
+		else
+		{
+			int i = edgeId - 12;
+			return &vertices[faceVertex[i / 4][i + 1]];
+		}
+	}
+}

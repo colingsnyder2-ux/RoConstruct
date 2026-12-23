@@ -213,3 +213,40 @@ namespace RBX
 		}
 	}
 }
+
+namespace RBX
+{
+	// 00606150
+	Body* PointToPointBreakConnector::getBody(int i)
+	{
+		return i == 0 ? point0->getBody() : point1->getBody();
+	}
+
+	// 00606170
+	RotateConnector::RotateConnector(Point* base0, Point* ray0, Point* ref0, Point* ref1, float kValue, float armLength)
+		: k(kValue * armLength * armLength),
+		  base0(base0),
+		  ray0(ray0),
+		  ref0(ref0),
+		  ref1(ref1),
+		  lastRotation(0.0f),
+		  windings(0)
+	{
+	}
+
+	// 006061d0
+	Body* RotateConnector::getBody(int i)
+	{
+		return i == 0 ? ref0->getBody() : ref1->getBody();
+	}
+
+	// 006061f0: spring energy 0.5 * k * |p1 - p0|^2 (0.5 at 00819bac).
+	float PointToPointBreakConnector::potentialEnergy()
+	{
+		float distance = (point1->getWorldPos() - point0->getWorldPos()).length();
+		return k * distance * distance * 0.5f;
+	}
+
+	// 00606250: Body::getCanThrottle (+0x30) of both bodies.
+
+}

@@ -39,5 +39,24 @@ static __declspec(noinline) void checkRunPermissions(Instance* instance) {
     }
 }
 
+}
+
+namespace RBX
+{
+
+	void recordCameraHistory(const char*, const Instance*);
+	namespace Network
+	{
+	}
+
+	void GroupSelectionVerb::doIt(IDataState* state) {
+		checkRunPermissions(dataModel);
+		Selection* current = ServiceProvider::create<Selection>(static_cast<const ServiceProvider*>(dataModel));
+		Instance* group = workspace->group(current->selection->begin(), current->selection->end()).get();
+		current->setSelection(group);
+		Soundscape::SoundService* sound = ServiceProvider::create<Soundscape::SoundService>(static_cast<const ServiceProvider*>(dataModel));
+		sound->playSound(PING_SOUND);
+		recordCameraHistory(getName().c_str(), workspace.get()); state->setDirty(true);
+	}
 
 }

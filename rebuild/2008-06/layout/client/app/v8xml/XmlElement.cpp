@@ -6,6 +6,8 @@
 #include "util/MeshId.h"
 #include "reflection/reflection.h"
 #include "util/Name.h"
+#include "util/Utilities.h"
+#include "util/Debug.h"
 
 // 0057c810 ?isXsiNil@XmlElement@@QBE_NXZ
 // The attribute walk (first attribute at +0x20, tag reference at +8, sibling link at +0) is findAttribute(name_xsinil)
@@ -256,4 +258,46 @@ void TypedPropertyDescriptor<TextureId>::writeValue(const DescribedBase* instanc
 }
 
 }
+}
+
+std::string XmlNameValuePair::toString(XmlWriter* writer) const
+{
+	switch (valueType)
+	{
+	case NONE:
+		return "";
+	case BOOL:
+		return RBX::StringConverter<bool>::convertToString(boolValue);
+	case INT:
+		return RBX::StringConverter<int>::convertToString(intValue);
+	case UINT:
+		return RBX::StringConverter<unsigned>::convertToString(uintValue);
+	case FLOAT:
+		return RBX::StringConverter<float>::convertToString(floatValue);
+	// 9: double (table entry 0057d0de, converter 005bdf70); XmlElement.h does not name it yet.
+	case static_cast<ValueType>(9):
+		return RBX::StringConverter<double>::convertToString(*reinterpret_cast<const double*>(&floatValue));
+	case NAME:
+		return nameValue->toString();
+	case HANDLE:
+		if (!handleValue->getTarget())
+		{
+			return value_IDREF_null.name;
+		}
+		else
+		{
+			int index = writer->getHandleIndex(*handleValue);
+
+			char buffer[32];
+			sprintf(buffer, "RBX%d", index);
+			return buffer;
+		}
+	case STRING:
+		return *stringValue;
+	case CONTENTID:
+		return contentIdValue->toString();
+	default:
+		RBXASSERT(0);
+		return "";
+	}
 }

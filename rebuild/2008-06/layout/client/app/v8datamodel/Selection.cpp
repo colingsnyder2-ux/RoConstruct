@@ -81,7 +81,6 @@ namespace RBX {
 	}
 }
 
-
 // UNSPLIT CANDIDATE (2026-11-08): AppUnit564_2008 family
 // Originals preserved; review before promotion.
 
@@ -349,7 +348,6 @@ namespace RBX {
 		}
 	}
 
-
 	void Selection::clearSelection()
 	{
 		while (selection->size() > 0)
@@ -397,7 +395,6 @@ namespace RBX {
 
 }
 
-
 // 0055a190: explicit instantiation of the class the body at 0055a190 stores the vftable of (RTTI identity)
 
 template class std::_Vector_const_iterator<RBX::ISelectionBase *,std::allocator<RBX::ISelectionBase *> >;
@@ -406,3 +403,37 @@ template class std::vector<RBX::ISelectionBase *,std::allocator<RBX::ISelectionB
 template class RBX::Reflection::BoundFuncDesc<class RBX::Selection,class boost::shared_ptr<class std::vector<class boost::shared_ptr<class RBX::Instance>,class std::allocator<class boost::shared_ptr<class RBX::Instance> > > const > __cdecl(void),0>;
 template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sClasses>();
 template class RBX::Reflection::BoundFuncDesc<class RBX::Instance,class boost::shared_ptr<class std::vector<class boost::shared_ptr<class RBX::Instance>,class std::allocator<class boost::shared_ptr<class RBX::Instance> > > const > __cdecl(void),0>;
+
+namespace RBX
+{
+	void Selection::raiseRemoved(boost::shared_ptr<Instance> source)
+	{
+		SelectionChanged event(boost::shared_ptr<Instance>(), source);
+
+		for (std::vector<ISelectionBase*>::iterator iter = filteredSelections.begin(); iter != filteredSelections.end(); iter++)
+		{
+			(*iter)->onSelectionChanged(event);
+		}
+
+		Notifier<Selection, SelectionChanged>::raise(event);
+	}
+
+	void Selection::removeFromSelection(const Instance* instance)
+	{
+		RBXASSERT(instance);
+
+		boost::shared_ptr<std::vector<boost::shared_ptr<Instance> > > sel = selection.write();
+
+		std::vector<boost::shared_ptr<Instance>>::iterator found = std::find(sel->begin(), sel->end(), shared_from(instance));
+
+		if (found != sel->end())
+		{
+			boost::shared_ptr<Instance> nonConst = *found;
+
+			sel->erase(found);
+			instance->Notifier<Instance, AncestorChanged>::removeListener(this);
+			raiseRemoved(nonConst);
+		}
+	}
+
+}

@@ -126,3 +126,42 @@ namespace RBX
 }
 
 template void RBX::Name::callDoDeclare<RBX::sLegacyHopperService>();
+
+#undef _RELEASEASSERT
+#define NATIVE_PRIMITIVE_NATIVE_BODY
+
+namespace RBX
+{
+	// INFERRED: codegen analog. The first point is the CoordinateFrame::pointToWorldSpace expression written out in a
+	// force-inlined helper (the extract's shape): with pointToWorldSpace for both points every x87 product loads its
+	// operands in the opposite order (GlueJointKernel.cpp PARKED note, insn 32).
+	__forceinline G3D::Vector3 gluePointWorld(const G3D::CoordinateFrame& f, const G3D::Vector3& v)
+	{
+		return G3D::Vector3(
+			f.rotation[0][0] * v[0] + f.rotation[0][1] * v[1] + f.rotation[0][2] * v[2] + f.translation[0],
+			f.rotation[1][0] * v[0] + f.rotation[1][1] * v[1] + f.rotation[1][2] * v[2] + f.translation[1],
+			f.rotation[2][0] * v[0] + f.rotation[2][1] * v[1] + f.rotation[2][2] * v[2] + f.translation[2]);
+	}
+
+	void GlueJoint::putInKernel(Kernel* _kernel)
+	{
+		MultiJoint::putInKernel(_kernel);
+
+		Body* b0 = getPrimitive(0)->getBody();
+		Body* b1 = getPrimitive(1)->getBody();
+
+		NormalId nId0 = Matrix3ToNormalId(jointCoord0.rotation);
+
+		for (int i = 0; i < 4; ++i)
+		{
+			G3D::Vector3 p0World = gluePointWorld(b0->getPV().position, overlapInP0[i]);
+			G3D::Vector3 p1World = b1->getPV().position.pointToWorldSpace(overlapInP1[i]);
+
+			Point* p0 = getKernel()->newPoint(b0, p0World);
+			Point* p1 = getKernel()->newPoint(b1, p1World);
+
+			NormalBreakConnector* connector = new NormalBreakConnector(p0, p1, getJointK(), getMaxForce(), nId0);
+			addToMultiJoint(p0, p1, connector);
+		}
+	}
+}

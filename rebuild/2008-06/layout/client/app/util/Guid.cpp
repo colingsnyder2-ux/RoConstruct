@@ -22,6 +22,8 @@
 #include <windows.h>
 #include <objbase.h>
 #include <boost/thread/once.hpp>
+#include <algorithm>
+#include <stdio.h>
 
 const RBX::Name* localScope = NULL;
 LONG nextIndex = 0;
@@ -103,5 +105,15 @@ namespace RBX
 			default:
 			return r == 1;
 		}
+	}
+}
+
+#define _CRT_SECURE_NO_DEPRECATE
+
+namespace RBX
+{
+	std::string Guid::readableString(int scopeLength) const
+	{
+		return this->data.readableString(4);
 	}
 }

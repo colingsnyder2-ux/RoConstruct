@@ -12,6 +12,8 @@
 #include <direct.h>
 #include <shlwapi.h>
 #include <windows.h>
+#include <afxdisp.h>
+#include <atlcom.h>
 
 // 00427a20 inlines the CrashReporter base constructor: its only effect is the store of this to CrashReporter::singleton
 // declares CrashReporter() out of line and no native header defines it, so this unit supplies the definition as an
@@ -369,4 +371,27 @@ extern const CLSID workspaceSiteErrorContext = {0xabb1fabf, 0xe42e, 0x45b8, {0x8
 HRESULT __cdecl reportWorkspaceSiteError(REFCLSID context, const char* message, HRESULT result) {
     reportWorkspaceStatus(1, message);
     return ATL::AtlReportError(context, message, 0, NULL, IID_NULL, result);
+}
+
+void LogManager::ReportEvent(WORD type, HRESULT hr, const char* file, int line)
+{
+	COleException exception;
+	exception.m_sc = hr;
+	char message[1024];
+	exception.GetErrorMessage(message, 1024);
+
+	CString text;
+	text.Format("HRESULT = %d: %s\n%s(%d)", hr, message, file, line);
+	ReportEvent(type, text);
+}
+
+HRESULT LogManager::ReportCOMError(const GUID& guid, const char* message, HRESULT hr)
+{
+	ReportEvent(EVENTLOG_ERROR_TYPE, message);
+	return AtlReportError(guid, message, GUID_NULL, hr);
+}
+
+HRESULT LogManager::ReportExceptionAsCOMError(const GUID& guid, const std::exception& e)
+{
+	return ReportCOMError(guid, e.what(), S_OK);
 }

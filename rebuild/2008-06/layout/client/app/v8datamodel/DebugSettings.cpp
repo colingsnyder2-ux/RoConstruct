@@ -599,8 +599,6 @@ extern "C" ErrorReportingEnumDesc* __fastcall fn_00564d70(ErrorReportingEnumDesc
     return self;
 }
 
-
-
 // INFERRED: header-free model of the compiler-generated atexit destructor
 // for Sky::prop_SkyRt. The static object lives at 0x974750; its member at
 // 0x974768 is a heap pointer, and the vtable is reset to 0x80b730.
@@ -689,3 +687,9 @@ template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::
 template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::DebugSettings::ErrorReporting>::EnumPropDescriptor(char const*, char const*, RBX::DebugSettings::ErrorReporting (RBX::DebugSettings::*)() const, void (RBX::DebugSettings::*)(RBX::DebugSettings::ErrorReporting const&), RBX::Reflection::PropertyDescriptor::Functionality);
 template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::DebugSettings::ErrorReporting>::EnumPropDescriptor(char const*, char const*, RBX::DebugSettings::ErrorReporting (RBX::DebugSettings::*)(), void (RBX::DebugSettings::*)(RBX::DebugSettings::ErrorReporting), RBX::Reflection::PropertyDescriptor::Functionality);
 template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::DebugSettings::ErrorReporting>::EnumPropDescriptor(char const*, char const*, RBX::DebugSettings::ErrorReporting (RBX::DebugSettings::*)(), void (RBX::DebugSettings::*)(RBX::DebugSettings::ErrorReporting const&), RBX::Reflection::PropertyDescriptor::Functionality);
+
+namespace RBX {
+std::string DebugSettings::glVendor() const { return Render::SpecData().glVendor; }
+std::string DebugSettings::cpu() const { return Render::SpecData().cpu; }
+std::string DebugSettings::resolution() const { return Render::SpecData().resolution; }
+}

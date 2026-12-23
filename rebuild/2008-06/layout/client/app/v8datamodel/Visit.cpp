@@ -28,6 +28,7 @@
 #include <string>
 #include "reflection/Metadata.h"
 #include "reflection/reflection.h"
+#include "v8datamodel/JointInstance.h"
 
 namespace RBX
 {
@@ -63,11 +64,6 @@ static RBX::Reflection::BoundFuncDesc<RBX::Visit, void(std::string), 1> UploadUr
 static RBX::Reflection::BoundFuncDesc<RBX::Visit, std::string(void), 0> getUploadUrl(&RBX::Visit::getUploadUrl, "GetUploadUrl", (RBX::Reflection::FunctionDescriptor::Security)4);
 static RBX::Reflection::BoundFuncDesc<RBX::Visit, void(std::string, int), 2> desc_setPing(&RBX::Visit::setPing, "SetPing", "pingUrl", "interval", (RBX::Reflection::FunctionDescriptor::Security)4);
 
-namespace RBX
-{
-
-}
-
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 
 // 2008-06 native rows of the Creatable / FactoryProduct block 005c0a20..005c33ff and 005c3da0..005c3ecf inside the
@@ -97,7 +93,6 @@ namespace RBX
 		return Creatable<Instance>::create<Class>();
 	}
 }
-
 
 // 007f5c40 (5 bytes): `jmp fn_005c8b00`.
 // Original assembly (roc native-asm 2008-06 007f5c40):
@@ -198,3 +193,58 @@ namespace RBX
 		return worker_thread::more;
 	}
 }
+
+namespace RBX
+{
+	// util/Object.h declares Creator::create() only; this is the definition every Creator vtable slot 0 reaches.
+}
+
+// ---- END AppUnit5BC_2008Creators.cpp ----
+
+namespace RBX
+{
+	template const Name& Name::declare<sExplosion>();
+	template const Name& Name::declare<sFlagStandService>();
+	template const Name& Name::declare<sObjectValue>();
+
+	namespace Reflection
+	{
+		template ClassDescriptor& Described<Explosion, sExplosion, FactoryProduct<Explosion, Instance, sExplosion> >::classDescriptor();
+		template ClassDescriptor& Described<FlagStandService, sFlagStandService, FactoryProduct<FlagStandService, Instance, sFlagStandService> >::classDescriptor();
+		template ClassDescriptor& Described<Visit, sVisit, FactoryProduct<Visit, Instance, sVisit> >::classDescriptor();
+		template ClassDescriptor& Described<JointInstance, sJointInstance, NonFactoryProduct<Instance, sJointInstance> >::classDescriptor();
+		template ClassDescriptor& Described<ObjectValue, sObjectValue, FactoryProduct<ObjectValue, Instance, sObjectValue> >::classDescriptor();
+	}
+	// ---- END AppUnit5BC_2008Descriptors.cpp ----
+
+	// Template members the shared headers only declare (same definitions as ClickDetector.cpp / Team.cpp).
+
+}
+
+namespace RBX
+{
+	Visit::Visit()
+		: uploadUrl("NoVisit")
+	{
+		setName("Visit");
+	}
+
+	Visit::~Visit() {}
+
+	void Visit::setPing(std::string url, int interval)
+	{
+		if (url != "")
+		{
+			pingThread.reset(new worker_thread(boost::bind(&Visit::ping, url, interval), "rbx_visit"));
+		}
+		else
+		{
+			pingThread.reset();
+		}
+	}
+
+}
+// ---- END AppUnit5BC_2008Visit.cpp ----
+
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.

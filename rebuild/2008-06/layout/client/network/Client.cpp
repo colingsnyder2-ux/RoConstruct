@@ -192,3 +192,17 @@ namespace RBX
 }
 
 template RBX::Reflection::SignalDesc<NetworkClient, void(std::string)>::SignalDesc(const char*, const char*);
+
+class XmlElement;
+
+namespace RBX
+{
+	namespace Network
+	{
+
+		XmlElement* Client::write()
+		{
+			return 0;
+		}
+	}
+}

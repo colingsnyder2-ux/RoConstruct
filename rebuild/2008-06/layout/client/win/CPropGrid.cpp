@@ -24,6 +24,7 @@
 #include <algorithm>
 #include <functional>
 #include "CPropGrid.h"
+#include "v8tree/Instance.h"
 
 void CPropGrid::addProperty(const RBX::Reflection::ClassDescriptor* descriptor,
 	const RBX::Reflection::PropertyDescriptor* property)
@@ -126,3 +127,18 @@ template class std::allocator<std::pair<void * const,void *> >;
 template class std::map<RBX::Reflection::ClassDescriptor const *,std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > >,std::less<RBX::Reflection::ClassDescriptor const *>,std::allocator<std::pair<RBX::Reflection::ClassDescriptor const * const,std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > > > > >;
 template class std::map<RBX::Reflection::PropertyDescriptor const *,CPropGrid::Item *,std::less<RBX::Reflection::PropertyDescriptor const *>,std::allocator<std::pair<RBX::Reflection::PropertyDescriptor const * const,CPropGrid::Item *> > >;
 template class std::map<void *,void *,std::less<void *>,std::allocator<std::pair<void * const,void *> > >;
+
+void CPropGrid::addInstance(boost::shared_ptr<RBX::Instance> instance)
+{
+	groups.add(instance.get());
+	RBX::Notifier<RBX::Instance, RBX::PropertyChanged>::connect(instance, this);
+}
+
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
+template class std::_Vector_const_iterator<RBX::Listener<RBX::Instance,RBX::PropertyChanged> *,
+    std::allocator<RBX::Listener<RBX::Instance,RBX::PropertyChanged> *> >;
+template class std::_Vector_iterator<RBX::Listener<RBX::Instance,RBX::PropertyChanged> *,
+    std::allocator<RBX::Listener<RBX::Instance,RBX::PropertyChanged> *> >;
+template class std::vector<RBX::Listener<RBX::Instance,RBX::PropertyChanged> *,
+    std::allocator<RBX::Listener<RBX::Instance,RBX::PropertyChanged> *> >;

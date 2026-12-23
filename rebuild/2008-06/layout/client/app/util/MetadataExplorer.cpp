@@ -48,3 +48,21 @@ int RBX::Reflection::Metadata::Class::explorerOrder() const
 	}
 	return 0;
 }
+
+namespace RBX
+{
+	template<typename C, typename B, const char* N>
+	FactoryProduct<C, B, N>::FactoryProduct() {}
+	template<typename C, typename B, const char* N>
+	DescribedCreatable<C, B, N>::DescribedCreatable() {}
+	template<> inline const Name& FactoryProduct<Reflection::Metadata::Class, Reflection::Metadata::Item, Reflection::Metadata::sClass>::getClassName() const
+	{
+		return Name::declare<Reflection::Metadata::sClass>();
+	}
+	namespace Reflection { namespace Metadata {
+			Class::Class() : unknown_150(-1), unknown_154(0) {}
+			bool Class::askAddChild(const Instance* child) const
+			{
+				return dynamic_cast<const Members*>(child) != NULL;
+			}
+}}}

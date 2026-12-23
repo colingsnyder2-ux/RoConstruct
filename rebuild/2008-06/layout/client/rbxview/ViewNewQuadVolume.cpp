@@ -99,3 +99,34 @@ namespace RBX
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
 template class G3D::ReferenceCountedPointer<RBX::RenderBase::Mesh::Level>;
+
+namespace RBX
+{
+	namespace ViewNew
+	{
+		void LevelBuilder::buildFace(NormalId normalId, Purpose purpose)
+		{
+			switch (normalId)
+			{
+				case NORM_X:
+				buildRight(purpose);
+				break;
+				case NORM_Y:
+				buildTop(purpose);
+				break;
+				case NORM_Z:
+				buildBack(purpose);
+				break;
+				case NORM_X_NEG:
+				buildLeft(purpose);
+				break;
+				case NORM_Y_NEG:
+				buildBottom(purpose);
+				break;
+				case NORM_Z_NEG:
+				buildFront(purpose);
+				break;
+			}
+		}
+	}
+}

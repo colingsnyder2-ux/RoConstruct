@@ -160,3 +160,17 @@ G3D::ReferenceCountedPointer<RBX::RenderBase::Mesh> RBX::ViewNew::PartChunk::get
 	return mesh;
 }
 #endif
+
+#undef OGRE_NONCLIENT_BUILD
+#define NOMINMAX
+
+namespace RBX { namespace ViewNew {
+		void PartChunk::onChildRemoved(boost::shared_ptr<Instance> child)
+		{
+			if (child.get() == specialShape) {
+				shapePropertyChangedConnection.disconnect();
+				specialShape = NULL;
+				invalidateMesh();
+			}
+		}
+	} }

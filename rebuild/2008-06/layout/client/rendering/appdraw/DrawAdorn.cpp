@@ -9,6 +9,9 @@
 #include <AppDraw/HitTest.h>
 #include <G3D/Ray.h>
 #include "util/Rect.h"
+#include "AppDraw/Draw.h"
+#include "AppDraw/HitTest.h"
+#include "util/Math.h"
 
 namespace RBX {
 // SurfaceTool::onMouseHover (00619e50) and SurfaceTool::render3dAdorn (00619c30) are defined once, in
@@ -112,4 +115,51 @@ void DrawAdorn::handles2d(const G3D::Vector3& size, const G3D::CoordinateFrame& 
         }
     }
 }
+}
+
+namespace RBX
+{
+
+	void DrawAdorn::cylinder(Adorn* adorn, const G3D::CoordinateFrame& worldC, int axis, float length, float radius, const G3D::Color3& color)
+	{
+		const G3D::Matrix3& axisRotation = Math::getAxisRotationMatrix(axis);
+		G3D::CoordinateFrame rotatedWorldC(worldC.rotation * axisRotation, worldC.translation);
+
+		adorn->setObjectToWorldMatrix(rotatedWorldC);
+		adorn->cylinderAlongX(radius, length, color, G3D::Color4::clear());
+	}
+
+	void DrawAdorn::surfaceBorder(Adorn* adorn, const G3D::Vector3& halfRealSize, float highlight, int surfaceId, const G3D::Color4& color)
+	{
+		int cX = surfaceId % 3;
+
+		int polarity = (surfaceId < 3) ? 1 : -1;
+		float direction = polarity * halfRealSize[cX];
+
+		G3D::Vector3 p0;
+		G3D::Vector3 p1;
+
+		p0[cX] = direction - highlight;
+		p1[cX] = direction + highlight;
+
+		int cY = (cX + 1) % 3;
+		int cZ = (cX + 2) % 3;
+
+		for (int i = 0; i < 2; i++)
+		{
+			int c2 = i ? cY : cZ;
+			int c3 = i ? cZ : cY;
+
+			for (int polarity = -1; polarity <= 1; polarity += 2)
+			{
+				p0[c2] = polarity * halfRealSize[c2] - highlight;
+				p1[c2] = polarity * halfRealSize[c2] + highlight;
+
+				p0[c3] = -halfRealSize[c3] - highlight;
+				p1[c3] = halfRealSize[c3] + highlight;
+
+				adorn->box(G3D::AABox(p0, p1), color, G3D::Color4::clear());
+			}
+		}
+	}
 }

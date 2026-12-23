@@ -71,3 +71,54 @@ struct SharedHolder {
 		pn = new SpCountedDeleter(p);
 	}
 };
+
+namespace RBX
+{
+	// Template members util/Object.h only declares (the same definitions as Hopper.cpp / PhysicsService.cpp).
+
+	void GlobalSettings::eraseSettingsStore()
+	{
+		::DeleteFileA(getSettingsFileName().c_str());
+	}
+
+	void GlobalSettings::loadState()
+	{
+		std::string fileName = getSettingsFileName();
+		if (fileName.empty())
+			return;
+		try
+		{
+			std::ifstream stream(fileName.c_str(), std::ios_base::in | std::ios_base::binary);
+			TextXmlParser parser(stream.rdbuf());
+			std::auto_ptr<XmlElement> root(parser.parse());
+			boost::recursive_mutex::scoped_lock lock(mutex);
+			MergeBinder binder;
+			readChildren(root.get(), binder);
+			binder.resolveRefs();
+		}
+		catch (std::exception& e)
+		{
+			StandardOut::singleton()->print(MESSAGE_INFO, "Exception thrown in loadState %s", e.what());
+		}
+	}
+
+	void GlobalSettings::saveState()
+	{
+		std::string fileName = getSettingsFileName();
+		if (fileName.empty())
+			return;
+		std::auto_ptr<XmlElement> root(SerializerV2::newRootElement());
+		writeChildren(root.get());
+		std::ofstream stream(fileName.c_str(), std::ios_base::out | std::ios_base::binary);
+		TextXmlWriter writer(stream);
+		writer.serialize(root.get());
+	}
+
+	boost::shared_ptr<GlobalSettings> GlobalSettings::singleton()
+	{
+		boost::recursive_mutex::scoped_lock lock(mutex);
+		static boost::shared_ptr<GlobalSettings> sing = Creatable<Instance>::create<GlobalSettings>();
+		return sing;
+	}
+
+}

@@ -46,6 +46,7 @@
 #include <boost/thread/tss.hpp>
 #include "reflection/reflection.h"
 #include "reflection/Metadata.h"
+#include "v8datamodel/Decal.h"
 
 // INFERRED: descriptive helper/global names (same externs as ViewNewSurfaceMaterial2008.cpp), target calls
 // 00551920 / 005ef840 and the global RCP 00972878. 00551730 is RBX::RenderBase::createMaterial,
@@ -247,3 +248,97 @@ template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,enum RBX::P
     RBX::Reflection::PropertyDescriptor::Functionality);
 
 template class RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,enum RBX::Part::PartType>;
+
+namespace RBX
+{
+	namespace ViewNew
+	{
+		const G3D::CoordinateFrame& PartChunk::cframe()
+		{
+			coordinateFrame = partInstance->getCoordinateFrame();
+			return coordinateFrame;
+		}
+
+		Part::~Part()
+		{
+			if (partInstance)
+				partInstance->Notifier<PartInstance, CanAggregateChanged>::removeListener(this);
+		}
+
+		void Part::onPropertyChanged(const Reflection::PropertyDescriptor* descriptor)
+		{
+			PartChunk::onPropertyChanged(descriptor);
+
+			if (*descriptor == PartInstance::prop_Color)
+			{
+				if (usesMegaTexture())
+					invalidateMesh();
+				invalidateMaterial();
+			}
+			else if (*descriptor == PartInstance::prop_Transparency || *descriptor == PartInstance::prop_Reflectance)
+			{
+				invalidateMaterial();
+			}
+		}
+
+		void Part::invalidate()
+		{
+			invalidateMaterial();
+			invalidateMesh();
+		}
+
+		bool Part::usesMegaTexture() const
+		{
+			if (specialShape == NULL && partInstance->getPartType() == RBX::Part::BLOCK_PART)
+			{
+				G3D::Vector3 size = partInstance->getPartSizeXml();
+				float x = fabs(size.x);
+				float y = fabs(size.y);
+				float z = fabs(size.z);
+				float m = x > y ? x : y;
+				return (z < m ? m : z) < 30.0f;
+			}
+			return false;
+		}
+
+		void Part::onEvent(const PartInstance* source, CanAggregateChanged event)
+		{
+			{
+				G3D::ReferenceCountedPointer<RenderBase::Chunk> chunk(this);
+				view->sceneManager->setSleeping(chunk, event.canClump);
+			}
+			if (!event.canClump)
+			{
+				if (getSortValue() < 0.5f)
+					setSortValue(0.5f);
+			}
+			else
+			{
+				if (getSortValue() < 1.0f)
+					setSortValue(0.0f);
+			}
+		}
+
+		void Decal::onDecalPropertyChanged(const Reflection::PropertyDescriptor* descriptor)
+		{
+			if (*descriptor == FaceInstance::prop_Face)
+				invalidateMesh();
+			else if (*descriptor == RBX::Decal::prop_Texture || *descriptor == RBX::Decal::prop_Specular || *descriptor == RBX::Decal::prop_Shiny)
+				invalidateMaterial();
+		}
+
+		void Texture::onTexturePropertyChanged(const Reflection::PropertyDescriptor* descriptor)
+		{
+			if (*descriptor == FaceInstance::prop_Face)
+				invalidateMesh();
+			else if (*descriptor == RBX::Decal::prop_Texture || *descriptor == RBX::Decal::prop_Specular || *descriptor == RBX::Decal::prop_Shiny)
+				invalidateMaterial();
+			else if (*descriptor == RBX::Texture::prop_StudsPerTileU || *descriptor == RBX::Texture::prop_StudsPerTileV)
+				invalidateMesh();
+		}
+	}
+}
+
+template class RBX::Listener<RBX::PartInstance,RBX::CanAggregateChanged>;
+template class std::_Vector_const_iterator<RBX::Listener<RBX::PartInstance,RBX::CanAggregateChanged> *,std::allocator<RBX::Listener<RBX::PartInstance,RBX::CanAggregateChanged> *> >;
+template class std::_Vector_iterator<RBX::Listener<RBX::PartInstance,RBX::CanAggregateChanged> *,std::allocator<RBX::Listener<RBX::PartInstance,RBX::CanAggregateChanged> *> >;
