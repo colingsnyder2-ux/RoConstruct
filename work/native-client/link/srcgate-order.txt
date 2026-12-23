@@ -96,7 +96,7 @@ client_rendering_appdraw_VisualEngine.cpp.obj
 client_rendering_renderlib_RenderSceneBase.cpp.obj
 client_rendering_renderlib_Chunk.cpp.obj
 client_rendering_renderlib_RenderSceneAllocateProxies.cpp.obj
-client_rendering_renderlib_mesh_16.cpp.obj
+client_rendering_renderlib_MeshAlg.cpp.obj
 client_app_v8datamodel_TmplMachinery_IntTrees.cpp.obj
 client_app_v8tree_Instance.cpp.obj
 client_app_v8datamodel_EnumPropDescriptorCRenderSettingsMethods.cpp.obj
@@ -783,7 +783,7 @@ client_app_v8datamodel_Gyro.cpp.obj
 client_app_v8datamodel_Hopper.cpp.obj
 client_app_v8datamodel_HumanoidGetPrimitives.cpp.obj
 client_app_v8datamodel_HumanoidRefPropCtor.cpp.obj
-client_app_humanoid_HumanoidState_2.cpp.obj
+client_app_humanoid_HumanoidStateColors.cpp.obj
 client_app_v8datamodel_ICameraOwner.cpp.obj
 client_app_v8datamodel_ICharacterSubject.cpp.obj
 client_app_v8datamodel_IEquipable.cpp.obj
@@ -1259,7 +1259,7 @@ client_rendering_g3d_g3dcpp_RegistryUtil.cpp.obj
 client_rendering_g3d_g3dcpp_Sphere.cpp.obj
 client_rendering_g3d_g3dcpp_Stopwatch.cpp.obj
 client_rendering_g3d_g3dcpp_StringUtils.cpp.obj
-client_rendering_g3d_g3dcpp_System_alignedMalloc_2.cpp.obj
+client_rendering_g3d_g3dcpp_System_alignedMalloc.cpp.obj
 client_rendering_g3d_g3dcpp_System_malloc.cpp.obj
 client_app_reflection_TPD_cframe_string.cpp.obj
 client_rendering_g3d_g3dcpp_TextOutput.cpp.obj
