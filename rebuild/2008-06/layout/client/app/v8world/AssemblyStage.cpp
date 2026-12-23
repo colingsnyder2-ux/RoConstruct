@@ -22,6 +22,9 @@
 #include "v8world/SleepStage2008.h"
 #include "v8world/SimJobStage2008.h"
 #include "util/Profiling.h"
+#include "v8world/Contact2008.h"
+#include "v8world/Primitive2008.h"
+#include "v8world/AssemblyLayout.h"
 
 namespace RBX
 {
@@ -75,5 +78,39 @@ namespace RBX
 	{
 		static_cast<SleepStage*>(getDownstream())->onAssemblyRemoving(assembly);
 		assembly->removeFromStage(this);
+	}
+}
+
+// ---- merged from AssemblyStage_onEdgeAdded.cpp ----
+namespace RBX
+{
+	void AssemblyStage::onEdgeAdded(Edge* e)
+	{
+		// INFERRED: both assemblies' externalEdgesDirty (+0x14) is set before the edge enters the stage.
+		Assembly* a0 = e->getPrimitive(0)->getAssemblyNoCheck();
+		Assembly* a1 = e->getPrimitive(1)->getAssemblyNoCheck();
+		a0->externalEdgesDirty = true;
+		a1->externalEdgesDirty = true;
+
+		e->putInStage(this);
+
+		if (e->getEdgeType() == Edge::CONTACT)
+		{
+			Joint* j = Primitive::getJoint(e->getPrimitive(0), e->getPrimitive(1));
+			if (!j || !j->downstreamOfStage(this))
+				getDownstreamWS()->onEdgeAdded(e);
+		}
+		else
+		{
+			Contact* c = Primitive::getContact(e->getPrimitive(0), e->getPrimitive(1));
+			if (c && c->downstreamOfStage(this))
+				getDownstreamWS()->onEdgeRemoving(c);
+
+			getDownstreamWS()->onEdgeAdded(e);
+
+			Joint* j = static_cast<Joint*>(e);
+			if (j->canStepWorld())
+				joints.insert(j);
+		}
 	}
 }

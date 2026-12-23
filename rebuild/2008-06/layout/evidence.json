@@ -7280,27 +7280,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/SurfaceGetInput.cpp": {
-  "source": "rebuild/2008-06/native-classes/SurfaceGetInput.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
-    ]
-   },
-   {
-    "line": 8,
-    "text": [
-     "// 005f12a0 / 005f1300 / 005f1360: the inlined Primitive::getSurfaceData(surfId) (static default SurfaceData at 0097abc4)",
-     "// read at inputType / paramA / paramB. Local const Primitive& + NormalId copy reproduce the register order (surfId in ecx)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/appdraw/DrawAdorn.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/SurfaceToolHoverRender.cpp",
@@ -14513,38 +14492,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/tool/DragPrimitiveBounds.cpp": {
-  "source": "rebuild/2008-06/native-classes/DragPrimitiveBounds.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded"
-    ]
-   },
-   {
-    "line": 8,
-    "text": [
-     "// Inlined into clean(parts) 0060f0a0 (aligned 00598cb0, Math::snapToGrid 005deed0 with 0.1f, setCoordinateFrame"
-    ]
-   },
-   {
-    "line": 34,
-    "text": [
-     "// (toObjectSpace 0060e8f0, orthonormalizeIfNecessary 005df0a0, CoordinateFrame * 00476700, setCoordinateFrame 0059d8a0)."
-    ]
-   },
-   {
-    "line": 70,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/tool/CloneTool.cpp": {
   "source": "rebuild/2008-06/native-classes/CloneTool.cpp",
   "build": {
@@ -20801,36 +20748,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/renderlib/RenderBaseMeshUpdate.cpp": {
-  "source": "rebuild/2008-06/native-classes/RenderBaseMeshUpdate2008.cpp",
-  "build": {
-   "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// Shared mesh update: original 005493e0; method and receiver names inferred."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/renderlib/RenderBaseMeshVAR.cpp": {
-  "source": "rebuild/2008-06/native-classes/RenderBaseMeshVAR2008.cpp",
-  "build": {
-   "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// Donor VAR methods; 2008 GL error drain and dirty flag from original assembly."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/renderlib/RenderSceneBase.cpp": {
   "source": "rebuild/2008-06/native-classes/RenderSceneBase2008.cpp",
   "build": {
@@ -24448,28 +24365,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/win/CRobloxReportViewChildRemovedV3.cpp": {
-  "source": "rebuild/2008-06/native-classes/CRobloxReportViewChildRemovedV3.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
-    ]
-   },
-   {
-    "line": 6,
-    "text": [
-     "// Original 00456250 (183 B): CRobloxReportView::onMarshaledEvent(ChildRemoved), this = listener base at +0x39c.",
-     "// (CRobloxReportView.cpp mislabels its ChildAdded body with this address.) Removes the record whose item (+0xa8)",
-     "// is the removed instance, scanning the report records from the end."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/win/CRobloxWndRenderMembers.cpp": {
   "source": "rebuild/2008-06/native-classes/CRobloxWndRenderMembers.cpp",
   "build": {
@@ -26105,12 +26000,6 @@
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/spatial"
-  }
- },
- "rebuild/2008-06/layout/client/app/v8world/AssemblyStage_onEdgeAdded.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0066f5f0.cpp",
-  "build": {
-   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/System_malloc.cpp": {
@@ -35392,21 +35281,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/renderlib/RenderBaseMeshBounds.cpp": {
-  "source": "rebuild/2008-06/native-classes/RenderBaseMeshBounds2008.cpp",
-  "build": {
-   "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// Donor Mesh bounds method; target 00547440. Inactive."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/renderlib/RenderBaseMeshMethods.cpp": {
   "source": "rebuild/2008-06/native-classes/RenderBaseMeshMethods2008.cpp",
   "build": {
@@ -41617,30 +41491,6 @@
     "line": 94,
     "text": [
      "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8world/SpatialHash_changeMinMax.cpp": {
-  "source": "rebuild/2008-06/native-classes/SpatialHashChangeMinMax_WIP.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/spatial"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/spatial",
-     "// 2008-06 native RBX::SpatialHash::changeMinMax 0065a5d0 (WIP, NOT byte-exact: the target was compiled with the callee bodies visible in the same TU,",
-     "// so grid.x/y are hoisted out of the k loop; the mined analog src/2008-06/0065a5d0.cpp is exact because it defines stand-in callees) (skeletons: mined analogs src/2008-06/0065a950.cpp / 0065a5d0.cpp / 006595d0.cpp).",
-     "// SpatialHash2008.h is read-only and lacks SpatialBox / changeMinMax / computeMinMax, so this unit includes the copy in",
-     "// native-headers/variants/spatial (original plus those declarations); drop the /I flag when the owner adds them."
-    ]
-   },
-   {
-    "line": 17,
-    "text": [
-     "// 0065a5d0"
     ]
    }
   ]

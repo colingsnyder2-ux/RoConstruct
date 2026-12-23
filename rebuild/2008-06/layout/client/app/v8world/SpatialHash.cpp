@@ -548,3 +548,26 @@ namespace RBX
 
 float g_0081c3b8 = -1.0f; // original data at 0081c3b8
 struct S { float f(); };
+
+// ---- merged from SpatialHash_changeMinMax.cpp ----
+namespace RBX
+{
+	void SpatialHash::changeMinMax(int level, Primitive* p, const SpatialBox& change, const SpatialBox& oldBox, const SpatialBox& newBox)
+	{
+		for (int i = change.low.x; i <= change.high.x; ++i) {
+			for (int j = change.low.y; j <= change.high.y; ++j) {
+				for (int k = change.low.z; k <= change.high.z; ++k) {
+					Vector3int32 grid(i, j, k);
+					bool inNew = newBox.contains(grid);
+					bool inOld = oldBox.contains(grid);
+					if (inNew) {
+						if (!inOld)
+							addNode(level, p, grid);
+					} else if (inOld) {
+						destroyNode(findNode(p, grid));
+					}
+				}
+			}
+		}
+	}
+}

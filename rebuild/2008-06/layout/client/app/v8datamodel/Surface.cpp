@@ -284,3 +284,33 @@ extern "C" bool fn_0050e280(PixelBuffer* dst, PixelBuffer* src,
     (void)w; (void)h; (void)angle;
     return false;
 }
+
+// ---- merged from SurfaceGetInput.cpp ----
+namespace RBX
+{
+
+Controller::InputType Surface::getInput() const
+{
+    const Primitive& prim = partInstance->primitive;
+    NormalId id = surfId;
+    const SurfaceData& d = prim.getSurfaceData(id);
+    return d.inputType;
+}
+
+float Surface::getParamA() const
+{
+    const Primitive& prim = partInstance->primitive;
+    NormalId id = surfId;
+    const SurfaceData& d = prim.getSurfaceData(id);
+    return d.paramA;
+}
+
+float Surface::getParamB() const
+{
+    const Primitive& prim = partInstance->primitive;
+    NormalId id = surfId;
+    const SurfaceData& d = prim.getSurfaceData(id);
+    return d.paramB;
+}
+
+}

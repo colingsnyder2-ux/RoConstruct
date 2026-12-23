@@ -179,3 +179,15 @@ void CRobloxReportView::logRecords(CXTPReportRecords* records, CString indent)
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::MarshaledListener<RBX::Instance,RBX::ChildAdded,RBX::Instance,RBX::ChildAdded>::EventData *> >;
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::MarshaledListener<RBX::Instance,RBX::ChildRemoved,RBX::Instance,RBX::ChildRemoved>::EventData *> >;
+
+// ---- merged from CRobloxReportViewChildRemovedV3.cpp ----
+void CRobloxReportView::onMarshaledEvent(const RBX::Instance*, RBX::ChildRemoved event)
+{
+    CXTPReportRecords* records = GetReportCtrl().GetRecords();
+    for (int i = records->GetCount() - 1; i >= 0; --i) {
+        if (static_cast<CStatsItemRecord*>(records->GetAt(i))->getItem() == event.child.get()) {
+            records->RemoveAt(i);
+            break;
+        }
+    }
+}
