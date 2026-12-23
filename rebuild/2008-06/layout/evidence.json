@@ -17615,20 +17615,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/variants/bmp /I{headers}/variants/g3d-image-2008"
   }
  },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/G3DNetworkDevice.cpp": {
-  "source": "rebuild/2008-06/native-classes/G3DNetworkDevice.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/G3DVector3.cpp": {
   "source": "rebuild/2008-06/native-classes/G3DVector3.cpp",
   "build": {
@@ -25038,30 +25024,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rbxview/ViewNewWedgeMesh.cpp": {
-  "source": "rebuild/2008-06/native-classes/ViewNewWedgeMesh.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::ViewNew::WedgeBuilder / WedgeMesh (inactive): the unit 004f6e30..004f7d8f.",
-     "// The per-face grid instances (004f4e60..004f6a80, 004f6fa0, 004f7390) come from ViewNew/QuadVolumeFace.h. The functor",
-     "// operator() bodies are class-inline: the original inlines them into the strips (DeformSide3 004f4e60 / 004f54d0,",
-     "// DeformTop3 004f51a0, DeformFront 004f5810), whose x87 code they are read from (functor at [esp+0x80]: inset, flip).",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-    ]
-   },
-   {
-    "line": 13,
-    "text": [
-     "// STOPGAP: Wedge strip targets 004f66d0/004f6a80 match this scalar-local order; other functors keep the shared template."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/AutoRecover_004ef2b0.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_004ef2b0.cpp",
   "build": {
@@ -26300,38 +26262,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/appdraw/FontsGetFont.cpp": {
-  "source": "rebuild/2008-06/native-classes/FontsGetFont.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// 2008-06 native RBX::Fonts (AppDraw/Fonts.cpp, inactive). Flags from AdornG3D.cpp, the unit the linker places beside it",
-     "// (DrawPrimitives 00677de0..00678301, then Fonts::getFont 00678310). Declaration: donor AppDraw/Fonts.h (static member",
-     "// fontRef at 0097db40, read and written directly by getFont)."
-    ]
-   },
-   {
-    "line": 12,
-    "text": [
-     "// 0055d0b0 (registry name; it returns the asset folder + path, the same helper LDrawParser.cpp declares)."
-    ]
-   },
-   {
-    "line": 18,
-    "text": [
-     "// 00678310 ?getFont@Fonts@RBX@@SA?AV?$ReferenceCountedPointer@VGFont@G3D@@@G3D@@XZ (registry; callers AdornG3D 2D",
-     "// font drawing). Read from the original: fontRef (0097db40) null -> GFont::fromFile 007b7450 of the asset path",
-     "// 0055d0b0 of \"Fonts\\\\comics.fnt\" (0084d500), inside try with one catch (std::exception&) (handler type 00928588,",
-     "// adjectives 8 = reference, no catch object; funclet 00678407 is the empty catch); then a copy of fontRef"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/rbxogre/AdornRbxGfxCtor.cpp": {
   "source": "rebuild/2008-06/native-classes/AdornRbxGfxCtor.cpp",
   "build": {
@@ -26777,25 +26707,6 @@
  "rebuild/2008-06/layout/client/app/util/dead_trap.cpp": {
   "source": "rebuild/2008-06/gated-sources/dead_trap.cpp",
   "build": {}
- },
- "rebuild/2008-06/layout/client/rendering/renderlib/EffectSettingsUpdate.cpp": {
-  "source": "rebuild/2008-06/gated-sources/EffectSettingsUpdate_007afce0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast",
-     "// from server: 100% by king_originala",
-     "// roc-lang: cpp",
-     "// roc-cl: 21022",
-     "// roc-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast",
-     "// Native G3D 6.09 interface view; unrelated methods omitted."
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/gui/GuiDrawImage_setImage.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_00642750.cpp",
@@ -31941,67 +31852,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rbxview/BrickMesh_ctor.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n260_client_rbxview_BrickMesh__brickmesh__BrickMesh.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/brickcache-profile"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/brickcache-profile",
-     "// =============================================================================",
-     "// BrickMesh__brickmesh__BrickMesh.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/rbxview/BrickMesh__brickmesh__BrickMesh.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   },
-   {
-    "line": 22,
-    "text": [
-     "// constructor is declared by brickcache-profile/ViewNew/BrickMesh.h (INFERRED there from the create calls 004e5574 /"
-    ]
-   },
-   {
-    "line": 30,
-    "text": [
-     "// INFERRED: 00942ec4 is the render-mode int; createMaterial 00551730 builds RenderNew materials when it is 0."
-    ]
-   },
-   {
-    "line": 35,
-    "text": [
-     "// INFERRED: original global float 00972758 (same name as ViewNewBrickCacheRecovery2008.cpp)."
-    ]
-   },
-   {
-    "line": 71,
-    "text": [
-     "// INFERRED: original global accesses at 009413c0 / 0097275c / 00972758."
-    ]
-   },
-   {
-    "line": 75,
-    "text": [
-     "// INFERRED: helper name from donor; original uses seven-argument factory at 004e54e0."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rbxview/createClothed.cpp": {
   "source": "rebuild/2008-06/native-classes/ViewNewBrickCacheRecovery2008.cpp",
   "build": {
@@ -36603,33 +36453,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rbxview/ViewNewSphereMesh.cpp": {
-  "source": "rebuild/2008-06/native-classes/ViewNewSphereMesh.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::ViewNew::SphereBuilder / SphereMesh (inactive): the unit 004fce90..004fd40f.",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-    ]
-   },
-   {
-    "line": 10,
-    "text": [
-     "// 004fabb0 (the body the linker keeps is the identical TorsoMesh copy)"
-    ]
-   },
-   {
-    "line": 63,
-    "text": [
-     "// unwind map 008e597c keeps its three null-action states (1->0, 2->0, 3->2) ahead of the live new/level/builder."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rbxview/reportViewException.cpp": {
   "source": "src/2008-06/0044aa70.cpp",
   "build": {}
@@ -40600,100 +40423,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/http-native /I{headers} /DRBX_NATIVE_DATAMODEL_HTTPGET"
   }
  },
- "rebuild/2008-06/layout/client/rbxview/ViewNewBevelMesh.cpp": {
-  "source": "rebuild/2008-06/native-classes/ViewNewBevelMesh.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::ViewNew::BevelMesh::Builder (inactive): build 00501040."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rbxview/ViewNewCylinderMesh.cpp": {
-  "source": "rebuild/2008-06/native-classes/ViewNewCylinderMesh.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::ViewNew::CylinderBuilder / CylinderAlongXMesh (inactive): the unit 004fd430..004fdaef.",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-    ]
-   },
-   {
-    "line": 12,
-    "text": [
-     "// 004fd4a0: rounds the square end cap (face-local x / y) onto the circle"
-    ]
-   },
-   {
-    "line": 24,
-    "text": [
-     "// G3D 6 Vector2::direction() of the 2008 build: no `lenSquared != 1` shortcut (004fd530 always takes",
-     "// 1 / sqrt and multiplies); the donor G3D header has the shortcut, so the 2008 form is spelled out here."
-    ]
-   },
-   {
-    "line": 32,
-    "text": [
-     "// 004fd530"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rbxview/ViewNewHeadMesh.cpp": {
-  "source": "rebuild/2008-06/native-classes/ViewNewHeadMesh.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// INFERRED: buildFace EndcapTransform spelling at004ff1e0; unique714B body and original references verified.",
-     "// 2008-06 native RBX::ViewNew::HeadBuilder / HeadMesh (inactive): the unit 004fdaf0..0050068f.",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-    ]
-   },
-   {
-    "line": 66,
-    "text": [
-     "// 004fdcc0 (2007 RenderLibNew/HeadMesh.cpp shape: ratio *= 1.0 - bevel / radius)"
-    ]
-   },
-   {
-    "line": 106,
-    "text": [
-     "// 00500080 / 005000c0 / 00500100 / 00500140 (with the grid instances 004ff4b0 / 004ff790 / 004ffa60 / 004ffd40):",
-     "// the 2007 RenderLibNew/HeadMesh.cpp shape, CylinderTransform(bevel, elements) halving in its ctor and the",
-     "// two counts passed through the inline (Builder, x, y, purpose) buildFace overload (dword reloads of elements)."
-    ]
-   },
-   {
-    "line": 114,
-    "text": [
-     "// 005000c0"
-    ]
-   },
-   {
-    "line": 120,
-    "text": [
-     "// 00500100"
-    ]
-   },
-   {
-    "line": 126,
-    "text": [
-     "// 00500140"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rbxview/ViewNewQuadVolume.cpp": {
   "source": "rebuild/2008-06/native-classes/ViewNewQuadVolume.cpp",
   "build": {
@@ -42469,23 +42198,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/ModelInstanceCreator.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/WF_range_005a4af0_005a4cb0_005a4af0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00542710.cpp",
-   "rebuild/2008-06/native-classes/FactoryProductCreators2008Backpack.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00442fc0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00443020.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004cb170.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004aa2c0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007fbdd0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007fbed0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00666520.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/PartInstanceSurface.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_trim_MouseCommand.cpp",
   "build": {
@@ -42686,5 +42398,293 @@
     ]
    }
   ]
+ },
+ "rebuild/2008-06/layout/client/rbxview/BevelMesh.cpp": {
+  "source": "rebuild/2008-06/native-classes/ViewNewBevelMesh.cpp",
+  "build": {},
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// 2008-06 native RBX::ViewNew::BevelMesh::Builder (inactive): build 00501040."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rbxview/CylinderMesh.cpp": {
+  "source": "rebuild/2008-06/native-classes/ViewNewCylinderMesh.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// 2008-06 native RBX::ViewNew::CylinderBuilder / CylinderAlongXMesh (inactive): the unit 004fd430..004fdaef.",
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+    ]
+   },
+   {
+    "line": 12,
+    "text": [
+     "// 004fd4a0: rounds the square end cap (face-local x / y) onto the circle"
+    ]
+   },
+   {
+    "line": 24,
+    "text": [
+     "// G3D 6 Vector2::direction() of the 2008 build: no `lenSquared != 1` shortcut (004fd530 always takes",
+     "// 1 / sqrt and multiplies); the donor G3D header has the shortcut, so the 2008 form is spelled out here."
+    ]
+   },
+   {
+    "line": 32,
+    "text": [
+     "// 004fd530"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rbxview/HeadMesh.cpp": {
+  "source": "rebuild/2008-06/native-classes/ViewNewHeadMesh.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// INFERRED: buildFace EndcapTransform spelling at004ff1e0; unique714B body and original references verified.",
+     "// 2008-06 native RBX::ViewNew::HeadBuilder / HeadMesh (inactive): the unit 004fdaf0..0050068f.",
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+    ]
+   },
+   {
+    "line": 66,
+    "text": [
+     "// 004fdcc0 (2007 RenderLibNew/HeadMesh.cpp shape: ratio *= 1.0 - bevel / radius)"
+    ]
+   },
+   {
+    "line": 106,
+    "text": [
+     "// 00500080 / 005000c0 / 00500100 / 00500140 (with the grid instances 004ff4b0 / 004ff790 / 004ffa60 / 004ffd40):",
+     "// the 2007 RenderLibNew/HeadMesh.cpp shape, CylinderTransform(bevel, elements) halving in its ctor and the",
+     "// two counts passed through the inline (Builder, x, y, purpose) buildFace overload (dword reloads of elements)."
+    ]
+   },
+   {
+    "line": 114,
+    "text": [
+     "// 005000c0"
+    ]
+   },
+   {
+    "line": 120,
+    "text": [
+     "// 00500100"
+    ]
+   },
+   {
+    "line": 126,
+    "text": [
+     "// 00500140"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rbxview/SphereMesh.cpp": {
+  "source": "rebuild/2008-06/native-classes/ViewNewSphereMesh.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// 2008-06 native RBX::ViewNew::SphereBuilder / SphereMesh (inactive): the unit 004fce90..004fd40f.",
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+    ]
+   },
+   {
+    "line": 10,
+    "text": [
+     "// 004fabb0 (the body the linker keeps is the identical TorsoMesh copy)"
+    ]
+   },
+   {
+    "line": 63,
+    "text": [
+     "// unwind map 008e597c keeps its three null-action states (1->0, 2->0, 3->2) ahead of the live new/level/builder."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rbxview/WedgeMesh.cpp": {
+  "source": "rebuild/2008-06/native-classes/ViewNewWedgeMesh.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// 2008-06 native RBX::ViewNew::WedgeBuilder / WedgeMesh (inactive): the unit 004f6e30..004f7d8f.",
+     "// The per-face grid instances (004f4e60..004f6a80, 004f6fa0, 004f7390) come from ViewNew/QuadVolumeFace.h. The functor",
+     "// operator() bodies are class-inline: the original inlines them into the strips (DeformSide3 004f4e60 / 004f54d0,",
+     "// DeformTop3 004f51a0, DeformFront 004f5810), whose x87 code they are read from (functor at [esp+0x80]: inset, flip).",
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+    ]
+   },
+   {
+    "line": 13,
+    "text": [
+     "// STOPGAP: Wedge strip targets 004f66d0/004f6a80 match this scalar-local order; other functors keep the shared template."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rbxview/BrickMesh.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_n260_client_rbxview_BrickMesh__brickmesh__BrickMesh.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/brickcache-profile"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/brickcache-profile",
+     "// =============================================================================",
+     "// BrickMesh__brickmesh__BrickMesh.cpp",
+     "// =============================================================================",
+     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
+     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
+     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
+     "//   Path    : rebuild/2008-06/layout/client/rbxview/BrickMesh__brickmesh__BrickMesh.cpp",
+     "//",
+     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
+     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
+     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
+     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
+     "// server match or a runtime gate.",
+     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
+     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
+     "// rebuild/2008-06/layout/evidence.json.",
+     "// ============================================================================="
+    ]
+   },
+   {
+    "line": 22,
+    "text": [
+     "// constructor is declared by brickcache-profile/ViewNew/BrickMesh.h (INFERRED there from the create calls 004e5574 /"
+    ]
+   },
+   {
+    "line": 30,
+    "text": [
+     "// INFERRED: 00942ec4 is the render-mode int; createMaterial 00551730 builds RenderNew materials when it is 0."
+    ]
+   },
+   {
+    "line": 35,
+    "text": [
+     "// INFERRED: original global float 00972758 (same name as ViewNewBrickCacheRecovery2008.cpp)."
+    ]
+   },
+   {
+    "line": 71,
+    "text": [
+     "// INFERRED: original global accesses at 009413c0 / 0097275c / 00972758."
+    ]
+   },
+   {
+    "line": 75,
+    "text": [
+     "// INFERRED: helper name from donor; original uses seven-argument factory at 004e54e0."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/appdraw/Fonts.cpp": {
+  "source": "rebuild/2008-06/native-classes/FontsGetFont.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
+     "// 2008-06 native RBX::Fonts (AppDraw/Fonts.cpp, inactive). Flags from AdornG3D.cpp, the unit the linker places beside it",
+     "// (DrawPrimitives 00677de0..00678301, then Fonts::getFont 00678310). Declaration: donor AppDraw/Fonts.h (static member",
+     "// fontRef at 0097db40, read and written directly by getFont)."
+    ]
+   },
+   {
+    "line": 12,
+    "text": [
+     "// 0055d0b0 (registry name; it returns the asset folder + path, the same helper LDrawParser.cpp declares)."
+    ]
+   },
+   {
+    "line": 18,
+    "text": [
+     "// 00678310 ?getFont@Fonts@RBX@@SA?AV?$ReferenceCountedPointer@VGFont@G3D@@@G3D@@XZ (registry; callers AdornG3D 2D",
+     "// font drawing). Read from the original: fontRef (0097db40) null -> GFont::fromFile 007b7450 of the asset path",
+     "// 0055d0b0 of \"Fonts\\\\comics.fnt\" (0084d500), inside try with one catch (std::exception&) (handler type 00928588,",
+     "// adjectives 8 = reference, no catch object; funclet 00678407 is the empty catch); then a copy of fontRef"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/NetworkDevice.cpp": {
+  "source": "rebuild/2008-06/native-classes/G3DNetworkDevice.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/renderlib/EffectSettings.cpp": {
+  "source": "rebuild/2008-06/gated-sources/EffectSettingsUpdate_007afce0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast",
+     "// from server: 100% by king_originala",
+     "// roc-lang: cpp",
+     "// roc-cl: 21022",
+     "// roc-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast",
+     "// Native G3D 6.09 interface view; unrelated methods omitted."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/ModelInstance.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/WF_range_005a4af0_005a4cb0_005a4af0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00542710.cpp",
+   "rebuild/2008-06/native-classes/FactoryProductCreators2008Backpack.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00442fc0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00443020.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004cb170.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004aa2c0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_007fbdd0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_007fbed0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00666520.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  }
  }
 }
