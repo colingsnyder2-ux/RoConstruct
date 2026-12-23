@@ -58,3 +58,7 @@ void* __fastcall fn_0045f340(void* self, int unusedEdx, char* arg)
     F(0x16c) = ((RBX::Stats::Item*)sc)->createChildItem("Minor");
     return self;
 }
+
+int RenderStats::chunkCount = 0;
+int RenderStats::aggregatedChunkCount = 0;
+int RenderStats::aggregateChunkCount = 0;

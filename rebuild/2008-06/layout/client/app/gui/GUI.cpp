@@ -294,3 +294,8 @@ namespace RBX
 	}
 
 }
+
+namespace RBX
+{
+	G3D::Vector2 GuiRoot::canvasSize;
+}

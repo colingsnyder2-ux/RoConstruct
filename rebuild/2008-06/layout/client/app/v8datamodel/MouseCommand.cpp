@@ -142,3 +142,8 @@ namespace RBX
 		return top;
 	}
 }
+
+namespace RBX
+{
+	G3D::Vector3 MouseCommand::ignoreVector3;
+}

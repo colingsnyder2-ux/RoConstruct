@@ -18,6 +18,26 @@
 #include <fmod_errors.h>
 #include <G3D/format.h>
 #include "util/Math.h"
+#include "util/Name.h"
+#include "reflection/type.h"
+#include "util/Utilities.h"
+#include "G3D/format.h"
+#include "G3D/Vector3.h"
+#include "G3D/Color3.h"
+#include "G3D/CoordinateFrame.h"
+#include "v8datamodel/BrickColor.h"
+#include <vector>
+#include <string>
+#include <memory>
+#include <map>
+#include <set>
+#include <algorithm>
+#include <boost/shared_ptr.hpp>
+#include <boost/any.hpp>
+#include "util/ContentProvider.h"
+#include "AppLeaves2008/DHTMLWindowService2008.h"
+#include "boost/shared_ptr.hpp"
+#include "reflection/Metadata.h"
 
 namespace RBX
 {
@@ -647,3 +667,160 @@ boost::shared_ptr<Sound> SoundService::loadSound(SoundId id, bool is3D)
 
 }
 }
+
+namespace RBX
+{
+namespace Soundscape
+{
+void __thiscall SoundService::setAmbientReverb(const ReverbType& value)
+{
+	if (value != ambientReverb)
+	{
+		ambientReverb = value;
+		raisePropertyChanged(prop_AmbientReverb);
+		updateAmbientReverb();
+	}
+}
+
+}
+}
+
+namespace RBX { namespace Soundscape {
+void logFmodResult(FMOD_RESULT);
+static Reflection::PropDescriptor<SoundChannel, float> sound_desc_Volume(
+    "Volume",
+    "Data",
+    &SoundChannel::getVolume,
+    &SoundChannel::setVolume,
+    Reflection::PropertyDescriptor::STANDARD);
+void SoundChannel::setVolume(float value)
+{
+    value = G3D::clamp(value, 0.0f, 1.0f);
+    if (volume != value) {
+        volume = value;
+        if (fmod_channel)
+            logFmodResult(fmod_channel->setVolume(volume));
+        raisePropertyChanged(sound_desc_Volume);
+    }
+}
+}}
+
+namespace RBX { namespace Reflection {
+template<> Soundscape::SoundId& Value::genericConvert<Soundscape::SoundId>() {
+    Soundscape::SoundId* id = boost::any_cast<Soundscape::SoundId>(&value);
+    if (id) return *id;
+    if (isType<std::string>()) {
+        Soundscape::SoundId v;
+        if (StringConverter<Soundscape::SoundId>::convertToValue(*boost::any_cast<std::string>(&value),v)) {
+            value = v;
+            _type = &Type::singleton<Soundscape::SoundId>();
+            return *boost::any_cast<Soundscape::SoundId>(&value);
+        }
+    }
+    const Type& dst = Type::singleton<Soundscape::SoundId>(); throw std::runtime_error(G3D::format("Unable to cast %s to %s", _type->tag.c_str(), dst.tag.c_str()));
+}
+
+}}
+
+template std::_Tree_nod<std::_Tmap_traits<RBX::Soundscape::SoundId,boost::shared_ptr<RBX::Soundscape::Sound>,std::less<RBX::Soundscape::SoundId>,std::allocator<std::pair<RBX::Soundscape::SoundId const ,boost::shared_ptr<RBX::Soundscape::Sound> > >,0> >::_Node * std::_Tree<std::_Tmap_traits<RBX::Soundscape::SoundId,boost::shared_ptr<RBX::Soundscape::Sound>,std::less<RBX::Soundscape::SoundId>,std::allocator<std::pair<RBX::Soundscape::SoundId const ,boost::shared_ptr<RBX::Soundscape::Sound> > >,0> >::_Buynode(
+	std::_Tree_nod<std::_Tmap_traits<RBX::Soundscape::SoundId,boost::shared_ptr<RBX::Soundscape::Sound>,std::less<RBX::Soundscape::SoundId>,std::allocator<std::pair<RBX::Soundscape::SoundId const ,boost::shared_ptr<RBX::Soundscape::Sound> > >,0> >::_Node *,
+	std::_Tree_nod<std::_Tmap_traits<RBX::Soundscape::SoundId,boost::shared_ptr<RBX::Soundscape::Sound>,std::less<RBX::Soundscape::SoundId>,std::allocator<std::pair<RBX::Soundscape::SoundId const ,boost::shared_ptr<RBX::Soundscape::Sound> > >,0> >::_Node *,
+	std::_Tree_nod<std::_Tmap_traits<RBX::Soundscape::SoundId,boost::shared_ptr<RBX::Soundscape::Sound>,std::less<RBX::Soundscape::SoundId>,std::allocator<std::pair<RBX::Soundscape::SoundId const ,boost::shared_ptr<RBX::Soundscape::Sound> > >,0> >::_Node *,
+	std::pair<RBX::Soundscape::SoundId const ,boost::shared_ptr<RBX::Soundscape::Sound> > const &,
+	char);
+
+namespace RBX
+{
+	namespace Soundscape
+	{
+		double gcIntervalSeconds = 5.0;
+
+		void logFmodResult(FMOD_RESULT result);
+		bool toFmodVector(const G3D::Vector3& value, FMOD_VECTOR& out);
+
+		void SoundService::garbageCollectSounds()
+		{
+			if (G3D::System::getTick() < nextGarbageCollectTime)
+				return;
+			gcSounds(loadedSounds);
+			gcSounds(loaded3DSounds);
+			nextGarbageCollectTime = G3D::System::getTick() + gcIntervalSeconds;
+		}
+
+		void SoundService::onEvent(const RunService*, Heartbeat)
+		{
+			if (system)
+			{
+				if (Workspace* workspace = ServiceProvider::find<Workspace>(this))
+				{
+					if (Camera* camera = workspace->getCamera())
+					{
+						G3D::CoordinateFrame cf = camera->getCameraCoordinateFrame();
+						FMOD_VECTOR pos;
+						if (toFmodVector(cf.translation, pos))
+						{
+							FMOD_VECTOR forward;
+							if (toFmodVector(-cf.lookVector(), forward))
+							{
+								FMOD_VECTOR up;
+								if (toFmodVector(cf.upVector(), up))
+								{
+									FMOD_VECTOR vel;
+									vel.x = vel.y = vel.z = 0;
+									if (PVInstance* pv = dynamic_cast<PVInstance*>(camera->getCameraSubjectInstance()))
+									{
+										if (PartInstance* part = pv->getPrimaryPart())
+											toFmodVector(part->getLinearVelocity(), vel);
+									}
+									logFmodResult(system->set3DListenerAttributes(0, &pos, &vel, &forward, &up));
+								}
+							}
+						}
+					}
+				}
+
+				garbageCollectSounds();
+				logFmodResult(system->update());
+			}
+		}
+
+	}
+}
+
+namespace RBX { namespace Reflection {
+// 005863e0
+template<class T> T Value::get() const
+{
+	if (isType<T>()) return boost::any_cast<const T&>(value);
+	Value copy(*this);
+	return copy.convert<T>();
+}
+}}
+
+// 0040d290
+
+namespace RBX {
+template<> template<>
+inline boost::shared_ptr<DHTMLWindowService> Creatable<Instance>::create<DHTMLWindowService>() // dnr: inline (select-any) so the header-side implicit copies and this one fold (LNK4006 dup cut)
+{
+	return boost::shared_ptr<DHTMLWindowService>(new DHTMLWindowService(), Deleter());
+}
+
+}
+
+// 0040d390
+
+namespace RBX {
+namespace Reflection {
+template ContentId Value::get<ContentId>() const;
+}
+}
+namespace RBX {
+template boost::shared_ptr<Reflection::Metadata::Events> Creatable<Instance>::create<Reflection::Metadata::Events>();
+}
+template class RBX::Reflection::BoundFuncDesc<class RBX::Soundscape::SoundChannel,void __cdecl(void),0>;
+template class RBX::Reflection::EnumPropDescriptor<class RBX::Soundscape::SoundService,enum RBX::Soundscape::ReverbType>;
+template RBX::Reflection::EnumPropDescriptor<class RBX::Soundscape::SoundService,enum RBX::Soundscape::ReverbType>::EnumPropDescriptor(char const*, char const*, RBX::Soundscape::ReverbType (RBX::Soundscape::SoundService::*)() const, void (RBX::Soundscape::SoundService::*)(RBX::Soundscape::ReverbType), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::Soundscape::SoundService,enum RBX::Soundscape::ReverbType>::EnumPropDescriptor(char const*, char const*, RBX::Soundscape::ReverbType (RBX::Soundscape::SoundService::*)() const, void (RBX::Soundscape::SoundService::*)(RBX::Soundscape::ReverbType const&), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::Soundscape::SoundService,enum RBX::Soundscape::ReverbType>::EnumPropDescriptor(char const*, char const*, RBX::Soundscape::ReverbType (RBX::Soundscape::SoundService::*)(), void (RBX::Soundscape::SoundService::*)(RBX::Soundscape::ReverbType), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::Soundscape::SoundService,enum RBX::Soundscape::ReverbType>::EnumPropDescriptor(char const*, char const*, RBX::Soundscape::ReverbType (RBX::Soundscape::SoundService::*)(), void (RBX::Soundscape::SoundService::*)(RBX::Soundscape::ReverbType const&), RBX::Reflection::PropertyDescriptor::Functionality);

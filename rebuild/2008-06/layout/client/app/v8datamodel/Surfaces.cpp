@@ -10,6 +10,10 @@
 #include "util/SurfaceType.h"
 #include "util/Utilities.h"
 #include "reflection/enumconverter.h"
+#include "reflection/type.h"
+#include "G3D/format.h"
+#include "util/SurfaceTypeType.h"
+#include <stdexcept>
 
 namespace RBX
 {
@@ -347,3 +351,37 @@ namespace RBX
 }
 
 template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sFunctions>();
+
+namespace RBX
+{
+    template<>
+    bool StringConverter<Controller::InputType>::convertToValue(const std::string& text, Controller::InputType& value)
+    {
+        return Reflection::EnumDesc<Controller::InputType>::singleton().convertToValue(text, value);
+    }
+
+    template<>
+    std::string StringConverter<Controller::InputType>::convertToString(const Controller::InputType& value)
+    {
+        return Reflection::EnumDesc<Controller::InputType>::singleton().convertToString(value);
+    }
+}
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		template<>
+		SurfaceType& Value::genericConvert<SurfaceType>()
+		{
+			SurfaceType* id = boost::any_cast<SurfaceType>(&value);
+			if (id)
+				return *id;
+			if (isType<std::string>())
+			{
+				boost::any_cast<std::string>(&value);
+			}
+			throw std::runtime_error(G3D::format("Unable to cast %s to %s", _type->tag.name.c_str(), Type::singleton<SurfaceType>().tag.name.c_str()));
+		}
+	}
+}

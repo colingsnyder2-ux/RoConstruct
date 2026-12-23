@@ -1,4 +1,66 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#include "v8tree/Instance.h"
+#include "reflection/signal.h"
+#include "util/Name.h"
+namespace RBX { namespace Reflection {
+		template<typename CallbackSignature>
+		class SignalDescImpl<3, CallbackSignature> : public TSignalDesc<CallbackSignature>
+		{
+		public:
+			class GenericSlotAdapter
+			{
+				boost::shared_ptr<GenericSlotWrapper> wrapper;
+			public:
+				GenericSlotAdapter(GenericSlotWrapper*);
+				void operator()(
+					typename boost::function_traits<CallbackSignature>::arg1_type,
+					typename boost::function_traits<CallbackSignature>::arg2_type,
+					typename boost::function_traits<CallbackSignature>::arg3_type);
+			};
+		protected:
+			SignalDescImpl(ClassDescriptor& classDescriptor, const char* name) : TSignalDesc(classDescriptor, name) {}
+			virtual boost::signals::connection connectGeneric(SignalInstance*, GenericSlotWrapper*, boost::signals::connect_position) const;
+		};
+		template<typename Class>
+		class SignalDesc<Class, void(std::string, int, std::string)> : public SignalDescImpl<3, void(std::string, int, std::string)>
+		{
+			typedef void CallbackSignature(std::string, int, std::string);
+		public:
+			SignalDesc(const char* name, const char* arg1name, const char* arg2name, const char* arg3name)
+				: SignalDescImpl<3, CallbackSignature>(Class::classDescriptor(), name)
+			{
+				SignatureDescriptor::Item a1 = {&Name::declare(arg1name, -1), &Type::singleton<boost::function_traits<CallbackSignature>::arg1_type>()};
+				signature.arguments.push_back(a1);
+				SignatureDescriptor::Item a2 = {&Name::declare(arg2name, -1), &Type::singleton<boost::function_traits<CallbackSignature>::arg2_type>()};
+				signature.arguments.push_back(a2);
+				SignatureDescriptor::Item a3 = {&Name::declare(arg3name, -1), &Type::singleton<boost::function_traits<CallbackSignature>::arg3_type>()};
+				signature.arguments.push_back(a3);
+			}
+		};
+	} }
+namespace RBX { namespace Reflection {
+		template<typename CallbackSignature>
+		SignalDescImpl<3, CallbackSignature>::GenericSlotAdapter::GenericSlotAdapter(GenericSlotWrapper* w)
+			: wrapper(w) {}
+		template<typename CallbackSignature>
+		void SignalDescImpl<3, CallbackSignature>::GenericSlotAdapter::operator()(
+			typename boost::function_traits<CallbackSignature>::arg1_type a1,
+			typename boost::function_traits<CallbackSignature>::arg2_type a2,
+			typename boost::function_traits<CallbackSignature>::arg3_type a3)
+		{
+			std::vector<boost::any> args(3);
+			args[0] = a1;
+			args[1] = a2;
+			args[2] = a3;
+			wrapper->execute(args);
+		}
+		template<typename CallbackSignature>
+		boost::signals::connection SignalDescImpl<3, CallbackSignature>::connectGeneric(
+			SignalInstance* instance, GenericSlotWrapper* wrapper, boost::signals::connect_position pos) const
+		{
+			return static_cast<typename TSignalDesc<CallbackSignature>::TSignalInstance*>(instance)->connect(GenericSlotAdapter(wrapper), pos);
+		}
+	} }
 #include "Network/Client2008.h"
 #include "Network/Players.h"
 #include "AppLeaves2008/Exposer2008.h"
@@ -9,6 +71,7 @@
 #include "security/SecurityContext.h"
 #include "util/standardout.h"
 #include <stdexcept>
+#include "reflection/reflection.h"
 
 namespace RBX
 {
@@ -185,3 +248,24 @@ namespace RBX
 		}
 	}
 }
+
+namespace RBX
+{
+	namespace Reflection
+	{
+	}
+}
+static RBX::Reflection::BoundFuncDesc<RBX::Network::Client, void(int), 1> f_disconnect(&RBX::Network::Client::disconnect, "Disconnect", "blockDuration", 3000, RBX::Reflection::FunctionDescriptor::AnyCaller);   // 00970cb0
+
+RBX::Reflection::SignalDesc<RBX::Network::Client, void(std::string, boost::shared_ptr<RBX::Instance>)> RBX::Network::Client::event_ConnectionAccepted(
+	"ConnectionAccepted",
+	"peer",
+	"replicator");
+
+// 00970c7c Client::event_ConnectionRejected (dynamic initializer 007f1c00: "ConnectionRejected" 0082326c, "peer" 00823258;
+// SignalDesc ctor 004a02e0; atexit 007fbae0).
+RBX::Reflection::SignalDesc<RBX::Network::Client, void(std::string)> RBX::Network::Client::event_ConnectionRejected("ConnectionRejected", "peer");
+
+// 00970bb4 (dynamic initializer 007f1c20)
+RBX::Reflection::SignalDesc<RBX::Network::Client, void(std::string, int, std::string)> RBX::Network::Client::event_ConnectionFailed(
+	"ConnectionFailed", "peer", "code", "reason");

@@ -881,3 +881,23 @@ template class RBX::Reflection::BoundFuncDesc<class RBX::Lighting,class G3D::Vec
 template class RBX::Reflection::BoundFuncDesc<class RBX::Lighting,double __cdecl(void),0>;
 template boost::shared_ptr<RBX::Accoutrement> RBX::Creatable<RBX::Instance>::create<RBX::Accoutrement>();
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Sparkles, RBX::Instance, RBX::sSparkles>::Creator::create() const;
+
+namespace RBX
+{
+	bool PartInstance::highlightSleepParts = false;  // 00975f8a
+	bool PartInstance::highlightAwakeParts = false;  // INFERRED: 00975f8b (next byte), zero
+	bool PartInstance::showAnchoredParts = false;    // 00975f8c
+	bool PartInstance::showPartCoord = false;        // INFERRED: 00975f8d/8e, zero
+	bool PartInstance::showUnalignedParts = false;   // 00975f8e
+	bool PartInstance::showSpanningTree = false;     // 00975f8f
+	bool Workspace::showWorldCoord = false;          // 00976899
+	bool Workspace::showHashGrid = false;            // INFERRED: zero
+}
+
+namespace RBX
+{
+	const Reflection::PropDescriptor<PartInstance, float> PartInstance::prop_RenderImportance("RenderImportance", "Behavior", &PartInstance::getRenderImportance, &PartInstance::setRenderImportance, Reflection::PropertyDescriptor::LEGACY);   // 0097626c
+	const Reflection::PropDescriptor<PartInstance, float> PartInstance::prop_Transparency("Transparency", "Appearance", &PartInstance::getTransparencyXml, &PartInstance::setTransparency, Reflection::PropertyDescriptor::STANDARD);   // 00976128 (init 007f46f0)
+	const Reflection::PropDescriptor<PartInstance, float> PartInstance::prop_Reflectance("Reflectance", "Appearance", &PartInstance::getReflectance, &PartInstance::setReflectance, Reflection::PropertyDescriptor::STANDARD);   // 0097601c (init 007f4750)
+	const Reflection::PropDescriptor<PartInstance, bool> PartInstance::prop_Locked("Locked", "Behavior", &PartInstance::getPartLocked, &PartInstance::setPartLocked, Reflection::PropertyDescriptor::STANDARD);   // 009760cc (init 007f47b0)
+}

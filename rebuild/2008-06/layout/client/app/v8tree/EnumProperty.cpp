@@ -18,6 +18,8 @@
 #include "reflection/reflection.h"
 #include "G3D/CoordinateFrame.h"
 #include <string>
+#include "util/NormalId.h"
+#include "reflection/enumconverter.h"
 
 namespace boost { template<> G3D::Vector3 any_cast<G3D::Vector3>(const any&); }
 
@@ -545,4 +547,22 @@ namespace RBX
 		template class TypedPropertyDescriptor<G3D::Vector3>;
 
 	}
+}
+
+namespace RBX
+{
+namespace Reflection
+{
+template <>
+EnumDesc<NormalId>::EnumDesc() : EnumDescriptor("NormalId", typeid(NormalId))
+{
+	addPair(NORM_Y, "Top");
+	addPair(NORM_Y_NEG, "Bottom");
+	addPair(NORM_Z, "Back");
+	addPair(NORM_Z_NEG, "Front");
+	addPair(NORM_X, "Right");
+	addPair(NORM_X_NEG, "Left");
+}
+
+}
 }

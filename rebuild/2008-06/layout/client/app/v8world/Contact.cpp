@@ -27,6 +27,7 @@
 #include <math.h>
 #include "util/Math.h"
 #include "v8kernel/Kernel2008.h"
+#include <utility>
 
 namespace RBX
 {
@@ -545,5 +546,48 @@ namespace RBX
 		}
 
 		return false;
+	}
+}
+
+#define NATIVE_PRIMITIVE_NATIVE_BODY
+
+namespace RBX
+{
+
+	void BlockBlockContact::loadGeoPairPointPlane(int pointBody, int planeBody, int pointID, NormalId pointFaceID, NormalId planeFaceID)
+	{
+		ContactConnector* matched = matchContactConnector(
+			getPrimitive(pointBody)->getBody(),
+			getPrimitive(planeBody)->getBody(),
+			POINT_PLANE_PAIR,
+			pointID,
+			planeFaceID);
+
+		matched->getGeoPair().setPointPlane(
+			planeFaceID,
+			pointID,
+			static_cast<Block*>(getPrimitive(pointBody)->getGeometry())->getFaceVertex(pointFaceID, pointID),
+			static_cast<Block*>(getPrimitive(planeBody)->getGeometry())->getFaceVertex(planeFaceID, 0));
+	}
+
+}
+
+namespace RBX
+{
+	// Direct geometry-pointer load: Edge::prim0[i] (+0xc) -> Primitive::geometry (+0x9c).
+	#define GEO_BLOCK(i) ((Block*)(*(char**)(*(char**)((char*)this + 0xc + 4*(i)) + 0x9c)))
+
+	void BlockBlockContact::loadGeoPairEdgeEdge(int b0, int b1, int edge0, int edge1)
+	{
+		NormalId edgeNormal0 = block(b0)->getEdgeNormal(edge0);
+		NormalId edgeNormal1 = block(b1)->getEdgeNormal(edge1);
+
+		Body* body1 = getPrimitive(b1)->getBody();
+		Body* body0 = getPrimitive(b0)->getBody();
+		ContactConnector* matched = matchContactConnector(body0, body1, EDGE_EDGE_PAIR, edgeNormal0, edgeNormal1);
+
+		const G3D::Vector3* offset1 = GEO_BLOCK(b1)->getEdgeVertex(edge1);
+		const G3D::Vector3* offset0 = GEO_BLOCK(b0)->getEdgeVertex(edge0);
+		matched->setEdgeEdge(offset0, offset1, edgeNormal0, edgeNormal1);
 	}
 }

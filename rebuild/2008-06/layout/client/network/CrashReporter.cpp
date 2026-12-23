@@ -141,3 +141,5 @@ void CRobloxDoc::handle_455c30()
     if (dialog.DoModal() == IDOK)
         loadFile((const char*)dialog.GetPathName());
 }
+
+CrashReporter* CrashReporter::singleton = 0;

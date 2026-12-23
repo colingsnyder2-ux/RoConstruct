@@ -152,3 +152,31 @@ template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX:
 template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Guid::Data,RBX::Instance *,std::less<RBX::Guid::Data>,std::allocator<std::pair<RBX::Guid::Data const ,RBX::Instance *> >,0> >::_Node *>;
 template class std::allocator<std::pair<RBX::Guid::Data const ,RBX::Instance *> >;
 template class std::map<RBX::Guid::Data,RBX::Instance *,std::less<RBX::Guid::Data>,std::allocator<std::pair<RBX::Guid::Data const ,RBX::Instance *> > >;
+
+namespace RBX
+{
+	namespace Network
+	{
+		bool IdSerializer::trySerializeId(RakNet::BitStream& stream, const Instance* instance)
+		{
+			if (instance)
+			{
+				// INFERRED: the 2008 getGuid() registers first (util/GuidItem.h proposal); registerGuid is non-const.
+				const_cast<Instance*>(instance)->registerGuid();
+				Guid::Data id;
+				instance->getGuid().extract(id);
+
+				if (!scopeNames.trySend(stream, id.scope->name))
+					return false;
+
+				stream.WriteBits((unsigned char*)&id.index, 24);
+				return true;
+			}
+			else
+			{
+				scopeNames.send(stream, Name::getNullName().name);
+				return true;
+			}
+		}
+	}
+}

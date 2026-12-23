@@ -105,3 +105,15 @@ namespace RBX
 	}
 
 }
+
+namespace RBX
+{
+	MergeBinder::MergeBinder()
+	{
+	}
+}
+
+namespace RBX
+{
+	boost::recursive_mutex GlobalSettings::mutex;
+}

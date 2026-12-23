@@ -388,6 +388,13 @@ namespace RBX
 #include "util/standardout.h"
 #include <algorithm>
 #include <boost/bind.hpp>
+#include <vector>
+#include <string>
+#include <memory>
+#include <map>
+#include <set>
+#include <boost/shared_ptr.hpp>
+#include <boost/any.hpp>
 
 namespace RBX
 {
@@ -675,3 +682,16 @@ namespace RBX
 		}
 	}
 }
+
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
+template std::list<RBX::Network::AbuseReport::Message,
+    std::allocator<RBX::Network::AbuseReport::Message> >::list<RBX::Network::AbuseReport::Message,
+    std::allocator<RBX::Network::AbuseReport::Message> >(std::list<RBX::Network::AbuseReport::Message,
+    std::allocator<RBX::Network::AbuseReport::Message> > const &);
+
+template void std::list<RBX::Network::AbuseReport::Message,std::allocator<RBX::Network::AbuseReport::Message> >::_Insert<std::list<RBX::Network::AbuseReport::Message,std::allocator<RBX::Network::AbuseReport::Message> >::_Const_iterator<1> >(
+	std::list<RBX::Network::AbuseReport::Message,std::allocator<RBX::Network::AbuseReport::Message> >::_Const_iterator<1>,
+	std::list<RBX::Network::AbuseReport::Message,std::allocator<RBX::Network::AbuseReport::Message> >::_Const_iterator<1>,
+	std::list<RBX::Network::AbuseReport::Message,std::allocator<RBX::Network::AbuseReport::Message> >::_Const_iterator<1>,
+	std::forward_iterator_tag);

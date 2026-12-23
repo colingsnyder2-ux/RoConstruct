@@ -13,6 +13,8 @@
 #include "v8datamodel/ToolMouseCommand.h"
 #include "v8datamodel/ModelInstance.h"
 #include "util/Name.h"
+#include "StandardVerbs.h"
+#include "tool/DecalTool.h"
 
 namespace RBX
 {
@@ -689,3 +691,21 @@ extern "C" DstType* __fastcall fn_005fdf00(Owner* self, int unusedEdx)
 }
 
 template void RBX::Name::callDoDeclare<RBX::sTool>();
+
+#undef _RELEASEASSERT
+
+namespace RBX
+{
+	char sDecalTool[] = "DecalTool"; // INFERRED: literal from the RTTI name .?AVDecalTool@RBX@@
+
+	template<> struct NativeToolText<DecalTool>
+	{
+		static const char* get() { return sDecalTool; }
+	};
+
+	// 005a1810
+	template<> const Name& Named<SurfaceTool, sDecalTool>::getName() const { return NativeToolName<DecalTool>::get(); }
+
+	// INFERRED: ToolMouseCommand's name is declared through Name::declare<sToolMouseCommand> (Thunk_005fd800 instantiates callDoDeclare for it)
+	template<> const Name& Named<ScriptMouseCommand, sToolMouseCommand>::getName() const { return Name::declare<sToolMouseCommand>(); }
+}

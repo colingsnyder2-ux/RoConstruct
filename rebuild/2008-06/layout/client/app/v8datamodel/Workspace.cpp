@@ -24,6 +24,14 @@
 #include <cstddef>
 #include "util/Name.h"
 #include "v8datamodel/GameSettings.h"
+#include <boost/thread/once.hpp>
+#include "tool/ToolsArrow.h"
+#include <typeinfo>
+#include "tool/NullTool.h"
+#include "tool/ResizeTool.h"
+#include "tool/ShootTools.h"
+#include "tool/GroupDragTool.h"
+#include "tool/PartDragTool.h"
 
 namespace RBX
 {
@@ -331,3 +339,140 @@ namespace RBX
 		setCamera(camera.get());
 	}
 }
+
+namespace RBX
+{
+template<> template<> boost::shared_ptr<Selection> Creatable<Instance>::create<Selection>();
+template<class Class, class Derived, const char* Name>
+const RBX::Name& FactoryProduct<Class, Derived, Name>::className() { return RBX::Name::declare<Name>(); }
+template<class Class> size_t ServiceProvider::doGetClassIndex() { static size_t index = newIndex(); return index; }
+template<class Class> void ServiceProvider::callDoGetClassIndex() { doGetClassIndex<Class>(); }
+template<class Class> size_t ServiceProvider::getClassIndex() {
+    static boost::once_flag flag = BOOST_ONCE_INIT;
+    boost::call_once(&callDoGetClassIndex<Class>, flag);
+    return doGetClassIndex<Class>();
+}
+template<class Class> Class* ServiceProvider::create() const {
+    Class* service = find<Class>();
+    if (service == NULL) {
+        boost::shared_ptr<Class> value = Creatable<Instance>::create<Class>();
+        service = value.get();
+        size_t index = getClassIndex<Class>();
+        serviceArray[index] = value;
+        service->setParent(const_cast<ServiceProvider*>(this));
+    }
+    return service;
+}
+template<class Class> Class* ServiceProvider::create(const Instance* context) {
+    while (context) {
+        if (const ServiceProvider* provider = dynamic_cast<const ServiceProvider*>(context)) return provider->create<Class>();
+        context = context->getParent();
+    }
+    return NULL;
+}
+
+}
+
+namespace RBX {
+template Selection* ServiceProvider::create<Selection>() const;
+template Selection* ServiceProvider::create<Selection>(const Instance*);
+}
+
+#undef _RELEASEASSERT
+namespace RBX {
+// from tests/NativeArrowFactoryTrial.cpp
+template<> MouseCommand* TToolVerb<ArrowTool,RunStateVerb>::newMouseCommand() {
+    return new ArrowTool(this->dataModel->getWorkspace());
+}
+// from tests/NativeAxisMoveToolMethodsTrial.cpp
+
+// from tests/NativeCloneToolTrial.cpp
+// from tests/NativeFlatToolTrial.cpp
+// from tests/NativeGameToolFactoryTrial.cpp
+
+// from tests/NativeGlueToolFactoryTrial.cpp
+// from tests/NativeGrabToolTrial.cpp
+// from tests/NativeHammerWorkerTrial.cpp
+// from tests/NativeHingeToolFactoryTrial.cpp
+// from tests/NativeInletToolFactoryTrial.cpp
+// from tests/NativeLaserTrial.cpp
+// from tests/NativeLeftMotorToolFactoryTrial.cpp
+// from tests/NativeModelSetFrontToolFactoryTrial.cpp
+template<> MouseCommand* TToolVerb<ModelSetFrontTool, RunStateVerb>::newMouseCommand() { return new ModelSetFrontTool(dataModel->getWorkspace()); }
+// from tests/NativeModelToolsTrial.cpp
+// from tests/NativeNullToolFactoryTrial.cpp
+template<> MouseCommand* TToolVerb<NullTool,RunStateVerb>::newMouseCommand() {
+    return new NullTool(this->dataModel->getWorkspace());
+}
+// from tests/NativeOscillateMotorToolFactoryTrial.cpp
+// from tests/NativePartToolsFactoriesTrial.cpp
+// from tests/NativeResizeToolFactoryTrial.cpp
+template<> MouseCommand* TToolVerb<ResizeTool, RunStateVerb>::newMouseCommand() {
+    return new ResizeTool(dataModel->getWorkspace());
+}
+// from tests/NativeRightMotorToolFactoryTrial.cpp
+// from tests/NativeRocketWorkerTrial.cpp
+template<> MouseCommand* TToolVerb<RocketTool,RunStateVerb>::newMouseCommand() { return new RocketTool(dataModel->getWorkspace()); }
+// from tests/NativeSlingshotWorkerTrial.cpp
+template<> MouseCommand* TToolVerb<SlingshotTool,RunStateVerb>::newMouseCommand() { return new SlingshotTool(dataModel->getWorkspace()); }
+// from tests/NativeStudsToolFactoryTrial.cpp
+// from tests/NativeToolCheckedTrial.cpp
+// from tests/NativeWeldToolFactoryTrial.cpp
+// Named<...>::getName for the tool classes (from the same trials).
+
+template<> const Name& Named<MouseCommand, sCloneTool>::getName() const { return NativeToolName<CloneTool>::get(); }
+template<> const Name& Named<SurfaceTool, sFlatTool>::getName() const { return NativeToolName<FlatTool>::get(); }
+template<> const Name& Named<MouseCommand, sGameTool>::getName() const {
+    return NativeToolName<GameTool>::get();
+}
+template<> const Name& Named<MouseCommand, sGrabTool>::getName() const { return NativeToolName<GrabTool>::get(); }
+
+template<> const Name& Named<MouseCommand, sHammerTool>::getName() const { return NativeToolName<HammerTool>::get(); }
+template<> const Name& Named<MouseCommand, sLaserTool>::getName() const { return NativeToolName<LaserTool>::get(); }
+template<> const Name& Named<SurfaceTool, sModelSetFrontTool>::getName() const { return NativeToolName<ModelSetFrontTool>::get(); }
+template<> const Name& Named<ModelTool, sAnchorTool>::getName() const { return NativeToolName<AnchorTool>::get(); }
+template<> const Name& Named<ModelTool, sLockTool>::getName() const { return NativeToolName<LockTool>::get(); }
+
+template<> const Name& Named<ArrowToolBase, sArrowTool>::getName() const { return NativeToolName<ArrowTool>::get(); }  // 005a1830
+template<> const Name& Named<ArrowToolBase, sResizeTool>::getName() const {
+    return NativeToolName<ResizeTool>::get();
+}
+template<> const Name& Named<ShootTool,sRocketTool>::getName() const { return NativeToolName<RocketTool>::get(); }
+template<> const Name& Named<ShootTool,sSlingshotTool>::getName() const { return NativeToolName<SlingshotTool>::get(); }
+// isChecked: one template body, instantiated per tool (tests/NativeToolCheckedMultiTrial.cpp).
+template<class Tool, class Base> bool TToolVerb<Tool, Base>::isChecked() const {
+    MouseCommand* command = this->dataModel->getWorkspace()->getCurrentMouseCommand();
+    if (command) return typeid(Tool) == typeid(*command);
+    return false;
+}
+}
+
+namespace RBX {
+template bool TToolVerb<ArrowTool, RunStateVerb>::isChecked() const;
+template bool TToolVerb<ResizeTool, RunStateVerb>::isChecked() const;
+template bool TToolVerb<AxisMoveTool, RunStateVerb>::isChecked() const;
+template bool TToolVerb<FlatTool, RunStateVerb>::isChecked() const;
+template bool TToolVerb<GlueTool, RunStateVerb>::isChecked() const;
+template bool TToolVerb<WeldTool, RunStateVerb>::isChecked() const;
+template bool TToolVerb<StudsTool, RunStateVerb>::isChecked() const;
+template bool TToolVerb<InletTool, RunStateVerb>::isChecked() const;
+template bool TToolVerb<HingeTool, RunStateVerb>::isChecked() const;
+template bool TToolVerb<RightMotorTool, RunStateVerb>::isChecked() const;
+template bool TToolVerb<LeftMotorTool, RunStateVerb>::isChecked() const;
+template bool TToolVerb<OscillateMotorTool, RunStateVerb>::isChecked() const;
+template bool TToolVerb<ModelSetFrontTool, RunStateVerb>::isChecked() const;
+template bool TToolVerb<ModelSetPrimaryPartTool, RunStateVerb>::isChecked() const;
+template bool TToolVerb<AnchorTool, RunStateVerb>::isChecked() const;
+template bool TToolVerb<LockTool, RunStateVerb>::isChecked() const;
+template bool TToolVerb<FillTool, RunStateVerb>::isChecked() const;
+template bool TToolVerb<DropperTool, RunStateVerb>::isChecked() const;
+template bool TToolVerb<NullTool, RunStateVerb>::isChecked() const;
+template bool TToolVerb<GameTool, RunStateVerb>::isChecked() const;
+template bool TToolVerb<GrabTool, RunStateVerb>::isChecked() const;
+template bool TToolVerb<CloneTool, RunStateVerb>::isChecked() const;
+template bool TToolVerb<HammerTool, RunStateVerb>::isChecked() const;
+template bool TToolVerb<SlingshotTool, RunStateVerb>::isChecked() const;
+template bool TToolVerb<RocketTool, RunStateVerb>::isChecked() const;
+template bool TToolVerb<LaserTool, RunStateVerb>::isChecked() const;
+}
+template class std::auto_ptr<RBX::MouseCommand>;

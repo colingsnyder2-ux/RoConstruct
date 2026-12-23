@@ -3,6 +3,7 @@
 #include "reflection/object.h"
 #include "reflection/Metadata.h"
 #include "util/Name.h"
+#include "reflection/property.h"
 
 namespace RBX
 {
@@ -82,3 +83,23 @@ template class std::_Vector_iterator<RBX::Reflection::PropertyDescriptor *,
 template class std::_Vector_iterator<RBX::Reflection::SignalDescriptor *,
     std::allocator<RBX::Reflection::SignalDescriptor *> >;
 template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sClasses>();
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		bool ClassDescriptor::lockedDown = false;
+	}
+}
+
+namespace RBX { namespace Reflection {
+}}
+
+namespace RBX {
+namespace Reflection {
+template void MemberDescriptorContainer<PropertyDescriptor>::mergeMembers(const MemberDescriptorContainer<PropertyDescriptor>*);
+template void MemberDescriptorContainer<SignalDescriptor>::mergeMembers(const MemberDescriptorContainer<SignalDescriptor>*);
+template void MemberDescriptorContainer<FunctionDescriptor>::mergeMembers(const MemberDescriptorContainer<FunctionDescriptor>*);
+template MemberDescriptorContainer<PropertyDescriptor>::CollectionType::const_iterator MemberDescriptorContainer<PropertyDescriptor>::findDescriptor(const Name&) const;
+}
+}

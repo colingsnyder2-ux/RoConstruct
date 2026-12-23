@@ -20,6 +20,8 @@
 #include <memory>
 #include <string>
 #include "v8tree/Instance.h"
+#include "script/Script.h"
+#include "v8datamodel/Message.h"
 struct __declspec(novtable) Thunk_004a1d70 : RBX::FactoryProduct<class RBX::Network::Server,class RBX::Network::Peer,RBX::Network::sServer> { ~Thunk_004a1d70(); };
 Thunk_004a1d70::~Thunk_004a1d70() {}
 
@@ -176,3 +178,35 @@ RBX::Reflection::PropDescriptor<RBX::Instance, std::string>::getset<std::string 
     std::string (RBX::Instance::*)() const, int);
 
 template std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<int >::GetSet> RBX::Reflection::PropDescriptor<class RBX::Network::Server,int>::getset<int (__thiscall RBX::Network::Server::*)(void)const>(int (__thiscall RBX::Network::Server::*)(void)const, int);
+
+namespace RBX
+{
+	namespace Network
+	{
+		bool Server::ClientProxy::replicates(const Instance* instance) const
+		{
+			if (const Script* script = dynamic_cast<const Script*>(instance))
+			{
+				if (script->getScriptId().isNull())
+					return server->names.find(script->getEmbeddedCode()) != server->names.end();
+				else
+					return server->names.find(script->getScriptId().toString()) != server->names.end();
+			}
+			if (dynamic_cast<const Message*>(instance))
+				return false;
+			return true;
+		}
+
+		// INFERRED: name from the slot; the body returns remotePlayer's stored pointer.
+		Player* Server::ClientProxy::findTargetPlayer()
+		{
+			return remotePlayer.get();
+		}
+
+		// INFERRED: name from the slot; the inherited Replicator::sendPhysicsEnabled flag is set.
+		void Server::ClientProxy::onSentMarker(long id)
+		{
+			sendPhysicsEnabled = true;
+		}
+	}
+}
