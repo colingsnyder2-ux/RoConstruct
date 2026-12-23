@@ -19554,21 +19554,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/renderlib/mesh_16.cpp": {
-  "source": "rebuild/2008-06/native-classes/RenderBaseMeshShadow2008.cpp",
-  "build": {
-   "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// Donor RenderLib method; 2008 original 00548150."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/AddrRange_004e8000-004e9fff.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_trim3_client_rendering_g3d_g3dcpp_AddrRange_004e8000_004e9fff.cpp",
   "build": {
@@ -26268,20 +26253,6 @@
    "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/System_alignedMalloc_2.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_004e5c70.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004d96b0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004e5d90.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004e61e0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004e6220.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004e6c30.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004e6c90.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/System_malloc.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/AutoRecover_004e7630.cpp",
@@ -26565,49 +26536,6 @@
     "text": [
      "// native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world",
      "// 005e95c0 protected: void __thiscall RBX::Notifier<class RBX::World,struct RBX::AutoJoin>::raise(struct RBX::AutoJoin,class RBX::Listener<class RBX::World,struct RBX::AutoJoin> *)const  as its own unit (template mode, extract_fn.py; includes from RBXWorldRecovery_005e9170.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/humanoid/HumanoidState_2.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8datamodel_HumanoidState.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded /I{headers}/engine-world"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded /I{headers}/engine-world",
-     "// =============================================================================",
-     "// HumanoidState.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/HumanoidState.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   },
-   {
-    "line": 54,
-    "text": [
-     "// 006439b0 (registry func_006439b0; declared INFERRED in humanoid/HumanoidState.h; callers tipped 00643a30 and"
-    ]
-   },
-   {
-    "line": 86,
-    "text": [
-     "// INFERRED: the donor v8tree/Instance.h defines isDescendentOf inline (first level `ancestor == parent`, then the"
     ]
    }
   ]
@@ -42652,6 +42580,78 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world /I{headers}/variants/part-embedded"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/humanoid/HumanoidStateColors.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8datamodel_HumanoidState.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded /I{headers}/engine-world"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded /I{headers}/engine-world",
+     "// =============================================================================",
+     "// HumanoidState.cpp",
+     "// =============================================================================",
+     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
+     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
+     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
+     "//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/HumanoidState.cpp",
+     "//",
+     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
+     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
+     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
+     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
+     "// server match or a runtime gate.",
+     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
+     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
+     "// rebuild/2008-06/layout/evidence.json.",
+     "// ============================================================================="
+    ]
+   },
+   {
+    "line": 54,
+    "text": [
+     "// 006439b0 (registry func_006439b0; declared INFERRED in humanoid/HumanoidState.h; callers tipped 00643a30 and"
+    ]
+   },
+   {
+    "line": 86,
+    "text": [
+     "// INFERRED: the donor v8tree/Instance.h defines isDescendentOf inline (first level `ancestor == parent`, then the"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/System_alignedMalloc.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_004e5c70.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004d96b0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004e5d90.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004e61e0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004e6220.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004e6c30.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004e6c90.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  }
+ },
+ "rebuild/2008-06/layout/client/rendering/renderlib/MeshAlg.cpp": {
+  "source": "rebuild/2008-06/native-classes/RenderBaseMeshShadow2008.cpp",
+  "build": {
+   "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
+     "// Donor RenderLib method; 2008 original 00548150."
     ]
    }
   ]
