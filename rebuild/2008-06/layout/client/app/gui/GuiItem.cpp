@@ -263,3 +263,11 @@ GuiResponse TopMenuBar::process(const GuiEvent& event)
 	return GuiResponse::notUsed();
 }
 }
+
+namespace RBX
+{
+UnifiedWidget::UnifiedWidget()
+{
+	init();
+}
+}

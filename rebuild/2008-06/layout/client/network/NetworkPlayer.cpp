@@ -11,6 +11,15 @@
 #include "reflection/signal.h"
 #include <G3D/System.h>
 #include <G3D/Vector2.h>
+#include <vector>
+#include <string>
+#include <memory>
+#include <map>
+#include <set>
+#include <algorithm>
+#include <boost/shared_ptr.hpp>
+#include <boost/any.hpp>
+#include "util/Events.h"
 
 namespace RBX
 {
@@ -337,3 +346,13 @@ namespace RBX { namespace Reflection {
 		}
 
 	} }
+
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
+template void RBX::Notifier<RBX::Network::Player,
+    RBX::Network::CharacterAdded>::raise(RBX::Network::CharacterAdded,RBX::Listener<RBX::Network::Player,
+    RBX::Network::CharacterAdded> *)const;
+
+template void RBX::Notifier<RBX::Network::Player,
+    RBX::Network::CharacterRemoving>::raise(RBX::Network::CharacterRemoving,
+    RBX::Listener<RBX::Network::Player,RBX::Network::CharacterRemoving> *)const;

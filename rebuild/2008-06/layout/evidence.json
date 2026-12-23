@@ -14604,8 +14604,9 @@
   "build": {}
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/DataModelInitialize.cpp": {
-  "source": "rebuild/2008-06/native-classes/DataModelInitialize.cpp",
-  "build": {},
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/dxinput /I{headers}/variants/uievent-native"
+  },
   "notes": [
    {
     "line": 16,
@@ -14630,6 +14631,10 @@
      "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/native-classes/DataModelInitialize.cpp",
+   "rebuild/2008-06/native-classes/DataModelFunc00577460.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/TPD_double.cpp": {
@@ -14643,78 +14648,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
      "// TypedPropertyDescriptor<double> equalValues / writeValue / readValue (00563ff0, 0056e720, 0056e760)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/AutoJoint.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoJointFrames.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD",
-     "// 2008-06 native RBX::AutoJoint C0 / C1 setters (inactive): setC0 005e4490 and setC1 005e44c0. Flags: the sibling",
-     "// Both call Joint::setJointCoord 00645750 on the joint at +0x150 (JointInstance::joint) and then",
-     "// Instance::raisePropertyChanged 0040db00 with the static descriptors prop_C0 0097ab3c / prop_C1 0097ab90.",
-     "// The 2008 getset factory of the C0/C1 descriptors is PropDescriptor<JointInstance, CoordinateFrame> 005e2970",
-     "// (AppUnit5E0JointReflection.cpp); the shared JointInstance.h declares getC0/setC0 on AutoJoint (the identity-registry",
-     "// names ?setC0@AutoJoint@RBX@@), so the descriptors below take the AutoJoint member pointers as AutoJoint.cpp does for",
-     "// Part0 / Part1. Only the setter bodies are claimed here.",
-     "// The joint pointer is at +0x150 (005e4497 `mov ecx, [esi + 0x150]`): native v8datamodel/JointInstance.h carries the",
-     "// 2008 layout (boost::weak_ptr<PartInstance> parts at +0x140 / +0x148 before joint)."
-    ]
-   },
-   {
-    "line": 19,
-    "text": [
-     "// 005e4490"
-    ]
-   },
-   {
-    "line": 26,
-    "text": [
-     "// 005e44c0"
-    ]
-   },
-   {
-    "line": 33,
-    "text": [
-     "// 005e27b0 / 005e27c0 (`mov eax, [ecx+0x150]; add eax, 0x28 / 0x58; ret`): the joint's jointCoord0 / jointCoord1"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/MotorDefaultCtor.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n269_client_app_v8datamodel_MotorDefaultCtor.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast",
-     "// =============================================================================",
-     "// JointInstance__MotorDefaultCtor.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/MotorDefaultCtor.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
     ]
    }
   ]
@@ -22541,21 +22474,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/network/Notifier_raise_Player.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0048af10.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}-parent"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}-parent",
-     "// 0048af10 protected: void __thiscall RBX::Notifier<class RBX::Network::Player,struct RBX::Network::CharacterAdded>::raise(struct RBX::Network::CharacterAdded,class RBX::Listener<class RBX::Network::Player,struct RBX::Network::CharacterAdded> *)const  as its own unit (template mode, extract_fn.py; includes from NetworkPlayer.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/last_value_operator.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n256_client_app_util_AutoRecover_00556eb0.cpp",
   "build": {
@@ -22652,15 +22570,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/func_005e2420.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_005e2420.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_005e3e60.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/func_005ee120.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/AutoRecover_005ee120.cpp",
@@ -22673,20 +22582,6 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/GlobalSettingsItem.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n267_client_app_unclassified_GlobalSettingsItem.cpp",
   "build": {}
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Glue.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_ds_Glue.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/gui/GuiItem.cpp": {
   "build": {
@@ -22768,7 +22663,8 @@
   ],
   "sources": [
    "rebuild/2008-06/native-classes/GuiItem.cpp",
-   "rebuild/2008-06/native-classes/TopMenuBar.cpp"
+   "rebuild/2008-06/native-classes/TopMenuBar.cpp",
+   "rebuild/2008-06/native-classes/UnifiedWidgetConstructor.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/PartByLocalCharacter_filterResult.cpp": {
@@ -22832,63 +22728,6 @@
      "// roc-cl: 21022",
      "// roc-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast",
      "// Native Gyro.cpp Rocket::turn, with target-observed Body/SimBody/Rocket offsets."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Rotate.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n269_client_app_unclassified_Rotate.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/RotateP.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n264_RotateP.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-    ]
-   },
-   {
-    "line": 33,
-    "text": [
-     "// 005e4c60 (registry placeholder func_005e4c60; caller 004b2db4): the RotateP twin of RotateV() 005e4dd0: news a native",
-     "// RotatePJoint (0xc8 bytes; DynamicRotateJoint base ctor 00645a70, channel value +0xc4 cleared inline, vtable 0083e13c)",
-     "// and forwards it to the DescribedCreatable<RotateP> base ctor 005e41d0, then the RotateP vtables (0083f4dc ...)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/RotateV.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n269_client_app_unclassified_RotateV.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-    ]
-   },
-   {
-    "line": 32,
-    "text": [
-     "// 005e4dd0: the 2008 default ctor news a native RotateVJoint (0xc8 bytes, channelValue at +0xc4 cleared inline),",
-     "// stores the proven 0083e17c vtable and forwards a Joint* to the proven DescribedCreatable base ctor 005e42b0."
     ]
    }
   ]
@@ -24709,7 +24548,15 @@
   "sources": [
    "rebuild/2008-06/native-classes/TmplInst_004b2b80.cpp",
    "rebuild/2008-06/native-classes/AutoRecover_0063d1b0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005d31b0.cpp"
+   "rebuild/2008-06/native-classes/AutoRecover_005d31b0.cpp",
+   "rebuild/2008-06/gated-sources/layout_ds_Glue.cpp",
+   "rebuild/2008-06/gated-sources/layout_n269_client_app_unclassified_Rotate.cpp",
+   "rebuild/2008-06/gated-sources/layout_n269_client_app_v8datamodel_MotorDefaultCtor.cpp",
+   "rebuild/2008-06/gated-sources/layout_n269_client_app_unclassified_RotateV.cpp",
+   "rebuild/2008-06/gated-sources/layout_n264_RotateP.cpp",
+   "rebuild/2008-06/native-classes/AutoJointFrames.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_005e2420.cpp",
+   "rebuild/2008-06/native-classes/TwinInst_005e3e60.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
@@ -24916,15 +24763,6 @@
   "build": {
    "profile": "vendor",
    "flags": "/O2 /GS- /EHsc /MD"
-  }
- },
- "rebuild/2008-06/layout/client/app/util/TypedStatsItem_dtor_ctor.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/TwinInst_005a4bd0.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_005a4cb0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/libs/boost_1_35_0"
   }
  },
  "rebuild/2008-06/layout/client/app/util/StringConverter_convertToString.cpp": {
@@ -27563,30 +27401,6 @@
   "source": "rebuild/2008-06/native-classes/SoundClassNames.cpp",
   "build": {}
  },
- "rebuild/2008-06/layout/client/app/gui/UnifiedWidgetConstructor.cpp": {
-  "source": "rebuild/2008-06/native-classes/UnifiedWidgetConstructor.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-",
-     "// 2008-06 native RBX::UnifiedWidget default constructor (inactive). Class in native-headers/gui/Gui.h."
-    ]
-   },
-   {
-    "line": 6,
-    "text": [
-     "// 00600540 ??0UnifiedWidget@RBX@@QAE@XZ (identity registry). Evidence: calls GuiItem::GuiItem 005739d0, stores the",
-     "// UnifiedWidget vftables (0x82fbe4 primary, ...), then calls UnifiedWidget::init 00573570 under an EH frame",
-     "// (__ehhandler 007d8168 destroys the GuiItem base). Emitted next to MenuSpacer::MenuSpacer 006005e0 and the widget",
-     "// constructors that call it (WidgetChat 00601c50)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/Y1_HumanoidPropCtorsGetset.cpp": {
   "source": "rebuild/2008-06/native-classes/Y1_HumanoidPropCtorsGetset.cpp",
   "build": {
@@ -29520,7 +29334,9 @@
   "sources": [
    "rebuild/2008-06/native-classes/AutoRecover_0045eef0.cpp",
    "rebuild/2008-06/native-classes/TwinInst_0045ecc0.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_0045eef0.cpp"
+   "rebuild/2008-06/native-classes/TwinInst_0045eef0.cpp",
+   "rebuild/2008-06/native-classes/TwinInst_005a4bd0.cpp",
+   "rebuild/2008-06/native-classes/TwinInst_005a4cb0.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/libs/boost_1_35_0"
@@ -32178,7 +31994,6 @@
   }
  },
  "rebuild/2008-06/layout/client/network/NetworkPlayer.cpp": {
-  "source": "rebuild/2008-06/native-classes/NetworkPlayer.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}-parent"
   },
@@ -32255,6 +32070,10 @@
      "// template body as Inferred_0056f0b0.cpp / SoundValueGet.cpp / AppUnit57C_2008ModelInstance.cpp."
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/native-classes/NetworkPlayer.cpp",
+   "rebuild/2008-06/native-classes/Fn_0048af10.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/MouseCommandMethods.cpp": {
@@ -32595,24 +32414,6 @@
     "line": 100,
     "text": [
      "// INFERRED: std::allocator<void> (boost default) over the byte-identical [('ctor', 'function', 'fb')]"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/DataModel_processUIEvent.cpp": {
-  "source": "rebuild/2008-06/native-classes/DataModelFunc00577460.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/dxinput /I{headers}/variants/uievent-native"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/dxinput /I{headers}/variants/uievent-native",
-     "// 2008-06 00577460 (75 B, ret 4): real owner is RBX::DataModel (registry/DxUserInput.h mislabel it DxUserInput).",
-     "// While renderEnabled (+0x259): forward a non-empty event to processEvent (00575ba0), then unless the RunService",
-     "// state (+0x1b4) is 1 raise Notifier<Workspace, DrawChanged> (+0x344 in workspace, 00576940).",
-     "// INFERRED: member name/declaration (scratch DataModel.h copy adds it); the DrawChanged notifier choice from +0x344."
     ]
    }
   ]

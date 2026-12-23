@@ -9,6 +9,7 @@ namespace RBX { typedef DescendantAdded DescendentAdded; typedef DescendantRemov
 #include "util/RunStateOwner.h"
 #include "util/Sound.h"
 #include <boost/thread/once.hpp>
+#include "util/UIEvent2008.h"
 
 namespace RBX
 {
@@ -78,4 +79,23 @@ void DataModel::initializeContents(bool start) {
     ServiceProvider::create<JointsService>();
     ServiceProvider::create<PhysicsService>();
 }
+}
+
+namespace RBX
+{
+	void DataModel::func_00577460(const UIEvent& event)
+	{
+		if (renderEnabled)
+		{
+			if (event.eventType != UIEvent::NO_EVENT)
+				processEvent(event);
+			switch (runService->getRunState())   // INFERRED: switch form gives the mov/sub 1/je shape
+			{
+				case RS_RUNNING:
+				break;
+				default:
+				workspace->raise(DrawChanged());
+			}
+		}
+	}
 }

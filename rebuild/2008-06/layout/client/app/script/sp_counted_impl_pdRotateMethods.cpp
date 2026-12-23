@@ -1,7 +1,108 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// 004b2b80 ?create@Creator@?$FactoryProduct@VRotate@RBX@@VJointInstance@2@$1?sRotate@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject@RBX@@@: explicit template instantiation
+#define Edge EdgeAlt
+#define EdgeState EdgeStateAlt
+#define UNDEFINED UNDEFINED_ALT
+#define STEPPING STEPPING_ALT
+#define SLEEPING SLEEPING_ALT
+#define TOUCHING TOUCHING_ALT
+#define TOUCHING_SLEEPING TOUCHING_SLEEPING_ALT
+#define Joint JointAlt
+#define RigidJoint RigidJointAlt
+#include "v8world/Joint.h"
+#include "v8world/RigidJoint.h"
+#undef RigidJoint
+#undef Edge
+#undef EdgeState
+#undef UNDEFINED
+#undef STEPPING
+#undef SLEEPING
+#undef TOUCHING
+#undef TOUCHING_SLEEPING
+#undef Joint
+#define NATIVE_IPIPELINED2008_DONOR
+#include "v8world/Joints2008.h"
 #include "v8datamodel/JointInstance.h"
+#define Edge EdgeAlt
+#define EdgeState EdgeStateAlt
+#define UNDEFINED UNDEFINED_ALT
+#define STEPPING STEPPING_ALT
+#define SLEEPING SLEEPING_ALT
+#define TOUCHING TOUCHING_ALT
+#define TOUCHING_SLEEPING TOUCHING_SLEEPING_ALT
+#define Joint JointAlt
+#define RigidJoint RigidJointAlt
+#undef RigidJoint
+#undef Edge
+#undef EdgeState
+#undef UNDEFINED
+#undef STEPPING
+#undef SLEEPING
+#undef TOUCHING
+#undef TOUCHING_SLEEPING
+#undef Joint
+#define NATIVE_IPIPELINED2008_DONOR
+#define Edge EdgeAlt
+#define EdgeState EdgeStateAlt
+#define UNDEFINED UNDEFINED_ALT
+#define STEPPING STEPPING_ALT
+#define SLEEPING SLEEPING_ALT
+#define TOUCHING TOUCHING_ALT
+#define TOUCHING_SLEEPING TOUCHING_SLEEPING_ALT
+#define Joint JointAlt
+#define RigidJoint RigidJointAlt
+#undef RigidJoint
+#undef Edge
+#undef EdgeState
+#undef UNDEFINED
+#undef STEPPING
+#undef SLEEPING
+#undef TOUCHING
+#undef TOUCHING_SLEEPING
+#undef Joint
+#define NATIVE_IPIPELINED2008_DONOR
+#define Edge EdgeAlt
+#define EdgeState EdgeStateAlt
+#define UNDEFINED UNDEFINED_ALT
+#define STEPPING STEPPING_ALT
+#define SLEEPING SLEEPING_ALT
+#define TOUCHING TOUCHING_ALT
+#define TOUCHING_SLEEPING TOUCHING_SLEEPING_ALT
+#define Joint JointAlt
+#define RigidJoint RigidJointAlt
+#undef RigidJoint
+#undef Edge
+#undef EdgeState
+#undef UNDEFINED
+#undef STEPPING
+#undef SLEEPING
+#undef TOUCHING
+#undef TOUCHING_SLEEPING
+#undef Joint
+#define NATIVE_IPIPELINED2008_DONOR
+#define Edge EdgeAlt
+#define EdgeState EdgeStateAlt
+#define UNDEFINED UNDEFINED_ALT
+#define STEPPING STEPPING_ALT
+#define SLEEPING SLEEPING_ALT
+#define TOUCHING TOUCHING_ALT
+#define TOUCHING_SLEEPING TOUCHING_SLEEPING_ALT
+#define Joint JointAlt
+#define RigidJoint RigidJointAlt
+#undef RigidJoint
+#undef Edge
+#undef EdgeState
+#undef UNDEFINED
+#undef STEPPING
+#undef SLEEPING
+#undef TOUCHING
+#undef TOUCHING_SLEEPING
+#undef Joint
+#define NATIVE_IPIPELINED2008_DONOR
+// 004b2b80 ?create@Creator@?$FactoryProduct@VRotate@RBX@@VJointInstance@2@$1?sRotate@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject@RBX@@@: explicit template instantiation
 #include "util/Object.h"
+#include "v8tree/Instance.h"
+#include "util/RunStateOwner.h"
+#include "reflection/reflection.h"
 
 namespace RBX
 {
@@ -188,3 +289,120 @@ extern "C" Local_005d31b0* __fastcall fn_005d31b0(Local_005d31b0* self, int unus
 }
 
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Rotate, RBX::JointInstance, RBX::sRotate>::Creator::create() const;
+
+namespace RBX
+{
+	Glue::Glue(Joint* joint) : DescribedCreatable<Glue, JointInstance, sGlue>(joint) { }
+
+	Glue::Glue() : DescribedCreatable<Glue, JointInstance, sGlue>(new GlueJoint()) { }
+
+}
+
+namespace RBX
+{
+	Rotate::Rotate(Joint* joint) : DescribedCreatable<Rotate, JointInstance, sRotate>(joint) { }
+
+	Rotate::Rotate() : DescribedCreatable<Rotate, JointInstance, sRotate>(new RotateJoint()) { }
+
+}
+
+namespace RBX
+{
+	Motor::Motor() : DescribedCreatable<Motor, JointInstance, sMotor>(new MotorJoint())
+	{
+		setName(sMotor);
+	}
+}
+
+namespace RBX
+{
+	RotateV::RotateV(Joint* joint) : DescribedCreatable<RotateV, JointInstance, sRotateV>(joint)
+	{
+	}
+
+	RotateV::RotateV() : DescribedCreatable<RotateV, JointInstance, sRotateV>(static_cast<Joint*>(new RotateVJoint()))
+	{
+	}
+
+}
+
+namespace RBX
+{
+	RotateP::RotateP(Joint* joint)
+		: DescribedCreatable<RotateP, JointInstance, sRotateP>(joint)
+	{
+	}
+
+	RotateP::RotateP() : DescribedCreatable<RotateP, JointInstance, sRotateP>(static_cast<Joint*>(new RotatePJoint()))
+	{
+	}
+
+}
+
+static RBX::Reflection::PropDescriptor<RBX::AutoJoint, G3D::CoordinateFrame> prop_C1(
+	"C1",
+	"Data",
+	&RBX::AutoJoint::getC1,
+	&RBX::AutoJoint::setC1,
+	RBX::Reflection::PropertyDescriptor::STANDARD);
+static RBX::Reflection::PropDescriptor<RBX::AutoJoint, G3D::CoordinateFrame> prop_C0(
+	"C0",
+	"Data",
+	&RBX::AutoJoint::getC0,
+	&RBX::AutoJoint::setC0,
+	RBX::Reflection::PropertyDescriptor::STANDARD);
+
+namespace RBX
+{
+	void AutoJoint::setC0(const G3D::CoordinateFrame& value)
+	{
+		joint->setJointCoord(0, value);
+		raisePropertyChanged(prop_C0);
+	}
+
+	void AutoJoint::setC1(const G3D::CoordinateFrame& value)
+	{
+		joint->setJointCoord(1, value);
+		raisePropertyChanged(prop_C1);
+	}
+
+	const G3D::CoordinateFrame& AutoJoint::getC0() const
+	{
+		return joint->getJointCoord(0);
+	}
+
+	const G3D::CoordinateFrame& AutoJoint::getC1() const
+	{
+		return joint->getJointCoord(1);
+	}
+}
+
+extern "C" char g_0097a88c[];
+extern "C" char g_0097a980[];
+// INFERRED: no native class header available; file-local layout mirrors the verified analog.
+struct Local_005e2420_Instance {
+    char padding[0x288];
+    float value;
+};
+
+extern "C" int fn_004651c0(int a1);
+extern "C" void* __fastcall fn_0056b620(void* self, int unusedEdx, void* source);
+extern "C" void __fastcall fn_005e1f00(void* self, int unusedEdx, const float* value, int flags);
+
+extern "C" void __fastcall fn_005e2420(Local_005e2420_Instance* self, int unusedEdx, float v)
+{
+    if (v != self->value) {
+        self->value = v;
+        ((RBX::Instance*)self)->raisePropertyChanged(*(const RBX::Reflection::PropertyDescriptor*)((void*)(unsigned)g_0097a980));
+        void* entry = fn_0056b620((void*)(unsigned)g_0097a88c, 0, self->padding + 0x14);
+        if (entry)
+            fn_005e1f00((char*)entry + 0x10, 0, &v, 0);
+        int provider = fn_004651c0((int)self);
+        if (provider)
+            ((RBX::RunService*)provider)->invalidateRunViews();
+    }
+}
+
+namespace RBX { template RBX::DescribedCreatable<class RBX::Snap,class RBX::JointInstance,RBX::sSnap>::DescribedCreatable(Joint*); }
+
+template class RBX::DescribedCreatable<class RBX::Snap,class RBX::JointInstance,RBX::sSnap>;
