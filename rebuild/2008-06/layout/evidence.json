@@ -7263,30 +7263,6 @@
   "source": "rebuild/2008-06/native-classes/SoundValueGenericSoundId.cpp",
   "build": {}
  },
- "rebuild/2008-06/layout/client/app/v8world/SpatialHashChangeMinMax_WIP.cpp": {
-  "source": "rebuild/2008-06/native-classes/SpatialHashChangeMinMax_WIP.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/spatial"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/spatial",
-     "// 2008-06 native RBX::SpatialHash::changeMinMax 0065a5d0 (WIP, NOT byte-exact: the target was compiled with the callee bodies visible in the same TU,",
-     "// so grid.x/y are hoisted out of the k loop; the mined analog src/2008-06/0065a5d0.cpp is exact because it defines stand-in callees) (skeletons: mined analogs src/2008-06/0065a950.cpp / 0065a5d0.cpp / 006595d0.cpp).",
-     "// SpatialHash2008.h is read-only and lacks SpatialBox / changeMinMax / computeMinMax, so this unit includes the copy in",
-     "// native-headers/variants/spatial (original plus those declarations); drop the /I flag when the owner adds them."
-    ]
-   },
-   {
-    "line": 17,
-    "text": [
-     "// 0065a5d0"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8world/SpatialHashGridQueries.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8world_SpatialHashGridQueries.cpp",
   "build": {
@@ -42652,6 +42628,30 @@
     "line": 94,
     "text": [
      "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8world/SpatialHash_changeMinMax.cpp": {
+  "source": "rebuild/2008-06/native-classes/SpatialHashChangeMinMax_WIP.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/spatial"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/spatial",
+     "// 2008-06 native RBX::SpatialHash::changeMinMax 0065a5d0 (WIP, NOT byte-exact: the target was compiled with the callee bodies visible in the same TU,",
+     "// so grid.x/y are hoisted out of the k loop; the mined analog src/2008-06/0065a5d0.cpp is exact because it defines stand-in callees) (skeletons: mined analogs src/2008-06/0065a950.cpp / 0065a5d0.cpp / 006595d0.cpp).",
+     "// SpatialHash2008.h is read-only and lacks SpatialBox / changeMinMax / computeMinMax, so this unit includes the copy in",
+     "// native-headers/variants/spatial (original plus those declarations); drop the /I flag when the owner adds them."
+    ]
+   },
+   {
+    "line": 17,
+    "text": [
+     "// 0065a5d0"
     ]
    }
   ]
