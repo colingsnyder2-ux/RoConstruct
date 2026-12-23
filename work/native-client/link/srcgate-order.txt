@@ -128,7 +128,7 @@ client_app_script_ScriptContextState.cpp.obj
 client_rbxview_ViewNewPartMesh.cpp.obj
 client_app_v8datamodel_LuaBridgeInstance.cpp.obj
 client_app_gui_GuiItem.cpp.obj
-client_app_v8datamodel_Humanoid.cpp.obj
+client_app_humanoid_Humanoid2008.cpp.obj
 client_app_v8datamodel_StatsService.cpp.obj
 client_network_NetworkPhysicsSenders.cpp.obj
 client_app_util_ContentProviderAssetFolder.cpp.obj
@@ -1000,7 +1000,7 @@ client_app_v8tree_InstanceTreeQueries.cpp.obj
 client_app_v8tree_InstanceTreeSignals.cpp.obj
 client_app_v8tree_LuaObjectBridgeToString.cpp.obj
 client_app_v8tree_MetadataReflectionLoad.cpp.obj
-client_app_v8tree_Modelinstance.cpp.obj
+client_app_v8datamodel_ModelInstanceCreator.cpp.obj
 client_app_v8tree_PhysicsServiceFind.cpp.obj
 client_app_v8tree_PropDescriptorInstanceStringCtor.cpp.obj
 client_app_v8tree_ReflectionTypedProperties.cpp.obj
@@ -1051,7 +1051,7 @@ client_app_v8world_getMechanismFromPrimitive.cpp.obj
 client_app_v8world_Mechanism.cpp.obj
 client_app_v8world_MechanismTrackerStop.cpp.obj
 client_app_v8world_MotorJoint.cpp.obj
-client_app_v8world_MouseCommand.cpp.obj
+client_app_v8datamodel_PartInstanceSurface.cpp.obj
 client_app_v8world_MultiJoint.cpp.obj
 client_app_util_Notifier_raise.cpp.obj
 client_app_util_Notifier_raise_World.cpp.obj
