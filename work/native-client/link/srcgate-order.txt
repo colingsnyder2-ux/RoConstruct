@@ -155,7 +155,7 @@ client_rendering_renderlib_RenderBaseMeshLevelSubMesh.cpp.obj
 client_network_raknet30_source_RakPeer.cpp.obj
 client_rendering_g3d_glg3dcpp_G3DWin32Window.cpp.obj
 client_app_v8world_intersects.cpp.obj
-client_app_v8world_ContactUnitManager.cpp.obj
+client_app_v8world_ContactManager_queries.cpp.obj
 client_app_v8world_ContactManager.cpp.obj
 client_app_v8kernel_LeavesPoint.cpp.obj
 client_rendering_renderlib_RenderSceneMethods.cpp.obj
@@ -794,7 +794,7 @@ client_app_v8tree_Instance_setName.cpp.obj
 client_app_v8datamodel_JointInstance.cpp.obj
 client_app_v8datamodel_JointReflection.cpp.obj
 client_app_v8datamodel_JointsService.cpp.obj
-client_app_v8datamodel_LocakBackpack.cpp.obj
+client_app_v8datamodel_LocalBackpack_events.cpp.obj
 client_app_v8datamodel_LocalBackpack.cpp.obj
 client_app_v8datamodel_LuaBridgeCallMember.cpp.obj
 client_app_v8datamodel_M_genericConvert.cpp.obj
