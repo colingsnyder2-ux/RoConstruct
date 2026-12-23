@@ -22,43 +22,6 @@ namespace RBX
 		onPrimitiveExtentsChanged(p, p->getFastFuzzyExtents());
 	}
 
-#ifdef SPATIALHASH_HEADER_DECLARES_GRID_QUERIES
-
-	void SpatialHash::getPrimitivesInGrid(int level, const Vector3int32& grid, G3D::Array<Primitive*>& found)
-	{
-		int hash = getHash(level, grid);
-		SpatialNode* node = levels[level][hash].nodes;
-		while (node)
-		{
-			if (node->gridId == grid)
-				found.append(node->primitive);
-			node = node->nextHashLink;
-		}
-	}
-
-	void SpatialHash::getPrimitivesInGrid(const Vector3int32& grid, G3D::Array<Primitive*>& found)
-	{
-		Vector3int32 levelGrid = grid;
-		for (int level = 0; level < spatialHashLevels; ++level)
-		{
-			getPrimitivesInGrid(level, levelGrid, found);
-			levelGrid.x >>= 1;
-			levelGrid.y >>= 1;
-			levelGrid.z >>= 1;
-		}
-	}
-
-	// INFERRED: the name (no symbol evidence).
-	void SpatialHash::onPrimitivesExtentsChanged(const G3D::Array<Primitive*>& primitives)
-	{
-		for (int i = 0; i < primitives.size(); ++i)
-		{
-			Primitive* p = primitives[i];
-			onPrimitiveExtentsChanged(p, p->fuzzyExtents);
-		}
-	}
-#endif
-
 #ifdef SPATIALHASH_HEADER_DECLARES_RELEASE_UNSHARED
 	// collected, then contactManager (+8)->onReleasePair(p, other) 0060cc00 for each. INFERRED: the name.
 	void SpatialHash::releaseUnsharedContacts(Primitive* p)

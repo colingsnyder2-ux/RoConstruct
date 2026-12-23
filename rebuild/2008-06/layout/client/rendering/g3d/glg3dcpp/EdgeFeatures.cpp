@@ -1,5 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
+
 #line 1 ".\\glg3dcpp\\edgeFeatures.cpp"
 /**
  @file edgeFeatures.cpp

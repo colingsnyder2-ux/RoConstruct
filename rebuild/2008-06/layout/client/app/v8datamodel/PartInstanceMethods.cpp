@@ -33,18 +33,6 @@ namespace RBX
 	{
 	}
 
-#ifdef PRIMITIVE_HEADER_DECLARES_SET_UNKNOWN0X14
-	// 00598c20
-	void PartInstance::setName(const std::string& name)
-	{
-		Instance::setName(name);
-		if (name == "Torso")
-			primitive.setUnknown0x14(5);
-		else
-			primitive.setUnknown0x14(1);
-	}
-#endif
-
 	// 00598de0
 	Surfaces& PartInstance::getSurfaces()
 	{

@@ -40,27 +40,6 @@ namespace RBX
 		addGuiItem(rightPanel);
 	}
 
-#ifdef NATIVE_GUIWIDGETS_PENDING
-	ArrowPanel::ArrowPanel(Adorn* adorn, DataModel* dataModel, Controller::ControllerType controller)
-		: TopMenuBar("ArrowPanel", Layout::HORIZONTAL)
-	{
-		this->dataModel = dataModel;
-		this->controller = controller;
-		switch (controller)
-		{
-		case Controller::PLAYER_CONTROLLER:
-			init(adorn, "Character", "W_key", "S_key", "A_key", "D_key", SDLK_w, SDLK_s, SDLK_a, SDLK_d);
-			break;
-		case Controller::PRIMARY_CONTROLLER:
-			init(adorn, "Controller1", "U_key", "J_key", "H_key", "K_key", SDLK_u, SDLK_j, SDLK_h, SDLK_k);
-			break;
-		case Controller::SECONDARY_CONTROLLER:
-			init(adorn, "Controller2", "W_key", "S_key", "A_key", "D_key", SDLK_w, SDLK_s, SDLK_a, SDLK_d);
-			break;
-		}
-	}
-#endif
-
 }
 
 namespace RBX

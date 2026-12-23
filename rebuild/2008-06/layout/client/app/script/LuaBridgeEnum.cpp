@@ -73,7 +73,6 @@ void Enums::declareAllEnums(lua_State* L)
 namespace RBX { namespace Lua {
 }}
 
-#ifdef NATIVE_LUABRIDGE_PENDING
 template<>
 int Bridge<AllEnumDescriptorsPtr, false>::on_index(const AllEnumDescriptorsPtr& object, const char* name, lua_State* L)
 {
@@ -85,7 +84,6 @@ int Bridge<AllEnumDescriptorsPtr, false>::on_index(const AllEnumDescriptorsPtr& 
 
     throw std::runtime_error(G3D::format("%s is not a valid EnumItem", name));
 }
-#endif
 
 template int Bridge<AllEnumDescriptorsPtr, false>::on_newindex(lua_State*);
 template int Bridge<EnumDescriptorPtr, false>::on_newindex(lua_State*);

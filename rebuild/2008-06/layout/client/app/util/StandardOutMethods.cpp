@@ -36,11 +36,6 @@ namespace RBX
 	{
 	}
 
-#ifndef NATIVE_STANDARDOUT_PENDING
-	StandardOut::~StandardOut()
-	{
-	}
-#endif
 }
 
 // Explicit instantiations: they give this file the same symbols as the original object,

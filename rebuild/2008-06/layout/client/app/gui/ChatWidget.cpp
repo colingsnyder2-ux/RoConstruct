@@ -53,7 +53,6 @@ namespace RBX
 		return UnifiedWidget::process(event);
 	}
 
-#ifdef NATIVE_GUIWIDGETS_PENDING
 	std::string EquationDisplay::getLabel() const
 	{
 		if (const Evaluator* evaluator = dynamic_cast<const Evaluator*>(this ? getRootAncestor() : (const Instance*)0))
@@ -63,7 +62,6 @@ namespace RBX
 		}
 		return label;
 	}
-#endif
 }
 
 namespace RBX

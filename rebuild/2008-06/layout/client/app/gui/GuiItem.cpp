@@ -165,50 +165,6 @@ namespace RBX
 		return c;
 	}
 
-#ifdef UNIFIEDWIDGET_OUTOFTITLE_IN_GUI_UNIT
-	GuiResponse UnifiedWidget::processShown_OutOfTitle(const GuiEvent& event)
-	{
-		UnifiedWidget* oldFocus = dynamic_cast<UnifiedWidget*>(getFocus());
-
-		switch (event.eventType)
-		{
-			case UIEvent::MOUSE_LEFT_BUTTON_DOWN:
-			case UIEvent::MOUSE_LEFT_BUTTON_UP:
-			{
-				GuiResponse response = GuiItem::process(event);
-
-				if (response.wasNotUsed() || response.wasFinished())
-				{
-					if (response.wasFinished())
-						loseFocus();
-
-					setMenuState(NOTHING);
-				}
-
-				return response;
-			}
-			case UIEvent::MOUSE_MOVE:
-			{
-				MenuState state = oldFocus != NULL ? oldFocus->getMenuState() : NOTHING;
-
-				GuiItem::process(event);
-
-				if (oldFocus != NULL)
-				{
-					UnifiedWidget* newFocus = dynamic_cast<UnifiedWidget*>(getFocus());
-
-					if (newFocus != NULL && newFocus != oldFocus)
-						newFocus->setMenuState(state);
-				}
-
-				return GuiResponse::used();
-			}
-		}
-
-		return GuiResponse::notUsed();
-	}
-#endif
-
 	GuiResponse UnifiedWidget::processShown(const GuiEvent& event)
 	{
 		if (getMyRect().pointInRect(event.mousePosition))

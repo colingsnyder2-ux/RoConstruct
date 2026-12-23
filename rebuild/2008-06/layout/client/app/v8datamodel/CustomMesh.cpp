@@ -27,20 +27,6 @@ namespace RBX
 	DescribedCreatable<C, D, N>::DescribedCreatable()
 		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
 
-#ifdef SPECIALSHAPE_HEADER_DECLARES_GETALPHA
-	const float SpecialShape::getAlpha() const
-	{
-		Instance* parent = getParent();
-		if (!parent)
-			return 0.0f;
-
-		if (PartInstance* part = dynamic_cast<PartInstance*>(parent))
-			return part->alpha();
-
-		return 0.0f;
-	}
-#endif
-
 	Reflection::EnumDesc<SpecialShape::MeshType>::EnumDesc()   // 0059f630
 		: EnumDescriptor("MeshType", typeid(SpecialShape::MeshType))
 	{

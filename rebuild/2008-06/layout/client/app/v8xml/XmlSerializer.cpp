@@ -252,12 +252,6 @@ bool endsWithClose(const std::string& test)
 	return false;
 }
 
-#ifndef NATIVE_APPUNIT58C_PENDING
-template class std::_Tree<std::_Tmap_traits<std::string, std::string, std::less<std::string>,
-	std::allocator<std::pair<const std::string, std::string> >, false> >;
-template std::istreambuf_iterator<char> base64<char>::get(std::istreambuf_iterator<char>, std::istreambuf_iterator<char>,
-	std::ostreambuf_iterator<char>, int&) const;
-#else
 // 0055bf20: called by parse 0058fb6b with the registered ContentId string by value, result in the hidden slot. No
 // evidence name: `legacyHash` is descriptive (the result keys the +0x28 map that <hash> names are looked up in).
 extern std::string legacyHash(std::string);
@@ -377,7 +371,6 @@ std::auto_ptr<XmlElement> TextXmlParser::parse()
 		}
 	}
 }
-#endif
 
 // 0058fff0
 XmlWriter::XmlWriter(std::ostream& stream)

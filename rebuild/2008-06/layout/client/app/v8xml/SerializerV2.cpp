@@ -40,12 +40,8 @@ void SerializerV2::isolateHandles(XmlElement* root)
 	isolate(root, isolationMap);
 }
 
-#ifdef NATIVE_CONTENTPROVIDER_READCONTENT_DECLARED
 #include "util/NativeContentProvider.h"
 #include "v8datamodel/DataModel.h"
-#endif
-#ifndef NATIVE_CONTENTPROVIDER_READCONTENT_DECLARED
-#endif
 
 // 00593500 ?load@SerializerV2@@SAXPAVXmlElement@@PAVDataModel@RBX@@@Z (static, registry identity-closure; callers
 // CRobloxDoc::handle_455580 at 00455744 and loadXML 00593570 at 00593690; both are call sites, not functions).
@@ -57,7 +53,6 @@ void SerializerV2::load(XmlElement* root, RBX::DataModel* dataModel)
 	binder.resolveRefs();
 }
 
-#ifdef NATIVE_INSTANCE_READ_DECLARED
 // 00593250
 void SerializerV2::loadInstances(XmlElement* root, std::vector<boost::shared_ptr<RBX::Instance> >& instances)
 {
@@ -92,9 +87,7 @@ void SerializerV2::loadInstances(XmlElement* root, std::vector<boost::shared_ptr
 	}
 	G3D::Log::common()->println("Version 1.0 - 3.0 model files not supported - all future version will be supported");
 }
-#endif
 
-#ifdef NATIVE_CONTENTPROVIDER_READCONTENT_DECLARED
 // 00593730
 void SerializerV2::load(std::istream& stream, RBX::DataModel* dataModel)
 {
@@ -161,7 +154,6 @@ void SerializerV2::load(std::istream& stream, RBX::DataModel* dataModel)
 
 	loadXML(stream, dataModel);
 }
-#endif
 
 void isolate(XmlElement* element, const std::map<RBX::Instance*, RBX::InstanceHandle>& isolationMap);
 

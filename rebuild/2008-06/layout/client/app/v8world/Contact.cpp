@@ -553,7 +553,6 @@ namespace RBX
 
 namespace RBX
 {
-
 	void BlockBlockContact::loadGeoPairPointPlane(int pointBody, int planeBody, int pointID, NormalId pointFaceID, NormalId planeFaceID)
 	{
 		ContactConnector* matched = matchContactConnector(

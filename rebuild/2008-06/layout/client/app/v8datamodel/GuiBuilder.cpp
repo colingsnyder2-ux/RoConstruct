@@ -32,7 +32,6 @@ namespace RBX
 		return workspace->getVerb(name);
 	}
 
-#ifdef NATIVE_GUIHUD_PENDING
 	boost::shared_ptr<TopMenuBar> GuiBuilder::buildControlHud(Adorn* adorn, int yOffset)
 	{
 		Layout panelLayout;
@@ -49,7 +48,6 @@ namespace RBX
 
 		return panel;
 	}
-#endif
 
 	boost::shared_ptr<TopMenuBar> GuiBuilder::buildMenu()
 	{
@@ -74,7 +72,6 @@ namespace RBX
 		return menu;
 	}
 
-#ifdef NATIVE_GUIHUD_PENDING
 	void GuiBuilder::buildRightPaletteItems(Adorn* adorn, boost::shared_ptr<TopMenuBar> palette)
 	{
 		palette->addGuiItem(Creatable<Instance>::create<ImageButton>(adorn, getVerb("FirstPersonIndicator"), "FirstPersonIndicator"));
@@ -93,7 +90,6 @@ namespace RBX
 		camera->addGuiItem(right);
 		palette->addGuiItem(camera);
 	}
-#endif
 
 	boost::shared_ptr<TopMenuBar> GuiBuilder::buildChatHud()
 	{
@@ -125,7 +121,6 @@ namespace RBX
 		}
 	}
 
-#ifdef NATIVE_GUIHUD_PENDING
 	boost::shared_ptr<TopMenuBar> GuiBuilder::buildChatMenu(Adorn* adorn)
 	{
 		boost::shared_ptr<PercentPanel> panel = Creatable<Instance>::create<PercentPanel>(Rect::LEFT, Rect::BOTTOM, G3D::Vector2(2.0f, 26.0f));
@@ -140,7 +135,6 @@ namespace RBX
 
 		return panel;
 	}
-#endif
 
 	boost::shared_ptr<TopMenuBar> GuiBuilder::buildScoreHud()
 	{

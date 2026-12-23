@@ -193,15 +193,6 @@ void CRenderSettings::checkProfile(bool force)
 }
 
 // INFERRED: the name. GUARDED: CRenderSettings.h (not owned here) needs the declaration
-#ifdef CRENDERSETTINGS_HEADER_DECLARES_LATCHED_GRAPHICS_MODE
-extern int nativeStartupMode;   // 0096d358
-CRenderSettings::GraphicsMode CRenderSettings::getLatchedGraphicsMode()
-{
-	if (!nativeStartupMode)
-		nativeStartupMode = graphicsMode;
-	return (GraphicsMode)nativeStartupMode;
-}
-#endif
 
 void CRenderSettings::setFrameRateManagerMode(FrameRateManagerMode value)
 {

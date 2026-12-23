@@ -60,7 +60,6 @@ namespace RBX
 		return G3D::Vector2(width, width);
 	}
 
-#ifdef NATIVE_LOCAL_BACKPACK_PENDING
 	void LocalBackpackItem::render2d(Adorn* adorn)
 	{
 		int fontSize = GuiRoot::normalizedFontSize(12);
@@ -99,7 +98,6 @@ namespace RBX
 			Widget::render2d(adorn);
 		}
 	}
-#endif
 
 	void LocalBackpackItem::onClick(const GuiEvent& event)
 	{

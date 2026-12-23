@@ -187,25 +187,6 @@ namespace RBX
 }
 #endif
 
-#ifdef RUNSERVICE_HEADER_DECLARES_STEP_RAISES
-namespace RBX
-{
-	void RunService::raiseHeartbeat(float step)
-	{
-		drainTasks();
-		Notifier<RunService, Heartbeat>::raise(Heartbeat(gameTime(), step));
-		event_Heartbeat.fire(this, step);
-	}
-
-	void RunService::raiseStepped(float step)
-	{
-		float time = static_cast<float>(unknown0x1b8 += step);
-		Notifier<RunService, Stepped>::raise(Stepped(time, step));
-		event_Stepped.fire(this, time, step);
-	}
-}
-#endif
-
 namespace RBX
 {
 	// 005550a0: RunService::adjustThrottle (INFERRED name, no original symbol).

@@ -145,7 +145,6 @@ namespace RBX
 			serializeId(bitStream, (Instance*)prop.getRefValue(property.getInstance()));
 		}
 
-#ifdef NATIVE_GUID_REGISTRY_LOOKUP
 		// BLOCKED: both bodies call the static GuidItem<Instance> registry lookup 0049ba80 (cdecl, ret 0: returns true
 		// with NULL for the null scope Name 00554270, else locks the registry mutex at singleton 009705e8 +0x20 and finds
 		// the Guid::Data), which core util/GuidItem.h does not declare. Proposal: declare it there as
@@ -157,7 +156,6 @@ namespace RBX
 			deserializeId(stream, id);
 			return GuidItem<Instance>::lookupByGuid(id, instance);
 		}
-#endif
 
 		void IdSerializer::resolvePendingBindings(Instance* instance, Guid::Data id)
 		{
@@ -169,7 +167,6 @@ namespace RBX
 			}
 		}
 
-#ifdef NATIVE_GUID_REGISTRY_LOOKUP
 		void IdSerializer::deserializeRef(Reflection::Property& property, RakNet::BitStream& stream)
 		{
 			Guid::Data id;
@@ -190,7 +187,6 @@ namespace RBX
 				}
 			}
 		}
-#endif
 	}
 }
 

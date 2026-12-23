@@ -312,11 +312,7 @@ namespace RBX
 		else if (eventType == 4)
 			dragging = false;
 		G3D::Vector2int16 mousePosition(position);
-#ifdef UIEVENT_HEADER_DECLARES_POSITION_SIZE_CTOR
-		UIEvent event(this, (UIEvent::EventType)eventType, mousePosition, getClientSizeInt16());
-#else
 		UIEvent event(this, (UIEvent::EventType)eventType, mousePosition, G3D::Vector2int16(0, 0), getClientSizeInt16());
-#endif
 		postEvent(event);
 	}
 

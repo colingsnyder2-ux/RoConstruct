@@ -708,24 +708,6 @@ namespace RBX
 			}
 		}
 
-#ifdef REPLICATOR_STATS_DUPLICATE_READMARKER // readMarker 004b8490 lives in ReplicatorReadMarker_004b8490.cpp
-		// NetworkSettings::singleton 0049e890 printInstances +0x131, "Received marker %d from %s" 008251c8,
-		// SystemAddress::ToString 004a98b0, SignalDescriptor::findSignalInstance 0056b620 on Marker::event_Returned
-		// 00971690, signal0::operator() 004b5950, deque pop_front 004ae2f0.
-		void Replicator::readMarker(RakNet::BitStream& inBitstream)
-		{
-			long markerId;
-			inBitstream >> markerId;
-
-			if (NetworkSettings::singleton().printInstances)
-			{
-				StandardOut::singleton()->print(MESSAGE_INFO, "Received marker %d from %s", (int)markerId, remotePlayerId.ToString());
-			}
-
-			Marker::event_Returned.fire(incomingMarkers.front().get());
-			incomingMarkers.pop();
-		}
-#endif
 	}
 }
 #endif

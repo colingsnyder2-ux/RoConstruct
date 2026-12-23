@@ -483,18 +483,6 @@ namespace RBX
 	template void ServiceProvider::callDoGetClassIndex<LocalBackpack>();
 }
 
-#ifdef DATAMODEL_HEADER_DECLARES_SETUIMESSAGEBRICKCOUNT
-#include "reflection/reflection.h"
-
-namespace RBX
-{
-	static Reflection::BoundFuncDesc<DataModel, void(), 0> func_SetUIMessageBrickCount(
-		&DataModel::setUiMessageBrickCount,
-		"SetMessageBrickCount",
-		static_cast<Reflection::FunctionDescriptor::Security>(1));
-}
-#endif
-
 typedef boost::_bi::bind_t<
 	std::string,
 	std::string (__cdecl*)(std::string),

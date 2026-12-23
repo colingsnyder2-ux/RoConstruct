@@ -162,7 +162,6 @@ namespace RBX
 		addPair(DebugSettings::Report, "Report");
 	}
 
-#ifdef NATIVE_DEBUGSETTINGS_PENDING
 	Reflection::EnumDesc<World::EThrottle>::EnumDesc()                      // 00564be0
 		: EnumDescriptor("EnviromentalPhysicsThrottle", typeid(World::EThrottle))
 	{
@@ -171,7 +170,6 @@ namespace RBX
 		addPair(World::Random, "Random");
 		addPair(World::Always, "Always");
 	}
-#endif
 
 	Reflection::EnumDesc<Debugable::AssertAction>::EnumDesc()               // 00564d70
 		: EnumDescriptor("AssertAction", typeid(Debugable::AssertAction))
@@ -201,9 +199,7 @@ namespace RBX
 	static Reflection::PropDescriptor<DebugSettings, bool> prop_ShowUnalignedParts("ShowUnalignedParts", "Display", &DebugSettings::getShowUnalignedParts, &DebugSettings::setShowUnalignedParts, Reflection::PropertyDescriptor::STANDARD);
 	static Reflection::PropDescriptor<DebugSettings, bool> prop_ShowModelCoords("ShowModelCoords", "Display", &DebugSettings::getShowModelCoordinateFrames, &DebugSettings::setShowModelCoordinateFrames, Reflection::PropertyDescriptor::STANDARD);
 	Reflection::PropDescriptor<DebugSettings, bool> prop_ShowWorldCoords("ShowWorldCoords", "Display", &DebugSettings::getShowWorldCoordinateFrames, &DebugSettings::setShowWorldCoordinateFrames, Reflection::PropertyDescriptor::STANDARD);
-#ifdef NATIVE_DEBUGSETTINGS_PENDING
 	static Reflection::EnumPropDescriptor<DebugSettings, World::EThrottle> prop_PhysicsEnviromentalThrottle("PhysicsEnviromentalThrottle", "Throttle", &DebugSettings::getEnvironmentalThrottle, &DebugSettings::setEnvironmentalThrottle, Reflection::PropertyDescriptor::STANDARD);
-#endif
 	Reflection::PropDescriptor<DebugSettings, bool> prop_30FpsThrottle("30FpsThrottle", "Throttle", &DebugSettings::get30FpsThrottle, &DebugSettings::set30FpsThrottle, Reflection::PropertyDescriptor::STANDARD);
 	Reflection::PropDescriptor<DebugSettings, bool> prop_DistributedPhysics("DistributedPhysics", "Throttle", &DebugSettings::getDistributedPhysics, &DebugSettings::setDistributedPhysics, Reflection::PropertyDescriptor::STANDARD);
 	static Reflection::PropDescriptor<DebugSettings, double> prop_ProfilerWindow("ProfilerWindow", "Profiling", &DebugSettings::getProfilerWindow, &DebugSettings::setProfilerWindow, Reflection::PropertyDescriptor::STANDARD);
@@ -246,12 +242,10 @@ namespace RBX
 		return PartInstance::showPartCoord;
 	}
 
-#ifdef NATIVE_DEBUGSETTINGS_PENDING
 	bool DebugSettings::getShowModelCoordinateFrames() const
 	{
 		return ModelInstance::showModelCoord;
 	}
-#endif
 
 	void DebugSettings::setShowAnchoredParts(bool value)
 	{
@@ -309,7 +303,6 @@ namespace RBX
 		}
 	}
 
-#ifdef NATIVE_DEBUGSETTINGS_PENDING
 	World::EThrottle DebugSettings::getEnvironmentalThrottle() const
 	{
 		return World::environmentalThrottle;
@@ -323,7 +316,6 @@ namespace RBX
 			raisePropertyChanged(prop_PhysicsEnviromentalThrottle);
 		}
 	}
-#endif
 
 	void DebugSettings::setErrorReporting(ErrorReporting value)
 	{
@@ -464,13 +456,6 @@ std::string DebugSettings::osVer() const       // 005632c0
 }
 
 namespace RBX {
-#ifndef NATIVE_DEBUGSETTINGS_PENDING
-bool DebugSettings::getShowModelCoordinateFrames() const
-{
-    return ModelInstance::showModelCoord;
-}
-#endif
-
 bool DebugSettings::getShowWorldCoordinateFrames() const
 {
     return Workspace::showWorldCoord;

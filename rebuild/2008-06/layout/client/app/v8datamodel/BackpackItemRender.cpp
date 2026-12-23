@@ -6,7 +6,5 @@
 
 namespace RBX
 {
-#ifdef NATIVE_BACKPACK_ITEM_PENDING
 	// 005d05d0
-#endif
 }
