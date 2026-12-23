@@ -89,7 +89,6 @@ client_rendering_appdraw_RbxSceneManager.cpp.obj
 client_rendering_appdraw_VisualEngine.cpp.obj
 client_rendering_renderlib_RenderSceneBase.cpp.obj
 client_rendering_renderlib_Chunk.cpp.obj
-client_rendering_renderlib_RenderSceneAllocateProxies.cpp.obj
 client_rendering_renderlib_MeshAlg.cpp.obj
 client_app_v8datamodel_TmplMachinery_IntTrees.cpp.obj
 client_app_v8tree_Instance.cpp.obj
@@ -148,7 +147,6 @@ client_app_v8datamodel_SpecData.cpp.obj
 client_win_SaveToRobloxDialog.cpp.obj
 client_win_WebToolbox.cpp.obj
 client_network_NetworkPlayer.cpp.obj
-client_network_ReplicatorUpdate.cpp.obj
 libraries_jpeg_jmemmgr.cpp.obj
 client_app_util_SoundWorld.cpp.obj
 client_app_v8datamodel_PartInstanceMethods.cpp.obj
@@ -223,7 +221,6 @@ client_app_humanoid_RunningBase.cpp.obj
 client_app_humanoid_Running_staticValue.cpp.obj
 client_app_v8datamodel_FilteredSelection_ctor.cpp.obj
 client_app_humanoid_PropDescriptor_Humanoid_ctor.cpp.obj
-client_app_reflection_RefPropDescriptorInstance_equalValues.cpp.obj
 client_app_reflection_LuaArguments_get.cpp.obj
 client_app_reflection_Reflection_function.cpp.obj
 client_app_reflection_Reflection_property.cpp.obj
@@ -538,7 +535,6 @@ client_app_util_Sound.cpp.obj
 client_app_util_SoundClassName.cpp.obj
 client_app_util_SoundReflection.cpp.obj
 client_app_util_SoundServiceCountSounds.cpp.obj
-client_app_util_SoundServiceFind.cpp.obj
 client_app_util_SoundServiceStatsItemCtor.cpp.obj
 client_app_util_Sound_2.cpp.obj
 client_app_util_createObject.cpp.obj
@@ -611,7 +607,6 @@ client_app_v8datamodel_ControllerInputTypeValueGenericConvert.cpp.obj
 client_app_util_NameCallDoDeclareInstances.cpp.obj
 client_app_v8datamodel_Creators.cpp.obj
 client_app_v8datamodel_CustomMesh.cpp.obj
-client_app_v8datamodel_DataModelCtor.cpp.obj
 client_app_v8datamodel_DataModel_processUIEvent.cpp.obj
 client_app_v8datamodel_DataModelHttpPostDescriptor.cpp.obj
 client_app_v8datamodel_DataModelRenderPasses.cpp.obj
@@ -953,10 +948,8 @@ client_app_v8tree_ServiceProvider_find.cpp.obj
 client_network_ReceiverPartItemCtor.cpp.obj
 client_network_RefPropDescriptorTemplates.cpp.obj
 client_network_RenderStatsItemPending.cpp.obj
-client_network_Replicator.changepropertyitem.cpp.obj
 client_network_Replicator.cpp.obj
 client_network_ReplicatorMarker.cpp.obj
-client_network_Replicator_onServiceProvider.cpp.obj
 client_network_ReplicatorReceive.cpp.obj
 client_network_Replicator__0049f200.cpp.obj
 client_app_util_Iterator_notEqual.cpp.obj
@@ -1164,7 +1157,6 @@ client_win_CRbxDocTemplate.cpp.obj
 client_win_CRobloxApp.cpp.obj
 client_win_CRobloxReportSubViews.cpp.obj
 client_win_CRobloxReportViewStatsItemRecord.cpp.obj
-client_win_CRobloxWndRenderMembers.cpp.obj
 client_win_CRobloxWndRenderSettings.cpp.obj
 client_win_CScintillaView_PrintFooter.cpp.obj
 client_win_CSettingsPropGrid.cpp.obj
