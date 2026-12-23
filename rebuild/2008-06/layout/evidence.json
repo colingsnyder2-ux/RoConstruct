@@ -11958,79 +11958,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  },
- "rebuild/2008-06/layout/client/app/v8world/ClumpStage2.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AppUnit668TreeStage.cpp",
-   "rebuild/2008-06/native-classes/Inferred_0064ca60.cpp"
-  ],
-  "build": {
-   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 2,
-    "text": [
-     "// 2008-06 native RBX::TreeStage (inactive); layout evidence in native-headers/AppUnit668/TreeStage.h.",
-     "// Verified by tests/record_native_app_unit668.py. Built here: onPrimitiveAdded 00668d30, onPrimitiveRemoving 00668d40,",
-     "// getMetric 00669030, dirtyAssemblies 00669240, the destructor 00669390, the scalar deleting destructor 00669760 and",
-     "// stepWorld 00669780 (vtable 0084cf94 is emitted here).",
-     "// Not built: TreeStage() 00669870 news a 0x50-byte AssemblyStage (0066f800) that no native header declares;",
-     "// getStageType 005e2790 (TREE_STAGE 3) is built through the kernel-stages opt-in (donor numbers it 2); process 00669410,",
-     "// onEdgeAdded 00669c00, onEdgeRemoving 00669c70 and the other TreeStage rows read the 2008 Edge / Joint / Assembly /",
-     "// Clump layouts (see the recorder's unit map)."
-    ]
-   },
-   {
-    "line": 16,
-    "text": [
-     "// 005e2790 (folded `mov eax, 3`): TREE_STAGE of the 2008 StageType (opt-in native-headers/variants/kernel-stages v8kernel/IStage.h",
-     "// through the native-flags line)."
-    ]
-   },
-   {
-    "line": 23,
-    "text": [
-     "// 00668d30"
-    ]
-   },
-   {
-    "line": 29,
-    "text": [
-     "// 00668d40"
-    ]
-   },
-   {
-    "line": 35,
-    "text": [
-     "// 00669030"
-    ]
-   },
-   {
-    "line": 43,
-    "text": [
-     "// 00669240"
-    ]
-   },
-   {
-    "line": 56,
-    "text": [
-     "// 00669390"
-    ]
-   },
-   {
-    "line": 61,
-    "text": [
-     "// 00669780"
-    ]
-   },
-   {
-    "line": 69,
-    "text": [
-     "// 0064ca60: real name from the identity registry; body byte-proved against the native headers (named lane)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8world/ContactManager.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_trim_ContactManager.cpp",
   "build": {
@@ -25473,21 +25400,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/G3D_genericConvert_3.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0056dae0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 0056dae0 genericConvert<G3D::Vector2int16> hand-written own unit; body = AppUnit564_2008GenericConvert.cpp template"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/ModelInstanceMove.cpp": {
   "source": "rebuild/2008-06/native-classes/Stopgap11_ModelInstanceMove.cpp",
   "build": {
@@ -25645,21 +25557,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}-parent /fp:fast /I{headers}/variants/boost-function-pod-vtable-memptr",
      "// 0048e5d0 (hand-written) public: __thiscall boost::function0<void,class std::allocator<class boost::function_base> >::function0<void,class std::allocator<class boost::function_base> ><class boost::_bi::bind_t<void,class boost::_mfi::mf0<void,class RBX::Network::Player>,class boost::_bi::list1<class boost::_bi::value<class boost::shared_ptr<class RBX::Network::Player> > > > >(class boost::_bi::bind_t<void,class boost::_mfi::mf0<void,class RBX::Network::Player>,class boost::_bi::list1<class boost::_bi::value<class boost::shared_ptr<class RBX::Network::Player> > > >,int) as its own unit (template mode, extract_fn.py; includes from NetworkPlayer.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Value_ctor_3.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00638380.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// 00638380 RBX::Value<double,sDoubleValue>::Value hand-written unit (R3 manual, body from ValueDouble2008.cpp)"
     ]
    }
   ]
@@ -42652,6 +42549,109 @@
     "text": [
      "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
      "// Donor RenderLib method; 2008 original 00548150."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8world/TreeStageVirtuals.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AppUnit668TreeStage.cpp",
+   "rebuild/2008-06/native-classes/Inferred_0064ca60.cpp"
+  ],
+  "build": {
+   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 2,
+    "text": [
+     "// 2008-06 native RBX::TreeStage (inactive); layout evidence in native-headers/AppUnit668/TreeStage.h.",
+     "// Verified by tests/record_native_app_unit668.py. Built here: onPrimitiveAdded 00668d30, onPrimitiveRemoving 00668d40,",
+     "// getMetric 00669030, dirtyAssemblies 00669240, the destructor 00669390, the scalar deleting destructor 00669760 and",
+     "// stepWorld 00669780 (vtable 0084cf94 is emitted here).",
+     "// Not built: TreeStage() 00669870 news a 0x50-byte AssemblyStage (0066f800) that no native header declares;",
+     "// getStageType 005e2790 (TREE_STAGE 3) is built through the kernel-stages opt-in (donor numbers it 2); process 00669410,",
+     "// onEdgeAdded 00669c00, onEdgeRemoving 00669c70 and the other TreeStage rows read the 2008 Edge / Joint / Assembly /",
+     "// Clump layouts (see the recorder's unit map)."
+    ]
+   },
+   {
+    "line": 16,
+    "text": [
+     "// 005e2790 (folded `mov eax, 3`): TREE_STAGE of the 2008 StageType (opt-in native-headers/variants/kernel-stages v8kernel/IStage.h",
+     "// through the native-flags line)."
+    ]
+   },
+   {
+    "line": 23,
+    "text": [
+     "// 00668d30"
+    ]
+   },
+   {
+    "line": 29,
+    "text": [
+     "// 00668d40"
+    ]
+   },
+   {
+    "line": 35,
+    "text": [
+     "// 00669030"
+    ]
+   },
+   {
+    "line": 43,
+    "text": [
+     "// 00669240"
+    ]
+   },
+   {
+    "line": 56,
+    "text": [
+     "// 00669390"
+    ]
+   },
+   {
+    "line": 61,
+    "text": [
+     "// 00669780"
+    ]
+   },
+   {
+    "line": 69,
+    "text": [
+     "// 0064ca60: real name from the identity registry; body byte-proved against the native headers (named lane)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/G3D_genericConvert_format.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_0056dae0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// 0056dae0 genericConvert<G3D::Vector2int16> hand-written own unit; body = AppUnit564_2008GenericConvert.cpp template"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Value_ctorVariants.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00638380.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// 00638380 RBX::Value<double,sDoubleValue>::Value hand-written unit (R3 manual, body from ValueDouble2008.cpp)"
     ]
    }
   ]
