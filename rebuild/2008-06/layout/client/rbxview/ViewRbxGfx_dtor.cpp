@@ -1,5 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/viewrbx-ctor-profile /I{headers}/variants/partchunk-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
 #include "G3D/Matrix3.h"
 #include "G3D/platform.h"
 #include "G3D/GImage.h"

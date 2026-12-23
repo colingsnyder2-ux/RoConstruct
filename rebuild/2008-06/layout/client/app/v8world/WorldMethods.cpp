@@ -1,5 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS
 #undef _RELEASEASSERT
 #include "v8world/World.h"
 #include "v8world/ContactManager.h"

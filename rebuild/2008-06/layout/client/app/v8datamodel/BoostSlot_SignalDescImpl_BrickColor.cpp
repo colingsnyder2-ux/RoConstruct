@@ -1,5 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 // 00639010: boost machinery instantiated for the functor whose typeid the binary names here
 // INFERRED: std::allocator<void> (signal path: caller 00639e70) over the byte-identical [('ctor', 'functionN', 'fb')]
 #include <string>

@@ -1,5 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// native-flags: /O2 /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /U_RELEASE /FImalloc.h /I{headers}/../layout/libraries/raknet30-2008/Source /I{headers}/variants/value-set-inline
+// native-flags: /O2 /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /U_RELEASE /FImalloc.h /I{headers}/../layout/libraries/raknet30-2008/Source
 
 #include <malloc.h>
 /// \file

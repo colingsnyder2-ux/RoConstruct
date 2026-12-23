@@ -1,5 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /DNATIVE_KERNEL_STAGE_NUMBERING
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}
 // INFERRED: RBX::TreeStage::ascendToCommonAncestor (placeholder name for 00669090)
 #define NATIVE_KERNEL_STAGE_NUMBERING
 #include "AppUnit668/TreeStage.h"

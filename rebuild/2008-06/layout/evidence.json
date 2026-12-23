@@ -540,7 +540,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/Filters.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n252_client_app_v8datamodel_Filters.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -578,7 +578,7 @@
    "rebuild/2008-06/native-classes/Inferred_005c15a0.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-function-pod-vtable /I{headers}/engine-world /I{headers}/variants/part-embedded"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded"
   }
  },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/BinaryInput.cpp": {
@@ -1035,7 +1035,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/ICameraOwner.cpp": {
   "source": "rebuild/2008-06/native-classes/ICameraOwner.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -4934,7 +4934,7 @@
  "rebuild/2008-06/layout/client/app/util/CApp.cpp": {
   "source": "rebuild/2008-06/native-classes/CAppGetID.cpp",
   "build": {
-   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /D_ATL_APARTMENT_THREADED /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include"
+   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include"
   },
   "notes": [
    {
@@ -4968,7 +4968,7 @@
  "rebuild/2008-06/layout/client/win/BrowserView.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_win_BrowserView.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -5075,7 +5075,7 @@
    "rebuild/2008-06/native-classes/AppUnit418_2008Content.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr"
   }
  },
  "rebuild/2008-06/layout/client/app/v8tree/CInsertObjectDialogAction.cpp": {
@@ -5107,7 +5107,7 @@
  "rebuild/2008-06/layout/client/app/util/CMainFrame.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n266_CMainFrame.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-string"
   },
   "notes": [
    {
@@ -5134,7 +5134,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/CMainFramePropertyGrid.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_00431160.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/variants/fillcolor-inline"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-string /I{headers}/variants/fillcolor-inline"
   },
   "notes": [
    {
@@ -5207,7 +5207,7 @@
    "rebuild/2008-06/native-classes/DocumentLoadFromString.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/CRobloxWndDoRender.cpp": {
@@ -6573,7 +6573,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/PhysicsService.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world /I{headers}/variants/boost-noinline-shared-destructor /I{headers}/variants/part-embedded"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world /I{headers}/variants/boost-noinline-shared-destructor"
   },
   "notes": [
    {
@@ -6795,7 +6795,7 @@
  "rebuild/2008-06/layout/client/app/humanoid/Jumping.cpp": {
   "source": "rebuild/2008-06/native-classes/StageTypes2008.cpp",
   "build": {
-   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world"
+   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -6891,7 +6891,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/ToolVerbChecked.cpp": {
   "source": "rebuild/2008-06/native-classes/ToolVerbChecked.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -6905,7 +6905,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/ToolVerbCheckedAxis.cpp": {
   "source": "rebuild/2008-06/native-classes/ToolVerbCheckedAxis.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -6919,7 +6919,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/ToolVerbCheckedBasic.cpp": {
   "source": "rebuild/2008-06/native-classes/ToolVerbCheckedBasic.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -6933,7 +6933,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/ToolVerbCheckedExisting.cpp": {
   "source": "rebuild/2008-06/native-classes/ToolVerbCheckedExisting.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -6947,7 +6947,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/ToolVerbCheckedModel.cpp": {
   "source": "rebuild/2008-06/native-classes/ToolVerbCheckedModel.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -6961,7 +6961,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/ToolVerbCheckedResize.cpp": {
   "source": "rebuild/2008-06/native-classes/ToolVerbCheckedResize.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -6975,7 +6975,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/ToolVerbCheckedShoot.cpp": {
   "source": "rebuild/2008-06/native-classes/ToolVerbCheckedShoot.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -6989,7 +6989,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/ToolVerbCheckedSurface.cpp": {
   "source": "rebuild/2008-06/native-classes/ToolVerbCheckedSurface.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -7034,13 +7034,13 @@
    "rebuild/2008-06/native-classes/ViewNewPart.cpp"
   ],
   "build": {
-   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers}/variants/partmaterial-profile /I{headers}/variants/file-mesh-provider /I{headers}/variants/part-embedded /I{headers}/variants/partchunk-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include /I{headers}/variants/boost-function-pod-vtable"
+   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers}/variants/partmaterial-profile /I{headers}/variants/file-mesh-provider /I{headers}/variants/part-embedded /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
   }
  },
  "rebuild/2008-06/layout/client/rbxview/ViewNewPartUpdateMesh.cpp": {
   "source": "rebuild/2008-06/native-classes/ViewNewPartUpdateMesh.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/partsurface-profile /I{headers}/variants/file-mesh-provider /I{headers}/variants/part-embedded /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
   },
   "notes": [
    {
@@ -9001,7 +9001,7 @@
    "rebuild/2008-06/native-classes/WidgetChat.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /DNATIVE_GUIWIDGETS_PENDING /I{headers}/variants/widget-rect-2008"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/widget-rect-2008"
   },
   "notes": [
    {
@@ -9831,7 +9831,7 @@
    "rebuild/2008-06/native-classes/UserInputBaseCursor.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/slingshot-load /fp:fast"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Accoutrement.cpp": {
@@ -9941,7 +9941,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/DataModel.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers}/variants/adorn /I{headers}/variants/datamodel-2008 /I{headers}/engine-world"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers}/variants/adorn /I{headers}/variants/datamodel-2008"
   },
   "notes": [
    {
@@ -10273,7 +10273,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/Explosion.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_flags_Explosion.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/g3d-array-shadow /I{headers}/variants/boost-function-pod-vtable /I{headers}/engine-world /I{headers}/variants/part-embedded"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/g3d-array-shadow /I{headers}/variants/boost-function-pod-vtable /I{headers}/engine-world"
   },
   "notes": [
    {
@@ -10324,7 +10324,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Feature.cpp": {
   "build": {
-   "flags": "/I{headers}/variants/kernel-stages /I{headers}/variants/part-embedded /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT /I{headers}/variants/boost-function-pod-vtable"
+   "flags": "/I{headers}/variants/part-embedded /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT /I{headers}/variants/boost-function-pod-vtable"
   },
   "notes": [
    {
@@ -10625,7 +10625,7 @@
    "rebuild/2008-06/native-classes/OgreAuto_RBX_MenuSpacer.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /DNATIVE_GUIHUD_PENDING /I{headers}/variants/object"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/object"
   }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Gyro.cpp": {
@@ -10890,7 +10890,7 @@
    "rebuild/2008-06/native-classes/SeatTouched.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded /I{headers}/variants/boost-function-pod-vtable"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-function-pod-vtable"
   }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Selection.cpp": {
@@ -10915,7 +10915,7 @@
    "rebuild/2008-06/native-classes/TmplInst_0048f030.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded /I{headers}/variants/boost-function-pod-vtable"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast /DNDEBUG /D_MBCS /I{headers}/variants/boost-function-pod-vtable"
   }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Stats.cpp": {
@@ -11047,7 +11047,7 @@
    "rebuild/2008-06/native-classes/VisitCreator.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS- /I{headers}/variants/datamodel-2008"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
   }
  },
  "rebuild/2008-06/layout/client/app/v8kernel/Body.cpp": {
@@ -11243,7 +11243,7 @@
  "rebuild/2008-06/layout/client/app/v8kernel/Pair.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n254_client_app_v8kernel_Pair.cpp",
   "build": {
-   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /I{headers}/variants/materialfactory-surfaces /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
   },
   "notes": [
    {
@@ -12178,7 +12178,7 @@
    "rebuild/2008-06/native-classes/SimJobStage2008.cpp"
   ],
   "build": {
-   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -12529,7 +12529,7 @@
    "rebuild/2008-06/native-classes/AppUnit4C8_2008PhysicsServiceCreate.cpp"
   ],
   "build": {
-   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world"
+   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  },
  "rebuild/2008-06/layout/client/app/v8xml/SerializerV2.cpp": {
@@ -12544,7 +12544,7 @@
    "rebuild/2008-06/native-classes/SerializerRoot.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /DNATIVE_CONTENTPROVIDER_READCONTENT_DECLARED /DNATIVE_INSTANCE_READ_DECLARED"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
  "rebuild/2008-06/layout/client/app/v8xml/XmlElement.cpp": {
@@ -12565,7 +12565,7 @@
    "rebuild/2008-06/native-classes/TmplInst_00413d70.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/variants/writer-2008 /DNATIVE_APPUNIT58C_PENDING"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/variants/writer-2008"
   }
  },
  "rebuild/2008-06/layout/client/network/Client.cpp": {
@@ -12590,12 +12590,12 @@
    "rebuild/2008-06/native-classes/ClassStaticsCrashReporter2008.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/../native-donor-2007"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/../native-donor-2007"
   }
  },
  "rebuild/2008-06/layout/client/network/Player.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -13301,7 +13301,7 @@
    "rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-string"
   },
   "notes": [
    {
@@ -13396,7 +13396,7 @@
  "rebuild/2008-06/layout/client/win/IObjectSafetyRobloxImpl.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n254_client_win_IObjectSafetyRobloxImpl.cpp",
   "build": {
-   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /D_ATL_APARTMENT_THREADED /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include"
+   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include"
   },
   "notes": [
    {
@@ -13590,7 +13590,7 @@
  "rebuild/2008-06/layout/client/win/Roblox.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_trim3_client_win_Roblox.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
   },
   "notes": [
    {
@@ -13900,7 +13900,7 @@
  },
  "rebuild/2008-06/layout/client/app/util/ContentProvider.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/cp /I{headers}/content-cache-inline"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/cp"
   },
   "notes": [
    {
@@ -14182,7 +14182,7 @@
  "rebuild/2008-06/layout/client/app/util/ContentProviderWorkerBinding.cpp": {
   "source": "rebuild/2008-06/native-classes/ContentProviderWorkerBinding.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/content-cache-inline /I{headers}/variants/boost-function-pod-vtable"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-function-pod-vtable"
   },
   "notes": [
    {
@@ -14707,7 +14707,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/PartInstancePropCtors.cpp": {
   "source": "rebuild/2008-06/native-classes/PartInstancePropCtors.cpp",
   "build": {
-   "flags": "/O2 /Ob0 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded /I{headers}/engine-world"
+   "flags": "/O2 /Ob0 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded"
   },
   "notes": [
    {
@@ -14797,7 +14797,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/ValueConverter.cpp": {
   "source": "rebuild/2008-06/native-classes/ValueConverter.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -14829,7 +14829,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/SurfaceToolSiblings.cpp": {
   "source": "rebuild/2008-06/native-classes/SurfaceToolSiblings.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -14843,7 +14843,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/ToolVerbCore.cpp": {
   "source": "rebuild/2008-06/native-classes/ToolVerbCore.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -14912,7 +14912,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/DataModelHttpPostDescriptor.cpp": {
   "source": "rebuild/2008-06/native-classes/DataModelHttpPostDescriptor.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boundfunc-call3 /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boundfunc-call3"
   },
   "notes": [
    {
@@ -15175,7 +15175,7 @@
  "rebuild/2008-06/layout/client/app/v8tree/MetadataReflectionLoad.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n268_client_app_v8tree_MetadataReflectionLoad.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/metadata-load /I{headers}/variants/writer-2008 /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/metadata-load /I{headers}/variants/std-noinline-string"
   },
   "notes": [
    {
@@ -15206,7 +15206,7 @@
  "rebuild/2008-06/layout/client/app/v8world/JointStageOrdering.cpp": {
   "source": "rebuild/2008-06/native-classes/JointStageOrdering.cpp",
   "build": {
-   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -15257,7 +15257,7 @@
  "rebuild/2008-06/layout/client/app/v8world/ContactManagerHitLegacy.cpp": {
   "source": "rebuild/2008-06/native-classes/ContactManagerHitLegacy.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -15778,7 +15778,7 @@
  "rebuild/2008-06/layout/client/win/CAppObjectSafety.cpp": {
   "source": "rebuild/2008-06/native-classes/CAppObjectSafety.cpp",
   "build": {
-   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /D_ATL_APARTMENT_THREADED /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include"
+   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include"
   },
   "notes": [
    {
@@ -15832,7 +15832,7 @@
  "rebuild/2008-06/layout/client/win/CInsertObjectDialog.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_win_CInsertObjectDialog.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-inline-nothrow /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-dialog"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-inline-nothrow /I{headers}/variants/std-noinline-dialog"
   },
   "notes": [
    {
@@ -16203,7 +16203,7 @@
  "rebuild/2008-06/layout/client/win/ViewVerbs.cpp": {
   "source": "rebuild/2008-06/native-classes/ViewVerbs.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
   },
   "notes": [
    {
@@ -16335,7 +16335,7 @@
  },
  "rebuild/2008-06/layout/client/win/CRobloxApp.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
   },
   "notes": [
    {
@@ -16854,7 +16854,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/SoundPartJoints.cpp": {
   "source": "rebuild/2008-06/native-classes/SoundRecovery2008PartJoints.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -17132,7 +17132,7 @@
    "rebuild/2008-06/native-classes/AutoRecover_00666da0.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNATIVE_SIMJOB_PENDING"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
   }
  },
  "rebuild/2008-06/layout/client/app/humanoid/GettingUp.cpp": {
@@ -17480,7 +17480,7 @@
  "rebuild/2008-06/layout/client/network/FunctorInst.cpp": {
   "source": "rebuild/2008-06/native-classes/FunctorInst_004b5220.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -17511,7 +17511,7 @@
  },
  "rebuild/2008-06/layout/client/app/util/CRobloxWnd.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
   },
   "notes": [
    {
@@ -17592,7 +17592,7 @@
  "rebuild/2008-06/layout/client/app/script/LuaBridgeEnum.cpp": {
   "source": "rebuild/2008-06/native-classes/LuaBridge2008Enum.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /DNATIVE_LUABRIDGE_PENDING"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -17917,7 +17917,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/ViewNewPartSurfaceUpdate.cpp": {
   "source": "rebuild/2008-06/native-classes/ViewNewPartSurfaceUpdate2008.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/partsurface-profile /I{headers}/variants/part-embedded /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/partsurface-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
   },
   "notes": [
    {
@@ -17932,7 +17932,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/ViewNewSurfaceMaterial.cpp": {
   "source": "rebuild/2008-06/native-classes/ViewNewSurfaceMaterial2008.cpp",
   "build": {
-   "flags": "/O2 /GS- /EHsc /MD /fp:fast /I{headers}/variants/file-mesh-provider /I{headers}/variants/part-embedded /I{headers}/variants/partchunk-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+   "flags": "/O2 /GS- /EHsc /MD /fp:fast /I{headers}/variants/file-mesh-provider /I{headers}/variants/part-embedded /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
   },
   "notes": [
    {
@@ -18347,7 +18347,7 @@
    "rebuild/2008-06/native-classes/Inferred_004a8b60.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /DNATIVE_GUID_REGISTRY_LOOKUP"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
  "rebuild/2008-06/layout/client/network/raknet30/source/RakPeerBan.cpp": {
@@ -18356,7 +18356,7 @@
    "rebuild/2008-06/native-classes/InterpolatingPhysicsReceiverRecovery_004b6290.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  },
  "rebuild/2008-06/layout/client/network/raknet30/source/RakPeerLifecycle.cpp": {
@@ -18372,7 +18372,7 @@
  "rebuild/2008-06/layout/client/rbxview/ViewNewPartConstructor.cpp": {
   "source": "rebuild/2008-06/native-classes/ViewNewPartConstructor2008.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/partchunk-profile /I{headers}/variants/part-embedded /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
   },
   "notes": [
    {
@@ -19599,7 +19599,7 @@
  "rebuild/2008-06/layout/client/rendering/appdraw/Textures.cpp": {
   "source": "rebuild/2008-06/native-classes/TexturesProxy.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/partchunk-profile"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -19789,7 +19789,7 @@
  },
  "rebuild/2008-06/layout/client/app/humanoid/HumanoidState.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/floorvel /I{headers}/variants/part-embedded /I{headers}/engine-world /I{headers}/../native-classes"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/floorvel /I{headers}/variants/part-embedded /I{headers}/../native-classes"
   },
   "notes": [
    {
@@ -19818,7 +19818,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/Camera.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n252_client_app_v8datamodel_Camera.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/camera-zoom"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -19889,7 +19889,7 @@
    "rebuild/2008-06/native-classes/Fn_004ebe70.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/file-mesh-provider /I{headers}/variants/part-embedded /I{headers}/variants/partchunk-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/file-mesh-provider /I{headers}/variants/part-embedded /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
   }
  },
  "rebuild/2008-06/layout/client/network/Server.cpp": {
@@ -20115,7 +20115,7 @@
  "rebuild/2008-06/layout/client/win/LuaFunctionAggCreator.cpp": {
   "source": "rebuild/2008-06/native-classes/LuaFunctionAggCreator.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/luafunction-threadref"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -20139,7 +20139,7 @@
  "rebuild/2008-06/layout/client/win/CRobloxDoc.cpp": {
   "source": "rebuild/2008-06/native-classes/DocumentExecute.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -20314,7 +20314,7 @@
  "rebuild/2008-06/layout/client/app/script/CRobloxApp.cpp": {
   "source": "rebuild/2008-06/native-classes/InitializeSettings2008.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/variants/mfc-noinline-pcxstr-len"
   },
   "notes": [
    {
@@ -20473,7 +20473,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/SlingshotToolProjectile.cpp": {
   "source": "rebuild/2008-06/native-classes/SlingshotToolProjectile.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/slingshot-load"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -20737,7 +20737,7 @@
  "rebuild/2008-06/layout/client/win/CMemberTreeView.cpp": {
   "source": "rebuild/2008-06/native-classes/CMemberTreeView.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-string"
   },
   "notes": [
    {
@@ -20792,7 +20792,7 @@
  },
  "rebuild/2008-06/layout/client/win/CPropertyGridItemBrickColor.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -20981,7 +20981,7 @@
  "rebuild/2008-06/layout/client/win/ToggleFullscreenVerb.cpp": {
   "source": "rebuild/2008-06/native-classes/Conv2008_ToggleFullscreenVerb_isChecked_00459100.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
   },
   "notes": [
    {
@@ -21187,7 +21187,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/MouseCommand.cpp": {
   "build": {
-   "flags": "/O2 /GS- /EHsc /MD /fp:fast /D_AFXDLL /GS- /I{headers}/engine-world /I{headers}/variants/part-embedded"
+   "flags": "/O2 /GS- /EHsc /MD /fp:fast /D_AFXDLL /I{headers}/engine-world"
   },
   "notes": [
    {
@@ -21206,7 +21206,7 @@
  "rebuild/2008-06/layout/client/network/FunctorInst_00490a60.cpp": {
   "source": "rebuild/2008-06/native-classes/FunctorInst_00490a60.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -21375,7 +21375,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/NMX_ExplosionDoBlast.cpp": {
   "source": "rebuild/2008-06/native-classes/NMX_ExplosionDoBlast.cpp",
   "build": {
-   "flags": "/I{headers}/variants/misc /O2 /Ob2 /DNMV=11 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-function-pod-vtable"
+   "flags": "/I{headers}/variants/misc /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -21628,7 +21628,7 @@
  "rebuild/2008-06/layout/client/win/DxUserInputProcessKeyboard.cpp": {
   "source": "rebuild/2008-06/native-classes/DxUserInputProcessKeyboard.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/dxinput /I{headers}/variants/uievent-native"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -21649,7 +21649,7 @@
  "rebuild/2008-06/layout/client/win/DxUserInputSpecialMode.cpp": {
   "source": "rebuild/2008-06/native-classes/DxUserInputSpecialMode.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/dxinput /I{headers}/variants/std-noinline-string /I{headers}/variants/mfc-noinline-pcxstr"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/dxinput"
   },
   "notes": [
    {
@@ -21686,7 +21686,7 @@
  "rebuild/2008-06/layout/client/win/W5_CArrayInt.cpp": {
   "source": "rebuild/2008-06/native-classes/W5_CArrayInt.cpp",
   "build": {
-   "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/CommandBars"
+   "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/CommandBars"
   },
   "notes": [
    {
@@ -21831,7 +21831,7 @@
  "rebuild/2008-06/layout/client/win/CChatPromptWindow.cpp": {
   "source": "rebuild/2008-06/native-classes/CChatPromptWindow.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-browser /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-browser"
   },
   "notes": [
    {
@@ -22099,7 +22099,7 @@
  "rebuild/2008-06/layout/client/win/ScriptItem_OnInplaceButtonDown.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_0043e140.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -22232,7 +22232,7 @@
  "rebuild/2008-06/layout/client/win/MarshaledListener_marshal.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_00464ea0.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/scintilla-mfc-1.20 /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/scintilla-mfc-1.20 /I{headers}/variants/std-noinline-string"
   },
   "notes": [
    {
@@ -22585,7 +22585,7 @@
  },
  "rebuild/2008-06/layout/client/app/gui/GuiItem.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS- /fp:fast /I{headers}/variants/widget-rect-2008"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast"
   },
   "notes": [
    {
@@ -23016,7 +23016,7 @@
  "rebuild/2008-06/layout/client/app/util/Notifier_raise_Workspace.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_00576450.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/dxinput /I{headers}/variants/uievent-native"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -23043,7 +23043,7 @@
    "rebuild/2008-06/native-classes/SlingshotToolCore.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
  "rebuild/2008-06/layout/client/app/humanoid/Running.cpp": {
@@ -23089,7 +23089,7 @@
  "rebuild/2008-06/layout/client/app/util/Notifier_raise_World.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_005e95c0.cpp",
   "build": {
-   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -23295,7 +23295,7 @@
  "rebuild/2008-06/layout/client/win/CScriptEditor.cpp": {
   "source": "rebuild/2008-06/native-classes/CScriptEditor.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/copyimpl-shadow /I{headers}/../../../tools/libs/scintilla-mfc-1.20 /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/scintilla-mfc-1.20 /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
   },
   "notes": [
    {
@@ -23992,7 +23992,7 @@
  },
  "rebuild/2008-06/layout/client/network/ErrorUploader.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-string /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include"
   },
   "sources": [
    "rebuild/2008-06/native-classes/ErrorUploaderLifetime.cpp",
@@ -24773,7 +24773,7 @@
  },
  "rebuild/2008-06/layout/client/app/util/StandardOutMethods.cpp": {
   "build": {
-   "flags": "/I{headers}/variants/sout /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /DNATIVE_STANDARDOUT_PENDING"
+   "flags": "/I{headers}/variants/sout /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -24850,7 +24850,7 @@
  "rebuild/2008-06/layout/client/app/util/PhysicsSender_sendPackets_step.cpp": {
   "source": "out/one-build/native-extras-src/overlay/UtilMiscAN.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -24996,7 +24996,7 @@
    "rebuild/2008-06/native-classes/Thunk_004969f0.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/PartInstanceMethods.cpp": {
@@ -25429,7 +25429,7 @@
    "rebuild/2008-06/native-classes/ViewNewPartChunkChildRemoved.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/partchunk-profile /I{headers}/variants/part-embedded /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/partchunk-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
   }
  },
  "rebuild/2008-06/layout/client/win/CIDEDocManager_ctor.cpp": {
@@ -25506,7 +25506,7 @@
  "rebuild/2008-06/layout/client/win/StringConverterCoordinateFrame_convertToString.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_trim_FunctorInst_005ad140.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -25718,7 +25718,7 @@
  "rebuild/2008-06/layout/client/network/PhysicsSender_resetPartItem.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_util_Exact_PhysicsSenderRecovery_004cce00.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -25842,7 +25842,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/BoostSlot_SignalDescImpl_CoordinateFrame.cpp": {
   "source": "rebuild/2008-06/native-classes/FunctorInst_00638ef0.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -26001,7 +26001,7 @@
  "rebuild/2008-06/layout/client/network/BoostFunction1_InstancePtr.cpp": {
   "source": "rebuild/2008-06/native-classes/FunctorInst_0049c630.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -26615,7 +26615,7 @@
  "rebuild/2008-06/layout/client/win/CRobloxAppInstance.cpp": {
   "source": "rebuild/2008-06/native-classes/CRobloxAppInstance.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
   },
   "notes": [
    {
@@ -27010,7 +27010,7 @@
  "rebuild/2008-06/layout/client/app/tool/NamedMouseCommand_getName.cpp": {
   "source": "rebuild/2008-06/native-classes/AppUnit614BoxSelect.cpp",
   "build": {
-   "flags": "/I{headers}/variants/selection-iterators /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -27254,7 +27254,7 @@
  "rebuild/2008-06/layout/client/app/v8tree/BoundFuncDescDHTMLWindow_execute.cpp": {
   "source": "work/native-client/one-build-extras/OneBuildTier2DHTMLBind.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boundfunc-call3 /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boundfunc-call3"
   },
   "notes": [
    {
@@ -27755,13 +27755,13 @@
    "rebuild/2008-06/native-classes/AutoRecover_0069fd02.cpp"
   ],
   "build": {
-   "flags": "/O2 /GS /EHsc /MD /D_AFXDLL /D_XTP_STATICLINK /D_DLL /D_LIB /I{headers}/../../../tools/libs/xtp-11.2.2/Source /I{headers}/../../../tools/libs/mfc-9.0/atlmfc/include /FICommon/XTPDLLExports.h /FIXTToolkitPro.h"
+   "flags": "/O2 /GS /EHsc /MD /D_AFXDLL /I{headers}/../../../tools/libs/xtp-11.2.2/Source /I{headers}/../../../tools/libs/mfc-9.0/atlmfc/include /FICommon/XTPDLLExports.h /FIXTToolkitPro.h"
   }
  },
  "rebuild/2008-06/layout/client/app/util/MoveRelative.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n261_client_app_unclassified_SubchatE.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr-strlen /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -27867,7 +27867,7 @@
  "rebuild/2008-06/layout/client/app/util/MovingNoPhysicsBase_onStep.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n273_client_app_unclassified_0066f2c0.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/value-set-inline"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -28117,7 +28117,7 @@
  "rebuild/2008-06/layout/client/rbxview/Part_updateMesh.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_inc_Exact2_004ef930.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/variants/value-set-inline"
+   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast"
   },
   "notes": [
    {
@@ -29523,7 +29523,7 @@
  "rebuild/2008-06/layout/client/rbxview/RegionRenderer_render.cpp": {
   "source": "rebuild/2008-06/native-classes/RegionRendererRect2D_00608890.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -29686,7 +29686,7 @@
    "rebuild/2008-06/native-classes/ViewNewBrickMeshBuild2008.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/viewrbx-ctor-profile /I{headers}/variants/partchunk-profile /I{headers}/variants/g3d-image-2008 /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/viewrbx-ctor-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
   }
  },
  "rebuild/2008-06/layout/client/rbxview/ViewNewCharacterMeshTables.cpp": {
@@ -29768,7 +29768,7 @@
  "rebuild/2008-06/layout/client/app/util/ContentProviderAssetFolder.cpp": {
   "source": "rebuild/2008-06/native-classes/ContentProviderAssetFolder2008.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/std-noinline-string"
   },
   "notes": [
    {
@@ -29873,7 +29873,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/TypedPropertyDescriptorValueOrderMember.cpp": {
   "source": "rebuild/2008-06/native-classes/TypedPropertyDescriptorValueOrderMember2008.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded /I{headers}/engine-world"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -29928,7 +29928,7 @@
  "rebuild/2008-06/layout/client/app/v8kernel/KernelDataLifetime.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n263_client_app_unclassified_KernelDataLifetime2008.cpp",
   "build": {
-   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT"
   },
   "notes": [
    {
@@ -30351,7 +30351,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/FlagStand_AffixFlag.cpp": {
   "source": "rebuild/2008-06/native-classes/FlagStand.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable /I{headers}/variants/part-embedded"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
   },
   "notes": [
    {
@@ -31990,12 +31990,12 @@
    "rebuild/2008-06/native-classes/FunctorInst_00493590.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-function-pod-vtable"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
  "rebuild/2008-06/layout/client/network/NetworkPlayer.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}-parent"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}-parent"
   },
   "notes": [
    {
@@ -32145,7 +32145,7 @@
  "rebuild/2008-06/layout/client/win/CRobloxTreeCtrlNode_findChild.cpp": {
   "source": "rebuild/2008-06/native-classes/Minedxtp1122sharedmfcrocclaudeM03fc5222fed44800.cpp",
   "build": {
-   "flags": "/O2 /GS /EHsc /MD /D_AFXDLL /D_XTP_STATICLINK /D_DLL /I{headers}/../../../tools/libs/xtp-11.2.2/Source /I{headers}/../../../tools/libs/mfc-9.0/atlmfc/include"
+   "flags": "/O2 /GS /EHsc /MD /D_AFXDLL /I{headers}/../../../tools/libs/xtp-11.2.2/Source /I{headers}/../../../tools/libs/mfc-9.0/atlmfc/include"
   },
   "notes": [
    {
@@ -32351,7 +32351,7 @@
  "rebuild/2008-06/layout/client/win/CRobloxTreeCtrl_onTimer.cpp": {
   "source": "rebuild/2008-06/native-classes/Minedxtp1122sharedmfcroccodexpendingvisiblereadonly28fdcf6581cac7d7.cpp",
   "build": {
-   "flags": "/O2 /GS /EHsc /MD /D_AFXDLL /D_XTP_STATICLINK /D_DLL /I{headers}/../../../tools/libs/xtp-11.2.2/Source /I{headers}/../../../tools/libs/mfc-9.0/atlmfc/include"
+   "flags": "/O2 /GS /EHsc /MD /D_AFXDLL /I{headers}/../../../tools/libs/xtp-11.2.2/Source /I{headers}/../../../tools/libs/mfc-9.0/atlmfc/include"
   },
   "notes": [
    {
@@ -32430,7 +32430,7 @@
    "rebuild/2008-06/native-classes/DataModelCtor2008.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/http-native /I{headers} /DRBX_NATIVE_DATAMODEL_HTTPGET"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}"
   }
  },
  "rebuild/2008-06/layout/client/rbxview/ViewNewQuadVolume.cpp": {
@@ -32460,7 +32460,7 @@
  "rebuild/2008-06/layout/client/rbxview/ViewRbxGfxConstructor.cpp": {
   "source": "rebuild/2008-06/native-classes/ViewRbxGfxConstructor2008.cpp",
   "build": {
-   "flags": "/O2 /GS- /EHsc /MD /I{headers}/viewrbx-ctor-profile /I{headers}/variants/partchunk-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+   "flags": "/O2 /GS- /EHsc /MD /I{headers}/viewrbx-ctor-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
   },
   "notes": [
    {
@@ -32704,7 +32704,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/StdVector.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_00446290.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNATIVE_DEBUGSETTINGS_PENDING /GS- /U_RELEASEASSERT"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /U_RELEASEASSERT"
   },
   "notes": [
    {
@@ -32797,7 +32797,7 @@
  "rebuild/2008-06/layout/client/win/ErrorUploader.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_comdat_client_app_v8tree_ErrorUploader.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/variants/boost-function-pod-vtable"
+   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/variants/std-noinline-string /I{headers}/variants/boost-function-pod-vtable"
   },
   "notes": [
    {
@@ -33503,7 +33503,7 @@
  "rebuild/2008-06/layout/client/app/v8tree/Instance_raisePropertyChanged.cpp": {
   "source": "rebuild/2008-06/native-classes/NMX_FamA_RaisePropertyChanged_0040db00.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /DNMC=1 /DNMP=2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/nm2 /I{headers}/variants/famA /I{headers}"
+   "flags": "/O2 /Ob2 /DNMC=1 /DNMP=2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/nm2 /I{headers}"
   },
   "notes": [
    {
@@ -33675,7 +33675,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/GlobalSettingsLog.cpp": {
   "source": "rebuild/2008-06/native-classes/GlobalSettingsLog2008.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/variants/std-noinline-string"
   },
   "notes": [
    {
@@ -33742,7 +33742,7 @@
  "rebuild/2008-06/layout/client/network/ReplicatorReportNullBinding.cpp": {
   "source": "rebuild/2008-06/native-classes/ReplicatorReportNullBinding.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/repl"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -33779,7 +33779,7 @@
  "rebuild/2008-06/layout/client/app/v8tree/ServiceChangeHistory.cpp": {
   "source": "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n278_client_app_util_ServiceChangeHistory.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor /DSERVICE_HISTORY_FIND_ONLY"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor"
   },
   "notes": [
    {
@@ -34454,7 +34454,7 @@
    "rebuild/2008-06/native-classes/TmplInst_004149e0.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded /I{headers}/variants/pv-parent"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
   }
  },
  "rebuild/2008-06/layout/client/app/humanoid/HumanoidParts.cpp": {
@@ -34579,7 +34579,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/LocalBackpack_events.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8datamodel_LocakBackpack.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /DNATIVE_LOCAL_BACKPACK_PENDING"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -34851,7 +34851,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/CustomMesh.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8datamodel_Custommesh.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -35597,7 +35597,7 @@
    "rebuild/2008-06/native-classes/AppUnit5E4AssemblyTemplates.cpp"
   ],
   "build": {
-   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  },
  "rebuild/2008-06/layout/client/app/v8world/AssemblyStage.cpp": {
@@ -35859,7 +35859,7 @@
  "rebuild/2008-06/layout/client/app/humanoid/HumanoidStates3.cpp": {
   "source": "rebuild/2008-06/native-classes/HumanoidStates3.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded /I{headers}/engine-world"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded"
   },
   "notes": [
    {
