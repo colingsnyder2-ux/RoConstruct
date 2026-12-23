@@ -1,10 +1,10 @@
 // =============================================================================
-// WorkspaceStatus.cpp
+// ConstantsRunPath.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/WorkspaceStatus.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8kernel/ConstantsRunPath.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,25 +16,22 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "util/standardout.h"
-
-void __cdecl reportWorkspaceStatus(unsigned short status, const char* message)
+// kernelStepsPerUiStep is INFERRED = kernelStepsPerWorldStep * worldStepsPerUiStep = 19 * 8 = 152 (kernelDt = 1/4560, uiDt = 1/30).
+namespace RBX
 {
-    switch (status) {
-    case 0:
-        RBX::StandardOut::singleton()->print(RBX::MESSAGE_INFO, "%s", message);
-        break;
-    case 1:
-        RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, "%s", message);
-        break;
-    case 4:
-        RBX::StandardOut::singleton()->print(RBX::MESSAGE_INFO, "%s", message);
-        break;
-    case 8:
-        RBX::StandardOut::singleton()->print(RBX::MESSAGE_INFO, "%s", message);
-        break;
-    case 16:
-        RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, "%s", message);
-        break;
-    }
+	class Constants
+	{
+	public:
+		static const int uiStepsPerSec();
+		static const int kernelStepsPerWorldStep();
+		static const int kernelStepsPerUiStep();
+		static const float worldDt();
+	};
+
+	const int Constants::uiStepsPerSec() { return 30; }
+	const int Constants::kernelStepsPerWorldStep() { return 19; }
+	const int Constants::kernelStepsPerUiStep() { return 152; }
+	const float Constants::worldDt() { return 1.0f / 240.0f; }
+
+	int environmentalThrottleMode;
 }

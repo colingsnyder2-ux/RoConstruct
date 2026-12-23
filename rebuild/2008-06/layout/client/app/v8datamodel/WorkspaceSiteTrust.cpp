@@ -1,10 +1,10 @@
 // =============================================================================
-// ConstantsRunPath.cpp
+// WorkspaceSiteTrust.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/ConstantsRunPath.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/WorkspaceSiteTrust.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,22 +16,17 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// kernelStepsPerUiStep is INFERRED = kernelStepsPerWorldStep * worldStepsPerUiStep = 19 * 8 = 152 (kernelDt = 1/4560, uiDt = 1/30).
-namespace RBX
+#include <afxwin.h>
+#include "util/Http.h"
+#include <urlmon.h>
+
+HRESULT validateWorkspaceSiteUrl(const wchar_t* url)
 {
-	class Constants
-	{
-	public:
-		static const int uiStepsPerSec();
-		static const int kernelStepsPerWorldStep();
-		static const int kernelStepsPerUiStep();
-		static const float worldDt();
-	};
+    return RBX::Http::trustCheck(CString(url)) ? S_OK : E_FAIL;
+}
 
-	const int Constants::uiStepsPerSec() { return 30; }
-	const int Constants::kernelStepsPerWorldStep() { return 19; }
-	const int Constants::kernelStepsPerUiStep() { return 152; }
-	const float Constants::worldDt() { return 1.0f / 240.0f; }
-
-	int environmentalThrottleMode;
+HRESULT validateWorkspaceSiteZone(const wchar_t* url, DWORD zone)
+{
+    if (zone == URLZONE_UNTRUSTED) return E_FAIL;
+    return validateWorkspaceSiteUrl(url);
 }

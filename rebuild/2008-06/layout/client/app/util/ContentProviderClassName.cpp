@@ -1,10 +1,10 @@
 // =============================================================================
-// LightingCharSeparator.cpp
+// ContentProviderClassName.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/gui/LightingCharSeparator.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/ContentProviderClassName.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,10 +16,16 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <string>
-#include <boost/tokenizer.hpp>
+#include "util/ContentProvider.h"
+#include "util/Name.h"
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template class boost::token_iterator<boost::char_separator<char,std::char_traits<char> >,
-    std::_String_const_iterator<char,std::char_traits<char>,std::allocator<char> >,std::string >;
+namespace RBX
+{
+	template<class D, const char* N>
+	const Name& NonFactoryProduct<D, N>::className() { return Name::declare<N>(); }
+
+	template<class D, const char* N>
+	const Name& NonFactoryProduct<D, N>::getClassName() const { return className(); }
+
+	template const Name& NonFactoryProduct<Instance, sContentProvider>::getClassName() const;
+}

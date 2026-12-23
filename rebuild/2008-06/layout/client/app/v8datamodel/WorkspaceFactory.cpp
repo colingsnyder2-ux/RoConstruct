@@ -1,10 +1,10 @@
 // =============================================================================
-// ContentProviderClassName.cpp
+// WorkspaceFactory.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/ContentProviderClassName.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/WorkspaceFactory.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,16 +16,13 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include "util/ContentProvider.h"
-#include "util/Name.h"
+#include <afxwin.h>
+#include "CWorkspace.h"
 
-namespace RBX
+typedef HRESULT (WINAPI *WorkspaceFactory)(ATL::CComObject<CWorkspace>**);
+WorkspaceFactory nativeWorkspaceFactory = &ATL::CComObject<CWorkspace>::CreateInstance;
+
+HRESULT __cdecl createWorkspaceObject(ATL::CComObject<CWorkspace>** result, IUnknown*)
 {
-	template<class D, const char* N>
-	const Name& NonFactoryProduct<D, N>::className() { return Name::declare<N>(); }
-
-	template<class D, const char* N>
-	const Name& NonFactoryProduct<D, N>::getClassName() const { return className(); }
-
-	template const Name& NonFactoryProduct<Instance, sContentProvider>::getClassName() const;
+	return ATL::CComObject<CWorkspace>::CreateInstance(result);
 }

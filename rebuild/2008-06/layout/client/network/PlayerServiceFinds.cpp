@@ -1,10 +1,10 @@
 // =============================================================================
-// ServiceProviderSpawnCreate.cpp
+// PlayerServiceFinds.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/ServiceProviderSpawnCreate.cpp
+//   Path    : rebuild/2008-06/layout/client/network/PlayerServiceFinds.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -18,8 +18,8 @@
 
 #include <boost/thread/once.hpp>
 #include "v8tree/Service.h"
-#include "v8datamodel/DebrisService.h"
-#include "v8datamodel/SpawnerService.h"
+#include "v8datamodel/Hopper.h"
+#include "v8datamodel/TimerService.h"
 
 namespace RBX
 {
@@ -58,31 +58,6 @@ namespace RBX
 		return service;
 	}
 
-	template<class Class> Class* ServiceProvider::create() const
-	{
-		Class* service = find<Class>();
-		if (service == NULL)
-		{
-			boost::shared_ptr<Class> value = Creatable<Instance>::create<Class>();
-			service = value.get();
-			size_t index = getClassIndex<Class>();
-			serviceArray[index] = value;
-			service->setParent(const_cast<ServiceProvider*>(this));
-		}
-		return service;
-	}
-
-	template<class Class> Class* ServiceProvider::create(const Instance* context)
-	{
-		for (const Instance* instance = context; instance; instance = instance->getParent())
-		{
-			if (const ServiceProvider* provider = dynamic_cast<const ServiceProvider*>(instance))
-				return provider->create<Class>();
-		}
-		return NULL;
-	}
-
-	template DebrisService* ServiceProvider::create<DebrisService>() const;                // 005d2670
-	template DebrisService* ServiceProvider::create<DebrisService>(const Instance* context); // 005d2b30
-	template SpawnerService* ServiceProvider::create<SpawnerService>() const;              // 005d33a0
+	template StarterPackService* ServiceProvider::find<StarterPackService>() const; // 00490d70
+	template TimerService* ServiceProvider::find<TimerService>() const;             // 00490f10
 }

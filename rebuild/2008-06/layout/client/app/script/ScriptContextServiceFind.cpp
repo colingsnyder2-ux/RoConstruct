@@ -1,10 +1,10 @@
 // =============================================================================
-// PlayerServiceFinds.cpp
+// ScriptContextServiceFind.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/PlayerServiceFinds.cpp
+//   Path    : rebuild/2008-06/layout/client/app/script/ScriptContextServiceFind.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -18,24 +18,38 @@
 
 #include <boost/thread/once.hpp>
 #include "v8tree/Service.h"
-#include "v8datamodel/Hopper.h"
-#include "v8datamodel/TimerService.h"
+#include "script/ScriptContext.h"
+
+extern template boost::shared_ptr<RBX::Instance>::~shared_ptr();
 
 namespace RBX
 {
 	template<class Class, class Derived, const char* Name>
 	const RBX::Name& FactoryProduct<Class, Derived, Name>::className() { return RBX::Name::declare<Name>(); }
 
-	template<class Class> size_t ServiceProvider::doGetClassIndex() { static size_t index = newIndex(); return index; }
-	template<class Class> void ServiceProvider::callDoGetClassIndex() { doGetClassIndex<Class>(); }
-	template<class Class> size_t ServiceProvider::getClassIndex()
+	template<class Class>
+	size_t ServiceProvider::doGetClassIndex()
+	{
+		static size_t index = newIndex();
+		return index;
+	}
+
+	template<class Class>
+	void ServiceProvider::callDoGetClassIndex()
+	{
+		doGetClassIndex<Class>();
+	}
+
+	template<class Class>
+	size_t ServiceProvider::getClassIndex()
 	{
 		static boost::once_flag flag = BOOST_ONCE_INIT;
 		boost::call_once(&callDoGetClassIndex<Class>, flag);
 		return doGetClassIndex<Class>();
 	}
 
-	template<class Class> Class* ServiceProvider::find() const
+	template<class Class>
+	Class* ServiceProvider::find() const
 	{
 		size_t index = getClassIndex<Class>();
 		Class* service;
@@ -47,17 +61,18 @@ namespace RBX
 		else
 		{
 			service = static_cast<Class*>(serviceArray[index].get());
-			if (service != NULL)
+			if (service)
 				return service;
 		}
+
 		boost::shared_ptr<Instance> item = findServiceByClassName(Class::className());
 		if (!item)
 			return NULL;
+
 		service = static_cast<Class*>(item.get());
 		serviceArray[index] = item;
 		return service;
 	}
 
-	template StarterPackService* ServiceProvider::find<StarterPackService>() const; // 00490d70
-	template TimerService* ServiceProvider::find<TimerService>() const;             // 00490f10
+	template ScriptContext* ServiceProvider::find<ScriptContext>() const;     // 0042de90
 }

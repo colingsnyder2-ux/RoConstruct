@@ -1,10 +1,10 @@
 // =============================================================================
-// ReplicatorReportNullBinding.cpp
+// WorkspaceStatus.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/ReplicatorReportNullBinding.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/WorkspaceStatus.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,28 +16,25 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// 2008-06 native RBX::Network::reportNullBinding 004abaf0 (inactive; INFERRED name, see ReplicatorReadInstanceNew.cpp).
-#include "util/Guid.h"
-#include "util/Name.h"
 #include "util/standardout.h"
-#include "util/Debug.h"
-#include <stdexcept>
-#include <string>
 
-namespace RBX
+void __cdecl reportWorkspaceStatus(unsigned short status, const char* message)
 {
-	namespace Network
-	{
-		void reportNullBinding(Guid::Data id, int counter, const Name* lastName)
-		{
-			StandardOut::singleton()->print(MESSAGE_INFO, "Replicator: Last item %d, Last name %s",
-				counter, lastName ? lastName->c_str() : "NULL");
-			StandardOut::singleton()->print(MESSAGE_ERROR, "Replicator: Can't find object for %s:%d",
-				id.scope->c_str(), id.index);
-			// BROWSER DEVIATION (was RBXCRASH, an intentional null write): throw so the
-			// replicator's OnReceive can drop this one connection instead of killing the
-			// whole server process. A malformed or hostile client packet must not be a DoS.
-			throw std::runtime_error(std::string("Replicator: Can't find object for ") + id.scope->c_str());
-		}
-	}
+    switch (status) {
+    case 0:
+        RBX::StandardOut::singleton()->print(RBX::MESSAGE_INFO, "%s", message);
+        break;
+    case 1:
+        RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, "%s", message);
+        break;
+    case 4:
+        RBX::StandardOut::singleton()->print(RBX::MESSAGE_INFO, "%s", message);
+        break;
+    case 8:
+        RBX::StandardOut::singleton()->print(RBX::MESSAGE_INFO, "%s", message);
+        break;
+    case 16:
+        RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, "%s", message);
+        break;
+    }
 }

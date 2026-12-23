@@ -1,10 +1,10 @@
 // =============================================================================
-// WorkspaceFactory.cpp
+// ServiceLookups.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/WorkspaceFactory.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8tree/ServiceLookups.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,13 +16,32 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-#include <afxwin.h>
-#include "CWorkspace.h"
+#include "v8datamodel/UserController.h"
+#include "v8datamodel/Lighting2008.h"
+#include "v8datamodel/GeometryService.h"
+#include "util/RunStateOwner.h"
 
-typedef HRESULT (WINAPI *WorkspaceFactory)(ATL::CComObject<CWorkspace>**);
-WorkspaceFactory nativeWorkspaceFactory = &ATL::CComObject<CWorkspace>::CreateInstance;
-
-HRESULT __cdecl createWorkspaceObject(ATL::CComObject<CWorkspace>** result, IUnknown*)
+extern "C" RBX::ControllerService* __fastcall fn_0045de20(const RBX::ServiceProvider* self, int)
 {
-	return ATL::CComObject<CWorkspace>::CreateInstance(result);
+	return self->create<RBX::ControllerService>();
+}
+
+extern "C" RBX::Lighting* __fastcall fn_004b3380(const RBX::ServiceProvider* self, int)
+{
+	return self->find<RBX::Lighting>();
+}
+
+extern "C" RBX::RunService* __fastcall fn_00452c80(const RBX::ServiceProvider* self)
+{
+	return self->find<RBX::RunService>();
+}
+
+extern "C" RBX::GeometryService* __fastcall fn_006447b0(const RBX::ServiceProvider* self)
+{
+	return self->find<RBX::GeometryService>();
+}
+
+extern "C" RBX::ControllerService* fn_005a3330(const RBX::Instance* context)
+{
+	return RBX::ServiceProvider::create<RBX::ControllerService>(context);
 }

@@ -1,10 +1,10 @@
 // =============================================================================
-// GlobalSettingsData.cpp
+// ReplicatorReportNullBinding.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/GlobalSettingsData.cpp
+//   Path    : rebuild/2008-06/layout/client/network/ReplicatorReportNullBinding.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,31 +16,28 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+// 2008-06 native RBX::Network::reportNullBinding 004abaf0 (inactive; INFERRED name, see ReplicatorReadInstanceNew.cpp).
+#include "util/Guid.h"
+#include "util/Name.h"
+#include "util/standardout.h"
+#include "util/Debug.h"
+#include <stdexcept>
+#include <string>
+
 namespace RBX
 {
-	bool distributedPhysics = false;      // 00974e61 (.bss)
-	bool throttleAt30Fps = true;          // 00946790 (.data, initial 1)
-	double profilerBucketTimeSpan = 0.01; // 0094f638 (.data)
-	double profilerWindow = 3.0;          // 0094f640 (.data)
-	long instanceCount = 0;               // 0096df94 (.bss)
-	bool shadowsEnabled = false;          // 0096de64 (.bss; INFERRED name, ViewBase2008.h)
-	int spatialHashLevels = 4;            // 009625a8 (.data, initial 4; INFERRED name, SpatialHash2008.h)
-	int renderMode = 0;                   // INFERRED: address unknown, zero-initialised
-
-	namespace HUMAN
+	namespace Network
 	{
-		float freefallYawLimitGain = 120000.0f; // 00962aa8 (.data; analog name, HumanoidStates2.cpp)
-	}
-
-	namespace ViewNew
-	{
-		bool useBevels = true;      // 009413c0 (.data, initial 1)
-		bool buildingBevel = false; // 0097275c (.bss)
-		float currentBevel = 0.0f;  // 00972758 (.bss)
-	}
-
-	namespace RenderNew
-	{
-		bool shadeGroupCreated = false; // INFERRED: address unknown, zero-initialised
+		void reportNullBinding(Guid::Data id, int counter, const Name* lastName)
+		{
+			StandardOut::singleton()->print(MESSAGE_INFO, "Replicator: Last item %d, Last name %s",
+				counter, lastName ? lastName->c_str() : "NULL");
+			StandardOut::singleton()->print(MESSAGE_ERROR, "Replicator: Can't find object for %s:%d",
+				id.scope->c_str(), id.index);
+			// BROWSER DEVIATION (was RBXCRASH, an intentional null write): throw so the
+			// replicator's OnReceive can drop this one connection instead of killing the
+			// whole server process. A malformed or hostile client packet must not be a DoS.
+			throw std::runtime_error(std::string("Replicator: Can't find object for ") + id.scope->c_str());
+		}
 	}
 }

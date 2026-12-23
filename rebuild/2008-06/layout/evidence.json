@@ -6927,32 +6927,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/PlayerServiceFinds.cpp": {
-  "source": "rebuild/2008-06/native-classes/PlayerServiceFinds.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor",
-     "// 2008-06 native ServiceProvider::find<C>() const rows of the RBX::Network::Player unit (0048c000..00498000) that call",
-     "// the boost::shared_ptr<Instance> destructor out of line (inactive). The rest of that unit (create<TimerService>",
-     "// 00492020, create<RunService> 004530f0, the vector<shared_ptr<Instance>> helpers) inlines the destructor, so these",
-     "// two rows are compiled here with the boost-noinline-shared-destructor variant, the same split as",
-     "// WorkspaceServiceFind.cpp / SoundServiceFind.cpp. Shape as in AppUnit48C_2008Services.cpp (v8tree/Service.h declares",
-     "// the templates without bodies).",
-     "//   find<StarterPackService>() const 00490d70 (320 B; caller find<StarterPackService>(const Instance*) 00491ef0 tail",
-     "//     jump; getClassIndex: call_once 00557330 on callDoGetClassIndex 0048ad80, doGetClassIndex 0048a520).",
-     "//   find<TimerService>() const 00490f10 (320 B; caller create<TimerService>() const 00492020; doGetClassIndex",
-     "//     0048a400).",
-     "// Batch 27 trial: the same bodies in AppUnit48C_2008Services.cpp with this variant are byte-exact, but nine rows of",
-     "// that unit (00412180 00412240 004124c0 004530f0 00456e80 00492020 004cb300 005a1990 005a27e0) are lost."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/network/PlayersServiceCreate.cpp": {
   "source": "rebuild/2008-06/native-classes/PlayersServiceCreate.cpp",
   "build": {}
@@ -7184,26 +7158,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8tree/ScriptContextServiceFind.cpp": {
-  "source": "rebuild/2008-06/native-classes/ScriptContextServiceFind.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor",
-     "// 2008-06 native ServiceProvider::find<ScriptContext>() const 0042de90 (320 B; registry placeholder func_0042de90).",
-     "// Identity: called by ServiceProvider::create<ScriptContext>() const 0042dfd0 (AppUnit424_2008ScriptContextTemplates.cpp,",
-     "// the CLuaFunction unit) and by Script::... 00586bf0 (AppUnit57C_2008Script.cpp note); body: getClassIndex<ScriptContext>,",
-     "// serviceArray.resize 004124c0, findServiceByClassName 00572a90 with FactoryProduct<ScriptContext>::className, shared_ptr",
-     "// assign 004025b0 and the out-of-line ~shared_ptr<Instance> 00600660. The AppUnit424 copy inlines that destructor (404 B),",
-     "// so this template body uses the same noinline-destructor profile as TeamsServiceFind.cpp / PlayersServiceFind.cpp."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/script/ScriptContextSetTimeout.cpp": {
   "source": "rebuild/2008-06/native-classes/ScriptContextSetTimeout.cpp",
   "build": {
@@ -7271,31 +7225,6 @@
      "// 2008-06 native ServiceProvider::create<GeometryService>() const 006448f0 (228 B; callers 0064491f ... in the HUMAN unit): the same",
      "// template body as AppUnit448_2008Services.cpp (find<C>(), else Creatable<Instance>::create<C>() 005c1790, serviceArray store,",
      "// setParent(this)), instantiated for GeometryService (v8datamodel/GeometryService.h: size 0x140, RTTI 00846a84)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/ServiceProviderSpawnCreate.cpp": {
-  "source": "rebuild/2008-06/native-classes/ServiceProviderSpawnCreate.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// 2008-06 native ServiceProvider service-template rows the original SpawnLocation unit 005d1ba0..005d39f0 emits",
-     "// (inactive); the SpawnLocation members themselves are in SpawnLocation.cpp / SpawnLocationTouched.cpp:",
-     "//   * doGetClassIndex<DebrisService>() 005d1d70 (index static 00979d9c, guard 00979da0) and its call_once thunk",
-     "//     callDoGetClassIndex<DebrisService>() 005d2170 (5 B tail jump);",
-     "//   * find<DebrisService>() const 005d2530 calls the shared_ptr destructor out of line: ServiceProviderDebrisFind.cpp;",
-     "//   * create<DebrisService>() const 005d2670 (find above, Creatable<Instance>::create<DebrisService> 005c2e10,",
-     "//     setParent 0055a8f0) and create<DebrisService>(const Instance*) 005d2b30 (dynamic_cast parent walk, tail jump),",
-     "//     called by SpawnerService::SpawnPlayer 005d2b80;",
-     "//   * create<SpawnerService>() const 005d33a0 (called by SpawnLocation::onServiceProvider 005d37d0; find 00490c30).",
-     "// v8tree/Service.h declares these templates without bodies; the definitions are the ones ServiceProviderTeamsCreate.cpp",
-     "// and AppUnit48C_2008Services.cpp use."
     ]
    }
   ]
@@ -7562,21 +7491,6 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/draw-handles"
   }
- },
- "rebuild/2008-06/layout/client/app/util/SurfaceTypeValueGenericConvert.cpp": {
-  "source": "rebuild/2008-06/native-classes/SurfaceTypeValueGenericConvert.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// 005eef20: Value::genericConvert<SurfaceType> (inactive)"
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/v8tree/TeamsServiceFind.cpp": {
   "source": "rebuild/2008-06/native-classes/TeamsServiceFind.cpp",
@@ -7931,10 +7845,6 @@
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/WorkspaceSharedFrom.cpp": {
   "source": "rebuild/2008-06/native-classes/WorkspaceSharedFrom.cpp",
-  "build": {}
- },
- "rebuild/2008-06/layout/client/app/util/WorkspaceStatus.cpp": {
-  "source": "rebuild/2008-06/native-classes/WorkspaceStatus.cpp",
   "build": {}
  },
  "rebuild/2008-06/layout/client/win/ActiveDocView.h": {
@@ -15404,62 +15314,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/util/ServiceChangeHistory.cpp": {
-  "source": "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n278_client_app_util_ServiceChangeHistory.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor /DSERVICE_HISTORY_FIND_ONLY"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor /DSERVICE_HISTORY_FIND_ONLY"
-    ]
-   },
-   {
-    "line": 3,
-    "text": [
-     "// =============================================================================",
-     "// Name__ServiceChangeHistory.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/util/ServiceChangeHistory.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   },
-   {
-    "line": 27,
-    "text": [
-     "// dsw: inline = select-any COMDAT like every header instantiation of Name::doDeclare (004137a0 is one folded copy)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/util/ServiceSelection.cpp": {
-  "source": "rebuild/2008-06/native-classes/ServiceSelection.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/SoundChannel.cpp": {
   "source": "rebuild/2008-06/native-classes/SoundChannelSession.cpp",
   "build": {
@@ -18997,15 +18851,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/util/ServiceFind.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AppUnit450ServiceFind.cpp",
-   "rebuild/2008-06/native-classes/AppUnit4A0ServiceFind.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor"
-  }
- },
  "rebuild/2008-06/layout/client/app/util/ClassStaticsDebug.cpp": {
   "source": "rebuild/2008-06/native-classes/ClassStaticsDebug2008.cpp",
   "build": {
@@ -19316,45 +19161,6 @@
     "text": [
      "// INFERRED: static_cast (no pointer adjustment, no RTTI): every instance is identical-code folded with the",
      "// <Instance, Instance> body 00585380, so the ReturnType* conversion emits no code."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/ServiceProviderMembersBoot.cpp": {
-  "source": "rebuild/2008-06/native-classes/ServiceProviderMembersBoot2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// instances the donor-free boot reaches (bodies as AppUnit448_2008Services.cpp). Regenerate after new stubs appear."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/ServiceProviderStaticFind.cpp": {
-  "source": "rebuild/2008-06/native-classes/ServiceProviderStaticFind2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// 2008-06 native ServiceProvider::find<Class>(const Instance* context) (static), out of line. v8tree/Service.h declares",
-     "// the template without a body: callers reference one definition per service class, as in the exe (Teams 0049ab50,",
-     "// ScriptContext 00586910, ControllerService 005a32e0). Body (0049ab50): walk the parent chain from `context`",
-     "// (Instance::parent +0x104), dynamic_cast each Instance to ServiceProvider, and tail-call the member find<Class>()."
-    ]
-   },
-   {
-    "line": 31,
-    "text": [
-     "// The static create<Class>(const Instance*) has the same walk and tail-calls the member create<Class>() (00465210)."
     ]
    }
   ]
@@ -19877,24 +19683,6 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/util/WorkspaceFactory.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_WorkspaceFactory.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// Native ATL CWorkspace factory instantiation: 00450370 and 00401910."
-    ]
-   },
-   {
-    "line": 8,
-    "text": [
-     "// 00406da0: cdecl CreateInstance wrapper used by CAppCreateGame; the second argument is unused."
     ]
    }
   ]
@@ -21344,31 +21132,6 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
   }
- },
- "rebuild/2008-06/layout/client/app/v8tree/GlobalSettingsLog.cpp": {
-  "source": "rebuild/2008-06/native-classes/GlobalSettingsLog2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/std-noinline-string"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/std-noinline-string",
-     "// 2008-06 native (inactive): the settings dump CRobloxApp::initializeSettings ends with, 0044c620 (OpenRBX Roblox.cpp",
-     "// FUN_004500e0): log \"GlobalSettings ---\", visit every child writing \"\\t<name>\" and each string-valued property as",
-     "// \"\\t\\t<category>.<name>: <value>\" (callback 0044c4d0, property helper inlined), then \"End GlobalSettings ---\".",
-     "// The exe symbol is unknown (nativeLogGlobalSettings stands in for it)."
-    ]
-   },
-   {
-    "line": 14,
-    "text": [
-     "// The property for_each increments inline (add 4 after the checked-iterator compare, as 0044bff0): unit-local inline",
-     "// specialization, the HistoryItemState.cpp pattern."
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/v8tree/G3DTypedProperties.cpp": {
   "source": "rebuild/2008-06/native-classes/G3DTypedProperties2008.cpp",
@@ -24855,10 +24618,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/util/WorkspaceSiteTrust.cpp": {
-  "source": "rebuild/2008-06/native-classes/WorkspaceSiteTrust.cpp",
-  "build": {}
- },
  "rebuild/2008-06/layout/client/app/util/SoundClassName.cpp": {
   "source": "rebuild/2008-06/native-classes/SoundClassName.cpp",
   "build": {}
@@ -26022,22 +25781,6 @@
    "flags": "/O2 /GS- /EHsc /MD"
   }
  },
- "rebuild/2008-06/layout/client/app/gui/LightingCharSeparator.cpp": {
-  "source": "rebuild/2008-06/native-classes/LightingCharSeparator.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast",
-     "// boost::char_separator<char>::operator()<string::const_iterator, string> 005dfa20 as its own unit, no afx prelude (the instance the",
-     "// original emits in the Lighting unit via token_iterator; same instantiation as Lighting2008.cpp, exact at 005dfa20)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/humanoid/HumanoidStateFloorVelocity.cpp": {
   "source": "rebuild/2008-06/native-classes/HumanoidStateFloorVelocity.cpp",
   "build": {
@@ -26056,30 +25799,6 @@
     "text": [
      "// 00643a70: floorPart (+0x24) ? floor Primitive body PV at floorTouchInWorld (+0x2c), all six floats scaled by",
      "// world->throttlePercentage (+0x80) : static Velocity::zero() (0097d568)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/util/ConstantsRunPath.cpp": {
-  "source": "rebuild/2008-06/native-classes/ConstantsRunPath.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /fp:fast",
-     "// 2008-06 native RBX::Constants step-rate statics used on the Run path (Kernel::stepWorld / World::step), originals in RobloxOrig:",
-     "// uiStepsPerSec 006492c0 (mov eax,0x1e), kernelStepsPerWorldStep 006492d0 (mov eax,0x13), worldDt 00649300 (fld [0084afd8] = 1/240).",
-     "// kernelStepsPerUiStep is INFERRED = kernelStepsPerWorldStep * worldStepsPerUiStep = 19 * 8 = 152 (kernelDt = 1/4560, uiDt = 1/30).",
-     "// Standalone declaration like Q3_WorldStepsPerSec.cpp (the core Constants header keeps these commented out)."
-    ]
-   },
-   {
-    "line": 22,
-    "text": [
-     "// 0097ac54 (.bss, zero at load): World::step reads it to pick the throttle mode."
     ]
    }
   ]
@@ -26170,22 +25889,6 @@
     "line": 16,
     "text": [
      "// 00979ab0 (defined in Camera.cpp)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/ContentProviderClassName.cpp": {
-  "source": "rebuild/2008-06/native-classes/ContentProviderClassName.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// NonFactoryProduct<Instance, sContentProvider>::getClassName 0055ddb0 (slot 1 of the ContentProvider vtable); same",
-     "// template members as AppUnit568GlobalSettings.cpp (util/Object.h only declares them)."
     ]
    }
   ]
@@ -27862,21 +27565,6 @@
      "//   005d3bc0 ShirtGraphic(CharacterAppearance).",
      "//   The vtable stores are redundant (Instance::~Instance restores its own vtables first), so the stopgap only calls it.",
      "// Link spellings: _fn_<addr> (alias), @fn_<addr>@4/@8, ?fn_<addr>@Local_xxxx@@QAEXXZ (thiscall member)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/ServiceLookups.cpp": {
-  "source": "rebuild/2008-06/native-classes/StopgapServiceLookups2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// STOPGAP: typed ServiceProvider lookups replacing folded ?get@S@@QAEPAXXZ and stale AutoRecover_0045de20",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
     ]
    }
   ]
@@ -31965,17 +31653,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8tree/ServerMethods.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AppUnit4A0ServerDescriptors.cpp",
-   "rebuild/2008-06/native-classes/Inferred_004a40d0.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_004a2030.cpp",
-   "rebuild/2008-06/native-classes/WF_RBX_Reflection_PropDescriptor_RBX_Instance_std_bas_004a2030.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
  "rebuild/2008-06/layout/client/app/v8world/IWorldStage_onEdgeAdded_onEdgeRemoving.cpp": {
   "source": "rebuild/2008-06/native-classes/AppUnit668IWorldStage.cpp",
   "build": {
@@ -32612,23 +32289,6 @@
  "rebuild/2008-06/layout/client/win/DhtmlDescriptorAliases.cpp": {
   "source": "rebuild/2008-06/native-classes/NativeDhtmlDescriptorAliases.cpp",
   "build": {}
- },
- "rebuild/2008-06/layout/client/app/util/GlobalSettingsData.cpp": {
-  "source": "rebuild/2008-06/native-classes/NativeGlobalData2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// 2008-06 native free (namespace-scope) global data of the exe (inactive): definitions that the native sources only",
-     "// declare with local externs. Initial values are the exe's own .data image values read at the address given.",
-     "// No headers: each symbol is a plain scalar."
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/reflection/MetadataClassNames.cpp": {
   "source": "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n278_client_app_unclassified_NativeLinkClassNames.cpp",
@@ -34766,21 +34426,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/util/WorkspaceStatsNativeUnit.cpp": {
-  "source": "rebuild/2008-06/native-classes/WorkspaceStatsNativeUnit.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-function-pod-vtable",
-     "// WorkspaceStatsItem ctor 005a5c90 on the real native headers (v8tree/Instance.h, v8datamodel/Stats.h Stats::Item). Receiver views below are never-allocated pointer targets (no real Workspace/World/RunService getter declarations exist yet)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/Y1_HumanoidPropCtorsGetset.cpp": {
   "source": "rebuild/2008-06/native-classes/Y1_HumanoidPropCtorsGetset.cpp",
   "build": {
@@ -35392,35 +35037,6 @@
     "text": [
      "// native-flags: /O2 /GS- /EHsc /MD",
      "// Boost 1.34.1 null-stream implementations; inactive pending identity and runtime proof."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/ServiceProviderMembers.cpp": {
-  "source": "rebuild/2008-06/native-classes/ServiceProviderMembers.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/service"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/service",
-     "// 2008-06 native RBX::ServiceProvider::create 005726f0, findServiceByClassNameString 005729c0, onAddListener 00572bc0, clearServices 00572db0 and createChild 00572e40. Bodies moved out of the NATIVE_APPUNIT570_PENDING block of AppUnit570_2008ServiceProvider.cpp (batch 32",
-     "// measured them IDENTICAL against a Service.h with ServiceAdded/ServiceRemoving(Instance*)); v8tree/Service.h is read-only, so",
-     "// this unit includes the copy in native-headers/variants/service (original + those two constructors)."
-    ]
-   },
-   {
-    "line": 32,
-    "text": [
-     "// Batch 32: getNullName on the left gives the target `cmp eax, esi` (the reverse order compared esi, eax)."
-    ]
-   },
-   {
-    "line": 56,
-    "text": [
-     "// vector<shared_ptr<Instance>>::erase(begin, end) 00412180 at +0x190, then the map _Erase(root) 004b0d80"
     ]
    }
   ]
@@ -36434,23 +36050,6 @@
      "// INFERRED: 0x7f2830 is the RunStateOwner.cpp initializer of the single exported RunService::event_Heartbeat (object 00973b40, ctor 00556960,",
      "// signal1<void(float)>). Defined here, beside event_Stepped and the real RunService::classDescriptor, so raiseHeartbeat (Q3_RaiseHeartbeat.obj)",
      "// fires the same object Lua connects to. The file-local copy in UnclassifiedMiscCB.cpp was removed. variants/q3 header declares the member."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/ReplicatorReportNullBinding.cpp": {
-  "source": "rebuild/2008-06/native-classes/ReplicatorReportNullBinding.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/repl"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::Network::reportNullBinding 004abaf0 (inactive; INFERRED name, see ReplicatorReadInstanceNew.cpp).",
-     "// cdecl (Guid::Data = scope, index; counter; last name). Original: two log lines through the StandardOut singleton",
-     "// (level 1 \"Last item %d, Last name %s\" with \"NULL\" for a null name; level 3 \"Can't find object for %s:%d\"), then an",
-     "// intentional null-pointer fault (RBXCRASH shape: *(int*)0 = *(int*)4). The unused local-scope compare in the original is dropped."
     ]
    }
   ]
@@ -37828,21 +37427,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/util/ReplicatorTracking.cpp": {
-  "source": "rebuild/2008-06/native-classes/ReplicatorTracking2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/repl"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// Real 2008-06 Replicator::addReplicationData (004b52b0) and Replicator::onDescendentAdded (004aff70)",
-     "// against Network/Replicator2008.h (replaces ZN_Replicator_004b52b0.obj and ZN_Replicator_004aff70.obj stand-ins)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/BodyThrustForce.cpp": {
   "source": "rebuild/2008-06/native-classes/BodyThrustForce2008.cpp",
   "build": {
@@ -37966,26 +37550,6 @@
     "line": 27,
     "text": [
      "// Notifier<FillToolColor, BrickColor>::raise(event, listener) 004305f0 moved to FillToolColorRaise.cpp (std-noinline-string)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/ReplicatorUpdate.cpp": {
-  "source": "rebuild/2008-06/native-classes/ReplicatorUpdate2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /U_RELEASEASSERT"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::Network::Replicator::Update (004b1240) and Replicator::sendItems (004b0a80)."
-    ]
-   },
-   {
-    "line": 24,
-    "text": [
-     "// INFERRED: guid registered inside the argument list as in ChangePropertyItem::write 004b6d10 (0049bba0)"
     ]
    }
   ]
@@ -38187,12 +37751,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/app/v8kernel/GlueJointKernel.cpp": {
-  "source": "rebuild/2008-06/native-classes/GlueJointKernel2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
-  }
  },
  "rebuild/2008-06/layout/client/app/v8kernel/KernelDataLifetime.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n263_client_app_unclassified_KernelDataLifetime2008.cpp",
@@ -42686,5 +42244,447 @@
     ]
    }
   ]
+ },
+ "rebuild/2008-06/layout/client/app/v8kernel/ConstantsRunPath.cpp": {
+  "source": "rebuild/2008-06/native-classes/ConstantsRunPath.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /fp:fast",
+     "// 2008-06 native RBX::Constants step-rate statics used on the Run path (Kernel::stepWorld / World::step), originals in RobloxOrig:",
+     "// uiStepsPerSec 006492c0 (mov eax,0x1e), kernelStepsPerWorldStep 006492d0 (mov eax,0x13), worldDt 00649300 (fld [0084afd8] = 1/240).",
+     "// kernelStepsPerUiStep is INFERRED = kernelStepsPerWorldStep * worldStepsPerUiStep = 19 * 8 = 152 (kernelDt = 1/4560, uiDt = 1/30).",
+     "// Standalone declaration like Q3_WorldStepsPerSec.cpp (the core Constants header keeps these commented out)."
+    ]
+   },
+   {
+    "line": 22,
+    "text": [
+     "// 0097ac54 (.bss, zero at load): World::step reads it to pick the throttle mode."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/ContentProviderClassName.cpp": {
+  "source": "rebuild/2008-06/native-classes/ContentProviderClassName.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
+     "// NonFactoryProduct<Instance, sContentProvider>::getClassName 0055ddb0 (slot 1 of the ContentProvider vtable); same",
+     "// template members as AppUnit568GlobalSettings.cpp (util/Object.h only declares them)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/GlobalSettingsData.cpp": {
+  "source": "rebuild/2008-06/native-classes/NativeGlobalData2008.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
+     "// 2008-06 native free (namespace-scope) global data of the exe (inactive): definitions that the native sources only",
+     "// declare with local externs. Initial values are the exe's own .data image values read at the address given.",
+     "// No headers: each symbol is a plain scalar."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/GlobalSettingsLog.cpp": {
+  "source": "rebuild/2008-06/native-classes/GlobalSettingsLog2008.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/std-noinline-string"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/std-noinline-string",
+     "// 2008-06 native (inactive): the settings dump CRobloxApp::initializeSettings ends with, 0044c620 (OpenRBX Roblox.cpp",
+     "// FUN_004500e0): log \"GlobalSettings ---\", visit every child writing \"\\t<name>\" and each string-valued property as",
+     "// \"\\t\\t<category>.<name>: <value>\" (callback 0044c4d0, property helper inlined), then \"End GlobalSettings ---\".",
+     "// The exe symbol is unknown (nativeLogGlobalSettings stands in for it)."
+    ]
+   },
+   {
+    "line": 14,
+    "text": [
+     "// The property for_each increments inline (add 4 after the checked-iterator compare, as 0044bff0): unit-local inline",
+     "// specialization, the HistoryItemState.cpp pattern."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8world/GlueJointKernel.cpp": {
+  "source": "rebuild/2008-06/native-classes/GlueJointKernel2008.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
+  }
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/LightingCharSeparator.cpp": {
+  "source": "rebuild/2008-06/native-classes/LightingCharSeparator.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast",
+     "// boost::char_separator<char>::operator()<string::const_iterator, string> 005dfa20 as its own unit, no afx prelude (the instance the",
+     "// original emits in the Lighting unit via token_iterator; same instantiation as Lighting2008.cpp, exact at 005dfa20)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/network/PlayerServiceFinds.cpp": {
+  "source": "rebuild/2008-06/native-classes/PlayerServiceFinds.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor",
+     "// 2008-06 native ServiceProvider::find<C>() const rows of the RBX::Network::Player unit (0048c000..00498000) that call",
+     "// the boost::shared_ptr<Instance> destructor out of line (inactive). The rest of that unit (create<TimerService>",
+     "// 00492020, create<RunService> 004530f0, the vector<shared_ptr<Instance>> helpers) inlines the destructor, so these",
+     "// two rows are compiled here with the boost-noinline-shared-destructor variant, the same split as",
+     "// WorkspaceServiceFind.cpp / SoundServiceFind.cpp. Shape as in AppUnit48C_2008Services.cpp (v8tree/Service.h declares",
+     "// the templates without bodies).",
+     "//   find<StarterPackService>() const 00490d70 (320 B; caller find<StarterPackService>(const Instance*) 00491ef0 tail",
+     "//     jump; getClassIndex: call_once 00557330 on callDoGetClassIndex 0048ad80, doGetClassIndex 0048a520).",
+     "//   find<TimerService>() const 00490f10 (320 B; caller create<TimerService>() const 00492020; doGetClassIndex",
+     "//     0048a400).",
+     "// Batch 27 trial: the same bodies in AppUnit48C_2008Services.cpp with this variant are byte-exact, but nine rows of",
+     "// that unit (00412180 00412240 004124c0 004530f0 00456e80 00492020 004cb300 005a1990 005a27e0) are lost."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/network/ReplicatorReportNullBinding.cpp": {
+  "source": "rebuild/2008-06/native-classes/ReplicatorReportNullBinding.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/repl"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// 2008-06 native RBX::Network::reportNullBinding 004abaf0 (inactive; INFERRED name, see ReplicatorReadInstanceNew.cpp).",
+     "// cdecl (Guid::Data = scope, index; counter; last name). Original: two log lines through the StandardOut singleton",
+     "// (level 1 \"Last item %d, Last name %s\" with \"NULL\" for a null name; level 3 \"Can't find object for %s:%d\"), then an",
+     "// intentional null-pointer fault (RBXCRASH shape: *(int*)0 = *(int*)4). The unused local-scope compare in the original is dropped."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/network/ReplicatorTracking.cpp": {
+  "source": "rebuild/2008-06/native-classes/ReplicatorTracking2008.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/repl"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// Real 2008-06 Replicator::addReplicationData (004b52b0) and Replicator::onDescendentAdded (004aff70)",
+     "// against Network/Replicator2008.h (replaces ZN_Replicator_004b52b0.obj and ZN_Replicator_004aff70.obj stand-ins)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/network/ReplicatorUpdate.cpp": {
+  "source": "rebuild/2008-06/native-classes/ReplicatorUpdate2008.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /U_RELEASEASSERT"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// 2008-06 native RBX::Network::Replicator::Update (004b1240) and Replicator::sendItems (004b0a80)."
+    ]
+   },
+   {
+    "line": 24,
+    "text": [
+     "// INFERRED: guid registered inside the argument list as in ChangePropertyItem::write 004b6d10 (0049bba0)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/script/ScriptContextServiceFind.cpp": {
+  "source": "rebuild/2008-06/native-classes/ScriptContextServiceFind.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor",
+     "// 2008-06 native ServiceProvider::find<ScriptContext>() const 0042de90 (320 B; registry placeholder func_0042de90).",
+     "// Identity: called by ServiceProvider::create<ScriptContext>() const 0042dfd0 (AppUnit424_2008ScriptContextTemplates.cpp,",
+     "// the CLuaFunction unit) and by Script::... 00586bf0 (AppUnit57C_2008Script.cpp note); body: getClassIndex<ScriptContext>,",
+     "// serviceArray.resize 004124c0, findServiceByClassName 00572a90 with FactoryProduct<ScriptContext>::className, shared_ptr",
+     "// assign 004025b0 and the out-of-line ~shared_ptr<Instance> 00600660. The AppUnit424 copy inlines that destructor (404 B),",
+     "// so this template body uses the same noinline-destructor profile as TeamsServiceFind.cpp / PlayersServiceFind.cpp."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/network/ServerMethods.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AppUnit4A0ServerDescriptors.cpp",
+   "rebuild/2008-06/native-classes/Inferred_004a40d0.cpp",
+   "rebuild/2008-06/native-classes/TwinInst_004a2030.cpp",
+   "rebuild/2008-06/native-classes/WF_RBX_Reflection_PropDescriptor_RBX_Instance_std_bas_004a2030.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  }
+ },
+ "rebuild/2008-06/layout/client/app/v8tree/ServiceChangeHistory.cpp": {
+  "source": "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n278_client_app_util_ServiceChangeHistory.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor /DSERVICE_HISTORY_FIND_ONLY"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor /DSERVICE_HISTORY_FIND_ONLY"
+    ]
+   },
+   {
+    "line": 3,
+    "text": [
+     "// =============================================================================",
+     "// Name__ServiceChangeHistory.cpp",
+     "// =============================================================================",
+     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
+     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
+     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
+     "//   Path    : rebuild/2008-06/layout/client/app/util/ServiceChangeHistory.cpp",
+     "//",
+     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
+     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
+     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
+     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
+     "// server match or a runtime gate.",
+     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
+     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
+     "// rebuild/2008-06/layout/evidence.json.",
+     "// ============================================================================="
+    ]
+   },
+   {
+    "line": 27,
+    "text": [
+     "// dsw: inline = select-any COMDAT like every header instantiation of Name::doDeclare (004137a0 is one folded copy)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8tree/ServiceFind.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AppUnit450ServiceFind.cpp",
+   "rebuild/2008-06/native-classes/AppUnit4A0ServiceFind.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor"
+  }
+ },
+ "rebuild/2008-06/layout/client/app/v8tree/ServiceLookups.cpp": {
+  "source": "rebuild/2008-06/native-classes/StopgapServiceLookups2008.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// STOPGAP: typed ServiceProvider lookups replacing folded ?get@S@@QAEPAXXZ and stale AutoRecover_0045de20",
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8tree/ServiceProviderMembers.cpp": {
+  "source": "rebuild/2008-06/native-classes/ServiceProviderMembers.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/service"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/service",
+     "// 2008-06 native RBX::ServiceProvider::create 005726f0, findServiceByClassNameString 005729c0, onAddListener 00572bc0, clearServices 00572db0 and createChild 00572e40. Bodies moved out of the NATIVE_APPUNIT570_PENDING block of AppUnit570_2008ServiceProvider.cpp (batch 32",
+     "// measured them IDENTICAL against a Service.h with ServiceAdded/ServiceRemoving(Instance*)); v8tree/Service.h is read-only, so",
+     "// this unit includes the copy in native-headers/variants/service (original + those two constructors)."
+    ]
+   },
+   {
+    "line": 32,
+    "text": [
+     "// Batch 32: getNullName on the left gives the target `cmp eax, esi` (the reverse order compared esi, eax)."
+    ]
+   },
+   {
+    "line": 56,
+    "text": [
+     "// vector<shared_ptr<Instance>>::erase(begin, end) 00412180 at +0x190, then the map _Erase(root) 004b0d80"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8tree/ServiceProviderMembersBoot.cpp": {
+  "source": "rebuild/2008-06/native-classes/ServiceProviderMembersBoot2008.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// instances the donor-free boot reaches (bodies as AppUnit448_2008Services.cpp). Regenerate after new stubs appear."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8tree/ServiceProviderSpawnCreate.cpp": {
+  "source": "rebuild/2008-06/native-classes/ServiceProviderSpawnCreate.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// 2008-06 native ServiceProvider service-template rows the original SpawnLocation unit 005d1ba0..005d39f0 emits",
+     "// (inactive); the SpawnLocation members themselves are in SpawnLocation.cpp / SpawnLocationTouched.cpp:",
+     "//   * doGetClassIndex<DebrisService>() 005d1d70 (index static 00979d9c, guard 00979da0) and its call_once thunk",
+     "//     callDoGetClassIndex<DebrisService>() 005d2170 (5 B tail jump);",
+     "//   * find<DebrisService>() const 005d2530 calls the shared_ptr destructor out of line: ServiceProviderDebrisFind.cpp;",
+     "//   * create<DebrisService>() const 005d2670 (find above, Creatable<Instance>::create<DebrisService> 005c2e10,",
+     "//     setParent 0055a8f0) and create<DebrisService>(const Instance*) 005d2b30 (dynamic_cast parent walk, tail jump),",
+     "//     called by SpawnerService::SpawnPlayer 005d2b80;",
+     "//   * create<SpawnerService>() const 005d33a0 (called by SpawnLocation::onServiceProvider 005d37d0; find 00490c30).",
+     "// v8tree/Service.h declares these templates without bodies; the definitions are the ones ServiceProviderTeamsCreate.cpp",
+     "// and AppUnit48C_2008Services.cpp use."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8tree/ServiceProviderStaticFind.cpp": {
+  "source": "rebuild/2008-06/native-classes/ServiceProviderStaticFind2008.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// 2008-06 native ServiceProvider::find<Class>(const Instance* context) (static), out of line. v8tree/Service.h declares",
+     "// the template without a body: callers reference one definition per service class, as in the exe (Teams 0049ab50,",
+     "// ScriptContext 00586910, ControllerService 005a32e0). Body (0049ab50): walk the parent chain from `context`",
+     "// (Instance::parent +0x104), dynamic_cast each Instance to ServiceProvider, and tail-call the member find<Class>()."
+    ]
+   },
+   {
+    "line": 31,
+    "text": [
+     "// The static create<Class>(const Instance*) has the same walk and tail-calls the member create<Class>() (00465210)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8tree/ServiceSelection.cpp": {
+  "source": "rebuild/2008-06/native-classes/ServiceSelection.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/SurfaceTypeValueGenericConvert.cpp": {
+  "source": "rebuild/2008-06/native-classes/SurfaceTypeValueGenericConvert.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// 005eef20: Value::genericConvert<SurfaceType> (inactive)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/WorkspaceFactory.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_WorkspaceFactory.cpp",
+  "build": {},
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// Native ATL CWorkspace factory instantiation: 00450370 and 00401910."
+    ]
+   },
+   {
+    "line": 8,
+    "text": [
+     "// 00406da0: cdecl CreateInstance wrapper used by CAppCreateGame; the second argument is unused."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/WorkspaceSiteTrust.cpp": {
+  "source": "rebuild/2008-06/native-classes/WorkspaceSiteTrust.cpp",
+  "build": {}
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/WorkspaceStatsNativeUnit.cpp": {
+  "source": "rebuild/2008-06/native-classes/WorkspaceStatsNativeUnit.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-function-pod-vtable"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-function-pod-vtable",
+     "// WorkspaceStatsItem ctor 005a5c90 on the real native headers (v8tree/Instance.h, v8datamodel/Stats.h Stats::Item). Receiver views below are never-allocated pointer targets (no real Workspace/World/RunService getter declarations exist yet)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/WorkspaceStatus.cpp": {
+  "source": "rebuild/2008-06/native-classes/WorkspaceStatus.cpp",
+  "build": {}
  }
 }

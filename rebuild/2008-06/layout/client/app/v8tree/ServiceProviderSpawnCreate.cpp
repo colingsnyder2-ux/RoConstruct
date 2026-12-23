@@ -1,10 +1,10 @@
 // =============================================================================
-// ServiceProviderMembersBoot.cpp
+// ServiceProviderSpawnCreate.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/ServiceProviderMembersBoot.cpp
+//   Path    : rebuild/2008-06/layout/client/app/v8tree/ServiceProviderSpawnCreate.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -18,14 +18,14 @@
 
 #include <boost/thread/once.hpp>
 #include "v8tree/Service.h"
-#include "v8datamodel/FlagStandService.h"
-#include "v8datamodel/GeometryService.h"
-#include "v8datamodel/Lighting2008.h"
-#include "v8datamodel/Workspace.h"
-#include "util/Object.h"
+#include "v8datamodel/DebrisService.h"
+#include "v8datamodel/SpawnerService.h"
 
 namespace RBX
 {
+	template<class Class, class Derived, const char* Name>
+	const RBX::Name& FactoryProduct<Class, Derived, Name>::className() { return RBX::Name::declare<Name>(); }
+
 	template<class Class> size_t ServiceProvider::doGetClassIndex() { static size_t index = newIndex(); return index; }
 	template<class Class> void ServiceProvider::callDoGetClassIndex() { doGetClassIndex<Class>(); }
 	template<class Class> size_t ServiceProvider::getClassIndex()
@@ -72,10 +72,17 @@ namespace RBX
 		return service;
 	}
 
-	template FlagStandService* ServiceProvider::create<FlagStandService>() const;
-	template Lighting* ServiceProvider::create<Lighting>() const;
-	// INFERRED: Workspace has no default constructor (Workspace(IDataState*)); create<Workspace>() can only find the existing one.
-	template<> Workspace* ServiceProvider::create<Workspace>() const { return find<Workspace>(); }
-	template GeometryService* ServiceProvider::find<GeometryService>() const;
-	template Lighting* ServiceProvider::find<Lighting>() const;
+	template<class Class> Class* ServiceProvider::create(const Instance* context)
+	{
+		for (const Instance* instance = context; instance; instance = instance->getParent())
+		{
+			if (const ServiceProvider* provider = dynamic_cast<const ServiceProvider*>(instance))
+				return provider->create<Class>();
+		}
+		return NULL;
+	}
+
+	template DebrisService* ServiceProvider::create<DebrisService>() const;                // 005d2670
+	template DebrisService* ServiceProvider::create<DebrisService>(const Instance* context); // 005d2b30
+	template SpawnerService* ServiceProvider::create<SpawnerService>() const;              // 005d33a0
 }
