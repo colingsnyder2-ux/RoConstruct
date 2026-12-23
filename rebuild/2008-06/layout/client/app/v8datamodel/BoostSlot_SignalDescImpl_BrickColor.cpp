@@ -29,7 +29,7 @@
 #include "reflection/signal.h"
 #include "v8datamodel/BrickColor.h"
 typedef RBX::Reflection::SignalDescImpl<1,void (RBX::BrickColor)>::GenericSlotAdapter F;
-// INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF), see fix_c2770.py
+// INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF)
 #pragma auto_inline(off)
 #pragma inline_depth(0)
 void c2770_FunctorInst_00639010_1(F g) { boost::function1<void, RBX::BrickColor, std::allocator<void> > f(g); }

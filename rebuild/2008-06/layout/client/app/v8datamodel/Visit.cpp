@@ -1,5 +1,5 @@
 // 2008-06 native RBX::Visit unit rows (v8datamodel/Visit.cpp, 005c4400..005c52ff of the application range
-// 005bc000..005c8000), inactive. Verified by tests/record_native_app_unit5bc_2008.py against the committed read-only
+// 005bc000..005c8000), inactive. against the committed read-only
 // native v8datamodel/Visit.h (sizeof 0x150: uploadUrl +0x130, pingThread +0x14c, read from the constructor 005c5220,
 // the destructor 005c4790 and setPing 005c4bb0).
 // Evidence:
@@ -71,7 +71,7 @@ namespace RBX
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 
 // 2008-06 native rows of the Creatable / FactoryProduct block 005c0a20..005c33ff and 005c3da0..005c3ecf inside the
-// application range 005bc000..005c8000 (inactive). Verified by tests/record_native_app_unit5bc_2008.py. All headers are
+// application range 005bc000..005c8000 (inactive). All headers are
 // read-only here.
 //
 // The block is one run of compiler-emitted template instances, in the unit that also holds the class-registration

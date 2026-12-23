@@ -1,4 +1,4 @@
-// Verified by tests/record_native_lighting2008.py. Original unit 005df0c0..005e2760 (constructor 005e1a40,
+// Original unit 005df0c0..005e2760 (constructor 005e1a40,
 // destructor 005e1d60); classDescriptor 005e1100, doDeclare 004ab0f0.
 #include "v8datamodel/Lighting2008.h"
 #include "v8datamodel/Sky.h"

@@ -1,4 +1,4 @@
-// Verified by tests/record_native_debris_forcefield.py (built with /fp:fast: renderPart 0062d200 reuses the 0.0f of
+// (built with /fp:fast: renderPart 0062d200 reuses the 0.0f of
 // the transparency compare as the green channel).
 // askSetParent 0062d090 and the ancestor walk 0062d380 dynamic_cast to the native RBX::Workspace; render3dAdorn
 // 0062d570 uses the native Instance::visitDescendents (0062d400). renderPart 0062d200 reads the part-embedded
@@ -124,7 +124,7 @@ namespace RBX
 // Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
 
 // 2008-06 native ServiceProvider / Creatable / FactoryProduct template instances in the CRobloxWnd unit (application
-// range 00454000..00460000, inactive). Verified by tests/record_native_app_unit454_2008.py. All headers are read-only.
+// range 00454000..00460000, inactive). All headers are read-only.
 //
 // The rows lie in the COMDAT run of the CRobloxWnd unit (vtable 008199f4; its setDataModel 0045f7b0 calls
 // create<ControllerService>):
@@ -224,9 +224,9 @@ namespace RBX
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 
-// 0045d950 ?create@Creator@?$FactoryProduct@VControllerService@RBX@@VInstance@2@$1?sControllerService@2@3PADA@RBX@@UBE?AV?$shared_p: explicit template instantiation (template_instances.py, byte-proved standalone)
+// 0045d950 ?create@Creator@?$FactoryProduct@VControllerService@RBX@@VInstance@2@$1?sControllerService@2@3PADA@RBX@@UBE?AV?$shared_p: explicit template instantiation
 
-// 0045c580 ??$create@VControllerService@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VControllerService@RBX@@@boost@@XZ: explicit template instantiation (template_instances.py, byte-proved standalone)
+// 0045c580 ??$create@VControllerService@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VControllerService@RBX@@@boost@@XZ: explicit template instantiation
 
 template class boost::_bi::value<RBX::Adorn *>;
 template void RBX::Name::callDoDeclare<RBX::sForceField>();

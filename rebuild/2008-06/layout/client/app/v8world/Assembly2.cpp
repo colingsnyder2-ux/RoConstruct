@@ -17,7 +17,7 @@ namespace RBX
 }
 
 // 2008-06 Roblox-instantiated templates of the v8world/Assembly.cpp (Clump) unit 005e5f00..005e729f, application range
-// 005e4000..005e8000 (inactive native unit). /fp:fast. Verified by tests/record_native_app_unit5e4.py.
+// 005e4000..005e8000 (inactive native unit). /fp:fast.
 //  * std::sort over MotorJoint* with a bool (*)(const MotorJoint*, const MotorJoint*) comparator (VS2008 RTM <algorithm>):
 //    the helpers _Push_heap 005e61e0, _Med3 005e66b0, _Adjust_heap 005e6720, _Median 005e6830, _Make_heap 005e68e0,
 //    _Insertion_sort1 005e6920, _Unguarded_partition 005e69d0, _Sort_heap 005e6ca0 and _Sort 005e6e90; std::sort itself

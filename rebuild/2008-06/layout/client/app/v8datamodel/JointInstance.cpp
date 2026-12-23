@@ -256,7 +256,7 @@ namespace RBX { template RBX::FactoryProduct<class RBX::RotateP,class RBX::Joint
 namespace RBX { template RBX::FactoryProduct<class RBX::RotateV,class RBX::JointInstance,RBX::sRotateV>::FactoryProduct(Joint*); }
 
 // (setLogProvider, formatMem, formatTime, the file-local timeStamp, Log(), ~Log(), writeEntry) and the scalar
-// deleting destructor 005a6fb0. Verified by tests/record_native_leaves2008.py.
+// deleting destructor 005a6fb0.
 #define _CRT_SECURE_NO_DEPRECATE
 
 // 005a6d10 (file-local; /O2 passes the stream in esi): the timestamp format strings 00834198 / 00834180.
@@ -369,7 +369,7 @@ namespace RBX
 
 struct Matrix3;
 
-// 0040d210 ??$create@VClasses@Metadata@Reflection@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VClasses@Metadata@Reflec: explicit template instantiation (template_instances.py, byte-proved standalone)
+// 0040d210 ??$create@VClasses@Metadata@Reflection@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VClasses@Metadata@Reflec: explicit template instantiation
 
 // Snap/Weld constructors 005e4600, 005e4710 (Snap) and 005e4810, 005e44f0 (Weld): byte-exact. The DescribedCreatable base
 // has no body of its own in 2008; the class name is set from the ctor (setName(sX)) after the vtable chain.

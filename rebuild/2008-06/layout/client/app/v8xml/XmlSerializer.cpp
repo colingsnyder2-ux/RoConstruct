@@ -1,5 +1,5 @@
 // 2008-06 native XmlSerializer.cpp rows (inactive) of the application range 0058c000..00590000: the TextXmlParser /
-// and XmlElement.h. Verified by tests/record_native_app_unit58c.py (receipt app-unit58c-working.json).
+// and XmlElement.h.
 //   whitespaces  009494e0: initialised 256-byte table (.data; bytes 9, 10, 12, 13 and 32 set, no static initialiser),
 //                read by skipWhitespace 0058cac1, removeTag 0058d22f and findNextToken 0058d2f0.
 // TextXmlParser keeps a std::map<std::string, std::string> at +0x28 (declared `entities` by XmlSerializer.h; parse

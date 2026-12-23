@@ -25,7 +25,7 @@ HRESULT __stdcall CContent::Upload(BSTR url) {
 }
 
 // 2008-06 native ContentProvider template instances of the application range 00418000..00424000 (inactive).
-// Verified by tests/record_native_app_unit418_2008.py. All headers are read-only here.
+// All headers are read-only here.
 // Separate unit: util/NativeContentProvider.h fails after the main unit's headers (C2011 'RBX::ContentProvider' :
 // CreatableSharedCount2008Content.cpp.
 //   * boost::shared_ptr<ContentProvider>(ContentProvider*, Creatable<Instance>::Deleter) 0041e420 (171 B);

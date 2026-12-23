@@ -110,7 +110,7 @@ void CWorkspace::FinalRelease() { cleanup(); }
 
 // ---- merged from CWorkspace_onEvent_FinalConstruct.cpp ----
 typedef boost::detail::tss_adapter<ThreadLogManager> F;
-// INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF), see fix_c2770.py
+// INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF)
 void c2770_FunctorInst_0042a330_1(F g) { boost::function1<void, void *, std::allocator<boost::function_base> > f(g); }
 
 void CWorkspace::onEvent(const RBX::Workspace*, RBX::DrawChanged) {

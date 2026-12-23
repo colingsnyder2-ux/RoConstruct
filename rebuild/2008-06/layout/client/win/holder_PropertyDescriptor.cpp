@@ -14,7 +14,7 @@
 #include "reflection/Metadata.h"
 
 typedef boost::_bi::bind_t<void,boost::_mfi::mf0<void,CLuaHtmlView::Binder>,boost::_bi::list1<boost::_bi::value<boost::shared_ptr<CLuaHtmlView::Binder> > > > F;
-// INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF), see fix_c2770.py
+// INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF)
 #pragma auto_inline(off)
 #pragma inline_depth(0)
 void c2770_FunctorInst_0042b950_1(F g) { boost::function0<void, std::allocator<boost::function_base> > f(g); }

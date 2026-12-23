@@ -16,7 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// Verified by tests/record_native_world_joints.py. Rows of the Connector unit (00606150..006062c0): the
+// Rows of the Connector unit (00606150..006062c0): the
 // PointToPointBreakConnector / RotateConnector / ContactConnector getBody slots, RotateConnector's constructor,
 // PointToPointBreakConnector::potentialEnergy and ContactConnector::canThrottle. The computeForce bodies (006064a0,
 // 006065d0, 00606670, 00606780) need the native Body / Point / GeoPair kernels and are not part of this unit yet.

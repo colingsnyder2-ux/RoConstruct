@@ -29,7 +29,7 @@ RBX::StandardVerbs::~StandardVerbs()
 
 // 2008-06 native camera verb bodies and the VerbContainer-taking EditSelectionVerb / DeleteBase constructors of the
 // StandardVerbs / command verbs translation unit (0057d250..005831ff) inside the application range 00580000..00584000,
-// inactive. Verified by tests/record_native_app_unit580.py. Every header is a committed native header, read-only here
+// inactive. Every header is a committed native header, read-only here
 // (StandardVerbs.h, NativeCameraCommands.h, v8datamodel/Workspace.h, Selection.h, util/Sound.h).
 //
 // (maintainer exclusion: that file is not compiled here); this unit holds only the verb rows:

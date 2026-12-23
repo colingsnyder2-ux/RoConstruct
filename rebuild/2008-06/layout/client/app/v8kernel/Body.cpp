@@ -1,5 +1,5 @@
 // 2008-06 native RBX::Body (inactive): rows of the original Body unit (00613e80..00614bc7) against the Body / Cofm /
-// insertBody 005fb0e0). Verified by tests/record_native_body_primitive2008.py.
+// insertBody 005fb0e0).
 #undef _RELEASEASSERT
 #include <boost/thread/once.hpp>
 #include <limits.h>

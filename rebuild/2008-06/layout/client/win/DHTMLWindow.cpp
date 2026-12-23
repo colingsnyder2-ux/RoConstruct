@@ -193,7 +193,7 @@ template HRESULT WINAPI ATL::CComCreator2<ATL::CComCreator<ATL::CComObject<CCont
 //     the only caller is the signal-instance lookup 004b6730 (new 0x2a24, SharedStringDictionary() 004b3d10).
 //   * std::_Tree<map<Guid::Data, std::vector<IdSerializer::WaitItem> > traits>::_Erase 004b7e10 (IdSerializer::waitItems
 //     +0x2b54; ~vector<WaitItem> 004a7fa0), the tree whose erase(first, last) 004b8a80 app-unit4b8 counts.
-// Verified by tests/record_native_app_unit4b4.py.
+//
 
 namespace RBX
 {
@@ -269,7 +269,7 @@ namespace RBX
 	}
 }
 
-// 00499050 ??$_Construct@U?$pair@QAVInstance@RBX@@UHistoryItem@2@@std@@U12@@std@@YAXPAU?$pair@QAVInstance@RBX@@UHistoryIt: explicit template instantiation (generic_templates.py, function form, byte-proved standalone)
+// 00499050 ??$_Construct@U?$pair@QAVInstance@RBX@@UHistoryItem@2@@std@@U12@@std@@YAXPAU?$pair@QAVInstance@RBX@@UHistoryIt: explicit template instantiation
 
 // 0041a1d0: boost machinery instantiated for the functor whose typeid the binary names here
 // INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('manager', '', 'void')]

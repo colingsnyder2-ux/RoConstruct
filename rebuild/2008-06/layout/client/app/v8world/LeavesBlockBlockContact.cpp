@@ -1,4 +1,4 @@
-// Verified by tests/record_native_leaves2008.py: constructor 0060d500, destructor 0060d5a0 (??_G 0060d610),
+//: constructor 0060d500, destructor 0060d5a0 (??_G 0060d610),
 // deleteAllConnectors 00607c60, numConnectors 0060d580, getConnector 0060d590. stepContact 00608830 and
 // computeIsColliding 00607c20 test the primitives' fuzzy extents at Primitive +0x80 (Extents::overlapsOrTouches
 // 00606b60), which needs a 2008 Primitive declaration that can share a unit with Contact2008.h; they are not

@@ -49,7 +49,7 @@ struct HistoryItem {
 	void applyProperty(const std::pair<const Reflection::PropertyDescriptor*, Reflection::Value>&);
 	void unplayProperty(const std::pair<const Reflection::PropertyDescriptor*, Reflection::Value>&);
 public:
-	~HistoryItem(void);   // INFERRED: ??1HistoryItem@RBX@@QAE@XZ (header gap, header_gap_fill.py)
+	~HistoryItem(void);   // INFERRED: ??1HistoryItem@RBX@@QAE@XZ (header gap)
 };
 
 struct HistoryRecord : std::map<Instance*, HistoryItem> {
@@ -62,6 +62,6 @@ struct HistoryRecord : std::map<Instance*, HistoryItem> {
 	void play();
 	void unplay();
 public:
-	~HistoryRecord(void);   // INFERRED: ??1HistoryRecord@RBX@@QAE@XZ (header gap, header_gap_fill.py)
+	~HistoryRecord(void);   // INFERRED: ??1HistoryRecord@RBX@@QAE@XZ (header gap)
 };
 }

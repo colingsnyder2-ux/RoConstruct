@@ -18,7 +18,7 @@
 
 // Inactive native 2008-06 recovery: the RBX::ModelInstance unit (v8datamodel/ModelInstance.cpp) of the application
 // range 0057c000..00588000, 005834b0..00585c56 (after Verb.cpp's VerbContainer rows, before the Script unit that starts
-// with ~FactoryProduct<Script> 00585c60). Verified by tests/record_native_app_unit57c_2008.py.
+// with ~FactoryProduct<Script> 00585c60).
 // Layout: the committed native v8datamodel/ModelInstance.h (read-only here). Its constructor 00585630 and destructor
 // 00584790 are already counted by model-vector-lifetime-trial.json; they are compiled here (same bodies) only because
 // the unit emits the FactoryProduct / DescribedCreatable / ComputeProp instantiations they call.

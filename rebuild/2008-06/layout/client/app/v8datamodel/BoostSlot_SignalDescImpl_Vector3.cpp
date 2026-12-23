@@ -12,7 +12,7 @@
 #include <typeinfo>
 
 typedef RBX::Reflection::SignalDescImpl<1,void (G3D::Vector3)>::GenericSlotAdapter F;
-// INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF), see fix_c2770.py
+// INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF)
 void c2770_FunctorInst_00638e60_1(F g) { boost::function1<void, G3D::Vector3, std::allocator<void> > f(g); }
 
 extern "C" int __fastcall fn_0040a1c0(void* self, int unusedEdx, int a1, int a2, int a3);

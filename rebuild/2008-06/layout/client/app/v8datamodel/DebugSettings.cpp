@@ -117,7 +117,7 @@ namespace RBX
 	}
 }
 
-// Verified by tests/record_native_settings_items.py (unit profile: document-swap flags). Bodies that need World::EThrottle
+// Bodies that need World::EThrottle
 // stay guarded by NATIVE_DEBUGSETTINGS_PENDING and are checked only against a generated header copy (pending-build-only,
 // not counted). Remaining blocker: native v8world/World2008.h now declares EThrottle / environmentalThrottle, but this
 // (class RBX::World redefinition, C2011, when World2008.h is also included); PartInstance.h only needs `class World;`.

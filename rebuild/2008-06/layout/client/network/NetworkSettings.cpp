@@ -1,4 +1,4 @@
-// Verified by tests/record_native_services.py (unit profile: document-swap flags).
+//
 #include "Network/NetworkSettings.h"
 #include "reflection/enumconverter.h"
 #include <G3D/format.h>

@@ -5,7 +5,7 @@
 //   TopPVController +0x170 (dirty +0x174, object +0x178, getFunc +0x180), controllerType +0x194,
 //   showControllerFlag +0x198, legacyOffset +0x19c; IPrimaryPart / ILocation virtual bases through the vbptr +0x134;
 //   Instance parent +0x104, children (copy_on_write_ptr) +0x108.
-// Verified by tests/record_native_contact_unit2008.py.
+//
 #include "v8datamodel/PVInstance.h"
 #include "v8datamodel/Workspace.h"
 #include "v8xml/XmlElement.h"

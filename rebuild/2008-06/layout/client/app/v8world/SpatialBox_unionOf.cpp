@@ -73,7 +73,7 @@ namespace RBX
 	}
 }
 
-// Verified by tests/record_native_kernel_stages.py: the constructor 0064d300 and the scalar deleting destructor
+//: the constructor 0064d300 and the scalar deleting destructor
 // 0064d380 (the destructor is inline; vtable 0084b174 is emitted here).
 
 namespace RBX

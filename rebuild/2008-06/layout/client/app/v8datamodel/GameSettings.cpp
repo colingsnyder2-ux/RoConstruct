@@ -1,4 +1,4 @@
-// Verified by tests/record_native_settings_items.py (unit profile: document-swap flags).
+//
 #include "v8datamodel/GameSettings.h"
 #include <G3D/format.h>
 #include <boost/thread/recursive_mutex.hpp>
@@ -74,7 +74,7 @@ namespace RBX
 	}
 }
 
-// 0044d560 ?create@Creator@?$FactoryProduct@VGameSettings@RBX@@VItem@GlobalSettings@2@$1?sGameSettings@2@3QBDB@RBX@@UBE?AV?$shared_: explicit template instantiation (template_instances.py, byte-proved standalone)
+// 0044d560 ?create@Creator@?$FactoryProduct@VGameSettings@RBX@@VItem@GlobalSettings@2@$1?sGameSettings@2@3QBDB@RBX@@UBE?AV?$shared_: explicit template instantiation
 
 namespace RBX
 {

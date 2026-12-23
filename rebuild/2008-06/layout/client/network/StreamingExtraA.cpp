@@ -4,7 +4,7 @@
 // desc +0, shared_ptr<Instance> +4), std::map<Guid::Data, std::vector<WaitItem> > (IdSerializer +0x2b54) and the
 // StringSender dictionary std::map<std::string, unsigned char> (+0x00). Explicit instantiations only (the usual access
 // checks do not apply to names in an explicit instantiation, so the protected WaitItem can be named).
-// Verified by tests/record_native_app_unit49c_2008.py.
+//
 #include "Network/IdSerializer.h"
 #include "AppUnit49C_2008/Streaming2008.h"
 #include "reflection/property.h"

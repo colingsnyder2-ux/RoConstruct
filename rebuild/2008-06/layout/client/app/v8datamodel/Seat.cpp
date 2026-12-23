@@ -1,5 +1,5 @@
 // 2008-06 native RBX::Seat (inactive): one original unit (0063c430..0063d710; classDescriptor 005c3a40, doDeclare
-// Verified by tests/record_native_seat.py.
+//
 #include "v8datamodel/Seat.h"
 #include "v8datamodel/JointInstance.h"
 #include "humanoid/Humanoid2008.h"

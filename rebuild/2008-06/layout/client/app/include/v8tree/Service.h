@@ -70,9 +70,9 @@ public:
 		return provider ? provider->create<Class>() : NULL;
 	}
 public:
-	ServiceProvider(void);   // INFERRED: ??0ServiceProvider@RBX@@QAE@XZ (header gap, header_gap_fill.py)
+	ServiceProvider(void);   // INFERRED: ??0ServiceProvider@RBX@@QAE@XZ (header gap)
 protected:
-	void clearServices(void);   // INFERRED: ?clearServices@ServiceProvider@RBX@@IAEXXZ (header gap, header_gap_fill.py)
+	void clearServices(void);   // INFERRED: ?clearServices@ServiceProvider@RBX@@IAEXXZ (header gap)
 	// INFERRED: 005726a0/005726c0/00572ca0/00572b40/00572bc0/00572e40 vtable overrides (slots 5-8, 13 + Notifier<ServiceAdded> slot 1)
 	virtual void onDescendentAdded(Instance* instance);
 	virtual void onDescendentRemoving(const boost::shared_ptr<Instance>& instance);

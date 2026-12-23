@@ -550,7 +550,7 @@ bool CMainFrame::initializeToolbars(bool loadIcons)
     return true;
 }
 
-// 004325a0 ?create@Creator@?$FactoryProduct@VAccoutrement@RBX@@VInstance@2@$1?sAccoutrement@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject: explicit template instantiation (template_instances.py, byte-proved standalone)
+// 004325a0 ?create@Creator@?$FactoryProduct@VAccoutrement@RBX@@VInstance@2@$1?sAccoutrement@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject: explicit template instantiation
 
 namespace RBX
 {

@@ -73,7 +73,7 @@ extern "C" RBX::Color3Value* __fastcall fn_006388b0(
 // INFERRED: std::allocator<void> (signal path: caller 00639bb0) over the byte-identical [('ctor', 'functionN', 'fb')]
 
 typedef RBX::Reflection::SignalDescImpl<1,void (double)>::GenericSlotAdapter F;
-// INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF), see fix_c2770.py
+// INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF)
 #pragma auto_inline(off)
 #pragma inline_depth(0)
 void c2770_FunctorInst_00638dd0_1(F g) { boost::function1<void, double, std::allocator<void> > f(g); }

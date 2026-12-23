@@ -283,7 +283,7 @@ template Soundscape::SoundId Value::get<Soundscape::SoundId>() const;
 }}
 
 // 2008-06 native rows of the CLuaFunction translation unit of the application range 00424000..00430000 (inactive).
-// Verified by tests/record_native_app_unit424_2008.py; the unit map is in its receipt.
+//; the unit map is in its receipt.
 //
 // The CLuaFunction unit (0042cf40..0042e45f: the COM object CComObject<CLuaFunction> 0080ebd8, LuaArgs::push 0042db20)
 // reaches the ScriptContext service and is, in link order, the first to emit these RBX template COMDATs:
@@ -508,11 +508,11 @@ template void SignalDescImpl<2, void(std::string, int)>::fire(SignalSource*, std
 // Same explicit-instantiation pattern as the signal2 rows of AppUnit4B0_2008Signals.cpp / AppUnit48C_2008Signals.cpp.
 template class boost::signal3<void,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,int,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,boost::last_value<void>,int,std::less<int>,boost::function<void __cdecl(std::basic_string<char,std::char_traits<char>,std::allocator<char> >,int,std::basic_string<char,std::char_traits<char>,std::allocator<char> >),std::allocator<void> > >;
 
-// 00563f60 ??$any_cast@AAN@boost@@YAAANAAVany@0@@Z: explicit template instantiation (generic_templates.py, function form, byte-proved standalone)
+// 00563f60 ??$any_cast@AAN@boost@@YAAANAAVany@0@@Z: explicit template instantiation
 
 template double & boost::any_cast<double &>(boost::any &);
 
-// 0042d3f0 ??$create@VScriptContext@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VScriptContext@RBX@@@boost@@XZ: explicit template instantiation (template_instances.py, byte-proved standalone)
+// 0042d3f0 ??$create@VScriptContext@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VScriptContext@RBX@@@boost@@XZ: explicit template instantiation
 
 template boost::shared_ptr<RBX::ScriptContext> RBX::Creatable<RBX::Instance>::create<RBX::ScriptContext>();
 

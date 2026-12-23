@@ -298,7 +298,7 @@ namespace RBX
 
 // 2008-06 native RBX::Accoutrement members (inactive), original unit v8datamodel/Accoutrement.cpp, 005b0820..005b2ebf in
 // the application range 005b0000..005bc000. Built against the committed native v8datamodel/Accoutrement.h (read-only).
-// Verified by tests/record_native_app_unit5b0_2008.py (receipt app-unit5b0-2008-working.json).
+//
 
 namespace RBX
 {
@@ -541,7 +541,7 @@ boost::shared_ptr<RBX::DataModel> getActiveDocDataModel()
     return activeDocDataModel;
 }
 
-// 00432790 ??$create@VHat@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VHat@RBX@@@boost@@XZ: explicit template instantiation (template_instances.py, byte-proved standalone)
+// 00432790 ??$create@VHat@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VHat@RBX@@@boost@@XZ: explicit template instantiation
 
 // INFERRED: actual ABI is cdecl, out-pointer first plus 6 value args (ret 0), not thiscall.
 // INFERRED: layout of the 0x28-byte product; vtable at 0x834b20 comes from the disassembly.

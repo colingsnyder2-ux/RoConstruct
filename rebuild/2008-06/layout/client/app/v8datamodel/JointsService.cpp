@@ -1,4 +1,4 @@
-// Verified by tests/record_native_services.py.
+//
 #include "v8datamodel/JointsService.h"
 #include "v8datamodel/Workspace.h"
 #include "v8tree/Service.h"

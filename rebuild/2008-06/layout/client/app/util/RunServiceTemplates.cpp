@@ -57,7 +57,7 @@ template RunProcBind boost::bind<void, RBX::RunService, boost::shared_ptr<RBX::D
 	void (RBX::RunService::*)(boost::shared_ptr<RBX::DataModel>), boost::shared_ptr<RBX::RunService>,
 	boost::shared_ptr<RBX::DataModel>);
 // INFERRED: second parameter spelled as boost's own enable_if_c<...>::type (as the FunctorInst_* units do); a plain `int` never matched the ctor template (C2770)
-// INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF), see fix_c2770.py
+// INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF)
 void c2770_AppUnit554RunServiceTemplates_1(RunProcBind g) { boost::function0<void, std::allocator<boost::function_base> > f(g); }
 
 // Explicit instantiations: they give this file the same symbols as the original object,

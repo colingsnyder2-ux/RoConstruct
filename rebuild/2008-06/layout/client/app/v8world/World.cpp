@@ -346,7 +346,7 @@ namespace RBX
 
 // 2008-06 native row of the physics-replication sender unit inside 004c8000..004d4000 (inactive): the static
 // ServiceProvider::create<PhysicsService>(const Instance*) 004cd8d0 that PhysicsSender::step 004cd920 calls
-// (004cd94f) before shared_from 00618a40. Verified by tests/record_native_app_unit4c8_2008.py.
+// (004cd94f) before shared_from 00618a40.
 //
 // 004cd8d0 (65 B, cdecl): walks the context up through Instance::getParent (+0x104) until __RTDynamicCast(context,
 // 0, Instance 0092907c, ServiceProvider 0092e15c, 0) succeeds, then tail-jumps to the member create<PhysicsService>()

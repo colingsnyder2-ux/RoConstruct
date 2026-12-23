@@ -1,4 +1,4 @@
-// Verified by tests/record_native_world_shapes.py. Unit 00647700..00649120: Block methods, the file-local
+// Unit 00647700..00649120: Block methods, the file-local
 // RBX::myLess / RBX::BlockTemplate (0x60 bytes: BlockTemplate::getVertices 00648f30 news 0x60) and the
 // std::map<Vector3, BlockTemplate*, myLess> members it instantiates.
 #include "v8world/Block2008.h"

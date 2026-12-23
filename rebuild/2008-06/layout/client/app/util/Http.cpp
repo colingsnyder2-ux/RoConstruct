@@ -1,4 +1,4 @@
-// Verified by tests/record_native_app_unit5f8.py.
+//
 #define _SCL_SECURE_NO_DEPRECATE // required to disable a warning
 #include "AppUnit5F8/HttpTransport.h"
 #include <windows.h>

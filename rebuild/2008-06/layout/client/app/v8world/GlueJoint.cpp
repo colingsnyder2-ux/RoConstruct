@@ -102,7 +102,7 @@ namespace RBX
 	// (580 B, insn 32), so the commutative x87 operand order is not driven by the unit's function order.
 }
 
-// Verified by tests/record_native_world_joints.py. Rows of the GlueJoint unit (00646b60..00647190): the default
+// Rows of the GlueJoint unit (00646b60..00647190): the default
 // constructor 00646b60, getMaxForce 00646c10 and the scalar deleting destructor 00646ca0 (vtable 0084ae7c is emitted
 // here). The face constructor 00646cc0, canBuildJoint 00646f60 and putInKernel 00647190 need the native Primitive /
 // Body and are not part of this unit yet.

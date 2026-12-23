@@ -184,7 +184,7 @@ namespace RBX
 
 // Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
 
-// 00408ce0 ?create@Creator@?$FactoryProduct@VDebugSettings@RBX@@VItem@GlobalSettings@2@$1?sDebugSettings@2@3QBDB@RBX@@UBE?AV?$share: explicit template instantiation (template_instances.py, byte-proved standalone)
+// 00408ce0 ?create@Creator@?$FactoryProduct@VDebugSettings@RBX@@VItem@GlobalSettings@2@$1?sDebugSettings@2@3QBDB@RBX@@UBE?AV?$share: explicit template instantiation
 
 namespace RBX
 {

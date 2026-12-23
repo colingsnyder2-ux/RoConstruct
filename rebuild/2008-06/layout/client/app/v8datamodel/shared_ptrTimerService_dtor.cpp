@@ -85,7 +85,7 @@ template void RBX::Name::callDoDeclare<RBX::sFlagStand>();
 
 template void RBX::Name::callDoDeclare<RBX::sFlagStandService>();
 
-// 0048e810 ?create@Creator@?$FactoryProduct@VHopperBin@RBX@@VBackpackItem@2@$1?sHopperBin@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject@R: explicit template instantiation (template_instances.py, byte-proved standalone)
+// 0048e810 ?create@Creator@?$FactoryProduct@VHopperBin@RBX@@VBackpackItem@2@$1?sHopperBin@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject@R: explicit template instantiation
 
 template void RBX::Name::callDoDeclare<RBX::sJointInstance>();
 

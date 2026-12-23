@@ -16,7 +16,7 @@ bool FaceInstance::askSetParent(const Instance* instance) const {
 // only so this unit emits the FaceInstance vtables, ??_G and its ??_E adjustor thunks; the constructor row 005ef530 and
 // ~FaceInstance 00597500 are counted by work/2008-06/shared-layouts/face-instance-lifetime.json (FaceInstanceLifetime.cpp),
 // not here. setFace: face +0x140 (constructor store `mov [esi+0x140], 5`), then raisePropertyChanged(prop_Face 0097b57c).
-// Verified by tests/record_native_app_unit5e8_2008.py.
+//
 
 namespace RBX
 {

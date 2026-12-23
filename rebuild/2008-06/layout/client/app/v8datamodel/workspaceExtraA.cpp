@@ -1,6 +1,6 @@
 // 2008-06 native RBX::Workspace members (inactive), original unit v8datamodel/Workspace.cpp, 005a01e0..005a66af in
 // the application range 005a0000..005ac000. Built against the committed native v8datamodel/Workspace.h (read-only).
-// Verified by tests/record_native_app_unit5a0_2008.py (receipt app-unit5a0-2008-working.json).
+//
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/Camera.h"
 #include "v8datamodel/MouseCommand.h"

@@ -20,7 +20,7 @@
 // 2008-06 v8world/Primitive.cpp rows of the application range 005e4000..005e8000 (inactive native unit) declared by the
 // on the include path as for the app-unit5ec / app-unit5f0 surface rows) and the engine-world v8world/World.h
 // (read-only). /fp:fast. The bodies follow the bytes (2008 setCanCollide / setCanSleep have no drag test and
-// setCanSleep no world notification). Verified by tests/record_native_app_unit5e4.py.
+// setCanSleep no world notification).
 #undef _RELEASEASSERT
 #include "v8world/Primitive.h"
 #include "v8world/World.h"

@@ -81,9 +81,9 @@ public:
     virtual boost::shared_ptr<Instance> createChild(const Name&);
     const std::string& getName() const { return name; }
     bool isACompat(std::string className); // additive Lua IsA compatibility; non-virtual
-    std::string getFullName() const;   // INFERRED: ?getFullName@Instance@RBX@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ (header gap, header_gap_fill.py proposal)
+    std::string getFullName() const;   // INFERRED: ?getFullName@Instance@RBX@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ (header gap)
     Instance* getParent() const { return parent; }
-    // ?getRootAncestor@Instance@RBX@@QAEPAV12@XZ at 0042a5f0 (header gap, header_gap_fill.py proposal).
+    // ?getRootAncestor@Instance@RBX@@QAEPAV12@XZ at 0042a5f0 (header gap).
     const Instance* getRootAncestor() const { return parent ? parent->getRootAncestor() : this; }
     Instance* getRootAncestor() { return parent ? parent->getRootAncestor() : this; }
     bool isDescendentOf(const Instance*) const; // 00422ae0

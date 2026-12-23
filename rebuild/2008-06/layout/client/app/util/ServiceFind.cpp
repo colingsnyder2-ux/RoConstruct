@@ -1,6 +1,6 @@
 // 2008-06 native ServiceProvider::find<C>() const instances of the CRobloxDoc translation unit (RobloxDoc.cpp) in the
 // application range 00450000..00454000, inactive. CRobloxDoc's own members are a maintainer exclusion; only these RBX
-// template instances are built here. Verified by tests/record_native_app_unit450.py. Every header is a committed
+// template instances are built here. Every header is a committed
 // native header, read-only here.
 //
 //   * ServiceProvider::find<ChangeHistoryService>() const 00452a00, find<Visit>() const 00452b40,
@@ -66,7 +66,7 @@ namespace RBX
 }
 
 // 2008-06 native ServiceProvider::find<Network::Server>() const instance of the Network::Server unit (Network/Server.cpp)
-// inside the application range 004a0000..004a4000 (inactive). Verified by tests/record_native_app_unit4a0.py. Every
+// inside the application range 004a0000..004a4000 (inactive). Every
 // header is a committed native header, read-only here.
 //
 //   * ServiceProvider::find<Server>() const 004a3e40 (320 B; reached from Server::serverIsPresent 004a40d0):
