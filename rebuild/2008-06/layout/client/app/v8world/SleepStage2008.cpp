@@ -72,7 +72,7 @@ namespace RBX
 	}
 
 	// 0064ae90
-	// PARKED (batch 25, 2 hypotheses + the onAssemblyRemoving trial): 325 B against 337. The first getState expansion evaluates this->getStageType()
+	// PARKED (2 hypotheses + the onAssemblyRemoving trial): 325 B against 337. The first getState expansion evaluates this->getStageType()
 	// first (`mov edi, [ebx + 4]` preloaded, this call, then the assembly's stage) where the target calls the
 	// assembly's stage first (0064aea3..0064aeba); in the REMOVED test the order is the other way round (target this
 	// first and a spill to [esp + 0x20], 0064af9e..0064afbd). Same calls, constants and stores otherwise. The same
@@ -383,13 +383,13 @@ namespace RBX
 	}
 }
 
-// Batch 28: the 2008 wake pass and computeAssemblyState (identity: SleepStage unit 0064a550..0064ca5f; callers and
+// the 2008 wake pass and computeAssemblyState (identity: SleepStage unit 0064a550..0064ca5f; callers and
 namespace RBX
 {
 	// getState inline, changeAssemblyState 0064ae90 to AWAKE, getExternalEdges 005e6c70, wakeEdge 0064c1d0,
 	// otherAssembly 005e61b0, getState 0064a5b0 out of line for the neighbour, deque push_back 00589330, and
 	// changeAssemblyState(other, SLEEPING_CHECKING) inline at the depth limit.
-	// PARKED (batch 28, 543 B against 568): same calls, constants and control flow. Residuals: (1) the inline
+	// PARKED (543 B against 568): same calls, constants and control flow. Residuals: (1) the inline
 	// edgeIsAwake and the inline getState(other) of the SLEEPING_DEEPLY test evaluate this->getStageType() first in the
 	// target (edge / other currentStage preloaded into ebp, this call, spill, then the other call), the same one-expansion
 	// order flip as changeAssemblyState 0064ae90; computeAssemblyState 0064a790 expands the same inlines
@@ -559,7 +559,7 @@ namespace RBX
 }
 
 // inline (0097abc1, canSleep ComputeProp +0x68), computeShouldSleep 0064a6c0 and preventNeighborSleep 0064a740 out of
-// batch 46 (measured batch 42 against a scratch header: both bodies byte-exact, 0064a6c0 122 B, 0064a950 194 B). shouldSleep needs the named `other` local (inline call argument 220 B; one combined && test 230 B).
+// batch 46 (Measured against a scratch header: both bodies byte-exact, 0064a6c0 122 B, 0064a950 194 B). shouldSleep needs the named `other` local (inline call argument 220 B; one combined && test 230 B).
 namespace RBX
 {
 	bool SleepStage::computeShouldSleep(Assembly* a)

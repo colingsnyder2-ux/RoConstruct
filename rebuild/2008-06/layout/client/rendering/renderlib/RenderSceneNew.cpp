@@ -20,7 +20,7 @@
 // 2008-06 native RBX::RenderNew::RenderScene (the Ogre render scene; inactive). Its own optimized unit (document-swap
 // flags, /O2, /fp:fast, Ogre 1.4.5 client headers), 007aa770 .. 007ab0a0: setThrottle 007aa770, setLighting 007aa8b0,
 // presetLighting 007aacc0, ??_G 007aae20 and the ctor 007aae40 (all exact), the dtor 007aaa30 and render 007ab0a0
-// (7199 B, ?render@RenderScene@RenderNew@RBX@@UAEXPAVRenderDevice@G3D@@ABVGCamera@5@@Z; near miss, batch 38). render's
+// (7199 B, ?render@RenderScene@RenderNew@RBX@@UAEXPAVRenderDevice@G3D@@ABVGCamera@5@@Z; near miss). render's
 // (0052df80) and the 2008 disassembly. Declarations: RenderLib/RenderSceneNew2008.h.
 #define NOMINMAX
 #include "RenderLib/RenderSceneNew2008.h"
@@ -230,13 +230,13 @@ namespace RBX
 		// 00874980 fill light (0.4f 00832a18, 2000.0f 00874988, converter 006784f0); the trailing ambient average
 		// (Color3::operator/ 00514c40) and the first light's position.xyz() (00514890) results are unused.
 		// The second argument (EffectSettings::_useAllLightsInUnshadowedPass) is not read.
-		// NEAR MISS (batch 30: 2446 B -> 2633 B against 2616 B). Kept: the address-compare specular block, the
+		// NEAR MISS (2446 B -> 2633 B against 2616 B). Kept: the address-compare specular block, the
 		// create-first hasLight branch, the named specularScale copy. Rejected: r+g+b sum spelling (no change, /fp:fast
 		// reorders), a named diffuseScale copy before the diffuse product (2585 B), `specular = specular * (0.5f/peak)`
 		// (no change). Remaining: frame 0x118 vs 0x130 (the target has 0x18 more bytes of locals), the destroy loop is
 		// rotated/duplicated in ours, setCastShadows is `cmp [+0x2f4],0; setne` (a non-bool source) and the colour-shift
 		// sums load b, g, r.
-		// Batch 36: 2620 B against 2616 B (frame 0x124 vs 0x130). Kept: the compared Color3 is a block-scope local in the
+		// 2620 B against 2616 B (frame 0x124 vs 0x130). Kept: the compared Color3 is a block-scope local in the
 		// light loop and the ambient average a separate end-of-function local (2633 -> 2620 B, frame 0x118 -> 0x124); the
 		// ambient average sums ambientTop + ambientBottom (the target adds bottom.g+top.g, bottom.b+top.b, top.r+bottom.r,
 		// which the 2007 bottom + top spelling mirrors; that block now matches). Rejected: dropping /fp:fast from the unit
@@ -413,7 +413,7 @@ namespace RBX
 		// expression (7378 B). Remaining: register allocation (the target keeps engine in edi and this in ebp, the
 		// camera reference in no register), 0x14 bytes of locals, the software-path guard materialises a bool (sete),
 		// and the Sphere centre copies call the rgmain Vector3 copy constructor import (00804498) in the target.
-		// Batch 39: direct member access through the new friend / protected declarations (RbxEntity mBounds,
+		// direct member access through the new friend / protected declarations (RbxEntity mBounds,
 		// mCameraNotified, mLodBudget, mMinimumLod; RbxSubMesh bounds; RenderSceneBase chunkArray) replaced the
 		// fixed-offset helpers (same object). Kept: the throw guard as a pointer-valued ternary (the software arm is a
 		// plain test/je, no sete): 7345 -> 7337 B. Rejected: two throw statements as in the 2007 analog (two throw

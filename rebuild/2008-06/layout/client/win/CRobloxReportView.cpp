@@ -82,7 +82,7 @@ void CRobloxReportView::OnInitialUpdate()
 
 // Original 00458700 (open, 669 vs 700 bytes): every statement aligns; the original emits a separate release of
 // the argument for the early return and tail-merges it into the final release, this build jumps to the common one.
-// PARKED (batch 29, measured with the MarshaledListener.h fix in a scratch copy): rejected the whole body inside
+// PARKED (measured with the MarshaledListener.h fix in a scratch copy): rejected the whole body inside
 // `if (dataModel != this->dataModel)` and the /Oi /Ot flag set (both still 669 B, same first divergence 0045872f).
 // The duplicate definition formerly in CRobloxReportViewDataModel.cpp was removed (same body, same result).
 // setDataModel (00458700): body supplied by the exact-match recovery unit.

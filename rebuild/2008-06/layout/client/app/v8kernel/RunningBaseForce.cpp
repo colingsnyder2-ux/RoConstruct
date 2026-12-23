@@ -123,7 +123,7 @@ namespace HUMAN {
 // primitive (00643d30 called twice): floor root = primitive body +0xa0 -> root +0x10; std::min of the two branch masses
 // (floor's evaluated first); the lift above getBranchForce 0062e2a0 .y goes to accumulateForceAtBranchCofm 0062e140 and
 // the negated lift to the floor root (inline accumulateForce, SimBody::accumulateForce 00612fb0) at floorTouchInWorld.
-// PARKED near miss (batch 13, 337 bytes = target size): one instruction is scheduled differently: the target loads the
+// PARKED near miss (337 bytes = target size): one instruction is scheduled differently: the target loads the
 // floor root's simBody (`mov ecx, [edx + 0x2c]`) before storing the (0, -delta, 0) temporary, this compile after it
 // (the same x87/load scheduling residual as RunningBase above). Accepted steps: early returns setting flag11 (draft:
 // nested ifs -> 343 bytes, `test ah, 5; jp` and the flag11 block moved to the end), and holding getBranchForce().y as a

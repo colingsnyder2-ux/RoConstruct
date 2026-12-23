@@ -109,7 +109,7 @@ namespace RBX
 // BLOCKED: the core v8datamodel/DataModel.h does not declare them. Proposal, in its private section:
 //     static std::string doHttpGet(std::string url);                     // 00575060
 //     static std::string doHttpPost(std::string url, std::string data);  // 00575120
-// Measured batch 32 against a scratch DataModel.h with those two lines: 00575060 (180 B) and 00575120 (281 B)
+// Measured against a scratch DataModel.h with those two lines: 00575060 (180 B) and 00575120 (281 B)
 // IDENTICAL (relocs masked). Define RBX_NATIVE_DATAMODEL_DOHTTP once the header declares them.
 #ifdef RBX_NATIVE_DATAMODEL_DOHTTP
 #include "util/Http.h"

@@ -113,7 +113,7 @@ NativeClassRegistration::NativeClassRegistration()
 	Weld::classDescriptor();
 	MotorFeature::classDescriptor();
 	Hole::classDescriptor();
-	registerSound();               // 005bbeb0 (call at 005c3d89; AppUnit5B4SoundReflection.cpp, batch 51)
+	registerSound();               // 005bbeb0 (call at 005c3d89; AppUnit5B4SoundReflection.cpp)
 	registerBodyMovers();
 	registerValueClasses();
 }

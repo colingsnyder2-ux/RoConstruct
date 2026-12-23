@@ -50,7 +50,7 @@ void LuaAllocator::getHeapStats(size_t& heapSize, size_t& heapCount, size_t& max
 }
 
 // Original 005c8c40 (394 B): ??$bucketRealloc@$0BA@$0CA@@@YAPAXPAXII@Z.
-// Body IDENTICAL to the original (relocations masked, batch 48); unproved only because its callees 005c8b60 /
+// Body IDENTICAL to the original (relocations masked); unproved only because its callees 005c8b60 /
 // 005c8ba0 / 005c8bd0 / 005c8c10 (singleton_pool<LuaAllocator, 32 / 16>::malloc / free) still carry placeholder
 // identities (registry rename proposal), so the binder cannot establish the call references.
 template <int a, int b>

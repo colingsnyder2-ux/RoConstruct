@@ -19,7 +19,7 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded
 // Inactive native Freefall/Flying/Jumping/GettingUp methods (2008-06). Not in any build list.
 // Bodies that read the stored humanoid call the out-of-line getter 00793d50 (HumanoidState::getHumanoid).
-// Batch 15: the part-embedded PartInstance.h with NATIVE_PRIMITIVE_NATIVE_BODY (the HumanoidCamera.cpp context) reaches
+// the part-embedded PartInstance.h with NATIVE_PRIMITIVE_NATIVE_BODY (the HumanoidCamera.cpp context) reaches
 // setFriction 0059e090) and the Body2008 force body Freefall::onComputeForce 006675d0 share this unit again. The
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 #include "util/NativeContentProvider.h"
@@ -147,7 +147,7 @@ Jumping::~Jumping()
 extern float freefallYawLimitGain;
 __forceinline G3D::Vector3 clampAcceleration(const G3D::Vector3& low, const G3D::Vector3& high, const G3D::Vector3& value) { return value.clamp(low, high); }                       // 00962aa8 (analog name)
 
-// Batch 36: `const G3D::Vector3& high = maxMoveForce(); const G3D::Vector3& low = minMoveForce(); accel.clamp(low, high)`
+// `const G3D::Vector3& high = maxMoveForce(); const G3D::Vector3& low = minMoveForce(); accel.clamp(low, high)`
 // reproduces the target's deferred `add esp, 8` before both pushes but pushes `lea` slot addresses instead of the kept
 // return register (520 B, rejected); `force = accel.clamp(...) * mass; force.y = 0` (522 B, rejected).
 // 006675d0

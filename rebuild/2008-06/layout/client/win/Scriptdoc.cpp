@@ -14,7 +14,7 @@
 // MarshaledListener template (C2143 at its line 26). Proposal to the util/ header owner: delete those added lines.
 // Batch 26 trial with that one fix in a scratch copy: EventData ctor 00464af0 IDENTICAL (with the inline copy
 // constructors below); onEvent 004649f0 parked (see the instantiation comment).
-// Batch 32: line 1 now carries the CScriptEditor.cpp flags (the unit had prose there, which builds without /O2).
+// line 1 now carries the CScriptEditor.cpp flags (the unit had prose there, which builds without /O2).
 // Scratch build with the MarshaledListener.h fix and these flags: RunService EventData execute 00464d70 and ctor
 // 00464b60 IDENTICAL; Instance/PropertyChanged marshal 00464ea0 (92 B, same size) differs only in the PropertyChanged
 // copy order (target loads both event dwords before `sub esp, 8` and stores +4 before +0), the same copy question
@@ -38,7 +38,7 @@ namespace RBX
 	// INFERRED: same evidence; reflection/property.h only declares Property's copy constructor (ConstProperty's is inline).
 	inline Reflection::Property::Property(const Property& other) : ConstProperty(other) {}
 #ifdef REFLECTION_CONSTPROPERTY_CTOR_UNASSERTED
-	// Batch 50: copying through a temporary Property(descriptor, instance) (as PropertyChanged's private ctor does) makes
+	// copying through a temporary Property(descriptor, instance) (as PropertyChanged's private ctor does) makes
 	// the Instance/PropertyChanged marshal 00464ea0 IDENTICAL (92 B, scratch compile) only when ConstProperty(const
 	// PropertyDescriptor&, const DescribedBase*) carries no RBXASSERT (118 B with it). onEvent 004649f0 stays 61 B.
 	// Enabled once the reflection/property.h owner publishes that constructor without the assert.

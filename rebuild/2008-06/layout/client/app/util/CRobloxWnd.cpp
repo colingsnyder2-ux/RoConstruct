@@ -87,7 +87,7 @@ void CRobloxWnd::windowCommand()
 // const (the null test before the call is the inline static create(const ServiceProvider*) of v8tree/Service.h);
 // 00974d74 = RBX::guiContentProvider (GuiContentProviderState.cpp); 005756e0 = DataModel::buildGui(Adorn*) on +0x70
 // with the +0xb4 word. Caller: CRobloxView::OnInitialUpdate 0045a4a0.
-// Batch 52: the explicit if/else (else branch `xor eax, eax`, one store after the join) is byte-exact. Rejected:
+// the explicit if/else (else branch `xor eax, eax`, one store after the join) is byte-exact. Rejected:
 // the inline static ServiceProvider::create<ContentProvider>(dataModelPtr.get()) (87 B, zero CSE'd into edi),
 // the same with /Oi /Ot /fp:fast (87 B), and `provider = NULL; if (...) provider = ...` (83 B, xor hoisted).
 

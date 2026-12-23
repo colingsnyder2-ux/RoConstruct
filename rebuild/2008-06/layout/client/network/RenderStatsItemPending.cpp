@@ -32,7 +32,7 @@ namespace RBX
 {
 	namespace Stats
 	{
-		// Batch 52: /I{headers}/variants/boost-function-pod-vtable on the flags line inlines function0::assign_to (has_empty_target
+		// /I{headers}/variants/boost-function-pod-vtable on the flags line inlines function0::assign_to (has_empty_target
 		// 0060a2f0, stored vtable 00819ce4 at +0x158), so both 194 B constructors are now byte-identical to 0045ecc0 /
 		// 0045eef0 (relocs masked; no exact lost). They stay unbound: twin bodies with placeholder registry names.
 		template class TypedStatsItem<G3D::Stopwatch>; // vtable 0081a08c, ctor 0045ecc0, update 0045ee30

@@ -472,7 +472,7 @@ template const RBX::Reflection::RefType& RBX::Reflection::RefType::singleton<RBX
 // goes through the Workspace virtual base pointer at +0x134.
 template struct boost::detail::function::function_obj_invoker0<boost::_bi::bind_t<double, boost::_mfi::cmf0<double, RBX::Workspace>, boost::_bi::list1<boost::_bi::value<const RBX::Workspace*> > >, double>;
 
-// Batch 51: the two sibling invokers of the same WorkspaceStatsItem constructor 005a5c90, identified by the typeids
+// the two sibling invokers of the same WorkspaceStatsItem constructor 005a5c90, identified by the typeids
 // their managers compare (boost::function vtables {manager, invoker}):
 //   005a19e0 (vtable 008338d8 {005a11c0, 005a19e0}, typeid 0094b730
 //     `bind_t<double, double (*)(Profiling::CodeProfiler*), list1<value<Profiling::CodeProfiler*> > >`): the "FPS"

@@ -86,7 +86,7 @@ namespace RBX
 
 	// early `return false` when there is no ContactManager (00641560), and a FilterCharacterOcclusion(0) 00660210
 	// built after the original distance is stored (00641605) and passed to ContactManager::getHit 0060db10 as the
-	// PARKED (b45, 718 vs 716 B, was 720 B): frame, EH states, filter and early return now match; the only residual is
+	// PARKED (718 vs 716 B, was 720 B): frame, EH states, filter and early return now match; the only residual is
 	// the x87 operand order of the x component of `translation + pointOnMan * x` (target `fxch st(1); fadd [t.x]`,
 	// here `fld [t.x]; faddp st(2); fxch st(1)`), y/z identical. Rejected: `pointOnMan * x + translation` (no change),
 	// `r = translation; r += pointOnMan * x` (702 B, frame 0xa4).
@@ -166,7 +166,7 @@ bool ICharacterSubject::testOcclusion(const G3D::CoordinateFrame& cameraFocus, c
 	// +0x3d, unoccludedDistance +0x40, tellCameraNear (slot 8). getLocation is ILocation slot 0 through the vbptr +4;
 	// getIntendedMovementVector slot 9, getIntendedRotationAboutYAxis slot 10 (result unused), rotationERA +0x34
 	// getAverage 00666270 / pushAndGetAverage 00666250 (results unused), CoordinateFrame::getHeading (getColumn 00513240).
-	// PARKED (b23, 3 hypotheses): the assigned focusOffset gives the target frame (sub esp, 0x10c; first divergence
+	// PARKED (3 hypotheses): the assigned focusOffset gives the target frame (sub esp, 0x10c; first divergence
 	// moves from insn 0 to insn 43) but 1145 B vs 1085 B (with the Camera::updateGoal forms below; 1155 B without). Remaining: the target calls Vector2::direction out of line
 	// (005cbe70, placeholder COMDAT) where this unit inlines it, and the getLocation return slots (0xbc / 0x8c) are
 	// swapped. Rejected alone: Camera::updateGoal forms (`goal += focus - old`, `.direction() * distance`): frame unchanged;

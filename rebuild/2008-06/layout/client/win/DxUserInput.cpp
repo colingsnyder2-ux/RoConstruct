@@ -9,7 +9,7 @@
 // helper; the only remaining difference is the Stepped removeListener offset, 0x170 in the target vs 0x150 here,
 // because the core util/RunStateOwner.h RunService places that Notifier at 0x150).
 // 00467a00 postEvent: exact (through the header's func_00577460 conduit).
-// Not recovered: 004681b0 processKeyboard (guarded), 004685b0 processMouse (near miss, batch 39), 00467d50, 00468b90 window message handler,
+// Not recovered: 004681b0 processKeyboard (guarded), 004685b0 processMouse (near miss), 00467d50, 00468b90 window message handler,
 // 004690f0 constructor: recovered below, byte-identical to the target except the Stepped addListener offset (0x150 here
 // vs 0x170, the native RunService header places that Notifier differently); also built here: DxCriticalSection 004328c0
 // (exact). postEvent / processKeyboard (needs CMainFrame member +0x104) / processMouse / 00468b90 / 00467d50 stay open.
@@ -17,7 +17,7 @@
 #ifdef NATIVE_DXUSERINPUT_KEYBOARD_PENDING
 // processKeyboard 004681b0 reads CMainFrame::state104 (+0x104) of the application main window. Included first, as
 // the CMainFrame units do: the XTP headers need the windows.h min / max macros, which G3D/g3dmath.h (48, `#undef min`)
-// and G3D/platform.h (NOMINMAX around windows.h) remove (batch 39: XTPVC50Helpers.h 542 C3861 'min' / 'max' gone).
+// and G3D/platform.h (NOMINMAX around windows.h) remove (XTPVC50Helpers.h 542 C3861 'min' / 'max' gone).
 #include "CMainFrame.h"
 #endif
 #include "util/DxUserInput.h"
@@ -365,7 +365,7 @@ namespace RBX
 	// F1, F4, or any key while CMainFrame::state104 is clear, a matching ACCEL entry (type 2 character for non-FVIRTKEY
 	// entries, FSHIFT/FCONTROL/FALT from the SDLMod bits) is posted to the frame as WM_COMMAND instead of a key event.
 	// PENDING (NATIVE_DXUSERINPUT_KEYBOARD_PENDING): the XTP min / max failure is fixed by including CMainFrame.h first
-	// (top of this unit, batch 39). The only remaining blocker is the core util/MarshaledListener.h, which closes
+	// (top of this unit). The only remaining blocker is the core util/MarshaledListener.h, which closes
 	// namespace RBX before the MarshaledListener template (the stray `}` at line 19; proposal to its owner). Batch 39
 	// measured once against a scratch copy of the header tree with that line removed: the unit compiles (101 rows,
 	// no baseline exact lost) and this body is 723 B against 738, the same as the earlier stand-in measurement. Measured with a cast stand-in for the state104 read (trial only, not
@@ -438,7 +438,7 @@ namespace RBX
 	// down (dwData 0x80) or up event (postMouseEvent 004684a0). Afterwards, under the DataModel lock, a non-zero delta
 	// goes to Workspace::onWrapMouse 005a0220 (workspace +0x204) and posts MOUSE_DELTA then MOUSE_MOVE; a move without
 	// delta posts MOUSE_MOVE only.
-	// Batch 39: no longer guarded. v8datamodel/Workspace.h (onWrapMouse 005a0220) now compiles here through the
+	// no longer guarded. v8datamodel/Workspace.h (onWrapMouse 005a0220) now compiles here through the
 	// include-path profile /I{headers}/variants/uievent-native, whose util/UIEvent.h forwards to util/UIEvent2008.h, so the
 	// target reloads the window pointer into eax as the inline afxwin.inl body does). Remaining difference
 	// (1050 B against 1026): only the two inlined postMouseEvent copies after the loop, which materialize the

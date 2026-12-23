@@ -91,7 +91,7 @@ namespace RBX
 // Creatable<Instance>::create 00616ee0 allocating 0x154 and constructing the FilteredSelection<Instance> of vtable
 // 00843b0c (RTTI .?AV?$FilteredSelection@VInstance@RBX@@@RBX@@), then Instance::setParent 0055a8f0). The template bodies
 // which instantiates the ModelInstance / PVInstance copies; no unit instantiated the Instance one.
-// Batch 44: find (174 B), create (228 B), doGetClassIndex (91 B), getClassIndex (23 B) and Creatable::create (120 B) compile
+// find (174 B), create (228 B), doGetClassIndex (91 B), getClassIndex (23 B) and Creatable::create (120 B) compile
 // byte-identical (relocations masked) but stay uncredited: each has many relocation-masked twins and the references that
 // tell them apart (the once_flag 0097bf00, the index guard 0097bef8, the placeholders 00616240 / 00616400, and 00616ee0,
 // which the registry names create<Glue>) carry no registry names. Registry proposal in the batch 44 notes.

@@ -65,7 +65,7 @@ namespace RBX
 	// top-level test (dynamic_cast parent 006a17c6, out-of-line getTypedRoot<PVInstance> 005836d0 compared with the raw
 	// parent +0x104), copy of the ComputeProp<RCP<Controller>>::operator RCP 00608e70 temporary, and the return built
 	// from getPointer() (inline RCP(T*) ctor around setPointer 00598fa0). ControllerService::getController 005cbd10,
-	// ServiceProvider::create<ControllerService> 005a3330. Earlier near misses (571 B / 567 B / 653 B, batch 24) wrote
+	// ServiceProvider::create<ControllerService> 005a3330. Earlier near misses (571 B / 567 B / 653 B) wrote
 	// the test out in the function body or through getTypedParent.
 	G3D::ReferenceCountedPointer<Controller> PVInstance::computeTopPVController() const
 	{

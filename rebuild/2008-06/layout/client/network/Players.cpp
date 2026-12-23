@@ -401,7 +401,7 @@ namespace RBX
 // defines it as a file-static `event_Chatted` (0096fca0). Proposal: declare
 // `static Reflection::SignalDesc<Player, void(std::string, boost::shared_ptr<Instance>)> event_Chatted; // 0096fca0`
 // in Player (public) with the NetworkPlayer.cpp definition made the member's, and define
-// PLAYER_HEADER_DECLARES_EVENT_CHATTED. Measured (batch 45, scratch copy of Network/Player.h with that declaration):
+// PLAYER_HEADER_DECLARES_EVENT_CHATTED. Measured (scratch copy of Network/Player.h with that declaration):
 // 318 B, byte-identical to 0049d630 (relocs masked).
 //
 // 0049d770 Players::OnReceive (Players.h; caller PluginInterfaceAdapter<Players>::OnReceive 0049df50). Body read from
@@ -416,7 +416,7 @@ namespace RBX
 // IgnoreBits(8), AbuseReport 00499320, >> submitterID, >> allegedAbuserID, >> comment, AbuseReporter::add 0049c710.
 // BLOCKED (guard): additionally needs the 0049ba80 declaration in core util/GuidItem.h (the NATIVE_GUID_REGISTRY_LOOKUP
 // proposal of AppUnit49C_2008IdSerializerTemplates.cpp: `static bool lookupByGuid(const Guid::Data& id, T*& item);`).
-// Measured (batch 45, scratch Player.h + GuidItem.h): 805 B, same instructions; only the frame differs (sub esp 0x68 vs
+// Measured (scratch Player.h + GuidItem.h): 805 B, same instructions; only the frame differs (sub esp 0x68 vs
 // 0x64, one extra 4-byte slot: the original reuses the dead `player` slot +0x60 for the ChatMessage argument's esp save,
 // and the catch-block StandardOut temporaries sit at +0x28/+0x20/+0x34 instead of +0x38/+0x30/+0x1c). Near miss.
 #ifdef PLAYER_HEADER_DECLARES_EVENT_CHATTED

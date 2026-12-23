@@ -17,7 +17,7 @@
 // =============================================================================
 
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
-// Class-name string constants (batch 2, same style as NameConstants2008.cpp). Values read from the 2008-06 exe data.
+// Class-name string constants (same style as NameConstants2008.cpp). Values read from the 2008-06 exe data.
 namespace RBX {
 
 extern const char sBackpackItem[];        const char sBackpackItem[] = "BackpackItem";               // 0083a730

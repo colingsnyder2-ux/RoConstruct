@@ -1,7 +1,7 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /DNOMINMAX /fp:fast /U_RELEASEASSERT /I{headers}/engine-world /I{headers}/variants/part-embedded
 // Flags: document-swap profile (work/2008-06/shared-layouts/document-swap-current.json), VS2008 RTM 21022, /fp:fast
 // /U_RELEASEASSERT, as tests/record_native_app_unit588_2008.py builds it. The earlier flags line spelled the profile as
-// words, so prove.py compiled this unit with no /O2 (batch 26: 47 -> 131 exact with the explicit flags; 32 /Od-only Wml/STL COMDAT matches lost).
+// words, so prove.py compiled this unit with no /O2 (47 -> 131 exact with the explicit flags; 32 /Od-only Wml/STL COMDAT matches lost).
 // 2008-06 RBX::RootInstance unit 00590030..005917bb (inactive), against the committed native
 //   * RootInstance layout (from the bytes, matched by the native header): ICameraOwner at +0x288 (vtable 00831c94,
 //     its weak_ptr vector destroyed at +0x28c by ~RootInstance 00590630), ControllersUsed ComputeProp +0x2a8..+0x2c7
@@ -27,7 +27,7 @@
 //     anything else is collected. If the collection is not empty (test 0xfffffff8): requestedParent defaults to this;
 //     insertMode 0 -> insertRaw 00590440 with a local vector<weak_ptr<PartInstance>>, 1 -> insertToTree 00590c10,
 //     2 -> insert3dView 00590f90 (promptMode); then recordCameraHistory("Insert" 00831e18, this) 0058c5c0 (local
-//     declaration pattern of CSelectionTreeCtrl.cpp). 005a3d40 is Workspace::startDecalDrag (Workspace.h, batch 27).
+//     declaration pattern of CSelectionTreeCtrl.cpp). 005a3d40 is Workspace::startDecalDrag (Workspace.h).
 #include "v8datamodel/RootInstance.h"
 #include "v8datamodel/PartInstance.h"
 #include "tool/Dragger.h"

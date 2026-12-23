@@ -1,5 +1,5 @@
 #undef _RELEASEASSERT
-// 2008-06 native RBX::TreeStage (inactive), second batch: tree-walk helpers and the assembly-set rows.
+// 2008-06 native RBX::TreeStage (inactive): tree-walk helpers and the assembly-set rows.
 #include <algorithm>
 #include "AppUnit668/TreeStage.h"
 #include "AppUnit66C/AssemblyStage.h"

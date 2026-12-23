@@ -169,9 +169,9 @@ bool HumanoidState::onFloorStep()
 // through world +0x21c, then previous (+0x40) / current (+0x70) from Primitive::getCoordinateFrame 005e82c0 of the
 // embedded floor Primitive (+0x228, inline getFloorPrimitive); columns 8 / 9 (0084a94c / 0084a950) ->
 // floorFound = 00644c80(NULL).
-// Batch 28: humanoid/HumanoidState.h declares findFloor / findClimbable and engine-world v8world/World.h declares
+// humanoid/HumanoidState.h declares findFloor / findClimbable and engine-world v8world/World.h declares
 // ticklePrimitive(Primitive*, int).
-// PARKED (batch 28, 472/472 bytes, first divergence insn 66 00645281): the only diff is the scheduling of the
+// PARKED (472/472 bytes, first divergence insn 66 00645281): the only diff is the scheduling of the
 // ticklePrimitive arguments (target `mov ecx, [edx+0x21c]; add eax, 0x228; push 0; push eax`, candidate pushes 0 before
 // the add). Rejected: getFloorPrimitive() as the argument, a bool second parameter (false), a named Primitive* local.
 // Batch 31 rejected (measured with a scratch engine-world v8world/World.h): an inline one-argument
