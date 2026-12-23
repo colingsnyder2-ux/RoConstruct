@@ -109,19 +109,35 @@ def simple(n):
     return '::'.join(m[2].split('@')[::-1] + [m[1]]) if m else None
 
 
+def undname(n, _c={}):
+    """Namespace::Class<Args>::function, as the PDB spells it"""
+    if n not in _c:
+        import ctypes
+        b = ctypes.create_string_buffer(4096); d = ctypes.WinDLL('dbghelp'); k = d.UnDecorateSymbolName(n.encode('latin-1'), b, 4096, 0x1000 | 0x8000)
+        _c[n] = b.value.decode('latin-1') if k else n
+    return _c[n]
+
+
+def spell(n): return re.sub(r'\s+', '', re.sub(r'\b(class|struct|enum|union) ', '', n))
+
+
 def units():
     rj = json.loads((SG / 'compile-layout/report.json').read_text())['files']
     return {k: v for k, v in rj.items() if k.startswith('client/') and v.get('ok') and (L / k).exists()}
 
 
 def plan(out):
-    us = units(); info = {}
+    us = units(); info, inst, smem = {}, {}, {}
     for u in us:
         c = Coff(OBJ / on(u)); info[u] = [simple(x) or x for x in c.strong()]
-    mods = json.loads(PDBMODS.read_text()); byproc, bycls = collections.defaultdict(set), collections.defaultdict(collections.Counter)
+        stat = [x for x, (k, v) in c.defs.items() if re.match(r'\?\w+@[\w@]+?@@[012]', x) and c.secs[k][6] <= 1]      # static members the unit defines
+        inst[u] = [undname(x) for x, (k, v) in c.defs.items() if c.secs[k][0].startswith('.text') and c.secs[k][6] > 1]
+        smem[u] = [simple(x) for x in stat if simple(x) and '::' in simple(x)]
+    mods = json.loads(PDBMODS.read_text()); byproc, bytmpl, bycls = collections.defaultdict(set), collections.defaultdict(set), collections.defaultdict(collections.Counter)
     for obj, lib, procs in mods:
         b = Path(obj.replace('\\', '/')).stem
         for p in procs:
+            if 'RBX::' in p and not re.match(r'(std|boost|G3D|stdext)::', p): bytmpl[spell(p)].add(b)
             if '<' in p or '::' not in p: continue
             byproc[p].add(b); bycls[p.rsplit('::', 1)[0]][b] += 1
     known = {Path(o.replace('\\', '/')).stem.casefold() for o, _, _ in mods}
@@ -139,6 +155,20 @@ def plan(out):
     rows = []
     for u, fs in sorted(info.items()):
         named = [f for f in fs if '::' in f and not f.startswith('?')]
+        if not named and Path(u).stem.casefold() not in known:
+            v = collections.Counter(m for x in inst[u] for m in bytmpl.get(spell(x), ()) if len(bytmpl[spell(x)]) == 1)
+            tot = sum(v.values()); hs = [(x, 'pdb-instance') for m, k in v.most_common(1) if k * 2 > tot for x in near(m, u) if x != u]
+            ar = collections.Counter(a for x in inst[u] if '<' in x and not x.startswith('std::') for a in set(re.findall(r'RBX::(?:\w+::)*(\w+)(?=[,>* ])', x)) if a.casefold() in known)
+            if ar and hs:      # an instance over class X found in another file only counts with several witnesses
+                a = ar.most_common(1)[0][0]
+                if Path(hs[0][0]).stem.casefold() != a.casefold() and v.most_common(1)[0][1] < 3: hs = []
+            if not hs and smem[u]:
+                t2, k2 = collections.Counter(x.rsplit('::', 1)[0] for x in smem[u]).most_common(1)[0]; st = t2.rsplit('::', 1)[-1]
+                if k2 * 2 > len(smem[u]) and t2 not in NAMESPACES:
+                    mod = st if st.casefold() in known or not bycls.get(t2) else bycls[t2].most_common(1)[0][0]
+                    hs = [(x, 'static-member') for x in near(mod, u) if x != u]
+            if hs: rows.append({'from': u, 'class': '', 'n': 0, 'homes': hs})
+            continue
         if not named: continue
         cls = collections.Counter(f.rsplit('::', 1)[0] for f in named); top, n = cls.most_common(1)[0]
         if n * 2 < len(named): continue
@@ -148,17 +178,19 @@ def plan(out):
         if pm:                        # an inline method is emitted in whatever module used it: trust the module only if it is a main one for the
             mod = pm.most_common(1)[0][0]      # class, or no layout file is named after the class
             c = bycls.get(top) or {}
-            if ns or c.get(mod, 0) * 2 >= max(c.values(), default=0) and (mod.casefold() == stem.casefold() or stem.casefold() not in known):
+            if (ns or c.get(mod, 0) * 2 >= sum(c.values())) and (ns or mod.casefold() == stem.casefold() or stem.casefold() not in known):
                 cand += [(x, 'pdb-method') for x in near(mod, u)]
         if ns: pass
-        elif bycls.get(top) and stem.casefold() not in known: cand += [(x, 'pdb-class') for x in near(bycls[top].most_common(1)[0][0], u)]
+        elif bycls.get(top) and stem.casefold() not in known and max(bycls[top].values()) >= max(3, 0.7 * sum(bycls[top].values())): cand += [(x, 'pdb-class') for x in near(bycls[top].most_common(1)[0][0], u)]
         if not ns: cand += [(x, 'class-name') for x in near(top.rsplit('::', 1)[-1], u)]
         big = owner[top].most_common(1)[0]
         if not ns and big[1] > owner[top][u]: cand.append((big[0], 'class-owner'))
         seen = []; here = Path(u).parent
         for h, why in cand:
             if not why.startswith('pdb') and Path(h).parent != here and h != u: continue
-            if h == u: seen = []; break          # this unit is the home
+            if h == u:                           # this unit is the home, unless the PDB already named another file
+                if not (seen and seen[0][1].startswith('pdb') and Path(u).stem.casefold() not in known): seen = []
+                break
             if h not in [s[0] for s in seen]: seen.append((h, why))
         if seen: rows.append({'from': u, 'class': top, 'n': len(named), 'homes': seen[:3]})
     Path(out).write_text(json.dumps(rows, indent=1))
@@ -206,6 +238,20 @@ def merge_text(ti, fi, order=0, skip=()):
     for a, z, t in blocks(body):
         if t in seen and len(t) > 12: drop.update(range(a, z + 1))
     body = [l for i, l in enumerate(body) if i not in drop]
+    if order in (4, 5) and finc:                    # FROM's preamble (defines, undefs, includes in their own order) stays in one piece
+        pre = [l for l in fl[k:finc[-1] + 1] if l.strip() and not l.lstrip().startswith('//') and not (INC.match(l) and key(l) in skip)]
+        body = [l for i, l in enumerate(fl[finc[-1] + 1:])]
+        dr = set()
+        for a, z, t in blocks(body):
+            if t in seen and len(t) > 12: dr.update(range(a, z + 1))
+        body = [l for i, l in enumerate(body) if i not in dr]
+        hd = [l for l in tl[:1] if l.startswith('// RoConstruct:')]; rest = tl[len(hd):]
+        if order == 4: # directives FROM needs first, then INTO unchanged
+            mine = {key(l) for l in pre if INC.match(l)}
+            out = hd + pre + [l for i, l in enumerate(rest) if not (INC.match(l) and key(l) in mine and i + len(hd) <= (tinc[-1] if tinc else 0))] + [''] + body
+        else: out = tl + [''] + pre + [''] + body
+        t = re.sub(r'\n{3,}', '\n\n', '\n'.join(out)).rstrip('\n') + '\n'
+        return t.replace('\n', '\r\n') if crlf else t
     at = (tinc[-1] + 1 if tinc else next((i for i, l in enumerate(tl) if not l.startswith('//') and l.strip()), 0))
     if order == 1 and tinc: at = tinc[0]
     tl[at:at] = new
@@ -268,7 +314,7 @@ def prefer_from(C, home, ti, fi, fl):
     return None, None, err
 
 
-def repair(C, home, ti, fi, fl, order, tries=14):
+def repair(C, home, ti, fi, fl, order, tries=8):
     """compile; while the only problem is something declared twice, drop FROM's copy (an include or a declaration) and retry.
     The byte compare afterwards is what makes this safe."""
     skip, err = set(), ''; body_drop = set(); f = fi.replace('\r\n', '\n').split('\n')
@@ -306,6 +352,7 @@ class Compiler:
         cl._MEMO_FILE = cl.OUT / 'stat-memo.json'; cl.STAGE = SG / 'layout-stage/overlay'; assert cl.STAGE.exists()
         cl.OUT.joinpath('pch').mkdir(exist_ok=True)
         cl.RBXGS_LAST = True; s.want = set((LK / 'srcgate-pch.txt').read_text().split())
+        cl.run_cl = lambda runner, tc, args, d: runner.rebuild.run(tc, 'cl', args, d)      # one attempt: most merge tests are meant to fail
         s.tls = threading.local(); ep = cl.ensure_pch
         cl.ensure_pch = lambda *a: ep(*a) if getattr(s.tls, 'on', False) else None
         s.tc = runner.selected_toolchain({}); s.ev = json.loads((L / 'evidence.json').read_text(encoding='utf-8')); s.n = 0; s.lock = threading.Lock()
@@ -318,7 +365,10 @@ class Compiler:
         p = (L / rel).parent / ('ABSORB_%d_%d_%s' % (os.getpid(), n, Path(rel).name)); s.tls.on = Path(rel).name in s.want
         p.write_bytes(text.encode('latin-1'))
         try:
-            r = s.cl.compile_one(s.runner, s.tc, p, flags + ' /D__LAYOUT_OVERLAY__', s.cl.OUT / 'obj', {})
+            for k in range(20):      # workers share the precompiled-header folder
+                try: r = s.cl.compile_one(s.runner, s.tc, p, flags + ' /D__LAYOUT_OVERLAY__', s.cl.OUT / 'obj', {}); break
+                except PermissionError: time.sleep(1 + k % 3)
+            else: return None, 'shared folder busy'
             if not r['ok']: return None, r.get('log') or r.get('error') or '?'
             c = Coff(r['object']); os.unlink(r['object']); return c, ''
         finally:
@@ -348,7 +398,9 @@ def ofuncs(rel):
         if t == tag: return v
     except Exception: pass
     c = Coff(o); v = (c.funcs(), {Coff.norm(x) for x, (k, _) in c.defs.items() if c.secs[k][6] > 1})
-    FC.mkdir(parents=True, exist_ok=True); t = f.with_suffix('.%d' % os.getpid()); t.write_bytes(pickle.dumps((tag, v))); os.replace(t, f)
+    FC.mkdir(parents=True, exist_ok=True); t = f.with_suffix('.%d' % os.getpid()); t.write_bytes(pickle.dumps((tag, v)))
+    try: os.replace(t, f)
+    except OSError: t.unlink(missing_ok=True)      # another worker just wrote the same entry
     return v
 
 
@@ -376,57 +428,78 @@ def differs(m, parts):
 
 
 REJ = ROOT / 'out/one-build/fold/rejects.json'      # (home text, FROM text, tool revision) -> reason: a pair that failed is not compiled again
-REV = '3'
+REV = '4'
 
 
 def pair_key(home, text, ft): return hashlib.sha1('\0'.join((REV, home, text, ft)).encode('latin-1')).hexdigest()
 
 
 _C = None
+BUDGET = 10      # compiles spent on one pair
 
 
-def work(it):
-    """one home, in its own process: fold its candidates one after another"""
+def comp():
     global _C
-    _C = C = _C or Compiler(); home, fr, outd = it; outd = Path(outd); text = (L / home).read_bytes().decode('latin-1'); flags = C.flags(home); parts = [ofuncs(home)[0]]; ok, fails, newrej = [], {}, {}
-    rej = json.loads(REJ.read_text()) if REJ.exists() else {}
-    for f, why in sorted(fr, key=lambda x: (L / x[0]).stat().st_size):
-        ft = (L / f).read_bytes().decode('latin-1'); fp = ofuncs(f)[0]; best = None; note = ''; pk = pair_key(home, text, ft)
-        if pk in rej: fails[f] = [home, why, rej[pk]]; continue
-        for fl in flagsets(flags, C.flags(f)):
-            for order in (0, 1, 2, 3):
-                nt, m, err = repair(C, home, text, ft, fl, order) if order < 3 else prefer_from(C, home, text, ft, fl)
-                if m is None:
-                    note = note or 'compile: ' + ' / '.join(x.split('error ')[-1][:140] for x in err.splitlines()[:3]); continue
-                bad, extra = differs(m, parts + [fp])
-                if not bad: best = (nt, fl); break
-                note = 'bytes: %d %s' % (len(bad), bad[:2])
-                if len(bad) > 12: break      # layouts or flags disagree: another include order will not repair that
-            if best: break
-        if best: text, flags = best; parts.append(fp); ok.append((f, why))
-        else: fails[f] = [home, why, note]; newrej[pk] = note
-    op = None
-    if ok:
-        tf = outd / 'text' / on(home).replace('.obj', ''); tf.write_bytes(text.encode('latin-1'))
-        op = {'op': 'fold', 'into': home, 'from': [f for f, _ in ok], 'why': dict(ok), 'text': str(tf), 'flags': flags}
-    return op, fails, newrej
+    _C = _C or Compiler()
+    return _C
+
+
+def one(home, text, flags, parts, f, plans):
+    """try to add FROM to a home text: (text, flags, plan) or (None, reason)"""
+    C = comp(); ft = (L / f).read_bytes().decode('latin-1'); fp = ofuncs(f)[0]; note = ''; n0 = C.n; errs = set()
+    for fl, order in plans:
+        if C.n - n0 >= BUDGET: break
+        nt, m, err = repair(C, home, text, ft, fl, order) if order != 3 else prefer_from(C, home, text, ft, fl)
+        if m is None:
+            e = ' / '.join(x.split('error ')[-1][:140] for x in err.splitlines()[:3]); note = note or 'compile: ' + e; continue
+        bad, _ = differs(m, parts + [fp])
+        if not bad: return nt, fl, order
+        note = 'bytes: %d %s' % (len(bad), bad[:2])
+    return None, note, None
+
+
+def solo(it):
+    """one pair against the unmerged home"""
+    home, f = it; C = comp(); fs = flagsets(C.flags(home), C.flags(f))
+    plans = [(fs[0], 0), (fs[0], 4)] + [(x, o) for x in fs[1:] for o in (0, 4)] + [(fs[0], o) for o in (5, 3, 1, 2)]
+    t, a, b = one(home, (L / home).read_bytes().decode('latin-1'), C.flags(home), [ofuncs(home)[0]], f, plans)
+    return home, f, t is not None, (a, b) if t is not None else a
+
+
+def join(it):
+    """all pairs that worked alone, added to one home in turn"""
+    home, fr, outd = it; C = comp(); text = (L / home).read_bytes().decode('latin-1'); flags = C.flags(home); parts = [ofuncs(home)[0]]; ok, fails = [], {}
+    for f, why, (fl, order) in sorted(fr, key=lambda x: (L / x[0]).stat().st_size):
+        fs = list(dict.fromkeys([flags, fl] + flagsets(flags, fl)))
+        t, a, b = one(home, text, flags, parts, f, [(x, o) for x in fs for o in dict.fromkeys((order, 0, 4))])
+        if t is None: fails[f] = [home, why, 'with others: ' + a]; continue
+        text, flags = t, a; parts.append(ofuncs(f)[0]); ok.append((f, why))
+    if not ok: return None, fails
+    tf = Path(outd) / 'text' / on(home).replace('.obj', ''); tf.write_bytes(text.encode('latin-1'))
+    return {'op': 'fold', 'into': home, 'from': [f for f, _ in ok], 'why': dict(ok), 'text': str(tf), 'flags': flags}, fails
 
 
 def try_all(planf, outd):
     from concurrent.futures import ProcessPoolExecutor, as_completed
     rows = json.loads(Path(planf).read_text()); outd = Path(outd); (outd / 'text').mkdir(parents=True, exist_ok=True); t0 = time.time()
-    taken = {r['from'] for r in rows}; groups = collections.defaultdict(list)
+    taken = {r['from'] for r in rows}; rej = json.loads(REJ.read_text()) if REJ.exists() else {}; ops, fails, jobs, why, pk = [], {}, [], {}, {}
     for r in rows:
         h = next((x for x in r['homes'] if x[0] not in taken), None)
-        if h: groups[h[0]].append((r['from'], h[1]))
-    rej = json.loads(REJ.read_text()) if REJ.exists() else {}; ops, fails = [], {}
+        if not h: continue
+        f = r['from']; pk[f] = pair_key(h[0], (L / h[0]).read_bytes().decode('latin-1'), (L / f).read_bytes().decode('latin-1')); why[f] = h[1]
+        if pk[f] in rej: fails[f] = [h[0], h[1], rej[pk[f]]]
+        else: jobs.append((h[0], f))
+    good = collections.defaultdict(list)
     with ProcessPoolExecutor(int(os.environ.get('FOLD_WORKERS', '18'))) as ex:
-        list(ex.map(ofuncs, list(units()), chunksize=40)); print('objects read %ds' % (time.time() - t0), flush=True)
-        for r in as_completed([ex.submit(work, (h, fr, str(outd))) for h, fr in sorted(groups.items(), key=lambda g: -len(g[1]))]):
-            op, fa, nr = r.result(); fails.update(fa); rej.update(nr)
-            if op: ops.append(op)
-            (outd / 'ops.json').write_text(json.dumps(ops, indent=1)); (outd / 'fail.json').write_text(json.dumps(fails, indent=1))
-    REJ.write_text(json.dumps(rej))
+        list(ex.map(ofuncs, list(units()), chunksize=40)); print('%d pairs, %d known rejects, objects read %ds' % (len(jobs), len(fails), time.time() - t0), flush=True)
+        for n, r in enumerate(as_completed([ex.submit(solo, j) for j in jobs])):
+            home, f, ok, x = r.result()
+            if ok: good[home].append((f, why[f], x))
+            else: fails[f] = [home, why[f], x]; rej[pk[f]] = x
+            if n % 20 == 19: print('%d tried, %d fit, %ds' % (n + 1, sum(map(len, good.values())), time.time() - t0), flush=True); REJ.write_text(json.dumps(rej))
+        for op, fa in ex.map(join, [(h, fr, str(outd)) for h, fr in good.items()]):
+            fails.update(fa); ops += [op] if op else []
+    REJ.write_text(json.dumps(rej)); (outd / 'ops.json').write_text(json.dumps(ops, indent=1)); (outd / 'fail.json').write_text(json.dumps(fails, indent=1))
     print('FOLD done: %d homes, %d files merged, %d rejected, %ds' % (len(ops), sum(len(o['from']) for o in ops), len(fails), time.time() - t0))
 
 

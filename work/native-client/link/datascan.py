@@ -487,6 +487,7 @@ for s in sorted(names):
         while w + 4 <= size and s + w in orel: w += 4
         size = min(size, w) if w else size
     if s not in votes: status, q = 'unmapped', 0
+    elif s not in RP and s not in conflict and qc.get(vmap[s], 0) > 1 and not secof(gsec, vmap[s]): status, q = 'unmapped orig-out-of-raw', vmap[s]  # 12-23: uninitialised in the original: nothing to compare
     elif s in conflict or (s not in RP and qc.get(vmap[s], 0) > 1): status, q = 'conflicting-mapping', vmap[s]  # 12-17: a proven identity pairing is not a duplicate
     else:
         q = vmap[s]; status = 'exact'; unv = 0

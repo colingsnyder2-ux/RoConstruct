@@ -103,6 +103,13 @@ def blamed_objs(tag, last):
         objs |= set(m.groups())
     bd = run(sys.executable, str(LK / 'bodydiff_check.py'), str(SG / tag / 'srcgate.exe'), str(SG / tag / 'srcgate.map'), timeout=1800).stdout
     new, old = providers(tag), providers(last) if last else {}
+    dsf = LK / 'rounds' / ('datascan-srcgate-%s.tsv' % tag)
+    for l in (dsf.read_text(errors='ignore').splitlines() if dsf.exists() else []):
+        f = l.split('\t')
+        if len(f) > 4 and re.match(r'conflicting-mapping|bytes-differ|reloc-differ', f[4]):
+            objs.add(f[1]); print('AUTO datascan', f[0][:80], f[1], f[4], flush=True)
+            sym = next((s for s in old if s.startswith(f[0][:80])), None)
+            if sym: objs.add(old[sym])
     for l in bd.splitlines():
         f = l.split('\t')
         if len(f) > 3 and '.dll' not in l:
