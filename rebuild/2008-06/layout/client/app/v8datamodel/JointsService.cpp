@@ -96,7 +96,6 @@ namespace RBX
 		boost::call_once(&callDoGetClassIndex<Class>, flag);
 		return doGetClassIndex<Class>();
 	}
-	// dedup: RBX::ServiceProvider::find<class RBX::JointsService> defined in DataModelInitialize.obj
 
 }
 

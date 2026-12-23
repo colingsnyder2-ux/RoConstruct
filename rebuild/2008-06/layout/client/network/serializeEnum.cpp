@@ -121,9 +121,7 @@ namespace RBX
 			return stream;
 		}
 
-		// dedup: RBX::Network::operator>> defined in dup5_client_network_Streaming.obj
 
-		// dedup: RBX::Network::operator>> defined in dup5_client_network_Streaming.obj
 
 		RakNet::BitStream& operator<<(RakNet::BitStream& stream, unsigned char value)           // 004a6350
 		{
@@ -131,7 +129,6 @@ namespace RBX
 			return stream;
 		}
 
-		// dedup: RBX::Network::operator>> defined in dup5_client_network_Streaming.obj
 
 		RakNet::BitStream& operator<<(RakNet::BitStream& stream, float value)                   // 004a6400
 		{
@@ -233,7 +230,6 @@ namespace RBX
 			}
 		}
 
-		// dedup: RBX::Network::operator<< defined in dup5_client_network_Streaming.obj
 
 		void rationalize(G3D::CoordinateFrame& value)                                           // 004a6a00
 		{
@@ -247,7 +243,6 @@ namespace RBX
 			}
 		}
 
-		// dedup: RBX::Network::operator<< defined in dup5_client_network_Streaming.obj
 
 		RakNet::BitStream& operator>>(RakNet::BitStream& stream, G3D::CoordinateFrame& value)   // 004a6b80
 		{

@@ -43,7 +43,7 @@
 namespace RBX
 {
 
-	extern char sAxisMoveTool[]; // dedup: defined in client_app_v8datamodel_workspace.cpp.obj
+	extern char sAxisMoveTool[];
 
 	bool hitMoveHandles(const Extents&, const G3D::Ray&, G3D::Vector3&, NormalId&);
 	void recordCameraHistory(const char*, const Instance*);

@@ -24,8 +24,6 @@ namespace RBX {
 inline const Name& Verb::getName() const { return name; }
 void recordCameraHistory(const char*, const Instance*);
 
-// dedup: RBX::PrimaryControllerCommand::doIt defined in Fn_00581920.obj
 
-// dedup: RBX::SecondaryControllerCommand::doIt defined in Fn_00581960.obj
 
 }

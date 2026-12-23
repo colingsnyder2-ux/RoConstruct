@@ -56,7 +56,6 @@ typedef boost::_bi::bind_t<void, boost::_mfi::mf0<void, RBX::ScriptContext>,
 // 008346a8 (runtime_error(const string&) 00409d50, _CxxThrowException with 008d1bc8). INFERRED: the name onHook.
 namespace RBX
 {
-	// dedup: RBX::ScriptContext::onHook defined in client_app_util_UtilMiscG.cpp.obj
 
 }
 #endif

@@ -806,7 +806,6 @@ BOOL CXTPCommandBar::LoadMenu(CMenu* pMenu, BOOL bRemoveControls)
 
 
 
-// dedup: CXTPCommandBar::ProcessSpecialKey defined in Fn_006b6fd0.obj
 BOOL CXTPCommandBar::IsHelpMode() const
 {
 	CFrameWnd* pFrame = GetFrameSite();

@@ -19,11 +19,8 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD
 #include "v8xml/XmlElement.h"
 
-// dedup: XmlNameValuePair::isValueEqual defined in client_app_v8xml_XmlElement.cpp.obj
 
-// dedup: XmlNameValuePair::getValue defined in client_app_v8xml_XmlElement.cpp.obj
 
-// dedup: XmlNameValuePair::getValue defined in client_app_v8xml_XmlElement.cpp.obj
 
 // 0057c3d0 ?getValue@XmlNameValuePair@@QBE_NAAVContentId@RBX@@@Z
 // STRING path: temporary ContentId(const std::string&) 00615440, assign, clearValue 0057c2d0, new ContentId copy (0x20).

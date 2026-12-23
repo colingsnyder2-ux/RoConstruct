@@ -606,7 +606,6 @@ void Fn005a0e30Self::forward() { member->run(); }
 
 namespace RBX
 {
-	// dedup: DataModel::clearContents defined in Fn_00578ef0.obj
 	DataModel::~DataModel()
 	{
 		if (runService)

@@ -30,7 +30,6 @@ namespace RBX
 		{
 		}
 
-		// dedup: LevelBuilder::buildFace defined in Fn_00500ca0.obj
 		void LevelBuilder::build(Purpose purpose)
 		{
 			buildTop(purpose);

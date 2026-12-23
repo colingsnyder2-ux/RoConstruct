@@ -96,7 +96,6 @@ namespace RBX
 
 	// 00669f60. Target: hash local zeroed, then (&hash, c_str() [_Myres >= 0x10 selects _Ptr], size()) pushed
 	// to the cdecl 00669f10; returns the local.
-	// dedup: RBX::stringHash defined in Fn_00669f60.obj
 
 }
 

@@ -58,14 +58,11 @@ namespace RBX
 		return parent ? parent->sub_005e7370() + 1 : 1;
 	}
 
-// dedup: Primitive::computeJointK defined in Fn_005e7580.obj
 	// 005e7850: surfaceType[id] at +0xb8 + 4 * id.
 
 	// 005e7910: out-of-line ~EdgeList: the two G3D::Array destructors (otherPrimitives +0x10, then edges +0x4;
 	// G3D::System::alignedFree 00507d20), with an EH frame.
-	// dedup: RBX::EdgeList::~EdgeList defined in Fn_005e7df0.obj
 
-// dedup: Primitive::getFirstContact defined in Fn_005e7bd0.obj
 	// 005e7c10 (`ret 4`; callers getFirstRigid 005e7c80 and getNextRigid 005e7ca0): the first rigid joint (weld / snap) from
 	// `start` on, walking the joint edges with getNextJoint (inline: edge index + 1 against joints.edges.size()).
 
@@ -96,5 +93,4 @@ namespace RBX
 		return NULL;
 	}
 
-// dedup: Primitive::getRadius defined in Fn_005e7f10.obj
 }

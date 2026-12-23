@@ -40,8 +40,6 @@ namespace RBX
 			Notifier<ServiceProvider, ServiceRemoving>::raise(ServiceRemoving(child));
 	}
 
-	// dedup: RBX::ServiceProvider::onDescendentAdded defined in OneBuildServiceProviderOverrides.obj
 
-	// dedup: RBX::ServiceProvider::onDescendentRemoving defined in OneBuildServiceProviderOverrides.obj
 
 }

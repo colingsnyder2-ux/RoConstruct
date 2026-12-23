@@ -28,5 +28,4 @@ CFrameWnd* CRbxDocTemplate::CreateNewFrame(CDocument* document, CFrameWnd* other
     return CMultiDocTemplate::CreateNewFrame(document, other);
 }
 
-// dedup: CRbxPlayDocTemplate::RemoveDocument defined in client_win_Roblox.cpp.obj
 

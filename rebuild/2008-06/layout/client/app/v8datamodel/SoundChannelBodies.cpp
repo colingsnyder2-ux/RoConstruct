@@ -39,7 +39,6 @@ namespace RBX
 		extern Reflection::PropDescriptor<SoundChannel, int> playCountProperty; // 00977010
 		extern Reflection::PropDescriptor<SoundChannel, bool> loopedProperty;   // 00977118
 
-		// dedup: RBX::Soundscape::SoundChannel::releaseChannel defined in client_app_util_Sound.cpp.obj
 
 		FMOD::Sound* Sound::get(const Instance* context)
 		{
@@ -89,27 +88,18 @@ namespace RBX
 
 		// 005bc610 (INFERRED name, see SoundChannel.h): sound enabled (SoundService::soundDisabled 00976fc9, the channel
 
-		// dedup: RBX::Soundscape::SoundChannel::onServiceProvider defined in client_app_util_Sound.cpp.obj
 
-		// dedup: RBX::Soundscape::SoundChannel::updateLooped defined in client_app_util_Sound.cpp.obj
 
-		// dedup: RBX::Soundscape::SoundChannel::setLooped defined in client_app_util_Sound.cpp.obj
 
-		// dedup: RBX::Soundscape::SoundChannel::play defined in client_app_util_Sound.cpp.obj
 
-		// dedup: RBX::Soundscape::SoundChannel::pause defined in client_app_util_Sound.cpp.obj
 
-		// dedup: RBX::Soundscape::SoundChannel::stop defined in client_app_util_Sound.cpp.obj
 
-		// dedup: RBX::Soundscape::SoundChannel::setPlayCount defined in client_app_util_Sound.cpp.obj
 
-		// dedup: RBX::Soundscape::SoundChannel::onEvent defined in client_app_util_Sound.cpp.obj
 
 	}
 
 	namespace Soundscape
 	{
-		// dedup: RBX::Soundscape::SoundChannel::updateListenState defined in client_app_util_Sound.cpp.obj
 
 	}
 }

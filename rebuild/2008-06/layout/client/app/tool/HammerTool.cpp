@@ -56,9 +56,7 @@ MouseCommand* HammerTool::onMouseDown(const UIEvent&)
     return NULL;
 }
 
-// dedup: RBX::Named<class RBX::MouseCommand,&char * RBX::sHammerTool>::getName defined in client_app_v8datamodel_ToolVerbFactories.cpp.obj
 
-// dedup: RBX::TToolVerb<class RBX::HammerTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
 
 }
 

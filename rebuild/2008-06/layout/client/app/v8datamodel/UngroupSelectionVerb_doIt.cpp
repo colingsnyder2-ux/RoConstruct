@@ -49,7 +49,6 @@ namespace RBX
 	};
 
 	// INFERRED: implementation shape consistent with ungroup semantics (move children up, clear model, mark changed); see experiments/overlays/studio-verbs-ungroup evidence copy.
-	// dedup: RBX::UngroupOperation::operator() defined in client_app_v8datamodel_UngroupSelectionVerb.cpp.obj
 
 	void UngroupSelectionVerb::doIt(IDataState* state) {
 		checkRunPermissions(dataModel);

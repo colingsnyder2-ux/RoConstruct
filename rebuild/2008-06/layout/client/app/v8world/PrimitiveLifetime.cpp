@@ -110,9 +110,7 @@ void Primitive::setController(Controller* _controller)
 }
 // INFERRED: 2008-layout Primitive setters beating 2007-layout client_app_v8world_V8worldMiscI.cpp.obj
 // (whose setClump wrote to +0x2c, smashing contacts.otherPrimitives.num and leaving +0x5c clump NULL).
-// dedup: RBX::Primitive::setClump defined in client_app_v8world_V8worldMiscI.cpp.obj
 
-// dedup: RBX::Primitive::setCanCollide defined in client_app_v8world_V8worldMiscI.cpp.obj
 
 void Primitive::setFriction(float _friction)
 {
@@ -138,7 +136,6 @@ void Primitive::setGuid(const Guid& g)
     guidSetExternally = true;
 }
 
-// dedup: RBX::Primitive::setVelocity defined in client_app_v8world_V8worldMiscI.cpp.obj
 
 }
 

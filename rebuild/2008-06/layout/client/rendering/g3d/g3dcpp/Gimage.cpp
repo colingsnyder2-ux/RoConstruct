@@ -802,7 +802,6 @@ void GImage::decode(
     debugAssert(_byte != NULL);
 }
 
-// dedup: GImage::decodePCX defined in Fn_0050d800.obj
 GImage::Format GImage::resolveFormat(const std::string&  filename) {
     BinaryInput b(filename, G3D_LITTLE_ENDIAN);
     if (b.size() <= 0) {

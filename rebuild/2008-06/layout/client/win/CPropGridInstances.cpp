@@ -19,7 +19,6 @@
 #include "CPropGrid.h"
 #include "v8tree/Instance.h"
 
-// dedup: CPropGrid::removeInstance defined in AppUnit438PropGrid.obj
 
 void CPropGrid::addInstance(boost::shared_ptr<RBX::Instance> instance)
 {

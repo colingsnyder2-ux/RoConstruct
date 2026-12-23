@@ -419,7 +419,6 @@ namespace RBX
 			return memoryStatus.dwTotalPhys;
 		}
 
-		// dedup: RBX::Render::SpecData::SpecData defined in client_rendering_renderlib_Profiler.cpp.obj
 
 	}
 }

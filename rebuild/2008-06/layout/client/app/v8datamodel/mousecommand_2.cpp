@@ -128,7 +128,6 @@ namespace RBX
 		return getPart(uiEvent, &filter, hitWorld);
 	}
 
-// dedup: MouseCommand::capture defined in client_app_v8datamodel_mousecommand.cpp.obj
 	Instance* MouseCommand::getTopSelectable3d(PartInstance* part)
 	{
 		Instance* current = part;

@@ -44,8 +44,6 @@ static __declspec(noinline) void checkRunPermissions(Instance* instance) {
     }
 }
 
-// dedup: RBX::WeldSelectionVerb::doIt defined in Fn_00582990.obj
 
-// dedup: RBX::SnapSelectionVerb::doIt defined in Fn_00582a70.obj
 
 }

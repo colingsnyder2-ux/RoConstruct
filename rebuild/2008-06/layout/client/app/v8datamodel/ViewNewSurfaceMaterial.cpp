@@ -33,7 +33,6 @@ extern RBX::TextureProxyBase* createPartTexture(G3D::TextureManager*, const std:
 // INFERRED: original Decal::getMaterial reads writable global 0x009326f8 (confirmed by original data-reference scan).
 extern "C" float g_009326f8;
 namespace RBX { namespace ViewNew {
-		// dedup: RBX::ViewNew::Decal::getMaterial defined in Fn_004ebe70.obj
 
 		G3D::ReferenceCountedPointer<RenderBase::MaterialBase> Texture::getMaterial() {
 			ContentProvider::Status status;

@@ -125,7 +125,6 @@ extern "C" void __cdecl fn_004cb170(int a, int b, int c)
 
 namespace RBX {
 namespace Reflection {
-// dedup: RBX::Reflection::EnumDesc<enum RBX::NetworkSettings::PhysicsReceiveMethod>::EnumDesc<enum RBX::NetworkSettings::PhysicsReceiveMethod> defined in client_network_NetworkSettings.cpp.obj
 
 }
 }

@@ -65,10 +65,6 @@ static RBX::Reflection::BoundFuncDesc<RBX::Visit, void(std::string, int), 2> des
 
 namespace RBX
 {
-	// dedup: RBX::Visit::Visit defined in client_app_v8datamodel_unsplit.cpp.obj
-	// dedup: RBX::Visit::~Visit defined in client_app_v8datamodel_unsplit.cpp.obj
-	// dedup: RBX::Visit::setPing defined in client_app_v8datamodel_unsplit.cpp.obj
-	// dedup: RBX::Visit::ping defined in client_app_v8datamodel_unsplit.cpp.obj
 
 }
 

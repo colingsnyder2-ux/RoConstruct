@@ -23,7 +23,6 @@ namespace RBX
 {
 	namespace Reflection
 	{
-		// dedup: RBX::Reflection::EnumDesc<enum RBX::DebugSettings::ErrorReporting>::EnumDesc<enum RBX::DebugSettings::ErrorReporting> defined in DebugSettings.obj
 
 	}
 }

@@ -18,8 +18,6 @@
 
 #include "ViewNew/RenderBaseMesh.h"
 namespace RBX { namespace RenderBase {
-		// dedup: RBX::RenderBase::Mesh::ShadowSurface::ShadowSurface defined in client_rbxview_ShadowSurface.cpp.obj
-		// dedup: RBX::RenderBase::Mesh::ShadowSurface::~ShadowSurface defined in client_rbxview_ShadowSurface.cpp.obj
 		const G3D::ReferenceCountedPointer<Mesh::Level> Mesh::detailLevel(float detail) const
 		{
 			int index = detailIndex(detail);

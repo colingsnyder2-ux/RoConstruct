@@ -33,6 +33,5 @@ namespace RBX
 			return ambientReverb;
 		}
 
-		// dedup: SoundService::updateAmbientReverb defined in client_app_util_UtilMiscB.cpp.obj
 	}
 }

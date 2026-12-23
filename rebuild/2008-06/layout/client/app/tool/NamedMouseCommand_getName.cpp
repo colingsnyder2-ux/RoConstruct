@@ -28,15 +28,10 @@
 #include <G3D/Color3.h>
 namespace RBX
 {
-	// dedup: BoxSelectCommand::getMouseInstances defined in client_app_tool_ToolMiscA.cpp.obj
 
-	// dedup: BoxSelectCommand::render2d defined in client_app_tool_ToolMiscA.cpp.obj
 
-	// dedup: BoxSelectCommand::onMouseMove defined in client_app_tool_ToolMiscA.cpp.obj
 
-	// dedup: BoxSelectCommand::onMouseDown defined in client_app_tool_ToolMiscA.cpp.obj
 
-	// dedup: RBX::BoxSelectCommand::BoxSelectCommand defined in client_app_tool_ToolMiscA.cpp.obj
 
 	template<> const Name& Named<MouseCommand, sBoxSelectCommand>::getName() const
 	{

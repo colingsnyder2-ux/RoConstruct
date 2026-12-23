@@ -54,9 +54,7 @@ MouseCommand* GrabTool::onMouseDown(const UIEvent& input)
 
 MouseCommand* GrabTool::isSticky() const { return new GrabTool(workspace); }
 
-// dedup: RBX::Named<class RBX::MouseCommand,&char * RBX::sGrabTool>::getName defined in client_app_v8datamodel_ToolVerbFactories.cpp.obj
 
-// dedup: RBX::TToolVerb<class RBX::GrabTool,class RBX::RunStateVerb>::newMouseCommand defined in client_app_v8datamodel_workspace.cpp.obj
 
 }
 

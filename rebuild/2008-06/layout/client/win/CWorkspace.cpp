@@ -52,7 +52,6 @@ std::auto_ptr<XmlElement> CWorkspace::writeXmlModel() {
 }
 
 // 0046b0e0: detach typed notifier listeners before releasing owners.
-// dedup: CWorkspace::cleanup defined in Fn_0046b0e0.obj
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 

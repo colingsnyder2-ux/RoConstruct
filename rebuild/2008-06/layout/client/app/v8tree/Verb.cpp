@@ -53,7 +53,6 @@ namespace RBX
 	}
 }
 
-// dedup: RBX::Verb::Verb defined in Fn_005833e0.obj
 
 RBX::Verb::~Verb()
 {

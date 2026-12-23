@@ -39,7 +39,6 @@ namespace RBX
 		return focus.get();
 	}
 
-	// dedup: GuiItem::getMyRect defined in GUI_UnifiedWidgetLayout_exact.obj
 	inline void UnifiedWidget::setMenuState(MenuState state)
 	{
 		if (menuState != state)
@@ -172,7 +171,6 @@ namespace RBX
 		return dynamic_cast<const GuiItem*>(getParent());
 	}
 
-	// dedup: RBX::GuiItem::menuSelect defined in GUI_UnifiedWidgetLayout_exact.obj
 
 	const G3D::Color4& GuiItem::menuEnabledFill()
 	{

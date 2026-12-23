@@ -39,6 +39,5 @@ static __declspec(noinline) void checkRunPermissions(Instance* instance) {
     }
 }
 
-// dedup: RBX::GroupSelectionVerb::doIt defined in Fn_00580c00.obj
 
 }
