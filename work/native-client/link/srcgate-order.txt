@@ -43,7 +43,6 @@ client_app_script__Vector_const_iterator_findDescriptor.cpp.obj
 client_win_CRobloxViewDockingPane.cpp.obj
 client_app_reflection_MemberDescriptorContainer_declare.cpp.obj
 client_app_reflection_Reflection_object.cpp.obj
-client_app_script_ScriptContext_openState.cpp.obj
 client_app_tool_RunDragger.cpp.obj
 client_win_CClassImages.cpp.obj
 client_rendering_g3d_g3dcpp_G3DConvexPolyhedron.cpp.obj
@@ -223,7 +222,6 @@ client_app_humanoid_HumanoidCamera.cpp.obj
 client_app_humanoid_HumanoidMaxHealthProp.cpp.obj
 client_app_humanoid_HumanoidPropCtors.cpp.obj
 client_app_humanoid_HumanoidState.cpp.obj
-client_app_humanoid_HumanoidStateFloorVelocity.cpp.obj
 client_app_humanoid_HumanoidState_detectClimb.cpp.obj
 client_app_humanoid_HumanoidStates1Leaves.cpp.obj
 client_rendering_appdraw_RbxSceneManager_getInt452.cpp.obj
@@ -351,7 +349,6 @@ client_app_v8world_ContactManagerHit.cpp.obj
 client_app_v8datamodel_CreateRenderDevice.cpp.obj
 client_win_DataGaps_Scalars.cpp.obj
 client_app_v8datamodel_DataInit_Typed.cpp.obj
-client_app_v8datamodel_DataModelContentDescriptors.cpp.obj
 client_rendering_g3d_glg3dcpp_DepthBlur.cpp.obj
 client_rendering_g3d_glg3dcpp_DepthBlurCtor.cpp.obj
 client_network_DescriptorDictionarySendRecv.cpp.obj
@@ -619,7 +616,6 @@ client_app_v8datamodel_Backpack.cpp.obj
 client_app_v8datamodel_BackpackItemRender.cpp.obj
 client_app_v8datamodel_BadCast.cpp.obj
 client_app_v8datamodel_BodyColors.cpp.obj
-client_app_v8datamodel_BodyForce_computeForce.cpp.obj
 client_app_v8datamodel_BodyMovers.cpp.obj
 libraries_boost_libs_regex_src_cregex.cpp.obj
 libraries_boost_libs_thread_src_recursive_mutex.cpp.obj
@@ -709,7 +705,6 @@ client_app_v8datamodel_Gyro.cpp.obj
 client_app_v8datamodel_Hopper.cpp.obj
 client_app_v8datamodel_HumanoidGetPrimitives.cpp.obj
 client_app_v8datamodel_HumanoidRefPropCtor.cpp.obj
-client_app_humanoid_HumanoidStateColors.cpp.obj
 client_app_v8datamodel_ICameraOwner.cpp.obj
 client_app_v8datamodel_ICharacterSubject.cpp.obj
 client_app_v8datamodel_IEquipable.cpp.obj
@@ -961,7 +956,6 @@ client_app_v8world_RotateJoint.cpp.obj
 client_app_v8world_SimJob.cpp.obj
 client_app_v8world_SimJobStage.cpp.obj
 client_app_v8world_SleepStage.cpp.obj
-client_app_v8world_SleepStage_stepWorldBody.cpp.obj
 client_app_v8world_SpatialBox_unionOf.cpp.obj
 client_app_v8world_SpatialFilter.cpp.obj
 client_app_v8world_SpatialHash.cpp.obj
@@ -991,8 +985,6 @@ client_network_CreatableSharedCountNetwork.cpp.obj
 client_app_v8datamodel_DataModel_getRenderSettings.cpp.obj
 client_network_DirectPhysicsReceiverPacket.cpp.obj
 client_network_FactoryProduct_ctor.cpp.obj
-client_network_FilePacketLogger_OnAttach.cpp.obj
-client_network_FilePacketLogger_WriteLog_UserIDTOString.cpp.obj
 client_network_PlayersFinder_findPlayers.cpp.obj
 client_network_FunctorInst.cpp.obj
 client_network_FunctorInst_00490a60.cpp.obj
@@ -1040,7 +1032,6 @@ client_network_Replicator__0049f200.cpp.obj
 client_app_util_Iterator_notEqual.cpp.obj
 client_network_Replicator__004af9d0.cpp.obj
 client_network_RoundRobinPhysicsSender.cpp.obj
-client_network_RoundRobinSendPhysicsData.cpp.obj
 client_app_reflection_RefPropDescriptor_JointPart.cpp.obj
 client_app_reflection_RefPropDescriptor_Instances.cpp.obj
 client_network_Streaming.cpp.obj
