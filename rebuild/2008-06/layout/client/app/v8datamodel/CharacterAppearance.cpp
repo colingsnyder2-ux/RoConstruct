@@ -9,6 +9,7 @@
 #include "v8datamodel/Decal.h"   // native Decal (ShirtGraphic::apply 005d4240, findFirstChildOfType<Decal> 005d41a0)
 #include <string>
 #include "v8datamodel/BodyColors.h"
+#include "util/Object.h"
 
 namespace RBX
 {
@@ -312,3 +313,14 @@ namespace RBX
 }
 
 template void RBX::Name::callDoDeclare<RBX::sBodyColors>();
+
+namespace RBX
+{
+	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
+	{
+		return Creatable<Instance>::create<Class>();
+	}
+}
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Shirt, RBX::Clothing, RBX::sShirt>::Creator::create() const;

@@ -612,6 +612,7 @@ namespace RBX
 #include "metadata-load/v8xml/SerializerV2.h"
 #include "util/Http.h"
 #include <G3D/System.h>
+#include "ActiveDocView.h"
 
 template void RBX::Reflection::SignalDescImpl<2, void(boost::shared_ptr<RBX::Instance>, int)>::fire(
 	RBX::Reflection::SignalSource*,
@@ -896,3 +897,10 @@ namespace RBX
 	static Reflection::BoundFuncDesc<DataModel, void(), 0> func_ClearMessage(&DataModel::clearUiMessage, "ClearMessage", Reflection::FunctionDescriptor::AnyCaller);   // 007f3640
 	static Reflection::BoundFuncDesc<DataModel, void(), 0> func_SetMessageBrickCount(&DataModel::setUiMessageBrickCount, "SetMessageBrickCount", Reflection::FunctionDescriptor::AnyCaller);   // 007f3670
 }
+
+boost::shared_ptr<RBX::DataModel> getActiveDataModel()
+{
+    return activeDocDataModel;
+}
+
+template class boost::shared_ptr<RBX::DataModel>;

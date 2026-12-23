@@ -43,6 +43,7 @@
 #include "v8tree/PropertyChanged.h"
 #include "v8datamodel/Selection.h"
 #include "v8datamodel/ToolsPart.h"
+#include "Network/PhysicsSenders2008.h"
 
 namespace RBX
 {
@@ -900,4 +901,37 @@ namespace RBX
 	const Reflection::PropDescriptor<PartInstance, float> PartInstance::prop_Transparency("Transparency", "Appearance", &PartInstance::getTransparencyXml, &PartInstance::setTransparency, Reflection::PropertyDescriptor::STANDARD);   // 00976128 (init 007f46f0)
 	const Reflection::PropDescriptor<PartInstance, float> PartInstance::prop_Reflectance("Reflectance", "Appearance", &PartInstance::getReflectance, &PartInstance::setReflectance, Reflection::PropertyDescriptor::STANDARD);   // 0097601c (init 007f4750)
 	const Reflection::PropDescriptor<PartInstance, bool> PartInstance::prop_Locked("Locked", "Behavior", &PartInstance::getPartLocked, &PartInstance::setPartLocked, Reflection::PropertyDescriptor::STANDARD);   // 009760cc (init 007f47b0)
+}
+
+namespace RBX
+{
+	namespace Network
+	{
+		InterpolatingPhysicsReceiver::PartItem::PartItem(const boost::shared_ptr<PartInstance>& part)
+			: part(part),
+			interval(0.0),
+			head(0),
+			count(0)
+		{
+		}
+	}
+}
+
+namespace
+{
+	float physicsResetValue = 2.0f;   // 0093cc40 (INFERRED copy; the exe shares one mutable float with resetPhysicsItem)
+}
+
+namespace RBX
+{
+	namespace Network
+	{
+		PhysicsSender::PartItem::PartItem(boost::shared_ptr<PartInstance> part)
+			: part(part),
+			  lastFrame(),
+			  accumulated(physicsResetValue),
+			  lastSendStep(-1)
+		{
+		}
+	}
 }

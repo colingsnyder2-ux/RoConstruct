@@ -369,3 +369,46 @@ template class RBX::FactoryProduct<class RBX::RotateP,class RBX::JointInstance,R
 template class RBX::FactoryProduct<class RBX::RotateV,class RBX::JointInstance,RBX::sRotateV>;
 template void RBX::Name::callDoDeclare<RBX::sLocalBackpackItem>();
 template boost::shared_ptr<RBX::Reflection::Metadata::Classes> RBX::Creatable<RBX::Instance>::create<RBX::Reflection::Metadata::Classes>();
+
+namespace RBX
+{
+	Snap::Snap(Joint* joint) : DescribedCreatable<Snap, JointInstance, sSnap>(joint) { setName(sSnap); }
+
+	Snap::Snap() : DescribedCreatable<Snap, JointInstance, sSnap>(new SnapJoint()) { setName(sSnap); }
+
+}
+
+namespace RBX
+{
+	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
+	{
+		return Creatable<Instance>::create<Class>();
+	}
+}
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Glue, RBX::JointInstance, RBX::sGlue>::Creator::create() const;
+
+namespace RBX
+{
+	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
+}
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Weld, RBX::JointInstance, RBX::sWeld>::Creator::create() const;
+
+namespace RBX
+{
+	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
+}
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Motor, RBX::JointInstance, RBX::sMotor>::Creator::create() const;
+
+namespace RBX
+{
+	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
+}
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::RotateV, RBX::JointInstance, RBX::sRotateV>::Creator::create() const;
+
+namespace RBX
+{
+	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
+}
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::RotateP, RBX::JointInstance, RBX::sRotateP>::Creator::create() const;

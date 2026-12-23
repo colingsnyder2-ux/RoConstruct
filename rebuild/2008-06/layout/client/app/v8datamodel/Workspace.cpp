@@ -32,6 +32,7 @@
 #include "tool/ShootTools.h"
 #include "tool/GroupDragTool.h"
 #include "tool/PartDragTool.h"
+#include "v8datamodel/Stats.h"
 
 namespace RBX
 {
@@ -476,3 +477,13 @@ template bool TToolVerb<RocketTool, RunStateVerb>::isChecked() const;
 template bool TToolVerb<LaserTool, RunStateVerb>::isChecked() const;
 }
 template class std::auto_ptr<RBX::MouseCommand>;
+
+namespace RBX {
+template boost::shared_ptr<Workspace> shared_from<Workspace>(Workspace*);
+}
+
+namespace RBX
+{
+	template boost::shared_ptr<WorkspaceStatsItem>
+		Creatable<Instance>::create<WorkspaceStatsItem, Workspace*, World*, RunService*>(Workspace*, World*, RunService*);
+}

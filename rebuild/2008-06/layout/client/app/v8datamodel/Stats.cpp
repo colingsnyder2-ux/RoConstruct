@@ -6,6 +6,8 @@
 #include <stdarg.h>
 #include <stdio.h>
 #include "script/Script.h"
+#include <boost/thread/once.hpp>
+#include "v8tree/Service.h"
 
 namespace RBX
 {
@@ -291,3 +293,73 @@ template class boost::_bi::list1<boost::_bi::value<unsigned int const *> >;
 template class boost::_bi::value<unsigned int const *>;
 template class boost::shared_ptr<RBX::Stats::TypedMemItem>;
 template void RBX::Name::callDoDeclare<RBX::Stats::sStats>();
+
+namespace RBX
+{
+	template<class Class> Class* ServiceProvider::create(const Instance* context)
+	{
+		for (const Instance* instance = context; instance; instance = instance->getParent())
+		{
+			if (const ServiceProvider* provider = dynamic_cast<const ServiceProvider*>(instance))
+				return provider->create<Class>();
+		}
+		return NULL;
+	}
+
+	template boost::shared_ptr<Stats::Item> Creatable<Instance>::create<Stats::Item, const char*>(const char*);
+	template Stats::StatsService* ServiceProvider::create<Stats::StatsService>(const Instance* context);
+}
+
+namespace RBX
+{
+
+	template<class Class> size_t ServiceProvider::doGetClassIndex() { static size_t index = newIndex(); return index; }
+	template<class Class> void ServiceProvider::callDoGetClassIndex() { doGetClassIndex<Class>(); }
+	template<class Class> size_t ServiceProvider::getClassIndex()
+	{
+		static boost::once_flag flag = BOOST_ONCE_INIT;
+		boost::call_once(&callDoGetClassIndex<Class>, flag);
+		return doGetClassIndex<Class>();
+	}
+
+	template<class Class> Class* ServiceProvider::find() const
+	{
+		size_t index = getClassIndex<Class>();
+		Class* service;
+		if (index + 1 > serviceArray.size())
+		{
+			serviceArray.resize(index + 1, boost::shared_ptr<Instance>());
+			service = NULL;
+		}
+		else
+		{
+			service = static_cast<Class*>(serviceArray[index].get());
+			if (service != NULL)
+				return service;
+		}
+		boost::shared_ptr<Instance> item = findServiceByClassName(Class::className());
+		if (!item)
+			return NULL;
+		service = static_cast<Class*>(item.get());
+		serviceArray[index] = item;
+		return service;
+	}
+
+	template<class Class> Class* ServiceProvider::create() const
+	{
+		Class* service = find<Class>();
+		if (service == NULL)
+		{
+			boost::shared_ptr<Class> value = Creatable<Instance>::create<Class>();
+			service = value.get();
+			size_t index = getClassIndex<Class>();
+			serviceArray[index] = value;
+			service->setParent(const_cast<ServiceProvider*>(this));
+		}
+		return service;
+	}
+
+}
+
+template boost::shared_ptr<RBX::Stats::Item> boost::shared_dynamic_cast<RBX::Stats::Item, RBX::Instance>(
+	const boost::shared_ptr<RBX::Instance>&);

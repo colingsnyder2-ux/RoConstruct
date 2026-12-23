@@ -7,6 +7,7 @@
 #include <stdexcept>
 #include <string>
 #include <vector>
+#include "util/Object.h"
 
 namespace RBX
 {
@@ -94,4 +95,37 @@ namespace RBX
 		&Sky::drawCelestialBodies,
 		Reflection::PropertyDescriptor::STANDARD);
 
+}
+
+namespace RBX
+{
+	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
+	{
+		return Creatable<Instance>::create<Class>();
+	}
+}
+
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Sky, RBX::Instance,
+    RBX::sSky>::Creator::create() const;
+
+namespace RBX
+{
+
+	Sky::Sky()
+		: drawCelestialBodies(true),
+		numStars(3000)
+	{
+		setName("Sky");
+
+		skyUp = ContentId::fromAssets("Sky\\null_plainsky512_up.jpg");
+		skyLf = ContentId::fromAssets("Sky\\null_plainsky512_lf.jpg");
+		skyRt = ContentId::fromAssets("Sky\\null_plainsky512_rt.jpg");
+		skyBk = ContentId::fromAssets("Sky\\null_plainsky512_bk.jpg");
+		skyFt = ContentId::fromAssets("Sky\\null_plainsky512_ft.jpg");
+		skyDn = ContentId::fromAssets("Sky\\null_plainsky512_dn.jpg");
+	}
 }

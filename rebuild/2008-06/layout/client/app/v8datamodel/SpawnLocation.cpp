@@ -12,6 +12,8 @@
 #include "humanoid/Humanoid2008.h"
 #include "Network/Players.h"
 #include <boost/bind.hpp>
+#include "v8datamodel/PartInstance.h"
+#include "util/Object.h"
 
 namespace RBX
 {
@@ -300,3 +302,14 @@ template class std::_List_val<RBX::SpawnLocation *,std::allocator<RBX::SpawnLoca
 template class std::allocator<std::_List_nod<RBX::SpawnLocation *,std::allocator<RBX::SpawnLocation *> >::_Node *>;
 template class std::allocator<std::_List_nod<RBX::SpawnLocation *,std::allocator<RBX::SpawnLocation *> >::_Node>;
 template class std::list<RBX::SpawnLocation *,std::allocator<RBX::SpawnLocation *> >;
+
+namespace RBX
+{
+	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
+	{
+		return Creatable<Instance>::create<Class>();
+	}
+}
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::SpawnLocation, RBX::PartInstance, RBX::sSpawnLocation>::Creator::create() const;

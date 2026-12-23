@@ -23,6 +23,8 @@
 #include "AppDraw/Draw.h"
 #include "v8datamodel/Clothing.h"           // IModelModifier (defined there)
 #include <algorithm>
+#include "v8datamodel/PVInstance.h"
+#include "util/Object.h"
 
 // 005a4af0
 template boost::shared_ptr<RBX::Stats::TypedStatsItem<int> >
@@ -793,3 +795,14 @@ template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Name const *
 template class std::allocator<std::pair<RBX::Name const * const,RBX::ICreator const *> >;
 template class std::vector<RBX::IModelModifier *,std::allocator<RBX::IModelModifier *> >;
 template class std::vector<RBX::Primitive const *,std::allocator<RBX::Primitive const *> >;
+
+namespace RBX
+{
+	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
+	{
+		return Creatable<Instance>::create<Class>();
+	}
+}
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::ModelInstance, RBX::PVInstance, RBX::sModel>::Creator::create() const;

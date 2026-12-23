@@ -3,6 +3,8 @@
 #include "v8datamodel/Backpack.h"
 #include "v8datamodel/Workspace.h"
 #include "Network/Players.h"
+#include "v8datamodel/Hopper.h"
+#include "util/Object.h"
 extern "C" char g_0083ba4c[];   // INFERRED: unnamed global at 0x0083ba4c in the original
 extern "C" char g_0083ba68[];   // INFERRED: unnamed global at 0x0083ba68 in the original
 extern "C" char g_0083ba70[];   // INFERRED: unnamed global at 0x0083ba70 in the original
@@ -127,3 +129,14 @@ IScriptOwner* Backpack::scriptShouldRun(Script* script)
 }
 
 template class boost::shared_ptr<RBX::GuiItem>;
+
+namespace RBX
+{
+	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
+	{
+		return Creatable<Instance>::create<Class>();
+	}
+}
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Backpack, RBX::Hopper, RBX::sBackpack>::Creator::create() const;

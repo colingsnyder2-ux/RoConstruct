@@ -1174,3 +1174,16 @@ extern "C" void __fastcall fire3_004a0f00(TSignalDesc<Sig3>* self, int unusedEdx
 }
 
 template void SignalDescImpl<2, void(std::string, bool)>::fire(SignalSource*, std::string, bool);
+
+namespace RBX
+{
+	namespace Network
+	{
+		const char sMarker[] = "NetworkMarker"; // 008244f8 (classDescriptor 004b18d0)
+
+		static Reflection::SignalDesc<Marker, void(void)> event_Received("Received");
+
+		extern boost::shared_ptr<Marker> (*nativeReplicatorNewMarker)();
+		boost::shared_ptr<Marker> (*nativeReplicatorNewMarker)() = &Marker::newMarker;
+	}
+}

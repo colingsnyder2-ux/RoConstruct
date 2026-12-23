@@ -38,6 +38,10 @@
 #include "AppLeaves2008/DHTMLWindowService2008.h"
 #include "boost/shared_ptr.hpp"
 #include "reflection/Metadata.h"
+#include "util/Object.h"
+#include <boost/thread/once.hpp>
+#include "v8datamodel/Selection.h"
+#include "util/RunStateOwner.h"
 
 namespace RBX
 {
@@ -824,3 +828,98 @@ template RBX::Reflection::EnumPropDescriptor<class RBX::Soundscape::SoundService
 template RBX::Reflection::EnumPropDescriptor<class RBX::Soundscape::SoundService,enum RBX::Soundscape::ReverbType>::EnumPropDescriptor(char const*, char const*, RBX::Soundscape::ReverbType (RBX::Soundscape::SoundService::*)() const, void (RBX::Soundscape::SoundService::*)(RBX::Soundscape::ReverbType const&), RBX::Reflection::PropertyDescriptor::Functionality);
 template RBX::Reflection::EnumPropDescriptor<class RBX::Soundscape::SoundService,enum RBX::Soundscape::ReverbType>::EnumPropDescriptor(char const*, char const*, RBX::Soundscape::ReverbType (RBX::Soundscape::SoundService::*)(), void (RBX::Soundscape::SoundService::*)(RBX::Soundscape::ReverbType), RBX::Reflection::PropertyDescriptor::Functionality);
 template RBX::Reflection::EnumPropDescriptor<class RBX::Soundscape::SoundService,enum RBX::Soundscape::ReverbType>::EnumPropDescriptor(char const*, char const*, RBX::Soundscape::ReverbType (RBX::Soundscape::SoundService::*)(), void (RBX::Soundscape::SoundService::*)(RBX::Soundscape::ReverbType const&), RBX::Reflection::PropertyDescriptor::Functionality);
+
+void countSounds(const std::map<RBX::Soundscape::SoundId, boost::shared_ptr<RBX::Soundscape::Sound> >& sounds,
+                 size_t& numSounds, size_t& numUnusedSounds)
+{
+	for (std::map<RBX::Soundscape::SoundId, boost::shared_ptr<RBX::Soundscape::Sound> >::const_iterator iter = sounds.begin();
+	     iter != sounds.end(); ++iter)
+	{
+		++numSounds;
+		if (iter->second->refCount == 0)
+			++numUnusedSounds;
+	}
+}
+
+namespace RBX
+{
+	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
+	{
+		return Creatable<Instance>::create<Class>();
+	}
+}
+
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Soundscape::SoundService, RBX::Instance,
+    RBX::Soundscape::sSoundService>::Creator::create() const;
+
+namespace RBX
+{
+	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
+}
+
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Soundscape::SoundChannel, RBX::Instance,
+    RBX::Soundscape::sSoundChannel>::Creator::create() const;
+
+namespace RBX { namespace Reflection {
+template<class T> bool TypedPropertyDescriptor<T>::isWriteOnly() const { return getset->isWriteOnly(); }
+template<class T> void TypedPropertyDescriptor<T>::getVariant(const DescribedBase* instance, Value& value) const { value = getset->getValue(instance); }
+template<class T> void TypedPropertyDescriptor<T>::setVariant(DescribedBase* instance, const Value& value) const { getset->setValue(instance, value.get<T>()); }
+#define INSTANTIATE(T) template bool TypedPropertyDescriptor<T>::isWriteOnly() const; template void TypedPropertyDescriptor<T>::getVariant(const DescribedBase*,Value&) const; template void TypedPropertyDescriptor<T>::setVariant(DescribedBase*,const Value&) const;
+INSTANTIATE(bool)
+INSTANTIATE(float)
+INSTANTIATE(int)
+INSTANTIATE(Soundscape::SoundId)
+#undef INSTANTIATE
+}}
+
+namespace RBX
+{
+template<class Class, class Derived, const char* Name>
+const RBX::Name& FactoryProduct<Class, Derived, Name>::className() { return RBX::Name::declare<Name>(); }
+template<class Class> size_t ServiceProvider::doGetClassIndex() { static size_t index = newIndex(); return index; }
+template<class Class> void ServiceProvider::callDoGetClassIndex() { doGetClassIndex<Class>(); }
+template<class Class> size_t ServiceProvider::getClassIndex() {
+    static boost::once_flag flag = BOOST_ONCE_INIT;
+    boost::call_once(&callDoGetClassIndex<Class>, flag);
+    return doGetClassIndex<Class>();
+}
+template<class Class> Class* ServiceProvider::find() const {
+    size_t index = getClassIndex<Class>();
+    Class* service;
+    if (index + 1 > serviceArray.size()) {
+        serviceArray.resize(index + 1, boost::shared_ptr<Instance>());
+        service = NULL;
+    } else {
+        service = static_cast<Class*>(serviceArray[index].get());
+        if (service != NULL) return service;
+    }
+    boost::shared_ptr<Instance> item = findServiceByClassName(Class::className());
+    if (!item) return NULL;
+    service = static_cast<Class*>(item.get());
+    serviceArray[index] = item;
+    return service;
+}
+template<class Class> Class* ServiceProvider::create() const {
+    Class* service = find<Class>();
+    if (service == NULL) {
+        boost::shared_ptr<Class> value = Creatable<Instance>::create<Class>();
+        service = value.get();
+        size_t index = getClassIndex<Class>();
+        serviceArray[index] = value;
+        service->setParent(const_cast<ServiceProvider*>(this));
+    }
+    return service;
+}
+template<class Class> Class* ServiceProvider::create(const Instance* context) { while (context) { if (const ServiceProvider* provider = dynamic_cast<const ServiceProvider*>(context)) return provider->create<Class>(); context = context->getParent(); } return NULL; }
+}
+
+namespace RBX {
+template Soundscape::SoundService* ServiceProvider::create<Soundscape::SoundService>() const;
+template Soundscape::SoundService* ServiceProvider::create<Soundscape::SoundService>(const Instance*);
+}

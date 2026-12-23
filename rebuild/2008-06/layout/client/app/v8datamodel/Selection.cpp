@@ -20,6 +20,10 @@
 #include <vector>
 #include "reflection/Metadata.h"
 #include "util/Name.h"
+#include "v8tree/Service.h"
+#include "v8datamodel/ModelInstance.h"
+#include "script/Script.h"
+#include "v8datamodel/ChangeHistoryService.h"
 
 namespace RBX
 {
@@ -402,4 +406,35 @@ namespace RBX
 		}
 	}
 
+}
+
+namespace RBX
+{
+	template<class Class> size_t ServiceProvider::doGetClassIndex() { static size_t index = newIndex(); return index; }
+	template<class Class> void ServiceProvider::callDoGetClassIndex() { doGetClassIndex<Class>(); }
+
+	template const Name& Name::declare<sModel>();
+	template const Name& Name::declare<sScript>();
+	template const Name& Name::declare<sLocalScript>();
+	template const Name& Name::declare<sChangeHistoryService>();
+	template size_t ServiceProvider::doGetClassIndex<Selection>();
+	template void ServiceProvider::callDoGetClassIndex<Selection>();
+}
+
+namespace RBX
+{
+template<class C, class D, const char* N>
+FactoryProduct<C,D,N>::FactoryProduct() : D() {}
+template<class C, class D, const char* N>
+DescribedCreatable<C,D,N>::DescribedCreatable() : Reflection::Described<C,N,FactoryProduct<C,D,N> >() {}
+template<class C, class D, const char* N>
+const Name& FactoryProduct<C,D,N>::className() { return Name::declare<N>(); }
+template<class C, class D, const char* N>
+const Name& FactoryProduct<C,D,N>::getClassName() const { return className(); }
+}
+
+namespace RBX {
+template const Name& FactoryProduct<Selection,Instance,sSelection>::getClassName() const;
+template FactoryProduct<Selection,Instance,sSelection>::FactoryProduct();
+template DescribedCreatable<Selection,Instance,sSelection>::DescribedCreatable();
 }

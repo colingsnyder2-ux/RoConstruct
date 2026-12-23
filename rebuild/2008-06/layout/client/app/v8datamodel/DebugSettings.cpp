@@ -28,6 +28,7 @@
 #include "util/StandardOut.h"
 #include <fmod.h>
 #include <fmod_errors.h>
+#include <boost/thread/recursive_mutex.hpp>
 
 namespace RBX
 {
@@ -666,4 +667,21 @@ namespace RBX {
 std::string DebugSettings::glVendor() const { return Render::SpecData().glVendor; }
 std::string DebugSettings::cpu() const { return Render::SpecData().cpu; }
 std::string DebugSettings::resolution() const { return Render::SpecData().resolution; }
+}
+
+namespace RBX
+{
+template<typename Class, const char* ClassName>
+Class& GlobalSettingsItem<Class,ClassName>::singleton() {
+    boost::recursive_mutex::scoped_lock lock(GlobalSettings::mutex);
+    if (!sing) {
+        boost::shared_ptr<Class> item = Creatable<Instance>::create<Class>();
+        item->setParent(GlobalSettings::singleton().get());
+    }
+    return *static_cast<Class*>(sing);
+}
+}
+
+namespace RBX {
+template DebugSettings& GlobalSettingsItem<DebugSettings,sDebugSettings>::singleton();
 }

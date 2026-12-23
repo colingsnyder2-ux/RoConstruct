@@ -611,3 +611,19 @@ template boost::shared_ptr<RBX::VelocityMotor> RBX::Creatable<RBX::Instance>::cr
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::MotorFeature, RBX::Feature, RBX::sMotorFeature>::Creator::create() const;
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Hole, RBX::Feature, RBX::sHole>::Creator::create() const;
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::VelocityMotor, RBX::JointInstance, RBX::sVelocityMotor>::Creator::create() const;
+
+namespace RBX { extern char sChangeHistoryService[]; }
+// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
+
+namespace RBX
+{
+	// The DescribedCreatable(Arg0Type) template body is defined inline in reflection/reflection.h.
+}
+
+namespace RBX
+{
+	static Reflection::BoundFuncDesc<ChangeHistoryService, void(bool), 1> desc_SetEnabled(&ChangeHistoryService::setEnabled, "SetEnabled", "state", Reflection::FunctionDescriptor::AnyCaller);   // 00975a40
+	static Reflection::BoundFuncDesc<ChangeHistoryService, void(std::string), 1> desc_SetWaypoint(&ChangeHistoryService::setWaypoint, "SetWaypoint", "name", Reflection::FunctionDescriptor::AnyCaller);   // 009759f8
+	static Reflection::BoundFuncDesc<ChangeHistoryService, void(), 0> desc_Redo(&ChangeHistoryService::play, "Redo", Reflection::FunctionDescriptor::AnyCaller);   // 00975b48
+	static Reflection::BoundFuncDesc<ChangeHistoryService, void(), 0> desc_Undo(&ChangeHistoryService::unplay, "Undo", Reflection::FunctionDescriptor::AnyCaller);   // 00975ac8
+}
