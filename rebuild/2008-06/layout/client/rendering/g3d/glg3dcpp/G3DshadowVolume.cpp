@@ -2,9 +2,9 @@
 #line 1 ".\\glg3dcpp\\shadowVolume.cpp"
 /**
  @file shadowVolume.cpp
- 
+
  @maintainer Morgan McGuire, morgan@graphics3d.com
- 
+
  @created 2001-12-16
  @edited  2004-07-05
  */
@@ -67,7 +67,7 @@ static void vertexCopy(
     const Array<Vector3>& _source,
     Array<Vector4>&       _dest) {
 
-    alwaysAssertM(_source.size() <= _dest.size(), 
+    alwaysAssertM(_source.size() <= _dest.size(),
         "Destination array must be at least as large as source");
 
     // Extract the underlying pointers for speed
@@ -93,7 +93,7 @@ static void vertexExtrude(
     const Vector4&          L) {
 
     debugAssert(L.w == 1.0);
-    
+
     // Extract arrays for efficiency
     const Vector3* source = _source.getCArray();
     Vector4*       dest   = _dest.getCArray() + shift;
@@ -107,7 +107,7 @@ static void vertexExtrude(
 }
 
 void markShadows(
-    RenderDevice*           renderDevice, 
+    RenderDevice*           renderDevice,
     const PosedModelRef&    model,
     const Vector4&          light) {
 
@@ -143,7 +143,7 @@ void markShadows(
 
     int numPts;
     int n = vertexArray.size();
-        
+
     // Directional lights need all of the vertices plus one at
     // infinity.  Point lights need a full copy of the object
     // at infinity.
@@ -208,7 +208,7 @@ void markShadows(
         if (! backface[f]) {
             index.append(face.vertexIndex[0], face.vertexIndex[1], face.vertexIndex[2]);
         } else if (! directional) {
-            // Point light requires dark cap as well 
+            // Point light requires dark cap as well
             index.append(face.vertexIndex[0] + n, face.vertexIndex[1] + n, face.vertexIndex[2] + n);
         }
     }

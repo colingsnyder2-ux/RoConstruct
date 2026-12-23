@@ -251,13 +251,13 @@ void GPUProgram::getProgramError(int& pos, const unsigned char*& msg) const {
 void GPUProgram::reload(const std::string& _code) {
     std::string code = _code;
 
-    // If a syntax error occurs while loading the shader we want to break.  
+    // If a syntax error occurs while loading the shader we want to break.
     // However, it makes no sense to break in this loading code when the
     // error is really in the shader code.  To hack this under MSVC we print
     // out the error as if it were a MSVC error so double clicking will take
     // us there, then break in this code.  To reload the shader we jump back
     // to the top of the loading routine and try again.
-     
+
     bool reloadFromFile = (code == "");
 
     bool ignore = false;
@@ -265,11 +265,11 @@ void GPUProgram::reload(const std::string& _code) {
 LOADSHADER:
 
     if (reloadFromFile) {
- 
+
         if (fileExists(filename)) {
             code = readFileAsString(filename);
         } else {
-            error("Critical Error", 
+            error("Critical Error",
                 std::string("Cannot locate file \"") + filename + "\" to reload it.", true);
             exit(-1);
         }
@@ -355,7 +355,7 @@ LOADSHADER:
                 ////////////////////////////////////////////////////////////////////////////
                 //                                                                        //
                 //                              PUSH  F4                                  //
-                //                                                                        // 
+                //                                                                        //
                 //   If your program breaks on this line in debug mode under Windows,     //
                 //   go to the MSVC Debug window and click on the error message (or       //
                 //   just press F4 be taken to the error line in your shader.             //
@@ -413,7 +413,7 @@ void GPUProgram::setArgs(RenderDevice* renderDevice, const ArgList& args) {
     // Iterate through formal bindings
     for (int b = 0; b < bindingTable.bindingArray.size(); ++b) {
         const BindingTable::Binding& binding = bindingTable.bindingArray[b];
-        
+
         if (binding.source == VARIABLE) {
             ++numVariables;
             alwaysAssertM(args.argTable.containsKey(binding.name),
@@ -473,7 +473,7 @@ void GPUProgram::setArgs(RenderDevice* renderDevice, const ArgList& args) {
             // See if this arg was in the formal binding list
 
             bool foundArgument = false;
-            
+
             for (int b = 0; b < bindingTable.bindingArray.size(); ++b) {
                 if (bindingTable.bindingArray[b].name == arg->key) {
                     foundArgument = true;
@@ -481,7 +481,7 @@ void GPUProgram::setArgs(RenderDevice* renderDevice, const ArgList& args) {
                 }
             }
 
-            debugAssertM(foundArgument, 
+            debugAssertM(foundArgument,
                 std::string("Unused GPU program argument specified: \"") + arg->key + "\".");
 
             ++arg;
@@ -610,7 +610,7 @@ void GPUProgram::BindingTable::parseVariable(TextInput& ti) {
     if (! CgType(t.string(), type)) {
         alwaysAssertM(false, std::string("Unsupported type: \"") + t.string() + "\"");
     }
-    
+
     t = ti.peek();
     if (t.type() != Token::SYMBOL) {
 		goto abort;
@@ -659,7 +659,7 @@ void GPUProgram::BindingTable::parseVariable(TextInput& ti) {
 			goto abort;
 		}
 
-    } else if ((t.type() == Token::SYMBOL) && (t.string() == ":")) {        
+    } else if ((t.type() == Token::SYMBOL) && (t.string() == ":")) {
         // Unused variable; must be present but is not bound
 
         Binding binding;
@@ -708,7 +708,7 @@ void GPUProgram::BindingTable::parseConstant(TextInput& ti) {
                 for (int i = 0; i < 4; ++i) {
                     t = ti.peek();
                     if (t.type() == Token::NUMBER) {
-                        binding.vector[i] = ti.readNumber(); 
+                        binding.vector[i] = ti.readNumber();
                     }
                 }
                 bindingArray.append(binding);
@@ -721,14 +721,14 @@ void GPUProgram::BindingTable::parse(const std::string& code) {
     bindingArray.resize(0);
 
     TextInput ti(TextInput::FROM_STRING, code);
-    
+
     while (ti.hasMore()) {
         Token t = ti.read();
         // Scan for "#"
         while (! symbolMatch(t, "#") && ti.hasMore()) {
             t = ti.read();
         }
-    
+
         if (ti.hasMore()) {
             // Read the comment line
             Token t = ti.peek();
@@ -739,7 +739,7 @@ void GPUProgram::BindingTable::parse(const std::string& code) {
                     parseVariable(ti);
 
                 } else if (t.string() == "const") {
-                    
+
                     parseConstant(ti);
 
                 }

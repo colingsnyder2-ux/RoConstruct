@@ -92,13 +92,13 @@ namespace boost { namespace program_options {
 
     using namespace std;
     using namespace boost::program_options::command_line_style;
-    
+
     invalid_command_line_syntax::
     invalid_command_line_syntax(const std::string& tokens, kind_t kind)
     : invalid_syntax(tokens, error_message(kind)), m_kind(kind)
     {}
 
-    std::string 
+    std::string
     invalid_command_line_syntax::error_message(kind_t kind)
     {
         // Initially, store the message in 'const char*' variable,
@@ -130,7 +130,7 @@ namespace boost { namespace program_options {
         return msg;
     }
 
-    invalid_command_line_syntax::kind_t 
+    invalid_command_line_syntax::kind_t
     invalid_command_line_syntax::kind() const
     {
         return m_kind;
@@ -165,37 +165,37 @@ namespace boost { namespace program_options { namespace detail {
     void
     cmdline::init(const std::vector<std::string>& args)
     {
-        this->args = args;        
+        this->args = args;
         m_style = command_line_style::default_style;
         m_desc = 0;
         m_positional = 0;
         m_allow_unregistered = false;
     }
 
-    void 
+    void
     cmdline::style(int style)
     {
-        if (style == 0) 
-            style = default_style;        
+        if (style == 0)
+            style = default_style;
 
         check_style(style);
         this->m_style = style_t(style);
     }
-    
-    void 
+
+    void
     cmdline::allow_unregistered()
     {
         this->m_allow_unregistered = true;
     }
 
-    void 
+    void
     cmdline::check_style(int style) const
     {
-        bool allow_some_long = 
+        bool allow_some_long =
             (style & allow_long) || (style & allow_long_disguise);
 
         const char* error = 0;
-        if (allow_some_long && 
+        if (allow_some_long &&
             !(style & long_allow_adjacent) && !(style & long_allow_next))
             error = "style disallows parameters for long options";
 
@@ -214,13 +214,13 @@ namespace boost { namespace program_options { namespace detail {
         // -f will mean the same as -foo
     }
 
-    void 
+    void
     cmdline::set_options_description(const options_description& desc)
     {
         m_desc = &desc;
     }
 
-    void 
+    void
     cmdline::set_positional_options(
         const positional_options_description& positional)
     {
@@ -244,7 +244,7 @@ namespace boost { namespace program_options { namespace detail {
         // So, after vector is returned, we validate them.
         assert(m_desc);
 
-        vector<style_parser> style_parsers;      
+        vector<style_parser> style_parsers;
 
         if (m_style_parser)
             style_parsers.push_back(m_style_parser);
@@ -292,15 +292,15 @@ namespace boost { namespace program_options { namespace detail {
                     // if appropriate.
                     finish_option(next.back(), args);
                     for (unsigned j = 0; j < next.size(); ++j)
-                        result.push_back(next[j]);                    
+                        result.push_back(next[j]);
                 }
-                                
+
                 if (args.size() != current_size) {
                     ok = true;
-                    break;                
-                } 
+                    break;
+                }
             }
-            
+
             if (!ok) {
                 option opt;
                 opt.value.push_back(args[0]);
@@ -340,13 +340,13 @@ namespace boost { namespace program_options { namespace detail {
     void
     cmdline::finish_option(option& opt,
                            vector<string>& other_tokens)
-    {                                    
+    {
         if (opt.string_key.empty())
             return;
 
         // First check that the option is valid, and get its description.
         // TODO: case-sensitivity.
-        const option_description* xd = 
+        const option_description* xd =
             m_desc->find_nothrow(opt.string_key, (m_style & allow_guessing));
 
         if (!xd)
@@ -356,7 +356,7 @@ namespace boost { namespace program_options { namespace detail {
                 return;
             } else {
                 boost::throw_exception(unknown_option(opt.string_key));
-            }                
+            }
         }
         const option_description& d = *xd;
 
@@ -373,19 +373,19 @@ namespace boost { namespace program_options { namespace detail {
 
         unsigned min_tokens = d.semantic()->min_tokens();
         unsigned max_tokens = d.semantic()->max_tokens();
-        
+
         unsigned present_tokens = opt.value.size() + other_tokens.size();
-        
+
         if (present_tokens >= min_tokens)
         {
             if (!opt.value.empty() && max_tokens == 0) {
                 throw invalid_command_line_syntax(opt.string_key,
-                    invalid_command_line_syntax::extra_parameter);                                                                
+                    invalid_command_line_syntax::extra_parameter);
             }
-            
+
             max_tokens -= opt.value.size();
 
-            // Everything's OK, move the values to the result.            
+            // Everything's OK, move the values to the result.
             for(;!other_tokens.empty() && max_tokens--; ) {
                 opt.value.push_back(other_tokens[0]);
                 opt.original_tokens.push_back(other_tokens[0]);
@@ -395,18 +395,18 @@ namespace boost { namespace program_options { namespace detail {
         else
         {
             throw invalid_command_line_syntax(opt.string_key,
-                invalid_command_line_syntax::missing_parameter); 
+                invalid_command_line_syntax::missing_parameter);
 
         }
     }
 
-    std::vector<option> 
+    std::vector<option>
     cmdline::parse_long_option(std::vector<string>& args)
     {
         vector<option> result;
         const std::string& tok = args[0];
         if (tok.size() >= 3 && tok[0] == '-' && tok[1] == '-')
-        {   
+        {
             string name, adjacent;
 
             string::size_type p = tok.find('=');
@@ -433,12 +433,12 @@ namespace boost { namespace program_options { namespace detail {
         return result;
     }
 
-    std::vector<option> 
+    std::vector<option>
     cmdline::parse_short_option(std::vector<string>& args)
     {
         const std::string& tok = args[0];
         if (tok.size() >= 2 && tok[0] == '-' && tok[1] != '-')
-        {   
+        {
             vector<option> result;
 
             string name = tok.substr(0,2);
@@ -451,7 +451,7 @@ namespace boost { namespace program_options { namespace detail {
             // of token is considered to be value, not further grouped
             // option.
             for(;;) {
-                const option_description* d 
+                const option_description* d
                     = m_desc->find_nothrow(name, false);
 
                 // FIXME: check for 'allow_sticky'.
@@ -471,14 +471,14 @@ namespace boost { namespace program_options { namespace detail {
                     name = string("-") + adjacent[0];
                     adjacent.erase(adjacent.begin());
                 } else {
-                    
+
                     option opt;
                     opt.string_key = name;
                     opt.original_tokens.push_back(tok);
                     if (!adjacent.empty())
                         opt.value.push_back(adjacent);
                     result.push_back(opt);
-                    args.erase(args.begin());                    
+                    args.erase(args.begin());
                     break;
                 }
             }
@@ -487,13 +487,13 @@ namespace boost { namespace program_options { namespace detail {
         return std::vector<option>();
     }
 
-    std::vector<option> 
+    std::vector<option>
     cmdline::parse_dos_option(std::vector<string>& args)
     {
         vector<option> result;
         const std::string& tok = args[0];
         if (tok.size() >= 2 && tok[0] == '/')
-        {   
+        {
             string name = "-" + tok.substr(1,1);
             string adjacent = tok.substr(2);
 
@@ -508,15 +508,15 @@ namespace boost { namespace program_options { namespace detail {
         return result;
     }
 
-    std::vector<option> 
+    std::vector<option>
     cmdline::parse_disguised_long_option(std::vector<string>& args)
     {
         const std::string& tok = args[0];
-        if (tok.size() >= 2 && 
+        if (tok.size() >= 2 &&
             ((tok[0] == '-' && tok[1] != '-') ||
-             ((m_style & allow_slash_for_short) && tok[0] == '/')))            
+             ((m_style & allow_slash_for_short) && tok[0] == '/')))
         {
-            if (m_desc->find_nothrow(tok.substr(1, tok.find('=')-1), 
+            if (m_desc->find_nothrow(tok.substr(1, tok.find('=')-1),
                                      m_style & allow_guessing)) {
                 args[0].insert(0, "-");
                 if (args[0][1] == '/')
@@ -527,7 +527,7 @@ namespace boost { namespace program_options { namespace detail {
         return vector<option>();
     }
 
-    std::vector<option> 
+    std::vector<option>
     cmdline::parse_terminator(std::vector<std::string>& args)
     {
         vector<option> result;
@@ -545,7 +545,7 @@ namespace boost { namespace program_options { namespace detail {
         return result;
     }
 
-    std::vector<option> 
+    std::vector<option>
     cmdline::handle_additional_parser(std::vector<std::string>& args)
     {
         vector<option> result;
@@ -561,13 +561,13 @@ namespace boost { namespace program_options { namespace detail {
         return result;
     }
 
-    void 
+    void
     cmdline::set_additional_parser(additional_parser p)
     {
         m_additional_parser = p;
     }
 
-    void 
+    void
     cmdline::extra_style_parser(style_parser s)
     {
         m_style_parser = s;

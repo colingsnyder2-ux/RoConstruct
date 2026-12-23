@@ -81,8 +81,8 @@ namespace RBX
 	G3D::Ray MouseCommand::getUnitMouseRay(const UIEvent& uiEvent, ICameraOwner* _workspace)
 	{
 		return _workspace->getGCamera().worldRay(
-			uiEvent.mousePosition.x, 
-			uiEvent.mousePosition.y, 
+			uiEvent.mousePosition.x,
+			uiEvent.mousePosition.y,
 			G3D::Rect2D::xyxy(0.0f, 0.0f, uiEvent.windowSize.x, uiEvent.windowSize.y)
 		);
 	}
@@ -139,7 +139,7 @@ namespace RBX
 			if (dynamic_cast<ISelectable3d*>(current))
 				top = current;
 		}
-		
+
 		return top;
 	}
 }

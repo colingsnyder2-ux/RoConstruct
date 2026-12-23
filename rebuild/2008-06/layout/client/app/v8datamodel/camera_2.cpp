@@ -30,11 +30,11 @@ namespace RBX
 {
 	char sCamera[] = "Camera";
 
-	static Reflection::EnumPropDescriptor<Camera, Camera::CameraType> desc_cameraType("CameraType", "Camera", &Camera::getCameraType, &Camera::setCameraType, Reflection::PropertyDescriptor::STANDARD); 
+	static Reflection::EnumPropDescriptor<Camera, Camera::CameraType> desc_cameraType("CameraType", "Camera", &Camera::getCameraType, &Camera::setCameraType, Reflection::PropertyDescriptor::STANDARD);
 	static Reflection::PropDescriptor<Camera, G3D::CoordinateFrame> desc_CoordFrame("CoordinateFrame", "Data", &Camera::getCameraCoordinateFrame, &Camera::setCameraCoordinateFrameNoLerp, Reflection::PropertyDescriptor::STREAMING);
 	static Reflection::PropDescriptor<Camera, G3D::CoordinateFrame> desc_Focus("Focus", "Data", &Camera::getCameraFocus, &Camera::setCameraFocus, Reflection::PropertyDescriptor::STREAMING);
 	static Reflection::RefPropDescriptor<Camera, Instance> cameraSubjectProp("CameraSubject", "Camera", &Camera::getCameraSubjectInstance, &Camera::setCameraSubject, Reflection::PropertyDescriptor::STANDARD);
-	
+
 	Reflection::EnumDesc<Camera::CameraType>::EnumDesc()
 		: EnumDescriptor("CameraType", typeid(Camera::CameraType))
 	{
@@ -122,12 +122,12 @@ namespace RBX
 
 		if (newDistance < min && currentDistance == min)
 			return false;
-		
+
 		if (newDistance > max && currentDistance == max)
 			return false;
 
 		newDistance = G3D::min(max, G3D::max(min, newDistance));
-		
+
 		lookVector *= newDistance;
 		cameraGoal.translation = cameraFocus.translation - (lookVector / currentDistance);
 
@@ -236,7 +236,7 @@ namespace RBX
 				updateFocus();
 				break;
 			}
-			case ATTACH_CAMERA: 
+			case ATTACH_CAMERA:
 			{
 				G3D::Vector3 delta = cameraGoal.translation - cameraFocus.translation;
 				float distance = delta.xz().length();
@@ -262,7 +262,7 @@ namespace RBX
 				float distance = delta.xz().length();
 
 				updateFocus();
-			
+
 				G3D::Vector2 direction = (cameraFocus.translation.xz() - cameraGoal.translation.xz()).direction() * distance;
 				cameraGoal.translation = cameraFocus.translation - G3D::Vector3(direction.x, delta.y, direction.y);
 
@@ -381,7 +381,7 @@ namespace RBX
 		if (in > 0.0f)
 		{
 			currentDistance = G3D::max<float>(currentDistance / (1.0 + in * ZOOM_FACTOR), distanceMin());
-		} 	
+		}
 		else if (in < 0.0f)
 		{
 			return G3D::min<float>(currentDistance * (1.0 - in * ZOOM_FACTOR), distanceMax());

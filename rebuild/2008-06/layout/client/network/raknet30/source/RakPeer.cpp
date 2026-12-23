@@ -1096,8 +1096,8 @@ bool RakPeer::RPC( const char* uniqueID, const char *data, unsigned int bitLengt
 		remoteSystemIndex=GetIndexFromSystemAddress( systemAddress, false );
 		if (remoteSystemIndex!=(unsigned)-1 &&
 			remoteSystemList[remoteSystemIndex].isActive &&
-			remoteSystemList[remoteSystemIndex].connectMode!=RemoteSystemStruct::DISCONNECT_ASAP && 
-			remoteSystemList[remoteSystemIndex].connectMode!=RemoteSystemStruct::DISCONNECT_ASAP_SILENTLY && 
+			remoteSystemList[remoteSystemIndex].connectMode!=RemoteSystemStruct::DISCONNECT_ASAP &&
+			remoteSystemList[remoteSystemIndex].connectMode!=RemoteSystemStruct::DISCONNECT_ASAP_SILENTLY &&
 			remoteSystemList[remoteSystemIndex].connectMode!=RemoteSystemStruct::DISCONNECT_ON_NO_ACK)
 		{
 			sendList[0]=remoteSystemIndex;
@@ -1266,7 +1266,7 @@ bool RakPeer::RPC( const char* uniqueID, const char *data, unsigned int bitLengt
 		blockOnRPCReply=false;
 	}
 
-	return true;	
+	return true;
 }
 
 // 2008 native headers, with simulator fields; complete ABI and runtime unverified.
@@ -1336,8 +1336,8 @@ bool RakPeer::SendImmediate( char *data, int numberOfBitsToSend, PacketPriority 
 		remoteSystemIndex=GetIndexFromSystemAddress( systemAddress, true );
 		if (remoteSystemIndex!=(unsigned)-1 &&
 			remoteSystemList[remoteSystemIndex].isActive &&
-			remoteSystemList[remoteSystemIndex].connectMode!=RemoteSystemStruct::DISCONNECT_ASAP && 
-			remoteSystemList[remoteSystemIndex].connectMode!=RemoteSystemStruct::DISCONNECT_ASAP_SILENTLY && 
+			remoteSystemList[remoteSystemIndex].connectMode!=RemoteSystemStruct::DISCONNECT_ASAP &&
+			remoteSystemList[remoteSystemIndex].connectMode!=RemoteSystemStruct::DISCONNECT_ASAP_SILENTLY &&
 			remoteSystemList[remoteSystemIndex].connectMode!=RemoteSystemStruct::DISCONNECT_ON_NO_ACK)
 		{
 			sendList[0]=remoteSystemIndex;
@@ -1546,7 +1546,7 @@ bool RakPeer::RunUpdateCycle( void )
 		}
 		while ( gotData>0 ); // Read until there is nothing left
 	}
-	
+
 	timeNS=0;
 	timeMS=0;
 
@@ -1658,7 +1658,7 @@ bool RakPeer::RunUpdateCycle( void )
 	if (rcsFirst)
 		requestedConnectionList.CancelReadLock(rcsFirst);
 
-	 
+
 	// remoteSystemList in network thread
 	for ( remoteSystemIndex = 0; remoteSystemIndex < maximumNumberOfPeers; ++remoteSystemIndex )
 	//for ( remoteSystemIndex = 0; remoteSystemIndex < remoteSystemListSize; ++remoteSystemIndex )
@@ -2134,7 +2134,7 @@ bool RakPeer::RunUpdateCycle( void )
 							packet->bitSize = bitSize;
 							packet->systemAddress = systemAddress;
 							packet->systemIndex = ( SystemIndex ) remoteSystemIndex;
-							AddPacketToProducer(packet);					
+							AddPacketToProducer(packet);
 						}
 						else
 						{

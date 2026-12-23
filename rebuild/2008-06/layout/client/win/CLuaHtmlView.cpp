@@ -8,7 +8,7 @@
 #include <G3D/format.h>
 #include "v8datamodel/DataModel.h"
 
-namespace 
+namespace
 {
 // 00565950 (ICF-shared): what the event handler calls once the binder is gone.
 bool ignoreChange()

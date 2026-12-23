@@ -15,7 +15,7 @@
 #include "v8world/JointBuilder.h"
 
 namespace RBX {
-World::World() : 
+World::World() :
 		throttlePercentage(100.0f),
         contactManager(new ContactManager(this)),
 		jointStage(new CleanStage(NULL, this)), // 005ea920: first 2008 stage is a CleanStage 0064a310 (new 0x10); it news the JointStage
@@ -46,7 +46,7 @@ World::~World()
 		RBXASSERT(numContacts == 0);
 		RBXASSERT(primitives.size() == 0);
 		RBXASSERT(breakableJoints.size() == 0);
-		
+
 		delete jointStage;
 		delete contactManager;
 	}

@@ -118,7 +118,7 @@ void GModuleManager::clear() {
     endLock();
 
 void GModuleManager::getPosedModel(
-    Array<PosedModelRef>& posedArray, 
+    Array<PosedModelRef>& posedArray,
     Array<PosedModel2DRef>& posed2DArray) {
 
     ITERATOR(array[i]->getPosedModel(posedArray, posed2DArray));
@@ -156,11 +156,11 @@ bool GModuleManager::onEvent(const GEvent& event, GModuleManagerRef& a, GModuleM
 
         // Process each, interlaced
         for (int k = 0; k < 2; ++k) {
-            Array<GModuleRef>& array = 
+            Array<GModuleRef>& array =
                 (k == 0) ?
                     a->m_moduleArray[p] :
                     b->m_moduleArray[p];
-                
+
             for (int i = array.size() - 1; i >= 0; --i) {
                 if (array[i]->onEvent(event)) {
                     b->endLock();
@@ -171,7 +171,7 @@ bool GModuleManager::onEvent(const GEvent& event, GModuleManagerRef& a, GModuleM
         }
 
     }
-    
+
     b->endLock();
     a->endLock();
 

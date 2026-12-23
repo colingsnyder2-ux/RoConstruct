@@ -519,7 +519,7 @@ namespace RBX {
 			raiseAdded(shared);
 		}
 	}
-	
+
 
 	void Selection::clearSelection()
 	{
@@ -536,7 +536,7 @@ namespace RBX {
 	void Selection::setSelection(Instance* instance)
 	{
 		boost::shared_ptr<Instance> inst = shared_from(instance);
-		
+
 		while (selection->size() > 0)
 		{
 			boost::shared_ptr<Instance> item = selection->back();

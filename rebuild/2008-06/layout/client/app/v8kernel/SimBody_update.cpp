@@ -28,7 +28,7 @@ namespace RBX {
 		  }
 		public:
 			Body *body;
-            float scalarAt4; 
+            float scalarAt4;
 			bool dirty;
 			PV pv;
 			Quaternion qOrientation;
@@ -49,7 +49,7 @@ namespace RBX {
 			void accumulateForceCofm(const G3D::Vector3& _force)
 			{
 				updateIfDirty();
-				force += _force;	
+				force += _force;
 			};
 			inline static G3D::Vector3 accumulateInline(const G3D::Vector3& _force, const G3D::Vector3& pvWorld, const G3D::Vector3& worldPos)
 			{
@@ -65,7 +65,7 @@ namespace RBX {
 			void accumulateTorque(const G3D::Vector3& _torque)
 			{
 				updateIfDirty();
-				torque += _torque;	
+				torque += _torque;
 			}
 			void SimBody::resetAccumulators()
 			{
@@ -85,7 +85,7 @@ namespace RBX{
 			int kernelIndex;
             int indexAt4;
             void* pointerAt8;
-            bool flagAtC; 
+            bool flagAtC;
 			KernelIndex::KernelIndex():kernelIndex(-1), indexAt4(-1), pointerAt8(0), flagAtC(false) {}
 			KernelIndex::~KernelIndex() {do { if ( RBX::Debugable::assertAction == RBX::Debugable::CrashOnAssert ) if ( !(kernelIndex == -1) ) RBX::Debugable::doCrash();; } while (0);}
 	};
@@ -140,7 +140,7 @@ namespace RBX {
 				return stateIndex;
 			}
 			int numChildren() const {return children.size();}
-			RBX::Body* getChild(int index) {return children[index];} 
+			RBX::Body* getChild(int index) {return children[index];}
 			inline RBX::Body* getParent() const
 			{
 				return parent;
@@ -255,7 +255,7 @@ namespace RBX {
 			void setMeInParent(RBX::Link*);
 			void setMeInParent(const G3D::CoordinateFrame& _meInParent);
 			void setMass(float _mass);
-			__declspec(noinline) void setMoment(const G3D::Matrix3& _momentInBody) 
+			__declspec(noinline) void setMoment(const G3D::Matrix3& _momentInBody)
 			{
 				if (moment != _momentInBody)
 				{

@@ -138,9 +138,9 @@ void RbxEntity::collect(Camera* camera,Light* light,std::vector<ShadowCaster*>& 
         AxisAlignedBox aabb;
         const Vector3* corners=camera->getWorldSpaceCorners();
         Vector3 min,max;
-        
+
         const Vector3& dir=light->getDerivedDirection();
-        
+
         Vector3 extrude=dir*-10000.0f;
         const Vector3& e=extrude;
         const Vector3& c0=corners[0];

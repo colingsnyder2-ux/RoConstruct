@@ -2,9 +2,9 @@
 #line 1 ".\\glg3dcpp\\Shader.cpp"
 /**
  @file Shader.cpp
- 
+
  @maintainer Morgan McGuire, morgan@graphics3d.com
- 
+
  @created 2004-04-24
  @edited  2006-02-15
  */
@@ -30,7 +30,7 @@ bool Shader::ok() const {
 
 bool Shader::supportsPixelShaders() {
     return
-        GLCaps::supports_GL_ARB_shader_objects() && 
+        GLCaps::supports_GL_ARB_shader_objects() &&
         GLCaps::supports_GL_ARB_shading_language_100() &&
         GLCaps::supports_GL_ARB_fragment_shader();
 }
@@ -38,7 +38,7 @@ bool Shader::supportsPixelShaders() {
 
 bool Shader::supportsVertexShaders() {
     return
-        GLCaps::supports_GL_ARB_shader_objects() && 
+        GLCaps::supports_GL_ARB_shader_objects() &&
         GLCaps::supports_GL_ARB_shading_language_100() &&
         GLCaps::supports_GL_ARB_vertex_shader();
 }
@@ -169,7 +169,7 @@ void VertexAndPixelShader::GPUShader::replaceG3DSize(std::string& code, std::str
     Set<std::string>::Iterator current = newUniforms.begin();
     const Set<std::string>::Iterator end = newUniforms.end();
     while (current != end) {
-        uniformString += "uniform vec4 " + *current + "; "; 
+        uniformString += "uniform vec4 " + *current + "; ";
         ++current;
     }
 }
@@ -179,12 +179,12 @@ void VertexAndPixelShader::GPUShader::init(
 	const std::string&	name,
 	const std::string&	code,
 	bool				_fromFile,
-	bool				debug,	
+	bool				debug,
 	GLenum				glType,
 	const std::string&	type,
     UseG3DUniforms      uniforms) {
 
-    std::string uniformString = 
+    std::string uniformString =
         STR(
         uniform mat4 g3d_WorldToObjectMatrix;
         uniform mat4 g3d_ObjectToWorldMatrix;
@@ -224,7 +224,7 @@ void VertexAndPixelShader::GPUShader::init(
 				_code = readFileAsString(_name);
 			} else {
 				_ok = false;
-				_messages = format("Could not load shader file \"%s\".", 
+				_messages = format("Could not load shader file \"%s\".",
 					_name.c_str());
 			}
         } else {
@@ -348,9 +348,9 @@ VertexAndPixelShader::VertexAndPixelShader(
 
 	vertexShader.init(vsFilename, vsCode, vsFromFile, debug, GL_VERTEX_SHADER_ARB, "Vertex Shader", uniforms);
 	pixelShader.init(psFilename, psCode, psFromFile, debug, GL_FRAGMENT_SHADER_ARB, "Pixel Shader", uniforms);
-    
+
     _vertCompileMessages += vertexShader.messages();
-    _messages += 
+    _messages +=
 		std::string("Compiling ") + vertexShader.shaderType() + " " + vsFilename + NEWLINE +
 		vertexShader.messages() + NEWLINE + NEWLINE;
     if (! vertexShader.ok()) {
@@ -359,9 +359,9 @@ VertexAndPixelShader::VertexAndPixelShader(
 
     if (! pixelShader.ok()) {
         _ok = false;
-    }    
+    }
     _fragCompileMessages += pixelShader.messages();
-    _messages += 
+    _messages +=
 		std::string("Compiling ") + pixelShader.shaderType() + " " + psFilename + NEWLINE +
 		pixelShader.messages() + NEWLINE + NEWLINE;
 
@@ -511,7 +511,7 @@ void VertexAndPixelShader::addUniformsFromCode(const std::string& code) {
                     found = true;
                     break;
                 }
-            } 
+            }
 
             if (! found) {
                 // Add the definition
@@ -553,21 +553,21 @@ void VertexAndPixelShader::computeUniformArray() {
     uniformArray.resize(0);
 
     GLcharARB* name = (GLcharARB *) malloc(maxLength * sizeof(GLcharARB));
-    
+
     // Loop over glGetActiveUniformARB and store the results away.
     for (int i = 0; i < uniformCount; ++i) {
 
         GLint size;
         GLenum type;
 
-	    glGetActiveUniformARB(glProgramObject(), 
+	    glGetActiveUniformARB(glProgramObject(),
             i, maxLength, NULL, &size, &type, name);
 
         uniformArray.next().name = name;
 
         uniformArray.last().location = glGetUniformLocationARB(glProgramObject(), name);
-        
-        bool isGLBuiltIn = (uniformArray.last().location == -1) || 
+
+        bool isGLBuiltIn = (uniformArray.last().location == -1) ||
             ((strlen(name) > 3) && beginsWith(std::string(name), "gl_"));
 
         uniformArray.last().dummy = isGLBuiltIn;
@@ -641,7 +641,7 @@ VertexAndPixelShader::~VertexAndPixelShader() {
 
 bool VertexAndPixelShader::fullySupported() {
     return
-        GLCaps::supports_GL_ARB_shader_objects() && 
+        GLCaps::supports_GL_ARB_shader_objects() &&
         GLCaps::supports_GL_ARB_shading_language_100() &&
         GLCaps::supports_GL_ARB_fragment_shader() &&
         GLCaps::supports_GL_ARB_vertex_shader();
@@ -673,14 +673,14 @@ GLenum VertexAndPixelShader::canonicalType(GLenum e) {
 
 	case GL_SAMPLER_CUBE_ARB:
 		return GL_TEXTURE_CUBE_MAP_ARB;
- 
+
     case GL_SAMPLER_2D_RECT_SHADOW_ARB:
 	case GL_SAMPLER_2D_RECT_ARB:
 		return GL_TEXTURE_RECTANGLE_EXT;
 
     default:
         // Return the input
-        return e;    
+        return e;
     }
 }
 
@@ -749,7 +749,7 @@ void VertexAndPixelShader::validateArgList(const ArgList& args) const {
             // See if this arg was in the formal binding list
 
             bool foundArgument = false;
-            
+
             for (int u = 0; u < uniformArray.size(); ++u) {
                 if (uniformArray[u].name == arg->key) {
                     foundArgument = true;
@@ -777,7 +777,7 @@ void VertexAndPixelShader::bindArgList(RenderDevice* rd, const ArgList& args) co
     // Iterate through the formal parameter list
     for (int u = 0; u < uniformArray.size(); ++u) {
         const UniformDeclaration& decl  = uniformArray[u];
-    
+
         if (decl.dummy) {
             // Don't set this variable; it is unused.
             continue;
@@ -790,7 +790,7 @@ void VertexAndPixelShader::bindArgList(RenderDevice* rd, const ArgList& args) co
 
             std::string textureName  = decl.name.substr(9, decl.name.length() - 9);
 
-            const ArgList::Arg& value = args.argTable.get(textureName); 
+            const ArgList::Arg& value = args.argTable.get(textureName);
 
             // Compute the vector of size and inverse size
             float w = value.texture->getTexelWidth();
@@ -803,7 +803,7 @@ void VertexAndPixelShader::bindArgList(RenderDevice* rd, const ArgList& args) co
 
             // Normal user defined variable
 
-            const ArgList::Arg&       value = args.argTable.get(decl.name); 
+            const ArgList::Arg&       value = args.argTable.get(decl.name);
 
             // Bind based on the declared type
             switch (canonicalType(decl.type)) {
@@ -878,7 +878,7 @@ void VertexAndPixelShader::bindArgList(RenderDevice* rd, const ArgList& args) co
                         }
                     }
                     glUniformMatrix3fvARB(location, 1, GL_FALSE, m);
-                }            
+                }
                 break;
 
             case GL_FLOAT_MAT4_ARB:

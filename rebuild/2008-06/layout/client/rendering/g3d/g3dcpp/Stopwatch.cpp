@@ -2,9 +2,9 @@
 #line 1 ".\\g3dcpp\\Stopwatch.cpp"
 /**
  @file Stopwatch.cpp
- 
+
  @maintainer Morgan McGuire, matrix@graphics3d.com
-  
+
  @created 2005-10-05
  @edited  2005-10-05
 
@@ -17,7 +17,7 @@
 
 namespace G3D {
 
-Stopwatch::Stopwatch() : inBetween(false), lastTockTime(-1), 
+Stopwatch::Stopwatch() : inBetween(false), lastTockTime(-1),
     lastDuration(0), lastCycleCount(0), m_fps(0), emwaFPS(0),
     m_smoothFPS(0), emwaDuration(0) {
     computeOverhead();
@@ -72,9 +72,9 @@ void Stopwatch::tock() {
             // update emwa directly.
             emwaFPS = m_fps;
         }
-        
+
         // Update m_smoothFPS only when the value varies significantly
-        // We round so as to not mislead the user as to the accuracy of 
+        // We round so as to not mislead the user as to the accuracy of
         // the number.
         if (m_smoothFPS == 0) {
             m_smoothFPS = m_fps;

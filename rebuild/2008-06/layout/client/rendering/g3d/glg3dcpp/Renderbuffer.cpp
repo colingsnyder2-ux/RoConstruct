@@ -18,12 +18,12 @@ namespace G3D {
 
 /////////////////////////////////////////////////////////////////////////////
 
-Renderbuffer::Renderbuffer (	
-    const std::string&			_name, 
+Renderbuffer::Renderbuffer (
+    const std::string&			_name,
     const GLuint				_imageID,
-    const G3D::TextureFormat*	_format, 
-    const int					_width, 
-    const int					_height) : 
+    const G3D::TextureFormat*	_format,
+    const int					_width,
+    const int					_height) :
     mName(_name),
     mImageID(_imageID),
     mFormat(_format),
@@ -38,7 +38,7 @@ Renderbuffer::~Renderbuffer () {
 }
 
 RenderbufferRef Renderbuffer::fromGLRenderbuffer(
-    const std::string&			_name, 
+    const std::string&			_name,
     const GLuint				_imageID,
     const G3D::TextureFormat	*_format) {
 
@@ -54,9 +54,9 @@ RenderbufferRef Renderbuffer::fromGLRenderbuffer(
 }
 
 RenderbufferRef Renderbuffer::createEmpty(
-    const std::string&			_name, 
-    const G3D::TextureFormat*   _format, 
-    const int					_width, 
+    const std::string&			_name,
+    const G3D::TextureFormat*   _format,
+    const int					_width,
     const int					_height) {
     // New Renderbuffer ID
     GLuint _imageID;

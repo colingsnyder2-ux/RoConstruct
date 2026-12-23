@@ -64,10 +64,10 @@ static void png_flush_data(
 static void png_error(
     png_structp png_ptr,
     png_const_charp error_msg) {
-    
+
     (void)png_ptr;
     debugAssert( error_msg != NULL );
-    throw GImage::Error(error_msg, "PNG"); 
+    throw GImage::Error(error_msg, "PNG");
 }
 
 //libpng required function signature
@@ -171,7 +171,7 @@ void GImage::decodePNG(
     //to use G3D functions so that BinaryInput can be used.
 
     png_set_read_fn(png_ptr, (png_voidp)&input, png_read_data);
-    
+
     //read in sequentially so that three copies of the file are not in memory at once
     png_read_info(png_ptr, info_ptr);
 
@@ -218,7 +218,7 @@ void GImage::decodePNG(
     if (color_type == PNG_COLOR_TYPE_RGBA) {
         this->channels = 4;
         this->_byte = (uint8*)System::malloc(width * height * 4);
-    } else if ((color_type == PNG_COLOR_TYPE_RGB) || 
+    } else if ((color_type == PNG_COLOR_TYPE_RGB) ||
                (color_type == PNG_COLOR_TYPE_PALETTE)) {
         this->channels = 3;
         this->_byte = (uint8*)System::malloc(width * height * 3);
@@ -236,7 +236,7 @@ void GImage::decodePNG(
 
     for (uint32 pass = 0; pass < number_passes; ++pass) {
         for (uint32 y = 0; y < (uint32)height; ++y) {
-            png_bytep rowPointer = &this->_byte[width * this->channels * y]; 
+            png_bytep rowPointer = &this->_byte[width * this->channels * y];
             png_read_rows(png_ptr, &rowPointer, png_bytepp_NULL, 1);
         }
     }
@@ -543,7 +543,7 @@ void GImage::decodePCX(
                 while (p < p1) {
                     uint8 value = input.readUInt8();
                     int length = 1;
-            
+
                     if (value >= 192) {
                         // This is the length, not the value.  Mask off
                         // the two high bits and read the true index.
@@ -578,10 +578,10 @@ void GImage::decodePCX(
 
         input.readBytes(sizeof(palette), palette);
         input.setPosition(imageBeginning);
-        
+
 
         Color3uint8* pixel = pixel3();
-        
+
         // The palette indices are run length encoded.
         int p = 0;
         while (p < width * height) {
@@ -615,7 +615,7 @@ void GImage::decodePCX(
 //////////////////////////////////////////////////////////////////////////////////////////////
 
 namespace G3D {
-   
+
 void GImage::RGBtoRGBA(
     const uint8*    in,
     uint8*          out,
@@ -625,10 +625,10 @@ void GImage::RGBtoRGBA(
         int i3 = i * 3;
         int i4 = i3 + i;
 
-        out[i4 + 0] = in[i3 + 0]; 
-        out[i4 + 1] = in[i3 + 1]; 
-        out[i4 + 2] = in[i3 + 2]; 
-        out[i4 + 3] = 255; 
+        out[i4 + 0] = in[i3 + 0];
+        out[i4 + 1] = in[i3 + 1];
+        out[i4 + 2] = in[i3 + 2];
+        out[i4 + 3] = 255;
     }
 }
 
@@ -641,10 +641,10 @@ void GImage::RGBtoBGRA(
         int i3 = i * 3;
         int i4 = i3 + i;
 
-        out[i4 + 2] = in[i3 + 0]; 
-        out[i4 + 1] = in[i3 + 1]; 
-        out[i4 + 0] = in[i3 + 2]; 
-        out[i4 + 3] = 255; 
+        out[i4 + 2] = in[i3 + 0];
+        out[i4 + 1] = in[i3 + 1];
+        out[i4 + 0] = in[i3 + 2];
+        out[i4 + 3] = 255;
     }
 }
 
@@ -660,8 +660,8 @@ void GImage::RGBtoBGR(
         int g = in[i3 + 1];
         int b = in[i3 + 2];
 
-        out[i3 + 2] = r; 
-        out[i3 + 1] = g; 
+        out[i3 + 2] = r;
+        out[i3 + 1] = g;
         out[i3 + 0] = b;
     }
 }
@@ -692,9 +692,9 @@ void GImage::RGBtoARGB(
         int i3 = i * 3;
         int i4 = i3 + i;
 
-        out[i4 + 0] = 255; 
-        out[i4 + 1] = in[i3 + 0]; 
-        out[i4 + 2] = in[i3 + 1]; 
+        out[i4 + 0] = 255;
+        out[i4 + 1] = in[i3 + 0];
+        out[i4 + 2] = in[i3 + 1];
         out[i4 + 3] = in[i3 + 2];
     }
 }
@@ -705,11 +705,11 @@ void GImage::flipRGBVertical(
     int                     width,
     int                     height) {
 
-    
+
     // Allocate a temp row so the operation
     // is still safe if in == out
     uint8* temp = (uint8*)System::malloc(width * 3);
-    alwaysAssertM(temp != NULL, "Out of memory"); 
+    alwaysAssertM(temp != NULL, "Out of memory");
 
     int oneRow = width * 3;
     int N = height / 2;
@@ -732,7 +732,7 @@ void GImage::flipRGBAVertical(
     int                     width,
     int                     height) {
 
-    
+
     // Allocate a temp row so the operation
     // is still safe if in == out
     uint8* temp = (uint8*)System::malloc(width * 4);
@@ -857,7 +857,7 @@ GImage::Format GImage::resolveFormat(
     // character.
 
     // We can't look at the character if it is null.
-    debugAssert(data != NULL);              
+    debugAssert(data != NULL);
 
     if ((dataLen > 3) && (!memcmp(data, "P3", 2) || !memcmp(data, "P2", 2) || !memcmp(data, "P1", 2))) {
         return PPM_ASCII;
@@ -903,12 +903,12 @@ GImage::Format GImage::resolveFormat(
 
 GImage::GImage(
     const std::string&  filename,
-    Format              format) : 
-    _byte(NULL), 
+    Format              format) :
+    _byte(NULL),
     width(0),
-    height(0), 
+    height(0),
     channels(0){
-    
+
     load(filename, format);
 }
 
@@ -946,7 +946,7 @@ GImage::GImage(
     int                 width,
     int                 height,
     int                 channels) {
-    
+
     _byte = NULL;
     resize(width, height, channels);
 }
@@ -1018,7 +1018,7 @@ bool GImage::copySubImage(
     }
 
     dest.resize(srcWidth, srcHeight, src.channels);
-    
+
     bool ret;
     ret = pasteSubImage(dest, src, 0, 0, srcX, srcY, srcWidth, srcHeight);
     debugAssert(ret);
@@ -1205,7 +1205,7 @@ void GImage::computeNormalMap(
             #define height(DX, DY) ((B[(((DX + x + w) % w) + \
                                         ((DY + y + h) % h) * w) * stride]) / 255.0)
 
-            // Sobel filter to compute the normal.  
+            // Sobel filter to compute the normal.
             //
             // Y Filter (X filter is the transpose)
             //  [ -1 -2 -1 ]
@@ -1217,8 +1217,8 @@ void GImage::computeNormalMap(
             delta.y = -(height(-1, -1) *  1 + height( 0, -1) *  2 + height( 1, -1) *  1 +
                         height(-1,  1) * -1 + height( 0,  1) * -2 + height( 1,  1) * -1);
 
-            delta.x = -(height(-1, -1) * -1 + height( 1, -1) * 1 + 
-                        height(-1,  0) * -2 + height( 1,  0) * 2 + 
+            delta.x = -(height(-1, -1) * -1 + height( 1, -1) * 1 +
+                        height(-1,  0) * -2 + height( 1,  0) * 2 +
                         height(-1,  1) * -1 + height( 1,  1) * 1);
 
             delta.z = 1.0;
@@ -1260,14 +1260,14 @@ void GImage::convertToL8() {
         return;
 
     case 3:
-        {            
+        {
             // Average
             Color3uint8* src = (Color3uint8*)_byte;
             _byte = NULL;
             resize(width, height, 1);
             for (int i = width * height - 1; i >= 0; --i) {
                 const Color3uint8   s = src[i];
-                uint8&              d = _byte[i]; 
+                uint8&              d = _byte[i];
                 d = ((int)s.r + (int)s.g + (int)s.b) / 3;
             }
             System::free(src);
@@ -1275,14 +1275,14 @@ void GImage::convertToL8() {
         break;
 
     case 4:
-        {            
+        {
             // Average
             Color4uint8* src = (Color4uint8*)_byte;
             _byte = NULL;
             resize(width, height, 1);
             for (int i = width * height - 1; i >= 0; --i) {
                 const Color4uint8   s = src[i];
-                uint8&              d = _byte[i]; 
+                uint8&              d = _byte[i];
                 d = ((int)s.r + (int)s.g + (int)s.b) / 3;
             }
             System::free(src);
@@ -1297,14 +1297,14 @@ void GImage::convertToL8() {
 void GImage::convertToRGBA() {
     switch(channels) {
     case 1:
-        {            
+        {
             // Spread
             uint8* old = _byte;
             _byte = NULL;
             resize(width, height, 4);
             for (int i = width * height - 1; i >= 0; --i) {
                 const uint8  s = old[i];
-                Color4uint8& d = ((Color4uint8*)_byte)[i]; 
+                Color4uint8& d = ((Color4uint8*)_byte)[i];
                 d.r = d.g = d.b = s;
                 d.a = 255;
             }
@@ -1313,14 +1313,14 @@ void GImage::convertToRGBA() {
         break;
 
     case 3:
-        {            
+        {
             // Add alpha
             Color3uint8* old = (Color3uint8*)_byte;
             _byte = NULL;
             resize(width, height, 4);
             for (int i = width * height - 1; i >= 0; --i) {
                 const Color3uint8   s = old[i];
-                Color4uint8&        d = ((Color4uint8*)_byte)[i]; 
+                Color4uint8&        d = ((Color4uint8*)_byte)[i];
                 d.r = s.r;
                 d.g = s.g;
                 d.b = s.b;
@@ -1342,14 +1342,14 @@ void GImage::convertToRGBA() {
 void GImage::convertToRGB() {
     switch(channels) {
     case 1:
-        {            
+        {
             // Spread
             uint8* old = _byte;
             _byte = NULL;
             resize(width, height, 3);
             for (int i = width * height - 1; i >= 0; --i) {
                 const uint8  s = old[i];
-                Color3uint8& d = ((Color3uint8*)_byte)[i]; 
+                Color3uint8& d = ((Color3uint8*)_byte)[i];
                 d.r = d.g = d.b = s;
             }
             System::free(old);
@@ -1361,13 +1361,13 @@ void GImage::convertToRGB() {
 
     case 4:
 		// Strip alpha
-        {            
+        {
             Color4uint8* old = (Color4uint8*)_byte;
             _byte = NULL;
             resize(width, height, 3);
             for (int i = width * height - 1; i >= 0; --i) {
                 const Color4uint8   s = old[i];
-                Color3uint8&        d = ((Color3uint8*)_byte)[i]; 
+                Color3uint8&        d = ((Color3uint8*)_byte)[i];
                 d.r = s.r;
                 d.g = s.g;
                 d.b = s.b;
@@ -1528,12 +1528,12 @@ void GImage::encodePPMASCII(
     TextOutput ppm(ppmOptions);
     // Always write out a full-color ppm
     ppm.printf("P3\n%d %d\n255\n", width, height);
-    
+
     const Color3uint8* c = this->pixel3();
     for (uint32 i = 0; i < (uint32)(width * height); ++i) {
-        ppm.printf("%d %d %d%c", c[i].r, c[i].g, c[i].b, 
+        ppm.printf("%d %d %d%c", c[i].r, c[i].g, c[i].b,
             ((i % ((width * 3) - 1)) == 0) ?
-            '\n' : ' '); 
+            '\n' : ' ');
     }
 
     out.writeString(ppm.commitString());
@@ -1562,7 +1562,7 @@ void GImage::decodePPMASCII(
     double maxColor;
 
     // Create a TextInput object to parse ascii format
-    // Mixed binary/ascii formats will require more 
+    // Mixed binary/ascii formats will require more
 
     const std::string inputStr = input.readString();
 
@@ -1760,7 +1760,7 @@ void GImage::encodeTGA(
         }
     }
 
-    // Write "TRUEVISION-XFILE " 18 bytes from the end 
+    // Write "TRUEVISION-XFILE " 18 bytes from the end
     // (with null termination)
     out.writeString("TRUEVISION-XFILE ");
 }
@@ -1770,7 +1770,7 @@ void GImage::decodeTGA(
     BinaryInput&        input) {
 
     // This is a simple TGA loader that can handle uncompressed
-    // truecolor TGA files (TGA type 2). 
+    // truecolor TGA files (TGA type 2).
     // Verify this is a TGA file by looking for the TRUEVISION tag.
     input.setPosition(input.size() - 18);
     std::string tag = input.readString(16);
@@ -1785,19 +1785,19 @@ void GImage::decodeTGA(
     int imageType    = input.readUInt8();
 
     (void)colorMapType;
-	
+
     // 2 is the type supported by this routine.
     if (imageType != 2) {
         throw Error("TGA images must be type 2 (Uncompressed truecolor)", input.getFilename());
     }
-	
+
     // Color map specification
     input.skip(5);
 
     // Image specification
 
     // Skip x and y offsets
-    input.skip(4); 
+    input.skip(4);
 
     width = input.readInt16();
     height = input.readInt16();
@@ -1818,13 +1818,13 @@ void GImage::decodeTGA(
     // as data indicating where the origin is
     int imageDescriptor = input.readUInt8();
     (void)imageDescriptor;
-	
+
     // Image ID
     input.skip(IDLength);
 
     _byte = (uint8*)System::malloc(width * height * channels);
     debugAssert(_byte);
-	
+
     // Pixel data
     int x;
     int y;
@@ -1835,7 +1835,7 @@ void GImage::decodeTGA(
             int b = input.readUInt8();
             int g = input.readUInt8();
             int r = input.readUInt8();
-		    
+
             int i = (x + y * width) * 3;
             _byte[i + 0] = r;
             _byte[i + 1] = g;
@@ -1849,7 +1849,7 @@ void GImage::decodeTGA(
             int g = input.readUInt8();
             int r = input.readUInt8();
             int a = input.readUInt8();
-		    
+
             int i = (x + y * width) * 4;
             _byte[i + 0] = r;
             _byte[i + 1] = g;

@@ -193,9 +193,9 @@ public:
     virtual ~RbxSubEntity();
     virtual void setFloat138(float);
     virtual float getFloat138() const;
-    void setLodMesh(unsigned int, SubMesh*); 
-    SubMesh* getLodMesh(unsigned int);       
-    void setLod(unsigned int);              
+    void setLodMesh(unsigned int, SubMesh*);
+    SubMesh* getLodMesh(unsigned int);
+    void setLod(unsigned int);
     void setMatrix(const Ogre::Matrix4& m) { *reinterpret_cast<Ogre::Matrix4*>(reinterpret_cast<char*>(this) + 0xf0) = m; }
     void set140(int v) { *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x140) = v; }
 };
@@ -222,11 +222,11 @@ public:
     RbxEntity();
     virtual ~RbxEntity();
     virtual void method67daf0(Camera*);
-    virtual void setSubEntitiesVisible(bool); 
-    void setMesh(MeshPtr);                 
-    void setContext18(void*);              
-    RbxSubEntity* addSubEntity(SubMesh*, unsigned int); 
-    void mergeBounds(AxisAlignedBox);      
+    virtual void setSubEntitiesVisible(bool);
+    void setMesh(MeshPtr);
+    void setContext18(void*);
+    RbxSubEntity* addSubEntity(SubMesh*, unsigned int);
+    void mergeBounds(AxisAlignedBox);
     void set279(bool v) { field279 = v; }
     void set29c(float v) { field29c = v; }
     void set2a0(int v) { field2a0 = v; }
@@ -236,7 +236,7 @@ namespace RBX {
 class TextureProxyBase : public G3D::ReferenceCountedObject {
 public:
     virtual ~TextureProxyBase();
-}; 
+};
 typedef G3D::ReferenceCountedPointer<TextureProxyBase> TextureProxyBaseRef;
 namespace RenderBase {
 class MaterialBase : public G3D::ReferenceCountedObject {
@@ -274,8 +274,8 @@ public:
     };
     const G3D::ReferenceCountedPointer<Level> detailLevel(float) const;
     void updateShadowGeometry(Ogre::VisualEngine*);
-    G3D::Vector3& position(unsigned int); 
-    G3D::Vector3& normal(unsigned int);   
+    G3D::Vector3& position(unsigned int);
+    G3D::Vector3& normal(unsigned int);
 };
 class Chunk : public G3D::ReferenceCountedObject {
 public:
@@ -287,8 +287,8 @@ public:
     virtual G3D::ReferenceCountedPointer<MaterialBase> getMaterial();
     virtual G3D::ReferenceCountedPointer<Mesh> getMesh();
     virtual const G3D::CoordinateFrame& cframe();
-    virtual void setFloat14(float); 
-    virtual float getFloat14() const; 
+    virtual void setFloat14(float);
+    virtual float getFloat14() const;
     Ogre::RbxEntity* entity;
     Ogre::RbxSubEntity* subEntity;
     int field14;
@@ -296,27 +296,27 @@ public:
 };
 }
 namespace RenderNew {
-class TextureProxy : public TextureProxyBase {}; 
+class TextureProxy : public TextureProxyBase {};
 class Material {
 public:
-    class Level : public RenderBase::MaterialBase::Level {}; 
+    class Level : public RenderBase::MaterialBase::Level {};
 };
 class RenderScene {
 public:
     void render(Ogre::VisualEngine*, const G3D::GCamera*);
     struct Flag { bool v; };
-    void updateLights(Ogre::VisualEngine*, Flag); 
+    void updateLights(Ogre::VisualEngine*, Flag);
 };
 }
 }
 typedef char CheckSceneNode[(sizeof(Ogre::RbxSceneNode) == 0x248) ? 1 : -1];
 typedef char CheckEntity[(sizeof(Ogre::RbxEntity) == 0x2bc) ? 1 : -1];
-extern bool nativeDebugRender; 
+extern bool nativeDebugRender;
 unsigned nativeMaterialId;   // material name counter; defined here so the link needs no alias
-extern Ogre::MeshPtr nativeBaseMesh; 
-extern Ogre::Root* nativeRoot; 
-extern void nativeFlushGeometry(Ogre::VisualEngine*); 
-extern std::string nativeAssetPath(); 
+extern Ogre::MeshPtr nativeBaseMesh;
+extern Ogre::Root* nativeRoot;
+extern void nativeFlushGeometry(Ogre::VisualEngine*);
+extern std::string nativeAssetPath();
 using namespace Ogre;
 using namespace G3D;
 using RBX::RenderBase::Chunk;
@@ -440,7 +440,7 @@ void RBX::RenderNew::RenderScene::render(VisualEngine* ctx, const GCamera* pose)
         NativeLevel* material = dynamic_cast<NativeLevel*>(&chunk->getMaterial()->getLevel(0));
  {
  if(material && nativeField<MaterialPtr>(material,0x2c).isNull()){
-    
+
     char name[8];
     _snprintf(name, 8, "m%d", nativeMaterialId++);
     nativeField<MaterialPtr>(material, 0x2c) = MaterialManager::getSingleton().create(name, "General");

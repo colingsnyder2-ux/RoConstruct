@@ -37,8 +37,8 @@ namespace RBX
                 boost::shared_ptr<ThreadRef> thread;
                 double requestedDelay; // 2008-06: double (0x18-byte WaitingThread, 00620b10)
                 double elapsedTime;
-  
-            public: 
+
+            public:
                 WaitingThread(lua_State* L, double requestedDelay)
                     : thread(new ThreadRef(L)),
                       requestedDelay(requestedDelay),
@@ -56,7 +56,7 @@ namespace RBX
             void queueWaiter(lua_State* L, double delay);
             void queueWaiter(lua_State* L);
             void resume(Heartbeat heartbeat);
-  
+
         private:
             void clearAllSinks();
         };

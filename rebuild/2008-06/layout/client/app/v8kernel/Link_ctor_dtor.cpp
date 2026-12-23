@@ -165,7 +165,7 @@ const G3D::CoordinateFrame& Link::getChildInParent() const
 void RevoluteLink::computeChildInParent(G3D::CoordinateFrame& answer) const
 {
     G3D::CoordinateFrame rotatedParentCoord(
-        Math::rotateAboutZ(parentCoord.rotation, jointAngle), 
+        Math::rotateAboutZ(parentCoord.rotation, jointAngle),
         parentCoord.translation);
 
     recoveredFrameMultiply(rotatedParentCoord, childCoordInverse, answer);

@@ -17,9 +17,9 @@ namespace G3D {
 TextureManager::TextureManager(size_t _sizeHint) : size(0), sizeHint(_sizeHint) {}
 
 unsigned int TextureManager::TextureArgs::hashCode() const {
-    return 
+    return
         (int)format +
-        (int)wrap + 
+        (int)wrap +
         (int)interpolate * 1027 +
         (int)dimension +
         ::hashCode(filename) +
@@ -28,12 +28,12 @@ unsigned int TextureManager::TextureArgs::hashCode() const {
 
 
 bool TextureManager::TextureArgs::operator==(const TextureArgs& other) const {
-    return 
+    return
         (format         == other.format)        &&
         (wrap           == other.wrap)          &&
         (interpolate    == other.interpolate)   &&
         (filename       == other.filename)      &&
-        (dimension      == other.dimension )    && 
+        (dimension      == other.dimension )    &&
         (brighten       == other.brighten);
 }
 
@@ -43,22 +43,22 @@ void TextureManager::setMemorySizeHint(size_t _sizeHint){
     sizeHint = _sizeHint;
 }
 
-    
+
 size_t TextureManager::memorySizeHint() const {
     return sizeHint;
 }
-    
+
 
 size_t TextureManager::sizeInMemory() const {
     return size;
 }
 
 TextureRef TextureManager::findTexture(
-									   const std::string&          filename, 
-									   const TextureFormat*        desiredFormat,    
-									   Texture::WrapMode           wrap,  
-									   Texture::InterpolateMode    interpolate ,  
-									   Texture::Dimension          dimension,  
+									   const std::string&          filename,
+									   const TextureFormat*        desiredFormat,
+									   Texture::WrapMode           wrap,
+									   Texture::InterpolateMode    interpolate ,
+									   Texture::Dimension          dimension,
 									   double                      brighten)
 {
 	TextureArgs args(desiredFormat);
@@ -77,11 +77,11 @@ TextureRef TextureManager::findTexture(
 
 bool TextureManager::cacheTexture(
 					 TextureRef					texture,
-					 const std::string&          filename, 
-					 const TextureFormat*        desiredFormat,    
-					 Texture::WrapMode           wrap,  
-					 Texture::InterpolateMode    interpolate ,  
-					 Texture::Dimension          dimension,  
+					 const std::string&          filename,
+					 const TextureFormat*        desiredFormat,
+					 Texture::WrapMode           wrap,
+					 Texture::InterpolateMode    interpolate ,
+					 Texture::Dimension          dimension,
 					 double                      brighten)
 {
 	TextureArgs args(desiredFormat);
@@ -101,11 +101,11 @@ bool TextureManager::cacheTexture(
 }
 
 TextureRef TextureManager::loadTexture(
-    const std::string&          filename, 
-    const TextureFormat*        desiredFormat,    
-    Texture::WrapMode           wrap,  
-    Texture::InterpolateMode    interpolate ,  
-    Texture::Dimension          dimension,  
+    const std::string&          filename,
+    const TextureFormat*        desiredFormat,
+    Texture::WrapMode           wrap,
+    Texture::InterpolateMode    interpolate ,
+    Texture::Dimension          dimension,
     double                      brighten) {
 
     TextureArgs args(desiredFormat);
@@ -117,18 +117,18 @@ TextureRef TextureManager::loadTexture(
     args.brighten       = brighten;
 
     if (! cache.containsKey(args)) {
-        // Not in the cache, so we must load it        
+        // Not in the cache, so we must load it
         TextureRef texture = NULL;
 
         texture = Texture::fromFile(
             filename,
-            desiredFormat,  
+            desiredFormat,
             wrap,
             interpolate,
             dimension,
             brighten);
 
-        alwaysAssertM(texture != NULL, std::string("Texture not found ") + filename); 
+        alwaysAssertM(texture != NULL, std::string("Texture not found ") + filename);
         cache.set(args, texture);
         size += texture->sizeInMemory();
         checkCacheSize();
@@ -143,7 +143,7 @@ void TextureManager::checkCacheSize() {
 
     Array <TextureArgs> staleEntry;
     getStaleEntries(staleEntry);
-    
+
     //To avoid thrashing we we remove entries in a random order
     staleEntry.randomize();
 
@@ -174,7 +174,7 @@ void TextureManager::trimCache() {
 void TextureManager::getStaleEntries(Array <TextureArgs>& staleEntry) {
     Table <TextureArgs, TextureRef>::Iterator current   = cache.begin();
     Table <TextureArgs, TextureRef>::Iterator end       = cache.end();
-    // We cannot modify the hash table while we iterate over it. 
+    // We cannot modify the hash table while we iterate over it.
     // So we create a list of entries to be removed.
     while (current != end) {
         if (current->value.isLastReference()) {

@@ -3,12 +3,12 @@
 /**
   @file Win32Window.cpp
 
-  @maintainer Corey Taylor, vejita@users.sf.net 
+  @maintainer Corey Taylor, vejita@users.sf.net
   @cite       Written by Corey Taylor & Morgan McGuire
   @cite       Special thanks to Max McGuire of Ironlore
   @created 	  2004-05-21
   @edited  	  2006-01-15
-    
+
   Copyright 2000-2006, Morgan McGuire.
   All rights reserved.
 */
@@ -75,7 +75,7 @@ static void initWin32KeyMap();
 static void printPixelFormatDescription(int, HDC, TextOutput&);
 #endif
 
-/** Return the G3D window class, which owns a private DC. 
+/** Return the G3D window class, which owns a private DC.
     See http://www.starstonesoftware.com/OpenGL/whyyou.htm
     for a discussion of why this is necessary. */
 static const char* G3DWndClass();
@@ -103,9 +103,9 @@ Win32Window::Win32Window(const GWindow::Settings& s, bool creatingShareWindow)
     }
 
 	settings = s;
-    
+
 	std::string name = "";
-    
+
     // Add the non-client area
 	RECT rect;
 	rect.left = 0;
@@ -114,7 +114,7 @@ Win32Window::Win32Window(const GWindow::Settings& s, bool creatingShareWindow)
 	rect.bottom = settings.height;
 
 	DWORD style = 0;
-	
+
 	if (s.framed) {
 
         // http://msdn.microsoft.com/library/default.asp?url=/library/en-us/winui/WinUI/WindowsUserInterface/Windowing/Windows/WindowReference/WindowStyles.asp
@@ -145,7 +145,7 @@ Win32Window::Win32Window(const GWindow::Settings& s, bool creatingShareWindow)
 
     if (! s.fullScreen) {
         if (s.center) {
-            
+
             startX = (GetSystemMetrics(SM_CXSCREEN) - total_width) / 2;
             startY = (GetSystemMetrics(SM_CYSCREEN) - total_height) / 2;
         } else {
@@ -157,8 +157,8 @@ Win32Window::Win32Window(const GWindow::Settings& s, bool creatingShareWindow)
 
     clientX = settings.x = startX;
     clientY = settings.y = startY;
-    
-    HWND window = CreateWindow(G3DWndClass(), 
+
+    HWND window = CreateWindow(G3DWndClass(),
         name.c_str(),
         style,
         startX,
@@ -179,7 +179,7 @@ Win32Window::Win32Window(const GWindow::Settings& s, bool creatingShareWindow)
 
     if (s.visible) {
         ShowWindow(window, SW_SHOW);
-    }         
+    }
 
     if (settings.fullScreen) {
 	    // Change the desktop resolution if we are running in fullscreen mode
@@ -202,7 +202,7 @@ Win32Window::Win32Window(const GWindow::Settings& s, bool creatingShareWindow)
         } catch (const GImage::Error& e) {
             // Throw away default icon
 		    debugPrintf("GWindow's default icon failed to load: %s (%s)", e.filename.c_str(), e.reason.c_str());
-            Log::common()->printf("GWindow's default icon failed to load: %s (%s)", e.filename.c_str(), e.reason.c_str());            
+            Log::common()->printf("GWindow's default icon failed to load: %s (%s)", e.filename.c_str(), e.reason.c_str());
         }
     }
 }
@@ -239,23 +239,23 @@ Win32Window::Win32Window(const GWindow::Settings& s, HDC hdc) : createdWindow(fa
 Win32Window* Win32Window::create(const GWindow::Settings& settings) {
 
     // Create Win32Window which uses DI8 joysticks but WM_ keyboard messages
-    return new Win32Window(settings);    
-    
+    return new Win32Window(settings);
+
 }
 
 
 Win32Window* Win32Window::create(const GWindow::Settings& settings, HWND hwnd) {
 
     // Create Win32Window which uses DI8 joysticks but WM_ keyboard messages
-    return new Win32Window(settings, hwnd);    
-    
+    return new Win32Window(settings, hwnd);
+
 }
 
 Win32Window* Win32Window::create(const GWindow::Settings& settings, HDC hdc) {
 
     // Create Win32Window which uses DI8 joysticks but WM_ keyboard messages
-    return new Win32Window(settings, hdc);    
-    
+    return new Win32Window(settings, hdc);
+
 }
 
 
@@ -272,7 +272,7 @@ void Win32Window::init(HWND hwnd, bool creatingShareWindow) {
 
     // Clear all keyboard buttons to up (not down)
     memset(_keyboardButtons, 0, sizeof(_keyboardButtons));
- 
+
     // Setup the pixel format properties for the output device
     _hDC = GetDC(window);
 
@@ -313,12 +313,12 @@ void Win32Window::init(HWND hwnd, bool creatingShareWindow) {
             settings.fsaaSamples = 0;
         }
         iAttributes.append(0, 0); // end sentinel
-        
+
         // http://www.nvidia.com/dev_content/nvopenglspecs/WGL_ARB_pixel_format.txt
         uint32 numFormats;
         int valid = wglChoosePixelFormatARB(
             _hDC,
-            iAttributes.getCArray(), 
+            iAttributes.getCArray(),
             fAttributes.getCArray(),
             1,
             &pixelFormat,
@@ -329,7 +329,7 @@ void Win32Window::init(HWND hwnd, bool creatingShareWindow) {
         // call GetLastError. If no matching formats are found then nNumFormats
         // is set to zero and the function returns TRUE."  -- I think this means
         // that when numFormats == 0 some reasonable format is still selected.
-        
+
         // Corey - I don't think it does, but now I check for valid pixelFormat + valid return only.
 
         if ( valid && (pixelFormat > 0)) {
@@ -346,13 +346,13 @@ void Win32Window::init(HWND hwnd, bool creatingShareWindow) {
         ZeroMemory(&pixelFormatDesc, sizeof(PIXELFORMATDESCRIPTOR));
 
         pixelFormatDesc.nSize        = sizeof(PIXELFORMATDESCRIPTOR);
-        pixelFormatDesc.nVersion     = 1; 
+        pixelFormatDesc.nVersion     = 1;
         pixelFormatDesc.dwFlags      = PFD_DRAW_TO_WINDOW | PFD_SUPPORT_OPENGL | PFD_DOUBLEBUFFER;
-        pixelFormatDesc.iPixelType   = PFD_TYPE_RGBA; 
+        pixelFormatDesc.iPixelType   = PFD_TYPE_RGBA;
         pixelFormatDesc.cColorBits   = settings.rgbBits * 3;
         pixelFormatDesc.cDepthBits   = settings.depthBits;
         pixelFormatDesc.cStencilBits = settings.stencilBits;
-        pixelFormatDesc.iLayerType   = PFD_MAIN_PLANE; 
+        pixelFormatDesc.iLayerType   = PFD_MAIN_PLANE;
         pixelFormatDesc.cRedBits     = settings.rgbBits;
         pixelFormatDesc.cGreenBits   = settings.rgbBits;
         pixelFormatDesc.cBlueBits    = settings.rgbBits;
@@ -453,7 +453,7 @@ bool Win32Window::requiresMainLoop() const {
 
 void Win32Window::setIcon(const GImage& image) {
     alwaysAssertM((image.channels == 3) ||
-                  (image.channels == 4), 
+                  (image.channels == 4),
                   "Icon image must have at least 3 channels.");
 
     alwaysAssertM((image.width == 32) && (image.height == 32),
@@ -465,7 +465,7 @@ void Win32Window::setIcon(const GImage& image) {
 
     GImage icon;
     if (image.channels == 3) {
-        
+
         GImage alpha(image.width, image.height, 1);
         System::memset(alpha.byte(), 255, (image.width * image.height));
         icon = image.insertRedAsAlpha(alpha);
@@ -488,7 +488,7 @@ void Win32Window::setIcon(const GImage& image) {
         }
     }
 
-    HBITMAP bwMask = ::CreateBitmap(32, 32, 1, 1, bwMaskData);  
+    HBITMAP bwMask = ::CreateBitmap(32, 32, 1, 1, bwMaskData);
     HBITMAP colorMask = ::CreateBitmap(32, 32, 1, 32, colorMaskData);
 
     ICONINFO iconInfo;
@@ -509,7 +509,7 @@ void Win32Window::setIcon(const GImage& image) {
         ::DestroyIcon(hsmall);
         _usedIcons.remove((int)hsmall);
     }
-    
+
     if (_usedIcons.contains((int)hlarge)) {
         ::DestroyIcon(hlarge);
         _usedIcons.remove((int)hlarge);
@@ -654,39 +654,39 @@ bool Win32Window::pollEvent(GEvent& e) {
                 break;
 
             case WM_LBUTTONDOWN:
-				mouseButton(true, SDL_LEFT_MOUSE_KEY, message.wParam, e); 
+				mouseButton(true, SDL_LEFT_MOUSE_KEY, message.wParam, e);
                 _mouseButtons[0] = true;
 				return true;
 
             case WM_MBUTTONDOWN:
-				mouseButton(true, SDL_MIDDLE_MOUSE_KEY, message.wParam, e); 
+				mouseButton(true, SDL_MIDDLE_MOUSE_KEY, message.wParam, e);
                 _mouseButtons[1] = true;
 				return true;
 
             case WM_RBUTTONDOWN:
-				mouseButton(true, SDL_RIGHT_MOUSE_KEY, message.wParam, e); 
+				mouseButton(true, SDL_RIGHT_MOUSE_KEY, message.wParam, e);
                 _mouseButtons[2] = true;
 				return true;
 
             case WM_LBUTTONUP:
-				mouseButton(false, SDL_LEFT_MOUSE_KEY, message.wParam, e); 
+				mouseButton(false, SDL_LEFT_MOUSE_KEY, message.wParam, e);
                 _mouseButtons[0] = false;
 				return true;
 
             case WM_MBUTTONUP:
-				mouseButton(false, SDL_MIDDLE_MOUSE_KEY, message.wParam, e); 
+				mouseButton(false, SDL_MIDDLE_MOUSE_KEY, message.wParam, e);
                 _mouseButtons[1] = false;
 				return true;
 
             case WM_RBUTTONUP:
-				mouseButton(false, SDL_RIGHT_MOUSE_KEY, message.wParam, e); 
+				mouseButton(false, SDL_RIGHT_MOUSE_KEY, message.wParam, e);
                 _mouseButtons[2] = false;
 				return true;
             } // switch
         } // if
     } // while
 
-    // We never seem to "receive" the WM_QUIT message 
+    // We never seem to "receive" the WM_QUIT message
     // so test for WM_CLOSE in the window_proc
     if (_receivedCloseEvent) {
 
@@ -738,7 +738,7 @@ void Win32Window::setMouseVisible(bool b) {
     if (b) {
         while (ShowCursor(true) < 0);
     } else {
-        while (ShowCursor(false) >= 0); 
+        while (ShowCursor(false) >= 0);
     }
 
     _mouseVisible = b;
@@ -769,7 +769,7 @@ void Win32Window::setGammaRamp(const Array<uint16>& gammaRamp) {
     uint16* ptr = const_cast<uint16*>(gammaRamp.getCArray());
     uint16 wptr[3 * 256];
     for (int i = 0; i < 256; ++i) {
-        wptr[i] = wptr[i + 256] = wptr[i + 512] = ptr[i]; 
+        wptr[i] = wptr[i + 256] = wptr[i + 512] = ptr[i];
     }
     BOOL success = SetDeviceGammaRamp(hdc(), wptr);
 
@@ -859,10 +859,10 @@ void Win32Window::setInputCapture(bool c) {
             clientX = wrect.left;
             clientY = wrect.top;
 
-            RECT rect = 
-            {clientX + clientRectOffset.x, 
-             clientY + clientRectOffset.y, 
-             clientX + settings.width + clientRectOffset.x, 
+            RECT rect =
+            {clientX + clientRectOffset.x,
+             clientY + clientRectOffset.y,
+             clientX + settings.width + clientRectOffset.x,
              clientY + settings.height + clientRectOffset.y};
 			ClipCursor(&rect);
 		} else {
@@ -873,7 +873,7 @@ void Win32Window::setInputCapture(bool c) {
 
 
 void Win32Window::initWGL() {
-    
+
     // This function need only be called once
     static bool wglInitialized = false;
     if (wglInitialized) {
@@ -883,23 +883,23 @@ void Win32Window::initWGL() {
 
     std::string name = "G3D";
     WNDCLASS window_class;
-    
+
     window_class.style         = CS_HREDRAW | CS_VREDRAW;
     window_class.lpfnWndProc   = _internal::window_proc;
-    window_class.cbClsExtra    = 0; 
+    window_class.cbClsExtra    = 0;
     window_class.cbWndExtra    = 0;
     window_class.hInstance     = GetModuleHandle(NULL);
-    window_class.hIcon         = LoadIcon(NULL, IDI_APPLICATION); 
+    window_class.hIcon         = LoadIcon(NULL, IDI_APPLICATION);
     window_class.hCursor       = LoadCursor(NULL, IDC_ARROW);
     window_class.hbrBackground = (HBRUSH)GetStockObject(BLACK_BRUSH);
     window_class.lpszMenuName  = name.c_str();
-    window_class.lpszClassName = "window"; 
-    
+    window_class.lpszClassName = "window";
+
     int ret = RegisterClass(&window_class);
 	alwaysAssertM(ret, "Registration Failed");
 
     // Create some dummy pixel format.
-	PIXELFORMATDESCRIPTOR pfd =	
+	PIXELFORMATDESCRIPTOR pfd =
     {
 		sizeof (PIXELFORMATDESCRIPTOR),									// Size Of This Pixel Format Descriptor
 		1,																// Version Number
@@ -913,7 +913,7 @@ void Win32Window::initWGL() {
 		0,																// Shift Bit Ignored
 		0,																// No Accumulation Buffer
 		0, 0, 0, 0,														// Accumulation Bits Ignored
-		16,																// 16Bit Z-Buffer (Depth Buffer)  
+		16,																// 16Bit Z-Buffer (Depth Buffer)
 		0,																// No Stencil Buffer
 		0,																// No Auxiliary Buffer
 		PFD_MAIN_PLANE,													// Main Drawing Layer
@@ -926,7 +926,7 @@ void Win32Window::initWGL() {
 
     HDC  hDC  = GetDC(hWnd);
     debugAssert(hDC);
-    
+
 	int pixelFormat = ChoosePixelFormat(hDC, &pfd);
     debugAssert(pixelFormat);
 
@@ -941,7 +941,7 @@ void Win32Window::initWGL() {
         debugAssertM(false, "Failed to set context");
 	}
 
-    // We've now brought OpenGL online.  Grab the pointers we need and 
+    // We've now brought OpenGL online.  Grab the pointers we need and
     // destroy everything.
 
     wglChoosePixelFormatARB =
@@ -951,12 +951,12 @@ void Win32Window::initWGL() {
         (PFNWGLGETEXTENSIONSSTRINGARBPROC)wglGetProcAddress("wglGetExtensionsStringARB");
 
     if (wglGetExtensionsStringARB != NULL) {
-        
+
         std::string wglExtensions = wglGetExtensionsStringARB(hDC);
 
         std::istringstream extensionsStream;
         extensionsStream.str(wglExtensions.c_str());
-        
+
         std::string extension;
         while ( extensionsStream >> extension ) {
             if (extension == "WGL_ARB_multisample") {
@@ -970,11 +970,11 @@ void Win32Window::initWGL() {
     }
 
     // Now destroy the dummy windows
-    wglDeleteContext(hRC);					
-    hRC = 0;	
-	ReleaseDC(hWnd, hDC);	
-	hWnd = 0;				
-	DestroyWindow(hWnd);			
+    wglDeleteContext(hRC);
+    hRC = 0;
+	ReleaseDC(hWnd, hDC);
+	hWnd = 0;
+	DestroyWindow(hWnd);
 	hWnd = 0;
 }
 
@@ -984,8 +984,8 @@ void Win32Window::createShareWindow(GWindow::Settings settings) {
 	if (init) {
 		return;
 	}
-	
-	init = true;	
+
+	init = true;
 
 	// We want a small (low memory), invisible window
 	settings.visible = false;
@@ -994,10 +994,10 @@ void Win32Window::createShareWindow(GWindow::Settings settings) {
 	settings.framed = false;
 
 	// This call will force us to re-enter createShareWindow, however
-	// the second time through init will be true, so we'll skip the 
+	// the second time through init will be true, so we'll skip the
 	// recursion.
 #	if defined(_MSC_VER) && (_MSC_VER <= 1200)
-		// VC6 doesn't have a "reset" method on auto_ptr.  This statement 
+		// VC6 doesn't have a "reset" method on auto_ptr.  This statement
 		// accomplishes the same purpose for that implementation, however.
 		// Morgan verified that the source correctly passes ownership from the
 		// newly created auto_ptr to the old one.
@@ -1009,7 +1009,7 @@ void Win32Window::createShareWindow(GWindow::Settings settings) {
 
 
 void Win32Window::reallyMakeCurrent() const {
-	debugAssertM(_thread == ::GetCurrentThread(), 
+	debugAssertM(_thread == ::GetCurrentThread(),
 		"Cannot call GWindow::makeCurrent on different threads.");
 
 	if (wglMakeCurrent(_hDC, _glContext) == FALSE)	{
@@ -1097,7 +1097,7 @@ static void makeKeyEvent(int vkCode, int lParam, GEvent& e) {
 
     }
 
-    e.key.keysym.scancode = MapVirtualKey(vkCode, 0); 
+    e.key.keysym.scancode = MapVirtualKey(vkCode, 0);
         //(lParam >> 16) & 0x7F;
 
     static BYTE lpKeyState[256];
@@ -1133,7 +1133,7 @@ static void makeKeyEvent(int vkCode, int lParam, GEvent& e) {
 }
 
 
-/** 
+/**
  Configures a mouse up/down event
  */
 static void mouseButton(bool down, int keyEvent, DWORD flags, GEvent& e) {
@@ -1292,48 +1292,48 @@ static void printPixelFormatDescription(int format, HDC hdc, TextOutput& out) {
     DescribePixelFormat(hdc, format, sizeof(PIXELFORMATDESCRIPTOR), &pixelFormat);
 
     /*
-    typedef struct tagPIXELFORMATDESCRIPTOR { // pfd   
-      WORD  nSize; 
-      WORD  nVersion; 
-      DWORD dwFlags; 
-      BYTE  iPixelType; 
-      BYTE  cColorBits; 
-      BYTE  cRedBits; 
-      BYTE  cRedShift; 
-      BYTE  cGreenBits; 
-      BYTE  cGreenShift; 
-      BYTE  cBlueBits; 
-      BYTE  cBlueShift; 
-      BYTE  cAlphaBits; 
-      BYTE  cAlphaShift; 
-      BYTE  cAccumBits; 
-      BYTE  cAccumRedBits; 
-      BYTE  cAccumGreenBits; 
-      BYTE  cAccumBlueBits; 
-      BYTE  cAccumAlphaBits; 
-      BYTE  cDepthBits; 
-      BYTE  cStencilBits; 
-      BYTE  cAuxBuffers; 
-      BYTE  iLayerType; 
-      BYTE  bReserved; 
-      DWORD dwLayerMask; 
-      DWORD dwVisibleMask; 
-      DWORD dwDamageMask; 
-    } PIXELFORMATDESCRIPTOR; 
+    typedef struct tagPIXELFORMATDESCRIPTOR { // pfd
+      WORD  nSize;
+      WORD  nVersion;
+      DWORD dwFlags;
+      BYTE  iPixelType;
+      BYTE  cColorBits;
+      BYTE  cRedBits;
+      BYTE  cRedShift;
+      BYTE  cGreenBits;
+      BYTE  cGreenShift;
+      BYTE  cBlueBits;
+      BYTE  cBlueShift;
+      BYTE  cAlphaBits;
+      BYTE  cAlphaShift;
+      BYTE  cAccumBits;
+      BYTE  cAccumRedBits;
+      BYTE  cAccumGreenBits;
+      BYTE  cAccumBlueBits;
+      BYTE  cAccumAlphaBits;
+      BYTE  cDepthBits;
+      BYTE  cStencilBits;
+      BYTE  cAuxBuffers;
+      BYTE  iLayerType;
+      BYTE  bReserved;
+      DWORD dwLayerMask;
+      DWORD dwVisibleMask;
+      DWORD dwDamageMask;
+    } PIXELFORMATDESCRIPTOR;
     */
 
     out.printf("#%d Format Description\n", format);
     out.printf("nSize:\t\t\t\t%d\n", pixelFormat.nSize);
     out.printf("nVersion:\t\t\t%d\n", pixelFormat.nVersion);
-    std::string s = (std::string((pixelFormat.dwFlags&PFD_DRAW_TO_WINDOW) ? "PFD_DRAW_TO_WINDOW|" : "") + 
-                                     std::string((pixelFormat.dwFlags&PFD_DRAW_TO_BITMAP) ? "PFD_DRAW_TO_BITMAP|" : "") + 
-                                     std::string((pixelFormat.dwFlags&PFD_SUPPORT_GDI) ? "PFD_SUPPORT_GDI|" : "") + 
-                                     std::string((pixelFormat.dwFlags&PFD_SUPPORT_OPENGL) ? "PFD_SUPPORT_OPENGL|" : "") + 
-                                     std::string((pixelFormat.dwFlags&PFD_GENERIC_ACCELERATED) ? "PFD_GENERIC_ACCELERATED|" : "") + 
-                                     std::string((pixelFormat.dwFlags&PFD_GENERIC_FORMAT) ? "PFD_GENERIC_FORMAT|" : "") + 
-                                     std::string((pixelFormat.dwFlags&PFD_NEED_PALETTE) ? "PFD_NEED_PALETTE|" : "") + 
-                                     std::string((pixelFormat.dwFlags&PFD_NEED_SYSTEM_PALETTE) ? "PFD_NEED_SYSTEM_PALETTE|" : "") + 
-                                     std::string((pixelFormat.dwFlags&PFD_DOUBLEBUFFER) ? "PFD_DOUBLEBUFFER|" : "") + 
+    std::string s = (std::string((pixelFormat.dwFlags&PFD_DRAW_TO_WINDOW) ? "PFD_DRAW_TO_WINDOW|" : "") +
+                                     std::string((pixelFormat.dwFlags&PFD_DRAW_TO_BITMAP) ? "PFD_DRAW_TO_BITMAP|" : "") +
+                                     std::string((pixelFormat.dwFlags&PFD_SUPPORT_GDI) ? "PFD_SUPPORT_GDI|" : "") +
+                                     std::string((pixelFormat.dwFlags&PFD_SUPPORT_OPENGL) ? "PFD_SUPPORT_OPENGL|" : "") +
+                                     std::string((pixelFormat.dwFlags&PFD_GENERIC_ACCELERATED) ? "PFD_GENERIC_ACCELERATED|" : "") +
+                                     std::string((pixelFormat.dwFlags&PFD_GENERIC_FORMAT) ? "PFD_GENERIC_FORMAT|" : "") +
+                                     std::string((pixelFormat.dwFlags&PFD_NEED_PALETTE) ? "PFD_NEED_PALETTE|" : "") +
+                                     std::string((pixelFormat.dwFlags&PFD_NEED_SYSTEM_PALETTE) ? "PFD_NEED_SYSTEM_PALETTE|" : "") +
+                                     std::string((pixelFormat.dwFlags&PFD_DOUBLEBUFFER) ? "PFD_DOUBLEBUFFER|" : "") +
                                      std::string((pixelFormat.dwFlags&PFD_STEREO) ? "PFD_STEREO|" : "") +
                                      std::string((pixelFormat.dwFlags&PFD_SWAP_LAYER_BUFFERS) ? "PFD_SWAP_LAYER_BUFFERS" : ""));
 
@@ -1371,15 +1371,15 @@ static LRESULT WINAPI window_proc(
     UINT                message,
     WPARAM              wparam,
     LPARAM              lparam) {
-    
+
     Win32Window* this_window = (Win32Window*)GetWindowLong(window, GWL_USERDATA);
-    
+
     if (this_window != NULL) {
         switch (message) {
         case WM_ACTIVATE:
             if ((LOWORD(wparam) != WA_INACTIVE) &&
                 (HIWORD(wparam) == 0) &&
-                ((HWND)lparam != this_window->hwnd())) { // non-zero is minimized 
+                ((HWND)lparam != this_window->hwnd())) { // non-zero is minimized
                 this_window->_windowActive = true;
             } else if ((HWND)lparam != this_window->hwnd()) {
                 this_window->_windowActive = false;
@@ -1419,7 +1419,7 @@ static LRESULT WINAPI window_proc(
             break;
         }
     }
-    
+
     return DefWindowProc(window, message, wparam, lparam);
 }
 }
@@ -1429,9 +1429,9 @@ static const char* G3DWndClass() {
     static char const* g3dWindowClassName = NULL;
 
     if (g3dWindowClassName == NULL) {
-        
+
         WNDCLASS wndcls;
-        
+
         wndcls.style = CS_HREDRAW | CS_VREDRAW | CS_DBLCLKS | CS_OWNDC;
         wndcls.lpfnWndProc = _internal::window_proc;
         wndcls.cbClsExtra = wndcls.cbWndExtra = 0;
@@ -1441,16 +1441,16 @@ static const char* G3DWndClass() {
         wndcls.hbrBackground = NULL;
         wndcls.lpszMenuName = NULL;
         wndcls.lpszClassName = "G3DWindow";
-        
+
         if (!RegisterClass(&wndcls)) {
             Log::common()->printf("\n**** WARNING: could not create G3DWindow class ****\n");
             // error!  Return the default window class.
             return "window";
         }
-        
-        g3dWindowClassName = wndcls.lpszClassName;        
+
+        g3dWindowClassName = wndcls.lpszClassName;
     }
-    
+
     return g3dWindowClassName;
 }
 

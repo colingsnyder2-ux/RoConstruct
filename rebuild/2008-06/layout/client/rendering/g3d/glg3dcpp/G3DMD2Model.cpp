@@ -30,7 +30,7 @@ int             MD2Model::nextVarArea            = MD2Model::NONE_ALLOCATED;
 const GameTime  MD2Model::PRE_BLEND_TIME         = 1.0 / 8.0;
 const double    MD2Model::hangTimePct            = 0.1;
 
-const MD2Model::MD2AnimInfo MD2Model::animationTable[MD2Model::MAX_ANIMATIONS] = 
+const MD2Model::MD2AnimInfo MD2Model::animationTable[MD2Model::MAX_ANIMATIONS] =
 {
     // first, last, fps
     {   0,  39,  9, true },    // STAND
@@ -94,7 +94,7 @@ void MD2Model::computeFrameNumbers(const MD2Model::Pose& pose, int& kf0, int& kf
 
     if (pose.time < 0) {
         Animation a = pose.animation;
-        
+
         if (pose.animation == JUMP) {
             a = JUMP_UP;
         } else {
@@ -408,7 +408,7 @@ int MD2Model::getFrameNumber(const Pose& pose) {
     return kf1;
 }
 
-static const uint32 maxVARVerts = 1600; 
+static const uint32 maxVARVerts = 1600;
 
 void MD2Model::allocateVertexArrays(RenderDevice* renderDevice) {
     (void)renderDevice;
@@ -439,7 +439,7 @@ void MD2Model::render(RenderDevice* renderDevice, const Pose& pose) {
 
     bool tooBig = ((int)maxVARVerts < keyFrame[0].vertexArray.size());
     bool useVAR = (nextVarArea != NONE_ALLOCATED) && ! tooBig;
-   
+
     if (! useVAR && ! tooBig) {
         // Try to allocate some memory
         allocateVertexArrays(renderDevice);
@@ -476,7 +476,7 @@ void MD2Model::render(RenderDevice* renderDevice, const Pose& pose) {
                 renderDevice->setVertexArray(varVertex);
                 renderDevice->sendIndices(RenderDevice::TRIANGLES, indexArray);
             renderDevice->endIndexedPrimitives();
-            
+
             nextVarArea = (nextVarArea + 1) % NUM_VAR_AREAS;
 
         } else {
@@ -485,7 +485,7 @@ void MD2Model::render(RenderDevice* renderDevice, const Pose& pose) {
             glFrontFace(GL_CW);
 
             for (int p = 0; p < primitiveArray.size(); ++p) {
-    
+
                 const Primitive&          primitive = primitiveArray[p];
                 const int                 n         = primitive.pvertexArray.size();
                 const Primitive::PVertex* pvertex   = primitive.pvertexArray.getCArray();
@@ -507,7 +507,7 @@ void MD2Model::render(RenderDevice* renderDevice, const Pose& pose) {
         }
 
     renderDevice->popState();
-    
+
 }
 
 void MD2Model::debugRenderWireframe(RenderDevice* renderDevice, const Pose& pose) {
@@ -518,7 +518,7 @@ void MD2Model::debugRenderWireframe(RenderDevice* renderDevice, const Pose& pose
         glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
         renderDevice->setPolygonOffset(-.1);
         renderDevice->setColor(Color3::black());
-        
+
         renderDevice->beginPrimitive(RenderDevice::TRIANGLES);
         for (int i = 0; i < indexArray.size(); ++i) {
             renderDevice->sendVertex(interpolatedFrame.vertexArray[indexArray[i]]);
@@ -530,7 +530,7 @@ void MD2Model::debugRenderWireframe(RenderDevice* renderDevice, const Pose& pose
     renderDevice->popState();
 }
 
- 
+
 size_t MD2Model::mainMemorySize() const {
 
     size_t frameSize   = keyFrame.size() * (sizeof(PackedGeometry)  + (sizeof(Vector3) + sizeof(uint8)) * keyFrame[0].vertexArray.size());
@@ -556,7 +556,7 @@ size_t MD2Model::mainMemorySize() const {
 MeshAlg::Geometry MD2Model::interpolatedFrame;
 
 #ifdef G3D_WIN32
-    // Supress warnings about mutating ebx and ebp; we 
+    // Supress warnings about mutating ebx and ebp; we
     // push and pop them during the asm code of getGeometry
     // to get 2 extra registers
     #pragma warning( push )
@@ -564,7 +564,7 @@ MeshAlg::Geometry MD2Model::interpolatedFrame;
 #endif
 
 void MD2Model::getGeometry(const Pose& pose, MeshAlg::Geometry& out) const {
-    
+
     const int numVertices = keyFrame[0].vertexArray.size();
 
     out.vertexArray.resize(numVertices, DONT_SHRINK_UNDERLYING_ARRAY);
@@ -612,7 +612,7 @@ void MD2Model::getGeometry(const Pose& pose, MeshAlg::Geometry& out) const {
     if (! useSSE) {
         const Vector3*  v0 = frame0.vertexArray.getCArray();
         const Vector3*  v1 = frame1.vertexArray.getCArray();
-    
+
         const uint8*    n0 = frame0.normalArray.getCArray();
         const uint8*    n1 = frame1.normalArray.getCArray();
 
@@ -637,7 +637,7 @@ void MD2Model::getGeometry(const Pose& pose, MeshAlg::Geometry& out) const {
         // lerped in place
 
         const int numFloats = numVertices * 3;
-    
+
         static Array<Vector3> normal1;
 
         normal1.resize(numVertices, DONT_SHRINK_UNDERLYING_ARRAY);
@@ -729,7 +729,7 @@ void MD2Model::getGeometry(const Pose& pose, MeshAlg::Geometry& out) const {
             dec     ecx
             jnz     beginLoop
         }
-       
+
         // The last few floats may have been missed by the previous loop.
         for (int i = num128 * 4; i < numFloats; ++i) {
             vI[i] = vI[i] + (v1[i] - vI[i]) * alpha;
@@ -751,7 +751,7 @@ MD2Model::PosedMD2Model::PosedMD2Model(
     const Pose&                 _pose,
     bool                        _useMat,
     const GMaterial&            _mat) :
-     model(_model), 
+     model(_model),
      cframe(_cframe),
      pose(_pose),
      useMaterial(_useMat),
@@ -830,7 +830,7 @@ void MD2Model::PosedMD2Model::render(RenderDevice* renderDevice) const {
 
 const Array<Vector3>& MD2Model::PosedMD2Model::objectSpaceFaceNormals(bool normalize) const {
     if (faceNormals.size() == 0) {
-        MeshAlg::computeFaceNormals(objectSpaceGeometry().vertexArray, faces(), 
+        MeshAlg::computeFaceNormals(objectSpaceGeometry().vertexArray, faces(),
             const_cast<PosedMD2Model*>(this)->faceNormals, true);
     }
 
@@ -845,41 +845,41 @@ Vector3 MD2Model::normalTable[162];
 
 class MD2ModelHeader {
 public:
-    int magic; 
-    int version; 
-    int skinWidth; 
-    int skinHeight; 
-    int frameSize; 
-    int numSkins; 
-    int numVertices; 
-    int numTexCoords; 
-    int numTriangles; 
-    int numGlCommands; 
-    int numFrames; 
-    int offsetSkins; 
-    int offsetTexCoords; 
-    int offsetTriangles; 
-    int offsetFrames; 
-    int offsetGlCommands; 
+    int magic;
+    int version;
+    int skinWidth;
+    int skinHeight;
+    int frameSize;
+    int numSkins;
+    int numVertices;
+    int numTexCoords;
+    int numTriangles;
+    int numGlCommands;
+    int numFrames;
+    int offsetSkins;
+    int offsetTexCoords;
+    int offsetTriangles;
+    int offsetFrames;
+    int offsetGlCommands;
     int offsetEnd;
 
     void deserialize(BinaryInput& b) {
         magic               = b.readInt32();
-        version             = b.readInt32(); 
-        skinWidth           = b.readInt32(); 
-        skinHeight          = b.readInt32(); 
-        frameSize           = b.readInt32(); 
-        numSkins            = b.readInt32(); 
-        numVertices         = b.readInt32(); 
-        numTexCoords        = b.readInt32(); 
-        numTriangles        = b.readInt32(); 
-        numGlCommands       = b.readInt32(); 
-        numFrames           = b.readInt32(); 
-        offsetSkins         = b.readInt32(); 
-        offsetTexCoords     = b.readInt32(); 
-        offsetTriangles     = b.readInt32(); 
-        offsetFrames        = b.readInt32(); 
-        offsetGlCommands    = b.readInt32(); 
+        version             = b.readInt32();
+        skinWidth           = b.readInt32();
+        skinHeight          = b.readInt32();
+        frameSize           = b.readInt32();
+        numSkins            = b.readInt32();
+        numVertices         = b.readInt32();
+        numTexCoords        = b.readInt32();
+        numTriangles        = b.readInt32();
+        numGlCommands       = b.readInt32();
+        numFrames           = b.readInt32();
+        offsetSkins         = b.readInt32();
+        offsetTexCoords     = b.readInt32();
+        offsetTriangles     = b.readInt32();
+        offsetFrames        = b.readInt32();
+        offsetGlCommands    = b.readInt32();
         offsetEnd           = b.readInt32();
 
     }
@@ -930,7 +930,7 @@ void MD2Model::load(const std::string& filename, float resize) {
     debugAssert(header.numVertices <= 4096);
 
     keyFrame.resize(header.numFrames);
-    Array<Vector3> frameMin(header.numFrames); 
+    Array<Vector3> frameMin(header.numFrames);
     Array<Vector3> frameMax(header.numFrames);
     Array<double>  frameRad(header.numFrames);
 
@@ -1038,7 +1038,7 @@ void MD2Model::load(const std::string& filename, float resize) {
     boundingSphere = Sphere(Vector3::zero(), sqrt(rad));
 
     // Load the texture coords
-    texFrame.rotation[0][0] = 1.0 / header.skinWidth; 
+    texFrame.rotation[0][0] = 1.0 / header.skinWidth;
     texFrame.rotation[1][1] = 1.0 / header.skinHeight;
 
     Array<Vector2int16> fileTexCoords(header.numTexCoords);
@@ -1072,7 +1072,7 @@ void MD2Model::load(const std::string& filename, float resize) {
     {
         primitiveArray.clear();
         b.setPosition(header.offsetGlCommands);
-        
+
         int n = b.readInt32();
 
         while (n != 0) {

@@ -1,9 +1,9 @@
 #line 1 ".\\G3Dcpp\\Ray.cpp"
 /**
- @file Ray.cpp 
- 
+ @file Ray.cpp
+
  @maintainer Morgan McGuire, matrix@graphics3d.com
- 
+
  @created 2002-07-12
  @edited  2004-03-19
  */

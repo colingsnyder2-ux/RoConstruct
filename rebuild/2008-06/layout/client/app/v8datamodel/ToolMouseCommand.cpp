@@ -45,7 +45,7 @@ namespace RBX
 	void ToolMouseCommand::updateTargetPoint(const UIEvent& uiEvent)
 	{
 		G3D::Vector3 hitWorld;
-		
+
 		Humanoid* humanoid = Humanoid::getLocalHumanoidFromContext(tool.get());
 		if (!humanoid)
 			return;

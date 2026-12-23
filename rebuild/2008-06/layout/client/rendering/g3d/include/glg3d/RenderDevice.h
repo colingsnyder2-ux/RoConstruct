@@ -40,7 +40,7 @@ class VAR;
 
 /**
  You must call RenderDevice::init() before using the RenderDevice.
-  
+
  Rendering interface that abstracts OpenGL.  OpenGL is a basically
  good API with some rough spots.  Three of these are addressed by
  RenderDevice.  First, OpenGL state management is both tricky and
@@ -54,7 +54,7 @@ class VAR;
  <P> NICEST line and point smoothing is enabled by default (however,
  you need to set your alpha blending mode to see it).
 
- <P> glEnable(GL_NORMALIZE) is set by default.  glEnable(GL_COLOR_MATERIAL) 
+ <P> glEnable(GL_NORMALIZE) is set by default.  glEnable(GL_COLOR_MATERIAL)
      is enabled by default.  You may be able to get a slight speed increase
      by disabling GL_NORMALIZE or using GL_SCALE_NORMAL instead.
 
@@ -92,10 +92,10 @@ class VAR;
     renderDevice->beginPrimitive(RenderDevice::QUADS);
         renderDevice->setTexCoord(0,  Vector2(0, 1));
         renderDevice->sendVertex(Vector3(-3, -3, -5));
-        
+
         renderDevice->setTexCoord(0,  Vector2(1, 1));
         renderDevice->sendVertex(Vector3( 3, -3, -5));
-        
+
         renderDevice->setTexCoord(0,  Vector2(1, 0));
         renderDevice->sendVertex(Vector3( 3,  3, -5));
 
@@ -122,7 +122,7 @@ class VAR;
 
   <pre>
     void doGraphics() {
-        glDrawBuffer(GL_BACK_LEFT); 
+        glDrawBuffer(GL_BACK_LEFT);
         for (int count = 0; count < 2; ++count) {
            ... (put your normal rendering code here)
            glDrawBuffer(GL_BACK_RIGHT);
@@ -149,26 +149,26 @@ class VAR;
   <B>Raw OpenGL Calls</B>
   RenderDevice allows you to mix your own OpenGL calls with RenderDevice calls.
   It assumes that you restored the OpenGL state after your OpenGL calls, however.
-  It is not safe to mix arbitrary OpenGL calls with Shaders, however.  The 
+  It is not safe to mix arbitrary OpenGL calls with Shaders, however.  The
   G3D::Shader API supports more features than OpenGL shaders and does not work
   well with low-level OpenGL.  You may find that the "wrong" shader is bound
   when you execute OpenGL calls.
  */
 class RenderDevice {
 public:
-    enum Primitive {LINES = MeshAlg::LINES, 
-                    LINE_STRIP = MeshAlg::LINE_STRIP, 
-                    TRIANGLES = MeshAlg::TRIANGLES, 
+    enum Primitive {LINES = MeshAlg::LINES,
+                    LINE_STRIP = MeshAlg::LINE_STRIP,
+                    TRIANGLES = MeshAlg::TRIANGLES,
                     TRIANGLE_STRIP = MeshAlg::TRIANGLE_STRIP,
-                    TRIANGLE_FAN = MeshAlg::TRIANGLE_FAN, 
-                    QUADS = MeshAlg::QUADS, 
-                    QUAD_STRIP = MeshAlg::QUAD_STRIP, 
+                    TRIANGLE_FAN = MeshAlg::TRIANGLE_FAN,
+                    QUADS = MeshAlg::QUADS,
+                    QUAD_STRIP = MeshAlg::QUAD_STRIP,
                     POINTS = MeshAlg::POINTS};
-   	
+
     /** RENDER_CURRENT = preserve whatever the render mode is currently set to.  */
     enum RenderMode {RENDER_SOLID, RENDER_WIREFRAME, RENDER_POINTS, RENDER_CURRENT};
 
-    
+
     enum {MAX_LIGHTS = 8};
 
 private:
@@ -228,7 +228,7 @@ private:
 
     /** Number of vertices since last beginPrimitive() */
     int                         currentPrimitiveVertexCount;
-   
+
     /** Helper for setXXXArray.  Sets the currentVARArea and
         makes some consistency checks.*/
     void setVARAreaFromVAR(const class VAR& v);
@@ -243,7 +243,7 @@ private:
     double                      emwaTriangleRate;
 
 	/** Updates the triangle count based on the primitive.
-    
+
         This method no longer counts the number of primitives but
         calculates the triangles used in that number of primitives.
         LINE and POINT primitives are given one triangle count each. */
@@ -259,8 +259,8 @@ private:
     /** Called by sendIndices. */
     void internalSendIndices(
         RenderDevice::Primitive primitive,
-        size_t                  indexSize, 
-        int                     numIndices, 
+        size_t                  indexSize,
+        int                     numIndices,
         const void*             index);
 
     /**
@@ -277,7 +277,7 @@ private:
 
     static std::string dummyString;
 
-	/** Returns true if the frame buffer is complete, or a string in 
+	/** Returns true if the frame buffer is complete, or a string in
         whyIncomplete explaining the problem.
         Potentially slow. */
     bool checkFramebuffer(std::string& whyIncomplete = dummyString) const;
@@ -286,9 +286,9 @@ public:
 
 	class DebugSettings {
 	public:
-		/** 
-		Stop rendering after @a primitiveCutoff primitives (i.e., RenderDevice::beginPrimitive or 
-		RenderDevice::sendIndices calls) have been processed.  The last primitive rendered before 
+		/**
+		Stop rendering after @a primitiveCutoff primitives (i.e., RenderDevice::beginPrimitive or
+		RenderDevice::sendIndices calls) have been processed.  The last primitive rendered before
 		the cutoff will be shown as a wireframe mesh.
 
         -1 means render all.  Default is -1
@@ -340,7 +340,7 @@ public:
 		/** Triangles in the last frame */
 		uint32			triangleCount;
 
-		/** Amount of time spent in swapbuffers (when large, indicates 
+		/** Amount of time spent in swapbuffers (when large, indicates
 		    that the GPU is blocking the CPU). */
 		RealTime		swapbuffersTime;
 
@@ -351,7 +351,7 @@ public:
 		/** Exponentially weighted moving average of frame rate */
 		float			smoothFrameRate;
 
-		float			triangleRate;		
+		float			triangleRate;
 	};
 
     // These are abstracted to make it easy to put breakpoints in them
@@ -362,39 +362,39 @@ public:
         mDebugNumMajorStateChanges += inc;
     }
 
-    /** 
+    /**
       State change to RenderDevice.
      Use to update the state change statistics when raw OpenGL calls are made. */
     inline void minStateChange(int inc = 1) {
         mDebugNumMinorStateChanges += inc;
     }
 
-    /** 
+    /**
      State change to OpenGL (possibly because of a state change to RenderDevice).
       Use to update the state change statistics when raw OpenGL calls are made. */
     inline void majGLStateChange(int inc = 1) {
         mDebugNumMajorOpenGLStateChanges += inc;
     }
 
-    /** 
+    /**
       State change to OpenGL (possibly because of a state change to RenderDevice).
       Use to update the state change statistics when raw OpenGL calls are made. */
     inline void minGLStateChange(int inc = 1) {
         mDebugNumMinorOpenGLStateChanges += inc;
     }
 
-    /** Allows the UserInput to find the RenderDevice 
+    /** Allows the UserInput to find the RenderDevice
         @deprecated */
     static RenderDevice*        lastRenderDeviceCreated;
 
     /** Number of RenderDevice state changes.
-    
+
         "OpenGL state changes" are those that forced underlying OpenGL
         state changes; RenderDevice optimizes away redundant state
-        changes so many changes will not affect OpenGL. 
-        
+        changes so many changes will not affect OpenGL.
+
         Many programs are limited by the number of GL state
-        changes; sorting objects in the render pipeline to minimize this 
+        changes; sorting objects in the render pipeline to minimize this
         can dramatically increase performance.
 
         Major state changes are texture, shader, camera, and projection changes.
@@ -428,19 +428,19 @@ public:
 
     inline void describeSystem(
         std::string&        s) {
-    
+
         TextOutput t;
         describeSystem(t);
         t.commitString(s);
     }
 
     /**
-     Checkmarks all RenderDevice state (anything that can be set 
+     Checkmarks all RenderDevice state (anything that can be set
      using RenderDevice methods).
 
      If you are using some other OpenGL state that is not covered by
      any of the above (e.g., the glReadBuffer and other buffer options),
-     you can call glPushAttrib(GL_ALL_ATTRIB_BITS) immediately before 
+     you can call glPushAttrib(GL_ALL_ATTRIB_BITS) immediately before
      pushState to ensure that it is pushed as well.
      */
     void pushState();
@@ -451,7 +451,7 @@ public:
     void resetState();
 
     /**
-     Restores all state to whatever was pushed previously.  Push and 
+     Restores all state to whatever was pushed previously.  Push and
      pop must be used in matching pairs.
      */
     void popState();
@@ -465,20 +465,20 @@ public:
         clear(true, true, true);
     }
 
-    enum DepthTest   {DEPTH_GREATER,     DEPTH_LESS,       DEPTH_GEQUAL,  
-                      DEPTH_LEQUAL,      DEPTH_NOTEQUAL,   DEPTH_EQUAL,   
+    enum DepthTest   {DEPTH_GREATER,     DEPTH_LESS,       DEPTH_GEQUAL,
+                      DEPTH_LEQUAL,      DEPTH_NOTEQUAL,   DEPTH_EQUAL,
                       DEPTH_ALWAYS_PASS, DEPTH_NEVER_PASS, DEPTH_CURRENT};
 
-    enum AlphaTest   {ALPHA_GREATER,     ALPHA_LESS,       ALPHA_GEQUAL,  
-                      ALPHA_LEQUAL,      ALPHA_NOTEQUAL,   ALPHA_EQUAL,  
+    enum AlphaTest   {ALPHA_GREATER,     ALPHA_LESS,       ALPHA_GEQUAL,
+                      ALPHA_LEQUAL,      ALPHA_NOTEQUAL,   ALPHA_EQUAL,
                       ALPHA_ALWAYS_PASS, ALPHA_NEVER_PASS, ALPHA_CURRENT};
 
     enum StencilTest {STENCIL_GREATER,   STENCIL_LESS,     STENCIL_GEQUAL,
-                      STENCIL_LEQUAL,    STENCIL_NOTEQUAL, STENCIL_EQUAL, 
+                      STENCIL_LEQUAL,    STENCIL_NOTEQUAL, STENCIL_EQUAL,
                       STENCIL_ALWAYS_PASS, STENCIL_NEVER_PASS, STENCIL_CURRENT};
 
     enum BlendFunc   {BLEND_SRC_ALPHA,   BLEND_ONE_MINUS_SRC_ALPHA, BLEND_ONE,
-                      BLEND_ZERO, BLEND_SRC_COLOR,  BLEND_DST_COLOR,  
+                      BLEND_ZERO, BLEND_SRC_COLOR,  BLEND_DST_COLOR,
                       BLEND_ONE_MINUS_SRC_COLOR, BLEND_CURRENT};
 
     enum BlendEq     {BLENDEQ_MIN,       BLENDEQ_MAX,      BLENDEQ_ADD,
@@ -487,7 +487,7 @@ public:
 
     enum StencilOp   {STENCIL_INCR_WRAP, STENCIL_DECR_WRAP,
                       STENCIL_KEEP,      STENCIL_INCR,     STENCIL_DECR,
-                      STENCIL_REPLACE,   STENCIL_ZERO,     STENCIL_INVERT, 
+                      STENCIL_REPLACE,   STENCIL_ZERO,     STENCIL_INVERT,
                       STENCILOP_CURRENT};
 
     enum CullFace    {CULL_FRONT,        CULL_BACK,        CULL_NONE,
@@ -504,24 +504,24 @@ public:
       yourself using glTexEnvi.
 
       TEX_BLEND = GL_BLEND (for luminance textures, blend against a constant)
-      
+
       TEX_ADD is only present if GLCaps::supports("GL_EXT_texture_env_add")
       See http://oss.sgi.com/projects/ogl-sample/registry/ARB/texture_env_add.txt
-    
+
       TEX_ADD_SIGNED and TEX_SUBTRACT are only present if GLCaps::supports("GL_ARB_texture_env_combine")
       See http://oss.sgi.com/projects/ogl-sample/registry/ARB/texture_env_combine.txt
 
       TEX_DOT3_RGB and TEX_DOT3_RGBA are only present if GLCaps::supports("GL_ARB_texture_env_dot3")
       http://oss.sgi.com/projects/ogl-sample/registry/ARB/texture_env_dot3.txt
     */
-    enum CombineMode {TEX_REPLACE, TEX_BLEND, TEX_INTERPOLATE, TEX_ADD, TEX_MODULATE, 
+    enum CombineMode {TEX_REPLACE, TEX_BLEND, TEX_INTERPOLATE, TEX_ADD, TEX_MODULATE,
                       TEX_ADD_SIGNED, TEX_SUBTRACT, TEX_DOT3_RGB, TEX_DOT3_RGBA,
                       TEX_CURRENT};
 
     #define MAX_BUFFER_SIZE 27
 
     enum Buffer      {BUFFER_NONE, BUFFER_FRONT_LEFT, BUFFER_FRONT_RIGHT, BUFFER_BACK_LEFT,
-                      BUFFER_BACK_RIGHT, BUFFER_FRONT, BUFFER_BACK, BUFFER_LEFT, BUFFER_RIGHT, 
+                      BUFFER_BACK_RIGHT, BUFFER_FRONT, BUFFER_BACK, BUFFER_LEFT, BUFFER_RIGHT,
                       BUFFER_FRONT_AND_BACK, BUFFER_CURRENT,
                       BUFFER_COLOR0, BUFFER_COLOR1, BUFFER_COLOR2, BUFFER_COLOR3,
                       BUFFER_COLOR4, BUFFER_COLOR5, BUFFER_COLOR6, BUFFER_COLOR7,
@@ -539,7 +539,7 @@ public:
      Call to end the current frame and schedules a GWindow::swapGLBuffers call
      to occur some time before beginFrame.  Because that swapGLBuffers might not
      actually occur until the next beginFrame, there is up to one frame of latency
-     on the image displayed.  This allows the CPU to execute while 
+     on the image displayed.  This allows the CPU to execute while
      the GPU is still rendering, providing net higher performance.
      */
     void endFrame();
@@ -548,17 +548,17 @@ public:
         return _swapBuffersAutomatically;
     }
 
-    /** 
+    /**
         By default, GWindow::swapGLBuffers is invoked automatically
         between RenderDevice::endFrame and the following RenderDevice::beginFrame
         to update the front buffer (what the user sees) from the back buffer (where
         rendering commands occur).  You may want to suppress this behavior, for example,
         in order
         to render to the back buffer and capture the result in a texture.
-    
+
         The state of swapBuffersAutomatically is <B>not</B> stored by
         RenderDevice::pushState because it is usually invoked outside
-        of RenderDevice::beginFrame / endFrame. 
+        of RenderDevice::beginFrame / endFrame.
     */
     void setSwapBuffersAutomatically(bool b);
 
@@ -628,9 +628,9 @@ public:
     inline void enableColorWrite();
     inline void disableColorWrite();
 
-    /** Color writing is on by default.  Disabling color write allows a program to 
-        render to the depth and stencil buffers without creating a visible image in the frame buffer.  
-        This is useful for occlusion culling, shadow rendering, and some computational solid geometry algorithms.  
+    /** Color writing is on by default.  Disabling color write allows a program to
+        render to the depth and stencil buffers without creating a visible image in the frame buffer.
+        This is useful for occlusion culling, shadow rendering, and some computational solid geometry algorithms.
         Rendering may be significantly accelerated when color write is disabled. */
     inline void setColorWrite(bool b);
 
@@ -645,9 +645,9 @@ public:
 
     /** The frame buffer may optionally have an alpha channel for each pixel, depending on how
         the G3D::GWindow was initialized (see G3D::RenderDevice::init, and G3D::GWindow::Settings).
-        When the alpha channel is present, rendering to the screen also renders to the alpha 
+        When the alpha channel is present, rendering to the screen also renders to the alpha
         channel by default.  Alpha writing is used for render-to-texture and deferred lighting effects.
-    
+
         Rendering to the alpha channel does not produce transparency effects--this is an alpha
         output, not an alpha input.  See RenderDevice::setBlendFunc for a discussion of blending.*/
     inline void setAlphaWrite(bool b);
@@ -703,27 +703,27 @@ public:
      Equivalent to <A HREF="http://developer.3dlabs.com/GLmanpages/glblendfunc.htm">glBlendFunc</A>
 	 and <A HREF="http://developer.apple.com/documentation/Darwin/Reference/ManPages/man3/glBlendEquation.3.html">glBlendEquation</A>.
 
-     Use 
+     Use
        <CODE>setBlendFunc(RenderDevice::BLEND_ONE, RenderDevice::BLEND_ZERO, RenderDevice::BLENDEQ_ADD)</CODE>
      to shut off blending.
-     
-     Use 
+
+     Use
        <CODE>setBlendFunc(RenderDevice::BLEND_SRC_ALPHA, RenderDevice::BLEND_ONE_MINUS_SRC_ALPHA, RenderDevice::BLENDEQ_ADD)</CODE>
      for unmultiplied alpha blending and
        <CODE>setBlendFunc(RenderDevice::BLEND_ONE, RenderDevice::BLEND_ONE_MINUS_SRC_ALPHA, RenderDevice::BLENDEQ_ADD)</CODE>
      for premultiplied alpha.
 
 	 %Draw your objects from back to front, objects with alpha last. Objects with alpha only get drawn properly if the things
-	 they're occluding have been drawn before the alpha'd objects. 
+	 they're occluding have been drawn before the alpha'd objects.
 
-	 Generally, turn alpha on, draw your alpha-blended things, then turn alpha off. 
+	 Generally, turn alpha on, draw your alpha-blended things, then turn alpha off.
      */
     void setBlendFunc(
         BlendFunc                       src,
         BlendFunc                       dst,
         BlendEq                         eq = BLENDEQ_ADD);
 
-    /** 
+    /**
       Sets a 2D clipping region (OpenGL scissor region) relative to the current window
       dimensions (not the viewport).
       Prevents rendering outside the clip region.  Use disableClip2D to turn off.
@@ -840,12 +840,12 @@ public:
      the previous combine or the constant color for the first texture
      unit).
 
-     Consider using shaders on newer cards instead of texture combiners; 
+     Consider using shaders on newer cards instead of texture combiners;
      they are much easier to use.  See also
      http://oss.sgi.com/projects/ogl-sample/registry/ARB/texture_env_crossbar.txt
      http://oss.sgi.com/projects/ogl-sample/registry/ARB/texture_env_dot3.txt
 
-     The initial combine op is TEX_MODULATE 
+     The initial combine op is TEX_MODULATE
      Equivalent to glTexEnv.
      */
     void setTextureCombineMode(
@@ -900,7 +900,7 @@ public:
     void setCullFace(CullFace f);
 
     /**
-     Number that the use must multiply all light intensities by 
+     Number that the use must multiply all light intensities by
      to account for the device's brightness.
      */
     inline double getBrightScale() const {
@@ -939,7 +939,7 @@ public:
 	void endIndexedPrimitives();
 
     /** The vertex, normal, color, and tex coord arrays need not come from
-        the same VARArea. 
+        the same VARArea.
 
         The format of a VAR array is restricted depending on its use.  The
         following table (from http://oss.sgi.com/projects/ogl-sample/registry/ARB/vertex_program.txt)
@@ -947,7 +947,7 @@ public:
 
      <PRE>
 
-                                       Normal    
+                                       Normal
       Command                 Sizes    ized?   Types
       ----------------------  -------  ------  --------------------------------
       VertexPointer           2,3,4     no     short, int, float, double
@@ -974,7 +974,7 @@ public:
       normalized if and only if the <normalized> flag is set.
 
   </PRE>
-    
+
     */
 	void setVertexArray(const class VAR& v);
 
@@ -1022,7 +1022,7 @@ public:
      Draws the specified kind of primitive from the current vertex array.
      */
 	template<class T>
-	void sendIndices(RenderDevice::Primitive primitive, int numIndices, 
+	void sendIndices(RenderDevice::Primitive primitive, int numIndices,
                      const T* index) {
 		debugAssertM(currentFramebufferComplete(), "Incomplete Framebuffer");
         internalSendIndices(primitive, sizeof(T), numIndices, index);
@@ -1043,7 +1043,7 @@ public:
      Draws the specified kind of primitive from the current vertex array.
      */
 	template<class T>
-	void sendIndices(RenderDevice::Primitive primitive, 
+	void sendIndices(RenderDevice::Primitive primitive,
                      const Array<T>& index) {
 		sendIndices(primitive, index.size(), index.getCArray());
 	}
@@ -1054,7 +1054,7 @@ public:
 
     /**
      Devices with more textures than texture units (e.g. GeForceFX)
-     
+
      @param textureUnit >= 0
      @param texture Set to NULL to disable the unit
      */
@@ -1068,7 +1068,7 @@ public:
         pipeline.*/
     uint numTextures() const;
 
-    /** Returns the number of texture units 
+    /** Returns the number of texture units
         (texture + reg combiner + matrix) available.
         This only applies to the fixed function pipeline.
     */
@@ -1085,7 +1085,7 @@ public:
      before or after this, or use the variation of this call that
      includes an arg list.
 
-     See also G3D::setShader. 
+     See also G3D::setShader.
      */
     void setVertexAndPixelShader(const VertexAndPixelShaderRef& s);
 
@@ -1100,12 +1100,12 @@ public:
     /**
      A G3D::Shader abstracts the programmable graphics pipeline.
      It contains routines that execute before and after
-     each primitive group to set other RenderDevice state.     
+     each primitive group to set other RenderDevice state.
      */
 	void setShader(const ShaderRef& s);
 
     /**
-     Automatically enables vertex programs when they are set. 
+     Automatically enables vertex programs when they are set.
      Assumes GLCaps::supports_GL_ARB_vertex_program() is true.
 
      Don't mix VertexPrograms (old API) with VertexShaders (new API).
@@ -1136,7 +1136,7 @@ public:
                           const GPUProgram::ArgList& args);
 
     /**
-     (Automatically enables pixel programs when they are set.) 
+     (Automatically enables pixel programs when they are set.)
      Assumes GPUProgram() is true.
      Don't mix PixelPrograms (old API) with PixelShaders (new API).
      @param pp Set to NULL to use the fixed function pipeline.
@@ -1153,7 +1153,7 @@ public:
      */
     void setPixelProgram(const PixelProgramRef& pp,
                          const GPUProgram::ArgList& args);
-    
+
     /**
       Reads a depth buffer value (1 @ far plane, 0 @ near plane) from
       the given screen coordinates (x, y) where (0,0) is the top left
@@ -1193,14 +1193,14 @@ public:
 
 private:
 
-	/** Called immediately before a primitive group 
+	/** Called immediately before a primitive group
         @deprecated*/
 	inline void runObjectShader();
 
 
     /**
      For performance, we don't actually unbind a texture when
-     turning off a texture unit, we just disable it.  If it 
+     turning off a texture unit, we just disable it.  If it
      is enabled with the same texture, we've saved a swap.
     */
     uint32               currentlyBoundTexture[GLCaps::G3D_MAX_TEXTURE_UNITS];
@@ -1229,7 +1229,7 @@ private:
             TextureUnit();
 
             inline bool operator==(const TextureUnit& other) const {
-                return 
+                return
                     (texCoord == other.texCoord) &&
                     (texture == other.texture) &&
                     (memcmp(textureMatrix, other.textureMatrix, sizeof(float)*16) == 0) &&
@@ -1279,7 +1279,7 @@ private:
             StencilOp                   backStencilFail;
             StencilOp                   backStencilZFail;
             StencilOp                   backStencilZPass;
-          
+
             bool operator==(const Stencil& other) const;
 
             inline bool operator!=(const Stencil& other) const {
@@ -1328,13 +1328,13 @@ private:
         CullFace                    cullFace;
 
         Stencil                     stencil;
-        
+
         BlendFunc                   srcBlendFunc;
         BlendFunc                   dstBlendFunc;
         BlendEq                     blendEq;
-        
+
         ShadeMode                   shadeMode;
-    
+
         double                      polygonOffset;
 
         RenderMode                  renderMode;
@@ -1440,7 +1440,7 @@ private:
 
 public:
 
-    /** @deprecated 
+    /** @deprecated
       Use GLCaps::supports instead.
      */
     bool supportsOpenGLExtension(const std::string& extension) const;
@@ -1455,9 +1455,9 @@ public:
       When true, the 6-argument version of RenderDevice::setStencilOp
       can set the front and back operations to different values.
 
-      @deprecated 
+      @deprecated
       Use GLCaps::supports_two_sided_stencil instead.
-     
+
     */
     bool supportsTwoSidedStencil() const;
 
@@ -1506,7 +1506,7 @@ public:
     }
 
     /**
-     Sets the framebuffer to render to.  Use NULL to set the desired rendering 
+     Sets the framebuffer to render to.  Use NULL to set the desired rendering
      target to the windowing system display.
 
 	 Note that if the new framebuffer has different dimensions than the current one
@@ -1517,26 +1517,26 @@ public:
     void setFramebuffer(const FramebufferRef &fbo);
 
     /**
-     Checks to ensure that the current framebuffer is complete and error free.  
+     Checks to ensure that the current framebuffer is complete and error free.
 
      @return false On Incomplete Framebuffer Error
      @return true On Complete Framebuffer
     */
     inline bool currentFramebufferComplete(std::string& whyIncomplete = dummyString) const {
-        return state.framebuffer.isNull() || 
+        return state.framebuffer.isNull() ||
 			   checkFramebuffer(whyIncomplete);
     }
 
     void push2D();
 
-	/** 
+	/**
 	 Pushes all state, switches to the new framebuffer, and resizes the viewport and projection matrix accordingly.
 	 */
     void push2D(const FramebufferRef& fb);
 
     /**
      Set up for traditional 2D rendering (origin = upper left, y increases downwards).
-     
+
      Note: the viewport will range up to the number of pixels (e.g., (0,0)-(640,480)), as
      recommended in http://msdn.microsoft.com/library/default.asp?url=/library/en-us/opengl/apptips_7wqb.asp .
      Push2D also translates (sets the cameraToWorldMatrix) by (0.375, 0.375, 0) as recommended
@@ -1545,7 +1545,7 @@ public:
      */
     void push2D(const Rect2D& viewport);
     void pop2D();
- 
+
     /**
      Automatically constructs a Win32Window (on Win32), X11Window (on Linux) or SDLWindow (OS X) then calls the other init
      routine (provided for backwards compatibility).  The constructed
@@ -1582,12 +1582,12 @@ public:
     /**
      Takes a JPG screenshot of the front buffer and saves it to a file.
      Returns the name of the file that was written.
-     Example: renderDevice->screenshot("screens/"); 
+     Example: renderDevice->screenshot("screens/");
      */
     std::string screenshot(const std::string& filepath) const;
 
     /**
-     Notify RenderDevice that the window size has changed.  
+     Notify RenderDevice that the window size has changed.
      Called in response to a user resize event.  An example
      using SDL:
      <PRE>
@@ -1693,8 +1693,8 @@ public:
 
     /**
      Multiplies v by the current object to world and world to camera matrices,
-     then by the projection matrix to obtain a 2D point and z-value.  
-     
+     then by the projection matrix to obtain a 2D point and z-value.
+
      The result is the 2D position to which the 3D point v corresponds.  You
      can use this to make results rendered with push2D() line up with those
      rendered with a 3D transformation.
@@ -1733,7 +1733,7 @@ public:
 
      @param lightMVP The modelview projection matrix that
             was used to render the shadow map originally
-            (you can get this from RenderDevice::getModelViewProjectionMatrix() 
+            (you can get this from RenderDevice::getModelViewProjectionMatrix()
             while rendering the shadow map).
      @param textureUnit The texture unit to use for shadowing. 0...RenderDevice::numTextureUnits()
             That unit cannot be used for texturing at the same time.
@@ -1745,7 +1745,7 @@ public:
 
     /**
      Call within RenderDevice::pushState()...popState() so that you can
-     restore the texture coordinate generation.  Note that you can 
+     restore the texture coordinate generation.  Note that you can
      obtain the reflection texture (aka environment map) from G3D::Sky
      or by loading it with G3D:Texture::fromFile.
 

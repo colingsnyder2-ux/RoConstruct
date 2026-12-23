@@ -84,7 +84,7 @@ bool CoordinateFrame::fuzzyIsIdentity() const {
 }
 
 bool CoordinateFrame::isIdentity() const {
-    return 
+    return
         (translation == Vector3::zero()) &&
         (rotation == Matrix3::identity());
 }
@@ -136,15 +136,15 @@ Triangle CoordinateFrame::toWorldSpace(const Triangle& t) const {
 
 Cylinder CoordinateFrame::toWorldSpace(const Cylinder& c) const {
     return Cylinder(
-        pointToWorldSpace(c.getPoint1()), 
-        pointToWorldSpace(c.getPoint2()), 
+        pointToWorldSpace(c.getPoint1()),
+        pointToWorldSpace(c.getPoint2()),
         c.radius());
 }
 
 Capsule CoordinateFrame::toWorldSpace(const Capsule& c) const {
     return Capsule(
-        pointToWorldSpace(c.getPoint1()), 
-        pointToWorldSpace(c.getPoint2()), 
+        pointToWorldSpace(c.getPoint1()),
+        pointToWorldSpace(c.getPoint2()),
         c.getRadius());
 }
 
@@ -254,7 +254,7 @@ CoordinateFrame CoordinateFrame::lerp(
             q1.slerp(q2, alpha).toRotationMatrix(),
             this->translation * (1 - alpha) + other.translation * alpha);
     }
-} 
+}
 
 void CoordinateFrame::pointToWorldSpace(const Array<Vector3>& v, Array<Vector3>& vout) const {
     vout.resize(v.size());

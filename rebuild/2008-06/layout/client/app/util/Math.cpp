@@ -186,7 +186,7 @@ G3D::Matrix3 Math::snapToAxes(const G3D::Matrix3& align)                        
 		float aBest = 0.0f;
 		int bestV = -1;
 		int second = -1;
-		
+
 		for (int i = 0; i < 3; i++)
 		{
 			G3D::Vector3 loopColumn = align.getColumn(i);
@@ -202,7 +202,7 @@ G3D::Matrix3 Math::snapToAxes(const G3D::Matrix3& align)                        
 				}
 			}
 		}
-		
+
 		G3D::Vector3 myColumn = G3D::Matrix3::identity().getColumn(second);
 		if (aBest < 0.0f)
 		{
@@ -212,7 +212,7 @@ G3D::Matrix3 Math::snapToAxes(const G3D::Matrix3& align)                        
 		int v10 = -1;
 		int v11 = -1;
 		float v9 = 0.0f;
-		
+
 		for (int i = 0; i < 3; i++)
 		{
 			if (i != bestV)
@@ -577,7 +577,7 @@ bool Math::fuzzyAxisAligned(const G3D::Matrix3& m0, const G3D::Matrix3& m1, floa
 		for (int i = 0; i < 3; i++)
 		{
 			G3D::Vector3 m0Column = m0.getColumn(i);
-			G3D::Vector3* vector = vectors; 
+			G3D::Vector3* vector = vectors;
 			int count = 0;
 			while (count < 3)
 			{

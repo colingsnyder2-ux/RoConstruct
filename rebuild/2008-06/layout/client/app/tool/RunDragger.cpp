@@ -141,7 +141,7 @@ namespace RBX
 				}
 			}
 		}
-		
+
 		return found ? answer : SnapInfo();
 	}
 

@@ -39,11 +39,11 @@ void GImage::encodeBMP(
 
     // First write the BITMAPFILEHEADER
     //
-    //  WORD    bfType; 
-    //  DWORD   bfSize; 
-    //  WORD    bfReserved1; 
-    //  WORD    bfReserved2; 
-    //  DWORD   bfOffBits; 
+    //  WORD    bfType;
+    //  DWORD   bfSize;
+    //  WORD    bfReserved1;
+    //  WORD    bfReserved2;
+    //  DWORD   bfOffBits;
 
     // Type
     out.writeUInt8('B');
@@ -62,21 +62,21 @@ void GImage::encodeBMP(
 
     // Now the BITMAPINFOHEADER
     //
-    //  DWORD  biSize; 
-    //  LONG   biWidth; 
-    //  LONG   biHeight; 
-    //  WORD   biPlanes; 
-    //  WORD   biBitCount 
-    //  DWORD  biCompression; 
-    //  DWORD  biSizeImage; 
-    //  LONG   biXPelsPerMeter; 
-    //  LONG   biYPelsPerMeter; 
-    //  DWORD  biClrUsed; 
-    //  DWORD  biClrImportant; 
+    //  DWORD  biSize;
+    //  LONG   biWidth;
+    //  LONG   biHeight;
+    //  WORD   biPlanes;
+    //  WORD   biBitCount
+    //  DWORD  biCompression;
+    //  DWORD  biSizeImage;
+    //  LONG   biXPelsPerMeter;
+    //  LONG   biYPelsPerMeter;
+    //  DWORD  biClrUsed;
+    //  DWORD  biClrImportant;
 
     // Size of the info header
     out.writeUInt32(infoHeaderSize);
- 
+
     // Width and height of the image
 	out.writeUInt32(width);
     out.writeUInt32(height);
@@ -97,11 +97,11 @@ void GImage::encodeBMP(
     out.writeUInt32(0);
 
     // biClrUsed
-    out.writeUInt32(0); 
+    out.writeUInt32(0);
 
     // biClrImportant
-    out.writeUInt32(0); 
-    
+    out.writeUInt32(0);
+
     BMScanWidth = width * 3;
 
     if (BMScanWidth & 3) {
@@ -284,11 +284,11 @@ void GImage::decodeBMP(
                 for (int i = 7; i >= 0; --i) {
                     if (currPixel < width) {
                         int src  = 3 * ((BMGroup & pow2[i]) >> i);
-                    
+
                         _byte[dest]     = palette[src];
                         _byte[dest + 1] = palette[src + 1];
                         _byte[dest + 2] = palette[src + 2];
-                    
+
                         ++currPixel;
                         dest += 3;
                     }
@@ -328,7 +328,7 @@ void GImage::decodeBMP(
                 for (int i = 0; i < 2; ++i) {
                     if (currPixel < width) {
                         int tsrc  = src[i];
-                    
+
                         _byte[dest]     = palette[tsrc];
                         _byte[dest + 1] = palette[tsrc + 1];
                         _byte[dest + 2] = palette[tsrc + 2];
@@ -341,7 +341,7 @@ void GImage::decodeBMP(
         }
 
 	} else if (bitCount == 8) {
-        
+
         flags = PICTURE_BITMAP | PICTURE_UNCOMPRESSED | PICTURE_8BIT;
 
         // For bitmaps, each scanline is dword-aligned.
@@ -361,11 +361,11 @@ void GImage::decodeBMP(
                 if (currPixel < width) {
                     dest = 3 * ((h * width) + currPixel);
                     int src  = 3 * BMPixel8;
-                    
+
                     _byte[dest]     = palette[src];
                     _byte[dest + 1] = palette[src + 1];
                     _byte[dest + 2] = palette[src + 2];
-                    
+
                     ++currPixel;
                 }
             }
@@ -375,7 +375,7 @@ void GImage::decodeBMP(
 
         System::free(_byte);
         _byte = NULL;
-        System::free(palette); 
+        System::free(palette);
         palette = NULL;
     	throw Error("16-bit bitmaps not supported", input.getFilename());
 
@@ -417,10 +417,10 @@ void GImage::decodeBMP(
 
         System::free(_byte);
         _byte = NULL;
-        System::free(palette); 
+        System::free(palette);
         palette = NULL;
     	throw Error("32 bit bitmaps not supported", input.getFilename());
-    
+
     } else {
         // We support all possible bit depths, so if the
         //     code gets here, it's not even a real bitmap.
@@ -429,7 +429,7 @@ void GImage::decodeBMP(
         throw Error("Not a bitmap!", input.getFilename());
 	}
 
-    System::free(palette); 
+    System::free(palette);
     palette = NULL;
 }
 
@@ -454,7 +454,7 @@ void GImage::decodeICO(
     int maxWidth = 0, maxHeight = 0;
     int maxHeaderNum = 0;
     for (int currentHeader = 0; currentHeader < count; ++currentHeader) {
-        
+
         const uint8* curHeaderBuffer = headerBuffer + (currentHeader * 16);
         int tmpWidth = curHeaderBuffer[0];
         int tmpHeight = curHeaderBuffer[1];
@@ -471,7 +471,7 @@ void GImage::decodeICO(
 	width = input.readUInt8();
 	height = input.readUInt8();
 	int numColors = input.readUInt8();
-	
+
     _byte = (uint8*)System::malloc(width * height * channels);
     debugAssert(_byte);
 
@@ -523,13 +523,13 @@ void GImage::decodeICO(
 
 	// The actual image and mask follow
 
-	// The XOR Bitmap is stored as 1-bit, 4-bit or 8-bit uncompressed Bitmap 
-	// using the same encoding as BMP files. The AND Bitmap is stored in as 
+	// The XOR Bitmap is stored as 1-bit, 4-bit or 8-bit uncompressed Bitmap
+	// using the same encoding as BMP files. The AND Bitmap is stored in as
 	// 1-bit uncompressed Bitmap.
-	// 
-	// Pixels are stored bottom-up, left-to-right. Pixel lines are padded 
-	// with zeros to end on a 32bit (4byte) boundary. Every line will have the 
-	// same number of bytes. Color indices are zero based, meaning a pixel color 
+	//
+	// Pixels are stored bottom-up, left-to-right. Pixel lines are padded
+	// with zeros to end on a 32bit (4byte) boundary. Every line will have the
+	// same number of bytes. Color indices are zero based, meaning a pixel color
 	// of 0 represents the first color table entry, a pixel color of 255 (if there
 	// are that many) represents the 256th entry.
 /*
@@ -605,11 +605,11 @@ void GImage::decodeICO(
                 for (int i = 7; i >= 0; --i) {
                     if (currPixel < width) {
                         int src  = ((BMGroup & pow2[i]) >> i);
-                    
+
                         _byte[dest]     = palette[src].r;
                         _byte[dest + 1] = palette[src].g;
                         _byte[dest + 2] = palette[src].b;
-                    
+
                         ++currPixel;
                         dest += 4;
                     }
@@ -647,7 +647,7 @@ void GImage::decodeICO(
                 for (int i = 0; i < 2; ++i) {
                     if (currPixel < width) {
                         int tsrc  = src[i];
-                    
+
                         _byte[dest]     = palette[tsrc].r;
                         _byte[dest + 1] = palette[tsrc].g;
                         _byte[dest + 2] = palette[tsrc].b;
@@ -660,7 +660,7 @@ void GImage::decodeICO(
         }
 
 	} else if (bitsPerPixel == 8) {
-        
+
         // For bitmaps, each scanline is dword-aligned.
         BMScanWidth = width;
         if (BMScanWidth & 3) {
@@ -678,11 +678,11 @@ void GImage::decodeICO(
                 if (currPixel < width) {
                     dest = 4 * ((h * width) + currPixel);
                     int src  = BMPixel8;
-                    
+
                     _byte[dest]     = palette[src].r;
                     _byte[dest + 1] = palette[src].g;
                     _byte[dest + 2] = palette[src].b;
-                    
+
                     ++currPixel;
                 }
             }
@@ -698,7 +698,7 @@ void GImage::decodeICO(
     if (bytesPerRow & 3) {
         bytesPerRow += 4 - (bytesPerRow & 3);
     }
-    
+
     for (int y = height - 1; y >= 0; --y) {
 		int x = 0;
 		// Read the row

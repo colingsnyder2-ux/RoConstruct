@@ -33,7 +33,7 @@ namespace RBX
 
 		public:
 			const Type& type;
-		  
+
 		protected:
 			PropertyDescriptor(ClassDescriptor& classDescriptor, const Type& type, const char* name, const char* category, Functionality flags);
 
@@ -68,7 +68,7 @@ namespace RBX
 		protected:
 			const PropertyDescriptor* descriptor;
 			const DescribedBase* instance;
-		  
+
 		public:
 			ConstProperty(const ConstProperty& other)
 				: descriptor(other.descriptor),
@@ -147,7 +147,7 @@ namespace RBX
 
 		protected:
 			std::auto_ptr<GetSet> getset;
-		  
+
 		protected:
 			TypedPropertyDescriptor(ClassDescriptor& classDescriptor, const char* name, const char* category, std::auto_ptr<GetSet> getset, Functionality flags)
 				: PropertyDescriptor(classDescriptor, Type::singleton<PropType>(), name, category, flags),
@@ -222,7 +222,7 @@ namespace RBX
             virtual void setVariant(DescribedBase*, const Value&) const;
             const EnumDescriptor& enumDescriptor;
             bool setEnumItem(DescribedBase* instance, const EnumDescriptor::Item& item) const;
-		  
+
 		public:
 			virtual unsigned getIndexValue(const DescribedBase*) const = 0;
 			virtual bool setIndexValue(DescribedBase*, unsigned) const = 0;

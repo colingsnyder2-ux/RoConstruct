@@ -75,15 +75,15 @@ GLCaps::Vendor GLCaps::computeVendor() {
  Used by the Windows version of getDriverVersion().
  @cite Based on code by Ted Peck tpeck@roundwave.com http://www.codeproject.com/dll/ShowVer.asp
  */
-struct VS_VERSIONINFO { 
-    WORD                wLength; 
-    WORD                wValueLength; 
-    WORD                wType; 
-    WCHAR               szKey[1]; 
-    WORD                Padding1[1]; 
-    VS_FIXEDFILEINFO    Value; 
-    WORD                Padding2[1]; 
-    WORD                Children[1]; 
+struct VS_VERSIONINFO {
+    WORD                wLength;
+    WORD                wValueLength;
+    WORD                wType;
+    WCHAR               szKey[1];
+    WORD                Padding1[1];
+    VS_FIXEDFILEINFO    Value;
+    WORD                Padding2[1];
+    WORD                Children[1];
 };
 #endif
 
@@ -102,7 +102,7 @@ std::string GLCaps::getDriverVersion() {
 	}
 
     #ifdef G3D_WIN32
-    
+
         std::string driver;
 
         // Locate the windows\system directory
@@ -123,7 +123,7 @@ std::string GLCaps::getDriverVersion() {
         case NVIDIA:
             driver = driver + "\\nv4_disp.dll";
             break;
-		
+
         default:
             return "Unknown (Unknown vendor)";
 
@@ -183,9 +183,9 @@ void GLCaps::init() {
     loadExtensions(Log::common());
 }
 
-// We're going to need exactly the same code for each of 
+// We're going to need exactly the same code for each of
 // several extensions.
-#define DECLARE_EXT(extname)    bool GLCaps::_supports_##extname = false; 
+#define DECLARE_EXT(extname)    bool GLCaps::_supports_##extname = false;
     DECLARE_EXT(GL_ARB_texture_non_power_of_two);
     DECLARE_EXT(GL_EXT_texture_rectangle);
     DECLARE_EXT(GL_ARB_vertex_program);
@@ -198,7 +198,7 @@ void GLCaps::init() {
     DECLARE_EXT(GL_EXT_texture_3D);
     DECLARE_EXT(GL_EXT_stencil_wrap);
     DECLARE_EXT(GL_EXT_stencil_two_side);
-    DECLARE_EXT(GL_ATI_separate_stencil);    
+    DECLARE_EXT(GL_ATI_separate_stencil);
     DECLARE_EXT(GL_EXT_texture_compression_s3tc);
     DECLARE_EXT(GL_EXT_texture_cube_map);
     DECLARE_EXT(GL_ARB_shadow);
@@ -362,18 +362,18 @@ void GLCaps::loadExtensions(Log* debugLog) {
     LOAD_EXTENSION(glAlphaFragmentOp3ATI);
 
     LOAD_EXTENSION(glDrawBuffersARB);
-    
+
     LOAD_EXTENSION(glTexImage3DEXT);
 
     LOAD_EXTENSION(glStencilFuncSeparateATI);
     LOAD_EXTENSION(glStencilOpSeparateATI);
 
     #ifdef G3D_WIN32
-        
+
         LOAD_EXTENSION(wglEnableGenlockI3D);
         LOAD_EXTENSION(wglCreatePbufferEXT);
         LOAD_EXTENSION(wglDestroyPbufferEXT);
-        
+
     #elif defined(G3D_LINUX)
 
         LOAD_EXTENSION(glXJoinSwapGroupNV);
@@ -430,7 +430,7 @@ void GLCaps::loadExtensions(Log* debugLog) {
 	        extensionSet.insert(s);
         }
 
-        // We're going to need exactly the same code for each of 
+        // We're going to need exactly the same code for each of
         // several extensions.
         #define DECLARE_EXT(extname) _supports_##extname = supports(#extname)
             DECLARE_EXT(GL_ARB_texture_non_power_of_two);
@@ -445,7 +445,7 @@ void GLCaps::loadExtensions(Log* debugLog) {
             DECLARE_EXT(GL_ARB_multitexture);
             DECLARE_EXT(GL_EXT_stencil_wrap);
             DECLARE_EXT(GL_EXT_stencil_two_side);
-            DECLARE_EXT(GL_ATI_separate_stencil);            
+            DECLARE_EXT(GL_ATI_separate_stencil);
             DECLARE_EXT(GL_EXT_texture_compression_s3tc);
             DECLARE_EXT(GL_EXT_texture_cube_map);
             DECLARE_EXT(GL_ARB_shadow);
@@ -466,7 +466,7 @@ void GLCaps::loadExtensions(Log* debugLog) {
             #endif
         }
 
-        _supports_GL_EXT_texture_rectangle = 
+        _supports_GL_EXT_texture_rectangle =
             _supports_GL_EXT_texture_rectangle ||
             supports("GL_NV_texture_rectangle");
 
@@ -490,13 +490,13 @@ void GLCaps::loadExtensions(Log* debugLog) {
 
     // Don't use more texture units than allowed at compile time.
     if (GLCaps::supports_GL_ARB_multitexture()) {
-        _numTextureUnits = iMin(G3D_MAX_TEXTURE_UNITS, 
+        _numTextureUnits = iMin(G3D_MAX_TEXTURE_UNITS,
                                 glGetInteger(GL_MAX_TEXTURE_UNITS_ARB));
     } else {
         _numTextureUnits = 1;
     }
 
-    // NVIDIA cards with GL_NV_fragment_program have different 
+    // NVIDIA cards with GL_NV_fragment_program have different
     // numbers of texture coords, units, and textures
     if (GLCaps::supports("GL_NV_fragment_program")) {
         glGetIntegerv(GL_MAX_TEXTURE_COORDS_NV, &_numTextureCoords);
@@ -506,7 +506,7 @@ void GLCaps::loadExtensions(Log* debugLog) {
 
         glGetIntegerv(GL_MAX_TEXTURE_IMAGE_UNITS_NV, &_numTextures);
         _numTextures = iClamp(_numTextures,
-                              _numTextureUnits, 
+                              _numTextureUnits,
                               G3D_MAX_TEXTURE_UNITS);
     } else {
         _numTextureCoords = _numTextureUnits;
@@ -597,7 +597,7 @@ bool GLCaps::supports(const TextureFormat* fmt) {
 
             // Clear the old error flag
             glGetError();
-            // 2D texture, level of detail 0 (normal), internal format, x size from image, y size from image, 
+            // 2D texture, level of detail 0 (normal), internal format, x size from image, y size from image,
             // border 0 (normal), rgb color data, unsigned byte data, and finally the data itself.
             glTexImage2D(GL_TEXTURE_2D, 0, fmt->OpenGLFormat, 8, 8, 0, fmt->OpenGLBaseFormat, GL_UNSIGNED_BYTE, bytes);
 
@@ -641,9 +641,9 @@ const std::string& GLCaps::renderer() {
 	return _glRenderer;
 }
 
- 
+
 bool GLCaps::supports_two_sided_stencil() {
-    return 
+    return
         GLCaps::supports_GL_ATI_separate_stencil() ||
         GLCaps::supports_GL_EXT_stencil_two_side();
 }
@@ -687,7 +687,7 @@ void GLCaps::checkBug_cubeMapBugs() {
         glActiveTextureARB(GL_TEXTURE0_ARB);
         glBindTexture(GL_TEXTURE_CUBE_MAP_ARB, id);
         glEnable(GL_TEXTURE_CUBE_MAP_ARB);
-    
+
         {
 
             const int N = 16;
@@ -699,19 +699,19 @@ void GLCaps::checkBug_cubeMapBugs() {
                 // Fill each face with a different color
                 memset(image, color[f], N * N * sizeof(unsigned int));
 
-                // 2D texture, level of detail 0 (normal), internal format, x size from image, y size from image, 
+                // 2D texture, level of detail 0 (normal), internal format, x size from image, y size from image,
                 // border 0 (normal), rgb color data, unsigned byte data, and finally the data itself.
                 glTexImage2D(target[f], 0, GL_RGBA, N, N, 0, GL_RGBA, GL_UNSIGNED_BYTE, image);
                 debugAssertGLOk();
             }
 
-            glTexParameteri(GL_TEXTURE_CUBE_MAP_ARB, GL_TEXTURE_MAG_FILTER, GL_NEAREST); 
+            glTexParameteri(GL_TEXTURE_CUBE_MAP_ARB, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
             glTexParameteri(GL_TEXTURE_CUBE_MAP_ARB, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
             glTexParameteri(GL_TEXTURE_CUBE_MAP_ARB, GL_TEXTURE_WRAP_S, GL_CLAMP);
             glTexParameteri(GL_TEXTURE_CUBE_MAP_ARB, GL_TEXTURE_WRAP_T, GL_CLAMP);
             glTexParameteri(GL_TEXTURE_CUBE_MAP_ARB, GL_TEXTURE_WRAP_R, GL_CLAMP);
         }
-    
+
 
         // Set orthogonal projection
         float viewport[4];
@@ -901,7 +901,7 @@ void GLCaps::checkBug_redBlueMipmapSwap() {
         bytes[i] = 0xFF;
     }
 
-    // 2D texture, level of detail 0 (normal), internal format, x size from image, y size from image, 
+    // 2D texture, level of detail 0 (normal), internal format, x size from image, y size from image,
     // border 0 (normal), rgb color data, unsigned byte data, and finally the data itself.
     glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB8, 4, 4, 0, GL_RGB, GL_UNSIGNED_BYTE, bytes);
 
@@ -913,7 +913,7 @@ void GLCaps::checkBug_redBlueMipmapSwap() {
 			      bytes);
 
     // Verify that the data made the round trip correctly
-    bug_redBlueMipmapSwap = 
+    bug_redBlueMipmapSwap =
         (bytes[0] != 0xFF) ||
         (bytes[1] != 0x00) ||
         (bytes[2] != 0x00);
@@ -932,7 +932,7 @@ void GLCaps::checkBug_mipmapGeneration() {
 	// The mip-maps are arbitrarily corrupted; we have not yet generated
 	// a reliable test for this case.
 
-    bug_mipmapGeneration = 
+    bug_mipmapGeneration =
         GLCaps::supports("GL_SGIS_generate_mipmap") &&
 		(beginsWith(r, "MOBILITY RADEON 90") ||
 		    beginsWith(r, "MOBILITY RADEON 57") ||
@@ -942,9 +942,9 @@ void GLCaps::checkBug_mipmapGeneration() {
 
 
 void GLCaps::checkBug_slowVBO() {
-    bool hasVBO = 
+    bool hasVBO =
         (strstr((char*)glGetString(GL_EXTENSIONS), "GL_ARB_vertex_buffer_object") != NULL) &&
-            (glGenBuffersARB != NULL) && 
+            (glGenBuffersARB != NULL) &&
             (glBufferDataARB != NULL) &&
             (glDeleteBuffersARB != NULL);
 
@@ -1010,7 +1010,7 @@ void GLCaps::checkBug_slowVBO() {
             float x = (i / (float)sq - 0.5) * 2;
             float y = 0.5 - j / (float)sq;
             float a = x * 2 * 3.1415927;
-            float r = ceil(cos(a * 10)) * 0.05 + 0.3; 
+            float r = ceil(cos(a * 10)) * 0.05 + 0.3;
             vertex[v + 0] = -cos(a) * r;
             vertex[v + 1] = y;
             vertex[v + 2] = sin(a) * r;
@@ -1082,7 +1082,7 @@ void GLCaps::checkBug_slowVBO() {
         glBufferSubDataARB(GL_ARRAY_BUFFER_ARB, normalPtr,   normalSize,   &normal[0]);
         glBufferSubDataARB(GL_ARRAY_BUFFER_ARB, colorPtr,    colorSize,    &color[0]);
         glBufferSubDataARB(GL_ARRAY_BUFFER_ARB, vertexPtr,   vertexSize,   &vertex[0]);
-    
+
         {
             float k = 0;
             configureCameraAndLights();
@@ -1189,8 +1189,8 @@ void GLCaps::checkBug_slowVBO() {
 }
 
 void describeSystem(
-    class RenderDevice*  rd, 
-    class NetworkDevice* nd, 
+    class RenderDevice*  rd,
+    class NetworkDevice* nd,
     TextOutput& t) {
 
 	System::describeSystem(t);
@@ -1200,10 +1200,10 @@ void describeSystem(
 
 
 void describeSystem(
-    class RenderDevice*  rd, 
-    class NetworkDevice* nd, 
+    class RenderDevice*  rd,
+    class NetworkDevice* nd,
     std::string&        s) {
-    
+
     TextOutput t;
     describeSystem(rd, nd, t);
     t.commitString(s);

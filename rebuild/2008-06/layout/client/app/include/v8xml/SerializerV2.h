@@ -127,13 +127,13 @@ protected:
 	int schemaVersionLoading;
 public:
 	static const int CURRENT_SCHEMA_VERSION;
-  
+
 public:
 	void loadInstances(XmlElement* root, std::vector<boost::shared_ptr<RBX::Instance>>& result);
 	void load(std::istream& stream, RBX::DataModel* dataModel);
 	void loadXML(std::istream& stream, RBX::DataModel* dataModel);
 	void merge(const XmlElement*, RBX::DataModel*);
-  
+
 public:
 	static XmlElement* newRootElement();
 	static void isolateHandles(XmlElement* root);

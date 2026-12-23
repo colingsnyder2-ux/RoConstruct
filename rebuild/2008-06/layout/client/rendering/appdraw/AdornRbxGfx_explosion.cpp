@@ -132,7 +132,7 @@ namespace Ogre {
                     return true;
                 }
             }
-            else 
+            else
             {
                 if (operation == rhs.operation &&
                     source1 == rhs.source1 &&
@@ -199,7 +199,7 @@ namespace Ogre {
 		void clearBestTechniqueList(void);
 		void loadImpl(void);
 		void unloadImpl(void);
-		size_t calculateSize(void) const { return 0; } 
+		size_t calculateSize(void) const { return 0; }
     public:
 		Material(ResourceManager* creator, const String& name, ResourceHandle handle,
 			const String& group, bool isManual = false, ManualResourceLoader* loader = 0);
@@ -214,7 +214,7 @@ namespace Ogre {
         Technique* getTechnique(unsigned short index);
         Technique* getTechnique(const String& name);
         unsigned short getNumTechniques(void) const;
-        void removeTechnique(unsigned short index);		
+        void removeTechnique(unsigned short index);
         void removeAllTechniques(void);
         typedef VectorIterator<Techniques> TechniqueIterator;
         TechniqueIterator getTechniqueIterator(void);
@@ -225,7 +225,7 @@ namespace Ogre {
         unsigned short getNumLodLevels(unsigned short schemeIndex) const;
         unsigned short getNumLodLevels(const String& schemeName) const;
         Technique* getBestTechnique(unsigned short lodIndex = 0);
-        MaterialPtr clone(const String& newName, bool changeGroup = false, 
+        MaterialPtr clone(const String& newName, bool changeGroup = false,
 			const String& newGroup = StringUtil::BLANK) const;
         void copyDetailsTo(MaterialPtr& mat) const;
         void compile(bool autoManageTextureUnits = true);
@@ -262,9 +262,9 @@ namespace Ogre {
         LodDistanceIterator getLodDistanceIterator(void) const;
         unsigned short getLodIndex(Real d) const;
         unsigned short getLodIndexSquaredDepth(Real squaredDepth) const;
-        void touch(void) 
-        { 
-            if (mCompilationRequired) 
+        void touch(void)
+        {
+            if (mCompilationRequired)
                 compile();
             Resource::touch();
         }
@@ -274,12 +274,12 @@ namespace Ogre {
 		    return mCompilationRequired;
 	    }
     };
-	class __declspec( dllimport ) MaterialPtr : public SharedPtr<Material> 
+	class __declspec( dllimport ) MaterialPtr : public SharedPtr<Material>
 	{
 	public:
 		MaterialPtr() : SharedPtr<Material>() {}
 		explicit MaterialPtr(Material* rep) : SharedPtr<Material>(rep) {}
-		MaterialPtr(const MaterialPtr& r) : SharedPtr<Material>(r) {} 
+		MaterialPtr(const MaterialPtr& r) : SharedPtr<Material>(r) {}
 		MaterialPtr(const ResourcePtr& r) : SharedPtr<Material>()
 		{
             if(true)

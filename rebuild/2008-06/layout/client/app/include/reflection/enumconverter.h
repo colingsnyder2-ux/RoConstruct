@@ -23,7 +23,7 @@ namespace RBX
 				const EnumDescriptor& owner;
 				const int value;
 				const size_t index;
-			  
+
 			public:
 				Item(const char* name, int value, size_t index, const EnumDescriptor& owner)
 					: Descriptor(name),
@@ -40,11 +40,11 @@ namespace RBX
 			std::vector<const Item*> allItems;
 			size_t enumCount;
 			size_t enumCountMSB;
-		
+
 		protected:
 			EnumDescriptor(const char* typeName, const type_info& type);
 			virtual ~EnumDescriptor();
-		
+
 		public:
 			size_t getEnumCount() const
 			{
@@ -66,7 +66,7 @@ namespace RBX
 			{
 				return std::find_if(begin(), end(), boost::bind(&equalValue, _1, intValue)) != end();
 			}
-		  
+
 		public:
 			// Out of line: 0056bff0 / 0056c020 sit after allEnums 0056bf90 in the registry unit, and CClassTreeView::OnInitialUpdate
 			// 00435eb0 calls them (EnumDescriptorRegistry.cpp).
@@ -102,7 +102,7 @@ namespace RBX
 			std::vector<const Item*> enumToItem;
 			std::vector<Enum> indexToEnum;
 			std::vector<size_t> enumToIndex;
-		  
+
 		private:
 			EnumDesc();
 		private:
@@ -222,7 +222,7 @@ namespace RBX
 					return enumToIndex[value];
 				return -1;
 			}
-		  
+
 		public:
 			// INFERRED: 2008-06 guards the function-local singleton with boost::call_once, the same shape as
 			// Name::declare<> (util/Name.h). Evidence, EnumDesc<SurfaceType>: every inlined singleton() (005ed6c0,

@@ -78,7 +78,7 @@ void MeshBuilder::centerTriList() {
 }
 
 void MeshBuilder::computeBounds(Vector3& min, Vector3& max) {
-    min = Vector3::INF3; 
+    min = Vector3::INF3;
     max = -min;
 
     int v;

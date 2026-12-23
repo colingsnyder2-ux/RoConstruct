@@ -2,9 +2,9 @@
 #line 1 ".\\glg3dcpp\\GApp.cpp"
 /**
  @file GApp.cpp
-  
+
  @maintainer Morgan McGuire, matrix@graphics3d.com
- 
+
  @created 2003-11-03
  @edited  2006-04-22
  */
@@ -57,7 +57,7 @@ GApp::GApp(const Settings& settings, GWindow* window) {
         _hasUserCreatedWindow = true;
         renderDevice->init(window, debugLog);
     } else {
-        _hasUserCreatedWindow = false;    
+        _hasUserCreatedWindow = false;
         renderDevice->init(settings.window, debugLog);
     }
 
@@ -170,7 +170,7 @@ void GApp::debugPrintf(const char* fmt ...) {
         va_end(argList);
 
         debugText.append(s);
-    }    
+    }
 }
 
 GApp::~GApp() {
@@ -245,12 +245,12 @@ void GApp::renderDebugInfo() {
 
                 Color3 statColor = Color3::yellow();
 
-                debugFont->draw2D(renderDevice->getCardDescription() + "   " + System::version(), 
+                debugFont->draw2D(renderDevice->getCardDescription() + "   " + System::version(),
                     pos, size, color);
                 pos.y += size * 1.5f;
-                
+
                 std::string s = format(
-                    "% 4dfps % 4.1gM tris % 4.1gM tris/s   GL Calls: %d/%d Maj; %d/%d Min; %d push", 
+                    "% 4dfps % 4.1gM tris % 4.1gM tris/s   GL Calls: %d/%d Maj; %d/%d Min; %d push",
                     iRound(m_graphicsWatch.smoothFPS()),
                     iRound(renderDevice->getTrianglesPerFrame() / 1e5) * .1f,
                     iRound(renderDevice->getTrianglesPerFrame() / 1e5) * .1f,
@@ -280,8 +280,8 @@ void GApp::renderDebugInfo() {
                 u *= norm;
                 w *= norm;
 
-                std::string str = 
-                    format("Time: %3.0f%% Gfx, %3.0f%% Sim, %3.0f%% Lgc, %3.0f%% Net, %3.0f%% UI, %3.0f%% wait", 
+                std::string str =
+                    format("Time: %3.0f%% Gfx, %3.0f%% Sim, %3.0f%% Lgc, %3.0f%% Net, %3.0f%% UI, %3.0f%% wait",
                         g, s, L, n, u, w);
                 debugFont->draw2D(str, pos, size, statColor);
                 }
@@ -309,15 +309,15 @@ void GApp::removeModule(const GModuleRef& module) {
 
 //////////////////////////////////////////////
 
-GApplet::GApplet(GApp* _app) : 
-    app(_app), 
+GApplet::GApplet(GApp* _app) :
+    app(_app),
 	lastWaitTime(System::time()),
     m_desiredFrameRate(inf()),
-    m_simTimeRate(1.0), 
-    m_realTime(0), 
+    m_simTimeRate(1.0),
+    m_realTime(0),
     m_simTime(0),
     m_moduleManager(GModuleManager::create()) {
-    
+
     debugAssert(app != NULL);
 }
 
@@ -328,7 +328,7 @@ bool GApplet::onEvent(const GEvent& event) {
 }
 
 void GApplet::getPosedModel(
-    Array<PosedModelRef>& posedArray, 
+    Array<PosedModelRef>& posedArray,
     Array<PosedModel2DRef>& posed2DArray) {
 
     m_moduleManager->getPosedModel(posedArray, posed2DArray);
@@ -378,7 +378,7 @@ void GApplet::onNetwork() {
     doNetwork();
 }
 
-    
+
 void GApplet::addModule(const GModuleRef& module, GModuleManager::EventPriority priority) {
     m_moduleManager->add(module, priority);
 }
@@ -425,7 +425,7 @@ void GApplet::oneFrame() {
 		app->debugCamera.setCoordinateFrame
 			(app->debugController.getCoordinateFrame());
 
-		double rate = simTimeRate();    
+		double rate = simTimeRate();
         RealTime rdt = timeStep;
         SimTime  sdt = timeStep * rate;
         SimTime  idt = desiredFrameDuration() * rate;
@@ -446,7 +446,7 @@ void GApplet::oneFrame() {
         m_moduleManager->onLogic();
     app->m_logicWatch.tock();
 
-    // Wait 
+    // Wait
     // Note: we might end up spending all of our time inside of
     // RenderDevice::beginFrame.  Waiting here isn't double waiting,
     // though, because while we're sleeping the CPU the GPU is working
@@ -506,7 +506,7 @@ void GApplet::run() {
 
         // Main loop
         do {
-            oneFrame();   
+            oneFrame();
         } while (! app->endProgram && ! endApplet);
 
         endRun();
@@ -535,9 +535,9 @@ void GApplet::doUserInput() {
             if (app->autoResize) {
                 app->renderDevice->notifyResize
                     (event.resize.w, event.resize.h);
-                Rect2D full = 
-                    Rect2D::xywh(0, 0, 
-                                 app->renderDevice->getWidth(), 
+                Rect2D full =
+                    Rect2D::xywh(0, 0,
+                                 app->renderDevice->getWidth(),
                                  app->renderDevice->getHeight());
                 app->renderDevice->setViewport(full);
             }
@@ -553,8 +553,8 @@ void GApplet::doUserInput() {
 
             case SDLK_TAB:
                 // Make sure it wasn't ALT-TAB that was pressed !
-                if (app->debugMode() && app->debugTabSwitchCamera && 
-                    ! (app->userInput->keyDown(SDLK_RALT) || 
+                if (app->debugMode() && app->debugTabSwitchCamera &&
+                    ! (app->userInput->keyDown(SDLK_RALT) ||
                        app->userInput->keyDown(SDLK_LALT))) {
 
                     app->debugController.setActive

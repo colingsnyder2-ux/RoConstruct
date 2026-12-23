@@ -1,9 +1,9 @@
 #line 1 ".\\glg3dcpp\\edgeFeatures.cpp"
 /**
  @file edgeFeatures.cpp
- 
+
  @maintainer Morgan McGuire, morgan@graphics3d.com
- 
+
  @created 2004-04-20
  @edited  2004-04-25
  */
@@ -28,7 +28,7 @@ void drawFeatureEdges(RenderDevice* renderDevice, const PosedModelRef& model, fl
     const Array<Vector3>&           vertexArray = model->objectSpaceGeometry().vertexArray;
 
     // Work in the object space of the model so we don't
-    // have to transform the geometry. 
+    // have to transform the geometry.
     const CoordinateFrame           cframe      = model->coordinateFrame();
     const Vector3                   eye         = cframe.pointToObjectSpace(wsEye);
 
@@ -60,11 +60,11 @@ void drawFeatureEdges(RenderDevice* renderDevice, const PosedModelRef& model, fl
 
             // Front-face creases:
             (drawCreases &&
-             (faceNormal[f0].dot(faceNormal[f1]) <= dotThreshold) && 
+             (faceNormal[f0].dot(faceNormal[f1]) <= dotThreshold) &&
              ! (backface[f0] && backface[f1]))) {
 
             cpuVertexArray.append(
-                vertexArray[edge.vertexIndex[0]], 
+                vertexArray[edge.vertexIndex[0]],
                 vertexArray[edge.vertexIndex[1]]);
         }
     }

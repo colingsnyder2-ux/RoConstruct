@@ -3,9 +3,9 @@
 #line 1 ".\\glg3dcpp\\RenderDevice.cpp"
 /**
  @file RenderDevice.cpp
- 
+
  @maintainer Morgan McGuire, morgan@graphics3d.com
- 
+
  @created 2001-07-08
  @edited  2006-01-30
  */
@@ -25,7 +25,7 @@
 #ifdef G3D_WIN32
     #include "GLG3D/Win32Window.h"
 #else
-    #include "GLG3D/SDLWindow.h"    
+    #include "GLG3D/SDLWindow.h"
 #endif
 #include "GLG3D/GLCaps.h"
 
@@ -69,13 +69,13 @@ static GLint toGLBlendFunc(RenderDevice::BlendFunc b) {
     switch (b) {
     case RenderDevice::BLEND_SRC_ALPHA:
         return GL_SRC_ALPHA;
-        
+
     case RenderDevice::BLEND_ONE_MINUS_SRC_ALPHA:
         return GL_ONE_MINUS_SRC_ALPHA;
 
     case RenderDevice::BLEND_ONE:
         return GL_ONE;
-        
+
     case RenderDevice::BLEND_ZERO:
         return GL_ZERO;
 
@@ -95,7 +95,7 @@ static GLint toGLBlendFunc(RenderDevice::BlendFunc b) {
 }
 
 static void _glViewport(double a, double b, double c, double d) {
-    glViewport(iRound(a), iRound(b), 
+    glViewport(iRound(a), iRound(b),
 	       iRound(a + c) - iRound(a), iRound(b + d) - iRound(b));
 }
 
@@ -231,7 +231,7 @@ bool RenderDevice::init(GWindow* window, Log* log) {
 
     GWindowSettings settings;
     window->getSettings(settings);
-    
+
     // Load the OpenGL extensions if they have not already been loaded.
     GLCaps::loadExtensions(log);
 
@@ -240,7 +240,7 @@ bool RenderDevice::init(GWindow* window, Log* log) {
     beginEndFrame = 0;
     if (debugLog) {debugLog->section("Initialization");}
 
-    debugAssert((settings.lightSaturation >= 0.5) && 
+    debugAssert((settings.lightSaturation >= 0.5) &&
                 (settings.lightSaturation <= 2.0));
 
     // Under Windows, reset the last error so that our debug box
@@ -257,13 +257,13 @@ bool RenderDevice::init(GWindow* window, Log* log) {
 
     // Don't use more texture units than allowed at compile time.
     if (GLCaps::supports_GL_ARB_multitexture()) {
-        _numTextureUnits = iMin(GLCaps::G3D_MAX_TEXTURE_UNITS, 
+        _numTextureUnits = iMin(GLCaps::G3D_MAX_TEXTURE_UNITS,
                                 glGetInteger(GL_MAX_TEXTURE_UNITS_ARB));
     } else {
         _numTextureUnits = 1;
     }
 
-    // NVIDIA cards with GL_NV_fragment_program have different 
+    // NVIDIA cards with GL_NV_fragment_program have different
     // numbers of texture coords, units, and textures
     if (GLCaps::supports("GL_NV_fragment_program")) {
         glGetIntegerv(GL_MAX_TEXTURE_COORDS_NV, &_numTextureCoords);
@@ -273,7 +273,7 @@ bool RenderDevice::init(GWindow* window, Log* log) {
 
         glGetIntegerv(GL_MAX_TEXTURE_IMAGE_UNITS_NV, &_numTextures);
         _numTextures = iClamp(_numTextures,
-                              _numTextureUnits, 
+                              _numTextureUnits,
                               GLCaps::G3D_MAX_TEXTURE_UNITS);
     } else {
         _numTextureCoords = _numTextureUnits;
@@ -295,7 +295,7 @@ bool RenderDevice::init(GWindow* window, Log* log) {
 
     if (debugLog) {
 		int t = 0;
-       
+
         int t0 = 0;
         if (GLCaps::supports_GL_ARB_multitexture()) {
             t = t0 = glGetInteger(GL_MAX_TEXTURE_UNITS_ARB);
@@ -349,7 +349,7 @@ bool RenderDevice::init(GWindow* window, Log* log) {
         debugLog->printf("Operating System: %s\n",
                          System::operatingSystem().c_str());
 
-        debugLog->printf("Processor Architecture: %s\n\n", 
+        debugLog->printf("Processor Architecture: %s\n\n",
                          System::cpuArchitecture().c_str());
 
         debugLog->printf("GL Vendor:      %s\n", GLCaps::vendor().c_str());
@@ -366,7 +366,7 @@ bool RenderDevice::init(GWindow* window, Log* log) {
             "GL extensions: \"%s\"\n\n",
             extStringCopy.c_str());
     }
- 
+
 
     cardDescription = GLCaps::renderer() + " " + GLCaps::driverVersion();
 
@@ -400,9 +400,9 @@ bool RenderDevice::init(GWindow* window, Log* log) {
              minimumStencilBits, desiredStencilBits, stencilBits, isOk(stencilOk),
 
              alphaBits, "ok",
-             redBits, "ok", 
-             greenBits, "ok", 
-             blueBits, "ok", 
+             redBits, "ok",
+             greenBits, "ok",
+             blueBits, "ok",
 
              settings.fsaaSamples, actualSettings.fsaaSamples,
              isOk(settings.fsaaSamples == actualSettings.fsaaSamples),
@@ -427,7 +427,7 @@ bool RenderDevice::init(GWindow* window, Log* log) {
     }
 
     setCaption("3D");
-    
+
     _window->m_renderDevice = this;
 
     return true;
@@ -450,16 +450,16 @@ HDC RenderDevice::getWindowHDC() const {
 void RenderDevice::setGamma(
     double              brightness,
     double              gamma) {
-    
+
     Array<uint16> gammaRamp(256);
 
     for (int i = 0; i < 256; ++i) {
         gammaRamp[i] =
-            (uint16)min(65535, 
-                      max(0, 
+            (uint16)min(65535,
+                      max(0,
                       (int)(pow((brightness * (i + 1)) / 256.0, gamma) * 65535 + 0.5)));
 	}
-    
+
     _window->setGammaRamp(gammaRamp);
 }
 
@@ -471,9 +471,9 @@ void RenderDevice::notifyResize(int w, int h) {
 
 void RenderDevice::setVideoMode() {
 
-    debugAssertM(stateStack.size() == 0, 
+    debugAssertM(stateStack.size() == 0,
                  "Cannot call setVideoMode between pushState and popState");
-    debugAssertM(beginEndFrame == 0, 
+    debugAssertM(beginEndFrame == 0,
                  "Cannot call setVideoMode between beginFrame and endFrame");
 
     // Reset all state
@@ -497,10 +497,10 @@ void RenderDevice::setVideoMode() {
 
     {
         if (debugLog) {
-            debugLog->printf("Setting brightness to %g\n", 
+            debugLog->printf("Setting brightness to %g\n",
                                         settings.lightSaturation);
         }
-        // Adjust the gamma so that changing the 
+        // Adjust the gamma so that changing the
         // light intensities won't affect the actual screen
         // brightness.  This method due to John Carmack.
         lightSaturation = settings.lightSaturation;
@@ -514,7 +514,7 @@ void RenderDevice::setVideoMode() {
         if (debugLog) {
             debugLog->println("Enabling separate specular lighting.\n");
         }
-        glLightModeli(GL_LIGHT_MODEL_COLOR_CONTROL_EXT, 
+        glLightModeli(GL_LIGHT_MODEL_COLOR_CONTROL_EXT,
                       GL_SEPARATE_SPECULAR_COLOR_EXT);
         debugAssertGLOk();
     } else if (debugLog) {
@@ -534,7 +534,7 @@ void RenderDevice::setVideoMode() {
         glEnable(GL_LINE_SMOOTH);
         glEnable(GL_POINT_SMOOTH);
     }
-    
+
 
     // glHint(GL_GENERATE_MIPMAP_HINT_EXT, GL_NICEST);
     if (GLCaps::supports("GL_ARB_multisample")) {
@@ -779,7 +779,7 @@ void RenderDevice::resetState() {
     glDisable(GL_LIGHT0);
     debugAssertGLOk();
     {
-        // WARNING: this must be kept in sync with the 
+        // WARNING: this must be kept in sync with the
         // RenderState constructor
         state = RenderState(getWidth(), getHeight(), iMax(_numTextures, _numTextureCoords) - 1);
 
@@ -878,15 +878,15 @@ bool RenderDevice::RenderState::Lights::operator==(const Lights& other) const {
         "Should never enter lighting comparison "
         "when lighting has not changed.");
 
-    return 
-        (lighting == other.lighting) && 
+    return
+        (lighting == other.lighting) &&
         (ambient == other.ambient) &&
         (twoSidedLighting == other.twoSidedLighting);
 }
 
 
 bool RenderDevice::RenderState::Stencil::operator==(const Stencil& other) const {
-    return 
+    return
         (stencilTest == other.stencilTest) &&
         (stencilReference == other.stencilReference) &&
         (stencilClear == other.stencilClear) &&
@@ -914,7 +914,7 @@ void RenderDevice::setState(
     // methods will (for the most part) minimize
     // the state changes so we can set all of the
     // new state explicitly.
-    
+
 	// Set framebuffer first, since it can affect the viewport
 	if (state.framebuffer != newState.framebuffer) {
 		setFramebuffer(newState.framebuffer);
@@ -931,7 +931,7 @@ void RenderDevice::setState(
     } else {
         disableClip2D();
     }
-    
+
     if (newState.depthWrite) {
         enableDepthWrite();
     } else {
@@ -1026,7 +1026,7 @@ void RenderDevice::setState(
                     setTextureLODBias(u, newState.textureUnit[u].LODBias);
                 }
             }
-            setTexCoord(u, newState.textureUnit[u].texCoord);            
+            setTexCoord(u, newState.textureUnit[u].texCoord);
         }
     }
 
@@ -1034,7 +1034,7 @@ void RenderDevice::setState(
 
     setDepthRange(newState.lowDepthRange, newState.highDepthRange);
 
-    if (state.matrices.changed) { //(newState.matrices != state.matrices) { 
+    if (state.matrices.changed) { //(newState.matrices != state.matrices) {
         if (newState.matrices.cameraToWorldMatrix != state.matrices.cameraToWorldMatrix) {
             setCameraToWorldMatrix(newState.matrices.cameraToWorldMatrix);
         }
@@ -1057,7 +1057,7 @@ void RenderDevice::setState(
     if (supportsPixelProgram()) {
         setPixelProgram(newState.pixelProgram);
     }
-    
+
     // Adopt the popped state's deltas relative the state that it replaced.
     state.highestTextureUnitThatChanged = newState.highestTextureUnitThatChanged;
     state.matrices.changed = newState.matrices.changed;
@@ -1184,10 +1184,10 @@ void RenderDevice::setDrawBuffer(Buffer b) {
     if (b == BUFFER_CURRENT) return;
 
     if (state.framebuffer.isNull()) {
-        alwaysAssertM((b >= BUFFER_NONE) && (b <= BUFFER_CURRENT), 
+        alwaysAssertM((b >= BUFFER_NONE) && (b <= BUFFER_CURRENT),
                   "Drawing to a color buffer is only supported by application-created framebuffers!");
     } else {
-        alwaysAssertM((b >= BUFFER_CURRENT) && (b <= BUFFER_COLOR15), 
+        alwaysAssertM((b >= BUFFER_CURRENT) && (b <= BUFFER_COLOR15),
                   "Visible buffers cannot be specified for application-created framebuffers!");
     }
 
@@ -1364,7 +1364,7 @@ void RenderDevice::endFrame() {
         // high frame rate: A (interpolation parameter) is small
         // low frame rate: A is big
         const double A = clamp(dt, .07, 1);
-    
+
         emwaFrameRate     = lerp(emwaFrameRate, 1 / dt, A);
         emwaTriangleRate  = lerp(emwaTriangleRate, triangleCount / dt, A);
         emwaTriangleCount = lerp(emwaTriangleCount, triangleCount, A);
@@ -1519,7 +1519,7 @@ void RenderDevice::setFramebuffer(const FramebufferRef &fbo) {
             glBindFramebufferEXT(GL_FRAMEBUFFER_EXT, 0);
         } else {
             state.drawBuffer = BUFFER_COLOR0;
-            debugAssertM(GLCaps::supports_GL_EXT_framebuffer_object(), 
+            debugAssertM(GLCaps::supports_GL_EXT_framebuffer_object(),
                 "Framebuffer Object not supported!");
             glBindFramebufferEXT(GL_FRAMEBUFFER_EXT, fbo->openGLID());
         }
@@ -1722,7 +1722,7 @@ void RenderDevice::setAlphaTest(AlphaTest test, double reference) {
     if ((state.alphaTest != test) || (state.alphaReference != reference)) {
         minGLStateChange();
         if (test == ALPHA_ALWAYS_PASS) {
-            
+
             glDisable(GL_ALPHA_TEST);
 
         } else {
@@ -1897,7 +1897,7 @@ void RenderDevice::setVertexProgram(
     const GPUProgram::ArgList& args) {
 
     setVertexProgram(vp);
-    
+
     vp->setArgs(this, args);
 }
 
@@ -1923,7 +1923,7 @@ void RenderDevice::setPixelProgram(
     const GPUProgram::ArgList& args) {
 
     setPixelProgram(pp);
-    
+
     pp->setArgs(this, args);
 }
 
@@ -1941,11 +1941,11 @@ void RenderDevice::setStencilOp(
 	if (frontStencilFail == STENCILOP_CURRENT) {
 		frontStencilFail = state.stencil.frontStencilFail;
 	}
-	
+
 	if (frontZFail == STENCILOP_CURRENT) {
 		frontZFail = state.stencil.frontStencilZFail;
 	}
-	
+
 	if (frontZPass == STENCILOP_CURRENT) {
 		frontZPass = state.stencil.frontStencilZPass;
 	}
@@ -1953,22 +1953,22 @@ void RenderDevice::setStencilOp(
 	if (backStencilFail == STENCILOP_CURRENT) {
 		backStencilFail = state.stencil.backStencilFail;
 	}
-	
+
 	if (backZFail == STENCILOP_CURRENT) {
 		backZFail = state.stencil.backStencilZFail;
 	}
-	
+
 	if (backZPass == STENCILOP_CURRENT) {
 		backZPass = state.stencil.backStencilZPass;
 	}
-    
+
 	if ((frontStencilFail  != state.stencil.frontStencilFail) ||
         (frontZFail        != state.stencil.frontStencilZFail) ||
-        (frontZPass        != state.stencil.frontStencilZPass) || 
-        (GLCaps::supports_two_sided_stencil() && 
+        (frontZPass        != state.stencil.frontStencilZPass) ||
+        (GLCaps::supports_two_sided_stencil() &&
         ((backStencilFail  != state.stencil.backStencilFail) ||
          (backZFail        != state.stencil.backStencilZFail) ||
-         (backZPass        != state.stencil.backStencilZPass)))) { 
+         (backZPass        != state.stencil.backStencilZPass)))) {
 
         if (GLCaps::supports_GL_EXT_stencil_two_side()) {
             // NVIDIA
@@ -1979,7 +1979,7 @@ void RenderDevice::setStencilOp(
                 toGLStencilOp(backStencilFail),
                 toGLStencilOp(backZFail),
                 toGLStencilOp(backZPass));
-            
+
             // Set front face operation
             glActiveStencilFaceEXT(GL_FRONT);
             glStencilOp(
@@ -1992,12 +1992,12 @@ void RenderDevice::setStencilOp(
         } else if (GLCaps::supports_GL_ATI_separate_stencil()) {
             // ATI
             minGLStateChange(2);
-            glStencilOpSeparateATI(GL_FRONT, 
+            glStencilOpSeparateATI(GL_FRONT,
                 toGLStencilOp(frontStencilFail),
                 toGLStencilOp(frontZFail),
                 toGLStencilOp(frontZPass));
 
-            glStencilOpSeparateATI(GL_BACK, 
+            glStencilOpSeparateATI(GL_BACK,
                 toGLStencilOp(backStencilFail),
                 toGLStencilOp(backZFail),
                 toGLStencilOp(backZPass));
@@ -2018,7 +2018,7 @@ void RenderDevice::setStencilOp(
         // Need to manage the mask as well
 
         if ((frontStencilFail  == STENCIL_KEEP) &&
-            (frontZPass        == STENCIL_KEEP) && 
+            (frontZPass        == STENCIL_KEEP) &&
             (frontZFail        == STENCIL_KEEP) &&
             (! GLCaps::supports_two_sided_stencil() ||
             ((backStencilFail  == STENCIL_KEEP) &&
@@ -2177,7 +2177,7 @@ void RenderDevice::setAmbientLightColor(
              color.g / lightSaturation,
              color.b / lightSaturation,
              1.0f};
-    
+
         state.lights.changed = true;
         minGLStateChange();
         glLightModelfv(GL_LIGHT_MODEL_AMBIENT, c);
@@ -2218,7 +2218,7 @@ void RenderDevice::disableLighting() {
 
 void RenderDevice::setObjectToWorldMatrix(
     const CoordinateFrame& cFrame) {
-    
+
     minStateChange();
     debugAssert(! inPrimitive);
 
@@ -2243,7 +2243,7 @@ void RenderDevice::setCameraToWorldMatrix(
     debugAssert(! inPrimitive);
     majStateChange();
     majGLStateChange();
-    
+
     state.matrices.changed = true;
     state.matrices.cameraToWorldMatrix = cFrame;
     state.matrices.cameraToWorldMatrixInverse = cFrame.inverse();
@@ -2334,12 +2334,12 @@ void RenderDevice::forceSetTextureMatrix(int unit, const float* m) {
     if ((texture != NULL) && texture->invertY) {
 
         float ymax = 1.0;
-    
+
         if (texture->getDimension() == Texture::DIM_2D_RECT) {
             ymax = texture->getTexelHeight();
         }
 
-        float m[16] = 
+        float m[16] =
         { 1,  0,  0,  0,
           0, -1,  0,  0,
           0,  0,  1,  0,
@@ -2413,7 +2413,7 @@ void RenderDevice::setTextureMatrix(
     uint                    unit,
     const CoordinateFrame&  c) {
 
-    float m[16] = 
+    float m[16] =
     {c.rotation[0][0], c.rotation[0][1], c.rotation[0][2], c.translation.x,
      c.rotation[1][0], c.rotation[1][1], c.rotation[1][2], c.translation.y,
      c.rotation[2][0], c.rotation[2][1], c.rotation[2][2], c.translation.z,
@@ -2499,11 +2499,11 @@ void RenderDevice::setTextureCombineMode(
         case TEX_ADD_SIGNED:
             glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, hasAdd ? GL_ADD_SIGNED_ARB : GL_BLEND);
             break;
-            
+
         case TEX_DOT3_RGB:
             glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, hasDot3 ? GL_DOT3_RGB_ARB : GL_BLEND);
             break;
-             
+
         case TEX_DOT3_RGBA:
             glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, hasDot3 ? GL_DOT3_RGBA_ARB : GL_BLEND);
             break;
@@ -2629,7 +2629,7 @@ void RenderDevice::beginPrimitive(Primitive p) {
 
     beforePrimitive();
 	runObjectShader();
-    
+
     inPrimitive = true;
     currentPrimitiveVertexCount = 0;
     currentPrimitive = p;
@@ -2693,12 +2693,12 @@ void RenderDevice::setTexture(
     TextureRef          texture) {
 
     // NVIDIA cards have more textures than texture units.
-    // "fixedFunction" textures have an associated unit 
+    // "fixedFunction" textures have an associated unit
     // and must be glEnabled.  Programmable units *cannot*
     // be enabled.
     bool fixedFunction = ((int)unit < _numTextureUnits);
 
-    debugAssertM(! inPrimitive, 
+    debugAssertM(! inPrimitive,
                  "Can't change textures while rendering a primitive.");
 
     debugAssertM((int)unit < _numTextures,
@@ -2783,7 +2783,7 @@ static std::string currentDateString() {
     time_t t1;
     time(&t1);
     tm* t = localtime(&t1);
-    return format("%d-%02d-%02d", t->tm_year + 1900, t->tm_mon + 1, t->tm_mday); 
+    return format("%d-%02d-%02d", t->tm_year + 1900, t->tm_mon + 1, t->tm_mday);
 }
 
 
@@ -2793,7 +2793,7 @@ void RenderDevice::screenshotPic(GImage& dest, bool useBackBuffer, bool getAlpha
     } else {
         glReadBuffer(GL_FRONT);
     }
-    
+
     int ch = getAlpha ? 4 : 3;
 
     if ((dest.channels != ch) ||
@@ -2806,9 +2806,9 @@ void RenderDevice::screenshotPic(GImage& dest, bool useBackBuffer, bool getAlpha
     glPushClientAttrib(GL_CLIENT_PIXEL_STORE_BIT);
 
     glPixelStorei(GL_PACK_ALIGNMENT, 1);
-    glReadPixels(0, 0, getWidth(), getHeight(), 
+    glReadPixels(0, 0, getWidth(), getHeight(),
         getAlpha ? GL_RGBA : GL_RGB,
-        GL_UNSIGNED_BYTE, dest.byte());    
+        GL_UNSIGNED_BYTE, dest.byte());
 
     glPopClientAttrib();
 
@@ -2830,7 +2830,7 @@ void RenderDevice::screenshotPic(GImage& dest, bool useBackBuffer, bool getAlpha
         // Lookup table for mapping v -> v * lightSaturation;
         uint8 L[255];
         uint8 *data = dest.byte();
-        
+
         for (i = 255; i >= 0; --i) {
             L[i] = iMin(255, iRound((double)i * s));
         }
@@ -2860,7 +2860,7 @@ std::string RenderDevice::screenshot(const std::string& filepath) const {
     do {
         filename = filepath + basename + "_" + format("%03d", i) + ".jpg";
         ++i;
-    } while (fileExists(filename));   
+    } while (fileExists(filename));
 
     screen.save(filename);
 
@@ -2869,7 +2869,7 @@ std::string RenderDevice::screenshot(const std::string& filepath) const {
 
 
 bool RenderDevice::supportsTextureFormat(const TextureFormat* fmt) {
-    debugAssertM(! inPrimitive, 
+    debugAssertM(! inPrimitive,
         "Cannot call supportsTextureFormat between beginPrimitive and endPrimitive.");
     return GLCaps::supports(fmt);
 }
@@ -2895,7 +2895,7 @@ void RenderDevice::beginIndexedPrimitives() {
 	debugAssert(! inIndexedPrimitive);
 
     // TODO: can we avoid this push?
-	glPushClientAttrib(GL_CLIENT_VERTEX_ARRAY_BIT); 
+	glPushClientAttrib(GL_CLIENT_VERTEX_ARRAY_BIT);
 
 	inIndexedPrimitive = true;
 }
@@ -2920,7 +2920,7 @@ void RenderDevice::endIndexedPrimitives() {
 void RenderDevice::setVARAreaFromVAR(const class VAR& v) {
 	debugAssert(inIndexedPrimitive);
 	debugAssert(! inPrimitive);
-    alwaysAssertM(currentVARArea.isNull() || (v.area == currentVARArea), 
+    alwaysAssertM(currentVARArea.isNull() || (v.area == currentVARArea),
         "All vertex arrays used within a single begin/endIndexedPrimitive"
         " block must share the same VARArea.");
 
@@ -2989,7 +2989,7 @@ void RenderDevice::waitForMilestone(const MilestoneRef& m) {
 
 
 void RenderDevice::setLight(int i, const GLight& light) {
-    
+
     setLight(i, &light, false);
 }
 
@@ -3020,21 +3020,21 @@ void RenderDevice::setLight(int i, const GLight* _light, bool force) {
         }
 
         minGLStateChange();
-    
+
     } else {
 
         for (int j = 0; j < 3; ++j) {
             debugAssert(light.attenuation[j] >= 0);
         }
 
-    
+
         if (! state.lights.lightEnabled[i] || force) {
             glEnable(gi);
             state.lights.lightEnabled[i] = true;
             state.lights.changed = true;
         }
 
-    
+
         if ((state.lights.light[i] != light) || force) {
             state.lights.changed = true;
             state.lights.light[i] = light;
@@ -3068,9 +3068,9 @@ void RenderDevice::setLight(int i, const GLight* _light, bool force) {
                 glLightf (gi, GL_QUADRATIC_ATTENUATION, light.attenuation[2]);
             glPopMatrix();
             glMatrixMode(mm);
-        }    
+        }
     }
-    
+
 }
 
 
@@ -3104,7 +3104,7 @@ void RenderDevice::configureShadowMap(
     glLoadMatrix(state.matrices.cameraToWorldMatrixInverse);
 
     setTexture(unit, shadowMap);
-    
+
     if (GLCaps::supports_GL_ARB_multitexture()) {
         glActiveTextureARB(GL_TEXTURE0_ARB + unit);
     }
@@ -3114,7 +3114,7 @@ void RenderDevice::configureShadowMap(
         0.0f, 0.5f, 0.0f, 0.5f,
         0.0f, 0.0f, 0.5f, 0.5f - .000001f,
         0.0f, 0.0f, 0.0f, 1.0f);
-    
+
     Matrix4 textureMatrix = glGetMatrix(GL_TEXTURE_MATRIX);
 
 	Matrix4 textureProjectionMatrix2D =
@@ -3154,8 +3154,8 @@ void RenderDevice::configureReflectionMap(
     cframe.translation = Vector3::zero();
 
     // The environment map is in world space.  The reflection vector
-    // will automatically be multiplied by the object->camera space 
-    // transformation by hardware (just like any other vector) so we 
+    // will automatically be multiplied by the object->camera space
+    // transformation by hardware (just like any other vector) so we
     // take it back from camera space to world space for the correct
     // vector.
     setTexture(textureUnit, reflectionTexture);
@@ -3193,8 +3193,8 @@ void RenderDevice::sendSequentialIndices(RenderDevice::Primitive primitive, int 
 
 void RenderDevice::internalSendIndices(
     RenderDevice::Primitive primitive,
-    size_t                  indexSize, 
-    int                     numIndices, 
+    size_t                  indexSize,
+    int                     numIndices,
     const void*             index) {
 
     beforePrimitive();
@@ -3243,7 +3243,7 @@ bool RenderDevice::supportsVertexProgramNV2() const {
 }
 
 
-bool RenderDevice::supportsVertexBufferObject() const { 
+bool RenderDevice::supportsVertexBufferObject() const {
     return GLCaps::supports_GL_ARB_vertex_buffer_object();
 }
 
@@ -3313,7 +3313,7 @@ bool RenderDevice::checkFramebuffer(std::string& whyNot) const {
         whyNot = "Framebuffer Incomplete: Unknown error.";
     }
 
-    return false;    
+    return false;
 }
 
 

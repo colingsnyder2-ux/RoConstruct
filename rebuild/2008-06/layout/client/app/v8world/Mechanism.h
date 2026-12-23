@@ -19,17 +19,17 @@ namespace RBX
 	public:
 		std::list<Mechanism*>::iterator myIt;
 
-		Mechanism::~Mechanism() 
-		{ 
-			RBXASSERT(this->trackers.size() == 0); 
+		Mechanism::~Mechanism()
+		{
+			RBXASSERT(this->trackers.size() == 0);
 		}
 
-		const std::set<Assembly*>& getAssemblies() const 
+		const std::set<Assembly*>& getAssemblies() const
 		{
 			return assemblies;
 		}
 
-		std::set<Assembly*>& getAssemblies() 
+		std::set<Assembly*>& getAssemblies()
 		{
 			return assemblies;
 		}
@@ -56,7 +56,7 @@ namespace RBX
 		{
 		}
 
-		~MechanismTracker() 
+		~MechanismTracker()
 		{
 			this->stopTracking();
 		}

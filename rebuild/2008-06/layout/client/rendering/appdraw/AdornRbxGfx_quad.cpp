@@ -363,7 +363,7 @@ namespace Ogre
 				else
 				{
 					Vector3 axis = Vector3::UNIT_X.crossProduct(*this);
-					if (axis.isZeroLength()) 
+					if (axis.isZeroLength())
 						axis = Vector3::UNIT_Y.crossProduct(*this);
 					axis.normalise();
 					q.FromAngleAxis(Radian(Math::PI), axis);
@@ -488,9 +488,9 @@ public:
     virtual ~RbxSubEntity();
     virtual void setFloat138(float);
     virtual float getFloat138() const;
-    void setLodMesh(unsigned int, SubMesh*); 
-    SubMesh* getLodMesh(unsigned int);       
-    void setLod(unsigned int);              
+    void setLodMesh(unsigned int, SubMesh*);
+    SubMesh* getLodMesh(unsigned int);
+    void setLod(unsigned int);
 };
 class RbxSceneNode : public SceneNode {
     typedef std::map<unsigned long, Matrix4*> TransformMap;
@@ -504,7 +504,7 @@ public:
     virtual void setSphere(unsigned long, const Sphere&);
     virtual const Sphere& getSphere(unsigned long) const;
 };
-class RbxEntityEntry; 
+class RbxEntityEntry;
 class RbxEntity : public Entity {
     void* field274;
     bool field278, field279, field27a;
@@ -515,15 +515,15 @@ class RbxEntity : public Entity {
 public:
     RbxEntity();
     virtual ~RbxEntity();
-    void setMesh(MeshPtr);                 
-    void setContext18(void*);              
-    RbxSubEntity* addSubEntity(SubMesh*, unsigned int); 
-    void mergeBounds(AxisAlignedBox);      
+    void setMesh(MeshPtr);
+    void setContext18(void*);
+    RbxSubEntity* addSubEntity(SubMesh*, unsigned int);
+    void mergeBounds(AxisAlignedBox);
 };
 }
 namespace Ogre {
 class RbxFont { public: ~RbxFont(); };
-SharedPtr<RbxFont> loadRbxFont(const std::string&); 
+SharedPtr<RbxFont> loadRbxFont(const std::string&);
 }
 namespace RBX {
 class AdornContextView { public:
@@ -531,31 +531,31 @@ class AdornContextView { public:
     Ogre::Camera* camera() {return *(Ogre::Camera**)((char*)this+8);}
     void* renderContext() {return (char*)this+0x18;}
 };
-extern Ogre::SharedPtr<Ogre::RbxFont> nativeAdornFont; 
-extern int nativeAdornCount; 
-std::string nativeResolveFile(const char*); 
+extern Ogre::SharedPtr<Ogre::RbxFont> nativeAdornFont;
+extern int nativeAdornCount;
+std::string nativeResolveFile(const char*);
 class AdornRbxGfx : public Adorn {
 public:
-    AdornContextView* engine;                         
-    std::string label;                    
-    Ogre::MaterialPtr textureMaterial;    
-    Ogre::SceneNode* root;                
-    Ogre::RbxSceneNode* renderNode;        
-    Ogre::MaterialPtr solidMaterial;      
-    int particleCount;                    
-    std::vector<Ogre::RbxSubEntity*> freeSubEntities; 
-    std::vector<Ogre::RbxSubEntity*> activeSubEntities; 
+    AdornContextView* engine;
+    std::string label;
+    Ogre::MaterialPtr textureMaterial;
+    Ogre::SceneNode* root;
+    Ogre::RbxSceneNode* renderNode;
+    Ogre::MaterialPtr solidMaterial;
+    int particleCount;
+    std::vector<Ogre::RbxSubEntity*> freeSubEntities;
+    std::vector<Ogre::RbxSubEntity*> activeSubEntities;
     typedef std::map<std::string,Ogre::MeshPtr> MeshCache;
-    MeshCache meshes;                     
-    Ogre::RbxEntity* entity;               
-    Ogre::SceneNode* explosionRoot;        
-    std::vector<Ogre::SceneNode*> explosionNodes; 
+    MeshCache meshes;
+    Ogre::RbxEntity* entity;
+    Ogre::SceneNode* explosionRoot;
+    std::vector<Ogre::SceneNode*> explosionNodes;
     typedef std::map<std::string,Ogre::SceneNode*> NodeCache;
-    NodeCache explosions;                 
-    Ogre::SceneNode* sparkleRoot;          
-    std::vector<Ogre::SceneNode*> sparkleNodes; 
-    NodeCache sparkles;                    
-    G3D::CoordinateFrame coordinateFrame; 
+    NodeCache explosions;
+    Ogre::SceneNode* sparkleRoot;
+    std::vector<Ogre::SceneNode*> sparkleNodes;
+    NodeCache sparkles;
+    G3D::CoordinateFrame coordinateFrame;
     AdornRbxGfx(AdornContextView*);
     virtual ~AdornRbxGfx();
 		virtual G3D::ReferenceCountedPointer<TextureProxyBase> createTextureProxy(const std::string& filename);
@@ -576,23 +576,23 @@ public:
 		virtual void box(const G3D::AABox& box, const G3D::Color4& solidColor, const G3D::Color4& wireColor);
 		virtual void sphere(const G3D::Sphere& sphere, const G3D::Color4& solidColor, const G3D::Color4& wireColor);
 		virtual void explosion(const G3D::Sphere& sph, const G3D::Color4& solidColor, const G3D::Color4& wireColor);
-		virtual void sparkle(); 
+		virtual void sparkle();
 		virtual void cylinderAlongX(float radius, float length, const G3D::Color4& solidColor, const G3D::Color4& wireColor);
 		virtual void ray(const G3D::Ray& ray, const G3D::Color4& color, float scale);
 		virtual void lineSegment(const G3D::LineSegment& lineSegment, const G3D::Color4& color, float scale);
 		virtual void axes(const G3D::Color4& xColor, const G3D::Color4& yColor, const G3D::Color4& zColor, float scale);
 		virtual void quad(const G3D::Vector3& v0, const G3D::Vector3& v1, const G3D::Vector3& v2, const G3D::Vector3& v3, const G3D::Color4& color);
-    std::string uniqueName(); 
-    void updateColor(const G3D::Color4&,bool); 
-    void worldMatrix(Ogre::Matrix4&); 
-    void drawMesh(const Ogre::MeshPtr&,const Ogre::Matrix4&,const Ogre::MaterialPtr&); 
+    std::string uniqueName();
+    void updateColor(const G3D::Color4&,bool);
+    void worldMatrix(Ogre::Matrix4&);
+    void drawMesh(const Ogre::MeshPtr&,const Ogre::Matrix4&,const Ogre::MaterialPtr&);
     Ogre::SceneManager* sceneManager() {return engine->sceneManager();}
 };
 typedef char NativeAdornSize[sizeof(AdornRbxGfx)==0x144?1:-1];
 typedef char NativeEntitySize[sizeof(Ogre::RbxEntity)==0x2bc?1:-1];
 typedef char NativeSceneNodeSize[sizeof(Ogre::RbxSceneNode)==0x248?1:-1];
 static Ogre::MeshPtr adornQuadMesh;
-extern std::string adornMeshSuffix; 
+extern std::string adornMeshSuffix;
 void AdornRbxGfx::quad(const G3D::Vector3& v0,const G3D::Vector3& v1,const G3D::Vector3& v2,const G3D::Vector3& v3,const G3D::Color4& color) {
     float y = v0.y-v2.y;
     float z = v0.z-v2.z;

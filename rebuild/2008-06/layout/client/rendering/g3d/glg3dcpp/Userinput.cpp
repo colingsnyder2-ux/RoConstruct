@@ -2,7 +2,7 @@
 #line 1 ".\\glg3dcpp\\UserInput.cpp"
 /**
   @file UserInput.cpp
- 
+
   @maintainer Morgan McGuire, matrix@graphics3d.com
 
   @created 2002-09-29
@@ -17,10 +17,10 @@ namespace G3D {
 UserInput::UserInput(
     Table<KeyCode, UIFunction>* keyMapping) {
 
-    alwaysAssertM(RenderDevice::lastRenderDeviceCreated != NULL, 
+    alwaysAssertM(RenderDevice::lastRenderDeviceCreated != NULL,
         "Must create a RenderDevice before a UserInput");
 
-    alwaysAssertM(RenderDevice::lastRenderDeviceCreated->window() != NULL, 
+    alwaysAssertM(RenderDevice::lastRenderDeviceCreated->window() != NULL,
         "Must initialize a RenderDevice before creating a UserInput");
 
     init(RenderDevice::lastRenderDeviceCreated->window(), keyMapping);
@@ -28,10 +28,10 @@ UserInput::UserInput(
 
 UserInput::UserInput() {
 
-    alwaysAssertM(RenderDevice::lastRenderDeviceCreated != NULL, 
+    alwaysAssertM(RenderDevice::lastRenderDeviceCreated != NULL,
         "Must create a RenderDevice before a UserInput");
 
-    alwaysAssertM(RenderDevice::lastRenderDeviceCreated->window() != NULL, 
+    alwaysAssertM(RenderDevice::lastRenderDeviceCreated->window() != NULL,
         "Must initialize a RenderDevice before creating a UserInput");
 
     init(RenderDevice::lastRenderDeviceCreated->window(), NULL);
@@ -76,7 +76,7 @@ void UserInput::init(
 
     // Will be initialized by setKeyMapping don't need to memset
     keyState.resize(SDL_CUSTOM_LAST);
-    
+
     keyFunction.resize(keyState.size());
     setKeyMapping(keyMapping);
 
@@ -117,7 +117,7 @@ UserInput::~UserInput() {
 }
 
 void UserInput::processEvent(const SDL_Event& event) {
-    
+
     debugAssert(inEventProcessing);
     // Translate everything into a key code then call processKey
 
@@ -133,7 +133,7 @@ void UserInput::processEvent(const SDL_Event& event) {
     case SDL_MOUSEBUTTONDOWN:
         processKey(SDL_LEFT_MOUSE_KEY + (event.button.button - 1), SDL_KEYDOWN);
         break;
-        
+
     case SDL_MOUSEBUTTONUP:
         processKey(SDL_LEFT_MOUSE_KEY + (event.button.button - 1), SDL_KEYUP);
         break;
@@ -185,7 +185,7 @@ void UserInput::endEvents() {
         // at high frame rates.
         if ((mouse.x < windowCenter.x * 0.5) || (mouse.x > windowCenter.x * 1.5) ||
             (mouse.y < windowCenter.y * 0.5) || (mouse.y > windowCenter.y * 1.5)) {
-        
+
             mouse = windowCenter;
             if (focus) {
                 setMouseXY(mouse);
@@ -343,11 +343,11 @@ void UserInput::grabMouse() {
     uint8 dummy;
     // Save the old mouse position for when we deactivate
     _window->getRelativeMouseState(guiMouse, dummy);
-    
+
     mouse = windowCenter;
     _window->setRelativeMousePosition(mouse);
     deltaMouse = Vector2(0, 0);
- 
+
     window()->incMouseHideCount();
 
     #ifndef G3D_DEBUG
@@ -385,7 +385,7 @@ void UserInput::setPureDeltaMouse(bool m) {
 }
 
 UserInput::KeyCode UserInput::stringToKeyCode(const std::string& _s) {
-    std::string s = trimWhitespace(toLower(_s));    
+    std::string s = trimWhitespace(toLower(_s));
 
     for (int i = 0; i < SDL_CUSTOM_LAST; ++i) {
         std::string t = keyCodeToString(i);
@@ -414,13 +414,13 @@ std::string UserInput::keyCodeToString(KeyCode i) {
     switch (i) {
     case SDLK_BACKSPACE:
         return "Bksp";
-        
+
     case SDLK_TAB:
         return "Tab";
 
     case SDLK_CLEAR:
         return "Clear";
-        
+
     case SDLK_RETURN:
         return "Enter";
 
@@ -511,7 +511,7 @@ std::string UserInput::keyCodeToString(KeyCode i) {
     case SDLK_KP7:
     case SDLK_KP8:
     case SDLK_KP9:
-        return std::string("Keypad ") + (char)('0' + (i - SDLK_KP0)); 
+        return std::string("Keypad ") + (char)('0' + (i - SDLK_KP0));
 
     case SDLK_KP_PERIOD:
         return "Keypad .";
@@ -589,7 +589,7 @@ std::string UserInput::keyCodeToString(KeyCode i) {
 
     case SDLK_RSHIFT:
         return "R Shft";
-        
+
     case SDLK_LSHIFT:
         return "L Shft";
 

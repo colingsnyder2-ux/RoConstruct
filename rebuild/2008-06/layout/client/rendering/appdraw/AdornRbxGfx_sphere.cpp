@@ -47,16 +47,16 @@ class AdornRbxGfx : public Adorn {
 public:
     void sphere(const G3D::Sphere&,const G3D::Color4&,const G3D::Color4&);
     void box(const G3D::AABox&,const G3D::Color4&,const G3D::Color4&);
-    void cacheMesh(const std::string&,const Ogre::MeshPtr&); 
+    void cacheMesh(const std::string&,const Ogre::MeshPtr&);
     void quad(const G3D::Vector3&,const G3D::Vector3&,const G3D::Vector3&,const G3D::Vector3&,const G3D::Color4&);
     void cylinderAlongX(float,float,const G3D::Color4&,const G3D::Color4&);
     void ray(const G3D::Ray&,const G3D::Color4&,float);
-    Ogre::MeshPtr findMesh(std::string); 
-    __declspec(noalias) void localMatrix(Ogre::Matrix4&,const Ogre::Vector3&,const Ogre::Vector3&,const Ogre::Quaternion&); 
-    std::string uniqueName(); 
-    __declspec(noinline) void updateColor(const G3D::Color4&,int); 
-    void worldMatrix(Ogre::Matrix4&); 
-    void drawMesh(const Ogre::MeshPtr&,const Ogre::Matrix4&,const Ogre::MaterialPtr&); 
+    Ogre::MeshPtr findMesh(std::string);
+    __declspec(noalias) void localMatrix(Ogre::Matrix4&,const Ogre::Vector3&,const Ogre::Vector3&,const Ogre::Quaternion&);
+    std::string uniqueName();
+    __declspec(noinline) void updateColor(const G3D::Color4&,int);
+    void worldMatrix(Ogre::Matrix4&);
+    void drawMesh(const Ogre::MeshPtr&,const Ogre::Matrix4&,const Ogre::MaterialPtr&);
 };
 Ogre::Vector3 nativeVector(const G3D::Vector3&);
 Ogre::ColourValue nativeColour(const G3D::Color4&);

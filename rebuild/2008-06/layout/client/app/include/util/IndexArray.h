@@ -51,27 +51,27 @@ namespace RBX
 		}
 
 		tInstance* operator[](G3D::uint32 index) const
-		{ 
+		{
 			RBXASSERT(indexOf(array[index]) == index);
-			return array[index]; 
+			return array[index];
 		}
 
 		tInstance* operator[](int index) const
-		{ 
+		{
 			RBXASSERT(indexOf(array[index]) == index);
-			return array[index]; 
+			return array[index];
 		}
 
 		tInstance* operator[](G3D::uint32 index)
-		{ 
+		{
 			RBXASSERT(indexOf(array[index]) == index);
-			return array[index]; 
+			return array[index];
 		}
 
 		tInstance* operator[](int index)
-		{ 
+		{
 			RBXASSERT(indexOf(array[index]) == index);
-			return array[index]; 
+			return array[index];
 		}
 
 		int size() const

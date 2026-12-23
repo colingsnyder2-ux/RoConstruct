@@ -146,14 +146,14 @@ void TreeStage::onEdgeRemoving(Edge* e)
     // ESI = e, EDI = this
     // Call e->getEdgeType() (vtable slot 3, offset 0xC)
     Edge::EdgeType edgeType = e->getEdgeType();
-    
+
     Joint* joint = 0;
     Primitive* topPrimitive = 0;
     Primitive* lightestPrimitive = 0;
     Joint* lightestJoint = 0;
     bool callHelper = false;
     bool skipHelper = false;
-    
+
     if (edgeType != Edge::JOINT)  // JOINT = 0
     {
         callHelper = true;
@@ -162,10 +162,10 @@ void TreeStage::onEdgeRemoving(Edge* e)
     {
         // Is a JOINT - cast to Joint to access Joint-specific virtual functions
         joint = static_cast<Joint*>(e);
-        
+
         // Call joint->getJointType() (vtable slot 5, offset 0x14)
         Joint::JointType jointType = joint->getJointType();
-        
+
         if (jointType < Joint::ANCHOR_JOINT)  // 5 = ANCHOR_JOINT
         {
             callHelper = true;
@@ -182,34 +182,34 @@ void TreeStage::onEdgeRemoving(Edge* e)
                 // Active and jointType >= ANCHOR_JOINT - process the joint
                 // Call getTopPrimitive(joint) - 005e7490
                 topPrimitive = getTopPrimitive(joint);
-                
+
                 // Call findLightestDownstream(topPrimitive, &lightestPrimitive) - 006699a0
                 // Initialize output to 0 (matches target: mov dword ptr [esp + 0x14], 0)
                 lightestPrimitive = 0;
                 lightestJoint = findLightestDownstream(topPrimitive, lightestPrimitive);
-                
+
                 // Call replaceLightest(oldJoint, newJoint, primitive) - 00669940
                 // oldJoint = joint, newJoint = lightestJoint, primitive = lightestPrimitive (output from findLightestDownstream)
                 replaceLightest(joint, lightestJoint, lightestPrimitive);
-                
+
                 // Set dirty flag at this + 0x14
                 dirty = true;
-                
+
                 skipHelper = true;
             }
         }
     }
-    
+
     if (callHelper)
     {
         // Call cleanup helper 00669710
         onEdgeRemovingNonJoint(e);
     }
-    
+
     // Common cleanup path (00669cd3)
     // Call edge->removeFromStage(this) - 00645840 (IPipelined::removeFromStage)
     e->removeFromStage(this);
-    
+
     // Call fn_005e86a0 (edge cleanup) - 005e86a0
     // INFERRED: Global function that removes edge from primitive's lists
     removeEdgeFromPrimitiveLists(e);
@@ -230,7 +230,7 @@ void TreeStage::process()
     // Check dirty flag at +0x14
     if (!dirty)
         return;
-    
+
     // Iterate through assemblies set at +0x38
     // Clean each assembly using cleanAssembly (00668f20)
     // Target uses explicit _Tree iterator with _SECURE_SCL checks:
@@ -243,7 +243,7 @@ void TreeStage::process()
         // Erase and advance iterator (cleanAssembly removes from set)
         it = assemblies.erase(it);
     }
-    
+
     // Iterate through edges set at +0x58
     // Clean each edge using cleanEdge (00668fa0) while size at +0x74 is non-zero
     // Target checks _M_size at [esi + 0x74] (edges._M_t._M_impl._M_size)
@@ -256,7 +256,7 @@ void TreeStage::process()
         // Erase the edge (cleanEdge removes from set)
         edges.erase(it);
     }
-    
+
     // Clear dirty flag
     dirty = false;
 }

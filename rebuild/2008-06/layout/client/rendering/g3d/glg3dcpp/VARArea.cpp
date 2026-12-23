@@ -2,11 +2,11 @@
 #line 1 ".\\glg3dcpp\\VARArea.cpp"
 /**
  @file VARArea.cpp
- 
+
  Implementation of the vertex array system used by RenderDevice.
 
  @maintainer Morgan McGuire, morgan@graphics3d.com
- 
+
  @created 2003-01-08
  @edited  2006-01-06
  */
@@ -41,9 +41,9 @@ VARArea::VARArea(size_t _size, UsageHint hint) : size(_size) {
     // See if we've determined the mode yet.
     if (mode == UNINITIALIZED) {
         if (GLCaps::supports_GL_ARB_vertex_buffer_object() &&
-            (glGenBuffersARB != NULL) && 
+            (glGenBuffersARB != NULL) &&
             (glBufferDataARB != NULL) &&
-            (glDeleteBuffersARB != NULL) &&			
+            (glDeleteBuffersARB != NULL) &&
 			! GLCaps::hasBug_slowVBO()) {
 			mode = VBO_MEMORY;
         } else {
@@ -82,7 +82,7 @@ VARArea::VARArea(size_t _size, UsageHint hint) : size(_size) {
 
                 // Load some (undefined) data to initialize the buffer
                 glBufferDataARB(GL_ARRAY_BUFFER_ARB, size, NULL, usage);
-                debugAssertGLOk();    
+                debugAssertGLOk();
 
                 // The basePointer is always NULL for a VBO
                 basePointer = NULL;

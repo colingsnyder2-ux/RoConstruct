@@ -2,9 +2,9 @@
 #line 1 ".\\G3Dcpp\\BinaryOutput.cpp"
 /**
  @file BinaryOutput.cpp
- 
+
  @author Morgan McGuire, graphics3d.com
- 
+
  @created 2002-02-20
  @edited  2005-06-07
  */
@@ -59,11 +59,11 @@ IMPLEMENT_WRITER(Int32,   int32)
 IMPLEMENT_WRITER(UInt64,  uint64)
 IMPLEMENT_WRITER(Int64,   int64)
 IMPLEMENT_WRITER(Float32, float32)
-IMPLEMENT_WRITER(Float64, float64)    
+IMPLEMENT_WRITER(Float64, float64)
 
 #undef IMPLEMENT_WRITER
 
-// Data structures that are one byte per element can be 
+// Data structures that are one byte per element can be
 // directly copied, regardles of endian-ness.
 #define IMPLEMENT_WRITER(ucase, lcase)\
 void BinaryOutput::write##ucase(const lcase* out, int n) {\
@@ -100,7 +100,7 @@ IMPLEMENT_WRITER(Int32,   int32)
 IMPLEMENT_WRITER(UInt64,  uint64)
 IMPLEMENT_WRITER(Int64,   int64)
 IMPLEMENT_WRITER(Float32, float32)
-IMPLEMENT_WRITER(Float64, float64)    
+IMPLEMENT_WRITER(Float64, float64)
 
 #undef IMPLEMENT_WRITER
 
@@ -114,7 +114,7 @@ void BinaryOutput::reallocBuffer(size_t bytes, size_t oldBufferLen) {
         // We're either writing to memory (in which case we *have* to try and allocate)
         // or we've been asked to allocate a reasonable size buffer.
 
-        //debugPrintf("  realloc(%d)\n", newBufferLen); 
+        //debugPrintf("  realloc(%d)\n", newBufferLen);
         newBuffer = (uint8*)System::realloc(buffer, newBufferLen);
         if (newBuffer != NULL) {
             maxBufferLen = newBufferLen;
@@ -139,7 +139,7 @@ void BinaryOutput::reserveBytesWhenOutOfMemory(size_t bytes) {
         throw "Out of memory while writing to disk in BinaryOutput (could not create a large enough buffer).";
     } else {
 
-        // Dump the contents to disk.  In order to enable seeking backwards, 
+        // Dump the contents to disk.  In order to enable seeking backwards,
         // we keep the last 10 MB in memory.
         int writeBytes = bufferLen - 10 * 1024 * 1024;
 
@@ -177,11 +177,11 @@ void BinaryOutput::reserveBytesWhenOutOfMemory(size_t bytes) {
         System::memcpy(buffer, buffer + writeBytes, bufferLen);
         debugAssert(isValidHeapPointer(buffer));
 
-        // *now* we allocate bytes (there should presumably be enough 
-        // space in the buffer; if not, we'll come back through this 
-        // code and dump the last 10MB to disk as well.  Note that the 
+        // *now* we allocate bytes (there should presumably be enough
+        // space in the buffer; if not, we'll come back through this
+        // code and dump the last 10MB to disk as well.  Note that the
         // bytes > maxBufferLen case above would already have triggered
-        // if this call couldn't succeed. 
+        // if this call couldn't succeed.
         reserveBytes(bytes);
     }
 }
@@ -219,7 +219,7 @@ BinaryOutput::BinaryOutput(
 
 void BinaryOutput::reset() {
     debugAssert(beginEndBits == 0);
-    alwaysAssertM(filename == "<memory>", 
+    alwaysAssertM(filename == "<memory>",
         "Can only reset a BinaryOutput that writes to memory.");
 
     // Do not reallocate, just clear the size of the buffer.
@@ -256,7 +256,7 @@ void BinaryOutput::compress() {
     // Zlib requires the output buffer to be this big
     int newSize = iCeil(bufferLen * 1.01) + 12;
     uint8* temp = (uint8*)System::malloc(newSize);
-    int result = compress2(temp, (unsigned long*)&newSize, buffer, bufferLen, 9); 
+    int result = compress2(temp, (unsigned long*)&newSize, buffer, bufferLen, 9);
 
     debugAssert(result == Z_OK); (void)result;
 
@@ -293,7 +293,7 @@ void BinaryOutput::commit(bool flush) {
     // Make sure the directory exists.
     std::string root, base, ext, path;
     Array<std::string> pathArray;
-    parseFilename(filename, root, pathArray, base, ext); 
+    parseFilename(filename, root, pathArray, base, ext);
 
     path = root + stringJoin(pathArray, '/');
     if (! fileExists(path)) {
@@ -303,7 +303,7 @@ void BinaryOutput::commit(bool flush) {
     const char* mode = (alreadyWritten > 0) ? "ab" : "wb";
 
     FILE* file = fopen(filename.c_str(), mode);
-    debugAssertM(file, 
+    debugAssertM(file,
                  std::string("Could not open '") + filename + "'");
 
     alreadyWritten += bufferLen;

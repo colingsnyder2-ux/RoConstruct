@@ -2,14 +2,14 @@
 #line 1 ".\\glg3dcpp\\IFSModel.cpp"
 /**
   @file IFSModel.cpp
-  
+
   @maintainer Morgan McGuire, matrix@graphics3d.com
 
   @cite Original IFS code by Nate Robbins
 
   @created 2003-11-12
   @edited  2006-04-30
- */ 
+ */
 
 #include "GLG3D/RenderDevice.h"
 #include "GLG3D/IFSModel.h"
@@ -70,11 +70,11 @@ void IFSModel::load(const std::string& filename, const Vector3& scale, const Coo
     weldedFaceArray = faceArray;
     weldedEdgeArray = edgeArray;
     weldedVertexArray = vertexArray;
-	
+
 	if (weld) {
 		MeshAlg::weldAdjacency(geometry.vertexArray, faceArray, edgeArray, vertexArray);
 	}
-	
+
     MeshAlg::computeNormals(geometry.vertexArray, faceArray, vertexArray, geometry.normalArray, faceNormalArray);
     MeshAlg::computeBounds(geometry.vertexArray, boundingBox, boundingSphere);
 
@@ -116,7 +116,7 @@ void IFSModel::save(
 	const Array<Vector2>&		texCoord) {
 
 	if ("ifs" == filenameExt(filename)) {
-		
+
 		float32 ifs_version = (texCoord.size() == 0)? 1.0f : 1.1f;
 
 		BinaryOutput b(filename, G3D_LITTLE_ENDIAN);
@@ -139,7 +139,7 @@ void IFSModel::save(
 		for (uint32 i = 0; i < (uint32)index.size(); ++i) {
 			b.writeUInt32(index[i]);
 		}
-		
+
 		if (ifs_version == 1.1f) {
 			b.writeString32("TEXTURECOORD");
 			alwaysAssertM(texCoord.size() == vertex.size(), "Number of texCoords must match the number of vertices") ;
@@ -150,7 +150,7 @@ void IFSModel::save(
 		}
 
 		b.commit(false);
-	} else if ("ply2" == filenameExt(filename)) { 
+	} else if ("ply2" == filenameExt(filename)) {
 		alwaysAssertM(texCoord.size() == 0,  format("texCoord.size() != 0, PLY2 files do not support saving texCoords."));
 		TextOutput to(filename);
 
@@ -176,7 +176,7 @@ void IFSModel::save(
 void IFSModel::load(
     const std::string&      filename,
     std::string&            name,
-    Array<int>&             index, 
+    Array<int>&             index,
     Array<Vector3>&         vertex,
 	Array<Vector2>&			texCoord) {
 
@@ -243,7 +243,7 @@ void IFSModel::load(
 					}
 				}
 			}
-		} else if ("ply2" == filenameExt(filename)) {	
+		} else if ("ply2" == filenameExt(filename)) {
 
 			TextInput ti(filename);
 
@@ -271,7 +271,7 @@ void IFSModel::load(
 				index[3*i + 1] = iFloor(ti.readNumber());
 				index[3*i + 2] = iFloor(ti.readNumber());
 			}
-			
+
 		} else {
 			alwaysAssertM(false,  format("unsupported filename type %s", filenameExt(filename).c_str()));
 		}
@@ -293,7 +293,7 @@ IFSModel::PosedIFSModel::PosedIFSModel(
     bool                        _pvn,
     const GMaterial&            _mat,
     bool                        _useMat) :
-     model(_model), 
+     model(_model),
      cframe(_cframe),
      perVertexNormals(_pvn),
      useMaterial(_useMat),
@@ -318,10 +318,10 @@ void IFSModel::PosedIFSModel::render(RenderDevice* renderDevice) const {
 
         if (perVertexNormals) {
             renderDevice->setShadeMode(RenderDevice::SHADE_SMOOTH);
-            size_t modelSize = sizeof(Vector3) * 2 * model->geometry.vertexArray.size() + 
+            size_t modelSize = sizeof(Vector3) * 2 * model->geometry.vertexArray.size() +
 								  sizeof(Vector2) * model->texArray.size();
 
-            if (! IFSModel::varArea.isNull() && 
+            if (! IFSModel::varArea.isNull() &&
 			    (varArea->totalSize() >= modelSize)) {
                 // Can use VAR
 
@@ -374,7 +374,7 @@ void IFSModel::PosedIFSModel::render(RenderDevice* renderDevice) const {
                 renderDevice->beginPrimitive(RenderDevice::TRIANGLES);
 					if (model->texArray.size() > 0) {
 						for (int i = 0; i < n; ++i) {
-							const int v = indexArray[i];            
+							const int v = indexArray[i];
 							renderDevice->setTexCoord(0, texCoordArray[v]);
 							renderDevice->setNormal(normalArray[v]);
 							renderDevice->sendVertex(vertexArray[v]);
@@ -382,7 +382,7 @@ void IFSModel::PosedIFSModel::render(RenderDevice* renderDevice) const {
 
 					} else {
 						for (int i = 0; i < n; ++i) {
-							const int v = indexArray[i];            
+							const int v = indexArray[i];
 							renderDevice->setNormal(normalArray[v]);
 							renderDevice->sendVertex(vertexArray[v]);
 						}
@@ -395,7 +395,7 @@ void IFSModel::PosedIFSModel::render(RenderDevice* renderDevice) const {
             // Face Normals (slow)
 
             const Vector3* vertexArray = model->geometry.vertexArray.getCArray();
-            const Vector3* faceNormalArray = model->faceNormalArray.getCArray();           
+            const Vector3* faceNormalArray = model->faceNormalArray.getCArray();
             const MeshAlg::Face* faceArray = model->faceArray.getCArray();
 			const Vector2* texCoordArray = model->texArray.getCArray();
             const int n = model->faceArray.size();
@@ -404,7 +404,7 @@ void IFSModel::PosedIFSModel::render(RenderDevice* renderDevice) const {
 				if (model->texArray.size() > 0) {
 					for (int f = 0; f < n; ++f) {
 						renderDevice->setNormal(faceNormalArray[f]);
-						for (int j = 0; j < 3; ++j) {                    
+						for (int j = 0; j < 3; ++j) {
 							renderDevice->setTexCoord(0, texCoordArray[faceArray[f].vertexIndex[j]]);
 							renderDevice->sendVertex(vertexArray[faceArray[f].vertexIndex[j]]);
 						}
@@ -412,7 +412,7 @@ void IFSModel::PosedIFSModel::render(RenderDevice* renderDevice) const {
 				} else {
 					for (int f = 0; f < n; ++f) {
 						renderDevice->setNormal(faceNormalArray[f]);
-						for (int j = 0; j < 3; ++j) {                    
+						for (int j = 0; j < 3; ++j) {
 							renderDevice->sendVertex(vertexArray[faceArray[f].vertexIndex[j]]);
 						}
 					}

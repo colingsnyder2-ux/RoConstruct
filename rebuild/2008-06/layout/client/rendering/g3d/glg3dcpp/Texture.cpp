@@ -54,7 +54,7 @@ static bool hasAutoMipMap() {
 }
 
 
-Texture::Settings::Settings() : 
+Texture::Settings::Settings() :
     interpolateMode(TRILINEAR_MIPMAP),
     wrapMode(TILE),
     depthReadMode(DEPTH_NORMAL),
@@ -125,10 +125,10 @@ void Texture::Settings::deserialize(class TextInput& t) {
 */
 
 uint32 Texture::Settings::hashCode() const {
-    return 
-        (uint32)interpolateMode + 
-        16 * (uint32)wrapMode + 
-        256 * (uint32)depthReadMode + 
+    return
+        (uint32)interpolateMode +
+        16 * (uint32)wrapMode +
+        256 * (uint32)depthReadMode +
         (autoMipMap ? 512 : 0) +
         (uint32)(1024 * maxAnisotropy) +
         (minMipMap ^ (maxMipMap << 16));
@@ -197,7 +197,7 @@ static void createTexture(
 
     // If true, we're supposed to free the byte array at the end of
     // the function.
-    bool   freeBytes = false; 
+    bool   freeBytes = false;
 
     switch (target) {
     case GL_TEXTURE_CUBE_MAP_POSITIVE_X_ARB:
@@ -243,16 +243,16 @@ static void createTexture(
         // Note code falling through from above
 
         if (compressed) {
-            
+
             debugAssertM((target != GL_TEXTURE_RECTANGLE_EXT),
                 "Compressed textures must be DIM_2D.");
 
-            glCompressedTexImage2DARB(target, mipLevel, bytesActualFormat, width, 
+            glCompressedTexImage2DARB(target, mipLevel, bytesActualFormat, width,
                 height, 0, (bytesPerPixel * ((width + 3) / 4) * ((height + 3) / 4)), rawBytes);
 
         } else {
 
-            // 2D texture, level of detail 0 (normal), internal format, x size from image, y size from image, 
+            // 2D texture, level of detail 0 (normal), internal format, x size from image, y size from image,
             // border 0 (normal), rgb color data, unsigned byte data, and finally the data itself.
             glTexImage2D(target, mipLevel, textureFormat, width, height, 0, bytesFormat, GL_UNSIGNED_BYTE, bytes);
         }
@@ -269,7 +269,7 @@ static void createTexture(
 }
 
 
-static void createMipMapTexture(    
+static void createMipMapTexture(
     GLenum          target,
     const uint8*    _bytes,
     int             bytesFormat,
@@ -348,13 +348,13 @@ static void setTexParameters(
 
     bool supports3D = GLCaps::supports_GL_EXT_texture_3D();
     GLenum mode = GL_NONE;
-    
+
     switch (settings.wrapMode) {
     case Texture::TILE:
       mode = GL_REPEAT;
       break;
 
-    case Texture::CLAMP:  
+    case Texture::CLAMP:
       if (GLCaps::supports_GL_EXT_texture_edge_clamp())
         mode = GL_CLAMP_TO_EDGE;
       else
@@ -395,7 +395,7 @@ static void setTexParameters(
         glTexParameteri(target, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
         glTexParameteri(target, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
 
-        if (hasAutoMipMap()) {  
+        if (hasAutoMipMap()) {
             glTexParameteri(target, GL_GENERATE_MIPMAP_SGIS, GL_TRUE);
         }
         break;
@@ -404,7 +404,7 @@ static void setTexParameters(
         glTexParameteri(target, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
         glTexParameteri(target, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_NEAREST);
 
-        if (hasAutoMipMap() && settings.autoMipMap) {  
+        if (hasAutoMipMap() && settings.autoMipMap) {
             glTexParameteri(target, GL_GENERATE_MIPMAP_SGIS, GL_TRUE);
         }
         break;
@@ -413,19 +413,19 @@ static void setTexParameters(
         glTexParameteri(target, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
         glTexParameteri(target, GL_TEXTURE_MIN_FILTER, GL_NEAREST_MIPMAP_NEAREST);
 
-        if (hasAutoMipMap() && settings.autoMipMap) {  
+        if (hasAutoMipMap() && settings.autoMipMap) {
             glTexParameteri(target, GL_GENERATE_MIPMAP_SGIS, GL_TRUE);
         }
         break;
 
     case Texture::BILINEAR_NO_MIPMAP:
-        glTexParameteri(target, GL_TEXTURE_MAG_FILTER, GL_LINEAR); 
-        glTexParameteri(target, GL_TEXTURE_MIN_FILTER, GL_LINEAR); 
+        glTexParameteri(target, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+        glTexParameteri(target, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
         break;
 
     case Texture::NO_INTERPOLATION:
     case Texture::NEAREST_NO_MIPMAP:
-        glTexParameteri(target, GL_TEXTURE_MAG_FILTER, GL_NEAREST); 
+        glTexParameteri(target, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
         glTexParameteri(target, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
         break;
 
@@ -447,7 +447,7 @@ static void setTexParameters(
         } else {
             glTexParameteri(target, GL_TEXTURE_COMPARE_MODE_ARB, GL_COMPARE_R_TO_TEXTURE_ARB);
 
-            glTexParameteri(target, GL_TEXTURE_COMPARE_FUNC_ARB, 
+            glTexParameteri(target, GL_TEXTURE_COMPARE_FUNC_ARB,
                 (settings.depthReadMode == Texture::DEPTH_LEQUAL) ? GL_LEQUAL : GL_GEQUAL);
         }
 
@@ -474,7 +474,7 @@ void Texture::getImage(GImage& dst, const TextureFormat* outFormat) const {
                   outFormat == TextureFormat::A8, "Illegal texture format.");
 
     if (outFormat == TextureFormat::AUTO) {
-        switch(format->OpenGLBaseFormat) { 
+        switch(format->OpenGLBaseFormat) {
         case GL_ALPHA:
             outFormat = TextureFormat::A8;
             break;
@@ -543,7 +543,7 @@ Texture::Texture(
     bool                    __opaque,
     DepthReadMode           __dr,
     float                   _aniso) :
-    
+
     textureID(_textureID),
     dimension(_dimension),
     format(_format),
@@ -578,7 +578,7 @@ Texture::Texture(
 
         depth = 1;
         invertY = false;
-        
+
         interpolate         = _interpolate;
         wrap                = _wrap;
         debugAssertGLOk();
@@ -604,7 +604,7 @@ TextureRef Texture::fromMemory(
 	const uint8* b[6] = {NULL, NULL, NULL, NULL, NULL, NULL};
 	b[0] = bytes;
 
-	return Texture::fromMemory(name, b, bytesFormat, width, height, 1, 
+	return Texture::fromMemory(name, b, bytesFormat, width, height, 1,
 		desiredFormat, param.wrapMode, param.interpolateMode, dimension, param.depthReadMode, param.maxAnisotropy);
 }
 
@@ -626,7 +626,7 @@ TextureRef Texture::fromMemory(
 	const uint8* b[6] = {NULL, NULL, NULL, NULL, NULL, NULL};
 	b[0] = bytes;
 
-	return Texture::fromMemory(name, b, bytesFormat, width, height, 1, 
+	return Texture::fromMemory(name, b, bytesFormat, width, height, 1,
 		desiredFormat, wrap, interpolate, dimension, depthRead, maxAnisotropy,
         scale);
 }
@@ -662,14 +662,14 @@ TextureRef Texture::fromGLTexture(
 
     debugAssert(textureFormat);
 
-    return new Texture(name, textureID, dimension, textureFormat, interpolate, wrap, 
+    return new Texture(name, textureID, dimension, textureFormat, interpolate, wrap,
         textureFormat->opaque, depthRead, aniso);
 }
 
 
 /**
  Scales the intensity up or down of an entire image.
- @param skipAlpha 0 if there is no alpha channel, 1 if there is 
+ @param skipAlpha 0 if there is no alpha channel, 1 if there is
  */
 static void brightenImage(uint8* byte, int n, double brighten, int skipAlpha) {
 
@@ -716,7 +716,7 @@ TextureRef Texture::fromFile(
     }
 
     const int numFaces = (dimension == DIM_CUBE_MAP) ?
-        6 : (dimension == DIM_CUBE_MAP_NPOT) ? 
+        6 : (dimension == DIM_CUBE_MAP_NPOT) ?
         6 : 1;
 
     // Check for DDS file and load separately.
@@ -755,7 +755,7 @@ TextureRef Texture::fromFile(
         byteMipMapFaces.resize(numMipMaps);
 
         for (int i = 0; i < numMipMaps; ++i) {
-            
+
             byteMipMapFaces[i].resize(numFaces);
 
             for (int face = 0; face < numFaces; ++face) {
@@ -872,7 +872,7 @@ TextureRef Texture::fromTwoFiles(
     }
 
     const int numFaces = (dimension == DIM_CUBE_MAP) ?
-        6 : (dimension == DIM_CUBE_MAP_NPOT) ? 
+        6 : (dimension == DIM_CUBE_MAP_NPOT) ?
         6 : 1;
 
     // Parse the filename into a base name and extension
@@ -885,7 +885,7 @@ TextureRef Texture::fromTwoFiles(
     if (numFaces == 6) {
         splitFilenameAtWildCard(filename, filenameBase, filenameExt);
     }
-    
+
     GImage color[6];
     GImage alpha[6];
     TextureRef t;
@@ -929,7 +929,7 @@ TextureRef Texture::fromTwoFiles(
     }
 
     t = Texture::fromMemory(filename, array, TextureFormat::RGBA8,
-            color[0].width, color[0].height, 1, 
+            color[0].width, color[0].height, 1,
             desiredFormat, wrap, interpolate, dimension, depthRead, maxAnisotropy);
 
     if (color[0].channels == 3) {
@@ -989,10 +989,10 @@ TextureRef Texture::fromMemory(
     DepthReadMode                       depthRead,
     float                               maxAnisotropy,
     float                               rescaleFactor) {
-        
+
     debugAssert(bytesFormat);
     (void)depth;
-    
+
     // Check for at least one miplevel on the incoming data
     int numMipMaps = bytes.length();
     debugAssert( numMipMaps > 0 );
@@ -1022,7 +1022,7 @@ TextureRef Texture::fromMemory(
         if (isMipMapformat(interpolate) && hasAutoMipMap() && (numMipMaps == 1)) {
             // Enable hardware MIP-map generation.
             // Must enable before setting the level 0 image (we'll set it again
-            // in setTexParameters, but that is intended primarily for 
+            // in setTexParameters, but that is intended primarily for
             // the case where that function is called for a pre-existing GL texture ID).
             glTexParameteri(target, GL_GENERATE_MIPMAP_SGIS, GL_TRUE);
         }
@@ -1032,14 +1032,14 @@ TextureRef Texture::fromMemory(
         for (int mipLevel = 0; mipLevel < numMipMaps; ++mipLevel) {
 
             const int numFaces = bytes[mipLevel].length();
-            
+
             debugAssert(
-                ((dimension == DIM_CUBE_MAP) ? 
-                6 : (dimension == DIM_CUBE_MAP_NPOT) ? 
+                ((dimension == DIM_CUBE_MAP) ?
+                6 : (dimension == DIM_CUBE_MAP_NPOT) ?
                 6 : 1) == numFaces);
-        
+
             for (int f = 0; f < numFaces; ++f) {
-        
+
                 // Test for both DIM_CUBE_MAP and DIM_CUBE_MAP_NPOT
                 if (numFaces == 6) {
                     // Choose the appropriate face target
@@ -1060,8 +1060,8 @@ TextureRef Texture::fromMemory(
                         true : false;
 
                     createTexture(target, reinterpret_cast<const uint8*>(bytes[mipLevel][f]), bytesFormat->OpenGLBaseFormat,
-                                  bytesFormat->OpenGLFormat, mipWidth, mipHeight, desiredFormat->OpenGLFormat, 
-                                  bytesFormat->packedBitsPerTexel / 8, mipLevel, bytesFormat->compressed, useNPOT, 
+                                  bytesFormat->OpenGLFormat, mipWidth, mipHeight, desiredFormat->OpenGLFormat,
+                                  bytesFormat->packedBitsPerTexel / 8, mipLevel, bytesFormat->compressed, useNPOT,
                                   rescaleFactor);
                 }
 
@@ -1107,14 +1107,14 @@ TextureRef Texture::fromMemory(
     Array< Array<const void* > > arrayMipMapFaces(1);
 
     const int numFaces = (dimension == DIM_CUBE_MAP) ?
-        6 : (dimension == DIM_CUBE_MAP_NPOT) ? 
-        6 : 1;        
+        6 : (dimension == DIM_CUBE_MAP_NPOT) ?
+        6 : 1;
 
     for (int f = 0; f < numFaces; ++f) {
         arrayMipMapFaces[0].append(bytes[f]);
     }
 
-    return Texture::fromMemory(name, arrayMipMapFaces, bytesFormat, width, height, 
+    return Texture::fromMemory(name, arrayMipMapFaces, bytesFormat, width, height,
         depth, desiredFormat, wrap, interpolate, dimension, depthRead, maxAnisotropy,
         rescaleFactor);
 }
@@ -1167,7 +1167,7 @@ TextureRef Texture::fromGImage(
     TextureRef t =
         Texture::fromMemory(name, array, format,
             image.width, image.height, 1,
-            desiredFormat, wrap, interpolate, 
+            desiredFormat, wrap, interpolate,
             dimension, depthRead, maxAnisotropy);
 
     return t;
@@ -1188,7 +1188,7 @@ TextureRef Texture::createEmpty(
     debugAssertGLOk();
     debugAssertM(desiredFormat, "desiredFormat may not be TextureFormat::AUTO");
 
-    // We must pretend the input is in the desired format otherwise 
+    // We must pretend the input is in the desired format otherwise
     // OpenGL might refuse to negotiate formats for us.
     Array<uint8> data(w * h * desiredFormat->packedBitsPerTexel / 8);
     const uint8* bytes[6];
@@ -1196,7 +1196,7 @@ TextureRef Texture::createEmpty(
         bytes[i] = data.getCArray();
     }
 
-    TextureRef t = Texture::fromMemory(name, bytes, desiredFormat, w, h, 1, desiredFormat, 
+    TextureRef t = Texture::fromMemory(name, bytes, desiredFormat, w, h, 1, desiredFormat,
         wrap, interpolate, dimension, depthRead, maxAnisotropy);
 
     debugAssertGLOk();
@@ -1214,7 +1214,7 @@ void Texture::splitFilenameAtWildCard(
     int i = filename.rfind(splitter);
     if (i != -1) {
         filenameBase = filename.substr(0, i);
-        filenameExt  = filename.substr(i + 1, filename.size() - i - splitter.length()); 
+        filenameExt  = filename.substr(i + 1, filename.size() - i - splitter.length());
     } else {
         throw GImage::Error("Cube map filenames must contain \"*\" as a "
                             "placeholder for up/lf/rt/bk/ft/dn", filename);
@@ -1237,7 +1237,7 @@ unsigned int Texture::newGLTextureID() {
 
     glGenTextures(1, &t);
 
-    alwaysAssertM(glGetError() != GL_INVALID_OPERATION, 
+    alwaysAssertM(glGetError() != GL_INVALID_OPERATION,
          "GL_INVALID_OPERATION: Probably caused by invoking "
          "glGenTextures between glBegin and glEnd.");
 
@@ -1306,18 +1306,18 @@ void Texture::copyFromScreen(
 
     glBindTexture(target, textureID);
     int e = glGetError();
-    alwaysAssertM(e == GL_NONE, 
+    alwaysAssertM(e == GL_NONE,
         std::string("Error encountered during glBindTexture: ") + GLenumToString(e));
 
     double viewport[4];
     glGetDoublev(GL_VIEWPORT, viewport);
     double viewportHeight = viewport[3];
     debugAssertGLOk();
-    
+
     glCopyTexImage2D(target, 0, format->OpenGLFormat,
-                     iRound(rect.x0()), 
-                     iRound(viewportHeight - rect.y1()), 
-                     iRound(rect.width()), iRound(rect.height()), 
+                     iRound(rect.x0()),
+                     iRound(viewportHeight - rect.y1()),
+                     iRound(rect.width()), iRound(rect.height()),
                      0);
 
     debugAssertGLOk();
@@ -1363,7 +1363,7 @@ void Texture::copyFromScreen(
     GLenum target = cubeFaceTarget[(int)face];
 
     int e = glGetError();
-    alwaysAssertM(e == GL_NONE, 
+    alwaysAssertM(e == GL_NONE,
         std::string("Error encountered during glBindTexture: ") + GLenumToString(e));
 
     double viewport[4];
@@ -1372,9 +1372,9 @@ void Texture::copyFromScreen(
     debugAssertGLOk();
 
     glCopyTexImage2D(target, 0, format->OpenGLFormat,
-                     iRound(rect.x0()), 
-                     iRound(viewportHeight - rect.y1()), 
-                     iRound(rect.width()), 
+                     iRound(rect.x0()),
+                     iRound(viewportHeight - rect.y1()),
+                     iRound(rect.width()),
                      iRound(rect.height()), 0);
 
     debugAssertGLOk();
@@ -1492,10 +1492,10 @@ TextureRef Texture::alphaOnlyVersion() const {
 
     glStatePop();
 
-    TextureRef ret = 
+    TextureRef ret =
         fromMemory(name + " Alpha", (const uint8**)bytes, bytesFormat,
             width, height, 1, TextureFormat::A8, wrap, interpolate,
-            dimension); 
+            dimension);
 
     for (int f = 0; f < numFaces; ++f) {
         System::free(bytes[f]);

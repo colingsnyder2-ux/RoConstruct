@@ -188,7 +188,7 @@ WaitScriptSlot::WaitScriptSlot(lua_State* thread)
 void WaitScriptSlot::operator()(const Arguments& arguments)
 {
 	Slot::cnction->disconnect();
-	
+
 	if (lua_State* state = waitThread.thread())
 	{
 		int top = lua_gettop(state);

@@ -3,7 +3,7 @@
  @file PhysicsFrame.cpp
 
  @maintainer Morgan McGuire, matrix@graphics3d.com
- 
+
  @created 2002-07-09
  @edited  2006-01-25
 */
@@ -35,7 +35,7 @@ PhysicsFrame PhysicsFrame::operator*(const PhysicsFrame& other) const {
 
 CoordinateFrame PhysicsFrame::toCoordinateFrame() const {
     CoordinateFrame f;
-    
+
     f.translation = translation;
     f.rotation    = rotation.toRotationMatrix();
 
@@ -61,7 +61,7 @@ PhysicsFrame PhysicsFrame::integrate(
     PhysicsFrame result;
 
     result.translation = translation + t * dx.translation;
-    result.rotation    = rotation * dx.rotation.pow(t); 
+    result.rotation    = rotation * dx.rotation.pow(t);
 
     return result;
 }

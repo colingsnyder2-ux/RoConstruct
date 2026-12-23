@@ -56,7 +56,7 @@ float RBX::Lua::tonumberClamped(lua_State* L, int index)
     return value;
 }
 
-const luaL_Reg Color3Bridge::classLibrary[] = 
+const luaL_Reg Color3Bridge::classLibrary[] =
 {
     {"new", Color3Bridge::newColor3},
     {NULL, NULL}
@@ -97,16 +97,16 @@ int Color3Bridge::on_index(const G3D::Color3& object, const char* name, lua_Stat
         lua_pushnumber(L, object.b);
         return 1;
     }
-    
+
     throw std::runtime_error(G3D::format("%s is not a valid member", name));
 }
 
-const luaL_Reg Vector3Bridge::classLibrary[] = 
+const luaL_Reg Vector3Bridge::classLibrary[] =
 {
     {"new", Vector3Bridge::newVector3},
     {NULL, NULL}
 };
-        
+
 int Vector3Bridge::on_add(lua_State* L)
 {
     G3D::Vector3& a = getObject(L, 1);
@@ -207,7 +207,7 @@ static int lerp(lua_State* L)
     float c = tonumberClamped(L, 3);
 
     G3D::Vector3 result = (b-a)*c + a;
-    
+
     Vector3Bridge::pushNewObject(L, result);
     return 1;
 }
@@ -250,7 +250,7 @@ int Vector3Bridge::on_index(const G3D::Vector3& object, const char* name, lua_St
         lua_pushcfunction(L, lerp);
         return 1;
     }
-    
+
     throw std::runtime_error(G3D::format("%s is not a valid member", name));
 }
 
@@ -302,7 +302,7 @@ static int pushBlue(lua_State* L)
     return 1;
 }
 
-const luaL_Reg BrickColorBridge::classLibrary[] = 
+const luaL_Reg BrickColorBridge::classLibrary[] =
 {
     {"new", BrickColorBridge::newBrickColor},
     {"random", BrickColorBridge::randomBrickColor},
@@ -481,11 +481,11 @@ int CoordinateFrameBridge::newCoordinateFrame(lua_State* L)
 
         break;
     }
-        
+
     default:
         throw std::runtime_error(G3D::format("Invalid number of arguments: %d", nargs));
     }
-    
+
     pushNewObject(L, cf);
     return 1;
 }
@@ -546,7 +546,7 @@ int CoordinateFrameBridge::on_toWorldSpace(lua_State* L)
     {
         G3D::CoordinateFrame& b = getObject(L, 2+i);
         pushCoordinateFrame(L, a*b);
-    }   
+    }
 
     return count;
 }
@@ -566,7 +566,7 @@ int CoordinateFrameBridge::on_toObjectSpace(lua_State* L)
     {
         G3D::CoordinateFrame& b = getObject(L, 2+i);
         pushCoordinateFrame(L, a.toObjectSpace(b));
-    }   
+    }
 
     return count;
 }
@@ -586,7 +586,7 @@ int CoordinateFrameBridge::on_pointToWorldSpace(lua_State* L)
     {
         G3D::Vector3& b = Vector3Bridge::getObject(L, 2+i);
         Vector3Bridge::pushVector3(L, a.pointToWorldSpace(b));
-    }   
+    }
 
     return count;
 }
@@ -606,7 +606,7 @@ int CoordinateFrameBridge::on_pointToObjectSpace(lua_State *L)
     {
         G3D::Vector3& b = Vector3Bridge::getObject(L, 2+i);
 		Vector3Bridge::pushVector3(L, a.pointToObjectSpace(b));
-    }   
+    }
 
     return count;
 }
@@ -626,7 +626,7 @@ int CoordinateFrameBridge::on_vectorToWorldSpace(lua_State* L)
     {
         G3D::Vector3& b = Vector3Bridge::getObject(L, 2+i);
         Vector3Bridge::pushVector3(L, a.vectorToWorldSpace(b));
-    }   
+    }
 
     return count;
 }
@@ -674,7 +674,7 @@ int CoordinateFrameBridge::on_vectorToObjectSpace(lua_State* L)
     {
         G3D::Vector3& b = Vector3Bridge::getObject(L, 2+i);
         Vector3Bridge::pushVector3(L, a.vectorToObjectSpace(b));
-    }   
+    }
 
     return count;
 }

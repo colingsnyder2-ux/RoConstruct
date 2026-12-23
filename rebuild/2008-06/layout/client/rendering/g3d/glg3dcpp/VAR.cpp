@@ -2,9 +2,9 @@
 #line 1 ".\\glg3dcpp\\VAR.cpp"
 /**
  @file VAR.cpp
- 
+
  @maintainer Morgan McGuire, morgan@graphics3d.com
- 
+
  @created 2003-04-08
  @edited  2005-06-20
  */
@@ -17,14 +17,14 @@
 
 namespace G3D {
 
-VAR::VAR() : area(NULL), _pointer(NULL), elementSize(0), 
+VAR::VAR() : area(NULL), _pointer(NULL), elementSize(0),
     numElements(0), generation(0), underlyingRepresentation(GL_FLOAT), _maxSize(0) {
 }
 
 
 bool VAR::valid() const {
     return
-        (! area.isNull()) && 
+        (! area.isNull()) &&
         (area->currentGeneration() == generation) &&
         // If we're in VBO_MEMORY mode, the pointer can be null.  Otherwise
         // it shouldn't be
@@ -106,7 +106,7 @@ void VAR::update(
         (elementSize % sizeOfGLFormat(underlyingRepresentation)) == 0,
         "Sanity check failed on OpenGL data format; you may"
         " be using an unsupported type in a vertex array.");
-	
+
 	// Upload the data
     if (size > 0) {
         uploadToCard(sourcePtr, 0, size);
@@ -116,13 +116,13 @@ void VAR::update(
 
 void VAR::set(int index, const void* value, GLenum glformat, size_t eltSize) {
     (void)glformat;
-    debugAssertM(index < numElements && index >= 0, 
+    debugAssertM(index < numElements && index >= 0,
         "Cannot call VAR::set with out of bounds index");
-    
-    debugAssertM(glformat == underlyingRepresentation, 
+
+    debugAssertM(glformat == underlyingRepresentation,
         "Value argument to VAR::set must match the intialization type.");
 
-    debugAssertM(eltSize == elementSize, 
+    debugAssertM(eltSize == elementSize,
         "Value argument to VAR::set must match the intialization type's memory footprint.");
 
     uploadToCard(value, index * eltSize, eltSize);
@@ -158,13 +158,13 @@ void VAR::uploadToCard(const void* sourcePtr, int dstPtrOffset, size_t size) {
 void VAR::vertexPointer() const {
 	debugAssert(valid());
 	glEnableClientState(GL_VERTEX_ARRAY);
-    debugAssertM(underlyingRepresentation != GL_UNSIGNED_INT, 
+    debugAssertM(underlyingRepresentation != GL_UNSIGNED_INT,
               "OpenGL does not support GL_UNSIGNED_INT as a vertex format.");
-    debugAssertM(underlyingRepresentation != GL_UNSIGNED_SHORT, 
+    debugAssertM(underlyingRepresentation != GL_UNSIGNED_SHORT,
               "OpenGL does not support GL_UNSIGNED_SHORT as a vertex format.");
-    debugAssertM(underlyingRepresentation != GL_UNSIGNED_BYTE, 
+    debugAssertM(underlyingRepresentation != GL_UNSIGNED_BYTE,
               "OpenGL does not support GL_UNSIGNED_BYTE as a vertex format.");
-	glVertexPointer(elementSize / sizeOfGLFormat(underlyingRepresentation), 
+	glVertexPointer(elementSize / sizeOfGLFormat(underlyingRepresentation),
                     underlyingRepresentation, elementSize, _pointer);
 }
 
@@ -172,14 +172,14 @@ void VAR::vertexPointer() const {
 void VAR::normalPointer() const {
 	debugAssert(valid());
 	debugAssert((double)elementSize / sizeOfGLFormat(underlyingRepresentation) == 3.0);
-    debugAssertM(underlyingRepresentation != GL_UNSIGNED_INT, 
+    debugAssertM(underlyingRepresentation != GL_UNSIGNED_INT,
               "OpenGL does not support GL_UNSIGNED_INT as a normal format.");
-    debugAssertM(underlyingRepresentation != GL_UNSIGNED_SHORT, 
+    debugAssertM(underlyingRepresentation != GL_UNSIGNED_SHORT,
               "OpenGL does not support GL_UNSIGNED_SHORT as a normal format.");
     debugAssertM(underlyingRepresentation != GL_UNSIGNED_BYTE,
               "OpenGL does not support GL_UNSIGNED_BYTE as a normal format.");
 	glEnableClientState(GL_NORMAL_ARRAY);
-	glNormalPointer(underlyingRepresentation, elementSize, _pointer); 
+	glNormalPointer(underlyingRepresentation, elementSize, _pointer);
 }
 
 
@@ -187,7 +187,7 @@ void VAR::colorPointer() const {
 	debugAssert(valid());
 	glEnableClientState(GL_COLOR_ARRAY);
 	glColorPointer(elementSize / sizeOfGLFormat(underlyingRepresentation),
-                   underlyingRepresentation, elementSize, _pointer); 
+                   underlyingRepresentation, elementSize, _pointer);
 }
 
 

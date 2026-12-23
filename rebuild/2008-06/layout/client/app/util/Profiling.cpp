@@ -143,7 +143,7 @@ namespace RBX
 // Copyright (C) 2001-2003 William E. Kempf
 // Copyright (C) 2006 Roland Schwarz
 //
-//  Distributed under the Boost Software License, Version 1.0. (See accompanying 
+//  Distributed under the Boost Software License, Version 1.0. (See accompanying
 //  file LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)
 
 #ifndef BOOST_THREAD_NO_TSS_CLEANUP
@@ -227,7 +227,7 @@ extern "C" void cleanup_slots(void* p)
 
 void init_tss_data()
 {
-    std::auto_ptr<tss_data_cleanup_handlers_type> 
+    std::auto_ptr<tss_data_cleanup_handlers_type>
         temp(new tss_data_cleanup_handlers_type);
 
     std::auto_ptr<boost::mutex> temp_mutex(new boost::mutex);

@@ -33,7 +33,7 @@ void Draw::poly2DOutline(const Array<Vector2>& polygon, RenderDevice* renderDevi
     if (polygon.length() == 0) {
         return;
     }
-    
+
     renderDevice->beginPrimitive(RenderDevice::LINE_STRIP);
         renderDevice->setColor(color);
         for (int i = 0; i < polygon.length(); ++i) {
@@ -47,7 +47,7 @@ void Draw::poly2D(const Array<Vector2>& polygon, RenderDevice* renderDevice, con
     if (polygon.length() == 0) {
         return;
     }
-    
+
     renderDevice->beginPrimitive(RenderDevice::TRIANGLE_FAN);
         renderDevice->setColor(color);
         for (int i = 0; i < polygon.length(); ++i) {
@@ -91,7 +91,7 @@ void Draw::axes(
     Draw::arrow(c, x, renderDevice, xColor, scale);
     Draw::arrow(c, y, renderDevice, yColor, scale);
     Draw::arrow(c, z, renderDevice, zColor, scale);
-  
+
     // Text label scale
     const float xx = -3;
     const float yy = xx * 1.4f;
@@ -135,7 +135,7 @@ void Draw::axes(
 
         renderDevice->beginPrimitive(RenderDevice::LINE_STRIP);
             // Z
-            renderDevice->setColor(zColor * 0.8f);    
+            renderDevice->setColor(zColor * 0.8f);
             renderDevice->sendVertex(Vector2( xx,  yy) * zS + z2D);
             renderDevice->sendVertex(Vector2(-xx,  yy) * zS + z2D);
             renderDevice->sendVertex(Vector2( xx, -yy) * zS + z2D);
@@ -184,7 +184,7 @@ void Draw::ray(
             glVertex3fv(back + dir0 * r);
 
             glNormal3fv(dir1);
-            glVertex3fv(back + dir1 * r);                
+            glVertex3fv(back + dir1 * r);
         }
     renderDevice->endPrimitive();
     renderDevice->minGLStateChange(SPHERE_SECTIONS * 5);
@@ -208,7 +208,7 @@ void Draw::ray(
 }
 
 void Draw::plane(
-    const Plane&         plane, 
+    const Plane&         plane,
     RenderDevice*        renderDevice,
     const Color4&        solidColor,
     const Color4&        wireColor) {
@@ -217,7 +217,7 @@ void Draw::plane(
     CoordinateFrame cframe0 = renderDevice->getObjectToWorldMatrix();
 
     Vector3 N, P;
-    
+
     {
         double d;
         plane.getEquation(N, d);
@@ -260,7 +260,7 @@ void Draw::plane(
             }
         renderDevice->endPrimitive();
 
-        // Finite strips.  
+        // Finite strips.
         float r2 = 0;
         const int M = 4;
         for (int j = 0; j < M; ++j) {
@@ -332,7 +332,7 @@ void Draw::plane(
 }
 
 void Draw::capsule(
-    const Capsule&       capsule, 
+    const Capsule&       capsule,
     RenderDevice*        renderDevice,
     const Color4&        solidColor,
     const Color4&        wireColor) {
@@ -342,7 +342,7 @@ void Draw::capsule(
     Vector3 Y = (capsule.getPoint2() - capsule.getPoint1()).direction();
     Vector3 X = (abs(Y.dot(Vector3::unitX())) > 0.9) ? Vector3::unitY() : Vector3::unitX();
     Vector3 Z = X.cross(Y).direction();
-    X = Y.cross(Z);        
+    X = Y.cross(Z);
     cframe.rotation.setColumn(0, X);
     cframe.rotation.setColumn(1, Y);
     cframe.rotation.setColumn(2, Z);
@@ -423,7 +423,7 @@ void Draw::capsule(
                 for (int y = 0; y < 8; ++y) {
                     const float yaw = y * (float)G3D_PI / 4;
                     const Vector3 x(cosf(yaw), 0, sinf(yaw));
-        
+
                     renderDevice->setNormal(x);
                     renderDevice->sendVertex(x * radius);
                     renderDevice->sendVertex(x * radius + top);
@@ -435,13 +435,13 @@ void Draw::capsule(
 }
 
 void Draw::cylinder(
-    const Cylinder&      cylinder, 
+    const Cylinder&      cylinder,
     RenderDevice*        renderDevice,
     const Color4&        solidColor,
     const Color4&        wireColor) {
 
     CoordinateFrame cframe;
-    
+
     cylinder.getReferenceFrame(cframe);
 
     float radius = cylinder.radius();
@@ -540,7 +540,7 @@ void Draw::cylinder(
                     const float yaw = y * (float)G3D_PI / 4;
                     const Vector3 x(cos(yaw), 0, sin(yaw));
                     const Vector3 xr = x * radius;
-    
+
                     // Side
                     renderDevice->setNormal(x);
                     renderDevice->sendVertex(xr + bot);
@@ -576,7 +576,7 @@ void Draw::vertexNormals(
         const Array<Vector3>& normalArray = geometry.normalArray;
 
         const float D = clamp(5.0f / ::powf((float)vertexArray.size(), 0.25f), 0.1f, .8f) * scale;
-        
+
         renderDevice->setLineWidth(1);
         renderDevice->beginPrimitive(RenderDevice::LINES);
             for (int v = 0; v < vertexArray.size(); ++v) {
@@ -584,7 +584,7 @@ void Draw::vertexNormals(
                 renderDevice->sendVertex(vertexArray[v]);
             }
         renderDevice->endPrimitive();
-        
+
         renderDevice->setLineWidth(2);
         renderDevice->beginPrimitive(RenderDevice::LINES);
             for (int v = 0; v < vertexArray.size(); ++v) {
@@ -615,7 +615,7 @@ void Draw::vertexVectors(
         renderDevice->setBlendFunc(RenderDevice::BLEND_SRC_ALPHA, RenderDevice::BLEND_ONE_MINUS_SRC_ALPHA);
 
         const float D = clamp(5.0f / ::powf((float)vertexArray.size(), 0.25f), 0.1f, 0.8f) * scale;
-        
+
         renderDevice->setLineWidth(1);
         renderDevice->beginPrimitive(RenderDevice::LINES);
             for (int v = 0; v < vertexArray.size(); ++v) {
@@ -623,7 +623,7 @@ void Draw::vertexVectors(
                 renderDevice->sendVertex(vertexArray[v]);
             }
         renderDevice->endPrimitive();
-        
+
         renderDevice->setLineWidth(2);
         renderDevice->beginPrimitive(RenderDevice::LINES);
             for (int v = 0; v < vertexArray.size(); ++v) {
@@ -680,7 +680,7 @@ void Draw::lineSegment(
 
         renderDevice->setShadeMode(RenderDevice::SHADE_SMOOTH);
         renderDevice->setColor(color);
-        
+
         // Compute perspective line width
         Vector3 v0 = lineSegment.endPoint(0);
         Vector3 v1 = lineSegment.endPoint(1);
@@ -710,7 +710,7 @@ void Draw::lineSegment(
         renderDevice->setDepthTest(RenderDevice::DEPTH_LEQUAL);
         renderDevice->setBlendFunc(RenderDevice::BLEND_SRC_ALPHA, RenderDevice::BLEND_ONE_MINUS_SRC_ALPHA);
 
-        renderDevice->beginPrimitive(RenderDevice::LINES);        
+        renderDevice->beginPrimitive(RenderDevice::LINES);
             renderDevice->setNormal(N);
             renderDevice->sendVertex(v0);
             renderDevice->sendVertex(v1);
@@ -816,7 +816,7 @@ void Draw::wireSphereSection(
     const Color4&       color,
     bool                top,
     bool                bottom) {
-    
+
     int sections = WIRE_SPHERE_SECTIONS;
     int start = top ? 0 : (sections / 2);
     int stop = bottom ? sections : (sections / 2);
@@ -850,7 +850,7 @@ void Draw::wireSphereSection(
         }
 
         int a = bottom ? -1 : 0;
-        int b = top ? 1 : 0; 
+        int b = top ? 1 : 0;
         for (int p = a; p <= b; ++p) {
             const float pitch = p * (float)G3D_PI / 6;
 
@@ -875,7 +875,7 @@ void Draw::sphereSection(
     bool                bottom) {
 
     // The first time this is invoked we create a series of quad strips in a vertex array.
-    // Future calls then render from the array. 
+    // Future calls then render from the array.
 
     CoordinateFrame cframe = renderDevice->getObjectToWorldMatrix();
 
@@ -908,7 +908,7 @@ void Draw::sphereSection(
             // The normals are the same as the vertices for a sphere
             Array<Vector3> vertex;
 
-            stripIndexArray.resize(iFloor((G3D_PI / (float)SPHERE_PITCH_SECTIONS) + 2 * 
+            stripIndexArray.resize(iFloor((G3D_PI / (float)SPHERE_PITCH_SECTIONS) + 2 *
                                    (G3D_PI * 2.0 / SPHERE_YAW_SECTIONS)));
 
             int i = 0;
@@ -940,7 +940,7 @@ void Draw::sphereSection(
 
                 vertex.append(degen, degen);
                 stripIndexArray.append(i, i + 1);
-                i += 2;    
+                i += 2;
             }
 
             VARAreaRef area = VARArea::create(vertex.size() * sizeof(Vector3), VARArea::WRITE_ONCE);
@@ -956,7 +956,7 @@ void Draw::sphereSection(
                     stripIndexArray.getCArray());
             }
             if (bottom) {
-                renderDevice->sendIndices(RenderDevice::QUAD_STRIP, (stripIndexArray.length() / 2), 
+                renderDevice->sendIndices(RenderDevice::QUAD_STRIP, (stripIndexArray.length() / 2),
                     stripIndexArray.getCArray() + (stripIndexArray.length() / 2));
             }
         renderDevice->endIndexedPrimitives();
@@ -1010,7 +1010,7 @@ void Draw::sphere(
 void Draw::fullScreenImage(const GImage& im, RenderDevice* renderDevice) {
     debugAssert( im.channels == 3 || im.channels == 4 );
     renderDevice->push2D();
-        glPixelZoom((float)renderDevice->getWidth() / (float)im.width, 
+        glPixelZoom((float)renderDevice->getWidth() / (float)im.width,
                    -(float)renderDevice->getHeight() / (float)im.height);
         glRasterPos4d(0.0, 0.0, 0.0, 1.0);
 
@@ -1075,10 +1075,10 @@ void Draw::fastRect2D(
     const Color4&       color) {
 
     rd->setColor(color);
-    // Use begin primitive in case there are any 
+    // Use begin primitive in case there are any
     // lazy state changes pending.
     rd->beginPrimitive(RenderDevice::QUADS);
-        
+
         glTexCoord2f(0, 0);
         glVertex2f(rect.x0(), rect.y0());
 
@@ -1114,7 +1114,7 @@ void Draw::rect2DBorder(
     //
     //
     const Rect2D outer = rect.border(outerBorder);
-    const Rect2D inner = rect.border(-innerBorder); 
+    const Rect2D inner = rect.border(-innerBorder);
 
     rd->pushState();
     rd->setColor(color);

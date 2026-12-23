@@ -205,7 +205,7 @@ void NetworkIDObject::GenerateID(void)
 
 #ifdef NETWORK_ID_USE_HASH
 	int count = 65535;
-	do 
+	do
 	{
 		RakAssert(count-->0);
 		networkID.localSystemAddress=networkIDManager->sharedNetworkID++;

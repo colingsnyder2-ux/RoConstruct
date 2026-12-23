@@ -43,7 +43,7 @@
 #include "RakAssert.h"
 #include "NetworkIDManager.h"
 
-#if !defined ( __APPLE__ ) && !defined ( __APPLE_CC__ ) 
+#if !defined ( __APPLE__ ) && !defined ( __APPLE_CC__ )
 #include <stdlib.h> // malloc
 #endif
 
@@ -564,7 +564,7 @@ RakNetStatistics * const RakPeer::GetStatistics( const SystemAddress systemAddre
 			if (remoteSystemList[ i ].isActive)
 			{
 				systemStats=remoteSystemList[ i ].reliabilityLayer.GetStatistics();
-				
+
 				if (firstWrite==false)
 				{
 					memcpy(&sum, systemStats, sizeof(RakNetStatistics));
@@ -582,7 +582,7 @@ RakNetStatistics * const RakPeer::GetStatistics( const SystemAddress systemAddre
 		rss = GetRemoteSystemFromSystemAddress( systemAddress, false, false );
 		if ( rss && endThreads==false )
 			return rss->reliabilityLayer.GetStatistics();
-	}	
+	}
 
 	return 0;
 }
