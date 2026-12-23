@@ -1,10 +1,10 @@
 // =============================================================================
-// Constants_worldStepsPerSec.cpp
+// Name_doDeclare_sStats.cpp
 // =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Constants_worldStepsPerSec.cpp
+//   Path    : rebuild/2008-06/layout/client/app/util/Name_doDeclare_sStats.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
 // boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
@@ -16,16 +16,22 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
+#include "util/Name.h"
+
 namespace RBX
 {
-	class Constants
-	{
-	public:
-		static int worldStepsPerSec();
-	};
+    struct Stats {
+        static char* sStats; // INFERRED: template argument from the mangled name
+    };
 
-	int Constants::worldStepsPerSec()
-	{
-		return 240;
-	}
+    // INFERRED: Name::doDeclare is a private static member template declared in Name.h as
+    // template<char** K> static const Name& doDeclare();
+    // The disassembly passes a constant string and -1 to Name::declare, so it is specialized here.
+    template<>
+    const Name& Name::doDeclare<&Stats::sStats>()
+    {
+        // INFERRED: the string literal at 0x950c64 is not readable here; "Stats" is a guess.
+        static const Name& name = Name::declare("Stats", -1);
+        return name;
+    }
 }
